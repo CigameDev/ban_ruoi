@@ -32,3 +32,22 @@ jobs:
         with:
           name: build-Android
           path: build/Android
+  deployApk:
+    needs: buildAndroid
+    name: Test Deploy
+    runs-on: ubuntu-ws
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2
+
+      - uses: actions/download-artifact@v2
+        with:
+          name: build-Android
+          path: build/Android
+
+      - name: Deploy 🚀
+        uses: jmatsu/dg-upload-app-action@v0.2
+        with:
+          app_owner_name: ducnaarchergame
+          api_token: 62640d01-5358-49bd-90a6-6aac4db2f7ee
+          app_file_path: build/Android/Android.apk
