@@ -32,7 +32,7 @@ jobs:
         with:
           name: build-Android
           path: build/Android
-  deployApk:
+ deployApk:
     needs: buildAndroid
     name: Test Deploy
     runs-on: ubuntu-ws
@@ -51,3 +51,4 @@ jobs:
           app_owner_name: ducnaarchergame
           api_token: 62640d01-5358-49bd-90a6-6aac4db2f7ee
           app_file_path: build/Android/Android.apk
+  
