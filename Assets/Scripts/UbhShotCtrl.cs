@@ -1,0 +1,148 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+[AddComponentMenu("UniBulletHell/Controller/Shot Controller")]
+public class UbhShotCtrl : UbhMonoBehaviour
+{
+	[Serializable]
+	public class ShotInfo
+	{
+		public UbhBaseShot _ShotObj;
+
+		public float _AfterDelay;
+	}
+
+	public UbhUtil.AXIS _AxisMove;
+
+	public bool _StartOnAwake = true;
+
+	public float _StartOnAwakeDelay = 1f;
+
+	public bool _Loop = true;
+
+	public bool _AtRandom;
+
+	public List<ShotInfo> _ShotList = new List<ShotInfo>();
+
+	private bool _Shooting;
+
+	private IEnumerator Start()
+	{
+		if (_StartOnAwake)
+		{
+			if (0f < _StartOnAwakeDelay)
+			{
+				yield return StartCoroutine(UbhUtil.WaitForSeconds(_StartOnAwakeDelay));
+			}
+			StartShotRoutine();
+		}
+	}
+
+	private void OnDisable()
+	{
+		_Shooting = false;
+	}
+
+	public void StartShotRoutine()
+	{
+		StartCoroutine(ShotCoroutine());
+	}
+
+	private IEnumerator ShotCoroutine()
+	{
+		if (_ShotList == null || _ShotList.Count <= 0)
+		{
+			UnityEngine.Debug.LogWarning("Cannot shot because ShotList is not set.");
+			yield break;
+		}
+		bool enableShot = false;
+		for (int i = 0; i < _ShotList.Count; i++)
+		{
+			if (_ShotList[i]._ShotObj != null)
+			{
+				enableShot = true;
+				break;
+			}
+		}
+		bool enableDelay = false;
+		for (int j = 0; j < _ShotList.Count; j++)
+		{
+			if (0f < _ShotList[j]._AfterDelay)
+			{
+				enableDelay = true;
+				break;
+			}
+		}
+		if (!enableShot || !enableDelay)
+		{
+			if (!enableShot)
+			{
+				UnityEngine.Debug.LogWarning("Cannot shot because all ShotObj of ShotList is not set.");
+			}
+			if (!enableDelay)
+			{
+				UnityEngine.Debug.LogWarning("Cannot shot because all AfterDelay of ShotList is zero.");
+			}
+		}
+		else
+		{
+			if (_Shooting)
+			{
+				yield break;
+			}
+			_Shooting = true;
+			List<ShotInfo> tmpShotInfoList = new List<ShotInfo>(_ShotList);
+			int nowIndex = 0;
+			while (true)
+			{
+				if (_AtRandom)
+				{
+					nowIndex = UnityEngine.Random.Range(0, tmpShotInfoList.Count);
+				}
+				if (tmpShotInfoList[nowIndex]._ShotObj != null)
+				{
+					if (GetComponent<Animator>() != null)
+					{
+						GetComponent<Animator>().SetTrigger("isAnim");
+						yield return new WaitForSeconds(0.75f);
+					}
+					tmpShotInfoList[nowIndex]._ShotObj.SetShotCtrl(this);
+					tmpShotInfoList[nowIndex]._ShotObj.Shot();
+				}
+				if (0f < tmpShotInfoList[nowIndex]._AfterDelay)
+				{
+					yield return StartCoroutine(UbhUtil.WaitForSeconds(tmpShotInfoList[nowIndex]._AfterDelay));
+				}
+				if (_AtRandom)
+				{
+					tmpShotInfoList.RemoveAt(nowIndex);
+					if (tmpShotInfoList.Count <= 0)
+					{
+						if (!_Loop)
+						{
+							break;
+						}
+						tmpShotInfoList = new List<ShotInfo>(_ShotList);
+					}
+				}
+				else
+				{
+					if (!_Loop && tmpShotInfoList.Count - 1 <= nowIndex)
+					{
+						break;
+					}
+					nowIndex = (int)Mathf.Repeat((float)nowIndex + 1f, tmpShotInfoList.Count);
+				}
+			}
+			_Shooting = false;
+		}
+	}
+
+	public void StopShotRoutine()
+	{
+		StopAllCoroutines();
+		_Shooting = false;
+	}
+}

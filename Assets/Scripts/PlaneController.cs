@@ -1,0 +1,536 @@
+using UnityEngine;
+using UnityEngine.EventSystems;
+
+public class PlaneController : MonoBehaviour
+{
+	public bool isShield;
+
+	public bool isAim;
+
+	public float HPmax;
+
+	public float preHP;
+
+	public int coin;
+
+	public int speedMove;
+
+	public float distanceToHand;
+
+	public Animator anim;
+
+	private bool canController;
+
+	private bool isClick;
+
+	private Vector2 tPos1;
+
+	private Vector2 tPos2;
+
+	private int lv;
+
+	private Vector3 playerPosBeforeClicked;
+
+	private GameObject genEnemy;
+
+	public GameObject[] LvPlayers;
+
+	public GameObject _ExplosionPrefab;
+
+	public GameObject _ExplosionBoom;
+
+	public GameObject bulletSpread;
+
+	public GameObject laser;
+
+	public GameObject boomItem;
+
+	public Transform objectPool;
+
+	public Transform pointBornPlayer;
+
+	public GameObject shield;
+
+	public bool isCountDown;
+
+	public float startTime;
+
+	public float timeItemActive;
+
+	public bool isAimCountDown;
+
+	public float AimstartTime;
+
+	public float AimtimeItemActive;
+
+	public bool isDantoaCountDown;
+
+	public float DantoastartTime;
+
+	public float DantoatimeItemActive;
+
+	public bool isLaserCountDown;
+
+	public float LaserstartTime;
+
+	public float LasertimeItemActive;
+
+	public bool isShieldCountDown;
+
+	public float ShieldstartTime;
+
+	public float ShieldtimeItemActive;
+
+	public bool isMagnetCountDown;
+
+	public float MagnetstartTime;
+
+	public float MagnettimeItemActive;
+
+	private float height;
+
+	private float width;
+
+	public static PlaneController Instance
+	{
+		get;
+		private set;
+	}
+
+	private void Awake()
+	{
+		Instance = this;
+	}
+
+	private void Start()
+	{
+		Vector3 vector = Camera.main.ScreenToWorldPoint(new Vector3(Screen.height, 0f, 0f));
+		float x = vector.x;
+		Vector3 vector2 = Camera.main.ScreenToWorldPoint(new Vector3(0f, 0f, 0f));
+		height = x - vector2.x;
+		Vector3 vector3 = Camera.main.ScreenToWorldPoint(new Vector3(Screen.width, 0f, 0f));
+		float x2 = vector3.x;
+		Vector3 vector4 = Camera.main.ScreenToWorldPoint(new Vector3(0f, 0f, 0f));
+		width = x2 - vector4.x;
+		genEnemy = GameObject.FindGameObjectWithTag("GenEnemy");
+	}
+
+	private void Update()
+	{
+		if (isCountDown)
+		{
+			UIManager.Instance.ActiveCountDownItem(1f - (Time.time - startTime) / timeItemActive);
+			if (Time.time - startTime >= timeItemActive)
+			{
+				isCountDown = false;
+				Reset();
+			}
+		}
+		if (isAimCountDown)
+		{
+			UIManager.Instance.ActiveCountDownAim(1f - (Time.time - AimstartTime) / AimtimeItemActive);
+			if (Time.time - AimstartTime >= AimtimeItemActive)
+			{
+				isAimCountDown = false;
+				ResetAim();
+			}
+		}
+		if (isDantoaCountDown)
+		{
+			UIManager.Instance.ActiveCountDownDantoa(1f - (Time.time - DantoastartTime) / DantoatimeItemActive);
+			if (Time.time - DantoastartTime >= DantoatimeItemActive)
+			{
+				isDantoaCountDown = false;
+				ResetDantoa();
+			}
+		}
+		if (isLaserCountDown)
+		{
+			UIManager.Instance.ActiveCountDownLaser(1f - (Time.time - LaserstartTime) / LasertimeItemActive);
+			if (Time.time - LaserstartTime >= LasertimeItemActive)
+			{
+				isLaserCountDown = false;
+				ResetLaser();
+			}
+		}
+		if (isShieldCountDown)
+		{
+			UIManager.Instance.ActiveCountDownShield(1f - (Time.time - ShieldstartTime) / ShieldtimeItemActive);
+			if (Time.time - ShieldstartTime >= ShieldtimeItemActive)
+			{
+				isShieldCountDown = false;
+				ResetShield();
+			}
+		}
+		if (isMagnetCountDown)
+		{
+			UIManager.Instance.ActiveCountDownMagnet(1f - (Time.time - MagnetstartTime) / MagnettimeItemActive);
+			if (Time.time - MagnetstartTime >= MagnettimeItemActive)
+			{
+				isMagnetCountDown = false;
+				ResetMagnet();
+			}
+		}
+		if (!Manager.Instance.isEndGame)
+		{
+			switch (PlayerPrefs.GetInt("Move"))
+			{
+			case 0:
+				MoveOnModeDirect();
+				break;
+			case 1:
+				MoveOnModeTouch();
+				break;
+			}
+			UIManager.Instance.SetScorePlayPanel();
+		}
+	}
+
+	private void OnTriggerEnter2D(Collider2D collision)
+	{
+		if (collision.tag.Equals("EnemyBullet"))
+		{
+			OnHit(collision.gameObject.GetComponent<BulletController>()._Power + (float)(genEnemy.GetComponent<GenEnemy>().level / 15));
+			UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(collision.gameObject);
+		}
+		if (collision.tag.Equals("Enemy"))
+		{
+			OnHit(collision.GetComponent<EnemyController>()._Hp / 10f + 1f);
+			collision.gameObject.GetComponent<EnemyController>().HitEnemy(10f);
+		}
+		UIManager.Instance.SetHealthBarPlayPanel();
+	}
+
+	private void MoveOnModeDirect()
+	{
+		if (EventSystem.current.currentSelectedGameObject == null && Input.GetMouseButton(0) && canController)
+		{
+			Camera main = Camera.main;
+			Vector3 mousePosition = UnityEngine.Input.mousePosition;
+			float x = mousePosition.x;
+			Vector3 mousePosition2 = UnityEngine.Input.mousePosition;
+			Vector2 a = main.ScreenToWorldPoint(new Vector2(x, mousePosition2.y));
+			if (a.x < (0f - width) / 2f + 0.25f)
+			{
+				a.x = (0f - width) / 2f + 0.25f;
+			}
+			if (a.x > width / 2f - 0.25f)
+			{
+				a.x = width / 2f - 0.25f;
+			}
+			if (a.y < (0f - height) / 2f)
+			{
+				a.y = (0f - height) / 2f;
+			}
+			if (a.y > height / 2f - 2f)
+			{
+				a.y = height / 2f - 2f;
+			}
+			Ray ray = Camera.main.ScreenPointToRay(UnityEngine.Input.mousePosition);
+			if (Physics.Raycast(ray, out RaycastHit hitInfo) && hitInfo.collider != null)
+			{
+				base.transform.position = Vector2.Lerp(base.transform.position, a + new Vector2(0f, distanceToHand), (float)speedMove * Time.deltaTime);
+			}
+		}
+	}
+
+	private void MoveOnModeTouch()
+	{
+		if (Input.GetMouseButton(0) && canController)
+		{
+			if (!(EventSystem.current.currentSelectedGameObject == null))
+			{
+				return;
+			}
+			if (!isClick)
+			{
+				Camera main = Camera.main;
+				Vector3 mousePosition = UnityEngine.Input.mousePosition;
+				float x = mousePosition.x;
+				Vector3 mousePosition2 = UnityEngine.Input.mousePosition;
+				tPos1 = main.ScreenToWorldPoint(new Vector2(x, mousePosition2.y));
+				playerPosBeforeClicked = base.transform.position;
+				isClick = true;
+				return;
+			}
+			Camera main2 = Camera.main;
+			Vector3 mousePosition3 = UnityEngine.Input.mousePosition;
+			float x2 = mousePosition3.x;
+			Vector3 mousePosition4 = UnityEngine.Input.mousePosition;
+			tPos2 = main2.ScreenToWorldPoint(new Vector2(x2, mousePosition4.y));
+			Vector3 position = new Vector3(playerPosBeforeClicked.x - tPos1.x + tPos2.x, playerPosBeforeClicked.y - tPos1.y + tPos2.y, playerPosBeforeClicked.z);
+			if (position.x < (0f - width) / 2f + 0.5f)
+			{
+				position.x = (0f - width) / 2f + 0.5f;
+			}
+			if (position.x > width / 2f - 0.5f)
+			{
+				position.x = width / 2f - 0.5f;
+			}
+			if (position.y < (0f - height) / 2f + 0.75f)
+			{
+				position.y = (0f - height) / 2f + 0.75f;
+			}
+			if (position.y > height / 2f - 1f)
+			{
+				position.y = height / 2f - 1f;
+			}
+			base.transform.position = position;
+		}
+		else
+		{
+			isClick = false;
+		}
+	}
+
+	public void AddHP()
+	{
+		preHP = HPmax;
+		UIManager.Instance.SetHealthBarPlayPanel();
+	}
+
+	public void AddShield()
+	{
+		isShield = true;
+		SetShield();
+	}
+
+	public void AddUpLvItem()
+	{
+		lv++;
+		if (lv > 3)
+		{
+			lv = 3;
+		}
+		SetShoot();
+	}
+
+	public void AddCoin(int money)
+	{
+		coin += money;
+	}
+
+	public void AddAimItem()
+	{
+		isAim = true;
+	}
+
+	public void AddSpreadBulletItem()
+	{
+		GameObject[] lvPlayers = LvPlayers;
+		foreach (GameObject gameObject in lvPlayers)
+		{
+			if (!gameObject.tag.Equals("Particles"))
+			{
+				gameObject.SetActive(value: false);
+			}
+		}
+		bulletSpread.SetActive(value: true);
+		bulletSpread.GetComponent<UbhShotCtrl>().StartShotRoutine();
+	}
+
+	public void AddBoom()
+	{
+		boomItem.SetActive(value: true);
+	}
+
+	public void AddLaser()
+	{
+		GameObject[] lvPlayers = LvPlayers;
+		foreach (GameObject gameObject in lvPlayers)
+		{
+			if (!gameObject.tag.Equals("Particles"))
+			{
+				gameObject.SetActive(value: false);
+			}
+		}
+		laser.SetActive(value: true);
+	}
+
+	public void ActiveBoom()
+	{
+		_ExplosionBoom.Spawn(objectPool, objectPool.position);
+		boomItem.GetComponentInParent<AudioSource>().Play();
+		boomItem.SetActive(value: false);
+		EnemyController[] componentsInChildren = genEnemy.GetComponentsInChildren<EnemyController>();
+		EnemyController[] array = componentsInChildren;
+		foreach (EnemyController enemyController in array)
+		{
+			enemyController.HitEnemy(10f);
+		}
+	}
+
+	public void SetShoot()
+	{
+		GameObject[] lvPlayers = LvPlayers;
+		foreach (GameObject gameObject in lvPlayers)
+		{
+			if (gameObject.name.Contains(string.Empty + lv))
+			{
+				gameObject.SetActive(value: true);
+				UbhShotCtrl[] componentsInChildren = gameObject.GetComponentsInChildren<UbhShotCtrl>();
+				UbhShotCtrl[] array = componentsInChildren;
+				foreach (UbhShotCtrl ubhShotCtrl in array)
+				{
+					ubhShotCtrl.StartShotRoutine();
+				}
+			}
+			else
+			{
+				gameObject.SetActive(value: false);
+			}
+		}
+	}
+
+	public void SetShield()
+	{
+		if (isShield)
+		{
+			shield.SetActive(value: true);
+		}
+		else
+		{
+			shield.SetActive(value: false);
+		}
+	}
+
+	public void OnHit(float power)
+	{
+		if (!isShield)
+		{
+			anim.SetTrigger("isDamage");
+			base.gameObject.GetComponent<ShakeCamera>().Shake(0.1f, 0.1f);
+			preHP -= power;
+			if (preHP <= 0f)
+			{
+				Die();
+				Manager.Instance.isEndGame = true;
+			}
+		}
+	}
+
+	public void Die()
+	{
+		Object.Instantiate(_ExplosionPrefab, base.transform.position, Quaternion.identity);
+		base.gameObject.SetActive(value: false);
+	}
+
+	public void HoiSinh(bool param)
+	{
+		if (param)
+		{
+			Manager.isShowVideo = true;
+			Time.timeScale = 1f;
+			UIManager.Instance.gameOverPanel.SetActive(value: false);
+			base.gameObject.SetActive(value: true);
+			base.transform.position = pointBornPlayer.position;
+			if (PlayerPrefs.GetInt("Mode") == 0)
+			{
+				HPmax = 10f;
+			}
+			else
+			{
+				HPmax = 1f;
+			}
+			preHP = HPmax;
+			isAim = false;
+			canController = true;
+			isShield = false;
+			SetShoot();
+			SetShield();
+			boomItem.SetActive(value: false);
+			UIManager.Instance.OnContinueGame();
+			if (laser.activeSelf)
+			{
+				laser.GetComponent<LaserBeam>().Reset();
+				laser.SetActive(value: false);
+			}
+			bulletSpread.SetActive(value: false);
+			UIManager.Instance.SetHealthBarPlayPanel();
+		}
+	}
+
+	public void OnStart()
+	{
+		base.gameObject.SetActive(value: true);
+		base.transform.position = pointBornPlayer.position;
+		if (PlayerPrefs.GetInt("Mode") == 0)
+		{
+			HPmax = 10f;
+		}
+		else
+		{
+			HPmax = 1f;
+		}
+		preHP = HPmax;
+		lv = 1;
+		isAim = false;
+		canController = true;
+		isShield = false;
+		SetShoot();
+		SetShield();
+		boomItem.SetActive(value: false);
+		if (laser.activeSelf)
+		{
+			laser.GetComponent<LaserBeam>().Reset();
+			laser.SetActive(value: false);
+		}
+		bulletSpread.SetActive(value: false);
+		UIManager.Instance.DeactiveCountDownItem();
+		UIManager.Instance.SetHealthBarPlayPanel();
+		UIManager.Instance.SetScorePlayPanel();
+	}
+
+	public void Reset()
+	{
+		UIManager.Instance.DeactiveCountDownItem();
+		isShield = false;
+		isAim = false;
+		bulletSpread.SetActive(value: false);
+		if (laser.activeSelf)
+		{
+			laser.GetComponent<LaserBeam>().Reset();
+			laser.SetActive(value: false);
+		}
+		SetShoot();
+		SetShield();
+	}
+
+	public void ResetAim()
+	{
+		UIManager.Instance.DeactiveCountDownAim();
+		isAim = false;
+		SetShoot();
+	}
+
+	public void ResetDantoa()
+	{
+		UIManager.Instance.DeactiveCountDownDantoa();
+		bulletSpread.SetActive(value: false);
+		SetShoot();
+	}
+
+	public void ResetLaser()
+	{
+		UIManager.Instance.DeactiveCountDownLaser();
+		if (laser.activeSelf)
+		{
+			laser.GetComponent<LaserBeam>().Reset();
+			laser.SetActive(value: false);
+		}
+		SetShoot();
+	}
+
+	public void ResetShield()
+	{
+		UIManager.Instance.DeactiveCountDownShield();
+		isShield = false;
+		SetShoot();
+		SetShield();
+	}
+
+	public void ResetMagnet()
+	{
+		UIManager.Instance.DeactiveCountDownMagnet();
+	}
+}
