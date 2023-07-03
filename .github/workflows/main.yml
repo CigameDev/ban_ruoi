@@ -8,7 +8,7 @@ env:
 jobs:
  buildWebGL:
     name: Build for WebGL 🖥️
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-ws
     strategy:
       fail-fast: false
     steps:
@@ -36,7 +36,7 @@ jobs:
  deployPages:
     needs: buildWebGL
     name: Deploy to Github Pages 🚀
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-ws
     steps:
       - name: Checkout code
         uses: actions/checkout@v2
