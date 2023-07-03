@@ -32,6 +32,7 @@ jobs:
         with:
           name: build-Android
           path: build/Android
+          
  deployApk:
     needs: buildAndroid
     name: Test Deploy
