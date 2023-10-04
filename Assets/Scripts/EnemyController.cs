@@ -75,6 +75,9 @@ public class EnemyController : MonoBehaviour
 	const float laneWidth = 5.625f;
 
 	private int _curFormation;
+
+	private List<Vector3> listPathLoop;
+	private List<PointData> listPointsLoop;
 	private void Awake()
 	{
 		Vector3 vector = Camera.main.ScreenToWorldPoint(new Vector3(Screen.height, 0f, 0f));
@@ -436,24 +439,55 @@ public class EnemyController : MonoBehaviour
 
 	private void DoLoopPath()
 	{
-        var newListPath = new List<Vector3>();
+        listPathLoop = new List<Vector3>();
+		listPointsLoop = new List<PointData>();
 		//Debug.Log($"_pathData.points.Count {_pathData.points.Count}");
-        newListPath.Add(listPath[listPath.Count - 1]);
-		
+        listPathLoop.Add(listPath[listPath.Count - 1]);
+		listPointsLoop.Add(_pathData.points[_pathData.points.Count - 1]);
 		var offset = new Vector3(0, 0, 0);
         if(WaveManager.Instance != null) offset = WaveManager.Instance.GetPreviewPanelOffset();
         for (var i = _pathData.loopStartIndex - 1; i < listPath.Count; i++)
         {
-            newListPath.Add(listPath[i]);
-        }
-		//Debug.Log($"loop speed {_pathData.loopSpeed} timeScale {doPathTween.timeScale}");
+            listPathLoop.Add(listPath[i]);
+			listPointsLoop.Add(_pathData.points[i]);
+		}
+		Debug.Log($"loop speed {_pathData.loopSpeed} timeScale {doPathTween.timeScale}");
 		transform.position = listPath[listPath.Count - 1];
 		DOTween.To(() => doPathTween.timeScale, x => doPathTween.timeScale = x, 1f, 0);
-        Tween tween = base.transform.DOPath(newListPath.ToArray(), _pathData.loopSpeed, PathType.CatmullRom, PathMode.TopDown2D).SetEase(Ease.Linear).SetLookAt(0.001f).SetLoops(-1);
+		speedMove = _pathData.loopSpeed;
+		for (int i = 0; i < listPointsLoop.Count; i++)
+		{
+			speedMove += listPointsLoop[i].speed;
+		}
+		Tween tween = base.transform.DOPath(listPathLoop.ToArray(), speedMove, PathType.CatmullRom, PathMode.TopDown2D).SetEase(Ease.Linear).SetLookAt(0.001f);
         doPathTween = tween;
+		doPathTween.OnWaypointChange(TweenChangeSpeedLoop);
+		tween.OnComplete(DoLoopPath);
+	}
 
-
-    }
+	private void TweenChangeSpeedLoop(int index)
+    {
+		if (listPointsLoop == null) return;
+		if (index >= listPointsLoop.Count) return;
+		var point = listPointsLoop[index];
+		float nextPointDistance = CalculateDistance(point.segments);
+		float pathDistance = 0f;
+		var pathDuration = 0f;
+		for (int i = 0; i < listPointsLoop.Count; i++)
+		{
+			pathDistance += CalculateDistance(listPointsLoop[i].segments);
+			pathDuration += listPointsLoop[i].speed;
+		}
+		var pathVelocity = pathDistance / pathDuration;
+		var velocity = nextPointDistance / (point.speed);
+		var speed = velocity / pathVelocity;
+		//Debug.Log($"change speed {speed} {index}");
+		if (speed > 0) DOTween.To(() => doPathTween.timeScale, x => doPathTween.timeScale = x, speed, 0);
+		if (!isRotate)
+		{
+			if (index < listPathLoop.Count - 2) base.transform.DOLocalRotate(new Vector3(0f, 0f, TinhGoc(listPath[index + 1], listPath[index]) + 90f), 0.1f);
+		}
+	}
 
 	private float CalculateDistance(List<Vector3> list)
 	{
