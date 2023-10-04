@@ -2,6 +2,9 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Game02ToolEditor;
+using Game02ToolEditor.Wave;
+using System.Linq;
 
 public class GenEnemy : MonoBehaviour
 {
@@ -31,6 +34,21 @@ public class GenEnemy : MonoBehaviour
 
 	public GenEnemy[] genEnemys;
 
+	public Game02ToolEditor.PathData pathData;
+
+	public bool isEditPath;
+
+	public bool isEditWave;
+
+	private int waveCount = 0;
+
+	private List<WaveData> _listWaves;
+	private List<WaveData> _listWavesInMap = new();
+	private WaveData waveData;
+	private int allowCall = 1;
+	private List<EnemyController> listEnemies = new();
+	private int allowAtk = 1;
+
 	private void Awake()
 	{
 		Vector3 vector = Camera.main.ScreenToWorldPoint(new Vector3(Screen.height, 0f, 0f));
@@ -43,28 +61,84 @@ public class GenEnemy : MonoBehaviour
 		width = x2 - vector4.x;
 	}
 
+    private void Start()
+    {
+		StartCoroutine("WaitWaveLoaded");
+	}
+
+	IEnumerator WaitWaveLoaded()
+	{
+		if (WaveManager.Instance == null) yield break;
+		yield return new WaitUntil(() => { return WaveManager.Instance._waves != null; });
+		var waves = WaveManager.Instance._waves;
+		_listWaves = waves.waveDatas;
+		SetPathsInWave();
+	}
+
 	private void OnEnable()
 	{
+		
 		Invoke("CallSetupEnemy", 1f);
 	}
 
-	public void CallSetupEnemy()
+    private void OnDisable()
+    {
+		DestroyAllChildren();
+		StopAllCoroutines();
+    }
+
+    public void CallSetupEnemy()
 	{
 		genEnemys = base.transform.root.GetComponentsInChildren<GenEnemy>();
-		if (PlayerPrefs.GetInt("Mode") == 0)
+		/*if (PlayerPrefs.GetInt("Mode") == 0)
 		{
 			StartCoroutine(SetupEnemy());
 		}
 		else
 		{
 			StartCoroutine(SetupEnemy2());
+		}*/
+		if(isEditPath)
+			StartCoroutine(SetupEnemy());
+        else
+        {
+			if (isEditWave) {
+				waveData = MapManager.Instance._waveData;
+			} else
+            {
+				if (waveCount >= _listWavesInMap.Count) waveCount = 0;
+				waveData = _listWavesInMap[waveCount];
+			}
+			var paths = waveData.paths;
+
+			for (var i = 0; i < paths.Count; i++)
+			{
+				var path = paths[i];				
+				StartCoroutine(SetupEnemyPreview(path));
+			}
 		}
+			
+	}
+
+	public WaveData SetPathsInWave()
+    {
+		if (MapManager.Instance == null) return null;
+		var mapData = MapManager.Instance._mapData;
+		var _waveIds = mapData.waveIds;
+		for (int i = 0; i < _waveIds.Count; i++)
+		{
+			var wave = _listWaves.Find(w => w.id == _waveIds[i]);
+			if (wave == null) continue;
+			_listWavesInMap.Add(wave);
+		}
+		_listWavesInMap = _listWavesInMap.OrderBy(w => w.waveGroup).ToList();
+		return _listWavesInMap[waveCount];
 	}
 
 	private IEnumerator SetupEnemy()
 	{
-		yield return new WaitUntil(() => genEnemys[0].level == genEnemys[1].level);
-		if (data.count.Count <= level)
+		//yield return new WaitUntil(() => genEnemys[0].level == genEnemys[1].level);
+		/*if (data.count.Count <= level)
 		{
 			Manager.Instance.isEndGame = true;
 			UIManager.Instance.OnWinGame();
@@ -75,42 +149,45 @@ public class GenEnemy : MonoBehaviour
 			speedMove = data.speedMove[level];
 			isQueue = data.isQueue[level];
 			UIManager.Instance.OnCompleteLevel();
-		}
+		}*/
 		yield return new WaitForSeconds(0.5f);
-		if (Manager.Instance.isEndGame)
+		/*if (Manager.Instance.isEndGame)
 		{
 			yield break;
-		}
+		}*/
 		int sumEnemy = 0;
 		GenEnemy[] array = genEnemys;
 		foreach (GenEnemy genEnemy in array)
 		{
 			sumEnemy += genEnemy.count;
 		}
+		count = 20;
 		while (sumEnemy > 0)
 		{
 			if (count > 0)
 			{
 				GameObject prefab;
-				if (data.idEnemy[level] == 0)
+				/*if (data.idEnemy[level] == 0)
 				{
 					int num = UnityEngine.Random.Range(0, 2);
 					prefab = enemy[num];
 				}
 				else
 				{
-					prefab = enemy[data.idEnemy[level]];
-				}
+					prefab = enemy[data.idEnemy[1]];
+				}*/
+				prefab = enemy[0];
 				Vector3 position = base.transform.position;
-				if (position.x < 0f)
+				/*if (position.x < 0f)
 				{
-					index = (-count + data.count[level]) * 2;
+					index = (-count + data.count[1]) * 2;
 				}
 				else
 				{
-					index = (-count + data.count[level]) * 2 + 1;
-				}
-				switch (data.typePath[level])
+					index = (-count + data.count[1]) * 2 + 1;
+				}*/
+				//Debug.Log($"level {level} typePath {data.typePath[level]} path {data.path[level]}");
+				switch (3)
 				{
 				case 0:
 				{
@@ -175,21 +252,21 @@ public class GenEnemy : MonoBehaviour
 				case 3:
 				{
 					Vector3 position5 = base.transform.position;
-					if (position5.x > 0f)
+					
+					pathData = Game02ToolEditor.DataManagerLocal.Instance.GetCurrentPath();
+					
+					for (int i = 0; i < pathData.points.Count; i++)
 					{
-						for (int num5 = 0; num5 < path.listPath[data.path[level]].Length; num5++)
-						{
-							listPath.Add(new Vector3(path.listPath[data.path[level]][num5].x, path.listPath[data.path[level]][num5].y, 0f));
-						}
+						listPath.Add(pathData.points[i].position);
 					}
-					else
+					if (pathData.points != null && pathData.points.Count > 0)
 					{
-						for (int num6 = 0; num6 < path.listPath[data.path[level]].Length; num6++)
-						{
-							listPath.Add(new Vector3(path.listPath[data.path[level]][num6].x, 0f - path.listPath[data.path[level]][num6].y, 0f));
-						}
-					}
-					prefab.Spawn(base.transform, base.transform.position);
+								var enemyObj = prefab.Spawn(base.transform, pathData.points[0].position);
+								var enemy = enemyObj.GetComponent<EnemyController>();
+								enemy.index = 1;
+								enemy.pathIndex = 1;
+								enemy._pathData = pathData;
+							}
 					count--;
 					break;
 				}
@@ -227,7 +304,7 @@ public class GenEnemy : MonoBehaviour
 				}
 				}
 			}
-			yield return new WaitForSeconds(data.timeDelay[level]);
+			yield return new WaitForSeconds(0.5f);
 			sumEnemy = 0;
 			GenEnemy[] array2 = genEnemys;
 			foreach (GenEnemy genEnemy2 in array2)
@@ -236,9 +313,19 @@ public class GenEnemy : MonoBehaviour
 			}
 			ClearListPath();
 		}
+		allowAtk++;
+		if (waveData != null && allowAtk > waveData.paths.Count)
+		{
+			allowAtk = 1;
+			StartCoroutine("StartAttack");
+		}
 		yield return new WaitUntil(() => transform.parent.GetComponentInChildren<EnemyController>() == null);
 		level++;
+		if (waveCount >= _listWavesInMap.Count) waveCount = 0;
+		waveCount++;
+		//
 		StartCoroutine(SetupEnemy());
+		//CallSetupEnemy();
 		ClearListPath();
 	}
 
@@ -275,6 +362,76 @@ public class GenEnemy : MonoBehaviour
 				yield return new WaitForSeconds(2f);
 			}
 		}
+	} 
+
+	private IEnumerator SetupEnemyPreview(PathInWave path)
+	{
+		yield return new WaitForSeconds(path.delayTime);
+		int sumEnemy = 0;
+		var totalEnemy = path.totalEnemy;
+		Debug.Log($"{waveData.id} path totalEnemy {path.totalEnemy} {waveCount} path.index-{path.index}");
+		GenEnemy[] array = genEnemys;
+		foreach (GenEnemy genEnemy in array)
+		{
+			sumEnemy += totalEnemy;
+		}
+		//count = 20;
+		var enemyIndex = 0;
+		while (sumEnemy > 0)
+		{
+			if (totalEnemy > 0)
+			{
+				GameObject prefab;
+				
+				prefab = enemy[0];
+
+				pathData = path.pathData;
+				var offset = WaveManager.Instance.GetPreviewPanelOffset();
+				for (int i = 0; i < pathData.points.Count; i++)
+				{
+					listPath.Add(pathData.points[i].position + offset);
+				}
+				if (pathData.points != null && pathData.points.Count > 0)
+				{
+					var enemyObj = prefab.Spawn(base.transform, pathData.points[0].position + offset);
+					var enemy = enemyObj.GetComponent<EnemyController>();
+					enemy._waveData = waveData;
+					enemy.index = ++enemyIndex;
+					enemy.pathIndex = path.index;
+					enemy._path = path;
+					enemy._pathData = path.pathData;
+					listEnemies.Add(enemy);
+				}
+				totalEnemy--;
+			}
+			if (path.spawnInterval == -1) yield return null;
+			yield return new WaitForSeconds(path.spawnInterval);
+			sumEnemy = 0;
+			GenEnemy[] array2 = genEnemys;
+			foreach (GenEnemy genEnemy2 in array2)
+			{
+				sumEnemy += totalEnemy;
+			}
+			ClearListPath();
+		}
+		allowAtk++;
+		if (allowAtk > waveData.paths.Count) {
+			allowAtk = 1;
+			StartCoroutine("StartAttack");
+		}
+		yield return new WaitUntil(() => transform.parent.GetComponentInChildren<EnemyController>() == null);
+		
+		allowCall++;
+		if (allowCall > waveData.paths.Count) allowCall = 1;
+		if (allowCall == 1)
+        {
+			level++;
+			waveCount++;
+			CallSetupEnemy();
+			ClearListPath();
+			listEnemies.Clear();
+			StopCoroutine("StartAttack");
+		}
 	}
 
 	public void ClearListPath()
@@ -304,4 +461,44 @@ public class GenEnemy : MonoBehaviour
 		}
 		ClearListPath();
 	}
+
+	public IEnumerator StartAttack()
+    {
+		var atkParterns = waveData.attackParterns;
+		if (atkParterns.Count <= 0) yield break;
+		if (listEnemies.Count <= 0) yield break;
+		int num = UnityEngine.Random.Range(0, atkParterns.Count);
+		var partern = atkParterns[num];
+		var countdown = UnityEngine.Random.Range(partern.cdMin, partern.cdMax);
+		yield return new WaitForSeconds(countdown);
+		if (listEnemies.Count <= 0) yield break;
+		var numAtk = UnityEngine.Random.Range(partern.numAttackMin, partern.numAttackMax);
+        System.Random enemyRandom = new System.Random();
+		
+		for (var i = 0; i < numAtk; i++)
+        {
+			var rand = enemyRandom.Next(0, listEnemies.Count );
+			listEnemies[rand].Attack(partern);
+        }
+        yield return new WaitUntil(() => {
+			if (listEnemies.Count <= 0) return true;
+			var count = 0f; 
+			while (listEnemies.FindIndex(e => e.isAttaking == true) > -1)
+            {
+				/*count += Time.deltaTime;
+				if (count > countdown) return true;*/
+				Debug.Log("still attacking");
+				return false;
+            }
+			return true;
+		});
+		StopCoroutine("StartAttack");
+        StartCoroutine("StartAttack");
+    }
+
+	public void UpdateListEnemies(EnemyController enemy)
+    {
+		var foundIndex = listEnemies.FindIndex(e => e.pathIndex == enemy.pathIndex && e.index == enemy.index);
+		if(foundIndex > -1) listEnemies.RemoveAt(foundIndex);
+    }
 }

@@ -35,4 +35,12 @@ public class GameConfig : ScriptableObject
 	public string UrlMore => pathMore + PackageName.Trim();
 
 	public string UrlRate => pathRate + PackageName.Trim();
+
+	public DatabaseEnum databaseType;
+}
+
+public enum DatabaseEnum
+{
+	json,
+	pantry
 }

@@ -1,4 +1,7 @@
 using DG.Tweening;
+using Game02ToolEditor;
+using Game02ToolEditor.Wave;
+using Newtonsoft.Json;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -13,7 +16,7 @@ public class EnemyController : MonoBehaviour
 
 	public bool canMove;
 
-	public TypePath typePath;
+	public TypePath typePath = TypePath.path;
 
 	public float maxHp;
 
@@ -27,6 +30,8 @@ public class EnemyController : MonoBehaviour
 
 	public float speedRotate;
 
+	public int pathIndex;
+
 	public int index;
 
 	public int countCoin;
@@ -37,11 +42,23 @@ public class EnemyController : MonoBehaviour
 
 	public GameObject explosionBulletPlayer;
 
+	public GameObject shooter;
+
+	public List<Vector3> listPath = new List<Vector3>();
+
+	public List<GameObject> Item;
+
+	public PathInWave _path = null;
+
+	public PathData _pathData;
+
+	public WaveData _waveData;
+
+	public bool inFormation;
+
 	private GenEnemy genEnemy;
 
 	private Transform objectPool;
-
-	public List<Vector3> listPath = new List<Vector3>();
 
 	private float height;
 
@@ -51,8 +68,13 @@ public class EnemyController : MonoBehaviour
 
 	private Vector3 posOfQueue;
 
-	public List<GameObject> Item;
+	public bool isAttaking = false;
 
+	private Tween doPathTween;
+
+	const float laneWidth = 5.625f;
+
+	private int _curFormation;
 	private void Awake()
 	{
 		Vector3 vector = Camera.main.ScreenToWorldPoint(new Vector3(Screen.height, 0f, 0f));
@@ -72,11 +94,13 @@ public class EnemyController : MonoBehaviour
 		if (!isChildOfBoss)
 		{
 			genEnemy = base.transform.GetComponentInParent<GenEnemy>();
-			if (genEnemy.data.path[genEnemy.level] != -1)
-			{
-				base.transform.GetChild(0).GetComponentInChildren<SpriteRenderer>().sprite = spriteEnemy[genEnemy.data.typePath[genEnemy.level]];
-			}
-			_Hp = maxHp + (float)(genEnemy.level / 10) * (maxHp / 3f);
+			//if (genEnemy.data.path[genEnemy.level] != -1)
+			//{
+			//Debug.Log($"{genEnemy.level} sprite {genEnemy.data.typePath[genEnemy.level]} spriteEnemy Length {spriteEnemy.Length}");
+			if (spriteEnemy.Length > 0) base.transform.GetChild(0).GetComponentInChildren<SpriteRenderer>().sprite = spriteEnemy[0];
+			//}
+			_Hp = maxHp + (float)(100 / 10) * (maxHp / 3f);
+			/*_Hp = maxHp + (float)(genEnemy.level / 10) * (maxHp / 3f);
 			if (genEnemy.isQueue)
 			{
 				index = genEnemy.index;
@@ -84,7 +108,7 @@ public class EnemyController : MonoBehaviour
 			if (GetComponent<UbhShotCtrl>() != null)
 			{
 				GetComponent<UbhShotCtrl>().StartShotRoutine();
-			}
+			}*/
 		}
 		else
 		{
@@ -106,8 +130,12 @@ public class EnemyController : MonoBehaviour
 		}
 		if (canMove && typePath != 0)
 		{
-			Move(genEnemy.speedMove);
+			StartCoroutine("Move");
 		}
+	}
+
+	public void MoveStart(float speed) {
+		StartCoroutine("Move");
 	}
 
 	private void OnDisable()
@@ -158,78 +186,78 @@ public class EnemyController : MonoBehaviour
 			explosion.Spawn(objectPool, base.transform.position);
 			switch (UnityEngine.Random.Range(0, 100))
 			{
-			case 0:
-			{
-				GameObject gameObject8 = Item[0].Spawn(objectPool, base.transform.position);
-				float x8 = UnityEngine.Random.Range(-5, 5);
-				float y8 = UnityEngine.Random.Range(30, 35);
-				gameObject8.GetComponent<Rigidbody2D>().AddForce(new Vector2(x8, y8));
-				gameObject8.GetComponent<Rigidbody2D>().AddTorque(4.5f);
-				break;
-			}
-			case 9:
-			{
-				GameObject gameObject7 = Item[1].Spawn(objectPool, base.transform.position);
-				float x7 = UnityEngine.Random.Range(-5, 5);
-				float y7 = UnityEngine.Random.Range(30, 35);
-				gameObject7.GetComponent<Rigidbody2D>().AddForce(new Vector2(x7, y7));
-				gameObject7.GetComponent<Rigidbody2D>().AddTorque(4.5f);
-				break;
-			}
-			case 15:
-			{
-				GameObject gameObject6 = Item[2].Spawn(objectPool, base.transform.position);
-				float x6 = UnityEngine.Random.Range(-5, 5);
-				float y6 = UnityEngine.Random.Range(30, 35);
-				gameObject6.GetComponent<Rigidbody2D>().AddForce(new Vector2(x6, y6));
-				gameObject6.GetComponent<Rigidbody2D>().AddTorque(4.5f);
-				break;
-			}
-			case 26:
-			{
-				GameObject gameObject5 = Item[3].Spawn(objectPool, base.transform.position);
-				float x5 = UnityEngine.Random.Range(-5, 5);
-				float y5 = UnityEngine.Random.Range(30, 35);
-				gameObject5.GetComponent<Rigidbody2D>().AddForce(new Vector2(x5, y5));
-				gameObject5.GetComponent<Rigidbody2D>().AddTorque(4.5f);
-				break;
-			}
-			case 34:
-			{
-				GameObject gameObject4 = Item[4].Spawn(objectPool, base.transform.position);
-				float x4 = UnityEngine.Random.Range(-5, 5);
-				float y4 = UnityEngine.Random.Range(30, 35);
-				gameObject4.GetComponent<Rigidbody2D>().AddForce(new Vector2(x4, y4));
-				gameObject4.GetComponent<Rigidbody2D>().AddTorque(4.5f);
-				break;
-			}
-			case 40:
-			{
-				GameObject gameObject3 = Item[5].Spawn(objectPool, base.transform.position);
-				float x3 = UnityEngine.Random.Range(-5, 5);
-				float y3 = UnityEngine.Random.Range(30, 35);
-				gameObject3.GetComponent<Rigidbody2D>().AddForce(new Vector2(x3, y3));
-				gameObject3.GetComponent<Rigidbody2D>().AddTorque(4.5f);
-				break;
-			}
-			case 48:
-			{
-				GameObject gameObject2 = Item[6].Spawn(objectPool, base.transform.position);
-				float x2 = UnityEngine.Random.Range(-5, 5);
-				float y2 = UnityEngine.Random.Range(30, 35);
-				gameObject2.GetComponent<Rigidbody2D>().AddForce(new Vector2(x2, y2));
-				gameObject2.GetComponent<Rigidbody2D>().AddTorque(4.5f);
-				break;
-			}
-			case 58:
-			{
-				GameObject gameObject = Item[7].Spawn(objectPool, base.transform.position);
-				float x = UnityEngine.Random.Range(-5, 5);
-				float y = UnityEngine.Random.Range(30, 35);
-				gameObject.GetComponent<Rigidbody2D>().AddForce(new Vector2(x, y));
-				gameObject.GetComponent<Rigidbody2D>().AddTorque(4.5f);
-				break;
-			}
+				case 0:
+					{
+						GameObject gameObject8 = Item[0].Spawn(objectPool, base.transform.position);
+						float x8 = UnityEngine.Random.Range(-5, 5);
+						float y8 = UnityEngine.Random.Range(30, 35);
+						gameObject8.GetComponent<Rigidbody2D>().AddForce(new Vector2(x8, y8));
+						gameObject8.GetComponent<Rigidbody2D>().AddTorque(4.5f);
+						break;
+					}
+				case 9:
+					{
+						GameObject gameObject7 = Item[1].Spawn(objectPool, base.transform.position);
+						float x7 = UnityEngine.Random.Range(-5, 5);
+						float y7 = UnityEngine.Random.Range(30, 35);
+						gameObject7.GetComponent<Rigidbody2D>().AddForce(new Vector2(x7, y7));
+						gameObject7.GetComponent<Rigidbody2D>().AddTorque(4.5f);
+						break;
+					}
+				case 15:
+					{
+						GameObject gameObject6 = Item[2].Spawn(objectPool, base.transform.position);
+						float x6 = UnityEngine.Random.Range(-5, 5);
+						float y6 = UnityEngine.Random.Range(30, 35);
+						gameObject6.GetComponent<Rigidbody2D>().AddForce(new Vector2(x6, y6));
+						gameObject6.GetComponent<Rigidbody2D>().AddTorque(4.5f);
+						break;
+					}
+				case 26:
+					{
+						GameObject gameObject5 = Item[3].Spawn(objectPool, base.transform.position);
+						float x5 = UnityEngine.Random.Range(-5, 5);
+						float y5 = UnityEngine.Random.Range(30, 35);
+						gameObject5.GetComponent<Rigidbody2D>().AddForce(new Vector2(x5, y5));
+						gameObject5.GetComponent<Rigidbody2D>().AddTorque(4.5f);
+						break;
+					}
+				case 34:
+					{
+						GameObject gameObject4 = Item[4].Spawn(objectPool, base.transform.position);
+						float x4 = UnityEngine.Random.Range(-5, 5);
+						float y4 = UnityEngine.Random.Range(30, 35);
+						gameObject4.GetComponent<Rigidbody2D>().AddForce(new Vector2(x4, y4));
+						gameObject4.GetComponent<Rigidbody2D>().AddTorque(4.5f);
+						break;
+					}
+				case 40:
+					{
+						GameObject gameObject3 = Item[5].Spawn(objectPool, base.transform.position);
+						float x3 = UnityEngine.Random.Range(-5, 5);
+						float y3 = UnityEngine.Random.Range(30, 35);
+						gameObject3.GetComponent<Rigidbody2D>().AddForce(new Vector2(x3, y3));
+						gameObject3.GetComponent<Rigidbody2D>().AddTorque(4.5f);
+						break;
+					}
+				case 48:
+					{
+						GameObject gameObject2 = Item[6].Spawn(objectPool, base.transform.position);
+						float x2 = UnityEngine.Random.Range(-5, 5);
+						float y2 = UnityEngine.Random.Range(30, 35);
+						gameObject2.GetComponent<Rigidbody2D>().AddForce(new Vector2(x2, y2));
+						gameObject2.GetComponent<Rigidbody2D>().AddTorque(4.5f);
+						break;
+					}
+				case 58:
+					{
+						GameObject gameObject = Item[7].Spawn(objectPool, base.transform.position);
+						float x = UnityEngine.Random.Range(-5, 5);
+						float y = UnityEngine.Random.Range(30, 35);
+						gameObject.GetComponent<Rigidbody2D>().AddForce(new Vector2(x, y));
+						gameObject.GetComponent<Rigidbody2D>().AddTorque(4.5f);
+						break;
+					}
 			}
 			for (int i = 0; i < countCoin; i++)
 			{
@@ -242,53 +270,91 @@ public class EnemyController : MonoBehaviour
 			}
 			PlaneController.Instance.AddCoin(point);
 		}
+		isAttaking = false;
+		genEnemy.UpdateListEnemies(this);
 		base.transform.DOKill();
 		base.gameObject.Recycle();
 	}
 
-	public void Move(float speedMove)
+	public IEnumerator Move()
 	{
-		if (typePath == TypePath.line)
+		yield return new WaitUntil(() => pathIndex > 0);
+		/*if (typePath == TypePath.line)
 		{
 			Tween tween = base.transform.DOMoveY((0f - height) / 2f - 0.5f, speedMove).SetEase(Ease.Linear).OnComplete(EnemyDie);
 		}
 		else
+		{*/
+		/*if (typePath != TypePath.path)
 		{
-			if (typePath != TypePath.path)
+			return;
+		}*/
+		//var _path = Game02ToolEditor.DataManagerLocal.Instance.GetCurrentPath();
+		if (!isChildOfBoss)
+		{
+			/*if (genEnemy.isQueue)
 			{
-				return;
-			}
-			if (!isChildOfBoss)
-			{
-				if (genEnemy.isQueue)
-				{
-					GetComponentInChildren<ParticleSystem>(includeInactive: true).gameObject.SetActive(value: false);
-				}
-				else
-				{
-					GetComponentInChildren<ParticleSystem>(includeInactive: true).gameObject.SetActive(value: true);
-				}
-				for (int i = 0; i < genEnemy.listPath.Count; i++)
-				{
-					listPath.Add(genEnemy.listPath[i]);
-				}
-				genEnemy.ClearListPath();
-			}
-			Tween tween = base.transform.DOPath(listPath.ToArray(), speedMove, PathType.CatmullRom, PathMode.TopDown2D).SetEase(Ease.Linear).SetLookAt(0.001f);
-			BossController x = UnityEngine.Object.FindObjectOfType<BossController>();
-			if (x != null)
-			{
-				tween.SetLoops(-1);
-			}
-			else if (!genEnemy.isQueue)
-			{
-				tween.OnComplete(EnemyDie);
+				GetComponentInChildren<ParticleSystem>(includeInactive: true).gameObject.SetActive(value: false);
 			}
 			else
 			{
-				tween.OnComplete(ToLine);
+				GetComponentInChildren<ParticleSystem>(includeInactive: true).gameObject.SetActive(value: true);
+			}*/
+			var offset = new Vector3(0,0,0);
+				if(WaveManager.Instance != null) offset = WaveManager.Instance.GetPreviewPanelOffset();
+				for (int i = 0; i < _pathData.points.Count; i++)
+				{
+					listPath.Add(_pathData.points[i].position + offset);
+				}
+			
+			
+			genEnemy.ClearListPath();
+		}
+
+		speedMove = 0f;
+		for (int i = 0; i < _pathData.points.Count; i++)
+		{
+			speedMove += _pathData.points[i].speed;
+		}
+		if (_waveData != null)
+		{
+			if (_waveData.isPre)
+			{
+				var des = GetPositionInFormation();
+				var desOffset = des - listPath[listPath.Count - 1];
+				for (int i = 0; i < listPath.Count; i++)
+				{
+					listPath[i] = listPath[i] + desOffset;
+				}
 			}
 		}
+		
+		Tween tween = base.transform.DOPath(listPath.ToArray(), speedMove, PathType.CatmullRom, PathMode.TopDown2D).SetEase(Ease.Linear).OnWaypointChange(TweenChangeSpeed);
+		doPathTween = tween;
+		//BossController x = UnityEngine.Object.FindObjectOfType<BossController>();
+
+		if (_pathData != null && !_pathData.isLoop)
+		{
+			AfterPath();
+
+		}
+		else
+		{
+			tween.OnComplete(DoLoopPath);
+		}
+		/*if (_path.isLoop)
+		{
+			tween.SetLoops(-1);
+		}
+		else if (!genEnemy.isQueue)
+		{
+			tween.OnComplete(EnemyDie);
+		}
+		else
+		{
+			tween.OnComplete(ToLine);
+		}*/
+		//}
 	}
 
 	private void OnReachWayPoint(int i)
@@ -342,5 +408,281 @@ public class EnemyController : MonoBehaviour
 		while (path.y > (0f - height) / 2f - 0.5f);
 		base.transform.DOPath(listPath.ToArray(), 2f, PathType.CatmullRom, PathMode.TopDown2D).SetEase(Ease.Linear).SetLookAt(0.001f)
 			.OnComplete(EnemyDie);
+	}
+
+	private void TweenChangeSpeed(int index)
+	{
+        if (_pathData == null) return;
+		if (index >= _pathData.points.Count) return;
+        var point = _pathData.points[index];
+        float nextPointDistance = CalculateDistance(point.segments);
+        float pathDistance = 0f;
+        var pathDuration = 0f;
+        for (int i = 0; i < _pathData.points.Count; i++)
+        {
+            pathDistance += CalculateDistance(_pathData.points[i].segments);
+            pathDuration += _pathData.points[i].speed;
+        }
+        var pathVelocity = pathDistance / pathDuration;
+        var velocity = nextPointDistance / (point.speed);
+        var speed = velocity / pathVelocity;
+        //Debug.Log($"change speed {speed} {index}");
+        if(speed > 0) DOTween.To(() => doPathTween.timeScale, x => doPathTween.timeScale = x, speed, 0);
+        if (!isRotate)
+        {
+            if(index < listPath.Count - 2) base.transform.DOLocalRotate(new Vector3(0f, 0f, TinhGoc(listPath[index + 1], listPath[index]) + 90f), 0.1f);
+        }
+    }
+
+	private void DoLoopPath()
+	{
+        var newListPath = new List<Vector3>();
+		//Debug.Log($"_pathData.points.Count {_pathData.points.Count}");
+        newListPath.Add(listPath[listPath.Count - 1]);
+		
+		var offset = new Vector3(0, 0, 0);
+        if(WaveManager.Instance != null) offset = WaveManager.Instance.GetPreviewPanelOffset();
+        for (var i = _pathData.loopStartIndex - 1; i < listPath.Count; i++)
+        {
+            newListPath.Add(listPath[i]);
+        }
+		//Debug.Log($"loop speed {_pathData.loopSpeed} timeScale {doPathTween.timeScale}");
+		transform.position = listPath[listPath.Count - 1];
+		DOTween.To(() => doPathTween.timeScale, x => doPathTween.timeScale = x, 1f, 0);
+        Tween tween = base.transform.DOPath(newListPath.ToArray(), _pathData.loopSpeed, PathType.CatmullRom, PathMode.TopDown2D).SetEase(Ease.Linear).SetLookAt(0.001f).SetLoops(-1);
+        doPathTween = tween;
+
+
+    }
+
+	private float CalculateDistance(List<Vector3> list)
+	{
+		var distance = 0f;
+		for (int i = 0; i < list.Count - 1; i++)
+		{
+			distance += Vector3.Distance(list[i], list[i + 1]);
+		}
+		return distance;
+	}
+
+	private void AfterPath()
+	{
+		List<FormationInWave> listFormations = new();
+		if (_waveData != null)
+		{
+			listFormations = _waveData.formations;
+		}
+		if (_waveData == null || _waveData.isSelfDestroy || listFormations == null || listFormations.Count <= 0)
+		{
+			doPathTween.OnComplete(EnemyDie);
+			if (doPathTween.IsComplete())
+			{
+				EnemyDie();
+			}
+		}
+		else
+		{
+			doPathTween.OnComplete(() => ToPosition(listFormations));
+			
+			if (doPathTween.IsComplete())
+            {
+				ToPosition(listFormations);
+			}
+		}
+	}
+
+	
+	private void ToPosition(List<FormationInWave> formations, int i = 0)
+	{
+		DOTween.To(() => doPathTween.timeScale, x => doPathTween.timeScale = x, 1f, 0);
+		var formation = formations[i];
+		_curFormation = i;
+		FormationData data = formation.formationData;
+		var enemyGrid = JsonConvert.DeserializeObject<string[,]>(formation.enemyPositions);
+		var enemyPos = $"{ pathIndex }-{ index}";
+		//Debug.Log($"{enemyPos} i {i}");
+		var colLength = enemyGrid.GetLength(0);
+		var rowLength = enemyGrid.GetLength(1);
+		var listSelectedEnemies = new List<EnemyGridCell>();
+		for (int x = 0; x < colLength; x++)
+		{
+			for (int y = 0; y < rowLength; y++)
+			{
+				if (!string.IsNullOrEmpty(enemyGrid[x, y]) && enemyGrid[x, y] != "0")
+				{
+					var cell = new EnemyGridCell(x, y, enemyGrid[x, y]);
+					listSelectedEnemies.Add(cell);
+				}
+			}
+		}
+		var enemyCell = listSelectedEnemies.Find(c => c.enemyPos == enemyPos);
+		if (enemyCell == null) return;
+		var cellWidth = laneWidth / colLength;
+		var destination = new Vector3(-laneWidth / 2 + cellWidth * (enemyCell.col ), 5 - cellWidth * (enemyCell.row ), 0f);
+		destination += new Vector3(cellWidth / 2, 0, 0);
+		var offset = WaveManager.Instance.GetPreviewPanelOffset();
+		destination += offset;
+		var newPath = new List<Vector3>();
+		newPath.Add(listPath[listPath.Count - 1]);
+		newPath.Add(destination);
+		listPath.Clear();
+		listPath = newPath;
+		var tween = base.transform.DOPath(listPath.ToArray(), _path.returnTime, PathType.CatmullRom, PathMode.TopDown2D).SetEase(Ease.Linear).SetLookAt(0.001f);
+		if (formations.Count > 1 && i < formations.Count - 1)
+        {
+			i++;
+			
+        } else if (formations.Count > 1 && i >= formations.Count - 1)
+        {
+			i = 0;
+		}
+		if (formations.Count > 1) StartCoroutine(ShiftFormation(formations, i));
+	}
+
+	IEnumerator ShiftFormation(List<FormationInWave> formations, int i)
+    {
+		var timeShift = inFormation == false ? _waveData.timeShift - _path.spawnInterval * (index - 1) : _waveData.timeShift;
+		inFormation = true;
+		yield return new WaitForSeconds(timeShift);
+		ToPosition(formations, i);
+    }
+
+	private Vector3 GetPositionInFormation(int i = 0)
+	{
+		List<FormationInWave> listFormations = new();
+		if (_waveData != null)
+		{
+			listFormations = _waveData.formations;
+		}
+		if (listFormations == null || listFormations.Count <= 0)
+		{
+			return new Vector3();
+		}
+		var formation = listFormations[i];
+		_curFormation = i;
+		FormationData data = formation.formationData;
+		var enemyGrid = JsonConvert.DeserializeObject<string[,]>(formation.enemyPositions);
+		var enemyPos = $"{ pathIndex }-{ index}";
+		var colLength = enemyGrid.GetLength(0);
+		var rowLength = enemyGrid.GetLength(1);
+		var listSelectedEnemies = new List<EnemyGridCell>();
+		for (int x = 0; x < colLength; x++)
+		{
+			for (int y = 0; y < rowLength; y++)
+			{
+				if (!string.IsNullOrEmpty(enemyGrid[x, y]) || enemyGrid[x, y] != "0")
+				{
+					var cell = new EnemyGridCell(x, y, enemyGrid[x, y]);
+					listSelectedEnemies.Add(cell);
+				}
+			}
+		}
+		var enemyCell = listSelectedEnemies.Find(c => c.enemyPos == enemyPos);
+		if (enemyCell == null) return new Vector3(0,0,0);
+		var cellWidth = laneWidth / colLength;
+		Debug.Log($"{enemyCell.col} {enemyCell.row}");
+		var destination = new Vector3(-laneWidth / 2 + cellWidth * (enemyCell.col ), 5 - (cellWidth * (enemyCell.row )), 0f);
+		destination += new Vector3(cellWidth / 2, 0, 0);
+		var offset = WaveManager.Instance.GetPreviewPanelOffset();
+		destination += offset;
+		return destination;
+	}
+
+	public void Attack(AttackPartern partern) {
+		isAttaking = true;
+		switch (partern.name)
+        {
+			case AttackParternName.Shoot:
+				shooter.Spawn(objectPool, base.transform.position);
+				isAttaking = false;
+				break;
+			case AttackParternName.Charge:
+				AttackCharge();
+				break;
+			case AttackParternName.Crash:
+				AttackCrash();
+				break;
+			case AttackParternName.FlyAndShoot:
+				var randomPosX = new System.Random();
+				var randomPosY = new System.Random();
+				List<Vector3> path = new();
+				for(var i = 0; i < 5; i++)
+                {
+					path.Add(new Vector3(randomPosX.Next(-2, 2), randomPosY.Next(-2,2), 0));
+                }
+				if (_pathData.isLoop)
+				{
+					doPathTween.Kill();
+					path.Add(listPath[listPath.Count - 1]);
+				}
+				else
+				{
+					path.Add(GetPositionInFormation(_curFormation));
+				}
+				var tween = base.transform.DOPath(path.ToArray(), _path.returnTime, PathType.CatmullRom, PathMode.TopDown2D).SetEase(Ease.Linear).SetLookAt(0.001f).OnWaypointChange(
+						i => { 
+							if(i == 3) shooter.Spawn(objectPool, base.transform.position);
+							}
+						);
+				tween.OnComplete(() => { 
+					isAttaking = false;
+					if (_pathData.isLoop)
+					{
+						DoLoopPath();
+					}
+				});
+				break;
+			default:
+				break;
+        }
+	}
+
+	private void AttackCharge()
+    {
+		Debug.Log("Charge");
+		if (_pathData.isLoop)
+		{
+			doPathTween.Kill();
+		}
+		var tweenCharge = base.transform.DOMove(new Vector3(transform.position.x, transform.position.y - Camera.main.orthographicSize*1.5f, 0), _path.returnTime).SetEase(Ease.InQuint);
+		tweenCharge.OnComplete(OnChargeComplete);
+    }
+
+	private void OnChargeComplete()
+    {
+		Debug.Log("OnComplete1");
+		Vector3 returnPos = GetPositionInFormation(_curFormation);
+		if (returnPos.Equals(Vector3.zero))
+		{
+			returnPos = listPath[listPath.Count - 1];
+		}
+		transform.position = returnPos + new Vector3(0, Camera.main.orthographicSize, 0);
+		base.transform.DOMove(returnPos, _path.returnTime).SetEase(Ease.OutQuad).OnComplete(() => {
+			isAttaking = false;
+			if (_pathData.isLoop)
+			{
+				Invoke(nameof(DoLoopPath), 0f);
+			}
+		}).SetDelay(0.75f);
+	}
+
+	private void AttackCrash()
+    {
+		List<Vector3> pathCrash = new();
+		var targetPos = PlaneController.Instance != null && PlaneController.Instance.gameObject.activeInHierarchy ? PlaneController.Instance.transform.position : new Vector3(0, -3.5f, 0);
+		var randomCrashPosX = new System.Random();
+		for (var i = 0; i < 3; i++)
+		{
+			pathCrash.Add(new Vector3(randomCrashPosX.Next(-2, 2), transform.position.y - 0.5f * (i + 1), 0));
+		}
+		pathCrash.Add(targetPos);
+		if (_pathData.isLoop) { 
+			pathCrash.Add(transform.position); 
+		} else
+        {
+			pathCrash.Add(GetPositionInFormation(_curFormation));
+        }
+		var tweenCrash = base.transform.DOPath(pathCrash.ToArray(), _path.returnTime * 2, PathType.CatmullRom, PathMode.TopDown2D).SetEase(Ease.Linear).SetLookAt(0.001f);
+		tweenCrash.OnComplete(() => { isAttaking = false; });
 	}
 }

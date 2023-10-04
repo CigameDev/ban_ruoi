@@ -1,0 +1,204 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using UnityEngine;
+using UnityEngine.UI;
+using TMPro;
+using UnityEngine.SceneManagement;
+
+namespace Game02ToolEditor.Wave { 
+    public class WaveManager : MonoBehaviour
+    {
+        public static WaveManager Instance { get; private set; }
+        [SerializeField] private PreviewPath previewPathPanel;
+        [SerializeField] private ListPath listPath;
+        [SerializeField] private ListFormation listFormation;
+        [SerializeField] private Button btnSave;
+        [SerializeField] private TMP_InputField inputWaveGroupId;
+
+        [SerializeField] private TMP_InputField inputTimeShift;
+        [SerializeField] private Toggle toggleSelfDestroy;
+        [SerializeField] private Toggle toggleIsPre;
+        [SerializeField] private TMP_InputField inputReinforcement;
+        [SerializeField] private TMP_InputField inputReinforcementTime;
+
+        public GameObject previewPanel;
+
+        [SerializeField] private Button btnBack;
+
+        [SerializeField] private bool isEditScene;
+
+        [SerializeField] private Button btnPreview;
+
+        public Waves _waves { get; private set; }
+        private WaveData _waveData;
+        private string file = "wave.txt";
+        public IDataManager dataManager;
+        public IDataManager dataManagerJson;
+        void Awake()
+        {
+            Instance = this;
+            dataManagerJson = new JsonDB(file);
+            dataManager = new PantryDB(TableName.Wave);
+        }
+        void Start()
+        {
+            Load();
+            _waveData = MapManager.Instance._waveData != null ? MapManager.Instance._waveData : new();
+            EventDispatcher.RegisterListener(EventMessages.ON_LOAD_WAVES_COMPLETE);
+            EventDispatcher.AddListener(EventMessages.UPDATE_PATH_IN_WAVE, OnUpdatePathFromUI);
+            EventDispatcher.AddListener(EventMessages.UPDATE_ATTACK_PARTERN_IN_WAVE, OnUpdateAtkPartern);
+            EventDispatcher.AddListener(EventMessages.UPDATE_FORMATION_IN_WAVE, OnUpdateFormation);
+            StartCoroutine("LoadData");
+            
+            if (btnSave != null) btnSave.onClick.AddListener(OnSaveClicked);
+            if(btnBack != null) btnBack.onClick.AddListener(OnBackClicked);
+            if (btnPreview != null) btnPreview.onClick.AddListener(OnPreviewClicked);
+            if (MapManager.Instance != null && MapManager.Instance._waveData != null)
+            {
+                UpdateUIWithData(MapManager.Instance._waveData);
+            }
+
+            
+        }
+
+        IEnumerator LoadData()
+        {
+            yield return new WaitUntil(() => { return _waves != null; });
+            EventDispatcher.TriggerEvent(EventMessages.ON_LOAD_WAVES_COMPLETE, _waves);
+        }
+
+        // Update is called once per frame
+        void Update()
+        {
+        
+        }
+
+        public void Save()
+        {
+            dataManagerJson.Save(_waves);
+            dataManager.Save(_waves);
+        }
+
+        public void Load()
+        {
+            var waves = new Waves();
+            _waves = dataManager.Load(waves);
+        }
+
+        public WaveData GetWaveData()
+        {
+            return _waveData;
+        }
+
+        public void SetWavesData(List<WaveData> waveDatas)
+        {
+            _waves.waveDatas = waveDatas;
+        }
+
+        private void OnUpdatePathFromUI(object data)
+        {
+            var listPathInWave = (List<PathInWave>)data;
+            _waveData.paths = listPathInWave;
+        }
+
+        public void OnUpdateFormationFromUI(List<FormationInWave> formationInWave)
+        {
+            _waveData.formations = formationInWave;
+        }
+
+        public void OnUpdateAtkPartern(object data)
+        {
+            List<AttackPartern> atkParterns = (List<AttackPartern>)data;
+            _waveData.attackParterns = atkParterns;
+        }
+
+        private void OnSaveClicked()
+        {
+            _waveData.reinforcement = int.Parse(inputReinforcement.text);
+            _waveData.reinfocementTime = float.Parse(inputReinforcementTime.text);
+            _waveData.isPre = toggleIsPre.isOn;
+            _waveData.isSelfDestroy = toggleSelfDestroy.isOn;
+            _waveData.timeShift = float.Parse(inputTimeShift.text);
+            _waveData.waveGroup = int.Parse(inputWaveGroupId.text);
+            var found = _waves.waveDatas.FindIndex(w => w.id == _waveData.id);
+            if(found > -1)
+            {
+                _waves.waveDatas[found] = _waveData;
+            } else
+            {
+                var newId = MapManager.Instance.GetCurWaveID();
+                newId = !string.IsNullOrEmpty(newId.ToString()) ? newId : -1;
+                _waveData.id = ++newId;
+                _waves.waveDatas.Add(_waveData);
+            }
+            Save();
+            MapManager.Instance.SaveWaveToMap(_waveData);
+            Invoke(nameof(LoadMapEditScene), 0.5f);
+        }
+
+        private void LoadMapEditScene()
+        {
+            SceneManager.LoadScene("MapEditScene");
+        }
+
+        private void OnUpdateFormation(object data)
+        {
+            List<FormationInWave> formations = (List<FormationInWave>)data;
+            _waveData.formations = formations;
+        }
+
+        private void UpdateUIWithData(WaveData wave)
+        {
+            if (!isEditScene) return;
+            _waveData = wave;
+            inputReinforcement.text = $"{_waveData.reinforcement}";
+            inputReinforcementTime.text = $"{_waveData.reinfocementTime}";
+            toggleIsPre.isOn = _waveData.isPre;
+            toggleSelfDestroy.isOn = _waveData.isSelfDestroy;
+            inputTimeShift.text = $"{_waveData.timeShift}";
+            inputWaveGroupId.text = $"{_waveData.waveGroup}";
+        }
+
+        private void OnBackClicked()
+        {
+            LoadMapEditScene();
+        }
+
+        public void DuplicateWave(WaveData wave)
+        {
+            var newWaveData = new WaveData();
+            wave.CopyTo(newWaveData);
+            var newId = MapManager.Instance.GetCurWaveID();
+            newId = !string.IsNullOrEmpty(newId.ToString()) ? newId : -1;
+            newWaveData.id = ++newId;
+            _waves.waveDatas.Add(newWaveData);
+            Save();
+            MapManager.Instance.SaveWaveToMap(newWaveData);
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        }
+
+        public void DeleteWave(WaveData wave)
+        {
+            var foundIndex = _waves.waveDatas.FindIndex(w => w.id == wave.id);
+            if (foundIndex > -1) {
+                _waves.waveDatas.RemoveAt(foundIndex);
+                Save();
+                MapManager.Instance.RemoveWaveFromMap(wave);
+                SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            }
+        }
+
+        public Vector3 GetPreviewPanelOffset()
+        {
+            var offset = previewPathPanel.GetOffset();
+            return offset;
+        }
+
+        private void OnPreviewClicked()
+        {
+            previewPanel.gameObject.SetActive(!previewPanel.activeInHierarchy);
+        }
+    }
+}

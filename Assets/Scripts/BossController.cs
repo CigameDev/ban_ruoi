@@ -120,7 +120,7 @@ public class BossController : MonoBehaviour
 		foreach (EnemyController listChild in array)
 		{
 			yield return new WaitForSeconds(0.1f);
-			listChild.Move(10f);
+			listChild.MoveStart(10f);
 		}
 	}
 

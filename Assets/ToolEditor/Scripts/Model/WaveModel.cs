@@ -1,0 +1,115 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using System;
+
+namespace Game02ToolEditor {
+
+    [Serializable]
+    public class Maps
+    {
+        public List<MapData> maps;
+        public int curWaveId;
+        public int curMapId;
+    }
+
+    [Serializable]
+    public class MapData
+    {
+        public int id;
+        public List<int> waveIds;
+        
+        public MapData(int i, List<int> w = null)
+        {
+            id = i;
+            waveIds = w != null?w:new List<int>();
+        }
+    }
+
+    [Serializable] 
+
+    public class Waves
+    {
+        public List<WaveData> waveDatas;
+    }
+
+    [Serializable]
+    public class WaveData
+    {
+        public int id;
+        public List<PathInWave> paths;
+        public List<FormationInWave> formations;
+        public List<AttackPartern> attackParterns;
+        public float timeShift;
+        public bool isSelfDestroy;
+        public bool isPre;
+        public int reinforcement;
+        public float reinfocementTime;
+        public int waveGroup;
+        public float hpMul;
+        public float dmgMul;
+
+        public void CopyTo(WaveData newWave) {
+            newWave.paths = paths;
+            newWave.formations = formations;
+            newWave.attackParterns = attackParterns;
+            newWave.timeShift = timeShift;
+            newWave.isSelfDestroy = isSelfDestroy;
+            newWave.isPre = isPre;
+            newWave.reinforcement = reinforcement;
+            newWave.reinfocementTime = reinfocementTime;
+            newWave.waveGroup = waveGroup;
+            newWave.hpMul = hpMul;
+            newWave.dmgMul = dmgMul;
+        }
+    }
+
+    [Serializable]
+    public class PathInWave
+    {
+        public int index = -1;
+        public PathData pathData;
+        public float delayTime;
+        public float spawnInterval;
+        public string enemyName;
+        public int totalEnemy;
+        public float returnTime;
+    }
+
+    [Serializable]
+    public class FormationInWave
+    {
+        public int index;
+        public FormationData formationData;
+        public string enemyPositions;
+    }
+
+    [Serializable]
+
+    public class AttackPartern
+    {
+        public int index;
+        public int id;
+        public AttackParternName name;
+        public float cdMin;
+        public float cdMax;
+        public int numAttackMin;
+        public int numAttackMax;
+    }
+
+    [Serializable] 
+
+    public class EnemyGridCell
+    {
+        public int col;
+        public int row;
+        public string enemyPos;
+
+        public EnemyGridCell(int c = 0, int r = 0, string pos = "")
+        {
+            col = c;
+            row = r;
+            enemyPos = pos;
+        }
+    }
+}

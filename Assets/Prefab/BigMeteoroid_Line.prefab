@@ -29,6 +29,7 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -1.44187, y: 5.5, z: 0}
   m_LocalScale: {x: 0.64, y: 0.64, z: 0.64}
+  m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
   m_RootOrder: 0
@@ -44,9 +45,12 @@ SpriteRenderer:
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
   m_MotionVectors: 1
   m_LightProbeUsage: 1
   m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
   m_RenderingLayerMask: 4294967295
   m_RendererPriority: 0
   m_Materials:
@@ -58,6 +62,7 @@ SpriteRenderer:
   m_ProbeAnchor: {fileID: 0}
   m_LightProbeVolumeOverride: {fileID: 0}
   m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
   m_PreserveUVs: 0
   m_IgnoreNormalsForChartDetection: 0
   m_ImportantGI: 0
@@ -104,13 +109,13 @@ MonoBehaviour:
   isChildOfBoss: 0
   isRotate: 0
   speedRotate: 0
+  pathIndex: 0
   index: 0
   countCoin: 2
   coin: {fileID: 1790484075533382412, guid: 89e80b64ce0143748765648bc3e54048, type: 3}
-  explosion: {fileID: 1790484075533382400, guid: b6bd495f968a4dbb8d2e242a9e8dc091,
-    type: 3}
-  explosionBulletPlayer: {fileID: 1790484075533382527, guid: 554a715d58c948a687bde159e738e1a9,
-    type: 3}
+  explosion: {fileID: 1790484075533382400, guid: b6bd495f968a4dbb8d2e242a9e8dc091, type: 3}
+  explosionBulletPlayer: {fileID: 1790484075533382527, guid: 554a715d58c948a687bde159e738e1a9, type: 3}
+  shooter: {fileID: 1790484075533382548, guid: 2750ed87f32c4d742a6f7d02b9e518b8, type: 3}
   listPath: []
   Item:
   - {fileID: 1790484075533382417, guid: 8d5a433555c949fca9c4e090797603ed, type: 3}
@@ -121,6 +126,45 @@ MonoBehaviour:
   - {fileID: 1790484075533382432, guid: 648b39b577494a6cbf7e665b01a4a3e2, type: 3}
   - {fileID: 1790484075533382449, guid: 6d2905390fc84b7583ad104fe6826958, type: 3}
   - {fileID: 1790484075533382448, guid: eea400fde7e7475ba4a05733f9b95923, type: 3}
+  _path:
+    index: -1
+    pathData:
+      id: 0
+      points: []
+      isLoop: 0
+      loopStartIndex: 0
+      loopSpeed: 0
+      name: 
+      imagePath: 
+      thumbnail: {fileID: 0}
+    delayTime: 0
+    spawnInterval: 0
+    enemyName: 
+    totalEnemy: 0
+    returnTime: 0
+  _pathData:
+    id: 0
+    points: []
+    isLoop: 0
+    loopStartIndex: 0
+    loopSpeed: 0
+    name: 
+    imagePath: 
+    thumbnail: {fileID: 0}
+  _waveData:
+    id: 0
+    paths: []
+    formations: []
+    attackParterns: []
+    timeShift: 0
+    isSelfDestroy: 0
+    isPre: 0
+    reinforcement: 0
+    reinfocementTime: 0
+    waveGroup: 0
+    hpMul: 0
+    dmgMul: 0
+  inFormation: 0
 --- !u!58 &1790484076489684091
 CircleCollider2D:
   m_ObjectHideFlags: 0

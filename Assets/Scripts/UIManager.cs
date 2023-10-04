@@ -314,6 +314,8 @@ public class UIManager : MonoBehaviour
 
 	public void OnGameOver()
 	{
+		PlaneController.Instance.HoiSinh(true);
+		return;
         //admob.ShowAds();
         //Advertisements.Instance.ShowInterstitial((UnityAction)delegate
         //{

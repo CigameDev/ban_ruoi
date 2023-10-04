@@ -1,0 +1,96 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Game02ToolEditor.Wave
+{
+    public class ListPathItem : MonoBehaviour
+    {
+        [SerializeField] private ListPath panelUI;
+        [SerializeField] private TMP_Dropdown pathDropdown;
+        [SerializeField] private TMP_Dropdown enemyDropdown;
+        [SerializeField] private TMP_InputField inputDelayTime;
+        [SerializeField] private TMP_InputField inputSpawnInterval;
+        [SerializeField] private TMP_InputField inputReturnTime;
+        [SerializeField] private TMP_InputField inputTotalEnemy;
+        [SerializeField] private Button btnDelete;
+
+        public int itemIndex;
+        private List<PathData> _pathDatas;
+        private PathInWave pathInWave = new();
+
+        // Start is called before the first frame update
+        void Start()
+        {
+            pathDropdown.onValueChanged.AddListener(OnSetPath);
+            enemyDropdown.onValueChanged.AddListener(OnSetEnemy);
+            inputDelayTime.onEndEdit.AddListener(text => UpdateData());
+            inputSpawnInterval.onEndEdit.AddListener(text => UpdateData());
+            inputReturnTime.onEndEdit.AddListener(text => UpdateData());
+            inputTotalEnemy.onEndEdit.AddListener(text => UpdateData());
+            btnDelete.onClick.AddListener(OnDeleteClicked);
+        }
+
+        private void OnSetPath(int i)
+        {
+            UpdateData();
+            panelUI.SetPath(itemIndex, pathInWave);
+        }
+
+        private void OnSetEnemy(int i)
+        {
+            UpdateData();
+        }
+
+        public void UpdateUI(List<PathData> paths, int index)
+        {
+            _pathDatas = paths;
+            itemIndex = index;
+            pathDropdown.ClearOptions();
+            pathDropdown.options.Add(new TMP_Dropdown.OptionData() { text = "" });
+            foreach (PathData p in paths)
+            {
+                pathDropdown.options.Add(new TMP_Dropdown.OptionData() { text = $"{p.name}_ID:{p.id}" });
+            }
+        }
+
+        public void UpdateUIWithData(PathInWave pInWave)
+        {
+            pathInWave = pInWave;
+            var index = _pathDatas.FindIndex(p => p.id == pInWave.pathData.id) + 1;
+            pathDropdown.SetValueWithoutNotify(index);
+            itemIndex = pInWave.index;
+            inputDelayTime.text = $"{pInWave.delayTime}";
+            inputSpawnInterval.text = $"{pInWave.spawnInterval}";
+            inputTotalEnemy.text = $"{pInWave.totalEnemy}";
+            inputReturnTime.text = $"{pInWave.returnTime}";
+            var enemyIndex = enemyDropdown.options.FindIndex(o => o.text == pInWave.enemyName);
+            enemyDropdown.SetValueWithoutNotify(enemyIndex);
+        }
+
+        void OnDeleteClicked()
+        {
+            EventDispatcher.TriggerEvent(EventMessages.ON_DELETE_PATH_FROM_WAVE, itemIndex);
+        }
+
+        public int GetTotalEnemy()
+        {
+            return int.Parse(inputTotalEnemy.text);
+        }
+
+        public void UpdateData()
+        {
+            pathInWave.pathData = _pathDatas[pathDropdown.value - 1];
+            pathInWave.index = itemIndex;
+            pathInWave.delayTime = float.Parse(inputDelayTime.text);
+            pathInWave.spawnInterval = float.Parse(inputSpawnInterval.text);
+            pathInWave.returnTime = float.Parse(inputReturnTime.text);
+            pathInWave.totalEnemy = int.Parse(inputTotalEnemy.text);
+            pathInWave.enemyName = enemyDropdown.options[enemyDropdown.value].text;
+            panelUI.UpdateData(pathInWave);
+        }
+    }
+}

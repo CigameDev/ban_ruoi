@@ -119,7 +119,7 @@ public class PlaneController : MonoBehaviour
 	{
 		if (isCountDown)
 		{
-			UIManager.Instance.ActiveCountDownItem(1f - (Time.time - startTime) / timeItemActive);
+			//UIManager.Instance.ActiveCountDownItem(1f - (Time.time - startTime) / timeItemActive);
 			if (Time.time - startTime >= timeItemActive)
 			{
 				isCountDown = false;
@@ -128,7 +128,7 @@ public class PlaneController : MonoBehaviour
 		}
 		if (isAimCountDown)
 		{
-			UIManager.Instance.ActiveCountDownAim(1f - (Time.time - AimstartTime) / AimtimeItemActive);
+			//UIManager.Instance.ActiveCountDownAim(1f - (Time.time - AimstartTime) / AimtimeItemActive);
 			if (Time.time - AimstartTime >= AimtimeItemActive)
 			{
 				isAimCountDown = false;
@@ -137,7 +137,7 @@ public class PlaneController : MonoBehaviour
 		}
 		if (isDantoaCountDown)
 		{
-			UIManager.Instance.ActiveCountDownDantoa(1f - (Time.time - DantoastartTime) / DantoatimeItemActive);
+			//UIManager.Instance.ActiveCountDownDantoa(1f - (Time.time - DantoastartTime) / DantoatimeItemActive);
 			if (Time.time - DantoastartTime >= DantoatimeItemActive)
 			{
 				isDantoaCountDown = false;
@@ -146,7 +146,7 @@ public class PlaneController : MonoBehaviour
 		}
 		if (isLaserCountDown)
 		{
-			UIManager.Instance.ActiveCountDownLaser(1f - (Time.time - LaserstartTime) / LasertimeItemActive);
+			//UIManager.Instance.ActiveCountDownLaser(1f - (Time.time - LaserstartTime) / LasertimeItemActive);
 			if (Time.time - LaserstartTime >= LasertimeItemActive)
 			{
 				isLaserCountDown = false;
@@ -155,7 +155,7 @@ public class PlaneController : MonoBehaviour
 		}
 		if (isShieldCountDown)
 		{
-			UIManager.Instance.ActiveCountDownShield(1f - (Time.time - ShieldstartTime) / ShieldtimeItemActive);
+			//UIManager.Instance.ActiveCountDownShield(1f - (Time.time - ShieldstartTime) / ShieldtimeItemActive);
 			if (Time.time - ShieldstartTime >= ShieldtimeItemActive)
 			{
 				isShieldCountDown = false;
@@ -164,7 +164,7 @@ public class PlaneController : MonoBehaviour
 		}
 		if (isMagnetCountDown)
 		{
-			UIManager.Instance.ActiveCountDownMagnet(1f - (Time.time - MagnetstartTime) / MagnettimeItemActive);
+			//UIManager.Instance.ActiveCountDownMagnet(1f - (Time.time - MagnetstartTime) / MagnettimeItemActive);
 			if (Time.time - MagnetstartTime >= MagnettimeItemActive)
 			{
 				isMagnetCountDown = false;
@@ -182,7 +182,7 @@ public class PlaneController : MonoBehaviour
 				MoveOnModeTouch();
 				break;
 			}
-			UIManager.Instance.SetScorePlayPanel();
+			//UIManager.Instance.SetScorePlayPanel();
 		}
 	}
 
@@ -198,7 +198,7 @@ public class PlaneController : MonoBehaviour
 			OnHit(collision.GetComponent<EnemyController>()._Hp / 10f + 1f);
 			collision.gameObject.GetComponent<EnemyController>().HitEnemy(10f);
 		}
-		UIManager.Instance.SetHealthBarPlayPanel();
+		//UIManager.Instance.SetHealthBarPlayPanel();
 	}
 
 	private void MoveOnModeDirect()
@@ -286,7 +286,7 @@ public class PlaneController : MonoBehaviour
 	public void AddHP()
 	{
 		preHP = HPmax;
-		UIManager.Instance.SetHealthBarPlayPanel();
+		//UIManager.Instance.SetHealthBarPlayPanel();
 	}
 
 	public void AddShield()
@@ -331,7 +331,7 @@ public class PlaneController : MonoBehaviour
 
 	public void AddBoom()
 	{
-		boomItem.SetActive(value: true);
+		//boomItem.SetActive(value: true);
 	}
 
 	public void AddLaser()
@@ -419,9 +419,10 @@ public class PlaneController : MonoBehaviour
 	{
 		if (param)
 		{
-			Manager.isShowVideo = true;
+			Manager.Instance.isEndGame = false;
+			//Manager.isShowVideo = true;
 			Time.timeScale = 1f;
-			UIManager.Instance.gameOverPanel.SetActive(value: false);
+			//UIManager.Instance.gameOverPanel.SetActive(value: false);
 			base.gameObject.SetActive(value: true);
 			base.transform.position = pointBornPlayer.position;
 			if (PlayerPrefs.GetInt("Mode") == 0)
@@ -438,15 +439,15 @@ public class PlaneController : MonoBehaviour
 			isShield = false;
 			SetShoot();
 			SetShield();
-			boomItem.SetActive(value: false);
-			UIManager.Instance.OnContinueGame();
+			//boomItem.SetActive(value: false);
+			//UIManager.Instance.OnContinueGame();
 			if (laser.activeSelf)
 			{
 				laser.GetComponent<LaserBeam>().Reset();
 				laser.SetActive(value: false);
 			}
 			bulletSpread.SetActive(value: false);
-			UIManager.Instance.SetHealthBarPlayPanel();
+			//UIManager.Instance.SetHealthBarPlayPanel();
 		}
 	}
 
@@ -469,21 +470,21 @@ public class PlaneController : MonoBehaviour
 		isShield = false;
 		SetShoot();
 		SetShield();
-		boomItem.SetActive(value: false);
+		//boomItem.SetActive(value: false);
 		if (laser.activeSelf)
 		{
 			laser.GetComponent<LaserBeam>().Reset();
 			laser.SetActive(value: false);
 		}
 		bulletSpread.SetActive(value: false);
-		UIManager.Instance.DeactiveCountDownItem();
-		UIManager.Instance.SetHealthBarPlayPanel();
-		UIManager.Instance.SetScorePlayPanel();
+		//UIManager.Instance.DeactiveCountDownItem();
+		//UIManager.Instance.SetHealthBarPlayPanel();
+		//UIManager.Instance.SetScorePlayPanel();
 	}
 
 	public void Reset()
 	{
-		UIManager.Instance.DeactiveCountDownItem();
+		//UIManager.Instance.DeactiveCountDownItem();
 		isShield = false;
 		isAim = false;
 		bulletSpread.SetActive(value: false);
@@ -498,21 +499,21 @@ public class PlaneController : MonoBehaviour
 
 	public void ResetAim()
 	{
-		UIManager.Instance.DeactiveCountDownAim();
+		//UIManager.Instance.DeactiveCountDownAim();
 		isAim = false;
 		SetShoot();
 	}
 
 	public void ResetDantoa()
 	{
-		UIManager.Instance.DeactiveCountDownDantoa();
+		//UIManager.Instance.DeactiveCountDownDantoa();
 		bulletSpread.SetActive(value: false);
 		SetShoot();
 	}
 
 	public void ResetLaser()
 	{
-		UIManager.Instance.DeactiveCountDownLaser();
+		//UIManager.Instance.DeactiveCountDownLaser();
 		if (laser.activeSelf)
 		{
 			laser.GetComponent<LaserBeam>().Reset();
@@ -523,7 +524,7 @@ public class PlaneController : MonoBehaviour
 
 	public void ResetShield()
 	{
-		UIManager.Instance.DeactiveCountDownShield();
+		//UIManager.Instance.DeactiveCountDownShield();
 		isShield = false;
 		SetShoot();
 		SetShield();
@@ -531,6 +532,6 @@ public class PlaneController : MonoBehaviour
 
 	public void ResetMagnet()
 	{
-		UIManager.Instance.DeactiveCountDownMagnet();
+		//UIManager.Instance.DeactiveCountDownMagnet();
 	}
 }
