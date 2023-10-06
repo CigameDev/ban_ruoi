@@ -192,6 +192,7 @@ namespace Game02ToolEditor.Wave {
 
         public Vector3 GetPreviewPanelOffset()
         {
+            if (previewPathPanel == null) return Vector3.zero;
             var offset = previewPathPanel.GetOffset();
             return offset;
         }

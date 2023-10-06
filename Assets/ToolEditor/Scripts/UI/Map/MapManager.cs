@@ -66,6 +66,7 @@ namespace Game02ToolEditor
             Load();
             EventDispatcher.RegisterListener(EventMessages.ON_LOAD_MAP_COMPLETE);
             //EventDispatcher.AddListener(EventMessages.UPDATE_PATH_IN_WAVE, OnUpdatePathFromUI);
+            GameServiceManager.Instance.EventOnGetMapSuccess += OnGetMapDataSuccess;
             StartCoroutine("LoadData");
         }
 
@@ -73,6 +74,10 @@ namespace Game02ToolEditor
         {
             yield return new WaitUntil(() => { return _maps != null; });
             EventDispatcher.TriggerEvent(EventMessages.ON_LOAD_MAP_COMPLETE, _maps);
+        }
+
+        void OnGetMapDataSuccess(string json) {
+            JsonUtility.FromJsonOverwrite(json, _maps);
         }
 
         public void Save()

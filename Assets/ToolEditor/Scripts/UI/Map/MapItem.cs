@@ -16,6 +16,7 @@ namespace Game02ToolEditor
         [SerializeField] private Button btnEditMap;
         [SerializeField] private Button btnDeleteMap;
         [SerializeField] private Button btnPreview;
+        [SerializeField] private bool isPlayMode;
 
         private MapData _map;
 
@@ -49,7 +50,14 @@ namespace Game02ToolEditor
         void OnPreview()
         {
             MapManager.Instance.SetCurMap(_map);
-            SceneManager.LoadScene("PreviewScene");
+            if (!isPlayMode)
+            {
+                SceneManager.LoadScene("PreviewScene");
+            } else
+            {
+                SceneManager.LoadScene("TestScene");
+            }
+            
         }
     }
 }

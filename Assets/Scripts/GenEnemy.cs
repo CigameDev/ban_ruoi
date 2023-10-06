@@ -5,6 +5,7 @@ using UnityEngine;
 using Game02ToolEditor;
 using Game02ToolEditor.Wave;
 using System.Linq;
+using com.ootii.Messages;
 
 public class GenEnemy : MonoBehaviour
 {
@@ -26,7 +27,7 @@ public class GenEnemy : MonoBehaviour
 
 	public int count;
 
-	public Path path;
+	public SamplePath path;
 
 	private float height;
 
@@ -366,7 +367,7 @@ public class GenEnemy : MonoBehaviour
 
 	private IEnumerator SetupEnemyPreview(PathInWave path)
 	{
-		yield return new WaitForSeconds(path.delayTime);
+		yield return new WaitForSeconds(path.delayTime > 0? path.delayTime: 1f);
 		int sumEnemy = 0;
 		var totalEnemy = path.totalEnemy;
 		Debug.Log($"{waveData.id} path totalEnemy {path.totalEnemy} {waveCount} path.index-{path.index}");
@@ -431,6 +432,7 @@ public class GenEnemy : MonoBehaviour
 			ClearListPath();
 			listEnemies.Clear();
 			StopCoroutine("StartAttack");
+			MessageDispatcher.SendMessage(this, EventsMessages.PLAY_WAVE_END, level, 0f);
 		}
 	}
 

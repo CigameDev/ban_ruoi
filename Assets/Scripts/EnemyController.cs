@@ -184,6 +184,7 @@ public class EnemyController : MonoBehaviour
 
 	public void EnemyDie()
 	{
+		countCoin = -1;
 		if (_Hp <= 0f)
 		{
 			explosion.Spawn(objectPool, base.transform.position);

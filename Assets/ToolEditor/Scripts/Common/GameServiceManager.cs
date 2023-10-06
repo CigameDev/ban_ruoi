@@ -84,12 +84,14 @@ public class GameServiceManager : MonoBehaviour
     {
         mapsData = data;
         isSaving = false;
+        EventOnGetMapSuccess?.Invoke(mapsData);
         HideBgOverlay();
     }
 
     private void OnGetDataError(int errorCode, string error)
     {
         Debug.LogError($"{errorCode} {error}");
+        Invoke("GetBasket", 2f);
     }
 
     public void ReplaceBasket(TableName tableName, string json)
