@@ -17,11 +17,12 @@ public class AbilityItem
     public string name;
     public string sprite;
     public string description;
-    public int requredId;
+    public int[] requredId;
     public int limit;
     public int unlockAt;
     public AbilityPiority piority;
     public string tag;
+    public string nameCodeI2;
 }
 
 public enum AbilityPiority
@@ -30,4 +31,29 @@ public enum AbilityPiority
     Medium,
     High,
     Highest
+}
+
+
+[CreateAssetMenu(fileName = "ListAbilities", menuName = "Game02/ListAbilities", order = 1)]
+
+[Serializable]
+public class ListAbilities : ScriptableObject
+{
+    public List<AbilityItem> listAbilities;
+}
+
+[CreateAssetMenu(fileName = "ListExpConfig", menuName = "Game02/ListExpConfig", order = 2)] 
+
+[Serializable]
+public class ListExpConfig : ScriptableObject
+{
+    public List<ExpConfig> listExpConfig;
+}
+
+[Serializable]
+public class ExpConfig
+{
+    public int level;
+    public int wave;
+    public float expReward;
 }

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using com.ootii.Messages;
 
 public class CardItem : MonoBehaviour
 {
@@ -27,6 +28,7 @@ public class CardItem : MonoBehaviour
 
     void OnSelected()
     {
-
+        UIManager.Instance.SetPlayerControll(true);
+        MessageDispatcher.SendMessage(EventsMessages.PLAY_WAVE_START, 0f);
     }
 }

@@ -95,6 +95,9 @@ namespace Game02ToolEditor {
         public float cdMax;
         public int numAttackMin;
         public int numAttackMax;
+
+        public float returnTime;
+        public float chargeTime;
     }
 
     [Serializable] 

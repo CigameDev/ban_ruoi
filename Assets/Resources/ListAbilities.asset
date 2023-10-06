@@ -1,0 +1,652 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 0}
+  m_Name: ListAbilities
+  m_EditorClassIdentifier: Assembly-CSharp::ListAbilities
+  listAbilities:
+  - id: 1
+    name: Spread Pattern
+    sprite: 
+    description: Spread Pattern
+    requredId: 
+    limit: 1
+    unlockAt: 0
+    piority: 0
+    tag: 
+    nameCodeI2: AP_Spread_Pattern
+  - id: 2
+    name: Focus Pattern
+    sprite: 
+    description: Focus Pattern
+    requredId: 
+    limit: 1
+    unlockAt: 0
+    piority: 0
+    tag: 
+    nameCodeI2: AP_Focus_Pattern
+  - id: 3
+    name: Twist Pattern
+    sprite: 
+    description: Twist Pattern
+    requredId: 
+    limit: 1
+    unlockAt: 0
+    piority: 0
+    tag: 
+    nameCodeI2: AP_Twist_Pattern
+  - id: 4
+    name: Parralel Pattern
+    sprite: 
+    description: Parralel Pattern
+    requredId: 
+    limit: 1
+    unlockAt: 1
+    piority: 0
+    tag: 
+    nameCodeI2: AP_Parralel_Pattern
+  - id: 5
+    name: Crossing Pattern
+    sprite: 
+    description: 
+    requredId: 
+    limit: 1
+    unlockAt: 1
+    piority: 0
+    tag: 
+    nameCodeI2: AP_Crossing Pattern
+  - id: 6
+    name: Gatling Pattern
+    sprite: 
+    description: 
+    requredId: 
+    limit: 1
+    unlockAt: 2
+    piority: 0
+    tag: 
+    nameCodeI2: AP_Gatling_Pattern
+  - id: 7
+    name: Shotgun Pattern
+    sprite: 
+    description: Shotgun Pattern
+    requredId: 
+    limit: 1
+    unlockAt: 2
+    piority: 0
+    tag: 
+    nameCodeI2: AP_Shotgun_Pattern
+  - id: 8
+    name: Laser Pattern
+    sprite: 
+    description: Laser Pattern
+    requredId: 
+    limit: 1
+    unlockAt: 3
+    piority: 0
+    tag: 
+    nameCodeI2: AP_Laser_Pattern
+  - id: 9
+    name: Blade Pattern
+    sprite: 
+    description: Blade Pattern
+    requredId: 
+    limit: 1
+    unlockAt: 3
+    piority: 0
+    tag: 
+    nameCodeI2: AP_Blade_Pattern
+  - id: 0
+    name: Pong Pattern
+    sprite: 
+    description: Pong Pattern
+    requredId: 
+    limit: 1
+    unlockAt: 4
+    piority: 0
+    tag: 
+    nameCodeI2: AP_Pong_Pattern
+  - id: 11
+    name: Bullet power
+    sprite: 
+    description: Bullet power
+    requredId: 0100000002000000030000000400000005000000060000000700000008000000090000000a000000
+    limit: 1
+    unlockAt: 0
+    piority: 0
+    tag: 
+    nameCodeI2: AP_Bullet_power
+  - id: 12
+    name: Revive
+    sprite: 
+    description: "Nh\u1EADn \u0111\u01B0\u1EE3c 1 l\u1EA7n h\u1ED3i sinh khi ch\u1EBFt,
+      \u0111\u1EA7y m\xE1u v\xE0 clear to\xE0n b\u1ED9 enemy tr\xEAn m\xE0n h\xECnh
+      ( Dmg clear kh\xF4ng c\xF3 t\xE1c d\u1EE5ng v\u1EDBi boss )"
+    requredId: 
+    limit: 1
+    unlockAt: 0
+    piority: 0
+    tag: 
+    nameCodeI2: AP_Revive
+  - id: 13
+    name: Invincible
+    sprite: 
+    description: "T\u1EA1o l\u1EDBp shield b\u1EA5t t\u1EED trong 2 gi\xE2y , c\xF3
+      th\u1EDDi gian h\u1ED3i chi\xEAu = 10s v\xE0 t\u1EF1 \u0111\u1ED9ng s\u1EED
+      d\u1EE5ng khi h\u1ED3i l\u1EA1i. L\xFAc k\u1EF9 n\u0103ng c\xF3 t\xE1c d\u1EE5ng
+      s\u1EBD c\xF3 VFX th\xF4ng b\xE1o."
+    requredId: 
+    limit: 1
+    unlockAt: 0
+    piority: 0
+    tag: 
+    nameCodeI2: AP_Invincible
+  - id: 14
+    name: Side shoot
+    sprite: 
+    description: "Th\xEAm 2 vi\xEAn \u0111\u1EA1n b\u1EAFn sang 2 b\xEAn g\xF3c 45
+      \u0111\u1ED9"
+    requredId: 
+    limit: 1
+    unlockAt: 0
+    piority: 0
+    tag: 
+    nameCodeI2: AP_Side_shoot
+  - id: 15
+    name: Radiant Blast
+    sprite: 
+    description: "Khi ch\u1EBFt enemy n\u1ED5 1 l\u1EA7n g\xE2y s\xE1t th\u01B0\u01A1ng
+      di\u1EC7n r\u1ED9ng , s\xE1t th\u01B0\u01A1ng = 50% weapon damage v\xE0 l\xE0m
+      ch\u1EADm to\xE0n b\u1ED9 \u0111\u1ED1i th\u1EE7 b\u1ECB \u1EA3nh h\u01B0\u1EDFng
+      nh\u1EADn hi\u1EC7u \u1EE9ng radiant"
+    requredId: 
+    limit: 1
+    unlockAt: 0
+    piority: 0
+    tag: Blast
+    nameCodeI2: AP_Radiant_Blast
+  - id: 16
+    name: Ice Blast
+    sprite: 
+    description: "Khi ch\u1EBFt enemy n\u1ED5 1 l\u1EA7n g\xE2y s\xE1t th\u01B0\u01A1ng
+      di\u1EC7n r\u1ED9ng , s\xE1t th\u01B0\u01A1ng = 50% weapon damage v\xE0 l\xE0m
+      ch\u1EADm to\xE0n b\u1ED9 \u0111\u1ED1i th\u1EE7 b\u1ECB \u1EA3nh h\u01B0\u1EDFng
+      nh\u1EADn hi\u1EC7u \u1EE9ng \u0111\xF3ng b\u0103ng trong 1 gi\xE2y"
+    requredId: 
+    limit: 1
+    unlockAt: 0
+    piority: 0
+    tag: Blast
+    nameCodeI2: AP_Ice_Blast
+  - id: 17
+    name: Corrosive Blast
+    sprite: 
+    description: "Khi ch\u1EBFt enemy n\u1ED5 1 l\u1EA7n g\xE2y s\xE1t th\u01B0\u01A1ng
+      di\u1EC7n r\u1ED9ng , s\xE1t th\u01B0\u01A1ng = 50% weapon damage v\xE0 l\xE0m
+      ch\u1EADm to\xE0n b\u1ED9 \u0111\u1ED1i th\u1EE7 b\u1ECB \u1EA3nh h\u01B0\u1EDFng
+      nh\u1EADn hi\u1EC7u \u1EE9ng corrosive"
+    requredId: 
+    limit: 1
+    unlockAt: 0
+    piority: 0
+    tag: Blast
+    nameCodeI2: AP_Corrosive_Blast
+  - id: 18
+    name: Electric Blast
+    sprite: 
+    description: "Khi ch\u1EBFt enemy ph\xF3ng 2 tia s\xE9t gi\u1EADt v\u1EC1 ph\xEDa
+      k\u1EBB \u0111\u1ECBch ng\u1EABu nhi\xEAn, m\u1ED7i tia s\xE9t g\xE2y 50% weapon
+      dmg"
+    requredId: 
+    limit: 0
+    unlockAt: 1
+    piority: 0
+    tag: 
+    nameCodeI2: AP_Electric_Blast
+  - id: 19
+    name: Atk Boost
+    sprite: 
+    description: "T\u0103ng 30% base dmg"
+    requredId: 
+    limit: 3
+    unlockAt: 0
+    piority: 0
+    tag: 
+    nameCodeI2: AP_Atk_Boost
+  - id: 20
+    name: 'Atk Speed Boost '
+    sprite: 
+    description: "T\u0103ng 25% base atk speed"
+    requredId: 
+    limit: 3
+    unlockAt: 0
+    piority: 0
+    tag: 
+    nameCodeI2: 'AP_Atk_Speed_Boost '
+  - id: 21
+    name: Crit master
+    sprite: 
+    description: "\t T\u0103ng crit rate th\xEAm 10% v\xE0 crit damage th\xEAm 30%"
+    requredId: 
+    limit: 3
+    unlockAt: 0
+    piority: 0
+    tag: 
+    nameCodeI2: AP_Crit_master
+  - id: 22
+    name: Hp boost
+    sprite: 
+    description: "T\u0103ng 20% max hp c\u1EE7a player"
+    requredId: 
+    limit: 3
+    unlockAt: 0
+    piority: 0
+    tag: 
+    nameCodeI2: AP_Hp_boost
+  - id: 0
+    name: 
+    sprite: 
+    description: 
+    requredId: 
+    limit: 0
+    unlockAt: 0
+    piority: 0
+    tag: 
+    nameCodeI2: 
+  - id: 0
+    name: 
+    sprite: 
+    description: 
+    requredId: 
+    limit: 0
+    unlockAt: 0
+    piority: 0
+    tag: 
+    nameCodeI2: 
+  - id: 0
+    name: 
+    sprite: 
+    description: 
+    requredId: 
+    limit: 0
+    unlockAt: 0
+    piority: 0
+    tag: 
+    nameCodeI2: 
+  - id: 0
+    name: 
+    sprite: 
+    description: 
+    requredId: 
+    limit: 0
+    unlockAt: 0
+    piority: 0
+    tag: 
+    nameCodeI2: 
+  - id: 0
+    name: 
+    sprite: 
+    description: 
+    requredId: 
+    limit: 0
+    unlockAt: 0
+    piority: 0
+    tag: 
+    nameCodeI2: 
+  - id: 0
+    name: 
+    sprite: 
+    description: 
+    requredId: 
+    limit: 0
+    unlockAt: 0
+    piority: 0
+    tag: 
+    nameCodeI2: 
+  - id: 0
+    name: 
+    sprite: 
+    description: 
+    requredId: 
+    limit: 0
+    unlockAt: 0
+    piority: 0
+    tag: 
+    nameCodeI2: 
+  - id: 0
+    name: 
+    sprite: 
+    description: 
+    requredId: 
+    limit: 0
+    unlockAt: 0
+    piority: 0
+    tag: 
+    nameCodeI2: 
+  - id: 0
+    name: 
+    sprite: 
+    description: 
+    requredId: 
+    limit: 0
+    unlockAt: 0
+    piority: 0
+    tag: 
+    nameCodeI2: 
+  - id: 0
+    name: 
+    sprite: 
+    description: 
+    requredId: 
+    limit: 0
+    unlockAt: 0
+    piority: 0
+    tag: 
+    nameCodeI2: 
+  - id: 0
+    name: 
+    sprite: 
+    description: 
+    requredId: 
+    limit: 0
+    unlockAt: 0
+    piority: 0
+    tag: 
+    nameCodeI2: 
+  - id: 0
+    name: 
+    sprite: 
+    description: 
+    requredId: 
+    limit: 0
+    unlockAt: 0
+    piority: 0
+    tag: 
+    nameCodeI2: 
+  - id: 0
+    name: 
+    sprite: 
+    description: 
+    requredId: 
+    limit: 0
+    unlockAt: 0
+    piority: 0
+    tag: 
+    nameCodeI2: 
+  - id: 0
+    name: 
+    sprite: 
+    description: 
+    requredId: 
+    limit: 0
+    unlockAt: 0
+    piority: 0
+    tag: 
+    nameCodeI2: 
+  - id: 0
+    name: 
+    sprite: 
+    description: 
+    requredId: 
+    limit: 0
+    unlockAt: 0
+    piority: 0
+    tag: 
+    nameCodeI2: 
+  - id: 0
+    name: 
+    sprite: 
+    description: 
+    requredId: 
+    limit: 0
+    unlockAt: 0
+    piority: 0
+    tag: 
+    nameCodeI2: 
+  - id: 0
+    name: 
+    sprite: 
+    description: 
+    requredId: 
+    limit: 0
+    unlockAt: 0
+    piority: 0
+    tag: 
+    nameCodeI2: 
+  - id: 0
+    name: 
+    sprite: 
+    description: 
+    requredId: 
+    limit: 0
+    unlockAt: 0
+    piority: 0
+    tag: 
+    nameCodeI2: 
+  - id: 0
+    name: 
+    sprite: 
+    description: 
+    requredId: 
+    limit: 0
+    unlockAt: 0
+    piority: 0
+    tag: 
+    nameCodeI2: 
+  - id: 0
+    name: 
+    sprite: 
+    description: 
+    requredId: 
+    limit: 0
+    unlockAt: 0
+    piority: 0
+    tag: 
+    nameCodeI2: 
+  - id: 0
+    name: 
+    sprite: 
+    description: 
+    requredId: 
+    limit: 0
+    unlockAt: 0
+    piority: 0
+    tag: 
+    nameCodeI2: 
+  - id: 0
+    name: 
+    sprite: 
+    description: 
+    requredId: 
+    limit: 0
+    unlockAt: 0
+    piority: 0
+    tag: 
+    nameCodeI2: 
+  - id: 0
+    name: 
+    sprite: 
+    description: 
+    requredId: 
+    limit: 0
+    unlockAt: 0
+    piority: 0
+    tag: 
+    nameCodeI2: 
+  - id: 0
+    name: 
+    sprite: 
+    description: 
+    requredId: 
+    limit: 0
+    unlockAt: 0
+    piority: 0
+    tag: 
+    nameCodeI2: 
+  - id: 0
+    name: 
+    sprite: 
+    description: 
+    requredId: 
+    limit: 0
+    unlockAt: 0
+    piority: 0
+    tag: 
+    nameCodeI2: 
+  - id: 0
+    name: 
+    sprite: 
+    description: 
+    requredId: 
+    limit: 0
+    unlockAt: 0
+    piority: 0
+    tag: 
+    nameCodeI2: 
+  - id: 0
+    name: 
+    sprite: 
+    description: 
+    requredId: 
+    limit: 0
+    unlockAt: 0
+    piority: 0
+    tag: 
+    nameCodeI2: 
+  - id: 0
+    name: 
+    sprite: 
+    description: 
+    requredId: 
+    limit: 0
+    unlockAt: 0
+    piority: 0
+    tag: 
+    nameCodeI2: 
+  - id: 0
+    name: 
+    sprite: 
+    description: 
+    requredId: 
+    limit: 0
+    unlockAt: 0
+    piority: 0
+    tag: 
+    nameCodeI2: 
+  - id: 0
+    name: 
+    sprite: 
+    description: 
+    requredId: 
+    limit: 0
+    unlockAt: 0
+    piority: 0
+    tag: 
+    nameCodeI2: 
+  - id: 0
+    name: 
+    sprite: 
+    description: 
+    requredId: 
+    limit: 0
+    unlockAt: 0
+    piority: 0
+    tag: 
+    nameCodeI2: 
+  - id: 0
+    name: 
+    sprite: 
+    description: 
+    requredId: 
+    limit: 0
+    unlockAt: 0
+    piority: 0
+    tag: 
+    nameCodeI2: 
+  - id: 0
+    name: 
+    sprite: 
+    description: 
+    requredId: 
+    limit: 0
+    unlockAt: 0
+    piority: 0
+    tag: 
+    nameCodeI2: 
+  - id: 0
+    name: 
+    sprite: 
+    description: 
+    requredId: 
+    limit: 0
+    unlockAt: 0
+    piority: 0
+    tag: 
+    nameCodeI2: 
+  - id: 0
+    name: 
+    sprite: 
+    description: 
+    requredId: 
+    limit: 0
+    unlockAt: 0
+    piority: 0
+    tag: 
+    nameCodeI2: 
+  - id: 0
+    name: 
+    sprite: 
+    description: 
+    requredId: 
+    limit: 0
+    unlockAt: 0
+    piority: 0
+    tag: 
+    nameCodeI2: 
+  - id: 0
+    name: 
+    sprite: 
+    description: 
+    requredId: 
+    limit: 0
+    unlockAt: 0
+    piority: 0
+    tag: 
+    nameCodeI2: 
+  - id: 0
+    name: 
+    sprite: 
+    description: 
+    requredId: 
+    limit: 0
+    unlockAt: 0
+    piority: 0
+    tag: 
+    nameCodeI2: 
+  - id: 0
+    name: 
+    sprite: 
+    description: 
+    requredId: 
+    limit: 0
+    unlockAt: 0
+    piority: 0
+    tag: 
+    nameCodeI2: 
+  - id: 0
+    name: 
+    sprite: 
+    description: 
+    requredId: 
+    limit: 0
+    unlockAt: 0
+    piority: 0
+    tag: 
+    nameCodeI2: 

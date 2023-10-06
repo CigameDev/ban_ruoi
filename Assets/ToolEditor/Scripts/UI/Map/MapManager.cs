@@ -159,5 +159,11 @@ namespace Game02ToolEditor
         {
             return _maps.curWaveId;
         }
+
+        public int GetCurrentMapIndex()
+        {
+            var findIndex = _maps.maps.FindIndex(m => m.id == _mapData.id);
+            return findIndex;
+        }
     }
 }

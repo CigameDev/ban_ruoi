@@ -360,7 +360,7 @@ public class PlaneController : MonoBehaviour
 		}
 	}
 
-	public void SetShoot()
+	public void SetShoot(bool canShoot = true)
 	{
 		GameObject[] lvPlayers = LvPlayers;
 		foreach (GameObject gameObject in lvPlayers)
@@ -372,7 +372,8 @@ public class PlaneController : MonoBehaviour
 				UbhShotCtrl[] array = componentsInChildren;
 				foreach (UbhShotCtrl ubhShotCtrl in array)
 				{
-					ubhShotCtrl.StartShotRoutine();
+					if (canShoot) ubhShotCtrl.StartShotRoutine();
+					else ubhShotCtrl.StopShotRoutine();
 				}
 			}
 			else
@@ -533,5 +534,10 @@ public class PlaneController : MonoBehaviour
 	public void ResetMagnet()
 	{
 		//UIManager.Instance.DeactiveCountDownMagnet();
+	}
+
+	public void SetEnableControll(bool enable = true) {
+		canController = enable;
+		SetShoot(enable);
 	}
 }

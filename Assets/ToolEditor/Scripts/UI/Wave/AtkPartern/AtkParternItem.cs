@@ -15,6 +15,9 @@ namespace Game02ToolEditor
         [SerializeField] private TMP_InputField inputCDMax;
         [SerializeField] private TMP_InputField inputNumAtkMin;
         [SerializeField] private TMP_InputField inputNumAtkMax;
+
+        [SerializeField] private TMP_InputField inputChargeTime;
+        [SerializeField] private TMP_InputField inputReturnTime;
         [SerializeField] private Button btnRemove;
 
         private int itemIndex;
@@ -30,6 +33,9 @@ namespace Game02ToolEditor
             inputCDMax.onEndEdit.AddListener(OnEndEdit);
             inputNumAtkMin.onEndEdit.AddListener(OnEndEdit);
             inputNumAtkMax.onEndEdit.AddListener(OnEndEdit);
+
+            inputChargeTime.onEndEdit.AddListener(OnEndEdit);
+            inputReturnTime.onEndEdit.AddListener(OnEndEdit);
         }
 
         // Update is called once per frame
@@ -54,6 +60,9 @@ namespace Game02ToolEditor
             inputCDMin.text = $"{atkPartern.cdMin}";
             inputNumAtkMin.text = $"{atkPartern.numAttackMin}";
             inputNumAtkMax.text = $"{atkPartern.numAttackMax}";
+
+            inputChargeTime.text = $"{atkPartern.chargeTime}";
+            inputReturnTime.text = $"{atkPartern.returnTime}";
         }
 
         private void OnDropdownChanged(int i)
@@ -75,12 +84,14 @@ namespace Game02ToolEditor
             atkPartern.cdMax = float.Parse(inputCDMax.text);
             atkPartern.numAttackMin = int.Parse(inputNumAtkMin.text);
             atkPartern.numAttackMax = int.Parse(inputNumAtkMax.text);
+            atkPartern.chargeTime = float.Parse(inputChargeTime.text);
+            atkPartern.returnTime = float.Parse(inputReturnTime.text);
             panelUI.UpdateData(atkPartern);
         }
 
         private void OnDeleteAtkPartern()
         {
-            panelUI.OnDeleteAtkPartern(itemIndex);
+            panelUI.OnDeleteAtkPartern(itemIndex, atkPartern);
         }
     }
 }

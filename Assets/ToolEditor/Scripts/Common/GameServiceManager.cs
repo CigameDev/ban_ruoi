@@ -91,7 +91,7 @@ public class GameServiceManager : MonoBehaviour
     private void OnGetDataError(int errorCode, string error)
     {
         Debug.LogError($"{errorCode} {error}");
-        Invoke("GetBasket", 2f);
+        Invoke("GetBasket", 5f);
     }
 
     public void ReplaceBasket(TableName tableName, string json)

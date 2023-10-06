@@ -184,6 +184,11 @@ public class EnemyController : MonoBehaviour
 
 	public void EnemyDie()
 	{
+		isAttaking = false;
+		genEnemy.UpdateListEnemies(this);
+		base.transform.DOKill();
+		base.gameObject.Recycle();
+		return;
 		countCoin = -1;
 		if (_Hp <= 0f)
 		{
@@ -452,7 +457,7 @@ public class EnemyController : MonoBehaviour
             listPathLoop.Add(listPath[i]);
 			listPointsLoop.Add(_pathData.points[i]);
 		}
-		Debug.Log($"loop speed {_pathData.loopSpeed} timeScale {doPathTween.timeScale}");
+		//Debug.Log($"loop speed {_pathData.loopSpeed} timeScale {doPathTween.timeScale}");
 		transform.position = listPath[listPath.Count - 1];
 		DOTween.To(() => doPathTween.timeScale, x => doPathTween.timeScale = x, 1f, 0);
 		speedMove = _pathData.loopSpeed;
@@ -579,6 +584,7 @@ public class EnemyController : MonoBehaviour
 		var timeShift = inFormation == false ? _waveData.timeShift - _path.spawnInterval * (index - 1) : _waveData.timeShift;
 		inFormation = true;
 		yield return new WaitForSeconds(timeShift);
+		yield return new WaitUntil(() => isAttaking == false);
 		ToPosition(formations, i);
     }
 
@@ -615,7 +621,6 @@ public class EnemyController : MonoBehaviour
 		var enemyCell = listSelectedEnemies.Find(c => c.enemyPos == enemyPos);
 		if (enemyCell == null) return new Vector3(0,0,0);
 		var cellWidth = laneWidth / colLength;
-		Debug.Log($"{enemyCell.col} {enemyCell.row}");
 		var destination = new Vector3(-laneWidth / 2 + cellWidth * (enemyCell.col ), 5 - (cellWidth * (enemyCell.row )), 0f);
 		destination += new Vector3(cellWidth / 2, 0, 0);
 		var offset = WaveManager.Instance.GetPreviewPanelOffset();
@@ -632,92 +637,97 @@ public class EnemyController : MonoBehaviour
 				isAttaking = false;
 				break;
 			case AttackParternName.Charge:
-				AttackCharge();
+				AttackCharge(partern);
 				break;
 			case AttackParternName.Crash:
-				AttackCrash();
+				AttackCrash(partern);
 				break;
 			case AttackParternName.FlyAndShoot:
 				var randomPosX = new System.Random();
 				var randomPosY = new System.Random();
 				List<Vector3> path = new();
-				for(var i = 0; i < 5; i++)
-                {
-					path.Add(new Vector3(randomPosX.Next(-2, 2), randomPosY.Next(-2,2), 0));
-                }
+				
+				var targetPos =	new Vector3(randomPosX.Next(-2, 2), randomPosY.Next(-2,2), 0);
+				var returnPos = Vector3.zero;
 				if (_pathData.isLoop)
 				{
 					doPathTween.Kill();
-					path.Add(listPath[listPath.Count - 1]);
+					returnPos = listPath[listPath.Count - 1];
 				}
 				else
 				{
-					path.Add(GetPositionInFormation(_curFormation));
+					returnPos = GetPositionInFormation(_curFormation);
 				}
-				var tween = base.transform.DOPath(path.ToArray(), _path.returnTime, PathType.CatmullRom, PathMode.TopDown2D).SetEase(Ease.Linear).SetLookAt(0.001f).OnWaypointChange(
-						i => { 
-							if(i == 3) shooter.Spawn(objectPool, base.transform.position);
+				var chargeTime = partern.chargeTime > 0 ? partern.chargeTime : 1f;
+				var returnTime = partern.returnTime > 0 ? partern.returnTime : 1f;
+				var tween = base.transform.DOMove(targetPos, chargeTime).SetEase(Ease.Linear).OnComplete(  // charge
+					() => {
+						shooter.Spawn(objectPool, base.transform.position);	// shoot
+						base.transform.DOMove(returnPos, returnTime).OnComplete(() => { // return
+							isAttaking = false;
+							if (_pathData.isLoop)
+							{
+								DoLoopPath();
 							}
-						);
-				tween.OnComplete(() => { 
-					isAttaking = false;
-					if (_pathData.isLoop)
-					{
-						DoLoopPath();
-					}
-				});
+						});
+					});
 				break;
 			default:
 				break;
         }
 	}
 
-	private void AttackCharge()
+	private void AttackCharge(AttackPartern partern)
     {
-		Debug.Log("Charge");
+		//Debug.Log("Charge");
 		if (_pathData.isLoop)
 		{
 			doPathTween.Kill();
 		}
-		var tweenCharge = base.transform.DOMove(new Vector3(transform.position.x, transform.position.y - Camera.main.orthographicSize*1.5f, 0), _path.returnTime).SetEase(Ease.InQuint);
-		tweenCharge.OnComplete(OnChargeComplete);
+		var chargeTime = partern.chargeTime > 0 ? partern.chargeTime : 1f;
+		
+		var tweenCharge = base.transform.DOMove(new Vector3(transform.position.x, transform.position.y - Camera.main.orthographicSize*1.5f, 0), chargeTime).SetEase(Ease.InQuint);
+		tweenCharge.OnComplete(()=>OnChargeComplete(partern));
     }
 
-	private void OnChargeComplete()
+	private void OnChargeComplete(AttackPartern partern)
     {
-		Debug.Log("OnComplete1");
+		//Debug.Log("OnComplete1");
+		var returnTime = partern.returnTime > 0 ? partern.returnTime : 1f;
 		Vector3 returnPos = GetPositionInFormation(_curFormation);
 		if (returnPos.Equals(Vector3.zero))
 		{
 			returnPos = listPath[listPath.Count - 1];
 		}
 		transform.position = returnPos + new Vector3(0, Camera.main.orthographicSize, 0);
-		base.transform.DOMove(returnPos, _path.returnTime).SetEase(Ease.OutQuad).OnComplete(() => {
+		base.transform.DOMove(returnPos, returnTime).SetEase(Ease.OutQuad).OnComplete(() => {
 			isAttaking = false;
 			if (_pathData.isLoop)
 			{
 				Invoke(nameof(DoLoopPath), 0f);
 			}
-		}).SetDelay(0.75f);
+		}).SetDelay(_path.returnTime);
 	}
 
-	private void AttackCrash()
+	private void AttackCrash(AttackPartern partern)
     {
-		List<Vector3> pathCrash = new();
+		var chargeTime = partern.chargeTime > 0 ? partern.chargeTime : 1f;
+		var returnTime = partern.returnTime > 0 ? partern.returnTime : 1f;
 		var targetPos = PlaneController.Instance != null && PlaneController.Instance.gameObject.activeInHierarchy ? PlaneController.Instance.transform.position : new Vector3(0, -3.5f, 0);
 		var randomCrashPosX = new System.Random();
-		for (var i = 0; i < 3; i++)
-		{
-			pathCrash.Add(new Vector3(randomCrashPosX.Next(-2, 2), transform.position.y - 0.5f * (i + 1), 0));
-		}
-		pathCrash.Add(targetPos);
-		if (_pathData.isLoop) { 
-			pathCrash.Add(transform.position); 
-		} else
-        {
-			pathCrash.Add(GetPositionInFormation(_curFormation));
-        }
-		var tweenCrash = base.transform.DOPath(pathCrash.ToArray(), _path.returnTime * 2, PathType.CatmullRom, PathMode.TopDown2D).SetEase(Ease.Linear).SetLookAt(0.001f);
-		tweenCrash.OnComplete(() => { isAttaking = false; });
+		var tweenCrash = base.transform.DOMove(targetPos, chargeTime).SetEase(Ease.InQuint);
+		tweenCrash.OnComplete(() => { 
+			isAttaking = false;
+			Vector3 returnPos = Vector3.zero;
+			if (_pathData.isLoop)
+			{
+				returnPos = transform.position;
+			}
+			else
+			{
+				returnPos = GetPositionInFormation(_curFormation);
+			}
+			base.transform.DOMove(returnPos, returnTime).SetEase(Ease.OutQuad);
+		});
 	}
 }

@@ -208,7 +208,7 @@ public class UIManager : MonoBehaviour
 		player.OnStart();
 		if (PlayerPrefs.GetInt("Mode") == 0)
 		{
-			bgLevel.SetActive(value: true);
+			bgLevel.SetActive(value: false);
 		}
 		else
 		{
@@ -707,4 +707,9 @@ public class UIManager : MonoBehaviour
 			UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(go2);
 		}
 	}
+
+	public void SetPlayerControll(bool enable)
+    {
+		player.SetEnableControll(enable);
+    }
 }

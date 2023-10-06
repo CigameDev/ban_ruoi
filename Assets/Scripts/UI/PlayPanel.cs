@@ -4,6 +4,9 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using com.ootii.Messages;
+using Game02ToolEditor;
+using DG.Tweening;
+using System;
 
 public class PlayPanel : MonoBehaviour
 {
@@ -11,26 +14,83 @@ public class PlayPanel : MonoBehaviour
     [SerializeField] TMP_Text levelText;
     [SerializeField] CardPanel cardPanel;
 
+    private List<ExpConfig> listExps;
+    private float curExp = 0;
+    private float remainExp = 0;
+    private float level = 1;
+
     private void Start()
     {
-        
+        var dataExp = Resources.Load<ListExpConfig>("ListExpConfig");
+        listExps = dataExp.listExpConfig;
     }
 
     private void OnEnable()
     {
         MessageDispatcher.AddListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
+        MessageDispatcher.AddListener(EventsMessages.PLAY_WAVE_START, OnStartWave);
     }
 
     private void OnDisable()
     {
         MessageDispatcher.RemoveListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
+        MessageDispatcher.RemoveListener(EventsMessages.PLAY_WAVE_START, OnStartWave);
     }
 
     private void OnWaveEnd(IMessage mes)
     {
         var waveIndex = (int)mes.Data;
-        Time.timeScale = 0f;
-        levelText.text = $"{waveIndex}";
-        cardPanel.Show();
+        //Time.timeScale = 0f;
+        
+        var mapIndex = MapManager.Instance.GetCurrentMapIndex() + 1;
+        var expConfig = listExps.Find(e => e.wave == waveIndex && e.level == mapIndex);
+        if (expConfig != null && expConfig.expReward + remainExp >= 1000)
+        {
+            curExp += expConfig.expReward;
+            remainExp = (expConfig.expReward + remainExp) % 1000;
+            var time = (int)Math.Floor((expConfig.expReward + remainExp) / 1000);
+            sliderExp.DOValue(1, 1f).SetLoops(time - 1 > -1 ? time - 1 : 0).OnComplete(() => {
+
+                TweenRemain(true);
+            });
+            //
+        } else if(expConfig != null && expConfig.expReward + remainExp < 1000)
+        {
+            curExp += expConfig.expReward;
+            remainExp += expConfig.expReward;
+            TweenRemain(false);
+        }
+    }
+
+    private void TweenRemain(bool levelUp) {
+        if (levelUp)
+        {
+            levelText.text = $"{++level}";
+            sliderExp.value = 0;
+        }
+
+        if (remainExp == 0)
+        {
+            cardPanel.Show();
+            UIManager.Instance.SetPlayerControll(false);
+        }
+        else
+        {
+            sliderExp.DOValue(remainExp / 1000, 1f).OnComplete(()=>
+            {
+                if (!levelUp)
+                {
+                    MessageDispatcher.SendMessage(EventsMessages.PLAY_WAVE_START, 0f);
+                    return;
+                }
+                cardPanel.Show();
+                UIManager.Instance.SetPlayerControll(false);
+            });
+        }
+    }
+
+    private void OnStartWave(IMessage mes)
+    {
+        cardPanel.Hide();
     }
 }

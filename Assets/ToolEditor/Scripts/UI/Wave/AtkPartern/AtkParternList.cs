@@ -85,11 +85,16 @@ namespace Game02ToolEditor {
             return _atkParterns;
         }
 
-        public void OnDeleteAtkPartern(object data)
+        public void OnDeleteAtkPartern(int index, AttackPartern atkParternData)
         {
-            var index = (int)data;
             Destroy(itemsdict[index].gameObject);
             itemsdict.Remove(index);
+            var dataIndex = _atkParterns.FindIndex(a => a.index == atkParternData.index);
+            if (dataIndex > -1)
+            {
+                _atkParterns.RemoveAt(dataIndex);
+            }
+            EventDispatcher.TriggerEvent(EventMessages.UPDATE_ATTACK_PARTERN_IN_WAVE, _atkParterns);
         }
     }
 }

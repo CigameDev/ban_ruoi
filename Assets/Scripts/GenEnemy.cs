@@ -80,15 +80,23 @@ public class GenEnemy : MonoBehaviour
 	{
 		
 		Invoke("CallSetupEnemy", 1f);
+		MessageDispatcher.AddListener(EventsMessages.PLAY_WAVE_START, OnNewWaveStart);
 	}
 
     private void OnDisable()
     {
 		DestroyAllChildren();
 		StopAllCoroutines();
+		MessageDispatcher.RemoveListener(EventsMessages.PLAY_WAVE_START, OnNewWaveStart);
+	}
+
+	private void OnNewWaveStart(IMessage data)
+    {
+		CallSetupEnemy();
     }
 
-    public void CallSetupEnemy()
+
+	public void CallSetupEnemy()
 	{
 		genEnemys = base.transform.root.GetComponentsInChildren<GenEnemy>();
 		/*if (PlayerPrefs.GetInt("Mode") == 0)
@@ -370,7 +378,7 @@ public class GenEnemy : MonoBehaviour
 		yield return new WaitForSeconds(path.delayTime > 0? path.delayTime: 1f);
 		int sumEnemy = 0;
 		var totalEnemy = path.totalEnemy;
-		Debug.Log($"{waveData.id} path totalEnemy {path.totalEnemy} {waveCount} path.index-{path.index}");
+		//Debug.Log($"{waveData.id} path totalEnemy {path.totalEnemy} {waveCount} path.index-{path.index}");
 		GenEnemy[] array = genEnemys;
 		foreach (GenEnemy genEnemy in array)
 		{
@@ -428,11 +436,11 @@ public class GenEnemy : MonoBehaviour
         {
 			level++;
 			waveCount++;
-			CallSetupEnemy();
+			//CallSetupEnemy();
 			ClearListPath();
 			listEnemies.Clear();
 			StopCoroutine("StartAttack");
-			MessageDispatcher.SendMessage(this, EventsMessages.PLAY_WAVE_END, level, 0f);
+			MessageDispatcher.SendMessage(this, EventsMessages.PLAY_WAVE_END, level, 1f);
 		}
 	}
 
@@ -489,7 +497,7 @@ public class GenEnemy : MonoBehaviour
             {
 				/*count += Time.deltaTime;
 				if (count > countdown) return true;*/
-				Debug.Log("still attacking");
+				//Debug.Log("still attacking");
 				return false;
             }
 			return true;
