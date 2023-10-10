@@ -67,6 +67,7 @@ public class PlayPanel : MonoBehaviour
         {
             levelText.text = $"{++level}";
             sliderExp.value = 0;
+            Manager.Instance.UpdateLevel();
         }
 
         if (remainExp == 0)

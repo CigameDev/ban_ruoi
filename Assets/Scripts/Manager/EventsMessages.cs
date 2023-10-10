@@ -7,4 +7,6 @@ public static class EventsMessages
     // Start is called before the first frame update
     public static string PLAY_WAVE_END = "PLAY_WAVE_END";
     public static string PLAY_WAVE_START = "PLAY_WAVE_START";
+
+    public static string CHECK_SELECTED_ITEM_INFO = "CHECK_SELECTED_ITEM_INFO";
 }

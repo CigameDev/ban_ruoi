@@ -88,14 +88,15 @@ public abstract class UbhBaseShot : UbhMonoBehaviour
 		_Shooting = false;
 	}
 
-	protected UbhBullet GetBullet(Vector3 position, Quaternion rotation, bool forceInstantiate = false)
+	protected UbhBullet GetBullet(Vector3 position, Quaternion rotation, bool forceInstantiate = false,GameObject prefab = null)
 	{
 		if (_BulletPrefab == null)
 		{
 			UnityEngine.Debug.LogWarning("Cannot generate a bullet because BulletPrefab is not set.");
 			return null;
 		}
-		GameObject gameObject = UbhSingletonMonoBehavior<UbhObjectPool>.Instance.GetGameObject(_BulletPrefab, position, rotation, forceInstantiate);
+		var bullet = prefab ? prefab : _BulletPrefab;
+		GameObject gameObject = UbhSingletonMonoBehavior<UbhObjectPool>.Instance.GetGameObject(bullet, position, rotation, forceInstantiate);
 		if (gameObject == null)
 		{
 			return null;

@@ -51,6 +51,8 @@ public class PlaneController : MonoBehaviour
 
 	public GameObject shield;
 
+	public PlaneAttackPartern planeATKPartern;
+
 	public bool isCountDown;
 
 	public float startTime;
@@ -86,6 +88,9 @@ public class PlaneController : MonoBehaviour
 	public float MagnetstartTime;
 
 	public float MagnettimeItemActive;
+
+	[Header("Attack Partern Prefab")]
+	public GameObject spreadPartern;
 
 	private float height;
 
@@ -295,12 +300,14 @@ public class PlaneController : MonoBehaviour
 		SetShield();
 	}
 
+	private const int maxLevel = 7;
+
 	public void AddUpLvItem()
 	{
 		lv++;
-		if (lv > 3)
+		if (lv > 7)
 		{
-			lv = 3;
+			lv = 7;
 		}
 		SetShoot();
 	}
@@ -363,7 +370,7 @@ public class PlaneController : MonoBehaviour
 	public void SetShoot(bool canShoot = true)
 	{
 		GameObject[] lvPlayers = LvPlayers;
-		foreach (GameObject gameObject in lvPlayers)
+		/*foreach (GameObject gameObject in lvPlayers)
 		{
 			if (gameObject.name.Contains(string.Empty + lv))
 			{
@@ -380,7 +387,7 @@ public class PlaneController : MonoBehaviour
 			{
 				gameObject.SetActive(value: false);
 			}
-		}
+		}*/
 	}
 
 	public void SetShield()
@@ -540,4 +547,55 @@ public class PlaneController : MonoBehaviour
 		canController = enable;
 		SetShoot(enable);
 	}
+
+	public int GetPlaneLevel()
+    {
+		return lv;
+    }
+
+	public void UpdateAtkPartern(PlaneAttackPartern partern)
+    {
+		planeATKPartern = partern;
+        switch (planeATKPartern)
+        {
+			case PlaneAttackPartern.Spread:
+				SetSpreadPartern();
+				break;
+			default:
+				SetSpreadPartern();
+				break;
+        }
+    }
+	
+	private void SetSpreadPartern()
+    {
+		GameObject[] lvPlayers = LvPlayers;
+		foreach (GameObject gameObject in lvPlayers)
+		{
+			if (!gameObject.tag.Equals("Particles"))
+			{
+				gameObject.SetActive(value: false);
+			}
+		}
+		var spreadObj = Instantiate(spreadPartern, transform);
+		var spreadController = spreadObj.GetComponent<SpreadController>();
+		spreadController.UpdateLevel(lv);
+		//bulletSpread.SetActive(value: true);
+		//bulletSpread.GetComponent<UbhShotCtrl>().StartShotRoutine();
+	}
+}
+
+public enum PlaneAttackPartern
+{
+	undefined,
+	Spread,
+	Focus,
+	Twist,
+	Parralel,
+	Crossing,
+	Gatling,
+	Shotgun,
+	Laser,
+	Blade,
+	Pong
 }

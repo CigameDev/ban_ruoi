@@ -211,6 +211,11 @@ LightingSettings:
   m_PVRFilteringAtrousPositionSigmaIndirect: 2
   m_PVRFilteringAtrousPositionSigmaAO: 1
   m_PVRTiledBaking: 0
+--- !u!4 &916379556 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4066184952478786735, guid: 275a24626ad98244aa831ad3f098f843, type: 3}
+  m_PrefabInstance: {fileID: 1431705206232393401}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1231073622
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -628,6 +633,63 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1434323287}
   m_CullTransparentMesh: 0
+--- !u!1001 &1431705206232393401
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 1790484075583713897}
+    m_Modifications:
+    - target: {fileID: 4066184952478786735, guid: 275a24626ad98244aa831ad3f098f843, type: 3}
+      propertyPath: m_RootOrder
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4066184952478786735, guid: 275a24626ad98244aa831ad3f098f843, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4066184952478786735, guid: 275a24626ad98244aa831ad3f098f843, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4066184952478786735, guid: 275a24626ad98244aa831ad3f098f843, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4066184952478786735, guid: 275a24626ad98244aa831ad3f098f843, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4066184952478786735, guid: 275a24626ad98244aa831ad3f098f843, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4066184952478786735, guid: 275a24626ad98244aa831ad3f098f843, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4066184952478786735, guid: 275a24626ad98244aa831ad3f098f843, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4066184952478786735, guid: 275a24626ad98244aa831ad3f098f843, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4066184952478786735, guid: 275a24626ad98244aa831ad3f098f843, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4066184952478786735, guid: 275a24626ad98244aa831ad3f098f843, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5981099520472131998, guid: 275a24626ad98244aa831ad3f098f843, type: 3}
+      propertyPath: m_Name
+      value: SpreadBullet
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 275a24626ad98244aa831ad3f098f843, type: 3}
 --- !u!1 &1790484075533382066
 GameObject:
   m_ObjectHideFlags: 0
@@ -1497,7 +1559,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!1 &1790484075533382128
 GameObject:
   m_ObjectHideFlags: 0
@@ -3360,6 +3422,7 @@ Transform:
   - {fileID: 1790484075583713878}
   - {fileID: 1790484075583713873}
   - {fileID: 1790484075583713899}
+  - {fileID: 916379556}
   m_Father: {fileID: 0}
   m_RootOrder: 12
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -7043,6 +7106,7 @@ MonoBehaviour:
   objectPool: {fileID: 1790484075583713868}
   pointBornPlayer: {fileID: 1790484075583713879}
   shield: {fileID: 1790484075533382119}
+  planeATKPartern: 0
   isCountDown: 0
   startTime: 0
   timeItemActive: 8
@@ -7061,6 +7125,7 @@ MonoBehaviour:
   isMagnetCountDown: 0
   MagnetstartTime: 0
   MagnettimeItemActive: 8
+  spreadPartern: {fileID: 0}
 --- !u!114 &1790484077429208007
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7967,6 +8032,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: acbd34a3699566e3b290c944f67e1f9c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  UpgradeLevel: 1
   isEndGame: 0
 --- !u!114 &1790484077429208026
 MonoBehaviour:

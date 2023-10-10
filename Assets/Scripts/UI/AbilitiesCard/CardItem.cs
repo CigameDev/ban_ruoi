@@ -19,7 +19,7 @@ public class CardItem : MonoBehaviour
         btnSelect.onClick.AddListener(OnSelected);
     }
 
-    void UpdateUI(AbilityItem item)
+    public void UpdateUI(AbilityItem item)
     {
         _item = item;
         abilityName.text = item.name;
@@ -29,6 +29,7 @@ public class CardItem : MonoBehaviour
     void OnSelected()
     {
         UIManager.Instance.SetPlayerControll(true);
+        Manager.Instance.UpdateSelectedAbilities(_item);
         MessageDispatcher.SendMessage(EventsMessages.PLAY_WAVE_START, 0f);
     }
 }

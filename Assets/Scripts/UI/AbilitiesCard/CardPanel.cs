@@ -8,36 +8,119 @@ using com.ootii.Messages;
 public class CardPanel : MonoBehaviour
 {
     [SerializeField] List<CardItem> cardItems;
-    [SerializeField] 
+
+    [SerializeField] Button btnReRoll;
+
+    [SerializeField] Button btnShowListAbilities;
+
+    [SerializeField] GameObject abilitiesPanel;
+
+    [SerializeField] Transform abilitiesWrapper;
+
+    [SerializeField] GameObject abilityPrefab;
+
+    [SerializeField] Button toolTipBg;
+
+    [SerializeField] TMP_Text textDes;
+
+    [SerializeField] Button listBg;
+
+    private List<AbilityItem> threeAbilities = new();
+
+    private List<SelectedAbilityItem> listSelectedAbilities = new();
+
     // Start is called before the first frame update
     void Start()
     {
-        
+        btnReRoll.onClick.AddListener(OnReRoll);
+        btnShowListAbilities.onClick.AddListener(OnShowListAbilities);
+        toolTipBg.onClick.AddListener(OnToolTipClick);
+        listBg.onClick.AddListener(OnBgClick);
     }
 
     void OnEnable()
     {
-        
+        MessageDispatcher.AddListener(EventsMessages.CHECK_SELECTED_ITEM_INFO, OnCheckSelectedItem);
     }
 
     private void OnDisable()
     {
-        
+        MessageDispatcher.RemoveListener(EventsMessages.CHECK_SELECTED_ITEM_INFO, OnCheckSelectedItem);
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+
     }
 
     public void Show()
     {
         gameObject.SetActive(true);
+        StartCoroutine("GetAbilities");
+
+    }
+
+    private IEnumerator GetAbilities()
+    {
+        Manager.Instance.GetAbilitiesFromPool();
+        yield return new WaitUntil(() => Manager.Instance.AvailableAbilities().Count == 3);
+        threeAbilities = Manager.Instance.AvailableAbilities();
+        UpdateUI();
     }
 
     public void Hide()
     {
+        Manager.Instance.ClearAbilitiesList();
         gameObject.SetActive(false);
+    }
+
+    public void UpdateUI()
+    {
+        for (var i = 0; i < cardItems.Count; i++)
+        {
+            cardItems[i].UpdateUI(threeAbilities[i]);
+        }
+    }
+
+    public void OnReRoll()
+    {
+        Manager.Instance.ReRoll();
+        StartCoroutine("GetAbilities");
+    }
+
+    public void OnShowListAbilities()
+    {
+        var selectedAbilities = Manager.Instance.GetSelectedAbilities();
+        abilitiesPanel.SetActive(true);
+        for (var i = 0; i < selectedAbilities.Count; i++)
+        {
+            if (i >= listSelectedAbilities.Count)
+            {
+                var itemObj = Instantiate(abilityPrefab, abilitiesWrapper);
+                itemObj.SetActive(true);
+                if (itemObj.TryGetComponent(out SelectedAbilityItem item))
+                {
+                    item.UpdateUI(selectedAbilities[i]);
+                    listSelectedAbilities.Add(item);
+                }
+            }
+        }
+    }
+
+    private void OnCheckSelectedItem(IMessage msg) {
+        AbilityItem ability = (AbilityItem)msg.Data;
+        toolTipBg.gameObject.SetActive(true);
+        textDes.text = $"{ability.description}";
+    }
+
+    private void OnToolTipClick()
+    {
+        toolTipBg.gameObject.SetActive(false);
+    }
+
+    private void OnBgClick()
+    {
+        abilitiesPanel.SetActive(false);
     }
 }

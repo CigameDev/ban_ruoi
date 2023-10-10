@@ -142,7 +142,7 @@ namespace Game02ToolEditor
             var found = _mapData.waveIds.FindIndex(i => i == wave.id);
             if (found > -1)
             {
-                _mapData = null;
+                //_mapData = null;
                 _mapData.waveIds.RemoveAt(found);
                 Save();
             }
