@@ -143,4 +143,9 @@ public abstract class UbhBaseShot : UbhMonoBehaviour
 		}
 		UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(goBullet);
 	}
+
+	public virtual void SetBulletPrefab(GameObject obj)
+    {
+		_BulletPrefab = obj;
+    }
 }

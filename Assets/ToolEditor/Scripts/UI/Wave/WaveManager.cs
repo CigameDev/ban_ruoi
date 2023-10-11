@@ -84,7 +84,8 @@ namespace Game02ToolEditor.Wave {
         public void Load()
         {
             var waves = new Waves();
-            _waves = dataManager.Load(waves);
+            //_waves = dataManager.Load(waves);
+            _waves = dataManagerJson.Load(waves);
         }
 
         public WaveData GetWaveData()

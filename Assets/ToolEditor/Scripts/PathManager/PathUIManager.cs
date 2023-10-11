@@ -48,6 +48,10 @@ namespace Game02ToolEditor
 
         public TMP_InputField inputLoopSpeed;
 
+        public TMP_InputField inputTotalTime;
+
+        public TMP_InputField inputTotalLoopTime;
+
         [Header("External Panel")]
 
         public PathToolEdior pathToolEditor;
@@ -139,6 +143,8 @@ namespace Game02ToolEditor
             pathData.loopStartIndex = int.Parse(inputLoopPoint.text);
             pathData.loopSpeed = float.Parse(inputLoopSpeed.text);
             pathData.isLoop = pathData.loopStartIndex > 0 ? true : false;
+            pathData.totalTime = float.Parse(inputTotalTime.text);
+            pathData.totalLoopTime = float.Parse(inputTotalLoopTime.text);
             var found = DataManagerLocal.Instance.savePaths.paths != null?DataManagerLocal.Instance.savePaths.paths.Find(p => p.id == pathData.id):null;
             if (found != null)
             {
@@ -148,13 +154,16 @@ namespace Game02ToolEditor
                 found.loopStartIndex = int.Parse(inputLoopPoint.text);
                 found.loopSpeed = float.Parse(inputLoopSpeed.text);
                 found.isLoop = found.loopStartIndex > 0 ? true : false;
+                found.totalTime = float.Parse(inputTotalTime.text);
+                found.totalLoopTime = float.Parse(inputTotalLoopTime.text);
                 pathsPanel.UpdateItemUI(found);
             } else
             {
                 if (DataManagerLocal.Instance.savePaths.paths == null) DataManagerLocal.Instance.savePaths.paths = new List<PathData>();
                 DataManagerLocal.Instance.savePaths.paths.Insert(0,pathData);
                 pathsPanel.UpdateNewItem(pathData);
-                DataManagerLocal.Instance.savePaths.curId = lastId;
+                DataManagerLocal.Instance.savePaths.curId = lastId + 1;
+                Debug.Log(++lastId);
             }
             
             DataManagerLocal.Instance.Save();
@@ -178,6 +187,8 @@ namespace Game02ToolEditor
             inputLoopPoint.text = _path.loopStartIndex.ToString();
             inputLoopSpeed.text = _path.loopSpeed.ToString();
             inputPathId.text = _path.id.ToString();
+            inputTotalTime.text = _path.totalTime.ToString();
+            inputTotalLoopTime.text = _path.totalLoopTime.ToString();
             pointPanel.OnSetPathfromUI(data);
         }
 
@@ -217,6 +228,7 @@ namespace Game02ToolEditor
             {
                 inputPathName.text = $"{pathNameParts[0]}-Dup ({ maxIndex})"; 
             }
+            Debug.Log(DataManagerLocal.Instance.savePaths.curId.ToString());
             var lastId = !string.IsNullOrEmpty(DataManagerLocal.Instance.savePaths.curId.ToString()) ? DataManagerLocal.Instance.savePaths.curId : -1;
             inputPathId.text = $"{++lastId}";
             OnSaveClicked();

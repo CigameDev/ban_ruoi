@@ -188,6 +188,10 @@ public class EnemyController : MonoBehaviour
 		genEnemy.UpdateListEnemies(this);
 		base.transform.DOKill();
 		base.gameObject.Recycle();
+		if (_Hp <= 0f)
+		{
+			explosion.Spawn(objectPool, base.transform.position);
+		}
 		return;
 		countCoin = -1;
 		if (_Hp <= 0f)
@@ -321,24 +325,33 @@ public class EnemyController : MonoBehaviour
 		}
 
 		speedMove = 0f;
-		for (int i = 0; i < _pathData.points.Count; i++)
-		{
-			speedMove += _pathData.points[i].speed;
-		}
-		if (_waveData != null)
-		{
-			if (_waveData.isPre)
+		Tween tween;
+		if (_pathData.totalTime > 0)
+        {
+			speedMove = _pathData.totalTime;
+			tween = base.transform.DOPath(listPath.ToArray(), speedMove, PathType.CatmullRom, PathMode.TopDown2D).SetEase(Ease.Linear);
+		} else
+        {
+			for (int i = 0; i < _pathData.points.Count; i++)
 			{
-				var des = GetPositionInFormation();
-				var desOffset = des - listPath[listPath.Count - 1];
-				for (int i = 0; i < listPath.Count; i++)
+				speedMove += _pathData.points[i].speed;
+			}
+			if (_waveData != null)
+			{
+				if (_waveData.isPre)
 				{
-					listPath[i] = listPath[i] + desOffset;
+					var des = GetPositionInFormation();
+					var desOffset = des - listPath[listPath.Count - 1];
+					for (int i = 0; i < listPath.Count; i++)
+					{
+						listPath[i] = listPath[i] + desOffset;
+					}
 				}
 			}
+
+			tween = base.transform.DOPath(listPath.ToArray(), speedMove, PathType.CatmullRom, PathMode.TopDown2D).SetEase(Ease.Linear).OnWaypointChange(TweenChangeSpeed);
+			
 		}
-		
-		Tween tween = base.transform.DOPath(listPath.ToArray(), speedMove, PathType.CatmullRom, PathMode.TopDown2D).SetEase(Ease.Linear).OnWaypointChange(TweenChangeSpeed);
 		doPathTween = tween;
 		//BossController x = UnityEngine.Object.FindObjectOfType<BossController>();
 
@@ -465,10 +478,17 @@ public class EnemyController : MonoBehaviour
 		{
 			speedMove += listPointsLoop[i].speed;
 		}
-		Tween tween = base.transform.DOPath(listPathLoop.ToArray(), speedMove, PathType.CatmullRom, PathMode.TopDown2D).SetEase(Ease.Linear).SetLookAt(0.001f);
-        doPathTween = tween;
-		doPathTween.OnWaypointChange(TweenChangeSpeedLoop);
-		tween.OnComplete(DoLoopPath);
+		if(_pathData.totalLoopTime > 0)
+        {
+			Tween tween = base.transform.DOPath(listPathLoop.ToArray(), _pathData.totalLoopTime, PathType.CatmullRom, PathMode.TopDown2D).SetEase(Ease.Linear).SetLookAt(0.001f).SetLoops(-1);
+		}
+        else
+        {
+			Tween tween = base.transform.DOPath(listPathLoop.ToArray(), speedMove, PathType.CatmullRom, PathMode.TopDown2D).SetEase(Ease.Linear).SetLookAt(0.001f);
+			doPathTween = tween;
+			doPathTween.OnWaypointChange(TweenChangeSpeedLoop);
+			tween.OnComplete(DoLoopPath);
+		}
 	}
 
 	private void TweenChangeSpeedLoop(int index)

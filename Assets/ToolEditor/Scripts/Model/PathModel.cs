@@ -22,6 +22,8 @@ namespace Game02ToolEditor
         public string name;
         public string imagePath;
         public Sprite thumbnail;
+        public float totalTime;
+        public float totalLoopTime;
     }
 
     [Serializable]

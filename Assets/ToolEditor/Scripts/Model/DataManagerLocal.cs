@@ -59,13 +59,14 @@ namespace Game02ToolEditor
         public void Save()
         {
             dataManagerJson.Save(saveData);
-            dataManager.Save(saveData);
+            //dataManager.Save(saveData);
         }
 
         public void Load()
         {
             var data = new SaveData();
-            saveData = dataManager.Load(data);
+            //saveData = dataManager.Load(data);
+            saveData = dataManagerJson.Load(data);
         }
 
         public SavedPaths GetPaths()

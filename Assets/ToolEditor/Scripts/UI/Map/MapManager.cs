@@ -11,7 +11,7 @@ namespace Game02ToolEditor
     {
         private static MapManager instance = null;
 
-        private Maps _maps;
+        private Maps _maps = null;
         public MapData _mapData { get; private set; }
         public WaveData _waveData { get; private set; }
         private string file = "map.txt";
@@ -66,7 +66,7 @@ namespace Game02ToolEditor
             Load();
             EventDispatcher.RegisterListener(EventMessages.ON_LOAD_MAP_COMPLETE);
             //EventDispatcher.AddListener(EventMessages.UPDATE_PATH_IN_WAVE, OnUpdatePathFromUI);
-            GameServiceManager.Instance.EventOnGetMapSuccess += OnGetMapDataSuccess;
+            //GameServiceManager.Instance.EventOnGetMapSuccess += OnGetMapDataSuccess;
             StartCoroutine("LoadData");
         }
 
@@ -83,13 +83,15 @@ namespace Game02ToolEditor
         public void Save()
         {
             dataManagerJson.Save(_maps);
-            dataManager.Save(_maps);
+            //dataManager.Save(_maps);
         }
 
         public void Load()
         {
             var maps = new Maps();
-            _maps = dataManager.Load(maps);
+            //_maps = dataManager.Load(maps);
+            _maps = dataManagerJson.Load(maps);
+            Debug.Log(_maps.curWaveId);
         }
 
         public void AddNewMap(MapData map)
@@ -102,7 +104,7 @@ namespace Game02ToolEditor
 
         public Maps GetMaps()
         {
-            return _maps;
+            return this._maps;
         }
 
         public void SetCurMap(MapData map)

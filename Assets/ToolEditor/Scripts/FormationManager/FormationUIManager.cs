@@ -119,7 +119,7 @@ namespace Game02ToolEditor
                 if (DataManagerLocal.Instance.savedFormations.formations == null) DataManagerLocal.Instance.savedFormations.formations = new List<FormationData>();
                 DataManagerLocal.Instance.savedFormations.formations.Insert(0, formationData);
                 formationList.UpdateNewItem(formationData); // List Formation
-                DataManagerLocal.Instance.savedFormations.curId = lastId;
+                DataManagerLocal.Instance.savedFormations.curId = lastId + 1;
             }
 
             DataManagerLocal.Instance.Save();
@@ -192,7 +192,7 @@ namespace Game02ToolEditor
             string[] pathNameParts = _formation.name.Split("-Dup");
             if (isDup)
             {
-                var found = DataManagerLocal.Instance.savePaths.paths.FindAll(p => Regex.IsMatch(p.name, pathNameParts[0] + @"-Dup"));
+                var found = DataManagerLocal.Instance.savedFormations.formations.FindAll(p => Regex.IsMatch(p.name, pathNameParts[0] + @"-Dup"));
                 if (found.Count >= 1) maxIndex = found.Count;
             }
 

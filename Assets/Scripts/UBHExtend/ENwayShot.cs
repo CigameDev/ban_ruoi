@@ -20,6 +20,10 @@ public class ENwayShot : UbhBaseShot
 
 	public int upgradeLevel;
 
+	public bool isRightSide;
+
+	public bool isLeftSide;
+
 	protected override void Awake()
 	{
 		base.Awake();
@@ -56,6 +60,16 @@ public class ENwayShot : UbhBaseShot
 				}*/
 				float baseAngle = (_WayNum % 2 != 0) ? _CenterAngle : (_CenterAngle - _BetweenAngle / 2f);
 				var angle = UbhUtil.GetShiftedAngle(wayIndex, baseAngle, _BetweenAngle);
+                if (isRightSide)
+                {
+					angle = UbhUtil.GetShiftedAngleRight(wayIndex, baseAngle, _BetweenAngle);
+				}
+
+                if (isLeftSide)
+                {
+					angle = UbhUtil.GetShiftedAngleLeft(wayIndex, baseAngle, _BetweenAngle);
+                }
+
                 GameObject prefab;
 				if ((upgradeLevel == 4 || upgradeLevel == 7) && angle == 0)
 				{
@@ -63,6 +77,11 @@ public class ENwayShot : UbhBaseShot
 				} else
                 {
 					prefab = null;
+                }
+
+				if(upgradeLevel == 7 && Mathf.Floor((wayIndex + 1)/2) == Mathf.Floor(upgradeLevel/2))
+                {
+					prefab = _mediumBulletSprite;
                 }
 
 				UbhBullet bullet = GetBullet(base.transform.position, base.transform.rotation, false, prefab);
@@ -74,7 +93,7 @@ public class ENwayShot : UbhBaseShot
 				
 				
 				
-				ShotBullet(angle: UbhUtil.GetShiftedAngle(wayIndex, baseAngle, _BetweenAngle), bullet: bullet, speed: _BulletSpeed);
+				ShotBullet(angle: angle, bullet: bullet, speed: _BulletSpeed);
 				AutoReleaseBulletGameObject(bullet.gameObject);
 				wayIndex++;
 			}

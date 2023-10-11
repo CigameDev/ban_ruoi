@@ -92,6 +92,10 @@ public class PlaneController : MonoBehaviour
 	[Header("Attack Partern Prefab")]
 	public GameObject spreadPartern;
 
+	public GameObject twistPartern;
+
+	public AtkParternController atkParternController;
+
 	private float height;
 
 	private float width;
@@ -118,6 +122,7 @@ public class PlaneController : MonoBehaviour
 		Vector3 vector4 = Camera.main.ScreenToWorldPoint(new Vector3(0f, 0f, 0f));
 		width = x2 - vector4.x;
 		genEnemy = GameObject.FindGameObjectWithTag("GenEnemy");
+		UpdateAtkPartern(PlaneAttackPartern.Twist);
 	}
 
 	private void Update()
@@ -370,25 +375,25 @@ public class PlaneController : MonoBehaviour
 	public void SetShoot(bool canShoot = true)
 	{
 		GameObject[] lvPlayers = LvPlayers;
-		/*foreach (GameObject gameObject in lvPlayers)
-		{
-			if (gameObject.name.Contains(string.Empty + lv))
-			{
-				gameObject.SetActive(value: true);
-				UbhShotCtrl[] componentsInChildren = gameObject.GetComponentsInChildren<UbhShotCtrl>();
-				UbhShotCtrl[] array = componentsInChildren;
-				foreach (UbhShotCtrl ubhShotCtrl in array)
-				{
-					if (canShoot) ubhShotCtrl.StartShotRoutine();
-					else ubhShotCtrl.StopShotRoutine();
-				}
-			}
-			else
-			{
-				gameObject.SetActive(value: false);
-			}
-		}*/
-	}
+        foreach (GameObject gameObject in lvPlayers)
+        {
+            if (gameObject.name.Contains(string.Empty + lv))
+            {
+                gameObject.SetActive(value: true);
+                UbhShotCtrl[] componentsInChildren = gameObject.GetComponentsInChildren<UbhShotCtrl>();
+                UbhShotCtrl[] array = componentsInChildren;
+                foreach (UbhShotCtrl ubhShotCtrl in array)
+                {
+                    if (canShoot) ubhShotCtrl.StartShotRoutine();
+                    else ubhShotCtrl.StopShotRoutine();
+                }
+            }
+            else
+            {
+                gameObject.SetActive(value: false);
+            }
+        }
+    }
 
 	public void SetShield()
 	{
@@ -553,7 +558,7 @@ public class PlaneController : MonoBehaviour
 		return lv;
     }
 
-	public void UpdateAtkPartern(PlaneAttackPartern partern)
+	public void UpdateAtkPartern(PlaneAttackPartern partern = PlaneAttackPartern.undefined)
     {
 		planeATKPartern = partern;
         switch (planeATKPartern)
@@ -561,8 +566,11 @@ public class PlaneController : MonoBehaviour
 			case PlaneAttackPartern.Spread:
 				SetSpreadPartern();
 				break;
+			case PlaneAttackPartern.Twist:
+				SetTwistPartern();
+				break;
 			default:
-				SetSpreadPartern();
+				SetTwistPartern();
 				break;
         }
     }
@@ -577,11 +585,32 @@ public class PlaneController : MonoBehaviour
 				gameObject.SetActive(value: false);
 			}
 		}
-		var spreadObj = Instantiate(spreadPartern, transform);
-		var spreadController = spreadObj.GetComponent<SpreadController>();
-		spreadController.UpdateLevel(lv);
-		//bulletSpread.SetActive(value: true);
-		//bulletSpread.GetComponent<UbhShotCtrl>().StartShotRoutine();
+		if(atkParternController == null)
+        {
+			var spreadObj = Instantiate(spreadPartern, transform);
+			atkParternController = spreadObj.GetComponent<SpreadController>();
+		}
+		
+		atkParternController.UpdateLevel(lv);
+	}
+
+	private void SetTwistPartern()
+    {
+		GameObject[] lvPlayers = LvPlayers;
+		foreach (GameObject gameObject in lvPlayers)
+		{
+			if (!gameObject.tag.Equals("Particles"))
+			{
+				gameObject.SetActive(value: false);
+			}
+		}
+		if (atkParternController == null)
+		{
+			var spreadObj = Instantiate(twistPartern, transform);
+			atkParternController = spreadObj.GetComponent<TwistController>();
+		}
+
+		atkParternController.UpdateLevel(7);
 	}
 }
 

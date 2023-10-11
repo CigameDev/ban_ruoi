@@ -60,8 +60,7 @@ public class Manager : MonoBehaviour
 			poolHigh = listAbilities.FindAll(a => a.piority == AbilityPiority.High);
 			poolHighest = listAbilities.FindAll(a => a.piority == AbilityPiority.Highest);
 		}
-
-    }
+	}
 
 	public AbilityItem RandomAbility()
     {
