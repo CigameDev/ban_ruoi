@@ -326,6 +326,18 @@ public class EnemyController : MonoBehaviour
 
 		speedMove = 0f;
 		Tween tween;
+		if (_waveData != null)
+		{
+			if (_waveData.isPre)
+			{
+				var des = GetPositionInFormation();
+				var desOffset = des - listPath[listPath.Count - 1];
+				for (int i = 0; i < listPath.Count; i++)
+				{
+					listPath[i] = listPath[i] + desOffset;
+				}
+			}
+		}
 		if (_pathData.totalTime > 0)
         {
 			speedMove = _pathData.totalTime;
@@ -336,18 +348,7 @@ public class EnemyController : MonoBehaviour
 			{
 				speedMove += _pathData.points[i].speed;
 			}
-			if (_waveData != null)
-			{
-				if (_waveData.isPre)
-				{
-					var des = GetPositionInFormation();
-					var desOffset = des - listPath[listPath.Count - 1];
-					for (int i = 0; i < listPath.Count; i++)
-					{
-						listPath[i] = listPath[i] + desOffset;
-					}
-				}
-			}
+			
 
 			tween = base.transform.DOPath(listPath.ToArray(), speedMove, PathType.CatmullRom, PathMode.TopDown2D).SetEase(Ease.Linear).OnWaypointChange(TweenChangeSpeed);
 			

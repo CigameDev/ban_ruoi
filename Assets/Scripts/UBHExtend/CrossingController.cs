@@ -1,0 +1,102 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class CrossingController : AtkParternController
+{
+    [SerializeField] List<UbhShotCtrl> bulletSlots;
+
+    [SerializeField] UbhShotCtrl bulletSlotLinear;
+
+    [SerializeField] private GameObject bulletMediumLinear;
+
+    [SerializeField] private GameObject bulletMediumCross;
+    [SerializeField] private GameObject bulletMediumCrossR;
+
+    [SerializeField] private float targetOffset;
+
+    private List<EHomingShot> homingShots = new();
+
+    // Start is called before the first frame update
+    void Start()
+    {
+        for (var i = 0; i < bulletSlots.Count; i++)
+        {
+            if (bulletSlots[i]._ShotList[0]._ShotObj.TryGetComponent(out EHomingShot homingShot))
+            {
+                homingShots.Add(homingShot);
+            }
+        }
+    }
+
+    // Update is called once per frame
+    public override void UpdateLevel(int level)
+    {
+        base.UpdateLevel(level);
+        homingShots.Clear();
+        for (var i = 0; i < bulletSlots.Count; i++)
+        {
+            if (bulletSlots[i]._ShotList[0]._ShotObj.TryGetComponent(out EHomingShot homingShot))
+            {
+                homingShots.Add(homingShot);
+            }
+        }
+        homingShots[0].SetCurveOffset(new Vector3(-2f, -2f, 0));
+        homingShots[1].SetCurveOffset(new Vector3(-2f, -2f, 0));
+        homingShots[2].SetCurveOffset(new Vector3(-3f, -3f, 0));
+        homingShots[3].SetCurveOffset(new Vector3(-3f, -3f, 0));
+        homingShots[4].SetCurveOffset(new Vector3(-4f, -2f, 0));
+        homingShots[5].SetCurveOffset(new Vector3(-4f, -2f, 0));
+
+        var linearShot = bulletSlotLinear._ShotList[0]._ShotObj.GetComponent<UbhLinearShot>();
+        switch (level)
+        {
+            case 1:
+            default:
+                break;
+            case 2:
+                homingShots[0].SetBulletPrefab(bulletMediumCross);
+                break;
+            case 3:
+                homingShots[0].SetBulletPrefab(bulletMediumCross);
+                homingShots[1].SetBulletPrefab(bulletMediumCrossR);
+                break;
+            case 4:
+                bulletSlots[2].gameObject.SetActive(true);
+                bulletSlots[3].gameObject.SetActive(true);
+
+                
+                break;
+
+            case 5:
+                homingShots[0].SetBulletPrefab(bulletMediumCross);
+                homingShots[1].SetBulletPrefab(bulletMediumCross);
+                bulletSlots[2].gameObject.SetActive(true);
+                bulletSlots[3].gameObject.SetActive(true);
+
+                homingShots[2].SetBulletPrefab(bulletMediumCross);
+                break;
+            case 6:
+                homingShots[0].SetBulletPrefab(bulletMediumCross);
+                homingShots[1].SetBulletPrefab(bulletMediumCrossR);
+                bulletSlots[2].gameObject.SetActive(true);
+                bulletSlots[3].gameObject.SetActive(true);
+
+                homingShots[2].SetBulletPrefab(bulletMediumCross);
+                homingShots[3].SetBulletPrefab(bulletMediumCrossR);
+                break;
+
+            case 7:
+                homingShots[0].SetBulletPrefab(bulletMediumCross);
+                homingShots[1].SetBulletPrefab(bulletMediumCrossR);
+                bulletSlots[2].gameObject.SetActive(true);
+                bulletSlots[3].gameObject.SetActive(true);
+                bulletSlots[4].gameObject.SetActive(true);
+                bulletSlots[5].gameObject.SetActive(true);
+               
+                homingShots[2].SetBulletPrefab(bulletMediumCross);
+                homingShots[3].SetBulletPrefab(bulletMediumCrossR);
+                break;
+        }
+    }
+}

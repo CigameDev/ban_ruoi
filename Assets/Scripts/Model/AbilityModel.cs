@@ -28,11 +28,12 @@ public class AbilityItem
     public string sprite;
     public Sprite imageSprite;
     public string description;
-    public int[] requredId;
+    public int[] requiredId;
     public int limit;
     public int unlockAt;
     public AbilityPiority piority;
     public string tag;
+    public AbilityTags abilityTag;
     public string nameCodeI2;
     public PlaneAttackPartern atkPartern;
 }

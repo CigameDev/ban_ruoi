@@ -57,6 +57,7 @@ public class CardPanel : MonoBehaviour
     public void Show()
     {
         gameObject.SetActive(true);
+        Manager.Instance.ReRoll();
         StartCoroutine("GetAbilities");
 
     }

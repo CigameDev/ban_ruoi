@@ -12,6 +12,10 @@ public class Manager : MonoBehaviour
 	
 	public bool isEndGame;
 
+	[Header("Ability Categories")]
+
+	[SerializeField] private CategoryPowerUp powerUpCategory;
+
 	private List<AbilityItem> listAbilities;
 
 	private List<AbilityItem> threeAbilities = new();
@@ -63,7 +67,7 @@ public class Manager : MonoBehaviour
 	}
 
 	public AbilityItem RandomAbility()
-    {
+	{
 		double low = 0.4f;
 		double medium = 0.3f;
 		double high = 0.2f;
@@ -80,7 +84,7 @@ public class Manager : MonoBehaviour
 			{
 				Debug.Log("Low Pool");
 				pool = poolLow;
-				break;				
+				break;
 			}
 
 			else if (randomNumber <= low + medium)
@@ -96,7 +100,7 @@ public class Manager : MonoBehaviour
 				pool = poolHigh;
 				break;
 			} else
-            {
+			{
 				Debug.Log("Highest Pool");
 				pool = poolHighest;
 				break;
@@ -105,22 +109,34 @@ public class Manager : MonoBehaviour
 		if (pool.Count <= 0) return RandomAbility();
 		if (UpgradeLevel == 2) pool = listAtkParterns; // Get list atk parterns to random at level 2
 		var randomItem = randomInPool.Next(0, pool.Count);
+		// Check required
+		var ability = pool[randomItem];
+		
+		CheckRequiredIds(ability);
 		return pool[randomItem];
 	}
 
 	public List<AbilityItem> GetAbilitiesFromPool()
     {
+		if(UpgradeLevel > 2)
+        {
+			threeAbilities.Add(listAbilities[0]);
+			cacheAbilities.Add(listAbilities[0].id);
+		}
 		if(threeAbilities.Count < 3)
         {
 			var ability = RandomAbility();
 			var found = threeAbilities.Find(a => a.id == ability.id);
-			var selected = selectedAbilities.Find(a => a.id == ability.id);
+			var selected = selectedAbilities.FindAll(a => a.id == ability.id);
 			if (cacheAbilities.Count > listAbilities.Count - 3 || cacheAbilities.Count > listAtkParterns.Count - 3) cacheAbilities.Clear();
 			var checkCache = cacheAbilities.FindIndex(i => i == ability.id);
-			if (found == null && selected == null && !string.IsNullOrEmpty(ability.name.ToString()) && checkCache <= -1)
+			if (found == null && !string.IsNullOrEmpty(ability.name.ToString()) && checkCache <= -1)
 			{
-				threeAbilities.Add(ability);
-				cacheAbilities.Add(ability.id);
+				if (selected.Count == 0 || (ability.limit > 0 && ability.limit <= selected.Count))
+                {
+					threeAbilities.Add(ability);
+					cacheAbilities.Add(ability.id);
+				}
 			}
 			return GetAbilitiesFromPool();
 		} else
@@ -128,6 +144,24 @@ public class Manager : MonoBehaviour
 			return threeAbilities;
 		}
     }
+
+	private void CheckRequiredIds(AbilityItem ability)
+    {
+		var requiredIds = ability.requiredId;
+		if (requiredIds.Length <= 0) return;
+		bool found = false;
+
+		for (var i = 0; i < requiredIds.Length; i++)
+		{
+			var selected = selectedAbilities.Find(a => a.id == requiredIds[i]);
+			if (selected != null)
+			{
+				found = true;
+				break;
+			}
+		}
+		if (!found) RandomAbility();
+	}
 
 	public void ClearAbilitiesList() {
 		threeAbilities.Clear();
@@ -141,6 +175,14 @@ public class Manager : MonoBehaviour
 		
 		// check ability tag and move update piority
 		var tag = ability.tag;
+		var abilityCategory = ability.abilityTag;
+
+        switch (abilityCategory)
+        {
+			case AbilityTags.PowerUp:
+				powerUpCategory.ApplyAbility(ability);
+				break;
+        }
 
 		if (string.IsNullOrEmpty(tag)) return;
 		var piority = ability.piority;
@@ -188,4 +230,20 @@ public class Manager : MonoBehaviour
     {
 		return selectedAbilities;
     }
+}
+
+public enum AbilityTags
+{
+	AttackPartern,
+	PowerUp,
+	Blast,
+	Gather,
+	BulletMod,
+	Star,
+	Guardian,
+	Meteor,
+	Stacking,
+	ReactiveArmor,
+	Missle,
+	Special
 }

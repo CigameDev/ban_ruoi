@@ -1,3 +1,4 @@
+using Spine.Unity;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -94,11 +95,20 @@ public class PlaneController : MonoBehaviour
 
 	public GameObject twistPartern;
 
+	public GameObject crossingPartern;
+
 	public AtkParternController atkParternController;
+
+	[Header("Anim")]
+
+	public SkeletonAnimation animController;
+	private Spine.AnimationState animState;
 
 	private float height;
 
 	private float width;
+
+	private bool turning;
 
 	public static PlaneController Instance
 	{
@@ -123,8 +133,9 @@ public class PlaneController : MonoBehaviour
 		width = x2 - vector4.x;
 		genEnemy = GameObject.FindGameObjectWithTag("GenEnemy");
 		UpdateAtkPartern(PlaneAttackPartern.Twist);
+		animState = animController.AnimationState;
 	}
-
+	
 	private void Update()
 	{
 		if (isCountDown)
@@ -224,6 +235,33 @@ public class PlaneController : MonoBehaviour
 			{
 				a.x = (0f - width) / 2f + 0.25f;
 			}
+
+            if (a.x > (0f - width) / 2f + 0.25f && a.x < -0.25f)
+            {
+                if (!turning)
+                {
+					turning = true;
+					animState.SetAnimation(0, "lean_left", false);
+					animState.AddAnimation(0, "idle", true, 0);
+				}
+				
+			}
+
+			if (a.x > -0.25f && a.x < 0.25f)
+            {
+				turning = false;
+            }
+
+				if (a.x < width / 2f + 0.25f && a.x > 0.25f)
+            {
+				if (!turning)
+				{
+					turning = true;
+					animState.SetAnimation(0, "lean_right", false);
+					animState.AddAnimation(0, "idle", true, 0);
+				}
+			}
+
 			if (a.x > width / 2f - 0.25f)
 			{
 				a.x = width / 2f - 0.25f;
@@ -272,6 +310,8 @@ public class PlaneController : MonoBehaviour
 			if (position.x < (0f - width) / 2f + 0.5f)
 			{
 				position.x = (0f - width) / 2f + 0.5f;
+				Debug.Log("lean_left");
+				animState.SetAnimation(0, "lean_left", false);
 			}
 			if (position.x > width / 2f - 0.5f)
 			{
@@ -310,11 +350,13 @@ public class PlaneController : MonoBehaviour
 	public void AddUpLvItem()
 	{
 		lv++;
-		if (lv > 7)
+		if (lv > maxLevel)
 		{
-			lv = 7;
+			lv = maxLevel;
 		}
-		SetShoot();
+		//SetShoot();
+		if (atkParternController != null) atkParternController.UpdateLevel(7);
+		else SetShoot();
 	}
 
 	public void AddCoin(int money)
@@ -374,6 +416,7 @@ public class PlaneController : MonoBehaviour
 
 	public void SetShoot(bool canShoot = true)
 	{
+		if (atkParternController != null) return;
 		GameObject[] lvPlayers = LvPlayers;
         foreach (GameObject gameObject in lvPlayers)
         {
@@ -560,42 +603,25 @@ public class PlaneController : MonoBehaviour
 
 	public void UpdateAtkPartern(PlaneAttackPartern partern = PlaneAttackPartern.undefined)
     {
+		SetShoot(false);
 		planeATKPartern = partern;
+		GameObject applyPartern;
         switch (planeATKPartern)
         {
 			case PlaneAttackPartern.Spread:
-				SetSpreadPartern();
+				applyPartern = spreadPartern;
 				break;
 			case PlaneAttackPartern.Twist:
-				SetTwistPartern();
+				applyPartern = twistPartern;
+				break;
+			case PlaneAttackPartern.Crossing:
+				applyPartern = crossingPartern;
 				break;
 			default:
-				SetTwistPartern();
+				applyPartern = twistPartern;
 				break;
         }
-    }
-	
-	private void SetSpreadPartern()
-    {
-		GameObject[] lvPlayers = LvPlayers;
-		foreach (GameObject gameObject in lvPlayers)
-		{
-			if (!gameObject.tag.Equals("Particles"))
-			{
-				gameObject.SetActive(value: false);
-			}
-		}
-		if(atkParternController == null)
-        {
-			var spreadObj = Instantiate(spreadPartern, transform);
-			atkParternController = spreadObj.GetComponent<SpreadController>();
-		}
-		
-		atkParternController.UpdateLevel(lv);
-	}
 
-	private void SetTwistPartern()
-    {
 		GameObject[] lvPlayers = LvPlayers;
 		foreach (GameObject gameObject in lvPlayers)
 		{
@@ -606,11 +632,13 @@ public class PlaneController : MonoBehaviour
 		}
 		if (atkParternController == null)
 		{
-			var spreadObj = Instantiate(twistPartern, transform);
-			atkParternController = spreadObj.GetComponent<TwistController>();
+			var spreadObj = Instantiate(applyPartern, transform);
+			atkParternController = spreadObj.GetComponent<AtkParternController>();
+			atkParternController.SetShoot();
+			
 		}
 
-		atkParternController.UpdateLevel(7);
+		atkParternController.UpdateLevel(1);
 	}
 }
 

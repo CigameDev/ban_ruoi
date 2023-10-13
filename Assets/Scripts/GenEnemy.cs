@@ -6,6 +6,7 @@ using Game02ToolEditor;
 using Game02ToolEditor.Wave;
 using System.Linq;
 using com.ootii.Messages;
+using Newtonsoft.Json;
 
 public class GenEnemy : MonoBehaviour
 {
@@ -400,9 +401,21 @@ public class GenEnemy : MonoBehaviour
 				{
 					listPath.Add(pathData.points[i].position + offset);
 				}
+				var spawnPoint = pathData.points[0].position;
+				if (waveData != null)
+				{
+					if (waveData.isPre)
+					{
+						var des = GetPositionInFormation(path.index, enemyIndex + 1);
+						var desOffset = des - (pathData.points[pathData.points.Count - 1].position + offset);
+						Debug.Log($"{pathData.points[0].position}");
+						spawnPoint = pathData.points[0].position + desOffset;
+						Debug.Log($"{des} {desOffset} {pathData.points[0].position}");
+					}
+				}
 				if (pathData.points != null && pathData.points.Count > 0)
 				{
-					var enemyObj = prefab.Spawn(base.transform, pathData.points[0].position + offset);
+					var enemyObj = prefab.Spawn(base.transform, spawnPoint + offset);
 					var enemy = enemyObj.GetComponent<EnemyController>();
 					enemy._waveData = waveData;
 					enemy.index = ++enemyIndex;
@@ -511,4 +524,44 @@ public class GenEnemy : MonoBehaviour
 		var foundIndex = listEnemies.FindIndex(e => e.pathIndex == enemy.pathIndex && e.index == enemy.index);
 		if(foundIndex > -1) listEnemies.RemoveAt(foundIndex);
     }
+
+	const float laneWidth = 5.625f;
+	private Vector3 GetPositionInFormation(int pathIndex, int index, int i = 0)
+	{
+		List<FormationInWave> listFormations = new();
+		if (waveData != null)
+		{
+			listFormations = waveData.formations;
+		}
+		if (listFormations == null || listFormations.Count <= 0)
+		{
+			return new Vector3();
+		}
+		var formation = listFormations[i];
+		FormationData data = formation.formationData;
+		var enemyGrid = JsonConvert.DeserializeObject<string[,]>(formation.enemyPositions);
+		var enemyPos = $"{ pathIndex }-{index}";
+		var colLength = enemyGrid.GetLength(0);
+		var rowLength = enemyGrid.GetLength(1);
+		var listSelectedEnemies = new List<EnemyGridCell>();
+		for (int x = 0; x < colLength; x++)
+		{
+			for (int y = 0; y < rowLength; y++)
+			{
+				if (!string.IsNullOrEmpty(enemyGrid[x, y]) || enemyGrid[x, y] != "0")
+				{
+					var cell = new EnemyGridCell(x, y, enemyGrid[x, y]);
+					listSelectedEnemies.Add(cell);
+				}
+			}
+		}
+		var enemyCell = listSelectedEnemies.Find(c => c.enemyPos == enemyPos);
+		if (enemyCell == null) return new Vector3(0, 0, 0);
+		var cellWidth = laneWidth / colLength;
+		var destination = new Vector3(-laneWidth / 2 + cellWidth * (enemyCell.col), 5 - (cellWidth * (enemyCell.row)), 0f);
+		destination += new Vector3(cellWidth / 2, 0, 0);
+		var offset = WaveManager.Instance.GetPreviewPanelOffset();
+		destination += offset;
+		return destination;
+	}
 }
