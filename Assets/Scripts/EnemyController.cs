@@ -1,3 +1,4 @@
+using com.ootii.Messages;
 using DG.Tweening;
 using Game02ToolEditor;
 using Game02ToolEditor.Wave;
@@ -6,7 +7,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class EnemyController : MonoBehaviour
+public class EnemyController : BaseEnemy
 {
 	public Sprite[] spriteEnemy;
 
@@ -17,10 +18,6 @@ public class EnemyController : MonoBehaviour
 	public bool canMove;
 
 	public TypePath typePath = TypePath.path;
-
-	public float maxHp;
-
-	public float _Hp;
 
 	public bool isBoss;
 
@@ -78,6 +75,9 @@ public class EnemyController : MonoBehaviour
 
 	private List<Vector3> listPathLoop;
 	private List<PointData> listPointsLoop;
+
+	private List<WeaponEffect> listOppositeEffect;
+
 	private void Awake()
 	{
 		Vector3 vector = Camera.main.ScreenToWorldPoint(new Vector3(Screen.height, 0f, 0f));
@@ -158,7 +158,10 @@ public class EnemyController : MonoBehaviour
 				BulletController component = c.GetComponent<BulletController>();
 				HitEnemy(component._Power);
 			}
-		}
+		} else if (c.tag.Equals("Blast"))
+        {
+			TakeEffect(c.GetComponent<BlastEffect>().weaponEffect);
+        }
 	}
 
 	public void HitEnemy(float power)
@@ -174,6 +177,7 @@ public class EnemyController : MonoBehaviour
 		}
 		else
 		{
+			if (dmgMultiplier > 0) power += power * dmgMultiplier;
 			_Hp -= power;
 			if (_Hp <= 0f)
 			{
@@ -181,6 +185,28 @@ public class EnemyController : MonoBehaviour
 			}
 		}
 	}
+
+	public void TakeEffect(WeaponEffect effect)
+    {
+
+        switch (effect)
+        {
+			case WeaponEffect.Slow:
+
+				break;
+			case WeaponEffect.Frozen:
+				break;
+			case WeaponEffect.Corrosive:
+				break;
+			case WeaponEffect.Shock:
+				break;
+			case WeaponEffect.Radiant:
+				TakeRadiantEffect();
+				break;
+			case WeaponEffect.Burn:
+				break;
+        }
+    }
 
 	public void EnemyDie()
 	{
@@ -192,6 +218,7 @@ public class EnemyController : MonoBehaviour
 		{
 			explosion.Spawn(objectPool, base.transform.position);
 		}
+		MessageDispatcher.SendMessage(this, EventsMessages.ON_ENEMY_DIE, transform, 0f);
 		return;
 		countCoin = -1;
 		if (_Hp <= 0f)
@@ -341,6 +368,7 @@ public class EnemyController : MonoBehaviour
 		if (_pathData.totalTime > 0)
         {
 			speedMove = _pathData.totalTime;
+			if (speedMultiplier > 0) speedMove *= (1 / speedMultiplier);
 			tween = base.transform.DOPath(listPath.ToArray(), speedMove, PathType.CatmullRom, PathMode.TopDown2D).SetEase(Ease.Linear);
 		} else
         {
@@ -348,8 +376,8 @@ public class EnemyController : MonoBehaviour
 			{
 				speedMove += _pathData.points[i].speed;
 			}
-			
 
+			if (speedMultiplier > 0) speedMove *= (1 / speedMultiplier);
 			tween = base.transform.DOPath(listPath.ToArray(), speedMove, PathType.CatmullRom, PathMode.TopDown2D).SetEase(Ease.Linear).OnWaypointChange(TweenChangeSpeed);
 			
 		}
@@ -588,7 +616,9 @@ public class EnemyController : MonoBehaviour
 		newPath.Add(destination);
 		listPath.Clear();
 		listPath = newPath;
-		var tween = base.transform.DOPath(listPath.ToArray(), _path.returnTime, PathType.CatmullRom, PathMode.TopDown2D).SetEase(Ease.Linear).SetLookAt(0.001f);
+		var speed = _path.returnTime;
+		if (speedMultiplier > 0) speed *= (1 / speedMultiplier);
+		var tween = base.transform.DOPath(listPath.ToArray(), speed, PathType.CatmullRom, PathMode.TopDown2D).SetEase(Ease.Linear).SetLookAt(0.001f);
 		if (formations.Count > 1 && i < formations.Count - 1)
         {
 			i++;
@@ -706,7 +736,7 @@ public class EnemyController : MonoBehaviour
 			doPathTween.Kill();
 		}
 		var chargeTime = partern.chargeTime > 0 ? partern.chargeTime : 1f;
-		
+		if (speedMultiplier > 0) chargeTime *= (1 / speedMultiplier);
 		var tweenCharge = base.transform.DOMove(new Vector3(transform.position.x, transform.position.y - Camera.main.orthographicSize*1.5f, 0), chargeTime).SetEase(Ease.InQuint);
 		tweenCharge.OnComplete(()=>OnChargeComplete(partern));
     }
@@ -715,6 +745,7 @@ public class EnemyController : MonoBehaviour
     {
 		//Debug.Log("OnComplete1");
 		var returnTime = partern.returnTime > 0 ? partern.returnTime : 1f;
+		if (speedMultiplier > 0) returnTime *= (1 / speedMultiplier);
 		Vector3 returnPos = GetPositionInFormation(_curFormation);
 		if (returnPos.Equals(Vector3.zero))
 		{
@@ -733,7 +764,9 @@ public class EnemyController : MonoBehaviour
 	private void AttackCrash(AttackPartern partern)
     {
 		var chargeTime = partern.chargeTime > 0 ? partern.chargeTime : 1f;
+		if (speedMultiplier > 0) chargeTime *= (1 / speedMultiplier);
 		var returnTime = partern.returnTime > 0 ? partern.returnTime : 1f;
+		if (speedMultiplier > 0) returnTime *= (1 / speedMultiplier);
 		var targetPos = PlaneController.Instance != null && PlaneController.Instance.gameObject.activeInHierarchy ? PlaneController.Instance.transform.position : new Vector3(0, -3.5f, 0);
 		var randomCrashPosX = new System.Random();
 		var tweenCrash = base.transform.DOMove(targetPos, chargeTime).SetEase(Ease.InQuint);

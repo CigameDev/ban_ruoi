@@ -9,4 +9,6 @@ public static class EventsMessages
     public static string PLAY_WAVE_START = "PLAY_WAVE_START";
 
     public static string CHECK_SELECTED_ITEM_INFO = "CHECK_SELECTED_ITEM_INFO";
+
+    public static string ON_ENEMY_DIE = "ON_ENEMY_DIE";
 }

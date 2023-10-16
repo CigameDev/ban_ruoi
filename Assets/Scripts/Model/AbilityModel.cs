@@ -37,3 +37,43 @@ public class AbilityItem
     public string nameCodeI2;
     public PlaneAttackPartern atkPartern;
 }
+
+
+public enum WeaponEffect
+{
+    None,
+    Radiant,
+    Frozen,
+    Corrosive,
+    Shock,
+    Burn,
+    Slow
+}
+
+public enum WeaponType
+{
+    Undefined,
+    Normal,
+    Blast,
+    Star,
+    Meteor,
+    Laser,
+    Circle,
+    Missile
+}
+
+public enum AbilityTags
+{
+    AttackPartern,
+    PowerUp,
+    Blast,
+    Gather,
+    BulletMod,
+    Star,
+    Guardian,
+    Meteor,
+    Stacking,
+    ReactiveArmor,
+    Missle,
+    Special
+}

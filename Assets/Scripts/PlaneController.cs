@@ -219,7 +219,7 @@ public class PlaneController : MonoBehaviour
 			OnHit(collision.GetComponent<EnemyController>()._Hp / 10f + 1f);
 			collision.gameObject.GetComponent<EnemyController>().HitEnemy(10f);
 		}
-		//UIManager.Instance.SetHealthBarPlayPanel();
+		UIManager.Instance.SetHealthBarPlayPanel();
 	}
 
 	private void MoveOnModeDirect()
@@ -336,7 +336,7 @@ public class PlaneController : MonoBehaviour
 	public void AddHP()
 	{
 		preHP = HPmax;
-		//UIManager.Instance.SetHealthBarPlayPanel();
+		UIManager.Instance.SetHealthBarPlayPanel();
 	}
 
 	public void AddShield()
@@ -503,7 +503,7 @@ public class PlaneController : MonoBehaviour
 				laser.SetActive(value: false);
 			}
 			bulletSpread.SetActive(value: false);
-			//UIManager.Instance.SetHealthBarPlayPanel();
+			UIManager.Instance.SetHealthBarPlayPanel();
 		}
 	}
 
@@ -534,7 +534,7 @@ public class PlaneController : MonoBehaviour
 		}
 		bulletSpread.SetActive(value: false);
 		//UIManager.Instance.DeactiveCountDownItem();
-		//UIManager.Instance.SetHealthBarPlayPanel();
+		UIManager.Instance.SetHealthBarPlayPanel();
 		//UIManager.Instance.SetScorePlayPanel();
 	}
 
@@ -638,7 +638,7 @@ public class PlaneController : MonoBehaviour
 			
 		}
 
-		atkParternController.UpdateLevel(1);
+		atkParternController.UpdateLevel(7);
 	}
 }
 

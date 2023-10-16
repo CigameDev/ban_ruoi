@@ -564,4 +564,9 @@ public class GenEnemy : MonoBehaviour
 		destination += offset;
 		return destination;
 	}
+
+	public List<EnemyController> GetListEnemies()
+    {
+		return listEnemies;
+    }
 }

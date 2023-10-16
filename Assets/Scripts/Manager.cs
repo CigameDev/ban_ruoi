@@ -16,6 +16,8 @@ public class Manager : MonoBehaviour
 
 	[SerializeField] private CategoryPowerUp powerUpCategory;
 
+	[SerializeField] private WeaponEffectManager weaponEffectManager;
+
 	private List<AbilityItem> listAbilities;
 
 	private List<AbilityItem> threeAbilities = new();
@@ -118,10 +120,10 @@ public class Manager : MonoBehaviour
 
 	public List<AbilityItem> GetAbilitiesFromPool()
     {
-		if(UpgradeLevel > 2)
+		if(UpgradeLevel > 1)
         {
-			threeAbilities.Add(listAbilities[0]);
-			cacheAbilities.Add(listAbilities[0].id);
+			threeAbilities.Add(listAbilities[4]);
+			cacheAbilities.Add(listAbilities[15].id);
 		}
 		if(threeAbilities.Count < 3)
         {
@@ -182,6 +184,9 @@ public class Manager : MonoBehaviour
 			case AbilityTags.PowerUp:
 				powerUpCategory.ApplyAbility(ability);
 				break;
+			case AbilityTags.Blast:
+				ApplyBlastEffect(ability);
+				break;
         }
 
 		if (string.IsNullOrEmpty(tag)) return;
@@ -230,20 +235,26 @@ public class Manager : MonoBehaviour
     {
 		return selectedAbilities;
     }
+
+	public void ApplyBlastEffect(AbilityItem ability)
+    {
+        switch (ability.id)
+        {
+			case 15:
+				weaponEffectManager.ApplyBlastEffect(WeaponEffect.Radiant);
+				break;
+			case 16:
+				weaponEffectManager.ApplyBlastEffect(WeaponEffect.Frozen);
+				break;
+			case 17:
+				weaponEffectManager.ApplyBlastEffect(WeaponEffect.Corrosive);
+				break;
+			case 18:
+				weaponEffectManager.ApplyBlastEffect(WeaponEffect.Shock);
+				break;
+		}
+		
+    }
 }
 
-public enum AbilityTags
-{
-	AttackPartern,
-	PowerUp,
-	Blast,
-	Gather,
-	BulletMod,
-	Star,
-	Guardian,
-	Meteor,
-	Stacking,
-	ReactiveArmor,
-	Missle,
-	Special
-}
+

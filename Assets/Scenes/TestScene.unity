@@ -768,6 +768,52 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &1673050025
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1673050027}
+  - component: {fileID: 1673050026}
+  m_Layer: 0
+  m_Name: WeaponEffectManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1673050026
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1673050025}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bac03cb58178efc40b97c1ffc653a287, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  objectPool: {fileID: 1790484075583713868}
+  blastWeaponPrefab: {fileID: 1118822760150745409, guid: 3b6d53f6f9eba7441a13ff9e4fb3de53, type: 3}
+--- !u!4 &1673050027
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1673050025}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1790484075583713908}
+  m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1790484075533382066
 GameObject:
   m_ObjectHideFlags: 0
@@ -2180,7 +2226,7 @@ GameObject:
   - component: {fileID: 1790484077429208005}
   m_Layer: 0
   m_Name: GenEnemy_Right
-  m_TagString: GenEnemy
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3673,6 +3719,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1105643874}
+  - {fileID: 1673050027}
   m_Father: {fileID: 0}
   m_RootOrder: 9
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -8093,6 +8140,7 @@ MonoBehaviour:
   UpgradeLevel: 1
   isEndGame: 0
   powerUpCategory: {fileID: 1105643873}
+  weaponEffectManager: {fileID: 1673050026}
 --- !u!114 &1790484077429208026
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -46852,6 +46900,10 @@ PrefabInstance:
     - target: {fileID: 5308768713212026157, guid: 07c9f83e696d52a42b34847f4a5658dc, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5308768713212026559, guid: 07c9f83e696d52a42b34847f4a5658dc, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5308768742991585035, guid: 07c9f83e696d52a42b34847f4a5658dc, type: 3}
       propertyPath: genEnemy
