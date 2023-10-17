@@ -58,6 +58,7 @@ public class Manager : MonoBehaviour
 		var abilities = Resources.Load<ListAbilities>("ListAbilities");
 		if(abilities != null)
         {
+			Debug.Log($"abilities.listAbilities.Count {abilities.listAbilities.Count}");
 			listAbilities = abilities.listAbilities.GetRange(10, abilities.listAbilities.Count - 10);
 			listAtkParterns = abilities.listAbilities.GetRange(0, 10);
 
@@ -120,12 +121,12 @@ public class Manager : MonoBehaviour
 
 	public List<AbilityItem> GetAbilitiesFromPool()
     {
-		if(UpgradeLevel > 1)
+        if (UpgradeLevel > 1)
         {
-			threeAbilities.Add(listAbilities[4]);
-			cacheAbilities.Add(listAbilities[15].id);
-		}
-		if(threeAbilities.Count < 3)
+            threeAbilities.Add(listAbilities[19]);
+            cacheAbilities.Add(listAbilities[19].id);
+        }
+        if (threeAbilities.Count < 3)
         {
 			var ability = RandomAbility();
 			var found = threeAbilities.Find(a => a.id == ability.id);
@@ -187,6 +188,12 @@ public class Manager : MonoBehaviour
 			case AbilityTags.Blast:
 				ApplyBlastEffect(ability);
 				break;
+			case AbilityTags.Missile:
+				ApplyMissileEffect(ability);
+				break;
+			case AbilityTags.Circle:
+				ApplyOrbitEffect(ability);
+				break;
         }
 
 		if (string.IsNullOrEmpty(tag)) return;
@@ -238,23 +245,65 @@ public class Manager : MonoBehaviour
 
 	public void ApplyBlastEffect(AbilityItem ability)
     {
-        switch (ability.id)
+		var weapon = weaponEffectManager.SpawnWeapon(WeaponType.Blast);
+
+		switch (ability.id)
         {
 			case 15:
-				weaponEffectManager.ApplyBlastEffect(WeaponEffect.Radiant);
+				weaponEffectManager.ApplyWeaponEffect<BlastWeapon>(WeaponEffect.Radiant, weapon);
 				break;
 			case 16:
-				weaponEffectManager.ApplyBlastEffect(WeaponEffect.Frozen);
+				weaponEffectManager.ApplyWeaponEffect<BlastWeapon>(WeaponEffect.Frozen, weapon);
 				break;
 			case 17:
-				weaponEffectManager.ApplyBlastEffect(WeaponEffect.Corrosive);
+				weaponEffectManager.ApplyWeaponEffect<BlastWeapon>(WeaponEffect.Corrosive, weapon);
 				break;
 			case 18:
-				weaponEffectManager.ApplyBlastEffect(WeaponEffect.Shock);
+				weaponEffectManager.ApplyWeaponEffect<BlastWeapon>(WeaponEffect.Shock, weapon);
 				break;
 		}
 		
     }
+
+	public void ApplyMissileEffect(AbilityItem ability)
+	{
+		var weapon = weaponEffectManager.SpawnWeapon(WeaponType.Missile);
+		switch (ability.id)
+		{
+			case 59:
+				weaponEffectManager.ApplyWeaponEffect<MissileWeapon>(WeaponEffect.Corrosive, weapon);
+				break;
+			case 60:
+				weaponEffectManager.ApplyWeaponEffect<MissileWeapon>(WeaponEffect.Frozen, weapon);
+				break;
+			case 61:
+				weaponEffectManager.ApplyWeaponEffect<MissileWeapon>(WeaponEffect.Radiant, weapon);
+				break;
+			case 62:
+				weaponEffectManager.ApplyWeaponEffect<MissileWeapon>(WeaponEffect.Shock, weapon);
+				break;
+		}
+	}
+
+	public void ApplyOrbitEffect(AbilityItem ability)
+    {
+		var weapon = weaponEffectManager.SpawnWeapon(WeaponType.Circle);
+		switch (ability.id)
+		{
+			case 29:
+				weaponEffectManager.ApplyWeaponEffect<OrbitWeapon>(WeaponEffect.Corrosive, weapon);
+				break;
+			case 30:
+				weaponEffectManager.ApplyWeaponEffect<OrbitWeapon>(WeaponEffect.Frozen, weapon);
+				break;
+			case 31:
+				weaponEffectManager.ApplyWeaponEffect<OrbitWeapon>(WeaponEffect.Radiant, weapon);
+				break;
+			case 32:
+				weaponEffectManager.ApplyWeaponEffect<OrbitWeapon>(WeaponEffect.Shock, weapon);
+				break;
+		}
+	}
 }
 
 

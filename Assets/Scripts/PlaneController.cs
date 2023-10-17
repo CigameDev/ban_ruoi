@@ -132,7 +132,7 @@ public class PlaneController : MonoBehaviour
 		Vector3 vector4 = Camera.main.ScreenToWorldPoint(new Vector3(0f, 0f, 0f));
 		width = x2 - vector4.x;
 		genEnemy = GameObject.FindGameObjectWithTag("GenEnemy");
-		UpdateAtkPartern(PlaneAttackPartern.Twist);
+		//UpdateAtkPartern(PlaneAttackPartern.Twist);
 		animState = animController.AnimationState;
 	}
 	
@@ -642,17 +642,4 @@ public class PlaneController : MonoBehaviour
 	}
 }
 
-public enum PlaneAttackPartern
-{
-	undefined,
-	Spread,
-	Focus,
-	Twist,
-	Parralel,
-	Crossing,
-	Gatling,
-	Shotgun,
-	Laser,
-	Blade,
-	Pong
-}
+

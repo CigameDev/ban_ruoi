@@ -5,9 +5,13 @@ using UnityEngine;
 
 public class MissileWeapon : BaseWeapon, IWeapon
 {
-    public float launchCD = 5f;
+    public float launchCD = 5;
     public PlaneController planeController;
     public GameObject _missilePrefab;
+
+    private bool _Shooting;
+
+    private int numb = 1;
 
     private System.Random enemyRandom = new System.Random();
 
@@ -26,22 +30,31 @@ public class MissileWeapon : BaseWeapon, IWeapon
     void OnDisable()
     {
         RemoveEvents();
+        _Shooting = false;
     }
 
-    
+
 
     public void DealDamage(Transform target)
     {
-        if (target = null) return;
+        if (target == null) return;
         if (planeController == null) return;
-        var bullet = GetBullet(planeController.transform.position, planeController.transform.rotation);
-        var missile = _missilePrefab.GetComponent<UbhBullet>();
-        missile.Shot(angle: UbhUtil.GetAngleFromTwoPosition(planeController.transform, target.transform, UbhUtil.AXIS.X_AND_Y), speed: 10f, homing: true, homingTarget: bullet.transform, homingAngleSpeed: 20f, accelSpeed: 0f, accelTurn: 0f, wave: false, waveSpeed: 0f, waveRangeSize: 1f, pauseAndResume: false, pauseTime: 1f, resumeTime: 1f, axisMove: UbhUtil.AXIS.X_AND_Y);
+        for (var i = 0; i < numb; i++)
+        {
+            var bullet = GetBullet(planeController.transform.position, planeController.transform.rotation);
+            var missile = bullet.GetComponent<UbhBullet>();
+            if(missile.TryGetComponent(out MissileProjectile missileProjectile))
+            {
+                if(i % 2 == 1)
+                    missileProjectile.oppositePos = -1;
+                else
+                    missileProjectile.oppositePos = 1;
+            } 
+            missile.Shot(angle: UbhUtil.GetAngleFromTwoPosition(planeController.transform, target.transform, UbhUtil.AXIS.X_AND_Y), speed: 10f, homing: true, homingTarget: bullet.transform, homingAngleSpeed: 20f, accelSpeed: 0f, accelTurn: 0f, wave: false, waveSpeed: 0f, waveRangeSize: 1f, pauseAndResume: false, pauseTime: 1f, resumeTime: 1f, axisMove: UbhUtil.AXIS.X_AND_Y);
+        }
     }
-
     public void RemoveEvents()
     {
-        throw new System.NotImplementedException();
     }
 
     public void SetEvents()
@@ -51,18 +64,19 @@ public class MissileWeapon : BaseWeapon, IWeapon
 
     IEnumerator LaunchMissile()
     {
-        //if (Manager.Instance.isEndGame) yield break;
+        if (Manager.Instance.isEndGame) yield break;
+        if (_Shooting)
+        {
+            yield break;
+        }
+        _Shooting = true;
         while (true)
         {
-            yield return new WaitForSeconds(launchCD);
+            if (!_Shooting) break;
             var target = FindTarget();
             DealDamage(target);
+            yield return new WaitForSeconds(launchCD);
         }
-    }
-
-    public void UpdatePool(Transform pool)
-    {
-        objectPool = pool;
     }
 
     private Transform FindTarget()
@@ -76,7 +90,7 @@ public class MissileWeapon : BaseWeapon, IWeapon
             
             var listEnemies = genEnemy.GetListEnemies();
             var rand = enemyRandom.Next(0, listEnemies.Count);
-            target = listEnemies[rand].transform;
+            if(listEnemies.Count > 0) target = listEnemies[rand].transform;
         }
         return target;
     }
@@ -91,5 +105,10 @@ public class MissileWeapon : BaseWeapon, IWeapon
         }
         UbhBullet ubhBullet = gameObject.GetComponent<UbhBullet>();
         return ubhBullet;
+    }
+
+    public void UpdateMissileQty(int qty)
+    {
+        numb = qty;
     }
 }

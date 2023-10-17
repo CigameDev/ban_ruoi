@@ -162,6 +162,10 @@ public class EnemyController : BaseEnemy
         {
 			TakeEffect(c.GetComponent<BlastEffect>().weaponEffect);
         }
+		else if (c.tag.Equals("Orbit"))
+		{
+			TakeEffect(c.GetComponent<OrbitWeapon>().weaponEffect);
+		}
 	}
 
 	public void HitEnemy(float power)

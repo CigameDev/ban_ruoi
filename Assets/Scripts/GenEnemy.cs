@@ -49,7 +49,10 @@ public class GenEnemy : MonoBehaviour
 	private WaveData waveData;
 	private int allowCall = 1;
 	private List<EnemyController> listEnemies = new();
+	private List<Vector2Int> dieEnemyPositions = new();
 	private int allowAtk = 1;
+
+	private int _reinforcement = 0;
 
 	private void Awake()
 	{
@@ -120,6 +123,7 @@ public class GenEnemy : MonoBehaviour
 				waveData = _listWavesInMap[waveCount];
 			}
 			var paths = waveData.paths;
+			_reinforcement = waveData.reinforcement;
 
 			for (var i = 0; i < paths.Count; i++)
 			{
@@ -147,24 +151,7 @@ public class GenEnemy : MonoBehaviour
 
 	private IEnumerator SetupEnemy()
 	{
-		//yield return new WaitUntil(() => genEnemys[0].level == genEnemys[1].level);
-		/*if (data.count.Count <= level)
-		{
-			Manager.Instance.isEndGame = true;
-			UIManager.Instance.OnWinGame();
-		}
-		else
-		{
-			count = data.count[level];
-			speedMove = data.speedMove[level];
-			isQueue = data.isQueue[level];
-			UIManager.Instance.OnCompleteLevel();
-		}*/
 		yield return new WaitForSeconds(0.5f);
-		/*if (Manager.Instance.isEndGame)
-		{
-			yield break;
-		}*/
 		int sumEnemy = 0;
 		GenEnemy[] array = genEnemys;
 		foreach (GenEnemy genEnemy in array)
@@ -177,142 +164,27 @@ public class GenEnemy : MonoBehaviour
 			if (count > 0)
 			{
 				GameObject prefab;
-				/*if (data.idEnemy[level] == 0)
-				{
-					int num = UnityEngine.Random.Range(0, 2);
-					prefab = enemy[num];
-				}
-				else
-				{
-					prefab = enemy[data.idEnemy[1]];
-				}*/
+				
 				prefab = enemy[0];
 				Vector3 position = base.transform.position;
-				/*if (position.x < 0f)
-				{
-					index = (-count + data.count[1]) * 2;
-				}
-				else
-				{
-					index = (-count + data.count[1]) * 2 + 1;
-				}*/
-				//Debug.Log($"level {level} typePath {data.typePath[level]} path {data.path[level]}");
-				switch (3)
-				{
-				case 0:
-				{
-					float x = UnityEngine.Random.Range((0f - width) / 2f + 0.5f, width / 2f - 0.5f);
-					if (data.path[level] < 0)
-					{
-						prefab.Spawn(base.transform, new Vector3(x, height / 2f + 0.5f, 0f));
-					}
-					else
-					{
-						for (int num7 = 0; num7 < path.listPath[data.path[level]].Length; num7++)
-						{
-							listPath.Add(new Vector3(path.listPath[data.path[level]][num7].x, path.listPath[data.path[level]][num7].y, 0f));
-						}
-						prefab.Spawn(base.transform, base.transform.position);
-					}
-					count--;
-					break;
-				}
-				case 1:
-				{
-					Vector3 position2 = base.transform.position;
-					if (position2.x > 0f)
-					{
-						for (int k = 0; k < path.listPath[data.path[level]].Length; k++)
-						{
-							listPath.Add(new Vector3(path.listPath[data.path[level]][k].x, path.listPath[data.path[level]][k].y - 0.2f * (float)(data.count[level] - count), 0f));
-						}
-					}
-					else
-					{
-						for (int l = 0; l < path.listPath[data.path[level]].Length; l++)
-						{
-							listPath.Add(new Vector3(0f - path.listPath[data.path[level]][l].x, path.listPath[data.path[level]][l].y - 0.2f * (float)(data.count[level] - count), 0f));
-						}
-					}
-					prefab.Spawn(base.transform, base.transform.position);
-					count--;
-					break;
-				}
-				case 2:
-				{
-					Vector3 position3 = base.transform.position;
-					if (position3.x > 0f)
-					{
-						for (int m = 0; m < path.listPath[data.path[level]].Length; m++)
-						{
-							listPath.Add(new Vector3(path.listPath[data.path[level]][m].x, path.listPath[data.path[level]][m].y, 0f));
-						}
-					}
-					else
-					{
-						for (int n = 0; n < path.listPath[data.path[level]].Length; n++)
-						{
-							listPath.Add(new Vector3(0f - path.listPath[data.path[level]][n].x, path.listPath[data.path[level]][n].y, 0f));
-						}
-					}
-					prefab.Spawn(base.transform, base.transform.position);
-					count--;
-					break;
-				}
-				case 3:
-				{
-					Vector3 position5 = base.transform.position;
+				
+				Vector3 position5 = base.transform.position;
 					
-					pathData = Game02ToolEditor.DataManagerLocal.Instance.GetCurrentPath();
+				pathData = Game02ToolEditor.DataManagerLocal.Instance.GetCurrentPath();
 					
-					for (int i = 0; i < pathData.points.Count; i++)
-					{
-						listPath.Add(pathData.points[i].position);
-					}
-					if (pathData.points != null && pathData.points.Count > 0)
-					{
-								var enemyObj = prefab.Spawn(base.transform, pathData.points[0].position);
-								var enemy = enemyObj.GetComponent<EnemyController>();
-								enemy.index = 1;
-								enemy.pathIndex = 1;
-								enemy._pathData = pathData;
-							}
-					count--;
-					break;
-				}
-				case 4:
+				for (int i = 0; i < pathData.points.Count; i++)
 				{
-					Vector3 position4 = base.transform.position;
-					if (position4.x > 0f)
-					{
-						for (int num3 = 0; num3 < path.listPath[data.path[level]].Length; num3++)
-						{
-							listPath.Add(new Vector3(path.listPath[data.path[level]][num3].x, path.listPath[data.path[level]][num3].y, 0f));
-						}
-					}
-					else
-					{
-						for (int num4 = 0; num4 < path.listPath[data.path[level]].Length; num4++)
-						{
-							listPath.Add(new Vector3(0f - path.listPath[data.path[level]][num4].x, 0f - path.listPath[data.path[level]][num4].y, 0f));
-						}
-					}
-					prefab.Spawn(base.transform, base.transform.position);
-					count--;
-					break;
+					listPath.Add(pathData.points[i].position);
 				}
-				case 5:
+				if (pathData.points != null && pathData.points.Count > 0)
 				{
-					float num2 = (width / 2f - path.listPath[data.path[level]][0].x) / (float)data.count[level];
-					for (int j = 0; j < path.listPath[data.path[level]].Length; j++)
-					{
-						listPath.Add(new Vector3(path.listPath[data.path[level]][j].x + num2 * (float)(data.count[level] - count), path.listPath[data.path[level]][j].y, 0f));
-					}
-					prefab.Spawn(base.transform, base.transform.position);
-					count--;
-					break;
+					var enemyObj = prefab.Spawn(base.transform, pathData.points[0].position);
+					var enemy = enemyObj.GetComponent<EnemyController>();
+					enemy.index = 1;
+					enemy.pathIndex = 1;
+					enemy._pathData = pathData;
 				}
-				}
+				count--;
 			}
 			yield return new WaitForSeconds(0.5f);
 			sumEnemy = 0;
@@ -329,6 +201,7 @@ public class GenEnemy : MonoBehaviour
 			allowAtk = 1;
 			StartCoroutine("StartAttack");
 		}
+		
 		yield return new WaitUntil(() => transform.parent.GetComponentInChildren<EnemyController>() == null);
 		level++;
 		if (waveCount >= _listWavesInMap.Count) waveCount = 0;
@@ -338,41 +211,6 @@ public class GenEnemy : MonoBehaviour
 		//CallSetupEnemy();
 		ClearListPath();
 	}
-
-	private IEnumerator SetupEnemy2()
-	{
-		Vector3 position = base.transform.position;
-		if (position.x > 0f)
-		{
-			yield return new WaitForSeconds(2f);
-		}
-		float startTime = Time.time;
-		while (true)
-		{
-			int random = UnityEngine.Random.Range(0, 4);
-			GameObject enemyObj = enemyFreestyle[random];
-			Vector3 position2 = base.transform.position;
-			float randomX = (!(position2.x > 0f)) ? UnityEngine.Random.Range(0f, width / 2f - 0.5f) : UnityEngine.Random.Range((0f - width) / 2f + 0.5f, 0f);
-			float deltaTime = (Time.time - startTime) / 200f;
-			if (deltaTime > 1.5f)
-			{
-				speedMove = 1.5f;
-			}
-			else
-			{
-				speedMove = 3f - deltaTime;
-			}
-			enemyObj.Spawn(base.transform, new Vector3(randomX, height / 2f + (float)UnityEngine.Random.Range(1, 4), 0f));
-			if (deltaTime > 0.5f)
-			{
-				yield return new WaitForSeconds(2f);
-			}
-			else
-			{
-				yield return new WaitForSeconds(2f);
-			}
-		}
-	} 
 
 	private IEnumerator SetupEnemyPreview(PathInWave path)
 	{
@@ -441,6 +279,10 @@ public class GenEnemy : MonoBehaviour
 			allowAtk = 1;
 			StartCoroutine("StartAttack");
 		}
+		if (_reinforcement > 0)
+		{
+			StartCoroutine("StartCallReinforcement");
+		}
 		yield return new WaitUntil(() => transform.parent.GetComponentInChildren<EnemyController>() == null);
 		
 		allowCall++;
@@ -452,7 +294,9 @@ public class GenEnemy : MonoBehaviour
 			//CallSetupEnemy();
 			ClearListPath();
 			listEnemies.Clear();
+			dieEnemyPositions.Clear();
 			StopCoroutine("StartAttack");
+			StopCoroutine("StartCallReinforcement");
 			MessageDispatcher.SendMessage(this, EventsMessages.PLAY_WAVE_END, level, 1f);
 		}
 	}
@@ -522,7 +366,13 @@ public class GenEnemy : MonoBehaviour
 	public void UpdateListEnemies(EnemyController enemy)
     {
 		var foundIndex = listEnemies.FindIndex(e => e.pathIndex == enemy.pathIndex && e.index == enemy.index);
-		if(foundIndex > -1) listEnemies.RemoveAt(foundIndex);
+
+		if (foundIndex > -1)
+		{
+			Vector2Int diePosition = new Vector2Int(listEnemies[foundIndex].pathIndex, listEnemies[foundIndex].index);
+			dieEnemyPositions.Add(diePosition);
+			listEnemies.RemoveAt(foundIndex);
+		}
     }
 
 	const float laneWidth = 5.625f;
@@ -569,4 +419,57 @@ public class GenEnemy : MonoBehaviour
     {
 		return listEnemies;
     }
+
+	private IEnumerator StartCallReinforcement()
+	{
+		yield return new WaitForSeconds(waveData.reinfocementTime + waveData.paths[0].returnTime);
+		while (_reinforcement > 0)
+		{
+			yield return new WaitForSeconds(waveData.reinfocementTime);
+			if (dieEnemyPositions.Count <= 0) continue;
+			_reinforcement -= dieEnemyPositions.Count;
+			var paths = waveData.paths;
+			
+			for (var i = dieEnemyPositions.Count - 1; i >= 0; i--)
+            {
+				var pathIndex = dieEnemyPositions[i].x;
+				var enemyIndex = dieEnemyPositions[i].y;
+				var path = paths[pathIndex - 1];
+				GameObject prefab;
+
+				prefab = enemy[0];
+
+				pathData = path.pathData;
+				var offset = WaveManager.Instance.GetPreviewPanelOffset();
+				for (int j = 0; j < pathData.points.Count; j++)
+				{
+					listPath.Add(pathData.points[j].position + offset);
+				}
+				var spawnPoint = pathData.points[0].position;
+				if (waveData != null)
+				{
+					if (waveData.isPre)
+					{
+						var des = GetPositionInFormation(path.index, enemyIndex);
+						var desOffset = des - (pathData.points[pathData.points.Count - 1].position + offset);
+						Debug.Log($"{pathData.points[0].position}");
+						spawnPoint = pathData.points[0].position + desOffset;
+						Debug.Log($"{des} {desOffset} {pathData.points[0].position}");
+					}
+				}
+				if (pathData.points != null && pathData.points.Count > 0)
+				{
+					var enemyObj = prefab.Spawn(base.transform, spawnPoint + offset);
+					var enemy = enemyObj.GetComponent<EnemyController>();
+					enemy._waveData = waveData;
+					enemy.index = enemyIndex;
+					enemy.pathIndex = pathIndex;
+					enemy._path = path;
+					enemy._pathData = path.pathData;
+					listEnemies.Add(enemy);
+				}
+				dieEnemyPositions.RemoveAt(i);
+            }
+		}
+	}
 }

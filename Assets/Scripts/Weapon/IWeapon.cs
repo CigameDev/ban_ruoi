@@ -10,5 +10,4 @@ public interface IWeapon
 
     public void RemoveEvents();
 
-    public void UpdatePool(Transform pool);
 }

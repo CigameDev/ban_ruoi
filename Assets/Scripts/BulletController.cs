@@ -10,7 +10,7 @@ public class BulletController : MonoBehaviour
 
 	private void Awake()
 	{
-		genEnemy = GameObject.FindGameObjectWithTag("GenEnemy").GetComponent<GenEnemy>();
+		//genEnemy = GameObject.FindGameObjectWithTag("GenEnemy").GetComponent<GenEnemy>();
 		rigid = base.gameObject.GetComponent<Rigidbody2D>();
 		rigid.isKinematic = true;
 		base.enabled = false;

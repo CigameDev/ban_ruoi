@@ -10,4 +10,15 @@ public class BaseWeapon : MonoBehaviour
     public LayerMask enemyLayer;
 
     public Transform objectPool;
+
+    public void SetWeaponEffect(WeaponEffect effect)
+    {
+        weaponEffect = effect;
+    }
+
+
+    public void UpdatePool(Transform pool)
+    {
+        objectPool = pool;
+    }
 }

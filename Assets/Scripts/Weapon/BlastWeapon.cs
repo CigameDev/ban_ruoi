@@ -25,11 +25,6 @@ public class BlastWeapon : BaseWeapon, IWeapon
         RemoveEvents();
     }
 
-    public void SetWeaponEffect(WeaponEffect effect)
-    {
-        weaponEffect = effect;
-    }
-
     public void SetEvents()
     {
         MessageDispatcher.AddListener(EventsMessages.ON_ENEMY_DIE, OnEnemyDie);
@@ -73,8 +68,4 @@ public class BlastWeapon : BaseWeapon, IWeapon
         }*/
     }
 
-    public void UpdatePool(Transform pool)
-    {
-        objectPool = pool;
-    }
 }

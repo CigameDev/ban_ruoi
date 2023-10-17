@@ -74,6 +74,22 @@ public enum AbilityTags
     Meteor,
     Stacking,
     ReactiveArmor,
-    Missle,
+    Missile,
+    Circle,
     Special
+}
+
+public enum PlaneAttackPartern
+{
+    undefined,
+    Spread,
+    Focus,
+    Twist,
+    Parralel,
+    Crossing,
+    Gatling,
+    Shotgun,
+    Laser,
+    Blade,
+    Pong
 }
