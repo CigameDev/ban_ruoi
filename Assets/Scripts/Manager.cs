@@ -18,6 +18,12 @@ public class Manager : MonoBehaviour
 
 	[SerializeField] private WeaponEffectManager weaponEffectManager;
 
+	[HideInInspector] public float baseDamage = 1f;
+
+	[HideInInspector] public float baseCritRate = 0;
+
+	[HideInInspector] public float baseCritDamageMultiple = 0.5f;
+
 	private List<AbilityItem> listAbilities;
 
 	private List<AbilityItem> threeAbilities = new();
@@ -123,8 +129,8 @@ public class Manager : MonoBehaviour
     {
         if (UpgradeLevel > 1)
         {
-            threeAbilities.Add(listAbilities[19]);
-            cacheAbilities.Add(listAbilities[19].id);
+            threeAbilities.Add(listAbilities[51]);
+            cacheAbilities.Add(listAbilities[51].id);
         }
         if (threeAbilities.Count < 3)
         {
@@ -193,6 +199,9 @@ public class Manager : MonoBehaviour
 				break;
 			case AbilityTags.Circle:
 				ApplyOrbitEffect(ability);
+				break;
+			case AbilityTags.Laser:
+				ApplyLaserEffect(ability);
 				break;
         }
 
@@ -301,6 +310,26 @@ public class Manager : MonoBehaviour
 				break;
 			case 32:
 				weaponEffectManager.ApplyWeaponEffect<OrbitWeapon>(WeaponEffect.Shock, weapon);
+				break;
+		}
+	}
+
+	public void ApplyLaserEffect(AbilityItem ability)
+    {
+		var weapon = weaponEffectManager.SpawnWeapon(WeaponType.Laser);
+		switch (ability.id)
+		{
+			case 25:
+				weaponEffectManager.ApplyWeaponEffect<LaserWeapon>(WeaponEffect.Corrosive, weapon);
+				break;
+			case 26:
+				weaponEffectManager.ApplyWeaponEffect<LaserWeapon>(WeaponEffect.Frozen, weapon);
+				break;
+			case 27:
+				weaponEffectManager.ApplyWeaponEffect<LaserWeapon>(WeaponEffect.Radiant, weapon);
+				break;
+			case 28:
+				weaponEffectManager.ApplyWeaponEffect<LaserWeapon>(WeaponEffect.Shock, weapon);
 				break;
 		}
 	}

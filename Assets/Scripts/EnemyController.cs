@@ -91,7 +91,12 @@ public class EnemyController : BaseEnemy
 		objectPool = GameObject.FindGameObjectWithTag("ObjectPool").transform;
 	}
 
-	private void OnEnable()
+    protected override void Start()
+    {
+        base.Start();
+    }
+
+    private void OnEnable()
 	{
 		listPath.Clear();
 		if (!isChildOfBoss)
@@ -158,6 +163,10 @@ public class EnemyController : BaseEnemy
 				BulletController component = c.GetComponent<BulletController>();
 				HitEnemy(component._Power);
 			}
+			if(c.GetComponent<MissileEffect>() != null)
+			{
+				TakeEffect(c.GetComponent<MissileEffect>().weaponEffect);
+			}
 		} else if (c.tag.Equals("Blast"))
         {
 			TakeEffect(c.GetComponent<BlastEffect>().weaponEffect);
@@ -165,6 +174,10 @@ public class EnemyController : BaseEnemy
 		else if (c.tag.Equals("Orbit"))
 		{
 			TakeEffect(c.GetComponent<OrbitWeapon>().weaponEffect);
+		}
+		else if (c.tag.Equals("Missile"))
+		{
+			//TakeEffect(c.GetComponent<MissileEffect>().weaponEffect);
 		}
 	}
 
@@ -199,10 +212,13 @@ public class EnemyController : BaseEnemy
 
 				break;
 			case WeaponEffect.Frozen:
+				TakeFrozenEffect();
 				break;
 			case WeaponEffect.Corrosive:
+				TakeCorrosiveEffect();
 				break;
 			case WeaponEffect.Shock:
+				TakeElectricEffect();
 				break;
 			case WeaponEffect.Radiant:
 				TakeRadiantEffect();
@@ -223,6 +239,8 @@ public class EnemyController : BaseEnemy
 			explosion.Spawn(objectPool, base.transform.position);
 		}
 		MessageDispatcher.SendMessage(this, EventsMessages.ON_ENEMY_DIE, transform, 0f);
+		ResetAllEffect();
+		_spriteRenderer.color = Color.white;
 		return;
 		countCoin = -1;
 		if (_Hp <= 0f)

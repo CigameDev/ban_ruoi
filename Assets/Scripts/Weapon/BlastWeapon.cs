@@ -52,20 +52,6 @@ public class BlastWeapon : BaseWeapon, IWeapon
         filter.SetLayerMask(enemyLayer);
         filter.useTriggers = true;
         filter.useLayerMask = true;
-       /* int countEnemies = Physics2D.OverlapCollider(blastCollider, filter, enemies);
-        Debug.Log($"countEnemies {countEnemies}");
-        if (countEnemies > 0)
-        {
-            
-            foreach(Collider2D enemy in enemies)
-            {
-                if (enemy.tag.Equals("Enemy"))
-                {
-                    var enemyController = enemy.GetComponent<EnemyController>();
-                    enemyController.TakeEffect(weaponEffect);
-                }
-            }
-        }*/
     }
 
 }

@@ -9,6 +9,7 @@ public class WeaponEffectManager : MonoBehaviour
     [SerializeField] private GameObject blastWeaponPrefab;
     [SerializeField] private GameObject missileWeaponPrefab;
     [SerializeField] private GameObject orbitWeaponPrefab;
+    [SerializeField] private GameObject laserWeaponPrefab;
     // Start is called before the first frame update
     void Start()
     {
@@ -28,6 +29,9 @@ public class WeaponEffectManager : MonoBehaviour
                 break;
             case WeaponType.Circle:
                 gameObj = Instantiate(orbitWeaponPrefab, transform);
+                break;
+            case WeaponType.Laser:
+                gameObj = Instantiate(laserWeaponPrefab, transform);
                 break;
         }
         return gameObj;

@@ -4,15 +4,15 @@ using UnityEngine;
 
 public class MissileEffect : MonoBehaviour
 {
+    public WeaponEffect weaponEffect;
     // Start is called before the first frame update
     void Start()
     {
         
     }
 
-    // Update is called once per frame
-    void Update()
+    public void SetWeaponEffect(WeaponEffect effect)
     {
-        
+        weaponEffect = effect;
     }
 }

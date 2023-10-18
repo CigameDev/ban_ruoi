@@ -6,6 +6,12 @@ using UnityEngine;
 public class OrbitWeapon : BaseWeapon, IWeapon
 {
     private float rotationTime;
+
+    public float journeyTime = 10f;
+
+    // The time at which the animation started.
+    private float startTime;
+
     public void DealDamage(Transform target)
     {
         
@@ -24,14 +30,32 @@ public class OrbitWeapon : BaseWeapon, IWeapon
     void Start()
     {
         SetEvents();
-        //StartCoroutine("LaunchOrbit");
-        var basePos = PlaneController.Instance.transform.position;
-        var curPos = basePos + Vector3.up ;
-        var curvePoint = basePos + Vector3.left;
-        var target = basePos + Vector3.down ;
-        var path = EvaluateSlerpPoints(curPos, curvePoint, basePos, 20);
-        transform.DOPath(path.ToArray(), 2f, PathType.CatmullRom).SetLoops(-1);
+        StartCoroutine("LaunchOrbit");
+        startTime = Time.time;
     }
+
+    /*void Update()
+    {
+        var basePos = PlaneController.Instance.transform.position;
+        // The center of the arc
+        Vector3 center = basePos + Vector3.left * 0.1f;
+
+        // Interpolate over the arc relative to center
+        Vector3 riseRelCenter = basePos + Vector3.up - center;
+        Vector3 setRelCenter = basePos + Vector3.down - center;
+
+        // The fraction of the animation that has happened so far is
+        // equal to the elapsed time divided by the desired time for
+        // the total journey.
+        float fracComplete = (Time.time - startTime) / journeyTime;
+
+        transform.position = Vector3.Slerp(riseRelCenter, setRelCenter, fracComplete);
+        transform.position += center;
+        if(fracComplete >= 1)
+        {
+            startTime = Time.time;
+        }
+    }*/
 
     void OnDisable()
     {
@@ -44,45 +68,42 @@ public class OrbitWeapon : BaseWeapon, IWeapon
         float selfFrameCnt = 0f;
         var dir = 1;
         var basePos = PlaneController.Instance.transform.position;
-        var curPos = basePos + Vector3.up * dir;
-        var curvePoint = basePos + Vector3.left * dir *2;
-        var target = basePos + Vector3.down * dir;
+        var curPos = basePos + Vector3.up * dir*2f;
+        var curvePoint = basePos + Vector3.left * dir *0.1f;
+        var target = basePos + Vector3.down * dir * 2f;
         while (true)
         {
+            if (PlaneController.Instance.transform.position != basePos) {
+                var offset = PlaneController.Instance.transform.position - basePos;
+                basePos = PlaneController.Instance.transform.position;
+                curPos = basePos + Vector3.up * dir * 2f;
+                curvePoint = basePos + Vector3.left * dir * 0.1f;
+                target = basePos + Vector3.down * dir * 2f;
+                base.transform.position += offset;
+                yield return new WaitForEndOfFrame();
+                continue;
+            }
+            var lastPos = transform.position;
             selfFrameCnt += UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime * 1.5f;
             if (selfFrameCnt < 1f)
             {
-                Vector3 m1 = Vector3.Lerp(curPos, curvePoint, selfFrameCnt);
-                Vector3 m2 = Vector3.Lerp(curvePoint, target, selfFrameCnt);
-
-                float angleFromTwoPosition = GetZangleFromTwoPosition(m1, m2);
-
-                base.transform.position = Vector3.Lerp(m1, m2, selfFrameCnt);
+                var startRelativeCenter = curPos - curvePoint;
+                var endRelativeCenter = target - curvePoint;
+                
+                base.transform.position = basePos + Vector3.Slerp(startRelativeCenter, endRelativeCenter, selfFrameCnt);
+                float angleFromTwoPosition = GetZangleFromTwoPosition(lastPos, transform.position);
                 base.transform.SetEulerAnglesZ(angleFromTwoPosition);
             } else
             {
                 dir = -1*dir;
-                curPos = basePos + Vector3.up * dir;
-                curvePoint = basePos + Vector3.left * dir * 2;
-                target = basePos + Vector3.down * dir;
+                curPos = basePos + Vector3.up * dir * 2f;
+                curvePoint = basePos + Vector3.left * dir * 0.1f;
+                target = basePos + Vector3.down * dir * 2f;
                 selfFrameCnt = 0;
             }
+            
             yield return 0;
         }
-    }
-
-    List<Vector3> EvaluateSlerpPoints(Vector3 start, Vector3 end, Vector3 center, int count = 10)
-    {
-        var startRelativeCenter = start - center;
-        var endRelativeCenter = end - center;
-
-        var f = 1f / count;
-        List<Vector3> list = new(); 
-        for (var i = 0f; i < 1 + f; i += f)
-        {
-            list.Add(Vector3.Slerp(startRelativeCenter, endRelativeCenter, i) + center);
-        }
-        return list;
     }
 
     private float GetZangleFromTwoPosition(Vector3 fromTrans, Vector3 toTrans)

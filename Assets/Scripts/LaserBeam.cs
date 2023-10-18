@@ -55,6 +55,8 @@ public class LaserBeam : MonoBehaviour
 
 	public GameObject Eff;
 
+	public WeaponEffect weaponEffect;
+
 	private void Start()
 	{
 		laserGlow.gameObject.SetActive(value: false);
@@ -64,7 +66,7 @@ public class LaserBeam : MonoBehaviour
 		theAnimator = GetComponent<Animator>();
 	}
 
-	private void actvieLaser()
+	public void actvieLaser()
 	{
 		if ((bool)Eff)
 		{
@@ -144,6 +146,7 @@ public class LaserBeam : MonoBehaviour
 					else if (hit.collider.tag.Equals("Enemy"))
 					{
 						hit.collider.GetComponent<EnemyController>().HitEnemy(power);
+						hit.collider.GetComponent<EnemyController>().TakeEffect(weaponEffect);
 					}
 				}
 			}
@@ -256,4 +259,9 @@ public class LaserBeam : MonoBehaviour
 		turnOfLaser();
 		laserGlow.gameObject.SetActive(value: false);
 	}
+
+	public void SetWeaponEffect(WeaponEffect effect)
+    {
+		weaponEffect = effect;
+    }
 }

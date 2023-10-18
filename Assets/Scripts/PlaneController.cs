@@ -252,13 +252,14 @@ public class PlaneController : MonoBehaviour
 				turning = false;
             }
 
-				if (a.x < width / 2f + 0.25f && a.x > 0.25f)
+			if (a.x < width / 2f + 0.25f && a.x > 0.25f)
             {
 				if (!turning)
 				{
 					turning = true;
 					animState.SetAnimation(0, "lean_right", false);
 					animState.AddAnimation(0, "idle", true, 0);
+					//Instantiate(chainLightning, transform.position, Quaternion.identity);
 				}
 			}
 

@@ -64,11 +64,13 @@ public enum WeaponType
 
 public enum AbilityTags
 {
+    None,
     AttackPartern,
     PowerUp,
     Blast,
     Gather,
     BulletMod,
+    Laser,
     Star,
     Guardian,
     Meteor,

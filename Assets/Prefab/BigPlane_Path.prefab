@@ -2587,6 +2587,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6d1c41be2b5591c9d6d557a3ae0b54ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  maxHp: 2
+  _Hp: 2
+  chainLightning: {fileID: 6169965077897104053, guid: d7fd6cefb97372941be87c072d5854d7, type: 3}
+  currentEffects: 
+  speedMultiplier: 0
+  dmgMultiplier: 0
+  dmgOvertime: 0
+  isFrozen: 0
+  _spriteRenderer: {fileID: 0}
   spriteEnemy:
   - {fileID: 21300000, guid: 113a15fd05fa2414b828978680aa9402, type: 3}
   - {fileID: 21300000, guid: 39e17dfa80c6649bc9e66ec7c31da829, type: 3}
@@ -2598,8 +2607,6 @@ MonoBehaviour:
   speedMove: 0
   canMove: 1
   typePath: 2
-  maxHp: 2
-  _Hp: 2
   isBoss: 0
   isChildOfBoss: 0
   isRotate: 0
@@ -2632,6 +2639,8 @@ MonoBehaviour:
       name: 
       imagePath: 
       thumbnail: {fileID: 0}
+      totalTime: 0
+      totalLoopTime: 0
     delayTime: 0
     spawnInterval: 0
     enemyName: 
@@ -2646,6 +2655,8 @@ MonoBehaviour:
     name: 
     imagePath: 
     thumbnail: {fileID: 0}
+    totalTime: 0
+    totalLoopTime: 0
   _waveData:
     id: 0
     paths: []
@@ -2660,3 +2671,4 @@ MonoBehaviour:
     hpMul: 0
     dmgMul: 0
   inFormation: 0
+  isAttaking: 0

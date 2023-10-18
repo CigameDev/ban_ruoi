@@ -246,9 +246,7 @@ public class GenEnemy : MonoBehaviour
 					{
 						var des = GetPositionInFormation(path.index, enemyIndex + 1);
 						var desOffset = des - (pathData.points[pathData.points.Count - 1].position + offset);
-						Debug.Log($"{pathData.points[0].position}");
 						spawnPoint = pathData.points[0].position + desOffset;
-						Debug.Log($"{des} {desOffset} {pathData.points[0].position}");
 					}
 				}
 				if (pathData.points != null && pathData.points.Count > 0)
