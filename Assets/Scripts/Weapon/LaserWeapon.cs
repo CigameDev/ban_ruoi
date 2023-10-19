@@ -16,6 +16,8 @@ public class LaserWeapon : BaseWeapon, IWeapon
         var laserObj = PlaneController.Instance.laser;
         var laserEffect = laserObj.GetComponent<LaserBeam>();
         laserEffect.SetWeaponEffect(weaponEffect);
+        PlaneController.Instance.isLaserCountDown = true;
+        PlaneController.Instance.LaserstartTime = Time.time;
         PlaneController.Instance.AddLaser();
         Invoke("StopLaser", 1.5f);
         

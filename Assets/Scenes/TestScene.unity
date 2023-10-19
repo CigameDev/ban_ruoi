@@ -5558,12 +5558,12 @@ MonoBehaviour:
   enemyHitLayer:
     serializedVersion: 2
     m_Bits: 1024
-  maxLaserSize: 20
-  laserGlowMultiplier: 7.3
+  maxLaserSize: 15
+  laserGlowMultiplier: 5.3
   laserHitEmitter: {fileID: 1790484075533382558, guid: 2d5a1a43d3cc49718537dbc625edaf75, type: 3}
   laserMeltEmitter: {fileID: 1790484075533382401, guid: 7351575d821d420b9341ed6d4a1f0450, type: 3}
   laserDamage: 5
-  rayDuration: 0.1
+  rayDuration: 0.05
   laserGlow: {fileID: 1790484075583713905}
   power: 0.5
   Eff: {fileID: 0}
@@ -7281,9 +7281,9 @@ MonoBehaviour:
   isDantoaCountDown: 0
   DantoastartTime: 0
   DantoatimeItemActive: 8
-  isLaserCountDown: 0
+  isLaserCountDown: 1
   LaserstartTime: 0
-  LasertimeItemActive: 0.5
+  LasertimeItemActive: 0.6
   isShieldCountDown: 0
   ShieldstartTime: 0
   ShieldtimeItemActive: 8
@@ -7294,7 +7294,6 @@ MonoBehaviour:
   twistPartern: {fileID: 5981099520472131998, guid: 1256fa21fb0eb714589fa9767690b663, type: 3}
   crossingPartern: {fileID: 5981099520472131998, guid: e09b0f63465e29b47846b7143e405f50, type: 3}
   atkParternController: {fileID: 0}
-  chainLightning: {fileID: 6169965077897104053, guid: d7fd6cefb97372941be87c072d5854d7, type: 3}
   animController: {fileID: 440339149}
 --- !u!114 &1790484077429208007
 MonoBehaviour:
@@ -8177,8 +8176,11 @@ MonoBehaviour:
   powerUpCategory: {fileID: 1105643873}
   weaponEffectManager: {fileID: 1673050026}
   baseDamage: 1
+  dmgMultiple: 0
   baseCritRate: 0
   baseCritDamageMultiple: 0.5
+  atkSpeedMultiple: 0
+  recoverRate: 0
 --- !u!114 &1790484077429208026
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11067,7 +11069,7 @@ ParticleSystem:
   m_GameObject: {fileID: 1790484075533382091}
   serializedVersion: 8
   lengthInSec: 5
-  simulationSpeed: 1
+  simulationSpeed: 5
   stopAction: 0
   cullingMode: 3
   ringBufferMode: 0

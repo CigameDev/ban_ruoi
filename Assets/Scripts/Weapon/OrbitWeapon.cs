@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class OrbitWeapon : BaseWeapon, IWeapon
 {
-    private float rotationTime;
+    public BaseWeaponEffect baseWeaponEffect;
 
     public float journeyTime = 10f;
 
@@ -30,32 +30,18 @@ public class OrbitWeapon : BaseWeapon, IWeapon
     void Start()
     {
         SetEvents();
-        StartCoroutine("LaunchOrbit");
-        startTime = Time.time;
+        //StartCoroutine("LaunchOrbit");
+        transform.SetParent(PlaneController.Instance.transform);
+        transform.SetLocalPosition(0,0,0);
+        StartCoroutine("SetEffectToChild");
+        
     }
 
-    /*void Update()
+    IEnumerator SetEffectToChild()
     {
-        var basePos = PlaneController.Instance.transform.position;
-        // The center of the arc
-        Vector3 center = basePos + Vector3.left * 0.1f;
-
-        // Interpolate over the arc relative to center
-        Vector3 riseRelCenter = basePos + Vector3.up - center;
-        Vector3 setRelCenter = basePos + Vector3.down - center;
-
-        // The fraction of the animation that has happened so far is
-        // equal to the elapsed time divided by the desired time for
-        // the total journey.
-        float fracComplete = (Time.time - startTime) / journeyTime;
-
-        transform.position = Vector3.Slerp(riseRelCenter, setRelCenter, fracComplete);
-        transform.position += center;
-        if(fracComplete >= 1)
-        {
-            startTime = Time.time;
-        }
-    }*/
+        yield return new WaitUntil(()=> weaponEffect != WeaponEffect.None);
+        baseWeaponEffect.SetWeaponEffect(weaponEffect);
+    }
 
     void OnDisable()
     {
@@ -80,8 +66,8 @@ public class OrbitWeapon : BaseWeapon, IWeapon
                 curvePoint = basePos + Vector3.left * dir * 0.1f;
                 target = basePos + Vector3.down * dir * 2f;
                 base.transform.position += offset;
-                yield return new WaitForEndOfFrame();
-                continue;
+                //yield return new WaitForEndOfFrame();
+                //continue;
             }
             var lastPos = transform.position;
             selfFrameCnt += UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime * 1.5f;

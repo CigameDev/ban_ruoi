@@ -20,9 +20,15 @@ public class Manager : MonoBehaviour
 
 	[HideInInspector] public float baseDamage = 1f;
 
+	[HideInInspector] public float dmgMultiple = 0f;
+
 	[HideInInspector] public float baseCritRate = 0;
 
 	[HideInInspector] public float baseCritDamageMultiple = 0.5f;
+
+	[HideInInspector] public float atkSpeedMultiple = 0f;
+
+	[HideInInspector] public float recoverRate = 0f;
 
 	private List<AbilityItem> listAbilities;
 
@@ -129,8 +135,8 @@ public class Manager : MonoBehaviour
     {
         if (UpgradeLevel > 1)
         {
-            threeAbilities.Add(listAbilities[51]);
-            cacheAbilities.Add(listAbilities[51].id);
+            threeAbilities.Add(listAbilities[21]);
+            cacheAbilities.Add(listAbilities[21].id);
         }
         if (threeAbilities.Count < 3)
         {
@@ -333,6 +339,12 @@ public class Manager : MonoBehaviour
 				break;
 		}
 	}
+
+	public float GetBaseDamage()
+    {
+		baseDamage += baseDamage * dmgMultiple;
+		return baseDamage;
+    }
 }
 
 

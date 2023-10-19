@@ -41,7 +41,7 @@ public class MissileWeapon : BaseWeapon, IWeapon
         if (planeController == null) return;
         for (var i = 0; i < numb; i++)
         {
-            var bullet = GetBullet(planeController.transform.position, planeController.transform.rotation);
+            var bullet = GetBullet(planeController.transform.position + new Vector3(0, -0.25f, 0), planeController.transform.rotation) ;
             var missileEffect = bullet.GetComponent<MissileEffect>();
             missileEffect.SetWeaponEffect(weaponEffect);
             var missile = bullet.GetComponent<UbhBullet>();

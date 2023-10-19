@@ -199,6 +199,7 @@ public class LaserBeam : MonoBehaviour
 		{
 			theAnimator.SetBool("startLaser", value: true);
 			canFire = false;
+			actvieLaser();
 			Invoke("enableFiring", rayDuration + 2f);
 		}
 	}

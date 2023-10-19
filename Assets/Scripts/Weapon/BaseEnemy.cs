@@ -10,6 +10,8 @@ public class BaseEnemy : MonoBehaviour
 
     public GameObject chainLightning;
 
+    public GameObject beenStruck;
+
     [HideInInspector] public List<WeaponEffect> currentEffects = new();
 
     [HideInInspector] public float speedMultiplier = 0;
@@ -101,6 +103,7 @@ public class BaseEnemy : MonoBehaviour
 
     public void TakeElectricEffect()
     {
+        Instantiate(beenStruck, transform);
         Instantiate(chainLightning, transform.position, Quaternion.identity);
     }
 

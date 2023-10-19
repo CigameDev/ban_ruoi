@@ -4,21 +4,17 @@ using UnityEngine;
 
 public class ChainLightning : MonoBehaviour
 {
-    private CircleCollider2D collide;
-
     public LayerMask enemyLayer;
 
     public GameObject effect;
 
     public GameObject beenStruck;
 
-    public int amountToChain = 3;
+    public int amountToChain = 2;
 
     private GameObject startObject;
 
     private GameObject endObject;
-
-    private Animator anim;
 
     private ParticleSystem particle;
 
@@ -35,10 +31,6 @@ public class ChainLightning : MonoBehaviour
     {
         if (amountToChain == 0) Destroy(gameObject);
 
-        collide = GetComponent<CircleCollider2D>();
-
-        anim = GetComponent<Animator>();
-
         particle = GetComponent<ParticleSystem>();
 
         startObject = gameObject;
@@ -48,7 +40,7 @@ public class ChainLightning : MonoBehaviour
         GameObject genObj = GameObject.FindGameObjectWithTag("GenEnemy");
         genEnemy = genObj.GetComponent<GenEnemy>();
         Invoke("OnStrike",0.1f);
-        Destroy(gameObject, 2f);
+        Destroy(gameObject, 1f);
     }
 
     private void OnStrike()
@@ -67,10 +59,6 @@ public class ChainLightning : MonoBehaviour
 
                 Instantiate(beenStruck, target.gameObject.transform);
 
-                anim.StopPlayback();
-
-                collide.enabled = false;
-
                 singleSpawn--;
 
                 var emitParams = new ParticleSystem.EmitParams();
@@ -83,17 +71,15 @@ public class ChainLightning : MonoBehaviour
 
                 particle.Emit(emitParams, 1);
 
-                emitParams.position = (startObject.transform.position + endObject.transform.position)/2;
+                emitParams.position = (startObject.transform.position + endObject.transform.position) / 2;
 
                 particle.Emit(emitParams, 1);
 
-                Destroy(gameObject, 1f);
+
             }
-            
-        } else if (target != null && target.GetComponentInChildren<EnemyStruck>() && countTargets > 3)
-        { 
-            OnStrike();
+
         }
+        Destroy(gameObject, 0.5f);
     }
 
     private Transform FindTarget()

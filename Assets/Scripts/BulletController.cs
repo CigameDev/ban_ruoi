@@ -4,6 +4,8 @@ public class BulletController : MonoBehaviour
 {
 	public float _Power;
 
+	public float dmgMultiple;
+
 	public GenEnemy genEnemy;
 
 	private Rigidbody2D rigid;
@@ -16,7 +18,12 @@ public class BulletController : MonoBehaviour
 		base.enabled = false;
 	}
 
-	private void Update()
+    private void Start()
+    {
+		_Power = Manager.Instance.GetBaseDamage();
+    }
+
+    private void Update()
 	{
 		base.enabled = false;
 	}

@@ -1,3 +1,4 @@
+using com.ootii.Messages;
 using Spine.Unity;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -135,7 +136,17 @@ public class PlaneController : MonoBehaviour
 		//UpdateAtkPartern(PlaneAttackPartern.Twist);
 		animState = animController.AnimationState;
 	}
-	
+
+    private void OnEnable()
+    {
+		MessageDispatcher.AddListener(EventsMessages.ON_ENEMY_DIE, OnEnemyDie);
+    }
+
+    private void OnDisable()
+	{
+		MessageDispatcher.AddListener(EventsMessages.ON_ENEMY_DIE, OnEnemyDie);
+	}
+
 	private void Update()
 	{
 		if (isCountDown)
@@ -640,6 +651,19 @@ public class PlaneController : MonoBehaviour
 		}
 
 		atkParternController.UpdateLevel(7);
+	}
+
+	public void RecoverHP()
+    {
+		if (preHP >= HPmax) return;
+		var recoverRate = Manager.Instance.recoverRate;
+		preHP += recoverRate * HPmax;
+		UIManager.Instance.SetHealthBarPlayPanel();
+	}
+
+	private void OnEnemyDie(IMessage rMessage)
+	{
+		RecoverHP();
 	}
 }
 

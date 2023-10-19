@@ -173,7 +173,7 @@ public class EnemyController : BaseEnemy
         }
 		else if (c.tag.Equals("Orbit"))
 		{
-			TakeEffect(c.GetComponent<OrbitWeapon>().weaponEffect);
+			TakeEffect(c.GetComponent<BaseWeaponEffect>().weaponEffect);
 		}
 		else if (c.tag.Equals("Missile"))
 		{

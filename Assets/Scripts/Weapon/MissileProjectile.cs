@@ -12,7 +12,7 @@ public class MissileProjectile : UbhBullet
 	// Start is called before the first frame update
 	void Start()
     {
-		curvePointOffset = new Vector3(1, 0.5f, 0);
+		curvePointOffset = new Vector3(1, 1f, 0);
 	}
 
 	public override IEnumerator MoveCoroutine(float speed, float angle, float accelSpeed, float accelTurn, bool homing, Transform homingTarget, float homingAngleSpeed, bool wave, float waveSpeed, float waveRangeSize, bool pauseAndResume, float pauseTime, float resumeTime, UbhUtil.AXIS axisMove)
@@ -30,26 +30,31 @@ public class MissileProjectile : UbhBullet
 		var target = FindTarget();
 		if (target.x < 0)
 		{
-			curvePointOffset = new Vector3(-2f * oppositePos, -1f, 0);
+			curvePointOffset = new Vector3(-2f * oppositePos, -2f, 0);
 		} else
         {
-			curvePointOffset = new Vector3(2f * oppositePos, -1f, 0);
+			curvePointOffset = new Vector3(2f * oppositePos, -2f, 0);
 		}
         var curvePoint = base.transform.position + curvePointOffset;		
 		 
 		var curPos = base.transform.position;
 		while (true)
 		{
-			selfFrameCnt += UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime * 1.5f;
-			Vector3 m1 = Vector3.Lerp(curPos, curvePoint, selfFrameCnt);
-			Vector3 m2 = Vector3.Lerp(curvePoint, target, selfFrameCnt);
+			if (selfFrameCnt < 1f) { 
+				selfFrameCnt += UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime * 1.5f;
+				Vector3 m1 = Vector3.Lerp(curPos, curvePoint, selfFrameCnt);
+				Vector3 m2 = Vector3.Lerp(curvePoint, target, selfFrameCnt);
 
-			float angleFromTwoPosition = GetZangleFromTwoPosition(m1, m2);
+				float angleFromTwoPosition = GetZangleFromTwoPosition(m1, m2);
 
-			base.transform.position = Vector3.Lerp(m1, m2, selfFrameCnt);
-			base.transform.SetEulerAnglesZ(angleFromTwoPosition);
-			
-            yield return 0;
+				base.transform.position = Vector3.Lerp(m1, m2, selfFrameCnt);
+				base.transform.SetEulerAnglesZ(angleFromTwoPosition);
+
+			}else
+			{
+				base.transform.position += base.transform.up.normalized * speed * UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime;
+			}
+			yield return 0;
 			selfTimeCount += UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime;
 			if (pauseAndResume && pauseTime >= 0f && resumeTime > pauseTime)
 			{
@@ -58,6 +63,7 @@ public class MissileProjectile : UbhBullet
 					yield return 0;
 				}
 			}
+			
 		}
 	}
 
