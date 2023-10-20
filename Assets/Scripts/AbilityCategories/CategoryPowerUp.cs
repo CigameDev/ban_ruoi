@@ -14,14 +14,14 @@ public class CategoryPowerUp : MonoBehaviour
                 PlaneController.Instance.AddUpLvItem();
                 break;
             case 19:
-                Manager.Instance.dmgMultiple += 0.3f;
+                Manager.Instance.SetDamage();
                 break;
             case 20:
-                Manager.Instance.atkSpeedMultiple += 0.25f;
+                Manager.Instance.SetAtkSpeedMultiple();
+                PlaneController.Instance.SetShoot();
                 break;
             case 21:
-                Manager.Instance.baseCritRate += 0.1f;
-                Manager.Instance.baseCritRate += 0.3f;
+                Manager.Instance.SetCritical();
                 break;
             case 22:
                 break;

@@ -107,7 +107,7 @@ public class EnemyController : BaseEnemy
 			//Debug.Log($"{genEnemy.level} sprite {genEnemy.data.typePath[genEnemy.level]} spriteEnemy Length {spriteEnemy.Length}");
 			if (spriteEnemy.Length > 0) base.transform.GetChild(0).GetComponentInChildren<SpriteRenderer>().sprite = spriteEnemy[0];
 			//}
-			_Hp = maxHp + (float)(100 / 10) * (maxHp / 3f);
+			_Hp = maxHp*_waveData.hpMul;
 			/*_Hp = maxHp + (float)(genEnemy.level / 10) * (maxHp / 3f);
 			if (genEnemy.isQueue)
 			{
@@ -805,5 +805,10 @@ public class EnemyController : BaseEnemy
 			}
 			base.transform.DOMove(returnPos, returnTime).SetEase(Ease.OutQuad);
 		});
+	}
+
+	public void UpdateHP(float HpMul)
+    {
+		_Hp = maxHp * HpMul;
 	}
 }

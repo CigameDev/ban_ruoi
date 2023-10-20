@@ -183,6 +183,7 @@ public class GenEnemy : MonoBehaviour
 					enemy.index = 1;
 					enemy.pathIndex = 1;
 					enemy._pathData = pathData;
+					enemy.UpdateHP(waveData.hpMul);
 				}
 				count--;
 			}
@@ -258,6 +259,7 @@ public class GenEnemy : MonoBehaviour
 					enemy.pathIndex = path.index;
 					enemy._path = path;
 					enemy._pathData = path.pathData;
+					enemy.UpdateHP(waveData.hpMul);
 					listEnemies.Add(enemy);
 				}
 				totalEnemy--;
@@ -432,7 +434,7 @@ public class GenEnemy : MonoBehaviour
             {
 				var pathIndex = dieEnemyPositions[i].x;
 				var enemyIndex = dieEnemyPositions[i].y;
-				var path = paths[pathIndex - 1];
+				var path = paths.Find(p => p.index == pathIndex);
 				GameObject prefab;
 
 				prefab = enemy[0];
@@ -450,9 +452,7 @@ public class GenEnemy : MonoBehaviour
 					{
 						var des = GetPositionInFormation(path.index, enemyIndex);
 						var desOffset = des - (pathData.points[pathData.points.Count - 1].position + offset);
-						Debug.Log($"{pathData.points[0].position}");
 						spawnPoint = pathData.points[0].position + desOffset;
-						Debug.Log($"{des} {desOffset} {pathData.points[0].position}");
 					}
 				}
 				if (pathData.points != null && pathData.points.Count > 0)
@@ -464,10 +464,16 @@ public class GenEnemy : MonoBehaviour
 					enemy.pathIndex = pathIndex;
 					enemy._path = path;
 					enemy._pathData = path.pathData;
+					enemy.UpdateHP(waveData.hpMul);
 					listEnemies.Add(enemy);
 				}
 				dieEnemyPositions.RemoveAt(i);
             }
 		}
+	}
+
+	public float GetDmgMul()
+    {
+		return waveData.dmgMul;
 	}
 }

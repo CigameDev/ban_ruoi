@@ -1,4 +1,5 @@
 using DG.Tweening;
+using Game02ToolEditor;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
@@ -118,8 +119,7 @@ public class UIManager : MonoBehaviour
 
 	private void Start()
 	{
-        
-        if (PlayerPrefs.GetInt("IsSetAudio") == 0)
+		if (PlayerPrefs.GetInt("IsSetAudio") == 0)
 		{
 			PlayerPrefs.SetFloat("Audio", 1f);
 			PlayerPrefs.SetInt("IsSetAudio", 1);
@@ -199,6 +199,7 @@ public class UIManager : MonoBehaviour
 
 	private void Start1()
 	{
+		MapManager.Instance.SetDefaultMap();
 		Time.timeScale = 1f;
 		genEnemy_Left.level = 0;
 		genEnemy_Right.level = 0;
@@ -314,8 +315,8 @@ public class UIManager : MonoBehaviour
 
 	public void OnGameOver()
 	{
-		PlaneController.Instance.HoiSinh(true);
-		return;
+		//PlaneController.Instance.HoiSinh(true);
+		//return;
         //admob.ShowAds();
         //Advertisements.Instance.ShowInterstitial((UnityAction)delegate
         //{
@@ -626,7 +627,7 @@ public class UIManager : MonoBehaviour
 		DestroyGameObject();
 		genEnemy_Right.gameObject.SetActive(value: false);
 		genEnemy_Left.gameObject.SetActive(value: false);
-		levelText.gameObject.SetActive(value: false);
+		//levelText.gameObject.SetActive(value: false);
 		completeLevel.GetComponent<Animator>().SetBool("levelAnim", value: false);
 		MonoBehaviour.print("=> 11");
 		mainPanel.SetActive(value: true);

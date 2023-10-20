@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using System.IO;
 using System;
+using UnityEngine.Networking;
 
 namespace Game02ToolEditor
 {
@@ -36,10 +37,30 @@ namespace Game02ToolEditor
         // Start is called before the first frame update
         void Start()
         {
-            Load();
+            //Load();
             EventDispatcher.RegisterListener(EventMessages.LOAD_PATH_DATA_COMPLETE);
             EventDispatcher.RegisterListener(EventMessages.LOAD_FORMATION_DATA_COMPLETE);
+            StartCoroutine("LoadAsync");
             StartCoroutine("LoadData");
+        }
+
+        IEnumerator LoadAsync()
+        {
+            var data = new SaveData();
+            string filePath = Path.Combine(Application.streamingAssetsPath, file);
+            Debug.LogWarning(filePath);
+            UnityWebRequest network = UnityWebRequest.Get(filePath);
+            yield return network.SendWebRequest();
+            if (network.result == UnityWebRequest.Result.ConnectionError || network.result == UnityWebRequest.Result.ProtocolError)
+            {
+                Debug.Log(network.error);
+            }
+            else
+            {
+                string json = network.downloadHandler.text;
+                JsonUtility.FromJsonOverwrite(json, data);
+                saveData = data;
+            }
         }
 
         IEnumerator LoadData()

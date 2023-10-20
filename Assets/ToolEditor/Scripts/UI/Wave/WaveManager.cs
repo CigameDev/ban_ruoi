@@ -6,6 +6,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using UnityEngine.SceneManagement;
+using UnityEngine.Networking;
 
 namespace Game02ToolEditor.Wave { 
     public class WaveManager : MonoBehaviour
@@ -44,7 +45,8 @@ namespace Game02ToolEditor.Wave {
         }
         void Start()
         {
-            Load();
+            //Load();
+            StartCoroutine("LoadAsync");
             _waveData = MapManager.Instance._waveData != null ? MapManager.Instance._waveData : new();
             EventDispatcher.RegisterListener(EventMessages.ON_LOAD_WAVES_COMPLETE);
             EventDispatcher.AddListener(EventMessages.UPDATE_PATH_IN_WAVE, OnUpdatePathFromUI);
@@ -61,6 +63,25 @@ namespace Game02ToolEditor.Wave {
             }
 
             
+        }
+
+        IEnumerator LoadAsync()
+        {
+            var waves = new Waves();
+            string filePath = Path.Combine(Application.streamingAssetsPath, file);
+            Debug.LogWarning(filePath);
+            UnityWebRequest network = UnityWebRequest.Get(filePath);
+            yield return network.SendWebRequest();
+            if (network.result == UnityWebRequest.Result.ConnectionError || network.result == UnityWebRequest.Result.ProtocolError)
+            {
+                Debug.Log(network.error);
+            }
+            else
+            {
+                string json = network.downloadHandler.text;
+                JsonUtility.FromJsonOverwrite(json, waves);
+                _waves = waves;
+            }
         }
 
         IEnumerator LoadData()

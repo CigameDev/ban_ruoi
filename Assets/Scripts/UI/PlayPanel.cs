@@ -18,6 +18,7 @@ public class PlayPanel : MonoBehaviour
     private float curExp = 0;
     private float remainExp = 0;
     private float level = 1;
+    private int lastWaveIndex;
 
     private void Start()
     {
@@ -41,11 +42,16 @@ public class PlayPanel : MonoBehaviour
     {
         var waveIndex = (int)mes.Data;
         //Time.timeScale = 0f;
-        
         var mapIndex = MapManager.Instance.GetCurrentMapIndex() + 1;
         var expConfig = listExps.Find(e => e.wave == waveIndex && e.level == mapIndex);
+        if (expConfig == null)
+        {
+            waveIndex = lastWaveIndex;
+            expConfig = listExps.Find(e => e.wave == waveIndex && e.level == mapIndex); // for endless play
+        }
         if (expConfig != null && expConfig.expReward + remainExp >= 1000)
         {
+            lastWaveIndex = waveIndex;
             curExp += expConfig.expReward;
             remainExp = (expConfig.expReward + remainExp) % 1000;
             var time = (int)Math.Floor((expConfig.expReward + remainExp) / 1000);
@@ -59,6 +65,9 @@ public class PlayPanel : MonoBehaviour
             curExp += expConfig.expReward;
             remainExp += expConfig.expReward;
             TweenRemain(false);
+        } else
+        {
+            UIManager.Instance.OnGameOver();
         }
     }
 

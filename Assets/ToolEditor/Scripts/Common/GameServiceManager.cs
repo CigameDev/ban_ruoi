@@ -1,4 +1,5 @@
 using Game02ToolEditor;
+using Game02ToolEditor.Wave;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -50,7 +51,24 @@ public class GameServiceManager : MonoBehaviour
     void Start()
     {
         _bgOverlay.gameObject.SetActive(true);
-        GetBasket();
+        /*GetBasket();*/
+        StartCoroutine("LoadData");
+    }
+
+    IEnumerator LoadData()
+    {
+        yield return new WaitUntil(() => MapManager.Instance.GetMaps() != null && WaveManager.Instance._waves != null);
+        HideBgOverlay();
+    }
+
+    private void OnEnable()
+    {
+        EventDispatcher.AddListener(EventMessages.ON_LOAD_MAP_COMPLETE, OnGetMapSuccess);
+    }
+
+    private void OnDisable()
+    {
+        EventDispatcher.RemoveListener(EventMessages.ON_LOAD_MAP_COMPLETE, OnGetMapSuccess);
     }
 
     // Update is called once per frame
@@ -80,9 +98,9 @@ public class GameServiceManager : MonoBehaviour
         isSaving = false;
     }
 
-    private void OnGetMapSuccess(string data)
+    private void OnGetMapSuccess(object data)
     {
-        mapsData = data;
+        //mapsData = (string)data;
         isSaving = false;
         EventOnGetMapSuccess?.Invoke(mapsData);
         HideBgOverlay();

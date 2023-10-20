@@ -29,7 +29,7 @@ public class PlaneController : MonoBehaviour
 
 	private Vector2 tPos2;
 
-	private int lv;
+	private int lv = 5;
 
 	private Vector3 playerPosBeforeClicked;
 
@@ -222,7 +222,7 @@ public class PlaneController : MonoBehaviour
 	{
 		if (collision.tag.Equals("EnemyBullet"))
 		{
-			OnHit(collision.gameObject.GetComponent<BulletController>()._Power + (float)(genEnemy.GetComponent<GenEnemy>().level / 15));
+			OnHit(collision.gameObject.GetComponent<BulletController>()._Power*(float)(genEnemy.GetComponent<GenEnemy>().GetDmgMul()));
 			UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(collision.gameObject);
 		}
 		if (collision.tag.Equals("Enemy"))
@@ -367,7 +367,7 @@ public class PlaneController : MonoBehaviour
 			lv = maxLevel;
 		}
 		//SetShoot();
-		if (atkParternController != null) atkParternController.UpdateLevel(7);
+		if (atkParternController != null) atkParternController.UpdateLevel(lv);
 		else SetShoot();
 	}
 
@@ -428,8 +428,13 @@ public class PlaneController : MonoBehaviour
 
 	public void SetShoot(bool canShoot = true)
 	{
-		if (atkParternController != null) return;
-		GameObject[] lvPlayers = LvPlayers;
+		if (atkParternController != null)
+		{
+			atkParternController.SetShoot(false);
+			atkParternController.SetShoot(canShoot);
+			return;
+		}
+        GameObject[] lvPlayers = LvPlayers;
         foreach (GameObject gameObject in lvPlayers)
         {
             if (gameObject.name.Contains(string.Empty + lv))
@@ -649,8 +654,8 @@ public class PlaneController : MonoBehaviour
 			atkParternController.SetShoot();
 			
 		}
-
-		atkParternController.UpdateLevel(7);
+		//lv = 4;
+		atkParternController.UpdateLevel(lv);
 	}
 
 	public void RecoverHP()

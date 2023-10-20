@@ -62,7 +62,8 @@ public class ETwistShot : UbhBaseShot
 					break;
 				}
 				float baseAngle = (_WayNum % 2 != 0) ? _CenterAngle : (_CenterAngle - _BetweenAngle / 2f);
-				ShotBullet(angle: UbhUtil.GetShiftedAngle(wayIndex, baseAngle, _BetweenAngle), bullet: bullet, speed: _BulletSpeed, homing: false, homingTarget: null, homingAngleSpeed: 0f, wave: true, waveSpeed: _WaveSpeed, waveRangeSize: _WaveRangeSize);
+				ShotBullet(angle: UbhUtil.GetShiftedAngle(wayIndex, baseAngle, _BetweenAngle), bullet: bullet, speed: _BulletSpeed, homing: false, homingTarget: null,
+					homingAngleSpeed: 0f, wave: true, waveSpeed: _WaveSpeed, waveRangeSize: _WaveRangeSize);
 				AutoReleaseBulletGameObject(bullet.gameObject);
 				wayIndex++;
 			}

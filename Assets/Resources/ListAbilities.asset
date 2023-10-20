@@ -23,7 +23,7 @@ MonoBehaviour:
     unlockAt: 0
     piority: 0
     tag: 
-    abilityTag: 0
+    abilityTag: 1
     nameCodeI2: AP_Spread_Pattern
     atkPartern: 1
   - id: 2
@@ -49,7 +49,7 @@ MonoBehaviour:
     unlockAt: 0
     piority: 0
     tag: 
-    abilityTag: 0
+    abilityTag: 1
     nameCodeI2: AP_Twist_Pattern
     atkPartern: 3
   - id: 4
@@ -75,7 +75,7 @@ MonoBehaviour:
     unlockAt: 1
     piority: 0
     tag: 
-    abilityTag: 0
+    abilityTag: 1
     nameCodeI2: AP_Crossing Pattern
     atkPartern: 5
   - id: 6
@@ -149,14 +149,14 @@ MonoBehaviour:
     imageSprite: {fileID: 0}
     description: Bullet power
     requiredId: 0100000002000000030000000400000005000000060000000700000008000000090000000a000000
-    limit: -1
+    limit: 6
     unlockAt: 0
-    piority: 1
+    piority: 0
     tag: 
-    abilityTag: 1
+    abilityTag: 2
     nameCodeI2: AP_Bullet_power
     atkPartern: 0
-  - id: 12
+  - id: -1
     name: Revive
     sprite: 
     imageSprite: {fileID: 0}
@@ -171,7 +171,7 @@ MonoBehaviour:
     abilityTag: 10
     nameCodeI2: AP_Revive
     atkPartern: 0
-  - id: 13
+  - id: -1
     name: Invincible
     sprite: 
     imageSprite: {fileID: 0}
@@ -187,7 +187,7 @@ MonoBehaviour:
     abilityTag: 10
     nameCodeI2: AP_Invincible
     atkPartern: 0
-  - id: 14
+  - id: -1
     name: Side shoot
     sprite: 
     imageSprite: {fileID: 0}
@@ -212,7 +212,7 @@ MonoBehaviour:
     requiredId: 
     limit: 1
     unlockAt: 0
-    piority: 0
+    piority: 2
     tag: Blast
     abilityTag: 3
     nameCodeI2: AP_Radiant_Blast
@@ -228,7 +228,7 @@ MonoBehaviour:
     requiredId: 
     limit: 1
     unlockAt: 0
-    piority: 0
+    piority: 2
     tag: Blast
     abilityTag: 3
     nameCodeI2: AP_Ice_Blast
@@ -244,7 +244,7 @@ MonoBehaviour:
     requiredId: 
     limit: 1
     unlockAt: 0
-    piority: 0
+    piority: 2
     tag: Blast
     abilityTag: 3
     nameCodeI2: AP_Corrosive_Blast
@@ -259,7 +259,7 @@ MonoBehaviour:
     requiredId: 
     limit: 0
     unlockAt: 1
-    piority: 0
+    piority: 2
     tag: Blast
     abilityTag: 3
     nameCodeI2: AP_Electric_Blast
@@ -274,7 +274,7 @@ MonoBehaviour:
     unlockAt: 0
     piority: 1
     tag: 
-    abilityTag: 1
+    abilityTag: 2
     nameCodeI2: AP_Atk_Boost
     atkPartern: 0
   - id: 20
@@ -287,7 +287,7 @@ MonoBehaviour:
     unlockAt: 0
     piority: 1
     tag: 
-    abilityTag: 1
+    abilityTag: 2
     nameCodeI2: 'AP_Atk_Speed_Boost '
     atkPartern: 0
   - id: 21
@@ -300,10 +300,10 @@ MonoBehaviour:
     unlockAt: 0
     piority: 1
     tag: 
-    abilityTag: 1
+    abilityTag: 2
     nameCodeI2: AP_Crit_master
     atkPartern: 0
-  - id: 22
+  - id: -1
     name: Hp boost
     sprite: 
     imageSprite: {fileID: 0}
@@ -313,7 +313,7 @@ MonoBehaviour:
     unlockAt: 0
     piority: 2
     tag: 
-    abilityTag: 1
+    abilityTag: 2
     nameCodeI2: AP_Hp_boost
     atkPartern: 0
   - id: 23
@@ -327,10 +327,10 @@ MonoBehaviour:
     unlockAt: 0
     piority: 0
     tag: Gather
-    abilityTag: 4
+    abilityTag: 2
     nameCodeI2: 
     atkPartern: 0
-  - id: 0
+  - id: -1
     name: 
     sprite: 
     imageSprite: {fileID: 0}
@@ -353,7 +353,7 @@ MonoBehaviour:
     requiredId: 
     limit: 1
     unlockAt: 0
-    piority: 0
+    piority: 3
     tag: 'Bullet mod  '
     abilityTag: 6
     nameCodeI2: 
@@ -368,7 +368,7 @@ MonoBehaviour:
     requiredId: 
     limit: 1
     unlockAt: 0
-    piority: 0
+    piority: 3
     tag: Bullet mod
     abilityTag: 6
     nameCodeI2: 
@@ -383,7 +383,7 @@ MonoBehaviour:
     requiredId: 
     limit: 1
     unlockAt: 0
-    piority: 0
+    piority: 3
     tag: 'Bullet mod  '
     abilityTag: 6
     nameCodeI2: 
@@ -398,7 +398,7 @@ MonoBehaviour:
     requiredId: 
     limit: 1
     unlockAt: 0
-    piority: 0
+    piority: 3
     tag: Bullet mod
     abilityTag: 6
     nameCodeI2: 
@@ -413,7 +413,7 @@ MonoBehaviour:
     requiredId: 
     limit: 1
     unlockAt: 0
-    piority: 0
+    piority: 1
     tag: Circle mod
     abilityTag: 13
     nameCodeI2: 
@@ -428,7 +428,7 @@ MonoBehaviour:
     requiredId: 
     limit: 0
     unlockAt: 0
-    piority: 0
+    piority: 1
     tag: Circle mod
     abilityTag: 13
     nameCodeI2: 
@@ -443,7 +443,7 @@ MonoBehaviour:
     requiredId: 
     limit: 0
     unlockAt: 0
-    piority: 0
+    piority: 1
     tag: Circle mod
     abilityTag: 13
     nameCodeI2: 
@@ -458,7 +458,7 @@ MonoBehaviour:
     requiredId: 
     limit: 0
     unlockAt: 0
-    piority: 0
+    piority: 1
     tag: Circle mod
     abilityTag: 13
     nameCodeI2: 

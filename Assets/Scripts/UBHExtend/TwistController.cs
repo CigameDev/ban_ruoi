@@ -62,17 +62,26 @@ public class TwistController : AtkParternController
                 bulletSlot5.gameObject.SetActive(true);
                 break;
             case 4:
+                bulletSlot3.gameObject.SetActive(true);
+                bulletSlot4.gameObject.SetActive(true);
+                bulletSlot5.gameObject.SetActive(true);
                 ETwistShot1.SetBulletPrefab(bulletMediumR);
                 ETwistShot2.SetBulletPrefab(bulletMediumL);
                 break;
 
             case 5:
+                bulletSlot3.gameObject.SetActive(true);
+                bulletSlot4.gameObject.SetActive(true);
+                bulletSlot5.gameObject.SetActive(true);
                 ETwistShot1.SetBulletPrefab(bulletMediumR);
                 ETwistShot2.SetBulletPrefab(bulletMediumL);
                 ETwistShot3.SetBulletPrefab(bulletMediumR);
                 ETwistShot4.SetBulletPrefab(bulletMediumL);
                 break;
             case 6:
+                bulletSlot3.gameObject.SetActive(true);
+                bulletSlot4.gameObject.SetActive(true);
+                bulletSlot5.gameObject.SetActive(true);
                 linearShot.SetBulletPrefab(bulletMediumLinear);
                 ETwistShot1.SetBulletPrefab(bulletMediumR);
                 ETwistShot2.SetBulletPrefab(bulletMediumL);

@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
+using UnityEngine.Networking;
 
 namespace Game02ToolEditor
 {
@@ -44,6 +45,7 @@ namespace Game02ToolEditor
 
         private string ReadFromFile(string fileName)
         {
+
             string path = GetFilePath(fileName);
             if (File.Exists(path))
             {
@@ -57,7 +59,6 @@ namespace Game02ToolEditor
             {
                 Debug.LogWarning("File not found");
             }
-
             return "Success";
         }
 

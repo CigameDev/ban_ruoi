@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
+using UnityEngine.Networking;
 using UnityEngine.SceneManagement;
 
 namespace Game02ToolEditor
@@ -63,11 +64,31 @@ namespace Game02ToolEditor
 
         void Start()
         {
-            Load();
+            //Load();
             EventDispatcher.RegisterListener(EventMessages.ON_LOAD_MAP_COMPLETE);
             //EventDispatcher.AddListener(EventMessages.UPDATE_PATH_IN_WAVE, OnUpdatePathFromUI);
             //GameServiceManager.Instance.EventOnGetMapSuccess += OnGetMapDataSuccess;
+            StartCoroutine("LoadAsync");
             StartCoroutine("LoadData");
+        }
+
+        IEnumerator LoadAsync()
+        {
+            var maps = new Maps();
+            string filePath = Path.Combine(Application.streamingAssetsPath, file);
+            Debug.LogWarning(filePath);
+            UnityWebRequest network = UnityWebRequest.Get(filePath);
+            yield return network.SendWebRequest();
+            if (network.result == UnityWebRequest.Result.ConnectionError || network.result == UnityWebRequest.Result.ProtocolError)
+            {
+                Debug.Log(network.error);
+            }
+            else
+            {
+                string json = network.downloadHandler.text;
+                JsonUtility.FromJsonOverwrite(json, maps);
+                _maps = maps;
+            }
         }
 
         IEnumerator LoadData()
@@ -91,7 +112,6 @@ namespace Game02ToolEditor
             var maps = new Maps();
             //_maps = dataManager.Load(maps);
             _maps = dataManagerJson.Load(maps);
-            Debug.Log(_maps.curWaveId);
         }
 
         public void AddNewMap(MapData map)
@@ -167,5 +187,11 @@ namespace Game02ToolEditor
             var findIndex = _maps.maps.FindIndex(m => m.id == _mapData.id);
             return findIndex;
         }
+
+        public void SetDefaultMap()
+        {
+            _mapData = _maps.maps.Find(m => m.waveIds.Count > 0);
+        }
+
     }
 }

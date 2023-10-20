@@ -18,15 +18,15 @@ public class Manager : MonoBehaviour
 
 	[SerializeField] private WeaponEffectManager weaponEffectManager;
 
-	[HideInInspector] public float baseDamage = 1f;
+	[HideInInspector] public float baseDamage { get; private set; }
 
-	[HideInInspector] public float dmgMultiple = 0f;
+	[HideInInspector] public float dmgMultiple { get; private set; }
 
-	[HideInInspector] public float baseCritRate = 0;
+	[HideInInspector] public float baseCritRate { get; private set; }
 
-	[HideInInspector] public float baseCritDamageMultiple = 0.5f;
+	[HideInInspector] public float baseCritDamageMultiple { get; private set; }
 
-	[HideInInspector] public float atkSpeedMultiple = 0f;
+	[HideInInspector] public float atkSpeedMultiple { get; private set; }
 
 	[HideInInspector] public float recoverRate = 0f;
 
@@ -73,12 +73,14 @@ public class Manager : MonoBehaviour
 			Debug.Log($"abilities.listAbilities.Count {abilities.listAbilities.Count}");
 			listAbilities = abilities.listAbilities.GetRange(10, abilities.listAbilities.Count - 10);
 			listAtkParterns = abilities.listAbilities.GetRange(0, 10);
-
+			listAtkParterns = listAtkParterns.FindAll(a => a.abilityTag == AbilityTags.AttackPartern);
+			listAbilities = listAbilities.FindAll(a => a.id > 0);
 			poolLow = listAbilities.FindAll(a => a.piority == AbilityPiority.Low);
 			poolMedium = listAbilities.FindAll(a => a.piority == AbilityPiority.Medium);
 			poolHigh = listAbilities.FindAll(a => a.piority == AbilityPiority.High);
 			poolHighest = listAbilities.FindAll(a => a.piority == AbilityPiority.Highest);
 		}
+		baseDamage = 1f;
 	}
 
 	public AbilityItem RandomAbility()
@@ -97,57 +99,64 @@ public class Manager : MonoBehaviour
 
 			if (randomNumber <= low)
 			{
-				Debug.Log("Low Pool");
+				//Debug.Log("Low Pool");
 				pool = poolLow;
 				break;
 			}
 
 			else if (randomNumber <= low + medium)
 			{
-				Debug.Log("Medium Pool");
+				//Debug.Log("Medium Pool");
 				pool = poolMedium;
 				break;
 			}
 
 			else if (randomNumber <= low + medium + high)
 			{
-				Debug.Log("High Pool");
+				//Debug.Log("High Pool");
 				pool = poolHigh;
 				break;
 			} else
 			{
-				Debug.Log("Highest Pool");
+				//Debug.Log("Highest Pool");
 				pool = poolHighest;
 				break;
 			}
 		}
 		if (pool.Count <= 0) return RandomAbility();
 		if (UpgradeLevel == 2) pool = listAtkParterns; // Get list atk parterns to random at level 2
+		randomInPool = new();
 		var randomItem = randomInPool.Next(0, pool.Count);
 		// Check required
 		var ability = pool[randomItem];
 		
-		CheckRequiredIds(ability);
+		var checkRequiredIds = CheckRequiredIds(ability);
+		if(!checkRequiredIds) return RandomAbility();
+		
 		return pool[randomItem];
 	}
 
 	public List<AbilityItem> GetAbilitiesFromPool()
     {
-        if (UpgradeLevel > 1)
+		//test specific ability
+        /*if (UpgradeLevel > 1) 
         {
             threeAbilities.Add(listAbilities[21]);
             cacheAbilities.Add(listAbilities[21].id);
-        }
+        }*/
         if (threeAbilities.Count < 3)
         {
+			if (cacheAbilities.Count > listAbilities.Count - 3 || cacheAbilities.Count > listAtkParterns.Count - 3 || cacheAbilities.Count > 9) cacheAbilities.Clear();
 			var ability = RandomAbility();
+			Debug.Log($"ability {ability.name}");
 			var found = threeAbilities.Find(a => a.id == ability.id);
 			var selected = selectedAbilities.FindAll(a => a.id == ability.id);
-			if (cacheAbilities.Count > listAbilities.Count - 3 || cacheAbilities.Count > listAtkParterns.Count - 3) cacheAbilities.Clear();
+			
 			var checkCache = cacheAbilities.FindIndex(i => i == ability.id);
+			
 			if (found == null && !string.IsNullOrEmpty(ability.name.ToString()) && checkCache <= -1)
 			{
-				if (selected.Count == 0 || (ability.limit > 0 && ability.limit <= selected.Count))
+				if (selected.Count == 0 || selected.Count > 0 && ability.limit > 0 && selected.Count < ability.limit)
                 {
 					threeAbilities.Add(ability);
 					cacheAbilities.Add(ability.id);
@@ -160,10 +169,10 @@ public class Manager : MonoBehaviour
 		}
     }
 
-	private void CheckRequiredIds(AbilityItem ability)
+	private bool CheckRequiredIds(AbilityItem ability)
     {
 		var requiredIds = ability.requiredId;
-		if (requiredIds.Length <= 0) return;
+		if (requiredIds.Length <= 0) return true;
 		bool found = false;
 
 		for (var i = 0; i < requiredIds.Length; i++)
@@ -175,7 +184,7 @@ public class Manager : MonoBehaviour
 				break;
 			}
 		}
-		if (!found) RandomAbility();
+		return found;
 	}
 
 	public void ClearAbilitiesList() {
@@ -217,7 +226,9 @@ public class Manager : MonoBehaviour
 		for(var i = 0; i < abilities.Count; i++)
         {
 			abilities[i].piority += 1;
-        }
+			Debug.Log($"abilities[i].piority {abilities[i].piority}");
+
+		}
 		switch (piority)
         {
 			case AbilityPiority.Low:
@@ -345,6 +356,27 @@ public class Manager : MonoBehaviour
 		baseDamage += baseDamage * dmgMultiple;
 		return baseDamage;
     }
+
+	public float GetAttackSpeed()
+    {
+		return atkSpeedMultiple;
+    }
+
+	public void SetAtkSpeedMultiple()
+    {
+		atkSpeedMultiple = atkSpeedMultiple + 0.25f;
+	}
+
+	public void SetCritical()
+    {
+		baseCritRate += 0.1f;
+		baseCritDamageMultiple += 0.3f;
+    }
+
+	public void SetDamage()
+	{
+		dmgMultiple = dmgMultiple + 0.3f;
+	}
 }
 
 
