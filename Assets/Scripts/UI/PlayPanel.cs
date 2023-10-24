@@ -13,12 +13,20 @@ public class PlayPanel : MonoBehaviour
     [SerializeField] Slider sliderExp;
     [SerializeField] TMP_Text levelText;
     [SerializeField] CardPanel cardPanel;
+    [SerializeField] TMP_Text txtFps;
 
     private List<ExpConfig> listExps;
     private float curExp = 0;
     private float remainExp = 0;
     private float level = 1;
     private int lastWaveIndex;
+
+    public float updateInterval = 0.5f;
+
+    float accum = 0.0f;
+    int frames = 0;
+    float timeleft;
+    float fps;
 
     private void Start()
     {
@@ -36,6 +44,24 @@ public class PlayPanel : MonoBehaviour
     {
         MessageDispatcher.RemoveListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
         MessageDispatcher.RemoveListener(EventsMessages.PLAY_WAVE_START, OnStartWave);
+    }
+
+    void Update()
+    {
+        timeleft -= Time.deltaTime;
+        accum += Time.timeScale / Time.deltaTime;
+        ++frames;
+
+        // Interval ended - update GUI text and start new interval
+        if (timeleft <= 0.0)
+        {
+            // display two fractional digits (f2 format)
+            fps = (accum / frames);
+            timeleft = updateInterval;
+            accum = 0.0f;
+            frames = 0;
+            txtFps.text = $"{fps} FPS";
+        }
     }
 
     private void OnWaveEnd(IMessage mes)

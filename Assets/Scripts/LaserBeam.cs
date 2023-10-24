@@ -31,6 +31,9 @@ public class LaserBeam : MonoBehaviour
 	[Tooltip("The Laser Glow Sprite")]
 	public Transform laserGlow;
 
+	[Tooltip("The Launcher Sprite")]
+	public GameObject launcher;
+
 	private bool laserOn;
 
 	private LineRenderer lineRenderer;
@@ -257,12 +260,19 @@ public class LaserBeam : MonoBehaviour
 		{
 			UnityEngine.Object.Destroy(meltParticle);
 		}
-		turnOfLaser();
+		//turnOfLaser();
 		laserGlow.gameObject.SetActive(value: false);
+		SetLauncherActive(false);
 	}
 
 	public void SetWeaponEffect(WeaponEffect effect)
     {
 		weaponEffect = effect;
     }
+
+	public void SetLauncherActive(bool active)
+    {
+		if (launcher == null) return;
+		launcher.SetActive(active);
+	}
 }

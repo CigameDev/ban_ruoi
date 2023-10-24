@@ -375,19 +375,19 @@ public class EnemyController : BaseEnemy
 
 		speedMove = 0f;
 		Tween tween;
-		if (_waveData != null)
-		{
-			if (_waveData.isPre)
-			{
-				var des = GetPositionInFormation();
-				var desOffset = des - listPath[listPath.Count - 1];
-				for (int i = 0; i < listPath.Count; i++)
-				{
-					listPath[i] = listPath[i] + desOffset;
-				}
-			}
-		}
-		if (_pathData.totalTime > 0)
+        if (_waveData != null)
+        {
+            if (_waveData.isPre)
+            {
+                //var des = GetPositionInFormation();
+                var desOffset = _path.destOffsets[$"{pathIndex}-{index}"];
+                for (int i = 0; i < listPath.Count; i++)
+                {
+                    listPath[i] = listPath[i] + desOffset;
+                }
+            }
+        }
+        if (_pathData.totalTime > 0)
         {
 			speedMove = _pathData.totalTime;
 			if (speedMultiplier > 0) speedMove *= (1 / speedMultiplier);
@@ -488,19 +488,10 @@ public class EnemyController : BaseEnemy
         if (_pathData == null) return;
 		if (index >= _pathData.points.Count) return;
         var point = _pathData.points[index];
-        float nextPointDistance = CalculateDistance(point.segments);
-        float pathDistance = 0f;
-        var pathDuration = 0f;
-        for (int i = 0; i < _pathData.points.Count; i++)
-        {
-            pathDistance += CalculateDistance(_pathData.points[i].segments);
-            pathDuration += _pathData.points[i].speed;
-        }
-        var pathVelocity = pathDistance / pathDuration;
-        var velocity = nextPointDistance / (point.speed);
-        var speed = velocity / pathVelocity;
-        //Debug.Log($"change speed {speed} {index}");
-        if(speed > 0) DOTween.To(() => doPathTween.timeScale, x => doPathTween.timeScale = x, speed, 0);
+        
+		var speed = point.realSpeed;
+		//Debug.Log($"change speed {speed} {index}");
+		if (speed > 0) DOTween.To(() => doPathTween.timeScale, x => doPathTween.timeScale = x, speed, 0);
         if (!isRotate)
         {
             if(index < listPath.Count - 2) base.transform.DOLocalRotate(new Vector3(0f, 0f, TinhGoc(listPath[index + 1], listPath[index]) + 90f), 0.1f);
@@ -609,30 +600,9 @@ public class EnemyController : BaseEnemy
 		var formation = formations[i];
 		_curFormation = i;
 		FormationData data = formation.formationData;
-		var enemyGrid = JsonConvert.DeserializeObject<string[,]>(formation.enemyPositions);
+		
 		var enemyPos = $"{ pathIndex }-{ index}";
-		//Debug.Log($"{enemyPos} i {i}");
-		var colLength = enemyGrid.GetLength(0);
-		var rowLength = enemyGrid.GetLength(1);
-		var listSelectedEnemies = new List<EnemyGridCell>();
-		for (int x = 0; x < colLength; x++)
-		{
-			for (int y = 0; y < rowLength; y++)
-			{
-				if (!string.IsNullOrEmpty(enemyGrid[x, y]) && enemyGrid[x, y] != "0")
-				{
-					var cell = new EnemyGridCell(x, y, enemyGrid[x, y]);
-					listSelectedEnemies.Add(cell);
-				}
-			}
-		}
-		var enemyCell = listSelectedEnemies.Find(c => c.enemyPos == enemyPos);
-		if (enemyCell == null) return;
-		var cellWidth = laneWidth / colLength;
-		var destination = new Vector3(-laneWidth / 2 + cellWidth * (enemyCell.col ), 5 - cellWidth * (enemyCell.row ), 0f);
-		destination += new Vector3(cellWidth / 2, 0, 0);
-		var offset = WaveManager.Instance.GetPreviewPanelOffset();
-		destination += offset;
+		var destination = _waveData.formationsDes[i][enemyPos];
 		var newPath = new List<Vector3>();
 		newPath.Add(listPath[listPath.Count - 1]);
 		newPath.Add(destination);
@@ -640,7 +610,7 @@ public class EnemyController : BaseEnemy
 		listPath = newPath;
 		var speed = _path.returnTime;
 		if (speedMultiplier > 0) speed *= (1 / speedMultiplier);
-		var tween = base.transform.DOPath(listPath.ToArray(), speed, PathType.CatmullRom, PathMode.TopDown2D).SetEase(Ease.Linear).SetLookAt(0.001f);
+		var tween = base.transform.DOMove(destination, speed).SetEase(Ease.Linear);
 		if (formations.Count > 1 && i < formations.Count - 1)
         {
 			i++;
@@ -663,41 +633,9 @@ public class EnemyController : BaseEnemy
 
 	private Vector3 GetPositionInFormation(int i = 0)
 	{
-		List<FormationInWave> listFormations = new();
-		if (_waveData != null)
-		{
-			listFormations = _waveData.formations;
-		}
-		if (listFormations == null || listFormations.Count <= 0)
-		{
-			return new Vector3();
-		}
-		var formation = listFormations[i];
 		_curFormation = i;
-		FormationData data = formation.formationData;
-		var enemyGrid = JsonConvert.DeserializeObject<string[,]>(formation.enemyPositions);
 		var enemyPos = $"{ pathIndex }-{ index}";
-		var colLength = enemyGrid.GetLength(0);
-		var rowLength = enemyGrid.GetLength(1);
-		var listSelectedEnemies = new List<EnemyGridCell>();
-		for (int x = 0; x < colLength; x++)
-		{
-			for (int y = 0; y < rowLength; y++)
-			{
-				if (!string.IsNullOrEmpty(enemyGrid[x, y]) || enemyGrid[x, y] != "0")
-				{
-					var cell = new EnemyGridCell(x, y, enemyGrid[x, y]);
-					listSelectedEnemies.Add(cell);
-				}
-			}
-		}
-		var enemyCell = listSelectedEnemies.Find(c => c.enemyPos == enemyPos);
-		if (enemyCell == null) return new Vector3(0,0,0);
-		var cellWidth = laneWidth / colLength;
-		var destination = new Vector3(-laneWidth / 2 + cellWidth * (enemyCell.col ), 5 - (cellWidth * (enemyCell.row )), 0f);
-		destination += new Vector3(cellWidth / 2, 0, 0);
-		var offset = WaveManager.Instance.GetPreviewPanelOffset();
-		destination += offset;
+		var destination = _waveData.formationsDes[i][enemyPos];
 		return destination;
 	}
 

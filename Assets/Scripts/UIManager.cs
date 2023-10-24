@@ -199,7 +199,9 @@ public class UIManager : MonoBehaviour
 
 	private void Start1()
 	{
+		Application.targetFrameRate = 999;
 		MapManager.Instance.SetDefaultMap();
+		
 		Time.timeScale = 1f;
 		genEnemy_Left.level = 0;
 		genEnemy_Right.level = 0;

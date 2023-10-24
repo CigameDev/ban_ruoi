@@ -28,9 +28,22 @@ public class WeaponEffectManager : MonoBehaviour
                 gameObj = Instantiate(blastWeaponPrefab, transform);
                 break;
             case WeaponType.Circle:
+                var found = listWeapon.Find(w => w.weaponType == WeaponType.Circle);
+                if (found != null)
+                {
+                    gameObj = found.gameObject;
+                    break;
+                }
                 gameObj = Instantiate(orbitWeaponPrefab, transform);
+                
                 break;
             case WeaponType.Laser:
+                var laser = listWeapon.Find(w => w.weaponType == WeaponType.Laser);
+                if (laser != null)
+                {
+                    gameObj = laser.gameObject;
+                    break;
+                }
                 gameObj = Instantiate(laserWeaponPrefab, transform);
                 break;
         }
@@ -43,7 +56,19 @@ public class WeaponEffectManager : MonoBehaviour
         if(weapon != null)
         {
             weapon.SetWeaponEffect(effect);
-            listWeapon.Add(weapon);
+            if (weapon.weaponType == WeaponType.Circle)
+            {
+                var found = listWeapon.Find(w => w.weaponType == WeaponType.Circle);
+                if(found == null) listWeapon.Add(weapon);
+            } else if (weapon.weaponType == WeaponType.Laser)
+            {
+                var found = listWeapon.Find(w => w.weaponType == WeaponType.Laser);
+                if (found == null) listWeapon.Add(weapon);
+            } else
+            {
+                listWeapon.Add(weapon);
+            }
+            
             weapon.UpdatePool(objectPool);
         }
     }

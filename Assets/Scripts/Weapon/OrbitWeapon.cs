@@ -7,10 +7,16 @@ public class OrbitWeapon : BaseWeapon, IWeapon
 {
     public BaseWeaponEffect baseWeaponEffect;
 
-    public float journeyTime = 10f;
+    public float radius = 2f;
+
+    public Transform parentTransform;
+
+    public GameObject orbitPrefab;
 
     // The time at which the animation started.
     private float startTime;
+
+    private List<OrbitEffect> listOrbits = new();
 
     public void DealDamage(Transform target)
     {
@@ -48,7 +54,28 @@ public class OrbitWeapon : BaseWeapon, IWeapon
         RemoveEvents();
     }
 
-    IEnumerator LaunchOrbit()
+    public override void SetWeaponEffect(WeaponEffect effect)
+    {
+        base.SetWeaponEffect(effect);
+        var orbitObj = Instantiate(orbitPrefab, parentTransform);
+        var orbitEffect = orbitObj.GetComponent<OrbitEffect>();
+        orbitEffect.SetWeaponEffect(effect);
+        listOrbits.Add(orbitEffect);
+        SetOrbitPosition();
+    }
+
+    private void SetOrbitPosition()
+    {
+        float angle = 360 / listOrbits.Count;
+        angle = ConvertToDegree(angle);
+        for (var i = 0; i < listOrbits.Count; i++)
+        {
+            var offset = new Vector3(Mathf.Sin(angle*i), Mathf.Cos(angle*i),0f)*radius;
+            listOrbits[i].transform.localPosition = offset;
+        }
+    }
+
+    /*IEnumerator LaunchOrbit()
     {
         yield return new WaitForEndOfFrame();
         float selfFrameCnt = 0f;
@@ -90,7 +117,7 @@ public class OrbitWeapon : BaseWeapon, IWeapon
             
             yield return 0;
         }
-    }
+    }*/
 
     private float GetZangleFromTwoPosition(Vector3 fromTrans, Vector3 toTrans)
     {
@@ -108,5 +135,10 @@ public class OrbitWeapon : BaseWeapon, IWeapon
         float x2 = y2 - position4.y;
         float angle = Mathf.Atan2(y, x2) * 57.29578f;
         return 0f - UbhUtil.Get360Angle(angle);
+    }
+
+    public float ConvertToDegree(float angle)
+    {
+        return (float)(System.Math.PI / 180) * angle;
     }
 }

@@ -82,9 +82,15 @@ public class GenEnemy : MonoBehaviour
 
 	private void OnEnable()
 	{
-		
-		Invoke("CallSetupEnemy", 1f);
+		StartCoroutine("SetupMapData");
 		MessageDispatcher.AddListener(EventsMessages.PLAY_WAVE_START, OnNewWaveStart);
+	}
+
+	IEnumerator SetupMapData()
+    {
+		var mapSetup = GameServiceManager.Instance.SetupMap();
+		yield return new WaitUntil(() => mapSetup);
+		Invoke("CallSetupEnemy", 1f);
 	}
 
     private void OnDisable()
@@ -96,12 +102,14 @@ public class GenEnemy : MonoBehaviour
 
 	private void OnNewWaveStart(IMessage data)
     {
+		
 		CallSetupEnemy();
     }
 
 
 	public void CallSetupEnemy()
 	{
+		
 		genEnemys = base.transform.root.GetComponentsInChildren<GenEnemy>();
 		/*if (PlayerPrefs.GetInt("Mode") == 0)
 		{
@@ -117,6 +125,7 @@ public class GenEnemy : MonoBehaviour
         {
 			if (isEditWave) {
 				waveData = MapManager.Instance._waveData;
+				waveData = GameServiceManager.Instance.SetupWave(waveData);
 			} else
             {
 				if (waveCount >= _listWavesInMap.Count) waveCount = 0;
@@ -240,16 +249,7 @@ public class GenEnemy : MonoBehaviour
 				{
 					listPath.Add(pathData.points[i].position + offset);
 				}
-				var spawnPoint = pathData.points[0].position;
-				if (waveData != null)
-				{
-					if (waveData.isPre)
-					{
-						var des = GetPositionInFormation(path.index, enemyIndex + 1);
-						var desOffset = des - (pathData.points[pathData.points.Count - 1].position + offset);
-						spawnPoint = pathData.points[0].position + desOffset;
-					}
-				}
+				var spawnPoint = path.spawnPoints[$"{ path.index }-{enemyIndex + 1}"];
 				if (pathData.points != null && pathData.points.Count > 0)
 				{
 					var enemyObj = prefab.Spawn(base.transform, spawnPoint + offset);
@@ -375,46 +375,6 @@ public class GenEnemy : MonoBehaviour
 		}
     }
 
-	const float laneWidth = 5.625f;
-	private Vector3 GetPositionInFormation(int pathIndex, int index, int i = 0)
-	{
-		List<FormationInWave> listFormations = new();
-		if (waveData != null)
-		{
-			listFormations = waveData.formations;
-		}
-		if (listFormations == null || listFormations.Count <= 0)
-		{
-			return new Vector3();
-		}
-		var formation = listFormations[i];
-		FormationData data = formation.formationData;
-		var enemyGrid = JsonConvert.DeserializeObject<string[,]>(formation.enemyPositions);
-		var enemyPos = $"{ pathIndex }-{index}";
-		var colLength = enemyGrid.GetLength(0);
-		var rowLength = enemyGrid.GetLength(1);
-		var listSelectedEnemies = new List<EnemyGridCell>();
-		for (int x = 0; x < colLength; x++)
-		{
-			for (int y = 0; y < rowLength; y++)
-			{
-				if (!string.IsNullOrEmpty(enemyGrid[x, y]) || enemyGrid[x, y] != "0")
-				{
-					var cell = new EnemyGridCell(x, y, enemyGrid[x, y]);
-					listSelectedEnemies.Add(cell);
-				}
-			}
-		}
-		var enemyCell = listSelectedEnemies.Find(c => c.enemyPos == enemyPos);
-		if (enemyCell == null) return new Vector3(0, 0, 0);
-		var cellWidth = laneWidth / colLength;
-		var destination = new Vector3(-laneWidth / 2 + cellWidth * (enemyCell.col), 5 - (cellWidth * (enemyCell.row)), 0f);
-		destination += new Vector3(cellWidth / 2, 0, 0);
-		var offset = WaveManager.Instance.GetPreviewPanelOffset();
-		destination += offset;
-		return destination;
-	}
-
 	public List<EnemyController> GetListEnemies()
     {
 		return listEnemies;
@@ -445,16 +405,7 @@ public class GenEnemy : MonoBehaviour
 				{
 					listPath.Add(pathData.points[j].position + offset);
 				}
-				var spawnPoint = pathData.points[0].position;
-				if (waveData != null)
-				{
-					if (waveData.isPre)
-					{
-						var des = GetPositionInFormation(path.index, enemyIndex);
-						var desOffset = des - (pathData.points[pathData.points.Count - 1].position + offset);
-						spawnPoint = pathData.points[0].position + desOffset;
-					}
-				}
+				var spawnPoint = path.spawnPoints[$"{ path.index }-{enemyIndex}"];
 				if (pathData.points != null && pathData.points.Count > 0)
 				{
 					var enemyObj = prefab.Spawn(base.transform, spawnPoint + offset);

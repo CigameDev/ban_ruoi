@@ -11,7 +11,7 @@ public class BaseWeapon : MonoBehaviour
 
     public Transform objectPool;
 
-    public void SetWeaponEffect(WeaponEffect effect)
+    public virtual void SetWeaponEffect(WeaponEffect effect)
     {
         weaponEffect = effect;
     }

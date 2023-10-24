@@ -32,6 +32,7 @@ namespace Game02ToolEditor
     {
         public Vector3 position;
         public float speed;
+        public float realSpeed;
         public int index;
         public List<Vector3> segments;
         public PointData(Vector3 pos, float sp, int i)
@@ -44,6 +45,16 @@ namespace Game02ToolEditor
         public void UpdateSegments(List<Vector3> s)
         {
             segments = s;
+        }
+
+        public void UpdatePosition(Vector3 p)
+        {
+            position = p;
+        }
+
+        public void UpdateRealSpeed(float s)
+        {
+            realSpeed = s;
         }
     }
 }

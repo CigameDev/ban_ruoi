@@ -37,10 +37,13 @@ namespace Game02ToolEditor
         // Start is called before the first frame update
         void Start()
         {
-            //Load();
+#if UNITY_STANDALONE
+            Load(); // Load data from persistent path
+#else
+            StartCoroutine("LoadAsync"); // Load data from streaming assets
+#endif
             EventDispatcher.RegisterListener(EventMessages.LOAD_PATH_DATA_COMPLETE);
             EventDispatcher.RegisterListener(EventMessages.LOAD_FORMATION_DATA_COMPLETE);
-            StartCoroutine("LoadAsync");
             StartCoroutine("LoadData");
         }
 
@@ -68,8 +71,8 @@ namespace Game02ToolEditor
             yield return new WaitUntil(()=> { return saveData != null; });
             savePaths = saveData.savePaths;
             savedFormations = saveData.savedFormations;
-            //EventDispatcher.TriggerEvent(EventMessages.LOAD_PATH_DATA_COMPLETE, savePaths);
-            //EventDispatcher.TriggerEvent(EventMessages.LOAD_FORMATION_DATA_COMPLETE, savedFormations);
+            EventDispatcher.TriggerEvent(EventMessages.LOAD_PATH_DATA_COMPLETE, savePaths);
+            EventDispatcher.TriggerEvent(EventMessages.LOAD_FORMATION_DATA_COMPLETE, savedFormations);
         }
         // Update is called once per frame
         void Update()

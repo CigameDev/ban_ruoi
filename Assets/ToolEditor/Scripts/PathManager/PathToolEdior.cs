@@ -317,7 +317,9 @@ namespace Game02ToolEditor
             for (int i = 0; i < points.Count; i++)
             {
                 var point = points[i];
-                AddPoint(point.position.x + offsetX, point.position.y + offsetY);
+                var x = point.position.x + offsetX;
+                var y = point.position.y + offsetY;
+                AddPoint(x, y);
             }
         }
 

@@ -1,8 +1,10 @@
 using Game02ToolEditor;
 using Game02ToolEditor.Wave;
+using Newtonsoft.Json;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -36,6 +38,8 @@ public class GameServiceManager : MonoBehaviour
 
     public bool isSaving;
 
+    const float laneWidth = 5.625f; 
+
     private void Awake()
     {
         if (Instance != null)
@@ -50,25 +54,214 @@ public class GameServiceManager : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        _bgOverlay.gameObject.SetActive(true);
+        //_bgOverlay.gameObject.SetActive(true);
         /*GetBasket();*/
-        StartCoroutine("LoadData");
+        //StartCoroutine("LoadData");
     }
 
     IEnumerator LoadData()
     {
         yield return new WaitUntil(() => MapManager.Instance.GetMaps() != null && WaveManager.Instance._waves != null);
+        
         HideBgOverlay();
+    }
+
+    public bool SetupMap()
+    {
+        var mapManager = MapManager.Instance;
+        var waveManager = WaveManager.Instance;
+
+        var mapData = mapManager._mapData;
+        var waves = waveManager._waves;
+        var listWaves = waves.waveDatas;
+        var waveIds = mapData.waveIds;
+
+        foreach (var wave in listWaves.Where(w => waveIds.Contains(w.id)))
+        {
+            wave.formationsDes = new();
+            var desInFormation = new Dictionary<string, Vector3>();
+            foreach (PathInWave path in wave.paths)
+            {
+                path.spawnPoints = new Dictionary<string, Vector3>();
+                path.destOffsets = new Dictionary<string, Vector3>();
+
+                for (var k = 0; k < path.totalEnemy; k++)
+                {
+                    var dest = GetPositionInFormation(wave, path.index, k + 1);
+                    var desOffset = Vector3.zero;
+                    var spawnPoint = path.pathData.points[0].position;
+
+                    if (wave.isPre)
+                    {
+                        desOffset = dest - path.pathData.points.Last().position;
+                        spawnPoint = path.pathData.points[0].position + desOffset;
+
+                        var pathDistance = path.pathData.points.Sum(point => CalculateDistance(point.segments));
+                        var pathDuration = path.pathData.points.Sum(point => point.speed);
+
+                        foreach (PointData point in path.pathData.points)
+                        {
+                            var p = point.position + desOffset;
+                            //point.UpdatePosition(p);
+
+                            float nextPointDistance = CalculateDistance(point.segments);
+                            float speed = CalculatePointSpeed(point, nextPointDistance, pathDistance, pathDuration);
+                            point.UpdateRealSpeed(speed);
+                        }
+                    }
+
+                    path.spawnPoints[$"{path.index}-{k + 1}"] = spawnPoint;
+                    path.destOffsets[$"{path.index}-{k + 1}"] = desOffset;
+                    var formationIndex = 0;
+                    foreach(FormationInWave formationInWave in wave.formations)
+                    {
+                        
+                        var des = GetPositionInFormation(wave, path.index, k + 1, formationIndex);
+                        desInFormation[$"{path.index}-{k + 1}"] = des;
+                        wave.formationsDes.Add(desInFormation);
+                        formationIndex++;
+                    }
+                }
+            }
+        }
+
+        return true;
+    }
+
+    public WaveData SetupWave(WaveData wave)
+    {
+        wave.formationsDes = new();
+        var desInFormation = new Dictionary<string, Vector3>();
+        foreach (PathInWave path in wave.paths)
+        {
+            path.spawnPoints = new Dictionary<string, Vector3>();
+            path.destOffsets = new Dictionary<string, Vector3>();
+
+            for (var k = 0; k < path.totalEnemy; k++)
+            {
+                var dest = GetPositionInFormation(wave, path.index, k + 1);
+                var desOffset = Vector3.zero;
+                var spawnPoint = path.pathData.points[0].position;
+
+                if (wave.isPre)
+                {
+                    desOffset = dest - path.pathData.points.Last().position;
+                    spawnPoint = path.pathData.points[0].position + desOffset;
+
+                    var pathDistance = path.pathData.points.Sum(point => CalculateDistance(point.segments));
+                    var pathDuration = path.pathData.points.Sum(point => point.speed);
+
+                    foreach (PointData point in path.pathData.points)
+                    {
+                        var p = point.position + desOffset;
+                        //point.UpdatePosition(p);
+
+                        float nextPointDistance = CalculateDistance(point.segments);
+                        float speed = CalculatePointSpeed(point, nextPointDistance, pathDistance, pathDuration);
+                        point.UpdateRealSpeed(speed);
+                    }
+                }
+
+                path.spawnPoints[$"{path.index}-{k + 1}"] = spawnPoint;
+                path.destOffsets[$"{path.index}-{k + 1}"] = desOffset;
+                var formationIndex = 0;
+                foreach (FormationInWave formationInWave in wave.formations)
+                {
+
+                    var des = GetPositionInFormation(wave, path.index, k + 1, formationIndex);
+                    desInFormation[$"{path.index}-{k + 1}"] = des;
+                    wave.formationsDes.Add(desInFormation);
+                    formationIndex++;
+                }
+            }
+        }
+
+        return wave;
+    }
+
+    private float CalculatePathDistance(PathInWave path)
+    {
+        float pathDistance = 0f;
+        foreach (var point in path.pathData.points)
+        {
+            pathDistance += CalculateDistance(point.segments);
+        }
+        return pathDistance;
+    }
+
+    private float CalculatePathDuration(PathInWave path)
+    {
+        float pathDuration = 0f;
+        foreach (var point in path.pathData.points)
+        {
+            pathDuration += point.speed;
+        }
+        return pathDuration;
+    }
+
+    private float CalculatePointSpeed(PointData point, float nextPointDistance, float pathDistance, float pathDuration)
+    {
+        float velocity = nextPointDistance / point.speed;
+        return velocity / (pathDistance / pathDuration);
+    }
+
+    private float CalculateDistance(List<Vector3> list)
+    {
+        var distance = 0f;
+        for (int i = 0; i < list.Count - 1; i++)
+        {
+            distance += Vector3.Distance(list[i], list[i + 1]);
+        }
+        return distance;
+    }
+
+    private Vector3 GetPositionInFormation(WaveData waveData, int pathIndex, int index, int i = 0)
+    {
+        List<FormationInWave> listFormations = new();
+        if (waveData != null)
+        {
+            listFormations = waveData.formations;
+        }
+        if (listFormations == null || listFormations.Count <= 0)
+        {
+            return new Vector3();
+        }
+        var formation = listFormations[i];
+        FormationData data = formation.formationData;
+        var enemyGrid = JsonConvert.DeserializeObject<string[,]>(formation.enemyPositions);
+        var enemyPos = $"{ pathIndex }-{index}";
+        var colLength = enemyGrid.GetLength(0);
+        var rowLength = enemyGrid.GetLength(1);
+        var listSelectedEnemies = new List<EnemyGridCell>();
+        for (int x = 0; x < colLength; x++)
+        {
+            for (int y = 0; y < rowLength; y++)
+            {
+                if (!string.IsNullOrEmpty(enemyGrid[x, y]) || enemyGrid[x, y] != "0")
+                {
+                    var cell = new EnemyGridCell(x, y, enemyGrid[x, y]);
+                    listSelectedEnemies.Add(cell);
+                }
+            }
+        }
+        var enemyCell = listSelectedEnemies.Find(c => c.enemyPos == enemyPos);
+        if (enemyCell == null) return new Vector3(0, 0, 0);
+        var cellWidth = laneWidth / colLength;
+        var destination = new Vector3(-laneWidth / 2 + cellWidth * (enemyCell.col), 5 - (cellWidth * (enemyCell.row)), 0f);
+        destination += new Vector3(cellWidth / 2, 0, 0);
+        var offset = WaveManager.Instance.GetPreviewPanelOffset();
+        destination += offset;
+        return destination;
     }
 
     private void OnEnable()
     {
-        EventDispatcher.AddListener(EventMessages.ON_LOAD_MAP_COMPLETE, OnGetMapSuccess);
+        //EventDispatcher.AddListener(EventMessages.ON_LOAD_MAP_COMPLETE, OnGetMapSuccess);
     }
 
     private void OnDisable()
     {
-        EventDispatcher.RemoveListener(EventMessages.ON_LOAD_MAP_COMPLETE, OnGetMapSuccess);
+        //EventDispatcher.RemoveListener(EventMessages.ON_LOAD_MAP_COMPLETE, OnGetMapSuccess);
     }
 
     // Update is called once per frame

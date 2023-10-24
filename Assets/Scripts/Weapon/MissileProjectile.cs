@@ -94,9 +94,9 @@ public class MissileProjectile : UbhBullet
 		if (genEnemy != null)
 		{
 			var listEnemies = genEnemy.GetListEnemies();
-			
-			var rand = enemyRandom.Next(0, listEnemies.Count - 1);
-			if (listEnemies.Count > 0) target = listEnemies[rand].transform.position;
+
+			var rand = listEnemies.Count - 1 >= 0 ? enemyRandom.Next(0, listEnemies.Count) : -1;
+			if (listEnemies.Count > 0 && rand > -1) target = listEnemies[rand].transform.position;
 		}
 		return target;
 	}

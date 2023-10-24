@@ -1,3 +1,4 @@
+using com.ootii.Messages;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -66,6 +67,8 @@ namespace Game02ToolEditor
 
         public RectTransform screenCapture;
 
+        public bool isEditMode;
+
         private UnityEvent<object> eventDeletePoint;
 
         private PathData _path;
@@ -76,7 +79,7 @@ namespace Game02ToolEditor
             btnAddPoint.onClick.AddListener(OnAddPointClicked);
             btnFlip.onClick.AddListener(OnFlipClicked);
             EventDispatcher.RegisterListener(EventMessages.ON_DELETE_POINT);
-            EventDispatcher.AddListener(EventMessages.ON_DELETE_POINT, OnDeletePoint);
+            
 
             btnSave.onClick.AddListener(OnSaveClicked);
             btnDelete.interactable = false;
@@ -85,15 +88,29 @@ namespace Game02ToolEditor
             btnBrowser.onClick.AddListener(OnBrowserClicked);
             btnNewPath.onClick.AddListener(OnNewPathClicked);
             btnPreview.onClick.AddListener(OnPreviewClicked);
-            EventDispatcher.AddListener(EventMessages.SET_PATH_FROM_UI, OnSetPathfromUI);
+            
 
             //Register Listener
             EventDispatcher.RegisterListener(EventMessages.POINT_CHANGE_POSITION);
-            EventDispatcher.AddListener(EventMessages.POINT_CHANGE_POSITION, OnPointChangePosition);
+            
 
             btnBack.onClick.AddListener(OnBtnBack);
 
             btnCapture.onClick.AddListener(CaptureImage);
+        }
+
+        private void OnEnable()
+        {
+            EventDispatcher.AddListener(EventMessages.ON_DELETE_POINT, OnDeletePoint);
+            EventDispatcher.AddListener(EventMessages.SET_PATH_FROM_UI, OnSetPathfromUI);
+            EventDispatcher.AddListener(EventMessages.POINT_CHANGE_POSITION, OnPointChangePosition);
+        }
+
+        private void OnDisable()
+        {
+            EventDispatcher.RemoveListener(EventMessages.SET_PATH_FROM_UI, OnSetPathfromUI);
+            EventDispatcher.RemoveListener(EventMessages.ON_DELETE_POINT, OnDeletePoint);
+            EventDispatcher.RemoveListener(EventMessages.POINT_CHANGE_POSITION, OnPointChangePosition);
         }
 
         // Update is called once per frame
@@ -271,7 +288,15 @@ namespace Game02ToolEditor
 
         private void OnBtnBack()
         {
-            SceneManager.LoadScene("TitleScene");
+            if (!isEditMode)
+            {
+                SceneManager.LoadScene("TitleScene");
+            } else
+            {
+                gameObject.SetActive(false);
+                pathToolEditor.gameObject.SetActive(false);
+                MessageDispatcher.SendMessage(this,EventsMessages.ON_EDIT_PATH_CLOSE, _path, 0f);
+            }
         }
 
         public void CaptureImage()

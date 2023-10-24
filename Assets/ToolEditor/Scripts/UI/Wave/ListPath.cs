@@ -1,3 +1,4 @@
+using com.ootii.Messages;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -11,12 +12,16 @@ namespace Game02ToolEditor.Wave
         [SerializeField] private ListPathItem itemPrefab;
         [SerializeField] private Transform listItemContainer;
         [SerializeField] private Button btnAddPath;
+        [SerializeField] private GameObject pathEditPrefab;
+        [SerializeField] private GameObject pathToolEditorPrefab;
 
         private List<PathData> _paths;
         private Dictionary<int, ListPathItem> itemsdict = new Dictionary<int, ListPathItem>();
         private int curIndex;
 
         private List<PathInWave> _pathsInWave = new();
+
+        private PathUIManager pathUIManager;
 
         private void Awake()
         {
@@ -27,11 +32,21 @@ namespace Game02ToolEditor.Wave
         {
             EventDispatcher.RegisterListener(EventMessages.SET_PATH_FROM_UI_TO_WAVE);
             
-            EventDispatcher.AddListener(EventMessages.LOAD_PATH_DATA_COMPLETE, OnDataLoaded);
+            //EventDispatcher.AddListener(EventMessages.LOAD_PATH_DATA_COMPLETE, OnDataLoaded);
             EventDispatcher.AddListener(EventMessages.ON_DELETE_PATH_FROM_WAVE, OnDeletePath);
 
             btnAddPath.onClick.AddListener(OnAddPathToWave);
             StartCoroutine("LoadData");
+        }
+
+        private void OnEnable()
+        {
+            MessageDispatcher.AddListener(EventsMessages.ON_EDIT_PATH_CLOSE, OnEditPathClose);
+        }
+
+        private void OnDisable()
+        {
+            MessageDispatcher.RemoveListener(EventsMessages.ON_EDIT_PATH_CLOSE, OnEditPathClose);
         }
 
         IEnumerator LoadData()
@@ -102,7 +117,6 @@ namespace Game02ToolEditor.Wave
         {
             if (waveData.paths == null || waveData.paths.Count <= 0) return;
             _pathsInWave = waveData.paths;
-            
             for(var i = 0; i < _pathsInWave.Count; i++)
             {
                 var pathInWave = _pathsInWave[i];
@@ -122,6 +136,45 @@ namespace Game02ToolEditor.Wave
         {
             var path = _paths.Find(p => p.id == pathInWave.pathData.id);
             pathInWave.pathData = path;
+        }
+
+        public void OpenPathEdit(PathData path)
+        {
+            if(pathUIManager == null)
+            {
+                var obj = Instantiate(pathEditPrefab);
+                pathUIManager = obj.GetComponent<PathUIManager>();
+                var toolObj = Instantiate(pathToolEditorPrefab);
+                var toolEditor = toolObj.GetComponent<PathToolEdior>();
+                pathUIManager.pathToolEditor = toolEditor;
+                toolEditor.pathGridUI = pathUIManager.GetComponent<RectTransform>();
+                var pathUICanvas = obj.GetComponent<Canvas>();
+                pathUICanvas.worldCamera = Camera.main;
+            }
+            pathUIManager.isEditMode = true;
+            pathUIManager.gameObject.SetActive(true);
+            pathUIManager.pathToolEditor.gameObject.SetActive(true);
+            StartCoroutine(TriggerEditPath(path));
+            var pathRendererContainer = GameObject.FindGameObjectWithTag("RendererContainer");
+            pathRendererContainer.SetActive(false);
+        }
+
+        private IEnumerator TriggerEditPath(PathData path)
+        {
+            yield return new WaitForSeconds(1f);
+            EventDispatcher.TriggerEvent(EventMessages.SET_PATH_FROM_UI, path);
+        }
+
+        private void OnEditPathClose(IMessage msg)
+        {
+            var path = (PathData)msg.Data;
+            var found = _pathsInWave.Find(p => p.pathData.id == path.id);
+            if(found != null)
+            {
+
+                found.pathData = path;
+                EventDispatcher.TriggerEvent(EventMessages.SET_PATH_FROM_UI_TO_WAVE, Tuple.Create<int, PathData>(found.index, path));
+            }
         }
     }
 }

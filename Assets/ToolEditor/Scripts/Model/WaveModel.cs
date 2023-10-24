@@ -48,7 +48,8 @@ namespace Game02ToolEditor {
         public int waveGroup;
         public float hpMul;
         public float dmgMul;
-
+        public List<Dictionary<string, Vector3>> formationsDes;
+        
         public void CopyTo(WaveData newWave) {
             newWave.paths = paths;
             newWave.formations = formations;
@@ -74,6 +75,8 @@ namespace Game02ToolEditor {
         public string enemyName;
         public int totalEnemy;
         public float returnTime;
+        public Dictionary<string, Vector3> spawnPoints;
+        public Dictionary<string, Vector3> destOffsets;
     }
 
     [Serializable]

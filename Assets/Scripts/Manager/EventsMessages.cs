@@ -11,4 +11,7 @@ public static class EventsMessages
     public static string CHECK_SELECTED_ITEM_INFO = "CHECK_SELECTED_ITEM_INFO";
 
     public static string ON_ENEMY_DIE = "ON_ENEMY_DIE";
+
+    // for tool editor
+    public static string ON_EDIT_PATH_CLOSE = "ON_EDIT_PATH_CLOSE";
 }

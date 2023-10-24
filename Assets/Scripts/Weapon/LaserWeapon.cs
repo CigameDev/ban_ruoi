@@ -9,24 +9,65 @@ public class LaserWeapon : BaseWeapon, IWeapon
 
     public float cdTime;
 
+    public float LasertimeItemActive = 0.6f;
+
+    public float gap = 0.5f;
+
     private bool _Shooting;
+
+    private List<LaserBeam> listLasers = new();
+
+    private bool isLaserCountDown;
+
+    private float LaserstartTime;
 
     public void DealDamage(Transform target)
     {
-        var laserObj = PlaneController.Instance.laser;
-        var laserEffect = laserObj.GetComponent<LaserBeam>();
-        laserEffect.SetWeaponEffect(weaponEffect);
-        PlaneController.Instance.isLaserCountDown = true;
-        PlaneController.Instance.LaserstartTime = Time.time;
-        PlaneController.Instance.AddLaser();
+        isLaserCountDown = true;
+        LaserstartTime = Time.time;
+        foreach (LaserBeam laser in listLasers)
+        {
+            laser.gameObject.SetActive(value: true);
+        }
         Invoke("StopLaser", 1.5f);
+    }
+
+    public override void SetWeaponEffect(WeaponEffect effect)
+    {
+        base.SetWeaponEffect(effect);
+        var laserObj = Instantiate(laserPrefab, PlaneController.Instance.transform);
+        var laserEffect = laserObj.GetComponent<LaserBeam>();
+        laserEffect.SetWeaponEffect(effect);
+        listLasers.Add(laserEffect);
+        SetLaserPosition();
+    }
+
+    public void SetLaserPosition()
+    {
         
+        for(var i = 0; i < listLasers.Count; i++)
+        {
+            var laser = listLasers[i];
+            var xOffset = (i % 2 != 0) ? (gap * Mathf.Ceil((float)i / 2f)) : (0 - gap * (float)i / 2f);
+            if(listLasers.Count%2 == 0 && i % 2 == 0)
+            {
+                xOffset = (0 - gap * (float)(i + 1) / 2f);
+            }
+            var yOffset = 0.75f;
+            if (i > 1)
+            {
+                yOffset = 0f;
+            }
+            laser.SetLauncherActive(xOffset >= 1f);
+            laser.transform.localPosition = new Vector3(xOffset, yOffset, 0);
+        }
     }
 
     public void RemoveEvents()
     {
 
     }
+
 
     public void SetEvents()
     {
@@ -44,6 +85,19 @@ public class LaserWeapon : BaseWeapon, IWeapon
         RemoveEvents();
         StopCoroutine("FireLaser");
         _Shooting = false;
+    }
+
+    private void Update()
+    {
+        if (isLaserCountDown)
+        {
+            //UIManager.Instance.ActiveCountDownLaser(1f - (Time.time - LaserstartTime) / LasertimeItemActive);
+            if (Time.time - LaserstartTime >= LasertimeItemActive)
+            {
+                isLaserCountDown = false;
+                ResetLaser();
+            }
+        }
     }
 
 
@@ -66,5 +120,14 @@ public class LaserWeapon : BaseWeapon, IWeapon
     void StopLaser()
     {
         PlaneController.Instance.isLaserCountDown = true;
+    }
+
+    public void ResetLaser()
+    {
+        foreach (LaserBeam laser in listLasers)
+        {
+            laser.Reset();
+            laser.gameObject.SetActive(value: false);
+        }
     }
 }

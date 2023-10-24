@@ -17,6 +17,7 @@ namespace Game02ToolEditor.Wave
         [SerializeField] private TMP_InputField inputReturnTime;
         [SerializeField] private TMP_InputField inputTotalEnemy;
         [SerializeField] private Button btnDelete;
+        [SerializeField] private Button btnEdit;
 
         public int itemIndex;
         private List<PathData> _pathDatas;
@@ -32,6 +33,7 @@ namespace Game02ToolEditor.Wave
             inputReturnTime.onEndEdit.AddListener(text => UpdateData());
             inputTotalEnemy.onEndEdit.AddListener(text => UpdateData());
             btnDelete.onClick.AddListener(OnDeleteClicked);
+            btnEdit.onClick.AddListener(OnEditClicked);
         }
 
         private void OnSetPath(int i)
@@ -91,6 +93,11 @@ namespace Game02ToolEditor.Wave
             pathInWave.totalEnemy = int.Parse(inputTotalEnemy.text);
             pathInWave.enemyName = enemyDropdown.options[enemyDropdown.value].text;
             panelUI.UpdateData(pathInWave);
+        }
+
+        public void OnEditClicked()
+        {
+            panelUI.OpenPathEdit(_pathDatas[pathDropdown.value - 1]);
         }
     }
 }

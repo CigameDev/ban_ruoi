@@ -10,8 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1790484075583714347}
   - component: {fileID: 1790484079073375505}
-  - component: {fileID: 1790484076355466329}
-  - component: {fileID: 1790484076540015750}
   - component: {fileID: -9054079525482695910}
   - component: {fileID: 25159714500327799}
   m_Layer: 2
@@ -90,53 +88,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!50 &1790484076355466329
-Rigidbody2D:
-  serializedVersion: 4
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1790484075533382490}
-  m_BodyType: 0
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 1
-  m_LinearDrag: 0
-  m_AngularDrag: 0.05
-  m_GravityScale: 0
-  m_Material: {fileID: 0}
-  m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 1
-  m_Constraints: 0
---- !u!61 &1790484076540015750
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1790484075533382490}
-  m_Enabled: 0
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0.25}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.6, y: 1.33}
-    newSize: {x: 0.42, y: 0.89}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  serializedVersion: 2
-  m_Size: {x: 0.5, y: 0.5}
-  m_EdgeRadius: 0
 --- !u!114 &-9054079525482695910
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -157,7 +108,9 @@ MonoBehaviour:
     m_Bits: 0
   objectPool: {fileID: 0}
   baseWeaponEffect: {fileID: 5571287801615047377}
-  journeyTime: 10
+  radius: 3
+  parentTransform: {fileID: 4928119680011842732}
+  orbitPrefab: {fileID: 6054864345056105887, guid: 8da929b3ce56e02478f26edbff164cf0, type: 3}
 --- !u!95 &25159714500327799
 Animator:
   serializedVersion: 4
@@ -39238,7 +39191,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &6578458942463260150
 Transform:
   m_ObjectHideFlags: 0

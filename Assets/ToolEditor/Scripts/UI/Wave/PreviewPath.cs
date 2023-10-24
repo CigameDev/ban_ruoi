@@ -1,3 +1,4 @@
+using com.ootii.Messages;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -8,6 +9,7 @@ namespace Game02ToolEditor
 {
     public class PreviewPath : MonoBehaviour
     {
+        [SerializeField] private GameObject pathRendererContainer;
         [SerializeField] private GameObject pathRenderer;
         [SerializeField] private Transform previewBg;
 
@@ -22,6 +24,17 @@ namespace Game02ToolEditor
             //btnAddPath.onClick.AddListener(AddNewPathRenderer);
             EventDispatcher.AddListener(EventMessages.SET_PATH_FROM_UI_TO_WAVE, OnSetPathfromUI);
             EventDispatcher.AddListener(EventMessages.ON_DELETE_PATH_FROM_WAVE, OnDeletePath);
+            pathRendererContainer = GameObject.FindGameObjectWithTag("RendererContainer");
+        }
+
+        private void OnEnable()
+        {
+            MessageDispatcher.AddListener(EventsMessages.ON_EDIT_PATH_CLOSE, OnEditPathClose);
+        }
+
+        private void OnDisable()
+        {
+            MessageDispatcher.RemoveListener(EventsMessages.ON_EDIT_PATH_CLOSE, OnEditPathClose);
         }
 
         void OnSetPathfromUI (object data) {
@@ -30,23 +43,27 @@ namespace Game02ToolEditor
             AddNewPathRenderer(curPathData.Item1);
         }
         void AddNewPathRenderer(int itemIndex) {
-            if (pathRenderers.ContainsKey(itemIndex) && pathRenderers[itemIndex].GetPathData().id == curPathData.Item2.id) return;
-            if(!pathRenderers.ContainsKey(itemIndex))
+            //if (pathRenderers.ContainsKey(itemIndex) && pathRenderers[itemIndex].GetPathData().id == curPathData.Item2.id) return;
+            PathToolEdior pathToolEditor;
+            if (!pathRenderers.ContainsKey(itemIndex))
             {
                 var pRenderer = Instantiate(pathRenderer);
-                var pathToolEditor = pRenderer.GetComponent<PathToolEdior>();
+                pathToolEditor = pRenderer.GetComponent<PathToolEdior>();
                 pathRenderers[itemIndex] = pathToolEditor;
                 pathToolEditor.SetPathData(curPathData.Item2, previewBg.position.x, previewBg.position.y);
                 pathToolEditor.pathIndex = pathRenderers.Count;
                 pathToolEditor.SetPathfromUI(curPathData.Item2.points, curPathData.Item2.isLoop, curPathData.Item2.loopStartIndex);
                 var color = RandomColor();
                 pathToolEditor.SetLineColor(color);
+                
             } else
             {
-                var pathToolEditor = pathRenderers[itemIndex];
+                pathToolEditor = pathRenderers[itemIndex];
                 pathToolEditor.SetPathData(curPathData.Item2, previewBg.position.x, previewBg.position.y);
                 pathToolEditor.SetPathfromUI(curPathData.Item2.points, curPathData.Item2.isLoop, curPathData.Item2.loopStartIndex);
             }
+            pathToolEditor.transform.SetParent(pathRendererContainer.transform);
+
         }
 
         Color RandomColor()
@@ -70,6 +87,12 @@ namespace Game02ToolEditor
         {
             Vector3 offset = new Vector3(previewBg.position.x, previewBg.position.y, 0f);
             return offset;
+        }
+
+        public void OnEditPathClose(IMessage msg)
+        {
+            var path = (PathData)msg.Data;
+            pathRendererContainer.SetActive(true);
         }
     }
 }

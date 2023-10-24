@@ -11,10 +11,15 @@ namespace Game02ToolEditor
     {
         [SerializeField] private TMP_Dropdown dropdown;
 
+        [SerializeField] private Button btnChangePos;
+
+        [SerializeField] private TMP_Text txtEnemyPos;
+
         private EnemyGridCell cell = new();
 
         public void Start()
         {
+            btnChangePos.onClick.AddListener(SetEnemyToPos);
         }
         public new void UpdateData(int r, int c)
         {
@@ -26,7 +31,16 @@ namespace Game02ToolEditor
         public void UpdateOptions(List<string> listEnemies)
         {
             dropdown.onValueChanged.RemoveAllListeners();
-            if (!dropdown.gameObject.activeInHierarchy)
+            if (!btnChangePos.gameObject.activeSelf)
+            {
+                toggle.interactable = false;
+                return;
+            }
+            if (!string.IsNullOrEmpty(cell.enemyPos))
+            {
+                txtEnemyPos.text = cell.enemyPos;
+            }
+            /*if (!dropdown.gameObject.activeInHierarchy)
             {
                 toggle.interactable = false;
                 return;
@@ -44,7 +58,7 @@ namespace Game02ToolEditor
                 dropdown.options.Add(new TMP_Dropdown.OptionData() { text = str });
             }
             
-            dropdown.onValueChanged.AddListener(OnSelectEnemy);
+            dropdown.onValueChanged.AddListener(OnSelectEnemy);*/
         }
 
         public void ClearSelectedOption()
@@ -73,7 +87,8 @@ namespace Game02ToolEditor
 
         public void DropdownEnable(bool isOn)
         {
-            if (isOn) dropdown.gameObject.SetActive(true);
+            //if (isOn) dropdown.gameObject.SetActive(true);
+            btnChangePos.gameObject.SetActive(isOn);
         }
 
         public void SetEnemyGridCell(EnemyGridCell c)
@@ -84,6 +99,26 @@ namespace Game02ToolEditor
         public string GetEnemyCellPos()
         {
             return cell.enemyPos;
+        }
+
+        void SetEnemyToPos()
+        {
+            var grid = GetComponentInParent<WaveGridToolEditor>();
+            if (string.IsNullOrEmpty(txtEnemyPos.text))
+            {
+                var _listEnemies = grid.GetEnemiesLeft();
+                var enemy = _listEnemies[0];
+                txtEnemyPos.text = enemy;
+                cell.enemyPos = enemy;
+                cell.col = col;
+                cell.row = row;
+                EventDispatcher.TriggerEvent(EventMessages.ON_ENEMY_IS_SELECTED, Tuple.Create(cell, grid));
+            } else
+            {
+                txtEnemyPos.text = "";
+                cell = new();
+                EventDispatcher.TriggerEvent(EventMessages.ON_ENEMY_IS_REMOVED, Tuple.Create(new Vector2Int(col, row), grid));
+            }
         }
     }
 

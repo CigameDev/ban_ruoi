@@ -64,11 +64,14 @@ namespace Game02ToolEditor
 
         void Start()
         {
-            //Load();
+#if UNITY_STANDALONE
+            Load(); // Load data from persistent path
+#else
+            StartCoroutine("LoadAsync"); // Load data from streaming assets
+#endif
             EventDispatcher.RegisterListener(EventMessages.ON_LOAD_MAP_COMPLETE);
             //EventDispatcher.AddListener(EventMessages.UPDATE_PATH_IN_WAVE, OnUpdatePathFromUI);
             //GameServiceManager.Instance.EventOnGetMapSuccess += OnGetMapDataSuccess;
-            StartCoroutine("LoadAsync");
             StartCoroutine("LoadData");
         }
 

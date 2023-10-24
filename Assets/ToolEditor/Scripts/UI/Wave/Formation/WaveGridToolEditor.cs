@@ -332,7 +332,7 @@ namespace Game02ToolEditor
             }
         }
 
-        private List<string> GetEnemiesLeft()
+        public List<string> GetEnemiesLeft()
         {
             List<string> list = new List<string>();
             if (listEnemies.Count <= 0) return list;
@@ -343,6 +343,7 @@ namespace Game02ToolEditor
                 if (found != null) continue;
                 list.Add(e);
             }
+            list.Sort();
             return list;
         }
 

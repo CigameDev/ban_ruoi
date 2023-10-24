@@ -52,6 +52,8 @@ public class Manager : MonoBehaviour
 
 	private List<int> cacheAbilities = new();
 
+	private int roll;
+
 	public static Manager Instance
 	{
 		get;
@@ -162,6 +164,8 @@ public class Manager : MonoBehaviour
 					cacheAbilities.Add(ability.id);
 				}
 			}
+			if (roll > 1000) return threeAbilities;
+			roll++;
 			return GetAbilitiesFromPool();
 		} else
         {
@@ -225,9 +229,7 @@ public class Manager : MonoBehaviour
 		var abilities = listAbilities.FindAll(a => a.tag == tag);
 		for(var i = 0; i < abilities.Count; i++)
         {
-			abilities[i].piority += 1;
-			Debug.Log($"abilities[i].piority {abilities[i].piority}");
-
+			//abilities[i].piority += 1;
 		}
 		switch (piority)
         {
