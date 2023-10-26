@@ -85,6 +85,9 @@ namespace Game02ToolEditor {
         public int index;
         public FormationData formationData;
         public string enemyPositions;
+        public List<EnemyGridCell> enemyGridCells;
+        public int rowLength;
+        public int colLength;
     }
 
     [Serializable]

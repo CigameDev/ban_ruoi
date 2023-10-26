@@ -18,3 +18,8 @@ namespace Game02ToolEditor
     }
 }
 
+public enum DatabaseEnum
+{
+    json,
+    pantry
+}

@@ -307,6 +307,7 @@ MonoBehaviour:
   _bgOverlay: {fileID: 927828659}
   _loading: {fileID: 799829018}
   isSaving: 0
+  enemySettings: {fileID: 0}
 --- !u!224 &79987311
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1251,6 +1252,52 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &872163835
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 872163836}
+  - component: {fileID: 872163837}
+  m_Layer: 0
+  m_Name: EnemyGrid
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &872163836
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 872163835}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.41549075, y: -5.706661, z: 0.06477867}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1790484075583713885}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &872163837
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 872163835}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f8cb0af8697084e41919fb86d0a4bc8d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cellPrefab: {fileID: 1229542973105241064, guid: 37be4bd79c742c2469a99394efea3e9e, type: 3}
+  listCells: []
 --- !u!1 &927828658
 GameObject:
   m_ObjectHideFlags: 0
@@ -4891,7 +4938,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 8.64, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 872163836}
   m_Father: {fileID: 1790484075583713902}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -7068,6 +7116,7 @@ MonoBehaviour:
   laserDamage: 5
   rayDuration: 0.05
   laserGlow: {fileID: 1790484075583713905}
+  launcher: {fileID: 0}
   power: 0.5
   Eff: {fileID: 0}
   weaponEffect: 0
@@ -7790,6 +7839,7 @@ MonoBehaviour:
   count: 0
   path: {fileID: 0}
   genEnemys: []
+  enemyGrid: {fileID: 872163837}
   pathData:
     id: 0
     points: []
@@ -8698,6 +8748,7 @@ MonoBehaviour:
   count: 0
   path: {fileID: 0}
   genEnemys: []
+  enemyGrid: {fileID: 0}
   pathData:
     id: 0
     points: []

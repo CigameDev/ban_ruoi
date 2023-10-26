@@ -1,0 +1,489 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using Game02ToolEditor;
+using Game02ToolEditor.Wave;
+using System.Linq;
+using com.ootii.Messages;
+using Newtonsoft.Json;
+using DG.Tweening;
+
+public class GenEnemy : MonoBehaviour
+{
+	public DataEnemy data;
+
+	public GameObject[] enemy;
+
+	public GameObject[] enemyFreestyle;
+
+	public int level;
+
+	public List<Vector3> listPath = new List<Vector3>();
+
+	public float speedMove;
+
+	public int index;
+
+	public bool isQueue;
+
+	public int count;
+
+	public SamplePath path;
+
+	private float height;
+
+	private float width;
+
+	public GenEnemy[] genEnemys;
+
+	public EnemyGrid enemyGrid;
+
+	public Game02ToolEditor.PathData pathData;
+
+	public bool isEditPath;
+
+	public bool isEditWave;
+
+	private int waveCount = 0;
+
+	private List<WaveData> _listWaves;
+	private List<WaveData> _listWavesInMap = new();
+	private WaveData waveData;
+	private int allowCall = 1;
+	private List<EnemyController> listEnemies = new();
+	private List<Vector2Int> dieEnemyPositions = new();
+	private int allowAtk = 1;
+
+	private int _reinforcement = 0;
+
+	public static GenEnemy Instance
+	{
+		get;
+		private set;
+	}
+
+	private void Awake()
+	{
+		Instance = this;
+		Vector3 vector = Camera.main.ScreenToWorldPoint(new Vector3(Screen.height, 0f, 0f));
+		float x = vector.x;
+		Vector3 vector2 = Camera.main.ScreenToWorldPoint(new Vector3(0f, 0f, 0f));
+		height = x - vector2.x;
+		Vector3 vector3 = Camera.main.ScreenToWorldPoint(new Vector3(Screen.width, 0f, 0f));
+		float x2 = vector3.x;
+		Vector3 vector4 = Camera.main.ScreenToWorldPoint(new Vector3(0f, 0f, 0f));
+		width = x2 - vector4.x;
+	}
+
+    private void Start()
+    {
+		StartCoroutine("WaitWaveLoaded");
+	}
+
+	IEnumerator WaitWaveLoaded()
+	{
+		if (WaveManager.Instance == null) yield break;
+		yield return new WaitUntil(() => { return WaveManager.Instance._waves != null; });
+		var waves = WaveManager.Instance._waves;
+		_listWaves = waves.waveDatas;
+		SetPathsInWave();
+	}
+
+	private void OnEnable()
+	{
+		StartCoroutine("SetupMapData");
+		MessageDispatcher.AddListener(EventsMessages.PLAY_WAVE_START, OnNewWaveStart);
+	}
+
+	IEnumerator SetupMapData()
+    {
+		var mapSetup = GameServiceManager.Instance.SetupMap();
+		yield return new WaitUntil(() => mapSetup);
+		Invoke("CallSetupEnemy", 1f);
+	}
+
+    private void OnDisable()
+    {
+		DestroyAllChildren();
+		StopAllCoroutines();
+		MessageDispatcher.RemoveListener(EventsMessages.PLAY_WAVE_START, OnNewWaveStart);
+	}
+
+	private void OnNewWaveStart(IMessage data)
+    {
+		
+		CallSetupEnemy();
+    }
+
+
+	public void CallSetupEnemy()
+	{
+		
+		genEnemys = base.transform.root.GetComponentsInChildren<GenEnemy>();
+		/*if (PlayerPrefs.GetInt("Mode") == 0)
+		{
+			StartCoroutine(SetupEnemy());
+		}
+		else
+		{
+			StartCoroutine(SetupEnemy2());
+		}*/
+		if(isEditPath)
+			StartCoroutine(SetupEnemy());
+        else
+        {
+			if (isEditWave) {
+				waveData = MapManager.Instance._waveData;
+				waveData = GameServiceManager.Instance.SetupWave(waveData);
+			} else
+            {
+				if (waveCount >= _listWavesInMap.Count) waveCount = 0;
+				waveData = _listWavesInMap[waveCount];
+			}
+			var paths = waveData.paths;
+			_reinforcement = waveData.reinforcement;
+			if(waveData.formations != null && waveData.formations.Count > 0)
+            {
+				var formation = waveData.formations[0];
+				SetEnemyGrid(formation);
+			}
+			
+			for (var i = 0; i < paths.Count; i++)
+			{
+				var path = paths[i];				
+				StartCoroutine(SetupEnemyPreview(path));
+			}
+		}
+			
+	}
+
+	public WaveData SetPathsInWave()
+    {
+		if (MapManager.Instance == null) return null;
+		var mapData = MapManager.Instance._mapData;
+		var _waveIds = mapData.waveIds;
+		for (int i = 0; i < _waveIds.Count; i++)
+		{
+			var wave = _listWaves.Find(w => w.id == _waveIds[i]);
+			if (wave == null) continue;
+			_listWavesInMap.Add(wave);
+		}
+		_listWavesInMap = _listWavesInMap.OrderBy(w => w.waveGroup).ToList();
+		return _listWavesInMap[waveCount];
+	}
+
+	private IEnumerator SetupEnemy()
+	{
+		yield return new WaitForSeconds(0.5f);
+		int sumEnemy = 0;
+		GenEnemy[] array = genEnemys;
+		foreach (GenEnemy genEnemy in array)
+		{
+			sumEnemy += genEnemy.count;
+		}
+		count = 20;
+		while (sumEnemy > 0)
+		{
+			if (count > 0)
+			{
+				GameObject prefab;
+				
+				prefab = enemy[0];
+				Vector3 position = base.transform.position;
+				
+				Vector3 position5 = base.transform.position;
+					
+				pathData = Game02ToolEditor.DataManagerLocal.Instance.GetCurrentPath();
+					
+				for (int i = 0; i < pathData.points.Count; i++)
+				{
+					listPath.Add(pathData.points[i].position);
+				}
+				if (pathData.points != null && pathData.points.Count > 0)
+				{
+					var enemyObj = prefab.Spawn(base.transform, pathData.points[0].position);
+					var enemy = enemyObj.GetComponent<EnemyController>();
+					enemy.index = 1;
+					enemy.pathIndex = 1;
+					enemy._pathData = pathData;
+					enemy.UpdateHP(waveData.hpMul);
+				}
+				count--;
+			}
+			yield return new WaitForSeconds(0.5f);
+			sumEnemy = 0;
+			GenEnemy[] array2 = genEnemys;
+			foreach (GenEnemy genEnemy2 in array2)
+			{
+				sumEnemy += genEnemy2.count;
+			}
+			ClearListPath();
+		}
+		allowAtk++;
+		if (waveData != null && allowAtk > waveData.paths.Count)
+		{
+			allowAtk = 1;
+			StartCoroutine("StartAttack");
+		}
+		
+		yield return new WaitUntil(() => transform.parent.GetComponentInChildren<EnemyController>() == null);
+		level++;
+		if (waveCount >= _listWavesInMap.Count) waveCount = 0;
+		waveCount++;
+		//
+		StartCoroutine(SetupEnemy());
+		//CallSetupEnemy();
+		ClearListPath();
+	}
+
+	private IEnumerator SetupEnemyPreview(PathInWave path)
+	{
+		yield return new WaitForSeconds(path.delayTime > 0? path.delayTime: 1f);
+		int sumEnemy = 0;
+		var totalEnemy = path.totalEnemy;
+		//Debug.Log($"{waveData.id} path totalEnemy {path.totalEnemy} {waveCount} path.index-{path.index}");
+		GenEnemy[] array = genEnemys;
+		foreach (GenEnemy genEnemy in array)
+		{
+			sumEnemy += totalEnemy;
+		}
+		//count = 20;
+		var enemyIndex = 0;
+		while (sumEnemy > 0)
+		{
+			if (totalEnemy > 0)
+			{
+				GameObject prefab;
+				
+				prefab = enemy[0];
+
+				pathData = path.pathData;
+				var offset = WaveManager.Instance.GetPreviewPanelOffset();
+				for (int i = 0; i < pathData.points.Count; i++)
+				{
+					listPath.Add(pathData.points[i].position + offset);
+				}
+				var spawnPoint = path.spawnPoints[$"{ path.index }-{enemyIndex + 1}"];
+				
+				if (pathData.points != null && pathData.points.Count > 0)
+				{
+					var enemyObj = prefab.Spawn(base.transform, spawnPoint + offset);
+					var enemy = enemyObj.GetComponent<EnemyController>();
+					enemy._waveData = waveData;
+					enemy.index = ++enemyIndex;
+					enemy.pathIndex = path.index;
+					enemy._path = path;
+					enemy._pathData = path.pathData;
+					enemy.UpdateHP(waveData.hpMul);
+					listEnemies.Add(enemy);
+				}
+				totalEnemy--;
+			}
+			if (path.spawnInterval == -1) yield return null;
+			yield return new WaitForSeconds(path.spawnInterval);
+			sumEnemy = 0;
+			GenEnemy[] array2 = genEnemys;
+			foreach (GenEnemy genEnemy2 in array2)
+			{
+				sumEnemy += totalEnemy;
+			}
+			ClearListPath();
+		}
+		allowAtk++;
+		if (allowAtk > waveData.paths.Count) {
+			allowAtk = 1;
+			StartCoroutine("StartAttack");
+		}
+
+        if (!path.pathData.isLoop)
+        {
+			StartCoroutine("IdleSlowMoving");
+        }
+
+		if (_reinforcement > 0)
+		{
+			StartCoroutine("StartCallReinforcement");
+		}
+		yield return new WaitUntil(() => transform.parent.GetComponentInChildren<EnemyController>() == null);
+		
+		allowCall++;
+		if (allowCall > waveData.paths.Count) allowCall = 1;
+		if (allowCall == 1)
+        {
+			level++;
+			waveCount++;
+			//CallSetupEnemy();
+			ClearListPath();
+			listEnemies.Clear();
+			dieEnemyPositions.Clear();
+			StopCoroutine("StartAttack");
+			StopCoroutine("StartCallReinforcement");
+			StopCoroutine("IdleSlowMoving");
+			MessageDispatcher.SendMessage(this, EventsMessages.PLAY_WAVE_END, level, 1f);
+		}
+	}
+
+	public void ClearListPath()
+	{
+		listPath.Clear();
+	}
+
+	public void DestroyAllChildren()
+	{
+		StopAllCoroutines();
+		IEnumerator enumerator = base.transform.GetEnumerator();
+		try
+		{
+			while (enumerator.MoveNext())
+			{
+				Transform transform = (Transform)enumerator.Current;
+				UnityEngine.Object.Destroy(transform.gameObject);
+			}
+		}
+		finally
+		{
+			IDisposable disposable;
+			if ((disposable = (enumerator as IDisposable)) != null)
+			{
+				disposable.Dispose();
+			}
+		}
+		ClearListPath();
+	}
+
+	public IEnumerator StartAttack()
+    {
+		var atkParterns = waveData.attackParterns;
+		if (atkParterns.Count <= 0) yield break;
+		if (listEnemies.Count <= 0) yield break;
+		int num = UnityEngine.Random.Range(0, atkParterns.Count);
+		var partern = atkParterns[num];
+		var countdown = UnityEngine.Random.Range(partern.cdMin, partern.cdMax);
+		yield return new WaitForSeconds(countdown);
+		if (listEnemies.Count <= 0) yield break;
+		var numAtk = UnityEngine.Random.Range(partern.numAttackMin, partern.numAttackMax);
+        
+        yield return new WaitUntil(() => {
+			if (listEnemies.Count <= 0) return true;
+			while (listEnemies.FindIndex(e => e.isAttaking == true) > -1 && listEnemies.Find(e => e.checkCurState == EnemyStates.Move) != null)
+            {
+				return false;
+            }
+			return true;
+		});
+		System.Random enemyRandom = new System.Random();
+
+		for (var i = 0; i < numAtk; i++)
+		{
+			var rand = enemyRandom.Next(0, listEnemies.Count);
+			listEnemies[rand].Attack(partern);
+		}
+		StopCoroutine("StartAttack");
+        StartCoroutine("StartAttack");
+    }
+
+	public IEnumerator IdleSlowMoving()
+    {
+		yield return new WaitUntil(() =>
+		{
+			if (listEnemies.Count <= 0) return true;
+			while (listEnemies.Find(e => e.checkCurState != EnemyStates.Idle) != null)
+			{
+				return false;
+			}
+			return true;
+		});
+		enemyGrid.IdleSlowMoving();
+	}
+
+	public void UpdateListEnemies(EnemyController enemy)
+    {
+		var foundIndex = listEnemies.FindIndex(e => e.pathIndex == enemy.pathIndex && e.index == enemy.index);
+
+		if (foundIndex > -1)
+		{
+			Vector2Int diePosition = new Vector2Int(listEnemies[foundIndex].pathIndex, listEnemies[foundIndex].index);
+			dieEnemyPositions.Add(diePosition);
+			listEnemies.RemoveAt(foundIndex);
+		}
+    }
+
+	public List<EnemyController> GetListEnemies()
+    {
+		return listEnemies;
+    }
+
+	private IEnumerator StartCallReinforcement()
+	{
+		yield return new WaitForSeconds(waveData.reinfocementTime + waveData.paths[0].returnTime);
+		while (_reinforcement > 0)
+		{
+			yield return new WaitForSeconds(waveData.reinfocementTime);
+			if (dieEnemyPositions.Count <= 0) continue;
+			_reinforcement -= dieEnemyPositions.Count;
+			var paths = waveData.paths;
+			
+			for (var i = dieEnemyPositions.Count - 1; i >= 0; i--)
+            {
+				var pathIndex = dieEnemyPositions[i].x;
+				var enemyIndex = dieEnemyPositions[i].y;
+				var path = paths.Find(p => p.index == pathIndex);
+				GameObject prefab;
+
+				prefab = enemy[0];
+
+				pathData = path.pathData;
+				var offset = WaveManager.Instance.GetPreviewPanelOffset();
+				for (int j = 0; j < pathData.points.Count; j++)
+				{
+					listPath.Add(pathData.points[j].position + offset);
+				}
+				var spawnPoint = path.spawnPoints[$"{ path.index }-{enemyIndex}"];
+				if (pathData.points != null && pathData.points.Count > 0)
+				{
+					var enemyObj = prefab.Spawn(base.transform, spawnPoint + offset);
+					var enemy = enemyObj.GetComponent<EnemyController>();
+					enemy._waveData = waveData;
+					enemy.index = enemyIndex;
+					enemy.pathIndex = pathIndex;
+					enemy._path = path;
+					enemy._pathData = path.pathData;
+					enemy.UpdateHP(waveData.hpMul);
+					listEnemies.Add(enemy);
+				}
+				dieEnemyPositions.RemoveAt(i);
+            }
+		}
+	}
+
+	public bool CheckIsAtking()
+    {
+		if (listEnemies.Count <= 0) return true;
+		while (listEnemies.FindIndex(e => e.isAttaking == true) > -1)
+		{
+			return false;
+		}
+		return true;
+	}
+
+	public float GetDmgMul()
+    {
+		return waveData.dmgMul;
+	}
+
+	public void SetEnemyGrid(FormationInWave formation)
+    {
+		enemyGrid.UpdateGrid(formation.colLength, formation.rowLength);
+		for (var enemyIndex = 0; enemyIndex < formation.enemyGridCells.Count; enemyIndex++)
+		{
+			var enemyCellData = formation.enemyGridCells[enemyIndex];
+			enemyGrid.SetupCell(enemyCellData);
+		}
+	}
+
+	public Dictionary<string,EnemyCell> GetListEnemyCells()
+    {
+		return enemyGrid.enemyCells;
+    }
+}

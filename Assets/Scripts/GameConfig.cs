@@ -39,8 +39,3 @@ public class GameConfig : ScriptableObject
 	public DatabaseEnum databaseType;
 }
 
-public enum DatabaseEnum
-{
-	json,
-	pantry
-}

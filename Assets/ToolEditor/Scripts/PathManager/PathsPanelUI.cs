@@ -1,3 +1,4 @@
+using com.ootii.Messages;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -90,7 +91,7 @@ namespace Game02ToolEditor
 
         public void SetPath(PathData path)
         {
-            EventDispatcher.TriggerEvent(EventMessages.SET_PATH_FROM_UI, path);
+            MessageDispatcher.SendMessage(this,EventMessages.SET_PATH_FROM_UI, path,0f);
         }
 
         public void Search()

@@ -134,11 +134,12 @@ namespace Game02ToolEditor.Wave
 
         private void UpdatePathData(PathInWave pathInWave)
         {
+            if (pathInWave.pathData != null) return;
             var path = _paths.Find(p => p.id == pathInWave.pathData.id);
             pathInWave.pathData = path;
         }
 
-        public void OpenPathEdit(PathData path)
+        public void OpenPathEdit(int index)
         {
             if(pathUIManager == null)
             {
@@ -151,18 +152,13 @@ namespace Game02ToolEditor.Wave
                 var pathUICanvas = obj.GetComponent<Canvas>();
                 pathUICanvas.worldCamera = Camera.main;
             }
+            var pathRendererContainer = GameObject.FindGameObjectWithTag("RendererContainer");
+            pathRendererContainer.SetActive(false);
             pathUIManager.isEditMode = true;
             pathUIManager.gameObject.SetActive(true);
             pathUIManager.pathToolEditor.gameObject.SetActive(true);
-            StartCoroutine(TriggerEditPath(path));
-            var pathRendererContainer = GameObject.FindGameObjectWithTag("RendererContainer");
-            pathRendererContainer.SetActive(false);
-        }
-
-        private IEnumerator TriggerEditPath(PathData path)
-        {
-            yield return new WaitForSeconds(1f);
-            EventDispatcher.TriggerEvent(EventMessages.SET_PATH_FROM_UI, path);
+            var path = _pathsInWave.Find(p => p.index == index);
+            pathUIManager.OnSetPathfromUI(path.pathData);
         }
 
         private void OnEditPathClose(IMessage msg)
@@ -171,7 +167,6 @@ namespace Game02ToolEditor.Wave
             var found = _pathsInWave.Find(p => p.pathData.id == path.id);
             if(found != null)
             {
-
                 found.pathData = path;
                 EventDispatcher.TriggerEvent(EventMessages.SET_PATH_FROM_UI_TO_WAVE, Tuple.Create<int, PathData>(found.index, path));
             }

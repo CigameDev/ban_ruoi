@@ -317,10 +317,13 @@ namespace Game02ToolEditor
             for (int i = 0; i < points.Count; i++)
             {
                 var point = points[i];
-                var x = point.position.x + offsetX;
-                var y = point.position.y + offsetY;
+                var pos = point.position;
+                var x = pos.x + offsetX;
+                var y = pos.y + offsetY;
                 AddPoint(x, y);
             }
+
+            
         }
 
         public void ClearPath()

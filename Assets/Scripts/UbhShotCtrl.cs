@@ -111,7 +111,7 @@ public class UbhShotCtrl : UbhMonoBehaviour
 					tmpShotInfoList[nowIndex]._ShotObj.SetShotCtrl(this);
 					tmpShotInfoList[nowIndex]._ShotObj.Shot();
 				}
-				var atkSpeedMultiple = Math.Min(Manager.Instance.GetAttackSpeed(), 0.75f);
+				var atkSpeedMultiple = Manager.Instance != null? Math.Min(Manager.Instance.GetAttackSpeed(), 0.75f):0f;
 				var atkSpeed = tmpShotInfoList[nowIndex]._AfterDelay - (tmpShotInfoList[nowIndex]._AfterDelay * atkSpeedMultiple);
 				if (0f < atkSpeed)
 				{

@@ -102,13 +102,13 @@ namespace Game02ToolEditor
         private void OnEnable()
         {
             EventDispatcher.AddListener(EventMessages.ON_DELETE_POINT, OnDeletePoint);
-            EventDispatcher.AddListener(EventMessages.SET_PATH_FROM_UI, OnSetPathfromUI);
+            MessageDispatcher.AddListener(EventMessages.SET_PATH_FROM_UI, OnSetPathfromUI);
             EventDispatcher.AddListener(EventMessages.POINT_CHANGE_POSITION, OnPointChangePosition);
         }
 
         private void OnDisable()
         {
-            EventDispatcher.RemoveListener(EventMessages.SET_PATH_FROM_UI, OnSetPathfromUI);
+            MessageDispatcher.RemoveListener(EventMessages.SET_PATH_FROM_UI, OnSetPathfromUI);
             EventDispatcher.RemoveListener(EventMessages.ON_DELETE_POINT, OnDeletePoint);
             EventDispatcher.RemoveListener(EventMessages.POINT_CHANGE_POSITION, OnPointChangePosition);
         }
@@ -186,7 +186,7 @@ namespace Game02ToolEditor
             DataManagerLocal.Instance.Save();
         }
 
-        void OnSetPathfromUI(object data) {
+        void OnSetPathfromUI(IMessage data) {
             if(pointPanel.GetCountPoints() > 0)
             {
                 OnSaveClicked();
@@ -195,7 +195,7 @@ namespace Game02ToolEditor
                     return;
                 }
             }
-            _path = (PathData)data;
+            _path = (PathData)data.Data;
             DataManagerLocal.Instance.SetCurrentPath(_path);
             btnDelete.interactable = true;
             pathToolEditor.SetPathfromUI(_path.points, _path.isLoop, _path.loopStartIndex);
@@ -206,7 +206,23 @@ namespace Game02ToolEditor
             inputPathId.text = _path.id.ToString();
             inputTotalTime.text = _path.totalTime.ToString();
             inputTotalLoopTime.text = _path.totalLoopTime.ToString();
-            pointPanel.OnSetPathfromUI(data);
+            pointPanel.OnSetPathfromUI(_path);
+        }
+
+        public void OnSetPathfromUI(PathData path)
+        {
+            _path = path;
+            //DataManagerLocal.Instance.SetCurrentPath(_path);
+            btnDelete.interactable = true;
+            pathToolEditor.SetPathfromUI(path.points, path.isLoop, path.loopStartIndex);
+            inputPathName.text = path.name;
+            inputImagePath.text = path.imagePath;
+            inputLoopPoint.text = path.loopStartIndex.ToString();
+            inputLoopSpeed.text = path.loopSpeed.ToString();
+            inputPathId.text = path.id.ToString();
+            inputTotalTime.text = path.totalTime.ToString();
+            inputTotalLoopTime.text = path.totalLoopTime.ToString();
+            pointPanel.OnSetPathfromUI(path);
         }
 
         public void OnLoopStartIndexChange()

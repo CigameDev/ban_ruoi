@@ -70,9 +70,8 @@ namespace Game02ToolEditor
             }
         }
 
-        public void OnSetPathfromUI(object data)
+        public void OnSetPathfromUI(PathData path)
         {
-            PathData path = (PathData)data;
             var points = path.points;
             for (int i = 0; i < points.Count; i++)
             {

@@ -150,7 +150,6 @@ public class Manager : MonoBehaviour
         {
 			if (cacheAbilities.Count > listAbilities.Count - 3 || cacheAbilities.Count > listAtkParterns.Count - 3 || cacheAbilities.Count > 9) cacheAbilities.Clear();
 			var ability = RandomAbility();
-			Debug.Log($"ability {ability.name}");
 			var found = threeAbilities.Find(a => a.id == ability.id);
 			var selected = selectedAbilities.FindAll(a => a.id == ability.id);
 			

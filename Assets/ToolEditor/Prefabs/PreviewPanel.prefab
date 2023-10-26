@@ -10,8 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 5102393629943756071}
   - component: {fileID: 5102393629943756064}
-  - component: {fileID: 5102393629943756065}
   - component: {fileID: 5102393629943756070}
+  - component: {fileID: 3811859593532583051}
   m_Layer: 0
   m_Name: GenEnemy_Left
   m_TagString: GenEnemy
@@ -72,20 +72,21 @@ MonoBehaviour:
   index: 0
   isQueue: 0
   count: 0
-  path: {fileID: 5102393629943756065}
+  path: {fileID: 3811859593532583051}
   genEnemys: []
---- !u!114 &5102393629943756065
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5102393629943756068}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 57c5ecd4e89a3c0881dd7bea5d7c1c46, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  pathData:
+    id: 0
+    points: []
+    isLoop: 0
+    loopStartIndex: 0
+    loopSpeed: 0
+    name: 
+    imagePath: 
+    thumbnail: {fileID: 0}
+    totalTime: 0
+    totalLoopTime: 0
+  isEditPath: 0
+  isEditWave: 0
 --- !u!114 &5102393629943756070
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -105,6 +106,18 @@ MonoBehaviour:
   speedMove: []
   typePath: 
   path: 
+--- !u!114 &3811859593532583051
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5102393629943756068}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e64bd8f5a7a30c54aa7437b81ff6136a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &5102393630231381984
 GameObject:
   m_ObjectHideFlags: 0
@@ -186,8 +199,8 @@ GameObject:
   m_Component:
   - component: {fileID: 5102393630282768123}
   - component: {fileID: 5102393630282768120}
-  - component: {fileID: 5102393630282768121}
   - component: {fileID: 5102393630282768126}
+  - component: {fileID: 7347894611322567306}
   m_Layer: 0
   m_Name: GenEnemy_Right
   m_TagString: GenEnemy
@@ -248,20 +261,21 @@ MonoBehaviour:
   index: 0
   isQueue: 0
   count: 0
-  path: {fileID: 5102393629943756065}
+  path: {fileID: 7347894611322567306}
   genEnemys: []
---- !u!114 &5102393630282768121
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5102393630282768127}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 57c5ecd4e89a3c0881dd7bea5d7c1c46, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  pathData:
+    id: 0
+    points: []
+    isLoop: 0
+    loopStartIndex: 0
+    loopSpeed: 0
+    name: 
+    imagePath: 
+    thumbnail: {fileID: 0}
+    totalTime: 0
+    totalLoopTime: 0
+  isEditPath: 0
+  isEditWave: 0
 --- !u!114 &5102393630282768126
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -281,6 +295,18 @@ MonoBehaviour:
   speedMove: []
   typePath: 
   path: 
+--- !u!114 &7347894611322567306
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5102393630282768127}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e64bd8f5a7a30c54aa7437b81ff6136a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &5102393630412115040
 GameObject:
   m_ObjectHideFlags: 0
@@ -1256,3 +1282,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fddcf7456a3bba448944cb7a031ab9db, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  player: {fileID: 0}

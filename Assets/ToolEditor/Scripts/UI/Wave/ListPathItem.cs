@@ -16,6 +16,11 @@ namespace Game02ToolEditor.Wave
         [SerializeField] private TMP_InputField inputSpawnInterval;
         [SerializeField] private TMP_InputField inputReturnTime;
         [SerializeField] private TMP_InputField inputTotalEnemy;
+        [SerializeField] private TMP_InputField inputTotalSpeed;
+        [SerializeField] private TMP_InputField inputTotalLoopSpeed;
+
+        [SerializeField] private TMP_Text labelTotalLoopSpeed;
+
         [SerializeField] private Button btnDelete;
         [SerializeField] private Button btnEdit;
 
@@ -32,6 +37,8 @@ namespace Game02ToolEditor.Wave
             inputSpawnInterval.onEndEdit.AddListener(text => UpdateData());
             inputReturnTime.onEndEdit.AddListener(text => UpdateData());
             inputTotalEnemy.onEndEdit.AddListener(text => UpdateData());
+            inputTotalSpeed.onEndEdit.AddListener(text => UpdateData());
+            inputTotalLoopSpeed.onEndEdit.AddListener(text => UpdateData());
             btnDelete.onClick.AddListener(OnDeleteClicked);
             btnEdit.onClick.AddListener(OnEditClicked);
         }
@@ -69,7 +76,11 @@ namespace Game02ToolEditor.Wave
             inputSpawnInterval.text = $"{pInWave.spawnInterval}";
             inputTotalEnemy.text = $"{pInWave.totalEnemy}";
             inputReturnTime.text = $"{pInWave.returnTime}";
+            inputTotalSpeed.text = $"{pInWave.pathData.totalTime}";
+            inputTotalLoopSpeed.text = $"{pInWave.pathData.totalLoopTime}";
             var enemyIndex = enemyDropdown.options.FindIndex(o => o.text == pInWave.enemyName);
+            inputTotalLoopSpeed.gameObject.SetActive(pInWave.pathData.isLoop);
+            labelTotalLoopSpeed.gameObject.SetActive(pInWave.pathData.isLoop);
             enemyDropdown.SetValueWithoutNotify(enemyIndex);
         }
 
@@ -92,12 +103,17 @@ namespace Game02ToolEditor.Wave
             pathInWave.returnTime = float.Parse(inputReturnTime.text);
             pathInWave.totalEnemy = int.Parse(inputTotalEnemy.text);
             pathInWave.enemyName = enemyDropdown.options[enemyDropdown.value].text;
+            pathInWave.pathData.totalTime = float.Parse(inputTotalSpeed.text);
+            if (pathInWave.pathData.isLoop)
+            {
+                pathInWave.pathData.totalLoopTime = float.Parse(inputTotalLoopSpeed.text);
+            }
             panelUI.UpdateData(pathInWave);
         }
 
         public void OnEditClicked()
         {
-            panelUI.OpenPathEdit(_pathDatas[pathDropdown.value - 1]);
+            panelUI.OpenPathEdit(itemIndex);
         }
     }
 }
