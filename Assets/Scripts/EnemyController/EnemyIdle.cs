@@ -10,10 +10,11 @@ public class EnemyIdle : EnemyState
         base.OnEnter(enemy);
         _enemy.transform.DOKill();
         // Start animation
-        //var moveY = Random.Range(-0.15f, 0.15f);
-        if(enemyController._waveData.moveVertical > 0)
+        var enemySettings = GameServiceManager.Instance.enemySettings;
+        var moveSpeed = Random.Range(enemySettings.minMoveDuration, enemySettings.maxMoveDuration);
+        if(enemyController._waveData.moveVertical)
         {
-            enemyController.transform.DOMoveY(enemyController.transform.position.y + enemyController._waveData.moveVertical, 1f).SetLoops(-1, LoopType.Yoyo);
+            enemyController.transform.DOMoveY(enemyController.transform.position.y + enemySettings.moveOffsetVertical, moveSpeed).SetLoops(-1, LoopType.Yoyo);
         }
     }
     public override void OnExit()

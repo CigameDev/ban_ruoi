@@ -402,7 +402,7 @@ public class GenEnemy : MonoBehaviour
 			return true;
 		});
 		
-		enemyGrid.IdleSlowMoving(waveData.moveHorizontal);
+		if(waveData.moveHorizontal) enemyGrid.IdleSlowMoving();
 	}
 
 	public void UpdateListEnemies(EnemyController enemy)

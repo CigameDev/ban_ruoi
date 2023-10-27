@@ -23,8 +23,8 @@ namespace Game02ToolEditor.Wave {
         [SerializeField] private Toggle toggleIsPre;
         [SerializeField] private TMP_InputField inputReinforcement;
         [SerializeField] private TMP_InputField inputReinforcementTime;
-        [SerializeField] private TMP_InputField inputMovingHorizontal;
-        [SerializeField] private TMP_InputField inputMovingVertical;
+        [SerializeField] private Toggle toggleMovingHorizontal;
+        [SerializeField] private Toggle toggleMovingVertical;
 
         public GameObject previewPanel;
 
@@ -149,8 +149,8 @@ namespace Game02ToolEditor.Wave {
             _waveData.isSelfDestroy = toggleSelfDestroy.isOn;
             _waveData.timeShift = float.Parse(inputTimeShift.text);
             _waveData.waveGroup = int.Parse(inputWaveGroupId.text);
-            _waveData.moveHorizontal = float.Parse(inputMovingHorizontal.text);
-            _waveData.moveVertical = float.Parse(inputMovingVertical.text);
+            _waveData.moveHorizontal = toggleMovingHorizontal.isOn;
+            _waveData.moveVertical = toggleMovingVertical.isOn;
             var found = _waves.waveDatas.FindIndex(w => w.id == _waveData.id);
             if(found > -1)
             {
@@ -188,6 +188,8 @@ namespace Game02ToolEditor.Wave {
             toggleSelfDestroy.isOn = _waveData.isSelfDestroy;
             inputTimeShift.text = $"{_waveData.timeShift}";
             inputWaveGroupId.text = $"{_waveData.waveGroup}";
+            toggleMovingHorizontal.isOn = _waveData.moveHorizontal;
+            toggleMovingVertical.isOn = _waveData.moveVertical;
         }
 
         private void OnBackClicked()

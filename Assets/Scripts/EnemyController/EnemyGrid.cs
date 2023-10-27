@@ -1,5 +1,6 @@
 using DG.Tweening;
 using Game02ToolEditor;
+using Game02ToolEditor.Wave;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -7,6 +8,8 @@ using UnityEngine;
 public class EnemyGrid : MonoBehaviour
 {
     [SerializeField] private GameObject cellPrefab;
+
+    public bool isEditMode;
 
     private int maxCol = 0;
 
@@ -22,7 +25,17 @@ public class EnemyGrid : MonoBehaviour
     void Start()
     {
         enemySettings = GameServiceManager.Instance.enemySettings;
-        transform.position = new Vector3(0, Camera.main.orthographicSize - enemySettings.gridEnemyHeight/2 - 1f, 0f);
+        var topEdge = Camera.main.orthographicSize;
+        if (isEditMode)
+        {
+            topEdge = 5f;
+        }
+        transform.position = new Vector3(0, topEdge - enemySettings.gridEnemyHeight/2 - 1f, 0f);
+        if (WaveManager.Instance != null)
+        {
+            var offset = WaveManager.Instance.GetPreviewPanelOffset();
+            transform.position += offset;
+        }
     }
 
     public void UpdateGrid(int c, int r)
@@ -58,14 +71,17 @@ public class EnemyGrid : MonoBehaviour
         var cellWidth = enemySettings.gridEnemyWidth / maxCol;
         var cellHeight = enemySettings.gridEnemyHeight / maxRow;
         var cellPos = new Vector3(-enemySettings.gridEnemyWidth / 2 + cellWidth * col + cellWidth/2, enemySettings.gridEnemyHeight/2 - enemySettings.gridSpacing.y - (cellHeight * row), 0f);
+        if (WaveManager.Instance != null) {
+            var offset = WaveManager.Instance.GetPreviewPanelOffset();
+            cellPos += offset;
+        }
         return cellPos;
     }
 
-    public void IdleSlowMoving(float movingOffset)
+    public void IdleSlowMoving()
     {
-        var moveX = UnityEngine.Random.Range(0, movingOffset);
-        if (movingOffset <= 0) return;
-        base.transform.DOMoveX(base.transform.position.x + movingOffset, 1f).SetLoops(-1, LoopType.Yoyo);
+        var movingOffset = Random.Range(enemySettings.minOffsetHorizontal, enemySettings.maxOffsetHorizontal);
+        base.transform.DOMoveX(base.transform.position.x + movingOffset, enemySettings.horizontalMoveDuration).SetLoops(-1, LoopType.Yoyo);
     }
 
     public void ResetPosition()
