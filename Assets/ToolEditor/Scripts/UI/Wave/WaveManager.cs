@@ -23,6 +23,8 @@ namespace Game02ToolEditor.Wave {
         [SerializeField] private Toggle toggleIsPre;
         [SerializeField] private TMP_InputField inputReinforcement;
         [SerializeField] private TMP_InputField inputReinforcementTime;
+        [SerializeField] private TMP_InputField inputMovingHorizontal;
+        [SerializeField] private TMP_InputField inputMovingVertical;
 
         public GameObject previewPanel;
 
@@ -147,6 +149,8 @@ namespace Game02ToolEditor.Wave {
             _waveData.isSelfDestroy = toggleSelfDestroy.isOn;
             _waveData.timeShift = float.Parse(inputTimeShift.text);
             _waveData.waveGroup = int.Parse(inputWaveGroupId.text);
+            _waveData.moveHorizontal = float.Parse(inputMovingHorizontal.text);
+            _waveData.moveVertical = float.Parse(inputMovingVertical.text);
             var found = _waves.waveDatas.FindIndex(w => w.id == _waveData.id);
             if(found > -1)
             {

@@ -22,7 +22,7 @@ public class EnemyGrid : MonoBehaviour
     void Start()
     {
         enemySettings = GameServiceManager.Instance.enemySettings;
-        transform.position = new Vector3(0, Camera.main.orthographicSize - enemySettings.gridEnemyHeight, 0f);
+        transform.position = new Vector3(0, Camera.main.orthographicSize - enemySettings.gridEnemyHeight/2 - 1f, 0f);
     }
 
     public void UpdateGrid(int c, int r)
@@ -57,13 +57,20 @@ public class EnemyGrid : MonoBehaviour
     {
         var cellWidth = enemySettings.gridEnemyWidth / maxCol;
         var cellHeight = enemySettings.gridEnemyHeight / maxRow;
-        var cellPos = new Vector3(-enemySettings.gridEnemyWidth / 2 + cellWidth * col, enemySettings.gridEnemyHeight/2 - enemySettings.gridSpacing.y - (cellHeight * row), 0f);
+        var cellPos = new Vector3(-enemySettings.gridEnemyWidth / 2 + cellWidth * col + cellWidth/2, enemySettings.gridEnemyHeight/2 - enemySettings.gridSpacing.y - (cellHeight * row), 0f);
         return cellPos;
     }
 
-    public void IdleSlowMoving()
+    public void IdleSlowMoving(float movingOffset)
     {
-        var moveX = UnityEngine.Random.Range(-0.3f, 0.3f);
-        base.transform.DOMoveX(base.transform.position.x + moveX, 1f).SetLoops(-1, LoopType.Yoyo);
+        var moveX = UnityEngine.Random.Range(0, movingOffset);
+        if (movingOffset <= 0) return;
+        base.transform.DOMoveX(base.transform.position.x + movingOffset, 1f).SetLoops(-1, LoopType.Yoyo);
+    }
+
+    public void ResetPosition()
+    {
+        transform.DOKill();
+        transform.position = new Vector3(0, Camera.main.orthographicSize - enemySettings.gridEnemyHeight / 2 - 1f, 0f);
     }
 }

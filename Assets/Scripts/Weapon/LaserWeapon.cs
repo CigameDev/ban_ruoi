@@ -78,6 +78,8 @@ public class LaserWeapon : BaseWeapon, IWeapon
     {
         SetEvents();
         StartCoroutine("FireLaser");
+        var settings = GameServiceManager.Instance.weaponSettings;
+        LasertimeItemActive = settings.laserActiveTime;
     }
 
     void OnDisable()

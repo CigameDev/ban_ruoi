@@ -2,18 +2,17 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class BlastEffect : MonoBehaviour
+public class BlastEffect : BaseWeaponEffect
 {
-    public WeaponEffect weaponEffect;
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
+    public CircleCollider2D effectCollider;
 
-    // Update is called once per frame
-    public void SetWeaponEffect(WeaponEffect effect)
+    public ParticleSystem effectParticle;
+
+    public void SetEffectRadius(float radius)
     {
-        weaponEffect = effect;
+        var ratio = radius / effectCollider.radius;
+        effectCollider.radius = radius;
+        var main = effectParticle.main;
+        main.startSizeMultiplier = ratio;
     }
 }

@@ -29,7 +29,14 @@ public class ENwayShot : UbhBaseShot
 		base.Awake();
 	}
 
-	public override void Shot()
+    private void Start()
+    {
+		var settings = GameServiceManager.Instance.atkParternSettings;
+
+		_BetweenAngle = settings.spreadAngle;
+	}
+
+    public override void Shot()
 	{
 		StartCoroutine(ShotCoroutine());
 	}

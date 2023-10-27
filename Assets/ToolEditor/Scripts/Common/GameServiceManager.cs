@@ -42,6 +42,13 @@ public class GameServiceManager : MonoBehaviour
 
     public EnemySettings enemySettings;
 
+    public AttackParternSettings atkParternSettings;
+
+    public WeaponSettings weaponSettings;
+
+    public PlaneSettings planeSettings;
+
+
     private void Awake()
     {
         if (Instance != null)
@@ -60,6 +67,9 @@ public class GameServiceManager : MonoBehaviour
         /*GetBasket();*/
         //StartCoroutine("LoadData");
         enemySettings = Resources.Load<EnemySettings>("EnemySettings");
+        atkParternSettings = Resources.Load<AttackParternSettings>("AttackParternSettings");
+        weaponSettings = Resources.Load<WeaponSettings>("WeaponSettings");
+        planeSettings = Resources.Load<PlaneSettings>("PlaneSettings");
     }
 
     IEnumerator LoadData()

@@ -49,6 +49,8 @@ namespace Game02ToolEditor {
         public float hpMul;
         public float dmgMul;
         public List<Dictionary<string, Vector3>> formationsDes;
+        public float moveHorizontal;
+        public float moveVertical;
         
         public void CopyTo(WaveData newWave) {
             newWave.paths = paths;
@@ -62,6 +64,8 @@ namespace Game02ToolEditor {
             newWave.waveGroup = waveGroup;
             newWave.hpMul = hpMul;
             newWave.dmgMul = dmgMul;
+            newWave.moveHorizontal = moveHorizontal;
+            newWave.moveVertical = moveVertical;
         }
     }
 

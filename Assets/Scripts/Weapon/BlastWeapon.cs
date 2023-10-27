@@ -10,9 +10,12 @@ public class BlastWeapon : BaseWeapon, IWeapon
 
     public float damage;
 
+    private WeaponSettings settings;
+
     void Start()
     {
         SetEvents();
+        settings = GameServiceManager.Instance.weaponSettings;
     }
 
     void OnEnable()
@@ -44,10 +47,9 @@ public class BlastWeapon : BaseWeapon, IWeapon
     public void DealDamage(Transform target)
     {
         var blastObj = _ExplosionBlast.Spawn(objectPool, target.position);
-        var blastCollider = blastObj.GetComponent<CircleCollider2D>();
         var blastEffect = blastObj.GetComponent<BlastEffect>();
         blastEffect.SetWeaponEffect(weaponEffect);
-        Collider2D[] enemies = new Collider2D[] { };
+        blastEffect.SetEffectRadius(settings.blastRadius);
         var filter = new ContactFilter2D();
         filter.SetLayerMask(enemyLayer);
         filter.useTriggers = true;

@@ -17,6 +17,8 @@ public class CrossingController : AtkParternController
 
     private List<EHomingShot> homingShots = new();
 
+    private AttackParternSettings settings;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -25,6 +27,16 @@ public class CrossingController : AtkParternController
             if (bulletSlots[i]._ShotList[0]._ShotObj.TryGetComponent(out EHomingShot homingShot))
             {
                 homingShots.Add(homingShot);
+            }
+        }
+
+        settings = GameServiceManager.Instance.atkParternSettings;
+        foreach(UbhShotCtrl shotCtrl in bulletSlots)
+        {
+            for(var i = 0; i < shotCtrl._ShotList.Count; i++)
+            {
+                var shotInfo = shotCtrl._ShotList[i];
+                shotInfo._AfterDelay = settings.fireRateCrossing;
             }
         }
     }
@@ -41,12 +53,13 @@ public class CrossingController : AtkParternController
                 homingShots.Add(homingShot);
             }
         }
-        homingShots[0].SetCurveOffset(new Vector3(-2f, -2f, 0));
-        homingShots[1].SetCurveOffset(new Vector3(-2f, -2f, 0));
-        homingShots[2].SetCurveOffset(new Vector3(-3f, -3f, 0));
-        homingShots[3].SetCurveOffset(new Vector3(-3f, -3f, 0));
-        homingShots[4].SetCurveOffset(new Vector3(-4f, -2f, 0));
-        homingShots[5].SetCurveOffset(new Vector3(-4f, -2f, 0));
+        
+        homingShots[0].SetCurveOffset(settings.offsetCurveLv1);
+        homingShots[1].SetCurveOffset(settings.offsetCurveLv1);
+        homingShots[2].SetCurveOffset(settings.offsetCurveLv4);
+        homingShots[3].SetCurveOffset(settings.offsetCurveLv4);
+        homingShots[4].SetCurveOffset(settings.offsetCurveLv7);
+        homingShots[5].SetCurveOffset(settings.offsetCurveLv7);
 
         var linearShot = bulletSlotLinear._ShotList[0]._ShotObj.GetComponent<UbhLinearShot>();
         switch (level)

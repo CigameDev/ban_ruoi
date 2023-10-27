@@ -10,6 +10,11 @@ public class EnemyStruck : MonoBehaviour
         Destroy(gameObject, 0.6f);
     }
 
+    private void OnDisable()
+    {
+        Destroy(gameObject);
+    }
+
     // Update is called once per frame
     void Update()
     {

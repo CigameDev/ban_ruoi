@@ -11,7 +11,10 @@ public class SpreadController : AtkParternController
     // Start is called before the first frame update
     void Start()
     {
+        var settings = GameServiceManager.Instance.atkParternSettings;
         
+        bulletSlot1._ShotList[0]._AfterDelay = settings.fireRateSpread;
+        bulletSlot2._ShotList[0]._AfterDelay = settings.fireRateSpread;
     }
 
     // Update is called once per frame

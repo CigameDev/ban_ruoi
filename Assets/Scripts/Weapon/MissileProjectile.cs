@@ -17,6 +17,7 @@ public class MissileProjectile : UbhBullet
 
 	public override IEnumerator MoveCoroutine(float speed, float angle, float accelSpeed, float accelTurn, bool homing, Transform homingTarget, float homingAngleSpeed, bool wave, float waveSpeed, float waveRangeSize, bool pauseAndResume, float pauseTime, float resumeTime, UbhUtil.AXIS axisMove)
 	{
+		var settings = GameServiceManager.Instance.weaponSettings;
 		if (axisMove == UbhUtil.AXIS.X_AND_Z)
 		{
 			base.transform.SetEulerAnglesY(0f - angle);
@@ -41,7 +42,7 @@ public class MissileProjectile : UbhBullet
 		while (true)
 		{
 			if (selfFrameCnt < 1f) { 
-				selfFrameCnt += UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime * 1.5f;
+				selfFrameCnt += UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime * settings.missleSpeed;
 				Vector3 m1 = Vector3.Lerp(curPos, curvePoint, selfFrameCnt);
 				Vector3 m2 = Vector3.Lerp(curvePoint, target, selfFrameCnt);
 

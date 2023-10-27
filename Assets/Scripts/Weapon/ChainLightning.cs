@@ -31,6 +31,10 @@ public class ChainLightning : MonoBehaviour
     {
         if (amountToChain == 0) Destroy(gameObject);
 
+        var settings = GameServiceManager.Instance.weaponSettings;
+
+        amountToChain = settings.chainLightingNumb;
+
         particle = GetComponent<ParticleSystem>();
 
         startObject = gameObject;

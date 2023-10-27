@@ -248,7 +248,6 @@ public class GenEnemy : MonoBehaviour
 		{
 			sumEnemy += totalEnemy;
 		}
-		//count = 20;
 		var enemyIndex = 0;
 		while (sumEnemy > 0)
 		{
@@ -264,8 +263,15 @@ public class GenEnemy : MonoBehaviour
 				{
 					listPath.Add(pathData.points[i].position + offset);
 				}
-				var spawnPoint = path.spawnPoints[$"{ path.index }-{enemyIndex + 1}"];
-				
+				var enemyPos = $"{ path.index }-{enemyIndex + 1}";
+				var spawnPoint = path.spawnPoints[enemyPos];
+				if (waveData.isPre)
+				{
+					var listEnemyCells = GenEnemy.Instance.GetListEnemyCells();
+					var enemyCell = listEnemyCells[enemyPos];
+					var toGridOffset = enemyCell.transform.position - pathData.points[pathData.points.Count - 1].position;
+					spawnPoint = pathData.points[0].position + toGridOffset;
+				}
 				if (pathData.points != null && pathData.points.Count > 0)
 				{
 					var enemyObj = prefab.Spawn(base.transform, spawnPoint + offset);
@@ -385,6 +391,7 @@ public class GenEnemy : MonoBehaviour
 
 	public IEnumerator IdleSlowMoving()
     {
+		enemyGrid.ResetPosition();
 		yield return new WaitUntil(() =>
 		{
 			if (listEnemies.Count <= 0) return true;
@@ -394,7 +401,8 @@ public class GenEnemy : MonoBehaviour
 			}
 			return true;
 		});
-		enemyGrid.IdleSlowMoving();
+		
+		enemyGrid.IdleSlowMoving(waveData.moveHorizontal);
 	}
 
 	public void UpdateListEnemies(EnemyController enemy)
