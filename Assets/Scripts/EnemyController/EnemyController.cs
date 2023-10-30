@@ -96,6 +96,7 @@ public class EnemyController : BaseEnemy
     protected override void Start()
     {
         base.Start();
+		ApplySettings();
     }
 
     private void OnEnable()
@@ -780,5 +781,11 @@ public class EnemyController : BaseEnemy
     {
 		ChangeState(idleState);
 		localPosOrigin = transform.localPosition;
+	}
+
+	private void ApplySettings()
+    {
+		var settings = GameServiceManager.Instance.enemySettings;
+		maxHp = settings.baseHP;
 	}
 }

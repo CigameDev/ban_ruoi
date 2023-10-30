@@ -6,6 +6,10 @@ using UnityEngine;
 
 public class PlaneSettings : ScriptableObject
 {
+    public float baseDamage = 1f;
+    public float dmgMultiply;
+    public float baseHP = 10f;
     public float baseCritRate;
     public float baseCritDamageMultiple;
+    public float crashDamage = 10f;
 }

@@ -13,12 +13,21 @@ public class MissileWeapon : BaseWeapon, IWeapon
 
     private int numb = 1;
 
+    private float corrosiveCD = 5f;
+
+    private float frozenCD = 5.1f;
+
+    private float radiationCD = 5.2f;
+
+    private float electricCD = 5.3f;
+
     private System.Random enemyRandom = new System.Random();
 
     // Start is called before the first frame update
     void Start()
     {
         SetEvents();
+        ApplySettings();
         StartCoroutine("LaunchMissile");
     }
 
@@ -112,5 +121,34 @@ public class MissileWeapon : BaseWeapon, IWeapon
     public void UpdateMissileQty(int qty)
     {
         numb = qty;
+    }
+
+    public override void SetWeaponEffect(WeaponEffect effect)
+    {
+        base.SetWeaponEffect(effect);
+        switch (effect)
+        {
+            case WeaponEffect.Corrosive:
+                launchCD = corrosiveCD;
+                break;
+            case WeaponEffect.Frozen:
+                launchCD = frozenCD;
+                break;
+            case WeaponEffect.Radiant:
+                launchCD = radiationCD;
+                break;
+            case WeaponEffect.Shock:
+                launchCD = electricCD;
+                break;
+        }
+    }
+
+    private void ApplySettings()
+    {
+        var settings = GameServiceManager.Instance.weaponSettings;
+        corrosiveCD = settings.missileCorrosiveCD;
+        frozenCD = settings.missileFrozenCD;
+        radiationCD = settings.missileRadiationCD;
+        electricCD = settings.missileElectricCD;
     }
 }

@@ -32,6 +32,16 @@ public class OrbitWeapon : BaseWeapon, IWeapon
     {
     }
 
+    private void ApplySettings()
+    {
+        var settings = GameServiceManager.Instance.weaponSettings;
+        radius = settings.circleRadius;
+        if(settings.circlePrefab != null)
+        {
+            orbitPrefab = settings.circlePrefab;
+        }
+    }
+
     // Start is called before the first frame update
     void Start()
     {
@@ -40,7 +50,8 @@ public class OrbitWeapon : BaseWeapon, IWeapon
         transform.SetParent(PlaneController.Instance.transform);
         transform.SetLocalPosition(0,0,0);
         StartCoroutine("SetEffectToChild");
-        
+        ApplySettings();
+
     }
 
     IEnumerator SetEffectToChild()

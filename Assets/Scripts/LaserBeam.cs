@@ -60,16 +60,20 @@ public class LaserBeam : MonoBehaviour
 
 	public WeaponEffect weaponEffect;
 
+	private float dmgMultiply;
+
 	private void Start()
 	{
+		AppySettings();
 		laserGlow.gameObject.SetActive(value: false);
 		lineRenderer = GetComponent<LineRenderer>();
 		lineRenderer.enabled = false;
 		lineRenderer.sortingOrder = 5;
-		theAnimator = GetComponent<Animator>();
+        theAnimator = GetComponent<Animator>();
+		power = dmgMultiply * Manager.Instance.baseDamage;
 	}
 
-	public void actvieLaser()
+    public void actvieLaser()
 	{
 		if ((bool)Eff)
 		{
@@ -275,4 +279,10 @@ public class LaserBeam : MonoBehaviour
 		if (launcher == null) return;
 		launcher.SetActive(active);
 	}
+
+	private void AppySettings()
+    {
+		var settings = GameServiceManager.Instance.weaponSettings;
+		dmgMultiply = settings.laserDmgMultiply;
+    }
 }

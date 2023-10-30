@@ -67,6 +67,7 @@ public class Manager : MonoBehaviour
 
 	private void Start()
 	{
+		ApplySettings();
 		Input.multiTouchEnabled = false;
 		AudioListener.volume = PlayerPrefs.GetFloat("Audio");
 		var abilities = Resources.Load<ListAbilities>("ListAbilities");
@@ -378,6 +379,14 @@ public class Manager : MonoBehaviour
 	{
 		dmgMultiple = dmgMultiple + 0.3f;
 	}
+
+	private void ApplySettings()
+    {
+		var settings = GameServiceManager.Instance.planeSettings;
+		baseDamage = settings.baseDamage;
+		baseCritRate = settings.baseCritRate;
+		baseCritDamageMultiple = settings.baseCritDamageMultiple;
+    }
 }
 
 

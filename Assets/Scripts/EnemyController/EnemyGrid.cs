@@ -25,17 +25,7 @@ public class EnemyGrid : MonoBehaviour
     void Start()
     {
         enemySettings = GameServiceManager.Instance.enemySettings;
-        var topEdge = Camera.main.orthographicSize;
-        if (isEditMode)
-        {
-            topEdge = 5f;
-        }
-        transform.position = new Vector3(0, topEdge - enemySettings.gridEnemyHeight/2 - 1f, 0f);
-        if (WaveManager.Instance != null)
-        {
-            var offset = WaveManager.Instance.GetPreviewPanelOffset();
-            transform.position += offset;
-        }
+        ResetPosition();
     }
 
     public void UpdateGrid(int c, int r)
@@ -87,6 +77,18 @@ public class EnemyGrid : MonoBehaviour
     public void ResetPosition()
     {
         transform.DOKill();
-        transform.position = new Vector3(0, Camera.main.orthographicSize - enemySettings.gridEnemyHeight / 2 - 1f, 0f);
+        var topEdge = Camera.main.orthographicSize;
+        var offset = Vector3.zero;
+        if (isEditMode)
+        {
+            topEdge = 5.5f;
+        }
+        if (WaveManager.Instance != null)
+        {
+            offset = WaveManager.Instance.GetPreviewPanelOffset();
+            Debug.Log($"offset {offset}");
+            transform.position += offset;
+        }
+        transform.position = new Vector3(0, topEdge - enemySettings.gridEnemyHeight / 2 - 1f, 0f);
     }
 }

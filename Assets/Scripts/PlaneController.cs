@@ -111,6 +111,10 @@ public class PlaneController : MonoBehaviour
 
 	private bool turning;
 
+	private float enemyDmg;
+
+	private float crashDamage;
+
 	public static PlaneController Instance
 	{
 		get;
@@ -124,6 +128,7 @@ public class PlaneController : MonoBehaviour
 
 	private void Start()
 	{
+		ApplySettings();
 		Vector3 vector = Camera.main.ScreenToWorldPoint(new Vector3(Screen.height, 0f, 0f));
 		float x = vector.x;
 		Vector3 vector2 = Camera.main.ScreenToWorldPoint(new Vector3(0f, 0f, 0f));
@@ -222,13 +227,14 @@ public class PlaneController : MonoBehaviour
 	{
 		if (collision.tag.Equals("EnemyBullet"))
 		{
-			OnHit(collision.gameObject.GetComponent<BulletController>()._Power*(float)(genEnemy.GetComponent<GenEnemy>().GetDmgMul()));
+			OnHit(enemyDmg * (float)(genEnemy.GetComponent<GenEnemy>().GetDmgMul()));
 			UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(collision.gameObject);
 		}
 		if (collision.tag.Equals("Enemy"))
 		{
-			OnHit(collision.GetComponent<EnemyController>()._Hp / 10f + 1f);
-			collision.gameObject.GetComponent<EnemyController>().HitEnemy(10f);
+			//OnHit(collision.GetComponent<EnemyController>()._Hp / 10f + 1f);
+			OnHit(enemyDmg * (float)(genEnemy.GetComponent<GenEnemy>().GetDmgMul()));
+			collision.gameObject.GetComponent<EnemyController>().HitEnemy(crashDamage);
 		}
 		UIManager.Instance.SetHealthBarPlayPanel();
 	}
@@ -498,14 +504,14 @@ public class PlaneController : MonoBehaviour
 			//UIManager.Instance.gameOverPanel.SetActive(value: false);
 			base.gameObject.SetActive(value: true);
 			base.transform.position = pointBornPlayer.position;
-			if (PlayerPrefs.GetInt("Mode") == 0)
+			/*if (PlayerPrefs.GetInt("Mode") == 0)
 			{
 				HPmax = 10f;
 			}
 			else
 			{
 				HPmax = 1f;
-			}
+			}*/
 			preHP = HPmax;
 			isAim = false;
 			canController = true;
@@ -528,14 +534,14 @@ public class PlaneController : MonoBehaviour
 	{
 		base.gameObject.SetActive(value: true);
 		base.transform.position = pointBornPlayer.position;
-		if (PlayerPrefs.GetInt("Mode") == 0)
+		/*if (PlayerPrefs.GetInt("Mode") == 0)
 		{
 			HPmax = 10f;
 		}
 		else
 		{
 			HPmax = 1f;
-		}
+		}*/
 		preHP = HPmax;
 		lv = 1;
 		isAim = false;
@@ -669,6 +675,15 @@ public class PlaneController : MonoBehaviour
 	private void OnEnemyDie(IMessage rMessage)
 	{
 		RecoverHP();
+	}
+
+	private void ApplySettings()
+    {
+		var settings = GameServiceManager.Instance.planeSettings;
+		HPmax = settings.baseHP;
+		crashDamage = settings.crashDamage;	
+		var enemySettings = GameServiceManager.Instance.enemySettings;
+		enemyDmg = enemySettings.baseDamage;
 	}
 }
 

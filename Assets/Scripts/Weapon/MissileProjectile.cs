@@ -8,11 +8,13 @@ public class MissileProjectile : UbhBullet
 
 	private Vector3 curvePointOffset;
 	private System.Random enemyRandom = new System.Random();
+
+
 	
 	// Start is called before the first frame update
 	void Start()
     {
-		curvePointOffset = new Vector3(1, 1f, 0);
+		ApplySettings();
 	}
 
 	public override IEnumerator MoveCoroutine(float speed, float angle, float accelSpeed, float accelTurn, bool homing, Transform homingTarget, float homingAngleSpeed, bool wave, float waveSpeed, float waveRangeSize, bool pauseAndResume, float pauseTime, float resumeTime, UbhUtil.AXIS axisMove)
@@ -31,10 +33,10 @@ public class MissileProjectile : UbhBullet
 		var target = FindTarget();
 		if (target.x < 0)
 		{
-			curvePointOffset = new Vector3(-2f * oppositePos, -2f, 0);
+			curvePointOffset = new Vector3(curvePointOffset.x * oppositePos, curvePointOffset.y, 0);
 		} else
         {
-			curvePointOffset = new Vector3(2f * oppositePos, -2f, 0);
+			curvePointOffset = new Vector3(curvePointOffset.x * oppositePos * -1f, curvePointOffset.y, 0);
 		}
         var curvePoint = base.transform.position + curvePointOffset;		
 		 
@@ -101,4 +103,10 @@ public class MissileProjectile : UbhBullet
 		}
 		return target;
 	}
+
+	private void ApplySettings()
+    {
+		var settings = GameServiceManager.Instance.weaponSettings;
+		curvePointOffset = settings.missleCurveOffset;
+    }
 }

@@ -21,6 +21,14 @@ public class LaserWeapon : BaseWeapon, IWeapon
 
     private float LaserstartTime;
 
+    private float corrosiveCD = 5f;
+
+    private float frozenCD = 5.1f;
+
+    private float radiationCD = 5.2f;
+
+    private float electricCD = 5.3f;
+
     public void DealDamage(Transform target)
     {
         isLaserCountDown = true;
@@ -35,6 +43,21 @@ public class LaserWeapon : BaseWeapon, IWeapon
     public override void SetWeaponEffect(WeaponEffect effect)
     {
         base.SetWeaponEffect(effect);
+        switch (effect)
+        {
+            case WeaponEffect.Corrosive:
+                cdTime = corrosiveCD;
+                break;
+            case WeaponEffect.Frozen:
+                cdTime = frozenCD;
+                break;
+            case WeaponEffect.Radiant:
+                cdTime = radiationCD;
+                break;
+            case WeaponEffect.Shock:
+                cdTime = electricCD;
+                break;
+        }
         var laserObj = Instantiate(laserPrefab, PlaneController.Instance.transform);
         var laserEffect = laserObj.GetComponent<LaserBeam>();
         laserEffect.SetWeaponEffect(effect);
@@ -78,8 +101,7 @@ public class LaserWeapon : BaseWeapon, IWeapon
     {
         SetEvents();
         StartCoroutine("FireLaser");
-        var settings = GameServiceManager.Instance.weaponSettings;
-        LasertimeItemActive = settings.laserActiveTime;
+        ApplySettings();
     }
 
     void OnDisable()
@@ -131,5 +153,16 @@ public class LaserWeapon : BaseWeapon, IWeapon
             laser.Reset();
             laser.gameObject.SetActive(value: false);
         }
+    }
+
+    private void ApplySettings()
+    {
+        var settings = GameServiceManager.Instance.weaponSettings;
+        LasertimeItemActive = settings.laserActiveTime;
+        corrosiveCD = settings.laserCorrosiveCD;
+        frozenCD = settings.laserFrozenCD;
+        radiationCD = settings.laserRadiationCD;
+        electricCD = settings.laserElectricCD;
+        gap = settings.laserSpacing;
     }
 }
