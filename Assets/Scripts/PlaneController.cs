@@ -1,5 +1,6 @@
 using com.ootii.Messages;
 using Spine.Unity;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -128,7 +129,7 @@ public class PlaneController : MonoBehaviour
 
 	private void Start()
 	{
-		ApplySettings();
+		StartCoroutine("ApplySettings");
 		Vector3 vector = Camera.main.ScreenToWorldPoint(new Vector3(Screen.height, 0f, 0f));
 		float x = vector.x;
 		Vector3 vector2 = Camera.main.ScreenToWorldPoint(new Vector3(0f, 0f, 0f));
@@ -677,8 +678,9 @@ public class PlaneController : MonoBehaviour
 		RecoverHP();
 	}
 
-	private void ApplySettings()
+	private IEnumerator ApplySettings()
     {
+		yield return new WaitUntil(() => GameServiceManager.Instance.planeSettings != null);
 		var settings = GameServiceManager.Instance.planeSettings;
 		HPmax = settings.baseHP;
 		crashDamage = settings.crashDamage;	

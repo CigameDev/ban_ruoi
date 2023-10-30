@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using System;
+using System.Collections;
 
 public class Manager : MonoBehaviour
 {
@@ -67,7 +68,7 @@ public class Manager : MonoBehaviour
 
 	private void Start()
 	{
-		ApplySettings();
+		StartCoroutine("ApplySettings");
 		Input.multiTouchEnabled = false;
 		AudioListener.volume = PlayerPrefs.GetFloat("Audio");
 		var abilities = Resources.Load<ListAbilities>("ListAbilities");
@@ -380,8 +381,9 @@ public class Manager : MonoBehaviour
 		dmgMultiple = dmgMultiple + 0.3f;
 	}
 
-	private void ApplySettings()
+	private IEnumerator ApplySettings()
     {
+		yield return new WaitUntil(() => GameServiceManager.Instance.planeSettings != null);
 		var settings = GameServiceManager.Instance.planeSettings;
 		baseDamage = settings.baseDamage;
 		baseCritRate = settings.baseCritRate;
