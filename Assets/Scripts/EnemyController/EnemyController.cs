@@ -367,11 +367,11 @@ public class EnemyController : BaseEnemy
 				GetComponentInChildren<ParticleSystem>(includeInactive: true).gameObject.SetActive(value: true);
 			}*/
 			var offset = new Vector3(0,0,0);
-				if(WaveManager.Instance != null) offset = WaveManager.Instance.GetPreviewPanelOffset();
-				for (int i = 0; i < _pathData.points.Count; i++)
-				{
-					listPath.Add(_pathData.points[i].position + offset);
-				}
+			if(WaveManager.Instance != null) offset = WaveManager.Instance.GetPreviewPanelOffset();
+			for (int i = 0; i < _pathData.points.Count; i++)
+			{
+				listPath.Add(_pathData.points[i].position + offset);
+			}
 			
 			genEnemy.ClearListPath();
 		}
@@ -382,35 +382,30 @@ public class EnemyController : BaseEnemy
         {
             if (_waveData.isPre)
             {
-				var offset = WaveManager.Instance.GetPreviewPanelOffset();
 				var enemyPos = $"{pathIndex}-{index}";
-				//var desOffset = _path.destOffsets[enemyPos];
 				var listEnemyCells = GenEnemy.Instance.GetListEnemyCells();
 				var enemyCell = listEnemyCells[enemyPos];
 				var toGridOffset = enemyCell.transform.position - listPath[listPath.Count - 1];
-				//desOffset = toGridOffset;
 				for (int i = 0; i < listPath.Count; i++)
                 {
-                    listPath[i] = listPath[i] + toGridOffset + offset;
+                    listPath[i] = listPath[i] + toGridOffset;
                 }
             }
         }
-        if (_pathData.totalTime > 0)
+		
+		if (_pathData.totalTime > 0)
         {
 			speedMove = _pathData.totalTime;
-			if (speedMultiplier > 0) speedMove *= (1 / speedMultiplier);
-			tween = base.transform.DOPath(listPath.ToArray(), speedMove, PathType.CatmullRom, PathMode.TopDown2D).SetEase(Ease.Linear);
 		} else
         {
 			for (int i = 0; i < _pathData.points.Count; i++)
 			{
 				speedMove += _pathData.points[i].speed;
 			}
-
-			if (speedMultiplier > 0) speedMove *= (1 / speedMultiplier);
-			tween = base.transform.DOPath(listPath.ToArray(), speedMove, PathType.CatmullRom, PathMode.TopDown2D).SetEase(Ease.Linear).OnWaypointChange(TweenChangeSpeed);
-			
 		}
+		if (speedMultiplier > 0) speedMove *= (1 / speedMultiplier);
+		var easing = _waveData.easing != Ease.Unset ? _waveData.easing : Ease.Linear;
+		tween = base.transform.DOPath(listPath.ToArray(), speedMove, PathType.CatmullRom, PathMode.TopDown2D).SetEase(easing).OnWaypointChange(TweenChangeSpeed);
 		doPathTween = tween;
 		//BossController x = UnityEngine.Object.FindObjectOfType<BossController>();
 

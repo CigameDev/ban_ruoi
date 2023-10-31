@@ -61,10 +61,6 @@ public class EnemyGrid : MonoBehaviour
         var cellWidth = enemySettings.gridEnemyWidth / maxCol;
         var cellHeight = enemySettings.gridEnemyHeight / maxRow;
         var cellPos = new Vector3(-enemySettings.gridEnemyWidth / 2 + cellWidth * col + cellWidth/2, enemySettings.gridEnemyHeight/2 - enemySettings.gridSpacing.y - (cellHeight * row), 0f);
-        if (WaveManager.Instance != null) {
-            var offset = WaveManager.Instance.GetPreviewPanelOffset();
-            cellPos += offset;
-        }
         return cellPos;
     }
 
@@ -83,12 +79,13 @@ public class EnemyGrid : MonoBehaviour
         {
             topEdge = 5.5f;
         }
+        
+        transform.position = new Vector3(0, topEdge - enemySettings.gridEnemyHeight / 2 - 1f, 0f);
         if (WaveManager.Instance != null)
         {
             offset = WaveManager.Instance.GetPreviewPanelOffset();
             Debug.Log($"offset {offset}");
             transform.position += offset;
         }
-        transform.position = new Vector3(0, topEdge - enemySettings.gridEnemyHeight / 2 - 1f, 0f);
     }
 }

@@ -52,6 +52,7 @@ namespace Game02ToolEditor {
         public bool moveHorizontal;
         public bool moveVertical;
         public bool isBossWave;
+        public DG.Tweening.Ease easing;
         public void CopyTo(WaveData newWave) {
             newWave.paths = paths;
             newWave.formations = formations;
@@ -66,6 +67,8 @@ namespace Game02ToolEditor {
             newWave.dmgMul = dmgMul;
             newWave.moveHorizontal = moveHorizontal;
             newWave.moveVertical = moveVertical;
+            newWave.isBossWave = isBossWave;
+            newWave.easing = easing;
         }
     }
 

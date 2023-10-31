@@ -27,6 +27,8 @@ namespace Game02ToolEditor.Wave {
         [SerializeField] private Toggle toggleMovingVertical;
         [SerializeField] private Toggle toggleIsBossWave;
 
+        [SerializeField] private TMP_Dropdown dropdownEasing;
+
         public GameObject previewPanel;
 
         [SerializeField] private Button btnBack;
@@ -63,11 +65,17 @@ namespace Game02ToolEditor.Wave {
             if (btnSave != null) btnSave.onClick.AddListener(OnSaveClicked);
             if(btnBack != null) btnBack.onClick.AddListener(OnBackClicked);
             if (btnPreview != null) btnPreview.onClick.AddListener(OnPreviewClicked);
+            var easing = Enum.GetNames(typeof(DG.Tweening.Ease));
+            if (dropdownEasing != null)
+            {
+                dropdownEasing.ClearOptions();
+                dropdownEasing.AddOptions(new List<string>(easing));
+                dropdownEasing.onValueChanged.AddListener(OnEasingChange);
+            }
             if (MapManager.Instance != null && MapManager.Instance._waveData != null)
             {
                 UpdateUIWithData(MapManager.Instance._waveData);
             }
-
             
         }
 
@@ -142,7 +150,7 @@ namespace Game02ToolEditor.Wave {
             _waveData.attackParterns = atkParterns;
         }
 
-        private void OnSaveClicked()
+        private void SaveWaveData()
         {
             _waveData.reinforcement = int.Parse(inputReinforcement.text);
             _waveData.reinfocementTime = float.Parse(inputReinforcementTime.text);
@@ -153,6 +161,12 @@ namespace Game02ToolEditor.Wave {
             _waveData.moveHorizontal = toggleMovingHorizontal.isOn;
             _waveData.moveVertical = toggleMovingVertical.isOn;
             _waveData.isBossWave = toggleIsBossWave.isOn;
+            _waveData.easing = (DG.Tweening.Ease)dropdownEasing.value;
+        }
+
+        private void OnSaveClicked()
+        {
+            SaveWaveData();
             var found = _waves.waveDatas.FindIndex(w => w.id == _waveData.id);
             if(found > -1)
             {
@@ -193,6 +207,8 @@ namespace Game02ToolEditor.Wave {
             toggleMovingHorizontal.isOn = _waveData.moveHorizontal;
             toggleMovingVertical.isOn = _waveData.moveVertical;
             toggleIsBossWave.isOn = _waveData.isBossWave;
+            var easingValue = (int)_waveData.easing;
+            dropdownEasing.SetValueWithoutNotify(easingValue);
         }
 
         private void OnBackClicked()
@@ -234,6 +250,11 @@ namespace Game02ToolEditor.Wave {
         private void OnPreviewClicked()
         {
             previewPanel.gameObject.SetActive(!previewPanel.activeInHierarchy);
+        }
+
+        private void OnEasingChange(int value)
+        {
+            SaveWaveData();
         }
     }
 }

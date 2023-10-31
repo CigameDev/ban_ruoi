@@ -259,10 +259,10 @@ public class GenEnemy : MonoBehaviour
 
 				pathData = path.pathData;
 				var offset = WaveManager.Instance.GetPreviewPanelOffset();
-				for (int i = 0; i < pathData.points.Count; i++)
+				/*for (int i = 0; i < pathData.points.Count; i++)
 				{
 					listPath.Add(pathData.points[i].position + offset);
-				}
+				}*/
 				var enemyPos = $"{ path.index }-{enemyIndex + 1}";
 				var spawnPoint = path.spawnPoints[enemyPos];
 				if (waveData.isPre)
@@ -274,7 +274,7 @@ public class GenEnemy : MonoBehaviour
 				}
 				if (pathData.points != null && pathData.points.Count > 0)
 				{
-					var enemyObj = prefab.Spawn(base.transform, spawnPoint + offset);
+					var enemyObj = prefab.Spawn(base.transform, spawnPoint);
 					var enemy = enemyObj.GetComponent<EnemyController>();
 					enemy._waveData = waveData;
 					enemy.index = ++enemyIndex;
