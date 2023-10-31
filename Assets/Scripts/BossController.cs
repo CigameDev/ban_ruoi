@@ -152,7 +152,7 @@ public class BossController : MonoBehaviour
 			gameObject2.GetComponent<Rigidbody2D>().AddTorque(4.5f);
 		}
 		base.gameObject.Recycle();
-		PlaneController.Instance.AddCoin(point);
+		//PlaneController.Instance.AddCoin(point);
 	}
 
 	public Vector3 ExplosionPos()

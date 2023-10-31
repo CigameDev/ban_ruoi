@@ -21,6 +21,8 @@ public class EnemyGrid : MonoBehaviour
 
     public List<EnemyCell> listCells = new();
 
+    private Vector3 centerPoint;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -73,19 +75,27 @@ public class EnemyGrid : MonoBehaviour
     public void ResetPosition()
     {
         transform.DOKill();
-        var topEdge = Camera.main.orthographicSize;
-        var offset = Vector3.zero;
-        if (isEditMode)
+        if (centerPoint != null && centerPoint != Vector3.zero)
         {
-            topEdge = 5.5f;
+            transform.position = centerPoint;
         }
-        
-        transform.position = new Vector3(0, topEdge - enemySettings.gridEnemyHeight / 2 - 1f, 0f);
-        if (WaveManager.Instance != null)
+        else
         {
-            offset = WaveManager.Instance.GetPreviewPanelOffset();
-            Debug.Log($"offset {offset}");
-            transform.position += offset;
+            var topEdge = Camera.main.orthographicSize;
+            var offset = Vector3.zero;
+            if (isEditMode)
+            {
+                topEdge = 5.5f;
+            }
+
+            transform.position = new Vector3(0, topEdge - enemySettings.gridEnemyHeight / 2 - 1f, 0f);
+            if (WaveManager.Instance != null)
+            {
+                offset = WaveManager.Instance.GetPreviewPanelOffset();
+                Debug.Log($"offset {offset}");
+                transform.position += offset;
+            }
+            centerPoint = transform.position;
         }
     }
 }

@@ -148,6 +148,7 @@ public class GenEnemy : MonoBehaviour
             {
 				var formation = waveData.formations[0];
 				SetEnemyGrid(formation);
+				
 			}
 			
 			for (var i = 0; i < paths.Count; i++)
@@ -405,7 +406,7 @@ public class GenEnemy : MonoBehaviour
 		yield return new WaitUntil(() =>
 		{
 			if (listEnemies.Count <= 0) return true;
-			while (listEnemies.Find(e => e.checkCurState != EnemyStates.Idle) != null)
+			while (listEnemies.FindIndex(e => e.checkCurState != EnemyStates.Idle) > -1)
 			{
 				return false;
 			}
@@ -500,6 +501,7 @@ public class GenEnemy : MonoBehaviour
 
 	public void SetEnemyGrid(FormationInWave formation)
     {
+		enemyGrid.ResetPosition();
 		enemyGrid.UpdateGrid(formation.colLength, formation.rowLength);
 		for (var enemyIndex = 0; enemyIndex < formation.enemyGridCells.Count; enemyIndex++)
 		{
