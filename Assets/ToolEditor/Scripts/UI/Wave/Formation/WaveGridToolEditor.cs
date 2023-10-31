@@ -187,6 +187,7 @@ namespace Game02ToolEditor
                 }
             }
             gridItems.Clear();
+            listSelectedEnemies.Clear();
         }
 
         public void OnGridChanged(object data)
@@ -343,7 +344,7 @@ namespace Game02ToolEditor
                 if (found != null) continue;
                 list.Add(e);
             }
-            list.Sort();
+            //list.Sort();
             return list;
         }
 

@@ -27,11 +27,13 @@ namespace Game02ToolEditor.Wave
             _formation = (_formations == null)?panelUI.GetFormationsData()[i - 1] :_formations[i - 1];
             //DataManagerLocal.Instance.SetCurrentPath(_path);
             var gridData = JsonConvert.DeserializeObject<string[,]>(_formation.formation);
+            gridToolEditor.ClearGrid();
             gridToolEditor.GenerateGrid(gridData.GetLength(0), gridData.GetLength(1));
             gridToolEditor.UpdateGrid(gridData);
             var sx = _formation.spacing != null && _formation.spacing.x > 0 ? _formation.spacing.x : 10f;
             var sy = _formation.spacing != null && _formation.spacing.y > 0 ? _formation.spacing.y : 10f;
             gridToolEditor.UpdateUI(gridData.GetLength(0), gridData.GetLength(1), sx/3.6f, sy/ 3.6f);
+            //gridToolEditor.UpdateGridWithData();
         }
 
         public void UpdateUI(List<FormationData> formations, int index, ListFormation panel)

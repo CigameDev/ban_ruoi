@@ -25,6 +25,7 @@ namespace Game02ToolEditor.Wave {
         [SerializeField] private TMP_InputField inputReinforcementTime;
         [SerializeField] private Toggle toggleMovingHorizontal;
         [SerializeField] private Toggle toggleMovingVertical;
+        [SerializeField] private Toggle toggleIsBossWave;
 
         public GameObject previewPanel;
 
@@ -151,6 +152,7 @@ namespace Game02ToolEditor.Wave {
             _waveData.waveGroup = int.Parse(inputWaveGroupId.text);
             _waveData.moveHorizontal = toggleMovingHorizontal.isOn;
             _waveData.moveVertical = toggleMovingVertical.isOn;
+            _waveData.isBossWave = toggleIsBossWave.isOn;
             var found = _waves.waveDatas.FindIndex(w => w.id == _waveData.id);
             if(found > -1)
             {
@@ -190,6 +192,7 @@ namespace Game02ToolEditor.Wave {
             inputWaveGroupId.text = $"{_waveData.waveGroup}";
             toggleMovingHorizontal.isOn = _waveData.moveHorizontal;
             toggleMovingVertical.isOn = _waveData.moveVertical;
+            toggleIsBossWave.isOn = _waveData.isBossWave;
         }
 
         private void OnBackClicked()

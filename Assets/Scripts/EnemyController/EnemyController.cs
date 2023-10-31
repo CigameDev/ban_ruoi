@@ -382,15 +382,16 @@ public class EnemyController : BaseEnemy
         {
             if (_waveData.isPre)
             {
+				var offset = WaveManager.Instance.GetPreviewPanelOffset();
 				var enemyPos = $"{pathIndex}-{index}";
-				var desOffset = _path.destOffsets[enemyPos];
+				//var desOffset = _path.destOffsets[enemyPos];
 				var listEnemyCells = GenEnemy.Instance.GetListEnemyCells();
 				var enemyCell = listEnemyCells[enemyPos];
 				var toGridOffset = enemyCell.transform.position - listPath[listPath.Count - 1];
-				desOffset = toGridOffset;
+				//desOffset = toGridOffset;
 				for (int i = 0; i < listPath.Count; i++)
                 {
-                    listPath[i] = listPath[i] + desOffset;
+                    listPath[i] = listPath[i] + toGridOffset + offset;
                 }
             }
         }

@@ -107,6 +107,7 @@ namespace Game02ToolEditor
             if (string.IsNullOrEmpty(txtEnemyPos.text))
             {
                 var _listEnemies = grid.GetEnemiesLeft();
+                if (_listEnemies.Count <= 0) return;
                 var enemy = _listEnemies[0];
                 txtEnemyPos.text = enemy;
                 cell.enemyPos = enemy;

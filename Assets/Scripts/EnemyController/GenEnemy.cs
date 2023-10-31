@@ -105,7 +105,8 @@ public class GenEnemy : MonoBehaviour
 
     private void OnDisable()
     {
-		DestroyAllChildren();
+		//DestroyAllChildren();
+		DestroyAllEnemies();
 		StopAllCoroutines();
 		MessageDispatcher.RemoveListener(EventsMessages.PLAY_WAVE_START, OnNewWaveStart);
 	}
@@ -207,7 +208,6 @@ public class GenEnemy : MonoBehaviour
 					enemy.index = 1;
 					enemy.pathIndex = 1;
 					enemy._pathData = pathData;
-					enemy.UpdateHP(waveData.hpMul);
 				}
 				count--;
 			}
@@ -358,6 +358,16 @@ public class GenEnemy : MonoBehaviour
 		ClearListPath();
 	}
 
+	public void DestroyAllEnemies()
+    {
+        foreach (EnemyController enemy in listEnemies)
+        {
+			Destroy(enemy.gameObject);
+        }
+		listEnemies.Clear();
+		ClearListPath();
+	}
+
 	public IEnumerator StartAttack()
     {
 		var atkParterns = waveData.attackParterns;
@@ -447,7 +457,15 @@ public class GenEnemy : MonoBehaviour
 				{
 					listPath.Add(pathData.points[j].position + offset);
 				}
-				var spawnPoint = path.spawnPoints[$"{ path.index }-{enemyIndex}"];
+				var enemyPos = $"{ path.index }-{enemyIndex}";
+				var spawnPoint = path.spawnPoints[enemyPos];
+				if (waveData.isPre)
+				{
+					var listEnemyCells = GenEnemy.Instance.GetListEnemyCells();
+					var enemyCell = listEnemyCells[enemyPos];
+					var toGridOffset = enemyCell.transform.position - pathData.points[pathData.points.Count - 1].position;
+					spawnPoint = pathData.points[0].position + toGridOffset;
+				}
 				if (pathData.points != null && pathData.points.Count > 0)
 				{
 					var enemyObj = prefab.Spawn(base.transform, spawnPoint + offset);

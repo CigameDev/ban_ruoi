@@ -689,8 +689,8 @@ public class UIManager : MonoBehaviour
 
 	public void DestroyGameObject()
 	{
-		genEnemy_Right.DestroyAllChildren();
-		genEnemy_Left.DestroyAllChildren();
+		genEnemy_Right.DestroyAllEnemies();
+		genEnemy_Left.DestroyAllEnemies();
 		GameObject[] array = GameObject.FindGameObjectsWithTag("Item");
 		GameObject[] array2 = array;
 		foreach (GameObject obj in array2)

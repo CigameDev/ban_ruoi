@@ -51,7 +51,7 @@ namespace Game02ToolEditor {
         public List<Dictionary<string, Vector3>> formationsDes;
         public bool moveHorizontal;
         public bool moveVertical;
-        
+        public bool isBossWave;
         public void CopyTo(WaveData newWave) {
             newWave.paths = paths;
             newWave.formations = formations;

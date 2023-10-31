@@ -83,7 +83,7 @@ public class GameServiceManager : MonoBehaviour
     {
         var mapManager = MapManager.Instance;
         var waveManager = WaveManager.Instance;
-
+        if (mapManager == null || waveManager == null) return true;
         var mapData = mapManager._mapData;
         var waves = waveManager._waves;
         var listWaves = waves.waveDatas;
