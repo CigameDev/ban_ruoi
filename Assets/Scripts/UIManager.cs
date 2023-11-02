@@ -2,6 +2,7 @@ using DG.Tweening;
 using Game02ToolEditor;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class UIManager : MonoBehaviour
@@ -200,7 +201,7 @@ public class UIManager : MonoBehaviour
 	private void Start1()
 	{
 		Application.targetFrameRate = 999;
-		MapManager.Instance.SetDefaultMap();
+		//MapManager.Instance.SetDefaultMap();
 		
 		Time.timeScale = 1f;
 		genEnemy_Left.level = 0;
@@ -641,6 +642,7 @@ public class UIManager : MonoBehaviour
 		pausePanel.SetActive(value: false);
 		Time.timeScale = 1f;
 		MonoBehaviour.print("HOME!!!" + mainPanel.activeInHierarchy);
+		SceneManager.LoadScene("TitleScene");
 	}
 
 	public void PressedButtonBack()

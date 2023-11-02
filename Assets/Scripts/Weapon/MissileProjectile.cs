@@ -5,7 +5,8 @@ using UnityEngine;
 public class MissileProjectile : UbhBullet
 {
 	public float oppositePos = 1;
-
+	public bool isEnemyMissle = false;
+	[SerializeField] private ParticleSystem particle;
 	private Vector3 curvePointOffset;
 	private System.Random enemyRandom = new System.Random();
 
@@ -31,6 +32,11 @@ public class MissileProjectile : UbhBullet
 		float selfTimeCount = 0f;
 		float selfFrameCnt = 0f;
 		var target = FindTarget();
+        if (isEnemyMissle)
+        {
+			target = FindPlayerTarget();
+			curvePointOffset = new Vector3(-2f, 2f, 0);
+		}
 		if (target.x < 0)
 		{
 			curvePointOffset = new Vector3(curvePointOffset.x * oppositePos, curvePointOffset.y, 0);
@@ -52,10 +58,24 @@ public class MissileProjectile : UbhBullet
 
 				base.transform.position = Vector3.Lerp(m1, m2, selfFrameCnt);
 				base.transform.SetEulerAnglesZ(angleFromTwoPosition);
-
-			}else
+				
+				
+			}
+			else
 			{
 				base.transform.position += base.transform.up.normalized * speed * UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime;
+			}
+			if (particle != null)
+			{
+				var main = particle.main;
+				if(target.x >= 0)
+                {
+					main.startRotation = transform.rotation.eulerAngles.z;
+				}	
+				else
+                {
+					main.startRotation = transform.rotation.eulerAngles.z - 360;
+				}
 			}
 			yield return 0;
 			selfTimeCount += UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime;
@@ -103,6 +123,16 @@ public class MissileProjectile : UbhBullet
 		}
 		return target;
 	}
+
+	private Vector3 FindPlayerTarget()
+    {
+		Vector3 target = new Vector3(0, 100f, 0);
+		if(PlaneController.Instance != null)
+        {
+			target = PlaneController.Instance.transform.position;
+        }
+		return target;
+    }
 
 	private void ApplySettings()
     {

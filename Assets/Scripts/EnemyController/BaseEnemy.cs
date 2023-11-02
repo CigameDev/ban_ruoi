@@ -139,8 +139,8 @@ public class BaseEnemy : MonoBehaviour
         dmgOvertime = 0;
         if (_spriteRenderer != null) {
             _spriteRenderer = GetComponent<SpriteRenderer>();
-        } 
-        _spriteRenderer.color = Color.white;
+        }
+        if (_spriteRenderer != null) _spriteRenderer.color = Color.white;
     }
 
     public void ChangeState(EnemyState newState)

@@ -52,6 +52,7 @@ public class UbhHomingShot : UbhBaseShot
 				{
 					_TargetTransform = UbhUtil.GetTransformFromTagName(_TargetTagName);
 				}
+				bullet.transform.rotation = new Quaternion(0, 0, 0, 0);
 				ShotBullet(angle: UbhUtil.GetAngleFromTwoPosition(base.transform, _TargetTransform, base.ShotCtrl._AxisMove), bullet: bullet, speed: _BulletSpeed, homing: true, homingTarget: _TargetTransform, homingAngleSpeed: _HomingAngleSpeed);
 				AutoReleaseBulletGameObject(bullet.gameObject);
 			}

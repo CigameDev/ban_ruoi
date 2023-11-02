@@ -258,6 +258,12 @@ public class GenEnemy : MonoBehaviour
 				
 				prefab = enemy[0];
 
+				if (!string.IsNullOrEmpty(path.enemyName) && path.enemyName.Contains("_"));
+                {
+					var enemyPrefab = GetEnemyPrefab(path.enemyName, waveData.isBossWave);
+					if (enemyPrefab != null) prefab = enemyPrefab;
+				}
+
 				pathData = path.pathData;
 				var offset = WaveManager.Instance.GetPreviewPanelOffset();
 				/*for (int i = 0; i < pathData.points.Count; i++)
@@ -276,7 +282,13 @@ public class GenEnemy : MonoBehaviour
 				if (pathData.points != null && pathData.points.Count > 0)
 				{
 					var enemyObj = prefab.Spawn(base.transform, spawnPoint);
+					if (waveData.isBossWave)
+					{
+						var boss = enemyObj.GetComponent<BossController>();
+						boss.UpdateBossData(path.enemyName);
+					}
 					var enemy = enemyObj.GetComponent<EnemyController>();
+					enemy.isBoss = waveData.isBossWave;
 					enemy._waveData = waveData;
 					enemy.index = ++enemyIndex;
 					enemy.pathIndex = path.index;
@@ -284,6 +296,7 @@ public class GenEnemy : MonoBehaviour
 					enemy._pathData = path.pathData;
 					enemy.UpdateHP(waveData.hpMul);
 					listEnemies.Add(enemy);
+                    
 				}
 				totalEnemy--;
 			}
@@ -513,5 +526,22 @@ public class GenEnemy : MonoBehaviour
 	public Dictionary<string,EnemyCell> GetListEnemyCells()
     {
 		return enemyGrid.enemyCells;
+    }
+
+	public GameObject GetEnemyPrefab(string enemyName, bool isBossWave)
+    {
+		var enemyNameArr = enemyName.Split("_");
+		var enemyNameStr = enemyNameArr[0];
+        if (isBossWave)
+        {
+			var settings = GameServiceManager.Instance.bossSettings;
+			var bossData = settings.listBosses.Find(b => b.name == enemyNameStr);
+			return bossData != null ? bossData.prefab:null;
+		} else
+        {
+			var settings = GameServiceManager.Instance.s_ListEnemies;
+			var enemyData = settings.enemies.Find(b => b.name == enemyNameStr);
+			return enemyData != null?enemyData.prefab: null;
+		}
     }
 }

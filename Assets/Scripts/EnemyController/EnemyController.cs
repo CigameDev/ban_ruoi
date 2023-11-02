@@ -80,6 +80,8 @@ public class EnemyController : BaseEnemy
 
 	private Vector3 localPosOrigin;
 
+	private BossController bossController;
+
 	private void Awake()
 	{
 		Vector3 vector = Camera.main.ScreenToWorldPoint(new Vector3(Screen.height, 0f, 0f));
@@ -97,14 +99,16 @@ public class EnemyController : BaseEnemy
     {
         base.Start();
 		ApplySettings();
+		bossController = GetComponent<BossController>();
     }
 
     private void OnEnable()
 	{
 		listPath.Clear();
+		genEnemy = base.transform.GetComponentInParent<GenEnemy>();
 		if (!isChildOfBoss)
 		{
-			genEnemy = base.transform.GetComponentInParent<GenEnemy>();
+			
 			//if (genEnemy.data.path[genEnemy.level] != -1)
 			//{
 			//Debug.Log($"{genEnemy.level} sprite {genEnemy.data.typePath[genEnemy.level]} spriteEnemy Length {spriteEnemy.Length}");
@@ -120,20 +124,6 @@ public class EnemyController : BaseEnemy
 			{
 				GetComponent<UbhShotCtrl>().StartShotRoutine();
 			}*/
-		}
-		else
-		{
-			BossController component = base.transform.parent.GetComponent<BossController>();
-			for (int i = 0; i < component.path.Length; i++)
-			{
-				listPath.Add(component.path[i]);
-			}
-			UbhShotCtrl[] componentsInChildren = component.GetComponentsInChildren<UbhShotCtrl>();
-			UbhShotCtrl[] array = componentsInChildren;
-			foreach (UbhShotCtrl ubhShotCtrl in array)
-			{
-				ubhShotCtrl.StartShotRoutine();
-			}
 		}
 		if (isRotate)
 		{
@@ -188,12 +178,12 @@ public class EnemyController : BaseEnemy
 	{
 		if (isChildOfBoss)
 		{
-			BossController component = base.transform.parent.GetComponent<BossController>();
-			component.hp -= power;
-			if (component.hp <= 0f)
+			/*bossController = base.transform.parent.GetComponent<BossController>();
+			bossController.hp -= power;
+			if (bossController.hp <= 0f)
 			{
 				component.Die();
-			}
+			}*/
 		}
 		else
 		{
@@ -237,13 +227,16 @@ public class EnemyController : BaseEnemy
 		genEnemy.UpdateListEnemies(this);
 		base.transform.DOKill();
 		base.gameObject.Recycle();
-		if (_Hp <= 0f)
+		if (_Hp <= 0f && !isBoss)
 		{
 			explosion.Spawn(objectPool, base.transform.position);
-		}
+		} else if (_Hp <= 0f && isBoss)
+        {
+			bossController.Die();
+        }
 		MessageDispatcher.SendMessage(this, EventsMessages.ON_ENEMY_DIE, transform, 0f);
 		ResetAllEffect();
-		_spriteRenderer.color = Color.white;
+		if(_spriteRenderer != null) _spriteRenderer.color = Color.white;
 		return;
 		countCoin = -1;
 		if (_Hp <= 0f)
@@ -386,6 +379,11 @@ public class EnemyController : BaseEnemy
 				var listEnemyCells = GenEnemy.Instance.GetListEnemyCells();
 				var enemyCell = listEnemyCells[enemyPos];
 				var toGridOffset = enemyCell.transform.position - listPath[listPath.Count - 1];
+				if(isBoss && bossController != null)
+                {
+					toGridOffset = bossController.ToArea(true) - listPath[listPath.Count - 1];
+					Debug.Log($"toGridOffset {toGridOffset}");
+				}
 				for (int i = 0; i < listPath.Count; i++)
                 {
                     listPath[i] = listPath[i] + toGridOffset;
@@ -552,7 +550,7 @@ public class EnemyController : BaseEnemy
 		var pathVelocity = pathDistance / pathDuration;
 		var velocity = nextPointDistance / (point.speed);
 		var speed = velocity / pathVelocity;
-		//Debug.Log($"change speed {speed} {index}");
+		Debug.Log($"change speed {speed} {index}");
 		if (speed > 0) DOTween.To(() => doPathTween.timeScale, x => doPathTween.timeScale = x, speed, 0);
 		if (!isRotate)
 		{
@@ -579,10 +577,21 @@ public class EnemyController : BaseEnemy
 		}
 		if (_waveData == null || _waveData.isSelfDestroy || listFormations == null || listFormations.Count <= 0)
 		{
-			doPathTween.OnComplete(EnemyDie);
-			if (doPathTween.IsComplete())
-			{
-				EnemyDie();
+			if(_waveData != null && isBoss)
+            {
+				doPathTween.OnComplete(BossMove);
+				Debug.Log($"doPathTween.IsComplete() {doPathTween.IsComplete()}");
+                if (doPathTween.IsComplete())
+                {
+					BossMove();
+                }
+			} else
+            {
+				doPathTween.OnComplete(EnemyDie);
+				if (doPathTween.IsComplete())
+				{
+					EnemyDie();
+				}
 			}
 		}
 		else
@@ -783,5 +792,15 @@ public class EnemyController : BaseEnemy
     {
 		var settings = GameServiceManager.Instance.enemySettings;
 		maxHp = settings.baseHP;
+	}
+
+	private void BossMove()
+    {
+		Debug.Log("boss move");
+		ChangeState(idleState);
+		if (bossController != null)
+		{
+			bossController.BossMove();
+		}
 	}
 }

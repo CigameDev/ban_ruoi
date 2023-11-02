@@ -41,6 +41,7 @@ namespace Game02ToolEditor.Wave
             inputTotalLoopSpeed.onEndEdit.AddListener(text => UpdateData());
             btnDelete.onClick.AddListener(OnDeleteClicked);
             btnEdit.onClick.AddListener(OnEditClicked);
+            
         }
 
         private void OnSetPath(int i)
@@ -63,6 +64,23 @@ namespace Game02ToolEditor.Wave
             foreach (PathData p in paths)
             {
                 pathDropdown.options.Add(new TMP_Dropdown.OptionData() { text = $"{p.name}_ID:{p.id}" });
+            }
+
+            if (GameServiceManager.Instance != null)
+            {
+                var listBoss = GameServiceManager.Instance.bossSettings.listBosses;
+                var listEnemies = GameServiceManager.Instance.s_ListEnemies.enemies;
+
+                enemyDropdown.ClearOptions();
+                enemyDropdown.options.Add(new TMP_Dropdown.OptionData() { text = "" });
+                foreach (EnemyData enemy in listEnemies)
+                {
+                    enemyDropdown.options.Add(new TMP_Dropdown.OptionData() { text = $"{enemy.name}_ID:{enemy.id}" });
+                }
+                foreach (BossData boss in listBoss)
+                {
+                    enemyDropdown.options.Add(new TMP_Dropdown.OptionData() { text = $"{boss.name}_ID:{boss.id}" });
+                }
             }
         }
 

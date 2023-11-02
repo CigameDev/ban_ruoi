@@ -81,4 +81,22 @@ public class UbhObjectPool : UbhSingletonMonoBehavior<UbhObjectPool>
 		}
 		return num;
 	}
+
+	public void ReleaseAll(bool destroy = false)
+    {
+		Debug.Log("ReleaseAll");
+		for (int i = 0; i < _PooledKeyList.Count; i++)
+		{
+			int key = _PooledKeyList[i];
+			List<GameObject> list = _PooledGoDic[key];
+			for (int j = 0; j < list.Count; j++)
+			{
+				GameObject gameObject = list[j];
+				if (gameObject != null && gameObject.activeInHierarchy)
+				{
+					ReleaseGameObject(gameObject, destroy);
+				}
+			}
+		}
+	}
 }

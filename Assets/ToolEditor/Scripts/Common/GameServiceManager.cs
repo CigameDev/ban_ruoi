@@ -48,6 +48,9 @@ public class GameServiceManager : MonoBehaviour
 
     public PlaneSettings planeSettings;
 
+    public BossSettings bossSettings;
+
+    public ListEnemies s_ListEnemies;
 
     private void Awake()
     {
@@ -70,6 +73,8 @@ public class GameServiceManager : MonoBehaviour
         atkParternSettings = Resources.Load<AttackParternSettings>("AttackParternSettings");
         weaponSettings = Resources.Load<WeaponSettings>("WeaponSettings");
         planeSettings = Resources.Load<PlaneSettings>("PlaneSettings");
+        bossSettings = Resources.Load<BossSettings>("BossSettings");
+        s_ListEnemies = Resources.Load<ListEnemies>("ListEnemies");
     }
 
     IEnumerator LoadData()
@@ -91,53 +96,7 @@ public class GameServiceManager : MonoBehaviour
 
         foreach (var wave in listWaves.Where(w => waveIds.Contains(w.id)))
         {
-            wave.formationsDes = new();
-
-            var loopCount = wave.formations.Count > 0 ? wave.formations.Count : 1;
-            for (var formationIndex = 0; formationIndex < loopCount; formationIndex++)
-            {
-                var desInFormation = new Dictionary<string, Vector3>();
-                foreach (PathInWave path in wave.paths)
-                {
-                    if (formationIndex == 0)
-                    {
-                        path.spawnPoints = new Dictionary<string, Vector3>();
-                        path.destOffsets = new Dictionary<string, Vector3>();
-                    }
-                    for (var k = 0; k < path.totalEnemy; k++)
-                    {
-                        var dest = GetPositionInFormation(wave, path.index, k + 1, formationIndex);
-                        var desOffset = Vector3.zero;
-                        var spawnPoint = path.pathData.points[0].position;
-
-                        if (wave.isPre)
-                        {
-                            desOffset = dest - path.pathData.points.Last().position;
-                            spawnPoint = path.pathData.points[0].position + desOffset;
-
-                            var pathDistance = path.pathData.points.Sum(point => CalculateDistance(point.segments));
-                            var pathDuration = path.pathData.points.Sum(point => point.speed);
-
-                            foreach (PointData point in path.pathData.points)
-                            {
-                                var p = point.position + desOffset;
-                                //point.UpdatePosition(p);
-
-                                float nextPointDistance = CalculateDistance(point.segments);
-                                float speed = CalculatePointSpeed(point, nextPointDistance, pathDistance, pathDuration);
-                                point.UpdateRealSpeed(speed);
-                            }
-                        }
-                        if (formationIndex == 0)
-                        {
-                            path.spawnPoints[$"{path.index}-{k + 1}"] = spawnPoint;
-                            path.destOffsets[$"{path.index}-{k + 1}"] = desOffset;
-                        }
-                        desInFormation[$"{path.index}-{k + 1}"] = dest;
-                    }
-                }
-                wave.formationsDes.Add(desInFormation);
-            }
+            var waveData = SetupWave(wave);
         }
 
         return true;

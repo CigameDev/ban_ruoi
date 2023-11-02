@@ -40,6 +40,14 @@ public class BossController : MonoBehaviour
 
 	private float width;
 
+	private Rect moveArea;
+
+	private string enemyName;
+
+	private BossData bossData;
+
+	private System.Random randomPoint;
+
 	private void Awake()
 	{
 		objectPool = GameObject.FindGameObjectWithTag("ObjectPool").transform;
@@ -53,9 +61,21 @@ public class BossController : MonoBehaviour
 		width = x2 - vector4.x;
 	}
 
+	public void UpdateBossData(string name)
+    {
+		enemyName = name;
+		var settings = GameServiceManager.Instance.bossSettings;
+		var bossNameArr = enemyName.Split(char.Parse("_"));
+		var bossName = bossNameArr[0];
+		bossData = settings.listBosses.Find(b => b.name == bossName);
+		moveArea = new Rect(bossData.moveAreaStart.x, bossData.moveAreaStart.y, bossData.moveAreaWidth, bossData.moveAreaHeight);
+
+		ApplyAttackPartern();
+	}
+
 	private void OnEnable()
 	{
-		genEnemy = base.transform.parent.GetComponent<GenEnemy>();
+		/*genEnemy = base.transform.parent.GetComponent<GenEnemy>();
 		path = genEnemy.listPath.ToArray();
 		_Hp = maxHp + (float)(genEnemy.level / 10) * (hp / 4f);
 		hp = maxHp + (float)(genEnemy.level / 10) * (hp / 4f);
@@ -76,7 +96,8 @@ public class BossController : MonoBehaviour
 		else
 		{
 			ActiveBoss();
-		}
+		}*/
+		BossShot();
 	}
 
 	private void OnDisable()
@@ -127,7 +148,7 @@ public class BossController : MonoBehaviour
 	public void Die()
 	{
 		Transform root = base.transform.root;
-		if (root.GetComponentsInChildren<BossController>().Length == 1)
+		/*if (root.GetComponentsInChildren<BossController>().Length == 1)
 		{
 			if (item.GetComponent<Item>().id == 4)
 			{
@@ -141,16 +162,17 @@ public class BossController : MonoBehaviour
 			{
 				Object.Instantiate(item, ExplosionPos(), Quaternion.identity);
 			}
-		}
+		}*/
 		explosion.Spawn(base.transform.parent, ExplosionPos());
-		for (int i = 0; i < countCoin; i++)
+		/*for (int i = 0; i < countCoin; i++)
 		{
 			GameObject gameObject2 = coin.Spawn(objectPool, ExplosionPos());
 			float x2 = UnityEngine.Random.Range(-12, 12);
 			float y2 = UnityEngine.Random.Range(30, 35);
 			gameObject2.GetComponent<Rigidbody2D>().AddForce(new Vector2(x2, y2));
 			gameObject2.GetComponent<Rigidbody2D>().AddTorque(4.5f);
-		}
+		}*/
+		UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseAll();
 		base.gameObject.Recycle();
 		//PlaneController.Instance.AddCoin(point);
 	}
@@ -193,4 +215,47 @@ public class BossController : MonoBehaviour
 		}
 		return result;
 	}
+
+	public Vector3 ToArea(bool toCenter = false)
+    {
+        if (toCenter)
+        {
+			Vector3 centerPoint = moveArea.center;
+			return centerPoint;
+        } else {
+			var randomX = Random.Range(moveArea.xMin, moveArea.xMax);
+			var randomY = Random.Range(moveArea.yMin, moveArea.yMax);
+			Vector3 toPoint = Rect.NormalizedToPoint(moveArea, new Vector2(randomX, randomY));
+			return toPoint;
+		}
+    }
+
+	public void BossMove()
+    {
+		if (!gameObject.activeSelf) return;
+
+		var toPoint = ToArea();
+		transform.DOMove(toPoint, 1f);
+		var delay = Random.Range(bossData.moveDelayMin, bossData.moveDelayMax);
+		if(gameObject.activeSelf) Invoke(nameof(BossMove), delay);
+	}
+
+	public void BossShot()
+    {
+		UbhShotCtrl[] componentsInChildren = GetComponentsInChildren<UbhShotCtrl>();
+		UbhShotCtrl[] array = componentsInChildren;
+		foreach (UbhShotCtrl ubhShotCtrl in array)
+		{
+			ubhShotCtrl.StartShotRoutine();
+		}
+	}
+
+	public void ApplyAttackPartern()
+    {
+		for(var i = 0; i < bossData.listAtkParterns.Count; i++)
+        {
+			//var parternObj = Instantiate(bossData.listAtkParterns[i].prefab, transform);
+			
+        }
+    }
 }

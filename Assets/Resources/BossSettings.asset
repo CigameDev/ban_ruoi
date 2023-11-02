@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d3e0008b0f35d546bac59ca1be15c72, type: 3}
+  m_Name: BossSettings
+  m_EditorClassIdentifier: 
+  listBosses:
+  - id: 0
+    name: Mini boss 1- Drafly
+    prefab: {fileID: 1790484075533382497, guid: 862cdc604fc802c4da1aa410ba30af7a, type: 3}
+    avatar: {fileID: 0}
+    isBoss: 1
+    moveAreaWidth: 5
+    moveAreaHeight: 5
+    moveAreaStart: {x: -2.5, y: 0, z: 0}
+    moveMin: 0.5
+    moveMax: 2.5
+    moveDuration: 1
+    moveDelayMin: 0.5
+    moveDelayMax: 2
+    listAtkParterns:
+    - id: 0
+      parternName: Dragon breath
+      offTime: 1
+      hpThreshHold: 1
+      Weight: 3
+      prefab: {fileID: 6706012494411620875, guid: 31622bd096263aa43a9c9b53fbebadac, type: 3}
+    - id: 3
+      parternName: ' Bullet blossom'
+      offTime: 3
+      hpThreshHold: 100
+      Weight: 3
+      prefab: {fileID: 703333476414106933, guid: ac84c6f4011a824458288e23417d1561, type: 3}
+    recoverHPMultiply: 0.5

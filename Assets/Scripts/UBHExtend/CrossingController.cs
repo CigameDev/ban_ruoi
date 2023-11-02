@@ -44,6 +44,7 @@ public class CrossingController : AtkParternController
     // Update is called once per frame
     public override void UpdateLevel(int level)
     {
+        settings = GameServiceManager.Instance.atkParternSettings;
         base.UpdateLevel(level);
         homingShots.Clear();
         for (var i = 0; i < bulletSlots.Count; i++)
