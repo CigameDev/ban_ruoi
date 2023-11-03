@@ -25,7 +25,7 @@ namespace Game02ToolEditor.Wave {
         [SerializeField] private TMP_InputField inputReinforcementTime;
         [SerializeField] private Toggle toggleMovingHorizontal;
         [SerializeField] private Toggle toggleMovingVertical;
-        [SerializeField] private Toggle toggleIsBossWave;
+        
 
         [SerializeField] private TMP_Dropdown dropdownEasing;
 
@@ -160,7 +160,7 @@ namespace Game02ToolEditor.Wave {
             _waveData.waveGroup = int.Parse(inputWaveGroupId.text);
             _waveData.moveHorizontal = toggleMovingHorizontal.isOn;
             _waveData.moveVertical = toggleMovingVertical.isOn;
-            _waveData.isBossWave = toggleIsBossWave.isOn;
+            //_waveData.isBossWave = toggleIsBossWave.isOn;
             _waveData.easing = (DG.Tweening.Ease)dropdownEasing.value;
         }
 
@@ -206,7 +206,7 @@ namespace Game02ToolEditor.Wave {
             inputWaveGroupId.text = $"{_waveData.waveGroup}";
             toggleMovingHorizontal.isOn = _waveData.moveHorizontal;
             toggleMovingVertical.isOn = _waveData.moveVertical;
-            toggleIsBossWave.isOn = _waveData.isBossWave;
+            //toggleIsBossWave.isOn = _waveData.isBossWave;
             var easingValue = (int)_waveData.easing;
             dropdownEasing.SetValueWithoutNotify(easingValue);
         }

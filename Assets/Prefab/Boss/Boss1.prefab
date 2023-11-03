@@ -145,6 +145,8 @@ MonoBehaviour:
     enemyName: 
     totalEnemy: 0
     returnTime: 0
+    isBoss: 0
+    isMinions: 0
   _pathData:
     id: 0
     points: []
@@ -171,7 +173,6 @@ MonoBehaviour:
     dmgMul: 0
     moveHorizontal: 0
     moveVertical: 0
-    isBossWave: 0
     easing: 0
   inFormation: 0
   isAttaking: 0
@@ -320,6 +321,8 @@ MonoBehaviour:
     enemyName: 
     totalEnemy: 0
     returnTime: 0
+    isBoss: 0
+    isMinions: 0
   _pathData:
     id: 0
     points: []
@@ -346,7 +349,6 @@ MonoBehaviour:
     dmgMul: 0
     moveHorizontal: 0
     moveVertical: 0
-    isBossWave: 0
     easing: 0
   inFormation: 0
   isAttaking: 0
@@ -495,6 +497,8 @@ MonoBehaviour:
     enemyName: 
     totalEnemy: 0
     returnTime: 0
+    isBoss: 0
+    isMinions: 0
   _pathData:
     id: 0
     points: []
@@ -521,7 +525,6 @@ MonoBehaviour:
     dmgMul: 0
     moveHorizontal: 0
     moveVertical: 0
-    isBossWave: 0
     easing: 0
   inFormation: 0
   isAttaking: 0
@@ -561,7 +564,6 @@ Transform:
   - {fileID: 1790484075583714369}
   - {fileID: 1790484075583714255}
   - {fileID: 1790484075583714236}
-  - {fileID: 8727040658500409521}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -655,6 +657,8 @@ MonoBehaviour:
     enemyName: 
     totalEnemy: 0
     returnTime: 0
+    isBoss: 0
+    isMinions: 0
   _pathData:
     id: 0
     points: []
@@ -681,7 +685,6 @@ MonoBehaviour:
     dmgMul: 0
     moveHorizontal: 0
     moveVertical: 0
-    isBossWave: 0
     easing: 0
   inFormation: 0
   isAttaking: 0
@@ -736,7 +739,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1790484075533382507}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.97, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -940,6 +943,8 @@ MonoBehaviour:
     enemyName: 
     totalEnemy: 0
     returnTime: 0
+    isBoss: 0
+    isMinions: 0
   _pathData:
     id: 0
     points: []
@@ -966,69 +971,6 @@ MonoBehaviour:
     dmgMul: 0
     moveHorizontal: 0
     moveVertical: 0
-    isBossWave: 0
     easing: 0
   inFormation: 0
   isAttaking: 0
---- !u!1001 &5947472888255243252
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    m_TransformParent: {fileID: 1790484075583714357}
-    m_Modifications:
-    - target: {fileID: 3140423088759814981, guid: f8b98a2dd88d858468aa7db37c1f8c64, type: 3}
-      propertyPath: m_RootOrder
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 3140423088759814981, guid: f8b98a2dd88d858468aa7db37c1f8c64, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3140423088759814981, guid: f8b98a2dd88d858468aa7db37c1f8c64, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3140423088759814981, guid: f8b98a2dd88d858468aa7db37c1f8c64, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3140423088759814981, guid: f8b98a2dd88d858468aa7db37c1f8c64, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3140423088759814981, guid: f8b98a2dd88d858468aa7db37c1f8c64, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3140423088759814981, guid: f8b98a2dd88d858468aa7db37c1f8c64, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3140423088759814981, guid: f8b98a2dd88d858468aa7db37c1f8c64, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3140423088759814981, guid: f8b98a2dd88d858468aa7db37c1f8c64, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3140423088759814981, guid: f8b98a2dd88d858468aa7db37c1f8c64, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3140423088759814981, guid: f8b98a2dd88d858468aa7db37c1f8c64, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6663297398968653222, guid: f8b98a2dd88d858468aa7db37c1f8c64, type: 3}
-      propertyPath: m_Name
-      value: MissileWeapon
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: f8b98a2dd88d858468aa7db37c1f8c64, type: 3}
---- !u!4 &8727040658500409521 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 3140423088759814981, guid: f8b98a2dd88d858468aa7db37c1f8c64, type: 3}
-  m_PrefabInstance: {fileID: 5947472888255243252}
-  m_PrefabAsset: {fileID: 0}

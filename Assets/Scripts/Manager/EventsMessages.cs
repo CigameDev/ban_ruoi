@@ -14,4 +14,7 @@ public static class EventsMessages
 
     // for tool editor
     public static string ON_EDIT_PATH_CLOSE = "ON_EDIT_PATH_CLOSE";
+
+    // Boss call Minions
+    public static string CALL_MINIONS = "CALL_MINIONS";
 }

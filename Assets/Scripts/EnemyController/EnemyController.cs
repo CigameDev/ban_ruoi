@@ -636,6 +636,7 @@ public class EnemyController : BaseEnemy
 			i = 0;
 		}
 		if (formations.Count > 1) StartCoroutine(ShiftFormation(formations, i));
+		if (_path.isMinions) DoLoopCircle();
 	}
 
 	IEnumerator ShiftFormation(List<FormationInWave> formations, int i)
@@ -649,6 +650,44 @@ public class EnemyController : BaseEnemy
 		DOTween.Kill(gameObject);
 		ToPosition(formations, i);
     }
+
+	private void DoLoopCircle()
+    {
+		var dictEnemyCells = GenEnemy.Instance.GetListEnemyCells();
+		var enemyPos = $"{ pathIndex }-{index}";
+		var curCell = dictEnemyCells[enemyPos];
+		var circlePath = new List<Vector3>();
+		foreach (KeyValuePair<string, EnemyCell> cell in dictEnemyCells)
+        {
+			var keyArr = cell.Key.Split("-");
+			if (pathIndex != int.Parse(keyArr[0])) continue;
+			circlePath.Add(cell.Value.transform.position);
+        }
+		var path = new List<Vector3>();
+		var circleIndex = circlePath.FindIndex(p => p == curCell.transform.position);
+		
+		var i = 0;
+		while(path.Count < circlePath.Count)
+        {
+			path.Add(circlePath[circleIndex + i]);
+			i++;
+			if(circleIndex + i >= circlePath.Count)
+            {
+				i = -circleIndex;
+            }
+		}
+		
+		path.Add(circlePath[circleIndex]);
+		
+		ChangeState(moveState);
+		Tween tween = base.transform.DOPath(path.ToArray(), 10f, PathType.CatmullRom, PathMode.TopDown2D).SetEase(Ease.Linear).SetLoops(-1);
+	}
+
+	IEnumerable RotateFormation()
+    {
+		yield return new WaitUntil(() => checkCurState == EnemyStates.Idle);
+
+	}
 
 	private Vector3 GetPositionInFormation(int i = 0)
 	{

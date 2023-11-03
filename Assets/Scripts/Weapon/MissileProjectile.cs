@@ -59,13 +59,12 @@ public class MissileProjectile : UbhBullet
 				base.transform.position = Vector3.Lerp(m1, m2, selfFrameCnt);
 				base.transform.SetEulerAnglesZ(angleFromTwoPosition);
 				
-				
 			}
-			else
-			{
-				base.transform.position += base.transform.up.normalized * speed * UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime;
-			}
-			if (particle != null)
+            else
+            {
+                base.transform.position += base.transform.up.normalized * speed * UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime;
+            }
+            if (particle != null)
 			{
 				var main = particle.main;
 				if(target.x >= 0)

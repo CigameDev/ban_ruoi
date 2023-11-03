@@ -94,6 +94,7 @@ public class GenEnemy : MonoBehaviour
 	{
 		StartCoroutine("SetupMapData");
 		MessageDispatcher.AddListener(EventsMessages.PLAY_WAVE_START, OnNewWaveStart);
+		MessageDispatcher.AddListener(EventsMessages.CALL_MINIONS, OnCallMinions);
 	}
 
 	IEnumerator SetupMapData()
@@ -109,6 +110,7 @@ public class GenEnemy : MonoBehaviour
 		DestroyAllEnemies();
 		StopAllCoroutines();
 		MessageDispatcher.RemoveListener(EventsMessages.PLAY_WAVE_START, OnNewWaveStart);
+		MessageDispatcher.RemoveListener(EventsMessages.CALL_MINIONS, OnCallMinions);
 	}
 
 	private void OnNewWaveStart(IMessage data)
@@ -154,7 +156,7 @@ public class GenEnemy : MonoBehaviour
 			for (var i = 0; i < paths.Count; i++)
 			{
 				var path = paths[i];				
-				StartCoroutine(SetupEnemyPreview(path));
+				if(!path.isMinions) StartCoroutine(SetupEnemyPreview(path));
 			}
 		}
 			
@@ -260,7 +262,7 @@ public class GenEnemy : MonoBehaviour
 
 				if (!string.IsNullOrEmpty(path.enemyName) && path.enemyName.Contains("_"));
                 {
-					var enemyPrefab = GetEnemyPrefab(path.enemyName, waveData.isBossWave);
+					var enemyPrefab = GetEnemyPrefab(path.enemyName, path.isBoss);
 					if (enemyPrefab != null) prefab = enemyPrefab;
 				}
 
@@ -282,13 +284,13 @@ public class GenEnemy : MonoBehaviour
 				if (pathData.points != null && pathData.points.Count > 0)
 				{
 					var enemyObj = prefab.Spawn(base.transform, spawnPoint);
-					if (waveData.isBossWave)
+					if (path.isBoss)
 					{
 						var boss = enemyObj.GetComponent<BossController>();
 						boss.UpdateBossData(path.enemyName);
 					}
 					var enemy = enemyObj.GetComponent<EnemyController>();
-					enemy.isBoss = waveData.isBossWave;
+					enemy.isBoss = path.isBoss;
 					enemy._waveData = waveData;
 					enemy.index = ++enemyIndex;
 					enemy.pathIndex = path.index;
@@ -544,4 +546,16 @@ public class GenEnemy : MonoBehaviour
 			return enemyData != null?enemyData.prefab: null;
 		}
     }
+
+	public void OnCallMinions(IMessage msg)
+    {
+		var paths = waveData.paths;
+		
+		for (var i = 0; i < paths.Count; i++)
+		{
+			var path = paths[i];
+			if (!path.isMinions) continue;
+			StartCoroutine(SetupEnemyPreview(path));
+		}
+	}
 }

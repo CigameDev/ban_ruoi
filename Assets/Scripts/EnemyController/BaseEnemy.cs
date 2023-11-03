@@ -154,4 +154,29 @@ public class BaseEnemy : MonoBehaviour
         checkCurState = newState.state;
         currentState.OnEnter(this);
     }
+
+    public void ChangeState(EnemyStates state)
+    {
+        if (currentState != null)
+        {
+            currentState.OnExit();
+        }
+        var newState = currentState;
+        switch (state)
+        {
+            case EnemyStates.Idle:
+                newState = idleState;
+                break;
+            case EnemyStates.Atk:
+                newState = atkState;
+                break;
+            case EnemyStates.Move:
+                newState = moveState;
+                break;
+        }
+        currentState = newState;
+        currentState.UpdateState();
+        currentState.OnEnter(this);
+        checkCurState = state;
+    }
 }

@@ -51,7 +51,6 @@ namespace Game02ToolEditor {
         public List<Dictionary<string, Vector3>> formationsDes;
         public bool moveHorizontal;
         public bool moveVertical;
-        public bool isBossWave;
         public DG.Tweening.Ease easing;
         public void CopyTo(WaveData newWave) {
             newWave.paths = paths;
@@ -67,7 +66,6 @@ namespace Game02ToolEditor {
             newWave.dmgMul = dmgMul;
             newWave.moveHorizontal = moveHorizontal;
             newWave.moveVertical = moveVertical;
-            newWave.isBossWave = isBossWave;
             newWave.easing = easing;
         }
     }
@@ -82,6 +80,8 @@ namespace Game02ToolEditor {
         public string enemyName;
         public int totalEnemy;
         public float returnTime;
+        public bool isBoss;
+        public bool isMinions;
         public Dictionary<string, Vector3> spawnPoints;
         public Dictionary<string, Vector3> destOffsets;
     }

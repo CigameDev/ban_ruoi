@@ -1,3 +1,4 @@
+using com.ootii.Messages;
 using DG.Tweening;
 using System.Collections;
 using UnityEngine;
@@ -48,6 +49,10 @@ public class BossController : MonoBehaviour
 
 	private System.Random randomPoint;
 
+	private EnemyController enemyController;
+
+	private bool canMove = true;
+
 	private void Awake()
 	{
 		objectPool = GameObject.FindGameObjectWithTag("ObjectPool").transform;
@@ -59,6 +64,7 @@ public class BossController : MonoBehaviour
 		float x2 = vector3.x;
 		Vector3 vector4 = Camera.main.ScreenToWorldPoint(new Vector3(0f, 0f, 0f));
 		width = x2 - vector4.x;
+		
 	}
 
 	public void UpdateBossData(string name)
@@ -69,7 +75,7 @@ public class BossController : MonoBehaviour
 		var bossName = bossNameArr[0];
 		bossData = settings.listBosses.Find(b => b.name == bossName);
 		moveArea = new Rect(bossData.moveAreaStart.x, bossData.moveAreaStart.y, bossData.moveAreaWidth, bossData.moveAreaHeight);
-
+		
 		ApplyAttackPartern();
 	}
 
@@ -97,11 +103,14 @@ public class BossController : MonoBehaviour
 		{
 			ActiveBoss();
 		}*/
-		BossShot();
+		MessageDispatcher.AddListener(EventsMessages.CALL_MINIONS, OnCallMinions);
+		enemyController = GetComponent<EnemyController>();
+		StartCoroutine("BossShot");
 	}
 
 	private void OnDisable()
 	{
+		MessageDispatcher.RemoveListener(EventsMessages.CALL_MINIONS, OnCallMinions);
 		if (isMove && speedMove > 0f)
 		{
 			base.transform.DOKill();
@@ -233,15 +242,24 @@ public class BossController : MonoBehaviour
 	public void BossMove()
     {
 		if (!gameObject.activeSelf) return;
-
+		if (!canMove) return;
+		if(enemyController.checkCurState != EnemyStates.Idle)
+        {
+			var newDelay = Random.Range(bossData.moveDelayMin, bossData.moveDelayMax);
+			if (gameObject.activeSelf) Invoke(nameof(BossMove), newDelay);
+			return;
+        }
+		ChangeState(EnemyStates.Move);
 		var toPoint = ToArea();
-		transform.DOMove(toPoint, 1f);
+		transform.DOMove(toPoint, 1f).OnComplete(() => ChangeState(EnemyStates.Idle));
 		var delay = Random.Range(bossData.moveDelayMin, bossData.moveDelayMax);
 		if(gameObject.activeSelf) Invoke(nameof(BossMove), delay);
 	}
 
-	public void BossShot()
+	private IEnumerator BossShot()
     {
+		yield return new WaitUntil(() => enemyController.checkCurState == EnemyStates.Idle);
+		ChangeState(EnemyStates.Atk);
 		UbhShotCtrl[] componentsInChildren = GetComponentsInChildren<UbhShotCtrl>();
 		UbhShotCtrl[] array = componentsInChildren;
 		foreach (UbhShotCtrl ubhShotCtrl in array)
@@ -252,10 +270,35 @@ public class BossController : MonoBehaviour
 
 	public void ApplyAttackPartern()
     {
-		for(var i = 0; i < bossData.listAtkParterns.Count; i++)
+		
+		for (var i = 0; i < bossData.listAtkParterns.Count; i++)
         {
-			//var parternObj = Instantiate(bossData.listAtkParterns[i].prefab, transform);
-			
+			var parternObj = Instantiate(bossData.listAtkParterns[i].prefab, transform);
+			var baseShot = parternObj.GetComponentInChildren<UbhBaseShot>();
+			if(baseShot != null)
+            {
+				baseShot._CallbackReceiver = gameObject;
+				baseShot._CallbackMethod = nameof(BossStopShot);
+            }
         }
     }
+
+	private void BossStopShot() {
+		Debug.Log("BossStopShot");
+		ChangeState(EnemyStates.Idle);
+		BossMove();
+	}
+
+	public void ChangeState(EnemyStates state)
+    {
+		enemyController.ChangeState(state);
+	}
+
+	private void OnCallMinions(IMessage msg)
+    {
+		ChangeState(EnemyStates.Move);
+		var center = ToArea(true);
+		transform.DOMove(center, 1f).OnComplete(() => canMove = false);
+		canMove = false;
+	}
 }

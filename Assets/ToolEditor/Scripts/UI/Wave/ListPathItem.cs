@@ -18,6 +18,8 @@ namespace Game02ToolEditor.Wave
         [SerializeField] private TMP_InputField inputTotalEnemy;
         [SerializeField] private TMP_InputField inputTotalSpeed;
         [SerializeField] private TMP_InputField inputTotalLoopSpeed;
+        [SerializeField] private Toggle toggleIsBoss;
+        [SerializeField] private Toggle toggleIsMinions;
 
         [SerializeField] private TMP_Text labelTotalLoopSpeed;
 
@@ -39,6 +41,9 @@ namespace Game02ToolEditor.Wave
             inputTotalEnemy.onEndEdit.AddListener(text => UpdateData());
             inputTotalSpeed.onEndEdit.AddListener(text => UpdateData());
             inputTotalLoopSpeed.onEndEdit.AddListener(text => UpdateData());
+            toggleIsBoss.onValueChanged.AddListener(Toggle => UpdateData());
+            toggleIsMinions.onValueChanged.AddListener(Toggle => UpdateData());
+
             btnDelete.onClick.AddListener(OnDeleteClicked);
             btnEdit.onClick.AddListener(OnEditClicked);
             
@@ -99,6 +104,8 @@ namespace Game02ToolEditor.Wave
             var enemyIndex = enemyDropdown.options.FindIndex(o => o.text == pInWave.enemyName);
             inputTotalLoopSpeed.gameObject.SetActive(pInWave.pathData.isLoop);
             labelTotalLoopSpeed.gameObject.SetActive(pInWave.pathData.isLoop);
+            toggleIsBoss.isOn = pInWave.isBoss;
+            toggleIsMinions.isOn = pathInWave.isMinions;
             enemyDropdown.SetValueWithoutNotify(enemyIndex);
         }
 
@@ -122,6 +129,8 @@ namespace Game02ToolEditor.Wave
             pathInWave.totalEnemy = int.Parse(inputTotalEnemy.text);
             pathInWave.enemyName = enemyDropdown.options[enemyDropdown.value].text;
             pathInWave.pathData.totalTime = float.Parse(inputTotalSpeed.text);
+            pathInWave.isBoss = toggleIsBoss.isOn;
+            pathInWave.isMinions = toggleIsMinions.isOn;
             if (pathInWave.pathData.isLoop)
             {
                 pathInWave.pathData.totalLoopTime = float.Parse(inputTotalLoopSpeed.text);
