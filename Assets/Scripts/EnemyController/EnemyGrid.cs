@@ -23,6 +23,8 @@ public class EnemyGrid : MonoBehaviour
 
     private Vector3 centerPoint;
 
+    public Dictionary<int, List<EnemyCell>> cols = new();
+
     // Start is called before the first frame update
     void Start()
     {
@@ -36,7 +38,7 @@ public class EnemyGrid : MonoBehaviour
         maxRow = r;
         for (var i = 0; i < c; i++)
         {
-            for(var j = 0; j < r; j++)
+            for (var j = 0; j < r; j++)
             {
                 var enemyCell = listCells.Find(c => c.col == i && c.row == j);
                 if (enemyCell == null)
@@ -56,6 +58,11 @@ public class EnemyGrid : MonoBehaviour
     public void SetupCell(EnemyGridCell cellData)
     {
         enemyCells[cellData.enemyPos] = listCells.Find(c => c.col == cellData.col && c.row == cellData.row);
+        if (!cols.ContainsKey(cellData.col))
+        {
+            cols[cellData.col] = new List<EnemyCell>();
+        }
+        cols[cellData.col].Add(enemyCells[cellData.enemyPos]);
     }
 
     private Vector3 CalculatePosition(int col, int row)
@@ -97,5 +104,19 @@ public class EnemyGrid : MonoBehaviour
             }
             centerPoint = transform.position;
         }
+    }
+
+    public List<EnemyCell> GetEmptyCols()
+    {
+        List<EnemyCell> cells = new();
+        for (var i = 0; i < maxCol; i++)
+        {
+            if (cols.ContainsKey(i))
+            {
+                var findIndex = cols[i].FindIndex(c => c.transform.childCount <= 0);
+                if (findIndex <= -1) cells = cols[i];
+            }
+        }
+        return cells;
     }
 }

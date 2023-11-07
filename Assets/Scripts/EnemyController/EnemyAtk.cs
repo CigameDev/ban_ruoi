@@ -9,6 +9,11 @@ public class EnemyAtk : EnemyState
     {
         base.OnEnter(enemy);
         // Start animation
+        if (skeletonAnimation != null)
+        {
+            var animState = skeletonAnimation.AnimationState;
+            animState.AddAnimation(0, "Attack", false, 0);
+        }
     }
     public override void OnExit()
     {

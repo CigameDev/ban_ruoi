@@ -330,7 +330,7 @@ public class GenEnemy : MonoBehaviour
 		yield return new WaitUntil(() => transform.parent.GetComponentInChildren<EnemyController>() == null);
 		
 		allowCall++;
-		if (allowCall > waveData.paths.Count) allowCall = 1;
+		if (allowCall > waveData.paths.Count || path.isBoss) allowCall = 1;
 		if (allowCall == 1)
         {
 			level++;
@@ -454,25 +454,33 @@ public class GenEnemy : MonoBehaviour
 		while (_reinforcement > 0)
 		{
 			yield return new WaitForSeconds(waveData.reinfocementTime);
-			if (dieEnemyPositions.Count <= 0) continue;
+
+			
 			_reinforcement -= dieEnemyPositions.Count;
 			var paths = waveData.paths;
-			
-			for (var i = dieEnemyPositions.Count - 1; i >= 0; i--)
+			var emptyCols = enemyGrid.GetEmptyCols();
+			if (emptyCols.Count <= 0) continue;
+			for (var i = emptyCols.Count - 1; i >= 0; i--)
             {
-				var pathIndex = dieEnemyPositions[i].x;
-				var enemyIndex = dieEnemyPositions[i].y;
+				var emptyPos = emptyCols[i];
+				var dieEnemyPos = dieEnemyPositions.Find(p => p.x == emptyPos.col && p.y == emptyPos.row);
+				var pathIndex = dieEnemyPos.x;
+				var enemyIndex = dieEnemyPos.y;
 				var path = paths.Find(p => p.index == pathIndex);
 				GameObject prefab;
 
 				prefab = enemy[0];
-
+				if (!string.IsNullOrEmpty(path.enemyName) && path.enemyName.Contains("_")) ;
+				{
+					var enemyPrefab = GetEnemyPrefab(path.enemyName, path.isBoss);
+					if (enemyPrefab != null) prefab = enemyPrefab;
+				}
 				pathData = path.pathData;
 				var offset = WaveManager.Instance.GetPreviewPanelOffset();
-				for (int j = 0; j < pathData.points.Count; j++)
+				/*for (int j = 0; j < pathData.points.Count; j++)
 				{
 					listPath.Add(pathData.points[j].position + offset);
-				}
+				}*/
 				var enemyPos = $"{ path.index }-{enemyIndex}";
 				var spawnPoint = path.spawnPoints[enemyPos];
 				if (waveData.isPre)

@@ -40,7 +40,7 @@ public class MissileProjectile : UbhBullet
 		if (target.x < 0)
 		{
 			curvePointOffset = new Vector3(curvePointOffset.x * oppositePos, curvePointOffset.y, 0);
-		} else
+		} else if(target.x >= 0 && oppositePos != -1)
         {
 			curvePointOffset = new Vector3(curvePointOffset.x * oppositePos * -1f, curvePointOffset.y, 0);
 		}
@@ -67,11 +67,11 @@ public class MissileProjectile : UbhBullet
             if (particle != null)
 			{
 				var main = particle.main;
-				if(target.x >= 0)
+				if(transform.position.x >= 0)
                 {
 					main.startRotation = transform.rotation.eulerAngles.z;
 				}	
-				else
+				else 
                 {
 					main.startRotation = transform.rotation.eulerAngles.z - 360;
 				}

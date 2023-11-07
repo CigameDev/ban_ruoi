@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &733470152633051245
+--- !u!1 &340026558513539964
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,44 +8,44 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 4253887514199884490}
-  - component: {fileID: 8285091681141049431}
+  - component: {fileID: 8576372176985818957}
+  - component: {fileID: 5093166744314898475}
   m_Layer: 0
-  m_Name: MissileShot
+  m_Name: Spriral
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &4253887514199884490
+--- !u!4 &8576372176985818957
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 733470152633051245}
+  m_GameObject: {fileID: 340026558513539964}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 3140423088759814981}
+  m_Father: {fileID: 2213742396061677650}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &8285091681141049431
+--- !u!114 &5093166744314898475
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 733470152633051245}
+  m_GameObject: {fileID: 340026558513539964}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e50f3632d8ac2eab4f0b001f6add904b, type: 3}
+  m_Script: {fileID: 11500000, guid: b961cde312428794ad75f7a33fdb72e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _BulletPrefab: {fileID: 1790484075533382490, guid: 1ea417bdddb4fb748a29c0f9a46e68f2, type: 3}
-  _BulletNum: 15
+  _BulletPrefab: {fileID: 1790484075533382555, guid: 676c03e918353454990ffa951409e5ec, type: 3}
+  _BulletNum: 300
   _BulletSpeed: 2
   _AccelerationSpeed: 0
   _AccelerationTurn: 0
@@ -57,12 +57,10 @@ MonoBehaviour:
   _AutoReleaseTime: 10
   _CallbackReceiver: {fileID: 0}
   _CallbackMethod: 
-  _BetweenDelay: 0.2
-  _HomingAngleSpeed: 20
-  _SetTargetFromTag: 1
-  _TargetTagName: Player
-  _TargetTransform: {fileID: 0}
---- !u!1 &6663297398968653222
+  _StartAngle: 0
+  _ShiftAngle: -6
+  _BetweenDelay: 0.01
+--- !u!1 &7146700695005965101
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -70,48 +68,48 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 3140423088759814981}
-  - component: {fileID: 1341162083618977502}
+  - component: {fileID: 2213742396061677650}
+  - component: {fileID: -1695142323213517868}
   m_Layer: 0
-  m_Name: MissileWeapon
+  m_Name: SpriralRight
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &3140423088759814981
+--- !u!4 &2213742396061677650
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6663297398968653222}
+  m_GameObject: {fileID: 7146700695005965101}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.35, z: 0}
+  m_LocalPosition: {x: 0, y: -0.65, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 4253887514199884490}
+  - {fileID: 8576372176985818957}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1341162083618977502
+--- !u!114 &-1695142323213517868
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6663297398968653222}
+  m_GameObject: {fileID: 7146700695005965101}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cbcccadee068505d0f38df8aa4496e02, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _AxisMove: 0
-  _StartOnAwake: 0
+  _StartOnAwake: 1
   _StartOnAwakeDelay: 1
-  _Loop: 0
+  _Loop: 1
   _AtRandom: 0
   _ShotList:
-  - _ShotObj: {fileID: 8285091681141049431}
-    _AfterDelay: 0.2
+  - _ShotObj: {fileID: 5093166744314898475}
+    _AfterDelay: 8

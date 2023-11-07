@@ -3,6 +3,8 @@ using DG.Tweening;
 using Game02ToolEditor;
 using Game02ToolEditor.Wave;
 using Newtonsoft.Json;
+using Spine;
+using Spine.Unity;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -82,6 +84,14 @@ public class EnemyController : BaseEnemy
 
 	private BossController bossController;
 
+	public SkeletonAnimation skeletonAnimation;
+
+	private bool isDying;
+
+	public Animator enemyAnimator;
+
+	public Collider2D enemyCollider;
+
 	private void Awake()
 	{
 		Vector3 vector = Camera.main.ScreenToWorldPoint(new Vector3(Screen.height, 0f, 0f));
@@ -93,18 +103,25 @@ public class EnemyController : BaseEnemy
 		Vector3 vector4 = Camera.main.ScreenToWorldPoint(new Vector3(0f, 0f, 0f));
 		width = x2 - vector4.x;
 		objectPool = GameObject.FindGameObjectWithTag("ObjectPool").transform;
+		skeletonAnimation = GetComponentInChildren<SkeletonAnimation>();
+		ApplySettings();
 	}
 
     protected override void Start()
     {
         base.Start();
-		ApplySettings();
+		
 		bossController = GetComponent<BossController>();
     }
 
     private void OnEnable()
 	{
 		listPath.Clear();
+		if(enemyCollider == null)
+        {
+			enemyCollider = GetComponent<Collider2D>();
+		}
+		enemyCollider.enabled = true;
 		genEnemy = base.transform.GetComponentInParent<GenEnemy>();
 		if (!isChildOfBoss)
 		{
@@ -114,7 +131,7 @@ public class EnemyController : BaseEnemy
 			//Debug.Log($"{genEnemy.level} sprite {genEnemy.data.typePath[genEnemy.level]} spriteEnemy Length {spriteEnemy.Length}");
 			if (spriteEnemy.Length > 0) base.transform.GetChild(0).GetComponentInChildren<SpriteRenderer>().sprite = spriteEnemy[0];
 			//}
-			_Hp = maxHp*_waveData.hpMul;
+			//_Hp = maxHp*_waveData.hpMul;
 			/*_Hp = maxHp + (float)(genEnemy.level / 10) * (maxHp / 3f);
 			if (genEnemy.isQueue)
 			{
@@ -127,7 +144,7 @@ public class EnemyController : BaseEnemy
 		}
 		if (isRotate)
 		{
-			base.transform.DORotate(new Vector3(0f, 0f, 360f), speedRotate, RotateMode.FastBeyond360).SetEase(Ease.Linear).SetLoops(-1);
+			base.transform.DORotate(new Vector3(0f, 0f, 360f), speedRotate, DG.Tweening.RotateMode.FastBeyond360).SetEase(Ease.Linear).SetLoops(-1);
 		}
 		if (canMove && typePath != 0)
 		{
@@ -225,11 +242,26 @@ public class EnemyController : BaseEnemy
 	{
 		isAttaking = false;
 		genEnemy.UpdateListEnemies(this);
-		base.transform.DOKill();
-		base.gameObject.Recycle();
+		if (isDying) return;
+		isDying = true;
+		enemyCollider.enabled = false;
 		if (_Hp <= 0f && !isBoss)
 		{
-			explosion.Spawn(objectPool, base.transform.position);
+			base.transform.DOKill();
+			if (skeletonAnimation != null)
+			{
+				var animState = skeletonAnimation.AnimationState;
+				var track = animState.AddAnimation(0, "Destroyed", false, 0);
+				animState.End += AfterDestroyed;
+			} else if (enemyAnimator != null) {
+				enemyAnimator.SetTrigger("destroy");
+				explosion.Spawn(objectPool, base.transform.position);
+			} else
+            {
+				base.gameObject.Recycle();
+				explosion.Spawn(objectPool, base.transform.position);
+			}
+			
 		} else if (_Hp <= 0f && isBoss)
         {
 			bossController.Die();
@@ -818,6 +850,8 @@ public class EnemyController : BaseEnemy
 
 	public void UpdateHP(float HpMul)
     {
+		ApplySettings();
+		if (HpMul <= 0) return;
 		_Hp = maxHp * HpMul;
 	}
 
@@ -841,5 +875,11 @@ public class EnemyController : BaseEnemy
 		{
 			bossController.BossMove();
 		}
+	}
+
+	private void AfterDestroyed(TrackEntry trackEntry)
+    {
+		isDying = false;
+		base.gameObject.Recycle();
 	}
 }

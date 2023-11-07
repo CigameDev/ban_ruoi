@@ -1,0 +1,99 @@
+using com.ootii.Messages;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class CallMeteor : UbhBaseShot
+{
+	[Range(0f, 360f)]
+	public float _Angle = 180f;
+
+	public float _BetweenDelay = 0.1f;
+
+	public bool _SetTargetFromTag = true;
+
+	public string _TargetTagName = "Player";
+
+	public Transform _TargetTransform;
+
+	public bool _Aiming;
+
+	protected override void Awake()
+	{
+		base.Awake();
+	}
+
+	public override void Shot()
+	{
+		if (_Shooting)
+		{
+			return;
+		}
+		AimTarget();
+		if (_TargetTransform == null)
+		{
+			UnityEngine.Debug.LogWarning("Cannot shot because TargetTransform is not set.");
+			return;
+		}
+		StartCoroutine(ShotCoroutine());
+		if (_Aiming)
+		{
+			StartCoroutine(AimingCoroutine());
+		}
+	}
+
+	private void AimTarget()
+	{
+		if (_TargetTransform == null && _SetTargetFromTag)
+		{
+			_TargetTransform = UbhUtil.GetTransformFromTagName(_TargetTagName);
+		}
+		if (_TargetTransform != null)
+		{
+			_Angle = UbhUtil.GetAngleFromTwoPosition(base.transform, _TargetTransform, base.ShotCtrl._AxisMove);
+		}
+	}
+
+	private IEnumerator AimingCoroutine()
+	{
+		while (_Aiming && _Shooting)
+		{
+			AimTarget();
+			yield return 0;
+		}
+	}
+
+	private IEnumerator ShotCoroutine()
+	{
+		if (_BulletNum <= 0 || _BulletSpeed <= 0f)
+		{
+			UnityEngine.Debug.LogWarning("Cannot shot because BulletNum or BulletSpeed is not set.");
+		}
+		else
+		{
+			if (_Shooting)
+			{
+				yield break;
+			}
+			_Shooting = true;
+			for (int i = 0; i < _BulletNum; i++)
+			{
+				if (0 < i && 0f < _BetweenDelay)
+				{
+					yield return StartCoroutine(UbhUtil.WaitForSeconds(_BetweenDelay));
+				}
+				var camHeight = Camera.main.orthographicSize;
+				var randomX = UnityEngine.Random.Range(-camHeight/2, camHeight/2);
+				var spawnPoint = new Vector3(randomX, camHeight + 1.5f, 0);
+				UbhBullet bullet = GetBullet(spawnPoint, base.transform.rotation);
+				if (bullet == null)
+				{
+					break;
+				}
+				ShotBullet(bullet, _BulletSpeed, _Angle);
+				AutoReleaseBulletGameObject(bullet.gameObject);
+			}
+			FinishedShot();
+		}
+	}
+}

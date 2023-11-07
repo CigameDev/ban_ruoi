@@ -16,6 +16,12 @@ public class EnemyIdle : EnemyState
         {
             enemyController.transform.DOMoveY(enemyController.transform.position.y + enemySettings.moveOffsetVertical, moveSpeed).SetLoops(-1, LoopType.Yoyo);
         }
+        if(skeletonAnimation != null)
+        {
+            /*var animState = skeletonAnimation.AnimationState;
+            animState.AddAnimation(0, "Idle", true, 0);*/
+        }
+        
     }
     public override void OnExit()
     {

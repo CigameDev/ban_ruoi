@@ -9,10 +9,18 @@ public class EnemyMove : EnemyState
     {
         base.OnEnter(enemy);
         // Start animation
+        if (animator != null)
+        {
+            animator.SetBool("move", true);
+        }
     }
     public override void OnExit()
     {
-        if (!enemyController._pathData.isLoop) _enemy.transform.DOKill();
+        if (enemyController.gameObject != null && !enemyController._pathData.isLoop) _enemy.transform.DOKill();
+        if (animator != null)
+        {
+            animator.SetBool("move", false);
+        }
     }
 
     public override void UpdateState()

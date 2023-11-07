@@ -1,3 +1,4 @@
+using Spine.Unity;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -10,10 +11,16 @@ public abstract class EnemyState
 
     public EnemyStates state;
 
+    public SkeletonAnimation skeletonAnimation;
+
+    public Animator animator;
+
     public virtual void OnEnter(BaseEnemy enemy)
     {
         _enemy = enemy;
         enemyController = _enemy.GetComponent<EnemyController>();
+        skeletonAnimation = _enemy.GetComponentInChildren<SkeletonAnimation>();
+        animator = _enemy.GetComponentInChildren<Animator>();
     }
     public virtual void OnUpdate()
     {

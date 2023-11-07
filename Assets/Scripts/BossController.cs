@@ -103,8 +103,12 @@ public class BossController : MonoBehaviour
 		{
 			ActiveBoss();
 		}*/
+		
 		MessageDispatcher.AddListener(EventsMessages.CALL_MINIONS, OnCallMinions);
 		enemyController = GetComponent<EnemyController>();
+		_Hp = maxHp ;
+		hp = maxHp ;
+		enemyController.UpdateHP(hp);
 		StartCoroutine("BossShot");
 	}
 
@@ -273,13 +277,13 @@ public class BossController : MonoBehaviour
 		
 		for (var i = 0; i < bossData.listAtkParterns.Count; i++)
         {
-			var parternObj = Instantiate(bossData.listAtkParterns[i].prefab, transform);
+			/*var parternObj = Instantiate(bossData.listAtkParterns[i].prefab, transform);
 			var baseShot = parternObj.GetComponentInChildren<UbhBaseShot>();
 			if(baseShot != null)
             {
 				baseShot._CallbackReceiver = gameObject;
 				baseShot._CallbackMethod = nameof(BossStopShot);
-            }
+            }*/
         }
     }
 
