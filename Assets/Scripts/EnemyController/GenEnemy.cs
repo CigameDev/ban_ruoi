@@ -325,6 +325,7 @@ public class GenEnemy : MonoBehaviour
 
 		if (_reinforcement > 0)
 		{
+			StopCoroutine("StartCallReinforcement");
 			StartCoroutine("StartCallReinforcement");
 		}
 		yield return new WaitUntil(() => transform.parent.GetComponentInChildren<EnemyController>() == null);
@@ -455,22 +456,21 @@ public class GenEnemy : MonoBehaviour
 		{
 			yield return new WaitForSeconds(waveData.reinfocementTime);
 
-			
-			_reinforcement -= dieEnemyPositions.Count;
 			var paths = waveData.paths;
 			var emptyCols = enemyGrid.GetEmptyCols();
 			if (emptyCols.Count <= 0) continue;
-			for (var i = emptyCols.Count - 1; i >= 0; i--)
+			var i = 0;
+			Debug.Log($"call {_reinforcement}");
+			foreach (KeyValuePair<string, EnemyCell> emptyPos in emptyCols)
             {
-				var emptyPos = emptyCols[i];
-				var dieEnemyPos = dieEnemyPositions.Find(p => p.x == emptyPos.col && p.y == emptyPos.row);
-				var pathIndex = dieEnemyPos.x;
-				var enemyIndex = dieEnemyPos.y;
+				var keyArr = emptyPos.Key.Split("-");
+				var pathIndex = int.Parse(keyArr[0]);
+				var enemyIndex = int.Parse(keyArr[1]);
 				var path = paths.Find(p => p.index == pathIndex);
 				GameObject prefab;
 
 				prefab = enemy[0];
-				if (!string.IsNullOrEmpty(path.enemyName) && path.enemyName.Contains("_")) ;
+				if (!string.IsNullOrEmpty(path.enemyName) && path.enemyName.Contains("_"))
 				{
 					var enemyPrefab = GetEnemyPrefab(path.enemyName, path.isBoss);
 					if (enemyPrefab != null) prefab = enemyPrefab;
@@ -482,14 +482,8 @@ public class GenEnemy : MonoBehaviour
 					listPath.Add(pathData.points[j].position + offset);
 				}*/
 				var enemyPos = $"{ path.index }-{enemyIndex}";
-				var spawnPoint = path.spawnPoints[enemyPos];
-				if (waveData.isPre)
-				{
-					var listEnemyCells = GenEnemy.Instance.GetListEnemyCells();
-					var enemyCell = listEnemyCells[enemyPos];
-					var toGridOffset = enemyCell.transform.position - pathData.points[pathData.points.Count - 1].position;
-					spawnPoint = pathData.points[0].position + toGridOffset;
-				}
+				Debug.Log($"call reinforcement {emptyCols.Count} {_reinforcement}");
+				var spawnPoint = GetReinforcementSpawnPoint(emptyPos.Value, i);
 				if (pathData.points != null && pathData.points.Count > 0)
 				{
 					var enemyObj = prefab.Spawn(base.transform, spawnPoint + offset);
@@ -500,10 +494,15 @@ public class GenEnemy : MonoBehaviour
 					enemy._path = path;
 					enemy._pathData = path.pathData;
 					enemy.UpdateHP(waveData.hpMul);
+					enemy.isReinforcement = true;
 					listEnemies.Add(enemy);
 				}
-				dieEnemyPositions.RemoveAt(i);
-            }
+				
+				i++;
+				yield return 0;
+				if (i == _reinforcement) break;
+			}
+			_reinforcement -= emptyCols.Count;
 		}
 	}
 
@@ -566,4 +565,19 @@ public class GenEnemy : MonoBehaviour
 			StartCoroutine(SetupEnemyPreview(path));
 		}
 	}
+
+	private Vector3 GetReinforcementSpawnPoint(EnemyCell cell, int index)
+    {
+		var posX = Camera.main.orthographicSize / 2 + 1f;
+		var posY = Camera.main.orthographicSize - index * enemyGrid.cellHeight;
+		if (cell.col < Mathf.Floor(enemyGrid.maxCol / 2))
+        {
+			posX *= -1; 
+		} else if (cell.col == Mathf.Floor(enemyGrid.maxCol / 2))
+        {
+			posX = 0;
+			posY = Camera.main.orthographicSize*2 - (index * enemyGrid.cellHeight);
+		}
+		return new Vector3(posX, posY, 0);
+    }
 }

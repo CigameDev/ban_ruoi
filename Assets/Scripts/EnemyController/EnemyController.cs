@@ -92,6 +92,8 @@ public class EnemyController : BaseEnemy
 
 	public Collider2D enemyCollider;
 
+	public bool isReinforcement;
+
 	private void Awake()
 	{
 		Vector3 vector = Camera.main.ScreenToWorldPoint(new Vector3(Screen.height, 0f, 0f));
@@ -435,18 +437,28 @@ public class EnemyController : BaseEnemy
 		}
 		if (speedMultiplier > 0) speedMove *= (1 / speedMultiplier);
 		var easing = _waveData.easing != Ease.Unset ? _waveData.easing : Ease.Linear;
-		tween = base.transform.DOPath(listPath.ToArray(), speedMove, PathType.CatmullRom, PathMode.TopDown2D).SetEase(easing).OnWaypointChange(TweenChangeSpeed);
-		doPathTween = tween;
-		//BossController x = UnityEngine.Object.FindObjectOfType<BossController>();
+        if (!isReinforcement)
+        {
+			tween = base.transform.DOPath(listPath.ToArray(), speedMove, PathType.CatmullRom, PathMode.TopDown2D).SetEase(easing).OnWaypointChange(TweenChangeSpeed);
+			doPathTween = tween;		
+			//BossController x = UnityEngine.Object.FindObjectOfType<BossController>();
 
-		if (_pathData != null && !_pathData.isLoop)
-		{
-			AfterPath();
+			if (_pathData != null && !_pathData.isLoop)
+			{
+				AfterPath();
 
+			}
+			else
+			{
+				tween?.OnComplete(DoLoopPath);
+			}
 		}
 		else
 		{
-			tween.OnComplete(DoLoopPath);
+			if (_waveData != null)
+			{
+				ToPosition(_waveData.formations);
+			}
 		}
 		/*if (_path.isLoop)
 		{
@@ -648,7 +660,7 @@ public class EnemyController : BaseEnemy
 		var enemyPos = $"{ pathIndex }-{ index}";
 		var listEnemyCells = GenEnemy.Instance.GetListEnemyCells();
 
-		var speed = _path.returnTime;
+		var speed = _path.returnTime > 0f? _path.returnTime: 1f;
 		if (speedMultiplier > 0) speed *= (1 / speedMultiplier);
 		// DoMove Method
 		/*var destination = _waveData.formationsDes[i][enemyPos];

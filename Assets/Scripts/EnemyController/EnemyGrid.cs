@@ -11,9 +11,9 @@ public class EnemyGrid : MonoBehaviour
 
     public bool isEditMode;
 
-    private int maxCol = 0;
+    public int maxCol = 0;
 
-    private int maxRow = 0;
+    public int maxRow = 0;
 
     private EnemySettings enemySettings;
 
@@ -23,7 +23,10 @@ public class EnemyGrid : MonoBehaviour
 
     private Vector3 centerPoint;
 
-    public Dictionary<int, List<EnemyCell>> cols = new();
+    public Dictionary<int, Dictionary<string, EnemyCell>> cols = new();
+
+    public float cellWidth;
+    public float cellHeight;
 
     // Start is called before the first frame update
     void Start()
@@ -53,22 +56,24 @@ public class EnemyGrid : MonoBehaviour
         }
         
         enemyCells.Clear();
+        cols.Clear();
     }
 
     public void SetupCell(EnemyGridCell cellData)
     {
         enemyCells[cellData.enemyPos] = listCells.Find(c => c.col == cellData.col && c.row == cellData.row);
+        Debug.Log($"cellData.enemyPos {cellData.enemyPos}");
         if (!cols.ContainsKey(cellData.col))
         {
-            cols[cellData.col] = new List<EnemyCell>();
+            cols[cellData.col] = new Dictionary<string, EnemyCell>();
         }
-        cols[cellData.col].Add(enemyCells[cellData.enemyPos]);
+        cols[cellData.col][cellData.enemyPos] = enemyCells[cellData.enemyPos];
     }
 
     private Vector3 CalculatePosition(int col, int row)
     {
-        var cellWidth = enemySettings.gridEnemyWidth / maxCol;
-        var cellHeight = enemySettings.gridEnemyHeight / maxRow;
+        cellWidth = enemySettings.gridEnemyWidth / maxCol;
+        cellHeight = enemySettings.gridEnemyHeight / maxRow;
         var cellPos = new Vector3(-enemySettings.gridEnemyWidth / 2 + cellWidth * col + cellWidth/2, enemySettings.gridEnemyHeight/2 - enemySettings.gridSpacing.y - (cellHeight * row), 0f);
         return cellPos;
     }
@@ -106,15 +111,23 @@ public class EnemyGrid : MonoBehaviour
         }
     }
 
-    public List<EnemyCell> GetEmptyCols()
+    public Dictionary<string, EnemyCell> GetEmptyCols()
     {
-        List<EnemyCell> cells = new();
+        Dictionary<string, EnemyCell> cells = new();
         for (var i = 0; i < maxCol; i++)
         {
             if (cols.ContainsKey(i))
             {
-                var findIndex = cols[i].FindIndex(c => c.transform.childCount <= 0);
-                if (findIndex <= -1) cells = cols[i];
+                var empty = true;
+                foreach (KeyValuePair<string, EnemyCell> cell in cols[i])
+                {
+                    if (cell.Value.transform.childCount > 0)
+                    {
+                        empty = false;
+                        break;
+                    }
+                }
+                if (empty) cells = cols[i];
             }
         }
         return cells;
