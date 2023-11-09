@@ -195,23 +195,16 @@ public class EnemyController : BaseEnemy
 
 	public void HitEnemy(float power)
 	{
-		if (isChildOfBoss)
+		
+		if (dmgMultiplier > 0) power += power * dmgMultiplier;
+		_Hp -= power;
+		if (_Hp <= 0f)
 		{
-			/*bossController = base.transform.parent.GetComponent<BossController>();
-			bossController.hp -= power;
-			if (bossController.hp <= 0f)
-			{
-				component.Die();
-			}*/
+			EnemyDie();
 		}
-		else
+		if (isBoss)
 		{
-			if (dmgMultiplier > 0) power += power * dmgMultiplier;
-			_Hp -= power;
-			if (_Hp <= 0f)
-			{
-				EnemyDie();
-			}
+			bossController.CheckBossHP(_Hp);
 		}
 	}
 
@@ -656,7 +649,7 @@ public class EnemyController : BaseEnemy
 		var formation = formations[i];
 		_curFormation = i;
 		FormationData data = formation.formationData;
-		GenEnemy.Instance.SetEnemyGrid(formation);
+		//GenEnemy.Instance.SetEnemyGrid(formation);
 		var enemyPos = $"{ pathIndex }-{ index}";
 		var listEnemyCells = GenEnemy.Instance.GetListEnemyCells();
 
@@ -749,6 +742,7 @@ public class EnemyController : BaseEnemy
 		isAttaking = true;
 		if ( !_pathData.isLoop && checkCurState == EnemyStates.Move || !_pathData.isLoop && checkCurState == EnemyStates.Atk) return;
 		ChangeState(atkState);
+		if (gameObject == null || !gameObject.activeSelf) return;
 		switch (partern.name)
         {
 			case AttackParternName.Shoot:
@@ -893,5 +887,12 @@ public class EnemyController : BaseEnemy
     {
 		isDying = false;
 		base.gameObject.Recycle();
+	}
+
+	public void MinionAttack()
+    {
+		isAttaking = true;
+		shooter.Spawn(objectPool, base.transform.position);
+		isAttaking = false;
 	}
 }

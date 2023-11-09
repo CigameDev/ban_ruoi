@@ -23,6 +23,7 @@ public class ShotLaser : UbhBaseShot
 	{
 		enemy = FindInParents<EnemyController>(gameObject);
 		StartCoroutine(ShotCoroutine());
+		countShot++;
 	}
 
 	private IEnumerator ShotCoroutine()
@@ -62,6 +63,11 @@ public class ShotLaser : UbhBaseShot
 				laser.gameObject.SetActive(value: false);
 			}
 			FinishedShot();
+			if (bossAtkPartern != null && bossAtkPartern.offTime > 0)
+			{
+				yield return new WaitForSeconds(bossAtkPartern.offTime);
+			}
+			TriggerCallback();
 		}
 	}
 

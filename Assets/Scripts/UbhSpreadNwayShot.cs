@@ -59,7 +59,13 @@ public class UbhSpreadNwayShot : UbhBaseShot
 				AutoReleaseBulletGameObject(bullet.gameObject);
 				num++;
 			}
+			
 			FinishedShot();
+			if (bossAtkPartern != null && bossAtkPartern.offTime > 0)
+			{
+				yield return new WaitForSeconds(bossAtkPartern.offTime);
+			}
+			TriggerCallback();
 		}
 	}
 }

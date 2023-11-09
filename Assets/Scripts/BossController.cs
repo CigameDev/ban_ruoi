@@ -1,6 +1,7 @@
 using com.ootii.Messages;
 using DG.Tweening;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class BossController : MonoBehaviour
@@ -51,7 +52,11 @@ public class BossController : MonoBehaviour
 
 	private EnemyController enemyController;
 
-	private bool canMove = true;
+	public bool canMove = true;
+
+	private List<UbhShotCtrl> listShotCtrls = new();
+
+	private PhaseName curPhase = PhaseName.Phase1;
 
 	private void Awake()
 	{
@@ -106,8 +111,8 @@ public class BossController : MonoBehaviour
 		
 		MessageDispatcher.AddListener(EventsMessages.CALL_MINIONS, OnCallMinions);
 		enemyController = GetComponent<EnemyController>();
-		_Hp = maxHp ;
-		hp = maxHp ;
+		_Hp = maxHp;
+		hp = maxHp;
 		enemyController.UpdateHP(hp);
 		StartCoroutine("BossShot");
 	}
@@ -243,33 +248,48 @@ public class BossController : MonoBehaviour
 		}
     }
 
-	public void BossMove()
+	public void BossMoveToCenter()
+    {
+		ChangeState(EnemyStates.Move);
+		var toPoint = ToArea(true);
+		transform.DOMove(toPoint, 1f).OnComplete(() => {
+			ChangeState(EnemyStates.Idle);
+		});
+	}
+
+	public void BossMove(bool toCenter = false)
     {
 		if (!gameObject.activeSelf) return;
 		if (!canMove) return;
 		if(enemyController.checkCurState != EnemyStates.Idle)
         {
 			var newDelay = Random.Range(bossData.moveDelayMin, bossData.moveDelayMax);
-			if (gameObject.activeSelf) Invoke(nameof(BossMove), newDelay);
+			if (gameObject.activeSelf) StartCoroutine(MoveCoroutine(toCenter, newDelay));
 			return;
         }
 		ChangeState(EnemyStates.Move);
-		var toPoint = ToArea();
-		transform.DOMove(toPoint, 1f).OnComplete(() => ChangeState(EnemyStates.Idle));
+		var toPoint = ToArea(toCenter);
+		transform.DOMove(toPoint, 1f).OnComplete(() => { 
+			ChangeState(EnemyStates.Idle); 
+			
+		});
 		var delay = Random.Range(bossData.moveDelayMin, bossData.moveDelayMax);
-		if(gameObject.activeSelf) Invoke(nameof(BossMove), delay);
+		if(gameObject.activeSelf) StartCoroutine(MoveCoroutine(toCenter, delay));
 	}
+
+	public IEnumerator MoveCoroutine(bool toCenter, float delay)
+    {
+		yield return new WaitForSeconds(delay);
+		BossMove(toCenter);
+    }
 
 	private IEnumerator BossShot()
     {
+		yield return new WaitForSeconds(0.5f);
 		yield return new WaitUntil(() => enemyController.checkCurState == EnemyStates.Idle);
 		ChangeState(EnemyStates.Atk);
-		UbhShotCtrl[] componentsInChildren = GetComponentsInChildren<UbhShotCtrl>();
-		UbhShotCtrl[] array = componentsInChildren;
-		foreach (UbhShotCtrl ubhShotCtrl in array)
-		{
-			ubhShotCtrl.StartShotRoutine();
-		}
+		UbhShotCtrl shotCtrl = ChooseAtkPartern();
+		shotCtrl.StartShotRoutine();
 	}
 
 	public void ApplyAttackPartern()
@@ -277,13 +297,19 @@ public class BossController : MonoBehaviour
 		
 		for (var i = 0; i < bossData.listAtkParterns.Count; i++)
         {
-			/*var parternObj = Instantiate(bossData.listAtkParterns[i].prefab, transform);
+            var parternObj = Instantiate(bossData.listAtkParterns[i].prefab, transform);
+			var shotCtrl = parternObj.GetComponent<UbhShotCtrl>();
+			shotCtrl.weight = bossData.listAtkParterns[i].Weight;
+			shotCtrl.phase = bossData.listAtkParterns[i].phase;
+			listShotCtrls.Add(shotCtrl);
 			var baseShot = parternObj.GetComponentInChildren<UbhBaseShot>();
-			if(baseShot != null)
+            if (baseShot != null)
             {
+				baseShot.bossAtkPartern = bossData.listAtkParterns[i];
+
 				baseShot._CallbackReceiver = gameObject;
-				baseShot._CallbackMethod = nameof(BossStopShot);
-            }*/
+                baseShot._CallbackMethod = nameof(BossStopShot);
+            }
         }
     }
 
@@ -291,6 +317,8 @@ public class BossController : MonoBehaviour
 		Debug.Log("BossStopShot");
 		ChangeState(EnemyStates.Idle);
 		BossMove();
+		StopCoroutine("BossShot");
+		StartCoroutine("BossShot");
 	}
 
 	public void ChangeState(EnemyStates state)
@@ -304,5 +332,50 @@ public class BossController : MonoBehaviour
 		var center = ToArea(true);
 		transform.DOMove(center, 1f).OnComplete(() => canMove = false);
 		canMove = false;
+	}
+
+	private UbhShotCtrl ChooseAtkPartern()
+    {
+		var totalWeight = 0;
+		foreach (UbhShotCtrl ubhShotCtrl in listShotCtrls)
+		{
+			if (ubhShotCtrl.phase != curPhase) continue;
+			totalWeight += ubhShotCtrl.weight;
+		}
+		var randomWeight = UnityEngine.Random.Range(1, totalWeight);
+		var select = listShotCtrls[0];
+		var compareWeight = 1;
+		for (var i = 0; i < listShotCtrls.Count; i++)
+        {
+			var shotCtrl = listShotCtrls[i];
+			if (shotCtrl.phase != curPhase) continue;
+			compareWeight += shotCtrl.weight;
+			
+			if(randomWeight/compareWeight < 1)
+            {
+				select = shotCtrl;
+				break;
+            }
+        }
+		foreach (UbhShotCtrl ubhShotCtrl in listShotCtrls)
+		{
+			ubhShotCtrl.weight += 1;
+		}
+		select.weight = 0;
+		return select;
+	}
+
+	public void CheckBossHP(float hp)
+	{
+		var phases = bossData.listPhases;
+		for (var i = 0; i < phases.Count; i++)
+        {
+			var phase = phases[i];
+			if(hp <= phase.hpThreshold)
+            {
+				curPhase = phase.phase;
+				break;
+            }
+        }
 	}
 }

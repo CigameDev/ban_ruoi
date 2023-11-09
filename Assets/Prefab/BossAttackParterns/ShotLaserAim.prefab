@@ -53,6 +53,8 @@ MonoBehaviour:
   _ShotList:
   - _ShotObj: {fileID: 732391068156697971}
     _AfterDelay: 3
+  weight: 0
+  phase: 0
 --- !u!1 &7060720592117538111
 GameObject:
   m_ObjectHideFlags: 0
@@ -183,6 +185,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _BulletPrefab: {fileID: 1790484075533382555, guid: 97c616fcb3a340d4a8a12e70c7729c61, type: 3}
+  _repeat: 3
   _BulletNum: 1
   _BulletSpeed: 20
   _AccelerationSpeed: 0
@@ -195,6 +198,15 @@ MonoBehaviour:
   _AutoReleaseTime: 10
   _CallbackReceiver: {fileID: 0}
   _CallbackMethod: 
+  bossAtkPartern:
+    id: 0
+    parternName: 
+    offTime: 0
+    hpThreshHold: 0
+    Weight: 0
+    prefab: {fileID: 0}
+    phase: 0
+  countShot: 0
   _Angle: 180
   _BetweenDelay: 0.1
   _SetTargetFromTag: 1

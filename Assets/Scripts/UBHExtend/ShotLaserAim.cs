@@ -26,14 +26,27 @@ public class ShotLaserAim : UbhLinearShot
 		{
 			return;
 		}
+
 		AimTarget();
 		if (_TargetTransform == null)
 		{
 			UnityEngine.Debug.LogWarning("Cannot shot because TargetTransform is not set.");
 			return;
 		}
-		//base.Shot(); 
-		if (_Aiming)
+		if(countShot == 0)
+        {
+			var boss = UbhUtil.FindInParents<BossController>(gameObject);
+			boss.BossMove(true);
+		}
+		if (_repeat > 0 && countShot == _repeat)
+		{
+			base.ShotCtrl.StopShotRoutine();
+			aimingLine.SetActive(false);
+			base.TriggerCallback();
+			return;
+		}
+			//base.Shot(); 
+			if (_Aiming)
 		{
 			StartCoroutine(AimingCoroutine());
 		}
@@ -66,5 +79,6 @@ public class ShotLaserAim : UbhLinearShot
 		yield return new WaitForSeconds(0.3f);
 		aimingLine.SetActive(false);
 		base.Shot();
+		countShot++;
 	}
 }

@@ -21,11 +21,11 @@ public class ShotLaserSweep : UbhLinearShot
 
 	private SpriteRenderer enemyRenderer;
 
-	private int shotCount = 0;
-
 	public Transform startPoint;
 
 	public Transform endPoint;
+
+	public BossController boss;
 
 	protected override void Awake()
 	{
@@ -40,11 +40,29 @@ public class ShotLaserSweep : UbhLinearShot
 		}
 		enemy = FindInParents<EnemyController>(gameObject);
 		enemyRenderer = enemy.GetComponentInChildren<SpriteRenderer>();
-		AimTarget();
 		
-		//base.Shot(); 
+        if (countShot == 0)
+        {
+			boss = enemy.GetComponent<BossController>();
+			boss.BossMoveToCenter();
+			boss.canMove = false;
+			boss.transform.SetEulerAnglesZ(0);
+			aimingLine.SetActive(false);
+			AimTarget();
+		}
+		if (_repeat > 1 && countShot == _repeat)
+		{
+			base.ShotCtrl.StopShotRoutine();
+			aimingLine.SetActive(false);
 
-		if (_Aiming)
+			_Shooting = false;
+			boss.canMove = true;
+			base.TriggerCallback();
+			return;
+		}
+			//base.Shot(); 
+
+			if (_Aiming)
 		{
 			StartCoroutine(AimingCoroutine());
 		}
@@ -53,7 +71,7 @@ public class ShotLaserSweep : UbhLinearShot
 	private void AimTarget()
 	{
 		var target = startPoint;
-		if (shotCount % 2 == 1) target = endPoint;
+		if (countShot % 2 == 1) target = endPoint;
 		_Angle = UbhUtil.GetAngleFromTwoPosition(base.transform, target, base.ShotCtrl._AxisMove);
 
 		//enemy.transform.SetEulerAnglesZ(_Angle);
@@ -64,6 +82,7 @@ public class ShotLaserSweep : UbhLinearShot
 
 	private IEnumerator AimingCoroutine()
 	{
+		yield return new WaitUntil(()=>enemy.checkCurState == EnemyStates.Idle);
 		float selfFrameCnt = 0;
 		while (_Aiming && selfFrameCnt <= 0.7f)
 		{
@@ -74,7 +93,7 @@ public class ShotLaserSweep : UbhLinearShot
 		yield return new WaitForSeconds(0.3f);
 		aimingLine.SetActive(false);
 		StartCoroutine(ShotCoroutine());
-		shotCount++;
+		
 	}
 
 	private IEnumerator ShotCoroutine()
@@ -110,7 +129,7 @@ public class ShotLaserSweep : UbhLinearShot
 				//ShotBullet(bullet, _BulletSpeed, _Angle);
 				var start = startPoint;
 				var end = endPoint;
-				if (shotCount % 2 == 1) {
+				if (countShot % 2 == 1) {
 					start = endPoint;
 					end = startPoint;
 				}
@@ -132,6 +151,7 @@ public class ShotLaserSweep : UbhLinearShot
 				if (enemyRenderer != null) enemyRenderer.transform.SetEulerAnglesZ(0);
 			}
 			FinishedShot();
+			countShot++;
 		}
 	}
 

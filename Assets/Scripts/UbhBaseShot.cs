@@ -6,6 +6,8 @@ public abstract class UbhBaseShot : UbhMonoBehaviour
 {
 	public GameObject _BulletPrefab;
 
+	public int _repeat = 0;
+
 	public int _BulletNum = 10;
 
 	public float _BulletSpeed = 2f;
@@ -33,6 +35,10 @@ public abstract class UbhBaseShot : UbhMonoBehaviour
 	private UbhShotCtrl _ShotCtrl;
 
 	protected bool _Shooting;
+
+	public BossAtkPartern bossAtkPartern;
+
+	public int countShot = 0;
 
 	protected UbhShotCtrl ShotCtrl
 	{
@@ -81,11 +87,19 @@ public abstract class UbhBaseShot : UbhMonoBehaviour
 
 	protected void FinishedShot()
 	{
-		if (_CallbackReceiver != null && !string.IsNullOrEmpty(_CallbackMethod))
+		/*if (_CallbackReceiver != null && !string.IsNullOrEmpty(_CallbackMethod) && _repeat <= 1)
+		{
+			_CallbackReceiver.SendMessage(_CallbackMethod, SendMessageOptions.DontRequireReceiver);
+		}*/
+		_Shooting = false;
+	}
+
+	public void TriggerCallback()
+    {
+		if (_CallbackReceiver != null && !string.IsNullOrEmpty(_CallbackMethod) && countShot >= _repeat)
 		{
 			_CallbackReceiver.SendMessage(_CallbackMethod, SendMessageOptions.DontRequireReceiver);
 		}
-		_Shooting = false;
 	}
 
 	protected UbhBullet GetBullet(Vector3 position, Quaternion rotation, bool forceInstantiate = false,GameObject prefab = null)

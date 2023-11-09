@@ -56,7 +56,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 703333476414106933}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.65, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -86,6 +86,8 @@ MonoBehaviour:
   _ShotList:
   - _ShotObj: {fileID: 7405857251449674273}
     _AfterDelay: 3
+  weight: 0
+  phase: 0
 --- !u!1 &5009989184214103729
 GameObject:
   m_ObjectHideFlags: 0
@@ -247,6 +249,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _BulletPrefab: {fileID: 7804465453814468892, guid: 88b886e5a8f3a8a4f836c35db92a143d, type: 3}
+  _repeat: 2
   _BulletNum: 1
   _BulletSpeed: 2
   _AccelerationSpeed: 0
@@ -259,6 +262,15 @@ MonoBehaviour:
   _AutoReleaseTime: 10
   _CallbackReceiver: {fileID: 0}
   _CallbackMethod: 
+  bossAtkPartern:
+    id: 0
+    parternName: 
+    offTime: 0
+    hpThreshHold: 0
+    Weight: 0
+    prefab: {fileID: 0}
+    phase: 0
+  countShot: 0
   _Angle: 180
   _BetweenDelay: 0.1
   _SetTargetFromTag: 1
@@ -269,3 +281,4 @@ MonoBehaviour:
   stopLaser: 0.5
   startPoint: {fileID: 3714680567235364860}
   endPoint: {fileID: 8525811975385710535}
+  boss: {fileID: 0}

@@ -14,6 +14,7 @@ public class BossData:EnemyData
     public float moveDelayMin = 0.5f;
     public float moveDelayMax = 2f;
     public List<BossAtkPartern> listAtkParterns;
+    public List<BossPhase> listPhases;
     public float recoverHPMultiply = 0.5f;
     
 }
@@ -27,6 +28,7 @@ public class BossAtkPartern
     public float hpThreshHold;
     public int Weight;
     public GameObject prefab;
+    public PhaseName phase;
 }
 
 [Serializable] 
@@ -38,4 +40,24 @@ public class EnemyData
     public GameObject prefab;
     public Sprite avatar;
     public bool isBoss;
+}
+
+[Serializable]
+
+public class BossPhase
+{
+    public PhaseName phase;
+    public float hpThreshold;
+    public Sprite sprite;
+}
+
+[Serializable]
+
+public enum PhaseName
+{
+    Phase1,
+    Phase2,
+    Phase3,
+    Phase4,
+    Phase5
 }

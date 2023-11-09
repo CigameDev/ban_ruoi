@@ -34,7 +34,13 @@ public class CallMinions : UbhBaseShot
 			}
 			_Shooting = true;
 			MessageDispatcher.SendMessage(EventsMessages.CALL_MINIONS);
+			
 			FinishedShot();
+			if (bossAtkPartern != null && bossAtkPartern.offTime > 0)
+			{
+				yield return new WaitForSeconds(bossAtkPartern.offTime);
+			}
+			TriggerCallback();
 		}
 	}
 }

@@ -31,11 +31,14 @@ public class MissileProjectile : UbhBullet
 		}
 		float selfTimeCount = 0f;
 		float selfFrameCnt = 0f;
-		var target = FindTarget();
-        if (isEnemyMissle)
+		Vector3 target = new Vector3(0, 100f, 0);
+		if (isEnemyMissle)
         {
 			target = FindPlayerTarget();
 			curvePointOffset = new Vector3(-2f, 2f, 0);
+		} else
+        {
+			target = FindTarget();
 		}
 		if (target.x < 0)
 		{

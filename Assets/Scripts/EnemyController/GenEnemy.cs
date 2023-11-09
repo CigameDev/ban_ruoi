@@ -399,7 +399,7 @@ public class GenEnemy : MonoBehaviour
         
         yield return new WaitUntil(() => {
 			if (listEnemies.Count <= 0) return true;
-			while (listEnemies.FindIndex(e => e.isAttaking == true) > -1 && listEnemies.Find(e => e.checkCurState == EnemyStates.Move) != null)
+			while (listEnemies.FindIndex(e => e.isAttaking == true) > -1)
             {
 				return false;
             }
@@ -410,7 +410,7 @@ public class GenEnemy : MonoBehaviour
 		for (var i = 0; i < numAtk; i++)
 		{
 			var rand = enemyRandom.Next(0, listEnemies.Count);
-			listEnemies[rand].Attack(partern);
+			if(listEnemies.Count > 0) listEnemies[rand].Attack(partern);
 		}
 		StopCoroutine("StartAttack");
         StartCoroutine("StartAttack");
@@ -557,13 +557,15 @@ public class GenEnemy : MonoBehaviour
 	public void OnCallMinions(IMessage msg)
     {
 		var paths = waveData.paths;
-		
+		DestroyAllMinions();
 		for (var i = 0; i < paths.Count; i++)
 		{
 			var path = paths[i];
 			if (!path.isMinions) continue;
 			StartCoroutine(SetupEnemyPreview(path));
 		}
+		StopCoroutine("StartAttack");
+		StartCoroutine("MinionAttack");
 	}
 
 	private Vector3 GetReinforcementSpawnPoint(EnemyCell cell, int index)
@@ -580,4 +582,55 @@ public class GenEnemy : MonoBehaviour
 		}
 		return new Vector3(posX, posY, 0);
     }
+
+	public void DestroyAllMinions()
+    {
+		for (var i = listEnemies.Count - 1; i >= 0; i--)
+		{
+			var enemy = listEnemies[i];
+			if (!enemy.isBoss)
+			{
+				enemy._Hp = 0;
+				enemy.EnemyDie();
+			}
+		}
+	}
+
+	private IEnumerator MinionAttack() {
+		while (listEnemies.Count > 0)
+		{
+			var countdown = 1f;
+			yield return new WaitForSeconds(countdown);
+			if (listEnemies.Count <= 0) yield break;
+
+			yield return new WaitUntil(() =>
+			{
+				if (listEnemies.Count <= 0) return true;
+				while (listEnemies.FindIndex(e => e.isAttaking == true) > -1)
+				{
+					return false;
+				}
+				return true;
+			});
+			System.Random enemyRandom = new System.Random();
+
+			
+			if (listEnemies.Count > 0)
+			{
+				var rand = enemyRandom.Next(0, listEnemies.Count - 1);
+				var enemy = listEnemies[rand];
+				if (enemy.isBoss)
+				{
+					StopCoroutine("MinionAttack");
+					StartCoroutine("MinionAttack");
+					yield break;
+				}
+				else
+				{
+					enemy.MinionAttack();
+				}
+			}
+			yield return 0;
+		}
+	}
 }

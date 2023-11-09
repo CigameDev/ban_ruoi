@@ -193,7 +193,7 @@ namespace Game02ToolEditor
 
         public void SetDefaultMap()
         {
-            _mapData = _maps.maps.Find(m => m.waveIds.Count > 0);
+            _mapData = _maps.maps.Find(m => m.waveIds.Count > 0 && m.id == 0);
         }
 
     }

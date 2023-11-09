@@ -33,22 +33,125 @@ MonoBehaviour:
       hpThreshHold: 1
       Weight: 3
       prefab: {fileID: 6706012494411620875, guid: 31622bd096263aa43a9c9b53fbebadac, type: 3}
+      phase: 0
     - id: 2
       parternName: Rocket barrage
-      offTime: 30
+      offTime: 3
       hpThreshHold: 1
       Weight: 3
       prefab: {fileID: 6663297398968653222, guid: f8b98a2dd88d858468aa7db37c1f8c64, type: 3}
+      phase: 0
     - id: 3
       parternName: ' Bullet blossom'
       offTime: 3
       hpThreshHold: 1
       Weight: 3
       prefab: {fileID: 703333476414106933, guid: ac84c6f4011a824458288e23417d1561, type: 3}
+      phase: 0
+    listPhases: []
+    recoverHPMultiply: 0.5
+  - id: 1
+    name: Mini Boss 2 - X mind
+    prefab: {fileID: 1790484075533382497, guid: 862cdc604fc802c4da1aa410ba30af7a, type: 3}
+    avatar: {fileID: 0}
+    isBoss: 1
+    moveAreaWidth: 5
+    moveAreaHeight: 5
+    moveAreaStart: {x: -2.5, y: 0, z: 0}
+    moveMin: 0.5
+    moveMax: 2
+    moveDuration: 1
+    moveDelayMin: 0.5
+    moveDelayMax: 2
+    listAtkParterns:
+    - id: 0
+      parternName: Telekinesis
+      offTime: 3
+      hpThreshHold: 100
+      Weight: 2
+      prefab: {fileID: 703333476414106933, guid: 184250f398e1ccd4db62c43fd426e183, type: 3}
+      phase: 0
     - id: 1
+      parternName: Spiral wave
+      offTime: 4
+      hpThreshHold: 100
+      Weight: 3
+      prefab: {fileID: 7146700695005965101, guid: 5c30caea00809384f9506d764c69674a, type: 3}
+      phase: 0
+    - id: 2
+      parternName: Psy wave
+      offTime: 2
+      hpThreshHold: 100
+      Weight: 3
+      prefab: {fileID: 703333476414106933, guid: 5beda58431d7f3a4dba2c48714dd7a67, type: 3}
+      phase: 0
+    - id: 3
       parternName: Summon swarm
-      offTime: 1.5
-      hpThreshHold: 0.5
+      offTime: 3
+      hpThreshHold: 100
       Weight: 1
       prefab: {fileID: 703333476414106933, guid: b3ef8f2166388e0449dc5b3bb4c8743e, type: 3}
+      phase: 0
+    listPhases: []
+    recoverHPMultiply: 0.5
+  - id: 3
+    name: 'Boss 1- Laser eye  '
+    prefab: {fileID: 1790484075533382497, guid: 862cdc604fc802c4da1aa410ba30af7a, type: 3}
+    avatar: {fileID: 0}
+    isBoss: 1
+    moveAreaWidth: 5
+    moveAreaHeight: 5
+    moveAreaStart: {x: -2.5, y: 0, z: 0}
+    moveMin: 0.5
+    moveMax: 2
+    moveDuration: 1
+    moveDelayMin: 0.5
+    moveDelayMax: 2
+    listAtkParterns:
+    - id: 0
+      parternName: Sonic wave
+      offTime: 5
+      hpThreshHold: 100
+      Weight: 3
+      prefab: {fileID: 703333476414106933, guid: bf159d9799fbb3d4b88f72a7de35059c, type: 3}
+      phase: 0
+    - id: 1
+      parternName: Laser beam
+      offTime: 5
+      hpThreshHold: 100
+      Weight: 3
+      prefab: {fileID: 703333476414106933, guid: 1ac1fd4d1ec8a384181b00a8355f42f7, type: 3}
+      phase: 0
+    - id: 2
+      parternName: Laser shoot
+      offTime: 30
+      hpThreshHold: 100
+      Weight: 3
+      prefab: {fileID: 703333476414106933, guid: 1caf9463b3498c34fb8c34ef0f42af7d, type: 3}
+      phase: 0
+    - id: 3
+      parternName: Dash and chop
+      offTime: 40
+      hpThreshHold: 50
+      Weight: 3
+      prefab: {fileID: 703333476414106933, guid: 38597b000660b8945ab5151626915b9c, type: 3}
+      phase: 1
+    - id: 4
+      parternName: Laser sweep
+      offTime: 15
+      hpThreshHold: 50
+      Weight: 3
+      prefab: {fileID: 703333476414106933, guid: e22c2d3aa8d16b547a7c8a733b08fa13, type: 3}
+      phase: 1
+    - id: 5
+      parternName: Scream
+      offTime: 5
+      hpThreshHold: 50
+      Weight: 3
+      prefab: {fileID: 703333476414106933, guid: 2d5becc226ae83e47bdee60f345ce652, type: 3}
+      phase: 1
+    listPhases:
+    - phase: 1
+      hpThreshold: 50
+      sprite: {fileID: 0}
     recoverHPMultiply: 0.5

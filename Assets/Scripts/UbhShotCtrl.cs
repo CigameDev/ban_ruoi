@@ -28,6 +28,10 @@ public class UbhShotCtrl : UbhMonoBehaviour
 
 	private bool _Shooting;
 
+	public int weight;
+
+	public PhaseName phase;
+
 	private IEnumerator Start()
 	{
 		if (_StartOnAwake)

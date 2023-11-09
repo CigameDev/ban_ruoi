@@ -87,6 +87,8 @@ public class Manager : MonoBehaviour
 		baseDamage = 1f;
 	}
 
+	
+
 	public AbilityItem RandomAbility()
 	{
 		double low = 0.4f;
