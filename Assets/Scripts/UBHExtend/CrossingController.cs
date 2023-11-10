@@ -39,6 +39,7 @@ public class CrossingController : AtkParternController
                 shotInfo._AfterDelay = settings.fireRateCrossing;
             }
         }
+        bulletSlotLinear._ShotList[0]._AfterDelay = settings.fireRateCrossing;
     }
 
     // Update is called once per frame

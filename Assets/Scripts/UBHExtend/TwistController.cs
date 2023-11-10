@@ -73,21 +73,17 @@ public class TwistController : AtkParternController
             default:
                 bulletSlot1.gameObject.SetActive(true);
                 bulletSlot2.gameObject.SetActive(true);
-                bulletSlot3.gameObject.SetActive(false);
-                bulletSlot4.gameObject.SetActive(false);
-                bulletSlot5.gameObject.SetActive(false);
-                break;
-            case 2:
                 bulletSlot3.gameObject.SetActive(true);
                 bulletSlot4.gameObject.SetActive(false);
                 bulletSlot5.gameObject.SetActive(false);
                 break;
-            case 3:
+            
+            case 2:
                 bulletSlot3.gameObject.SetActive(true);
                 bulletSlot4.gameObject.SetActive(true);
                 bulletSlot5.gameObject.SetActive(true);
                 break;
-            case 4:
+            case 3:
                 bulletSlot3.gameObject.SetActive(true);
                 bulletSlot4.gameObject.SetActive(true);
                 bulletSlot5.gameObject.SetActive(true);
@@ -95,7 +91,7 @@ public class TwistController : AtkParternController
                 ETwistShot2.SetBulletPrefab(bulletMediumL);
                 break;
 
-            case 5:
+            case 4:
                 bulletSlot3.gameObject.SetActive(true);
                 bulletSlot4.gameObject.SetActive(true);
                 bulletSlot5.gameObject.SetActive(true);
@@ -104,7 +100,7 @@ public class TwistController : AtkParternController
                 ETwistShot3.SetBulletPrefab(bulletMediumR);
                 ETwistShot4.SetBulletPrefab(bulletMediumL);
                 break;
-            case 6:
+            case 5:
                 bulletSlot3.gameObject.SetActive(true);
                 bulletSlot4.gameObject.SetActive(true);
                 bulletSlot5.gameObject.SetActive(true);
@@ -115,7 +111,20 @@ public class TwistController : AtkParternController
                 ETwistShot4.SetBulletPrefab(bulletMediumL);
                 break;
 
-            case 7:
+            case 6:
+                linearShot.SetBulletPrefab(bulletMediumLinear);
+                ETwistShot1.SetBulletPrefab(bulletMediumR);
+                ETwistShot2.SetBulletPrefab(bulletMediumL);
+                ETwistShot3.SetBulletPrefab(bulletMediumR);
+                ETwistShot4.SetBulletPrefab(bulletMediumL);
+                bulletSlot2.gameObject.SetActive(true);
+                bulletSlot3.gameObject.SetActive(true);
+                bulletSlot4.gameObject.SetActive(true);
+                bulletSlot5.gameObject.SetActive(true);
+                bulletSlot6.gameObject.SetActive(true);
+                bulletSlot7.gameObject.SetActive(true);
+                break;
+            case 7: // TODO: update sau
                 linearShot.SetBulletPrefab(bulletMediumLinear);
                 ETwistShot1.SetBulletPrefab(bulletMediumR);
                 ETwistShot2.SetBulletPrefab(bulletMediumL);

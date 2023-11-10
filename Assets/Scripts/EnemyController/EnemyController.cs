@@ -663,6 +663,7 @@ public class EnemyController : BaseEnemy
 
 		var enemyCell = listEnemyCells[enemyPos];
 		transform.SetParent(enemyCell.transform);
+		base.transform.DOLocalRotate(new Vector3(0,0,0),0);
 		var tween = base.transform.DOLocalMove(Vector3.zero, speed).SetEase(Ease.Linear).OnComplete(EnemyIdle);
 
 		if (formations.Count > 1 && i < formations.Count - 1)
@@ -740,14 +741,16 @@ public class EnemyController : BaseEnemy
 	}
 
 	public void Attack(AttackPartern partern) {
-		isAttaking = true;
+		
 		if ( !_pathData.isLoop && checkCurState == EnemyStates.Move || !_pathData.isLoop && checkCurState == EnemyStates.Atk) return;
+		isAttaking = true;
 		ChangeState(atkState);
 		if (gameObject == null || !gameObject.activeSelf) return;
 		switch (partern.name)
         {
 			case AttackParternName.Shoot:
 				shooter.Spawn(objectPool, base.transform.position);
+				ChangeState(idleState);
 				isAttaking = false;
 				break;
 			case AttackParternName.Charge:

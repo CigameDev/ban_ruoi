@@ -116,6 +116,7 @@ public class PlaneController : MonoBehaviour
 
 	private float crashDamage;
 
+
 	public static PlaneController Instance
 	{
 		get;
@@ -453,7 +454,8 @@ public class PlaneController : MonoBehaviour
                 {
                     if (canShoot) ubhShotCtrl.StartShotRoutine();
                     else ubhShotCtrl.StopShotRoutine();
-                }
+
+				}
             }
             else
             {
@@ -686,7 +688,19 @@ public class PlaneController : MonoBehaviour
 		crashDamage = settings.crashDamage;	
 		var enemySettings = GameServiceManager.Instance.enemySettings;
 		enemyDmg = enemySettings.baseDamage;
-	}
+
+		var atkParternSettings = GameServiceManager.Instance.atkParternSettings;
+		GameObject[] lvPlayers = LvPlayers;
+		foreach (GameObject gameObject in lvPlayers)
+        {
+            UbhShotCtrl[] componentsInChildren = gameObject.GetComponentsInChildren<UbhShotCtrl>();
+            UbhShotCtrl[] array = componentsInChildren;
+            foreach (UbhShotCtrl ubhShotCtrl in array)
+            {
+                ubhShotCtrl._ShotList[0]._AfterDelay = atkParternSettings.fireRateNormal;
+            }
+        }
+    }
 }
 
 
