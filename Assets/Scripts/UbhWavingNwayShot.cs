@@ -23,6 +23,11 @@ public class UbhWavingNwayShot : UbhBaseShot
 	protected override void Awake()
 	{
 		base.Awake();
+		
+	}
+
+	private void Start()
+	{
 		if (bossAtkPartern != null)
 		{
 			_WayNum = bossAtkPartern.shotCtrlSetting.wayNum;

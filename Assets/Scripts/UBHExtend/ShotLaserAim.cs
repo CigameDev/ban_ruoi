@@ -22,6 +22,11 @@ public class ShotLaserAim : UbhLinearShot
 	protected override void Awake()
 	{
 		base.Awake();
+		
+	}
+
+    private void Start()
+    {
 		if (bossAtkPartern != null)
 		{
 			aimTime = bossAtkPartern.shotCtrlSetting.aimTime;
@@ -29,7 +34,7 @@ public class ShotLaserAim : UbhLinearShot
 		}
 	}
 
-	public override void Shot()
+    public override void Shot()
 	{
 		if (_Shooting)
 		{

@@ -16,6 +16,11 @@ public class ShotLaser : UbhBaseShot
 	protected override void Awake()
 	{
 		base.Awake();
+		
+	}
+
+    private void Start()
+    {
 		if (bossAtkPartern != null)
 		{
 			_BetweenDelay = bossAtkPartern.shotCtrlSetting.delayBetweenWave;
@@ -23,7 +28,7 @@ public class ShotLaser : UbhBaseShot
 		}
 	}
 
-	public override void Shot()
+    public override void Shot()
 	{
 		enemy = FindInParents<EnemyController>(gameObject);
 		StartCoroutine(ShotCoroutine());

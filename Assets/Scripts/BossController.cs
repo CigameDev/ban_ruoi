@@ -309,7 +309,7 @@ public class BossController : MonoBehaviour
 			var shotCtrlSetting = bossData.listAtkParterns[i].shotCtrlSetting;
 			foreach (ShotInfo shotInfo in shotCtrl._ShotList)
             {
-				shotInfo._AfterDelay = bossData.listAtkParterns[i].shotCtrlSetting.delayAfterShot;
+				//shotInfo._AfterDelay = bossData.listAtkParterns[i].shotCtrlSetting.delayAfterShot;
 				shotInfo._ShotObj._repeat = shotCtrlSetting.repeat;
 				shotInfo._ShotObj._BulletNum = shotCtrlSetting.bulletNumb;
 				shotInfo._ShotObj._BulletSpeed = shotCtrlSetting.bulletSpeed;
