@@ -65,12 +65,21 @@ MonoBehaviour:
     hpThreshHold: 0
     Weight: 0
     prefab: {fileID: 0}
+    phase: 0
+    shotCtrlSetting:
+      rid: -2
+  countShot: 0
   _WayNum: 4
   _WaveCenterAngle: 180
   _WaveRangeSize: 20
   _WaveSpeed: 0.5
   _BetweenAngle: 5
   _NextLineDelay: 0.15
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!1 &6706012494411620875
 GameObject:
   m_ObjectHideFlags: 0
@@ -81,6 +90,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6706012494394844599}
   - component: {fileID: 6706012516708541694}
+  - component: {fileID: 4382376637477319985}
   m_Layer: 10
   m_Name: ShotWaving4Ways
   m_TagString: 
@@ -125,3 +135,23 @@ MonoBehaviour:
   - _ShotObj: {fileID: 7435856983329500284}
     _AfterDelay: 4
   weight: 0
+  phase: 0
+--- !u!114 &4382376637477319985
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6706012494411620875}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 559aea3b3f60a1341abe0b1c987df6fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  settings:
+    delayAfterShot: 0
+    bulletNumb: 0
+    bulletSpeed: 0
+    repeat: 0
+    delayBetweenWave: 0
+    waveNum: 0

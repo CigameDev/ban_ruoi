@@ -311,4 +311,9 @@ public class LaserBeam : MonoBehaviour
     {
 		Gizmos.DrawLine(transform.position, direction);
 	}
+
+	public void UpdatePower(float dmg)
+    {
+		power = dmg;
+    }
 }

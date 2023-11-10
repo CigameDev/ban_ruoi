@@ -40,6 +40,8 @@ public abstract class UbhBaseShot : UbhMonoBehaviour
 
 	public int countShot = 0;
 
+	public float damage;
+
 	protected UbhShotCtrl ShotCtrl
 	{
 		get

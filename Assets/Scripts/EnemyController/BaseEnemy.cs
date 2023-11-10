@@ -55,14 +55,14 @@ public class BaseEnemy : MonoBehaviour
     {
         currentEffects.Add(WeaponEffect.Slow);
         speedMultiplier = 0.5f;
-        _spriteRenderer.color = new Color(255, 240, 0, 255);
+        if (_spriteRenderer != null) _spriteRenderer.color = new Color(255, 240, 0, 255);
     }
 
     public virtual void TakeRadiantEffect()
     {
         currentEffects.Add(WeaponEffect.Radiant);
         dmgMultiplier = 0.5f;
-        _spriteRenderer.color = new Color(255, 240, 0, 255);
+        if (_spriteRenderer != null) _spriteRenderer.color = new Color(255, 240, 0, 255);
         Debug.Log("RadiantEffect is Taken");
     }
 
@@ -72,7 +72,7 @@ public class BaseEnemy : MonoBehaviour
         currentEffects.Add(WeaponEffect.Corrosive);
         dmgOvertime = 1f;
         StartCoroutine("StartCorrosiveDmg");
-        _spriteRenderer.color = Color.green;
+        if(_spriteRenderer != null) _spriteRenderer.color = Color.green;
         Debug.Log("CorrosiveEffect is Taken");
     }
 

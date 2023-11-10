@@ -124,7 +124,7 @@ public class EnemyController : BaseEnemy
 			enemyCollider = GetComponent<Collider2D>();
 		}
 		enemyCollider.enabled = true;
-		genEnemy = base.transform.GetComponentInParent<GenEnemy>();
+		genEnemy = UbhUtil.FindInParents<GenEnemy>(gameObject);
 		if (!isChildOfBoss)
 		{
 			
@@ -260,6 +260,7 @@ public class EnemyController : BaseEnemy
 		} else if (_Hp <= 0f && isBoss)
         {
 			bossController.Die();
+			genEnemy.DestroyAllMinions();
         }
 		MessageDispatcher.SendMessage(this, EventsMessages.ON_ENEMY_DIE, transform, 0f);
 		ResetAllEffect();

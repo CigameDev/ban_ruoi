@@ -85,7 +85,7 @@ public class CreateEdge : MonoBehaviour
 
 		float currentAspectRatio = (float)Screen.height / (float)Screen.width;
 		float multipleRatio = 1;
-
+		Debug.Log($"{Screen.height } {Screen.width}");
 		if (currentAspectRatio > aspectRatioDesign)
 		{
 			multipleRatio = Screen.height / 1920f;
@@ -95,6 +95,6 @@ public class CreateEdge : MonoBehaviour
 			multipleRatio = Screen.width / 1080f;
 		}
 
-		Camera.main.orthographicSize = multipleRatio * orthographicStartSize;
+		if(multipleRatio > 1) Camera.main.orthographicSize = multipleRatio * orthographicStartSize;
 	}
 }

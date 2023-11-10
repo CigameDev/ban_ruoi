@@ -27,9 +27,18 @@ public class ShotLaserSweep : UbhLinearShot
 
 	public BossController boss;
 
+	public float sweapSpeed = 0.25f;
+
+	public float aimTime = 0.7f;
+
 	protected override void Awake()
 	{
 		base.Awake();
+		if (bossAtkPartern != null)
+		{
+			aimTime = bossAtkPartern.shotCtrlSetting.aimTime;
+			sweapSpeed = bossAtkPartern.shotCtrlSetting.laserSweepSpeed;
+		}
 	}
 
 	public override void Shot()
@@ -84,7 +93,7 @@ public class ShotLaserSweep : UbhLinearShot
 	{
 		yield return new WaitUntil(()=>enemy.checkCurState == EnemyStates.Idle);
 		float selfFrameCnt = 0;
-		while (_Aiming && selfFrameCnt <= 0.7f)
+		while (_Aiming && selfFrameCnt <= aimTime)
 		{
 			AimTarget();
 			selfFrameCnt += UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime;
@@ -123,6 +132,8 @@ public class ShotLaserSweep : UbhLinearShot
 
 				bullet.transform.SetParent(enemyRenderer.transform);
 				var laser = bullet.GetComponent<LaserBeam>();
+				var dmg = bossAtkPartern.shotCtrlSetting.dmgMultiply * damage;
+				laser.UpdatePower(dmg);
 				//laser.transform.SetEulerAnglesZ(180);
 				laser.gameObject.SetActive(true);
 				laser.actvieLaser();
@@ -142,7 +153,7 @@ public class ShotLaserSweep : UbhLinearShot
 					var angle = GetZangleFromTwoPosition(base.transform.position, target);
 					transform.SetEulerAnglesZ(angle);
 					if (enemyRenderer != null) enemyRenderer.transform.SetEulerAnglesZ(angle + 180);
-					selfTimeCount += UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime * 0.25f;
+					selfTimeCount += UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime * sweapSpeed;
 					yield return 0;
 				}
 				yield return new WaitUntil(() => Mathf.Abs(transform.eulerAngles.z - Mathf.Abs(_Angle)) < 30);

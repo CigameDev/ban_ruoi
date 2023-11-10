@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using System;
+using Sirenix.Serialization;
 
 [Serializable]
 public class BossData:EnemyData
@@ -29,6 +30,7 @@ public class BossAtkPartern
     public int Weight;
     public GameObject prefab;
     public PhaseName phase;
+    public ShotCtrlSetting shotCtrlSetting;
 }
 
 [Serializable] 
@@ -40,6 +42,8 @@ public class EnemyData
     public GameObject prefab;
     public Sprite avatar;
     public bool isBoss;
+    public int hp;
+    public float damage;
 }
 
 [Serializable]
@@ -60,4 +64,25 @@ public enum PhaseName
     Phase3,
     Phase4,
     Phase5
+}
+
+[Serializable] 
+
+public class ShotCtrlSetting
+{
+    public float delayAfterShot;
+    public int bulletNumb;
+    public float bulletSpeed;
+    public int repeat;
+    public float delayBetweenWave;
+    public int wayNum;
+    public float betweenAngle;
+    public float shiftAngle;
+    public float dmgMultiply;
+    [Header("Missile")]
+    public float missileSpeed;
+    [Header("Laser")]
+    public float aimTime;
+    public float laserDuration;
+    public float laserSweepSpeed;
 }

@@ -23,6 +23,12 @@ public class UbhWavingNwayShot : UbhBaseShot
 	protected override void Awake()
 	{
 		base.Awake();
+		if (bossAtkPartern != null)
+		{
+			_WayNum = bossAtkPartern.shotCtrlSetting.wayNum;
+			_BetweenAngle = bossAtkPartern.shotCtrlSetting.betweenAngle;
+			_NextLineDelay = bossAtkPartern.shotCtrlSetting.delayBetweenWave;
+		}
 	}
 
 	public override void Shot()

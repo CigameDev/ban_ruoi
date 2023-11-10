@@ -3583,6 +3583,7 @@ GameObject:
   - component: {fileID: 1790484075852149373}
   - component: {fileID: 1790484077596979858}
   - component: {fileID: 1790484076875559559}
+  - component: {fileID: 1790484077596979859}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -6159,6 +6160,14 @@ MonoBehaviour:
     Weight: 0
     prefab: {fileID: 0}
     phase: 0
+    shotCtrlSetting:
+      delayAfterShot: 0
+      bulletNumb: 0
+      bulletSpeed: 0
+      repeat: 0
+      delayBetweenWave: 0
+      waveNum: 0
+      shiftAngle: 0
   countShot: 0
   _Angle: 0
   _BetweenDelay: 0.15
@@ -7127,6 +7136,14 @@ MonoBehaviour:
     Weight: 0
     prefab: {fileID: 0}
     phase: 0
+    shotCtrlSetting:
+      delayAfterShot: 0
+      bulletNumb: 0
+      bulletSpeed: 0
+      repeat: 0
+      delayBetweenWave: 0
+      waveNum: 0
+      shiftAngle: 0
   countShot: 0
   _Angle: 0
   _BetweenDelay: 0.15
@@ -7731,6 +7748,14 @@ MonoBehaviour:
     Weight: 0
     prefab: {fileID: 0}
     phase: 0
+    shotCtrlSetting:
+      delayAfterShot: 0
+      bulletNumb: 0
+      bulletSpeed: 0
+      repeat: 0
+      delayBetweenWave: 0
+      waveNum: 0
+      shiftAngle: 0
   countShot: 0
   _Angle: 0
   _BetweenDelay: 0.15
@@ -8539,6 +8564,14 @@ MonoBehaviour:
     Weight: 0
     prefab: {fileID: 0}
     phase: 0
+    shotCtrlSetting:
+      delayAfterShot: 0
+      bulletNumb: 0
+      bulletSpeed: 0
+      repeat: 0
+      delayBetweenWave: 0
+      waveNum: 0
+      shiftAngle: 0
   countShot: 0
   _Angle: 0
   _BetweenDelay: 0.15
@@ -9727,6 +9760,14 @@ MonoBehaviour:
     Weight: 0
     prefab: {fileID: 0}
     phase: 0
+    shotCtrlSetting:
+      delayAfterShot: 0
+      bulletNumb: 0
+      bulletSpeed: 0
+      repeat: 0
+      delayBetweenWave: 0
+      waveNum: 0
+      shiftAngle: 0
   countShot: 0
   _WayNum: 5
   _CenterAngle: 0
@@ -10175,6 +10216,14 @@ MonoBehaviour:
     Weight: 0
     prefab: {fileID: 0}
     phase: 0
+    shotCtrlSetting:
+      delayAfterShot: 0
+      bulletNumb: 0
+      bulletSpeed: 0
+      repeat: 0
+      delayBetweenWave: 0
+      waveNum: 0
+      shiftAngle: 0
   countShot: 0
   _Angle: 0
   _BetweenDelay: 0.15
@@ -10212,6 +10261,14 @@ MonoBehaviour:
     Weight: 0
     prefab: {fileID: 0}
     phase: 0
+    shotCtrlSetting:
+      delayAfterShot: 0
+      bulletNumb: 0
+      bulletSpeed: 0
+      repeat: 0
+      delayBetweenWave: 0
+      waveNum: 0
+      shiftAngle: 0
   countShot: 0
   _Angle: 0
   _BetweenDelay: 0.15
@@ -10382,6 +10439,21 @@ Behaviour:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1790484075533382149}
   m_Enabled: 0
+--- !u!114 &1790484077596979859
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1790484075533382149}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70b44ebb9900a3743ba7a1c65283d6ef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ReferenceResolution: {x: 1080, y: 1920}
+  Mode: 2
+  MatchWidthOrHeight: 0.5
 --- !u!198 &1790484078838493844
 ParticleSystem:
   m_ObjectHideFlags: 0

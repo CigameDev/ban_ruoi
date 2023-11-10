@@ -3,6 +3,7 @@ using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using static UbhShotCtrl;
 
 public class BossController : MonoBehaviour
 {
@@ -80,7 +81,10 @@ public class BossController : MonoBehaviour
 		var bossName = bossNameArr[0];
 		bossData = settings.listBosses.Find(b => b.name == bossName);
 		moveArea = new Rect(bossData.moveAreaStart.x, bossData.moveAreaStart.y, bossData.moveAreaWidth, bossData.moveAreaHeight);
-		
+		maxHp = bossData.hp;
+		_Hp = maxHp;
+		hp = maxHp;
+		enemyController.UpdateHP(hp);
 		ApplyAttackPartern();
 	}
 
@@ -111,9 +115,10 @@ public class BossController : MonoBehaviour
 		
 		MessageDispatcher.AddListener(EventsMessages.CALL_MINIONS, OnCallMinions);
 		enemyController = GetComponent<EnemyController>();
+		/*maxHp = bossData.hp;
 		_Hp = maxHp;
 		hp = maxHp;
-		enemyController.UpdateHP(hp);
+		enemyController.UpdateHP(hp);*/
 		StartCoroutine("BossShot");
 	}
 
@@ -301,6 +306,16 @@ public class BossController : MonoBehaviour
 			var shotCtrl = parternObj.GetComponent<UbhShotCtrl>();
 			shotCtrl.weight = bossData.listAtkParterns[i].Weight;
 			shotCtrl.phase = bossData.listAtkParterns[i].phase;
+			var shotCtrlSetting = bossData.listAtkParterns[i].shotCtrlSetting;
+			foreach (ShotInfo shotInfo in shotCtrl._ShotList)
+            {
+				shotInfo._AfterDelay = bossData.listAtkParterns[i].shotCtrlSetting.delayAfterShot;
+				shotInfo._ShotObj._repeat = shotCtrlSetting.repeat;
+				shotInfo._ShotObj._BulletNum = shotCtrlSetting.bulletNumb;
+				shotInfo._ShotObj._BulletSpeed = shotCtrlSetting.bulletSpeed;
+				shotInfo._ShotObj.damage = bossData.damage;
+			}
+			
 			listShotCtrls.Add(shotCtrl);
 			var baseShot = parternObj.GetComponentInChildren<UbhBaseShot>();
             if (baseShot != null)

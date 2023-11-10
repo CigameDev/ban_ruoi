@@ -17,6 +17,11 @@ public class UbhSpreadNwayShot : UbhBaseShot
 	protected override void Awake()
 	{
 		base.Awake();
+		if(bossAtkPartern != null)
+        {
+			_WayNum = bossAtkPartern.shotCtrlSetting.wayNum;
+			_BetweenAngle = bossAtkPartern.shotCtrlSetting.betweenAngle;
+        }
 	}
 
 	public override void Shot()

@@ -15,9 +15,18 @@ public class ShotLaserAim : UbhLinearShot
 
 	public GameObject aimingLine;
 
+	public float aimTime = 0.7f;
+
+	public float lockTime = 0.3f;
+
 	protected override void Awake()
 	{
 		base.Awake();
+		if (bossAtkPartern != null)
+		{
+			aimTime = bossAtkPartern.shotCtrlSetting.aimTime;
+			lockTime = bossAtkPartern.shotCtrlSetting.laserDuration;
+		}
 	}
 
 	public override void Shot()
