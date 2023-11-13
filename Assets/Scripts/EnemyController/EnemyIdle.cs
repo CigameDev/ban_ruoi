@@ -21,11 +21,18 @@ public class EnemyIdle : EnemyState
             /*var animState = skeletonAnimation.AnimationState;
             animState.AddAnimation(0, "Idle", true, 0);*/
         }
-        
+        if (animator != null)
+        {
+            animator.SetBool("idle", true);
+        }
     }
     public override void OnExit()
     {
         _enemy.transform.DOKill();
+        if (animator != null)
+        {
+            animator.SetBool("idle", false);
+        }
     }
 
     public override void UpdateState()

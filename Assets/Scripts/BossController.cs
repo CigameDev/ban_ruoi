@@ -1,5 +1,6 @@
 using com.ootii.Messages;
 using DG.Tweening;
+using Spine.Unity;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -55,9 +56,19 @@ public class BossController : MonoBehaviour
 
 	public bool canMove = true;
 
+	[Header("Animator")]
+	public Animator bossAnimator;
+
+	[Header("Skeleton")]
+	public SkeletonUtilityBone skeBone;
+	public SkeletonMecanim skeMecanim;
+	public MeshRenderer meshRenderer;
+	public SpriteRenderer spriteRenderer;
+
 	private List<UbhShotCtrl> listShotCtrls = new();
 
 	private PhaseName curPhase = PhaseName.Phase1;
+
 
 	private void Awake()
 	{
@@ -80,7 +91,18 @@ public class BossController : MonoBehaviour
 		var bossNameArr = enemyName.Split(char.Parse("_"));
 		var bossName = bossNameArr[0];
 		bossData = settings.listBosses.Find(b => b.name == bossName);
-		moveArea = new Rect(bossData.moveAreaStart.x, bossData.moveAreaStart.y, bossData.moveAreaWidth, bossData.moveAreaHeight);
+		Vector3 size = new Vector3();
+		if (meshRenderer != null)
+		{
+			size = meshRenderer.bounds.size;
+		}
+		if (spriteRenderer != null)
+		{
+			size = spriteRenderer.bounds.size;
+		}
+		
+		moveArea = new Rect(bossData.moveAreaStart.x, bossData.moveAreaStart.y - size.y/2, bossData.moveAreaWidth, bossData.moveAreaHeight - size.y/2);
+		Debug.Log($"size {moveArea}");
 		maxHp = bossData.hp;
 		_Hp = maxHp;
 		hp = maxHp;
@@ -171,6 +193,7 @@ public class BossController : MonoBehaviour
 	public void Die()
 	{
 		Transform root = base.transform.root;
+
 		/*if (root.GetComponentsInChildren<BossController>().Length == 1)
 		{
 			if (item.GetComponent<Item>().id == 4)
@@ -246,6 +269,7 @@ public class BossController : MonoBehaviour
 			Vector3 centerPoint = moveArea.center;
 			return centerPoint;
         } else {
+			
 			var randomX = Random.Range(moveArea.xMin, moveArea.xMax);
 			var randomY = Random.Range(moveArea.yMin, moveArea.yMax);
 			Vector3 toPoint = Rect.NormalizedToPoint(moveArea, new Vector2(randomX, randomY));
@@ -294,6 +318,7 @@ public class BossController : MonoBehaviour
 		yield return new WaitUntil(() => enemyController.checkCurState == EnemyStates.Idle);
 		ChangeState(EnemyStates.Atk);
 		UbhShotCtrl shotCtrl = ChooseAtkPartern();
+		bossAnimator.SetTrigger($"skill_{(int)curPhase + 1}_{shotCtrl.atkParternId}");
 		shotCtrl.StartShotRoutine();
 	}
 
@@ -306,6 +331,7 @@ public class BossController : MonoBehaviour
 			var shotCtrl = parternObj.GetComponent<UbhShotCtrl>();
 			shotCtrl.weight = bossData.listAtkParterns[i].Weight;
 			shotCtrl.phase = bossData.listAtkParterns[i].phase;
+			shotCtrl.atkParternId = bossData.listAtkParterns[i].id;
 			var shotCtrlSetting = bossData.listAtkParterns[i].shotCtrlSetting;
 			foreach (ShotInfo shotInfo in shotCtrl._ShotList)
             {
@@ -386,9 +412,15 @@ public class BossController : MonoBehaviour
 		for (var i = 0; i < phases.Count; i++)
         {
 			var phase = phases[i];
-			if(hp <= phase.hpThreshold)
+			if(hp <= phase.hpThreshold && curPhase != phase.phase)
             {
 				curPhase = phase.phase;
+				if(bossAnimator != null)
+                {
+					bossAnimator.SetTrigger("UpPhase");
+					bossAnimator.SetBool("Phase1", false);
+					bossAnimator.SetBool("Phase2", true);
+                }
 				break;
             }
         }

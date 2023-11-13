@@ -19,6 +19,10 @@ public class ShotLaserAim : UbhLinearShot
 
 	public float lockTime = 0.3f;
 
+	public BossController boss;
+
+	private float frameCount = 0;
+
 	protected override void Awake()
 	{
 		base.Awake();
@@ -40,7 +44,8 @@ public class ShotLaserAim : UbhLinearShot
 		{
 			return;
 		}
-
+		if (boss == null) boss = UbhUtil.FindInParents<BossController>(gameObject);
+		frameCount = 0;
 		AimTarget();
 		if (_TargetTransform == null)
 		{
@@ -62,6 +67,7 @@ public class ShotLaserAim : UbhLinearShot
 			//base.Shot(); 
 			if (_Aiming)
 		{
+			
 			StartCoroutine(AimingCoroutine());
 		}
 	}
@@ -78,21 +84,29 @@ public class ShotLaserAim : UbhLinearShot
 			_Angle = UbhUtil.GetAngleFromTwoPosition(base.transform, _TargetTransform, base.ShotCtrl._AxisMove);
 			aimingLine.SetActive(true);
 			transform.SetEulerAnglesZ(_Angle);
+			if(boss != null)
+            {
+				var target = Vector3.Lerp(base.transform.position, _TargetTransform.position, frameCount);
+				Debug.Log($"boss.skeBone.transform.position target {boss.skeBone.transform.position}");
+				boss.skeBone.transform.position = target;
+            }
 		}
 	}
 
 	private IEnumerator AimingCoroutine()
 	{
-		float selfFrameCnt = 0;
-		while (_Aiming && selfFrameCnt <= 0.7f)
+		while (_Aiming && frameCount <= 0.7f)
 		{
 			AimTarget();
-			selfFrameCnt += UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime;
+			frameCount += UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime;
 			yield return 0;
 		}
 		yield return new WaitForSeconds(0.3f);
+		StopCoroutine(AimingCoroutine());
 		aimingLine.SetActive(false);
 		base.Shot();
+		
 		countShot++;
+		frameCount = 0;
 	}
 }

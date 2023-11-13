@@ -32,6 +32,8 @@ public class UbhShotCtrl : UbhMonoBehaviour
 
 	public PhaseName phase;
 
+	public int atkParternId;
+
 	private IEnumerator Start()
 	{
 		if (_StartOnAwake)
