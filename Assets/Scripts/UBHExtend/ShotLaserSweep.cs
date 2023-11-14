@@ -19,7 +19,7 @@ public class ShotLaserSweep : UbhLinearShot
 
 	private EnemyController enemy;
 
-	private SpriteRenderer enemyRenderer;
+	private MeshRenderer enemyRenderer;
 
 	public Transform startPoint;
 
@@ -53,11 +53,11 @@ public class ShotLaserSweep : UbhLinearShot
 			return;
 		}
 		enemy = FindInParents<EnemyController>(gameObject);
-		enemyRenderer = enemy.GetComponentInChildren<SpriteRenderer>();
+		enemyRenderer = enemy.GetComponentInChildren<MeshRenderer>();
 		
         if (countShot == 0)
         {
-			boss = enemy.GetComponent<BossController>();
+			if(boss == null)boss = enemy.GetComponent<BossController>();
 			boss.BossMoveToCenter();
 			boss.canMove = false;
 			boss.transform.SetEulerAnglesZ(0);

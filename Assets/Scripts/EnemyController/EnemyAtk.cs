@@ -14,10 +14,18 @@ public class EnemyAtk : EnemyState
             var animState = skeletonAnimation.AnimationState;
             animState.AddAnimation(0, "Attack", false, 0);
         }
+        if (animator != null)
+        {
+            animator.SetBool("attack", true);
+        }
     }
     public override void OnExit()
     {
         if(!enemyController._pathData.isLoop) _enemy.transform.DOKill();
+        if (animator != null)
+        {
+            animator.SetBool("attack", false);
+        }
     }
 
     public override void UpdateState()
