@@ -169,7 +169,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cellPrefab: {fileID: 1229542973105241064, guid: 37be4bd79c742c2469a99394efea3e9e, type: 3}
   isEditMode: 0
+  maxCol: 0
+  maxRow: 0
   listCells: []
+  cellWidth: 0
+  cellHeight: 0
 --- !u!114 &425818032
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4520,6 +4524,9 @@ MonoBehaviour:
   _ShotList:
   - _ShotObj: {fileID: 1790484077429207915}
     _AfterDelay: 0.1
+  weight: 0
+  phase: 0
+  atkParternId: 0
 --- !u!114 &1790484077429207911
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4623,6 +4630,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _BulletPrefab: {fileID: 1790484075533382490, guid: 6c4e4fbd24f14214b62d72f469435bea, type: 3}
+  _repeat: 0
   _BulletNum: 1
   _BulletSpeed: 10
   _AccelerationSpeed: 0
@@ -4635,6 +4643,30 @@ MonoBehaviour:
   _AutoReleaseTime: 10
   _CallbackReceiver: {fileID: 0}
   _CallbackMethod: 
+  bossAtkPartern:
+    id: 0
+    parternName: 
+    offTime: 0
+    hpThreshHold: 0
+    Weight: 0
+    prefab: {fileID: 0}
+    phase: 0
+    shotCtrlSetting:
+      delayAfterShot: 0
+      bulletNumb: 0
+      bulletSpeed: 0
+      repeat: 0
+      delayBetweenWave: 0
+      wayNum: 0
+      betweenAngle: 0
+      shiftAngle: 0
+      dmgMultiply: 0
+      missileSpeed: 0
+      aimTime: 0
+      laserDuration: 0
+      laserSweepSpeed: 0
+  countShot: 0
+  damage: 0
   _Angle: 0
   _BetweenDelay: 0.15
 --- !u!114 &1790484077429207917
@@ -5469,6 +5501,9 @@ MonoBehaviour:
   _ShotList:
   - _ShotObj: {fileID: 1790484077429207951}
     _AfterDelay: 0.1
+  weight: 0
+  phase: 0
+  atkParternId: 0
 --- !u!114 &1790484077429207947 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5308768742991585041, guid: 07c9f83e696d52a42b34847f4a5658dc, type: 3}
@@ -5579,6 +5614,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _BulletPrefab: {fileID: 1790484075533382490, guid: 6c4e4fbd24f14214b62d72f469435bea, type: 3}
+  _repeat: 0
   _BulletNum: 1
   _BulletSpeed: 10
   _AccelerationSpeed: 0
@@ -5591,6 +5627,30 @@ MonoBehaviour:
   _AutoReleaseTime: 10
   _CallbackReceiver: {fileID: 0}
   _CallbackMethod: 
+  bossAtkPartern:
+    id: 0
+    parternName: 
+    offTime: 0
+    hpThreshHold: 0
+    Weight: 0
+    prefab: {fileID: 0}
+    phase: 0
+    shotCtrlSetting:
+      delayAfterShot: 0
+      bulletNumb: 0
+      bulletSpeed: 0
+      repeat: 0
+      delayBetweenWave: 0
+      wayNum: 0
+      betweenAngle: 0
+      shiftAngle: 0
+      dmgMultiply: 0
+      missileSpeed: 0
+      aimTime: 0
+      laserDuration: 0
+      laserSweepSpeed: 0
+  countShot: 0
+  damage: 0
   _Angle: 0
   _BetweenDelay: 0.15
 --- !u!114 &1790484077429207954
@@ -5620,6 +5680,7 @@ MonoBehaviour:
   power: 0.5
   Eff: {fileID: 0}
   weaponEffect: 0
+  hideLineRenderer: 0
 --- !u!114 &1790484077429207955
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5768,6 +5829,9 @@ MonoBehaviour:
   _ShotList:
   - _ShotObj: {fileID: 1790484077429208039}
     _AfterDelay: 0.1
+  weight: 0
+  phase: 0
+  atkParternId: 0
 --- !u!114 &1790484077429207959
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6133,6 +6197,9 @@ MonoBehaviour:
   _ShotList:
   - _ShotObj: {fileID: 1790484077429208023}
     _AfterDelay: 0.1
+  weight: 0
+  phase: 0
+  atkParternId: 0
 --- !u!114 &1790484077429207963
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6153,6 +6220,9 @@ MonoBehaviour:
   _ShotList:
   - _ShotObj: {fileID: 1790484077429208038}
     _AfterDelay: 0.25
+  weight: 0
+  phase: 0
+  atkParternId: 0
 --- !u!114 &1790484077429207964
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6166,6 +6236,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _BulletPrefab: {fileID: 1790484075533382490, guid: 6c4e4fbd24f14214b62d72f469435bea, type: 3}
+  _repeat: 0
   _BulletNum: 1
   _BulletSpeed: 10
   _AccelerationSpeed: 0
@@ -6178,6 +6249,30 @@ MonoBehaviour:
   _AutoReleaseTime: 10
   _CallbackReceiver: {fileID: 0}
   _CallbackMethod: 
+  bossAtkPartern:
+    id: 0
+    parternName: 
+    offTime: 0
+    hpThreshHold: 0
+    Weight: 0
+    prefab: {fileID: 0}
+    phase: 0
+    shotCtrlSetting:
+      delayAfterShot: 0
+      bulletNumb: 0
+      bulletSpeed: 0
+      repeat: 0
+      delayBetweenWave: 0
+      wayNum: 0
+      betweenAngle: 0
+      shiftAngle: 0
+      dmgMultiply: 0
+      missileSpeed: 0
+      aimTime: 0
+      laserDuration: 0
+      laserSweepSpeed: 0
+  countShot: 0
+  damage: 0
   _Angle: 0
   _BetweenDelay: 0.15
 --- !u!114 &1790484077429207965
@@ -6647,6 +6742,9 @@ MonoBehaviour:
   _ShotList:
   - _ShotObj: {fileID: 1790484077429207996}
     _AfterDelay: 0.1
+  weight: 0
+  phase: 0
+  atkParternId: 0
 --- !u!114 &1790484077429207985
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6809,7 +6907,7 @@ MonoBehaviour:
   m_BlockingObjects: 0
   m_BlockingMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 4294967095
 --- !u!114 &1790484077429207990
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6962,6 +7060,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _BulletPrefab: {fileID: 1790484075533382490, guid: 6c4e4fbd24f14214b62d72f469435bea, type: 3}
+  _repeat: 0
   _BulletNum: 1
   _BulletSpeed: 10
   _AccelerationSpeed: 0
@@ -6974,6 +7073,30 @@ MonoBehaviour:
   _AutoReleaseTime: 10
   _CallbackReceiver: {fileID: 0}
   _CallbackMethod: 
+  bossAtkPartern:
+    id: 0
+    parternName: 
+    offTime: 0
+    hpThreshHold: 0
+    Weight: 0
+    prefab: {fileID: 0}
+    phase: 0
+    shotCtrlSetting:
+      delayAfterShot: 0
+      bulletNumb: 0
+      bulletSpeed: 0
+      repeat: 0
+      delayBetweenWave: 0
+      wayNum: 0
+      betweenAngle: 0
+      shiftAngle: 0
+      dmgMultiply: 0
+      missileSpeed: 0
+      aimTime: 0
+      laserDuration: 0
+      laserSweepSpeed: 0
+  countShot: 0
+  damage: 0
   _Angle: 0
   _BetweenDelay: 0.15
 --- !u!114 &1790484077429207997
@@ -7386,6 +7509,9 @@ MonoBehaviour:
   _ShotList:
   - _ShotObj: {fileID: 1790484077429207964}
     _AfterDelay: 0.1
+  weight: 0
+  phase: 0
+  atkParternId: 0
 --- !u!114 &1790484077429208009
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8138,6 +8264,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _BulletPrefab: {fileID: 1790484075533382490, guid: 6c4e4fbd24f14214b62d72f469435bea, type: 3}
+  _repeat: 0
   _BulletNum: 5
   _BulletSpeed: 10
   _AccelerationSpeed: 0
@@ -8150,6 +8277,30 @@ MonoBehaviour:
   _AutoReleaseTime: 10
   _CallbackReceiver: {fileID: 0}
   _CallbackMethod: 
+  bossAtkPartern:
+    id: 0
+    parternName: 
+    offTime: 0
+    hpThreshHold: 0
+    Weight: 0
+    prefab: {fileID: 0}
+    phase: 0
+    shotCtrlSetting:
+      delayAfterShot: 0
+      bulletNumb: 0
+      bulletSpeed: 0
+      repeat: 0
+      delayBetweenWave: 0
+      wayNum: 0
+      betweenAngle: 0
+      shiftAngle: 0
+      dmgMultiply: 0
+      missileSpeed: 0
+      aimTime: 0
+      laserDuration: 0
+      laserSweepSpeed: 0
+  countShot: 0
+  damage: 0
   _WayNum: 5
   _CenterAngle: 0
   _BetweenAngle: 5
@@ -8576,6 +8727,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _BulletPrefab: {fileID: 1790484075533382490, guid: 6c4e4fbd24f14214b62d72f469435bea, type: 3}
+  _repeat: 0
   _BulletNum: 1
   _BulletSpeed: 10
   _AccelerationSpeed: 0
@@ -8588,6 +8740,30 @@ MonoBehaviour:
   _AutoReleaseTime: 10
   _CallbackReceiver: {fileID: 0}
   _CallbackMethod: 
+  bossAtkPartern:
+    id: 0
+    parternName: 
+    offTime: 0
+    hpThreshHold: 0
+    Weight: 0
+    prefab: {fileID: 0}
+    phase: 0
+    shotCtrlSetting:
+      delayAfterShot: 0
+      bulletNumb: 0
+      bulletSpeed: 0
+      repeat: 0
+      delayBetweenWave: 0
+      wayNum: 0
+      betweenAngle: 0
+      shiftAngle: 0
+      dmgMultiply: 0
+      missileSpeed: 0
+      aimTime: 0
+      laserDuration: 0
+      laserSweepSpeed: 0
+  countShot: 0
+  damage: 0
   _Angle: 0
   _BetweenDelay: 0.15
 --- !u!114 &1790484077429208039
@@ -8603,6 +8779,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _BulletPrefab: {fileID: 1790484075533382490, guid: 6c4e4fbd24f14214b62d72f469435bea, type: 3}
+  _repeat: 0
   _BulletNum: 1
   _BulletSpeed: 10
   _AccelerationSpeed: 0
@@ -8615,6 +8792,30 @@ MonoBehaviour:
   _AutoReleaseTime: 10
   _CallbackReceiver: {fileID: 0}
   _CallbackMethod: 
+  bossAtkPartern:
+    id: 0
+    parternName: 
+    offTime: 0
+    hpThreshHold: 0
+    Weight: 0
+    prefab: {fileID: 0}
+    phase: 0
+    shotCtrlSetting:
+      delayAfterShot: 0
+      bulletNumb: 0
+      bulletSpeed: 0
+      repeat: 0
+      delayBetweenWave: 0
+      wayNum: 0
+      betweenAngle: 0
+      shiftAngle: 0
+      dmgMultiply: 0
+      missileSpeed: 0
+      aimTime: 0
+      laserDuration: 0
+      laserSweepSpeed: 0
+  countShot: 0
+  damage: 0
   _Angle: 0
   _BetweenDelay: 0.15
 --- !u!114 &1790484077429208041
