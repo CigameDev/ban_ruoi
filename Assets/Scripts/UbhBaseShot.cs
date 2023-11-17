@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 
 public abstract class UbhBaseShot : UbhMonoBehaviour
 {
@@ -82,6 +83,10 @@ public abstract class UbhBaseShot : UbhMonoBehaviour
 
 	public abstract void Shot();
 
+	public virtual void ShootAfterAim() { 
+		
+	}
+
 	public void SetShotCtrl(UbhShotCtrl shotCtrl)
 	{
 		_ShotCtrl = shotCtrl;
@@ -94,6 +99,7 @@ public abstract class UbhBaseShot : UbhMonoBehaviour
 			_CallbackReceiver.SendMessage(_CallbackMethod, SendMessageOptions.DontRequireReceiver);
 		}*/
 		_Shooting = false;
+		_ShotCtrl.allowShot = false;
 	}
 
 	public void TriggerCallback()

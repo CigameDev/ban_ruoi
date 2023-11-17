@@ -326,7 +326,18 @@ public class BossController : MonoBehaviour
 
 	public void StartShot()
     {
-		curShotCtrl.StartShotRoutine();
+		if (!curShotCtrl.bossAtkPartern.aming)
+		{
+			curShotCtrl.allowShot = true;
+			curShotCtrl.StopShotRoutine();
+			curShotCtrl.StartShotRoutine();
+		} else
+		{
+			foreach (ShotInfo shotInfo in curShotCtrl._ShotList)
+			{
+				shotInfo._ShotObj.ShootAfterAim();
+			}
+		}
 	}
 
 	public void ApplyAttackPartern()
@@ -339,6 +350,7 @@ public class BossController : MonoBehaviour
 			shotCtrl.weight = bossData.listAtkParterns[i].Weight;
 			shotCtrl.phase = bossData.listAtkParterns[i].phase;
 			shotCtrl.atkParternId = bossData.listAtkParterns[i].id;
+			shotCtrl.bossAtkPartern = bossData.listAtkParterns[i];
 			var shotCtrlSetting = bossData.listAtkParterns[i].shotCtrlSetting;
 			foreach (ShotInfo shotInfo in shotCtrl._ShotList)
             {
@@ -362,7 +374,6 @@ public class BossController : MonoBehaviour
     }
 
 	private void BossStopShot() {
-		Debug.Log("BossStopShot");
 		ChangeState(EnemyStates.Idle);
 		BossMove();
 		StopCoroutine("BossShot");
@@ -422,14 +433,14 @@ public class BossController : MonoBehaviour
 			if(hp <= phase.hpThreshold && curPhase != phase.phase)
             {
 				curPhase = phase.phase;
-				if(bossAnimator != null)
-                {
-					bossAnimator.SetTrigger("UpPhase");
-					bossAnimator.SetBool("Phase1", false);
-					bossAnimator.SetBool("Phase2", true);
-                }
+				MessageDispatcher.SendMessage(EventsMessages.ON_BOSS_CHANGE_PHASE);
 				break;
             }
         }
 	}
+
+	public PhaseName GetPhase()
+    {
+		return curPhase;
+    }
 }

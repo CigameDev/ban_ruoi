@@ -140,6 +140,7 @@ MonoBehaviour:
       thumbnail: {fileID: 0}
       totalTime: 0
       totalLoopTime: 0
+      groupName: 
     delayTime: 0
     spawnInterval: 0
     enemyName: 
@@ -147,6 +148,8 @@ MonoBehaviour:
     returnTime: 0
     isBoss: 0
     isMinions: 0
+    isFlipX: 0
+    isFlipY: 0
   _pathData:
     id: 0
     points: []
@@ -158,6 +161,7 @@ MonoBehaviour:
     thumbnail: {fileID: 0}
     totalTime: 0
     totalLoopTime: 0
+    groupName: 
   _waveData:
     id: 0
     paths: []
@@ -320,6 +324,7 @@ MonoBehaviour:
       thumbnail: {fileID: 0}
       totalTime: 0
       totalLoopTime: 0
+      groupName: 
     delayTime: 0
     spawnInterval: 0
     enemyName: 
@@ -327,6 +332,8 @@ MonoBehaviour:
     returnTime: 0
     isBoss: 0
     isMinions: 0
+    isFlipX: 0
+    isFlipY: 0
   _pathData:
     id: 0
     points: []
@@ -338,6 +345,7 @@ MonoBehaviour:
     thumbnail: {fileID: 0}
     totalTime: 0
     totalLoopTime: 0
+    groupName: 
   _waveData:
     id: 0
     paths: []
@@ -500,6 +508,7 @@ MonoBehaviour:
       thumbnail: {fileID: 0}
       totalTime: 0
       totalLoopTime: 0
+      groupName: 
     delayTime: 0
     spawnInterval: 0
     enemyName: 
@@ -507,6 +516,8 @@ MonoBehaviour:
     returnTime: 0
     isBoss: 0
     isMinions: 0
+    isFlipX: 0
+    isFlipY: 0
   _pathData:
     id: 0
     points: []
@@ -518,6 +529,7 @@ MonoBehaviour:
     thumbnail: {fileID: 0}
     totalTime: 0
     totalLoopTime: 0
+    groupName: 
   _waveData:
     id: 0
     paths: []
@@ -610,7 +622,7 @@ MonoBehaviour:
   genEnemy: {fileID: 0}
   explosion: {fileID: 1790484075533382453, guid: 499094764a0c4e77a25070445f18ecbc, type: 3}
   canMove: 1
-  bossAnimator: {fileID: 2639188927054869285}
+  bossAnimator: {fileID: 0}
   skeBone: {fileID: 702268785541394477}
   skeMecanim: {fileID: 0}
   meshRenderer: {fileID: 5931552669649334447}
@@ -670,6 +682,7 @@ MonoBehaviour:
       thumbnail: {fileID: 0}
       totalTime: 0
       totalLoopTime: 0
+      groupName: 
     delayTime: 0
     spawnInterval: 0
     enemyName: 
@@ -677,6 +690,8 @@ MonoBehaviour:
     returnTime: 0
     isBoss: 0
     isMinions: 0
+    isFlipX: 0
+    isFlipY: 0
   _pathData:
     id: 0
     points: []
@@ -688,6 +703,7 @@ MonoBehaviour:
     thumbnail: {fileID: 0}
     totalTime: 0
     totalLoopTime: 0
+    groupName: 
   _waveData:
     id: 0
     paths: []
@@ -707,7 +723,7 @@ MonoBehaviour:
   inFormation: 0
   isAttaking: 0
   skeletonAnimation: {fileID: 0}
-  enemyAnimator: {fileID: 2639188927054869285}
+  enemyAnimator: {fileID: 0}
   enemyCollider: {fileID: 0}
   isReinforcement: 0
 --- !u!60 &5879251405836083410
@@ -757,7 +773,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1790484075583714368}
-  - component: {fileID: 2639188927054869285}
   - component: {fileID: 5931552669649334447}
   - component: {fileID: 8335733908049778279}
   - component: {fileID: 5996704168354489303}
@@ -787,26 +802,6 @@ Transform:
   m_Father: {fileID: 1790484075583714357}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!95 &2639188927054869285
-Animator:
-  serializedVersion: 4
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1790484075533382507}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 71ef3dc7ae342854685ca8a7994102da, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 1
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
 --- !u!23 &5931552669649334447
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1103,6 +1098,7 @@ MonoBehaviour:
       thumbnail: {fileID: 0}
       totalTime: 0
       totalLoopTime: 0
+      groupName: 
     delayTime: 0
     spawnInterval: 0
     enemyName: 
@@ -1110,6 +1106,8 @@ MonoBehaviour:
     returnTime: 0
     isBoss: 0
     isMinions: 0
+    isFlipX: 0
+    isFlipY: 0
   _pathData:
     id: 0
     points: []
@@ -1121,6 +1119,7 @@ MonoBehaviour:
     thumbnail: {fileID: 0}
     totalTime: 0
     totalLoopTime: 0
+    groupName: 
   _waveData:
     id: 0
     paths: []

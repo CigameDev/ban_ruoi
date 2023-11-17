@@ -1,3 +1,4 @@
+using com.ootii.Messages;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -34,6 +35,10 @@ public class UbhShotCtrl : UbhMonoBehaviour
 
 	public int atkParternId;
 
+	public BossAtkPartern bossAtkPartern;
+
+	public bool allowShot;
+
 	private IEnumerator Start()
 	{
 		if (_StartOnAwake)
@@ -44,6 +49,10 @@ public class UbhShotCtrl : UbhMonoBehaviour
 			}
 			StartShotRoutine();
 		}
+		if (atkParternId < 0)
+        {
+			allowShot = true;
+        }
 	}
 
 	private void OnDisable()
@@ -115,7 +124,13 @@ public class UbhShotCtrl : UbhMonoBehaviour
 						yield return new WaitForSeconds(0.75f);
 					}
 					tmpShotInfoList[nowIndex]._ShotObj.SetShotCtrl(this);
-					tmpShotInfoList[nowIndex]._ShotObj.Shot();
+					if(!allowShot && bossAtkPartern != null && atkParternId > 0 && !bossAtkPartern.aming)
+                    {
+						MessageDispatcher.SendMessage(this, EventsMessages.ON_BOSS_PRE_SHOOTING, bossAtkPartern, 0f);
+					} else
+                    {
+						tmpShotInfoList[nowIndex]._ShotObj.Shot();
+					}
 				}
 				var atkSpeedMultiple = Manager.Instance != null? Math.Min(Manager.Instance.GetAttackSpeed(), 0.75f):0f;
 				var atkSpeed = tmpShotInfoList[nowIndex]._AfterDelay - (tmpShotInfoList[nowIndex]._AfterDelay * atkSpeedMultiple);

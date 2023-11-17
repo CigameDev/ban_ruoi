@@ -30,6 +30,7 @@ public class BossAtkPartern
     public int Weight;
     public GameObject prefab;
     public PhaseName phase;
+    public bool aming;
     public ShotCtrlSetting shotCtrlSetting;
 }
 

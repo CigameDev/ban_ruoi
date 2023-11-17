@@ -47,15 +47,39 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _AxisMove: 0
   _StartOnAwake: 0
-  _StartOnAwakeDelay: 3.2
+  _StartOnAwakeDelay: 0
   _Loop: 0
   _AtRandom: 0
   _ShotList:
   - _ShotObj: {fileID: 7570405495681208698}
-    _AfterDelay: 3.2
+    _AfterDelay: 0.2
   weight: 0
   phase: 0
   atkParternId: 0
+  bossAtkPartern:
+    id: 0
+    parternName: 
+    offTime: 0
+    hpThreshHold: 0
+    Weight: 0
+    prefab: {fileID: 0}
+    phase: 0
+    aming: 0
+    shotCtrlSetting:
+      delayAfterShot: 0
+      bulletNumb: 0
+      bulletSpeed: 0
+      repeat: 0
+      delayBetweenWave: 0
+      wayNum: 0
+      betweenAngle: 0
+      shiftAngle: 0
+      dmgMultiply: 0
+      missileSpeed: 0
+      aimTime: 0
+      laserDuration: 0
+      laserSweepSpeed: 0
+  allowShot: 0
 --- !u!1 &4632872790487593401
 GameObject:
   m_ObjectHideFlags: 0
@@ -122,6 +146,7 @@ MonoBehaviour:
     Weight: 0
     prefab: {fileID: 0}
     phase: 0
+    aming: 0
     shotCtrlSetting:
       delayAfterShot: 0
       bulletNumb: 0

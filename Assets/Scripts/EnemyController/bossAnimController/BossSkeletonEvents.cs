@@ -7,11 +7,12 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "SpineModifier", menuName = "Game02/SpineModifier", order = 200)]
 public class BossSkeletonEvents : SkeletonDataModifierAsset
 {
-    public List<AnimEventModify> listEvents;
+    public AnimEventModify animEventModifier;
+    public List<AnimEventModifyData> listEvents;
     public override void Apply(SkeletonData skeletonData)
     {
-        
-        foreach (AnimEventModify eventModify in listEvents) {
+        listEvents = animEventModifier.modifiers;
+        foreach (AnimEventModifyData eventModify in listEvents) {
             var animation = skeletonData.FindAnimation(eventModify.animationName);
             Spine.EventTimeline newTimeline = new EventTimeline(eventModify.key);
             if (animation != null)
@@ -22,7 +23,7 @@ public class BossSkeletonEvents : SkeletonDataModifierAsset
                 newTimeline.SetFrame(Mathf.RoundToInt(newEvent.Time / 30), newEvent);
             }
             animation.Timelines.Add(newTimeline);
-            Debug.Log(animation.Timelines);
+            Debug.Log(newTimeline);
         }
     }
 

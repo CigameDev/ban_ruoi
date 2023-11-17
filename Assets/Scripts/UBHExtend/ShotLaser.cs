@@ -32,7 +32,7 @@ public class ShotLaser : UbhBaseShot
     public override void Shot()
 	{
 		enemy = FindInParents<EnemyController>(gameObject);
-		MessageDispatcher.SendMessage(this, EventsMessages.ON_BOSS_START_SHOOTING, bossAtkPartern, 0f);
+		//MessageDispatcher.SendMessage(this, EventsMessages.ON_BOSS_START_SHOOTING, bossAtkPartern, 0f);
 		StartCoroutine(ShotCoroutine());
 		countShot++;
 	}

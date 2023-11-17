@@ -105,3 +105,13 @@ public enum PlaneAttackPartern
     Blade,
     Pong
 }
+
+[Serializable] 
+public class AnimEventModifyData
+{
+    public string animationName;
+    public string eventName;
+    public int key;
+    [Range(0, 1)]
+    public float fireAt;
+}

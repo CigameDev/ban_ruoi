@@ -6,9 +6,5 @@ using UnityEngine;
 
 public class AnimEventModify : ScriptableObject
 {
-    public string animationName;
-    public string eventName;
-    public int key;
-    [Range(0,1)]
-    public float fireAt;
+    public List<AnimEventModifyData> modifiers;
 }

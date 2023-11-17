@@ -219,7 +219,7 @@ public class GameServiceManager : MonoBehaviour
                 if (!string.IsNullOrEmpty(enemyGrid[x, y]) && enemyGrid[x, y] != "0")
                 {
                     var cell = new EnemyGridCell(x, y, enemyGrid[x, y]);
-                    Debug.Log($"enemyGrid[x, y] {enemyGrid[x, y]}");
+                    //Debug.Log($"enemyGrid[x, y] {enemyGrid[x, y]}");
                     var enemyStringArr = enemyGrid[x, y].Split(",");
                     if (enemyStringArr.Length > 1)
                     {

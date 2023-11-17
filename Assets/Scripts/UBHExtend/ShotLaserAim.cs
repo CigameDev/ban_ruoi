@@ -1,3 +1,4 @@
+using com.ootii.Messages;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -25,8 +26,7 @@ public class ShotLaserAim : UbhLinearShot
 
 	protected override void Awake()
 	{
-		base.Awake();
-		
+		base.Awake(); 
 	}
 
     private void Start()
@@ -87,7 +87,6 @@ public class ShotLaserAim : UbhLinearShot
 			if(boss != null)
             {
 				var target = Vector3.Lerp(base.transform.position, _TargetTransform.position, frameCount);
-				Debug.Log($"boss.skeBone.transform.position target {boss.skeBone.transform.position}");
 				boss.skeBone.transform.position = target;
             }
 		}
@@ -95,6 +94,7 @@ public class ShotLaserAim : UbhLinearShot
 
 	private IEnumerator AimingCoroutine()
 	{
+		MessageDispatcher.SendMessage(this, EventsMessages.ON_BOSS_TARGET_SHOOTING, bossAtkPartern, 0f);
 		while (_Aiming && frameCount <= 0.7f)
 		{
 			AimTarget();
@@ -104,9 +104,14 @@ public class ShotLaserAim : UbhLinearShot
 		yield return new WaitForSeconds(0.3f);
 		StopCoroutine(AimingCoroutine());
 		aimingLine.SetActive(false);
-		base.Shot();
-		
+		MessageDispatcher.SendMessage(this, EventsMessages.ON_BOSS_START_SHOOTING, bossAtkPartern, 0f);
+		//base.Shot();
 		countShot++;
 		frameCount = 0;
+	}
+
+	public override void ShootAfterAim()
+    {
+		base.Shot();
 	}
 }
