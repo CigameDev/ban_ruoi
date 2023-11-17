@@ -44,6 +44,26 @@ public class EnemyData
     public bool isBoss;
     public int hp;
     public float damage;
+    public EnemyType enemyType;
+    public EnemyRank enemyRank;
+}
+
+public enum EnemyType
+{
+    undefined,
+    Swarm,
+    Single,
+    Trap,
+    Boss
+}
+
+public enum EnemyRank
+{
+    undefined,
+    Normal,
+    Elite,
+    Champion,
+    Boss
 }
 
 [Serializable]
@@ -86,3 +106,13 @@ public class ShotCtrlSetting
     public float laserDuration;
     public float laserSweepSpeed;
 }
+
+[Serializable]
+
+public class EnemyRankSetting
+{
+    public EnemyRank rank;
+    public int sizeX;
+    public int sizeY;
+}
+

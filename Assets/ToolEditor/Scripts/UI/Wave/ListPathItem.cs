@@ -10,6 +10,7 @@ namespace Game02ToolEditor.Wave
     public class ListPathItem : MonoBehaviour
     {
         [SerializeField] private ListPath panelUI;
+        [SerializeField] private TMP_Dropdown groupDropdown;
         [SerializeField] private TMP_Dropdown pathDropdown;
         [SerializeField] private TMP_Dropdown enemyDropdown;
         [SerializeField] private TMP_InputField inputDelayTime;
@@ -25,6 +26,9 @@ namespace Game02ToolEditor.Wave
 
         [SerializeField] private Button btnDelete;
         [SerializeField] private Button btnEdit;
+
+        [SerializeField] private Toggle toggleFlipX;
+        [SerializeField] private Toggle toggleFlipY;
 
         public int itemIndex;
         private List<PathData> _pathDatas;
@@ -43,14 +47,31 @@ namespace Game02ToolEditor.Wave
             inputTotalLoopSpeed.onEndEdit.AddListener(text => UpdateData());
             toggleIsBoss.onValueChanged.AddListener(Toggle => UpdateData());
             toggleIsMinions.onValueChanged.AddListener(Toggle => UpdateData());
+            toggleFlipX.onValueChanged.AddListener(OnFlipX);
+            toggleFlipY.onValueChanged.AddListener(OnFlipY);
 
             btnDelete.onClick.AddListener(OnDeleteClicked);
             btnEdit.onClick.AddListener(OnEditClicked);
-            
+
+            groupDropdown.onValueChanged.AddListener(OnSelectGroup);
         }
 
         private void OnSetPath(int i)
         {
+            UpdateData();
+            panelUI.SetPath(itemIndex, pathInWave);
+        }
+
+        private void OnFlipX(bool isOn)
+        {
+            pathInWave.pathData.FlipX();
+            UpdateData();
+            panelUI.SetPath(itemIndex, pathInWave);
+        }
+
+        private void OnFlipY(bool isOn)
+        {
+            pathInWave.pathData.FlipY();
             UpdateData();
             panelUI.SetPath(itemIndex, pathInWave);
         }
@@ -60,10 +81,18 @@ namespace Game02ToolEditor.Wave
             UpdateData();
         }
 
-        public void UpdateUI(List<PathData> paths, int index)
+        public void UpdateUI(List<PathData> paths, int index, Dictionary<string, List<PathData>> pathGroups)
         {
             _pathDatas = paths;
             itemIndex = index;
+
+            groupDropdown.ClearOptions();
+            groupDropdown.options.Add(new TMP_Dropdown.OptionData() { text = "" });
+            foreach(KeyValuePair<string, List<PathData>> group in pathGroups)
+            {
+                groupDropdown.options.Add(new TMP_Dropdown.OptionData() { text = $"{group.Key}" });
+            }
+            
             pathDropdown.ClearOptions();
             pathDropdown.options.Add(new TMP_Dropdown.OptionData() { text = "" });
             foreach (PathData p in paths)
@@ -92,6 +121,14 @@ namespace Game02ToolEditor.Wave
         public void UpdateUIWithData(PathInWave pInWave)
         {
             pathInWave = pInWave;
+
+            // Set group selected value;
+            var groupSelected = !string.IsNullOrEmpty(pInWave.pathData.groupName) ? pInWave.pathData.groupName : "Default";
+            var groupDropdownValue = groupDropdown.options.FindIndex(o => o.text == groupSelected);
+            groupDropdown.SetValueWithoutNotify(groupDropdownValue);
+            _pathDatas = panelUI.GetListPathInGroup(groupSelected);
+            UpdatePathDropdown(_pathDatas);
+
             var index = _pathDatas.FindIndex(p => p.id == pInWave.pathData.id) + 1;
             pathDropdown.SetValueWithoutNotify(index);
             itemIndex = pInWave.index;
@@ -107,6 +144,8 @@ namespace Game02ToolEditor.Wave
             toggleIsBoss.isOn = pInWave.isBoss;
             toggleIsMinions.isOn = pathInWave.isMinions;
             enemyDropdown.SetValueWithoutNotify(enemyIndex);
+            toggleFlipX.isOn = pathInWave.isFlipX;
+            toggleFlipY.isOn = pathInWave.isFlipY;
         }
 
         void OnDeleteClicked()
@@ -121,7 +160,8 @@ namespace Game02ToolEditor.Wave
 
         public void UpdateData()
         {
-            pathInWave.pathData = _pathDatas[pathDropdown.value - 1];
+            if(pathInWave.pathData == null) pathInWave.pathData = _pathDatas[pathDropdown.value - 1];
+           
             pathInWave.index = itemIndex;
             pathInWave.delayTime = float.Parse(inputDelayTime.text);
             pathInWave.spawnInterval = float.Parse(inputSpawnInterval.text);
@@ -131,6 +171,8 @@ namespace Game02ToolEditor.Wave
             pathInWave.pathData.totalTime = float.Parse(inputTotalSpeed.text);
             pathInWave.isBoss = toggleIsBoss.isOn;
             pathInWave.isMinions = toggleIsMinions.isOn;
+            pathInWave.isFlipX = toggleFlipX.isOn;
+            pathInWave.isFlipY = toggleFlipY.isOn;
             if (pathInWave.pathData.isLoop)
             {
                 pathInWave.pathData.totalLoopTime = float.Parse(inputTotalLoopSpeed.text);
@@ -141,6 +183,28 @@ namespace Game02ToolEditor.Wave
         public void OnEditClicked()
         {
             panelUI.OpenPathEdit(itemIndex);
+        }
+
+        private void OnSelectGroup(int i)
+        {
+            var valueText = groupDropdown.options[i].text;
+            _pathDatas = panelUI.GetListPathInGroup(valueText);
+            UpdatePathDropdown(_pathDatas);
+        }
+
+        private void UpdatePathDropdown(List<PathData> paths) 
+        {
+            pathDropdown.ClearOptions();
+            pathDropdown.options.Add(new TMP_Dropdown.OptionData() { text = "" });
+            foreach (PathData p in paths)
+            {
+                pathDropdown.options.Add(new TMP_Dropdown.OptionData() { text = $"{p.name}_ID:{p.id}" });
+            }
+        }
+
+        public PathInWave GetPathInWave()
+        {
+            return pathInWave;
         }
     }
 }

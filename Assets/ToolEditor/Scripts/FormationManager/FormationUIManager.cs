@@ -46,6 +46,8 @@ namespace Game02ToolEditor
 
         public TMP_InputField inputFormationId;
 
+        public TMP_InputField inputGroupName;
+
         [Header("Grid Input")]
         public TMP_InputField inputRow;
         public TMP_InputField inputCol;
@@ -62,7 +64,7 @@ namespace Game02ToolEditor
         void Start()
         {
             btnGenerateGrid.onClick.AddListener(OnGenerateGrid);
-            btnSave.onClick.AddListener(OnSaveClicked);
+            btnSave.onClick.AddListener(CaptureImage);
             btnFlip.onClick.AddListener(OnFlipClicked);
             btnDuplicate.onClick.AddListener(OnDuplicateClicked);
             btnDelete.onClick.AddListener(OnDeleteClicked);
@@ -72,7 +74,7 @@ namespace Game02ToolEditor
 
             btnBack.onClick.AddListener(OnBtnBack);
 
-            btnCapture.onClick.AddListener(CaptureImage);
+            //btnCapture.onClick.AddListener(CaptureImage);
         }
 
         private void OnGenerateGrid()
@@ -104,6 +106,7 @@ namespace Game02ToolEditor
             formationData.spacing = new Vector2(float.Parse(inputSpacingX.text), float.Parse(inputSpacingY.text));
             formationData.enemyCount = gridToolEditor.enemyCount;
             inputFormationId.text = formationData.id.ToString();
+            formationData.groupName = inputGroupName.text;
             var found = DataManagerLocal.Instance.savedFormations.formations != null ? DataManagerLocal.Instance.savedFormations.formations.Find(p => p.id == formationData.id) : null;
             if (found != null)
             {
@@ -112,6 +115,7 @@ namespace Game02ToolEditor
                 found.imagePath = inputImagePath.text;
                 found.spacing = new Vector2(float.Parse(inputSpacingX.text), float.Parse(inputSpacingY.text));
                 found.enemyCount = gridToolEditor.enemyCount;
+                found.groupName = inputGroupName.text;
                 formationList.UpdateItemUI(found); // List Formation
             }
             else
@@ -148,6 +152,7 @@ namespace Game02ToolEditor
             inputFormationName.text = _formation.name;
             inputImagePath.text = _formation.imagePath;
             inputFormationId.text = _formation.id.ToString();
+            inputGroupName.text = _formation.groupName;
 
             inputCol.text = $"{gridData.GetLength(0)}";
             inputRow.text = $"{gridData.GetLength(1)}";
@@ -229,6 +234,7 @@ namespace Game02ToolEditor
         public void CaptureImage()
         {
             StartCoroutine("TakeSnapShotAndSave");
+
         }
 
         public IEnumerator TakeSnapShotAndSave()
@@ -278,6 +284,7 @@ namespace Game02ToolEditor
             inputImagePath.text = request.ResponseData.Id;
             // Destroy texture to avoid memory leaks
             Destroy(ss);
+            OnSaveClicked();
         }
     }
 }

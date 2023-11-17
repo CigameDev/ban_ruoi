@@ -22,5 +22,6 @@ namespace Game02ToolEditor
         public Sprite thumbnail;
         public Vector2 spacing;
         public int enemyCount;
+        public string groupName;
     }
 }

@@ -20,6 +20,7 @@ namespace Game02ToolEditor.Wave
         private int curIndex;
 
         private List<PathInWave> _pathsInWave = new();
+        private Dictionary<string, List<PathData>> _pathGroups = new();
 
         private PathUIManager pathUIManager;
 
@@ -42,11 +43,13 @@ namespace Game02ToolEditor.Wave
         private void OnEnable()
         {
             MessageDispatcher.AddListener(EventsMessages.ON_EDIT_PATH_CLOSE, OnEditPathClose);
+            MessageDispatcher.AddListener(EventMessages.ON_EDIT_WAVE_PATH_MOVED, OnMovePath);
         }
 
-        private void OnDisable()
+        private void OnDestroy()
         {
             MessageDispatcher.RemoveListener(EventsMessages.ON_EDIT_PATH_CLOSE, OnEditPathClose);
+            MessageDispatcher.RemoveListener(EventMessages.ON_EDIT_WAVE_PATH_MOVED, OnMovePath);
         }
 
         IEnumerator LoadData()
@@ -54,6 +57,7 @@ namespace Game02ToolEditor.Wave
             yield return new WaitUntil(() => DataManagerLocal.Instance.savePaths != null);
             var pathData = DataManagerLocal.Instance.savePaths;
             _paths = pathData.paths;
+            _pathGroups = DataManagerLocal.Instance.pathGroups;
             if (MapManager.Instance != null && MapManager.Instance._waveData != null)
             {
                 UpdateUIWithData(MapManager.Instance._waveData);
@@ -77,7 +81,7 @@ namespace Game02ToolEditor.Wave
             var listItem = item.GetComponent<ListPathItem>();
             curIndex++;
             itemsdict[curIndex] = listItem;
-            listItem.UpdateUI(_paths, curIndex);
+            listItem.UpdateUI(_paths, curIndex, _pathGroups);
         }
 
         public void SetPath(int itemIndex, PathInWave pathInWave)
@@ -125,7 +129,7 @@ namespace Game02ToolEditor.Wave
                 item.gameObject.SetActive(true);
                 var listItem = item.GetComponent<ListPathItem>();
                 itemsdict[pathInWave.index] = listItem;
-                listItem.UpdateUI(_paths, pathInWave.index);
+                listItem.UpdateUI(_paths, pathInWave.index, _pathGroups);
                 curIndex = pathInWave.index;
                 listItem.UpdateUIWithData(pathInWave);
                 SetPath(pathInWave.index, pathInWave);
@@ -170,6 +174,29 @@ namespace Game02ToolEditor.Wave
                 found.pathData = path;
                 EventDispatcher.TriggerEvent(EventMessages.SET_PATH_FROM_UI_TO_WAVE, Tuple.Create<int, PathData>(found.index, path));
             }
+        }
+
+        public List<PathData> GetListPathInGroup(string key)
+        {
+            return _pathGroups[key];
+        }
+
+        private void OnMovePath(IMessage message)
+        {
+            var data = (Tuple<int, Transform[]>)message.Data;
+            var index = data.Item1;
+            var pathItem = itemsdict[index];
+            var pathInWave = pathItem.GetPathInWave();
+            List<Transform> list = new List<Transform>(data.Item2);
+            list.RemoveAt(data.Item2.Length - 1);
+            list.RemoveAt(0);
+            var offset = WaveManager.Instance.GetPreviewPanelOffset();
+            for (var i = 0; i < list.Count; i++)
+            {
+                pathInWave.pathData.points[i].position = list[i].position - offset;
+            }
+
+            UpdateData(pathInWave);
         }
     }
 }

@@ -52,6 +52,10 @@ public class GameServiceManager : MonoBehaviour
 
     public ListEnemies s_ListEnemies;
 
+    public EnemyRankSettings enemyRankSettings;
+
+    public bool isResumeGame;
+
     private void Awake()
     {
         if (Instance != null)
@@ -75,6 +79,7 @@ public class GameServiceManager : MonoBehaviour
         planeSettings = Resources.Load<PlaneSettings>("PlaneSettings");
         bossSettings = Resources.Load<BossSettings>("BossSettings");
         s_ListEnemies = Resources.Load<ListEnemies>("ListEnemies");
+        enemyRankSettings = Resources.Load<EnemyRankSettings>("EnemyRankSettings");
     }
 
     IEnumerator LoadData()
@@ -211,17 +216,23 @@ public class GameServiceManager : MonoBehaviour
         {
             for (int y = 0; y < rowLength; y++)
             {
-                if (!string.IsNullOrEmpty(enemyGrid[x, y]) || enemyGrid[x, y] != "0")
+                if (!string.IsNullOrEmpty(enemyGrid[x, y]) && enemyGrid[x, y] != "0")
                 {
                     var cell = new EnemyGridCell(x, y, enemyGrid[x, y]);
+                    Debug.Log($"enemyGrid[x, y] {enemyGrid[x, y]}");
+                    var enemyStringArr = enemyGrid[x, y].Split(",");
+                    if (enemyStringArr.Length > 1)
+                    {
+                        cell.enemyColor = (EnemyColor)System.Enum.Parse(typeof(EnemyColor), enemyStringArr[1]);
+                        cell.enemyPos = enemyStringArr[0];
+                    }
                     listSelectedEnemies.Add(cell);
                 }
             }
         }
         var enemyCell = listSelectedEnemies.Find(c => c.enemyPos == enemyPos);
         if (enemyCell == null) return new Vector3(0, 0, 0);
-        if (formation.enemyGridCells == null) formation.enemyGridCells = new();
-        formation.enemyGridCells.Add(enemyCell);
+        formation.enemyGridCells = listSelectedEnemies;
         formation.colLength = colLength;
         formation.rowLength = rowLength;
         var cellWidth = enemySettings.gridEnemyWidth / colLength;

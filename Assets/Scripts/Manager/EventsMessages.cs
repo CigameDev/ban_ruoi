@@ -11,10 +11,14 @@ public static class EventsMessages
     public static string CHECK_SELECTED_ITEM_INFO = "CHECK_SELECTED_ITEM_INFO";
 
     public static string ON_ENEMY_DIE = "ON_ENEMY_DIE";
+    public static string ON_CALL_REINFORCEMENT = "ON_CALL_REINFORCEMENT";
 
     // for tool editor
     public static string ON_EDIT_PATH_CLOSE = "ON_EDIT_PATH_CLOSE";
 
     // Boss call Minions
     public static string CALL_MINIONS = "CALL_MINIONS";
+    public static string ON_BOSS_START_SHOOTING = "ON_BOSS_START_SHOOTING";
+    public static string ON_BOSS_PRE_SHOOTING = "ON_BOSS_PRE_SHOOTING";
+    public static string ON_BOSS_END_SHOOTING = "ON_BOSS_END_SHOOTING";
 }

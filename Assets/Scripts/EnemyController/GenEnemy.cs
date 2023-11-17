@@ -39,6 +39,10 @@ public class GenEnemy : MonoBehaviour
 
 	public EnemyGrid enemyGrid;
 
+	private List<EnemyGrid> listEnemyGrid = new();
+
+	private int currentGridIndex;
+
 	public Game02ToolEditor.PathData pathData;
 
 	public bool isEditPath;
@@ -79,6 +83,7 @@ public class GenEnemy : MonoBehaviour
     private void Start()
     {
 		StartCoroutine("WaitWaveLoaded");
+		listEnemyGrid.Add(enemyGrid);
 	}
 
 	IEnumerator WaitWaveLoaded()
@@ -142,15 +147,35 @@ public class GenEnemy : MonoBehaviour
 			} else
             {
 				if (waveCount >= _listWavesInMap.Count) waveCount = 0;
+				if (GameServiceManager.Instance.isResumeGame && Manager.Instance.saveData != null) waveCount = Manager.Instance.saveData.waveId;
 				waveData = _listWavesInMap[waveCount];
 			}
 			var paths = waveData.paths;
 			_reinforcement = waveData.reinforcement;
+			
 			if(waveData.formations != null && waveData.formations.Count > 0)
             {
-				var formation = waveData.formations[0];
-				SetEnemyGrid(formation);
-				
+				for(var i = 0; i < waveData.formations.Count; i++)
+                {
+					var formation = waveData.formations[i];
+					if (listEnemyGrid.Count <= i)
+                    {
+						var newGrid = Instantiate(enemyGrid.gameObject, transform);
+						var enemyGridComponent = newGrid.GetComponent<EnemyGrid>();
+						listEnemyGrid.Add(enemyGridComponent);
+                    }
+					SetEnemyGrid(formation, listEnemyGrid[i]);
+				}
+				for(int i = 0; i < listEnemyGrid.Count; i++)
+                {
+					if(i < waveData.formations.Count)
+                    {
+						listEnemyGrid[i].gameObject.SetActive(true);
+                    } else
+                    {
+						listEnemyGrid[i].gameObject.SetActive(false);
+                    }
+                }
 			}
 			
 			for (var i = 0; i < paths.Count; i++)
@@ -234,6 +259,7 @@ public class GenEnemy : MonoBehaviour
 		level++;
 		if (waveCount >= _listWavesInMap.Count) waveCount = 0;
 		waveCount++;
+		Manager.Instance.saveData.waveId = waveCount;
 		//
 		StartCoroutine(SetupEnemy());
 		//CallSetupEnemy();
@@ -260,7 +286,7 @@ public class GenEnemy : MonoBehaviour
 				
 				prefab = enemy[0];
 
-				if (!string.IsNullOrEmpty(path.enemyName) && path.enemyName.Contains("_"));
+				if (!string.IsNullOrEmpty(path.enemyName) && path.enemyName.Contains("_"))
                 {
 					var enemyPrefab = GetEnemyPrefab(path.enemyName, path.isBoss);
 					if (enemyPrefab != null) prefab = enemyPrefab;
@@ -274,10 +300,12 @@ public class GenEnemy : MonoBehaviour
 				}*/
 				var enemyPos = $"{ path.index }-{enemyIndex + 1}";
 				var spawnPoint = path.spawnPoints[enemyPos];
+				var listEnemyCells = GenEnemy.Instance.GetListEnemyCells(0);
+				EnemyCell enemyCell = null;
+				if(listEnemyCells.Count > 0 && listEnemyCells.ContainsKey(enemyPos)) enemyCell = listEnemyCells[enemyPos];
+				
 				if (waveData.isPre)
 				{
-					var listEnemyCells = GenEnemy.Instance.GetListEnemyCells();
-					var enemyCell = listEnemyCells[enemyPos];
 					var toGridOffset = enemyCell.transform.position - pathData.points[pathData.points.Count - 1].position;
 					spawnPoint = pathData.points[0].position + toGridOffset;
 				}
@@ -288,6 +316,10 @@ public class GenEnemy : MonoBehaviour
 					{
 						var boss = enemyObj.GetComponent<BossController>();
 						boss.UpdateBossData(path.enemyName);
+					}
+					if (enemyCell != null && enemyCell.enemyColor != EnemyColor.none)
+					{
+						SetEnemyColor(enemyObj, enemyCell.enemyColor);
 					}
 					var enemy = enemyObj.GetComponent<EnemyController>();
 					enemy.isBoss = path.isBoss;
@@ -336,6 +368,7 @@ public class GenEnemy : MonoBehaviour
         {
 			level++;
 			waveCount++;
+			Manager.Instance.saveData.waveId = waveCount;
 			//CallSetupEnemy();
 			ClearListPath();
 			listEnemies.Clear();
@@ -457,10 +490,12 @@ public class GenEnemy : MonoBehaviour
 			yield return new WaitForSeconds(waveData.reinfocementTime);
 
 			var paths = waveData.paths;
-			var emptyCols = enemyGrid.GetEmptyCols();
+			var grid = listEnemyGrid[currentGridIndex];
+			var emptyCols = grid.GetEmptyCols();
 			if (emptyCols.Count <= 0) continue;
 			var i = 0;
 			Debug.Log($"call {_reinforcement}");
+			
 			foreach (KeyValuePair<string, EnemyCell> emptyPos in emptyCols)
             {
 				var keyArr = emptyPos.Key.Split("-");
@@ -482,6 +517,7 @@ public class GenEnemy : MonoBehaviour
 					listPath.Add(pathData.points[j].position + offset);
 				}*/
 				var enemyPos = $"{ path.index }-{enemyIndex}";
+				MessageDispatcher.SendMessage(this, EventsMessages.ON_CALL_REINFORCEMENT, enemyPos, 0f);
 				Debug.Log($"call reinforcement {emptyCols.Count} {_reinforcement}");
 				var spawnPoint = GetReinforcementSpawnPoint(emptyPos.Value, i);
 				if (pathData.points != null && pathData.points.Count > 0)
@@ -521,20 +557,22 @@ public class GenEnemy : MonoBehaviour
 		return waveData.dmgMul;
 	}
 
-	public void SetEnemyGrid(FormationInWave formation)
+	public void SetEnemyGrid(FormationInWave formation, EnemyGrid grid)
     {
-		enemyGrid.ResetPosition();
-		enemyGrid.UpdateGrid(formation.colLength, formation.rowLength);
+		grid.ResetPosition();
+		grid.UpdateGrid(formation.colLength, formation.rowLength);
 		for (var enemyIndex = 0; enemyIndex < formation.enemyGridCells.Count; enemyIndex++)
 		{
 			var enemyCellData = formation.enemyGridCells[enemyIndex];
-			enemyGrid.SetupCell(enemyCellData);
+			grid.SetupCell(enemyCellData);
 		}
+		grid.UpdateListFormation();
 	}
 
-	public Dictionary<string,EnemyCell> GetListEnemyCells()
+	public Dictionary<string,EnemyCell> GetListEnemyCells(int index)
     {
-		return enemyGrid.enemyCells;
+		currentGridIndex = index;
+		return listEnemyGrid[index].enemyCells;
     }
 
 	public GameObject GetEnemyPrefab(string enemyName, bool isBossWave)
@@ -632,5 +670,29 @@ public class GenEnemy : MonoBehaviour
 			}
 			yield return 0;
 		}
+	}
+
+	private void SetEnemyColor(GameObject enemyObj, EnemyColor enemyColor)
+    {
+		var enemyRenderer = enemyObj.GetComponent<SpriteRenderer>();
+		var enemyMeshRenderer = enemyObj.GetComponentInChildren<MeshRenderer>();
+		if(enemyRenderer != null)
+        {
+            switch (enemyColor)
+            {
+				case EnemyColor.red:
+					enemyRenderer.color = Color.red;
+					break;
+				case EnemyColor.green:
+					enemyRenderer.color = Color.green;
+					break;
+				case EnemyColor.blue:
+					enemyRenderer.color = Color.blue;
+					break;
+				case EnemyColor.yellow:
+					enemyRenderer.color = Color.yellow;
+					break;
+			}
+        }
 	}
 }

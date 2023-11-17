@@ -69,6 +69,8 @@ public class BossController : MonoBehaviour
 
 	private PhaseName curPhase = PhaseName.Phase1;
 
+	private UbhShotCtrl curShotCtrl;
+
 
 	private void Awake()
 	{
@@ -317,9 +319,14 @@ public class BossController : MonoBehaviour
 		yield return new WaitForSeconds(0.5f);
 		yield return new WaitUntil(() => enemyController.checkCurState == EnemyStates.Idle);
 		ChangeState(EnemyStates.Atk);
-		UbhShotCtrl shotCtrl = ChooseAtkPartern();
-		bossAnimator.SetTrigger($"skill_{(int)curPhase + 1}_{shotCtrl.atkParternId}");
-		shotCtrl.StartShotRoutine();
+		curShotCtrl = ChooseAtkPartern();
+		//bossAnimator.SetTrigger($"skill_{(int)curPhase + 1}_{curShotCtrl.atkParternId}");
+		curShotCtrl.StartShotRoutine();
+	}
+
+	public void StartShot()
+    {
+		curShotCtrl.StartShotRoutine();
 	}
 
 	public void ApplyAttackPartern()

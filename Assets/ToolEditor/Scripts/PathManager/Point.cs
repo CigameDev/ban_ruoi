@@ -23,6 +23,8 @@ namespace Game02ToolEditor
 
         public UnityEvent<Vector3> PointMoved;
 
+        public UnityEvent<Vector3, Vector3> PathMoved;
+
         public TMP_Text txtNumber;
 
         public SpriteRenderer pointRenderer;
@@ -39,6 +41,8 @@ namespace Game02ToolEditor
 
         public bool isLock;
 
+        public bool isPathHandle;
+
         // Start is called before the first frame update
         void Start()
         {
@@ -50,6 +54,7 @@ namespace Game02ToolEditor
         {
             if (lastPos != transform.position)
             {
+                if (PathMoved != null) PathMoved.Invoke(lastPos, transform.position);
                 lastPos = transform.position;
                 if (isSecond) SecondMoved.Invoke(lastPos);
                 if (isNearEnd) NearEndMoved.Invoke(lastPos);

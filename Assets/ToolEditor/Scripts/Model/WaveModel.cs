@@ -84,6 +84,8 @@ namespace Game02ToolEditor {
         public bool isMinions;
         public Dictionary<string, Vector3> spawnPoints;
         public Dictionary<string, Vector3> destOffsets;
+        public bool isFlipX;
+        public bool isFlipY;
     }
 
     [Serializable]
@@ -120,12 +122,34 @@ namespace Game02ToolEditor {
         public int col;
         public int row;
         public string enemyPos;
+        public EnemyColor enemyColor;
+        public EnemyType enemyType;
+        public EnemyRank enemyRank;
 
-        public EnemyGridCell(int c = 0, int r = 0, string pos = "")
+        public EnemyGridCell(int c = 0, int r = 0, string pos = "", EnemyColor color = EnemyColor.none)
         {
             col = c;
             row = r;
             enemyPos = pos;
+            enemyColor = color;
         }
+    }
+
+    public enum EnemyColor
+    {
+        none,
+        red,
+        green,
+        blue,
+        yellow
+    }
+
+    [Serializable]
+
+    public class EnemyInWave
+    {
+        public string enemyPos;
+        public EnemyType enemyType;
+        public EnemyRank enemyRank;
     }
 }

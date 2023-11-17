@@ -24,6 +24,25 @@ namespace Game02ToolEditor
         public Sprite thumbnail;
         public float totalTime;
         public float totalLoopTime;
+        public string groupName;
+
+        public void FlipY()
+        {
+            for (int i = 0; i < points.Count; i++)
+            {
+                var oldPos = points[i].position;
+                points[i].position = new Vector3(oldPos.x, -1 * oldPos.y, oldPos.z);
+            }
+        }
+
+        public void FlipX()
+        {
+            for (int i = 0; i < points.Count; i++)
+            {
+                var oldPos = points[i].position;
+                points[i].position = new Vector3(-1 * oldPos.x, oldPos.y, oldPos.z);
+            }
+        }
     }
 
     [Serializable]

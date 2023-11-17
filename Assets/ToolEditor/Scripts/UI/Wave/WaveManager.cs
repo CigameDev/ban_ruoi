@@ -15,6 +15,8 @@ namespace Game02ToolEditor.Wave {
         [SerializeField] private PreviewPath previewPathPanel;
         [SerializeField] private ListPath listPath;
         [SerializeField] private ListFormation listFormation;
+        [SerializeField] private GameObject formationPanel;
+        [SerializeField] private GameObject atkParternPanel;
         [SerializeField] private Button btnSave;
         [SerializeField] private TMP_InputField inputWaveGroupId;
 
@@ -36,6 +38,7 @@ namespace Game02ToolEditor.Wave {
         [SerializeField] private bool isEditScene;
 
         [SerializeField] private Button btnPreview;
+        [SerializeField] private Button btnHideUI;
 
         public Waves _waves { get; private set; }
         private WaveData _waveData;
@@ -65,6 +68,7 @@ namespace Game02ToolEditor.Wave {
             if (btnSave != null) btnSave.onClick.AddListener(OnSaveClicked);
             if(btnBack != null) btnBack.onClick.AddListener(OnBackClicked);
             if (btnPreview != null) btnPreview.onClick.AddListener(OnPreviewClicked);
+            if (btnHideUI != null) btnHideUI.onClick.AddListener(OnHideUIClicked);
             var easing = Enum.GetNames(typeof(DG.Tweening.Ease));
             if (dropdownEasing != null)
             {
@@ -76,7 +80,6 @@ namespace Game02ToolEditor.Wave {
             {
                 UpdateUIWithData(MapManager.Instance._waveData);
             }
-            
         }
 
         IEnumerator LoadAsync()
@@ -113,7 +116,7 @@ namespace Game02ToolEditor.Wave {
         public void Save()
         {
             dataManagerJson.Save(_waves);
-            dataManager.Save(_waves);
+            //dataManager.Save(_waves);
         }
 
         public void Load()
@@ -255,6 +258,22 @@ namespace Game02ToolEditor.Wave {
         private void OnEasingChange(int value)
         {
             SaveWaveData();
+        }
+
+        private void OnHideUIClicked()
+        {
+            previewPathPanel.StartMovePath(formationPanel.activeSelf);
+            listPath.gameObject.SetActive(!formationPanel.activeSelf);
+            atkParternPanel.SetActive(!formationPanel.activeSelf);
+            if (!formationPanel.activeSelf)
+            {
+                formationPanel.SetActive(true);
+                
+            } else
+            {
+                formationPanel.SetActive(false);
+            }
+            
         }
     }
 }

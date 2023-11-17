@@ -28,7 +28,7 @@ Transform:
   m_GameObject: {fileID: 1790484075533382442}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.64, y: 0.64, z: 0.64}
+  m_LocalScale: {x: 0.9, y: 0.9, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5369394090082773762}
@@ -150,6 +150,7 @@ MonoBehaviour:
       thumbnail: {fileID: 0}
       totalTime: 0
       totalLoopTime: 0
+      groupName: 
     delayTime: 0
     spawnInterval: 0
     enemyName: 
@@ -168,6 +169,7 @@ MonoBehaviour:
     thumbnail: {fileID: 0}
     totalTime: 0
     totalLoopTime: 0
+    groupName: 
   _waveData:
     id: 0
     paths: []
@@ -189,6 +191,7 @@ MonoBehaviour:
   skeletonAnimation: {fileID: 0}
   enemyAnimator: {fileID: 4295818621348062174}
   enemyCollider: {fileID: 1790484076489684074}
+  isReinforcement: 0
 --- !u!58 &1790484076489684074
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -261,8 +264,6 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: f9d557ec2ab5ff4428d15c2819d26339, type: 2}
-  - {fileID: 2100000, guid: a32c3ae1bee0eb444939c6d39a98b04e, type: 2}
   - {fileID: 2100000, guid: f9d557ec2ab5ff4428d15c2819d26339, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0

@@ -10,6 +10,7 @@ namespace Game02ToolEditor.Wave
     {
         [SerializeField] private ListFormation panelUI;
         [SerializeField] private TMP_Dropdown formationDropdown;
+        [SerializeField] private TMP_Dropdown groupDropdown;
         [SerializeField] private WaveGridToolEditor gridToolEditor;
 
         public int itemIndex;
@@ -18,13 +19,14 @@ namespace Game02ToolEditor.Wave
         private FormationInWave formationInWave = new();
         void Start()
         {
+            groupDropdown.onValueChanged.AddListener(OnSelectGroup);
             formationDropdown.onValueChanged.AddListener(OnSetPath);
             //EventDispatcher.AddListener(EventMessages.UPDATE_ENEMY_GRID, OnUpdateEnemyGrid);
         }
 
         private void OnSetPath(int i)
         {
-            _formation = (_formations == null)?panelUI.GetFormationsData()[i - 1] :_formations[i - 1];
+            _formation = _formations[i - 1];
             //DataManagerLocal.Instance.SetCurrentPath(_path);
             var gridData = JsonConvert.DeserializeObject<string[,]>(_formation.formation);
             gridToolEditor.ClearGrid();
@@ -36,7 +38,7 @@ namespace Game02ToolEditor.Wave
             //gridToolEditor.UpdateGridWithData();
         }
 
-        public void UpdateUI(List<FormationData> formations, int index, ListFormation panel)
+        public void UpdateUI(List<FormationData> formations, int index, ListFormation panel, Dictionary<string, List<FormationData>> formationGroups)
         {
             _formations = formations;
             itemIndex = index;
@@ -48,6 +50,12 @@ namespace Game02ToolEditor.Wave
             {
                 formationDropdown.options.Add(new TMP_Dropdown.OptionData() { text = $"{p.name}_ID:{p.id}" });
             }
+            groupDropdown.ClearOptions();
+            groupDropdown.options.Add(new TMP_Dropdown.OptionData() { text = "" });
+            foreach (KeyValuePair<string, List<FormationData>> group in formationGroups)
+            {
+                groupDropdown.options.Add(new TMP_Dropdown.OptionData() { text = $"{group.Key}" });
+            }
         }
 
         public void UpdateUIWithData(FormationInWave fInWave)
@@ -55,8 +63,17 @@ namespace Game02ToolEditor.Wave
             formationInWave = fInWave;
             _formation = fInWave.formationData;
             itemIndex = fInWave.index;
+            // Set group selected value;
+            var groupSelected = !string.IsNullOrEmpty(_formation.groupName) ? _formation.groupName : "Default";
+            var groupDropdownValue = groupDropdown.options.FindIndex(o => o.text == groupSelected);
+            groupDropdown.SetValueWithoutNotify(groupDropdownValue);
+            
+            _formations = panelUI.GetListFormationInGroup(groupSelected);
+            UpdateFormationDropdown(_formations);
             var dropdownValue = _formations.FindIndex(f => f.id == _formation.id) + 1;
             formationDropdown.SetValueWithoutNotify(dropdownValue);
+            
+
             OnSetPath(dropdownValue);
             gridToolEditor.UpdateGridWithData(fInWave.enemyPositions);
         }
@@ -67,6 +84,23 @@ namespace Game02ToolEditor.Wave
             formationInWave.enemyPositions = JsonConvert.SerializeObject(enemyGrid, Formatting.Indented);
             formationInWave.formationData = _formation;
             panelUI.UpdateFormationsInWave(formationInWave);
+        }
+
+        private void OnSelectGroup(int value)
+        {
+            var valueText = groupDropdown.options[value].text;
+            _formations = panelUI.GetListFormationInGroup(valueText);
+            UpdateFormationDropdown(_formations);
+        }
+
+        public void UpdateFormationDropdown(List<FormationData> formations)
+        {
+            formationDropdown.ClearOptions();
+            formationDropdown.options.Add(new TMP_Dropdown.OptionData() { text = "" });
+            foreach (FormationData p in formations)
+            {
+                formationDropdown.options.Add(new TMP_Dropdown.OptionData() { text = $"{p.name}_ID:{p.id}" });
+            }
         }
     }
 }

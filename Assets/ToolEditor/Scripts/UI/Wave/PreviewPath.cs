@@ -94,5 +94,14 @@ namespace Game02ToolEditor
             var path = (PathData)msg.Data;
             pathRendererContainer.SetActive(true);
         }
+
+        public void StartMovePath(bool isOn)
+        {
+            foreach(KeyValuePair<int, PathToolEdior> pathEditor in pathRenderers)
+            {
+                pathEditor.Value.SetPathHandle(isOn);
+            }
+
+        }
     }
 }

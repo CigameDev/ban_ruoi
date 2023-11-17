@@ -38,6 +38,16 @@ public class AbilityItem
     public PlaneAttackPartern atkPartern;
 }
 
+[Serializable]
+
+public class SaveLevelData
+{
+    public float hp;
+    public List<AbilityItem> listAbilities;
+    public int mapId;
+    public int waveId;
+}
+
 
 public enum WeaponEffect
 {

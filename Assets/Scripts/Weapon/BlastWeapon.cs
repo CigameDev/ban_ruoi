@@ -40,8 +40,8 @@ public class BlastWeapon : BaseWeapon, IWeapon
 
     private void OnEnemyDie(IMessage rMessage)
     {
-        Transform target = (Transform)rMessage.Data;
-        DealDamage(target);
+        var target = (System.Tuple<string, Transform>)rMessage.Data;
+        DealDamage(target.Item2);
     }
 
     public void DealDamage(Transform target)
