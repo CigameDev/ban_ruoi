@@ -125,6 +125,7 @@ public class MissileWeapon : BaseWeapon, IWeapon
 
     public override void SetWeaponEffect(WeaponEffect effect)
     {
+        ApplySettings();
         base.SetWeaponEffect(effect);
         switch (effect)
         {

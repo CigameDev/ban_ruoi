@@ -148,6 +148,7 @@ namespace Game02ToolEditor
                                 {
                                     cell.enemyRank = (EnemyRank)System.Enum.Parse(typeof(EnemyRank), enemyStringArr[3]);
                                     newEnemyInWave.enemyRank = (EnemyRank)System.Enum.Parse(typeof(EnemyRank), enemyStringArr[3]);
+                                    
                                 }
                             }
                             listEnemies.Add(newEnemyInWave);
@@ -167,6 +168,7 @@ namespace Game02ToolEditor
             }
             
             SyncEnemyOnGrid();
+            ShowEnemyEliteGrid();
             var listEnemyLeft = GetEnemiesLeft();
             foreach (WaveGridItem gridItem in gridItems)
             {
@@ -492,6 +494,34 @@ namespace Game02ToolEditor
                         // add new position to db
                         enemyGrid[gridItem.col, gridItem.row] = cell.enemyPos;
                         formationItem.OnUpdateEnemyGrid(enemyGrid);
+                    }
+                }
+            }
+        }
+
+        private void ShowEnemyEliteGrid()
+        {
+            foreach (EnemyGridCell enemy in listSelectedEnemies)
+            {
+                var enemyRankSettings = GameServiceManager.Instance.enemyRankSettings;
+                var rankSetting = enemyRankSettings.enemyRanks.Find(r => r.rank == enemy.enemyRank);
+                var sizeX = rankSetting.sizeX;
+                var sizeY = rankSetting.sizeY;
+                var startX = -1;
+                var startY = -1;
+                if (sizeX > 1)
+                {
+                    startX = enemy.col;
+                    startY = enemy.row;
+                    for (var x = 0; x < sizeX; x++)
+                    {
+                        for (var y = 0; y < sizeY; y++)
+                        {
+                            if (x == 0 && y == 0) continue;
+                            var gridItem = gridItems.Find(i => i.col == startX + x && i.row == startY + y);
+                            gridItem.ToggleOn(true);
+                            gridItem.SetUsing(true);
+                        }
                     }
                 }
             }

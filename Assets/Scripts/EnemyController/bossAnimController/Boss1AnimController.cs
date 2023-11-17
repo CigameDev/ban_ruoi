@@ -39,17 +39,6 @@ public class Boss1AnimController : MonoBehaviour
         
     }
 
-    public void PreScreamFinish()
-    {
-        bossController.bossAnimator.SetTrigger("skill_2_1_action");
-    }
-
-    public void PreSonicWaveFinish()
-    {
-        bossController.bossAnimator.SetTrigger("skill_1_1_action");
-        bossController.StartShot();
-    }
-
     private void OnStartShooting(IMessage message)
     {
         BossAtkPartern atkPartern = (BossAtkPartern)message.Data;
