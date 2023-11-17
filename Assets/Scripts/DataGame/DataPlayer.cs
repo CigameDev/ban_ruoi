@@ -15,8 +15,12 @@ public static class DataPlayer
             {
                 allMap = 19,
                 mapUnlocked = 3,
-                hasSound = true,
+                hasMusic = true,
+                hasSoundEffect = true,
                 hasVibration = true,
+                hasDmgOnOff = true,
+                hasAnimSpeedOnOff = true,
+                moveMode = 1,//cham vao may bay ,=0 khong can cham vao may bay
             };
             SaveData();
         }
@@ -38,13 +42,23 @@ public static class DataPlayer
         SaveData();
     }
 
-    public static bool GetHasSound()
+    public static bool GetHasMusic()
     {
-        return alldata.hasSound;
+        return alldata.hasMusic;
     }
-    public static void SetHasSound(bool hasSound)
+    public static void SetHasMusic(bool hasSound)
     {
-        alldata.hasSound = hasSound;
+        alldata.hasMusic = hasSound;
+        SaveData();
+    }
+
+    public static bool GetHasSoundEffect()
+    {
+        return alldata.hasSoundEffect;
+    }
+    public static void SetHasSoundEffect(bool hasSoundEffect)
+    {
+        alldata.hasSoundEffect = hasSoundEffect;
         SaveData();
     }
     public static bool GetHasVibration()
@@ -56,6 +70,24 @@ public static class DataPlayer
         alldata.hasVibration = hasVibration;
         SaveData();
     }
+
+    public static void SetHasDmgOnOff(bool hasDmgOnOff)
+    {
+        alldata.hasDmgOnOff = hasDmgOnOff;
+        SaveData();
+    }
+
+    public static void SetHasAnimSpeedOnOff(bool hasAnimSpeedOnOff)
+    {
+        alldata.hasAnimSpeedOnOff = hasAnimSpeedOnOff;
+        SaveData();
+    }
+
+    public static void SetMoveMode(int moveMode)
+    {
+        alldata.moveMode = moveMode;
+        SaveData();
+    }
   
 }
 
@@ -63,7 +95,10 @@ public class AllData
 {
     public int allMap;
     public int mapUnlocked;
-    public bool hasSound;
+    public bool hasMusic;
+    public bool hasSoundEffect;
     public bool hasVibration;
-
+    public bool hasDmgOnOff;
+    public bool hasAnimSpeedOnOff;
+    public int moveMode;
 }

@@ -17,6 +17,8 @@ public class HomeSceneController : MonoBehaviour
     [SerializeField] Sprite unlockedSprite;
     [SerializeField] Sprite lockSprite;
     [SerializeField] ScrollRect scrollRect;//dieu chinh vi tri ban dau hien thi cua scrollview
+    [SerializeField] DataConfigArrow dataConfigArrow;
+
     private int allMap ; //tong so map,sau nay se load du lieu o cho khac
     private int currentMap ;//map hien tai
     private int mapUnlocked ;//map da unlock
@@ -122,7 +124,7 @@ public class HomeSceneController : MonoBehaviour
             if (i % 4 == 0)
             {
                 // -300
-                listGameObjectItemLevel[i].transform.GetChild(0).GetComponent<RectTransform>().localPosition = new Vector3(-300, 0, 0);
+                listGameObjectItemLevel[i].transform.GetChild(0).GetComponent<RectTransform>().localPosition =  new Vector3(-300, 0, 0);
             }
             else if (i % 4 == 2)
             {
@@ -167,13 +169,13 @@ public class HomeSceneController : MonoBehaviour
             RectTransform rectTransform = listGameObjectItemLevel[i].transform.GetChild(0).GetChild(1).GetComponent<RectTransform>();
             if(i % 4 <2)//IsRight
             {
-                rectTransform.anchoredPosition = new Vector3(150, 100, 0);
-                rectTransform.eulerAngles = new Vector3(0, 0, 215);
+                rectTransform.anchoredPosition = dataConfigArrow.anchoredPositionRight;//new Vector3(150, 100, 0);
+                rectTransform.eulerAngles = dataConfigArrow.eulerAnglesRight; //new Vector3(0, 0, 215);
             }   
             else//IsLeft
             {
-                rectTransform.anchoredPosition = new Vector3(-150, 100, 0);
-                rectTransform.eulerAngles = new Vector3(0, 0, -35f);
+                rectTransform.anchoredPosition = dataConfigArrow.anchoredPositionLeft; //new Vector3(-150, 100, 0);
+                rectTransform.eulerAngles = dataConfigArrow.eulerAnglesLeft; //new Vector3(0, 0, -35f);
             }
         }
         listGameObjectItemLevel[count -1].transform.GetChild(0).GetChild(1).gameObject.SetActive(false);

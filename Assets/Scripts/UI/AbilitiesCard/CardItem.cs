@@ -13,7 +13,7 @@ public class CardItem : MonoBehaviour
     [SerializeField] Button btnSelect;
 
     private AbilityItem _item;
-    // Start is called before the first frame update
+
     void Start()
     {
         btnSelect.onClick.AddListener(OnSelected);

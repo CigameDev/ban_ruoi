@@ -212,7 +212,8 @@ public class PlaneController : MonoBehaviour
 		}
 		if (!Manager.Instance.isEndGame)
 		{
-			switch (PlayerPrefs.GetInt("Move"))
+			//switch (PlayerPrefs.GetInt("Move"))
+			switch (DataPlayer.alldata.moveMode)//Chien
 			{
 			case 0:
 				MoveOnModeDirect();
@@ -222,6 +223,8 @@ public class PlaneController : MonoBehaviour
 				break;
 			}
 			//UIManager.Instance.SetScorePlayPanel();
+
+
 		}
 	}
 

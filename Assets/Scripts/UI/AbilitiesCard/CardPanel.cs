@@ -87,7 +87,7 @@ public class CardPanel : MonoBehaviour
     public void OnReRoll()
     {
         Manager.Instance.ReRoll();
-        StartCoroutine("GetAbilities");
+        StartCoroutine(GetAbilities());
     }
 
     public void OnShowListAbilities()
