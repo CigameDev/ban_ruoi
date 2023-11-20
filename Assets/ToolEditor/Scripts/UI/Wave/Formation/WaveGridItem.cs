@@ -22,10 +22,13 @@ namespace Game02ToolEditor
 
         public bool isUsing;
 
+        public Color colorOrigin; 
+
         public void Start()
         {
             btnChangePos.onClick.AddListener(SetEnemyToPos);
             formationPanel = UbhUtil.FindInParents<FormationPanel>(gameObject);
+            colorOrigin = toggle.graphic.color;
         }
         public new void UpdateData(int r, int c)
         {
@@ -66,6 +69,14 @@ namespace Game02ToolEditor
                 }
 
             }
+            if (cell.enemyRank == EnemyRank.Elite)
+            {
+                toggle.graphic.color = Color.magenta;
+            }
+            if (cell.enemyRank == EnemyRank.Champion)
+            {
+                toggle.graphic.color = new Color32(255, 130, 0, 255);
+            }
             /*if (!dropdown.gameObject.activeInHierarchy)
             {
                 toggle.interactable = false;
@@ -85,6 +96,22 @@ namespace Game02ToolEditor
             }
             
             dropdown.onValueChanged.AddListener(OnSelectEnemy);*/
+        }
+
+        public void SetToggleBGColor(EnemyRank rank, bool reset = false)
+        {
+            if (rank == EnemyRank.Elite)
+            {
+                toggle.graphic.color = Color.magenta;
+            }
+            if (rank == EnemyRank.Champion)
+            {
+                toggle.graphic.color = new Color32(255, 130, 0, 255);
+            }
+            if (reset)
+            {
+                toggle.graphic.color = colorOrigin;
+            }
         }
 
         public void ClearSelectedOption()
@@ -173,7 +200,14 @@ namespace Game02ToolEditor
                             toggle.graphic.color = Color.yellow;
                             break;
                     }
-                    
+                }
+                if(cell.enemyRank == EnemyRank.Elite)
+                {
+                    toggle.graphic.color = Color.magenta;
+                }
+                if(cell.enemyRank == EnemyRank.Champion)
+                {
+                    toggle.graphic.color = new Color32(255, 130, 0, 255);
                 }
                 EventDispatcher.TriggerEvent(EventMessages.ON_ENEMY_IS_SELECTED, Tuple.Create(cell, grid));
                 isUsing = true;

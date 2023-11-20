@@ -73,8 +73,6 @@ namespace Game02ToolEditor.Wave
                 newPoints[i].position = new Vector3(-1 * oldPos.x, oldPos.y, oldPos.z);
             }
             pathInWave.pathData.points = newPoints;
-            pathInWave.pathData.subName = "aasdf";
-            pathInWave.pathData.points[0].subName = "ccc";
             UpdateData();
             panelUI.SetPath(itemIndex, pathInWave);
         }
@@ -114,7 +112,7 @@ namespace Game02ToolEditor.Wave
             pathDropdown.options.Add(new TMP_Dropdown.OptionData() { text = "" });
             foreach (PathData p in paths)
             {
-                pathDropdown.options.Add(new TMP_Dropdown.OptionData() { text = $"{p.name}_ID:{p.id}" });
+                pathDropdown.options.Add(new TMP_Dropdown.OptionData() { text = $"{p.name}&ID:{p.id}" });
             }
 
             if (GameServiceManager.Instance != null)
@@ -126,11 +124,11 @@ namespace Game02ToolEditor.Wave
                 enemyDropdown.options.Add(new TMP_Dropdown.OptionData() { text = "" });
                 foreach (EnemyData enemy in listEnemies)
                 {
-                    enemyDropdown.options.Add(new TMP_Dropdown.OptionData() { text = $"{enemy.name}_ID:{enemy.id}" });
+                    enemyDropdown.options.Add(new TMP_Dropdown.OptionData() { text = $"{enemy.name}&ID:{enemy.id}" });
                 }
                 foreach (BossData boss in listBoss)
                 {
-                    enemyDropdown.options.Add(new TMP_Dropdown.OptionData() { text = $"{boss.name}_ID:{boss.id}" });
+                    enemyDropdown.options.Add(new TMP_Dropdown.OptionData() { text = $"{boss.name}&ID:{boss.id}" });
                 }
             }
         }
@@ -218,7 +216,7 @@ namespace Game02ToolEditor.Wave
             pathDropdown.options.Add(new TMP_Dropdown.OptionData() { text = "" });
             foreach (PathData p in paths)
             {
-                pathDropdown.options.Add(new TMP_Dropdown.OptionData() { text = $"{p.name}_ID:{p.id}" });
+                pathDropdown.options.Add(new TMP_Dropdown.OptionData() { text = $"{p.name}&ID:{p.id}" });
             }
         }
 

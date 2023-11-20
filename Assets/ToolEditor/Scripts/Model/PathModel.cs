@@ -25,7 +25,6 @@ namespace Game02ToolEditor
         public float totalTime;
         public float totalLoopTime;
         public string groupName;
-        public string subName;
 
         public PathData Clone(PathData newPathData)
         {
@@ -53,7 +52,6 @@ namespace Game02ToolEditor
         public float realSpeed;
         public int index;
         public List<Vector3> segments;
-        public string subName;
 
         public void UpdateSegments(List<Vector3> s)
         {
@@ -72,7 +70,6 @@ namespace Game02ToolEditor
             newPoint.realSpeed = realSpeed;
             newPoint.index = index;
             newPoint.segments = new List<Vector3>(segments);
-            newPoint.subName = subName;
             return newPoint;
         }
     }

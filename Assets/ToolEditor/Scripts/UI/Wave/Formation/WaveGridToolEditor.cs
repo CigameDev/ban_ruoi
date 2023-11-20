@@ -362,6 +362,7 @@ namespace Game02ToolEditor
                             {
                                 item.ToggleOn(false);
                                 item.SetUsing(false);
+                                item.SetToggleBGColor(enemy.enemyRank, true);
                             }
                             break;
                         } else
@@ -369,6 +370,7 @@ namespace Game02ToolEditor
                             gridItem.ToggleOn(true);
                             gridItem.SetUsing(true);
                             tempGridItems.Add(gridItem);
+                            gridItem.SetToggleBGColor(enemy.enemyRank);
                         }
                     }
                 }
@@ -409,6 +411,7 @@ namespace Game02ToolEditor
                         var gridItem = gridItems.Find(i => i.col == startX + x && i.row == startY + y);
                         if(!gridItem.toggle.interactable) gridItem.ToggleOn(false);
                         gridItem.SetUsing(false);
+                        gridItem.SetToggleBGColor(EnemyRank.undefined, true);
                     }
                 }
             }
@@ -442,7 +445,7 @@ namespace Game02ToolEditor
                     var enemyInWave = new EnemyInWave();
                     var stringEnemy = $"{pathInWave.index}-{i + 1}";
                     var enemyName = pathInWave.enemyName;
-                    var enemyNameArr = enemyName.Split("_");
+                    var enemyNameArr = enemyName.Split("&");
                     var enemyNameStr = enemyNameArr[0];
                     EnemyType type = EnemyType.undefined;
                     EnemyRank rank = EnemyRank.undefined;
@@ -509,8 +512,8 @@ namespace Game02ToolEditor
             {
                 var enemyRankSettings = GameServiceManager.Instance.enemyRankSettings;
                 var rankSetting = enemyRankSettings.enemyRanks.Find(r => r.rank == enemy.enemyRank);
-                var sizeX = rankSetting.sizeX;
-                var sizeY = rankSetting.sizeY;
+                var sizeX = rankSetting != null?rankSetting.sizeX:1;
+                var sizeY = rankSetting != null ? rankSetting.sizeY:1;
                 var startX = -1;
                 var startY = -1;
                 if (sizeX > 1)
@@ -525,6 +528,7 @@ namespace Game02ToolEditor
                             var gridItem = gridItems.Find(i => i.col == startX + x && i.row == startY + y);
                             gridItem.ToggleOn(true);
                             gridItem.SetUsing(true);
+                            gridItem.SetToggleBGColor(enemy.enemyRank);
                         }
                     }
                 }

@@ -577,7 +577,7 @@ public class GenEnemy : MonoBehaviour
 
 	public GameObject GetEnemyPrefab(string enemyName, bool isBossWave)
     {
-		var enemyNameArr = enemyName.Split("_");
+		var enemyNameArr = enemyName.Split("&");
 		var enemyNameStr = enemyNameArr[0];
         if (isBossWave)
         {
