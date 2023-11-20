@@ -210,6 +210,7 @@ namespace Game02ToolEditor
             inputPathId.text = _path.id.ToString();
             inputTotalTime.text = _path.totalTime.ToString();
             inputTotalLoopTime.text = _path.totalLoopTime.ToString();
+            inputGroupName.text = _path.groupName;
             pointPanel.OnSetPathfromUI(_path);
         }
 

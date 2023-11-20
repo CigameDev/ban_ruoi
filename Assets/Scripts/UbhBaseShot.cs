@@ -99,7 +99,7 @@ public abstract class UbhBaseShot : UbhMonoBehaviour
 			_CallbackReceiver.SendMessage(_CallbackMethod, SendMessageOptions.DontRequireReceiver);
 		}*/
 		_Shooting = false;
-		_ShotCtrl.allowShot = false;
+		
 	}
 
 	public void TriggerCallback()

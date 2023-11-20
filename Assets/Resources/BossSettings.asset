@@ -15,13 +15,13 @@ MonoBehaviour:
   listBosses:
   - id: 0
     name: Mini boss 1- Drafly
-    prefab: {fileID: 1790484075533382497, guid: 862cdc604fc802c4da1aa410ba30af7a, type: 3}
+    prefab: {fileID: 1790484075533382497, guid: 8f6d5f50b8847d64b81d64e0f4df963a, type: 3}
     avatar: {fileID: 0}
     isBoss: 1
     hp: 80
     damage: 1
-    enemyType: 0
-    enemyRank: 0
+    enemyType: 4
+    enemyRank: 4
     moveAreaWidth: 5
     moveAreaHeight: 5
     moveAreaStart: {x: -2.5, y: 0, z: 0}
@@ -33,14 +33,14 @@ MonoBehaviour:
     listAtkParterns:
     - id: 1
       parternName: Dragon breath
-      offTime: 1
+      offTime: 6
       hpThreshHold: 1
       Weight: 3
       prefab: {fileID: 6706012494411620875, guid: 31622bd096263aa43a9c9b53fbebadac, type: 3}
       phase: 0
       aming: 0
       shotCtrlSetting:
-        delayAfterShot: 3
+        delayAfterShot: 0.1
         bulletNumb: 120
         bulletSpeed: 3
         repeat: 0
@@ -53,7 +53,7 @@ MonoBehaviour:
         aimTime: 0
         laserDuration: 0
         laserSweepSpeed: 0
-    - id: 2
+    - id: 3
       parternName: Rocket barrage
       offTime: 3
       hpThreshHold: 1
@@ -75,9 +75,9 @@ MonoBehaviour:
         aimTime: 0
         laserDuration: 0
         laserSweepSpeed: 0
-    - id: 3
+    - id: 4
       parternName: Bullet blossom
-      offTime: 3
+      offTime: 6
       hpThreshHold: 1
       Weight: 3
       prefab: {fileID: 703333476414106933, guid: ac84c6f4011a824458288e23417d1561, type: 3}
@@ -88,7 +88,7 @@ MonoBehaviour:
         bulletNumb: 20
         bulletSpeed: 4
         repeat: 0
-        delayBetweenWave: 0.5
+        delayBetweenWave: 0.01
         wayNum: 20
         betweenAngle: 20
         shiftAngle: 0

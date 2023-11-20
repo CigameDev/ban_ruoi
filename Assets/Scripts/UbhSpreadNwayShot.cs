@@ -22,9 +22,9 @@ public class UbhSpreadNwayShot : UbhBaseShot
 
     private void Start()
     {
-		if (bossAtkPartern != null)
+		if (bossAtkPartern != null && bossAtkPartern.id > 0)
 		{
-			_WayNum = bossAtkPartern.shotCtrlSetting.wayNum;
+			_WayNum = bossAtkPartern.shotCtrlSetting.wayNum > 0? bossAtkPartern.shotCtrlSetting.wayNum: _WayNum;
 			_BetweenAngle = bossAtkPartern.shotCtrlSetting.betweenAngle;
 		}
 	}

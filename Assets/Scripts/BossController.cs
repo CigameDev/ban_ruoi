@@ -351,16 +351,17 @@ public class BossController : MonoBehaviour
 			shotCtrl.phase = bossData.listAtkParterns[i].phase;
 			shotCtrl.atkParternId = bossData.listAtkParterns[i].id;
 			shotCtrl.bossAtkPartern = bossData.listAtkParterns[i];
+			shotCtrl.isEnemy = true;
 			var shotCtrlSetting = bossData.listAtkParterns[i].shotCtrlSetting;
 			foreach (ShotInfo shotInfo in shotCtrl._ShotList)
             {
 				//shotInfo._AfterDelay = bossData.listAtkParterns[i].shotCtrlSetting.delayAfterShot;
-				shotInfo._ShotObj._repeat = shotCtrlSetting.repeat;
-				shotInfo._ShotObj._BulletNum = shotCtrlSetting.bulletNumb;
-				shotInfo._ShotObj._BulletSpeed = shotCtrlSetting.bulletSpeed;
+				
 				shotInfo._ShotObj.damage = bossData.damage;
 			}
-			
+			shotCtrl._ShotList[0]._ShotObj._repeat = shotCtrlSetting.repeat;
+			shotCtrl._ShotList[0]._ShotObj._BulletNum = shotCtrlSetting.bulletNumb;
+			shotCtrl._ShotList[0]._ShotObj._BulletSpeed = shotCtrlSetting.bulletSpeed;
 			listShotCtrls.Add(shotCtrl);
 			var baseShot = parternObj.GetComponentInChildren<UbhBaseShot>();
             if (baseShot != null)

@@ -14,16 +14,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   atlasAssets:
   - {fileID: 11400000, guid: 519b0d906d20d294abbae8693cb0117c, type: 2}
-  scale: 0.002
+  scale: 0.003
   skeletonJSON: {fileID: 4900000, guid: 956d2b2ec7f226e45bfcdaf3f130579a, type: 3}
   isUpgradingBlendModeMaterials: 0
   blendModeMaterials:
-    requiresBlendModeMaterials: 0
+    requiresBlendModeMaterials: 1
     applyAdditiveMaterial: 1
     additiveMaterials: []
-    multiplyMaterials: []
-    screenMaterials: []
-  skeletonDataModifiers: []
+    multiplyMaterials:
+    - pageName: MB_001_Drafly.png
+      material: {fileID: 2100000, guid: 8fd87509cebe1bf4f8a3331b93e0d885, type: 2}
+    screenMaterials:
+    - pageName: MB_001_Drafly.png
+      material: {fileID: 2100000, guid: 9c4658b23f6e2b54b8e17b4437deda21, type: 2}
+  skeletonDataModifiers:
+  - {fileID: 11400000, guid: 3bc0021c57b2f454699775ce19dc0246, type: 2}
   fromAnimation: []
   toAnimation: []
   duration: []

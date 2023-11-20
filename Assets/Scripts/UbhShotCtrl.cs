@@ -39,6 +39,8 @@ public class UbhShotCtrl : UbhMonoBehaviour
 
 	public bool allowShot;
 
+	public bool isEnemy;
+
 	private IEnumerator Start()
 	{
 		if (_StartOnAwake)
@@ -126,13 +128,16 @@ public class UbhShotCtrl : UbhMonoBehaviour
 					tmpShotInfoList[nowIndex]._ShotObj.SetShotCtrl(this);
 					if(!allowShot && bossAtkPartern != null && atkParternId > 0 && !bossAtkPartern.aming)
                     {
-						MessageDispatcher.SendMessage(this, EventsMessages.ON_BOSS_PRE_SHOOTING, bossAtkPartern, 0f);
+						if(nowIndex == 0) MessageDispatcher.SendMessage(this, EventsMessages.ON_BOSS_PRE_SHOOTING, bossAtkPartern, 0f);
+						break;
 					} else
                     {
 						tmpShotInfoList[nowIndex]._ShotObj.Shot();
+						if (isEnemy) Debug.Log($"tmpShotInfoList.Count {tmpShotInfoList.Count} {nowIndex} {allowShot}");
 					}
 				}
 				var atkSpeedMultiple = Manager.Instance != null? Math.Min(Manager.Instance.GetAttackSpeed(), 0.75f):0f;
+				if (isEnemy) atkSpeedMultiple = 0;
 				var atkSpeed = tmpShotInfoList[nowIndex]._AfterDelay - (tmpShotInfoList[nowIndex]._AfterDelay * atkSpeedMultiple);
 				if (0f < atkSpeed)
 				{
@@ -154,9 +159,11 @@ public class UbhShotCtrl : UbhMonoBehaviour
 				{
 					if (!_Loop && tmpShotInfoList.Count - 1 <= nowIndex)
 					{
+						allowShot = false;
 						break;
 					}
 					nowIndex = (int)Mathf.Repeat((float)nowIndex + 1f, tmpShotInfoList.Count);
+					if (isEnemy) Debug.Log($"nowIndex {tmpShotInfoList.Count} {nowIndex} {allowShot} {tmpShotInfoList[nowIndex]._AfterDelay}");
 				}
 			}
 			_Shooting = false;

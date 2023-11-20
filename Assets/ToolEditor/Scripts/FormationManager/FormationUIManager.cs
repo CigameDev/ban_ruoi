@@ -181,6 +181,7 @@ namespace Game02ToolEditor
             gridToolEditor.ClearGrid();
             inputImagePath.text = "";
             inputFormationName.text = "";
+            inputGroupName.text = "";
             inputRow.text = "7";
             inputCol.text = "7";
             inputSpacingX.text = "10";

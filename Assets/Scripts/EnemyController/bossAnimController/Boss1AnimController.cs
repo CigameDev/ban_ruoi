@@ -13,7 +13,7 @@ public class Boss1AnimController : MonoBehaviour
     public Spine.ExposedList<Spine.Animation> listAnimations;
     private string eventName = "Shoot";
     // Start is called before the first frame update
-    void Start()
+    public virtual void Start()
     {
         if(skeAnim != null)
         {
@@ -29,7 +29,7 @@ public class Boss1AnimController : MonoBehaviour
         animState.SetAnimation(0, "Idle_11", true);
     }
 
-    private void OnDisable()
+    public virtual void OnDisable()
     {
         MessageDispatcher.RemoveListener(EventsMessages.ON_BOSS_TARGET_SHOOTING, OnTargetShooting);
         MessageDispatcher.RemoveListener(EventsMessages.ON_BOSS_PRE_SHOOTING, OnPreShooting);
@@ -44,12 +44,13 @@ public class Boss1AnimController : MonoBehaviour
         
     }
 
-    private void OnStartShooting(IMessage message)
+    public virtual void OnStartShooting(IMessage message)
     {
         BossAtkPartern atkPartern = (BossAtkPartern)message.Data;
         var phase = (int)atkPartern.phase;
         var id = atkPartern.id;
         var anim = listAnimations.Find(a => a.Name.Contains($"{phase + 1}{id}_Action"));
+        Debug.Log($"anim.Name {anim.Name}");
         var actionTrack = animState.SetAnimation(0, anim.Name, false);
         actionTrack.End += delegate (TrackEntry entry)
         {
@@ -58,7 +59,7 @@ public class Boss1AnimController : MonoBehaviour
         animState.AddAnimation(0, $"Idle_{phase + 1}1", true, anim.Duration);
     }
 
-    private void OnPreShooting(IMessage message)
+    public virtual void OnPreShooting(IMessage message)
     {
         BossAtkPartern atkPartern = (BossAtkPartern)message.Data;
         var phase = (int)atkPartern.phase;
@@ -78,7 +79,7 @@ public class Boss1AnimController : MonoBehaviour
         }
     }
 
-    private void OnTargetShooting(IMessage message)
+    public virtual void OnTargetShooting(IMessage message)
     {
         BossAtkPartern atkPartern = (BossAtkPartern)message.Data;
         var phase = (int)atkPartern.phase;
@@ -87,7 +88,7 @@ public class Boss1AnimController : MonoBehaviour
         var targetTrack = animState.SetAnimation(0, anim.Name, true);
     }
 
-    private void OnEndShooting(IMessage message)
+    public virtual void OnEndShooting(IMessage message)
     {
         BossAtkPartern atkPartern = (BossAtkPartern)message.Data;
         var phase = (int)atkPartern.phase;
@@ -110,7 +111,7 @@ public class Boss1AnimController : MonoBehaviour
         }
     }
 
-    private void OnChangePhase(IMessage message)
+    public virtual void OnChangePhase(IMessage message)
     {
         var anim = listAnimations.Find(a => a.Name.Contains($"Level_Up"));
         var changePhaseTrack = animState.SetAnimation(0, "Level_Up", true);
@@ -118,7 +119,7 @@ public class Boss1AnimController : MonoBehaviour
         animState.AddAnimation(0, $"Idle_{(int)phase + 2}1", true, anim.Duration);
     }
 
-    private void HandleAnimationStateEvent(TrackEntry trackEntry, Spine.Event e)
+    public virtual void HandleAnimationStateEvent(TrackEntry trackEntry, Spine.Event e)
     {
         Debug.Log("Event fired! " + e.Data.Name);
         bool eventMatch = string.Equals(e.Data.Name, eventName, System.StringComparison.Ordinal); // Testing recommendation: String compare.
