@@ -134,6 +134,7 @@ public class UIManager : MonoBehaviour
 
 	private void EffectChangeScene()
 	{
+		Debug.Log("Efect changeScene");
 		goEffPlayer.SetActive(value: true);
 		Transform target = trnTitle;
 		Vector3 localPosition = trnTitle.localPosition;

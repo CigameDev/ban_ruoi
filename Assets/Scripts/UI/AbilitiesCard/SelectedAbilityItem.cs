@@ -19,6 +19,11 @@ public class SelectedAbilityItem : MonoBehaviour
     public void UpdateUI(AbilityItem item)
     {
         _ability = item;
+        if(item.imageSprite != null)
+        {
+            transform.GetComponentInChildren<Image>().sprite = item.imageSprite;
+            Debug.Log("Chay vao day 111111111111");
+        }
     }
 
     void OnBtnSelect()

@@ -12,10 +12,18 @@ public class CardItem : MonoBehaviour
     [SerializeField] TMP_Text abilityDes;
     [SerializeField] Button btnSelect;
 
+    [SerializeField] TextMeshProUGUI detailAbilityName;
+    [SerializeField] TextMeshProUGUI detailAbilityDescription;
+
+    private Image imageIcon;
+
     private AbilityItem _item;
 
+   
     void Start()
     {
+        imageIcon = this.transform.GetChild(0).GetComponentInChildren<Image>();
+
         btnSelect.onClick.AddListener(OnSelected);
     }
 
@@ -24,6 +32,14 @@ public class CardItem : MonoBehaviour
         _item = item;
         abilityName.text = item.name;
         abilityDes.text = item.description;
+
+        if(item.imageSprite != null)
+        {
+            imageIcon.sprite = item.imageSprite;
+        }
+
+        detailAbilityName.text = item.name;
+        detailAbilityDescription.text = item.description;
     }
 
     void OnSelected()

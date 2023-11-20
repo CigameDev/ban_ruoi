@@ -25,41 +25,43 @@ public class CardPanel : MonoBehaviour
 
     [SerializeField] Button listBg;
 
+    [SerializeField] Button closeButton;
+
+    [SerializeField] TextMeshProUGUI levelText;
+
+
     private List<AbilityItem> threeAbilities = new();
 
     private List<SelectedAbilityItem> listSelectedAbilities = new();
 
-    // Start is called before the first frame update
-    void Start()
+
+    private void OnEnable()
+    {
+        MessageDispatcher.AddListener(EventsMessages.CHECK_SELECTED_ITEM_INFO, OnCheckSelectedItem);
+        levelText.text = "Lv." + Manager.Instance.UpgradeLevel;
+    }
+    private void Start()
     {
         btnReRoll.onClick.AddListener(OnReRoll);
         btnShowListAbilities.onClick.AddListener(OnShowListAbilities);
         toolTipBg.onClick.AddListener(OnToolTipClick);
-        listBg.onClick.AddListener(OnBgClick);
+        listBg.onClick.AddListener(OnClickCloseButton);
+        closeButton.onClick.AddListener(OnClickCloseButton);
     }
 
-    void OnEnable()
-    {
-        MessageDispatcher.AddListener(EventsMessages.CHECK_SELECTED_ITEM_INFO, OnCheckSelectedItem);
-    }
 
     private void OnDisable()
     {
         MessageDispatcher.RemoveListener(EventsMessages.CHECK_SELECTED_ITEM_INFO, OnCheckSelectedItem);
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-
-    }
+   
 
     public void Show()
     {
         gameObject.SetActive(true);
         Manager.Instance.ReRoll();
-        StartCoroutine("GetAbilities");
-
+        StartCoroutine(GetAbilities());
     }
 
     private IEnumerator GetAbilities()
@@ -94,6 +96,7 @@ public class CardPanel : MonoBehaviour
     {
         var selectedAbilities = Manager.Instance.GetSelectedAbilities();
         abilitiesPanel.SetActive(true);
+        Debug.Log("Chay vao day");
         for (var i = 0; i < selectedAbilities.Count; i++)
         {
             if (i >= listSelectedAbilities.Count)
@@ -120,8 +123,9 @@ public class CardPanel : MonoBehaviour
         toolTipBg.gameObject.SetActive(false);
     }
 
-    private void OnBgClick()
+    private void OnClickCloseButton()
     {
+        toolTipBg.gameObject.SetActive(false );
         abilitiesPanel.SetActive(false);
     }
 }

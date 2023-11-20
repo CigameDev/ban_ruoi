@@ -37,9 +37,20 @@ public class HomeSceneController : MonoBehaviour
     private void Start()
     {
         playButton.onClick.AddListener(ClickPlayButton);
-        StartCoroutine("WaitMapLoaded");
-        //SpawnItemLevel();
-        
+
+        //StartCoroutine(WaitMapLoaded());
+
+
+        _maps = MapManager.Instance.GetMaps();
+
+        SpawnItemLevel(_maps);
+        SetPositionItem();
+        SetLine();
+        SetStartScrollView();
+
+        int curMapId = listGameObjectItemLevel[currentMap - 1].GetComponent<ItemLevel>().idMap;
+        MapManager.Instance.SetCurMap(curMapId);
+
     }
 
     IEnumerator WaitMapLoaded()
