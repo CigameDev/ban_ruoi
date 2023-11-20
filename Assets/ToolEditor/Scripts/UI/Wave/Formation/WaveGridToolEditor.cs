@@ -307,8 +307,8 @@ namespace Game02ToolEditor
             if(enemyGrid == null) enemyGrid = new string[colLength, rowLength];
             var enemyRankSettings = GameServiceManager.Instance.enemyRankSettings;
             var rankSetting = enemyRankSettings.enemyRanks.Find(r => r.rank == enemy.enemyRank);
-            var sizeX = rankSetting.sizeX;
-            var sizeY = rankSetting.sizeY;
+            var sizeX = rankSetting != null?rankSetting.sizeX:1;
+            var sizeY = rankSetting != null ?rankSetting.sizeY:1;
             var startX = -1;
             var startY = -1;
             for (int x = 0; x < colLength; x++)
@@ -453,8 +453,12 @@ namespace Game02ToolEditor
                     {
                         var settings = GameServiceManager.Instance.s_ListEnemies;
                         var enemyData = settings.enemies.Find(e => e.name == enemyNameStr);
-                        type = enemyData.enemyType;
-                        rank = enemyData.enemyRank;
+                        if(enemyData != null)
+                        {
+                            type = enemyData.enemyType;
+                            rank = enemyData.enemyRank;
+                        }
+                        
                     }
 
                     enemyInWave.enemyPos = stringEnemy;

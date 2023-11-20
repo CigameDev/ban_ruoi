@@ -14,7 +14,6 @@ public class BossSkeletonEvents : SkeletonDataModifierAsset
         listEvents = animEventModifier.modifiers;
         foreach (AnimEventModifyData eventModify in listEvents) {
             var animation = skeletonData.FindAnimation(eventModify.animationName);
-            Debug.Log(animation);
             Spine.EventTimeline newTimeline = new EventTimeline(eventModify.key);
             if (animation != null)
             {
@@ -24,7 +23,6 @@ public class BossSkeletonEvents : SkeletonDataModifierAsset
                 newTimeline.SetFrame(Mathf.RoundToInt(newEvent.Time / 30), newEvent);
             }
             animation.Timelines.Add(newTimeline);
-            Debug.Log(newTimeline);
         }
     }
 

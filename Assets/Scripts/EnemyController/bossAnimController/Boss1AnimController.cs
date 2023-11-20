@@ -100,13 +100,13 @@ public class Boss1AnimController : MonoBehaviour
             var endTrack = animState.SetAnimation(0, anim.Name, false);
             animState.AddAnimation(0, $"Idle_{phase + 1}1", true, anim.Duration);
             endTrack.End += delegate (TrackEntry entry) {
-                bossController.ChangeState(EnemyStates.Idle);
-                bossController.BossMove();
+                /*bossController.ChangeState(EnemyStates.Idle);
+                bossController.BossMove();*/
             };
         } else
         {
-            bossController.ChangeState(EnemyStates.Idle);
-            bossController.BossMove();
+            /*bossController.ChangeState(EnemyStates.Idle);
+            bossController.BossMove();*/
             animState.AddAnimation(0, $"Idle_{phase + 1}1", true, 0f);
         }
     }

@@ -178,7 +178,14 @@ namespace Game02ToolEditor.Wave
 
         public List<PathData> GetListPathInGroup(string key)
         {
-            return _pathGroups[key];
+            var newArr = new PathData[_pathGroups[key].Count];
+            _pathGroups[key].CopyTo(newArr);
+            List<PathData> newList = new();
+            foreach(PathData pathData in newArr)
+            {
+                newList.Add(pathData);
+            }
+            return newList;
         }
 
         private void OnMovePath(IMessage message)

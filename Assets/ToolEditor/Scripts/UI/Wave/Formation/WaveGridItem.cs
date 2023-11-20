@@ -141,12 +141,18 @@ namespace Game02ToolEditor
                 var _listEnemies = grid.GetEnemiesLeft();
                 if (_listEnemies.Count <= 0) return;
                 var enemy = _listEnemies[0];
+
                 txtEnemyPos.text = enemy.enemyPos;
                 cell.enemyPos = enemy.enemyPos;
                 cell.col = col;
                 cell.row = row;
                 cell.enemyRank = enemy.enemyRank;
                 cell.enemyType = enemy.enemyType;
+                if(enemy.enemyRank == EnemyRank.undefined && enemy.enemyType == EnemyType.undefined)
+                {
+                    GameServiceManager.Instance.ShowFloatMessage("Enemy Type is wrong");
+                    return;
+                }
                 //toggle.graphic.color = Color.grey;
                 
                 if (formationPanel.curColor != EnemyColor.none)

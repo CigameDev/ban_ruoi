@@ -44,7 +44,10 @@ namespace Game02ToolEditor
             var y = yInput.text;
             if (string.IsNullOrEmpty(x) || string.IsNullOrEmpty(y)) return;
             Vector3 pointPos = new Vector3(float.Parse(x), float.Parse(y), 0);
-            var pointData = new PointData(pointPos, float.Parse(speedInput.text), index);
+            var pointData = new PointData();
+            pointData.position = pointPos;
+            pointData.speed = float.Parse(speedInput.text);
+            pointData.index = index;
             EventDispatcher.TriggerEvent(EventMessages.POINT_CHANGE_POSITION, pointData);
         }
     }

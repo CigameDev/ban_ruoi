@@ -64,14 +64,32 @@ namespace Game02ToolEditor.Wave
 
         private void OnFlipX(bool isOn)
         {
-            pathInWave.pathData.FlipX();
+            var newPoints = new List<PointData>(pathInWave.pathData.points);
+            for (int i = 0; i < pathInWave.pathData.points.Count; i++)
+            {
+                var oldPos = pathInWave.pathData.points[i].position;
+                var newPoint = new PointData();
+                newPoints[i] = pathInWave.pathData.points[i].Clone(newPoint);
+                newPoints[i].position = new Vector3(-1 * oldPos.x, oldPos.y, oldPos.z);
+            }
+            pathInWave.pathData.points = newPoints;
+            pathInWave.pathData.subName = "aasdf";
+            pathInWave.pathData.points[0].subName = "ccc";
             UpdateData();
             panelUI.SetPath(itemIndex, pathInWave);
         }
 
         private void OnFlipY(bool isOn)
         {
-            pathInWave.pathData.FlipY();
+            var newPoints = new List<PointData>(pathInWave.pathData.points);
+            for (int i = 0; i < pathInWave.pathData.points.Count; i++)
+            {
+                var oldPos = pathInWave.pathData.points[i].position;
+                var newPoint = new PointData();
+                newPoints[i] = pathInWave.pathData.points[i].Clone(newPoint);
+                newPoints[i].position = new Vector3(oldPos.x, -1 * oldPos.y, oldPos.z);
+            }
+            pathInWave.pathData.points = newPoints;
             UpdateData();
             panelUI.SetPath(itemIndex, pathInWave);
         }
@@ -83,7 +101,6 @@ namespace Game02ToolEditor.Wave
 
         public void UpdateUI(List<PathData> paths, int index, Dictionary<string, List<PathData>> pathGroups)
         {
-            _pathDatas = paths;
             itemIndex = index;
 
             groupDropdown.ClearOptions();
@@ -144,8 +161,8 @@ namespace Game02ToolEditor.Wave
             toggleIsBoss.isOn = pInWave.isBoss;
             toggleIsMinions.isOn = pathInWave.isMinions;
             enemyDropdown.SetValueWithoutNotify(enemyIndex);
-            toggleFlipX.isOn = pathInWave.isFlipX;
-            toggleFlipY.isOn = pathInWave.isFlipY;
+            toggleFlipX.SetIsOnWithoutNotify(pathInWave.isFlipX);
+            toggleFlipY.SetIsOnWithoutNotify(pathInWave.isFlipY);
         }
 
         void OnDeleteClicked()
@@ -160,8 +177,11 @@ namespace Game02ToolEditor.Wave
 
         public void UpdateData()
         {
-            if(pathInWave.pathData == null) pathInWave.pathData = _pathDatas[pathDropdown.value - 1];
-           
+            if (pathInWave.pathData == null)
+            {
+                var newPathData = new PathData();
+                pathInWave.pathData = _pathDatas[pathDropdown.value - 1].Clone(newPathData);
+            }
             pathInWave.index = itemIndex;
             pathInWave.delayTime = float.Parse(inputDelayTime.text);
             pathInWave.spawnInterval = float.Parse(inputSpawnInterval.text);

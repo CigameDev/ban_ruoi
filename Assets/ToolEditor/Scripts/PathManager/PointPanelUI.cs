@@ -117,7 +117,10 @@ namespace Game02ToolEditor
                 var pointItem = pointItems[i];
                 if (!pointItem.gameObject.activeInHierarchy) continue; 
                 Vector3 pointPos = new Vector3(float.Parse(pointItem.xInput.text), float.Parse(pointItem.yInput.text), 0);
-                var pointData = new PointData(pointPos, float.Parse(pointItem.speedInput.text), i);
+                var pointData = new PointData();
+                pointData.position = pointPos;
+                pointData.speed = float.Parse(pointItem.speedInput.text);
+                pointData.index = i;
                 listPoints.Add(pointData);
             }
             return listPoints;

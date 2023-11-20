@@ -25,23 +25,22 @@ namespace Game02ToolEditor
         public float totalTime;
         public float totalLoopTime;
         public string groupName;
+        public string subName;
 
-        public void FlipY()
+        public PathData Clone(PathData newPathData)
         {
-            for (int i = 0; i < points.Count; i++)
-            {
-                var oldPos = points[i].position;
-                points[i].position = new Vector3(oldPos.x, -1 * oldPos.y, oldPos.z);
-            }
-        }
-
-        public void FlipX()
-        {
-            for (int i = 0; i < points.Count; i++)
-            {
-                var oldPos = points[i].position;
-                points[i].position = new Vector3(-1 * oldPos.x, oldPos.y, oldPos.z);
-            }
+            newPathData.id = id;
+            newPathData.points = new List<PointData>(points);
+            newPathData.isLoop = isLoop;
+            newPathData.loopStartIndex = loopStartIndex;
+            newPathData.loopSpeed = loopSpeed;
+            newPathData.name = name;
+            newPathData.imagePath = imagePath;
+            newPathData.thumbnail = thumbnail;
+            newPathData.totalTime = totalTime;
+            newPathData.totalLoopTime = totalLoopTime;
+            newPathData.groupName = groupName;
+            return newPathData;
         }
     }
 
@@ -54,26 +53,27 @@ namespace Game02ToolEditor
         public float realSpeed;
         public int index;
         public List<Vector3> segments;
-        public PointData(Vector3 pos, float sp, int i)
-        {
-            position = pos;
-            speed = sp;
-            index = i;
-        }
+        public string subName;
 
         public void UpdateSegments(List<Vector3> s)
         {
             segments = s;
         }
 
-        public void UpdatePosition(Vector3 p)
-        {
-            position = p;
-        }
-
         public void UpdateRealSpeed(float s)
         {
             realSpeed = s;
+        }
+
+        public PointData Clone(PointData newPoint)
+        {
+            newPoint.position = position;
+            newPoint.speed = speed;
+            newPoint.realSpeed = realSpeed;
+            newPoint.index = index;
+            newPoint.segments = new List<Vector3>(segments);
+            newPoint.subName = subName;
+            return newPoint;
         }
     }
 }

@@ -1,5 +1,111 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &666943640158222845
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 779285399872203700}
+  - component: {fileID: 4389282426481087149}
+  m_Layer: 10
+  m_Name: wing1L
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &779285399872203700
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 666943640158222845}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -3.8168948, y: 1.1827207, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1790484075583714368}
+  m_RootOrder: 2
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4389282426481087149
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 666943640158222845}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b238dfcde8209044b97d23f62bcaadf6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  boneName: Y_Wing_12
+  parentReference: {fileID: 0}
+  mode: 0
+  position: 1
+  rotation: 0
+  scale: 0
+  zPosition: 1
+  overrideAlpha: 1
+  hierarchy: {fileID: 2568459559948588031}
+--- !u!1 &1375339431728762881
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1111367897128835690}
+  - component: {fileID: 8171832809769447248}
+  m_Layer: 10
+  m_Name: wing1R
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1111367897128835690
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1375339431728762881}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -3.8240876, y: -1.0546542, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1790484075583714368}
+  m_RootOrder: 3
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8171832809769447248
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1375339431728762881}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b238dfcde8209044b97d23f62bcaadf6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  boneName: Y_Wing_13
+  parentReference: {fileID: 0}
+  mode: 0
+  position: 1
+  rotation: 0
+  scale: 0
+  zPosition: 1
+  overrideAlpha: 1
+  hierarchy: {fileID: 2568459559948588031}
 --- !u!1 &1790484075533382443
 GameObject:
   m_ObjectHideFlags: 0
@@ -774,7 +880,7 @@ GameObject:
   - component: {fileID: 3950032221756058104}
   - component: {fileID: 2888190703473313597}
   - component: {fileID: 2568459559948588031}
-  - component: {fileID: 8515505451855117160}
+  - component: {fileID: 2942877139859959633}
   m_Layer: 10
   m_Name: Enemy
   m_TagString: Enemy
@@ -796,6 +902,9 @@ Transform:
   m_Children:
   - {fileID: 670371265309429900}
   - {fileID: 6682665420528490869}
+  - {fileID: 779285399872203700}
+  - {fileID: 1111367897128835690}
+  - {fileID: 5980032886060504882}
   m_Father: {fileID: 1790484075583714357}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -819,6 +928,16 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
+  - {fileID: 2100000, guid: c78001b0bc97b8e4aba3a5c0db133129, type: 2}
+  - {fileID: 2100000, guid: 9c4658b23f6e2b54b8e17b4437deda21, type: 2}
+  - {fileID: 2100000, guid: c78001b0bc97b8e4aba3a5c0db133129, type: 2}
+  - {fileID: 2100000, guid: 9c4658b23f6e2b54b8e17b4437deda21, type: 2}
+  - {fileID: 2100000, guid: c78001b0bc97b8e4aba3a5c0db133129, type: 2}
+  - {fileID: 2100000, guid: 8fd87509cebe1bf4f8a3331b93e0d885, type: 2}
+  - {fileID: 2100000, guid: c78001b0bc97b8e4aba3a5c0db133129, type: 2}
+  - {fileID: 2100000, guid: 8fd87509cebe1bf4f8a3331b93e0d885, type: 2}
+  - {fileID: 2100000, guid: c78001b0bc97b8e4aba3a5c0db133129, type: 2}
+  - {fileID: 2100000, guid: 9c4658b23f6e2b54b8e17b4437deda21, type: 2}
   - {fileID: 2100000, guid: c78001b0bc97b8e4aba3a5c0db133129, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
@@ -931,7 +1050,7 @@ MonoBehaviour:
   flipBy180DegreeRotation: 0
   skeletonRenderer: {fileID: 7996064388267809548}
   skeletonGraphic: {fileID: 0}
---- !u!114 &8515505451855117160
+--- !u!114 &2942877139859959633
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -940,11 +1059,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 1790484075533382507}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe76958e1591de443be597ed7b62f0dc, type: 3}
+  m_Script: {fileID: 11500000, guid: 734adb4b58bd3074c98a7654900795be, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   bossController: {fileID: 1790484077429208455}
   skeAnim: {fileID: 7996064388267809548}
+  wing1Left: {fileID: 779285399872203700}
+  wing2Left: {fileID: 6682665420528490869}
+  wing1Right: {fileID: 1111367897128835690}
+  wing2Right: {fileID: 5980032886060504882}
 --- !u!1 &1790484075533382521
 GameObject:
   m_ObjectHideFlags: 0
@@ -1193,7 +1316,7 @@ GameObject:
   - component: {fileID: 6682665420528490869}
   - component: {fileID: 7973134811206854387}
   m_Layer: 10
-  m_Name: wing1L
+  m_Name: wing2L
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1207,7 +1330,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7370767108277650247}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: -3.1040373, y: 2.001575, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1226,10 +1349,63 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b238dfcde8209044b97d23f62bcaadf6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  boneName: 
+  boneName: Y_Wing_11
   parentReference: {fileID: 0}
   mode: 0
-  position: 0
+  position: 1
+  rotation: 0
+  scale: 0
+  zPosition: 1
+  overrideAlpha: 1
+  hierarchy: {fileID: 2568459559948588031}
+--- !u!1 &8696393734754883598
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5980032886060504882}
+  - component: {fileID: 7530996116502635303}
+  m_Layer: 10
+  m_Name: wing2R
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5980032886060504882
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8696393734754883598}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -3.04273, y: -2.0244994, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1790484075583714368}
+  m_RootOrder: 4
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7530996116502635303
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8696393734754883598}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b238dfcde8209044b97d23f62bcaadf6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  boneName: Y_Wing_14
+  parentReference: {fileID: 0}
+  mode: 0
+  position: 1
   rotation: 0
   scale: 0
   zPosition: 1
