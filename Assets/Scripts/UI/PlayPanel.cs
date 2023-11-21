@@ -32,6 +32,20 @@ public class PlayPanel : MonoBehaviour
     {
         var dataExp = Resources.Load<ListExpConfig>("ListExpConfig");
         listExps = dataExp.listExpConfig;
+        if (GameServiceManager.Instance.isResumeGame)
+        {
+            StartCoroutine("LoadData");
+        }
+    }
+
+    private IEnumerator LoadData()
+    {
+        yield return new WaitUntil(() => { return Manager.Instance.saveData != null; });
+        level = Manager.Instance.saveData.level;
+        curExp = Manager.Instance.saveData.exp;
+        remainExp = Manager.Instance.saveData.expRemain;
+        levelText.text = level.ToString();
+        sliderExp.value = remainExp / 1000;
     }
 
     private void OnEnable()
@@ -95,6 +109,9 @@ public class PlayPanel : MonoBehaviour
         {
             UIManager.Instance.OnGameOver();
         }
+        Manager.Instance.saveData.exp = curExp;
+        Manager.Instance.saveData.level = level;
+        Manager.Instance.saveData.expRemain = remainExp;
     }
 
     private void TweenRemain(bool levelUp) {

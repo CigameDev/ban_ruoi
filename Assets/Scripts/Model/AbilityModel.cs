@@ -46,6 +46,9 @@ public class SaveLevelData
     public List<AbilityItem> listAbilities;
     public int mapId;
     public int waveId;
+    public float exp;
+    public float level;
+    public float expRemain;
 }
 
 

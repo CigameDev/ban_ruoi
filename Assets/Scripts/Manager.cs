@@ -101,6 +101,8 @@ public class Manager : MonoBehaviour
     private void OnDestroy()
     {
 		saveData.listAbilities = selectedAbilities;
+		saveData.level = UpgradeLevel;
+		
 		Save();
 	}
 
@@ -417,6 +419,7 @@ public class Manager : MonoBehaviour
 	{
 		yield return new WaitUntil(() => { return saveData != null; });		
 		MapManager.Instance.SetDefaultMap(saveData.mapId);
+		if (saveData.level > 0) UpgradeLevel = (int)saveData.level;
 	}
 
 	private void Save()
