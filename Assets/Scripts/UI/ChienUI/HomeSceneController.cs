@@ -135,12 +135,12 @@ public class HomeSceneController : MonoBehaviour
             if (i % 4 == 0)
             {
                 // -300
-                listGameObjectItemLevel[i].transform.GetChild(0).GetComponent<RectTransform>().localPosition =  new Vector3(-300, 0, 0);
+                listGameObjectItemLevel[i].transform.GetChild(0).GetComponent<RectTransform>().localPosition =  new Vector3(-dataConfigArrow.distanceXItem, 0, 0);//-300
             }
             else if (i % 4 == 2)
             {
                 // 300
-                listGameObjectItemLevel[i].transform.GetChild(0).GetComponent<RectTransform>().localPosition = new Vector3(300, 0, 0);
+                listGameObjectItemLevel[i].transform.GetChild(0).GetComponent<RectTransform>().localPosition = new Vector3(dataConfigArrow.distanceXItem, 0, 0);//300
             }
             else
             {
