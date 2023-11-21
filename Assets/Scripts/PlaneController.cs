@@ -116,7 +116,7 @@ public class PlaneController : MonoBehaviour
 
 	private float crashDamage;
 
-
+	private HPPlaneManager hPPlaneManager;
 	public static PlaneController Instance
 	{
 		get;
@@ -142,6 +142,8 @@ public class PlaneController : MonoBehaviour
 		genEnemy = GameObject.FindGameObjectWithTag("GenEnemy");
 		//UpdateAtkPartern(PlaneAttackPartern.Twist);
 		animState = animController.AnimationState;
+
+		hPPlaneManager = GetComponentInChildren<HPPlaneManager>();
 	}
 
     private void OnEnable()
@@ -232,13 +234,13 @@ public class PlaneController : MonoBehaviour
 	{
 		if (collision.tag.Equals("EnemyBullet"))
 		{
-			OnHit(enemyDmg * (float)(genEnemy.GetComponent<GenEnemy>().GetDmgMul()));
+			OnHit(Mathf.Max(1, enemyDmg * (float)(genEnemy.GetComponent<GenEnemy>().GetDmgMul())));
 			UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(collision.gameObject);
 		}
 		if (collision.tag.Equals("Enemy"))
 		{
 			//OnHit(collision.GetComponent<EnemyController>()._Hp / 10f + 1f);
-			OnHit(enemyDmg * (float)(genEnemy.GetComponent<GenEnemy>().GetDmgMul()));
+			OnHit(Mathf.Max(1, enemyDmg * (float)(genEnemy.GetComponent<GenEnemy>().GetDmgMul())));
 			collision.gameObject.GetComponent<EnemyController>().HitEnemy(crashDamage);
 		}
 		UIManager.Instance.SetHealthBarPlayPanel();
@@ -360,6 +362,7 @@ public class PlaneController : MonoBehaviour
 	{
 		preHP = HPmax;
 		UIManager.Instance.SetHealthBarPlayPanel();
+		hPPlaneManager.SetValueHealthBar(1f);
 	}
 
 	public void AddShield()
@@ -486,7 +489,10 @@ public class PlaneController : MonoBehaviour
 			anim.SetTrigger("isDamage");
 			base.gameObject.GetComponent<ShakeCamera>().Shake(0.1f, 0.1f);
 			preHP -= power;
-			if (preHP <= 0f)
+
+            hPPlaneManager.SetValueHealthBar(preHP / HPmax);
+
+            if (preHP <= 0f)
 			{
 				Die();
 				Manager.Instance.isEndGame = true;
@@ -533,7 +539,9 @@ public class PlaneController : MonoBehaviour
 			}
 			bulletSpread.SetActive(value: false);
 			UIManager.Instance.SetHealthBarPlayPanel();
-		}
+			hPPlaneManager.SetValueHealthBar(1f);
+
+        }
 	}
 
 	public void OnStart()
@@ -676,6 +684,8 @@ public class PlaneController : MonoBehaviour
 		var recoverRate = Manager.Instance.recoverRate;
 		preHP += recoverRate * HPmax;
 		UIManager.Instance.SetHealthBarPlayPanel();
+
+		hPPlaneManager.SetValueHealthBar(preHP / HPmax);
 	}
 
 	private void OnEnemyDie(IMessage rMessage)

@@ -135,12 +135,12 @@ public class HomeSceneController : MonoBehaviour
             if (i % 4 == 0)
             {
                 // -300
-                listGameObjectItemLevel[i].transform.GetChild(0).GetComponent<RectTransform>().localPosition =  new Vector3(-dataConfigArrow.distanceXItem, 0, 0);//-300
+                listGameObjectItemLevel[i].transform.GetChild(0).GetComponent<RectTransform>().localPosition =  new Vector3(-dataConfigArrow.distanceXItem, 0, 0);
             }
             else if (i % 4 == 2)
             {
                 // 300
-                listGameObjectItemLevel[i].transform.GetChild(0).GetComponent<RectTransform>().localPosition = new Vector3(dataConfigArrow.distanceXItem, 0, 0);//300
+                listGameObjectItemLevel[i].transform.GetChild(0).GetComponent<RectTransform>().localPosition = new Vector3(dataConfigArrow.distanceXItem, 0, 0);
             }
             else
             {
@@ -154,7 +154,9 @@ public class HomeSceneController : MonoBehaviour
     {
         if (scrollRect != null)
         {
-            scrollRect.verticalNormalizedPosition = mapUnlocked*1.0f / allMap;
+            float percent = mapUnlocked * 1.0f / allMap -0.2f;
+            if(percent <= 0f) percent = 0;
+            scrollRect.verticalNormalizedPosition = percent;
         }
     }
 

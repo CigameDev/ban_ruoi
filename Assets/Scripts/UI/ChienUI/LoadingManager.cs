@@ -29,7 +29,7 @@ public class LoadingManager : MonoBehaviour
     private IEnumerator Loading()
     {
         float timeCount = 0f;
-        float timeLoading = 10f;
+        float timeLoading = 5f;
         while (timeCount < timeLoading)
         {
             timeCount += Time.deltaTime;

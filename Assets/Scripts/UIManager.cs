@@ -88,6 +88,7 @@ public class UIManager : MonoBehaviour
 
 	public Button btnShowVideo;
 
+	public GameObject hpEnemy;
     //public Admobs admob;
 
     public static UIManager Instance
@@ -110,9 +111,10 @@ public class UIManager : MonoBehaviour
 		}
 		scoreClassic.text = string.Empty + PlayerPrefs.GetInt("ScoreClassic");
 		scoreFreeStyle.text = string.Empty + PlayerPrefs.GetInt("ScoreFreeStyle");
-	
-        //admob = GameObject.Find("Admob").GetComponent<Admobs>();
-        //admob.RequestInterstitial();
+
+		//admob = GameObject.Find("Admob").GetComponent<Admobs>();
+		//admob.RequestInterstitial();
+
     }
 
 	public void SetScrollBG(float speed = 0.2f)
@@ -397,15 +399,15 @@ public class UIManager : MonoBehaviour
 
 	public void SetHealthBarPlayPanel()
 	{
-		if (PlayerPrefs.GetInt("Mode") == 0)
-		{
-			healthObj.SetActive(value: true);
-			healthBar.fillAmount = player.preHP / player.HPmax;
-		}
-		else
-		{
-			healthObj.SetActive(value: false);
-		}
+		//if (PlayerPrefs.GetInt("Mode") == 0)
+		//{
+		//	healthObj.SetActive(value: true);
+		//	healthBar.fillAmount = player.preHP / player.HPmax;
+		//}
+		//else
+		//{
+		//	healthObj.SetActive(value: false);
+		//}
 	}
 
 	public void SetScorePlayPanel()
@@ -587,4 +589,9 @@ public class UIManager : MonoBehaviour
     {
 		player.SetEnableControll(enable);
     }
+
+	public void ShowHPEnemy(bool isShow)
+	{
+		hpEnemy.SetActive(isShow);
+	}	
 }
