@@ -1,3 +1,4 @@
+using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -34,7 +35,8 @@ public class HPPlaneManager : MonoBehaviour
         if(percentHP >= 0.3f)
         {
             ShowHPStrong(true);
-            gameObjectHP.transform.localScale = new Vector3(percentHP, 1, 1);
+            //gameObjectHP.transform.localScale = new Vector3(percentHP, 1, 1);
+            gameObjectHP.transform.DOScaleX(percentHP, 0.1f).SetEase(Ease.OutQuad);
         }
         else
         {

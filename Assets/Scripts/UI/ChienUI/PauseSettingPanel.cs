@@ -71,7 +71,7 @@ public class PauseSettingPanel : MonoBehaviour
             Sprite sprite = abilities[i].imageSprite;
             if(sprite != null)
             {
-                item.transform.GetComponentInChildren<Image>().sprite = abilities[i].imageSprite;
+                item.GetComponent<ItemAbility>().SetSpriteIcon(sprite);
             }
         }
         countItem = abilities.Count;

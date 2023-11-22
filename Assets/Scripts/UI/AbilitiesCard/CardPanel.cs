@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using com.ootii.Messages;
+using DG.Tweening;
 
 public class CardPanel : MonoBehaviour
 {
@@ -34,7 +35,12 @@ public class CardPanel : MonoBehaviour
 
     private List<SelectedAbilityItem> listSelectedAbilities = new();
 
+    private CanvasGroup canvasGroup;
 
+    private void Awake()
+    {
+        canvasGroup = GetComponent<CanvasGroup>();
+    }
     private void OnEnable()
     {
         MessageDispatcher.AddListener(EventsMessages.CHECK_SELECTED_ITEM_INFO, OnCheckSelectedItem);
@@ -128,4 +134,13 @@ public class CardPanel : MonoBehaviour
         toolTipBg.gameObject.SetActive(false );
         abilitiesPanel.SetActive(false);
     }
+
+    public void HideCardPanel()
+    {
+        canvasGroup.DOFade(0, 0.5f).OnComplete(() =>
+        {
+            this.gameObject.SetActive(false);
+            canvasGroup.alpha = 1f;
+        });
+    }    
 }

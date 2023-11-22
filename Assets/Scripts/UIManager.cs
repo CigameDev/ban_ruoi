@@ -89,6 +89,8 @@ public class UIManager : MonoBehaviour
 	public Button btnShowVideo;
 
 	public GameObject hpEnemy;
+
+	public GameObject imageIconMoveToPlayer;
     //public Admobs admob;
 
     public static UIManager Instance

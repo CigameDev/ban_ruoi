@@ -20,5 +20,7 @@ public static class EventsMessages
 
     public static string CHANGE_NAMEBOSS = "CHANGE_NAMEBOSS";
 
-    public static string CHANGE_HEALTHBAR_BOSS = "CHANGE_HEALTHBAR_BOSS";
+    public static string CHANGE_PRE_HB_BOSS = "CHANGE_PRE_HB_BOSS";
+
+    public static string CHANGE_CUR_HB_BOSS = "CHANGE_CUR_HB_BOSS";
 }

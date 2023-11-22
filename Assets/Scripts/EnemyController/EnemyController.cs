@@ -204,9 +204,11 @@ public class EnemyController : BaseEnemy
 		}
 		if (isBoss)
 		{
-			bossController.CheckBossHP(_Hp);
-		}
-	}
+			MessageDispatcher.SendMessage(this, EventsMessages.CHANGE_PRE_HB_BOSS, (_Hp + power) / bossController.maxHp, 0.1f);
+			MessageDispatcher.SendMessage(this,EventsMessages.CHANGE_CUR_HB_BOSS,_Hp/bossController.maxHp, 0);
+            bossController.CheckBossHP(_Hp);
+        }
+    }
 
 	public void TakeEffect(WeaponEffect effect)
     {

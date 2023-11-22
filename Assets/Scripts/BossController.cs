@@ -420,8 +420,8 @@ public class BossController : MonoBehaviour
 
 	public void CheckBossHP(float hp)
 	{
-		MessageDispatcher.SendMessage(this, EventsMessages.CHANGE_HEALTHBAR_BOSS, hp/maxHp, 0);
-		var phases = bossData.listPhases;
+
+        var phases = bossData.listPhases;
 		for (var i = 0; i < phases.Count; i++)
         {
 			var phase = phases[i];
@@ -437,5 +437,5 @@ public class BossController : MonoBehaviour
 				break;
             }
         }
-	}
+    }
 }

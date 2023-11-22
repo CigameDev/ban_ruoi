@@ -714,6 +714,11 @@ public class PlaneController : MonoBehaviour
             }
         }
     }
+
+	public Vector3 GetPlanePosition()
+	{
+		return transform.position;
+	}	
 }
 
 
