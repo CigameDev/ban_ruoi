@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using System;
 using System.Collections;
+using Game02ToolEditor;
 
 public class Manager : MonoBehaviour
 {
@@ -55,6 +56,12 @@ public class Manager : MonoBehaviour
 
 	private int roll;
 
+	private string file = "planedata.txt";
+
+	public IDataManager dataManagerJson;
+
+	public SaveLevelData saveData = new();
+
 	public static Manager Instance
 	{
 		get;
@@ -64,10 +71,13 @@ public class Manager : MonoBehaviour
 	private void Awake()
 	{
 		Instance = this;
+		dataManagerJson = new JsonDB(file);
 	}
 
 	private void Start()
 	{
+		Load();
+		StartCoroutine("LoadData");
 		StartCoroutine("ApplySettings");
 		Input.multiTouchEnabled = false;
 		AudioListener.volume = PlayerPrefs.GetFloat("Audio");
@@ -85,11 +95,18 @@ public class Manager : MonoBehaviour
 			poolHighest = listAbilities.FindAll(a => a.piority == AbilityPiority.Highest);
 		}
 		baseDamage = 1f;
+		if(!GameServiceManager.Instance.isResumeGame) Manager.Instance.saveData.mapId = MapManager.Instance.GetCurrentMapId();
 	}
 
-	
+    private void OnDestroy()
+    {
+		saveData.listAbilities = selectedAbilities;
+		saveData.level = UpgradeLevel;
+		
+		Save();
+	}
 
-	public AbilityItem RandomAbility()
+    public AbilityItem RandomAbility()
 	{
 		double low = 0.4f;
 		double medium = 0.3f;
@@ -391,6 +408,34 @@ public class Manager : MonoBehaviour
 		baseCritRate = settings.baseCritRate;
 		baseCritDamageMultiple = settings.baseCritDamageMultiple;
     }
+
+	private void Load()
+    {
+		var data = new SaveLevelData();
+		saveData = dataManagerJson.Load(data);
+	}
+
+	IEnumerator LoadData()
+	{
+		yield return new WaitUntil(() => { return saveData != null; });		
+		MapManager.Instance.SetDefaultMap(saveData.mapId);
+		if (saveData.level > 0) UpgradeLevel = (int)saveData.level;
+	}
+
+	private void Save()
+	{
+		dataManagerJson.Save(saveData);
+		//dataManager.Save(saveData);
+	}
+
+	public void ApplyAbilities()
+    {
+		Debug.Log($"saveData.listAbilities.Count " + saveData.listAbilities.Count);
+		for (var i = 0; i < saveData.listAbilities.Count; i++)
+		{
+			UpdateSelectedAbilities(saveData.listAbilities[i]);
+		}
+	}
 }
 
 

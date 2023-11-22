@@ -18,6 +18,7 @@ namespace Game02ToolEditor.Wave
         [SerializeField] private Button btnReset;
 
         private List<FormationData> _formations;
+        private Dictionary<string, List<FormationData>> groups;
         private Dictionary<int, FormationItem> itemsdict = new Dictionary<int, FormationItem>();
         private int curIndex = 0;
         private List<FormationInWave> _formationsInWave = new();
@@ -39,7 +40,7 @@ namespace Game02ToolEditor.Wave
             yield return new WaitUntil(()=>DataManagerLocal.Instance.savedFormations != null);
             var savedData = DataManagerLocal.Instance.savedFormations;
             _formations = savedData.formations;
-
+            groups = DataManagerLocal.Instance.formationGroups;
             if (MapManager.Instance != null && MapManager.Instance._waveData != null)
             {
                 UpdateUIWithData(MapManager.Instance._waveData);
@@ -72,7 +73,7 @@ namespace Game02ToolEditor.Wave
            
             curIndex++;
             itemsdict[curIndex] = listItem;
-            listItem.UpdateUI(_formations, curIndex, this);
+            listItem.UpdateUI(_formations, curIndex, this, groups);
             scrollSnap.Add(item, curIndex - 1);
             totalPage++;
 
@@ -98,7 +99,7 @@ namespace Game02ToolEditor.Wave
                 var listItem = panel.GetComponent<FormationItem>();
                 
                 itemsdict[formation.index] = listItem;
-                listItem.UpdateUI(_formations, formation.index, this);
+                listItem.UpdateUI(_formations, formation.index, this, groups);
                 
                 curIndex = formation.index;
                 listItem.UpdateUIWithData(formation);
@@ -152,6 +153,12 @@ namespace Game02ToolEditor.Wave
         public void OnScrollCentered(int centeredPanel, int selectedPanel)
         {
             pageNumber.text = $"{centeredPanel + 1}/{totalPage}";
+        }
+
+        public List<FormationData> GetListFormationInGroup(string key)
+        {
+            var list = groups[key];
+            return list;
         }
     }
 }

@@ -13,6 +13,7 @@ namespace Game02ToolEditor
         [SerializeField] private Button btnCreateFormation;
         [SerializeField] private Button btnCreateMap;
         [SerializeField] private Button btnPlay;
+        [SerializeField] private Button btnResume;
 
         // Start is called before the first frame update
         void Start()
@@ -21,6 +22,7 @@ namespace Game02ToolEditor
             btnCreateFormation.onClick.AddListener(OnBtnCreateFormation);
             btnCreateMap.onClick.AddListener(OnBtnCreateMap);
             btnPlay.onClick.AddListener(OnBtnPlay);
+            btnResume.onClick.AddListener(OnResumePlay);
         }
 
         // Update is called once per frame
@@ -44,6 +46,12 @@ namespace Game02ToolEditor
         void OnBtnPlay()
         {
             SceneManager.LoadScene("SelectMapScene");
+        }
+
+        void OnResumePlay()
+        {
+            GameServiceManager.Instance.isResumeGame = true;
+            SceneManager.LoadScene("TestScene");
         }
     }
 }

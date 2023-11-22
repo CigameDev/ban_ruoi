@@ -50,6 +50,8 @@ namespace Game02ToolEditor
         void OnPreview()
         {
             MapManager.Instance.SetCurMap(_map);
+            GameServiceManager.Instance.isResumeGame = false;
+            
             if (!isPlayMode)
             {
                 SceneManager.LoadScene("PreviewScene");

@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using System;
+using Game02ToolEditor.Wave;
 
 namespace Game02ToolEditor
 {
@@ -17,9 +18,17 @@ namespace Game02ToolEditor
 
         private EnemyGridCell cell = new();
 
+        private FormationPanel formationPanel;
+
+        public bool isUsing;
+
+        public Color colorOrigin; 
+
         public void Start()
         {
             btnChangePos.onClick.AddListener(SetEnemyToPos);
+            formationPanel = UbhUtil.FindInParents<FormationPanel>(gameObject);
+            colorOrigin = toggle.graphic.color;
         }
         public new void UpdateData(int r, int c)
         {
@@ -28,7 +37,7 @@ namespace Game02ToolEditor
             dropdown.gameObject.SetActive(false);
         }
 
-        public void UpdateOptions(List<string> listEnemies)
+        public void UpdateOptions(List<EnemyInWave> listEnemies)
         {
             dropdown.onValueChanged.RemoveAllListeners();
             if (!btnChangePos.gameObject.activeSelf)
@@ -39,6 +48,34 @@ namespace Game02ToolEditor
             if (!string.IsNullOrEmpty(cell.enemyPos))
             {
                 txtEnemyPos.text = cell.enemyPos;
+                isUsing = true;
+            }
+            if (cell.enemyColor != EnemyColor.none)
+            {
+                switch (cell.enemyColor)
+                {
+                    case EnemyColor.red:
+                        toggle.graphic.color = Color.red;
+                        break;
+                    case EnemyColor.green:
+                        toggle.graphic.color = Color.green;
+                        break;
+                    case EnemyColor.blue:
+                        toggle.graphic.color = Color.blue;
+                        break;
+                    case EnemyColor.yellow:
+                        toggle.graphic.color = Color.yellow;
+                        break;
+                }
+
+            }
+            if (cell.enemyRank == EnemyRank.Elite)
+            {
+                toggle.graphic.color = Color.magenta;
+            }
+            if (cell.enemyRank == EnemyRank.Champion)
+            {
+                toggle.graphic.color = new Color32(255, 130, 0, 255);
             }
             /*if (!dropdown.gameObject.activeInHierarchy)
             {
@@ -61,6 +98,22 @@ namespace Game02ToolEditor
             dropdown.onValueChanged.AddListener(OnSelectEnemy);*/
         }
 
+        public void SetToggleBGColor(EnemyRank rank, bool reset = false)
+        {
+            if (rank == EnemyRank.Elite)
+            {
+                toggle.graphic.color = Color.magenta;
+            }
+            if (rank == EnemyRank.Champion)
+            {
+                toggle.graphic.color = new Color32(255, 130, 0, 255);
+            }
+            if (reset)
+            {
+                toggle.graphic.color = colorOrigin;
+            }
+        }
+
         public void ClearSelectedOption()
         {
             dropdown.SetValueWithoutNotify(0);
@@ -68,7 +121,7 @@ namespace Game02ToolEditor
             cell = new();
         }
 
-        void OnSelectEnemy(int i)
+        /*void OnSelectEnemy(int i)
         {
             dropdown.onValueChanged.RemoveListener(OnSelectEnemy);
             var enemy = dropdown.options[dropdown.value].text;
@@ -77,13 +130,19 @@ namespace Game02ToolEditor
                 cell.enemyPos = enemy;
                 cell.col = col;
                 cell.row = row;
+                if(formationPanel.curColor != EnemyColor.none)
+                {
+                    cell.enemyColor = formationPanel.curColor;
+                }
                 EventDispatcher.TriggerEvent(EventMessages.ON_ENEMY_IS_SELECTED, Tuple.Create(cell, grid));
+                isUsing = true;
             } else
             {
                 cell = new();
                 EventDispatcher.TriggerEvent(EventMessages.ON_ENEMY_IS_REMOVED, Tuple.Create(new Vector2Int(col,row), grid));
+                isUsing = false;
             }
-        }
+        }*/
 
         public void DropdownEnable(bool isOn)
         {
@@ -109,17 +168,63 @@ namespace Game02ToolEditor
                 var _listEnemies = grid.GetEnemiesLeft();
                 if (_listEnemies.Count <= 0) return;
                 var enemy = _listEnemies[0];
-                txtEnemyPos.text = enemy;
-                cell.enemyPos = enemy;
+
+                txtEnemyPos.text = enemy.enemyPos;
+                cell.enemyPos = enemy.enemyPos;
                 cell.col = col;
                 cell.row = row;
+                cell.enemyRank = enemy.enemyRank;
+                cell.enemyType = enemy.enemyType;
+                if(enemy.enemyRank == EnemyRank.undefined && enemy.enemyType == EnemyType.undefined)
+                {
+                    GameServiceManager.Instance.ShowFloatMessage("Enemy Type is wrong");
+                    return;
+                }
+                //toggle.graphic.color = Color.grey;
+                
+                if (formationPanel.curColor != EnemyColor.none)
+                {
+                    cell.enemyColor = formationPanel.curColor;
+                    switch (formationPanel.curColor)
+                    {
+                        case EnemyColor.red:
+                            toggle.graphic.color = Color.red;
+                            break;
+                        case EnemyColor.green:
+                            toggle.graphic.color = Color.green;
+                            break;
+                        case EnemyColor.blue:
+                            toggle.graphic.color = Color.blue;
+                            break;
+                        case EnemyColor.yellow:
+                            toggle.graphic.color = Color.yellow;
+                            break;
+                    }
+                }
+                if(cell.enemyRank == EnemyRank.Elite)
+                {
+                    toggle.graphic.color = Color.magenta;
+                }
+                if(cell.enemyRank == EnemyRank.Champion)
+                {
+                    toggle.graphic.color = new Color32(255, 130, 0, 255);
+                }
                 EventDispatcher.TriggerEvent(EventMessages.ON_ENEMY_IS_SELECTED, Tuple.Create(cell, grid));
+                isUsing = true;
             } else
             {
-                txtEnemyPos.text = "";
+                
+                EventDispatcher.TriggerEvent(EventMessages.ON_ENEMY_IS_REMOVED, Tuple.Create(cell, grid));
                 cell = new();
-                EventDispatcher.TriggerEvent(EventMessages.ON_ENEMY_IS_REMOVED, Tuple.Create(new Vector2Int(col, row), grid));
+                isUsing = false;
+                txtEnemyPos.text = "";
             }
+
+        }
+
+        public void SetUsing(bool used)
+        {
+            isUsing = used;
         }
     }
 

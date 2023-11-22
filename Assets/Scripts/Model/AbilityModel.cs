@@ -38,6 +38,19 @@ public class AbilityItem
     public PlaneAttackPartern atkPartern;
 }
 
+[Serializable]
+
+public class SaveLevelData
+{
+    public float hp;
+    public List<AbilityItem> listAbilities;
+    public int mapId;
+    public int waveId;
+    public float exp;
+    public float level;
+    public float expRemain;
+}
+
 
 public enum WeaponEffect
 {
@@ -94,4 +107,14 @@ public enum PlaneAttackPartern
     Laser,
     Blade,
     Pong
+}
+
+[Serializable] 
+public class AnimEventModifyData
+{
+    public string animationName;
+    public string eventName;
+    public int key;
+    [Range(0, 1)]
+    public float fireAt;
 }

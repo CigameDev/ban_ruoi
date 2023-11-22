@@ -1,3 +1,5 @@
+using com.ootii.Messages;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
@@ -389,6 +391,53 @@ namespace Game02ToolEditor
         public PathData GetPathData()
         {
             return _path;
+        }
+
+        public void SetPathHandle(bool on)
+        {
+            for (int i = 0; i < controlPointsList.Length; i++)
+            {
+                var point = controlPointsList[i].GetComponent<Point>();
+                if (i == 1)
+                {
+                    point.isSecond = true;
+                    point.isPathHandle = on;
+                    point.isLock = !on;
+                    if (on)
+                    {
+                        point.SecondMoved.RemoveListener(SecondPointMoved);
+                        point.SecondMoved.AddListener(SecondPointMoved);
+                        point.PathMoved.AddListener(HandlePathMoved);
+                    } else
+                    {
+                        point.SecondMoved.RemoveAllListeners();
+                        point.PathMoved.RemoveAllListeners();
+                    }
+                    
+                    break;
+                }
+            }
+        }
+
+        public void HandlePathMoved(Vector3 lastPos, Vector3 curPos)
+        {
+            var offset = curPos - lastPos;
+            List<Vector3> points = new();
+            for (int i = 0; i < controlPointsList.Length; i++)
+            {
+                if (i == 0) continue;
+                if (i == 1)
+                {
+                    points.Add(controlPointsList[i].position);
+                    continue;
+                }
+                var point = controlPointsList[i].GetComponent<Point>();
+                point.UpdatePos(point.transform.position + offset);
+                points.Add(point.transform.position);
+            }
+            RenderCatmullRomSpline();
+            var toolData = new Tuple<int, Transform[]>(pathIndex, controlPointsList);
+            MessageDispatcher.SendMessage(this, EventMessages.ON_EDIT_WAVE_PATH_MOVED, toolData, 0F);
         }
     }
 }

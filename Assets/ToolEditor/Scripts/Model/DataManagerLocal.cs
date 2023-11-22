@@ -17,6 +17,10 @@ namespace Game02ToolEditor
 
         public SavedFormations savedFormations { get; private set; }
 
+        public Dictionary<string, List<FormationData>> formationGroups { get; private set; }
+
+        public Dictionary<string, List<PathData>> pathGroups { get; private set; }
+
         private string file = "path.txt";
 
         public PathData _path;
@@ -70,7 +74,9 @@ namespace Game02ToolEditor
         {
             yield return new WaitUntil(()=> { return saveData != null; });
             savePaths = saveData.savePaths;
+            SetGroupPaths();
             savedFormations = saveData.savedFormations;
+            SetGroupFormations();
             EventDispatcher.TriggerEvent(EventMessages.LOAD_PATH_DATA_COMPLETE, savePaths);
             EventDispatcher.TriggerEvent(EventMessages.LOAD_FORMATION_DATA_COMPLETE, savedFormations);
         }
@@ -106,6 +112,61 @@ namespace Game02ToolEditor
         public void SetCurrentPath(PathData path)
         {
             _path = path;
+        }
+
+        private void SetGroupFormations()
+        {
+            formationGroups = new();
+            foreach(FormationData formation in savedFormations.formations)
+            {
+                var groupName = formation.groupName;
+                if (!string.IsNullOrEmpty(groupName))
+                {
+                    if (!formationGroups.ContainsKey(groupName))
+                    {
+                        formationGroups[groupName] = new List<FormationData>();
+                    }
+                    if (formationGroups.ContainsKey(groupName))
+                    {
+                        formationGroups[groupName].Add(formation);
+                    }
+                } else
+                {
+                    if (!formationGroups.ContainsKey("Default"))
+                    {
+                        formationGroups["Default"] = new List<FormationData>();
+                    }
+                    formationGroups["Default"].Add(formation);
+                }
+            }
+        }
+
+        private void SetGroupPaths()
+        {
+            pathGroups = new();
+            foreach (PathData path in savePaths.paths)
+            {
+                var groupName = path.groupName;
+                if (!string.IsNullOrEmpty(groupName))
+                {
+                    if (!pathGroups.ContainsKey(groupName))
+                    {
+                        pathGroups[groupName] = new List<PathData>();
+                    }
+                    if (pathGroups.ContainsKey(groupName))
+                    {
+                        pathGroups[groupName].Add(path);
+                    }
+                }
+                else
+                {
+                    if (!pathGroups.ContainsKey("Default"))
+                    {
+                        pathGroups["Default"] = new List<PathData>();
+                    }
+                    pathGroups["Default"].Add(path);
+                }
+            }
         }
     }
 

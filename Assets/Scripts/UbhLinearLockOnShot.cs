@@ -29,7 +29,14 @@ public class UbhLinearLockOnShot : UbhLinearShot
 			UnityEngine.Debug.LogWarning("Cannot shot because TargetTransform is not set.");
 			return;
 		}
+		if (_repeat > 0 && countShot >= _repeat)
+		{
+			base.ShotCtrl.StopShotRoutine();
+			base.TriggerCallback();
+			return;
+		}
 		base.Shot();
+		countShot++;
 		if (_Aiming)
 		{
 			StartCoroutine(AimingCoroutine());

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -25,17 +25,18 @@ namespace Game02ToolEditor
         private string[,] formationGrid;
 
         private const int rows = 7, cols = 7;
-        private List<string> listEnemies = new();
+        private List<EnemyInWave> listEnemies = new();
         private List<EnemyGridCell> listSelectedEnemies = new();
         private List<EnemyGridCell> listEnemiesChangePos = new();
         private List<WaveGridItem> enemyGridItems = new();
         private string[,] enemyGrid;
+        private PathInWave _curPathInWave;
 
         // Start is called before the first frame update
         void Start()
         {
             EventsRegister();
-            EventsListener();
+            //EventsListener();
         }
 
         public void EventsRegister()
@@ -86,7 +87,7 @@ namespace Game02ToolEditor
                     }
                 }
             }
-            
+            RemoveListener();
             EventsListener();
         }
 
@@ -128,9 +129,30 @@ namespace Game02ToolEditor
                     {
                         var cell = new EnemyGridCell(x, y, enemyGrid[x, y]);
                         if (formationGrid[x, y] != "0") { //sync with formation Grid
-                            listEnemies.Add(enemyGrid[x, y]);
-                            listSelectedEnemies.Add(cell);
+                            EnemyInWave newEnemyInWave = new();
                             
+                            Debug.Log($"enemyGrid[x, y] {enemyGrid[x, y]}");
+                            var enemyStringArr = enemyGrid[x, y].Split(",");
+                            if (enemyStringArr.Length > 1)
+                            {
+                                cell.enemyColor = (EnemyColor)System.Enum.Parse(typeof(EnemyColor), enemyStringArr[1]);
+                                cell.enemyPos = enemyStringArr[0];
+                                newEnemyInWave.enemyPos = enemyStringArr[0];
+                                if (enemyStringArr.Length > 2 && !string.IsNullOrEmpty(enemyStringArr[2]))
+                                {
+                                    cell.enemyType = (EnemyType)System.Enum.Parse(typeof(EnemyType), enemyStringArr[2]);
+                                    newEnemyInWave.enemyType = (EnemyType)System.Enum.Parse(typeof(EnemyType), enemyStringArr[2]);
+                                }
+
+                                if (enemyStringArr.Length > 3 && !string.IsNullOrEmpty(enemyStringArr[3]))
+                                {
+                                    cell.enemyRank = (EnemyRank)System.Enum.Parse(typeof(EnemyRank), enemyStringArr[3]);
+                                    newEnemyInWave.enemyRank = (EnemyRank)System.Enum.Parse(typeof(EnemyRank), enemyStringArr[3]);
+                                    
+                                }
+                            }
+                            listEnemies.Add(newEnemyInWave);
+                            listSelectedEnemies.Add(cell);
                             var gridItem = gridItems.Find(i => i.col == x && i.row == y);
                             if(gridItem != null)
                             {
@@ -146,6 +168,7 @@ namespace Game02ToolEditor
             }
             
             SyncEnemyOnGrid();
+            ShowEnemyEliteGrid();
             var listEnemyLeft = GetEnemiesLeft();
             foreach (WaveGridItem gridItem in gridItems)
             {
@@ -239,7 +262,7 @@ namespace Game02ToolEditor
             for(var i = 0; i < listSelectedEnemies.Count; i++) // remove selected enemy which is no longer in list enemies;
             {
                 var cell = listSelectedEnemies[i];
-                var index = listEnemies.FindIndex(s => s == cell.enemyPos);
+                var index = listEnemies.FindIndex(s => s.enemyPos == cell.enemyPos);
                 if(index <= -1)
                 {
                     var found = gridItems.Find(item => item.col == cell.col && item.row == cell.row);
@@ -256,9 +279,9 @@ namespace Game02ToolEditor
                                 }
                             }
                         }
-                        formationItem.OnUpdateEnemyGrid(enemyGrid); // Remove from Data
+                        
                     }
-                   
+                    formationItem.OnUpdateEnemyGrid(enemyGrid); // Remove from Data
                     indexRemoved.Add(i);// Remove from cached list
                 }
             }
@@ -266,9 +289,10 @@ namespace Game02ToolEditor
             {
                 listSelectedEnemies.RemoveAt(indexRemoved[j]);
             }
+            
         }
 
-        public List<string> GetListEnemies()
+        public List<EnemyInWave> GetListEnemies()
         {
             return listEnemies;
         }
@@ -281,6 +305,12 @@ namespace Game02ToolEditor
             var enemy = tuple.Item1;
             Debug.Log($"{enemy.enemyPos}");
             if(enemyGrid == null) enemyGrid = new string[colLength, rowLength];
+            var enemyRankSettings = GameServiceManager.Instance.enemyRankSettings;
+            var rankSetting = enemyRankSettings.enemyRanks.Find(r => r.rank == enemy.enemyRank);
+            var sizeX = rankSetting != null?rankSetting.sizeX:1;
+            var sizeY = rankSetting != null ?rankSetting.sizeY:1;
+            var startX = -1;
+            var startY = -1;
             for (int x = 0; x < colLength; x++)
             {
                 for (int y = 0; y < rowLength; y++)
@@ -288,6 +318,7 @@ namespace Game02ToolEditor
                     if(x == enemy.col && y == enemy.row)
                     {
                         enemyGrid[x, y] = enemy.enemyPos;
+                        enemyGrid[x, y] = enemyGrid[x, y] + $",{enemy.enemyColor},{enemy.enemyType},{enemy.enemyRank}";
                         
                     } else
                     {
@@ -296,14 +327,13 @@ namespace Game02ToolEditor
                     }
                 }
             }
-            //EventDispatcher.TriggerEvent(EventMessages.UPDATE_ENEMY_GRID, enemyGrid);
             formationItem.OnUpdateEnemyGrid(enemyGrid);
             // Update View
             listSelectedEnemies.Add(enemy);
-            List<string> list = new List<string>();
-            foreach (string e in listEnemies)
+            /*List<EnemyInWave> list = new List<EnemyInWave>();
+            foreach (EnemyInWave e in listEnemies)
             {
-                var found = listSelectedEnemies.FindIndex(se => se.enemyPos == e);
+                var found = listSelectedEnemies.FindIndex(se => se.enemyPos == e.enemyPos);
                 if (found > -1) continue;
                 list.Add(e);
             }
@@ -311,36 +341,90 @@ namespace Game02ToolEditor
             foreach (WaveGridItem gridItem in gridItems)
             {
                 gridItem.UpdateOptions(listEnemyLeft);
+            }*/
+            if (sizeX > 1)
+            {
+                startX = enemy.col;
+                startY = enemy.row;
+                List<WaveGridItem> tempGridItems = new();
+                for(var x = 0; x < sizeX; x++)
+                {
+                    for(var y = 0; y < sizeY; y++)
+                    {
+                        if (x == 0 && y == 0) continue;
+                        var gridItem = gridItems.Find(i => i.col == startX + x && i.row == startY + y);
+                        Debug.Log($"gridItem {x} {y}");
+                        if (gridItem.isUsing)
+                        {
+                            Debug.Log($"gridItem {x} {y} {startX + x} {startY + y}");
+                            GameServiceManager.Instance.ShowFloatMessage($"Không còn vị trí cho {enemy.enemyPos}");
+                            foreach(WaveGridItem item in tempGridItems)
+                            {
+                                item.ToggleOn(false);
+                                item.SetUsing(false);
+                                item.SetToggleBGColor(enemy.enemyRank, true);
+                            }
+                            break;
+                        } else
+                        {
+                            gridItem.ToggleOn(true);
+                            gridItem.SetUsing(true);
+                            tempGridItems.Add(gridItem);
+                            gridItem.SetToggleBGColor(enemy.enemyRank);
+                        }
+                    }
+                }
             }
-            
         }
 
         private void OnEnemyisRemoved(object data)
         {
             // Update Data
-            var tuple = (Tuple<Vector2Int, WaveGridToolEditor>)data;
+            var tuple = (Tuple<EnemyGridCell, WaveGridToolEditor>)data;
             if (tuple.Item2 != this) return;
             var cell = tuple.Item1;
-            enemyGrid[cell.x, cell.y] = "";
+            enemyGrid[cell.col, cell.row] = "";
+            var enemyRankSettings = GameServiceManager.Instance.enemyRankSettings;
+            var rankSetting = enemyRankSettings.enemyRanks.Find(r => r.rank == cell.enemyRank);
+            var sizeX = rankSetting.sizeX;
+            var sizeY = rankSetting.sizeY;
+            var startX = -1;
+            var startY = -1;
             formationItem.OnUpdateEnemyGrid(enemyGrid);
             // Update View
-            var found = listSelectedEnemies.FindIndex(e => e.col == cell.x && e.row == cell.y);
+            var found = listSelectedEnemies.FindIndex(e => e.col == cell.col && e.row == cell.row);
             if (found > -1) listSelectedEnemies.RemoveAt(found);
             var listEnemyLeft = GetEnemiesLeft();
             foreach (WaveGridItem gridItem in gridItems)
             {
                 gridItem.UpdateOptions(listEnemyLeft);
             }
+            if (sizeX > 1)
+            {
+                startX = cell.col;
+                startY = cell.row;
+                for (var x = 0; x < sizeX; x++)
+                {
+                    for (var y = 0; y < sizeY; y++)
+                    {
+                        if (x == 0 && y == 0) continue;
+                        var gridItem = gridItems.Find(i => i.col == startX + x && i.row == startY + y);
+                        if(!gridItem.toggle.interactable) gridItem.ToggleOn(false);
+                        gridItem.SetUsing(false);
+                        gridItem.SetToggleBGColor(EnemyRank.undefined, true);
+                    }
+                }
+            }
         }
 
-        public List<string> GetEnemiesLeft()
+        public List<EnemyInWave> GetEnemiesLeft()
         {
-            List<string> list = new List<string>();
+            List<EnemyInWave> list = new List<EnemyInWave>();
             if (listEnemies.Count <= 0) return list;
             for (var i = 0; i < listEnemies.Count; i++)
             {
                 var e = listEnemies[i];
-                var found = listSelectedEnemies.Find(se => se.enemyPos == e);
+                var found = listSelectedEnemies.Find(se => se.enemyPos == e.enemyPos);
                 if (found != null) continue;
                 list.Add(e);
             }
@@ -358,12 +442,37 @@ namespace Game02ToolEditor
                 countPath++;
                 for (int i = 0; i < pathInWave.totalEnemy; i++)
                 {
+                    var enemyInWave = new EnemyInWave();
                     var stringEnemy = $"{pathInWave.index}-{i + 1}";
-                    listEnemies.Add(stringEnemy);
+                    var enemyName = pathInWave.enemyName;
+                    var enemyNameArr = enemyName.Split("&");
+                    var enemyNameStr = enemyNameArr[0];
+                    EnemyType type = EnemyType.undefined;
+                    EnemyRank rank = EnemyRank.undefined;
+                    if (pathInWave.isBoss) {
+                        type = EnemyType.Boss;
+                        rank = EnemyRank.Champion;
+                    } else
+                    {
+                        var settings = GameServiceManager.Instance.s_ListEnemies;
+                        var enemyData = settings.enemies.Find(e => e.name == enemyNameStr);
+                        if(enemyData != null)
+                        {
+                            type = enemyData.enemyType;
+                            rank = enemyData.enemyRank;
+                        }
+                        
+                    }
+
+                    enemyInWave.enemyPos = stringEnemy;
+                    enemyInWave.enemyType = type;
+                    enemyInWave.enemyRank = rank;
+                    listEnemies.Add(enemyInWave);
                 }
             }
         }
 
+        // Use when user select a new formation after fill all the enemyInWave to old formation
         private void SyncEnemyOnGrid()
         {
             for(var j = 0; j < listEnemiesChangePos.Count; j++) {
@@ -374,12 +483,17 @@ namespace Game02ToolEditor
                 for (var i = 0; i < enemyGridItems.Count; i++)
                 {
                     var gridItem = enemyGridItems[i];
+                    EnemyInWave newEnemyInWave = new();
                     if (string.IsNullOrEmpty(gridItem.GetEnemyCellPos()))
                     {
                         // add new position
                         cell.col = gridItem.col;
                         cell.row = gridItem.row;
-                        listEnemies.Add(cell.enemyPos);
+                        newEnemyInWave.enemyPos = cell.enemyPos;
+                        newEnemyInWave.enemyRank = cell.enemyRank;
+                        newEnemyInWave.enemyType = cell.enemyType;
+
+                        listEnemies.Add(newEnemyInWave);
                         listSelectedEnemies.Add(cell);
 
                         gridItem.SetEnemyGridCell(cell);
@@ -387,6 +501,35 @@ namespace Game02ToolEditor
                         // add new position to db
                         enemyGrid[gridItem.col, gridItem.row] = cell.enemyPos;
                         formationItem.OnUpdateEnemyGrid(enemyGrid);
+                    }
+                }
+            }
+        }
+
+        private void ShowEnemyEliteGrid()
+        {
+            foreach (EnemyGridCell enemy in listSelectedEnemies)
+            {
+                var enemyRankSettings = GameServiceManager.Instance.enemyRankSettings;
+                var rankSetting = enemyRankSettings.enemyRanks.Find(r => r.rank == enemy.enemyRank);
+                var sizeX = rankSetting != null?rankSetting.sizeX:1;
+                var sizeY = rankSetting != null ? rankSetting.sizeY:1;
+                var startX = -1;
+                var startY = -1;
+                if (sizeX > 1)
+                {
+                    startX = enemy.col;
+                    startY = enemy.row;
+                    for (var x = 0; x < sizeX; x++)
+                    {
+                        for (var y = 0; y < sizeY; y++)
+                        {
+                            if (x == 0 && y == 0) continue;
+                            var gridItem = gridItems.Find(i => i.col == startX + x && i.row == startY + y);
+                            gridItem.ToggleOn(true);
+                            gridItem.SetUsing(true);
+                            gridItem.SetToggleBGColor(enemy.enemyRank);
+                        }
                     }
                 }
             }

@@ -5,6 +5,7 @@ using Game02ToolEditor.Wave;
 using Newtonsoft.Json;
 using Spine;
 using Spine.Unity;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -94,6 +95,8 @@ public class EnemyController : BaseEnemy
 
 	public bool isReinforcement;
 
+	private float shakeTimer = -1;
+
 	private void Awake()
 	{
 		Vector3 vector = Camera.main.ScreenToWorldPoint(new Vector3(Screen.height, 0f, 0f));
@@ -115,6 +118,22 @@ public class EnemyController : BaseEnemy
 		
 		bossController = GetComponent<BossController>();
     }
+
+    private void Update()
+    {
+		if (shakeTimer >= 0f)
+		{
+			/*Vector2 vector = UnityEngine.Random.insideUnitCircle * 0.05f;
+			Transform transform = skeletonAnimation.transform;
+			Vector3 position = skeletonAnimation.transform.position;
+			float x = position.x + vector.x;
+			Vector3 position2 = skeletonAnimation.transform.position;
+			float y = position2.y + vector.y;
+			Vector3 position3 = skeletonAnimation.transform.position;
+			transform.position = new Vector3(x, y, position3.z);
+			shakeTimer -= Time.deltaTime;*/
+		}
+	}
 
     private void OnEnable()
 	{
@@ -172,6 +191,7 @@ public class EnemyController : BaseEnemy
 			if (position != Vector3.zero)
 			{
 				explosionBulletPlayer.Spawn(objectPool, position);
+				shakeTimer = 1f;
 				BulletController component = c.GetComponent<BulletController>();
 				HitEnemy(component._Power);
 			}
@@ -264,7 +284,8 @@ public class EnemyController : BaseEnemy
 			bossController.Die();
 			genEnemy.DestroyAllMinions();
         }
-		MessageDispatcher.SendMessage(this, EventsMessages.ON_ENEMY_DIE, transform, 0f);
+		var dataMessage = new Tuple<string, Transform>($"{pathIndex}-{index}", transform);
+		MessageDispatcher.SendMessage(this, EventsMessages.ON_ENEMY_DIE, dataMessage, 0f);
 		ResetAllEffect();
 		if(_spriteRenderer != null) _spriteRenderer.color = Color.white;
 		return;
@@ -350,7 +371,7 @@ public class EnemyController : BaseEnemy
 			for (int i = 0; i < countCoin; i++)
 			{
 				GameObject gameObject9 = coin.Spawn(objectPool, base.transform.position);
-				gameObject9.GetComponent<SpriteRenderer>().sprite = gameObject9.GetComponent<Item>().coin[Random.Range(0, 3)];
+				gameObject9.GetComponent<SpriteRenderer>().sprite = gameObject9.GetComponent<Item>().coin[UnityEngine.Random.Range(0, 3)];
 				float x9 = UnityEngine.Random.Range(-5, 5);
 				float y9 = UnityEngine.Random.Range(30, 35);
 				gameObject9.GetComponent<Rigidbody2D>().AddForce(new Vector2(x9, y9));
@@ -406,7 +427,7 @@ public class EnemyController : BaseEnemy
             if (_waveData.isPre)
             {
 				var enemyPos = $"{pathIndex}-{index}";
-				var listEnemyCells = GenEnemy.Instance.GetListEnemyCells();
+				var listEnemyCells = GenEnemy.Instance.GetListEnemyCells(0);
 				var enemyCell = listEnemyCells[enemyPos];
 				var toGridOffset = enemyCell.transform.position - listPath[listPath.Count - 1];
 				if(isBoss && bossController != null)
@@ -654,7 +675,7 @@ public class EnemyController : BaseEnemy
 		FormationData data = formation.formationData;
 		//GenEnemy.Instance.SetEnemyGrid(formation);
 		var enemyPos = $"{ pathIndex }-{ index}";
-		var listEnemyCells = GenEnemy.Instance.GetListEnemyCells();
+		var listEnemyCells = GenEnemy.Instance.GetListEnemyCells(i);
 
 		var speed = _path.returnTime > 0f? _path.returnTime: 1f;
 		if (speedMultiplier > 0) speed *= (1 / speedMultiplier);
@@ -662,7 +683,7 @@ public class EnemyController : BaseEnemy
 		/*var destination = _waveData.formationsDes[i][enemyPos];
 		var tween = base.transform.DOMove(destination, speed).SetEase(Ease.Linear).OnComplete(EnemyIdle);*/
 		// DOLocalMove Method
-
+		
 		var enemyCell = listEnemyCells[enemyPos];
 		transform.SetParent(enemyCell.transform);
 		base.transform.DOLocalRotate(new Vector3(0,0,0),0);
@@ -686,7 +707,8 @@ public class EnemyController : BaseEnemy
 		inFormation = true;
 		yield return new WaitForSeconds(timeShift);
 		yield return new WaitUntil(() => GenEnemy.Instance.CheckIsAtking());
-		Debug.Log($"formation {i}");
+		//Debug.Log($"formation {i}");
+		
 		transform.DOKill();
 		DOTween.Kill(gameObject);
 		ToPosition(formations, i);
@@ -694,7 +716,7 @@ public class EnemyController : BaseEnemy
 
 	private void DoLoopCircle()
     {
-		var dictEnemyCells = GenEnemy.Instance.GetListEnemyCells();
+		var dictEnemyCells = GenEnemy.Instance.GetListEnemyCells(0);
 		var enemyPos = $"{ pathIndex }-{index}";
 		var curCell = dictEnemyCells[enemyPos];
 		var circlePath = new List<Vector3>();
@@ -736,7 +758,7 @@ public class EnemyController : BaseEnemy
 		var enemyPos = $"{ pathIndex }-{ index}";
 		/*var destination = _waveData.formationsDes[i][enemyPos];
 		return destination;*/
-		var listEnemyCells = GenEnemy.Instance.GetListEnemyCells();
+		var listEnemyCells = GenEnemy.Instance.GetListEnemyCells(_curFormation);
 		var enemyCell = listEnemyCells[enemyPos];
 		transform.SetParent(enemyCell.transform);
 		return Vector3.zero;
@@ -752,7 +774,10 @@ public class EnemyController : BaseEnemy
         {
 			case AttackParternName.Shoot:
 				shooter.Spawn(objectPool, base.transform.position);
-				ChangeState(idleState);
+				if (!_pathData.isLoop)
+				{
+					ChangeState(idleState);
+				}
 				isAttaking = false;
 				break;
 			case AttackParternName.Charge:

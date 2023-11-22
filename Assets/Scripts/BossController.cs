@@ -65,9 +65,13 @@ public class BossController : MonoBehaviour
 	public MeshRenderer meshRenderer;
 	public SpriteRenderer spriteRenderer;
 
+	private Vector3 targetOriginPos;
+
 	private List<UbhShotCtrl> listShotCtrls = new();
 
 	private PhaseName curPhase = PhaseName.Phase1;
+
+	private UbhShotCtrl curShotCtrl;
 
 
 	private void Awake()
@@ -81,7 +85,7 @@ public class BossController : MonoBehaviour
 		float x2 = vector3.x;
 		Vector3 vector4 = Camera.main.ScreenToWorldPoint(new Vector3(0f, 0f, 0f));
 		width = x2 - vector4.x;
-		
+		if (skeBone != null) targetOriginPos = skeBone.transform.localPosition;
 	}
 
     private void Start()
@@ -92,7 +96,7 @@ public class BossController : MonoBehaviour
     {
 		enemyName = name;
 		var settings = GameServiceManager.Instance.bossSettings;
-		var bossNameArr = enemyName.Split(char.Parse("_"));
+		var bossNameArr = enemyName.Split(char.Parse("&"));
 		var bossName = bossNameArr[0];
 
 		int index = bossName.IndexOf('-');
@@ -151,7 +155,7 @@ public class BossController : MonoBehaviour
 		_Hp = maxHp;
 		hp = maxHp;
 		enemyController.UpdateHP(hp);*/
-		StartCoroutine("BossShot");
+		StartCoroutine(BossShot());
 	}
 
 	private void OnDisable()
@@ -309,6 +313,7 @@ public class BossController : MonoBehaviour
 			return;
         }
 		ChangeState(EnemyStates.Move);
+		//Debug.Log("boss moved");
 		var toPoint = ToArea(toCenter);
 		transform.DOMove(toPoint, 1f).OnComplete(() => { 
 			ChangeState(EnemyStates.Idle); 
@@ -328,10 +333,36 @@ public class BossController : MonoBehaviour
     {
 		yield return new WaitForSeconds(0.5f);
 		yield return new WaitUntil(() => enemyController.checkCurState == EnemyStates.Idle);
+		yield return new WaitUntil(() =>
+		{
+			if (curShotCtrl == null) return true;
+			return !curShotCtrl.CheckisShooting();
+		});
 		ChangeState(EnemyStates.Atk);
-		UbhShotCtrl shotCtrl = ChooseAtkPartern();
-		bossAnimator.SetTrigger($"skill_{(int)curPhase + 1}_{shotCtrl.atkParternId}");
-		shotCtrl.StartShotRoutine();
+		curShotCtrl = ChooseAtkPartern();
+		//bossAnimator.SetTrigger($"skill_{(int)curPhase + 1}_{curShotCtrl.atkParternId}");
+		//curShotCtrl.StartShotRoutine();
+	}
+
+	public void StartShot()
+    {
+		if (!curShotCtrl.bossAtkPartern.aming)
+		{
+			curShotCtrl.allowShot = true;
+			curShotCtrl.StopShotRoutine();
+			curShotCtrl.StartShotRoutine();
+		} else
+		{
+			StartShotAfterAim();
+		}
+	}
+
+	public void StartShotAfterAim()
+    {
+		foreach (ShotInfo shotInfo in curShotCtrl._ShotList)
+		{
+			shotInfo._ShotObj.ShootAfterAim();
+		}
 	}
 
 	public void ApplyAttackPartern()
@@ -344,22 +375,23 @@ public class BossController : MonoBehaviour
 			shotCtrl.weight = bossData.listAtkParterns[i].Weight;
 			shotCtrl.phase = bossData.listAtkParterns[i].phase;
 			shotCtrl.atkParternId = bossData.listAtkParterns[i].id;
+			shotCtrl.bossAtkPartern = bossData.listAtkParterns[i];
+			shotCtrl.isEnemy = true;
 			var shotCtrlSetting = bossData.listAtkParterns[i].shotCtrlSetting;
 			foreach (ShotInfo shotInfo in shotCtrl._ShotList)
             {
 				//shotInfo._AfterDelay = bossData.listAtkParterns[i].shotCtrlSetting.delayAfterShot;
-				shotInfo._ShotObj._repeat = shotCtrlSetting.repeat;
-				shotInfo._ShotObj._BulletNum = shotCtrlSetting.bulletNumb;
-				shotInfo._ShotObj._BulletSpeed = shotCtrlSetting.bulletSpeed;
+				
 				shotInfo._ShotObj.damage = bossData.damage;
+				shotInfo._ShotObj._repeat = shotCtrlSetting.repeat;
+				shotInfo._ShotObj.bossAtkPartern = bossData.listAtkParterns[i];
 			}
-			
+			shotCtrl._ShotList[0]._ShotObj._BulletNum = shotCtrlSetting.bulletNumb;
+			shotCtrl._ShotList[0]._ShotObj._BulletSpeed = shotCtrlSetting.bulletSpeed;
 			listShotCtrls.Add(shotCtrl);
 			var baseShot = parternObj.GetComponentInChildren<UbhBaseShot>();
             if (baseShot != null)
             {
-				baseShot.bossAtkPartern = bossData.listAtkParterns[i];
-
 				baseShot._CallbackReceiver = gameObject;
                 baseShot._CallbackMethod = nameof(BossStopShot);
             }
@@ -367,12 +399,28 @@ public class BossController : MonoBehaviour
     }
 
 	private void BossStopShot() {
-		Debug.Log("BossStopShot");
+		if (curShotCtrl.CheckisShooting()) return;
 		ChangeState(EnemyStates.Idle);
 		BossMove();
-		StopCoroutine("BossShot");
-		StartCoroutine("BossShot");
+		StopCoroutine(BossShot());
+		StartCoroutine(BossShot());
+		Debug.Log("RestartBossShot");
+		if(skeBone != null) skeBone.transform.localPosition = targetOriginPos;
 	}
+
+	public void ResetBossShot()
+    {
+		curShotCtrl.StopAllCoroutines();
+		curShotCtrl.StopShotRoutine();
+		BossStopShot();
+    }
+
+	public void StopShoot()
+    {
+		ChangeState(EnemyStates.Idle);
+		StopCoroutine(BossShot());
+		curShotCtrl.StopAllCoroutines();
+    }
 
 	public void ChangeState(EnemyStates state)
     {
@@ -425,17 +473,23 @@ public class BossController : MonoBehaviour
 		for (var i = 0; i < phases.Count; i++)
         {
 			var phase = phases[i];
-			if(hp <= phase.hpThreshold && curPhase != phase.phase)
+			if(hp <= phase.hpThreshold*maxHp && curPhase != phase.phase)
             {
 				curPhase = phase.phase;
-				if(bossAnimator != null)
-                {
-					bossAnimator.SetTrigger("UpPhase");
-					bossAnimator.SetBool("Phase1", false);
-					bossAnimator.SetBool("Phase2", true);
-                }
+				StopShoot();
+				MessageDispatcher.SendMessage(EventsMessages.ON_BOSS_CHANGE_PHASE);
 				break;
             }
         }
+	}
+
+	public PhaseName GetPhase()
+    {
+		return curPhase;
     }
+
+	public EnemyStates CheckState()
+    {
+		return enemyController.checkCurState;
+	}
 }
