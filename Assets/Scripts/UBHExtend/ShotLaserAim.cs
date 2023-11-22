@@ -57,15 +57,9 @@ public class ShotLaserAim : UbhLinearShot
 			var boss = UbhUtil.FindInParents<BossController>(gameObject);
 			boss.BossMove(true);
 		}
-		if (_repeat > 0 && countShot == _repeat)
-		{
-			base.ShotCtrl.StopShotRoutine();
-			aimingLine.SetActive(false);
-			base.TriggerCallback();
-			return;
-		}
-			//base.Shot(); 
-			if (_Aiming)
+		
+		//base.Shot(); 
+		if (_Aiming)
 		{
 			
 			StartCoroutine(AimingCoroutine());
@@ -74,7 +68,7 @@ public class ShotLaserAim : UbhLinearShot
 
 	private void AimTarget()
 	{
-		Debug.Log("Aiming target");
+		//Debug.Log("Aiming target");
 		if (_TargetTransform == null && _SetTargetFromTag)
 		{
 			_TargetTransform = UbhUtil.GetTransformFromTagName(_TargetTagName);
@@ -106,12 +100,20 @@ public class ShotLaserAim : UbhLinearShot
 		aimingLine.SetActive(false);
 		MessageDispatcher.SendMessage(this, EventsMessages.ON_BOSS_START_SHOOTING, bossAtkPartern, 0f);
 		//base.Shot();
-		countShot++;
+		
 		frameCount = 0;
 	}
 
 	public override void ShootAfterAim()
     {
 		base.Shot();
+		countShot++;
+		if (_repeat > 0 && countShot == _repeat)
+		{
+			base.ShotCtrl.StopShotRoutine();
+			aimingLine.SetActive(false);
+			base.TriggerCallback();
+			return;
+		}
 	}
 }

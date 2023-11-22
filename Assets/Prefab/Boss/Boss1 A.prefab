@@ -564,6 +564,7 @@ GameObject:
   - component: {fileID: 1790484077429208455}
   - component: {fileID: 6782165374491889331}
   - component: {fileID: 5879251405836083410}
+  - component: {fileID: 8665722016382185555}
   m_Layer: 0
   m_Name: Boss1 A
   m_TagString: Enemy
@@ -764,6 +765,52 @@ PolygonCollider2D:
       - {x: 2.0682197, y: 0.62219447}
       - {x: 2.2433486, y: 1.6869564}
       - {x: 1.6593822, y: 2.8494754}
+--- !u!114 &8665722016382185555
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1790484075533382497}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d7b55c7ecdb49a4a89fa5e6f9022861, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  startWhenEnabled: 1
+  asynchronousLoad: 1
+  pauseWhenDisabled: 1
+  restartWhenComplete: 1
+  logTaskChanges: 0
+  group: 0
+  resetValuesOnRestart: 0
+  externalBehavior: {fileID: 0}
+  mBehaviorSource:
+    behaviorName: Boss1
+    behaviorDescription: 
+    mTaskData:
+      types: []
+      parentIndex: 
+      startIndex: 
+      variableStartIndex: 
+      JSONSerialization: '{"EntryTask":{"Type":"BehaviorDesigner.Runtime.Tasks.EntryTask","NodeData":{"Offset":"(261,-9596)"},"ID":0,"Name":"Entry","Instant":true},"RootTask":{"Type":"BehaviorDesigner.Runtime.Tasks.Sequence","NodeData":{"Offset":"(-111.244896,164.612213)"},"ID":1,"Name":"Sequence","Instant":true,"AbortTypeabortType":"None","Children":[{"Type":"CheckCanAttack","NodeData":{"Offset":"(-129.612244,154.204086)"},"ID":2,"Name":"Check
+        Can Attack","Instant":true,"BossControllerboss":0},{"Type":"RunAnimationPre","NodeData":{"Offset":"(53.81195,149.136749)","WatchedFields":["animState"]},"ID":3,"Name":"Run
+        Animation Pre","Instant":true,"BossControllerbossController":1,"SkeletonAnimationskeletonAnimation":2}]},"Variables":[{"Type":"BehaviorDesigner.Runtime.SharedBehaviour","Name":"bossController","IsShared":true,"BehaviourmValue":3}]}'
+      fieldSerializationData:
+        typeName: []
+        fieldNameHash: 
+        startIndex: 
+        dataPosition: 
+        unityObjects:
+        - {fileID: 1790484077429208455}
+        - {fileID: 1790484077429208455}
+        - {fileID: 8982446585489265695}
+        - {fileID: 1790484077429208455}
+        byteData: 
+        byteDataArray: 
+      Version: 1.7.3
+  gizmoViewMode: 2
+  showBehaviorDesignerGizmo: 1
 --- !u!1 &1790484075533382507
 GameObject:
   m_ObjectHideFlags: 0
@@ -876,6 +923,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   bossController: {fileID: 1790484077429208455}
   skeAnim: {fileID: 8982446585489265695}
+  eventName: Shoot
 --- !u!114 &8982446585489265695
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -913,7 +961,7 @@ MonoBehaviour:
   disableRenderingOnOverride: 1
   updateTiming: 1
   unscaledTime: 0
-  _animationName: Idle_11
+  _animationName: Skill_22_Action_Laser Sweap
   loop: 0
   timeScale: 1
 --- !u!114 &2789522020300321854

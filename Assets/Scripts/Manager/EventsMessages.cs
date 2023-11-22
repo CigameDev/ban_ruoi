@@ -23,4 +23,6 @@ public static class EventsMessages
     public static string ON_BOSS_END_SHOOTING = "ON_BOSS_END_SHOOTING";
     public static string ON_BOSS_TARGET_SHOOTING = "ON_BOSS_TARGET_SHOOTING";
     public static string ON_BOSS_CHANGE_PHASE = "ON_BOSS_CHANGE_PHASE";
+
+    public static string ON_WING_2_START = "ON_WING_2_START";
 }

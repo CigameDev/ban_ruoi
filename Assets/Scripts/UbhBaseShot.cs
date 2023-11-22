@@ -107,6 +107,11 @@ public abstract class UbhBaseShot : UbhMonoBehaviour
 		if (_CallbackReceiver != null && !string.IsNullOrEmpty(_CallbackMethod) && countShot >= _repeat)
 		{
 			_CallbackReceiver.SendMessage(_CallbackMethod, SendMessageOptions.DontRequireReceiver);
+			foreach(UbhShotCtrl.ShotInfo shotInfo in ShotCtrl._ShotList)
+            {
+				shotInfo._ShotObj.countShot = 0;
+
+			}
 		}
 	}
 

@@ -26,7 +26,7 @@ namespace Game02ToolEditor.Wave
 
         private void OnSetPath(int i)
         {
-            _formation = _formations[i - 1];
+            _formation = _formations[i];
             //DataManagerLocal.Instance.SetCurrentPath(_path);
             var gridData = JsonConvert.DeserializeObject<string[,]>(_formation.formation);
             gridToolEditor.ClearGrid();

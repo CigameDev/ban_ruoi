@@ -50,7 +50,10 @@ public class CallMeteor : UbhBaseShot
 		}
 		if (_TargetTransform != null)
 		{
-			_Angle = UbhUtil.GetAngleFromTwoPosition(base.transform, _TargetTransform, base.ShotCtrl._AxisMove);
+			var camHeight = Camera.main.orthographicSize;
+			var randomX = UnityEngine.Random.Range(-camHeight / 2, camHeight / 2);
+			var spawnPoint = new Vector3(randomX, camHeight + 1.5f, 0);
+			_Angle = GetZangleFromTwoPosition(spawnPoint, _TargetTransform.position);
 		}
 	}
 
@@ -86,6 +89,7 @@ public class CallMeteor : UbhBaseShot
 				var randomX = UnityEngine.Random.Range(-camHeight/2, camHeight/2);
 				var spawnPoint = new Vector3(randomX, camHeight + 1.5f, 0);
 				UbhBullet bullet = GetBullet(spawnPoint, base.transform.rotation);
+				
 				if (bullet == null)
 				{
 					break;
@@ -101,5 +105,23 @@ public class CallMeteor : UbhBaseShot
 			}
 			TriggerCallback();
 		}
+	}
+
+	private float GetZangleFromTwoPosition(Vector3 fromTrans, Vector3 toTrans)
+	{
+		if (fromTrans == null || toTrans == null)
+		{
+			return 0f;
+		}
+		Vector3 position = toTrans;
+		float x = position.x;
+		Vector3 position2 = fromTrans;
+		float y = x - position2.x;
+		Vector3 position3 = toTrans;
+		float y2 = position3.y;
+		Vector3 position4 = fromTrans;
+		float x2 = y2 - position4.y;
+		float angle = Mathf.Atan2(y, x2) * 57.29578f;
+		return 0f - UbhUtil.Get360Angle(angle);
 	}
 }

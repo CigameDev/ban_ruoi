@@ -1,113 +1,5 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &666943640158222845
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 779285399872203700}
-  - component: {fileID: 4389282426481087149}
-  - component: {fileID: 5357772458772243416}
-  - component: {fileID: 4513554165540945994}
-  - component: {fileID: 5708537216795784769}
-  m_Layer: 10
-  m_Name: wing1L
-  m_TagString: EnemyBullet
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &779285399872203700
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 666943640158222845}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.8168948, y: 1.1827207, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1790484075583714368}
-  m_RootOrder: 2
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &4389282426481087149
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 666943640158222845}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b238dfcde8209044b97d23f62bcaadf6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  boneName: Y_Wing_12
-  parentReference: {fileID: 0}
-  mode: 0
-  position: 1
-  rotation: 0
-  scale: 0
-  zPosition: 1
-  overrideAlpha: 1
-  hierarchy: {fileID: 2568459559948588031}
---- !u!50 &5357772458772243416
-Rigidbody2D:
-  serializedVersion: 4
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 666943640158222845}
-  m_BodyType: 0
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 1
-  m_LinearDrag: 0
-  m_AngularDrag: 0.05
-  m_GravityScale: 1
-  m_Material: {fileID: 0}
-  m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 0
-  m_Constraints: 0
---- !u!58 &4513554165540945994
-CircleCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 666943640158222845}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0}
-  serializedVersion: 2
-  m_Radius: 0.1
---- !u!114 &5708537216795784769
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 666943640158222845}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 70ffa5a455211cea0fb6d82dbe273e37, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _Power: 1
-  dmgMultiple: 0
-  genEnemy: {fileID: 0}
 --- !u!1 &1375339431728762881
 GameObject:
   m_ObjectHideFlags: 0
@@ -118,9 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1111367897128835690}
   - component: {fileID: 8171832809769447248}
-  - component: {fileID: 2569879957679599718}
-  - component: {fileID: 6816882175326456044}
-  - component: {fileID: 6848103900400954508}
   m_Layer: 10
   m_Name: wing1R
   m_TagString: EnemyBullet
@@ -135,8 +24,8 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1375339431728762881}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.8240876, y: -1.0546542, z: 0}
+  m_LocalRotation: {x: 0, y: 0, z: -0.8335485, w: 0.5524463}
+  m_LocalPosition: {x: -3.1844099, y: 5.59677, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -155,67 +44,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b238dfcde8209044b97d23f62bcaadf6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  boneName: Y_Wing_13
-  parentReference: {fileID: 0}
+  boneName: R_Target_11
+  parentReference: {fileID: 1790484075583714368}
   mode: 0
   position: 1
-  rotation: 0
-  scale: 0
+  rotation: 1
+  scale: 1
   zPosition: 1
   overrideAlpha: 1
   hierarchy: {fileID: 2568459559948588031}
---- !u!50 &2569879957679599718
-Rigidbody2D:
-  serializedVersion: 4
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1375339431728762881}
-  m_BodyType: 0
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 1
-  m_LinearDrag: 0
-  m_AngularDrag: 0.05
-  m_GravityScale: 1
-  m_Material: {fileID: 0}
-  m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 0
-  m_Constraints: 0
---- !u!58 &6816882175326456044
-CircleCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1375339431728762881}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0}
-  serializedVersion: 2
-  m_Radius: 0.1
---- !u!114 &6848103900400954508
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1375339431728762881}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 70ffa5a455211cea0fb6d82dbe273e37, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _Power: 1
-  dmgMultiple: 0
-  genEnemy: {fileID: 0}
 --- !u!1 &1790484075533382443
 GameObject:
   m_ObjectHideFlags: 0
@@ -226,14 +63,13 @@ GameObject:
   m_Component:
   - component: {fileID: 1790484075583714369}
   - component: {fileID: 1790484079073375511}
-  - component: {fileID: 1790484077429208447}
   m_Layer: 10
-  m_Name: Wing (1)
+  m_Name: Wing L2
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1790484075583714369
 Transform:
   m_ObjectHideFlags: 0
@@ -242,7 +78,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1790484075533382443}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.58, y: -0.15, z: 0}
+  m_LocalPosition: {x: -2.35, y: 1.09, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -301,105 +137,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &1790484077429208447
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1790484075533382443}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6d1c41be2b5591c9d6d557a3ae0b54ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  enemySettings: {fileID: 0}
-  maxHp: 0
-  _Hp: 0
-  chainLightning: {fileID: 0}
-  beenStruck: {fileID: 0}
-  currentEffects: 
-  speedMultiplier: 0
-  dmgMultiplier: 0
-  dmgOvertime: 0
-  isFrozen: 0
-  checkCurState: 0
-  _spriteRenderer: {fileID: 0}
-  spriteEnemy: []
-  point: 0
-  speedMove: 0
-  canMove: 0
-  typePath: 0
-  isBoss: 0
-  isChildOfBoss: 1
-  isRotate: 1
-  speedRotate: 1
-  pathIndex: 0
-  index: 0
-  countCoin: 0
-  coin: {fileID: 0}
-  explosion: {fileID: 0}
-  explosionBulletPlayer: {fileID: 1790484075533382527, guid: 554a715d58c948a687bde159e738e1a9, type: 3}
-  shooter: {fileID: 0}
-  listPath: []
-  Item: []
-  _path:
-    index: -1
-    pathData:
-      id: 0
-      points: []
-      isLoop: 0
-      loopStartIndex: 0
-      loopSpeed: 0
-      name: 
-      imagePath: 
-      thumbnail: {fileID: 0}
-      totalTime: 0
-      totalLoopTime: 0
-      groupName: 
-    delayTime: 0
-    spawnInterval: 0
-    enemyName: 
-    totalEnemy: 0
-    returnTime: 0
-    isBoss: 0
-    isMinions: 0
-    isFlipX: 0
-    isFlipY: 0
-  _pathData:
-    id: 0
-    points: []
-    isLoop: 0
-    loopStartIndex: 0
-    loopSpeed: 0
-    name: 
-    imagePath: 
-    thumbnail: {fileID: 0}
-    totalTime: 0
-    totalLoopTime: 0
-    groupName: 
-  _waveData:
-    id: 0
-    paths: []
-    formations: []
-    attackParterns: []
-    timeShift: 0
-    isSelfDestroy: 0
-    isPre: 0
-    reinforcement: 0
-    reinfocementTime: 0
-    waveGroup: 0
-    hpMul: 0
-    dmgMul: 0
-    moveHorizontal: 0
-    moveVertical: 0
-    easing: 0
-  inFormation: 0
-  isAttaking: 0
-  skeletonAnimation: {fileID: 0}
-  enemyAnimator: {fileID: 0}
-  enemyCollider: {fileID: 0}
-  isReinforcement: 0
 --- !u!1 &1790484075533382480
 GameObject:
   m_ObjectHideFlags: 0
@@ -410,14 +147,13 @@ GameObject:
   m_Component:
   - component: {fileID: 1790484075583714236}
   - component: {fileID: 1790484079073375484}
-  - component: {fileID: 1790484077429208431}
   m_Layer: 10
-  m_Name: Wing (3)
+  m_Name: WingR2
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1790484075583714236
 Transform:
   m_ObjectHideFlags: 0
@@ -426,7 +162,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1790484075533382480}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.38, y: -0.65, z: 0}
+  m_LocalPosition: {x: 2.26, y: 1.17, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -485,105 +221,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &1790484077429208431
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1790484075533382480}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6d1c41be2b5591c9d6d557a3ae0b54ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  enemySettings: {fileID: 0}
-  maxHp: 0
-  _Hp: 0
-  chainLightning: {fileID: 0}
-  beenStruck: {fileID: 0}
-  currentEffects: 
-  speedMultiplier: 0
-  dmgMultiplier: 0
-  dmgOvertime: 0
-  isFrozen: 0
-  checkCurState: 0
-  _spriteRenderer: {fileID: 0}
-  spriteEnemy: []
-  point: 0
-  speedMove: 0
-  canMove: 0
-  typePath: 0
-  isBoss: 0
-  isChildOfBoss: 1
-  isRotate: 1
-  speedRotate: 1
-  pathIndex: 0
-  index: 0
-  countCoin: 0
-  coin: {fileID: 0}
-  explosion: {fileID: 0}
-  explosionBulletPlayer: {fileID: 1790484075533382527, guid: 554a715d58c948a687bde159e738e1a9, type: 3}
-  shooter: {fileID: 0}
-  listPath: []
-  Item: []
-  _path:
-    index: -1
-    pathData:
-      id: 0
-      points: []
-      isLoop: 0
-      loopStartIndex: 0
-      loopSpeed: 0
-      name: 
-      imagePath: 
-      thumbnail: {fileID: 0}
-      totalTime: 0
-      totalLoopTime: 0
-      groupName: 
-    delayTime: 0
-    spawnInterval: 0
-    enemyName: 
-    totalEnemy: 0
-    returnTime: 0
-    isBoss: 0
-    isMinions: 0
-    isFlipX: 0
-    isFlipY: 0
-  _pathData:
-    id: 0
-    points: []
-    isLoop: 0
-    loopStartIndex: 0
-    loopSpeed: 0
-    name: 
-    imagePath: 
-    thumbnail: {fileID: 0}
-    totalTime: 0
-    totalLoopTime: 0
-    groupName: 
-  _waveData:
-    id: 0
-    paths: []
-    formations: []
-    attackParterns: []
-    timeShift: 0
-    isSelfDestroy: 0
-    isPre: 0
-    reinforcement: 0
-    reinfocementTime: 0
-    waveGroup: 0
-    hpMul: 0
-    dmgMul: 0
-    moveHorizontal: 0
-    moveVertical: 0
-    easing: 0
-  inFormation: 0
-  isAttaking: 0
-  skeletonAnimation: {fileID: 0}
-  enemyAnimator: {fileID: 0}
-  enemyCollider: {fileID: 0}
-  isReinforcement: 0
 --- !u!1 &1790484075533382485
 GameObject:
   m_ObjectHideFlags: 0
@@ -594,14 +231,13 @@ GameObject:
   m_Component:
   - component: {fileID: 1790484075583714266}
   - component: {fileID: 1790484079073375477}
-  - component: {fileID: 1790484077429208393}
   m_Layer: 10
-  m_Name: Wing
+  m_Name: WingL1
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1790484075583714266
 Transform:
   m_ObjectHideFlags: 0
@@ -610,7 +246,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1790484075533382485}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.37, y: -0.63, z: 0}
+  m_LocalPosition: {x: -2.49, y: 0.08, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -669,105 +305,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &1790484077429208393
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1790484075533382485}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6d1c41be2b5591c9d6d557a3ae0b54ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  enemySettings: {fileID: 0}
-  maxHp: 0
-  _Hp: 0
-  chainLightning: {fileID: 0}
-  beenStruck: {fileID: 0}
-  currentEffects: 
-  speedMultiplier: 0
-  dmgMultiplier: 0
-  dmgOvertime: 0
-  isFrozen: 0
-  checkCurState: 0
-  _spriteRenderer: {fileID: 0}
-  spriteEnemy: []
-  point: 0
-  speedMove: 0
-  canMove: 0
-  typePath: 0
-  isBoss: 0
-  isChildOfBoss: 1
-  isRotate: 1
-  speedRotate: 1
-  pathIndex: 0
-  index: 0
-  countCoin: 0
-  coin: {fileID: 0}
-  explosion: {fileID: 0}
-  explosionBulletPlayer: {fileID: 1790484075533382527, guid: 554a715d58c948a687bde159e738e1a9, type: 3}
-  shooter: {fileID: 0}
-  listPath: []
-  Item: []
-  _path:
-    index: -1
-    pathData:
-      id: 0
-      points: []
-      isLoop: 0
-      loopStartIndex: 0
-      loopSpeed: 0
-      name: 
-      imagePath: 
-      thumbnail: {fileID: 0}
-      totalTime: 0
-      totalLoopTime: 0
-      groupName: 
-    delayTime: 0
-    spawnInterval: 0
-    enemyName: 
-    totalEnemy: 0
-    returnTime: 0
-    isBoss: 0
-    isMinions: 0
-    isFlipX: 0
-    isFlipY: 0
-  _pathData:
-    id: 0
-    points: []
-    isLoop: 0
-    loopStartIndex: 0
-    loopSpeed: 0
-    name: 
-    imagePath: 
-    thumbnail: {fileID: 0}
-    totalTime: 0
-    totalLoopTime: 0
-    groupName: 
-  _waveData:
-    id: 0
-    paths: []
-    formations: []
-    attackParterns: []
-    timeShift: 0
-    isSelfDestroy: 0
-    isPre: 0
-    reinforcement: 0
-    reinfocementTime: 0
-    waveGroup: 0
-    hpMul: 0
-    dmgMul: 0
-    moveHorizontal: 0
-    moveVertical: 0
-    easing: 0
-  inFormation: 0
-  isAttaking: 0
-  skeletonAnimation: {fileID: 0}
-  enemyAnimator: {fileID: 0}
-  enemyCollider: {fileID: 0}
-  isReinforcement: 0
 --- !u!1 &1790484075533382497
 GameObject:
   m_ObjectHideFlags: 0
@@ -1011,8 +548,8 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 670371265309429900}
+  - {fileID: 4609091701053443073}
   - {fileID: 6682665420528490869}
-  - {fileID: 779285399872203700}
   - {fileID: 1111367897128835690}
   - {fileID: 5980032886060504882}
   m_Father: {fileID: 1790484075583714357}
@@ -1107,7 +644,7 @@ MonoBehaviour:
   disableRenderingOnOverride: 1
   updateTiming: 1
   unscaledTime: 0
-  _animationName: Idle_11
+  _animationName: Skill_12_Target_1_Wing sword
   loop: 0
   timeScale: 1
 --- !u!33 &3950032221756058104
@@ -1174,10 +711,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   bossController: {fileID: 1790484077429208455}
   skeAnim: {fileID: 7996064388267809548}
-  wing1Left: {fileID: 779285399872203700}
-  wing2Left: {fileID: 6682665420528490869}
-  wing1Right: {fileID: 1111367897128835690}
-  wing2Right: {fileID: 5980032886060504882}
+  wing1Left: {fileID: 1790484075583714266}
+  wing2Left: {fileID: 1790484075583714369}
+  wing1Right: {fileID: 1790484075583714255}
+  wing2Right: {fileID: 1790484075583714236}
 --- !u!1 &1790484075533382521
 GameObject:
   m_ObjectHideFlags: 0
@@ -1188,14 +725,13 @@ GameObject:
   m_Component:
   - component: {fileID: 1790484075583714255}
   - component: {fileID: 1790484079073375489}
-  - component: {fileID: 1790484077429208424}
   m_Layer: 10
-  m_Name: Wing (2)
+  m_Name: Wing R1
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1790484075583714255
 Transform:
   m_ObjectHideFlags: 0
@@ -1204,7 +740,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1790484075533382521}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.59, y: -0.15, z: 0}
+  m_LocalPosition: {x: 2.62, y: 0.38, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1263,105 +799,59 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &1790484077429208424
+--- !u!1 &5928450824104375094
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4609091701053443073}
+  - component: {fileID: 607367119267437141}
+  m_Layer: 10
+  m_Name: wing1L
+  m_TagString: EnemyBullet
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4609091701053443073
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5928450824104375094}
+  m_LocalRotation: {x: 0, y: 0, z: -0.5749339, w: 0.8181999}
+  m_LocalPosition: {x: -2.55858, y: -5.49726, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1790484075583714368}
+  m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &607367119267437141
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1790484075533382521}
+  m_GameObject: {fileID: 5928450824104375094}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6d1c41be2b5591c9d6d557a3ae0b54ff, type: 3}
+  m_Script: {fileID: 11500000, guid: b238dfcde8209044b97d23f62bcaadf6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  enemySettings: {fileID: 0}
-  maxHp: 0
-  _Hp: 0
-  chainLightning: {fileID: 0}
-  beenStruck: {fileID: 0}
-  currentEffects: 
-  speedMultiplier: 0
-  dmgMultiplier: 0
-  dmgOvertime: 0
-  isFrozen: 0
-  checkCurState: 0
-  _spriteRenderer: {fileID: 0}
-  spriteEnemy: []
-  point: 0
-  speedMove: 0
-  canMove: 0
-  typePath: 0
-  isBoss: 0
-  isChildOfBoss: 1
-  isRotate: 1
-  speedRotate: 1
-  pathIndex: 0
-  index: 0
-  countCoin: 0
-  coin: {fileID: 0}
-  explosion: {fileID: 0}
-  explosionBulletPlayer: {fileID: 1790484075533382527, guid: 554a715d58c948a687bde159e738e1a9, type: 3}
-  shooter: {fileID: 0}
-  listPath: []
-  Item: []
-  _path:
-    index: -1
-    pathData:
-      id: 0
-      points: []
-      isLoop: 0
-      loopStartIndex: 0
-      loopSpeed: 0
-      name: 
-      imagePath: 
-      thumbnail: {fileID: 0}
-      totalTime: 0
-      totalLoopTime: 0
-      groupName: 
-    delayTime: 0
-    spawnInterval: 0
-    enemyName: 
-    totalEnemy: 0
-    returnTime: 0
-    isBoss: 0
-    isMinions: 0
-    isFlipX: 0
-    isFlipY: 0
-  _pathData:
-    id: 0
-    points: []
-    isLoop: 0
-    loopStartIndex: 0
-    loopSpeed: 0
-    name: 
-    imagePath: 
-    thumbnail: {fileID: 0}
-    totalTime: 0
-    totalLoopTime: 0
-    groupName: 
-  _waveData:
-    id: 0
-    paths: []
-    formations: []
-    attackParterns: []
-    timeShift: 0
-    isSelfDestroy: 0
-    isPre: 0
-    reinforcement: 0
-    reinfocementTime: 0
-    waveGroup: 0
-    hpMul: 0
-    dmgMul: 0
-    moveHorizontal: 0
-    moveVertical: 0
-    easing: 0
-  inFormation: 0
-  isAttaking: 0
-  skeletonAnimation: {fileID: 0}
-  enemyAnimator: {fileID: 0}
-  enemyCollider: {fileID: 0}
-  isReinforcement: 0
+  boneName: L_Target_11
+  parentReference: {fileID: 1790484075583714368}
+  mode: 0
+  position: 1
+  rotation: 1
+  scale: 1
+  zPosition: 1
+  overrideAlpha: 1
+  hierarchy: {fileID: 2568459559948588031}
 --- !u!1 &6049136732505815609
 GameObject:
   m_ObjectHideFlags: 0
@@ -1387,7 +877,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6049136732505815609}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: -7.7342105, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1409,9 +899,9 @@ MonoBehaviour:
   boneName: Target_11
   parentReference: {fileID: 1790484075583714368}
   mode: 1
-  position: 0
-  rotation: 0
-  scale: 0
+  position: 1
+  rotation: 1
+  scale: 1
   zPosition: 1
   overrideAlpha: 1
   hierarchy: {fileID: 2568459559948588031}
@@ -1425,9 +915,6 @@ GameObject:
   m_Component:
   - component: {fileID: 6682665420528490869}
   - component: {fileID: 7973134811206854387}
-  - component: {fileID: 9145348013259888132}
-  - component: {fileID: 2552904888527556600}
-  - component: {fileID: 5038083086506474604}
   m_Layer: 10
   m_Name: wing2L
   m_TagString: EnemyBullet
@@ -1442,13 +929,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7370767108277650247}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.1040373, y: 2.001575, z: 0}
+  m_LocalRotation: {x: 0, y: 0, z: -0.5713584, w: 0.8207007}
+  m_LocalPosition: {x: -4.3696504, y: -5.01087, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1790484075583714368}
-  m_RootOrder: 1
+  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &7973134811206854387
 MonoBehaviour:
@@ -1462,67 +949,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b238dfcde8209044b97d23f62bcaadf6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  boneName: Y_Wing_11
-  parentReference: {fileID: 0}
+  boneName: L_Target_21
+  parentReference: {fileID: 1790484075583714368}
   mode: 0
   position: 1
-  rotation: 0
-  scale: 0
+  rotation: 1
+  scale: 1
   zPosition: 1
   overrideAlpha: 1
   hierarchy: {fileID: 2568459559948588031}
---- !u!114 &9145348013259888132
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7370767108277650247}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 70ffa5a455211cea0fb6d82dbe273e37, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _Power: 1
-  dmgMultiple: 0
-  genEnemy: {fileID: 0}
---- !u!58 &2552904888527556600
-CircleCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7370767108277650247}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0}
-  serializedVersion: 2
-  m_Radius: 0.1
---- !u!50 &5038083086506474604
-Rigidbody2D:
-  serializedVersion: 4
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7370767108277650247}
-  m_BodyType: 0
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 1
-  m_LinearDrag: 0
-  m_AngularDrag: 0.05
-  m_GravityScale: 1
-  m_Material: {fileID: 0}
-  m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 0
-  m_Constraints: 0
 --- !u!1 &8696393734754883598
 GameObject:
   m_ObjectHideFlags: 0
@@ -1533,9 +968,6 @@ GameObject:
   m_Component:
   - component: {fileID: 5980032886060504882}
   - component: {fileID: 7530996116502635303}
-  - component: {fileID: 3975485646789002623}
-  - component: {fileID: 4354208846525827575}
-  - component: {fileID: 8759207436493439503}
   m_Layer: 10
   m_Name: wing2R
   m_TagString: EnemyBullet
@@ -1550,8 +982,8 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8696393734754883598}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -3.04273, y: -2.0244994, z: 0}
+  m_LocalRotation: {x: 0, y: 0, z: -0.8195023, w: 0.57307595}
+  m_LocalPosition: {x: -4.72638, y: 4.74939, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1570,64 +1002,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b238dfcde8209044b97d23f62bcaadf6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  boneName: Y_Wing_14
-  parentReference: {fileID: 0}
+  boneName: R_Target_21
+  parentReference: {fileID: 1790484075583714368}
   mode: 0
   position: 1
-  rotation: 0
-  scale: 0
+  rotation: 1
+  scale: 1
   zPosition: 1
   overrideAlpha: 1
   hierarchy: {fileID: 2568459559948588031}
---- !u!50 &3975485646789002623
-Rigidbody2D:
-  serializedVersion: 4
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8696393734754883598}
-  m_BodyType: 0
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 1
-  m_LinearDrag: 0
-  m_AngularDrag: 0.05
-  m_GravityScale: 1
-  m_Material: {fileID: 0}
-  m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 0
-  m_Constraints: 0
---- !u!58 &4354208846525827575
-CircleCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8696393734754883598}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0}
-  serializedVersion: 2
-  m_Radius: 0.1
---- !u!114 &8759207436493439503
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8696393734754883598}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 70ffa5a455211cea0fb6d82dbe273e37, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _Power: 1
-  dmgMultiple: 0
-  genEnemy: {fileID: 0}

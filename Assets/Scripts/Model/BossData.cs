@@ -26,6 +26,7 @@ public class BossAtkPartern
     public int id;
     public string parternName;
     public float offTime;
+    public float duration;
     public float hpThreshHold;
     public int Weight;
     public GameObject prefab;

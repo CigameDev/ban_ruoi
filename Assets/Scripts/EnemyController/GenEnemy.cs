@@ -286,7 +286,7 @@ public class GenEnemy : MonoBehaviour
 				
 				prefab = enemy[0];
 
-				if (!string.IsNullOrEmpty(path.enemyName) && path.enemyName.Contains("_"))
+				if (!string.IsNullOrEmpty(path.enemyName) && path.enemyName.Contains("&"))
                 {
 					var enemyPrefab = GetEnemyPrefab(path.enemyName, path.isBoss);
 					if (enemyPrefab != null) prefab = enemyPrefab;
@@ -505,7 +505,7 @@ public class GenEnemy : MonoBehaviour
 				GameObject prefab;
 
 				prefab = enemy[0];
-				if (!string.IsNullOrEmpty(path.enemyName) && path.enemyName.Contains("_"))
+				if (!string.IsNullOrEmpty(path.enemyName) && path.enemyName.Contains("&"))
 				{
 					var enemyPrefab = GetEnemyPrefab(path.enemyName, path.isBoss);
 					if (enemyPrefab != null) prefab = enemyPrefab;
@@ -577,6 +577,7 @@ public class GenEnemy : MonoBehaviour
 
 	public GameObject GetEnemyPrefab(string enemyName, bool isBossWave)
     {
+		
 		var enemyNameArr = enemyName.Split("&");
 		var enemyNameStr = enemyNameArr[0];
         if (isBossWave)

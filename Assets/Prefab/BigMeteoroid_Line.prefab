@@ -93,18 +93,28 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1790484075533382478}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6d1c41be2b5591c9d6d557a3ae0b54ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  enemySettings: {fileID: 0}
+  maxHp: 3
+  _Hp: 3
+  chainLightning: {fileID: 0}
+  beenStruck: {fileID: 0}
+  currentEffects: 
+  speedMultiplier: 0
+  dmgMultiplier: 0
+  dmgOvertime: 0
+  isFrozen: 0
+  checkCurState: 0
+  _spriteRenderer: {fileID: 0}
   spriteEnemy: []
   point: 20
   speedMove: 0
   canMove: 1
   typePath: 1
-  maxHp: 3
-  _Hp: 3
   isBoss: 0
   isChildOfBoss: 0
   isRotate: 0
@@ -137,11 +147,18 @@ MonoBehaviour:
       name: 
       imagePath: 
       thumbnail: {fileID: 0}
+      totalTime: 0
+      totalLoopTime: 0
+      groupName: 
     delayTime: 0
     spawnInterval: 0
     enemyName: 
     totalEnemy: 0
     returnTime: 0
+    isBoss: 0
+    isMinions: 0
+    isFlipX: 0
+    isFlipY: 0
   _pathData:
     id: 0
     points: []
@@ -151,6 +168,9 @@ MonoBehaviour:
     name: 
     imagePath: 
     thumbnail: {fileID: 0}
+    totalTime: 0
+    totalLoopTime: 0
+    groupName: 
   _waveData:
     id: 0
     paths: []
@@ -164,7 +184,15 @@ MonoBehaviour:
     waveGroup: 0
     hpMul: 0
     dmgMul: 0
+    moveHorizontal: 0
+    moveVertical: 0
+    easing: 0
   inFormation: 0
+  isAttaking: 0
+  skeletonAnimation: {fileID: 0}
+  enemyAnimator: {fileID: 0}
+  enemyCollider: {fileID: 0}
+  isReinforcement: 0
 --- !u!58 &1790484076489684091
 CircleCollider2D:
   m_ObjectHideFlags: 0

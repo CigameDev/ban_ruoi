@@ -7,19 +7,22 @@ using UnityEngine;
 
 public class Bossmini1AnimController : Boss1AnimController
 {
-    [SerializeField] private Transform wing1Left;
-    [SerializeField] private Transform wing2Left;
-    [SerializeField] private Transform wing1Right;
-    [SerializeField] private Transform wing2Right;
+    [SerializeField] public Transform wing1Left;
+    [SerializeField] public Transform wing2Left;
+    [SerializeField] public Transform wing1Right;
+    [SerializeField] public Transform wing2Right;
+
+    private BossAtkPartern curAtkPartern;
 
     private int atkCount = 1;
-    private int maxAtkCount = 2;
+    private int maxAtkCount = 3;
 
     public override void OnPreShooting(IMessage message)
     {
         BossAtkPartern atkPartern = (BossAtkPartern)message.Data;
         var id = atkPartern.id;
-        if(id != 2) {
+        
+        if (id != 2) {
             base.OnPreShooting(message);
             return;
         } else
@@ -30,10 +33,7 @@ public class Bossmini1AnimController : Boss1AnimController
             {
                 var preTrack = animState.SetAnimation(0, anim.Name, false);
                 animState.AddAnimation(0, $"Idle_{phase + 1}1", true, anim.Duration);
-                preTrack.End += delegate (TrackEntry entry)
-                {
-                    MessageDispatcher.SendMessage(this, EventsMessages.ON_BOSS_START_SHOOTING, atkPartern, 0f);
-                };
+                MessageDispatcher.SendMessage(this, EventsMessages.ON_BOSS_TARGET_SHOOTING, atkPartern, anim.Duration);
             }
         }
     }
@@ -51,12 +51,15 @@ public class Bossmini1AnimController : Boss1AnimController
         {
             var anim = listAnimations.Find(a => a.Name.Contains($"{phase + 1}{id}_Target_{atkCount}"));
             var targetTrack = animState.SetAnimation(0, anim.Name, true);
+            bossController.StartShot();
+            StartCoroutine(StartWingSword(atkPartern));
         }
     }
 
     public override void OnStartShooting(IMessage message)
     {
         BossAtkPartern atkPartern = (BossAtkPartern)message.Data;
+        curAtkPartern = atkPartern;
         var phase = (int)atkPartern.phase;
         var id = atkPartern.id;
         if (id != 2)
@@ -66,15 +69,51 @@ public class Bossmini1AnimController : Boss1AnimController
         }
         else
         {
-
             var anim = listAnimations.Find(a => a.Name.Contains($"{phase + 1}{id}_Action_{atkCount}"));
-            Debug.Log($"anim.Name {anim.Name}");
+            
             var actionTrack = animState.SetAnimation(0, anim.Name, false);
+            
             actionTrack.End += delegate (TrackEntry entry)
-            {
-                MessageDispatcher.SendMessage(this, EventsMessages.ON_BOSS_END_SHOOTING, atkPartern, 0f);
+            {                
+                if(atkCount == 2)
+                {
+                    MessageDispatcher.SendMessage(this, EventsMessages.ON_BOSS_TARGET_SHOOTING, atkPartern, 0f);
+                    MessageDispatcher.SendMessage(EventsMessages.ON_WING_2_START, 0f);
+                }
+                
             };
-            animState.AddAnimation(0, $"Idle_{phase + 1}1", true, anim.Duration);
+            if(atkCount == 1) animState.AddAnimation(0, $"Idle_{phase + 1}1", true, anim.Duration);
+            
+            
+        }
+    }
+
+    private IEnumerator StartWingSword(BossAtkPartern atkPartern)
+    {
+        yield return new WaitForSeconds(1.5f);
+        MessageDispatcher.SendMessage(this, EventsMessages.ON_BOSS_START_SHOOTING, atkPartern, 0f);
+    }
+
+    private IEnumerator EndWingSword()
+    {
+        yield return new WaitForSeconds(1f);
+        MessageDispatcher.SendMessage(this, EventsMessages.ON_BOSS_END_SHOOTING, curAtkPartern, 0f);
+    }
+
+    public override void HandleAnimationStateEvent(TrackEntry trackEntry, Spine.Event e)
+    {
+        base.HandleAnimationStateEvent(trackEntry, e);
+        bool eventMatch1 = string.Equals(e.Data.Name, eventName+"_"+ atkCount, System.StringComparison.Ordinal); // Testing recommendation: String compare.
+        //bool eventMatch = (eventData == e.Data.Nam); // Performance recommendation: Match cached reference instead of string.
+        if (eventMatch1)
+        {
+            bossController.StartShotAfterAim();
+            atkCount++;
+            if (atkCount >= maxAtkCount)
+            {
+                atkCount = 1;
+                StartCoroutine(EndWingSword());
+            }
         }
     }
 }

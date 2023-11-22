@@ -95,6 +95,8 @@ public class EnemyController : BaseEnemy
 
 	public bool isReinforcement;
 
+	private float shakeTimer = -1;
+
 	private void Awake()
 	{
 		Vector3 vector = Camera.main.ScreenToWorldPoint(new Vector3(Screen.height, 0f, 0f));
@@ -116,6 +118,22 @@ public class EnemyController : BaseEnemy
 		
 		bossController = GetComponent<BossController>();
     }
+
+    private void Update()
+    {
+		if (shakeTimer >= 0f)
+		{
+			/*Vector2 vector = UnityEngine.Random.insideUnitCircle * 0.05f;
+			Transform transform = skeletonAnimation.transform;
+			Vector3 position = skeletonAnimation.transform.position;
+			float x = position.x + vector.x;
+			Vector3 position2 = skeletonAnimation.transform.position;
+			float y = position2.y + vector.y;
+			Vector3 position3 = skeletonAnimation.transform.position;
+			transform.position = new Vector3(x, y, position3.z);
+			shakeTimer -= Time.deltaTime;*/
+		}
+	}
 
     private void OnEnable()
 	{
@@ -173,6 +191,7 @@ public class EnemyController : BaseEnemy
 			if (position != Vector3.zero)
 			{
 				explosionBulletPlayer.Spawn(objectPool, position);
+				shakeTimer = 1f;
 				BulletController component = c.GetComponent<BulletController>();
 				HitEnemy(component._Power);
 			}

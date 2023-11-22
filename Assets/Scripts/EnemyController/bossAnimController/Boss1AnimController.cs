@@ -11,7 +11,8 @@ public class Boss1AnimController : MonoBehaviour
     public SkeletonAnimation skeAnim;
     public Spine.AnimationState animState;
     public Spine.ExposedList<Spine.Animation> listAnimations;
-    private string eventName = "Shoot";
+    public string eventName = "Shoot";
+    private bool isChanging;
     // Start is called before the first frame update
     public virtual void Start()
     {
@@ -50,20 +51,44 @@ public class Boss1AnimController : MonoBehaviour
         var phase = (int)atkPartern.phase;
         var id = atkPartern.id;
         var anim = listAnimations.Find(a => a.Name.Contains($"{phase + 1}{id}_Action"));
-        Debug.Log($"anim.Name {anim.Name}");
-        var actionTrack = animState.SetAnimation(0, anim.Name, false);
-        actionTrack.End += delegate (TrackEntry entry)
+        //Debug.Log($"anim.Name {anim.Name}");
+        if(atkPartern.duration > 0)
         {
-            MessageDispatcher.SendMessage(this, EventsMessages.ON_BOSS_END_SHOOTING, atkPartern, 0f);
-        };
+            StartCoroutine(ShootingRoutine(atkPartern, anim));
+        } else
+        {
+            var actionTrack = animState.SetAnimation(0, anim.Name, false);
+            actionTrack.End += delegate (TrackEntry entry)
+            {
+                MessageDispatcher.SendMessage(this, EventsMessages.ON_BOSS_END_SHOOTING, atkPartern, 0f);
+            };
+        }
         animState.AddAnimation(0, $"Idle_{phase + 1}1", true, anim.Duration);
+    }
+
+    public virtual IEnumerator ShootingRoutine(BossAtkPartern atkPartern, Spine.Animation anim)
+    {
+        var duration = atkPartern.duration;
+        var actionTrack = animState.SetAnimation(0, anim.Name, true);
+        while (duration > 0)
+        {
+            duration -= Time.deltaTime;
+            yield return 0;
+        }
+        MessageDispatcher.SendMessage(this, EventsMessages.ON_BOSS_END_SHOOTING, atkPartern, 0f);
     }
 
     public virtual void OnPreShooting(IMessage message)
     {
+        if (isChanging)
+        {
+            bossController.StopShoot();
+            return;
+        }
         BossAtkPartern atkPartern = (BossAtkPartern)message.Data;
         var phase = (int)atkPartern.phase;
         var id = atkPartern.id;
+        Debug.Log($"atkPartern {atkPartern.id} {atkPartern.parternName}");
         var anim = listAnimations.Find(a => a.Name.Contains($"{phase + 1}{id}_Pre"));
         if(anim != null)
         {
@@ -114,9 +139,14 @@ public class Boss1AnimController : MonoBehaviour
     public virtual void OnChangePhase(IMessage message)
     {
         var anim = listAnimations.Find(a => a.Name.Contains($"Level_Up"));
+        isChanging = true;
         var changePhaseTrack = animState.SetAnimation(0, "Level_Up", true);
+        changePhaseTrack.End += delegate (TrackEntry entry) {
+            isChanging = false;
+            bossController.ResetBossShot();
+        };
         var phase = bossController.GetPhase();
-        animState.AddAnimation(0, $"Idle_{(int)phase + 2}1", true, anim.Duration);
+        animState.AddAnimation(0, $"Idle_{(int)phase + 1}1", true, anim.Duration);
     }
 
     public virtual void HandleAnimationStateEvent(TrackEntry trackEntry, Spine.Event e)

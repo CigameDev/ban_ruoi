@@ -133,7 +133,7 @@ public class UbhShotCtrl : UbhMonoBehaviour
 					} else
                     {
 						tmpShotInfoList[nowIndex]._ShotObj.Shot();
-						if (isEnemy) Debug.Log($"tmpShotInfoList.Count {tmpShotInfoList.Count} {nowIndex} {allowShot}");
+						//if (isEnemy) Debug.Log($"tmpShotInfoList.Count {tmpShotInfoList.Count} {nowIndex} {allowShot}");
 					}
 				}
 				var atkSpeedMultiple = Manager.Instance != null? Math.Min(Manager.Instance.GetAttackSpeed(), 0.75f):0f;
@@ -163,7 +163,6 @@ public class UbhShotCtrl : UbhMonoBehaviour
 						break;
 					}
 					nowIndex = (int)Mathf.Repeat((float)nowIndex + 1f, tmpShotInfoList.Count);
-					if (isEnemy) Debug.Log($"nowIndex {tmpShotInfoList.Count} {nowIndex} {allowShot} {tmpShotInfoList[nowIndex]._AfterDelay}");
 				}
 			}
 			_Shooting = false;
@@ -174,5 +173,11 @@ public class UbhShotCtrl : UbhMonoBehaviour
 	{
 		StopAllCoroutines();
 		_Shooting = false;
+	}
+
+	public bool CheckisShooting()
+    {
+		return _Shooting;
+
 	}
 }
