@@ -84,13 +84,23 @@ public class BossController : MonoBehaviour
 		
 	}
 
-	public void UpdateBossData(string name)
+    private void Start()
+    {
+		UIManager.Instance.ShowHPEnemy(true);
+    }
+    public void UpdateBossData(string name)
     {
 		enemyName = name;
 		var settings = GameServiceManager.Instance.bossSettings;
 		var bossNameArr = enemyName.Split(char.Parse("_"));
 		var bossName = bossNameArr[0];
-		bossData = settings.listBosses.Find(b => b.name == bossName);
+
+		int index = bossName.IndexOf('-');
+		string visualNameBoss = bossName.Substring(index + 2);//"Boss 1 - ABC" => "ABC"
+
+        MessageDispatcher.SendMessage(this,EventsMessages.CHANGE_NAMEBOSS, visualNameBoss,-1);
+
+        bossData = settings.listBosses.Find(b => b.name == bossName);
 		Vector3 size = new Vector3();
 		if (meshRenderer != null)
 		{
@@ -221,6 +231,8 @@ public class BossController : MonoBehaviour
 		UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseAll();
 		base.gameObject.Recycle();
 		//PlaneController.Instance.AddCoin(point);
+
+		UIManager.Instance.ShowHPEnemy(false);
 	}
 
 	public Vector3 ExplosionPos()
@@ -408,7 +420,8 @@ public class BossController : MonoBehaviour
 
 	public void CheckBossHP(float hp)
 	{
-		var phases = bossData.listPhases;
+
+        var phases = bossData.listPhases;
 		for (var i = 0; i < phases.Count; i++)
         {
 			var phase = phases[i];
@@ -424,5 +437,5 @@ public class BossController : MonoBehaviour
 				break;
             }
         }
-	}
+    }
 }

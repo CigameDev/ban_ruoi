@@ -17,4 +17,10 @@ public static class EventsMessages
 
     // Boss call Minions
     public static string CALL_MINIONS = "CALL_MINIONS";
+
+    public static string CHANGE_NAMEBOSS = "CHANGE_NAMEBOSS";
+
+    public static string CHANGE_PRE_HB_BOSS = "CHANGE_PRE_HB_BOSS";
+
+    public static string CHANGE_CUR_HB_BOSS = "CHANGE_CUR_HB_BOSS";
 }

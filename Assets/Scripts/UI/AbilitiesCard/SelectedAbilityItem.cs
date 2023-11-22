@@ -7,10 +7,9 @@ using UnityEngine.UI;
 public class SelectedAbilityItem : MonoBehaviour
 {
     [SerializeField] private Button btnSelect;
-
+    [SerializeField] private Image iconImage;
     private AbilityItem _ability;
 
-    // Start is called before the first frame update
     void Start()
     {
         btnSelect.onClick.AddListener(OnBtnSelect);    
@@ -19,6 +18,10 @@ public class SelectedAbilityItem : MonoBehaviour
     public void UpdateUI(AbilityItem item)
     {
         _ability = item;
+        if(item.imageSprite != null)
+        {
+            iconImage.sprite = item.imageSprite;
+        }
     }
 
     void OnBtnSelect()

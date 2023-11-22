@@ -81,7 +81,8 @@ public class GenEnemy : MonoBehaviour
 		StartCoroutine("WaitWaveLoaded");
 	}
 
-	IEnumerator WaitWaveLoaded()
+
+    IEnumerator WaitWaveLoaded()
 	{
 		if (WaveManager.Instance == null) yield break;
 		yield return new WaitUntil(() => { return WaveManager.Instance._waves != null; });
@@ -288,8 +289,9 @@ public class GenEnemy : MonoBehaviour
 					{
 						var boss = enemyObj.GetComponent<BossController>();
 						boss.UpdateBossData(path.enemyName);
-					}
-					var enemy = enemyObj.GetComponent<EnemyController>();
+                        //MessageDispatcher.SendMessage(EventsMessages.CHANGE_NAMEBOSS, path.enemyName);
+                    }
+                    var enemy = enemyObj.GetComponent<EnemyController>();
 					enemy.isBoss = path.isBoss;
 					enemy._waveData = waveData;
 					enemy.index = ++enemyIndex;

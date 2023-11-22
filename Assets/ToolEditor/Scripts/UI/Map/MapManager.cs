@@ -135,6 +135,11 @@ namespace Game02ToolEditor
             _mapData = map;
         }
 
+        public void SetCurMap(int id)
+        {
+            _mapData = _maps.maps.Find(m => m.waveIds.Count > 0 && m.id == id);
+        }
+
         public void SetCurWaveData(WaveData wave)
         {
             _waveData = wave;
@@ -193,7 +198,7 @@ namespace Game02ToolEditor
 
         public void SetDefaultMap()
         {
-            _mapData = _maps.maps.Find(m => m.waveIds.Count > 0 && m.id == 0);
+            //_mapData = _maps.maps.Find(m => m.waveIds.Count > 0 && m.id == 0);
         }
 
     }

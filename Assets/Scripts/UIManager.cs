@@ -11,17 +11,11 @@ public class UIManager : MonoBehaviour
 
 	public Text scoreFreeStyle;
 
-	public GameObject touchMoveOptionPanel;
-
-	public GameObject directMoveOptionPanel;
-
 	public GameObject mainPanel;
 
-	public GameObject optionPanel;
 
 	public GameObject highScorePanel;
 
-	public Slider audioSlider;
 
 	public PlaneController player;
 
@@ -57,9 +51,6 @@ public class UIManager : MonoBehaviour
 
 	public Text scoreTextWinPanel;
 
-	public Image sound;
-
-	public Image sound1;
 
 	public GameObject playPanel;
 
@@ -67,7 +58,7 @@ public class UIManager : MonoBehaviour
 
 	public GameObject gameOverPanel;
 
-	public GameObject pausePanel;
+	public GameObject pauseSettingPanel;
 
 	public GameObject completeLevel;
 
@@ -75,15 +66,7 @@ public class UIManager : MonoBehaviour
 
 	public GameObject countDownItemObj;
 
-	public GameObject touchMove;
-
-	public GameObject directMove;
-
 	public GameObject bgLevel;
-
-	public Sprite activeSound;
-
-	public Sprite deactiveSound;
 
 	public Scroll scrollBg;
 
@@ -105,6 +88,9 @@ public class UIManager : MonoBehaviour
 
 	public Button btnShowVideo;
 
+	public GameObject hpEnemy;
+
+	public GameObject imageIconMoveToPlayer;
     //public Admobs admob;
 
     public static UIManager Instance
@@ -127,33 +113,10 @@ public class UIManager : MonoBehaviour
 		}
 		scoreClassic.text = string.Empty + PlayerPrefs.GetInt("ScoreClassic");
 		scoreFreeStyle.text = string.Empty + PlayerPrefs.GetInt("ScoreFreeStyle");
-		if (PlayerPrefs.GetInt("Move") == 0)
-		{
-			directMoveOptionPanel.SetActive(value: true);
-			touchMoveOptionPanel.SetActive(value: false);
-			directMove.SetActive(value: true);
-			touchMove.SetActive(value: false);
-		}
-		else
-		{
-			directMoveOptionPanel.SetActive(value: false);
-			touchMoveOptionPanel.SetActive(value: true);
-			directMove.SetActive(value: false);
-			touchMove.SetActive(value: true);
-		}
-		if (PlayerPrefs.GetFloat("Audio") > 0f)
-		{
-			sound.sprite = activeSound;
-			sound1.sprite = activeSound;
-		}
-		else
-		{
-			sound.sprite = deactiveSound;
-			sound1.sprite = deactiveSound;
-		}
-		audioSlider.value = PlayerPrefs.GetFloat("Audio");
-        //admob = GameObject.Find("Admob").GetComponent<Admobs>();
-        //admob.RequestInterstitial();
+
+		//admob = GameObject.Find("Admob").GetComponent<Admobs>();
+		//admob.RequestInterstitial();
+
     }
 
 	public void SetScrollBG(float speed = 0.2f)
@@ -175,6 +138,7 @@ public class UIManager : MonoBehaviour
 
 	private void EffectChangeScene()
 	{
+		Debug.Log("Efect changeScene");
 		goEffPlayer.SetActive(value: true);
 		Transform target = trnTitle;
 		Vector3 localPosition = trnTitle.localPosition;
@@ -221,12 +185,11 @@ public class UIManager : MonoBehaviour
 		playPanel.SetActive(value: true);
 		gameOverPanel.SetActive(value: false);
 		winPanel.SetActive(value: false);
-		pausePanel.SetActive(value: false);
+		pauseSettingPanel.SetActive(value: false);
 		Manager.Instance.isEndGame = false;
 		MonoBehaviour.print("=> 02");
 		mainPanel.SetActive(value: false);
 		highScorePanel.SetActive(value: false);
-		optionPanel.SetActive(value: false);
 	}
 
 	public void OnStartGame()
@@ -252,11 +215,10 @@ public class UIManager : MonoBehaviour
 		playPanel.SetActive(value: true);
 		gameOverPanel.SetActive(value: false);
 		winPanel.SetActive(value: false);
-		pausePanel.SetActive(value: false);
+		pauseSettingPanel.SetActive(value: false);
 		MonoBehaviour.print("=> 03");
 		mainPanel.SetActive(value: false);
 		highScorePanel.SetActive(value: false);
-		optionPanel.SetActive(value: false);
 		Manager.Instance.isEndGame = false;
 		genEnemy_Right.gameObject.SetActive(value: true);
 		genEnemy_Left.gameObject.SetActive(value: true);
@@ -273,11 +235,10 @@ public class UIManager : MonoBehaviour
 			playPanel.SetActive(value: false);
 			gameOverPanel.SetActive(value: false);
 			winPanel.SetActive(value: false);
-			pausePanel.SetActive(value: true);
+			pauseSettingPanel.SetActive(value: true);
 			MonoBehaviour.print("=> 04");
 			mainPanel.SetActive(value: false);
 			highScorePanel.SetActive(value: false);
-			optionPanel.SetActive(value: false);
 		//});
 	}
 
@@ -287,11 +248,10 @@ public class UIManager : MonoBehaviour
 		playPanel.SetActive(value: true);
 		gameOverPanel.SetActive(value: false);
 		winPanel.SetActive(value: false);
-		pausePanel.SetActive(value: false);
+		pauseSettingPanel.SetActive(value: false);
 		MonoBehaviour.print("=> 05");
 		mainPanel.SetActive(value: false);
 		highScorePanel.SetActive(value: false);
-		optionPanel.SetActive(value: false);
 	}
 
 	public void OnRestartGame()
@@ -328,7 +288,7 @@ public class UIManager : MonoBehaviour
 			playPanel.SetActive(value: false);
 			gameOverPanel.SetActive(value: true);
 			winPanel.SetActive(value: false);
-			pausePanel.SetActive(value: false);
+			pauseSettingPanel.SetActive(value: false);
 			SetScoreGameOverPanel();
 			levelTextGameOverPanel.text = levelTextPlayPanel.text;
 		//});
@@ -354,7 +314,6 @@ public class UIManager : MonoBehaviour
 			MonoBehaviour.print("=> 06");
 			mainPanel.SetActive(value: false);
 			highScorePanel.SetActive(value: false);
-			optionPanel.SetActive(value: false);
 			PressedButtonBack();
 		//});
 	}
@@ -364,7 +323,7 @@ public class UIManager : MonoBehaviour
 		playPanel.SetActive(value: false);
 		gameOverPanel.SetActive(value: false);
 		winPanel.SetActive(value: true);
-		pausePanel.SetActive(value: false);
+		pauseSettingPanel.SetActive(value: false);
 		player.gameObject.SetActive(value: false);
 		DestroyGameObject();
 		genEnemy_Right.gameObject.SetActive(value: false);
@@ -374,7 +333,6 @@ public class UIManager : MonoBehaviour
 		MonoBehaviour.print("=> 07");
 		mainPanel.SetActive(value: false);
 		highScorePanel.SetActive(value: false);
-		optionPanel.SetActive(value: false);
 	}
 
 	public void OnCompleteLevel()
@@ -402,43 +360,6 @@ public class UIManager : MonoBehaviour
 			}
 			break;
 		}
-	}
-
-	public void PressedButtonSound()
-	{
-		if (PlayerPrefs.GetFloat("Audio") > 0f)
-		{
-			sound.sprite = deactiveSound;
-			sound1.sprite = deactiveSound;
-			PlayerPrefs.SetFloat("Audio", 0f);
-			AudioListener.volume = 0f;
-		}
-		else
-		{
-			sound.sprite = activeSound;
-			sound1.sprite = activeSound;
-			PlayerPrefs.SetFloat("Audio", 1f);
-			AudioListener.volume = 1f;
-		}
-		audioSlider.value = PlayerPrefs.GetFloat("Audio");
-	}
-
-	public void PressedTouchButton()
-	{
-		PlayerPrefs.SetInt("Move", 1);
-		directMove.SetActive(value: false);
-		touchMove.SetActive(value: true);
-		directMoveOptionPanel.SetActive(value: false);
-		touchMoveOptionPanel.SetActive(value: true);
-	}
-
-	public void PressedDirectButton()
-	{
-		PlayerPrefs.SetInt("Move", 0);
-		directMove.SetActive(value: true);
-		touchMove.SetActive(value: false);
-		directMoveOptionPanel.SetActive(value: true);
-		touchMoveOptionPanel.SetActive(value: false);
 	}
 
 	public void RestartBtnPausePanel()
@@ -480,15 +401,15 @@ public class UIManager : MonoBehaviour
 
 	public void SetHealthBarPlayPanel()
 	{
-		if (PlayerPrefs.GetInt("Mode") == 0)
-		{
-			healthObj.SetActive(value: true);
-			healthBar.fillAmount = player.preHP / player.HPmax;
-		}
-		else
-		{
-			healthObj.SetActive(value: false);
-		}
+		//if (PlayerPrefs.GetInt("Mode") == 0)
+		//{
+		//	healthObj.SetActive(value: true);
+		//	healthBar.fillAmount = player.preHP / player.HPmax;
+		//}
+		//else
+		//{
+		//	healthObj.SetActive(value: false);
+		//}
 	}
 
 	public void SetScorePlayPanel()
@@ -603,27 +524,15 @@ public class UIManager : MonoBehaviour
 		MonoBehaviour.print("=> 08");
 		mainPanel.SetActive(value: false);
 		highScorePanel.SetActive(value: true);
-		optionPanel.SetActive(value: false);
 		playPanel.SetActive(value: false);
 		gameOverPanel.SetActive(value: false);
 		winPanel.SetActive(value: false);
-		pausePanel.SetActive(value: false);
+		pauseSettingPanel.SetActive(value: false);
 		scoreClassic.text = string.Empty + PlayerPrefs.GetInt("ScoreClassic");
 		scoreFreeStyle.text = string.Empty + PlayerPrefs.GetInt("ScoreFreeStyle");
 	}
 
-	public void PressedButtonSetting()
-	{
-		MonoBehaviour.print("=> 10");
-		mainPanel.SetActive(value: false);
-		highScorePanel.SetActive(value: false);
-		optionPanel.SetActive(value: true);
-		playPanel.SetActive(value: false);
-		gameOverPanel.SetActive(value: false);
-		winPanel.SetActive(value: false);
-		pausePanel.SetActive(value: false);
-	}
-
+	
 	public void PressedButtonHomePausePanel()
 	{
 		player.gameObject.SetActive(value: false);
@@ -635,11 +544,10 @@ public class UIManager : MonoBehaviour
 		MonoBehaviour.print("=> 11");
 		mainPanel.SetActive(value: true);
 		highScorePanel.SetActive(value: false);
-		optionPanel.SetActive(value: false);
 		playPanel.SetActive(value: false);
 		gameOverPanel.SetActive(value: false);
 		winPanel.SetActive(value: false);
-		pausePanel.SetActive(value: false);
+		pauseSettingPanel.SetActive(value: false);
 		Time.timeScale = 1f;
 		MonoBehaviour.print("HOME!!!" + mainPanel.activeInHierarchy);
 		SceneManager.LoadScene("TitleScene");
@@ -648,40 +556,6 @@ public class UIManager : MonoBehaviour
 	public void PressedButtonBack()
 	{
 		PressedButtonHomePausePanel();
-	}
-
-	public void PressedTouchButtonOptionPanel()
-	{
-		PlayerPrefs.SetInt("Move", 1);
-		Time.timeScale = 1f;
-		directMoveOptionPanel.SetActive(value: false);
-		touchMoveOptionPanel.SetActive(value: true);
-		directMove.SetActive(value: false);
-		touchMove.SetActive(value: true);
-	}
-
-	public void PressedDirectButtonOptionPanel()
-	{
-		PlayerPrefs.SetInt("Move", 0);
-		Time.timeScale = 1f;
-		directMoveOptionPanel.SetActive(value: true);
-		touchMoveOptionPanel.SetActive(value: false);
-		directMove.SetActive(value: true);
-		touchMove.SetActive(value: false);
-	}
-
-	public void ChangeAudioSlider()
-	{
-		PlayerPrefs.SetFloat("Audio", audioSlider.value);
-		AudioListener.volume = PlayerPrefs.GetFloat("Audio");
-		if (PlayerPrefs.GetFloat("Audio") > 0f)
-		{
-			sound.sprite = activeSound;
-		}
-		else
-		{
-			sound.sprite = deactiveSound;
-		}
 	}
 
 	public void PressButtonRate()
@@ -717,4 +591,9 @@ public class UIManager : MonoBehaviour
     {
 		player.SetEnableControll(enable);
     }
+
+	public void ShowHPEnemy(bool isShow)
+	{
+		hpEnemy.SetActive(isShow);
+	}	
 }
