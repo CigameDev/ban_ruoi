@@ -1,0 +1,174 @@
+using com.ootii.Messages;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class WingBlade : UbhLinearShot
+{
+	public bool _SetTargetFromTag = true;
+
+	public string _TargetTagName = "Player";
+
+	public Transform _TargetTransform;
+
+	public bool _Aiming;
+
+	public GameObject aimingLine;
+
+	public float aimTime = 0.7f;
+
+	public float lockTime = 0.3f;
+
+	public BossController boss;
+
+	private float frameCount = 0;
+
+	public bool isRightWing;
+
+	public Bossmini1AnimController bossAnimController;
+
+	protected override void Awake()
+	{
+		base.Awake();
+	}
+
+	private void Start()
+	{
+		if (bossAtkPartern != null)
+		{
+			aimTime = bossAtkPartern.shotCtrlSetting.aimTime;
+			lockTime = bossAtkPartern.shotCtrlSetting.laserDuration;
+		}
+		if (boss == null)
+		{
+			boss = UbhUtil.FindInParents<BossController>(gameObject);
+			bossAnimController = boss.GetComponentInChildren<Bossmini1AnimController>();
+		}
+		if (bossAnimController != null)
+		{
+			if (!isRightWing)
+			{
+				transform.SetParent(bossAnimController.wing1Left);
+			}
+			else
+			{
+				transform.SetParent(bossAnimController.wing1Right);
+			}
+			transform.localPosition = Vector3.zero;
+		}
+	}
+
+    private void OnEnable()
+    {
+		MessageDispatcher.AddListener(EventsMessages.ON_WING_2_START, OnWing2Start);
+    }
+
+    private void OnDestroy()
+    {
+		MessageDispatcher.RemoveListener(EventsMessages.ON_WING_2_START, OnWing2Start);
+	}
+
+    public override void Shot()
+	{
+		if (_Shooting)
+		{
+			return;
+		}
+		if (boss == null) boss = UbhUtil.FindInParents<BossController>(gameObject);
+		frameCount = 0;
+		AimTarget();
+		if (_TargetTransform == null)
+		{
+			UnityEngine.Debug.LogWarning("Cannot shot because TargetTransform is not set.");
+			return;
+		}
+		if (countShot == 0)
+		{
+			var boss = UbhUtil.FindInParents<BossController>(gameObject);
+			boss.BossMove(true);
+			if (bossAnimController != null)
+			{
+				if (!isRightWing)
+				{
+					transform.SetParent(bossAnimController.wing1Left);
+				}
+				else
+				{
+					transform.SetParent(bossAnimController.wing1Right);
+				}
+				transform.localPosition = Vector3.zero;
+			}
+		}
+		if (_repeat > 0 && countShot == _repeat)
+		{
+			base.ShotCtrl.StopShotRoutine();
+			aimingLine.SetActive(false);
+			base.TriggerCallback();
+			return;
+		}
+		//base.Shot(); 
+		if (_Aiming)
+		{
+
+			StartCoroutine(AimingCoroutine());
+		}
+	}
+
+	private void AimTarget()
+	{
+		//Debug.Log("Aiming target");
+		if (_TargetTransform == null && _SetTargetFromTag)
+		{
+			_TargetTransform = UbhUtil.GetTransformFromTagName(_TargetTagName);
+		}
+		if (_TargetTransform != null)
+		{
+			_Angle = UbhUtil.GetAngleFromTwoPosition(base.transform, _TargetTransform, base.ShotCtrl._AxisMove);
+			aimingLine.SetActive(true);
+			transform.SetEulerAnglesZ(_Angle);
+			if (boss != null)
+			{
+				var target = Vector3.Lerp(base.transform.position, _TargetTransform.position, 1f);
+				boss.skeBone.transform.position = target;
+			}
+		}
+	}
+
+	private IEnumerator AimingCoroutine()
+	{
+		while (_Aiming && frameCount < 1.2f)
+		{
+			AimTarget();
+			frameCount += UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime;
+			yield return 0;
+		}
+		yield return new WaitForSeconds(0.3f);
+		StopCoroutine(AimingCoroutine());
+		aimingLine.SetActive(false);
+		//MessageDispatcher.SendMessage(this, EventsMessages.ON_BOSS_START_SHOOTING, bossAtkPartern, 0f);
+		//base.Shot();
+		countShot++;
+	}
+
+	public override void ShootAfterAim()
+	{
+		base.Shot();
+	}
+
+	private void OnWing2Start(IMessage message)
+    {
+		if (bossAnimController != null)
+		{
+			if (!isRightWing)
+			{
+				transform.SetParent(bossAnimController.wing2Left);
+			}
+			else
+			{
+				transform.SetParent(bossAnimController.wing2Right);
+				ShotCtrl.StartShotRoutine();
+			}
+			transform.localPosition = Vector3.zero;
+		}
+	}
+}

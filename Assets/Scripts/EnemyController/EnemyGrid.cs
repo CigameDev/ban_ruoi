@@ -1,6 +1,8 @@
+using com.ootii.Messages;
 using DG.Tweening;
 using Game02ToolEditor;
 using Game02ToolEditor.Wave;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -17,7 +19,9 @@ public class EnemyGrid : MonoBehaviour
 
     private EnemySettings enemySettings;
 
-    public Dictionary<string, EnemyCell> enemyCells = new();
+    [SerializeField] public Dictionary<string, EnemyCell> enemyCells = new();
+
+    [SerializeField] public List<Dictionary<string, EnemyCell>> listFormations = new();
 
     public List<EnemyCell> listCells = new();
 
@@ -29,10 +33,22 @@ public class EnemyGrid : MonoBehaviour
     public float cellHeight;
 
     // Start is called before the first frame update
-    void Start()
+    void Awake()
     {
         enemySettings = GameServiceManager.Instance.enemySettings;
         ResetPosition();
+    }
+
+    private void OnEnable()
+    {
+        MessageDispatcher.AddListener(EventsMessages.ON_ENEMY_DIE, OnEnemyDie);
+        MessageDispatcher.AddListener(EventsMessages.ON_CALL_REINFORCEMENT, OnCallReinforcement);
+    }
+
+    private void OnDisable()
+    {
+        MessageDispatcher.RemoveListener(EventsMessages.ON_ENEMY_DIE, OnEnemyDie);
+        MessageDispatcher.RemoveListener(EventsMessages.ON_CALL_REINFORCEMENT, OnCallReinforcement);
     }
 
     public void UpdateGrid(int c, int r)
@@ -52,6 +68,7 @@ public class EnemyGrid : MonoBehaviour
                     listCells.Add(enemyCell);
                 } 
                 enemyCell.transform.localPosition = CalculatePosition(i, j);
+                enemyCell.SetDead(false);
             }
         }
         
@@ -62,6 +79,7 @@ public class EnemyGrid : MonoBehaviour
     public void SetupCell(EnemyGridCell cellData)
     {
         enemyCells[cellData.enemyPos] = listCells.Find(c => c.col == cellData.col && c.row == cellData.row);
+        if (cellData.enemyColor != EnemyColor.none) enemyCells[cellData.enemyPos].enemyColor = cellData.enemyColor;
         Debug.Log($"cellData.enemyPos {cellData.enemyPos}");
         if (!cols.ContainsKey(cellData.col))
         {
@@ -80,7 +98,7 @@ public class EnemyGrid : MonoBehaviour
 
     public void IdleSlowMoving()
     {
-        var movingOffset = Random.Range(enemySettings.minOffsetHorizontal, enemySettings.maxOffsetHorizontal);
+        var movingOffset = UnityEngine.Random.Range(enemySettings.minOffsetHorizontal, enemySettings.maxOffsetHorizontal);
         base.transform.DOMoveX(base.transform.position.x + movingOffset, enemySettings.horizontalMoveDuration).SetLoops(-1, LoopType.Yoyo);
     }
 
@@ -121,7 +139,7 @@ public class EnemyGrid : MonoBehaviour
                 var empty = true;
                 foreach (KeyValuePair<string, EnemyCell> cell in cols[i])
                 {
-                    if (cell.Value.transform.childCount > 0)
+                    if (!cell.Value.isDead)
                     {
                         empty = false;
                         break;
@@ -131,5 +149,26 @@ public class EnemyGrid : MonoBehaviour
             }
         }
         return cells;
+    }
+
+    public void UpdateListFormation()
+    {
+        Dictionary<string, EnemyCell> cells = new Dictionary<string, EnemyCell>();
+       
+        listFormations.Add(cells);
+    }
+
+    public void OnEnemyDie(IMessage message)
+    {
+        var enemyPos = (System.Tuple<string, Transform>)message.Data;
+        if (!enemyCells.ContainsKey(enemyPos.Item1)) return;
+        enemyCells[enemyPos.Item1].SetDead(true);
+    }
+
+    public void OnCallReinforcement(IMessage message)
+    {
+        var enemyPos = (string)message.Data;
+        if (!enemyCells.ContainsKey(enemyPos)) return;
+        enemyCells[enemyPos].SetDead(false);
     }
 }

@@ -165,7 +165,7 @@ public class UIManager : MonoBehaviour
 	private void Start1()
 	{
 		Application.targetFrameRate = 999;
-		MapManager.Instance.SetDefaultMap();
+		//MapManager.Instance.SetDefaultMap();
 		
 		Time.timeScale = 1f;
 		genEnemy_Left.level = 0;
@@ -190,6 +190,8 @@ public class UIManager : MonoBehaviour
 		MonoBehaviour.print("=> 02");
 		mainPanel.SetActive(value: false);
 		highScorePanel.SetActive(value: false);
+		optionPanel.SetActive(value: false);
+		if (GameServiceManager.Instance.isResumeGame) Invoke(nameof(ApplyResumeData), 1f);
 	}
 
 	public void OnStartGame()
@@ -206,6 +208,11 @@ public class UIManager : MonoBehaviour
 			Start1();
 			check = true;
 		}
+	}
+
+	public void ApplyResumeData()
+    {
+		Manager.Instance.ApplyAbilities();
 	}
 
 	public void OnContinueGame()

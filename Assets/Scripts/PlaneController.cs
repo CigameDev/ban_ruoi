@@ -335,8 +335,26 @@ public class PlaneController : MonoBehaviour
 			if (position.x < (0f - width) / 2f + 0.5f)
 			{
 				position.x = (0f - width) / 2f + 0.5f;
-				Debug.Log("lean_left");
-				animState.SetAnimation(0, "lean_left", false);
+			}
+			if (position.x > (0f - width) / 2f + 0.25f && position.x < -0.25f)
+			{
+				if (!turning)
+				{
+					turning = true;
+					animState.SetAnimation(0, "lean_left", false);
+					animState.AddAnimation(0, "idle", true, 0);
+				}
+
+			}
+			if (position.x < width / 2f + 0.25f && position.x > 0.25f)
+			{
+				if (!turning)
+				{
+					turning = true;
+					animState.SetAnimation(0, "lean_right", false);
+					animState.AddAnimation(0, "idle", true, 0);
+					//Instantiate(chainLightning, transform.position, Quaternion.identity);
+				}
 			}
 			if (position.x > width / 2f - 0.5f)
 			{
@@ -497,6 +515,7 @@ public class PlaneController : MonoBehaviour
 				Die();
 				Manager.Instance.isEndGame = true;
 			}
+			Manager.Instance.saveData.hp = preHP;
 		}
 	}
 
@@ -540,8 +559,8 @@ public class PlaneController : MonoBehaviour
 			bulletSpread.SetActive(value: false);
 			UIManager.Instance.SetHealthBarPlayPanel();
 			hPPlaneManager.SetValueHealthBar(1f);
-
-        }
+			Manager.Instance.saveData.hp = preHP;
+		}
 	}
 
 	public void OnStart()
@@ -573,6 +592,14 @@ public class PlaneController : MonoBehaviour
 		//UIManager.Instance.DeactiveCountDownItem();
 		UIManager.Instance.SetHealthBarPlayPanel();
 		//UIManager.Instance.SetScorePlayPanel();
+		if(GameServiceManager.Instance.isResumeGame && Manager.Instance.saveData != null)
+        {
+			preHP = Manager.Instance.saveData.hp;
+			
+		} else
+        {
+			Manager.Instance.saveData.hp = preHP;
+		}
 	}
 
 	public void Reset()
@@ -686,6 +713,7 @@ public class PlaneController : MonoBehaviour
 		UIManager.Instance.SetHealthBarPlayPanel();
 
 		hPPlaneManager.SetValueHealthBar(preHP / HPmax);
+		Manager.Instance.saveData.hp = preHP;
 	}
 
 	private void OnEnemyDie(IMessage rMessage)

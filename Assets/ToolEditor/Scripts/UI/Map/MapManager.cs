@@ -196,9 +196,15 @@ namespace Game02ToolEditor
             return findIndex;
         }
 
-        public void SetDefaultMap()
+        public int GetCurrentMapId()
         {
             //_mapData = _maps.maps.Find(m => m.waveIds.Count > 0 && m.id == 0);
+            return _mapData.id;
+        }
+
+        public void SetDefaultMap(int id = 1)
+        {
+            _mapData = _maps.maps.Find(m => m.waveIds.Count > 0 && m.id == id);
         }
 
     }

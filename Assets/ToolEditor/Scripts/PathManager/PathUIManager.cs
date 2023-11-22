@@ -53,6 +53,8 @@ namespace Game02ToolEditor
 
         public TMP_InputField inputTotalLoopTime;
 
+        public TMP_InputField inputGroupName;
+
         [Header("External Panel")]
 
         public PathToolEdior pathToolEditor;
@@ -81,7 +83,7 @@ namespace Game02ToolEditor
             EventDispatcher.RegisterListener(EventMessages.ON_DELETE_POINT);
             
 
-            btnSave.onClick.AddListener(OnSaveClicked);
+            btnSave.onClick.AddListener(CaptureImage);
             btnDelete.interactable = false;
             btnDelete.onClick.AddListener(OnDeleteClicked);
             btnDuplicate.onClick.AddListener(OnDuplicateClicked);
@@ -162,6 +164,7 @@ namespace Game02ToolEditor
             pathData.isLoop = pathData.loopStartIndex > 0 ? true : false;
             pathData.totalTime = float.Parse(inputTotalTime.text);
             pathData.totalLoopTime = float.Parse(inputTotalLoopTime.text);
+            pathData.groupName = inputGroupName.text;
             var found = DataManagerLocal.Instance.savePaths.paths != null?DataManagerLocal.Instance.savePaths.paths.Find(p => p.id == pathData.id):null;
             if (found != null)
             {
@@ -173,6 +176,7 @@ namespace Game02ToolEditor
                 found.isLoop = found.loopStartIndex > 0 ? true : false;
                 found.totalTime = float.Parse(inputTotalTime.text);
                 found.totalLoopTime = float.Parse(inputTotalLoopTime.text);
+                found.groupName = inputGroupName.text;
                 pathsPanel.UpdateItemUI(found);
             } else
             {
@@ -206,6 +210,7 @@ namespace Game02ToolEditor
             inputPathId.text = _path.id.ToString();
             inputTotalTime.text = _path.totalTime.ToString();
             inputTotalLoopTime.text = _path.totalLoopTime.ToString();
+            inputGroupName.text = _path.groupName;
             pointPanel.OnSetPathfromUI(_path);
         }
 
@@ -222,6 +227,7 @@ namespace Game02ToolEditor
             inputPathId.text = path.id.ToString();
             inputTotalTime.text = path.totalTime.ToString();
             inputTotalLoopTime.text = path.totalLoopTime.ToString();
+            inputGroupName.text = path.groupName;
             pointPanel.OnSetPathfromUI(path);
         }
 
@@ -367,6 +373,7 @@ namespace Game02ToolEditor
             inputImagePath.text = request.ResponseData.Id;
             // Destroy texture to avoid memory leaks
             Destroy(ss);
+            OnSaveClicked();
         }
     }
 }

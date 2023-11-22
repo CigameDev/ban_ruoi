@@ -61,7 +61,7 @@ public class MissileWeapon : BaseWeapon, IWeapon
                 else
                     missileProjectile.oppositePos = 1;
             } 
-            missile.Shot(angle: UbhUtil.GetAngleFromTwoPosition(planeController.transform, target.transform, UbhUtil.AXIS.X_AND_Y), speed: 10f, homing: true, homingTarget: bullet.transform, homingAngleSpeed: 20f, accelSpeed: 0f, accelTurn: 0f, wave: false, waveSpeed: 0f, waveRangeSize: 1f, pauseAndResume: false, pauseTime: 1f, resumeTime: 1f, axisMove: UbhUtil.AXIS.X_AND_Y);
+            missile.Shot(angle: UbhUtil.GetAngleFromTwoPosition(planeController.transform, target.transform, UbhUtil.AXIS.X_AND_Y), speed: 15, homing: true, homingTarget: bullet.transform, homingAngleSpeed: 20f, accelSpeed: 0f, accelTurn: 0f, wave: false, waveSpeed: 0f, waveRangeSize: 1f, pauseAndResume: false, pauseTime: 1f, resumeTime: 1f, axisMove: UbhUtil.AXIS.X_AND_Y);
         }
     }
     public void RemoveEvents()
@@ -125,6 +125,7 @@ public class MissileWeapon : BaseWeapon, IWeapon
 
     public override void SetWeaponEffect(WeaponEffect effect)
     {
+        ApplySettings();
         base.SetWeaponEffect(effect);
         switch (effect)
         {

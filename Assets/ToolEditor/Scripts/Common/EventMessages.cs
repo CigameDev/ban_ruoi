@@ -28,6 +28,7 @@ public static class EventMessages
     public const string ON_ENEMY_IS_REMOVED = "ON_ENEMY_IS_REMOVED";
     public const string UPDATE_ENEMY_GRID = "UPDATE_ENEMY_GRID";
     public const string UPDATE_ATTACK_PARTERN_IN_WAVE = "UPDATE_ATTACK_PARTERN_IN_WAVE";
+    public const string ON_EDIT_WAVE_PATH_MOVED = "ON_EDIT_WAVE_PATH_MOVED";
 
     //Map
     public const string ON_LOAD_MAP_COMPLETE = "ON_LOAD_MAP_COMPLETE";

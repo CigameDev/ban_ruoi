@@ -1,3 +1,4 @@
+using com.ootii.Messages;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -31,6 +32,7 @@ public class ShotLaser : UbhBaseShot
     public override void Shot()
 	{
 		enemy = FindInParents<EnemyController>(gameObject);
+		//MessageDispatcher.SendMessage(this, EventsMessages.ON_BOSS_START_SHOOTING, bossAtkPartern, 0f);
 		StartCoroutine(ShotCoroutine());
 		countShot++;
 	}
@@ -48,6 +50,7 @@ public class ShotLaser : UbhBaseShot
 				yield break;
 			}
 			_Shooting = true;
+			
 			for (int i = 0; i < _BulletNum; i++)
 			{
 				if (0 < i && 0f < _BetweenDelay)

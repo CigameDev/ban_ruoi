@@ -21,7 +21,12 @@ public class UbhHomingShot : UbhBaseShot
 		base.Awake();
 	}
 
-	public override void Shot()
+    private void Start()
+    {
+        
+    }
+
+    public override void Shot()
 	{
 		StartCoroutine(ShotCoroutine());
 	}

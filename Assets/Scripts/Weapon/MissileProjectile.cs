@@ -35,7 +35,7 @@ public class MissileProjectile : UbhBullet
 		if (isEnemyMissle)
         {
 			target = FindPlayerTarget();
-			curvePointOffset = new Vector3(-2f, 2f, 0);
+			curvePointOffset.y = Mathf.Abs(curvePointOffset.y); 
 		} else
         {
 			target = FindTarget();
@@ -47,8 +47,8 @@ public class MissileProjectile : UbhBullet
         {
 			curvePointOffset = new Vector3(curvePointOffset.x * oppositePos * -1f, curvePointOffset.y, 0);
 		}
-        var curvePoint = base.transform.position + curvePointOffset;		
-		 
+        var curvePoint = base.transform.position + curvePointOffset;
+		Debug.Log($"curvePoint {curvePoint}");
 		var curPos = base.transform.position;
 		while (true)
 		{

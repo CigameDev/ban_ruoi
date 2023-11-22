@@ -1143,6 +1143,9 @@ MonoBehaviour:
     name: 
     imagePath: 
     thumbnail: {fileID: 0}
+    totalTime: 0
+    totalLoopTime: 0
+    groupName: 
   _formation:
     id: 0
     formation: 
@@ -1151,6 +1154,7 @@ MonoBehaviour:
     thumbnail: {fileID: 0}
     spacing: {x: 0, y: 0}
     enemyCount: 0
+    groupName: 
 --- !u!4 &818657995
 Transform:
   m_ObjectHideFlags: 0
@@ -1851,6 +1855,7 @@ MonoBehaviour:
   count: 0
   path: {fileID: 1784078220}
   genEnemys: []
+  enemyGrid: {fileID: 0}
   pathData:
     id: 0
     points: []
@@ -1860,6 +1865,9 @@ MonoBehaviour:
     name: 
     imagePath: 
     thumbnail: {fileID: 0}
+    totalTime: 0
+    totalLoopTime: 0
+    groupName: 
   isEditPath: 0
   isEditWave: 0
 --- !u!1 &2038295885
@@ -8456,6 +8464,7 @@ MonoBehaviour:
   count: 0
   path: {fileID: 1784078220}
   genEnemys: []
+  enemyGrid: {fileID: 0}
   pathData:
     id: 0
     points: []
@@ -8465,6 +8474,9 @@ MonoBehaviour:
     name: 
     imagePath: 
     thumbnail: {fileID: 0}
+    totalTime: 0
+    totalLoopTime: 0
+    groupName: 
   isEditPath: 0
   isEditWave: 0
 --- !u!4 &2121135190
@@ -8489,6 +8501,18 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4997297711265964765, guid: 638e52892cd77b54e90f226bde1b1e15, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4997297711265964765, guid: 638e52892cd77b54e90f226bde1b1e15, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4997297712442348592, guid: 638e52892cd77b54e90f226bde1b1e15, type: 3}
+      propertyPath: m_BlockingMask.m_Bits
+      value: 4294967095
+      objectReference: {fileID: 0}
     - target: {fileID: 4997297712442348593, guid: 638e52892cd77b54e90f226bde1b1e15, type: 3}
       propertyPath: m_Name
       value: CanvasFormation
@@ -8579,6 +8603,18 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4997297712442348597, guid: 638e52892cd77b54e90f226bde1b1e15, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4997297712771438059, guid: 638e52892cd77b54e90f226bde1b1e15, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4997297712771438059, guid: 638e52892cd77b54e90f226bde1b1e15, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4997297712771438059, guid: 638e52892cd77b54e90f226bde1b1e15, type: 3}
+      propertyPath: m_SizeDelta.x
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
