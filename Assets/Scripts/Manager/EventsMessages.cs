@@ -31,4 +31,6 @@ public static class EventsMessages
     public static string ON_BOSS_CHANGE_PHASE = "ON_BOSS_CHANGE_PHASE";
 
     public static string ON_WING_2_START = "ON_WING_2_START";
+
+    public static string WAVE_BOSS_START = "WAVE_BOSS_START";
 }
