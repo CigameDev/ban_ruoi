@@ -181,7 +181,12 @@ public class GenEnemy : MonoBehaviour
 			
 			for (var i = 0; i < paths.Count; i++)
 			{
-				var path = paths[i];				
+				var path = paths[i];	
+				if(path.isBoss)
+				{
+					path.delayTime = 7f;
+					MessageDispatcher.SendMessage(EventsMessages.WAVE_BOSS_START, 0f);
+                }
 				if(!path.isMinions) StartCoroutine(SetupEnemyPreview(path));
 			}
 		}
