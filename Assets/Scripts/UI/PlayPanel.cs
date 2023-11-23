@@ -40,7 +40,9 @@ public class PlayPanel : MonoBehaviour
 
     private IEnumerator LoadData()
     {
+        if (!GameServiceManager.Instance.isResumeGame) yield break;
         yield return new WaitUntil(() => { return Manager.Instance.saveData != null; });
+
         level = Manager.Instance.saveData.level;
         curExp = Manager.Instance.saveData.exp;
         remainExp = Manager.Instance.saveData.expRemain;

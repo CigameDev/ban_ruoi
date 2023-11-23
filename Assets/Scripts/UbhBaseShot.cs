@@ -110,7 +110,6 @@ public abstract class UbhBaseShot : UbhMonoBehaviour
 			foreach(UbhShotCtrl.ShotInfo shotInfo in ShotCtrl._ShotList)
             {
 				shotInfo._ShotObj.countShot = 0;
-
 			}
 		}
 	}

@@ -628,6 +628,8 @@ MonoBehaviour:
   skeMecanim: {fileID: 0}
   meshRenderer: {fileID: 5931552669649334447}
   spriteRenderer: {fileID: 0}
+  behaviorTree: {fileID: 8665722016382185555}
+  curShotCtrl: {fileID: 0}
 --- !u!114 &6782165374491889331
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -778,7 +780,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   startWhenEnabled: 1
-  asynchronousLoad: 1
+  asynchronousLoad: 0
   pauseWhenDisabled: 1
   restartWhenComplete: 1
   logTaskChanges: 0
@@ -793,9 +795,30 @@ MonoBehaviour:
       parentIndex: 
       startIndex: 
       variableStartIndex: 
-      JSONSerialization: '{"EntryTask":{"Type":"BehaviorDesigner.Runtime.Tasks.EntryTask","NodeData":{"Offset":"(261,-9596)"},"ID":0,"Name":"Entry","Instant":true},"RootTask":{"Type":"BehaviorDesigner.Runtime.Tasks.Sequence","NodeData":{"Offset":"(-111.244896,164.612213)"},"ID":1,"Name":"Sequence","Instant":true,"AbortTypeabortType":"None","Children":[{"Type":"CheckCanAttack","NodeData":{"Offset":"(-129.612244,154.204086)"},"ID":2,"Name":"Check
-        Can Attack","Instant":true,"BossControllerboss":0},{"Type":"RunAnimationPre","NodeData":{"Offset":"(53.81195,149.136749)","WatchedFields":["animState"]},"ID":3,"Name":"Run
-        Animation Pre","Instant":true,"BossControllerbossController":1,"SkeletonAnimationskeletonAnimation":2}]},"Variables":[{"Type":"BehaviorDesigner.Runtime.SharedBehaviour","Name":"bossController","IsShared":true,"BehaviourmValue":3}]}'
+      JSONSerialization: '{"EntryTask":{"Type":"BehaviorDesigner.Runtime.Tasks.EntryTask","NodeData":{"Offset":"(261,-9596)"},"ID":0,"Name":"Entry","Instant":true},"RootTask":{"Type":"BehaviorDesigner.Runtime.Tasks.Sequence","NodeData":{"Offset":"(-0.133810043,154.006134)"},"ID":1,"Name":"Sequence","Instant":true,"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.Sequence","NodeData":{"Offset":"(-227.614258,122.84082)"},"ID":2,"Name":"Attack","Instant":true,"AbortTypeabortType":"None","Children":[{"Type":"CheckCanAttack","NodeData":{"Offset":"(-189.028458,126.018555)"},"ID":3,"Name":"Check
+        Can Attack","Instant":true,"BossControllerboss":0},{"Type":"BehaviorDesigner.Runtime.Tasks.Sequence","NodeData":{"Offset":"(57.87165,126.125984)"},"ID":4,"Name":"Sequence","Instant":true,"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.Sequence","NodeData":{"Offset":"(-318.234863,192.088867)"},"ID":5,"Name":"skill
+        1","Instant":true,"AbortTypeabortType":"None","Children":[{"Type":"CheckCurSkill","NodeData":{"Offset":"(-115.842163,100.879883)"},"ID":6,"Name":"Check
+        Cur Skill","Instant":true,"Int32phaseId":1,"Int32atkParternId":1,"SharedIntsharedPhaseId":{"Type":"BehaviorDesigner.Runtime.SharedInt","Name":"phaseId","IsShared":true,"Int32mValue":0},"SharedIntshareAtkParternId":{"Type":"BehaviorDesigner.Runtime.SharedInt","Name":"atkParternId","IsShared":true,"Int32mValue":0}},{"Type":"RunAnimationPre","NodeData":{"Offset":"(41.82235,105.631836)","WatchedFields":["animState"]},"ID":7,"Name":"Run
+        Animation Pre","Instant":true,"BossControllerbossController":1,"SkeletonAnimationskeletonAnimation":2,"StringanimName":"Skill_11_Pre_Sonic
+        wave"},{"Type":"RunAnimationAction","NodeData":{"Offset":"(40.1937561,238.192383)"},"ID":8,"Name":"Run
+        Animation Action","Instant":true,"BossControllerbossController":3,"SkeletonAnimationskeletonAnimation":4,"StringanimName":"Skill_11_Action_Sonic
+        wave"},{"Type":"RunAnimationEnd","NodeData":{"Offset":"(41.4691467,381.194336)"},"ID":9,"Name":"Run
+        Animation End","Instant":true,"BossControllerbossController":5,"SkeletonAnimationskeletonAnimation":6,"StringanimName":"Skill_11_End_Sonic
+        wave"}]},{"Type":"BehaviorDesigner.Runtime.Tasks.Sequence","NodeData":{"Offset":"(-27.9487915,212.820313)"},"ID":10,"Name":"skill
+        1","Instant":true,"AbortTypeabortType":"None","Children":[{"Type":"CheckCurSkill","NodeData":{"Offset":"(-120,100)"},"ID":11,"Name":"Check
+        Cur Skill","Instant":true,"Int32phaseId":1,"Int32atkParternId":2,"SharedIntsharedPhaseId":{"Type":"BehaviorDesigner.Runtime.SharedInt","Name":"phaseId","IsShared":true,"Int32mValue":0},"SharedIntshareAtkParternId":{"Type":"BehaviorDesigner.Runtime.SharedInt","Name":"atkParternId","IsShared":true,"Int32mValue":0}},{"Type":"RunAnimationPre","NodeData":{"Offset":"(40,110)","WatchedFields":["animState"]},"ID":12,"Name":"Run
+        Animation Pre","Instant":true,"BossControllerbossController":7,"SkeletonAnimationskeletonAnimation":8,"StringanimName":""},{"Type":"RunAnimationAction","NodeData":{"Offset":"(40,240)"},"ID":13,"Name":"Run
+        Animation Action","Instant":true,"BossControllerbossController":9,"SkeletonAnimationskeletonAnimation":10,"StringanimName":"Skill_12_Action_Laser
+        beam"},{"Type":"RunAnimationEnd","NodeData":{"Offset":"(40,380)"},"ID":14,"Name":"Run
+        Animation End","Instant":true,"BossControllerbossController":11,"SkeletonAnimationskeletonAnimation":12}]},{"Type":"BehaviorDesigner.Runtime.Tasks.Sequence","NodeData":{"Offset":"(293.890747,192.222656)"},"ID":15,"Name":"skill
+        1","Instant":true,"AbortTypeabortType":"None","Children":[{"Type":"CheckCurSkill","NodeData":{"Offset":"(-120.000031,100)"},"ID":16,"Name":"Check
+        Cur Skill","Instant":true,"Int32phaseId":1,"Int32atkParternId":3,"SharedIntsharedPhaseId":{"Type":"BehaviorDesigner.Runtime.SharedInt","Name":"phaseId","IsShared":true,"Int32mValue":0},"SharedIntshareAtkParternId":{"Type":"BehaviorDesigner.Runtime.SharedInt","Name":"atkParternId","IsShared":true,"Int32mValue":0}},{"Type":"RunAnimationPre","NodeData":{"Offset":"(40,110)","WatchedFields":["animState"]},"ID":17,"Name":"Run
+        Animation Pre","Instant":true,"BossControllerbossController":13,"SkeletonAnimationskeletonAnimation":14,"StringanimName":""},{"Type":"RunAnimationAction","NodeData":{"Offset":"(40,240)"},"ID":18,"Name":"Run
+        Animation Action","Instant":true,"StringanimName":"Skill_13_Action_Laser
+        shoot"},{"Type":"RunAnimationEnd","NodeData":{"Offset":"(40,380)"},"ID":19,"Name":"Run
+        Animation End","Instant":true}]}]}]},{"Type":"BehaviorDesigner.Runtime.Tasks.Sequence","NodeData":{"Offset":"(216.774765,120.28125)"},"ID":20,"Name":"Move","Instant":true,"AbortTypeabortType":"None","Children":[{"Type":"CheckCanMove","NodeData":{"Offset":"(-64.1349945,144.359467)"},"ID":21,"Name":"Check
+        Can Move","Instant":true,"BossControllerboss":15},{"Type":"BehaviorDesigner.Runtime.Tasks.Wait","NodeData":{"Offset":"(62.27788,139.588943)"},"ID":22,"Name":"Wait","Instant":true,"SharedFloatwaitTime":{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":null,"SinglemValue":1},"SharedBoolrandomWait":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":null,"BooleanmValue":true},"SharedFloatrandomWaitMin":{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":null,"SinglemValue":1},"SharedFloatrandomWaitMax":{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":null,"SinglemValue":3}}]}]},"DetachedTasks":[{"Type":"BehaviorDesigner.Runtime.Tasks.SetFieldValue","NodeData":{"Offset":"(679.1715,-9336.132)"},"ID":23,"Name":"Set
+        Field Value","Instant":true,"SharedGameObjecttargetGameObject":{"Type":"BehaviorDesigner.Runtime.SharedGameObject","Name":null,"GameObjectmValue":16},"SharedStringcomponentName":{"Type":"BehaviorDesigner.Runtime.SharedString","Name":null,"StringmValue":"BossController"},"SharedStringfieldName":{"Type":"BehaviorDesigner.Runtime.SharedString","Name":null}}],"Variables":[{"Type":"BehaviorDesigner.Runtime.SharedBehaviour","Name":"bossController","IsShared":true,"BehaviourmValue":17},{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"Shooting","IsShared":true,"BooleanmValue":false},{"Type":"BehaviorDesigner.Runtime.SharedInt","Name":"atkParternId","IsShared":true,"Int32mValue":0},{"Type":"BehaviorDesigner.Runtime.SharedInt","Name":"phaseId","IsShared":true,"Int32mValue":0}]}'
       fieldSerializationData:
         typeName: []
         fieldNameHash: 
@@ -806,9 +829,23 @@ MonoBehaviour:
         - {fileID: 1790484077429208455}
         - {fileID: 8982446585489265695}
         - {fileID: 1790484077429208455}
+        - {fileID: 8982446585489265695}
+        - {fileID: 1790484077429208455}
+        - {fileID: 8982446585489265695}
+        - {fileID: 1790484077429208455}
+        - {fileID: 8982446585489265695}
+        - {fileID: 1790484077429208455}
+        - {fileID: 8982446585489265695}
+        - {fileID: 1790484077429208455}
+        - {fileID: 8982446585489265695}
+        - {fileID: 1790484077429208455}
+        - {fileID: 8982446585489265695}
+        - {fileID: 1790484077429208455}
+        - {fileID: 1790484075533382497}
+        - {fileID: 1790484077429208455}
         byteData: 
         byteDataArray: 
-      Version: 1.7.3
+      Version: 1.7.4
   gizmoViewMode: 2
   showBehaviorDesignerGizmo: 1
 --- !u!1 &1790484075533382507

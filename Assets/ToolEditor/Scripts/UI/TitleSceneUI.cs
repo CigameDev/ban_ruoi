@@ -51,7 +51,7 @@ namespace Game02ToolEditor
         void OnResumePlay()
         {
             GameServiceManager.Instance.isResumeGame = true;
-            SceneManager.LoadScene("TestScene");
+            SceneManager.LoadScene("GamePlay");
         }
     }
 }

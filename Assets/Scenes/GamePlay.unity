@@ -313,6 +313,8 @@ MonoBehaviour:
   planeSettings: {fileID: 0}
   bossSettings: {fileID: 0}
   s_ListEnemies: {fileID: 0}
+  enemyRankSettings: {fileID: 0}
+  isResumeGame: 0
 --- !u!224 &79987311
 RectTransform:
   m_ObjectHideFlags: 0
@@ -991,7 +993,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 155.98317, y: -50}
+  m_AnchoredPosition: {x: 155.98315, y: -50}
   m_SizeDelta: {x: 200, y: 200}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &299076480
@@ -1243,6 +1245,8 @@ MonoBehaviour:
   previewPathPanel: {fileID: 0}
   listPath: {fileID: 0}
   listFormation: {fileID: 0}
+  formationPanel: {fileID: 0}
+  atkParternPanel: {fileID: 0}
   btnSave: {fileID: 0}
   inputWaveGroupId: {fileID: 0}
   inputTimeShift: {fileID: 0}
@@ -1257,6 +1261,7 @@ MonoBehaviour:
   btnBack: {fileID: 0}
   isEditScene: 0
   btnPreview: {fileID: 0}
+  btnHideUI: {fileID: 0}
 --- !u!1 &440339148
 GameObject:
   m_ObjectHideFlags: 0
@@ -3983,17 +3988,12 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8149649436171735542, guid: 28111e4bbf0e35e4c9158dbec628c2f7, type: 3}
   m_PrefabInstance: {fileID: 1231073622}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1231073625}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 664da9a7d3184744bafcea844002b400, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!1 &1231073625 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 4588320450051974597, guid: 28111e4bbf0e35e4c9158dbec628c2f7, type: 3}
-  m_PrefabInstance: {fileID: 1231073622}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1256242784
 GameObject:
   m_ObjectHideFlags: 0
@@ -9599,6 +9599,32 @@ MonoBehaviour:
   weight: 0
   phase: 0
   atkParternId: 0
+  bossAtkPartern:
+    id: 0
+    parternName: 
+    offTime: 0
+    duration: 0
+    hpThreshHold: 0
+    Weight: 0
+    prefab: {fileID: 0}
+    phase: 0
+    aming: 0
+    shotCtrlSetting:
+      delayAfterShot: 0
+      bulletNumb: 0
+      bulletSpeed: 0
+      repeat: 0
+      delayBetweenWave: 0
+      wayNum: 0
+      betweenAngle: 0
+      shiftAngle: 0
+      dmgMultiply: 0
+      missileSpeed: 0
+      aimTime: 0
+      laserDuration: 0
+      laserSweepSpeed: 0
+  allowShot: 0
+  isEnemy: 0
 --- !u!114 &1790484077429207911
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9689,10 +9715,12 @@ MonoBehaviour:
     id: 0
     parternName: 
     offTime: 0
+    duration: 0
     hpThreshHold: 0
     Weight: 0
     prefab: {fileID: 0}
     phase: 0
+    aming: 0
     shotCtrlSetting:
       delayAfterShot: 0
       bulletNumb: 0
@@ -10284,6 +10312,32 @@ MonoBehaviour:
   weight: 0
   phase: 0
   atkParternId: 0
+  bossAtkPartern:
+    id: 0
+    parternName: 
+    offTime: 0
+    duration: 0
+    hpThreshHold: 0
+    Weight: 0
+    prefab: {fileID: 0}
+    phase: 0
+    aming: 0
+    shotCtrlSetting:
+      delayAfterShot: 0
+      bulletNumb: 0
+      bulletSpeed: 0
+      repeat: 0
+      delayBetweenWave: 0
+      wayNum: 0
+      betweenAngle: 0
+      shiftAngle: 0
+      dmgMultiply: 0
+      missileSpeed: 0
+      aimTime: 0
+      laserDuration: 0
+      laserSweepSpeed: 0
+  allowShot: 0
+  isEnemy: 0
 --- !u!114 &1790484077429207947 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5308768742991585041, guid: 07c9f83e696d52a42b34847f4a5658dc, type: 3}
@@ -10325,10 +10379,12 @@ MonoBehaviour:
     id: 0
     parternName: 
     offTime: 0
+    duration: 0
     hpThreshHold: 0
     Weight: 0
     prefab: {fileID: 0}
     phase: 0
+    aming: 0
     shotCtrlSetting:
       delayAfterShot: 0
       bulletNumb: 0
@@ -10526,6 +10582,32 @@ MonoBehaviour:
   weight: 0
   phase: 0
   atkParternId: 0
+  bossAtkPartern:
+    id: 0
+    parternName: 
+    offTime: 0
+    duration: 0
+    hpThreshHold: 0
+    Weight: 0
+    prefab: {fileID: 0}
+    phase: 0
+    aming: 0
+    shotCtrlSetting:
+      delayAfterShot: 0
+      bulletNumb: 0
+      bulletSpeed: 0
+      repeat: 0
+      delayBetweenWave: 0
+      wayNum: 0
+      betweenAngle: 0
+      shiftAngle: 0
+      dmgMultiply: 0
+      missileSpeed: 0
+      aimTime: 0
+      laserDuration: 0
+      laserSweepSpeed: 0
+  allowShot: 0
+  isEnemy: 0
 --- !u!114 &1790484077429207959
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10894,6 +10976,32 @@ MonoBehaviour:
   weight: 0
   phase: 0
   atkParternId: 0
+  bossAtkPartern:
+    id: 0
+    parternName: 
+    offTime: 0
+    duration: 0
+    hpThreshHold: 0
+    Weight: 0
+    prefab: {fileID: 0}
+    phase: 0
+    aming: 0
+    shotCtrlSetting:
+      delayAfterShot: 0
+      bulletNumb: 0
+      bulletSpeed: 0
+      repeat: 0
+      delayBetweenWave: 0
+      wayNum: 0
+      betweenAngle: 0
+      shiftAngle: 0
+      dmgMultiply: 0
+      missileSpeed: 0
+      aimTime: 0
+      laserDuration: 0
+      laserSweepSpeed: 0
+  allowShot: 0
+  isEnemy: 0
 --- !u!114 &1790484077429207963
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10917,6 +11025,32 @@ MonoBehaviour:
   weight: 0
   phase: 0
   atkParternId: 0
+  bossAtkPartern:
+    id: 0
+    parternName: 
+    offTime: 0
+    duration: 0
+    hpThreshHold: 0
+    Weight: 0
+    prefab: {fileID: 0}
+    phase: 0
+    aming: 0
+    shotCtrlSetting:
+      delayAfterShot: 0
+      bulletNumb: 0
+      bulletSpeed: 0
+      repeat: 0
+      delayBetweenWave: 0
+      wayNum: 0
+      betweenAngle: 0
+      shiftAngle: 0
+      dmgMultiply: 0
+      missileSpeed: 0
+      aimTime: 0
+      laserDuration: 0
+      laserSweepSpeed: 0
+  allowShot: 0
+  isEnemy: 0
 --- !u!114 &1790484077429207964
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10947,10 +11081,12 @@ MonoBehaviour:
     id: 0
     parternName: 
     offTime: 0
+    duration: 0
     hpThreshHold: 0
     Weight: 0
     prefab: {fileID: 0}
     phase: 0
+    aming: 0
     shotCtrlSetting:
       delayAfterShot: 0
       bulletNumb: 0
@@ -11054,6 +11190,7 @@ MonoBehaviour:
     thumbnail: {fileID: 0}
     totalTime: 0
     totalLoopTime: 0
+    groupName: 
   isEditPath: 0
   isEditWave: 0
 --- !u!114 &1790484077429207973
@@ -11165,6 +11302,32 @@ MonoBehaviour:
   weight: 0
   phase: 0
   atkParternId: 0
+  bossAtkPartern:
+    id: 0
+    parternName: 
+    offTime: 0
+    duration: 0
+    hpThreshHold: 0
+    Weight: 0
+    prefab: {fileID: 0}
+    phase: 0
+    aming: 0
+    shotCtrlSetting:
+      delayAfterShot: 0
+      bulletNumb: 0
+      bulletSpeed: 0
+      repeat: 0
+      delayBetweenWave: 0
+      wayNum: 0
+      betweenAngle: 0
+      shiftAngle: 0
+      dmgMultiply: 0
+      missileSpeed: 0
+      aimTime: 0
+      laserDuration: 0
+      laserSweepSpeed: 0
+  allowShot: 0
+  isEnemy: 0
 --- !u!114 &1790484077429207989
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11265,10 +11428,12 @@ MonoBehaviour:
     id: 0
     parternName: 
     offTime: 0
+    duration: 0
     hpThreshHold: 0
     Weight: 0
     prefab: {fileID: 0}
     phase: 0
+    aming: 0
     shotCtrlSetting:
       delayAfterShot: 0
       bulletNumb: 0
@@ -11425,6 +11590,7 @@ MonoBehaviour:
     thumbnail: {fileID: 0}
     totalTime: 0
     totalLoopTime: 0
+    groupName: 
   isEditPath: 0
   isEditWave: 0
 --- !u!114 &1790484077429208004
@@ -11554,6 +11720,32 @@ MonoBehaviour:
   weight: 0
   phase: 0
   atkParternId: 0
+  bossAtkPartern:
+    id: 0
+    parternName: 
+    offTime: 0
+    duration: 0
+    hpThreshHold: 0
+    Weight: 0
+    prefab: {fileID: 0}
+    phase: 0
+    aming: 0
+    shotCtrlSetting:
+      delayAfterShot: 0
+      bulletNumb: 0
+      bulletSpeed: 0
+      repeat: 0
+      delayBetweenWave: 0
+      wayNum: 0
+      betweenAngle: 0
+      shiftAngle: 0
+      dmgMultiply: 0
+      missileSpeed: 0
+      aimTime: 0
+      laserDuration: 0
+      laserSweepSpeed: 0
+  allowShot: 0
+  isEnemy: 0
 --- !u!114 &1790484077429208012
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12084,10 +12276,12 @@ MonoBehaviour:
     id: 0
     parternName: 
     offTime: 0
+    duration: 0
     hpThreshHold: 0
     Weight: 0
     prefab: {fileID: 0}
     phase: 0
+    aming: 0
     shotCtrlSetting:
       delayAfterShot: 0
       bulletNumb: 0
@@ -12141,7 +12335,6 @@ MonoBehaviour:
   levelTextPlayPanel: {fileID: 1790484077429207933}
   LevelObj: {fileID: 1790484077429207936}
   scoreTextWinPanel: {fileID: 1790484077429207906}
-  cardPanel: {fileID: 1231073625}
   playPanel: {fileID: 1790484075533382071}
   winPanel: {fileID: 1790484075533382174}
   gameOverPanel: {fileID: 1790484075533382081}
@@ -12177,6 +12370,14 @@ MonoBehaviour:
   powerUpCategory: {fileID: 1105643873}
   weaponEffectManager: {fileID: 1673050026}
   recoverRate: 0
+  saveData:
+    hp: 0
+    listAbilities: []
+    mapId: 0
+    waveId: 0
+    exp: 0
+    level: 0
+    expRemain: 0
 --- !u!114 &1790484077429208026
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12394,10 +12595,12 @@ MonoBehaviour:
     id: 0
     parternName: 
     offTime: 0
+    duration: 0
     hpThreshHold: 0
     Weight: 0
     prefab: {fileID: 0}
     phase: 0
+    aming: 0
     shotCtrlSetting:
       delayAfterShot: 0
       bulletNumb: 0
@@ -12446,10 +12649,12 @@ MonoBehaviour:
     id: 0
     parternName: 
     offTime: 0
+    duration: 0
     hpThreshHold: 0
     Weight: 0
     prefab: {fileID: 0}
     phase: 0
+    aming: 0
     shotCtrlSetting:
       delayAfterShot: 0
       bulletNumb: 0
@@ -12649,7 +12854,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ReferenceResolution: {x: 1080, y: 1920}
   Mode: 2
-  MatchWidthOrHeight: 0.5
+  MatchWidthOrHeight: 1
 --- !u!198 &1790484078838493844
 ParticleSystem:
   m_ObjectHideFlags: 0

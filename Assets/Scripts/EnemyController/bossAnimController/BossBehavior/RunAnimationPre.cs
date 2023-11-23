@@ -10,21 +10,35 @@ public class RunAnimationPre : Action
     public BossController bossController;
     public SkeletonAnimation skeletonAnimation;
     public Spine.AnimationState animState;
-    public Spine.ExposedList<Spine.Animation> listAnimations;
+    public string animName;
+    private bool isAnimFinish;
 
     public void Awake()
     {
-        listAnimations = skeletonAnimation.skeleton.Data.Animations;
         animState = skeletonAnimation.AnimationState;
     }
+
+    public void Start()
+    {
+        var listAnimations = skeletonAnimation.skeleton.Data.Animations;
+        var anim = listAnimations.Find(a => a.Name.Contains(animName));
+        if(anim == null)
+        {
+            isAnimFinish = true;
+            return;
+        }
+        var actionTrack = animState.SetAnimation(0, animName, false);
+        actionTrack.End += delegate (TrackEntry trackEntry) {
+            isAnimFinish = true;
+        };
+        animState.AddAnimation(0, $"Idle_11", true, anim.Duration);
+    }
+
     // Update is called once per frame
     public override TaskStatus OnUpdate()
     {
-        var anim = listAnimations.Find(a => a.Name.Contains($"11_Action"));
-        if (anim != null)
+        if (string.IsNullOrEmpty(animName) || isAnimFinish)
         {
-            var actionTrack = animState.SetAnimation(0, anim.Name, false);
-            animState.AddAnimation(0, $"Idle_11", true, anim.Duration);
             return TaskStatus.Success;
         }
         return TaskStatus.Running;
