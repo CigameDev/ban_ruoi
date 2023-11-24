@@ -159,7 +159,7 @@ public class BossController : MonoBehaviour
 		_Hp = maxHp;
 		hp = maxHp;
 		enemyController.UpdateHP(hp);*/
-		StartCoroutine(BossShot());
+		//StartCoroutine(BossShot());
 	}
 
 	private void OnDisable()
@@ -343,7 +343,7 @@ public class BossController : MonoBehaviour
 			return !curShotCtrl.CheckisShooting();
 		});
 		ChangeState(EnemyStates.Atk);
-		curShotCtrl = ChooseAtkPartern();
+		//curShotCtrl = ChooseAtkPartern();
 		//bossAnimator.SetTrigger($"skill_{(int)curPhase + 1}_{curShotCtrl.atkParternId}");
 		//curShotCtrl.StartShotRoutine();
 		if(behaviorTree != null)
@@ -352,6 +352,8 @@ public class BossController : MonoBehaviour
 			sharedPhaseId.SetValue(curShotCtrl.phase + 1);
 			var sharedAtkParternId = behaviorTree.GetVariable("atkParternId");
 			sharedAtkParternId.SetValue(curShotCtrl.atkParternId);
+			var sharedAtkBool = behaviorTree.GetVariable("canAtk");
+			sharedAtkBool.SetValue(true);
 		} else
         {
 			curShotCtrl.StartShotRoutine();
@@ -408,7 +410,7 @@ public class BossController : MonoBehaviour
             if (baseShot != null)
             {
 				baseShot._CallbackReceiver = gameObject;
-                baseShot._CallbackMethod = nameof(BossStopShot);
+                //baseShot._CallbackMethod = nameof(BossStopShot);
             }
         }
     }
@@ -457,7 +459,7 @@ public class BossController : MonoBehaviour
 		canMove = false;
 	}
 
-	private UbhShotCtrl ChooseAtkPartern()
+	public UbhShotCtrl ChooseAtkPartern()
     {
 		var totalWeight = 0;
 		foreach (UbhShotCtrl ubhShotCtrl in listShotCtrls)
@@ -513,5 +515,28 @@ public class BossController : MonoBehaviour
 	public EnemyStates CheckState()
     {
 		return enemyController.checkCurState;
+	}
+
+	public void StartAim()
+    {
+		foreach(ShotInfo shotInfo in curShotCtrl._ShotList)
+        {
+			var baseShot = shotInfo._ShotObj;
+			baseShot.StartAiming();
+        }
+    }
+
+	public void StopAim()
+    {
+		foreach (ShotInfo shotInfo in curShotCtrl._ShotList)
+		{
+			var baseShot = shotInfo._ShotObj;
+			baseShot.StopAiming();
+		}
+	}
+
+	public void FixTargetPosition()
+    {
+		if (skeBone != null) skeBone.transform.localPosition = targetOriginPos;
 	}
 }

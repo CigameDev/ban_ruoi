@@ -433,7 +433,7 @@ public class EnemyController : BaseEnemy
 				if(isBoss && bossController != null)
                 {
 					toGridOffset = bossController.ToArea(true) - listPath[listPath.Count - 1];
-					Debug.Log($"toGridOffset {toGridOffset}");
+					//Debug.Log($"toGridOffset {toGridOffset}");
 				}
 				for (int i = 0; i < listPath.Count; i++)
                 {

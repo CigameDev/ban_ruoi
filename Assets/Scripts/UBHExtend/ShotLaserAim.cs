@@ -66,7 +66,20 @@ public class ShotLaserAim : UbhLinearShot
 		}
 	}
 
-	private void AimTarget()
+    public override void StartAiming()
+    {
+        base.StartAiming();
+		Shot();
+    }
+
+    public override void StopAiming()
+    {
+        base.StopAiming();
+		StopCoroutine(AimingCoroutine());
+		aimingLine.SetActive(false);
+	}
+
+    private void AimTarget()
 	{
 		//Debug.Log("Aiming target");
 		if (_TargetTransform == null && _SetTargetFromTag)
@@ -96,12 +109,12 @@ public class ShotLaserAim : UbhLinearShot
 			yield return 0;
 		}
 		yield return new WaitForSeconds(0.3f);
-		StopCoroutine(AimingCoroutine());
+		/*StopCoroutine(AimingCoroutine());
 		aimingLine.SetActive(false);
 		MessageDispatcher.SendMessage(this, EventsMessages.ON_BOSS_START_SHOOTING, bossAtkPartern, 0f);
 		//base.Shot();
 		
-		frameCount = 0;
+		frameCount = 0;*/
 	}
 
 	public override void ShootAfterAim()

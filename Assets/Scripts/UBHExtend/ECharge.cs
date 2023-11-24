@@ -73,7 +73,26 @@ public class ECharge : UbhLinearShot
 		}
 	}
 
-	private IEnumerator AimingCoroutine()
+	public override void StartAiming()
+	{
+		base.StartAiming();
+		Shot();
+	}
+
+	public override void StopAiming()
+	{
+		base.StopAiming();
+		StopCoroutine(AimingCoroutine());
+		aimingLine.SetActive(false);
+	}
+
+    public override void ShootAfterAim()
+    {
+        base.ShootAfterAim();
+		Charge();
+	}
+
+    private IEnumerator AimingCoroutine()
 	{
 		float selfFrameCnt = 0;
 		while (_Aiming && selfFrameCnt <= 0.7f)
@@ -83,8 +102,7 @@ public class ECharge : UbhLinearShot
 			yield return 0;
 		}
 		yield return new WaitForSeconds(0.3f);
-		aimingLine.SetActive(false);
-		Charge();
+		
 	}
 
 	private void Charge()

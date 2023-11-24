@@ -114,6 +114,19 @@ public class WingBlade : UbhLinearShot
 		}
 	}
 
+	public override void StartAiming()
+	{
+		base.StartAiming();
+		Shot();
+	}
+
+	public override void StopAiming()
+	{
+		base.StopAiming();
+		StopCoroutine(AimingCoroutine());
+		aimingLine.SetActive(false);
+	}
+
 	private void AimTarget()
 	{
 		//Debug.Log("Aiming target");
@@ -143,8 +156,8 @@ public class WingBlade : UbhLinearShot
 			yield return 0;
 		}
 		yield return new WaitForSeconds(0.3f);
-		StopCoroutine(AimingCoroutine());
-		aimingLine.SetActive(false);
+		/*StopCoroutine(AimingCoroutine());
+		aimingLine.SetActive(false);*/
 		//MessageDispatcher.SendMessage(this, EventsMessages.ON_BOSS_START_SHOOTING, bossAtkPartern, 0f);
 		//base.Shot();
 		countShot++;

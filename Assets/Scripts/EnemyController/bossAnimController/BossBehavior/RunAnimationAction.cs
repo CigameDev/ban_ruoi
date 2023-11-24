@@ -1,4 +1,5 @@
 using BehaviorDesigner.Runtime.Tasks;
+using BehaviorDesigner.Runtime;
 using Spine;
 using Spine.Unity;
 using System.Collections;
@@ -11,17 +12,28 @@ public class RunAnimationAction : Action
     public SkeletonAnimation skeletonAnimation;
     public Spine.AnimationState animState;
     public string animName;
-    private bool isAnimFinish;
+    public string eventShoot = "Shoot";
 
-    public void Awake()
+    private bool isAnimFinish;
+    [Header("Shared Variable")]
+    public SharedFloat atkDuration;
+    public SharedInt phaseId;
+    public float duration;
+
+    public SharedBool shooting;
+
+    public override void OnAwake()
     {
-        animState = skeletonAnimation.AnimationState;
+        
     }
 
-    public void Start()
+    public override void OnStart()
     {
+        animState = skeletonAnimation.AnimationState;
+        animState.Event += HandleAnimationStateEvent;
         var listAnimations = skeletonAnimation.skeleton.Data.Animations;
         var anim = listAnimations.Find(a => a.Name.Contains(animName));
+
         if (anim == null)
         {
             isAnimFinish = true;
@@ -31,7 +43,8 @@ public class RunAnimationAction : Action
         actionTrack.End += delegate (TrackEntry trackEntry) {
             isAnimFinish = true;
         };
-        animState.AddAnimation(0, $"Idle_11", true, anim.Duration);
+        animState.AddAnimation(0, $"Idle_{phaseId}1", true, anim.Duration);
+        atkDuration.SetValue(duration);
     }
 
     // Update is called once per frame
@@ -39,8 +52,20 @@ public class RunAnimationAction : Action
     {
         if (string.IsNullOrEmpty(animName) || isAnimFinish)
         {
+            isAnimFinish = false;
             return TaskStatus.Success;
         }
         return TaskStatus.Running;
+    }
+
+    public virtual void HandleAnimationStateEvent(TrackEntry trackEntry, Spine.Event e)
+    {
+        //Debug.Log("Event fired! " + e.Data.Name);
+        bool eventMatch = string.Equals(e.Data.Name, eventShoot, System.StringComparison.Ordinal); // Testing recommendation: String compare.
+        //bool eventMatch = (eventData == e.Data.Nam); // Performance recommendation: Match cached reference instead of string.
+        if (eventMatch)
+        {
+            shooting.SetValue(true);
+        }
     }
 }

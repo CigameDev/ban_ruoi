@@ -1,3 +1,4 @@
+using BehaviorDesigner.Runtime;
 using BehaviorDesigner.Runtime.Tasks;
 using Spine;
 using Spine.Unity;
@@ -11,27 +12,35 @@ public class RunAnimationEnd : Action
     public SkeletonAnimation skeletonAnimation;
     public Spine.AnimationState animState;
     public string animName;
+    public float offTime;
+    public SharedFloat cdTimer;
     private bool isAnimFinish;
+    public SharedBool isShooting;
+    public SharedBool canAtk;
+    public SharedBool canMove;
+    public SharedInt phaseId;
 
-    public void Awake()
+    public override void OnAwake()
     {
-        animState = skeletonAnimation.AnimationState;
+
     }
 
-    public void Start()
+    public override void OnStart()
     {
+        animState = skeletonAnimation.AnimationState;
         var listAnimations = skeletonAnimation.skeleton.Data.Animations;
-        var anim = listAnimations.Find(a => a.Name.Contains(animName));
-        if (anim == null)
+        if (string.IsNullOrEmpty(animName))
         {
             isAnimFinish = true;
             return;
         }
+        var anim = listAnimations.Find(a => a.Name.Contains(animName));
+        
         var actionTrack = animState.SetAnimation(0, animName, false);
         actionTrack.End += delegate (TrackEntry trackEntry) {
             isAnimFinish = true;
         };
-        animState.AddAnimation(0, $"Idle_11", true, anim.Duration);
+        animState.AddAnimation(0, $"Idle_{phaseId}1", true, anim.Duration);
     }
 
     // Update is called once per frame
@@ -39,6 +48,11 @@ public class RunAnimationEnd : Action
     {
         if (string.IsNullOrEmpty(animName) || isAnimFinish)
         {
+            isAnimFinish = false;
+            isShooting.SetValue(false);
+            canAtk.SetValue(false);
+            canMove.SetValue(true);
+            cdTimer.SetValue(offTime);
             return TaskStatus.Success;
         }
         return TaskStatus.Running;

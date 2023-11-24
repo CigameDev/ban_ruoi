@@ -4,34 +4,54 @@ using System.Collections.Generic;
 using UnityEngine;
 using Spine;
 using Spine.Unity;
+using BehaviorDesigner.Runtime;
 
 public class RunAnimationPre : Action
 {
     public BossController bossController;
     public SkeletonAnimation skeletonAnimation;
     public Spine.AnimationState animState;
+
+    public bool isTarget;
+    
     public string animName;
     private bool isAnimFinish;
 
-    public void Awake()
+    public SharedInt phaseId;
+
+    public override void OnAwake()
     {
-        animState = skeletonAnimation.AnimationState;
+        
     }
 
-    public void Start()
+    public override void OnStart()
     {
+        animState = skeletonAnimation.AnimationState;
+
+        if (string.IsNullOrEmpty(animName))
+        {
+            isAnimFinish = true;
+            return;
+        }
         var listAnimations = skeletonAnimation.skeleton.Data.Animations;
         var anim = listAnimations.Find(a => a.Name.Contains(animName));
+
         if(anim == null)
         {
             isAnimFinish = true;
             return;
         }
-        var actionTrack = animState.SetAnimation(0, animName, false);
+        var actionTrack = animState.SetAnimation(0, animName, isTarget);
+
+        if (isTarget)
+        {
+            isAnimFinish = true;
+            return;
+        }
         actionTrack.End += delegate (TrackEntry trackEntry) {
             isAnimFinish = true;
         };
-        animState.AddAnimation(0, $"Idle_11", true, anim.Duration);
+        animState.AddAnimation(0, $"Idle_{phaseId}1", true, anim.Duration);
     }
 
     // Update is called once per frame
@@ -39,6 +59,7 @@ public class RunAnimationPre : Action
     {
         if (string.IsNullOrEmpty(animName) || isAnimFinish)
         {
+            isAnimFinish = false;
             return TaskStatus.Success;
         }
         return TaskStatus.Running;
