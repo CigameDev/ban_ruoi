@@ -50,6 +50,7 @@ public class EnemyData
     public EnemyRank enemyRank;
 }
 
+
 public enum EnemyType
 {
     undefined,
