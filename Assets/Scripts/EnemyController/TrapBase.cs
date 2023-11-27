@@ -5,30 +5,36 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class TrapController : MonoBehaviour
+public class TrapBase : MonoBehaviour
 {
 
     [HideInInspector] public float dmgMultiplier = 1f;
 
-    [SerializeField] private float speed;
+    [SerializeField] protected float speed;
+    private float localScale;
+    private float scale;
 
 	public GameObject explosionBulletPlayer;
-    public float maxHp;
+    public GameObject explosion;
 
+    public float maxHp;
     public float _Hp;
 
-    private Transform objectPool;
-    private float shakeTimer = -1;
-    
+    protected Transform objectPool;
+    protected float shakeTimer = -1;
 
-    private void Awake()
+    protected void Awake()
     {
 		objectPool = GameObject.FindGameObjectWithTag("ObjectPool").transform;
+        localScale = this.transform.localScale.x;
     }
 
-    private void OnEnable()
+    protected void OnEnable()
     {
+        _Hp = maxHp;
         speed += UnityEngine.Random.Range(-0.3f, 0.3f);
+        scale = localScale * (1 + UnityEngine.Random.Range(-0.2f, 0.1f));
+        this.gameObject.transform.localScale = Vector3.one * scale;
     }
     private void Update()
     {
@@ -39,7 +45,7 @@ public class TrapController : MonoBehaviour
         transform.Translate(Vector2.down*speed *Time.deltaTime);
     }
 
-    private void OnTriggerEnter2D(Collider2D c)
+    protected void OnTriggerEnter2D(Collider2D c)
     {
         if(c.CompareTag("PlayerBullet"))
         {
@@ -69,6 +75,10 @@ public class TrapController : MonoBehaviour
         {
             DestroyTrap();
         }    
+        else if(c.CompareTag("Player"))
+        {
+            DestroyTrap();
+        }    
     }
 
     public void HitEnemy(float power)
@@ -83,11 +93,12 @@ public class TrapController : MonoBehaviour
         
     }
 
-    
-
-    private void DestroyTrap()
+    protected void DestroyTrap()
     {
         gameObject.SetActive(false);
         GenTrapEnemy.Instance.CheckEndWaveTrap();
-    }    
+        explosion.Spawn(objectPool, base.transform.position);
+    }
+
+
 }

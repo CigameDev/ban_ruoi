@@ -19,6 +19,7 @@ public class VfxManager : MonoBehaviour
             Destroy(gameObject);
         }    
     }
+
     public void PlayGetAbilityVfx(Vector3 point)
     {
         getAbilityVfx.transform.position = point;

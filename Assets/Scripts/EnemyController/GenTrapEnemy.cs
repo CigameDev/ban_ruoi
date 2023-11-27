@@ -1,7 +1,6 @@
 using com.ootii.Messages;
 using System.Collections;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class GenTrapEnemy : MonoBehaviour
@@ -12,11 +11,12 @@ public class GenTrapEnemy : MonoBehaviour
         private set;
     }
     private int countTrapDestroy;
-    private List<TrapController> listTraps = new List<TrapController>();
+    private List<Vector2> listPosTrap = new List<Vector2>();
 
     [SerializeField] List<GameObject> listTrapPrefab;
     [SerializeField] float delayTimeGenTrap;
     [SerializeField] int countSpawnTrap;
+
 
     private List<GameObject>listPool = new List<GameObject>();
 
@@ -28,12 +28,27 @@ public class GenTrapEnemy : MonoBehaviour
     }
     private void OnEnable()
     {
-        idTrapSpawn = Random.Range(0, listTrapPrefab.Count);
+        SetTrapSpawn();
+        SetPositionTrap();
         countTrapDestroy = 0;
         StartCoroutine(GenTrap());
 
     }
-    
+
+    public void SetPositionTrap()
+    {
+        listPosTrap.Clear();       
+        for(int i =0; i < countSpawnTrap; i++)
+        {
+            float posX = UnityEngine.Random.Range(-3f, 3f);
+            listPosTrap.Add(new Vector2 (posX, 5));
+        }    
+    }    
+    public void SetTrapSpawn()
+    {
+        idTrapSpawn = Random.Range(0, listTrapPrefab.Count);
+    }
+
 
     public void CheckEndWaveTrap()
     {
@@ -46,10 +61,7 @@ public class GenTrapEnemy : MonoBehaviour
         }    
     }
 
-    public List<TrapController> GetListTrap()
-    {
-        return listTraps;
-    }
+  
 
     private void OnDisable()
     {
@@ -62,9 +74,8 @@ public class GenTrapEnemy : MonoBehaviour
         for(int i =0; i < countSpawnTrap; i++)
         {
             yield return new WaitForSeconds(delayTimeGenTrap);
-            int r = UnityEngine.Random.Range(-4, 4);
             var trap = GetTrapPooling();
-            trap.transform.position = new Vector2(r, 5);
+            trap.transform.position = listPosTrap[i];
             trap.SetActive(true);
         }
     }    
@@ -90,6 +101,5 @@ public class GenTrapEnemy : MonoBehaviour
             Destroy(listPool[i]);
         }    
         listPool.Clear();
-        listTraps.Clear();
     }    
 }
