@@ -160,7 +160,18 @@ public class BossController : MonoBehaviour
 		hp = maxHp;
 		enemyController.UpdateHP(hp);*/
 		//StartCoroutine(BossShot());
+		StartCoroutine(BossStartMove());
 	}
+
+	private IEnumerator BossStartMove()
+    {
+		yield return new WaitForSeconds(1.5f);
+		if(behaviorTree != null)
+        {
+			var sharedCanMove = behaviorTree.GetVariable("canMove");
+			sharedCanMove.SetValue(true);
+		}
+    }
 
 	private void OnDisable()
 	{
@@ -434,10 +445,12 @@ public class BossController : MonoBehaviour
 
 	public void ResetBossShot()
     {
+		if (curShotCtrl == null) return;
 		curShotCtrl.StopAllCoroutines();
 		curShotCtrl.StopShotRoutine();
-		BossStopShot();
-    }
+		ChangeState(EnemyStates.Idle);
+		if (skeBone != null) skeBone.transform.localPosition = targetOriginPos;
+	}
 
 	public void StopShoot()
     {
@@ -512,6 +525,11 @@ public class BossController : MonoBehaviour
 		return curPhase;
     }
 
+	public void UpdatePhase(PhaseName phase)
+    {
+		curPhase = phase;
+    }
+
 	public EnemyStates CheckState()
     {
 		return enemyController.checkCurState;
@@ -539,4 +557,20 @@ public class BossController : MonoBehaviour
     {
 		if (skeBone != null) skeBone.transform.localPosition = targetOriginPos;
 	}
+
+	public BossData GetBossData()
+    {
+		return bossData;
+    }
+
+	public float GetBossHP()
+    {
+		return enemyController._Hp;
+    }
+
+	public void ResetSkePosition()
+    {
+		if (meshRenderer == null) return;
+		meshRenderer.transform.DOLocalMove(Vector3.zero, 0.3f);
+    }
 }

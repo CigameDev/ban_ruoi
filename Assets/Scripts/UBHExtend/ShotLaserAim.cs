@@ -52,12 +52,6 @@ public class ShotLaserAim : UbhLinearShot
 			UnityEngine.Debug.LogWarning("Cannot shot because TargetTransform is not set.");
 			return;
 		}
-		if(countShot == 0)
-        {
-			var boss = UbhUtil.FindInParents<BossController>(gameObject);
-			boss.BossMove(true);
-		}
-		
 		//base.Shot(); 
 		if (_Aiming)
 		{

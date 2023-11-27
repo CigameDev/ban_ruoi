@@ -44,7 +44,7 @@ public class ECharge : UbhLinearShot
         {
 			base.ShotCtrl.StopShotRoutine();
 			BossController boss = _EnemyTransform.GetComponent<BossController>();
-			boss.BossMove(true);
+			//boss.BossMove(true);
 			aimingLine.SetActive(false);
 			
 			_Shooting = false;
@@ -60,7 +60,6 @@ public class ECharge : UbhLinearShot
 
 	private void AimTarget()
 	{
-		Debug.Log("Aiming target");
 		if (_TargetTransform == null && _SetTargetFromTag)
 		{
 			_TargetTransform = UbhUtil.GetTransformFromTagName(_TargetTagName);

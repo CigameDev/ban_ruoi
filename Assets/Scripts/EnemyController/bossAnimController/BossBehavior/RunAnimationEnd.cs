@@ -49,10 +49,10 @@ public class RunAnimationEnd : Action
         if (string.IsNullOrEmpty(animName) || isAnimFinish)
         {
             isAnimFinish = false;
-            isShooting.SetValue(false);
             canAtk.SetValue(false);
             canMove.SetValue(true);
             cdTimer.SetValue(offTime);
+            
             return TaskStatus.Success;
         }
         return TaskStatus.Running;

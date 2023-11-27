@@ -14,6 +14,9 @@ public class NextAction : Action
     [Header("status bool")]
     public SharedBool canAtk;
     public SharedBool canMove;
+    public SharedBool isShooting;
+    public SharedBool isMoving;
+    public SharedBool phaseChanging;
 
     [Header("Atk Param")]
     public SharedInt phaseId;
@@ -23,6 +26,8 @@ public class NextAction : Action
     public SharedFloat offtimeCD;
     private bool offtimeEnd;
     private bool onCd;
+
+
     public override void OnAwake()
     {
         if (bossController == null)
@@ -35,16 +40,19 @@ public class NextAction : Action
     {
         Debug.Log("NextAction OnStart");
         offtimeEnd = false;
-        UbhShotCtrl atkPartern = bossController.ChooseAtkPartern();
-        bossController.curShotCtrl = atkPartern;
-        phaseId.SetValue(atkPartern.phase + 1);
-        atkParternId.SetValue(atkPartern.atkParternId);
+        bossController.ResetBossShot();
+        isShooting.SetValue(false);
         StartCoroutine(StartCD());
         //canMove.SetValue(true);
     }
 
     public override TaskStatus OnUpdate()
     {
+        if (phaseChanging.Value)
+        {
+            StopCoroutine(StartCD());
+            return TaskStatus.Failure;
+        }
         if(offtimeEnd)
         {
             canAtk.SetValue(true);
@@ -59,6 +67,14 @@ public class NextAction : Action
     {
         onCd = true;
         yield return new WaitForSeconds(offtimeCD.Value);
+        isShooting.SetValue(false);
+        UbhShotCtrl atkPartern = bossController.ChooseAtkPartern();
+        bossController.curShotCtrl = atkPartern;
+        phaseId.SetValue(atkPartern.phase + 1);
+        atkParternId.SetValue(atkPartern.atkParternId);
+        yield return new WaitUntil(() => { return !isMoving.Value; });
         offtimeEnd = true;
     }
+
+
 }

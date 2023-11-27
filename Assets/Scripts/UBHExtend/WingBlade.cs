@@ -85,7 +85,7 @@ public class WingBlade : UbhLinearShot
 		if (countShot == 0)
 		{
 			var boss = UbhUtil.FindInParents<BossController>(gameObject);
-			boss.BossMove(true);
+			//boss.BossMove(true);
 			if (bossAnimController != null)
 			{
 				if (!isRightWing)
