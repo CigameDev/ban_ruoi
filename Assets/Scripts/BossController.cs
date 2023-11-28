@@ -317,6 +317,17 @@ public class BossController : MonoBehaviour
 		});
 	}
 
+	public Vector3 GetGridCenter()
+    {
+		if(genEnemy == null) genEnemy = UbhUtil.FindInParents<GenEnemy>(gameObject);
+		Vector3 size = new Vector3();
+		if (meshRenderer != null)
+		{
+			size = meshRenderer.bounds.size;
+		}
+		return genEnemy.GetGridCenterPoint() - new Vector3(0, size.y/3, 0);
+	}
+
 	public void BossMove(bool toCenter = false)
     {
 		if (!gameObject.activeSelf) return;
@@ -467,8 +478,8 @@ public class BossController : MonoBehaviour
 	private void OnCallMinions(IMessage msg)
     {
 		ChangeState(EnemyStates.Move);
-		var center = ToArea(true);
-		transform.DOMove(center, 1f).OnComplete(() => canMove = false);
+		/*var center = ToArea(true);
+		transform.DOMove(center, 1f).OnComplete(() => canMove = false);*/
 		canMove = false;
 	}
 

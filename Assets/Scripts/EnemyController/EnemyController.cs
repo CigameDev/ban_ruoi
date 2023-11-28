@@ -258,7 +258,7 @@ public class EnemyController : BaseEnemy
 	public void EnemyDie()
 	{
 		isAttaking = false;
-		genEnemy.UpdateListEnemies(this);
+		genEnemy?.UpdateListEnemies(this);
 		if (isDying) return;
 		isDying = true;
 		enemyCollider.enabled = false;
@@ -717,10 +717,12 @@ public class EnemyController : BaseEnemy
 	private void DoLoopCircle()
     {
 		var dictEnemyCells = GenEnemy.Instance.GetListEnemyCells(0);
+		var sortedDict = new SortedDictionary<string, EnemyCell>(dictEnemyCells);
+
 		var enemyPos = $"{ pathIndex }-{index}";
-		var curCell = dictEnemyCells[enemyPos];
+		var curCell = sortedDict[enemyPos];
 		var circlePath = new List<Vector3>();
-		foreach (KeyValuePair<string, EnemyCell> cell in dictEnemyCells)
+		foreach (KeyValuePair<string, EnemyCell> cell in sortedDict)
         {
 			var keyArr = cell.Key.Split("-");
 			if (pathIndex != int.Parse(keyArr[0])) continue;

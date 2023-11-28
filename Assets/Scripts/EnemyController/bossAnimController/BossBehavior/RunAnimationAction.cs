@@ -15,6 +15,7 @@ public class RunAnimationAction : Action
     public string eventShoot = "Shoot";
     public float duration;
     public bool loop;
+    public bool waitDurationEnd;
 
     private bool isAnimFinish;
     [Header("Shared Variable")]
@@ -50,7 +51,7 @@ public class RunAnimationAction : Action
             isAnimFinish = true;
         };*/
         var timeToIdle = Mathf.Min(duration, anim.Duration);
-        if (loop) timeToIdle = duration;
+        if (loop || waitDurationEnd) timeToIdle = duration;
         animState.AddAnimation(0, $"Idle_{phaseId}1", true, timeToIdle);
         
         StartCoroutine(ActionFinish());

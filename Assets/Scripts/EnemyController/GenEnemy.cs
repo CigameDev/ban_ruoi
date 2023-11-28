@@ -581,6 +581,11 @@ public class GenEnemy : MonoBehaviour
 		return listEnemyGrid[index].enemyCells;
     }
 
+	public Vector3 GetGridCenterPoint()
+    {
+		return listEnemyGrid[currentGridIndex].GetGridCenterPoint();
+	}
+
 	public GameObject GetEnemyPrefab(string enemyName, bool isBossWave)
     {
 		

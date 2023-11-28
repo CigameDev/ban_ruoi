@@ -11,6 +11,7 @@ public class ActionMoving : Action
 {
     public BossController bossController;
     public bool ToCenter;
+    public bool ToGridCenter;
     public float moveDuration = 1f;
     private bool finishMoved;
     public SharedBool canMove;
@@ -27,6 +28,7 @@ public class ActionMoving : Action
     public override void OnStart()
     {
         var toPoint = bossController.ToArea(ToCenter);
+        if (ToGridCenter) toPoint = bossController.GetGridCenter();
         isMoving.SetValue(true);
         bossController.transform.DOMove(toPoint, moveDuration).OnComplete(() => {
             finishMoved = true;

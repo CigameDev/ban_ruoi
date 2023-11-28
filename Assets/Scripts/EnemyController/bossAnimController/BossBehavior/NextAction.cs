@@ -72,6 +72,7 @@ public class NextAction : Action
         bossController.curShotCtrl = atkPartern;
         phaseId.SetValue(atkPartern.phase + 1);
         atkParternId.SetValue(atkPartern.atkParternId);
+        Debug.Log($"atkParternId {atkParternId.Value} {offtimeCD.Value}");
         yield return new WaitUntil(() => { return !isMoving.Value; });
         offtimeEnd = true;
     }

@@ -171,4 +171,9 @@ public class EnemyGrid : MonoBehaviour
         if (!enemyCells.ContainsKey(enemyPos)) return;
         enemyCells[enemyPos].SetDead(false);
     }
+
+    public Vector3 GetGridCenterPoint()
+    {
+        return centerPoint;
+    }
 }

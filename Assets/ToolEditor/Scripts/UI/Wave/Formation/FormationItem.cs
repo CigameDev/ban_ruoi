@@ -75,7 +75,7 @@ namespace Game02ToolEditor.Wave
             formationDropdown.SetValueWithoutNotify(dropdownValue);
             
 
-            OnSetPath(dropdownValue);
+            OnSetPath(_formations.FindIndex(f => f.id == _formation.id));
             gridToolEditor.UpdateGridWithData(fInWave.enemyPositions);
         }
 

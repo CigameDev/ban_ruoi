@@ -10,6 +10,7 @@ public class ActionShooting : Action
     public BossController bossController;
     public SharedBool isShooting;
     public float shootDuration;
+    public bool waitforShooting;
     private bool finishShoot;
 
     public override void OnAwake()
@@ -30,8 +31,7 @@ public class ActionShooting : Action
     {
         if (finishShoot)
         {
-            
-            isShooting.SetValue(false);
+            StopCoroutine(Shoot());
             return TaskStatus.Success;
         }
         return TaskStatus.Running;
@@ -39,7 +39,6 @@ public class ActionShooting : Action
 
     private IEnumerator Shoot()
     {
-        yield return new WaitUntil(() => { return isShooting.Value; });
         bossController.StartShot();
         yield return new WaitForSeconds(shootDuration);
         finishShoot = true;
