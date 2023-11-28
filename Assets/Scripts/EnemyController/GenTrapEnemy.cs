@@ -29,26 +29,52 @@ public class GenTrapEnemy : MonoBehaviour
     }
     private void OnEnable()
     {
-        SetIDTrapSpawn();
-        SetPositionTrap();
+        SetIDTrapSpawn(2);
+        RandomPositionTrap();
         countTrapDestroy = 0;
         StartCoroutine(GenTrap());
-
     }
 
-    public void SetPositionTrap()
+    public void RandomPositionTrap()//sau khong dung nua
     {
-        listPosTrap.Clear();       
-        for(int i =0; i < countSpawnTrap; i++)
+        listPosTrap.Clear();
+
+        for (int i = 0; i < countSpawnTrap; i++)
+        {
+            float posX = UnityEngine.Random.Range(-3f, 3f);
+            listPosTrap.Add(new Vector2(posX, 5));
+        }
+    }    
+    public void SetPositionTrap(List<Vector2>listPos)//1
+    {
+        listPosTrap.Clear();
+
+        for (int i = 0; i < listPos.Count; i++)
+        {
+            listPosTrap.Add(listPos[i]);
+        }
+
+        for (int i =0; i < countSpawnTrap; i++)
         {
             float posX = UnityEngine.Random.Range(-3f, 3f);
             listPosTrap.Add(new Vector2 (posX, 5));
         }    
     }    
-    public void SetIDTrapSpawn()
+
+    public void SetDelayTimeGenTrap(float timeDelay)//2
     {
+        delayTimeGenTrap = timeDelay;
+    }    
+    public void SetIDTrapSpawn(int idTrapSpawn)//3
+    {
+        this.idTrapSpawn = idTrapSpawn;
         idTrapSpawn = Random.Range(0, 3);//fix sau 
     }
+
+    public void SetCountTrap(int countTrap)//4
+    {
+        countTrapDestroy = countTrap;
+    }    
 
 
     public void CheckEndWaveTrap()
