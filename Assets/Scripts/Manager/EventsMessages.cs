@@ -34,4 +34,5 @@ public static class EventsMessages
 
     public static string WAVE_BOSS_START = "WAVE_BOSS_START";
 
+    public static string CHANGE_BG_MUSIC = "CHANGE_BG_MUSIC";
 }

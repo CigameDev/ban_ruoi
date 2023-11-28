@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
+using com.ootii.Messages;
 
 public class PauseSettingPanel : MonoBehaviour
 {
@@ -82,6 +83,8 @@ public class PauseSettingPanel : MonoBehaviour
         isMusic = !isMusic;
         DataPlayer.SetHasMusic(isMusic);
         ActiveMusic(isMusic);
+
+        MessageDispatcher.SendMessage(EventsMessages.CHANGE_BG_MUSIC, 0);
     }    
 
     private void ClickSoundEffectButton()

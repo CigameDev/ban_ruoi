@@ -68,7 +68,7 @@ public class GenTrapEnemy : MonoBehaviour
     public void SetIDTrapSpawn(int idTrapSpawn)//3
     {
         this.idTrapSpawn = idTrapSpawn;
-        idTrapSpawn = Random.Range(0, 3);//fix sau 
+        this.idTrapSpawn = Random.Range(0, 3);//fix sau 
     }
 
     public void SetCountTrap(int countTrap)//4
