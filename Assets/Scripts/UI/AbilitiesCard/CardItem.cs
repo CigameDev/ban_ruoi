@@ -80,7 +80,8 @@ public class CardItem : MonoBehaviour
         }
         MessageDispatcher.SendMessage(EventsMessages.PLAY_WAVE_START, 1f);
 
-        VfxManager.instance.PlayGetAbilityVfx(UIManager.Instance.player.GetPlanePosition());
+        //VfxManager.instance.PlayGetAbilityVfx(UIManager.Instance.player.GetPlanePosition());
+        VfxManager.instance.SpawnAbilityVfx(UIManager.Instance.player.GetPlanePosition());
 
         UIManager.Instance.ShakeScreen(0.02f, 0.5f);
     }

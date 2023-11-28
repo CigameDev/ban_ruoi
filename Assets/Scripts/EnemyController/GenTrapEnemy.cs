@@ -11,14 +11,15 @@ public class GenTrapEnemy : MonoBehaviour
         private set;
     }
     private int countTrapDestroy;
+
     private List<Vector2> listPosTrap = new List<Vector2>();
 
-    [SerializeField] List<GameObject> listTrapPrefab;
+    [SerializeField] ListTraps listTraps;
+    [SerializeField] Transform objectPool;
     [SerializeField] float delayTimeGenTrap;
     [SerializeField] int countSpawnTrap;
 
 
-    private List<GameObject>listPool = new List<GameObject>();
 
     private int idTrapSpawn;
 
@@ -28,7 +29,7 @@ public class GenTrapEnemy : MonoBehaviour
     }
     private void OnEnable()
     {
-        SetTrapSpawn();
+        SetIDTrapSpawn();
         SetPositionTrap();
         countTrapDestroy = 0;
         StartCoroutine(GenTrap());
@@ -44,9 +45,9 @@ public class GenTrapEnemy : MonoBehaviour
             listPosTrap.Add(new Vector2 (posX, 5));
         }    
     }    
-    public void SetTrapSpawn()
+    public void SetIDTrapSpawn()
     {
-        idTrapSpawn = Random.Range(0, listTrapPrefab.Count);
+        idTrapSpawn = Random.Range(0, 3);//fix sau 
     }
 
 
@@ -62,44 +63,15 @@ public class GenTrapEnemy : MonoBehaviour
     }
 
   
-
-    private void OnDisable()
-    {
-        ClearAllTrap();
-    }
-
     private IEnumerator GenTrap()
     {
         yield return new WaitForSeconds(2f);
         for(int i =0; i < countSpawnTrap; i++)
         {
             yield return new WaitForSeconds(delayTimeGenTrap);
-            var trap = GetTrapPooling();
-            trap.transform.position = listPosTrap[i];
-            trap.SetActive(true);
+
+            listTraps.GetTrapById(idTrapSpawn).Spawn(objectPool, listPosTrap[i]);
         }
     }    
 
-    private GameObject GetTrapPooling()
-    {
-        for(int i =0; i < listPool.Count; i++)
-        {
-            if (listPool[i].activeInHierarchy ==false)
-            {
-                return listPool[i];
-            }
-        }
-
-        var obj = Instantiate(listTrapPrefab[idTrapSpawn],transform);
-        listPool.Add(obj);
-        return obj;
-    }    
-    private void ClearAllTrap()
-    {
-        for(int i =0; i < listPool.Count; i++)
-        {
-            Destroy(listPool[i]);
-        }    
-        listPool.Clear();
-    }    
 }

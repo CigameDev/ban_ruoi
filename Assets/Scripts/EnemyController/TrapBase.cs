@@ -14,18 +14,14 @@ public class TrapBase : MonoBehaviour
     private float localScale;
     private float scale;
 
-	public GameObject explosionBulletPlayer;
-    public GameObject explosion;
 
     public float maxHp;
     public float _Hp;
 
-    protected Transform objectPool;
     protected float shakeTimer = -1;
 
     protected void Awake()
     {
-		objectPool = GameObject.FindGameObjectWithTag("ObjectPool").transform;
         localScale = this.transform.localScale.x;
     }
 
@@ -53,7 +49,7 @@ public class TrapBase : MonoBehaviour
             UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(c.gameObject);
             if (position != Vector3.zero)
             {
-                explosionBulletPlayer.Spawn(objectPool, position);
+                VfxManager.instance.SpawnExplosionBulletPlayer(position);
                 shakeTimer = 1f;
                 BulletController component = c.GetComponent<BulletController>();
                 HitEnemy(component._Power);
@@ -73,11 +69,11 @@ public class TrapBase : MonoBehaviour
         }   
         else if(c.CompareTag("OutZone"))
         {
-            DestroyTrap();
+            RecycleTrap();
         }    
         else if(c.CompareTag("Player"))
         {
-            DestroyTrap();
+            RecycleTrap();
         }    
     }
 
@@ -88,16 +84,17 @@ public class TrapBase : MonoBehaviour
         _Hp -= power;
         if (_Hp <= 0f)
         {
-            DestroyTrap();
+            RecycleTrap();
         }
         
     }
 
-    protected void DestroyTrap()
+    protected void RecycleTrap()
     {
-        gameObject.SetActive(false);
+        //gameObject.SetActive(false);
+        base.gameObject.Recycle();
         GenTrapEnemy.Instance.CheckEndWaveTrap();
-        explosion.Spawn(objectPool, base.transform.position);
+        VfxManager.instance.SpawnExplosionVfx(base.transform.position);
     }
 
 
