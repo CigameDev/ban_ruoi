@@ -14,7 +14,7 @@ public static class DataPlayer
             alldata = new AllData
             {
                 allMap = 19,
-                mapUnlocked = 3,
+                mapUnlocked = 1,
                 hasMusic = true,
                 hasSoundEffect = true,
                 hasVibration = true,

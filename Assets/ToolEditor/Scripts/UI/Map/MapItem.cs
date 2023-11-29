@@ -57,7 +57,7 @@ namespace Game02ToolEditor
                 SceneManager.LoadScene("PreviewScene");
             } else
             {
-                SceneManager.LoadScene("TestScene");
+                SceneManager.LoadScene("GamePlay");
             }
             
         }

@@ -417,6 +417,7 @@ public class Manager : MonoBehaviour
 
 	IEnumerator LoadData()
 	{
+		if (!GameServiceManager.Instance.isResumeGame) yield break;
 		yield return new WaitUntil(() => { return saveData != null; });		
 		MapManager.Instance.SetDefaultMap(saveData.mapId);
 		if (saveData.level > 0) UpgradeLevel = (int)saveData.level;

@@ -169,12 +169,12 @@ public class EnemyController : BaseEnemy
 		}
 		if (canMove && typePath != 0)
 		{
-			StartCoroutine("Move");
+			StartCoroutine(Move());
 		}
 	}
 
 	public void MoveStart(float speed) {
-		StartCoroutine("Move");
+		StartCoroutine(Move());
 	}
 
 	private void OnDisable()

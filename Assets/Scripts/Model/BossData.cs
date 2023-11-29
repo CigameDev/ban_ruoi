@@ -50,6 +50,15 @@ public class EnemyData
     public EnemyRank enemyRank;
 }
 
+[Serializable]
+public class TrapData
+{
+    public int idTrap;
+    public string nameTrap;
+    public GameObject prefabTrap;
+}
+
+
 public enum EnemyType
 {
     undefined,

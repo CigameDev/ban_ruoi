@@ -1,3 +1,4 @@
+using BehaviorDesigner.Runtime;
 using com.ootii.Messages;
 using DG.Tweening;
 using Spine.Unity;
@@ -65,13 +66,16 @@ public class BossController : MonoBehaviour
 	public MeshRenderer meshRenderer;
 	public SpriteRenderer spriteRenderer;
 
+	[Header("Behaviour tree")]
+    public BehaviorTree behaviorTree;
+
 	private Vector3 targetOriginPos;
 
 	private List<UbhShotCtrl> listShotCtrls = new();
 
 	private PhaseName curPhase = PhaseName.Phase1;
 
-	private UbhShotCtrl curShotCtrl;
+	public UbhShotCtrl curShotCtrl;
 
 
 	private void Awake()
@@ -342,6 +346,17 @@ public class BossController : MonoBehaviour
 		curShotCtrl = ChooseAtkPartern();
 		//bossAnimator.SetTrigger($"skill_{(int)curPhase + 1}_{curShotCtrl.atkParternId}");
 		//curShotCtrl.StartShotRoutine();
+		if(behaviorTree != null)
+        {
+			var sharedPhaseId = behaviorTree.GetVariable("phaseId");
+			sharedPhaseId.SetValue(curShotCtrl.phase + 1);
+			var sharedAtkParternId = behaviorTree.GetVariable("atkParternId");
+			sharedAtkParternId.SetValue(curShotCtrl.atkParternId);
+		} else
+        {
+			curShotCtrl.StartShotRoutine();
+		}
+		
 	}
 
 	public void StartShot()
@@ -404,6 +419,13 @@ public class BossController : MonoBehaviour
 		BossMove();
 		StopCoroutine(BossShot());
 		StartCoroutine(BossShot());
+		canMove = true;
+		if(behaviorTree != null)
+        {
+			var shootingVar = (SharedBool)behaviorTree.GetVariable("Shooting");
+			shootingVar.SetValue(false);
+		}
+		
 		Debug.Log("RestartBossShot");
 		if(skeBone != null) skeBone.transform.localPosition = targetOriginPos;
 	}

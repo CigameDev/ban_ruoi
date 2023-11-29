@@ -241,8 +241,9 @@ public class PlaneController : MonoBehaviour
 		{
 			//OnHit(collision.GetComponent<EnemyController>()._Hp / 10f + 1f);
 			OnHit(Mathf.Max(1, enemyDmg * (float)(genEnemy.GetComponent<GenEnemy>().GetDmgMul())));
-			collision.gameObject.GetComponent<EnemyController>().HitEnemy(crashDamage);
+			collision.gameObject.GetComponent<EnemyController>()?.HitEnemy(crashDamage);
 		}
+
 		UIManager.Instance.SetHealthBarPlayPanel();
 	}
 
@@ -559,8 +560,6 @@ public class PlaneController : MonoBehaviour
 			bulletSpread.SetActive(value: false);
 			UIManager.Instance.SetHealthBarPlayPanel();
 			hPPlaneManager.SetValueHealthBar(1f);
-
-        
 			Manager.Instance.saveData.hp = preHP;
 		}
 	}

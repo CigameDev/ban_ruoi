@@ -90,7 +90,7 @@ public class UIManager : MonoBehaviour
 
 	public GameObject hpEnemy;
 
-	public GameObject imageIconMoveToPlayer;
+	public GameObject warningPanel;
     //public Admobs admob;
 
     public static UIManager Instance
@@ -594,7 +594,11 @@ public class UIManager : MonoBehaviour
 		}
 	}
 
-	public void SetPlayerControll(bool enable)
+	public void ShakeScreen(float power,float duration)
+	{
+        player.GetComponent<ShakeCamera>().Shake(power, duration);
+    }
+    public void SetPlayerControll(bool enable)
     {
 		player.SetEnableControll(enable);
     }
@@ -602,5 +606,10 @@ public class UIManager : MonoBehaviour
 	public void ShowHPEnemy(bool isShow)
 	{
 		hpEnemy.SetActive(isShow);
+	}	
+
+	public void ShowWarningPanel(bool isShow)
+	{
+		warningPanel.SetActive(isShow);
 	}	
 }

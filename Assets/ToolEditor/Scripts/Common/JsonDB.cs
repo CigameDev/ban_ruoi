@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.Networking;
 
@@ -27,10 +28,11 @@ namespace Game02ToolEditor
         public T Load<T>(T model)
         {
             model = (T)Activator.CreateInstance(typeof(T), new object[] { });
-            string json = ReadFromFile(file);
-            /*var filePath = file.Replace(".txt", "");
-            TextAsset jsonFile = Resources.Load<TextAsset>(filePath);*/
-            JsonUtility.FromJsonOverwrite(json, model);
+            //string json = ReadFromFile(file);
+            AssetDatabase.Refresh();
+            var filePath = file.Replace(".txt", "");
+            TextAsset jsonFile = Resources.Load<TextAsset>(filePath);
+            JsonUtility.FromJsonOverwrite(jsonFile.text, model);
             return model;
         }
 
@@ -66,8 +68,8 @@ namespace Game02ToolEditor
 
         private string GetFilePath(string fileName)
         {
-            return Application.persistentDataPath + "/" + fileName;
-            //return Application.dataPath + "/Resources/" + fileName;
+            //return Application.persistentDataPath + "/" + fileName;
+            return Application.dataPath + "/Resources/" + fileName;
         }
     }
 }
