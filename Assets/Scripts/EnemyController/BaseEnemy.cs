@@ -93,8 +93,10 @@ public class BaseEnemy : MonoBehaviour
         var time = 1f;
         isFrozen = true;
         StartCoroutine(UnFreezeCo(time));
-        var renderer = GetComponent<SpriteRenderer>();
-        renderer.color = Color.blue;
+        if(TryGetComponent(out SpriteRenderer renderer))
+        {
+            renderer.color = Color.blue;
+        }
         Debug.Log("FrozenEffect is Taken");
     }
 

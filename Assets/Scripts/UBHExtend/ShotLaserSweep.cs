@@ -52,28 +52,22 @@ public class ShotLaserSweep : UbhLinearShot
 		{
 			return;
 		}
+		if (_repeat > 1 && countShot == _repeat)
+		{
+			countShot = 0;
+		}
 		enemy = FindInParents<EnemyController>(gameObject);
 		enemyRenderer = enemy.GetComponentInChildren<MeshRenderer>();
 		
         if (countShot == 0)
         {
 			if(boss == null)boss = enemy.GetComponent<BossController>();
-			boss.BossMoveToCenter();
-			boss.canMove = false;
+			
 			boss.transform.SetEulerAnglesZ(0);
 			aimingLine.SetActive(false);
 			AimTarget();
 		}
-		if (_repeat > 1 && countShot == _repeat)
-		{
-			base.ShotCtrl.StopShotRoutine();
-			aimingLine.SetActive(false);
-
-			_Shooting = false;
-			boss.canMove = true;
-			base.TriggerCallback();
-			return;
-		}
+		
 			//base.Shot(); 
 
 			if (_Aiming)

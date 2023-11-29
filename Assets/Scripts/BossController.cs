@@ -159,8 +159,19 @@ public class BossController : MonoBehaviour
 		_Hp = maxHp;
 		hp = maxHp;
 		enemyController.UpdateHP(hp);*/
-		StartCoroutine(BossShot());
+		//StartCoroutine(BossShot());
+		StartCoroutine(BossStartMove());
 	}
+
+	private IEnumerator BossStartMove()
+    {
+		yield return new WaitForSeconds(1.5f);
+		if(behaviorTree != null)
+        {
+			var sharedCanMove = behaviorTree.GetVariable("canMove");
+			sharedCanMove.SetValue(true);
+		}
+    }
 
 	private void OnDisable()
 	{
@@ -306,6 +317,28 @@ public class BossController : MonoBehaviour
 		});
 	}
 
+	public Vector3 GetGridCenter()
+    {
+		if(genEnemy == null) genEnemy = UbhUtil.FindInParents<GenEnemy>(gameObject);
+		Vector3 size = new Vector3();
+		if (meshRenderer != null)
+		{
+			size = meshRenderer.bounds.size;
+		}
+		return genEnemy.GetGridCenterPoint() - new Vector3(0, size.y/3, 0);
+	}
+
+	public Vector3 GetGridCellPosition(int col, int row)
+    {
+		if (genEnemy == null) genEnemy = UbhUtil.FindInParents<GenEnemy>(gameObject);
+		Vector3 size = new Vector3();
+		if (meshRenderer != null)
+		{
+			size = meshRenderer.bounds.size;
+		}
+		return genEnemy.GetGridCellPosition(col, row);
+	}
+
 	public void BossMove(bool toCenter = false)
     {
 		if (!gameObject.activeSelf) return;
@@ -343,7 +376,7 @@ public class BossController : MonoBehaviour
 			return !curShotCtrl.CheckisShooting();
 		});
 		ChangeState(EnemyStates.Atk);
-		curShotCtrl = ChooseAtkPartern();
+		//curShotCtrl = ChooseAtkPartern();
 		//bossAnimator.SetTrigger($"skill_{(int)curPhase + 1}_{curShotCtrl.atkParternId}");
 		//curShotCtrl.StartShotRoutine();
 		if(behaviorTree != null)
@@ -352,6 +385,8 @@ public class BossController : MonoBehaviour
 			sharedPhaseId.SetValue(curShotCtrl.phase + 1);
 			var sharedAtkParternId = behaviorTree.GetVariable("atkParternId");
 			sharedAtkParternId.SetValue(curShotCtrl.atkParternId);
+			var sharedAtkBool = behaviorTree.GetVariable("canAtk");
+			sharedAtkBool.SetValue(true);
 		} else
         {
 			curShotCtrl.StartShotRoutine();
@@ -408,7 +443,7 @@ public class BossController : MonoBehaviour
             if (baseShot != null)
             {
 				baseShot._CallbackReceiver = gameObject;
-                baseShot._CallbackMethod = nameof(BossStopShot);
+                //baseShot._CallbackMethod = nameof(BossStopShot);
             }
         }
     }
@@ -432,10 +467,12 @@ public class BossController : MonoBehaviour
 
 	public void ResetBossShot()
     {
+		if (curShotCtrl == null) return;
 		curShotCtrl.StopAllCoroutines();
 		curShotCtrl.StopShotRoutine();
-		BossStopShot();
-    }
+		ChangeState(EnemyStates.Idle);
+		if (skeBone != null) skeBone.transform.localPosition = targetOriginPos;
+	}
 
 	public void StopShoot()
     {
@@ -452,12 +489,12 @@ public class BossController : MonoBehaviour
 	private void OnCallMinions(IMessage msg)
     {
 		ChangeState(EnemyStates.Move);
-		var center = ToArea(true);
-		transform.DOMove(center, 1f).OnComplete(() => canMove = false);
+		/*var center = ToArea(true);
+		transform.DOMove(center, 1f).OnComplete(() => canMove = false);*/
 		canMove = false;
 	}
 
-	private UbhShotCtrl ChooseAtkPartern()
+	public UbhShotCtrl ChooseAtkPartern()
     {
 		var totalWeight = 0;
 		foreach (UbhShotCtrl ubhShotCtrl in listShotCtrls)
@@ -510,8 +547,52 @@ public class BossController : MonoBehaviour
 		return curPhase;
     }
 
+	public void UpdatePhase(PhaseName phase)
+    {
+		curPhase = phase;
+    }
+
 	public EnemyStates CheckState()
     {
 		return enemyController.checkCurState;
 	}
+
+	public void StartAim()
+    {
+		foreach(ShotInfo shotInfo in curShotCtrl._ShotList)
+        {
+			var baseShot = shotInfo._ShotObj;
+			baseShot.StartAiming();
+        }
+    }
+
+	public void StopAim()
+    {
+		foreach (ShotInfo shotInfo in curShotCtrl._ShotList)
+		{
+			var baseShot = shotInfo._ShotObj;
+			baseShot.StopAiming();
+		}
+	}
+
+	public void FixTargetPosition()
+    {
+		if (skeBone != null) skeBone.transform.localPosition = targetOriginPos;
+	}
+
+	public BossData GetBossData()
+    {
+		return bossData;
+    }
+
+	public float GetBossHP()
+    {
+		return enemyController._Hp;
+    }
+
+	public void ResetSkePosition()
+    {
+		if (meshRenderer == null) return;
+		meshRenderer.transform.DOLocalMove(Vector3.zero, 0.3f);
+    }
 }

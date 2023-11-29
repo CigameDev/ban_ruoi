@@ -234,7 +234,7 @@ public class PlaneController : MonoBehaviour
 	{
 		if (collision.tag.Equals("EnemyBullet"))
 		{
-			OnHit(Mathf.Max(1, enemyDmg * (float)(genEnemy.GetComponent<GenEnemy>().GetDmgMul())));
+			OnHit(Mathf.Max(0, enemyDmg * (float)(genEnemy.GetComponent<GenEnemy>().GetDmgMul())));
 			UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(collision.gameObject);
 		}
 		if (collision.tag.Equals("Enemy"))

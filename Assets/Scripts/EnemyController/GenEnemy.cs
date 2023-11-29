@@ -177,7 +177,10 @@ public class GenEnemy : MonoBehaviour
 						listEnemyGrid[i].gameObject.SetActive(false);
                     }
                 }
-			}
+			} else
+            {
+				SetDefaultEnemyGrid(9, 9, enemyGrid);
+            }
 			
 			for (var i = 0; i < paths.Count; i++)
 			{
@@ -575,11 +578,22 @@ public class GenEnemy : MonoBehaviour
 		grid.UpdateListFormation();
 	}
 
+	public void SetDefaultEnemyGrid(int col, int row, EnemyGrid grid)
+	{
+		grid.ResetPosition();
+		grid.UpdateGrid(col, row);
+	}
+
 	public Dictionary<string,EnemyCell> GetListEnemyCells(int index)
     {
 		currentGridIndex = index;
 		return listEnemyGrid[index].enemyCells;
     }
+
+	public Vector3 GetGridCenterPoint()
+    {
+		return listEnemyGrid[currentGridIndex].GetGridCenterPoint();
+	}
 
 	public GameObject GetEnemyPrefab(string enemyName, bool isBossWave)
     {
@@ -701,5 +715,11 @@ public class GenEnemy : MonoBehaviour
 					break;
 			}
         }
+	}
+
+	public Vector3 GetGridCellPosition(int col, int row)
+    {
+		return listEnemyGrid[currentGridIndex].GetGridCellPosition(col, row);
+
 	}
 }

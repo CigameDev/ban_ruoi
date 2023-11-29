@@ -12,7 +12,11 @@ public class ShotLaser : UbhBaseShot
 
 	public float stopLaser = 0.5f;
 
+	public GameObject aimingLine;
+
 	private EnemyController enemy;
+
+	
 
 	protected override void Awake()
 	{
@@ -31,6 +35,7 @@ public class ShotLaser : UbhBaseShot
 
     public override void Shot()
 	{
+		StopAiming();
 		enemy = FindInParents<EnemyController>(gameObject);
 		//MessageDispatcher.SendMessage(this, EventsMessages.ON_BOSS_START_SHOOTING, bossAtkPartern, 0f);
 		StartCoroutine(ShotCoroutine());
@@ -100,5 +105,15 @@ public class ShotLaser : UbhBaseShot
 		}
 
 		return comp;
+	}
+
+	public override void StartAiming()
+	{
+		aimingLine.SetActive(true);
+	}
+
+	public override void StopAiming()
+	{
+		aimingLine.SetActive(false);
 	}
 }

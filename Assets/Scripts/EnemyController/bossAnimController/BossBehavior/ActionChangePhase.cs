@@ -1,0 +1,63 @@
+using BehaviorDesigner.Runtime.Tasks;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using Spine;
+using Spine.Unity;
+using BehaviorDesigner.Runtime;
+
+public class ActionChangePhase : Action
+{
+    public BossController bossController;
+    public SkeletonAnimation skeletonAnimation;
+    public Spine.AnimationState animState;
+
+    public PhaseName startPhase;
+    public float timeScale = 1;
+    public SharedBool canMove;
+    public SharedInt phaseId;
+    public SharedBool phaseChanging;
+    
+    private bool isAnimFinish;
+    
+    public override void OnAwake()
+    {
+
+    }
+
+    public override void OnStart()
+    {
+        phaseChanging.SetValue(true);
+        animState = skeletonAnimation.AnimationState;
+        var animName = "Level_Up";
+        var listAnimations = skeletonAnimation.skeleton.Data.Animations;
+        var anim = listAnimations.Find(a => a.Name.Contains(animName));
+
+        if (anim == null)
+        {
+            isAnimFinish = true;
+            return;
+        }
+        var actionTrack = animState.SetAnimation(0, animName, false);
+        actionTrack.TimeScale = timeScale;
+        actionTrack.End += delegate (TrackEntry trackEntry) {
+            isAnimFinish = true;
+        };
+        startPhase += 1;
+        phaseId.SetValue((int)startPhase);
+        animState.AddAnimation(0, $"Idle_{(int)startPhase}1", true, 0);
+    }
+
+    // Update is called once per frame
+    public override TaskStatus OnUpdate()
+    {
+        if (isAnimFinish)
+        {
+            isAnimFinish = false;
+            phaseChanging.SetValue(false);
+            canMove.SetValue(true);
+            return TaskStatus.Success;
+        }
+        return TaskStatus.Running;
+    }
+}

@@ -174,4 +174,14 @@ public abstract class UbhBaseShot : UbhMonoBehaviour
     {
 		_BulletPrefab = obj;
     }
+
+	public virtual void StartAiming()
+    {
+
+    }
+
+	public virtual void StopAiming()
+	{
+
+	}
 }

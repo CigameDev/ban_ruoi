@@ -44,7 +44,7 @@ public class ECharge : UbhLinearShot
         {
 			base.ShotCtrl.StopShotRoutine();
 			BossController boss = _EnemyTransform.GetComponent<BossController>();
-			boss.BossMove(true);
+			//boss.BossMove(true);
 			aimingLine.SetActive(false);
 			
 			_Shooting = false;
@@ -60,7 +60,6 @@ public class ECharge : UbhLinearShot
 
 	private void AimTarget()
 	{
-		Debug.Log("Aiming target");
 		if (_TargetTransform == null && _SetTargetFromTag)
 		{
 			_TargetTransform = UbhUtil.GetTransformFromTagName(_TargetTagName);
@@ -73,7 +72,26 @@ public class ECharge : UbhLinearShot
 		}
 	}
 
-	private IEnumerator AimingCoroutine()
+	public override void StartAiming()
+	{
+		base.StartAiming();
+		Shot();
+	}
+
+	public override void StopAiming()
+	{
+		base.StopAiming();
+		StopCoroutine(AimingCoroutine());
+		aimingLine.SetActive(false);
+	}
+
+    public override void ShootAfterAim()
+    {
+        base.ShootAfterAim();
+		Charge();
+	}
+
+    private IEnumerator AimingCoroutine()
 	{
 		float selfFrameCnt = 0;
 		while (_Aiming && selfFrameCnt <= 0.7f)
@@ -83,8 +101,7 @@ public class ECharge : UbhLinearShot
 			yield return 0;
 		}
 		yield return new WaitForSeconds(0.3f);
-		aimingLine.SetActive(false);
-		Charge();
+		
 	}
 
 	private void Charge()
