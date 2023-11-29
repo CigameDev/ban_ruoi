@@ -328,6 +328,17 @@ public class BossController : MonoBehaviour
 		return genEnemy.GetGridCenterPoint() - new Vector3(0, size.y/3, 0);
 	}
 
+	public Vector3 GetGridCellPosition(int col, int row)
+    {
+		if (genEnemy == null) genEnemy = UbhUtil.FindInParents<GenEnemy>(gameObject);
+		Vector3 size = new Vector3();
+		if (meshRenderer != null)
+		{
+			size = meshRenderer.bounds.size;
+		}
+		return genEnemy.GetGridCellPosition(col, row);
+	}
+
 	public void BossMove(bool toCenter = false)
     {
 		if (!gameObject.activeSelf) return;
