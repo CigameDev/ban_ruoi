@@ -84,7 +84,7 @@ public class PauseSettingPanel : MonoBehaviour
         DataPlayer.SetHasMusic(isMusic);
         ActiveMusic(isMusic);
 
-        MessageDispatcher.SendMessage(EventsMessages.CHANGE_BG_MUSIC, 0);
+        MessageDispatcher.SendMessage(EventsMessages.ON_OFF_MUSIC, 0);
     }    
 
     private void ClickSoundEffectButton()
@@ -93,7 +93,8 @@ public class PauseSettingPanel : MonoBehaviour
         isSoundEffect = !isSoundEffect;
         DataPlayer.SetHasSoundEffect(isSoundEffect);
         ActiveSoundEffect(isSoundEffect);
-        
+
+        MessageDispatcher.SendMessage(EventsMessages.ON_OFF_SOUND, 0);
     }    
 
     private void ClickVibrationButton()

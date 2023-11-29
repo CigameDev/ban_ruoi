@@ -17,18 +17,18 @@ public class MusicManager : MonoBehaviour
     {
         audioSource.enabled = isMusic;
 
-        MessageDispatcher.AddListener(EventsMessages.CHANGE_BG_MUSIC, OnChangeMusic);
+        MessageDispatcher.AddListener(EventsMessages.ON_OFF_MUSIC, OnChangeMusic);
     }
 
     private void OnChangeMusic(IMessage rMessage)
     {
         isMusic = !isMusic;
         audioSource.enabled=isMusic;
-        
+
     }
 
     private void OnDestroy()
     {
-        MessageDispatcher.RemoveListener(EventsMessages.CHANGE_BG_MUSIC, OnChangeMusic);
+        MessageDispatcher.RemoveListener(EventsMessages.ON_OFF_MUSIC, OnChangeMusic);
     }
 }
