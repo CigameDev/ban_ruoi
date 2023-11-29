@@ -24,12 +24,14 @@ public class ActionMoving : Action
 
     [Header("To Player Pos")]
     public bool followPlayer;
+    public float followDuration;
+
     public bool toPlayerLastPos;
+    
     public float modifiedY;
     public string playerTagName = "Player";
 
     private bool finishMoved;
-    public SharedBool canMove;
     public SharedBool isMoving;
 
 
@@ -57,7 +59,13 @@ public class ActionMoving : Action
         }
         isMoving.SetValue(true);
 
-        var tweener = bossController.transform.DOMove(toPoint, moveDuration).SetSpeedBased(isSpeedBased);
+        var duration = moveDuration;
+        if (followPlayer)
+        {
+            duration = followDuration;
+        }
+
+        var tweener = bossController.transform.DOMove(toPoint, duration).SetSpeedBased(isSpeedBased);
         if (followPlayer)
         {
             StartCoroutine(TriggerFinishMove());
