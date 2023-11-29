@@ -15,6 +15,7 @@ public class ActionChangeAnim : Action
     public bool loop;
 
     public string animName;
+    public float timeScale = 1;
     private bool isAnimFinish;
 
     public SharedInt phaseId;
@@ -44,7 +45,7 @@ public class ActionChangeAnim : Action
             return;
         }
         var actionTrack = animState.SetAnimation(0, animName, loop);
-
+        actionTrack.TimeScale = timeScale;
         actionTrack.End += delegate (TrackEntry trackEntry) {
             isAnimFinish = true;
         };

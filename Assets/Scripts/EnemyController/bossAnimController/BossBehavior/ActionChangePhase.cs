@@ -13,7 +13,7 @@ public class ActionChangePhase : Action
     public Spine.AnimationState animState;
 
     public PhaseName startPhase;
-
+    public float timeScale = 1;
     public SharedBool canMove;
     public SharedInt phaseId;
     public SharedBool phaseChanging;
@@ -39,7 +39,7 @@ public class ActionChangePhase : Action
             return;
         }
         var actionTrack = animState.SetAnimation(0, animName, false);
-
+        actionTrack.TimeScale = timeScale;
         actionTrack.End += delegate (TrackEntry trackEntry) {
             isAnimFinish = true;
         };

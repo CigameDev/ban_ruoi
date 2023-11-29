@@ -15,6 +15,9 @@ public class RunAnimationPre : Action
     public bool isTarget;
     
     public string animName;
+
+    public float timeScale = 1;
+
     private bool isAnimFinish;
 
     public SharedInt phaseId;
@@ -41,14 +44,14 @@ public class RunAnimationPre : Action
             isAnimFinish = true;
             return;
         }
-        var actionTrack = animState.SetAnimation(0, animName, isTarget);
-
+        var preTrack = animState.SetAnimation(0, animName, isTarget);
+        preTrack.TimeScale = timeScale;
         if (isTarget)
         {
             isAnimFinish = true;
             return;
         }
-        actionTrack.End += delegate (TrackEntry trackEntry) {
+        preTrack.End += delegate (TrackEntry trackEntry) {
             isAnimFinish = true;
         };
         animState.AddAnimation(0, $"Idle_{phaseId}1", true, anim.Duration);

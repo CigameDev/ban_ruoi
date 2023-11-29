@@ -12,6 +12,7 @@ public class RunAnimationAction : Action
     public SkeletonAnimation skeletonAnimation;
     public Spine.AnimationState animState;
     public string animName;
+    public float timeScale = 1;
     public string eventShoot = "Shoot";
     public float duration;
     public bool loop;
@@ -47,6 +48,7 @@ public class RunAnimationAction : Action
         duration = Mathf.Max(duration, anim.Duration);
        
         var actionTrack = animState.SetAnimation(0, animName, loop);
+        actionTrack.TimeScale = timeScale;
         /*actionTrack.End += delegate (TrackEntry trackEntry) {
             isAnimFinish = true;
         };*/

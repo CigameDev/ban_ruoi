@@ -12,6 +12,7 @@ public class RunAnimationEnd : Action
     public SkeletonAnimation skeletonAnimation;
     public Spine.AnimationState animState;
     public string animName;
+    public float timeScale = 1;
     public float offTime;
     public SharedFloat cdTimer;
     private bool isAnimFinish;
@@ -36,8 +37,9 @@ public class RunAnimationEnd : Action
         }
         var anim = listAnimations.Find(a => a.Name.Contains(animName));
         
-        var actionTrack = animState.SetAnimation(0, animName, false);
-        actionTrack.End += delegate (TrackEntry trackEntry) {
+        var endTrack = animState.SetAnimation(0, animName, false);
+        endTrack.TimeScale = timeScale;
+        endTrack.End += delegate (TrackEntry trackEntry) {
             isAnimFinish = true;
         };
         animState.AddAnimation(0, $"Idle_{phaseId}1", true, anim.Duration);
