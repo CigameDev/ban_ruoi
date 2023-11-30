@@ -14,7 +14,7 @@ public class GenTrapEnemy : MonoBehaviour
 
     private List<Vector2> listPosTrap = new List<Vector2>();
 
-    [SerializeField] ListTraps listTraps;
+    [SerializeField] ListEnemies listTrap;
     [SerializeField] Transform objectPool;
     [SerializeField] float delayTimeGenTrap;
     [SerializeField] int countSpawnTrap;
@@ -92,11 +92,12 @@ public class GenTrapEnemy : MonoBehaviour
     private IEnumerator GenTrap()
     {
         yield return new WaitForSeconds(2f);
+        var trap = listTrap.enemies[idTrapSpawn].prefab;
         for(int i =0; i < countSpawnTrap; i++)
         {
             yield return new WaitForSeconds(delayTimeGenTrap);
 
-            listTraps.GetTrapById(idTrapSpawn).Spawn(objectPool, listPosTrap[i]);
+            trap.Spawn(objectPool, listPosTrap[i]);
         }
     }    
 

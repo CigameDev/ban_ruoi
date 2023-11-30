@@ -77,7 +77,7 @@ public class BossController : MonoBehaviour
 
 	public UbhShotCtrl curShotCtrl;
 
-
+	public bool isEliteEnemy;//co phai con elit khong
 	private void Awake()
 	{
 		objectPool = GameObject.FindGameObjectWithTag("ObjectPool").transform;
@@ -94,7 +94,10 @@ public class BossController : MonoBehaviour
 
     private void Start()
     {
-		UIManager.Instance.ShowHPEnemy(true);
+		if(!isEliteEnemy)
+		{
+            UIManager.Instance.ShowHPEnemy(true);
+        }
     }
     public void UpdateBossData(string name)
     {
@@ -251,10 +254,15 @@ public class BossController : MonoBehaviour
 		base.gameObject.Recycle();
 		//PlaneController.Instance.AddCoin(point);
 
-		UIManager.Instance.ShowHPEnemy(false);
-	}
+		//if (isEliteEnemy)
+		//{
+		//	UIManager.Instance.ShowHPEnemy(false);
+		//}
+        UIManager.Instance.ShowHPEnemy(false);
 
-	public Vector3 ExplosionPos()
+    }
+
+    public Vector3 ExplosionPos()
 	{
 		Vector3 result = default(Vector3);
 		if (isMove)
@@ -595,4 +603,5 @@ public class BossController : MonoBehaviour
 		if (meshRenderer == null) return;
 		meshRenderer.transform.DOLocalMove(Vector3.zero, 0.3f);
     }
+
 }

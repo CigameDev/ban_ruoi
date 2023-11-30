@@ -91,7 +91,6 @@ public class TrapBase : MonoBehaviour
 
     protected void RecycleTrap()
     {
-        //gameObject.SetActive(false);
         base.gameObject.Recycle();
         GenTrapEnemy.Instance.CheckEndWaveTrap();
         VfxManager.instance.SpawnExplosionVfx(base.transform.position);
