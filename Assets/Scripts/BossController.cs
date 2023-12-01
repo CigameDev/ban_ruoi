@@ -78,6 +78,7 @@ public class BossController : MonoBehaviour
 	public UbhShotCtrl curShotCtrl;
 
 	public bool isEliteEnemy;//co phai con elit khong
+	public GameObject powerVfx;
 	private void Awake()
 	{
 		objectPool = GameObject.FindGameObjectWithTag("ObjectPool").transform;
@@ -603,5 +604,27 @@ public class BossController : MonoBehaviour
 		if (meshRenderer == null) return;
 		meshRenderer.transform.DOLocalMove(Vector3.zero, 0.3f);
     }
+	public void MoveByDirection( Vector2 direction,float speed)
+	{
+		transform.Translate(direction *speed *Time.deltaTime);
+	}
+
+	public void TriggerPowerVfx(bool isShow)
+	{
+		if (!powerVfx) return;
+		powerVfx.SetActive(isShow);
+	}
+
+	public void Rotate(Transform target,float rotateSpeed)
+	{
+		Quaternion targetRotation = Quaternion.LookRotation(target.position - transform.position);
+		transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, rotateSpeed * Time.deltaTime);
+	}
+
+	public void RotateTransform(Transform target,float duration)
+	{
+		transform.DOLookAt(target.position, duration);
+	}	
+
 
 }
