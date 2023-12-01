@@ -904,15 +904,18 @@ public class EnemyController : BaseEnemy
     {
 		var settings = GameServiceManager.Instance.enemySettings;
 		maxHp = settings.baseHP;
-		var enemyNameArr = _path.enemyName.Split("&");
-		var enemyNameStr = enemyNameArr[0];
-		var elist = GameServiceManager.Instance.s_ListEnemies;
-		var enemyData = elist.enemies.Find(b => b.name == enemyNameStr);
-		if(enemyData != null && enemyData.hp > 0)
-        {
-			maxHp = enemyData.hp;
-        }
-		_Hp = maxHp;
+		if (!isBoss)
+		{
+			var enemyNameArr = _path.enemyName.Split("&");
+			var enemyNameStr = enemyNameArr[0];
+			var elist = GameServiceManager.Instance.s_ListEnemies;
+			var enemyData = elist.enemies.Find(b => b.name == enemyNameStr);
+			if (enemyData != null && enemyData.hp > 0)
+			{
+				maxHp = enemyData.hp;
+			}
+			_Hp = maxHp;
+		}
 	}
 
 	private void BossMove()
