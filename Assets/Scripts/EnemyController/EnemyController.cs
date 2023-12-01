@@ -1,3 +1,4 @@
+using BehaviorDesigner.Runtime;
 using com.ootii.Messages;
 using DG.Tweening;
 using Game02ToolEditor;
@@ -94,6 +95,8 @@ public class EnemyController : BaseEnemy
 	public Collider2D enemyCollider;
 
 	public bool isReinforcement;
+
+	public BehaviorTree tree;
 
 	private float shakeTimer = -1;
 
@@ -908,6 +911,12 @@ public class EnemyController : BaseEnemy
     {
 		ChangeState(idleState);
 		localPosOrigin = transform.localPosition;
+		if(tree != null)
+		{
+			var canMove = tree.GetVariable("canMove");
+			canMove.SetValue(true);
+		}
+
 	}
 
 	private void ApplySettings()
