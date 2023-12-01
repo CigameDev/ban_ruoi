@@ -53,11 +53,12 @@ namespace Game02ToolEditor.Wave {
         }
         void Start()
         {
-#if UNITY_STANDALONE
-            Load(); // Load data from persistent path
-#else
-            StartCoroutine("LoadAsync"); // Load data from streaming assets
-#endif
+            /*#if UNITY_STANDALONE
+                        Load(); // Load data from persistent path
+            #else
+                        StartCoroutine("LoadAsync"); // Load data from streaming assets
+            #endif*/
+            Load();
             _waveData = MapManager.Instance._waveData != null ? MapManager.Instance._waveData : new();
             EventDispatcher.RegisterListener(EventMessages.ON_LOAD_WAVES_COMPLETE);
             EventDispatcher.AddListener(EventMessages.UPDATE_PATH_IN_WAVE, OnUpdatePathFromUI);
