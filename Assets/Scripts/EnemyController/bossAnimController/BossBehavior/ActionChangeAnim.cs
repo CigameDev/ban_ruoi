@@ -49,7 +49,17 @@ public class ActionChangeAnim : Action
         actionTrack.End += delegate (TrackEntry trackEntry) {
             isAnimFinish = true;
         };
-        animState.AddAnimation(0, $"Idle_{phaseId}1", true, anim.Duration);
+
+        if(loop)
+        {
+            isAnimFinish = true;
+        }
+
+        var idleAnim = listAnimations.Find(a => a.Name.Contains($"Idle_{phaseId}1"));
+        if (idleAnim != null)
+        {
+            animState.AddAnimation(0, $"Idle_{phaseId}1", true, anim.Duration);
+        }
     }
 
     // Update is called once per frame

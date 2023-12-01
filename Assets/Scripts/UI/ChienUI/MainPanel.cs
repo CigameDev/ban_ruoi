@@ -5,16 +5,8 @@ using UnityEngine.UI;
 
 public class MainPanel : MonoBehaviour
 {
-    [SerializeField] private Button classicButton;
-
     private void Start()
     {
-        classicButton.onClick.AddListener(ClickClassicButton);
+        //UIManager.Instance.OnStartGame();
     }
-
-    private void ClickClassicButton()
-    {
-        DataPlayer.SetMoveMode(0);
-        UIManager.Instance.OnStartGame();
-    }    
 }
