@@ -33,4 +33,7 @@ public static class EventsMessages
     public static string ON_WING_2_START = "ON_WING_2_START";
 
     public static string WAVE_BOSS_START = "WAVE_BOSS_START";
+
+    public static string ON_OFF_MUSIC = "ON_OFF_MUSIC";
+
 }

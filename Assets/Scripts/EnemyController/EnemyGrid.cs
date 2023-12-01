@@ -171,4 +171,22 @@ public class EnemyGrid : MonoBehaviour
         if (!enemyCells.ContainsKey(enemyPos)) return;
         enemyCells[enemyPos].SetDead(false);
     }
+
+    public Vector3 GetGridCenterPoint()
+    {
+        return centerPoint;
+    }
+
+    public Vector3 GetGridCellPosition(int col, int row)
+    {
+        var cell = listCells.Find(c => c.col == col && c.row == row);
+        if(cell != null)
+        {
+            return cell.transform.position;
+        } else
+        {
+            return Vector3.zero;
+        }
+        
+    }
 }

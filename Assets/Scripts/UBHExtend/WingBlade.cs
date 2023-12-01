@@ -85,7 +85,7 @@ public class WingBlade : UbhLinearShot
 		if (countShot == 0)
 		{
 			var boss = UbhUtil.FindInParents<BossController>(gameObject);
-			boss.BossMove(true);
+			//boss.BossMove(true);
 			if (bossAnimController != null)
 			{
 				if (!isRightWing)
@@ -112,6 +112,19 @@ public class WingBlade : UbhLinearShot
 
 			StartCoroutine(AimingCoroutine());
 		}
+	}
+
+	public override void StartAiming()
+	{
+		base.StartAiming();
+		Shot();
+	}
+
+	public override void StopAiming()
+	{
+		base.StopAiming();
+		StopCoroutine(AimingCoroutine());
+		aimingLine.SetActive(false);
 	}
 
 	private void AimTarget()
@@ -143,8 +156,8 @@ public class WingBlade : UbhLinearShot
 			yield return 0;
 		}
 		yield return new WaitForSeconds(0.3f);
-		StopCoroutine(AimingCoroutine());
-		aimingLine.SetActive(false);
+		/*StopCoroutine(AimingCoroutine());
+		aimingLine.SetActive(false);*/
 		//MessageDispatcher.SendMessage(this, EventsMessages.ON_BOSS_START_SHOOTING, bossAtkPartern, 0f);
 		//base.Shot();
 		countShot++;

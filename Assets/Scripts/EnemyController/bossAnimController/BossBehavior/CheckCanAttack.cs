@@ -1,15 +1,16 @@
 using BehaviorDesigner.Runtime.Tasks;
+using BehaviorDesigner.Runtime;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class CheckCanAttack : Conditional
 {
-    public BossController boss;
+    public SharedBool canAtk;
 
     public override TaskStatus OnUpdate()
     {
-        if (boss.CheckState() == EnemyStates.Idle) return TaskStatus.Success;
+        if (canAtk.Value) return TaskStatus.Success;
         return TaskStatus.Failure;
     }
 }

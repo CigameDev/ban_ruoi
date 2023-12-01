@@ -6,7 +6,12 @@ public class VfxManager : MonoBehaviour
 {
     public static VfxManager instance;
 
-    [SerializeField] private ParticleSystem getAbilityVfx;
+    [SerializeField] private GameObject abilityVfx;
+    [SerializeField] private GameObject explosionVfx;
+    [SerializeField] private GameObject explosionBulletPlayerVfx;
+
+
+    [SerializeField] Transform objectPool;
 
     private void Awake()
     {
@@ -19,9 +24,19 @@ public class VfxManager : MonoBehaviour
             Destroy(gameObject);
         }    
     }
-    public void PlayGetAbilityVfx(Vector3 point)
+
+   public void SpawnAbilityVfx(Vector2 position)
     {
-        getAbilityVfx.transform.position = point;
-        getAbilityVfx.Play();
+        abilityVfx.Spawn(objectPool, position);
+    }    
+
+    public void SpawnExplosionVfx(Vector2 position)
+    {
+        explosionVfx.Spawn(objectPool, position);
+    }
+
+    public void SpawnExplosionBulletPlayer(Vector2 position)
+    {
+        explosionBulletPlayerVfx.Spawn(objectPool, position);
     }    
 }
