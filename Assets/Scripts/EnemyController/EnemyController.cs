@@ -277,6 +277,7 @@ public class EnemyController : BaseEnemy
                 {
 					var track = animState.AddAnimation(0, "Destroyed", false, 0);
 					animState.End += AfterDestroyed;
+					explosion.Spawn(objectPool, base.transform.position);
 				} else
                 {
 					base.gameObject.Recycle();
