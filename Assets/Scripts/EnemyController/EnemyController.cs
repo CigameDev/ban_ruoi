@@ -267,9 +267,19 @@ public class EnemyController : BaseEnemy
 			base.transform.DOKill();
 			if (skeletonAnimation != null)
 			{
+				var listAnimations = skeletonAnimation.skeleton.Data.Animations;
 				var animState = skeletonAnimation.AnimationState;
-				var track = animState.AddAnimation(0, "Destroyed", false, 0);
-				animState.End += AfterDestroyed;
+				var destroyAnim = listAnimations.Find(a => a.Name.Contains($"Destroyed"));
+				if (destroyAnim != null)
+                {
+					var track = animState.AddAnimation(0, "Destroyed", false, 0);
+					animState.End += AfterDestroyed;
+				} else
+                {
+					base.gameObject.Recycle();
+					explosion.Spawn(objectPool, base.transform.position);
+				}
+				
 			} else if (enemyAnimator != null) {
 				enemyAnimator.SetTrigger("destroy");
 				explosion.Spawn(objectPool, base.transform.position);

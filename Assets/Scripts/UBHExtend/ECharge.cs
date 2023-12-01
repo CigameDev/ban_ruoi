@@ -22,6 +22,8 @@ public class ECharge : UbhLinearShot
 
 	private bool _Charging;
 
+	private bool stillAim;
+
 	protected override void Awake()
 	{
 		base.Awake();
@@ -54,6 +56,7 @@ public class ECharge : UbhLinearShot
         }
 		if (_Aiming)
 		{
+			aimingLine.SetActive(true);
 			StartCoroutine(AimingCoroutine());
 		}
 	}
@@ -67,7 +70,7 @@ public class ECharge : UbhLinearShot
 		if (_TargetTransform != null)
 		{
 			_Angle = UbhUtil.GetAngleFromTwoPosition(base.transform, _TargetTransform, base.ShotCtrl._AxisMove);
-			aimingLine.SetActive(true);
+			
 			transform.SetEulerAnglesZ(_Angle);
 		}
 	}
@@ -75,12 +78,14 @@ public class ECharge : UbhLinearShot
 	public override void StartAiming()
 	{
 		base.StartAiming();
+		stillAim = true;
 		Shot();
 	}
 
 	public override void StopAiming()
 	{
 		base.StopAiming();
+		stillAim = false;
 		StopCoroutine(AimingCoroutine());
 		aimingLine.SetActive(false);
 	}
@@ -94,7 +99,7 @@ public class ECharge : UbhLinearShot
     private IEnumerator AimingCoroutine()
 	{
 		float selfFrameCnt = 0;
-		while (_Aiming && selfFrameCnt <= 0.7f)
+		while (_Aiming && stillAim)
 		{
 			AimTarget();
 			selfFrameCnt += UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime;
