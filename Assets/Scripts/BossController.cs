@@ -119,7 +119,7 @@ public class BossController : MonoBehaviour
 			size = spriteRenderer.bounds.size;
 		}
 		
-		moveArea = new Rect(bossData.moveAreaStart.x, bossData.moveAreaStart.y - size.y/2, bossData.moveAreaWidth, bossData.moveAreaHeight - size.y/2);
+		moveArea = new Rect(bossData.moveAreaStart.x + size.x/2, bossData.moveAreaStart.y - size.y/2, bossData.moveAreaWidth - size.x, bossData.moveAreaHeight - size.y);
 		Debug.Log($"size {moveArea}");
 		maxHp = bossData.hp;
 		_Hp = maxHp;
@@ -572,6 +572,7 @@ public class BossController : MonoBehaviour
 		{
 			var baseShot = shotInfo._ShotObj;
 			baseShot.StopAiming();
+			baseShot.DisableAimLine();
 		}
 	}
 

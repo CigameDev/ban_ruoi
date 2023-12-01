@@ -45,10 +45,9 @@ public class MissileProjectile : UbhBullet
 			curvePointOffset = new Vector3(curvePointOffset.x * oppositePos, curvePointOffset.y, 0);
 		} else if(target.x >= 0 && oppositePos != -1)
         {
-			curvePointOffset = new Vector3(curvePointOffset.x * oppositePos * -1f, curvePointOffset.y, 0);
+			curvePointOffset = new Vector3(curvePointOffset.x * oppositePos * -1, curvePointOffset.y, 0);
 		}
         var curvePoint = base.transform.position + curvePointOffset;
-		Debug.Log($"curvePoint {curvePoint}");
 		var curPos = base.transform.position;
 		while (true)
 		{

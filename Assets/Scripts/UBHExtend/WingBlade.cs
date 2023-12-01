@@ -27,9 +27,14 @@ public class WingBlade : UbhLinearShot
 
 	public Bossmini1AnimController bossAnimController;
 
+	private UbhShotCtrl shotCtrl;
+
+	private bool stillAim;
+
 	protected override void Awake()
 	{
 		base.Awake();
+		shotCtrl = base.ShotCtrl;
 	}
 
 	private void Start()
@@ -74,6 +79,10 @@ public class WingBlade : UbhLinearShot
 		{
 			return;
 		}
+		if (_repeat > 0 && countShot == _repeat)
+		{
+			countShot = 0;
+		}
 		if (boss == null) boss = UbhUtil.FindInParents<BossController>(gameObject);
 		frameCount = 0;
 		AimTarget();
@@ -99,13 +108,7 @@ public class WingBlade : UbhLinearShot
 				transform.localPosition = Vector3.zero;
 			}
 		}
-		if (_repeat > 0 && countShot == _repeat)
-		{
-			base.ShotCtrl.StopShotRoutine();
-			aimingLine.SetActive(false);
-			base.TriggerCallback();
-			return;
-		}
+		
 		//base.Shot(); 
 		if (_Aiming)
 		{
@@ -116,13 +119,16 @@ public class WingBlade : UbhLinearShot
 
 	public override void StartAiming()
 	{
-		base.StartAiming();
+		//base.StartAiming();
+		stillAim = true;
+		aimingLine.SetActive(true);
 		Shot();
 	}
 
 	public override void StopAiming()
 	{
-		base.StopAiming();
+		//base.StopAiming();
+		stillAim = false;
 		StopCoroutine(AimingCoroutine());
 		aimingLine.SetActive(false);
 	}
@@ -136,8 +142,8 @@ public class WingBlade : UbhLinearShot
 		}
 		if (_TargetTransform != null)
 		{
-			_Angle = UbhUtil.GetAngleFromTwoPosition(base.transform, _TargetTransform, base.ShotCtrl._AxisMove);
-			aimingLine.SetActive(true);
+			_Angle = UbhUtil.GetAngleFromTwoPosition(base.transform, _TargetTransform, UbhUtil.AXIS.X_AND_Y);
+			
 			transform.SetEulerAnglesZ(_Angle);
 			if (boss != null)
 			{
@@ -149,7 +155,7 @@ public class WingBlade : UbhLinearShot
 
 	private IEnumerator AimingCoroutine()
 	{
-		while (_Aiming && frameCount < 1.2f)
+		while (_Aiming && stillAim)
 		{
 			AimTarget();
 			frameCount += UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime;
@@ -160,28 +166,34 @@ public class WingBlade : UbhLinearShot
 		aimingLine.SetActive(false);*/
 		//MessageDispatcher.SendMessage(this, EventsMessages.ON_BOSS_START_SHOOTING, bossAtkPartern, 0f);
 		//base.Shot();
-		countShot++;
+		
 	}
 
 	public override void ShootAfterAim()
 	{
 		base.Shot();
+		countShot++;
 	}
 
 	private void OnWing2Start(IMessage message)
     {
-		if (bossAnimController != null)
+		Debug.Log("OnWing2Start");
+		
+		if (!isRightWing)
 		{
-			if (!isRightWing)
-			{
-				transform.SetParent(bossAnimController.wing2Left);
-			}
-			else
-			{
-				transform.SetParent(bossAnimController.wing2Right);
-				ShotCtrl.StartShotRoutine();
-			}
-			transform.localPosition = Vector3.zero;
+			transform.SetParent(bossAnimController.wing2Left);
 		}
+		else
+		{
+			transform.SetParent(bossAnimController.wing2Right);
+			//ShotCtrl.StartShotRoutine();
+		}
+		transform.localPosition = Vector3.zero;
+		
 	}
+
+	public override void DisableAimLine()
+    {
+		aimingLine.SetActive(false);
+    }
 }

@@ -24,6 +24,8 @@ public class ShotLaserAim : UbhLinearShot
 
 	private float frameCount = 0;
 
+	private bool stillAim;
+
 	protected override void Awake()
 	{
 		base.Awake(); 
@@ -55,7 +57,7 @@ public class ShotLaserAim : UbhLinearShot
 		//base.Shot(); 
 		if (_Aiming)
 		{
-			
+			aimingLine.SetActive(true);
 			StartCoroutine(AimingCoroutine());
 		}
 	}
@@ -63,12 +65,14 @@ public class ShotLaserAim : UbhLinearShot
     public override void StartAiming()
     {
         base.StartAiming();
+		stillAim = true;
 		Shot();
     }
 
     public override void StopAiming()
     {
         base.StopAiming();
+		stillAim = false;
 		StopCoroutine(AimingCoroutine());
 		aimingLine.SetActive(false);
 	}
@@ -83,7 +87,7 @@ public class ShotLaserAim : UbhLinearShot
 		if (_TargetTransform != null)
 		{
 			_Angle = UbhUtil.GetAngleFromTwoPosition(base.transform, _TargetTransform, base.ShotCtrl._AxisMove);
-			aimingLine.SetActive(true);
+			
 			transform.SetEulerAnglesZ(_Angle);
 			if(boss != null)
             {
@@ -95,8 +99,7 @@ public class ShotLaserAim : UbhLinearShot
 
 	private IEnumerator AimingCoroutine()
 	{
-		MessageDispatcher.SendMessage(this, EventsMessages.ON_BOSS_TARGET_SHOOTING, bossAtkPartern, 0f);
-		while (_Aiming && frameCount <= 0.7f)
+		while (_Aiming && stillAim)
 		{
 			AimTarget();
 			frameCount += UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime;

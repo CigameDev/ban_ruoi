@@ -135,10 +135,21 @@ public class ECharge : UbhLinearShot
 		}
 	}
 
-	private IEnumerator ShotBoss(Transform trans, float speed, float angle, float distance = 12f)
+	private IEnumerator ShotBoss(Transform trans, float speed, float angle, float distance = 18f)
 	{
 		trans.SetEulerAnglesZ(angle - 180);
 		var originalPos = trans.position;
+		RaycastHit2D[] hits = Physics2D.RaycastAll(trans.position, trans.TransformDirection(Vector3.forward));
+		if (hits.Length > 0) distance = 18f;
+		foreach(RaycastHit2D hit in hits)
+        {
+			if (hit.collider != null && hit.collider.gameObject.CompareTag("Edge"))
+			{
+				distance += Vector3.Distance(hit.point, trans.position) + Camera.main.orthographicSize / 3;
+				Debug.Log($"distance {distance} {hits.Length}");
+			}
+		}
+
 		while (Vector3.Distance(trans.position, originalPos) < distance)
 		{
 			if (!_Charging) yield break;
