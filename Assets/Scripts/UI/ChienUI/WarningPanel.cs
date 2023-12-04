@@ -37,17 +37,17 @@ public class WarningPanel : MonoBehaviour
     }
     private void MoveRectBGWarning()
     {
-        rectBG.DOAnchorPosX(-1500f, 5f).SetEase(Ease.OutQuad);//-1000 3
+        rectBG.DOAnchorPosX(-1500f, 3f).SetEase(Ease.OutQuad);//-1000 3
     }    
 
     private void MoveRectTextWarning()
     {
-        rectTextWarning.DOAnchorPosX(-2000f, 5f).SetEase(Ease.OutQuad).OnComplete(MoveOut);//-1500 3
+        rectTextWarning.DOAnchorPosX(-2000f, 3f).SetEase(Ease.OutQuad).OnComplete(MoveOut);//-1500 3
     }
 
     private void MoveOut()
     {
-        rect.DOAnchorPosX(-2500f, 0.5f).SetEase(Ease.OutQuad).OnComplete(OnHideWarningPanel);
+        rect.DOAnchorPosX(-2500f, 0.3f).SetEase(Ease.OutQuad).OnComplete(OnHideWarningPanel);
     }
 
     private void OnHideWarningPanel()

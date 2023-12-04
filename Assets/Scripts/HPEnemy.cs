@@ -38,7 +38,8 @@ public class HPEnemy : MonoBehaviour
     }
     private void SetPreHealthBarBoss(float percentHp)
     {
-        preHealthImage.DOFillAmount(percentHp, 0.1f).SetEase(Ease.OutQuad);
+        ShowPreHealthImage();
+        preHealthImage.DOFillAmount(percentHp, 0.1f).SetEase(Ease.OutQuad).OnComplete(HidePreHealthImage);
 
     }    
 
@@ -57,6 +58,15 @@ public class HPEnemy : MonoBehaviour
         nameBoss.text = bossName;
     }
 
+    private void ShowPreHealthImage()
+    {
+        preHealthImage.gameObject.SetActive(true);
+    }    
+
+    private void HidePreHealthImage()
+    {
+        preHealthImage.gameObject.SetActive(false);
+    }    
 
     private void OnDestroy()
     {
