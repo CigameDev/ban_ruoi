@@ -126,6 +126,7 @@ public class PauseSettingPanel : MonoBehaviour
 
     private void ClickHomeButton()
     {
+        Time.timeScale = 1f;
         SceneManager.LoadScene("HomeScene");
     }    
 

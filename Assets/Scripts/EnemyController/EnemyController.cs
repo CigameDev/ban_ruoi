@@ -270,9 +270,20 @@ public class EnemyController : BaseEnemy
 			base.transform.DOKill();
 			if (skeletonAnimation != null)
 			{
+				var listAnimations = skeletonAnimation.skeleton.Data.Animations;
 				var animState = skeletonAnimation.AnimationState;
-				var track = animState.AddAnimation(0, "Destroyed", false, 0);
-				animState.End += AfterDestroyed;
+				var destroyAnim = listAnimations.Find(a => a.Name.Contains($"Destroyed"));
+				if (destroyAnim != null)
+                {
+					var track = animState.AddAnimation(0, "Destroyed", false, 0);
+					animState.End += AfterDestroyed;
+					explosion.Spawn(objectPool, base.transform.position);
+				} else
+                {
+					base.gameObject.Recycle();
+					explosion.Spawn(objectPool, base.transform.position);
+				}
+				
 			} else if (enemyAnimator != null) {
 				enemyAnimator.SetTrigger("destroy");
 				explosion.Spawn(objectPool, base.transform.position);
@@ -913,15 +924,18 @@ public class EnemyController : BaseEnemy
     {
 		var settings = GameServiceManager.Instance.enemySettings;
 		maxHp = settings.baseHP;
-		var enemyNameArr = _path.enemyName.Split("&");
-		var enemyNameStr = enemyNameArr[0];
-		var elist = GameServiceManager.Instance.s_ListEnemies;
-		var enemyData = elist.enemies.Find(b => b.name == enemyNameStr);
-		if(enemyData != null && enemyData.hp > 0)
-        {
-			maxHp = enemyData.hp;
-        }
-		_Hp = maxHp;
+		if (!isBoss)
+		{
+			var enemyNameArr = _path.enemyName.Split("&");
+			var enemyNameStr = enemyNameArr[0];
+			var elist = GameServiceManager.Instance.s_ListEnemies;
+			var enemyData = elist.enemies.Find(b => b.name == enemyNameStr);
+			if (enemyData != null && enemyData.hp > 0)
+			{
+				maxHp = enemyData.hp;
+			}
+			_Hp = maxHp;
+		}
 	}
 
 	private void BossMove()

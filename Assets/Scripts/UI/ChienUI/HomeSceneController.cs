@@ -34,6 +34,7 @@ public class HomeSceneController : MonoBehaviour
         currentMap = mapUnlocked;
       
     }
+    
     private void Start()
     {
         playButton.onClick.AddListener(ClickPlayButton);

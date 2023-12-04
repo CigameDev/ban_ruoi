@@ -1,5 +1,6 @@
 using DG.Tweening;
 using Game02ToolEditor;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.SceneManagement;
@@ -155,7 +156,8 @@ public class UIManager : MonoBehaviour
 		target4.DOLocalMoveX(localPosition4.x + 800f, 0.3f);
 		Transform target5 = trnPlayer;
 		Vector3 localPosition5 = trnPlayer.localPosition;
-		target5.DOLocalMoveY(localPosition5.y + 1500f, 3f).SetEase(Ease.InOutExpo).OnComplete(delegate
+
+        target5.DOLocalMoveY(localPosition5.y + 1500f, 3f).SetEase(Ease.InOutExpo).OnComplete(delegate
 		{
 			Start1();
 			SetScrollBG();
@@ -165,7 +167,8 @@ public class UIManager : MonoBehaviour
 
 	private void Start1()
 	{
-		Application.targetFrameRate = 999;
+
+        Application.targetFrameRate = 999;
 		//MapManager.Instance.SetDefaultMap();
 		
 		Time.timeScale = 1f;
@@ -274,7 +277,7 @@ public class UIManager : MonoBehaviour
 		DestroyGameObject();
 		genEnemy_Right.gameObject.SetActive(value: true);
 		genEnemy_Left.gameObject.SetActive(value: true);
-		levelText.gameObject.SetActive(value: false);
+		levelText?.gameObject.SetActive(value: false);
 	}
 
 	public void OnClickShowVideo()
@@ -347,7 +350,7 @@ public class UIManager : MonoBehaviour
 	{
 		completeLevel.GetComponent<Animator>().SetBool("levelAnim", value: true);
 		SetLevelText();
-		levelText.gameObject.SetActive(value: true);
+		levelText?.gameObject.SetActive(value: true);
 	}
 
 	public void SetScoreGameOverPanel()

@@ -5535,7 +5535,7 @@ RectTransform:
   - {fileID: 1589376305}
   - {fileID: 1866121626}
   m_Father: {fileID: 1790484079274701631}
-  m_RootOrder: 7
+  m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
@@ -5706,7 +5706,7 @@ RectTransform:
   - {fileID: 232665158}
   - {fileID: 182109690}
   m_Father: {fileID: 1790484079274701631}
-  m_RootOrder: 5
+  m_RootOrder: 6
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
@@ -6764,7 +6764,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4588320489260328816, guid: 28111e4bbf0e35e4c9158dbec628c2f7, type: 3}
       propertyPath: m_RootOrder
-      value: 6
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 4588320489260328816, guid: 28111e4bbf0e35e4c9158dbec628c2f7, type: 3}
       propertyPath: m_AnchorMax.x
@@ -11398,6 +11398,7 @@ GameObject:
   - component: {fileID: 1790484079274701589}
   - component: {fileID: 1790484079241147078}
   - component: {fileID: 1790484077429207920}
+  - component: {fileID: 1790484079274701592}
   m_Layer: 5
   m_Name: GameOverPanel
   m_TagString: 
@@ -15130,31 +15131,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1790484077429207956}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1790484077429208024}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: RestartBtnPausePanel
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 1790484075533382081}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: SetActive
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!114 &1790484077429207956
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -54331,6 +54308,21 @@ RectTransform:
   m_AnchoredPosition: {x: -21.2, y: 10.4}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1790484079274701592
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1790484075533382081}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f953d8f503c712245bc4c6d6ac79c153, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  restartButton: {fileID: 1790484077429207955}
+  backButton: {fileID: 1790484077429207998}
+  showAdsButton: {fileID: 0}
 --- !u!224 &1790484079274701593
 RectTransform:
   m_ObjectHideFlags: 0
@@ -54599,9 +54591,9 @@ RectTransform:
   - {fileID: 1790484079274701589}
   - {fileID: 1790484079274701643}
   - {fileID: 1790484079274701580}
+  - {fileID: 1002299389}
   - {fileID: 1090445308}
   - {fileID: 1231073623}
-  - {fileID: 1002299389}
   - {fileID: 1927621559}
   m_Father: {fileID: 0}
   m_RootOrder: 2
