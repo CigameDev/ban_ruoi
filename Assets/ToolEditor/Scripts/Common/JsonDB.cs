@@ -29,7 +29,9 @@ namespace Game02ToolEditor
         {
             model = (T)Activator.CreateInstance(typeof(T), new object[] { });
             //string json = ReadFromFile(file);
+#if UNITY_EDITOR
             AssetDatabase.Refresh();
+#endif
             var filePath = file.Replace(".txt", "");
             TextAsset jsonFile = Resources.Load<TextAsset>(filePath);
             JsonUtility.FromJsonOverwrite(jsonFile.text, model);
