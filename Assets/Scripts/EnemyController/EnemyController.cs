@@ -25,6 +25,8 @@ public class EnemyController : BaseEnemy
 
 	public bool isBoss;
 
+	public bool isElite;
+
 	public bool isChildOfBoss;
 
 	public bool isRotate;
@@ -218,7 +220,7 @@ public class EnemyController : BaseEnemy
 
 	public void HitEnemy(float power)
 	{
-		
+		if (_Hp <= 0) return;
 		if (dmgMultiplier > 0) power += power * dmgMultiplier;
 		_Hp -= power;
 		if (_Hp <= 0f)
@@ -229,8 +231,14 @@ public class EnemyController : BaseEnemy
 		{
 			MessageDispatcher.SendMessage(this, EventsMessages.CHANGE_PRE_HB_BOSS, (_Hp + power) / bossController.maxHp, 0.1f);
 			MessageDispatcher.SendMessage(this,EventsMessages.CHANGE_CUR_HB_BOSS,_Hp/bossController.maxHp, 0);
-            //bossController.CheckBossHP(_Hp);
+			//bossController.CheckBossHP(_Hp);
         }
+
+		if(isElite)
+		{
+			// visual giam thanh mau
+			Debug.Log("HP = " + _Hp);
+		}	
     }
 
 	public void TakeEffect(WeaponEffect effect)
@@ -275,9 +283,13 @@ public class EnemyController : BaseEnemy
 				var destroyAnim = listAnimations.Find(a => a.Name.Contains($"Destroyed"));
 				if (destroyAnim != null)
                 {
-					var track = animState.AddAnimation(0, "Destroyed", false, 0);
-					animState.End += AfterDestroyed;
-					explosion.Spawn(objectPool, base.transform.position);
+                    explosion.Spawn(objectPool, base.transform.position);
+                    var track = animState.SetAnimation(0, "Destroyed", false);
+					//animState.AddEmptyAnimation(0, 0.2f, destroyAnim.Duration);
+					Debug.Log("destroy anim " + destroyAnim.Duration);
+					StartCoroutine(IEAfterDestroy(destroyAnim.Duration));
+                    //track.End += AfterDestroyed;
+					
 				} else
                 {
 					base.gameObject.Recycle();
@@ -398,7 +410,7 @@ public class EnemyController : BaseEnemy
 		base.transform.DOKill();
 		base.gameObject.Recycle();
 	}
-
+	
 	public IEnumerator Move()
 	{
 		ChangeState(moveState);
@@ -948,11 +960,12 @@ public class EnemyController : BaseEnemy
 		}
 	}
 
-	private void AfterDestroyed(TrackEntry trackEntry)
-    {
+	private IEnumerator IEAfterDestroy(float time)
+	{
+		yield return new WaitForSeconds(time);
 		isDying = false;
 		base.gameObject.Recycle();
-	}
+	}	
 
 	public void MinionAttack()
     {

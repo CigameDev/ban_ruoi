@@ -26,7 +26,6 @@ public class ActionMoveLeftRight : Action
         {
             bossController = GetComponent<BossController>();
         }
-        Debug.Log("Awake");
 
     }
 
@@ -34,7 +33,6 @@ public class ActionMoveLeftRight : Action
     {
         targetPoint = new Vector2(targetX,bossController.transform.position.y);
         //Move();
-        Debug.Log("goi vao day");
     }
 
     public override TaskStatus OnUpdate()

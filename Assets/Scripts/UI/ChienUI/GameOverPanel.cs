@@ -1,3 +1,4 @@
+using com.ootii.Messages;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -26,6 +27,8 @@ public class GameOverPanel : MonoBehaviour
     private void ClickRestartButton()
     {
         UIManager.Instance.RestartBtnPausePanel();
+        MessageDispatcher.SendMessage(this,EventsMessages.CHANGE_PRE_HB_BOSS,1f,0f );
+        MessageDispatcher.SendMessage(this,EventsMessages.CHANGE_CUR_HB_BOSS, 1f,0f);
         this.gameObject.SetActive(false);
     }
 }
