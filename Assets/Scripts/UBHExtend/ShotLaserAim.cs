@@ -89,7 +89,7 @@ public class ShotLaserAim : UbhLinearShot
 			_Angle = UbhUtil.GetAngleFromTwoPosition(base.transform, _TargetTransform, base.ShotCtrl._AxisMove);
 			
 			transform.SetEulerAnglesZ(_Angle);
-			if(boss != null)
+			if(boss != null && boss.skeBone != null)
             {
 				var target = Vector3.Lerp(base.transform.position, _TargetTransform.position, frameCount);
 				boss.skeBone.transform.position = target;

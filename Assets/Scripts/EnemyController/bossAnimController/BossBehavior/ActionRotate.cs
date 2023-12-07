@@ -45,7 +45,9 @@ public class ActionRotate : Action
         {
             target = Vector3.zero;
         }
-        bossController.gameObject.transform.DORotate(target, rotateDuration).OnComplete(()=> { finishRotate = true; });
+        bossController.gameObject.transform.DORotate(target, rotateDuration).OnComplete(() => { finishRotate = true; });
         bossController.ResetSkePosition();
     }
+
+   
 }

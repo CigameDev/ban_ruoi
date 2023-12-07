@@ -4,6 +4,7 @@ using DG.Tweening;
 using Spine.Unity;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using static UbhShotCtrl;
 
@@ -79,6 +80,8 @@ public class BossController : MonoBehaviour
 
 	public bool isEliteEnemy;//co phai con elit khong
 	public GameObject powerVfx;
+
+	private SkeletonAnimation skeletonAnimation;
 	private void Awake()
 	{
 		objectPool = GameObject.FindGameObjectWithTag("ObjectPool").transform;
@@ -91,15 +94,23 @@ public class BossController : MonoBehaviour
 		Vector3 vector4 = Camera.main.ScreenToWorldPoint(new Vector3(0f, 0f, 0f));
 		width = x2 - vector4.x;
 		if (skeBone != null) targetOriginPos = skeBone.transform.localPosition;
+
+		skeletonAnimation = GetComponentInChildren<SkeletonAnimation>();
 	}
 
+	
     private void Start()
     {
 		if(!isEliteEnemy)
 		{
             UIManager.Instance.ShowHPEnemy(true);
         }
+
+		//skeletonAnimation.AnimationState.Complete += HandleAnimationComplete;
     }
+
+    
+
     public void UpdateBossData(string name)
     {
 		enemyName = name;
@@ -165,9 +176,9 @@ public class BossController : MonoBehaviour
 		enemyController.UpdateHP(hp);*/
 		//StartCoroutine(BossShot());
 		StartCoroutine(BossStartMove());
-	}
 
-	private IEnumerator BossStartMove()
+    }
+    private IEnumerator BossStartMove()
     {
 		yield return new WaitForSeconds(1.5f);
 		if(behaviorTree != null)
@@ -180,7 +191,9 @@ public class BossController : MonoBehaviour
 	private void OnDisable()
 	{
 		MessageDispatcher.RemoveListener(EventsMessages.CALL_MINIONS, OnCallMinions);
-		if (isMove && speedMove > 0f)
+
+
+        if (isMove && speedMove > 0f)
 		{
 			base.transform.DOKill();
 			return;
@@ -262,7 +275,7 @@ public class BossController : MonoBehaviour
         UIManager.Instance.ShowHPEnemy(false);
 
     }
-
+	
     public Vector3 ExplosionPos()
 	{
 		Vector3 result = default(Vector3);
@@ -627,5 +640,13 @@ public class BossController : MonoBehaviour
 		transform.DOLookAt(target.position, duration);
 	}	
 
+	public void RecyclePooling()
+	{
+        base.gameObject.Recycle();
+	}	
+	public void PlayExplosionVfx()
+	{
+        explosion.Spawn(base.transform.parent, transform.position);
+    }
 
 }

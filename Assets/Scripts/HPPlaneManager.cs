@@ -10,12 +10,18 @@ public class HPPlaneManager : MonoBehaviour
     [SerializeField] GameObject gameObjectHP;
     [SerializeField] GameObject gameObjectHPWeak;
 
-  
 
-    private void Start()
+    private void OnEnable()
     {
         OnStart();
     }
+
+    //private void Start()
+    //{
+    //    OnStart();
+    //}
+
+    
 
     private void OnStart()
     {
