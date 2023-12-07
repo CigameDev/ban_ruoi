@@ -13,8 +13,6 @@ public class WingBlade : UbhLinearShot
 
 	public bool _Aiming;
 
-	public GameObject aimingLine;
-
 	public float aimTime = 0.7f;
 
 	public float lockTime = 0.3f;
@@ -130,7 +128,6 @@ public class WingBlade : UbhLinearShot
 		//base.StopAiming();
 		stillAim = false;
 		StopCoroutine(AimingCoroutine());
-		aimingLine.SetActive(false);
 	}
 
 	private void AimTarget()

@@ -65,13 +65,13 @@ public class CreateEdge : MonoBehaviour
 		float x = cameraPos.x;
 		float num3 = cameraPos.y + screenSize.y;
 		Vector3 localScale3 = topCollider.localScale;
-		transform3.position = new Vector3(x, num3 + localScale3.y * 0.5f, zPosition);
+		transform3.position = new Vector3(x, num3 + localScale3.y * 0.5f + 1f, zPosition);
 		bottomCollider.localScale = new Vector3(screenSize.x * 2f + offset, colDepth, colDepth);
 		Transform transform4 = bottomCollider;
 		float x2 = cameraPos.x;
 		float num4 = cameraPos.y - screenSize.y;
 		Vector3 localScale4 = bottomCollider.localScale;
-		transform4.position = new Vector3(x2, num4 - localScale4.y * 0.5f, zPosition);
+		transform4.position = new Vector3(x2, num4 - localScale4.y * 0.5f - 1f, zPosition);
 		topCollider.GetComponent<BoxCollider2D>().isTrigger = true;
 		bottomCollider.GetComponent<BoxCollider2D>().isTrigger = true;
 		rightCollider.GetComponent<BoxCollider2D>().isTrigger = true;

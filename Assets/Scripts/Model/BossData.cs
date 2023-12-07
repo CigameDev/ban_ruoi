@@ -6,9 +6,8 @@ using Sirenix.Serialization;
 [Serializable]
 public class BossData:EnemyData
 {
-    public float moveAreaWidth;
-    public float moveAreaHeight;
-    public Vector3 moveAreaStart = new Vector3(0, 2.5f, 0);
+    public Vector3 moveAreaStart = new Vector3(-2.5f, 3f, 0);
+    public Vector3 moveAreaEnd = new Vector3(2.5f, 0, 0);
     public float moveMin;
     public float moveMax;
     public float moveDuration = 1f;

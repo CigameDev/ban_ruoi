@@ -23,9 +23,6 @@ public class ActionMoving : Action
     public bool ToGridCenter;
 
     [Header("To Player Pos")]
-    public bool followPlayer;
-    public float followDuration;
-
     public bool toPlayerLastPos;
     
     public float modifiedY;
@@ -34,6 +31,9 @@ public class ActionMoving : Action
     private bool finishMoved;
     public SharedBool isMoving;
 
+    private Tweener tweener;
+
+    private Vector3 toPoint;
 
     public override void OnAwake()
     {
@@ -45,7 +45,8 @@ public class ActionMoving : Action
 
     public override void OnStart()
     {
-        var toPoint = bossController.ToArea(ToCenter);
+        finishMoved = false;
+        toPoint = bossController.ToArea(ToCenter);
         if (ToGridCenter) toPoint = bossController.GetGridCenter();
         if(moveToCol != -1 && moveToRow != -1)
         {
@@ -58,26 +59,10 @@ public class ActionMoving : Action
             
         }
         isMoving.SetValue(true);
-
-        var duration = moveDuration;
-        if (followPlayer)
-        {
-            duration = followDuration;
-        }
-
-        var tweener = bossController.transform.DOMove(toPoint, duration).SetSpeedBased(isSpeedBased);
-        if (followPlayer)
-        {
-            StartCoroutine(TriggerFinishMove());
-            tweener.OnUpdate(() => {
-                tweener.ChangeEndValue(GetTargetPosition(), newDuration: tweener.Duration() - tweener.Elapsed(), true);    
-            });
-
-        }
-        tweener.OnComplete(() =>
-        {
-            finishMoved = true;
-        });
+        Debug.Log($"toPoint {toPoint}");
+        tweener = bossController.transform.DOMove(toPoint, moveDuration).SetSpeedBased(isSpeedBased);
+        
+        StartCoroutine(TriggerFinishMove());
     }
 
     // Update is called once per frame
@@ -85,7 +70,6 @@ public class ActionMoving : Action
     {
         if (finishMoved)
         {
-            finishMoved = false;
             isMoving.SetValue(false);
             return TaskStatus.Success;
         }
@@ -104,6 +88,7 @@ public class ActionMoving : Action
     private IEnumerator TriggerFinishMove()
     {
         yield return new WaitForSeconds(moveDuration);
+        
         finishMoved = true;
     }
 }

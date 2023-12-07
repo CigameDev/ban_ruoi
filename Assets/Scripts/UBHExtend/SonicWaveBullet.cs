@@ -15,7 +15,6 @@ public class SonicWaveBullet : UbhBullet
 	void Awake()
 	{
 		baseLocalScale = base.transform.localScale;
-		Debug.Log($"baseLocalScale {baseLocalScale}");
 	}
 
 	public override IEnumerator MoveCoroutine(float speed, float angle, float accelSpeed, float accelTurn, bool homing, Transform homingTarget, float homingAngleSpeed, bool wave, float waveSpeed, float waveRangeSize, bool pauseAndResume, float pauseTime, float resumeTime, UbhUtil.AXIS axisMove)

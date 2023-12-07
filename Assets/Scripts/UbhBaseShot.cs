@@ -1,3 +1,4 @@
+using com.ootii.Messages;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -42,6 +43,8 @@ public abstract class UbhBaseShot : UbhMonoBehaviour
 	public int countShot = 0;
 
 	public float damage;
+
+	public GameObject aimingLine;
 
 	protected UbhShotCtrl ShotCtrl
 	{
@@ -177,15 +180,16 @@ public abstract class UbhBaseShot : UbhMonoBehaviour
 
 	public virtual void StartAiming()
     {
-
+		if (aimingLine != null) aimingLine.SetActive(true);
     }
 
 	public virtual void StopAiming()
 	{
-
+		MessageDispatcher.SendMessage(EventsMessages.AIMING_LINE_START_BLINK, 0f);
 	}
 
 	public virtual void DisableAimLine()
 	{
+		if (aimingLine != null) aimingLine.SetActive(false);
 	}
 }

@@ -12,8 +12,6 @@ public class ShotLaser : UbhBaseShot
 
 	public float stopLaser = 0.5f;
 
-	public GameObject aimingLine;
-
 	private EnemyController enemy;
 
 	
@@ -114,6 +112,6 @@ public class ShotLaser : UbhBaseShot
 
 	public override void StopAiming()
 	{
-		aimingLine.SetActive(false);
+		base.StopAiming();
 	}
 }

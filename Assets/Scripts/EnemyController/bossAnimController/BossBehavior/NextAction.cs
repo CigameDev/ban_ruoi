@@ -55,6 +55,7 @@ public class NextAction : Action
         }
         if(offtimeEnd)
         {
+            ChooseNextAtk();
             canAtk.SetValue(true);
             canMove.SetValue(false);
             onCd = false;
@@ -67,15 +68,19 @@ public class NextAction : Action
     {
         onCd = true;
         yield return new WaitForSeconds(offtimeCD.Value);
+
+        //yield return new WaitUntil(() => { return !isMoving.Value; });
+
         isShooting.SetValue(false);
+        offtimeEnd = true;
+    }
+
+    private void ChooseNextAtk()
+    {
         UbhShotCtrl atkPartern = bossController.ChooseAtkPartern();
         bossController.curShotCtrl = atkPartern;
         phaseId.SetValue(atkPartern.phase + 1);
         atkParternId.SetValue(atkPartern.atkParternId);
         Debug.Log($"atkParternId {atkParternId.Value} {offtimeCD.Value}");
-        yield return new WaitUntil(() => { return !isMoving.Value; });
-        offtimeEnd = true;
     }
-
-
 }

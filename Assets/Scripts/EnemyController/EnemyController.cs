@@ -674,12 +674,12 @@ public class EnemyController : BaseEnemy
 		{
 			if(_waveData != null && isBoss)
             {
-				doPathTween.OnComplete(BossMove);
+				/*doPathTween.OnComplete(BossMove);
 				Debug.Log($"doPathTween.IsComplete() {doPathTween.IsComplete()}");
                 if (doPathTween.IsComplete())
                 {
 					BossMove();
-                }
+                }*/
 			} else
             {
 				doPathTween.OnComplete(EnemyDie);
