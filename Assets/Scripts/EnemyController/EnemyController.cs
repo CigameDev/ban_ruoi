@@ -964,7 +964,7 @@ public class EnemyController : BaseEnemy
 		ChangeState(idleState);
 		if (bossController != null)
 		{
-			bossController.BossMove();
+			//bossController.BossMove();
 		}
 	}
 

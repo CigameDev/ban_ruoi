@@ -116,17 +116,6 @@ public class BossController : MonoBehaviour
     public void UpdateBossData(string name)
     {
 		if (meshRenderer != null) meshOriginalPos = meshRenderer.transform.localPosition;
-	}
-
-	private void Start()
-	{
-		if (!isEliteEnemy)
-		{
-			UIManager.Instance.ShowHPEnemy(true);
-		}
-	}
-	public void UpdateBossData(string name)
-	{
 		enemyName = name;
 		var settings = GameServiceManager.Instance.bossSettings;
 		var bossNameArr = enemyName.Split(char.Parse("&"));
