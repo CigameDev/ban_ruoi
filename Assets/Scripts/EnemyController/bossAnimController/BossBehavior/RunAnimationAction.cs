@@ -5,6 +5,7 @@ using Spine.Unity;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Sirenix.Serialization;
 
 public class RunAnimationAction : Action
 {
@@ -54,8 +55,12 @@ public class RunAnimationAction : Action
         };*/
         var timeToIdle = Mathf.Min(duration, anim.Duration);
         if (loop || waitDurationEnd) timeToIdle = duration;
-        animState.AddAnimation(0, $"Idle_{phaseId}1", true, timeToIdle);
-        
+        var idleAnim = listAnimations.Find(a => a.Name.Contains($"Idle_{phaseId}1"));
+        if (idleAnim != null)
+        {  
+            animState.AddAnimation(0, $"Idle_{phaseId}1", true, timeToIdle);
+        }
+
         StartCoroutine(ActionFinish());
     }
 

@@ -15,6 +15,6 @@ public class CheckCanMove : Conditional
         {
             return TaskStatus.Success;
         }
-        return TaskStatus.Running;
+        return TaskStatus.Failure;
     }
 }

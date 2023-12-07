@@ -60,11 +60,14 @@ public class UbhHomingShot : UbhBaseShot
 					_TargetTransform = UbhUtil.GetTransformFromTagName(_TargetTagName);
 				}
 				bullet.transform.rotation = new Quaternion(0, 0, 0, 0);
-				if(twoWays && i % 2 == 0)
+				var missile = bullet.GetComponent<MissileProjectile>();
+				if (i % 2 == 0)
                 {
-					var missile = bullet.GetComponent<MissileProjectile>();
 					missile.oppositePos = -1;
-				}
+				} else
+                {
+					missile.oppositePos = 1;
+                }
 				ShotBullet(angle: UbhUtil.GetAngleFromTwoPosition(base.transform, _TargetTransform, base.ShotCtrl._AxisMove), bullet: bullet, speed: _BulletSpeed, homing: true, homingTarget: _TargetTransform, homingAngleSpeed: _HomingAngleSpeed);
 				AutoReleaseBulletGameObject(bullet.gameObject);
 			}

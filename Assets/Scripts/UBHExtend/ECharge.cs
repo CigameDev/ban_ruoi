@@ -22,6 +22,8 @@ public class ECharge : UbhLinearShot
 
 	private bool _Charging;
 
+	private bool stillAim;
+
 	protected override void Awake()
 	{
 		base.Awake();
@@ -54,6 +56,7 @@ public class ECharge : UbhLinearShot
         }
 		if (_Aiming)
 		{
+			aimingLine.SetActive(true);
 			StartCoroutine(AimingCoroutine());
 		}
 	}
@@ -67,7 +70,7 @@ public class ECharge : UbhLinearShot
 		if (_TargetTransform != null)
 		{
 			_Angle = UbhUtil.GetAngleFromTwoPosition(base.transform, _TargetTransform, base.ShotCtrl._AxisMove);
-			aimingLine.SetActive(true);
+			
 			transform.SetEulerAnglesZ(_Angle);
 		}
 	}
@@ -75,12 +78,14 @@ public class ECharge : UbhLinearShot
 	public override void StartAiming()
 	{
 		base.StartAiming();
+		stillAim = true;
 		Shot();
 	}
 
 	public override void StopAiming()
 	{
 		base.StopAiming();
+		stillAim = false;
 		StopCoroutine(AimingCoroutine());
 		aimingLine.SetActive(false);
 	}
@@ -94,7 +99,7 @@ public class ECharge : UbhLinearShot
     private IEnumerator AimingCoroutine()
 	{
 		float selfFrameCnt = 0;
-		while (_Aiming && selfFrameCnt <= 0.7f)
+		while (_Aiming && stillAim)
 		{
 			AimTarget();
 			selfFrameCnt += UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime;
@@ -135,10 +140,21 @@ public class ECharge : UbhLinearShot
 		}
 	}
 
-	private IEnumerator ShotBoss(Transform trans, float speed, float angle, float distance = 12f)
+	private IEnumerator ShotBoss(Transform trans, float speed, float angle, float distance = 18f)
 	{
 		trans.SetEulerAnglesZ(angle - 180);
 		var originalPos = trans.position;
+		RaycastHit2D[] hits = Physics2D.RaycastAll(trans.position, trans.TransformDirection(Vector3.forward));
+		if (hits.Length > 0) distance = 18f;
+		foreach(RaycastHit2D hit in hits)
+        {
+			if (hit.collider != null && hit.collider.gameObject.CompareTag("Edge"))
+			{
+				distance += Vector3.Distance(hit.point, trans.position) + Camera.main.orthographicSize / 3;
+				Debug.Log($"distance {distance} {hits.Length}");
+			}
+		}
+
 		while (Vector3.Distance(trans.position, originalPos) < distance)
 		{
 			if (!_Charging) yield break;

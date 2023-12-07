@@ -117,6 +117,7 @@ public class UIManager : MonoBehaviour
 		//admob = GameObject.Find("Admob").GetComponent<Admobs>();
 		//admob.RequestInterstitial();
 
+		OnStartGame();
     }
 
 	public void SetScrollBG(float speed = 0.2f)

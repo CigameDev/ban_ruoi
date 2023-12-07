@@ -184,4 +184,8 @@ public abstract class UbhBaseShot : UbhMonoBehaviour
 	{
 
 	}
+
+	public virtual void DisableAimLine()
+	{
+	}
 }

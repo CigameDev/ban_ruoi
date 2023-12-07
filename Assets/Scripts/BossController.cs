@@ -77,7 +77,8 @@ public class BossController : MonoBehaviour
 
 	public UbhShotCtrl curShotCtrl;
 
-
+	public bool isEliteEnemy;//co phai con elit khong
+	public GameObject powerVfx;
 	private void Awake()
 	{
 		objectPool = GameObject.FindGameObjectWithTag("ObjectPool").transform;
@@ -94,7 +95,10 @@ public class BossController : MonoBehaviour
 
     private void Start()
     {
-		UIManager.Instance.ShowHPEnemy(true);
+		if(!isEliteEnemy)
+		{
+            UIManager.Instance.ShowHPEnemy(true);
+        }
     }
     public void UpdateBossData(string name)
     {
@@ -119,7 +123,7 @@ public class BossController : MonoBehaviour
 			size = spriteRenderer.bounds.size;
 		}
 		
-		moveArea = new Rect(bossData.moveAreaStart.x, bossData.moveAreaStart.y - size.y/2, bossData.moveAreaWidth, bossData.moveAreaHeight - size.y/2);
+		moveArea = new Rect(bossData.moveAreaStart.x + size.x/2, bossData.moveAreaStart.y - size.y/2, bossData.moveAreaWidth - size.x, bossData.moveAreaHeight - size.y);
 		Debug.Log($"size {moveArea}");
 		maxHp = bossData.hp;
 		_Hp = maxHp;
@@ -251,10 +255,15 @@ public class BossController : MonoBehaviour
 		base.gameObject.Recycle();
 		//PlaneController.Instance.AddCoin(point);
 
-		UIManager.Instance.ShowHPEnemy(false);
-	}
+		//if (isEliteEnemy)
+		//{
+		//	UIManager.Instance.ShowHPEnemy(false);
+		//}
+        UIManager.Instance.ShowHPEnemy(false);
 
-	public Vector3 ExplosionPos()
+    }
+
+    public Vector3 ExplosionPos()
 	{
 		Vector3 result = default(Vector3);
 		if (isMove)
@@ -572,6 +581,7 @@ public class BossController : MonoBehaviour
 		{
 			var baseShot = shotInfo._ShotObj;
 			baseShot.StopAiming();
+			baseShot.DisableAimLine();
 		}
 	}
 
@@ -595,4 +605,27 @@ public class BossController : MonoBehaviour
 		if (meshRenderer == null) return;
 		meshRenderer.transform.DOLocalMove(Vector3.zero, 0.3f);
     }
+	public void MoveByDirection( Vector2 direction,float speed)
+	{
+		transform.Translate(direction *speed *Time.deltaTime);
+	}
+
+	public void TriggerPowerVfx(bool isShow)
+	{
+		if (!powerVfx) return;
+		powerVfx.SetActive(isShow);
+	}
+
+	public void Rotate(Transform target,float rotateSpeed)
+	{
+		Quaternion targetRotation = Quaternion.LookRotation(target.position - transform.position);
+		transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, rotateSpeed * Time.deltaTime);
+	}
+
+	public void RotateTransform(Transform target,float duration)
+	{
+		transform.DOLookAt(target.position, duration);
+	}	
+
+
 }

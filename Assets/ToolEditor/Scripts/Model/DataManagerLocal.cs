@@ -41,11 +41,12 @@ namespace Game02ToolEditor
         // Start is called before the first frame update
         void Start()
         {
-#if UNITY_STANDALONE
+/*#if UNITY_STANDALONE
             Load(); // Load data from persistent path
 #else
             StartCoroutine("LoadAsync"); // Load data from streaming assets
-#endif
+#endif*/
+            Load(); // Load data from persistent path
             EventDispatcher.RegisterListener(EventMessages.LOAD_PATH_DATA_COMPLETE);
             EventDispatcher.RegisterListener(EventMessages.LOAD_FORMATION_DATA_COMPLETE);
             StartCoroutine("LoadData");
