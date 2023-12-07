@@ -82,6 +82,8 @@ public class PlayPanel : MonoBehaviour
 
     private void OnWaveEnd(IMessage mes)
     {
+        UIManager.Instance.ShowClearImage();
+
         var waveIndex = (int)mes.Data;
         //Time.timeScale = 0f;
         var mapIndex = MapManager.Instance.GetCurrentMapIndex() + 1;
@@ -97,7 +99,7 @@ public class PlayPanel : MonoBehaviour
             curExp += expConfig.expReward;
             remainExp = (expConfig.expReward + remainExp) % 1000;
             var time = (int)Math.Floor((expConfig.expReward + remainExp) / 1000);
-            sliderExp.DOValue(1, 1f).SetLoops(time - 1 > -1 ? time - 1 : 0).OnComplete(() => {
+            sliderExp.DOValue(1, 2.5f).SetLoops(time - 1 > -1 ? time - 1 : 0).OnComplete(() => {
 
                 TweenRemain(true);
             });
@@ -114,6 +116,7 @@ public class PlayPanel : MonoBehaviour
         Manager.Instance.saveData.exp = curExp;
         Manager.Instance.saveData.level = level;
         Manager.Instance.saveData.expRemain = remainExp;
+
     }
 
     private void TweenRemain(bool levelUp) {

@@ -24,15 +24,16 @@ public class HpElite : MonoBehaviour
     {
         if (percentHP <= 0) percentHP = 0;
 
-        if (percentHP >= 0.3f)
+        if (percentHP >= 0.15f)
         {
             ShowHPStrong(true);
-            //gameObjectHP.transform.localScale = new Vector3(percentHP, 1, 1);
-            gameObjectHP.transform.DOScaleX(percentHP, 0.1f).SetEase(Ease.OutQuad);
+            gameObjectHP.transform.localScale = new Vector3(percentHP, 1, 1);
         }
         else
         {
             ShowHPStrong(false);
+            if (percentHP < 0.1f) percentHP = 0.1f;
+            gameObjectHPWeak.transform.localScale = new Vector3(percentHP, 1, 1);
         }
     }
 }

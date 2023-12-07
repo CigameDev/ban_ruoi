@@ -239,12 +239,9 @@ public class EnemyController : BaseEnemy
 
 		if(isElite)
 		{
-			// visual giam thanh mau
-			Debug.Log("HP = " + _Hp);
 			if(hpElite != null)
 			{
 				hpElite.SetValueHealthBar(_Hp / maxHp);
-				Debug.Log(maxHp);
 			}
 		}	
     }
@@ -293,7 +290,7 @@ public class EnemyController : BaseEnemy
                 {
                     explosion.Spawn(objectPool, base.transform.position);
                     var track = animState.SetAnimation(0, "Destroyed", false);
-					//animState.AddEmptyAnimation(0, 0.2f, destroyAnim.Duration);
+					animState.AddEmptyAnimation(0, 0.2f, destroyAnim.Duration);
 					Debug.Log("destroy anim " + destroyAnim.Duration);
 					StartCoroutine(IEAfterDestroy(destroyAnim.Duration));
                     //track.End += AfterDestroyed;
