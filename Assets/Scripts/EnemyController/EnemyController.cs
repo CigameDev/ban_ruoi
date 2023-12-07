@@ -102,6 +102,7 @@ public class EnemyController : BaseEnemy
 
 	private float shakeTimer = -1;
 
+	private HpElite hpElite;
 	private void Awake()
 	{
 		Vector3 vector = Camera.main.ScreenToWorldPoint(new Vector3(Screen.height, 0f, 0f));
@@ -115,6 +116,8 @@ public class EnemyController : BaseEnemy
 		objectPool = GameObject.FindGameObjectWithTag("ObjectPool").transform;
 		skeletonAnimation = GetComponentInChildren<SkeletonAnimation>();
 		ApplySettings();
+
+		hpElite = GetComponentInChildren<HpElite>();
 	}
 
     protected override void Start()
@@ -238,6 +241,11 @@ public class EnemyController : BaseEnemy
 		{
 			// visual giam thanh mau
 			Debug.Log("HP = " + _Hp);
+			if(hpElite != null)
+			{
+				hpElite.SetValueHealthBar(_Hp / maxHp);
+				Debug.Log(maxHp);
+			}
 		}	
     }
 
