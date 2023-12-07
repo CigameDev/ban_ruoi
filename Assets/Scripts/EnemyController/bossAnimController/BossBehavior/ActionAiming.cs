@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using DG.Tweening;
+using com.ootii.Messages;
 
 public class ActionAiming : Action
 {
@@ -40,6 +41,7 @@ public class ActionAiming : Action
         yield return new WaitForSeconds(aimDuration);
         bossController.StopAim();
         yield return new WaitForSeconds(lockDuration);
+        bossController.DisableAimingLine();
         finishAim = true;
     }
 }

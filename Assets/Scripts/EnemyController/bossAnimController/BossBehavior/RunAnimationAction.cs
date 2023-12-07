@@ -29,7 +29,10 @@ public class RunAnimationAction : Action
 
     public override void OnAwake()
     {
-        
+        if (bossController == null)
+        {
+            bossController = GetComponent<BossController>();
+        }
     }
 
     public override void OnStart()

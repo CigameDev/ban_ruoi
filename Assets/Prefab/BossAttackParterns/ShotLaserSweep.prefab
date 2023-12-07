@@ -55,7 +55,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 703333476414106933}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 1, w: 0}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -65,7 +65,7 @@ Transform:
   - {fileID: 8525811975385710535}
   m_Father: {fileID: 0}
   m_RootOrder: 0
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 180}
 --- !u!114 &8140916573516894667
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -81,7 +81,7 @@ MonoBehaviour:
   _AxisMove: 0
   _StartOnAwake: 0
   _StartOnAwakeDelay: 2.5
-  _Loop: 1
+  _Loop: 0
   _AtRandom: 0
   _ShotList:
   - _ShotObj: {fileID: 7405857251449674273}
@@ -328,3 +328,5 @@ MonoBehaviour:
   boss: {fileID: 0}
   sweapSpeed: 0.25
   aimTime: 0.7
+  startAngle: -45
+  endAngle: 15

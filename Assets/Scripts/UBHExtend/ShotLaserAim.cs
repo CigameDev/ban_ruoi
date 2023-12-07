@@ -14,8 +14,6 @@ public class ShotLaserAim : UbhLinearShot
 
 	public bool _Aiming;
 
-	public GameObject aimingLine;
-
 	public float aimTime = 0.7f;
 
 	public float lockTime = 0.3f;
@@ -37,6 +35,7 @@ public class ShotLaserAim : UbhLinearShot
 		{
 			aimTime = bossAtkPartern.shotCtrlSetting.aimTime;
 			lockTime = bossAtkPartern.shotCtrlSetting.laserDuration;
+			_BulletSpeed = bossAtkPartern.shotCtrlSetting.bulletSpeed;
 		}
 	}
 
@@ -74,7 +73,7 @@ public class ShotLaserAim : UbhLinearShot
         base.StopAiming();
 		stillAim = false;
 		StopCoroutine(AimingCoroutine());
-		aimingLine.SetActive(false);
+		//aimingLine.SetActive(false);
 	}
 
     private void AimTarget()

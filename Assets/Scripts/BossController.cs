@@ -67,7 +67,7 @@ public class BossController : MonoBehaviour
 	public SpriteRenderer spriteRenderer;
 
 	[Header("Behaviour tree")]
-    public BehaviorTree behaviorTree;
+	public BehaviorTree behaviorTree;
 
 	private Vector3 targetOriginPos;
 
@@ -79,6 +79,9 @@ public class BossController : MonoBehaviour
 
 	public bool isEliteEnemy;//co phai con elit khong
 	public GameObject powerVfx;
+
+	private Vector3 meshOriginalPos = Vector3.zero;
+
 	private void Awake()
 	{
 		objectPool = GameObject.FindGameObjectWithTag("ObjectPool").transform;
@@ -91,17 +94,18 @@ public class BossController : MonoBehaviour
 		Vector3 vector4 = Camera.main.ScreenToWorldPoint(new Vector3(0f, 0f, 0f));
 		width = x2 - vector4.x;
 		if (skeBone != null) targetOriginPos = skeBone.transform.localPosition;
+		if (meshRenderer != null) meshOriginalPos = meshRenderer.transform.localPosition;
 	}
 
-    private void Start()
-    {
-		if(!isEliteEnemy)
+	private void Start()
+	{
+		if (!isEliteEnemy)
 		{
-            UIManager.Instance.ShowHPEnemy(true);
-        }
-    }
-    public void UpdateBossData(string name)
-    {
+			UIManager.Instance.ShowHPEnemy(true);
+		}
+	}
+	public void UpdateBossData(string name)
+	{
 		enemyName = name;
 		var settings = GameServiceManager.Instance.bossSettings;
 		var bossNameArr = enemyName.Split(char.Parse("&"));
@@ -110,9 +114,9 @@ public class BossController : MonoBehaviour
 		int index = bossName.IndexOf('-');
 		string visualNameBoss = bossName.Substring(index + 2);//"Boss 1 - ABC" => "ABC"
 
-        MessageDispatcher.SendMessage(this,EventsMessages.CHANGE_NAMEBOSS, visualNameBoss,-1);
+		MessageDispatcher.SendMessage(this, EventsMessages.CHANGE_NAMEBOSS, visualNameBoss, -1);
 
-        bossData = settings.listBosses.Find(b => b.name == bossName);
+		bossData = settings.listBosses.Find(b => b.name == bossName);
 		Vector3 size = new Vector3();
 		if (meshRenderer != null)
 		{
@@ -122,9 +126,8 @@ public class BossController : MonoBehaviour
 		{
 			size = spriteRenderer.bounds.size;
 		}
-		
-		moveArea = new Rect(bossData.moveAreaStart.x + size.x/2, bossData.moveAreaStart.y - size.y/2, bossData.moveAreaWidth - size.x, bossData.moveAreaHeight - size.y);
-		Debug.Log($"size {moveArea}");
+
+		//moveArea = new Rect(bossData.moveAreaStart.x + size.x/2, bossData.moveAreaStart.y - size.y/2, bossData.moveAreaWidth - size.x, bossData.moveAreaHeight - size.y);
 		maxHp = bossData.hp;
 		_Hp = maxHp;
 		hp = maxHp;
@@ -156,7 +159,7 @@ public class BossController : MonoBehaviour
 		{
 			ActiveBoss();
 		}*/
-		
+
 		MessageDispatcher.AddListener(EventsMessages.CALL_MINIONS, OnCallMinions);
 		enemyController = GetComponent<EnemyController>();
 		/*maxHp = bossData.hp;
@@ -168,14 +171,14 @@ public class BossController : MonoBehaviour
 	}
 
 	private IEnumerator BossStartMove()
-    {
+	{
 		yield return new WaitForSeconds(1.5f);
-		if(behaviorTree != null)
-        {
+		if (behaviorTree != null)
+		{
 			var sharedCanMove = behaviorTree.GetVariable("canMove");
 			sharedCanMove.SetValue(true);
 		}
-    }
+	}
 
 	private void OnDisable()
 	{
@@ -259,11 +262,11 @@ public class BossController : MonoBehaviour
 		//{
 		//	UIManager.Instance.ShowHPEnemy(false);
 		//}
-        UIManager.Instance.ShowHPEnemy(false);
+		UIManager.Instance.ShowHPEnemy(false);
 
-    }
+	}
 
-    public Vector3 ExplosionPos()
+	public Vector3 ExplosionPos()
 	{
 		Vector3 result = default(Vector3);
 		if (isMove)
@@ -303,42 +306,32 @@ public class BossController : MonoBehaviour
 	}
 
 	public Vector3 ToArea(bool toCenter = false)
-    {
-        if (toCenter)
-        {
-			Vector3 centerPoint = moveArea.center;
+	{
+		if (toCenter)
+		{
+			Vector3 centerPoint = Vector3.Lerp(bossData.moveAreaStart, bossData.moveAreaEnd, 0.5f); ;
 			return centerPoint;
-        } else {
-			
-			var randomX = Random.Range(moveArea.xMin, moveArea.xMax);
-			var randomY = Random.Range(moveArea.yMin, moveArea.yMax);
-			Vector3 toPoint = Rect.NormalizedToPoint(moveArea, new Vector2(randomX, randomY));
+		} else {
+			var randomX = Random.Range(bossData.moveAreaStart.x, bossData.moveAreaEnd.x);
+			var randomY = Random.Range(bossData.moveAreaEnd.y, bossData.moveAreaStart.y);
+			Vector3 toPoint = new Vector3(randomX, randomY, 0);
 			return toPoint;
 		}
-    }
-
-	public void BossMoveToCenter()
-    {
-		ChangeState(EnemyStates.Move);
-		var toPoint = ToArea(true);
-		transform.DOMove(toPoint, 1f).OnComplete(() => {
-			ChangeState(EnemyStates.Idle);
-		});
 	}
 
 	public Vector3 GetGridCenter()
-    {
-		if(genEnemy == null) genEnemy = UbhUtil.FindInParents<GenEnemy>(gameObject);
+	{
+		if (genEnemy == null) genEnemy = UbhUtil.FindInParents<GenEnemy>(gameObject);
 		Vector3 size = new Vector3();
 		if (meshRenderer != null)
 		{
 			size = meshRenderer.bounds.size;
 		}
-		return genEnemy.GetGridCenterPoint() - new Vector3(0, size.y/3, 0);
+		return genEnemy.GetGridCenterPoint() - new Vector3(0, size.y / 3, 0);
 	}
 
 	public Vector3 GetGridCellPosition(int col, int row)
-    {
+	{
 		if (genEnemy == null) genEnemy = UbhUtil.FindInParents<GenEnemy>(gameObject);
 		Vector3 size = new Vector3();
 		if (meshRenderer != null)
@@ -348,35 +341,8 @@ public class BossController : MonoBehaviour
 		return genEnemy.GetGridCellPosition(col, row);
 	}
 
-	public void BossMove(bool toCenter = false)
-    {
-		if (!gameObject.activeSelf) return;
-		if (!canMove) return;
-		if(enemyController.checkCurState != EnemyStates.Idle)
-        {
-			var newDelay = Random.Range(bossData.moveDelayMin, bossData.moveDelayMax);
-			if (gameObject.activeSelf) StartCoroutine(MoveCoroutine(toCenter, newDelay));
-			return;
-        }
-		ChangeState(EnemyStates.Move);
-		//Debug.Log("boss moved");
-		var toPoint = ToArea(toCenter);
-		transform.DOMove(toPoint, 1f).OnComplete(() => { 
-			ChangeState(EnemyStates.Idle); 
-			
-		});
-		var delay = Random.Range(bossData.moveDelayMin, bossData.moveDelayMax);
-		if(gameObject.activeSelf) StartCoroutine(MoveCoroutine(toCenter, delay));
-	}
-
-	public IEnumerator MoveCoroutine(bool toCenter, float delay)
-    {
-		yield return new WaitForSeconds(delay);
-		BossMove(toCenter);
-    }
-
 	private IEnumerator BossShot()
-    {
+	{
 		yield return new WaitForSeconds(0.5f);
 		yield return new WaitUntil(() => enemyController.checkCurState == EnemyStates.Idle);
 		yield return new WaitUntil(() =>
@@ -388,8 +354,8 @@ public class BossController : MonoBehaviour
 		//curShotCtrl = ChooseAtkPartern();
 		//bossAnimator.SetTrigger($"skill_{(int)curPhase + 1}_{curShotCtrl.atkParternId}");
 		//curShotCtrl.StartShotRoutine();
-		if(behaviorTree != null)
-        {
+		if (behaviorTree != null)
+		{
 			var sharedPhaseId = behaviorTree.GetVariable("phaseId");
 			sharedPhaseId.SetValue(curShotCtrl.phase + 1);
 			var sharedAtkParternId = behaviorTree.GetVariable("atkParternId");
@@ -397,14 +363,14 @@ public class BossController : MonoBehaviour
 			var sharedAtkBool = behaviorTree.GetVariable("canAtk");
 			sharedAtkBool.SetValue(true);
 		} else
-        {
+		{
 			curShotCtrl.StartShotRoutine();
 		}
-		
+
 	}
 
 	public void StartShot()
-    {
+	{
 		if (!curShotCtrl.bossAtkPartern.aming)
 		{
 			curShotCtrl.allowShot = true;
@@ -417,7 +383,7 @@ public class BossController : MonoBehaviour
 	}
 
 	public void StartShotAfterAim()
-    {
+	{
 		foreach (ShotInfo shotInfo in curShotCtrl._ShotList)
 		{
 			shotInfo._ShotObj.ShootAfterAim();
@@ -425,11 +391,11 @@ public class BossController : MonoBehaviour
 	}
 
 	public void ApplyAttackPartern()
-    {
-		
+	{
+
 		for (var i = 0; i < bossData.listAtkParterns.Count; i++)
-        {
-            var parternObj = Instantiate(bossData.listAtkParterns[i].prefab, transform);
+		{
+			var parternObj = Instantiate(bossData.listAtkParterns[i].prefab, transform);
 			var shotCtrl = parternObj.GetComponent<UbhShotCtrl>();
 			shotCtrl.weight = bossData.listAtkParterns[i].Weight;
 			shotCtrl.phase = bossData.listAtkParterns[i].phase;
@@ -438,9 +404,9 @@ public class BossController : MonoBehaviour
 			shotCtrl.isEnemy = true;
 			var shotCtrlSetting = bossData.listAtkParterns[i].shotCtrlSetting;
 			foreach (ShotInfo shotInfo in shotCtrl._ShotList)
-            {
+			{
 				//shotInfo._AfterDelay = bossData.listAtkParterns[i].shotCtrlSetting.delayAfterShot;
-				
+
 				shotInfo._ShotObj.damage = bossData.damage;
 				shotInfo._ShotObj._repeat = shotCtrlSetting.repeat;
 				shotInfo._ShotObj.bossAtkPartern = bossData.listAtkParterns[i];
@@ -449,33 +415,16 @@ public class BossController : MonoBehaviour
 			shotCtrl._ShotList[0]._ShotObj._BulletSpeed = shotCtrlSetting.bulletSpeed;
 			listShotCtrls.Add(shotCtrl);
 			var baseShot = parternObj.GetComponentInChildren<UbhBaseShot>();
-            if (baseShot != null)
-            {
+			if (baseShot != null)
+			{
 				baseShot._CallbackReceiver = gameObject;
-                //baseShot._CallbackMethod = nameof(BossStopShot);
-            }
-        }
-    }
-
-	private void BossStopShot() {
-		if (curShotCtrl.CheckisShooting()) return;
-		ChangeState(EnemyStates.Idle);
-		BossMove();
-		StopCoroutine(BossShot());
-		StartCoroutine(BossShot());
-		canMove = true;
-		if(behaviorTree != null)
-        {
-			var shootingVar = (SharedBool)behaviorTree.GetVariable("Shooting");
-			shootingVar.SetValue(false);
+				//baseShot._CallbackMethod = nameof(BossStopShot);
+			}
 		}
-		
-		Debug.Log("RestartBossShot");
-		if(skeBone != null) skeBone.transform.localPosition = targetOriginPos;
 	}
 
 	public void ResetBossShot()
-    {
+	{
 		if (curShotCtrl == null) return;
 		curShotCtrl.StopAllCoroutines();
 		curShotCtrl.StopShotRoutine();
@@ -484,19 +433,19 @@ public class BossController : MonoBehaviour
 	}
 
 	public void StopShoot()
-    {
+	{
 		ChangeState(EnemyStates.Idle);
 		StopCoroutine(BossShot());
 		curShotCtrl.StopAllCoroutines();
-    }
+	}
 
 	public void ChangeState(EnemyStates state)
-    {
+	{
 		enemyController.ChangeState(state);
 	}
 
 	private void OnCallMinions(IMessage msg)
-    {
+	{
 		ChangeState(EnemyStates.Move);
 		/*var center = ToArea(true);
 		transform.DOMove(center, 1f).OnComplete(() => canMove = false);*/
@@ -504,7 +453,7 @@ public class BossController : MonoBehaviour
 	}
 
 	public UbhShotCtrl ChooseAtkPartern()
-    {
+	{
 		var totalWeight = 0;
 		foreach (UbhShotCtrl ubhShotCtrl in listShotCtrls)
 		{
@@ -515,17 +464,17 @@ public class BossController : MonoBehaviour
 		var select = listShotCtrls[0];
 		var compareWeight = 1;
 		for (var i = 0; i < listShotCtrls.Count; i++)
-        {
+		{
 			var shotCtrl = listShotCtrls[i];
 			if (shotCtrl.phase != curPhase) continue;
 			compareWeight += shotCtrl.weight;
-			
-			if(randomWeight/compareWeight < 1)
-            {
+
+			if (randomWeight / compareWeight < 1)
+			{
 				select = shotCtrl;
 				break;
-            }
-        }
+			}
+		}
 		foreach (UbhShotCtrl ubhShotCtrl in listShotCtrls)
 		{
 			ubhShotCtrl.weight += 1;
@@ -537,50 +486,58 @@ public class BossController : MonoBehaviour
 	public void CheckBossHP(float hp)
 	{
 
-        var phases = bossData.listPhases;
+		var phases = bossData.listPhases;
 		for (var i = 0; i < phases.Count; i++)
-        {
+		{
 			var phase = phases[i];
-			if(hp <= phase.hpThreshold*maxHp && curPhase != phase.phase)
-            {
+			if (hp <= phase.hpThreshold * maxHp && curPhase != phase.phase)
+			{
 				curPhase = phase.phase;
 				StopShoot();
 				MessageDispatcher.SendMessage(EventsMessages.ON_BOSS_CHANGE_PHASE);
 				break;
-            }
-        }
+			}
+		}
 	}
 
 	public PhaseName GetPhase()
-    {
+	{
 		return curPhase;
-    }
+	}
 
 	public void UpdatePhase(PhaseName phase)
-    {
+	{
 		curPhase = phase;
-    }
+	}
 
 	public EnemyStates CheckState()
-    {
+	{
 		return enemyController.checkCurState;
 	}
 
 	public void StartAim()
-    {
-		foreach(ShotInfo shotInfo in curShotCtrl._ShotList)
-        {
+	{
+		foreach (ShotInfo shotInfo in curShotCtrl._ShotList)
+		{
 			var baseShot = shotInfo._ShotObj;
 			baseShot.StartAiming();
-        }
-    }
+		}
+	}
 
 	public void StopAim()
-    {
+	{
 		foreach (ShotInfo shotInfo in curShotCtrl._ShotList)
 		{
 			var baseShot = shotInfo._ShotObj;
 			baseShot.StopAiming();
+		}
+	}
+
+	public void DisableAimingLine()
+    {
+		foreach (ShotInfo shotInfo in curShotCtrl._ShotList)
+		{
+			var baseShot = shotInfo._ShotObj;
 			baseShot.DisableAimLine();
 		}
 	}
@@ -603,7 +560,7 @@ public class BossController : MonoBehaviour
 	public void ResetSkePosition()
     {
 		if (meshRenderer == null) return;
-		meshRenderer.transform.DOLocalMove(Vector3.zero, 0.3f);
+		meshRenderer.transform.DOLocalMove(meshOriginalPos, 0.3f);
     }
 	public void MoveByDirection( Vector2 direction,float speed)
 	{

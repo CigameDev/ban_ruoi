@@ -24,7 +24,10 @@ public class RunAnimationPre : Action
 
     public override void OnAwake()
     {
-        
+        if (bossController == null)
+        {
+            bossController = GetComponent<BossController>();
+        }
     }
 
     public override void OnStart()
@@ -44,7 +47,7 @@ public class RunAnimationPre : Action
             isAnimFinish = true;
             return;
         }
-        var preTrack = animState.SetAnimation(0, animName, isTarget);
+        var preTrack = animState.SetAnimation(1, animName, isTarget);
         preTrack.TimeScale = timeScale;
         if (isTarget)
         {
@@ -54,7 +57,8 @@ public class RunAnimationPre : Action
         preTrack.End += delegate (TrackEntry trackEntry) {
             isAnimFinish = true;
         };
-        animState.AddAnimation(0, $"Idle_{phaseId}1", true, anim.Duration);
+        //animState.AddAnimation(0, $"Idle_{phaseId}1", true, anim.Duration);
+        animState.AddEmptyAnimation(preTrack.TrackIndex, 0.2f, anim.Duration);
     }
 
     // Update is called once per frame

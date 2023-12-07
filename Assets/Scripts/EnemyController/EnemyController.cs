@@ -654,12 +654,12 @@ public class EnemyController : BaseEnemy
 		{
 			if(_waveData != null && isBoss)
             {
-				doPathTween.OnComplete(BossMove);
+				/*doPathTween.OnComplete(BossMove);
 				Debug.Log($"doPathTween.IsComplete() {doPathTween.IsComplete()}");
                 if (doPathTween.IsComplete())
                 {
 					BossMove();
-                }
+                }*/
 			} else
             {
 				doPathTween.OnComplete(EnemyDie);
@@ -935,16 +935,6 @@ public class EnemyController : BaseEnemy
 				maxHp = enemyData.hp;
 			}
 			_Hp = maxHp;
-		}
-	}
-
-	private void BossMove()
-    {
-		Debug.Log("boss move");
-		ChangeState(idleState);
-		if (bossController != null)
-		{
-			bossController.BossMove();
 		}
 	}
 

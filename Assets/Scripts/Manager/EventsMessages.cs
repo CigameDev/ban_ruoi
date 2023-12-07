@@ -36,4 +36,5 @@ public static class EventsMessages
 
     public static string ON_OFF_MUSIC = "ON_OFF_MUSIC";
 
+    public static string AIMING_LINE_START_BLINK = "AIMING_LINE_START_BLINK";
 }

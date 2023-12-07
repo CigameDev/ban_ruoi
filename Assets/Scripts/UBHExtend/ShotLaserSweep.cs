@@ -2,8 +2,12 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class ShotLaserSweep : UbhLinearShot
+public class ShotLaserSweep : UbhBaseShot
 {
+	[Range(0f, 360f)]
+	public float _Angle = 180f;
+
+	public float _BetweenDelay = 0.1f;
 
 	public bool _SetTargetFromTag = true;
 
@@ -12,8 +16,6 @@ public class ShotLaserSweep : UbhLinearShot
 	public Transform _TargetTransform;
 
 	public bool _Aiming;
-
-	public GameObject aimingLine;
 
 	public float stopLaser = 0.5f;
 
@@ -31,6 +33,10 @@ public class ShotLaserSweep : UbhLinearShot
 
 	public float aimTime = 0.7f;
 
+	public float startAngle = -45;
+
+	public float endAngle = 15;
+
 	protected override void Awake()
 	{
 		base.Awake();
@@ -44,6 +50,9 @@ public class ShotLaserSweep : UbhLinearShot
 			aimTime = bossAtkPartern.shotCtrlSetting.aimTime;
 			sweapSpeed = bossAtkPartern.shotCtrlSetting.laserSweepSpeed;
 		}
+
+		enemy = FindInParents<EnemyController>(gameObject);
+		enemyRenderer = enemy.GetComponentInChildren<MeshRenderer>();
 	}
 
     public override void Shot()
@@ -52,25 +61,14 @@ public class ShotLaserSweep : UbhLinearShot
 		{
 			return;
 		}
-		if (_repeat > 1 && countShot == _repeat)
+		Debug.Log($"countShot {countShot}");
+		if (_repeat > 1 && countShot >= _repeat)
 		{
 			countShot = 0;
 		}
-		enemy = FindInParents<EnemyController>(gameObject);
-		enemyRenderer = enemy.GetComponentInChildren<MeshRenderer>();
 		
-        if (countShot == 0)
-        {
-			if(boss == null)boss = enemy.GetComponent<BossController>();
-			
-			boss.transform.SetEulerAnglesZ(0);
-			aimingLine.SetActive(false);
-			AimTarget();
-		}
 		
-			//base.Shot(); 
-
-			if (_Aiming)
+		if (_Aiming)
 		{
 			StartCoroutine(AimingCoroutine());
 		}
@@ -78,19 +76,15 @@ public class ShotLaserSweep : UbhLinearShot
 
 	private void AimTarget()
 	{
-		var target = startPoint;
-		if (countShot % 2 == 1) target = endPoint;
-		_Angle = UbhUtil.GetAngleFromTwoPosition(base.transform, target, base.ShotCtrl._AxisMove);
-
-		//enemy.transform.SetEulerAnglesZ(_Angle);
-		if (enemyRenderer != null) enemyRenderer.transform.SetEulerAnglesZ(_Angle + 180);
+		_Angle = startAngle;
+		if (countShot % 2 == 1) _Angle = startAngle * -1;
+		if (enemyRenderer != null) enemyRenderer.transform.SetEulerAnglesZ(_Angle);
 		aimingLine.SetActive(true);
-		transform.SetEulerAnglesZ(_Angle);
+		ShotCtrl.transform.SetEulerAnglesZ(_Angle + 180);
 	}
 
 	private IEnumerator AimingCoroutine()
 	{
-		yield return new WaitUntil(()=>enemy.checkCurState == EnemyStates.Idle);
 		float selfFrameCnt = 0;
 		while (_Aiming && selfFrameCnt <= aimTime)
 		{
@@ -129,33 +123,44 @@ public class ShotLaserSweep : UbhLinearShot
 					break;
 				}
 
-				bullet.transform.SetParent(enemyRenderer.transform);
+				bullet.transform.SetParent(transform);
 				var laser = bullet.GetComponent<LaserBeam>();
 				var dmg = bossAtkPartern.shotCtrlSetting.dmgMultiply * damage;
 				laser.UpdatePower(dmg);
-				//laser.transform.SetEulerAnglesZ(180);
+				
 				laser.gameObject.SetActive(true);
 				laser.actvieLaser();
 				//ShotBullet(bullet, _BulletSpeed, _Angle);
-				var start = startPoint;
-				var end = endPoint;
+				var angle = _Angle;
+				var end = endAngle;
 				if (countShot % 2 == 1) {
-					start = endPoint;
-					end = startPoint;
+					end = endAngle*-1;
 				}
 				float selfTimeCount = 0f;
-
-				while (Mathf.Abs(transform.eulerAngles.z - Mathf.Abs(_Angle)) > 30)
+				var enemyTransform = enemyRenderer.transform;
+				enemyTransform.SetEulerAnglesZ(angle);
+				var endValue = Mathf.Abs(end - angle);
+				if (countShot % 2 == 1)
+				{
+					while (Mathf.Abs(enemyTransform.eulerAngles.z - angle) <= endValue)
+					{
+						angle -= selfTimeCount;
+						ShotCtrl.transform.SetEulerAnglesZ(angle + 180);
+						enemyTransform.SetEulerAnglesZ(angle);
+						selfTimeCount += UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime * sweapSpeed;
+						yield return 0;
+					}
+				} else
                 {
-					var target = Vector3.Lerp(start.position, end.position, selfTimeCount);
-					
-					var angle = GetZangleFromTwoPosition(base.transform.position, target);
-					transform.SetEulerAnglesZ(angle);
-					if (enemyRenderer != null) enemyRenderer.transform.SetEulerAnglesZ(angle + 180);
-					selfTimeCount += UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime * sweapSpeed;
-					yield return 0;
+					while (Mathf.Abs(enemyTransform.eulerAngles.z - angle) >= endValue)
+					{
+						angle += selfTimeCount;
+						ShotCtrl.transform.SetEulerAnglesZ(angle + 180);
+						enemyTransform.SetEulerAnglesZ(angle);
+						selfTimeCount += UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime * sweapSpeed;
+						yield return 0;
+					}
 				}
-				yield return new WaitUntil(() => Mathf.Abs(transform.eulerAngles.z - Mathf.Abs(_Angle)) < 30);
 				laser.Reset();
 				laser.gameObject.SetActive(value: false);
 				if (enemyRenderer != null) enemyRenderer.transform.SetEulerAnglesZ(0);
@@ -182,21 +187,4 @@ public class ShotLaserSweep : UbhLinearShot
 		return comp;
 	}
 
-	private float GetZangleFromTwoPosition(Vector3 fromTrans, Vector3 toTrans)
-	{
-		if (fromTrans == null || toTrans == null)
-		{
-			return 0f;
-		}
-		Vector3 position = toTrans;
-		float x = position.x;
-		Vector3 position2 = fromTrans;
-		float y = x - position2.x;
-		Vector3 position3 = toTrans;
-		float y2 = position3.y;
-		Vector3 position4 = fromTrans;
-		float x2 = y2 - position4.y;
-		float angle = Mathf.Atan2(y, x2) * 57.29578f;
-		return 0f - UbhUtil.Get360Angle(angle);
-	}
 }

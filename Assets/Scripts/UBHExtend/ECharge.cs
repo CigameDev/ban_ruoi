@@ -16,8 +16,6 @@ public class ECharge : UbhLinearShot
 
 	public bool _Aiming;
 
-	public GameObject aimingLine;
-
 	private int countCharge = 0;
 
 	private bool _Charging;
@@ -87,7 +85,6 @@ public class ECharge : UbhLinearShot
 		base.StopAiming();
 		stillAim = false;
 		StopCoroutine(AimingCoroutine());
-		aimingLine.SetActive(false);
 	}
 
     public override void ShootAfterAim()
@@ -144,23 +141,27 @@ public class ECharge : UbhLinearShot
 	{
 		trans.SetEulerAnglesZ(angle - 180);
 		var originalPos = trans.position;
-		RaycastHit2D[] hits = Physics2D.RaycastAll(trans.position, trans.TransformDirection(Vector3.forward));
-		if (hits.Length > 0) distance = 18f;
-		foreach(RaycastHit2D hit in hits)
+	
+		var cam = Camera.main;
+		if (Mathf.Abs(originalPos.x) > cam.orthographicSize/2 || Mathf.Abs(originalPos.y) > cam.orthographicSize)
         {
-			if (hit.collider != null && hit.collider.gameObject.CompareTag("Edge"))
+			while (Vector3.Distance(originalPos, trans.position) < Mathf.Sqrt(Mathf.Pow(cam.orthographicSize, 2) + Mathf.Pow(cam.orthographicSize * 2, 2)) + cam.orthographicSize)
 			{
-				distance += Vector3.Distance(hit.point, trans.position) + Camera.main.orthographicSize / 3;
-				Debug.Log($"distance {distance} {hits.Length}");
+				if (!_Charging) yield break;
+				trans.position += -trans.up.normalized * speed * UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime;
+
+				yield return 0;
+			}
+		} else
+        {
+			while (Mathf.Abs(trans.position.x) < cam.orthographicSize && Mathf.Abs(trans.position.y) < cam.orthographicSize*1.5f)
+			{
+				if (!_Charging) yield break;
+				trans.position += -trans.up.normalized * speed * UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime;
+
+				yield return 0;
 			}
 		}
-
-		while (Vector3.Distance(trans.position, originalPos) < distance)
-		{
-			if (!_Charging) yield break;
-			trans.position += -trans.up.normalized * speed * UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime;
-
-			yield return 0;
-		}
+		
 	}
 }
