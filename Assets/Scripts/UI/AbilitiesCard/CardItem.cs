@@ -6,17 +6,18 @@ using TMPro;
 using com.ootii.Messages;
 using DG.Tweening;
 
+[RequireComponent(typeof(CanvasGroup))]
 public class CardItem : MonoBehaviour
 {
     [SerializeField] Image abilityIcon;
     [SerializeField] TMP_Text abilityName;
     [SerializeField] TMP_Text abilityDes;
-
+    [SerializeField] CardItemFadeAway cardItemFadeAway;
 
     private Button btnSelect;
+    private RectTransform rectTransform;
 
-
-    private GameObject iconMoveToPlane;
+    private IconMoveToPlane iconMoveToPlane;
 
     private AbilityItem _item;
 
@@ -28,10 +29,12 @@ public class CardItem : MonoBehaviour
     {
         cardPanel = GetComponentInParent<CardPanel>();
         btnSelect = GetComponent<Button>();
+        rectTransform = GetComponent<RectTransform>();
+
+        iconMoveToPlane = UIManager.Instance.iconMoveToPlane;
     }
     private void Start()
     {
-        //imageIcon = this.transform.GetChild(1).GetComponentInChildren<Image>();
 
         btnSelect.onClick.AddListener(OnSelected);
 
@@ -46,7 +49,6 @@ public class CardItem : MonoBehaviour
 
         if(item.imageSprite != null)
         {
-            //imageIcon.sprite = item.imageSprite;
             abilityIcon.sprite = item.imageSprite;
         }
 
@@ -57,30 +59,16 @@ public class CardItem : MonoBehaviour
         UIManager.Instance.SetPlayerControll(true);
         Manager.Instance.UpdateSelectedAbilities(_item);
 
-        //iconMoveToPlane = Instantiate(imageIcon.gameObject, imageIcon.transform);
-        iconMoveToPlane = Instantiate(abilityIcon.gameObject, abilityIcon.transform);
-        iconMoveToPlane.transform.parent = canvasTransform;
-        cardPanel.HideCardPanel();
-        
-        Invoke(nameof(IconMoveToPlane), 1f);
-    }
-    
-    private void IconMoveToPlane()
-    {
-        var rect = iconMoveToPlane.transform.GetComponent<RectTransform>();
-        rect.DOMove(UIManager.Instance.player.GetPlanePosition(), 0.5f).OnComplete(OnCompleteMoveIcon);
-        rect.DOScale(0.3f, 0.5f);
-    }    
-    private void OnCompleteMoveIcon()
-    {
-        if (iconMoveToPlane != null)
-        {
-            Destroy(iconMoveToPlane);
-        }
-        MessageDispatcher.SendMessage(EventsMessages.PLAY_WAVE_START, 1f);
+        UIManager.Instance.ShowIconMoveToPlane(true);
+        iconMoveToPlane.SetPosition(abilityIcon.gameObject.GetComponent<RectTransform>().position);
+        iconMoveToPlane.SetSpriteIcon(_item.imageSprite);
 
-        VfxManager.instance.SpawnAbilityVfx(UIManager.Instance.player.GetPlanePosition());
+        MessageDispatcher.SendMessage(EventsMessages.HIDE_CARD_PANEL, 0.5f);
 
-        UIManager.Instance.ShakeScreen(0.02f, 0.5f);
+
+        cardItemFadeAway.gameObject.SetActive(true);
+        cardItemFadeAway.SetData(_item.name, _item.description, _item.imageSprite);
+        cardItemFadeAway.SetPosition(rectTransform.position);
+
     }
 }

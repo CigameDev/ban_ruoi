@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 6571336137606685805}
   - component: {fileID: 635702721402438640}
   - component: {fileID: 8781130007971039678}
+  - component: {fileID: 7099038685851097383}
   m_Layer: 5
   m_Name: Card (1)
   m_TagString: Untagged
@@ -96,6 +97,7 @@ MonoBehaviour:
   abilityIcon: {fileID: 4921426548175707895}
   abilityName: {fileID: 4977051260881461222}
   abilityDes: {fileID: 2701865472954748225}
+  cardItemFadeAway: {fileID: 0}
 --- !u!114 &8781130007971039678
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -140,6 +142,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!225 &7099038685851097383
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 654498284367430829}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &692531802671715969
 GameObject:
   m_ObjectHideFlags: 0
@@ -423,6 +437,7 @@ GameObject:
   - component: {fileID: 7449261014793446012}
   - component: {fileID: 1402020903124345861}
   - component: {fileID: 8164237822268259791}
+  - component: {fileID: 169140161479018977}
   m_Layer: 5
   m_Name: Card
   m_TagString: Untagged
@@ -506,6 +521,7 @@ MonoBehaviour:
   abilityIcon: {fileID: 6228549452269677916}
   abilityName: {fileID: 7981401305646202973}
   abilityDes: {fileID: 2408429534335328118}
+  cardItemFadeAway: {fileID: 0}
 --- !u!114 &8164237822268259791
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -550,6 +566,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!225 &169140161479018977
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1509977369816678032}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &1886317034544833652
 GameObject:
   m_ObjectHideFlags: 0
@@ -587,7 +615,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 10}
-  m_SizeDelta: {x: 700, y: 1000}
+  m_SizeDelta: {x: 1017, y: 1000}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &2166413930658750267
 GameObject:
@@ -1863,6 +1891,7 @@ GameObject:
   - component: {fileID: 4291017516021073759}
   - component: {fileID: 2876285681824461725}
   - component: {fileID: 2861344301625706883}
+  - component: {fileID: 8161799872178496764}
   m_Layer: 5
   m_Name: Card (2)
   m_TagString: Untagged
@@ -1946,6 +1975,7 @@ MonoBehaviour:
   abilityIcon: {fileID: 7954413375630258132}
   abilityName: {fileID: 1972470279056926671}
   abilityDes: {fileID: 1405648591951481004}
+  cardItemFadeAway: {fileID: 0}
 --- !u!114 &2861344301625706883
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1990,6 +2020,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!225 &8161799872178496764
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4435851582983234523}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &4497201902117994779
 GameObject:
   m_ObjectHideFlags: 0
@@ -2221,7 +2263,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0, b: 0, a: 0.6}
+  m_Color: {r: 0, g: 0, b: 0, a: 0.7490196}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1

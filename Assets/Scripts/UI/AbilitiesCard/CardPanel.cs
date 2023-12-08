@@ -5,6 +5,7 @@ using UnityEngine.UI;
 using TMPro;
 using com.ootii.Messages;
 using DG.Tweening;
+using Game02ToolEditor;
 
 public class CardPanel : MonoBehaviour
 {
@@ -43,9 +44,12 @@ public class CardPanel : MonoBehaviour
     {
         canvasGroup = GetComponent<CanvasGroup>();
     }
+
+
     private void OnEnable()
     {
         MessageDispatcher.AddListener(EventsMessages.CHECK_SELECTED_ITEM_INFO, OnCheckSelectedItem);
+        MessageDispatcher.AddListener(EventsMessages.HIDE_CARD_PANEL, OnHideCardPanel);
         levelText.text = "Lv." + Manager.Instance.UpgradeLevel;
     }
     private void Start()
@@ -55,15 +59,18 @@ public class CardPanel : MonoBehaviour
         toolTipBg.onClick.AddListener(OnToolTipClick);
         listBg.onClick.AddListener(OnClickCloseButton);
         closeButton.onClick.AddListener(OnClickCloseButton);
+
+
     }
 
 
     private void OnDisable()
     {
         MessageDispatcher.RemoveListener(EventsMessages.CHECK_SELECTED_ITEM_INFO, OnCheckSelectedItem);
+        MessageDispatcher.RemoveListener(EventsMessages.HIDE_CARD_PANEL, OnHideCardPanel);
     }
 
-   
+
 
     public void Show()
     {
@@ -120,7 +127,8 @@ public class CardPanel : MonoBehaviour
         }
     }
 
-    private void OnCheckSelectedItem(IMessage msg) {
+    private void OnCheckSelectedItem(IMessage msg)
+    {
         AbilityItem ability = (AbilityItem)msg.Data;
         toolTipBg.gameObject.SetActive(true);
         textDes.text = $"{ability.description}";
@@ -134,7 +142,7 @@ public class CardPanel : MonoBehaviour
 
     private void OnClickCloseButton()
     {
-        toolTipBg.gameObject.SetActive(false );
+        toolTipBg.gameObject.SetActive(false);
         abilitiesPanel.SetActive(false);
     }
 
@@ -145,5 +153,14 @@ public class CardPanel : MonoBehaviour
             this.gameObject.SetActive(false);
             canvasGroup.alpha = 1f;
         });
-    }    
+    }
+
+    private void OnHideCardPanel(IMessage msg)
+    {
+        canvasGroup.DOFade(0, 0.5f).OnComplete(() =>
+        {
+            this.gameObject.SetActive(false);
+            canvasGroup.alpha = 1f;
+        });
+    }
 }

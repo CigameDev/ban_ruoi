@@ -36,4 +36,6 @@ public static class EventsMessages
 
     public static string ON_OFF_MUSIC = "ON_OFF_MUSIC";
 
+    public static string HIDE_CARD_PANEL = "Hide_Card_Panel";
+
 }
