@@ -9,6 +9,7 @@ public class ActionEliteRotatePlayer : Action
     public BossController bossController;
     public string tagetTagName = "Player";
     public bool reset;
+    public float speed = 3;
     public float rotateDuration = 0.5f;
     private bool finishRotate;
 
@@ -22,7 +23,7 @@ public class ActionEliteRotatePlayer : Action
     public override void OnStart()
     {
         finishRotate = false;
-        Rotate();
+        StartCoroutine(StopRotate());
     }
 
     public override TaskStatus OnUpdate()
@@ -31,6 +32,7 @@ public class ActionEliteRotatePlayer : Action
         {
             return TaskStatus.Success;
         }
+        Rotate();
         return TaskStatus.Running;
     }
 
@@ -38,12 +40,14 @@ public class ActionEliteRotatePlayer : Action
     {
         var targetTransform = UbhUtil.GetTransformFromTagName(tagetTagName);
         var angle = UbhUtil.GetAngleFromTwoPosition(bossController.transform, targetTransform, UbhUtil.AXIS.X_AND_Y);
-        var target = new Vector3(0, 0, angle + 180);
-        if (reset)
-        {
-            target = Vector3.zero;
-        }
-        bossController.gameObject.transform.DORotate(target, rotateDuration).OnComplete(() => { finishRotate = true; });
+        bossController.gameObject.transform.SetEulerAnglesZ(angle + 180);
+        //bossController.gameObject.transform.DORotate(target, rotateDuration).OnComplete(() => { finishRotate = true; });
+    }
+
+    private IEnumerator StopRotate()
+    { 
+        yield return new WaitForSeconds(rotateDuration);
+        finishRotate = true;
         bossController.ResetSkePosition();
     }
 }
