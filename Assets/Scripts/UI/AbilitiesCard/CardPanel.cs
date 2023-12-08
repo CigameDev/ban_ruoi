@@ -24,6 +24,8 @@ public class CardPanel : MonoBehaviour
 
     [SerializeField] TMP_Text textDes;
 
+    [SerializeField] TextMeshProUGUI textNameAbilities;
+
     [SerializeField] Button listBg;
 
     [SerializeField] Button closeButton;
@@ -122,6 +124,7 @@ public class CardPanel : MonoBehaviour
         AbilityItem ability = (AbilityItem)msg.Data;
         toolTipBg.gameObject.SetActive(true);
         textDes.text = $"{ability.description}";
+        textNameAbilities.text = $"{ability.name}";
     }
 
     private void OnToolTipClick()
