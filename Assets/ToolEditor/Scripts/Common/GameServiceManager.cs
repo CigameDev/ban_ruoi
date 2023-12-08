@@ -52,6 +52,8 @@ public class GameServiceManager : MonoBehaviour
 
     public ListEnemies s_ListEnemies;
 
+    public ListEnemies s_ListTraps;
+
     public EnemyRankSettings enemyRankSettings;
 
     public bool isResumeGame;
@@ -79,6 +81,7 @@ public class GameServiceManager : MonoBehaviour
         planeSettings = Resources.Load<PlaneSettings>("PlaneSettings");
         bossSettings = Resources.Load<BossSettings>("BossSettings");
         s_ListEnemies = Resources.Load<ListEnemies>("ListEnemies");
+        s_ListTraps = Resources.Load<ListEnemies>("ListTrap");
         enemyRankSettings = Resources.Load<EnemyRankSettings>("EnemyRankSettings");
     }
 

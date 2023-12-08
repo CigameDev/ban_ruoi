@@ -35,7 +35,7 @@ public class ShotLaserAim : UbhLinearShot
 		{
 			aimTime = bossAtkPartern.shotCtrlSetting.aimTime;
 			lockTime = bossAtkPartern.shotCtrlSetting.laserDuration;
-			_BulletSpeed = bossAtkPartern.shotCtrlSetting.bulletSpeed;
+			if(bossAtkPartern.shotCtrlSetting.bulletSpeed > 0) _BulletSpeed = bossAtkPartern.shotCtrlSetting.bulletSpeed;
 		}
 	}
 

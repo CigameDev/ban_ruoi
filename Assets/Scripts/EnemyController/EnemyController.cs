@@ -572,7 +572,7 @@ public class EnemyController : BaseEnemy
 			listPath.Add(path);
 		}
 		while (path.y > (0f - height) / 2f - 0.5f);
-		base.transform.DOPath(listPath.ToArray(), 2f, PathType.CatmullRom, PathMode.TopDown2D).SetEase(Ease.Linear).SetLookAt(0.001f)
+		base.transform.DOPath(listPath.ToArray(), 2f, PathType.CatmullRom, PathMode.TopDown2D).SetEase(Ease.Linear).SetLookAt(0.01f)
 			.OnComplete(EnemyDie);
 	}
 
@@ -615,11 +615,11 @@ public class EnemyController : BaseEnemy
 		}
 		if(_pathData.totalLoopTime > 0)
         {
-			Tween tween = base.transform.DOPath(listPathLoop.ToArray(), _pathData.totalLoopTime, PathType.CatmullRom, PathMode.TopDown2D).SetEase(Ease.Linear).SetLookAt(0.001f).SetLoops(-1);
+			Tween tween = base.transform.DOPath(listPathLoop.ToArray(), _pathData.totalLoopTime, PathType.CatmullRom, PathMode.TopDown2D).SetEase(Ease.Linear).SetLookAt(0.01f).SetLoops(-1);
 		}
         else
         {
-			Tween tween = base.transform.DOPath(listPathLoop.ToArray(), speedMove, PathType.CatmullRom, PathMode.TopDown2D).SetEase(Ease.Linear).SetLookAt(0.001f);
+			Tween tween = base.transform.DOPath(listPathLoop.ToArray(), speedMove, PathType.CatmullRom, PathMode.TopDown2D).SetEase(Ease.Linear).SetLookAt(0.01f);
 			doPathTween = tween;
 			doPathTween.OnWaypointChange(TweenChangeSpeedLoop);
 			tween.OnComplete(DoLoopPath);

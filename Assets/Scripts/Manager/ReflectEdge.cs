@@ -29,12 +29,14 @@ public class ReflectEdge : MonoBehaviour
 		float num2 = cameraPos.x - screenSize.x;
 		Vector3 localScale2 = leftEdge.localScale;
 		transform2.position = new Vector3(num2 - localScale2.x * 0.5f, cameraPos.y, 0f);
+
 		topEdge.localScale = new Vector3(screenSize.x * 2f + offset, colDepth, colDepth);
 		Transform transform3 = topEdge;
 		float x = cameraPos.x;
 		float num3 = cameraPos.y + screenSize.y;
 		Vector3 localScale3 = topEdge.localScale;
 		transform3.position = new Vector3(x, num3 + localScale3.y * 0.5f, 0f);
+
 		bottomEdge.localScale = new Vector3(screenSize.x * 2f + offset, colDepth, colDepth);
 		Transform transform4 = bottomEdge;
 		float x2 = cameraPos.x;

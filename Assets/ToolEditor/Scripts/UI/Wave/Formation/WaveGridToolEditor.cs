@@ -15,6 +15,7 @@ namespace Game02ToolEditor
         [SerializeField] private GridLayoutGroup gridLayout;
         [SerializeField] private GameObject gridItemPrefab;
         [SerializeField] private List<WaveGridItem> gridItems;
+        [SerializeField] private GameObject ECBItem;
         [SerializeField] private int rowLength;
         [SerializeField] private int colLength;
         [SerializeField] public TMP_Text txtEnemyCount;
@@ -168,12 +169,13 @@ namespace Game02ToolEditor
             }
             
             SyncEnemyOnGrid();
-            ShowEnemyEliteGrid();
+            
             var listEnemyLeft = GetEnemiesLeft();
             foreach (WaveGridItem gridItem in gridItems)
             {
                 gridItem.UpdateOptions(listEnemyLeft);
             }
+            Invoke(nameof(ShowEnemyEliteGrid), 1f);
         }
 
         public void UpdateUI(int col, int row, float sx, float sy)
@@ -346,7 +348,15 @@ namespace Game02ToolEditor
             {
                 startX = enemy.col;
                 startY = enemy.row;
-                List<WaveGridItem> tempGridItems = new();
+                var gridItem = gridItems.Find(i => i.col == startX && i.row == startY);
+                var gridECB = Instantiate(ECBItem, formationItem.transform);
+                gridECB.transform.position = gridItem.transform.position;
+                if (gridECB.TryGetComponent(out ECBGrid ecbGrid))
+                {
+                    ecbGrid.GenerateGrid(sizeX, sizeY);
+                    ecbGrid.UpdateUI(sizeX, sizeY, spacingX, spacingY, enemy.enemyPos, gridLayout.cellSize);
+                }
+                /*List<WaveGridItem> tempGridItems = new();
                 for(var x = 0; x < sizeX; x++)
                 {
                     for(var y = 0; y < sizeY; y++)
@@ -373,7 +383,7 @@ namespace Game02ToolEditor
                             gridItem.SetToggleBGColor(enemy.enemyRank);
                         }
                     }
-                }
+                }*/
             }
         }
 
@@ -520,7 +530,15 @@ namespace Game02ToolEditor
                 {
                     startX = enemy.col;
                     startY = enemy.row;
-                    for (var x = 0; x < sizeX; x++)
+                    var gridItem = gridItems.Find(i => i.col == startX && i.row == startY);
+                    var gridECB = Instantiate(ECBItem, formationItem.transform);
+                    gridECB.transform.position = gridItem.transform.position;
+                    if (gridECB.TryGetComponent(out ECBGrid ecbGrid))
+                    {
+                        ecbGrid.GenerateGrid(sizeX, sizeY);
+                        ecbGrid.UpdateUI(sizeX, sizeY, spacingX, spacingY, enemy.enemyPos, gridLayout.cellSize);
+                    }
+                    /*for (var x = 0; x < sizeX; x++)
                     {
                         for (var y = 0; y < sizeY; y++)
                         {
@@ -530,7 +548,7 @@ namespace Game02ToolEditor
                             gridItem.SetUsing(true);
                             gridItem.SetToggleBGColor(enemy.enemyRank);
                         }
-                    }
+                    }*/
                 }
             }
         }

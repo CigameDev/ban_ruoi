@@ -1,6 +1,8 @@
 using com.ootii.Messages;
+using Game02ToolEditor;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class GenTrapEnemy : MonoBehaviour
@@ -18,8 +20,11 @@ public class GenTrapEnemy : MonoBehaviour
     [SerializeField] Transform objectPool;
     [SerializeField] float delayTimeGenTrap;
     [SerializeField] int countSpawnTrap;
+    public int numberOfPosition = 10;
 
+    public int level;
 
+    private List<TrapInWave> _trapsInWave;
 
     private int idTrapSpawn;
 
@@ -27,12 +32,13 @@ public class GenTrapEnemy : MonoBehaviour
     {
         Instance = this;
     }
+
     private void OnEnable()
     {
-        SetIDTrapSpawn(2);
-        RandomPositionTrap();
+        //SetIDTrapSpawn(2);
+        //RandomPositionTrap();
         countTrapDestroy = 0;
-        StartCoroutine(GenTrap());
+        //StartCoroutine(GenTrap());
     }
 
     public void RandomPositionTrap()//sau khong dung nua
@@ -84,21 +90,62 @@ public class GenTrapEnemy : MonoBehaviour
         {
             countTrapDestroy = 0;
             this.gameObject.SetActive(false);
-            Debug.Log("Ket thuc wave trap");
+            level++;
+            MessageDispatcher.SendMessage(this, EventsMessages.PLAY_WAVE_END, level, 1f);
         }    
     }
 
   
     private IEnumerator GenTrap()
     {
-        yield return new WaitForSeconds(2f);
-        var trap = listTrap.enemies[idTrapSpawn].prefab;
-        for(int i =0; i < countSpawnTrap; i++)
+        var firstTrap = _trapsInWave[0];
+        yield return new WaitForSeconds(firstTrap.delay);
+        var trap = firstTrap.trap.prefab;
+        if (trap.TryGetComponent(out TrapBase trapComp))
         {
-            yield return new WaitForSeconds(delayTimeGenTrap);
-
+            trapComp.SetSpeed(firstTrap.moveSpeed);
+        }
+        for (int i =0; i < firstTrap.numberOfTraps; i++)
+        {
+            yield return new WaitForSeconds(firstTrap.spawnInterval);
             trap.Spawn(objectPool, listPosTrap[i]);
         }
     }    
 
+    public void SetTrapData(List<TrapInWave> trapsInWave, int lv)
+    {
+        level = lv;
+        _trapsInWave = trapsInWave.OrderBy(t => t.delay).ToList();
+        var firstTrap = _trapsInWave[0];
+        countSpawnTrap = firstTrap.numberOfTraps;
+        listPosTrap.Clear();
+        var random = new System.Random();
+        for (int i = 0; i < firstTrap.numberOfTraps; i++)
+        {
+            var point = GetPositionOnScreen(firstTrap.position);
+            if (firstTrap.position == -1)
+            {
+                int trapIndex = random.Next(0, 9);
+                point = GetPositionOnScreen(trapIndex);
+            }
+            listPosTrap.Add(point);
+        }
+        
+        StartCoroutine(GenTrap());
+    }
+
+    private Vector2 GetPositionOnScreen(int index)
+    {
+        Vector2 screenSize;
+        Vector3 cameraPos;
+        cameraPos = Camera.main.transform.position;
+        screenSize.x = Vector2.Distance(Camera.main.ScreenToWorldPoint(new Vector2(0f, 0f)), Camera.main.ScreenToWorldPoint(new Vector2(Screen.width, 0f))) * 0.5f;
+        screenSize.y = Vector2.Distance(Camera.main.ScreenToWorldPoint(new Vector2(0f, 0f)), Camera.main.ScreenToWorldPoint(new Vector2(0f, Screen.height))) * 0.5f;
+        Camera camera = Camera.main;
+        float halfHeight = camera.orthographicSize;
+        float width = halfHeight*2 * camera.aspect;
+        var cellWidth = width / numberOfPosition;
+        var pos = new Vector2(-width/2 + (index * cellWidth + cellWidth/2), cameraPos.y + screenSize.y + 1f);
+        return pos;
+    }
 }

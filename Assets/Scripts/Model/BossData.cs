@@ -47,6 +47,20 @@ public class EnemyData
     public float damage;
     public EnemyType enemyType;
     public EnemyRank enemyRank;
+
+    public EnemyData Clone(EnemyData newEnemy)
+    {
+        newEnemy.id = id;
+        newEnemy.name = name;
+        newEnemy.prefab = prefab;
+        newEnemy.avatar = avatar;
+        newEnemy.isBoss = isBoss;
+        newEnemy.hp = hp;
+        newEnemy.damage = damage;
+        newEnemy.enemyType = enemyType;
+        newEnemy.enemyRank = enemyRank;
+        return newEnemy;
+    }
 }
 
 

@@ -66,6 +66,9 @@ namespace Game02ToolEditor
                     case EnemyColor.yellow:
                         toggle.graphic.color = Color.yellow;
                         break;
+                    case EnemyColor.purple:
+                        toggle.graphic.color = Color.magenta;
+                        break;
                 }
 
             }
@@ -199,11 +202,14 @@ namespace Game02ToolEditor
                         case EnemyColor.yellow:
                             toggle.graphic.color = Color.yellow;
                             break;
+                        case EnemyColor.purple:
+                            toggle.graphic.color = Color.magenta;
+                            break;
                     }
                 }
                 if(cell.enemyRank == EnemyRank.Elite)
                 {
-                    toggle.graphic.color = Color.magenta;
+                    toggle.graphic.color = Color.cyan;
                 }
                 if(cell.enemyRank == EnemyRank.Champion)
                 {

@@ -12,6 +12,7 @@ namespace Game02ToolEditor.Wave {
     public class WaveManager : MonoBehaviour
     {
         public static WaveManager Instance { get; private set; }
+        [SerializeField] private bool isTrap;
         [SerializeField] private PreviewPath previewPathPanel;
         [SerializeField] private ListPath listPath;
         [SerializeField] private ListFormation listFormation;
@@ -39,6 +40,7 @@ namespace Game02ToolEditor.Wave {
 
         [SerializeField] private Button btnPreview;
         [SerializeField] private Button btnHideUI;
+        
 
         public Waves _waves { get; private set; }
         private WaveData _waveData;
@@ -64,6 +66,7 @@ namespace Game02ToolEditor.Wave {
             EventDispatcher.AddListener(EventMessages.UPDATE_PATH_IN_WAVE, OnUpdatePathFromUI);
             EventDispatcher.AddListener(EventMessages.UPDATE_ATTACK_PARTERN_IN_WAVE, OnUpdateAtkPartern);
             EventDispatcher.AddListener(EventMessages.UPDATE_FORMATION_IN_WAVE, OnUpdateFormation);
+            EventDispatcher.AddListener(EventMessages.UPDATE_TRAP_IN_WAVE, OnUpdateTrap);
             StartCoroutine("LoadData");
             
             if (btnSave != null) btnSave.onClick.AddListener(OnSaveClicked);
@@ -156,6 +159,11 @@ namespace Game02ToolEditor.Wave {
 
         private void SaveWaveData()
         {
+            if (isTrap)
+            {
+                _waveData.isTrap = true;
+                return;
+            }
             _waveData.reinforcement = int.Parse(inputReinforcement.text);
             _waveData.reinfocementTime = float.Parse(inputReinforcementTime.text);
             _waveData.isPre = toggleIsPre.isOn;
@@ -196,6 +204,12 @@ namespace Game02ToolEditor.Wave {
         {
             List<FormationInWave> formations = (List<FormationInWave>)data;
             _waveData.formations = formations;
+        }
+
+        private void OnUpdateTrap(object data)
+        {
+            List<TrapInWave> traps = (List<TrapInWave>)data;
+            _waveData.listTraps = traps;
         }
 
         private void UpdateUIWithData(WaveData wave)

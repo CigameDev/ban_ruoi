@@ -8,6 +8,7 @@ using System.Linq;
 using com.ootii.Messages;
 using Newtonsoft.Json;
 using DG.Tweening;
+using Spine.Unity;
 
 public class GenEnemy : MonoBehaviour
 {
@@ -48,6 +49,8 @@ public class GenEnemy : MonoBehaviour
 	public bool isEditPath;
 
 	public bool isEditWave;
+
+	public GenTrapEnemy genTrap;
 
 	private int waveCount = 0;
 
@@ -192,6 +195,14 @@ public class GenEnemy : MonoBehaviour
                 }
 				if(!path.isMinions) StartCoroutine(SetupEnemyPreview(path));
 			}
+            if (genTrap != null)
+            {
+				genTrap.gameObject.SetActive(waveData.isTrap);
+                if (waveData.isTrap)
+                {
+					genTrap.SetTrapData(waveData.listTraps, level);
+                }
+            }
 		}
 			
 	}
@@ -695,26 +706,29 @@ public class GenEnemy : MonoBehaviour
 
 	private void SetEnemyColor(GameObject enemyObj, EnemyColor enemyColor)
     {
-		var enemyRenderer = enemyObj.GetComponent<SpriteRenderer>();
-		var enemyMeshRenderer = enemyObj.GetComponentInChildren<MeshRenderer>();
-		if(enemyRenderer != null)
-        {
-            switch (enemyColor)
-            {
+		var enemySkeleton = enemyObj.GetComponentInChildren<SkeletonMecanim>();
+
+		if (enemySkeleton != null)
+		{
+			switch (enemyColor)
+			{
 				case EnemyColor.red:
-					enemyRenderer.color = Color.red;
+					enemySkeleton.Skeleton.SetSkin("RED");
 					break;
 				case EnemyColor.green:
-					enemyRenderer.color = Color.green;
+					enemySkeleton.Skeleton.SetSkin("GREEN");
 					break;
 				case EnemyColor.blue:
-					enemyRenderer.color = Color.blue;
+					enemySkeleton.Skeleton.SetSkin("BLUE");
 					break;
 				case EnemyColor.yellow:
-					enemyRenderer.color = Color.yellow;
+					enemySkeleton.Skeleton.SetSkin("YELLOW");
+					break;
+				case EnemyColor.purple:
+					enemySkeleton.Skeleton.SetSkin("PURPLE");
 					break;
 			}
-        }
+		}
 	}
 
 	public Vector3 GetGridCellPosition(int col, int row)

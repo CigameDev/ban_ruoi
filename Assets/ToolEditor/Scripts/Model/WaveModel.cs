@@ -52,6 +52,8 @@ namespace Game02ToolEditor {
         public bool moveHorizontal;
         public bool moveVertical;
         public DG.Tweening.Ease easing;
+        public bool isTrap;
+        public List<TrapInWave> listTraps;
         public void CopyTo(WaveData newWave) {
             newWave.paths = paths;
             newWave.formations = formations;
@@ -67,6 +69,7 @@ namespace Game02ToolEditor {
             newWave.moveHorizontal = moveHorizontal;
             newWave.moveVertical = moveVertical;
             newWave.easing = easing;
+            newWave.isTrap = isTrap;
         }
     }
 
@@ -141,7 +144,8 @@ namespace Game02ToolEditor {
         red,
         green,
         blue,
-        yellow
+        yellow,
+        purple
     }
 
     [Serializable]
@@ -151,5 +155,18 @@ namespace Game02ToolEditor {
         public string enemyPos;
         public EnemyType enemyType;
         public EnemyRank enemyRank;
+    }
+
+    [Serializable]
+
+    public class TrapInWave
+    {
+        public int index;
+        public EnemyData trap;
+        public int numberOfTraps;
+        public int position;
+        public float delay;
+        public float moveSpeed;
+        public float spawnInterval;
     }
 }

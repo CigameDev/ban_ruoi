@@ -389,6 +389,7 @@ MonoBehaviour:
   planeSettings: {fileID: 0}
   bossSettings: {fileID: 0}
   s_ListEnemies: {fileID: 0}
+  s_ListTraps: {fileID: 0}
   enemyRankSettings: {fileID: 0}
   isResumeGame: 0
 --- !u!224 &79987311
@@ -1975,6 +1976,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b205bc322674eda4ba451d7a1591eeaa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isTrap: 0
   previewPathPanel: {fileID: 0}
   listPath: {fileID: 0}
   listFormation: {fileID: 0}
@@ -10185,6 +10187,7 @@ MonoBehaviour:
   objectPool: {fileID: 1790484075583713868}
   delayTimeGenTrap: 3
   countSpawnTrap: 10
+  level: 0
 --- !u!4 &1787420685
 Transform:
   m_ObjectHideFlags: 0
@@ -14641,6 +14644,7 @@ MonoBehaviour:
       laserSweepSpeed: 0
   countShot: 0
   damage: 0
+  aimingLine: {fileID: 0}
   _Angle: 0
   _BetweenDelay: 0.15
 --- !u!114 &1790484077429207919 stripped
@@ -15305,6 +15309,7 @@ MonoBehaviour:
       laserSweepSpeed: 0
   countShot: 0
   damage: 0
+  aimingLine: {fileID: 0}
   _Angle: 0
   _BetweenDelay: 0.15
 --- !u!114 &1790484077429207954
@@ -15983,6 +15988,7 @@ MonoBehaviour:
       laserSweepSpeed: 0
   countShot: 0
   damage: 0
+  aimingLine: {fileID: 0}
   _Angle: 0
   _BetweenDelay: 0.15
 --- !u!114 &1790484077429207968
@@ -16073,6 +16079,7 @@ MonoBehaviour:
     groupName: 
   isEditPath: 0
   isEditWave: 0
+  genTrap: {fileID: 1787420684}
 --- !u!114 &1790484077429207973
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -16330,6 +16337,7 @@ MonoBehaviour:
       laserSweepSpeed: 0
   countShot: 0
   damage: 0
+  aimingLine: {fileID: 0}
   _Angle: 0
   _BetweenDelay: 0.15
 --- !u!114 &1790484077429207998
@@ -16473,6 +16481,7 @@ MonoBehaviour:
     groupName: 
   isEditPath: 0
   isEditWave: 0
+  genTrap: {fileID: 0}
 --- !u!114 &1790484077429208004
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17178,6 +17187,7 @@ MonoBehaviour:
       laserSweepSpeed: 0
   countShot: 0
   damage: 0
+  aimingLine: {fileID: 0}
   _WayNum: 5
   _CenterAngle: 0
   _BetweenAngle: 5
@@ -17498,6 +17508,7 @@ MonoBehaviour:
       laserSweepSpeed: 0
   countShot: 0
   damage: 0
+  aimingLine: {fileID: 0}
   _Angle: 0
   _BetweenDelay: 0.15
 --- !u!114 &1790484077429208039
@@ -17552,6 +17563,7 @@ MonoBehaviour:
       laserSweepSpeed: 0
   countShot: 0
   damage: 0
+  aimingLine: {fileID: 0}
   _Angle: 0
   _BetweenDelay: 0.15
 --- !u!114 &1790484077429208041

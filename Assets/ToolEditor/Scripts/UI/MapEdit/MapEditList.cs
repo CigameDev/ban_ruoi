@@ -13,6 +13,7 @@ namespace Game02ToolEditor
         [SerializeField] private Transform mapEditContainer;
         [SerializeField] private Button btnAddWave;
         [SerializeField] private Button btnSave;
+        [SerializeField] private Button btnAddWaveTrap;
 
         private List<MapEditItem> mapItems = new();
         private MapData _map;
@@ -30,6 +31,7 @@ namespace Game02ToolEditor
             }
             btnAddWave.onClick.AddListener(OnAddNewWaveClicked);
             btnSave.onClick.AddListener(OnSaveClicked);
+            btnAddWaveTrap.onClick.AddListener(OnWaveTrapClicked);
         }
 
         IEnumerator WaitWaveLoaded()
@@ -95,6 +97,11 @@ namespace Game02ToolEditor
             WaveManager.Instance.SetWavesData(_listWaves);
             WaveManager.Instance.Save();
             SceneManager.LoadScene("MapScene");
+        }
+
+        public void OnWaveTrapClicked()
+        {
+            MapManager.Instance.AddNewWave(true);
         }
     }
 }

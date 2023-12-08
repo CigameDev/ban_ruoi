@@ -18,7 +18,7 @@ public class RunAnimationAction : Action
     public float duration;
     public bool loop;
     public bool waitDurationEnd;
-
+    public bool hasAimingPhase;
     private bool isAnimFinish;
     [Header("Shared Variable")]
     public SharedFloat atkDuration;
@@ -90,7 +90,15 @@ public class RunAnimationAction : Action
         {
             isShooting = true;
             shooting.SetValue(true);
-            bossController.StartShot();
+            
+            if (hasAimingPhase)
+            {
+                bossController.StartShotAfterAim();
+            }
+            else
+            {
+                bossController.StartShot();
+            }
         }
     }
 

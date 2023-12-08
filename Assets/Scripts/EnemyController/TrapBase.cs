@@ -28,10 +28,16 @@ public class TrapBase : MonoBehaviour
     protected void OnEnable()
     {
         _Hp = maxHp;
-        speed += UnityEngine.Random.Range(-0.3f, 0.3f);
+        //speed += UnityEngine.Random.Range(-0.3f, 0.3f);
         scale = localScale * (1 + UnityEngine.Random.Range(-0.2f, 0.1f));
         this.gameObject.transform.localScale = Vector3.one * scale;
     }
+
+    public void SetSpeed(float s)
+    {
+        speed = s;
+    }
+
     private void Update()
     {
         Move();

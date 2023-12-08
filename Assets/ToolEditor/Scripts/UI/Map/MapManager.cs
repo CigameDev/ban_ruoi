@@ -146,12 +146,19 @@ namespace Game02ToolEditor
             _waveData = wave;
         }
 
-        public void AddNewWave()
+        public void AddNewWave(bool trapWave = false)
         {
             var lastId = !string.IsNullOrEmpty(_maps.curWaveId.ToString()) ? _maps.curWaveId : -1;
             _waveData = new WaveData();
             _waveData.id = ++lastId;
-            SceneManager.LoadScene("WaveScene");
+            if (trapWave)
+            {
+                SceneManager.LoadScene("WaveTrapScene");
+            } else
+            {
+                SceneManager.LoadScene("WaveScene");
+            }
+            
         }
 
         public void SaveWaveToMap(WaveData wave)

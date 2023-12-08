@@ -43,11 +43,17 @@ namespace Game02ToolEditor
             inputGroupId.text = $"{wave.waveGroup}";
             inputHPMul.text = $"{wave.hpMul}";
             inputDmgMul.text = $"{wave.dmgMul}";
+            ReadWaveData();
         }
 
         void OnEditClicked()
         {
             MapManager.Instance.SetCurWaveData(_wave);
+            if (_wave.isTrap)
+            {
+                SceneManager.LoadScene("WaveTrapScene");
+                return;
+            }
             SceneManager.LoadScene("WaveScene");
         }
 
@@ -79,6 +85,19 @@ namespace Game02ToolEditor
             _wave.hpMul = float.Parse(inputHPMul.text);
             _wave.waveGroup = int.Parse(inputGroupId.text);
             panelUI.UpdateWaveData(_wave);
+        }
+
+        void ReadWaveData()
+        {
+            if (_wave.isTrap)
+            {
+                txtWaveId.text += $" - Trap";
+            }
+            var findPath = _wave.paths.Find(p => p.isBoss);
+            if(findPath != null)
+            {
+                txtWaveId.text += $" - Boss";
+            }
         }
     }
 }

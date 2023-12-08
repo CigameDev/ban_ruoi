@@ -13,6 +13,7 @@ namespace Game02ToolEditor.Wave
         [SerializeField] private Toggle toggleBlue;
         [SerializeField] private Toggle toggleGreen;
         [SerializeField] private Toggle toggleYellow;
+        [SerializeField] private Toggle togglePurple;
 
         public EnemyColor curColor = EnemyColor.none;
 
@@ -23,6 +24,7 @@ namespace Game02ToolEditor.Wave
             toggleBlue.onValueChanged.AddListener((bool isOn) => { if (isOn) curColor = EnemyColor.blue; else curColor = EnemyColor.none; });
             toggleGreen.onValueChanged.AddListener((bool isOn) => { if (isOn) curColor = EnemyColor.green; else curColor = EnemyColor.none; });
             toggleYellow.onValueChanged.AddListener((bool isOn) => { if (isOn) curColor = EnemyColor.yellow; else curColor = EnemyColor.none; });
+            togglePurple.onValueChanged.AddListener((bool isOn) => { if (isOn) curColor = EnemyColor.purple; else curColor = EnemyColor.none; });
         }
 
     }
