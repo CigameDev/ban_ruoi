@@ -11,12 +11,10 @@ public class CardItem : MonoBehaviour
     [SerializeField] Image abilityIcon;
     [SerializeField] TMP_Text abilityName;
     [SerializeField] TMP_Text abilityDes;
-    [SerializeField] Button btnSelect;
 
-    [SerializeField] TextMeshProUGUI detailAbilityName;
-    [SerializeField] TextMeshProUGUI detailAbilityDescription;
 
-    private Image imageIcon;
+    private Button btnSelect;
+
 
     private GameObject iconMoveToPlane;
 
@@ -29,10 +27,11 @@ public class CardItem : MonoBehaviour
     private void Awake()
     {
         cardPanel = GetComponentInParent<CardPanel>();
+        btnSelect = GetComponent<Button>();
     }
     private void Start()
     {
-        imageIcon = this.transform.GetChild(0).GetComponentInChildren<Image>();
+        //imageIcon = this.transform.GetChild(1).GetComponentInChildren<Image>();
 
         btnSelect.onClick.AddListener(OnSelected);
 
@@ -47,11 +46,10 @@ public class CardItem : MonoBehaviour
 
         if(item.imageSprite != null)
         {
-            imageIcon.sprite = item.imageSprite;
+            //imageIcon.sprite = item.imageSprite;
+            abilityIcon.sprite = item.imageSprite;
         }
 
-        detailAbilityName.text = item.name;
-        detailAbilityDescription.text = item.description;
     }
 
     private void OnSelected()
@@ -59,7 +57,8 @@ public class CardItem : MonoBehaviour
         UIManager.Instance.SetPlayerControll(true);
         Manager.Instance.UpdateSelectedAbilities(_item);
 
-        iconMoveToPlane = Instantiate(imageIcon.gameObject, imageIcon.transform);
+        //iconMoveToPlane = Instantiate(imageIcon.gameObject, imageIcon.transform);
+        iconMoveToPlane = Instantiate(abilityIcon.gameObject, abilityIcon.transform);
         iconMoveToPlane.transform.parent = canvasTransform;
         cardPanel.HideCardPanel();
         
@@ -80,7 +79,6 @@ public class CardItem : MonoBehaviour
         }
         MessageDispatcher.SendMessage(EventsMessages.PLAY_WAVE_START, 1f);
 
-        //VfxManager.instance.PlayGetAbilityVfx(UIManager.Instance.player.GetPlanePosition());
         VfxManager.instance.SpawnAbilityVfx(UIManager.Instance.player.GetPlanePosition());
 
         UIManager.Instance.ShakeScreen(0.02f, 0.5f);

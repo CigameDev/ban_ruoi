@@ -38,7 +38,7 @@ public class HPPlaneManager : MonoBehaviour
     {
         if (percentHP <= 0) percentHP = 0;
 
-        if(percentHP >= 0.3f)
+        if(percentHP >= 0.15f)
         {
             ShowHPStrong(true);
             //gameObjectHP.transform.localScale = new Vector3(percentHP, 1, 1);
@@ -47,6 +47,7 @@ public class HPPlaneManager : MonoBehaviour
         else
         {
             ShowHPStrong(false);
-        }    
+            gameObjectHPWeak.transform.DOScaleX(percentHP, 0.1f).SetEase(Ease.OutQuad);
+        }
     }    
 }

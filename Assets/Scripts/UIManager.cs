@@ -92,6 +92,8 @@ public class UIManager : MonoBehaviour
 	public GameObject hpEnemy;
 
 	public GameObject warningPanel;
+
+	[SerializeField] GameObject clearImage;
     //public Admobs admob;
 
     public static UIManager Instance
@@ -615,5 +617,10 @@ public class UIManager : MonoBehaviour
 	public void ShowWarningPanel(bool isShow)
 	{
 		warningPanel.SetActive(isShow);
+	}	
+
+	public void ShowClearImage()
+	{
+		clearImage.SetActive(true);
 	}	
 }
