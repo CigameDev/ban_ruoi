@@ -100,7 +100,8 @@ public class GenTrapEnemy : MonoBehaviour
     {
         var firstTrap = _trapsInWave[0];
         yield return new WaitForSeconds(firstTrap.delay);
-        var trap = firstTrap.trap.prefab;
+        var trapData = listTrap.enemies.Find(t => t.id == firstTrap.trap.id);
+        var trap = firstTrap.trap.prefab != null ? firstTrap.trap.prefab : trapData.prefab;
         if (trap.TryGetComponent(out TrapBase trapComp))
         {
             trapComp.SetSpeed(firstTrap.moveSpeed);

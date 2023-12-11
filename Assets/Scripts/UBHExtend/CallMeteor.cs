@@ -94,6 +94,7 @@ public class CallMeteor : UbhBaseShot
 				{
 					break;
 				}
+				_Angle = GetZangleFromTwoPosition(spawnPoint, _TargetTransform.position);
 				ShotBullet(bullet, _BulletSpeed, _Angle);
 				AutoReleaseBulletGameObject(bullet.gameObject);
 			}
