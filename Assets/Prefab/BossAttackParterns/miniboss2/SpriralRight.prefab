@@ -47,14 +47,14 @@ MonoBehaviour:
   _BulletPrefab: {fileID: 1790484075533382555, guid: 676c03e918353454990ffa951409e5ec, type: 3}
   _repeat: 0
   _BulletNum: 100
-  _BulletSpeed: 2
-  _AccelerationSpeed: 0
+  _BulletSpeed: 3
+  _AccelerationSpeed: -0.15
   _AccelerationTurn: 0
   _UsePauseAndResume: 0
   _PauseTime: 0
   _ResumeTime: 0
   _InitialPooling: 0
-  _UseAutoRelease: 0
+  _UseAutoRelease: 1
   _AutoReleaseTime: 10
   _CallbackReceiver: {fileID: 0}
   _CallbackMethod: 
@@ -81,9 +81,12 @@ MonoBehaviour:
       missileSpeed: 0
       aimTime: 0
       laserDuration: 0
-      laserSweepSpeed: 0
+      laserSweapSpeed: 0
+      laserSweapStartAngle: -45
+      laserSweapEndAngle: 15
   countShot: 0
   damage: 0
+  aimingLine: {fileID: 0}
   _StartAngle: 0
   _ShiftAngle: -6
   _BetweenDelay: 0.01
@@ -166,6 +169,8 @@ MonoBehaviour:
       missileSpeed: 0
       aimTime: 0
       laserDuration: 0
-      laserSweepSpeed: 0
+      laserSweapSpeed: 0
+      laserSweapStartAngle: -45
+      laserSweapEndAngle: 15
   allowShot: 0
   isEnemy: 0
