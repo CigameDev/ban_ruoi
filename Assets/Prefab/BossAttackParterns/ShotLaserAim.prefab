@@ -79,7 +79,9 @@ MonoBehaviour:
       missileSpeed: 0
       aimTime: 0
       laserDuration: 0
-      laserSweepSpeed: 0
+      laserSweapSpeed: 0
+      laserSweapStartAngle: -45
+      laserSweapEndAngle: 15
   allowShot: 0
   isEnemy: 0
 --- !u!1 &8046564426689184400
@@ -127,7 +129,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c2f0b7d94a053fa4ead0cb7c0bd54b06, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _BulletPrefab: {fileID: 1790484075533382555, guid: 97c616fcb3a340d4a8a12e70c7729c61, type: 3}
+  _BulletPrefab: {fileID: 7804465453814468892, guid: bf67742dc614e454d83baee3c982ae3c, type: 3}
   _repeat: 3
   _BulletNum: 1
   _BulletSpeed: 5
@@ -164,7 +166,9 @@ MonoBehaviour:
       missileSpeed: 0
       aimTime: 0
       laserDuration: 0
-      laserSweepSpeed: 0
+      laserSweapSpeed: 0
+      laserSweapStartAngle: -45
+      laserSweapEndAngle: 15
   countShot: 0
   damage: 0
   aimingLine: {fileID: 2606207838559465580}
@@ -177,6 +181,8 @@ MonoBehaviour:
   aimTime: 0.7
   lockTime: 0.3
   boss: {fileID: 0}
+  stopLaser: 0.5
+  shotLaser: 1
 --- !u!1001 &6901063753834696371
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -226,6 +232,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4727410711115281170, guid: ad25011952fc45148ba2acc64dd0b0e8, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6173510335971234977, guid: ad25011952fc45148ba2acc64dd0b0e8, type: 3}
+      propertyPath: isReflect
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8930247542240247519, guid: ad25011952fc45148ba2acc64dd0b0e8, type: 3}

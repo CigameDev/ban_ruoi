@@ -25,13 +25,15 @@ public class BossAtkPartern
     public int id;
     public string parternName;
     public float offTime;
-    public float duration;
     public float hpThreshHold;
     public int Weight;
     public GameObject prefab;
     public PhaseName phase;
     public bool aming;
     public ShotCtrlSetting shotCtrlSetting;
+    [Header("Summon Obj Stats")]
+    [Range(0, 100)]
+    public float hpMul;
 }
 
 [Serializable] 
