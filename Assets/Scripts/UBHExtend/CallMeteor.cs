@@ -89,7 +89,12 @@ public class CallMeteor : UbhBaseShot
 				var randomX = UnityEngine.Random.Range(-camHeight/2, camHeight/2);
 				var spawnPoint = new Vector3(randomX, camHeight + 1.5f, 0);
 				UbhBullet bullet = GetBullet(spawnPoint, base.transform.rotation);
-				
+				if(bullet.TryGetComponent(out EnemyController enemy) && bossAtkPartern != null && bossAtkPartern.id > 0)
+                {
+					var boss = UbhUtil.FindInParents<BossController>(ShotCtrl.gameObject);
+					var hp = (bossAtkPartern.hpMul / 100) * boss.maxHp;
+					enemy.SetHPMax(hp);
+				}
 				if (bullet == null)
 				{
 					break;

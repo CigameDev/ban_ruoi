@@ -925,6 +925,13 @@ public class EnemyController : BaseEnemy
 		_Hp = maxHp * HpMul;
 	}
 
+	public void SetHPMax(float hp)
+    {
+		maxHp = hp;
+		_Hp = maxHp;
+
+	}
+
 	private void EnemyIdle()
     {
 		ChangeState(idleState);

@@ -70,6 +70,9 @@ public class BossController : MonoBehaviour
 	[Header("Behaviour tree")]
 	public BehaviorTree behaviorTree;
 
+	[Header("List Attack Parterns")]
+	public List<UbhShotCtrl> listShotCtrl;
+
 	private Vector3 targetOriginPos;
 
 	private List<UbhShotCtrl> listShotCtrls = new();
@@ -83,6 +86,7 @@ public class BossController : MonoBehaviour
 
 	private SkeletonAnimation skeletonAnimation;
 	private Vector3 meshOriginalPos = Vector3.zero;
+
 
 	private void Awake()
 	{
@@ -407,11 +411,13 @@ public class BossController : MonoBehaviour
 
 		for (var i = 0; i < bossData.listAtkParterns.Count; i++)
 		{
-			var parternObj = Instantiate(bossData.listAtkParterns[i].prefab, transform);
-			var shotCtrl = parternObj.GetComponent<UbhShotCtrl>();
+			//var parternObj = Instantiate(bossData.listAtkParterns[i].prefab, transform);
+			//var shotCtrl = parternObj.GetComponent<UbhShotCtrl>();
+			var atkPartern = bossData.listAtkParterns[i];
+			var shotCtrl = listShotCtrl.Find(sCtrl => sCtrl.atkParternId == atkPartern.id && sCtrl.phase == atkPartern.phase);
 			shotCtrl.weight = bossData.listAtkParterns[i].Weight;
 			shotCtrl.phase = bossData.listAtkParterns[i].phase;
-			shotCtrl.atkParternId = bossData.listAtkParterns[i].id;
+			//shotCtrl.atkParternId = bossData.listAtkParterns[i].id;
 			shotCtrl.bossAtkPartern = bossData.listAtkParterns[i];
 			shotCtrl.isEnemy = true;
 			var shotCtrlSetting = bossData.listAtkParterns[i].shotCtrlSetting;
@@ -426,12 +432,6 @@ public class BossController : MonoBehaviour
 			shotCtrl._ShotList[0]._ShotObj._BulletNum = shotCtrlSetting.bulletNumb;
 			shotCtrl._ShotList[0]._ShotObj._BulletSpeed = shotCtrlSetting.bulletSpeed;
 			listShotCtrls.Add(shotCtrl);
-			var baseShot = parternObj.GetComponentInChildren<UbhBaseShot>();
-			if (baseShot != null)
-			{
-				baseShot._CallbackReceiver = gameObject;
-				//baseShot._CallbackMethod = nameof(BossStopShot);
-			}
 		}
 	}
 

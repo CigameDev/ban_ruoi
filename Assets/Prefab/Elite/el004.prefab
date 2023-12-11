@@ -175,7 +175,7 @@ GameObject:
   - component: {fileID: 2289776774239844869}
   - component: {fileID: 7724813533555403110}
   m_Layer: 10
-  m_Name: EL004
+  m_Name: el004
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -352,6 +352,8 @@ MonoBehaviour:
     moveHorizontal: 0
     moveVertical: 0
     easing: 0
+    isTrap: 0
+    listTraps: []
   inFormation: 0
   isAttaking: 0
   skeletonAnimation: {fileID: 0}
@@ -461,6 +463,7 @@ MonoBehaviour:
   meshRenderer: {fileID: 6027847350185243393}
   spriteRenderer: {fileID: 0}
   behaviorTree: {fileID: 2289776774239844869}
+  listShotCtrl: []
   curShotCtrl: {fileID: 0}
   isEliteEnemy: 1
   powerVfx: {fileID: 0}

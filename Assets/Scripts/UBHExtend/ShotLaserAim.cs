@@ -20,6 +20,10 @@ public class ShotLaserAim : UbhLinearShot
 
 	public BossController boss;
 
+	public float stopLaser = 0.5f;
+
+	public bool shotLaser;
+
 	private float frameCount = 0;
 
 	private bool stillAim;
@@ -115,7 +119,13 @@ public class ShotLaserAim : UbhLinearShot
 
 	public override void ShootAfterAim()
     {
-		base.Shot();
+        if (shotLaser)
+        {
+			StartCoroutine(ShotLaserCoroutine()); // shot Laser
+		} else
+        {
+			base.Shot(); // shot bullet
+        }
 		countShot++;
 		if (_repeat > 0 && countShot == _repeat)
 		{
@@ -123,6 +133,53 @@ public class ShotLaserAim : UbhLinearShot
 			aimingLine.SetActive(false);
 			base.TriggerCallback();
 			return;
+		}
+	}
+
+	private IEnumerator ShotLaserCoroutine()
+	{
+		if (_BulletNum <= 0 || _BulletSpeed <= 0f)
+		{
+			UnityEngine.Debug.LogWarning("Cannot shot because BulletNum or BulletSpeed is not set.");
+		}
+		else
+		{
+			if (_Shooting)
+			{
+				yield break;
+			}
+			_Shooting = true;
+
+			for (int i = 0; i < _BulletNum; i++)
+			{
+				if (0 < i && 0f < _BetweenDelay)
+				{
+					yield return StartCoroutine(UbhUtil.WaitForSeconds(_BetweenDelay));
+				}
+				UbhBullet bullet = GetBullet(base.transform.position, base.transform.rotation);
+				if (bullet == null)
+				{
+					break;
+				}
+				bullet.transform.SetParent(transform);
+				var laser = bullet.GetComponent<LaserReflect>();
+				laser.transform.SetEulerAnglesZ(_Angle);
+				/*var dmg = bossAtkPartern.shotCtrlSetting.dmgMultiply * damage;
+				laser.UpdatePower(dmg);*/
+				laser.gameObject.SetActive(true);
+				//laser.actvieLaser();
+				//ShotBullet(bullet, _BulletSpeed, _Angle);
+				AutoReleaseBulletGameObject(bullet.gameObject);
+				yield return new WaitForSeconds(stopLaser);
+				//laser.Reset();
+				laser.gameObject.SetActive(value: false);
+			}
+			FinishedShot();
+			if (bossAtkPartern != null && bossAtkPartern.offTime > 0)
+			{
+				yield return new WaitForSeconds(bossAtkPartern.offTime);
+			}
+			TriggerCallback();
 		}
 	}
 }

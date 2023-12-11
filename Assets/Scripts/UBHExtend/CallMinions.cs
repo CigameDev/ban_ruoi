@@ -33,7 +33,13 @@ public class CallMinions : UbhBaseShot
 				yield break;
 			}
 			_Shooting = true;
-			MessageDispatcher.SendMessage(EventsMessages.CALL_MINIONS);
+			if (bossAtkPartern != null && bossAtkPartern.id > 0)
+			{
+				var boss = UbhUtil.FindInParents<BossController>(ShotCtrl.gameObject);
+				var hp = (bossAtkPartern.hpMul / 100) * boss.maxHp;
+				MessageDispatcher.SendMessage(this,EventsMessages.CALL_MINIONS, hp, 0f);
+			}
+			
 			
 			FinishedShot();
 			if (bossAtkPartern != null && bossAtkPartern.offTime > 0)

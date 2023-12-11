@@ -64,6 +64,7 @@ public class GenEnemy : MonoBehaviour
 
 	private int _reinforcement = 0;
 
+	private float minionHp;
 	public static GenEnemy Instance
 	{
 		get;
@@ -193,6 +194,7 @@ public class GenEnemy : MonoBehaviour
 					path.delayTime = 7f;
 					MessageDispatcher.SendMessage(EventsMessages.WAVE_BOSS_START, 0f);
                 }
+				minionHp = 0;
 				if(!path.isMinions) StartCoroutine(SetupEnemyPreview(path));
 			}
             if (genTrap != null)
@@ -350,7 +352,7 @@ public class GenEnemy : MonoBehaviour
 					enemy._pathData = path.pathData;
 					enemy.UpdateHP(waveData.hpMul);
 					listEnemies.Add(enemy);
-                    
+					if (minionHp > 0) enemy.SetHPMax(minionHp);
 				}
 				totalEnemy--;
 			}
@@ -626,6 +628,7 @@ public class GenEnemy : MonoBehaviour
 
 	public void OnCallMinions(IMessage msg)
     {
+		minionHp = (float)msg.Data;
 		var paths = waveData.paths;
 		DestroyAllMinions();
 		for (var i = 0; i < paths.Count; i++)
