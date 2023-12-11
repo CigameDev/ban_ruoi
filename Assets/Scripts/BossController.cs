@@ -604,5 +604,15 @@ public class BossController : MonoBehaviour
 	{
         explosion.Spawn(base.transform.parent, transform.position);
     }
+	public bool CheckMinionsExist()
+    {
+		var hasMinions = false;
+		var listEnemies = GenEnemy.Instance.GetListEnemies();
 
+		if (listEnemies.Count > 1)
+        {
+			hasMinions = true;
+        }
+		return hasMinions;
+    }
 }

@@ -80,6 +80,19 @@ public class WingBlade : UbhLinearShot
 		if (_repeat > 0 && countShot == _repeat)
 		{
 			countShot = 0;
+			if (bossAnimController != null)
+			{
+				bossAnimController = boss.GetComponentInChildren<Bossmini1AnimController>();
+			}
+			if (!isRightWing)
+			{
+				transform.SetParent(bossAnimController.wing1Left);
+			}
+			else
+			{
+				transform.SetParent(bossAnimController.wing1Right);
+			}
+			transform.localPosition = Vector3.zero;
 		}
 		if (boss == null) boss = UbhUtil.FindInParents<BossController>(gameObject);
 		frameCount = 0;
@@ -88,23 +101,6 @@ public class WingBlade : UbhLinearShot
 		{
 			UnityEngine.Debug.LogWarning("Cannot shot because TargetTransform is not set.");
 			return;
-		}
-		if (countShot == 0)
-		{
-			var boss = UbhUtil.FindInParents<BossController>(gameObject);
-			//boss.BossMove(true);
-			if (bossAnimController != null)
-			{
-				if (!isRightWing)
-				{
-					transform.SetParent(bossAnimController.wing1Left);
-				}
-				else
-				{
-					transform.SetParent(bossAnimController.wing1Right);
-				}
-				transform.localPosition = Vector3.zero;
-			}
 		}
 		
 		//base.Shot(); 
