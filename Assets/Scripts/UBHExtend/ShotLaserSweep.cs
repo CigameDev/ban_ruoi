@@ -48,7 +48,9 @@ public class ShotLaserSweep : UbhBaseShot
 		if (bossAtkPartern != null)
 		{
 			aimTime = bossAtkPartern.shotCtrlSetting.aimTime;
-			sweapSpeed = bossAtkPartern.shotCtrlSetting.laserSweepSpeed;
+			sweapSpeed = bossAtkPartern.shotCtrlSetting.laserSweapSpeed;
+			startAngle = bossAtkPartern.shotCtrlSetting.laserSweapStartAngle;
+			endAngle = bossAtkPartern.shotCtrlSetting.laserSweapEndAngle;
 		}
 
 		enemy = FindInParents<EnemyController>(gameObject);

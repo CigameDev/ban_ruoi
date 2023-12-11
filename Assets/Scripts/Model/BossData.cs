@@ -120,7 +120,9 @@ public class ShotCtrlSetting
     [Header("Laser")]
     public float aimTime;
     public float laserDuration;
-    public float laserSweepSpeed;
+    public float laserSweapSpeed;
+    public float laserSweapStartAngle = -45;
+    public float laserSweapEndAngle = 15;
 }
 
 [Serializable]
