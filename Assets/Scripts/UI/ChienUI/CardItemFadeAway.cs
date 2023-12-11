@@ -1,4 +1,5 @@
 using DG.Tweening;
+using I2.Loc;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -13,11 +14,15 @@ public class CardItemFadeAway : MonoBehaviour
 
     private CanvasGroup canvasGroup;
     private RectTransform rectTransform;
-
+    private Localize localizeName;
+    private Localize localizeDes;
     private void Awake()
     {
         canvasGroup = GetComponent<CanvasGroup>();
         rectTransform = GetComponent<RectTransform>();
+
+        localizeDes = description.transform.GetComponent<Localize>();
+        localizeName = skillName.transform.GetComponent<Localize>();
     }
     private void OnEnable()
     {
@@ -35,8 +40,10 @@ public class CardItemFadeAway : MonoBehaviour
 
     public void SetData(string skillName,string description,Sprite sprite)
     {
-        this.skillName.text = skillName;
-        this.description.text = description;
+        //this.skillName.text = skillName;
+        //this.description.text = description;
+        localizeDes.SetTerm(description);
+        localizeName.SetTerm(skillName);
         iconImage.sprite = sprite;
     }    
 

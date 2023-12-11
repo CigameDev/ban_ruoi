@@ -5,6 +5,7 @@ using UnityEngine.UI;
 using TMPro;
 using com.ootii.Messages;
 using DG.Tweening;
+using I2.Loc;
 
 [RequireComponent(typeof(CanvasGroup))]
 public class CardItem : MonoBehaviour
@@ -25,6 +26,8 @@ public class CardItem : MonoBehaviour
 
     private CardPanel cardPanel;
 
+    private Localize localizeName;
+    private Localize localizeDes;
     private void Awake()
     {
         cardPanel = GetComponentInParent<CardPanel>();
@@ -32,6 +35,9 @@ public class CardItem : MonoBehaviour
         rectTransform = GetComponent<RectTransform>();
 
         iconMoveToPlane = UIManager.Instance.iconMoveToPlane;
+
+        localizeName = abilityName.transform.GetComponent<Localize>();
+        localizeDes = abilityDes.transform.GetComponent<Localize>();
     }
     private void Start()
     {
@@ -44,10 +50,26 @@ public class CardItem : MonoBehaviour
     public void UpdateUI(AbilityItem item)
     {
         _item = item;
-        abilityName.text = item.name;
-        abilityDes.text = item.description;
+        if(localizeName == null)
+        {
+            abilityName.text = item.name;
+            //lay theo ScripableObject
+        }
+        else
+        {
+            //lay theo I2
+            localizeName.SetTerm(item.nameCodeI2 + "_NAME");
+        }
+        if (localizeDes == null)
+        {
+            abilityDes.text = item.description;
+        }
+        else
+        {
+            localizeDes.SetTerm(item.nameCodeI2 + "_DES");
+        }
 
-        if(item.imageSprite != null)
+        if (item.imageSprite != null)
         {
             abilityIcon.sprite = item.imageSprite;
         }
@@ -67,7 +89,8 @@ public class CardItem : MonoBehaviour
 
 
         cardItemFadeAway.gameObject.SetActive(true);
-        cardItemFadeAway.SetData(_item.name, _item.description, _item.imageSprite);
+        //cardItemFadeAway.SetData(_item.name+"_NAME", _item.description+"_DES", _item.imageSprite);
+        cardItemFadeAway.SetData(_item.nameCodeI2+"_NAME", _item.nameCodeI2+"_DES", _item.imageSprite);
         cardItemFadeAway.SetPosition(rectTransform.position);
 
     }
