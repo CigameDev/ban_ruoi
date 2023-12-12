@@ -93,7 +93,9 @@ public class UIManager : MonoBehaviour
 
 	public GameObject warningPanel;
 
+	public IconMoveToPlane iconMoveToPlane;
 	[SerializeField] GameObject clearImage;
+	
     //public Admobs admob;
 
     public static UIManager Instance
@@ -622,5 +624,10 @@ public class UIManager : MonoBehaviour
 	public void ShowClearImage()
 	{
 		clearImage.SetActive(true);
+	}	
+
+	public void ShowIconMoveToPlane(bool isShow)
+	{
+		iconMoveToPlane.gameObject.SetActive(isShow);
 	}	
 }

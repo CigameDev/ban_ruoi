@@ -179,7 +179,7 @@ namespace Game02ToolEditor.Wave {
         private void OnSaveClicked()
         {
             SaveWaveData();
-            var found = _waves.waveDatas.FindIndex(w => w.id == _waveData.id);
+            var found = _waves.waveDatas != null? _waves.waveDatas.FindIndex(w => w.id == _waveData.id): -1;
             if(found > -1)
             {
                 _waves.waveDatas[found] = _waveData;
@@ -188,6 +188,7 @@ namespace Game02ToolEditor.Wave {
                 var newId = MapManager.Instance.GetCurWaveID();
                 newId = !string.IsNullOrEmpty(newId.ToString()) ? newId : -1;
                 _waveData.id = ++newId;
+                if (_waves.waveDatas == null) _waves.waveDatas = new List<WaveData>();
                 _waves.waveDatas.Add(_waveData);
             }
             Save();

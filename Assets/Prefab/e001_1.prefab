@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 1790484075583714327}
   - component: {fileID: 1790484077429208407}
   - component: {fileID: 1790484076489684074}
+  - component: {fileID: -7475036867638676853}
   m_Layer: 10
   m_Name: e001_1
   m_TagString: Enemy
@@ -161,6 +162,27 @@ CircleCollider2D:
   m_Offset: {x: 0, y: 0}
   serializedVersion: 2
   m_Radius: 0.23
+--- !u!50 &-7475036867638676853
+Rigidbody2D:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1790484075533382442}
+  m_BodyType: 1
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDrag: 0
+  m_AngularDrag: 0.05
+  m_GravityScale: 0
+  m_Material: {fileID: 0}
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 4
 --- !u!1 &7785867276434954799
 GameObject:
   m_ObjectHideFlags: 0
@@ -259,7 +281,7 @@ Animator:
   m_GameObject: {fileID: 7785867276434954799}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 40501cb42c172f64694ff67d82ae1663, type: 2}
+  m_Controller: {fileID: 9100000, guid: 8d9b4bc1cc4c6904d8f13de137927cbb, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -322,6 +344,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac23b4f5c9984824db623a269b5b96dc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  enemyObj: {fileID: 1790484075533382442}
 --- !u!1 &8850429565183626983
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,0 +1,53 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+using DG.Tweening;
+using com.ootii.Messages;
+
+
+
+public class IconMoveToPlane : MonoBehaviour
+{
+    private RectTransform rectTransform;
+
+    [SerializeField] Image icon;
+
+    private void Awake()
+    {
+        rectTransform = GetComponent<RectTransform>();
+    }
+    private void OnEnable()
+    {
+        rectTransform.localScale = new Vector3(1, 1, 1);
+        Invoke(nameof(MoveToPlane), 2f);
+    }
+
+    private void MoveToPlane()
+    {
+        rectTransform.DOMove(UIManager.Instance.player.GetPlanePosition(), 0.5f).OnComplete(OnCompleteMoveIcon);
+        rectTransform.DOScale(0.3f, 0.5f);
+    }
+
+    private void OnCompleteMoveIcon()
+    {
+        this.gameObject.SetActive(false);
+
+        MessageDispatcher.SendMessage(EventsMessages.PLAY_WAVE_START, 1f);
+
+        VfxManager.instance.SpawnAbilityVfx(UIManager.Instance.player.GetPlanePosition());
+
+        UIManager.Instance.ShakeScreen(0.02f, 0.5f);
+    }
+
+    public void SetPosition(Vector3 pos)
+    {
+        rectTransform.position = pos;
+    }    
+
+    public void SetSpriteIcon(Sprite sprite)
+    {
+        icon.sprite = sprite;
+    }    
+
+}

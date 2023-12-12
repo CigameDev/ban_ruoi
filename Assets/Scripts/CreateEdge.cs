@@ -39,8 +39,40 @@ public class CreateEdge : MonoBehaviour
 		bottomCollider.gameObject.AddComponent<BoxCollider2D>();
 		rightCollider.gameObject.AddComponent<BoxCollider2D>();
 		leftCollider.gameObject.AddComponent<BoxCollider2D>();
+		topCollider.gameObject.AddComponent<Rigidbody2D>();
+		bottomCollider.gameObject.AddComponent<Rigidbody2D>();
+		rightCollider.gameObject.AddComponent<Rigidbody2D>();
+		leftCollider.gameObject.AddComponent<Rigidbody2D>();
+        if (topCollider.TryGetComponent(out Rigidbody2D topBody))
+        {
+			topBody.mass = 0;
+			topBody.bodyType = RigidbodyType2D.Kinematic;
+		}
+		if (bottomCollider.TryGetComponent(out Rigidbody2D bottomBody))
+		{
+			bottomBody.mass = 0;
+			bottomBody.bodyType = RigidbodyType2D.Kinematic;
+		}
+		if (rightCollider.TryGetComponent(out Rigidbody2D rightBody))
+		{
+			rightBody.mass = 0;
+			rightBody.bodyType = RigidbodyType2D.Kinematic;
+		}
+		if (leftCollider.TryGetComponent(out Rigidbody2D leftBody))
+		{
+			leftBody.mass = 0;
+			leftBody.bodyType = RigidbodyType2D.Kinematic;
+		}
 		topCollider.gameObject.AddComponent<EdgeController>();
+		if(topCollider.TryGetComponent(out EdgeController topEdge))
+        {
+			topEdge.isTop = true;
+        }
 		bottomCollider.gameObject.AddComponent<EdgeController>();
+		if (bottomCollider.TryGetComponent(out EdgeController bottomEdge))
+		{
+			bottomEdge.isBottom = true;
+		}
 		rightCollider.gameObject.AddComponent<EdgeController>();
 		leftCollider.gameObject.AddComponent<EdgeController>();
 		topCollider.parent = base.transform;

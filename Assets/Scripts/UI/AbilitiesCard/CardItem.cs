@@ -5,18 +5,20 @@ using UnityEngine.UI;
 using TMPro;
 using com.ootii.Messages;
 using DG.Tweening;
+using I2.Loc;
 
+[RequireComponent(typeof(CanvasGroup))]
 public class CardItem : MonoBehaviour
 {
     [SerializeField] Image abilityIcon;
     [SerializeField] TMP_Text abilityName;
     [SerializeField] TMP_Text abilityDes;
-
+    [SerializeField] CardItemFadeAway cardItemFadeAway;
 
     private Button btnSelect;
+    private RectTransform rectTransform;
 
-
-    private GameObject iconMoveToPlane;
+    private IconMoveToPlane iconMoveToPlane;
 
     private AbilityItem _item;
 
@@ -24,14 +26,21 @@ public class CardItem : MonoBehaviour
 
     private CardPanel cardPanel;
 
+    private Localize localizeName;
+    private Localize localizeDes;
     private void Awake()
     {
         cardPanel = GetComponentInParent<CardPanel>();
         btnSelect = GetComponent<Button>();
+        rectTransform = GetComponent<RectTransform>();
+
+        iconMoveToPlane = UIManager.Instance.iconMoveToPlane;
+
+        localizeName = abilityName.transform.GetComponent<Localize>();
+        localizeDes = abilityDes.transform.GetComponent<Localize>();
     }
     private void Start()
     {
-        //imageIcon = this.transform.GetChild(1).GetComponentInChildren<Image>();
 
         btnSelect.onClick.AddListener(OnSelected);
 
@@ -41,12 +50,27 @@ public class CardItem : MonoBehaviour
     public void UpdateUI(AbilityItem item)
     {
         _item = item;
-        abilityName.text = item.name;
-        abilityDes.text = item.description;
-
-        if(item.imageSprite != null)
+        if(localizeName == null)
         {
-            //imageIcon.sprite = item.imageSprite;
+            abilityName.text = item.name;
+            //lay theo ScripableObject
+        }
+        else
+        {
+            //lay theo I2
+            localizeName.SetTerm(item.nameCodeI2 + "_NAME");
+        }
+        if (localizeDes == null)
+        {
+            abilityDes.text = item.description;
+        }
+        else
+        {
+            localizeDes.SetTerm(item.nameCodeI2 + "_DES");
+        }
+
+        if (item.imageSprite != null)
+        {
             abilityIcon.sprite = item.imageSprite;
         }
 
@@ -57,30 +81,17 @@ public class CardItem : MonoBehaviour
         UIManager.Instance.SetPlayerControll(true);
         Manager.Instance.UpdateSelectedAbilities(_item);
 
-        //iconMoveToPlane = Instantiate(imageIcon.gameObject, imageIcon.transform);
-        iconMoveToPlane = Instantiate(abilityIcon.gameObject, abilityIcon.transform);
-        iconMoveToPlane.transform.parent = canvasTransform;
-        cardPanel.HideCardPanel();
-        
-        Invoke(nameof(IconMoveToPlane), 1f);
-    }
-    
-    private void IconMoveToPlane()
-    {
-        var rect = iconMoveToPlane.transform.GetComponent<RectTransform>();
-        rect.DOMove(UIManager.Instance.player.GetPlanePosition(), 0.5f).OnComplete(OnCompleteMoveIcon);
-        rect.DOScale(0.3f, 0.5f);
-    }    
-    private void OnCompleteMoveIcon()
-    {
-        if (iconMoveToPlane != null)
-        {
-            Destroy(iconMoveToPlane);
-        }
-        MessageDispatcher.SendMessage(EventsMessages.PLAY_WAVE_START, 1f);
+        UIManager.Instance.ShowIconMoveToPlane(true);
+        iconMoveToPlane.SetPosition(abilityIcon.gameObject.GetComponent<RectTransform>().position);
+        iconMoveToPlane.SetSpriteIcon(_item.imageSprite);
 
-        VfxManager.instance.SpawnAbilityVfx(UIManager.Instance.player.GetPlanePosition());
+        MessageDispatcher.SendMessage(EventsMessages.HIDE_CARD_PANEL, 0.5f);
 
-        UIManager.Instance.ShakeScreen(0.02f, 0.5f);
+
+        cardItemFadeAway.gameObject.SetActive(true);
+        //cardItemFadeAway.SetData(_item.name+"_NAME", _item.description+"_DES", _item.imageSprite);
+        cardItemFadeAway.SetData(_item.nameCodeI2+"_NAME", _item.nameCodeI2+"_DES", _item.imageSprite);
+        cardItemFadeAway.SetPosition(rectTransform.position);
+
     }
 }

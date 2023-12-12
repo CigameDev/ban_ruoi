@@ -26,8 +26,13 @@ namespace Game02ToolEditor.Wave
 
         private void OnSetPath(int i)
         {
-            if (_formations.Count <= 0 || i >= _formations.Count) return;
-            _formation = _formations[i];
+            if (_formations.Count <= 0 || i > _formations.Count) return;
+            var formationIndex = i - 1;
+            if (formationIndex < 0)
+            {
+                return;
+            }
+            _formation = _formations[formationIndex];
             //DataManagerLocal.Instance.SetCurrentPath(_path);
             var gridData = JsonConvert.DeserializeObject<string[,]>(_formation.formation);
             gridToolEditor.ClearGrid();
@@ -73,9 +78,7 @@ namespace Game02ToolEditor.Wave
             UpdateFormationDropdown(_formations);
             var dropdownValue = _formations.FindIndex(f => f.id == _formation.id) + 1;
             formationDropdown.SetValueWithoutNotify(dropdownValue);
-            
-
-            OnSetPath(_formations.FindIndex(f => f.id == _formation.id));
+            OnSetPath(dropdownValue);
             gridToolEditor.UpdateGridWithData(fInWave.enemyPositions);
         }
 

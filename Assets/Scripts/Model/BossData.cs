@@ -81,6 +81,7 @@ public enum EnemyRank
     Normal,
     Elite,
     Champion,
+    MiniBoss,
     Boss
 }
 

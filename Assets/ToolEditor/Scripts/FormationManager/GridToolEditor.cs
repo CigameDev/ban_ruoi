@@ -111,6 +111,7 @@ namespace Game02ToolEditor
                 }
             }
             gridItems.Clear();
+            enemyCount = 0;
         }
 
         public void OnGridChanged(object data)
