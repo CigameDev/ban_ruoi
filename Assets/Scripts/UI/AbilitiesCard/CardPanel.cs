@@ -5,6 +5,8 @@ using UnityEngine.UI;
 using TMPro;
 using com.ootii.Messages;
 using DG.Tweening;
+using Game02ToolEditor;
+using I2.Loc;
 
 public class CardPanel : MonoBehaviour
 {
@@ -38,14 +40,22 @@ public class CardPanel : MonoBehaviour
     private List<SelectedAbilityItem> listSelectedAbilities = new();
 
     private CanvasGroup canvasGroup;
+    private Localize localizeName;
+    private Localize localizeDes;
 
     private void Awake()
     {
         canvasGroup = GetComponent<CanvasGroup>();
+        localizeDes = textDes.transform.GetComponent<Localize>();
+        localizeName = textNameAbilities.transform.GetComponent<Localize>();
+
     }
+
+
     private void OnEnable()
     {
         MessageDispatcher.AddListener(EventsMessages.CHECK_SELECTED_ITEM_INFO, OnCheckSelectedItem);
+        MessageDispatcher.AddListener(EventsMessages.HIDE_CARD_PANEL, OnHideCardPanel);
         levelText.text = "Lv." + Manager.Instance.UpgradeLevel;
     }
     private void Start()
@@ -55,15 +65,18 @@ public class CardPanel : MonoBehaviour
         toolTipBg.onClick.AddListener(OnToolTipClick);
         listBg.onClick.AddListener(OnClickCloseButton);
         closeButton.onClick.AddListener(OnClickCloseButton);
+
+
     }
 
 
     private void OnDisable()
     {
         MessageDispatcher.RemoveListener(EventsMessages.CHECK_SELECTED_ITEM_INFO, OnCheckSelectedItem);
+        MessageDispatcher.RemoveListener(EventsMessages.HIDE_CARD_PANEL, OnHideCardPanel);
     }
 
-   
+
 
     public void Show()
     {
@@ -104,7 +117,6 @@ public class CardPanel : MonoBehaviour
     {
         var selectedAbilities = Manager.Instance.GetSelectedAbilities();
         abilitiesPanel.SetActive(true);
-        Debug.Log("Chay vao day");
         for (var i = 0; i < selectedAbilities.Count; i++)
         {
             if (i >= listSelectedAbilities.Count)
@@ -120,11 +132,15 @@ public class CardPanel : MonoBehaviour
         }
     }
 
-    private void OnCheckSelectedItem(IMessage msg) {
+    private void OnCheckSelectedItem(IMessage msg)
+    {
         AbilityItem ability = (AbilityItem)msg.Data;
         toolTipBg.gameObject.SetActive(true);
-        textDes.text = $"{ability.description}";
-        textNameAbilities.text = $"{ability.name}";
+        localizeName.SetTerm(ability.nameCodeI2 + "_NAME");
+        localizeDes.SetTerm(ability.nameCodeI2 + "_DES");
+
+        //textDes.text = $"{ability.description}";
+        //textNameAbilities.text = $"{ability.name}";
     }
 
     private void OnToolTipClick()
@@ -134,7 +150,7 @@ public class CardPanel : MonoBehaviour
 
     private void OnClickCloseButton()
     {
-        toolTipBg.gameObject.SetActive(false );
+        toolTipBg.gameObject.SetActive(false);
         abilitiesPanel.SetActive(false);
     }
 
@@ -145,5 +161,14 @@ public class CardPanel : MonoBehaviour
             this.gameObject.SetActive(false);
             canvasGroup.alpha = 1f;
         });
-    }    
+    }
+
+    private void OnHideCardPanel(IMessage msg)
+    {
+        canvasGroup.DOFade(0, 0.5f).OnComplete(() =>
+        {
+            this.gameObject.SetActive(false);
+            canvasGroup.alpha = 1f;
+        });
+    }
 }
