@@ -6,6 +6,7 @@ using TMPro;
 using com.ootii.Messages;
 using DG.Tweening;
 using Game02ToolEditor;
+using I2.Loc;
 
 public class CardPanel : MonoBehaviour
 {
@@ -39,10 +40,15 @@ public class CardPanel : MonoBehaviour
     private List<SelectedAbilityItem> listSelectedAbilities = new();
 
     private CanvasGroup canvasGroup;
+    private Localize localizeName;
+    private Localize localizeDes;
 
     private void Awake()
     {
         canvasGroup = GetComponent<CanvasGroup>();
+        localizeDes = textDes.transform.GetComponent<Localize>();
+        localizeName = textNameAbilities.transform.GetComponent<Localize>();
+
     }
 
 
@@ -111,7 +117,6 @@ public class CardPanel : MonoBehaviour
     {
         var selectedAbilities = Manager.Instance.GetSelectedAbilities();
         abilitiesPanel.SetActive(true);
-        Debug.Log("Chay vao day");
         for (var i = 0; i < selectedAbilities.Count; i++)
         {
             if (i >= listSelectedAbilities.Count)
@@ -131,8 +136,11 @@ public class CardPanel : MonoBehaviour
     {
         AbilityItem ability = (AbilityItem)msg.Data;
         toolTipBg.gameObject.SetActive(true);
-        textDes.text = $"{ability.description}";
-        textNameAbilities.text = $"{ability.name}";
+        localizeName.SetTerm(ability.nameCodeI2 + "_NAME");
+        localizeDes.SetTerm(ability.nameCodeI2 + "_DES");
+
+        //textDes.text = $"{ability.description}";
+        //textNameAbilities.text = $"{ability.name}";
     }
 
     private void OnToolTipClick()
