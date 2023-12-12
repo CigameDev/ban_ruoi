@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class EnemySkeletonEvent : MonoBehaviour
 {
+    public GameObject enemyObj;
     // Start is called before the first frame update
     void Start()
     {
@@ -12,6 +13,6 @@ public class EnemySkeletonEvent : MonoBehaviour
 
     void AfterDestroyed()
     {
-        transform.parent.gameObject.Recycle();
+        enemyObj.Recycle();
     }
 }
