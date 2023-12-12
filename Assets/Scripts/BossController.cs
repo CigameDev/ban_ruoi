@@ -63,7 +63,6 @@ public class BossController : MonoBehaviour
 
 	[Header("Skeleton")]
 	public SkeletonUtilityBone skeBone;
-	public SkeletonMecanim skeMecanim;
 	public MeshRenderer meshRenderer;
 	public SpriteRenderer spriteRenderer;
 
