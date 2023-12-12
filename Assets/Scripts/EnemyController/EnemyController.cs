@@ -103,7 +103,12 @@ public class EnemyController : BaseEnemy
 	private float shakeTimer = -1;
 
 	private HpElite hpElite;
-	private void Awake()
+
+	private ExposedList<Spine.Animation> listAnimations;
+	private Spine.AnimationState animState;
+	private Spine.Animation destroyAnim;
+
+    private void Awake()
 	{
 		Vector3 vector = Camera.main.ScreenToWorldPoint(new Vector3(Screen.height, 0f, 0f));
 		float x = vector.x;
@@ -118,13 +123,15 @@ public class EnemyController : BaseEnemy
 		ApplySettings();
 
 		hpElite = GetComponentInChildren<HpElite>();
-	}
+		
+    }
 
     protected override void Start()
     {
         base.Start();
 		
 		bossController = GetComponent<BossController>();
+
     }
 
     private void Update()
@@ -179,7 +186,14 @@ public class EnemyController : BaseEnemy
 		{
 			StartCoroutine(Move());
 		}
-	}
+
+        if (skeletonAnimation != null)
+        {
+            listAnimations = skeletonAnimation.Skeleton.Data.Animations;
+            animState = skeletonAnimation.AnimationState;
+            destroyAnim = listAnimations.Find(a => a.Name.Contains($"Destroyed"));
+        }
+    }
 
 	public void MoveStart(float speed) {
 		StartCoroutine(Move());
@@ -236,8 +250,7 @@ public class EnemyController : BaseEnemy
 			MessageDispatcher.SendMessage(this,EventsMessages.CHANGE_CUR_HB_BOSS,_Hp/bossController.maxHp, 0);
 			//bossController.CheckBossHP(_Hp);
         }
-
-		if(isElite)
+		else if(isElite)
 		{
 			if(hpElite != null)
 			{
