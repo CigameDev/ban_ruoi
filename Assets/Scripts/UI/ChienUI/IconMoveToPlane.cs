@@ -25,8 +25,8 @@ public class IconMoveToPlane : MonoBehaviour
 
     private void MoveToPlane()
     {
-        rectTransform.DOMove(UIManager.Instance.player.GetPlanePosition(), 0.5f).OnComplete(OnCompleteMoveIcon);
-        rectTransform.DOScale(0.3f, 0.5f);
+        rectTransform.DOMove(UIManager.Instance.player.GetPlanePosition(), 0.3f).OnComplete(OnCompleteMoveIcon);
+        rectTransform.DOScale(0.1f, 0.3f);
     }
 
     private void OnCompleteMoveIcon()

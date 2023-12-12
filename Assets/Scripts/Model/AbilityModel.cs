@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using System;
+using Doozy.Runtime.Reactor.Reactions;
 
 public enum AbilityPiority
 {
@@ -36,6 +37,23 @@ public class AbilityItem
     public AbilityTags abilityTag;
     public string nameCodeI2;
     public PlaneAttackPartern atkPartern;
+
+    public AbilitiParams abilityParams;
+
+}
+[Serializable]
+public class AbilitiParams
+{
+    [Range(0f, 100f)] public float percentDamage; //15 16 17
+    public float iceBlast;//16 1s
+    [Range(0f, 100f)] public float damageIncrease;
+    [Range(0f, 100f)] public float atkSpeedIncrease;
+    [Range(0f, 100f)] public float critRateIncrease;
+    [Range(0f, 100f)] public float critDamageIncrease;
+    [Range(0f, 100f)] public float maxHpIncrease;
+    [Range(0f, 100f)] public float recoverHP;
+    [Range(0f, 100f)] public float recoverEnergy;
+    public float countDown;
 }
 
 [Serializable]
