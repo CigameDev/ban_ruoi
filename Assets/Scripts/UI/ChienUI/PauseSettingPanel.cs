@@ -127,7 +127,11 @@ public class PauseSettingPanel : MonoBehaviour
     private void ClickHomeButton()
     {
         Time.timeScale = 1f;
+#if UNITY_EDITOR
+        SceneManager.LoadScene("TitleScene");
+#else
         SceneManager.LoadScene("HomeScene");
+#endif
     }    
 
     private void ClickControlDirectButton()
