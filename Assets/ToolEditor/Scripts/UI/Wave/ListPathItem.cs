@@ -175,7 +175,7 @@ namespace Game02ToolEditor.Wave
 
         public void UpdateData()
         {
-            if (pathInWave.pathData == null)
+            if (pathInWave.pathData == null || pathInWave.pathData.id != _pathDatas[pathDropdown.value - 1].id)
             {
                 var newPathData = new PathData();
                 pathInWave.pathData = _pathDatas[pathDropdown.value - 1].Clone(newPathData);
