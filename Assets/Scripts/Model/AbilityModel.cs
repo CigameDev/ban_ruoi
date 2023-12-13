@@ -42,24 +42,7 @@ public class AbilityItem
 
 }
 
-public enum AbilitiParamsKey
-{
-    None,
-    TimeImmortal,
-    CountDown,
-    PercentDamage,
-    DamageIncrease,
-    DamageReduce,
-    AtkSpeedIncrease,
-    CritRateIncrease,
-    CritDamageIncrease,
-    MaxHpIncrease,
-    RecoverHP,
-    RecoverEnergy,
-    ExpIncrease,
-    SpeedReduce,
-    SizeReduce
-}
+
 
 [Serializable]
 public class AbilitiParams
@@ -138,6 +121,24 @@ public enum PlaneAttackPartern
     Laser,
     Blade,
     Pong
+}
+public enum AbilitiParamsKey
+{
+    None,
+    TimeImmortal,
+    CountDown,
+    PercentDamage,
+    DamageIncrease,
+    DamageReduce,
+    AtkSpeedIncrease,
+    CritRateIncrease,
+    CritDamageIncrease,
+    MaxHpIncrease,
+    RecoverHP,
+    RecoverEnergy,
+    ExpIncrease,
+    SpeedReduce,
+    SizeReduce
 }
 
 [Serializable] 

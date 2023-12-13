@@ -95,7 +95,6 @@ public class BaseEnemy : MonoBehaviour
         {
             renderer.color = Color.blue;
         }
-        Debug.Log("FrozenEffect is Taken");
     }
 
     IEnumerator UnFreezeCo(float time)
@@ -124,8 +123,14 @@ public class BaseEnemy : MonoBehaviour
 
     public void TakeElectricEffect()
     {
-        Instantiate(beenStruck, transform);
-        Instantiate(chainLightning, transform.position, Quaternion.identity);
+        if(beenStruck != null)
+        {
+            Instantiate(beenStruck, transform);
+        }
+        if (chainLightning != null)
+        {
+            Instantiate(chainLightning, transform.position, Quaternion.identity);
+        }
     }
 
     public void ResetAllEffect()
