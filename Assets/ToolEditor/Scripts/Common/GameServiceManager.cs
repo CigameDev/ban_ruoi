@@ -5,6 +5,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -57,6 +58,10 @@ public class GameServiceManager : MonoBehaviour
     public EnemyRankSettings enemyRankSettings;
 
     public bool isResumeGame;
+
+    public int EditorPlayResolutionIndex = 5;
+
+    public int EditorWaveResolutionIndex = 6;
 
     private void Awake()
     {
@@ -371,5 +376,15 @@ public class GameServiceManager : MonoBehaviour
     {
         _bgOverlay.gameObject.SetActive(show);
         _loading.gameObject.SetActive(show);
+    }
+
+    public void ChangeResolution(int sizeIndex = 4)
+    {
+#if UNITY_EDITOR
+        var assembly = typeof(Editor).Assembly;
+        var gameView = assembly.GetType("UnityEditor.GameView");
+        var instance = EditorWindow.GetWindow(gameView);
+        gameView.GetMethod("SizeSelectionCallback")!.Invoke(instance, new object[] { sizeIndex, null });
+#endif
     }
 }

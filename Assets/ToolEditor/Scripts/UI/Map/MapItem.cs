@@ -4,7 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
-
+using UnityEditor;
 
 namespace Game02ToolEditor
 {
@@ -57,9 +57,11 @@ namespace Game02ToolEditor
                 SceneManager.LoadScene("PreviewScene");
             } else
             {
+
                 SceneManager.LoadScene("GamePlay");
             }
-            
+            GameServiceManager.Instance.ChangeResolution(GameServiceManager.Instance.EditorPlayResolutionIndex);
         }
+       
     }
 }
