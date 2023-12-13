@@ -38,23 +38,36 @@ public class AbilityItem
     public string nameCodeI2;
     public PlaneAttackPartern atkPartern;
 
-    public AbilitiParams abilityParams;
+    public List<AbilitiParams> abilitiParams;
 
 }
+
+public enum AbilitiParamsKey
+{
+    None,
+    TimeImmortal,
+    CountDown,
+    PercentDamage,
+    DamageIncrease,
+    DamageReduce,
+    AtkSpeedIncrease,
+    CritRateIncrease,
+    CritDamageIncrease,
+    MaxHpIncrease,
+    RecoverHP,
+    RecoverEnergy,
+    ExpIncrease,
+    SpeedReduce,
+    SizeReduce
+}
+
 [Serializable]
 public class AbilitiParams
 {
-    [Range(0f, 100f)] public float percentDamage; //15 16 17
-    public float iceBlast;//16 1s
-    [Range(0f, 100f)] public float damageIncrease;
-    [Range(0f, 100f)] public float atkSpeedIncrease;
-    [Range(0f, 100f)] public float critRateIncrease;
-    [Range(0f, 100f)] public float critDamageIncrease;
-    [Range(0f, 100f)] public float maxHpIncrease;
-    [Range(0f, 100f)] public float recoverHP;
-    [Range(0f, 100f)] public float recoverEnergy;
-    public float countDown;
+    public AbilitiParamsKey key;
+    public float valueAbilitiParams;
 }
+
 
 [Serializable]
 

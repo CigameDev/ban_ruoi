@@ -38,7 +38,6 @@ public class NextAction : Action
 
     public override void OnStart()
     {
-        Debug.Log("NextAction OnStart");
         offtimeEnd = false;
         bossController.ResetBossShot();
         isShooting.SetValue(false);
@@ -81,6 +80,5 @@ public class NextAction : Action
         bossController.curShotCtrl = atkPartern;
         phaseId.SetValue(atkPartern.phase + 1);
         atkParternId.SetValue(atkPartern.atkParternId);
-        Debug.Log($"atkParternId {atkParternId.Value} {offtimeCD.Value}");
     }
 }

@@ -8,21 +8,20 @@ using UnityEngine.UI;
 
 public class CardItemFadeAway : MonoBehaviour
 {
-    [SerializeField] private TextMeshProUGUI skillName;
-    [SerializeField] private TextMeshProUGUI description;
+    [SerializeField] private Localize localizeName;
+    [SerializeField] private Localize localizeDes;
     [SerializeField] private Image iconImage;
 
     private CanvasGroup canvasGroup;
     private RectTransform rectTransform;
-    private Localize localizeName;
-    private Localize localizeDes;
+
+    private LocalizationParamsManager paramsI2Des;
     private void Awake()
     {
         canvasGroup = GetComponent<CanvasGroup>();
         rectTransform = GetComponent<RectTransform>();
 
-        localizeDes = description.transform.GetComponent<Localize>();
-        localizeName = skillName.transform.GetComponent<Localize>();
+        paramsI2Des = GetComponentInChildren<LocalizationParamsManager>();
     }
     private void OnEnable()
     {
@@ -38,14 +37,21 @@ public class CardItemFadeAway : MonoBehaviour
         });
     }    
 
-    public void SetData(string skillName,string description,Sprite sprite)
+    public void SetData(AbilityItem abilityItem)
     {
-        //this.skillName.text = skillName;
-        //this.description.text = description;
-        localizeDes.SetTerm(description);
-        localizeName.SetTerm(skillName);
-        iconImage.sprite = sprite;
-    }    
+
+        localizeDes.SetTerm(abilityItem.nameCodeI2 +"_DES");
+        localizeName.SetTerm(abilityItem.nameCodeI2 +"_NAME");
+        iconImage.sprite = abilityItem.imageSprite;
+
+        if (paramsI2Des == null) Debug.LogError("paramsI2Des = null");
+
+        foreach (AbilitiParams abilitiParam in abilityItem.abilitiParams)
+        {
+            paramsI2Des.SetParameterValue(abilitiParam.key.ToString(), abilitiParam.valueAbilitiParams.ToString());
+        }
+    }
+   
 
     public void SetPosition(Vector3 pos)
     {

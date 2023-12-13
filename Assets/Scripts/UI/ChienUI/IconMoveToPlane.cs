@@ -37,7 +37,7 @@ public class IconMoveToPlane : MonoBehaviour
 
         VfxManager.instance.SpawnAbilityVfx(UIManager.Instance.player.GetPlanePosition());
 
-        UIManager.Instance.ShakeScreen(0.02f, 0.5f);
+        //UIManager.Instance.ShakeScreen(0.02f, 0.5f);
     }
 
     public void SetPosition(Vector3 pos)

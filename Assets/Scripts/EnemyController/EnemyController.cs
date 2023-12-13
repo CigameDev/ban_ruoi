@@ -304,7 +304,6 @@ public class EnemyController : BaseEnemy
                     explosion.Spawn(objectPool, base.transform.position);
                     var track = animState.SetAnimation(0, "Destroyed", false);
 					animState.AddEmptyAnimation(0, 0.2f, destroyAnim.Duration);
-					Debug.Log("destroy anim " + destroyAnim.Duration);
 					StartCoroutine(IEAfterDestroy(destroyAnim.Duration));
                     //track.End += AfterDestroyed;
 					

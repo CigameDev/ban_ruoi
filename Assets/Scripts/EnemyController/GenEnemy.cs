@@ -517,7 +517,6 @@ public class GenEnemy : MonoBehaviour
 			var emptyCols = grid.GetEmptyCols();
 			if (emptyCols.Count <= 0) continue;
 			var i = 0;
-			Debug.Log($"call {_reinforcement}");
 			
 			foreach (KeyValuePair<string, EnemyCell> emptyPos in emptyCols)
             {
@@ -541,7 +540,6 @@ public class GenEnemy : MonoBehaviour
 				}*/
 				var enemyPos = $"{ path.index }-{enemyIndex}";
 				MessageDispatcher.SendMessage(this, EventsMessages.ON_CALL_REINFORCEMENT, enemyPos, 0f);
-				Debug.Log($"call reinforcement {emptyCols.Count} {_reinforcement}");
 				var spawnPoint = GetReinforcementSpawnPoint(emptyPos.Value, i);
 				if (pathData.points != null && pathData.points.Count > 0)
 				{

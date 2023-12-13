@@ -28,6 +28,7 @@ public class CardItem : MonoBehaviour
 
     private Localize localizeName;
     private Localize localizeDes;
+    private LocalizationParamsManager paramsI2Des;
     private void Awake()
     {
         cardPanel = GetComponentInParent<CardPanel>();
@@ -38,6 +39,8 @@ public class CardItem : MonoBehaviour
 
         localizeName = abilityName.transform.GetComponent<Localize>();
         localizeDes = abilityDes.transform.GetComponent<Localize>();
+        paramsI2Des = GetComponentInChildren<LocalizationParamsManager>();
+       
     }
     private void Start()
     {
@@ -67,6 +70,13 @@ public class CardItem : MonoBehaviour
         else
         {
             localizeDes.SetTerm(item.nameCodeI2 + "_DES");
+
+            if (paramsI2Des == null) Debug.LogError("ParamI2Des = null");
+
+            foreach(AbilitiParams abilitiParam in item.abilitiParams)
+            {
+                paramsI2Des.SetParameterValue(abilitiParam.key.ToString(),abilitiParam.valueAbilitiParams.ToString());
+            }
         }
 
         if (item.imageSprite != null)
@@ -89,8 +99,8 @@ public class CardItem : MonoBehaviour
 
 
         cardItemFadeAway.gameObject.SetActive(true);
-        //cardItemFadeAway.SetData(_item.name+"_NAME", _item.description+"_DES", _item.imageSprite);
-        cardItemFadeAway.SetData(_item.nameCodeI2+"_NAME", _item.nameCodeI2+"_DES", _item.imageSprite);
+        //cardItemFadeAway.SetData(_item.nameCodeI2+"_NAME", _item.nameCodeI2+"_DES", _item.imageSprite);
+        cardItemFadeAway.SetData(_item);
         cardItemFadeAway.SetPosition(rectTransform.position);
 
     }

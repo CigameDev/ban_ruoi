@@ -84,7 +84,6 @@ public class Manager : MonoBehaviour
 		var abilities = Resources.Load<ListAbilities>("ListAbilities");
 		if(abilities != null)
         {
-			Debug.Log($"abilities.listAbilities.Count {abilities.listAbilities.Count}");
 			listAbilities = abilities.listAbilities.GetRange(10, abilities.listAbilities.Count - 10);
 			listAtkParterns = abilities.listAbilities.GetRange(0, 10);
 			listAtkParterns = listAtkParterns.FindAll(a => a.abilityTag == AbilityTags.AttackPartern);
