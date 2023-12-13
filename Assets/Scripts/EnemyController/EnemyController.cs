@@ -281,6 +281,7 @@ public class EnemyController : BaseEnemy
 		if (_Hp <= 0f && !isBoss)
 		{
 			base.transform.DOKill();
+			if(tree != null) tree.DisableBehavior();
 			if (skeletonAnimation != null)
 			{
 				var listAnimations = skeletonAnimation.skeleton.Data.Animations;
