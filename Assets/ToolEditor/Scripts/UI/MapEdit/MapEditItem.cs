@@ -99,5 +99,10 @@ namespace Game02ToolEditor
                 txtWaveId.text += $" - Boss";
             }
         }
+
+        public WaveData GetWaveData()
+        {
+            return _wave;
+        }
     }
 }
