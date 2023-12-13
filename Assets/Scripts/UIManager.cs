@@ -91,10 +91,11 @@ public class UIManager : MonoBehaviour
 
 	public GameObject hpEnemy;
 
-	public GameObject warningPanel;
 
 	public IconMoveToPlane iconMoveToPlane;
 	[SerializeField] GameObject clearImage;
+
+	[SerializeField] GameObject warningBoss;
 	
     //public Admobs admob;
 
@@ -616,10 +617,6 @@ public class UIManager : MonoBehaviour
 		hpEnemy.SetActive(isShow);
 	}	
 
-	public void ShowWarningPanel(bool isShow)
-	{
-		warningPanel.SetActive(isShow);
-	}	
 
 	public void ShowClearImage()
 	{
@@ -629,5 +626,10 @@ public class UIManager : MonoBehaviour
 	public void ShowIconMoveToPlane(bool isShow)
 	{
 		iconMoveToPlane.gameObject.SetActive(isShow);
+	}	
+
+	public void ShowWarningBoss()
+	{
+		warningBoss.gameObject.SetActive(true);
 	}	
 }

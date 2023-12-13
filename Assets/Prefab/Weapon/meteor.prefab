@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 1790484079073375528}
   - component: {fileID: 1790484077429208407}
   - component: {fileID: 1790484076489684074}
+  - component: {fileID: 9017917466784101277}
   m_Layer: 10
   m_Name: meteor
   m_TagString: Enemy
@@ -117,6 +118,7 @@ MonoBehaviour:
   canMove: 1
   typePath: 1
   isBoss: 0
+  isElite: 0
   isChildOfBoss: 0
   isRotate: 0
   speedRotate: 0
@@ -188,12 +190,15 @@ MonoBehaviour:
     moveHorizontal: 0
     moveVertical: 0
     easing: 0
+    isTrap: 0
+    listTraps: []
   inFormation: 0
   isAttaking: 0
   skeletonAnimation: {fileID: 0}
   enemyAnimator: {fileID: 0}
   enemyCollider: {fileID: 1790484076489684074}
   isReinforcement: 0
+  tree: {fileID: 0}
 --- !u!58 &1790484076489684074
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -210,6 +215,27 @@ CircleCollider2D:
   m_Offset: {x: 0, y: 0}
   serializedVersion: 2
   m_Radius: 0.365
+--- !u!50 &9017917466784101277
+Rigidbody2D:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1790484075533382442}
+  m_BodyType: 1
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDrag: 0
+  m_AngularDrag: 0.05
+  m_GravityScale: 0
+  m_Material: {fileID: 0}
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 7
 --- !u!1 &6815582703925145306
 GameObject:
   m_ObjectHideFlags: 0
@@ -272,7 +298,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 8f13bc4e5eb23d946a7be44398b11fc7, type: 2}
+  - {fileID: 2100000, guid: 147b109161a14284a8aafc41d2a54751, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

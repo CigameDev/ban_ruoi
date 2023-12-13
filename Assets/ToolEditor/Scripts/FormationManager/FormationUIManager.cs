@@ -95,6 +95,13 @@ namespace Game02ToolEditor
                 GameServiceManager.Instance.ShowFloatMessage("Please enter formation name");
                 return;
             }
+            var foundByName = DataManagerLocal.Instance.savedFormations.formations != null ? DataManagerLocal.Instance.savedFormations.formations.Find(p => p.name == inputFormationName.text) : null;
+            if (foundByName != null)
+            {
+                Debug.LogError("Trung ten");
+                GameServiceManager.Instance.ShowFloatMessage("Name is already used");
+                return;
+            }
             var lastId = !string.IsNullOrEmpty(DataManagerLocal.Instance.savedFormations.curId.ToString()) ? DataManagerLocal.Instance.savedFormations.curId : -1;
             var gridData = gridToolEditor.GetGridData();
             

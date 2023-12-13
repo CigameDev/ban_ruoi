@@ -48,7 +48,7 @@ public class ShotLaserSweep : UbhBaseShot
 		if (bossAtkPartern != null)
 		{
 			aimTime = bossAtkPartern.shotCtrlSetting.aimTime;
-			sweapSpeed = bossAtkPartern.shotCtrlSetting.laserSweapSpeed;
+			sweapSpeed = bossAtkPartern.shotCtrlSetting.laserSweapSpeed > 0? bossAtkPartern.shotCtrlSetting.laserSweapSpeed:0.25f;
 			startAngle = bossAtkPartern.shotCtrlSetting.laserSweapStartAngle;
 			endAngle = bossAtkPartern.shotCtrlSetting.laserSweapEndAngle;
 		}

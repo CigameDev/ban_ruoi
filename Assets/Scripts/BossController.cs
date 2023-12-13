@@ -63,7 +63,6 @@ public class BossController : MonoBehaviour
 
 	[Header("Skeleton")]
 	public SkeletonUtilityBone skeBone;
-	public SkeletonMecanim skeMecanim;
 	public MeshRenderer meshRenderer;
 	public SpriteRenderer spriteRenderer;
 
@@ -191,6 +190,11 @@ public class BossController : MonoBehaviour
 		{
 			var sharedCanMove = behaviorTree.GetVariable("canMove");
 			sharedCanMove.SetValue(true);
+			var animState = skeletonAnimation.AnimationState;
+            if (skeletonAnimation.Skeleton?.Data.FindAnimation($"Idle_{curPhase}1") != null)
+            {
+				animState.SetAnimation(0, $"Idle_{curPhase}1", true);
+			}
 		}
 	}
 
@@ -270,8 +274,28 @@ public class BossController : MonoBehaviour
 			gameObject2.GetComponent<Rigidbody2D>().AddForce(new Vector2(x2, y2));
 			gameObject2.GetComponent<Rigidbody2D>().AddTorque(4.5f);
 		}*/
-		UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseAll();
-		base.gameObject.Recycle();
+		var listAnimations = skeletonAnimation.skeleton.Data.Animations;
+		var animState = skeletonAnimation.AnimationState;
+		var destroyAnim = listAnimations.Find(a => a.Name.Contains($"Dead"));
+		explosion.Spawn(objectPool, base.transform.position);
+		if(behaviorTree != null)
+        {
+			var isDead = behaviorTree.GetVariable("Dead");
+			if (isDead != null) isDead.SetValue(true);
+			behaviorTree.DisableBehavior();
+		}
+        if (destroyAnim != null)
+        {
+            var track = animState.SetAnimation(0, $"Dead", false);
+            animState.AddEmptyAnimation(0, 0.2f, destroyAnim.Duration);
+            StartCoroutine(IEAfterDestroy(destroyAnim.Duration));
+        }
+        else
+        {
+            base.gameObject.Recycle();
+        }
+        UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseAll();
+		
 		//PlaneController.Instance.AddCoin(point);
 
 		//if (isEliteEnemy)
@@ -280,6 +304,17 @@ public class BossController : MonoBehaviour
 		//}
 		UIManager.Instance.ShowHPEnemy(false);
 
+	}
+
+	private IEnumerator IEAfterDestroy(float duration)
+    {
+		yield return new WaitForSeconds(duration);
+		BossRecycle();
+	}
+
+	public void BossRecycle()
+    {
+		base.gameObject.Recycle();
 	}
 
 	public Vector3 ExplosionPos()

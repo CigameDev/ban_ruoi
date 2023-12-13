@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using com.ootii.Messages;
+using System;
 
 public class PauseSettingPanel : MonoBehaviour
 {
@@ -15,6 +16,9 @@ public class PauseSettingPanel : MonoBehaviour
 
     [SerializeField] Button controlDirectButton;//moveMode =0
     [SerializeField] Button controlTouchButton;//moveMode =1
+
+    [SerializeField] Button englishButton;
+    [SerializeField] Button vietnameseButton;
 
     [SerializeField] Button remuseButton;
     [SerializeField] Button homeButton;
@@ -48,6 +52,20 @@ public class PauseSettingPanel : MonoBehaviour
         remuseButton.onClick.AddListener(ClickRemuseButton);
 
         homeButton.onClick.AddListener(ClickHomeButton);
+
+        englishButton.onClick.AddListener(ClickEnglishButton);
+
+        vietnameseButton.onClick.AddListener(ClickVietnameseButton);
+    }
+
+    private void ClickVietnameseButton()
+    {
+        I2.Loc.LocalizationManager.CurrentLanguageCode = "vi";
+    }
+
+    private void ClickEnglishButton()
+    {
+        I2.Loc.LocalizationManager.CurrentLanguageCode = "en";
     }
 
     private void DefaultMain()
