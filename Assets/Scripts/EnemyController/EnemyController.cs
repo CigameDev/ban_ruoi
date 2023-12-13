@@ -152,7 +152,7 @@ public class EnemyController : BaseEnemy
 
     private void OnEnable()
 	{
-		listPath.Clear();
+        listPath.Clear();
 		if(enemyCollider == null)
         {
 			enemyCollider = GetComponent<Collider2D>();
