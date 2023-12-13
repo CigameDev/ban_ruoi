@@ -145,6 +145,13 @@ namespace Game02ToolEditor
                 GameServiceManager.Instance.ShowFloatMessage("Please enter path name");
                 return;
             }
+            var foundByName = DataManagerLocal.Instance.savePaths.paths != null ? DataManagerLocal.Instance.savePaths.paths.Find(p => p.name == inputPathName.text) : null;
+            if (foundByName != null)
+            {
+                Debug.LogError("Trung ten");
+                GameServiceManager.Instance.ShowFloatMessage("Name is already used");
+                return;
+            }
             var lastId = !string.IsNullOrEmpty(DataManagerLocal.Instance.savePaths.curId.ToString())? DataManagerLocal.Instance.savePaths.curId:-1;
             var listPoints = pointPanel.GetPoints();
             for(int i = 0; i < listPoints.Count; i++)
