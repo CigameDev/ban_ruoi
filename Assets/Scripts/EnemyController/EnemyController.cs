@@ -123,7 +123,7 @@ public class EnemyController : BaseEnemy
 		ApplySettings();
 
 		hpElite = GetComponentInChildren<HpElite>();
-		
+
     }
 
     protected override void Start()
