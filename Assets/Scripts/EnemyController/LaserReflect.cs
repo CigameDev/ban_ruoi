@@ -44,6 +44,7 @@ public class LaserReflect : MonoBehaviour
     {
         reflectCount = 0;
         reflectDir = Vector3.zero;
+        if(hitParticle != null) hitParticle.gameObject.SetActive(false);
     }
 
     private void OnDestroy()
@@ -106,15 +107,15 @@ public class LaserReflect : MonoBehaviour
                 {
                     hitParticle.transform.position = hitTarget.point;
                 }
-                hitParticle.gameObject.SetActive(true);
+                
                 if (hitTarget.collider.tag.Equals("Player"))
                 {
-
-                    if (hitDuration >= 0.1)
+                    if (hitDuration >= 0.15)
                     {
                         hitDuration = 0;
                         PlaneController.Instance.OnHit(power);
                         UIManager.Instance.SetHealthBarPlayPanel();
+                        hitParticle.gameObject.SetActive(true);
                     }
                 }
                 else if (hitTarget.collider.tag.Equals("Enemy"))

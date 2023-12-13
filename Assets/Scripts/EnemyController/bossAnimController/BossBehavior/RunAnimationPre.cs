@@ -47,7 +47,7 @@ public class RunAnimationPre : Action
             isAnimFinish = true;
             return;
         }
-        var preTrack = animState.SetAnimation(1, animName, isTarget);
+        var preTrack = animState.SetAnimation(0, animName, isTarget);
         preTrack.TimeScale = timeScale;
         if (isTarget)
         {
