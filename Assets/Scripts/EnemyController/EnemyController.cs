@@ -832,8 +832,7 @@ public class EnemyController : BaseEnemy
 		return destination;*/
 		var listEnemyCells = GenEnemy.Instance.GetListEnemyCells(_curFormation);
 		var enemyCell = listEnemyCells[enemyPos];
-		transform.SetParent(enemyCell.transform);
-		return Vector3.zero;
+		return enemyCell.transform.position;
 	}
 
 	public void Attack(AttackPartern partern) {
