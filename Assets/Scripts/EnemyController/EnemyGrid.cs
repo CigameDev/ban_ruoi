@@ -80,7 +80,6 @@ public class EnemyGrid : MonoBehaviour
     {
         enemyCells[cellData.enemyPos] = listCells.Find(c => c.col == cellData.col && c.row == cellData.row);
         if (cellData.enemyColor != EnemyColor.none) enemyCells[cellData.enemyPos].enemyColor = cellData.enemyColor;
-        Debug.Log($"cellData.enemyPos {cellData.enemyPos}");
         if (!cols.ContainsKey(cellData.col))
         {
             cols[cellData.col] = new Dictionary<string, EnemyCell>();
@@ -122,7 +121,6 @@ public class EnemyGrid : MonoBehaviour
             if (WaveManager.Instance != null)
             {
                 offset = WaveManager.Instance.GetPreviewPanelOffset();
-                Debug.Log($"offset {offset}");
                 transform.position += offset;
             }
             centerPoint = transform.position;

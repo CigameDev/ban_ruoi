@@ -84,7 +84,6 @@ public class Manager : MonoBehaviour
 		var abilities = Resources.Load<ListAbilities>("ListAbilities");
 		if(abilities != null)
         {
-			Debug.Log($"abilities.listAbilities.Count {abilities.listAbilities.Count}");
 			listAbilities = abilities.listAbilities.GetRange(10, abilities.listAbilities.Count - 10);
 			listAtkParterns = abilities.listAbilities.GetRange(0, 10);
 			listAtkParterns = listAtkParterns.FindAll(a => a.abilityTag == AbilityTags.AttackPartern);
@@ -293,7 +292,7 @@ public class Manager : MonoBehaviour
 
 	public void ApplyBlastEffect(AbilityItem ability)
     {
-		var weapon = weaponEffectManager.SpawnWeapon(WeaponType.Blast);
+		var weapon = weaponEffectManager.SpawnWeapon(WeaponType.Blast, ability);
 
 		switch (ability.id)
         {
@@ -315,7 +314,7 @@ public class Manager : MonoBehaviour
 
 	public void ApplyMissileEffect(AbilityItem ability)
 	{
-		var weapon = weaponEffectManager.SpawnWeapon(WeaponType.Missile);
+		var weapon = weaponEffectManager.SpawnWeapon(WeaponType.Missile, ability);
 		switch (ability.id)
 		{
 			case 59:
@@ -335,7 +334,7 @@ public class Manager : MonoBehaviour
 
 	public void ApplyOrbitEffect(AbilityItem ability)
     {
-		var weapon = weaponEffectManager.SpawnWeapon(WeaponType.Circle);
+		var weapon = weaponEffectManager.SpawnWeapon(WeaponType.Circle, ability);
 		switch (ability.id)
 		{
 			case 29:
@@ -355,7 +354,7 @@ public class Manager : MonoBehaviour
 
 	public void ApplyLaserEffect(AbilityItem ability)
     {
-		var weapon = weaponEffectManager.SpawnWeapon(WeaponType.Laser);
+		var weapon = weaponEffectManager.SpawnWeapon(WeaponType.Laser, ability);
 		switch (ability.id)
 		{
 			case 25:

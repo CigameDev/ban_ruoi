@@ -33,7 +33,6 @@ public class CheckCanChangePhase : Conditional
     public override void OnStart()
     {
         canChangePhase = false;
-        Debug.Log("canChangePhase");
         bossData = bossController.GetBossData();
     }
 

@@ -51,7 +51,7 @@ namespace Game02ToolEditor
                 pathToolEditor = pRenderer.GetComponent<PathToolEdior>();
                 pathRenderers[itemIndex] = pathToolEditor;
                 pathToolEditor.SetPathData(curPathData.Item2, previewBg.position.x, previewBg.position.y);
-                pathToolEditor.pathIndex = pathRenderers.Count;
+                pathToolEditor.pathIndex = itemIndex;
                 pathToolEditor.SetPathfromUI(curPathData.Item2.points, curPathData.Item2.isLoop, curPathData.Item2.loopStartIndex);
                 var color = RandomColor();
                 pathToolEditor.SetLineColor(color);
@@ -59,6 +59,7 @@ namespace Game02ToolEditor
             } else
             {
                 pathToolEditor = pathRenderers[itemIndex];
+                pathToolEditor.pathIndex = itemIndex;
                 pathToolEditor.SetPathData(curPathData.Item2, previewBg.position.x, previewBg.position.y);
                 pathToolEditor.SetPathfromUI(curPathData.Item2.points, curPathData.Item2.isLoop, curPathData.Item2.loopStartIndex);
             }

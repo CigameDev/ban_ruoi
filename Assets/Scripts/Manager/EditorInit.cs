@@ -1,4 +1,4 @@
-/*using UnityEditor;
+using UnityEditor;
 using UnityEditor.SceneManagement;
 
 
@@ -12,4 +12,4 @@ public class EditorInit
         EditorSceneManager.playModeStartScene = sceneAsset;
         // Debug.Log(pathOfFirstScene + " was set as default play mode scene");
     }
-}*/
+}

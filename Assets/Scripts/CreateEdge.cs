@@ -117,7 +117,6 @@ public class CreateEdge : MonoBehaviour
 
 		float currentAspectRatio = (float)Screen.height / (float)Screen.width;
 		float multipleRatio = 1;
-		Debug.Log($"{Screen.height } {Screen.width}");
 		if (currentAspectRatio > aspectRatioDesign)
 		{
 			multipleRatio = Screen.height / 1920f;

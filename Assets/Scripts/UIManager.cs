@@ -96,6 +96,7 @@ public class UIManager : MonoBehaviour
 	[SerializeField] GameObject clearImage;
 
 	[SerializeField] GameObject warningBoss;
+	[SerializeField] GameObject warningPanel;
 	
     //public Admobs admob;
 
@@ -133,7 +134,6 @@ public class UIManager : MonoBehaviour
 
 	private void DefaultMain()
 	{
-		MonoBehaviour.print("=> 01");
 		mainPanel.SetActive(value: false);
 		goEffPlayer.SetActive(value: false);
 		trnTitle.localPosition += new Vector3(0f, -500f);
@@ -145,7 +145,6 @@ public class UIManager : MonoBehaviour
 
 	private void EffectChangeScene()
 	{
-		Debug.Log("Efect changeScene");
 		goEffPlayer.SetActive(value: true);
 		Transform target = trnTitle;
 		Vector3 localPosition = trnTitle.localPosition;
@@ -196,7 +195,6 @@ public class UIManager : MonoBehaviour
 		winPanel.SetActive(value: false);
 		pauseSettingPanel.SetActive(value: false);
 		Manager.Instance.isEndGame = false;
-		MonoBehaviour.print("=> 02");
 		mainPanel.SetActive(value: false);
 		highScorePanel.SetActive(value: false);
 		//optionPanel.SetActive(value: false);
@@ -252,7 +250,6 @@ public class UIManager : MonoBehaviour
 			gameOverPanel.SetActive(value: false);
 			winPanel.SetActive(value: false);
 			pauseSettingPanel.SetActive(value: true);
-			MonoBehaviour.print("=> 04");
 			mainPanel.SetActive(value: false);
 			highScorePanel.SetActive(value: false);
 		//});
@@ -265,7 +262,6 @@ public class UIManager : MonoBehaviour
 		gameOverPanel.SetActive(value: false);
 		winPanel.SetActive(value: false);
 		pauseSettingPanel.SetActive(value: false);
-		MonoBehaviour.print("=> 05");
 		mainPanel.SetActive(value: false);
 		highScorePanel.SetActive(value: false);
 	}
@@ -631,5 +627,9 @@ public class UIManager : MonoBehaviour
 	public void ShowWarningBoss()
 	{
 		warningBoss.gameObject.SetActive(true);
+	}	
+	public void ShowWarningPanel(bool isShow)
+	{
+		warningPanel.SetActive(isShow);
 	}	
 }

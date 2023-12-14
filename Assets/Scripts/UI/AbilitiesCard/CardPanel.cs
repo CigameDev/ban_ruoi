@@ -24,31 +24,27 @@ public class CardPanel : MonoBehaviour
 
     [SerializeField] Button toolTipBg;
 
-    [SerializeField] TMP_Text textDes;
-
-    [SerializeField] TextMeshProUGUI textNameAbilities;
-
     [SerializeField] Button listBg;
 
     [SerializeField] Button closeButton;
 
     [SerializeField] TextMeshProUGUI levelText;
 
+    [SerializeField] Localize localizeNameToolTip;
+
+    [SerializeField] Localize localizeDesToolTip;
+
+    [SerializeField] LocalizationParamsManager paramsI2DesToolTip;
 
     private List<AbilityItem> threeAbilities = new();
 
     private List<SelectedAbilityItem> listSelectedAbilities = new();
 
     private CanvasGroup canvasGroup;
-    private Localize localizeName;
-    private Localize localizeDes;
-
+   
     private void Awake()
     {
         canvasGroup = GetComponent<CanvasGroup>();
-        localizeDes = textDes.transform.GetComponent<Localize>();
-        localizeName = textNameAbilities.transform.GetComponent<Localize>();
-
     }
 
 
@@ -136,11 +132,19 @@ public class CardPanel : MonoBehaviour
     {
         AbilityItem ability = (AbilityItem)msg.Data;
         toolTipBg.gameObject.SetActive(true);
-        localizeName.SetTerm(ability.nameCodeI2 + "_NAME");
-        localizeDes.SetTerm(ability.nameCodeI2 + "_DES");
 
-        //textDes.text = $"{ability.description}";
-        //textNameAbilities.text = $"{ability.name}";
+        if (localizeNameToolTip == null) Debug.LogError("localizeNameToolTip = null");
+        localizeNameToolTip.SetTerm(ability.nameCodeI2 + "_NAME");
+
+        if (localizeDesToolTip == null) Debug.LogError("localizeDesToolTip = null");
+        localizeDesToolTip.SetTerm(ability.nameCodeI2 + "_DES");
+
+        if (paramsI2DesToolTip == null) Debug.LogError("paramsI2DesToolTip = null");
+        foreach (AbilitiParams abilitiParam in ability.abilitiParams)
+        {
+            paramsI2DesToolTip.SetParameterValue(abilitiParam.key.ToString(), abilitiParam.valueAbilitiParams.ToString());
+        }
+
     }
 
     private void OnToolTipClick()
@@ -152,15 +156,6 @@ public class CardPanel : MonoBehaviour
     {
         toolTipBg.gameObject.SetActive(false);
         abilitiesPanel.SetActive(false);
-    }
-
-    public void HideCardPanel()
-    {
-        canvasGroup.DOFade(0, 0.5f).OnComplete(() =>
-        {
-            this.gameObject.SetActive(false);
-            canvasGroup.alpha = 1f;
-        });
     }
 
     private void OnHideCardPanel(IMessage msg)

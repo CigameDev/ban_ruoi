@@ -51,7 +51,6 @@ public class ActionMoving : Action
         if(moveToCol != -1 && moveToRow != -1)
         {
             toPoint = bossController.GetGridCellPosition(moveToCol, moveToRow);
-            Debug.Log($"toPoint {toPoint}");
         }
         if (toPlayerLastPos)
         {
@@ -59,7 +58,6 @@ public class ActionMoving : Action
             
         }
         isMoving.SetValue(true);
-        Debug.Log($"toPoint {toPoint}");
         tweener = bossController.transform.DOMove(toPoint, moveDuration).SetSpeedBased(isSpeedBased);
         
         StartCoroutine(TriggerFinishMove());
