@@ -201,8 +201,6 @@ public class EnemyController : BaseEnemy
             listAnimations = skeletonAnimation.Skeleton.Data.Animations;
             animState = skeletonAnimation.AnimationState;
             destroyAnim = listAnimations.Find(a => a.Name.Contains(deadAnim));
-
-
         }
 	}
 
