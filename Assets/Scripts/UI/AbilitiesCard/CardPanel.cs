@@ -158,15 +158,6 @@ public class CardPanel : MonoBehaviour
         abilitiesPanel.SetActive(false);
     }
 
-    public void HideCardPanel()
-    {
-        canvasGroup.DOFade(0, 0.5f).OnComplete(() =>
-        {
-            this.gameObject.SetActive(false);
-            canvasGroup.alpha = 1f;
-        });
-    }
-
     private void OnHideCardPanel(IMessage msg)
     {
         canvasGroup.DOFade(0, 0.5f).OnComplete(() =>

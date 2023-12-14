@@ -95,13 +95,16 @@ public class CardItem : MonoBehaviour
         iconMoveToPlane.SetPosition(abilityIcon.gameObject.GetComponent<RectTransform>().position);
         iconMoveToPlane.SetSpriteIcon(_item.imageSprite);
 
+        cardItemFadeAway.gameObject.SetActive(true);
+        cardItemFadeAway.SetData(_item);
+        cardItemFadeAway.SetPosition(rectTransform.position);
+
         MessageDispatcher.SendMessage(EventsMessages.HIDE_CARD_PANEL, 0.5f);
 
 
-        cardItemFadeAway.gameObject.SetActive(true);
-        //cardItemFadeAway.SetData(_item.nameCodeI2+"_NAME", _item.nameCodeI2+"_DES", _item.imageSprite);
-        cardItemFadeAway.SetData(_item);
-        cardItemFadeAway.SetPosition(rectTransform.position);
+        //cardItemFadeAway.gameObject.SetActive(true);
+        //cardItemFadeAway.SetData(_item);
+        //cardItemFadeAway.SetPosition(rectTransform.position);
 
     }
 }

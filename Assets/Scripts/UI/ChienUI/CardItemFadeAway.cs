@@ -31,7 +31,7 @@ public class CardItemFadeAway : MonoBehaviour
 
     public void FadeAway()
     {
-        canvasGroup.DOFade(0f, 0.5f).OnComplete(() =>
+        canvasGroup.DOFade(0f, 1f).OnComplete(() =>
         {
             this.gameObject.SetActive(false);
         });

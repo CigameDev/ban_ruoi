@@ -193,7 +193,7 @@ public class GenEnemy : MonoBehaviour
 				{
 					path.delayTime = 7f;
 					//MessageDispatcher.SendMessage(EventsMessages.WAVE_BOSS_START, 0f);
-					UIManager.Instance.ShowWarningBoss();
+					UIManager.Instance.ShowWarningPanel(true);
                 }
 				minionHp = 0;
 				if(!path.isMinions) StartCoroutine(SetupEnemyPreview(path));

@@ -96,6 +96,7 @@ public class UIManager : MonoBehaviour
 	[SerializeField] GameObject clearImage;
 
 	[SerializeField] GameObject warningBoss;
+	[SerializeField] GameObject warningPanel;
 	
     //public Admobs admob;
 
@@ -626,5 +627,9 @@ public class UIManager : MonoBehaviour
 	public void ShowWarningBoss()
 	{
 		warningBoss.gameObject.SetActive(true);
+	}	
+	public void ShowWarningPanel(bool isShow)
+	{
+		warningPanel.SetActive(isShow);
 	}	
 }

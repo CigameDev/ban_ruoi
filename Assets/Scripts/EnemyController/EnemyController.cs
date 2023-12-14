@@ -107,6 +107,7 @@ public class EnemyController : BaseEnemy
 	private ExposedList<Spine.Animation> listAnimations;
 	private Spine.AnimationState animState;
 	private Spine.Animation destroyAnim;
+	private string deadAnim;
 
     private void Awake()
 	{
@@ -189,9 +190,19 @@ public class EnemyController : BaseEnemy
 
         if (skeletonAnimation != null)
         {
+            if (isBoss)
+            {
+                deadAnim = "Dead";
+            }
+            else
+            {
+                deadAnim = "Destroyed";
+            }
             listAnimations = skeletonAnimation.Skeleton.Data.Animations;
             animState = skeletonAnimation.AnimationState;
-            destroyAnim = listAnimations.Find(a => a.Name.Contains($"Destroyed"));
+            destroyAnim = listAnimations.Find(a => a.Name.Contains(deadAnim));
+
+
         }
     }
 
@@ -287,23 +298,19 @@ public class EnemyController : BaseEnemy
 	public void EnemyDie()
 	{
 		isAttaking = false;
-		genEnemy?.UpdateListEnemies(this);
-		if (isDying) return;
-		isDying = true;
+		
 		enemyCollider.enabled = false;
-		if (_Hp <= 0f && !isBoss)
+		if (_Hp <= 0f)
 		{
 			base.transform.DOKill();
 			if(tree != null) tree.DisableBehavior();
 			if (skeletonAnimation != null)
 			{
-				var listAnimations = skeletonAnimation.skeleton.Data.Animations;
-				var animState = skeletonAnimation.AnimationState;
-				var destroyAnim = listAnimations.Find(a => a.Name.Contains($"Destroyed"));
+
 				if (destroyAnim != null)
                 {
                     explosion.Spawn(objectPool, base.transform.position);
-                    var track = animState.SetAnimation(0, "Destroyed", false);
+                    var track = animState.SetAnimation(0, deadAnim, false);
 					animState.AddEmptyAnimation(0, 0.2f, destroyAnim.Duration);
 					StartCoroutine(IEAfterDestroy(destroyAnim.Duration));
                     //track.End += AfterDestroyed;
@@ -323,14 +330,16 @@ public class EnemyController : BaseEnemy
 				explosion.Spawn(objectPool, base.transform.position);
 			}
 			
-		} else if (_Hp <= 0f && isBoss)
+		}
+		 if (_Hp <= 0f && isBoss)
         {
-			bossController.Die();
 			genEnemy.DestroyAllMinions();
+            UIManager.Instance.ShowHPEnemy(false);
         }
-		var dataMessage = new Tuple<string, Transform>($"{pathIndex}-{index}", transform);
+        var dataMessage = new Tuple<string, Transform>($"{pathIndex}-{index}", transform);
 		MessageDispatcher.SendMessage(this, EventsMessages.ON_ENEMY_DIE, dataMessage, 0f);
-		ResetAllEffect();
+        genEnemy?.UpdateListEnemies(this);
+        ResetAllEffect();
 		if(_spriteRenderer != null) _spriteRenderer.color = Color.white;
 		return;
 		countCoin = -1;
