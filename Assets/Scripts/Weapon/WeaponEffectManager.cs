@@ -16,7 +16,7 @@ public class WeaponEffectManager : MonoBehaviour
 
     }
 
-    public GameObject SpawnWeapon(WeaponType weapon)
+    public GameObject SpawnWeapon(WeaponType weapon, AbilityItem ability)
     {
         GameObject gameObj = null;
         switch (weapon)
@@ -46,6 +46,10 @@ public class WeaponEffectManager : MonoBehaviour
                 }
                 gameObj = Instantiate(laserWeaponPrefab, transform);
                 break;
+        }
+        if(gameObj.TryGetComponent(out BaseWeapon baseWeapon))
+        {
+            baseWeapon.ability = ability;
         }
         return gameObj;
     }
