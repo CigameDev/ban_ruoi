@@ -292,7 +292,7 @@ public class Manager : MonoBehaviour
 
 	public void ApplyBlastEffect(AbilityItem ability)
     {
-		var weapon = weaponEffectManager.SpawnWeapon(WeaponType.Blast);
+		var weapon = weaponEffectManager.SpawnWeapon(WeaponType.Blast, ability);
 
 		switch (ability.id)
         {
@@ -314,7 +314,7 @@ public class Manager : MonoBehaviour
 
 	public void ApplyMissileEffect(AbilityItem ability)
 	{
-		var weapon = weaponEffectManager.SpawnWeapon(WeaponType.Missile);
+		var weapon = weaponEffectManager.SpawnWeapon(WeaponType.Missile, ability);
 		switch (ability.id)
 		{
 			case 59:
@@ -334,7 +334,7 @@ public class Manager : MonoBehaviour
 
 	public void ApplyOrbitEffect(AbilityItem ability)
     {
-		var weapon = weaponEffectManager.SpawnWeapon(WeaponType.Circle);
+		var weapon = weaponEffectManager.SpawnWeapon(WeaponType.Circle, ability);
 		switch (ability.id)
 		{
 			case 29:
@@ -354,7 +354,7 @@ public class Manager : MonoBehaviour
 
 	public void ApplyLaserEffect(AbilityItem ability)
     {
-		var weapon = weaponEffectManager.SpawnWeapon(WeaponType.Laser);
+		var weapon = weaponEffectManager.SpawnWeapon(WeaponType.Laser, ability);
 		switch (ability.id)
 		{
 			case 25:

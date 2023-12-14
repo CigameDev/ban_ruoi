@@ -90,8 +90,6 @@ public class EnemyController : BaseEnemy
 
 	public SkeletonAnimation skeletonAnimation;
 
-	private bool isDying;
-
 	public Animator enemyAnimator;
 
 	public Collider2D enemyCollider;
@@ -108,6 +106,8 @@ public class EnemyController : BaseEnemy
 	private Spine.AnimationState animState;
 	private Spine.Animation destroyAnim;
 	private string deadAnim;
+
+	private float reduceDamage = 0f;
 
     private void Awake()
 	{
@@ -132,8 +132,8 @@ public class EnemyController : BaseEnemy
         base.Start();
 		
 		bossController = GetComponent<BossController>();
-
-    }
+		
+	}
 
     private void Update()
     {
@@ -204,7 +204,7 @@ public class EnemyController : BaseEnemy
 
 
         }
-    }
+	}
 
 	public void MoveStart(float speed) {
 		StartCoroutine(Move());
@@ -212,6 +212,7 @@ public class EnemyController : BaseEnemy
 
 	private void OnDisable()
 	{
+		reduceDamage = 0;
 		base.transform.DOKill();
 	}
 
@@ -250,6 +251,10 @@ public class EnemyController : BaseEnemy
 	{
 		if (_Hp <= 0) return;
 		if (dmgMultiplier > 0) power += power * dmgMultiplier;
+		if(reduceDamage > 0)
+        {
+			power *= 1 - reduceDamage;
+		}
 		_Hp -= power;
 		if (_Hp <= 0f)
 		{
@@ -594,7 +599,7 @@ public class EnemyController : BaseEnemy
 			listPath.Add(path);
 		}
 		while (path.y > (0f - height) / 2f - 0.5f);
-		base.transform.DOPath(listPath.ToArray(), 2f, PathType.CatmullRom, PathMode.TopDown2D).SetEase(Ease.Linear).SetLookAt(0.01f)
+		base.transform.DOPath(listPath.ToArray(), 2f, PathType.CatmullRom, PathMode.TopDown2D).SetEase(Ease.Linear).SetLookAt(0.001f)
 			.OnComplete(EnemyDie);
 	}
 
@@ -609,7 +614,11 @@ public class EnemyController : BaseEnemy
 		if (speed > 0) DOTween.To(() => doPathTween.timeScale, x => doPathTween.timeScale = x, speed, 0);
         if (!isRotate)
         {
-            if(index < listPath.Count - 2) base.transform.DOLocalRotate(new Vector3(0f, 0f, TinhGoc(listPath[index + 1], listPath[index]) + 90f), 0.1f);
+			if (index < listPath.Count - 1)
+			{
+				var angle = TinhGoc(listPath[index + 1], listPath[index]);
+				base.transform.DOLocalRotate(new Vector3(0f, 0f, angle + 90f), 0.1f);
+			}
         }
     }
 
@@ -635,17 +644,19 @@ public class EnemyController : BaseEnemy
 		{
 			speedMove += listPointsLoop[i].speed;
 		}
-		if(_pathData.totalLoopTime > 0)
-        {
-			Tween tween = base.transform.DOPath(listPathLoop.ToArray(), _pathData.totalLoopTime, PathType.CatmullRom, PathMode.TopDown2D).SetEase(Ease.Linear).SetLookAt(0.01f).SetLoops(-1);
+		
+		if (_pathData.totalLoopTime > 0)
+		{
+			Tween tween = base.transform.DOPath(listPathLoop.ToArray(), _pathData.totalLoopTime, PathType.CatmullRom, PathMode.TopDown2D).SetEase(Ease.Linear).SetLookAt(0.001f).SetLoops(-1);
 		}
         else
         {
-			Tween tween = base.transform.DOPath(listPathLoop.ToArray(), speedMove, PathType.CatmullRom, PathMode.TopDown2D).SetEase(Ease.Linear).SetLookAt(0.01f);
+			Tween tween = base.transform.DOPath(listPathLoop.ToArray(), speedMove, PathType.CatmullRom, PathMode.TopDown2D).SetEase(Ease.Linear).SetLookAt(0.001f);
 			doPathTween = tween;
 			doPathTween.OnWaypointChange(TweenChangeSpeedLoop);
 			tween.OnComplete(DoLoopPath);
 		}
+		reduceDamage = 0f;
 	}
 
 	private void TweenChangeSpeedLoop(int index)
@@ -664,13 +675,17 @@ public class EnemyController : BaseEnemy
 		var pathVelocity = pathDistance / pathDuration;
 		var velocity = nextPointDistance / (point.speed);
 		var speed = velocity / pathVelocity;
-		Debug.Log($"change speed {speed} {index}");
 		if (speed > 0) DOTween.To(() => doPathTween.timeScale, x => doPathTween.timeScale = x, speed, 0);
 		if (!isRotate)
 		{
-			if (index < listPathLoop.Count - 2) base.transform.DOLocalRotate(new Vector3(0f, 0f, TinhGoc(listPath[index + 1], listPath[index]) + 90f), 0.1f);
-		}
-	}
+			if (index < listPathLoop.Count - 1)
+			{
+				var angle = new Vector3(0f, 0f, TinhGoc(listPathLoop[index + 1], listPathLoop[index]));
+				Debug.Log($"loop angle {angle}");
+				base.transform.DOLocalRotate(angle, 0.1f);
+			}
+        }
+    }
 
 	private float CalculateDistance(List<Vector3> list)
 	{
@@ -715,13 +730,16 @@ public class EnemyController : BaseEnemy
 			if (doPathTween.IsComplete())
             {
 				ToPosition(listFormations);
+
 			}
 		}
+		
 	}
 
 	
 	private void ToPosition(List<FormationInWave> formations, int i = 0)
 	{
+		reduceDamage = 0f;
 		DOTween.To(() => doPathTween.timeScale, x => doPathTween.timeScale = x, 1f, 0);
 		var formation = formations[i];
 		_curFormation = i;
@@ -739,9 +757,8 @@ public class EnemyController : BaseEnemy
 		
 		var enemyCell = listEnemyCells[enemyPos];
 		transform.SetParent(enemyCell.transform);
-		base.transform.DOLocalRotate(new Vector3(0,0,0),0);
 		var tween = base.transform.DOLocalMove(Vector3.zero, speed).SetEase(Ease.Linear).OnComplete(EnemyIdle);
-
+		base.transform.DOLocalRotate(new Vector3(0, 0, 0), 0.1f);
 		if (formations.Count > 1 && i < formations.Count - 1)
         {
 			i++;
@@ -947,7 +964,7 @@ public class EnemyController : BaseEnemy
 		_Hp = maxHp * HpMul;
 	}
 
-	public void SetHPMax(float hp)
+	public void SetHPMax(float hp) // minions and meteor, relative enemy
     {
 		maxHp = hp;
 		_Hp = maxHp;
@@ -958,7 +975,8 @@ public class EnemyController : BaseEnemy
     {
 		ChangeState(idleState);
 		localPosOrigin = transform.localPosition;
-		if(tree != null)
+		base.transform.DOLocalRotate(new Vector3(0, 0, 0), 0);
+		if (tree != null)
 		{
 			var canMove = tree.GetVariable("canMove");
 			canMove.SetValue(true);
@@ -997,7 +1015,6 @@ public class EnemyController : BaseEnemy
 	private IEnumerator IEAfterDestroy(float time)
 	{
 		yield return new WaitForSeconds(time);
-		isDying = false;
 		base.gameObject.Recycle();
 	}	
 
@@ -1007,4 +1024,10 @@ public class EnemyController : BaseEnemy
 		shooter.Spawn(objectPool, base.transform.position);
 		isAttaking = false;
 	}
+
+	public void UpdateReduceDamage(float reduceDmg)
+    {
+		reduceDamage = reduceDmg;
+		Debug.Log($"reduceDamage {reduceDamage}");
+    }
 }

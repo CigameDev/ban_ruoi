@@ -197,6 +197,7 @@ GameObject:
   - component: {fileID: 4295818621348062174}
   - component: {fileID: 1366640035911989722}
   - component: {fileID: 4540288851969289362}
+  - component: {fileID: 4564557371255550846}
   m_Layer: 10
   m_Name: skeleton
   m_TagString: Untagged
@@ -213,7 +214,7 @@ Transform:
   m_GameObject: {fileID: 7785867276434954799}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 1.262, y: -0.378, z: 0}
-  m_LocalScale: {x: 0.99999994, y: 0.99999994, z: 0.99999994}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 292810584425049200}
@@ -318,7 +319,7 @@ MonoBehaviour:
   tintBlack: 0
   singleSubmesh: 0
   fixDrawOrder: 0
-  addNormals: 0
+  addNormals: 1
   calculateTangents: 0
   maskInteraction: 0
   maskMaterials:
@@ -345,6 +346,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemyObj: {fileID: 1790484075533382442}
+--- !u!114 &4564557371255550846
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7785867276434954799}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f726fb798ad621458c431cb9966d91d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  boneRoot: {fileID: 5369394090082773762}
+  flipBy180DegreeRotation: 0
+  skeletonRenderer: {fileID: 1366640035911989722}
+  skeletonGraphic: {fileID: 0}
 --- !u!1 &8850429565183626983
 GameObject:
   m_ObjectHideFlags: 0

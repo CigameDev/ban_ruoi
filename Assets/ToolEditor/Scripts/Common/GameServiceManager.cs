@@ -5,6 +5,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -57,6 +58,10 @@ public class GameServiceManager : MonoBehaviour
     public EnemyRankSettings enemyRankSettings;
 
     public bool isResumeGame;
+
+    public int EditorPlayResolutionIndex = 5;
+
+    public int EditorWaveResolutionIndex = 6;
 
     private void Awake()
     {
@@ -154,6 +159,7 @@ public class GameServiceManager : MonoBehaviour
                     }
                     desInFormation[$"{path.index}-{k + 1}"] = dest;
                 }
+                SetupEnemyInPath(path, path.enemyName, path.isBoss);
             }
             wave.formationsDes.Add(desInFormation);
         }
@@ -179,6 +185,32 @@ public class GameServiceManager : MonoBehaviour
             pathDuration += point.speed;
         }
         return pathDuration;
+    }
+
+    public void SetupEnemyInPath(PathInWave path, string enemyName, bool isBossWave)
+    {
+
+        var enemyNameArr = enemyName.Split("&");
+        var enemyNameStr = enemyNameArr[0];
+        if (isBossWave)
+        {
+            var settings = GameServiceManager.Instance.bossSettings;
+            var bossData = settings.listBosses.Find(b => b.name == enemyNameStr);
+            path.enemy = bossData;
+            path.enemyRank = bossData.enemyRank;
+            path.enemyType = EnemyType.Boss;
+        }
+        else
+        {
+            var settings = GameServiceManager.Instance.s_ListEnemies;
+            var enemyData = settings.enemies.Find(b => b.name == enemyNameStr);
+            if(enemyData != null)
+            {
+                path.enemy = enemyData;
+                path.enemyRank = enemyData.enemyRank;
+                path.enemyType = enemyData.enemyType;
+            } 
+        }
     }
 
     private float CalculatePointSpeed(PointData point, float nextPointDistance, float pathDistance, float pathDuration)
@@ -371,5 +403,15 @@ public class GameServiceManager : MonoBehaviour
     {
         _bgOverlay.gameObject.SetActive(show);
         _loading.gameObject.SetActive(show);
+    }
+
+    public void ChangeResolution(int sizeIndex = 4)
+    {
+#if UNITY_EDITOR
+        var assembly = typeof(Editor).Assembly;
+        var gameView = assembly.GetType("UnityEditor.GameView");
+        var instance = EditorWindow.GetWindow(gameView);
+        gameView.GetMethod("SizeSelectionCallback")!.Invoke(instance, new object[] { sizeIndex, null });
+#endif
     }
 }
