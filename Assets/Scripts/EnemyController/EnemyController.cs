@@ -311,7 +311,7 @@ public class EnemyController : BaseEnemy
 			if(tree != null) tree.DisableBehavior();
 			if (skeletonAnimation != null)
 			{
-
+				animState.ClearTracks();
 				if (destroyAnim != null)
                 {
                     explosion.Spawn(objectPool, base.transform.position);
