@@ -1,4 +1,5 @@
 using DG.Tweening;
+using Sirenix.Serialization;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -16,13 +17,6 @@ public class HPPlaneManager : MonoBehaviour
         OnStart();
     }
 
-    //private void Start()
-    //{
-    //    OnStart();
-    //}
-
-    
-
     private void OnStart()
     {
         ShowHPStrong(true);
@@ -31,9 +25,9 @@ public class HPPlaneManager : MonoBehaviour
 
     private void ShowHPStrong(bool isStrong)
     {
-        gameObjectHP?.SetActive(isStrong);
-        gameObjectHPWeak?.SetActive(!isStrong);
-    }    
+        gameObjectHP.SetActive(isStrong);
+        gameObjectHPWeak.SetActive(!isStrong);
+    }
     public void SetValueHealthBar(float percentHP)
     {
         if (percentHP <= 0) percentHP = 0;
@@ -41,7 +35,6 @@ public class HPPlaneManager : MonoBehaviour
         if(percentHP >= 0.15f)
         {
             ShowHPStrong(true);
-            //gameObjectHP.transform.localScale = new Vector3(percentHP, 1, 1);
             gameObjectHP.transform.DOScaleX(percentHP, 0.1f).SetEase(Ease.OutQuad);
         }
         else

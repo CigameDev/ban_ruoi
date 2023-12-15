@@ -95,7 +95,6 @@ public class UIManager : MonoBehaviour
 	public IconMoveToPlane iconMoveToPlane;
 	[SerializeField] GameObject clearImage;
 
-	[SerializeField] GameObject warningBoss;
 	[SerializeField] GameObject warningPanel;
 	
     //public Admobs admob;
@@ -296,13 +295,13 @@ public class UIManager : MonoBehaviour
         //Advertisements.Instance.ShowInterstitial((UnityAction)delegate
         //{
         Time.timeScale = 0f;
-			btnShowVideo.interactable = !Manager.isShowVideo;
+			//btnShowVideo.interactable = !Manager.isShowVideo;
 			playPanel.SetActive(value: false);
 			gameOverPanel.SetActive(value: true);
 			winPanel.SetActive(value: false);
 			pauseSettingPanel.SetActive(value: false);
 			SetScoreGameOverPanel();
-			levelTextGameOverPanel.text = levelTextPlayPanel.text;
+			//levelTextGameOverPanel.text = levelTextPlayPanel.text;
 		//});
 	}
 
@@ -356,7 +355,7 @@ public class UIManager : MonoBehaviour
 
 	public void SetScoreGameOverPanel()
 	{
-		scoreTextGameOverPanel.text = string.Empty + player.coin;
+		//scoreTextGameOverPanel.text = string.Empty + player.coin;
 		switch (PlayerPrefs.GetInt("Mode"))
 		{
 		case 0:
@@ -624,12 +623,14 @@ public class UIManager : MonoBehaviour
 		iconMoveToPlane.gameObject.SetActive(isShow);
 	}	
 
-	public void ShowWarningBoss()
-	{
-		warningBoss.gameObject.SetActive(true);
-	}	
+	
 	public void ShowWarningPanel(bool isShow)
 	{
 		warningPanel.SetActive(isShow);
 	}	
+
+	public void ShowGameOverPanel()
+	{
+		gameOverPanel.SetActive(true);
+	}
 }

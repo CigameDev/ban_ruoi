@@ -153,7 +153,7 @@ public class PlaneController : MonoBehaviour
 
     private void OnDisable()
 	{
-		MessageDispatcher.AddListener(EventsMessages.ON_ENEMY_DIE, OnEnemyDie);
+		MessageDispatcher.RemoveListener(EventsMessages.ON_ENEMY_DIE, OnEnemyDie);
 	}
 
 	private void Update()
