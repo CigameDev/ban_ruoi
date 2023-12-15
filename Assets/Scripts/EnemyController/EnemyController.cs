@@ -249,7 +249,7 @@ public class EnemyController : BaseEnemy
 
 	public void HitEnemy(float power)
 	{
-		if (_Hp <= 0) return;
+		//if (_Hp <= 0) return;
 		if (dmgMultiplier > 0) power += power * dmgMultiplier;
 		if(reduceDamage > 0)
         {

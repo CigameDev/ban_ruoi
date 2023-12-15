@@ -60,7 +60,6 @@ MonoBehaviour:
     id: 0
     parternName: 
     offTime: 0
-    duration: 0
     hpThreshHold: 0
     Weight: 0
     prefab: {fileID: 0}
@@ -79,7 +78,10 @@ MonoBehaviour:
       missileSpeed: 0
       aimTime: 0
       laserDuration: 0
-      laserSweepSpeed: 0
+      laserSweapSpeed: 0
+      laserSweapStartAngle: -45
+      laserSweapEndAngle: 15
+    hpMul: 0
   allowShot: 0
   isEnemy: 0
 --- !u!1 &4632872790487593401
@@ -144,7 +146,6 @@ MonoBehaviour:
     id: 0
     parternName: 
     offTime: 0
-    duration: 0
     hpThreshHold: 0
     Weight: 0
     prefab: {fileID: 0}
@@ -163,10 +164,14 @@ MonoBehaviour:
       missileSpeed: 0
       aimTime: 0
       laserDuration: 0
-      laserSweepSpeed: 0
+      laserSweapSpeed: 0
+      laserSweapStartAngle: -45
+      laserSweapEndAngle: 15
+    hpMul: 0
   countShot: 0
   damage: 0
-  _WayNum: 7
+  aimingLine: {fileID: 0}
+  _WayNum: 6
   _CenterAngle: 180
   _BetweenAngle: 10
   _NextLineDelay: 0.5
