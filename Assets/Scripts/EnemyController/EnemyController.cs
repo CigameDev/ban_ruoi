@@ -617,8 +617,8 @@ public class EnemyController : BaseEnemy
         {
 			if (index < listPath.Count - 1)
 			{
-				var angle = TinhGoc(listPath[index + 1], listPath[index]);
-				base.transform.DOLocalRotate(new Vector3(0f, 0f, angle + 90f), 0.1f);
+				//var angle = TinhGoc(listPath[index + 1], listPath[index]);
+				//base.transform.DOLocalRotate(new Vector3(0f, 0f, angle + 90f), 0.1f);
 			}
         }
     }
@@ -681,9 +681,8 @@ public class EnemyController : BaseEnemy
 		{
 			if (index < listPathLoop.Count - 1)
 			{
-				var angle = new Vector3(0f, 0f, TinhGoc(listPathLoop[index + 1], listPathLoop[index]));
-				Debug.Log($"loop angle {angle}");
-				base.transform.DOLocalRotate(angle, 0.1f);
+				//var angle = new Vector3(0f, 0f, TinhGoc(listPathLoop[index + 1], listPathLoop[index]));
+				//base.transform.DOLocalRotate(angle, 0.1f);
 			}
         }
     }
