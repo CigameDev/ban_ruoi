@@ -54,7 +54,7 @@ namespace Game02ToolEditor.Wave
             gridToolEditor.txtEnemyCount = panelUI.txtTotalEnemy;
             foreach (FormationData p in formations)
             {
-                formationDropdown.options.Add(new TMP_Dropdown.OptionData() { text = $"{p.name}_ID:{p.id}" });
+                formationDropdown.options.Add(new TMP_Dropdown.OptionData() { text = $"{p.name}" });
             }
             groupDropdown.ClearOptions();
             groupDropdown.options.Add(new TMP_Dropdown.OptionData() { text = "" });
@@ -103,7 +103,7 @@ namespace Game02ToolEditor.Wave
             formationDropdown.options.Add(new TMP_Dropdown.OptionData() { text = "" });
             foreach (FormationData p in formations)
             {
-                formationDropdown.options.Add(new TMP_Dropdown.OptionData() { text = $"{p.name}_ID:{p.id}" });
+                formationDropdown.options.Add(new TMP_Dropdown.OptionData() { text = $"{p.name}" });
             }
         }
     }

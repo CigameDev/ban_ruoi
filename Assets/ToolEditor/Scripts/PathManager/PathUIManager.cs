@@ -181,13 +181,7 @@ namespace Game02ToolEditor
                 pathsPanel.UpdateItemUI(found);
             } else
             {
-                var foundByName = DataManagerLocal.Instance.savePaths.paths != null ? DataManagerLocal.Instance.savePaths.paths.Find(p => p.name == inputPathName.text) : null;
-                if (foundByName != null)
-                {
-                    Debug.LogError("Trung ten");
-                    GameServiceManager.Instance.ShowFloatMessage("Name is already used");
-                    return;
-                }
+                
                 if (DataManagerLocal.Instance.savePaths.paths == null) DataManagerLocal.Instance.savePaths.paths = new List<PathData>();
                 DataManagerLocal.Instance.savePaths.paths.Insert(0,pathData);
                 pathsPanel.UpdateNewItem(pathData);
@@ -331,6 +325,13 @@ namespace Game02ToolEditor
 
         public void CaptureImage()
         {
+            var foundByName = DataManagerLocal.Instance.savePaths.paths != null ? DataManagerLocal.Instance.savePaths.paths.Find(p => p.name == inputPathName.text) : null;
+            if (foundByName != null)
+            {
+                Debug.LogError("Trung ten");
+                GameServiceManager.Instance.ShowFloatMessage("Name is already used");
+                return;
+            }
             StartCoroutine("TakeSnapShotAndSave");
         }
 

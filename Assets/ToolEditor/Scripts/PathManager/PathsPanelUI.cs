@@ -1,9 +1,11 @@
 using com.ootii.Messages;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.UI;
 
 namespace Game02ToolEditor
 {
@@ -13,13 +15,16 @@ namespace Game02ToolEditor
 
         [SerializeField] private PathItem pathItemPrefab;
         [SerializeField] private Transform pathItemContainer;
+        [SerializeField] private Toggle toggleSortByName;
 
         private List<PathItem> pathItems = new List<PathItem>();
+        private List<PathData> _paths;
         // Start is called before the first frame update
         void Start()
         {
             EventDispatcher.RegisterListener(EventMessages.SET_PATH_FROM_UI);
             EventDispatcher.AddListener(EventMessages.LOAD_PATH_DATA_COMPLETE, OnDataLoaded);
+            toggleSortByName.onValueChanged.AddListener(OnSortByName);
             StartCoroutine("LoadData");
         }
 
@@ -35,8 +40,9 @@ namespace Game02ToolEditor
         }*/
 
         // Update is called once per frame
-        internal void UpdateUI(List<PathData> paths)
+        internal void UpdateUI(List<PathData> paths, bool sortByName = false)
         {
+            _paths = paths;
             if (paths == null) return;
             for (int i = 0; i < paths.Count; i++)
             {
@@ -53,6 +59,17 @@ namespace Game02ToolEditor
                 else
                 {
                     pathItems[i].UpdateUI(paths[i]);
+                }
+            }
+
+            if (sortByName)
+            {
+                pathItems = pathItems.OrderBy(m => m.GetPathData().name).ToList();
+                var i = 0;
+                foreach (PathItem item in pathItems)
+                {
+                    item.transform.SetSiblingIndex(i);
+                    i++;
                 }
             }
         }
@@ -119,5 +136,9 @@ namespace Game02ToolEditor
             }
         }
 
+        public void OnSortByName(bool isCheck)
+        {
+            UpdateUI(_paths, isCheck);
+        }
     }
 }

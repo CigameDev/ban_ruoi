@@ -108,8 +108,10 @@ public class EnemyController : BaseEnemy
 	private string deadAnim;
 
 	private float reduceDamage = 0f;
+	private bool isDying;
 
-    private void Awake()
+
+	private void Awake()
 	{
 		Vector3 vector = Camera.main.ScreenToWorldPoint(new Vector3(Screen.height, 0f, 0f));
 		float x = vector.x;
@@ -201,8 +203,6 @@ public class EnemyController : BaseEnemy
             listAnimations = skeletonAnimation.Skeleton.Data.Animations;
             animState = skeletonAnimation.AnimationState;
             destroyAnim = listAnimations.Find(a => a.Name.Contains(deadAnim));
-
-
         }
 	}
 
@@ -249,7 +249,7 @@ public class EnemyController : BaseEnemy
 
 	public void HitEnemy(float power)
 	{
-		if (_Hp <= 0) return;
+		//if (_Hp <= 0) return;
 		if (dmgMultiplier > 0) power += power * dmgMultiplier;
 		if(reduceDamage > 0)
         {
@@ -303,7 +303,8 @@ public class EnemyController : BaseEnemy
 	public void EnemyDie()
 	{
 		isAttaking = false;
-		
+		if (isDying) return;
+		isDying = true;
 		enemyCollider.enabled = false;
 		if (_Hp <= 0f)
 		{
@@ -311,7 +312,7 @@ public class EnemyController : BaseEnemy
 			if(tree != null) tree.DisableBehavior();
 			if (skeletonAnimation != null)
 			{
-
+				animState.ClearTracks();
 				if (destroyAnim != null)
                 {
                     explosion.Spawn(objectPool, base.transform.position);
@@ -832,8 +833,7 @@ public class EnemyController : BaseEnemy
 		return destination;*/
 		var listEnemyCells = GenEnemy.Instance.GetListEnemyCells(_curFormation);
 		var enemyCell = listEnemyCells[enemyPos];
-		transform.SetParent(enemyCell.transform);
-		return Vector3.zero;
+		return enemyCell.transform.position;
 	}
 
 	public void Attack(AttackPartern partern) {
@@ -1015,6 +1015,7 @@ public class EnemyController : BaseEnemy
 	private IEnumerator IEAfterDestroy(float time)
 	{
 		yield return new WaitForSeconds(time);
+		isDying = false;
 		base.gameObject.Recycle();
 	}	
 
