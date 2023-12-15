@@ -461,7 +461,6 @@ public class BossController : MonoBehaviour
 			foreach (ShotInfo shotInfo in shotCtrl._ShotList)
 			{
 				shotInfo._ShotObj.damage = bossData.damage;
-				shotInfo._ShotObj._repeat = shotCtrlSetting.repeat;
 				shotInfo._ShotObj.bossAtkPartern = bossData.listAtkParterns[i];
 			}
 			listShotCtrls.Add(shotCtrl);

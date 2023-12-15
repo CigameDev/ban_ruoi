@@ -93,7 +93,6 @@ MonoBehaviour:
     id: 0
     parternName: 
     offTime: 0
-    duration: 0
     hpThreshHold: 0
     Weight: 0
     prefab: {fileID: 0}
@@ -112,7 +111,10 @@ MonoBehaviour:
       missileSpeed: 0
       aimTime: 0
       laserDuration: 0
-      laserSweepSpeed: 0
+      laserSweapSpeed: 0
+      laserSweapStartAngle: -45
+      laserSweapEndAngle: 15
+    hpMul: 0
   allowShot: 0
   isEnemy: 0
 --- !u!1 &5009989184214103729
@@ -127,7 +129,7 @@ GameObject:
   m_Layer: 0
   m_Name: startPoint
   m_TagString: Untagged
-  m_Icon: {fileID: 0}
+  m_Icon: {fileID: 5132851093641282708, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
@@ -276,7 +278,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _BulletPrefab: {fileID: 7804465453814468892, guid: 88b886e5a8f3a8a4f836c35db92a143d, type: 3}
-  _repeat: 2
+  _repeat: 3
   _BulletNum: 1
   _BulletSpeed: 2
   _AccelerationSpeed: 0
@@ -293,7 +295,6 @@ MonoBehaviour:
     id: 0
     parternName: 
     offTime: 0
-    duration: 0
     hpThreshHold: 0
     Weight: 0
     prefab: {fileID: 0}
@@ -312,21 +313,24 @@ MonoBehaviour:
       missileSpeed: 0
       aimTime: 0
       laserDuration: 0
-      laserSweepSpeed: 0
+      laserSweapSpeed: 0
+      laserSweapStartAngle: -45
+      laserSweapEndAngle: 15
+    hpMul: 0
   countShot: 0
   damage: 0
+  aimingLine: {fileID: 7060720592117538111}
   _Angle: 180
   _BetweenDelay: 0.1
   _SetTargetFromTag: 1
   _TargetTagName: Player
   _TargetTransform: {fileID: 0}
   _Aiming: 1
-  aimingLine: {fileID: 7060720592117538111}
   stopLaser: 0.5
   startPoint: {fileID: 3714680567235364860}
   endPoint: {fileID: 8525811975385710535}
   boss: {fileID: 0}
-  sweapSpeed: 0.25
-  aimTime: 0.7
+  sweapSpeed: 1
+  aimTime: 0.5
   startAngle: -45
-  endAngle: 15
+  endAngle: 45
