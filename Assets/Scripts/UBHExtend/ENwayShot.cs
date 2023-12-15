@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class ENwayShot : UbhBaseShot
+public class ENwayShot : UbhBaseShot, ISpreadConfig
 {
 	public int _WayNum = 5;
 
@@ -112,4 +112,14 @@ public class ENwayShot : UbhBaseShot
 			TriggerCallback();
 		}
 	}
+
+    public void UpdateShiftAngle(float value)
+    {
+		_BetweenAngle = value;
+	}
+
+    public void UpdateWayNum(int numb)
+    {
+		_WayNum = numb;
+    }
 }

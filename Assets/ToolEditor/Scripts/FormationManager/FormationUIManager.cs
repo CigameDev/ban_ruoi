@@ -121,13 +121,6 @@ namespace Game02ToolEditor
             }
             else
             {
-                var foundByName = DataManagerLocal.Instance.savedFormations.formations != null ? DataManagerLocal.Instance.savedFormations.formations.Find(p => p.name == inputFormationName.text) : null;
-                if (foundByName != null)
-                {
-                    Debug.LogError("Trung ten");
-                    GameServiceManager.Instance.ShowFloatMessage("Name is already used");
-                    return;
-                }
                 if (DataManagerLocal.Instance.savedFormations.formations == null) DataManagerLocal.Instance.savedFormations.formations = new List<FormationData>();
                 DataManagerLocal.Instance.savedFormations.formations.Insert(0, formationData);
                 formationList.UpdateNewItem(formationData); // List Formation
@@ -242,6 +235,13 @@ namespace Game02ToolEditor
 
         public void CaptureImage()
         {
+            var foundByName = DataManagerLocal.Instance.savedFormations.formations != null ? DataManagerLocal.Instance.savedFormations.formations.Find(p => p.name == inputFormationName.text) : null;
+            if (foundByName != null)
+            {
+                Debug.LogError("Trung ten");
+                GameServiceManager.Instance.ShowFloatMessage("Name is already used");
+                return;
+            }
             StartCoroutine("TakeSnapShotAndSave");
 
         }

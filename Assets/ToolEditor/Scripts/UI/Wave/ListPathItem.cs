@@ -112,7 +112,7 @@ namespace Game02ToolEditor.Wave
             pathDropdown.options.Add(new TMP_Dropdown.OptionData() { text = "" });
             foreach (PathData p in paths)
             {
-                pathDropdown.options.Add(new TMP_Dropdown.OptionData() { text = $"{p.name}&ID:{p.id}" });
+                pathDropdown.options.Add(new TMP_Dropdown.OptionData() { text = $"{p.name}" });
             }
 
             if (GameServiceManager.Instance != null)
@@ -216,7 +216,7 @@ namespace Game02ToolEditor.Wave
             pathDropdown.options.Add(new TMP_Dropdown.OptionData() { text = "" });
             foreach (PathData p in paths)
             {
-                pathDropdown.options.Add(new TMP_Dropdown.OptionData() { text = $"{p.name}&ID:{p.id}" });
+                pathDropdown.options.Add(new TMP_Dropdown.OptionData() { text = $"{p.name}" });
             }
         }
 

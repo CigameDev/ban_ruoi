@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 
 [AddComponentMenu("UniBulletHell/Shot Pattern/Linear Shot")]
-public class UbhLinearShot : UbhBaseShot
+public class UbhLinearShot : UbhBaseShot, ILinearConfig
 {
 	[Range(0f, 360f)]
 	public float _Angle = 180f;
@@ -56,4 +56,9 @@ public class UbhLinearShot : UbhBaseShot
 			TriggerCallback();
 		}
 	}
+
+    public void UpdateBetweenDelay(float value)
+    {
+		if (value > 0) _BetweenDelay = value;
+    }
 }

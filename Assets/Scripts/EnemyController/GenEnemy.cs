@@ -554,9 +554,15 @@ public class GenEnemy : MonoBehaviour
 				var enemyPos = $"{ path.index }-{enemyIndex}";
 				MessageDispatcher.SendMessage(this, EventsMessages.ON_CALL_REINFORCEMENT, enemyPos, 0f);
 				var spawnPoint = GetReinforcementSpawnPoint(emptyPos.Value, i);
+				var enemyCell = emptyPos.Value;
+				
 				if (pathData.points != null && pathData.points.Count > 0)
 				{
 					var enemyObj = prefab.Spawn(base.transform, spawnPoint + offset);
+					if (enemyCell != null && enemyCell.enemyColor != EnemyColor.none)
+					{
+						SetEnemyColor(enemyObj, enemyCell.enemyColor);
+					}
 					var enemy = enemyObj.GetComponent<EnemyController>();
 					enemy._waveData = waveData;
 					enemy.index = enemyIndex;
@@ -566,6 +572,10 @@ public class GenEnemy : MonoBehaviour
 					enemy.UpdateHP(waveData.hpMul);
 					enemy.UpdateReduceDamage(waveData.reduceDmgMul);
 					enemy.isReinforcement = true;
+					if(enemy.TryGetComponent(out EnemyEliteApplyConfig eliteConfig))
+                    {
+						eliteConfig.UpdateData(path.enemyName);
+					}
 					listEnemies.Add(enemy);
 				}
 				
