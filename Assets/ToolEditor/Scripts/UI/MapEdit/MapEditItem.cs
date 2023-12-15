@@ -12,6 +12,7 @@ namespace Game02ToolEditor
     {
         [SerializeField] private MapEditList panelUI;
         [SerializeField] private TMP_Text txtWaveId;
+        [SerializeField] private TMP_Text txtFormationName;
         [SerializeField] private TMP_InputField inputGroupId;
         [SerializeField] private TMP_InputField inputHPMul;
         [SerializeField] private TMP_InputField inputDmgMul;
@@ -102,6 +103,8 @@ namespace Game02ToolEditor
             {
                 txtWaveId.text += $" - Boss";
             }
+            
+            txtFormationName.text = _wave.formations[0].formationData.name;
         }
 
         public WaveData GetWaveData()
