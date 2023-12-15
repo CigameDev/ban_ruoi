@@ -131,6 +131,7 @@ public class ShotLaserSweep : UbhBaseShot
 				var enemyTransform = enemyRenderer.transform;
 				enemyTransform.SetEulerAnglesZ(angle);
 				var endValue = Mathf.Abs(end - angle);
+				Debug.Log($"endValue {endValue}");
 				if (countShot % 2 == 1)
 				{
 					while (Mathf.Abs(enemyTransform.eulerAngles.z - angle) <= endValue)
