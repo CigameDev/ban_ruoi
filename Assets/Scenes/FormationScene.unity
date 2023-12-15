@@ -523,11 +523,15 @@ MonoBehaviour:
   PointMoved:
     m_PersistentCalls:
       m_Calls: []
+  PathMoved:
+    m_PersistentCalls:
+      m_Calls: []
   txtNumber: {fileID: 0}
   pointRenderer: {fileID: 0}
   spriteDefault: {fileID: 0}
   spriteArrow: {fileID: 0}
   isLock: 0
+  isPathHandle: 0
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -778,11 +782,15 @@ MonoBehaviour:
   PointMoved:
     m_PersistentCalls:
       m_Calls: []
+  PathMoved:
+    m_PersistentCalls:
+      m_Calls: []
   txtNumber: {fileID: 0}
   pointRenderer: {fileID: 0}
   spriteDefault: {fileID: 0}
   spriteArrow: {fileID: 0}
   isLock: 0
+  isPathHandle: 0
 --- !u!4 &699378054
 Transform:
   m_ObjectHideFlags: 0
@@ -843,6 +851,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 31a7a7349eb89b2e91c1edc0438e5c13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isTop: 0
+  isBottom: 0
 --- !u!61 &801511898
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1079,6 +1089,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 31a7a7349eb89b2e91c1edc0438e5c13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isTop: 0
+  isBottom: 0
 --- !u!61 &815782186
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1724,6 +1736,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 31a7a7349eb89b2e91c1edc0438e5c13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isTop: 0
+  isBottom: 0
 --- !u!61 &1597279710
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1870,6 +1884,7 @@ MonoBehaviour:
     groupName: 
   isEditPath: 0
   isEditWave: 0
+  genTrap: {fileID: 0}
 --- !u!1 &2038295885
 GameObject:
   m_ObjectHideFlags: 0
@@ -1915,6 +1930,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 31a7a7349eb89b2e91c1edc0438e5c13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isTop: 0
+  isBottom: 0
 --- !u!61 &2038295888
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -8479,6 +8496,7 @@ MonoBehaviour:
     groupName: 
   isEditPath: 0
   isEditWave: 0
+  genTrap: {fileID: 0}
 --- !u!4 &2121135190
 Transform:
   m_ObjectHideFlags: 0
@@ -8501,6 +8519,18 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1119946916969871672, guid: 638e52892cd77b54e90f226bde1b1e15, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1119946916969871672, guid: 638e52892cd77b54e90f226bde1b1e15, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3789398124316112698, guid: 638e52892cd77b54e90f226bde1b1e15, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0.0000019073486
+      objectReference: {fileID: 0}
     - target: {fileID: 4997297711265964765, guid: 638e52892cd77b54e90f226bde1b1e15, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0

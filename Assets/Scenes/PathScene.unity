@@ -265,11 +265,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3805866214775404057, guid: ed164738957ab384388f4b08891c1957, type: 3}
   m_PrefabInstance: {fileID: 309959135}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &403340379 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5102393631862413046, guid: 25fb34f014eacf1499f36a88e0a6529d, type: 3}
-  m_PrefabInstance: {fileID: 5102393631459093165}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &517900492
 GameObject:
   m_ObjectHideFlags: 0
@@ -327,11 +322,15 @@ MonoBehaviour:
   PointMoved:
     m_PersistentCalls:
       m_Calls: []
+  PathMoved:
+    m_PersistentCalls:
+      m_Calls: []
   txtNumber: {fileID: 0}
   pointRenderer: {fileID: 0}
   spriteDefault: {fileID: 0}
   spriteArrow: {fileID: 0}
   isLock: 0
+  isPathHandle: 0
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -463,11 +462,15 @@ MonoBehaviour:
   PointMoved:
     m_PersistentCalls:
       m_Calls: []
+  PathMoved:
+    m_PersistentCalls:
+      m_Calls: []
   txtNumber: {fileID: 0}
   pointRenderer: {fileID: 0}
   spriteDefault: {fileID: 0}
   spriteArrow: {fileID: 0}
   isLock: 0
+  isPathHandle: 0
 --- !u!4 &699378054
 Transform:
   m_ObjectHideFlags: 0
@@ -686,6 +689,9 @@ MonoBehaviour:
     name: 
     imagePath: 
     thumbnail: {fileID: 0}
+    totalTime: 0
+    totalLoopTime: 0
+    groupName: 
   _formation:
     id: 0
     formation: 
@@ -694,6 +700,7 @@ MonoBehaviour:
     thumbnail: {fileID: 0}
     spacing: {x: 0, y: 0}
     enemyCount: 0
+    groupName: 
 --- !u!4 &818657995
 Transform:
   m_ObjectHideFlags: 0
@@ -790,22 +797,14 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3860646931719188376, guid: 2a75da29092ed55459345e6e9e843d71, type: 3}
-      propertyPath: m_Camera
-      value: 
-      objectReference: {fileID: 519420031}
+    - target: {fileID: 1735179439749040307, guid: 2a75da29092ed55459345e6e9e843d71, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3860646931719188379, guid: 2a75da29092ed55459345e6e9e843d71, type: 3}
       propertyPath: m_Name
       value: CanvasPath
       objectReference: {fileID: 0}
-    - target: {fileID: 3860646931719188382, guid: 2a75da29092ed55459345e6e9e843d71, type: 3}
-      propertyPath: previewPanel
-      value: 
-      objectReference: {fileID: 403340379}
-    - target: {fileID: 3860646931719188382, guid: 2a75da29092ed55459345e6e9e843d71, type: 3}
-      propertyPath: pathToolEditor
-      value: 
-      objectReference: {fileID: 809016122}
     - target: {fileID: 3860646931719188383, guid: 2a75da29092ed55459345e6e9e843d71, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -890,6 +889,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3860646932280145658, guid: 2a75da29092ed55459345e6e9e843d71, type: 3}
+      propertyPath: m_Value
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3860646932758927735, guid: 2a75da29092ed55459345e6e9e843d71, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -897,6 +900,22 @@ PrefabInstance:
     - target: {fileID: 3860646932758927735, guid: 2a75da29092ed55459345e6e9e843d71, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3860646932758927735, guid: 2a75da29092ed55459345e6e9e843d71, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3860646933672848977, guid: 2a75da29092ed55459345e6e9e843d71, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -0.0003201066
+      objectReference: {fileID: 0}
+    - target: {fileID: 4147014392423841446, guid: 2a75da29092ed55459345e6e9e843d71, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0.000012397766
+      objectReference: {fileID: 0}
+    - target: {fileID: 7975791869625564650, guid: 2a75da29092ed55459345e6e9e843d71, type: 3}
+      propertyPath: m_Value
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 2a75da29092ed55459345e6e9e843d71, type: 3}
