@@ -149,7 +149,7 @@ public class PauseSettingPanel : MonoBehaviour
 #if UNITY_EDITOR
         SceneManager.LoadScene("TitleScene");
 #else
-                SceneManager.LoadScene("HomeScene");
+        SceneManager.LoadScene("HomeScene");
 #endif
     }
 

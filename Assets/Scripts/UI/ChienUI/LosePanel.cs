@@ -13,6 +13,10 @@ public class LosePanel : MonoBehaviour
     [SerializeField] TextMeshProUGUI levelText;
     [SerializeField] Image fillImageLevel;
 
+    private void OnEnable()
+    {
+        SetLevelText();
+    }
     private void Start()
     {
         continueButton.onClick.AddListener(ClickContinueButton);
@@ -23,4 +27,9 @@ public class LosePanel : MonoBehaviour
         Time.timeScale = 1f;
         SceneManager.LoadScene("HomeScene");
     }
+
+    private void SetLevelText()
+    {
+        levelText.text = string.Empty + (UIManager.Instance.genEnemy_Left.level + 1);
+    }    
 }
