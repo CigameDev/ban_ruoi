@@ -45,14 +45,6 @@ public class ShotLaserSweep : UbhBaseShot
 
     private void Start()
     {
-		if (bossAtkPartern != null)
-		{
-			aimTime = bossAtkPartern.shotCtrlSetting.aimTime;
-			sweapSpeed = bossAtkPartern.shotCtrlSetting.laserSweapSpeed > 0? bossAtkPartern.shotCtrlSetting.laserSweapSpeed:0.25f;
-			startAngle = bossAtkPartern.shotCtrlSetting.laserSweapStartAngle;
-			endAngle = bossAtkPartern.shotCtrlSetting.laserSweapEndAngle;
-		}
-
 		enemy = FindInParents<EnemyController>(gameObject);
 		enemyRenderer = enemy.GetComponentInChildren<MeshRenderer>();
 	}
@@ -127,9 +119,6 @@ public class ShotLaserSweep : UbhBaseShot
 
 				bullet.transform.SetParent(transform);
 				var laser = bullet.GetComponent<LaserBeam>();
-				var dmg = bossAtkPartern.shotCtrlSetting.dmgMultiply * damage;
-				laser.UpdatePower(dmg);
-				
 				laser.gameObject.SetActive(true);
 				laser.actvieLaser();
 				//ShotBullet(bullet, _BulletSpeed, _Angle);

@@ -572,6 +572,10 @@ public class GenEnemy : MonoBehaviour
 					enemy.UpdateHP(waveData.hpMul);
 					enemy.UpdateReduceDamage(waveData.reduceDmgMul);
 					enemy.isReinforcement = true;
+					if(enemy.TryGetComponent(out EnemyEliteApplyConfig eliteConfig))
+                    {
+						eliteConfig.UpdateData(path.enemyName);
+					}
 					listEnemies.Add(enemy);
 				}
 				

@@ -17,15 +17,6 @@ public class UbhSpiralShot : UbhBaseShot
 		base.Awake();
 	}
 
-	private void Start()
-	{
-		if (bossAtkPartern != null && bossAtkPartern.prefab != null)
-		{
-			_ShiftAngle = bossAtkPartern.shotCtrlSetting.shiftAngle;
-			_BetweenDelay = bossAtkPartern.shotCtrlSetting.delayBetweenWave;
-		}
-	}
-
 	public override void Shot()
 	{
 		StartCoroutine(ShotCoroutine());

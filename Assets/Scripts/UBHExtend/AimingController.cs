@@ -5,9 +5,9 @@ using UnityEngine;
 
 public class AimingController : MonoBehaviour
 {
-    [SerializeField] private GameObject aimingLine;
-    [SerializeField] private GameObject aimingReflect;
-    [SerializeField] private bool isReflect;
+    [SerializeField] public GameObject aimingLine;
+    [SerializeField] public GameObject aimingReflect;
+    [SerializeField] public bool isReflect;
 
 
     private Animator animator;

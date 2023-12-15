@@ -22,15 +22,6 @@ public class ShotLaser : UbhBaseShot
 		
 	}
 
-    private void Start()
-    {
-		if (bossAtkPartern != null)
-		{
-			_BetweenDelay = bossAtkPartern.shotCtrlSetting.delayBetweenWave;
-			stopLaser = bossAtkPartern.shotCtrlSetting.laserDuration;
-		}
-	}
-
     public override void Shot()
 	{
 		StopAiming();
@@ -69,8 +60,6 @@ public class ShotLaser : UbhBaseShot
 				bullet.transform.SetParent(enemy.transform);
 				var laser = bullet.GetComponent<LaserBeam>();
 				laser.transform.SetEulerAnglesZ(180);
-				var dmg = bossAtkPartern.shotCtrlSetting.dmgMultiply * damage;
-				laser.UpdatePower(dmg);
 				laser.gameObject.SetActive(true);
 				laser.actvieLaser();
 				//ShotBullet(bullet, _BulletSpeed, _Angle);

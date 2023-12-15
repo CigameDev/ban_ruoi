@@ -57,6 +57,8 @@ public class GameServiceManager : MonoBehaviour
 
     public EnemyRankSettings enemyRankSettings;
 
+    public EliteAtkConfig s_listEliteAtk;
+
     public bool isResumeGame;
 
     public int EditorPlayResolutionIndex = 5;
@@ -88,6 +90,8 @@ public class GameServiceManager : MonoBehaviour
         s_ListEnemies = Resources.Load<ListEnemies>("ListEnemies");
         s_ListTraps = Resources.Load<ListEnemies>("ListTrap");
         enemyRankSettings = Resources.Load<EnemyRankSettings>("EnemyRankSettings");
+        s_listEliteAtk = Resources.Load<EliteAtkConfig>("EliteAtkConfig");
+
     }
 
     IEnumerator LoadData()
