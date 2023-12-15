@@ -60,7 +60,6 @@ MonoBehaviour:
     id: 0
     parternName: 
     offTime: 0
-    duration: 0
     hpThreshHold: 0
     Weight: 0
     prefab: {fileID: 0}
@@ -79,7 +78,10 @@ MonoBehaviour:
       missileSpeed: 0
       aimTime: 0
       laserDuration: 0
-      laserSweepSpeed: 0
+      laserSweapSpeed: 0
+      laserSweapStartAngle: -45
+      laserSweapEndAngle: 15
+    hpMul: 0
   allowShot: 0
   isEnemy: 0
 --- !u!1 &4728521683037214190
@@ -99,7 +101,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &5232174586828808245
 Transform:
   m_ObjectHideFlags: 0
@@ -109,7 +111,7 @@ Transform:
   m_GameObject: {fileID: 4728521683037214190}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.75, y: 92.49712, z: 0}
+  m_LocalScale: {x: 5, y: 92.49712, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1095737837318961765}
@@ -284,7 +286,7 @@ MonoBehaviour:
   _BulletPrefab: {fileID: 0}
   _repeat: 3
   _BulletNum: 10
-  _BulletSpeed: 10
+  _BulletSpeed: 30
   _AccelerationSpeed: 0
   _AccelerationTurn: 0
   _UsePauseAndResume: 0
@@ -299,7 +301,6 @@ MonoBehaviour:
     id: 0
     parternName: 
     offTime: 0
-    duration: 0
     hpThreshHold: 0
     Weight: 0
     prefab: {fileID: 0}
@@ -318,7 +319,10 @@ MonoBehaviour:
       missileSpeed: 0
       aimTime: 0
       laserDuration: 0
-      laserSweepSpeed: 0
+      laserSweapSpeed: 0
+      laserSweapStartAngle: -45
+      laserSweapEndAngle: 15
+    hpMul: 0
   countShot: 0
   damage: 0
   aimingLine: {fileID: 7763446755799545671}

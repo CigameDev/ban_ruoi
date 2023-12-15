@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 7514158122467162436}
   - component: {fileID: -8469934767122118372}
   m_Layer: 2
-  m_Name: MissileProjectile
+  m_Name: MissileProjectileElectric
   m_TagString: PlayerBullet
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -36,6 +36,7 @@ Transform:
   - {fileID: 5119914119405286334}
   - {fileID: 6677837005365539448}
   - {fileID: 9148845474930377386}
+  - {fileID: 6055631313578049190}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -165,7 +166,23 @@ MonoBehaviour:
   enemyLayer:
     serializedVersion: 2
     m_Bits: 0
+  ability:
+    id: 0
+    name: 
+    sprite: 
+    imageSprite: {fileID: 0}
+    description: 
+    requiredId: 
+    limit: 0
+    unlockAt: 0
+    piority: 0
+    tag: 
+    abilityTag: 0
+    nameCodeI2: 
+    atkPartern: 0
+    abilitiParams: []
   objectPool: {fileID: 0}
+  dmgMultiply: 0
 --- !u!1 &5116526646653940868
 GameObject:
   m_ObjectHideFlags: 0
@@ -14935,7 +14952,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &5121666272340051486
 Transform:
   m_ObjectHideFlags: 0
@@ -73384,7 +73401,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &9148845474930377386
 Transform:
   m_ObjectHideFlags: 0
@@ -83132,3 +83149,65 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
+--- !u!1001 &6055631313577956776
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 1790484075583714347}
+    m_Modifications:
+    - target: {fileID: 121798, guid: 672a9f8d9b8441b47a4cc0a5c3d60b7c, type: 3}
+      propertyPath: m_Name
+      value: FireballMissilePink
+      objectReference: {fileID: 0}
+    - target: {fileID: 453390, guid: 672a9f8d9b8441b47a4cc0a5c3d60b7c, type: 3}
+      propertyPath: m_RootOrder
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 453390, guid: 672a9f8d9b8441b47a4cc0a5c3d60b7c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 453390, guid: 672a9f8d9b8441b47a4cc0a5c3d60b7c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 453390, guid: 672a9f8d9b8441b47a4cc0a5c3d60b7c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 453390, guid: 672a9f8d9b8441b47a4cc0a5c3d60b7c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 453390, guid: 672a9f8d9b8441b47a4cc0a5c3d60b7c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 453390, guid: 672a9f8d9b8441b47a4cc0a5c3d60b7c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 453390, guid: 672a9f8d9b8441b47a4cc0a5c3d60b7c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 453390, guid: 672a9f8d9b8441b47a4cc0a5c3d60b7c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 453390, guid: 672a9f8d9b8441b47a4cc0a5c3d60b7c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 453390, guid: 672a9f8d9b8441b47a4cc0a5c3d60b7c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 672a9f8d9b8441b47a4cc0a5c3d60b7c, type: 3}
+--- !u!4 &6055631313578049190 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 453390, guid: 672a9f8d9b8441b47a4cc0a5c3d60b7c, type: 3}
+  m_PrefabInstance: {fileID: 6055631313577956776}
+  m_PrefabAsset: {fileID: 0}

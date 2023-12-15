@@ -60,7 +60,6 @@ MonoBehaviour:
     id: 0
     parternName: 
     offTime: 0
-    duration: 0
     hpThreshHold: 0
     Weight: 0
     prefab: {fileID: 0}
@@ -79,7 +78,10 @@ MonoBehaviour:
       missileSpeed: 0
       aimTime: 0
       laserDuration: 0
-      laserSweepSpeed: 0
+      laserSweapSpeed: 0
+      laserSweapStartAngle: -45
+      laserSweapEndAngle: 15
+    hpMul: 0
   allowShot: 0
   isEnemy: 0
 --- !u!1 &4632872790487593401
@@ -128,9 +130,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _BulletPrefab: {fileID: 1790484075533382555, guid: 676c03e918353454990ffa951409e5ec, type: 3}
   _repeat: 0
-  _BulletNum: 35
-  _BulletSpeed: 5
-  _AccelerationSpeed: 0
+  _BulletNum: 42
+  _BulletSpeed: 10
+  _AccelerationSpeed: -0.4
   _AccelerationTurn: 0
   _UsePauseAndResume: 0
   _PauseTime: 0
@@ -144,7 +146,6 @@ MonoBehaviour:
     id: 0
     parternName: 
     offTime: 0
-    duration: 0
     hpThreshHold: 0
     Weight: 0
     prefab: {fileID: 0}
@@ -163,10 +164,14 @@ MonoBehaviour:
       missileSpeed: 0
       aimTime: 0
       laserDuration: 0
-      laserSweepSpeed: 0
+      laserSweapSpeed: 0
+      laserSweapStartAngle: -45
+      laserSweapEndAngle: 15
+    hpMul: 0
   countShot: 0
   damage: 0
+  aimingLine: {fileID: 0}
   _WayNum: 7
   _CenterAngle: 180
-  _BetweenAngle: 10
-  _NextLineDelay: 0.5
+  _BetweenAngle: 25
+  _NextLineDelay: 0.4

@@ -34,11 +34,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 4932019829600123099}
-  - {fileID: 5969345929567064093}
-  - {fileID: 8652649587814775014}
-  - {fileID: 357156733395542870}
-  - {fileID: 623475940438980943}
+  - {fileID: 1790484075583714368}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -75,14 +71,11 @@ MonoBehaviour:
   canMove: 1
   bossAnimator: {fileID: 0}
   skeBone: {fileID: 0}
+  skeMecanim: {fileID: 0}
   meshRenderer: {fileID: 7544003896880810035}
   spriteRenderer: {fileID: 0}
   behaviorTree: {fileID: 3348627324958466669}
-  listShotCtrl:
-  - {fileID: 2600282936357819291}
-  - {fileID: 2728715811112788463}
-  - {fileID: 6430817348333189727}
-  - {fileID: 6155631752135155782}
+  listShotCtrl: []
   curShotCtrl: {fileID: 0}
   isEliteEnemy: 0
   powerVfx: {fileID: 0}
@@ -227,15 +220,15 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 0.5903517, y: 2.1442487}
-      - {x: -0.7485609, y: 2.0855358}
-      - {x: -1.5429934, y: 0.94455844}
-      - {x: -1.1290368, y: 0.4572947}
-      - {x: -0.7744248, y: 0.14138031}
-      - {x: -0.43990993, y: -0.124522835}
-      - {x: -0.092576295, y: -0.18664446}
-      - {x: 0.61736864, y: 0.10211882}
-      - {x: 1.5019771, y: 0.87370557}
+    - - {x: 0.40383628, y: 1.8411613}
+      - {x: -0.5620456, y: 1.712505}
+      - {x: -1.1699628, y: 0.8979295}
+      - {x: -0.69772005, y: 0.5039235}
+      - {x: -0.5063089, y: 0.28126687}
+      - {x: -0.276709, y: 0.15525025}
+      - {x: -0.022633046, y: 0.08147141}
+      - {x: 0.53576815, y: 0.31194866}
+      - {x: 1.1289463, y: 0.8853627}
 --- !u!114 &3348627324958466669
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -264,7 +257,7 @@ MonoBehaviour:
       parentIndex: 
       startIndex: 
       variableStartIndex: 
-      JSONSerialization: '{"EntryTask":{"Type":"BehaviorDesigner.Runtime.Tasks.EntryTask","NodeData":{"Offset":"(371.023438,-9831.837)"},"ID":0,"Name":"Entry","Instant":true},"RootTask":{"Type":"BehaviorDesigner.Runtime.Tasks.Selector","NodeData":{"Offset":"(20,170)"},"ID":1,"Name":"Selector","Instant":true,"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.Sequence","NodeData":{"Offset":"(-748.709534,71.1114655)"},"ID":2,"Name":"Attack","Instant":true,"AbortTypeabortType":"LowerPriority","Children":[{"Type":"CheckCanAttack","NodeData":{"Offset":"(-197.171021,131.2192)"},"ID":3,"Name":"Check
+      JSONSerialization: '{"EntryTask":{"Type":"BehaviorDesigner.Runtime.Tasks.EntryTask","NodeData":{"Offset":"(371.023438,-9831.837)"},"ID":0,"Name":"Entry","Instant":true},"RootTask":{"Type":"BehaviorDesigner.Runtime.Tasks.Selector","NodeData":{"Offset":"(4.51609135,165.148575)"},"ID":1,"Name":"Selector","Instant":true,"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.Sequence","NodeData":{"Offset":"(-748.709534,71.1114655)"},"ID":2,"Name":"Attack","Instant":true,"AbortTypeabortType":"LowerPriority","Children":[{"Type":"CheckCanAttack","NodeData":{"Offset":"(-197.171021,131.2192)"},"ID":3,"Name":"Check
         Can Attack","Instant":true,"SharedBoolcanAtk":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"canAtk","IsShared":true,"BooleanmValue":false}},{"Type":"BehaviorDesigner.Runtime.Tasks.Selector","NodeData":{"Offset":"(15.3289795,155.874023)"},"ID":4,"Name":"Selector","Instant":true,"AbortTypeabortType":"Both","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.Sequence","NodeData":{"Offset":"(-703.0818,190.663086)"},"ID":5,"Name":"Skill
         11","Instant":true,"AbortTypeabortType":"LowerPriority","Children":[{"Type":"CheckCurSkill","NodeData":{"Offset":"(-585.5629,257.339172)"},"ID":6,"Name":"Check
         Cur Skill","Instant":true,"Int32phaseId":1,"Int32atkParternId":1,"SharedIntsharedPhaseId":{"Type":"BehaviorDesigner.Runtime.SharedInt","Name":"phaseId","IsShared":true,"Int32mValue":1},"SharedIntshareAtkParternId":{"Type":"BehaviorDesigner.Runtime.SharedInt","Name":"atkParternId","IsShared":true,"Int32mValue":0}},{"Type":"RunAnimationPre","NodeData":{"Offset":"(-420.935852,261.817932)"},"ID":7,"Name":"Run
@@ -296,7 +289,7 @@ MonoBehaviour:
         Animation Pre","Instant":true,"BossControllerbossController":21,"SkeletonAnimationskeletonAnimation":22,"BooleanisTarget":false,"SingletimeScale":1,"SharedIntphaseId":{"Type":"BehaviorDesigner.Runtime.SharedInt","Name":"phaseId","IsShared":true,"Int32mValue":1}},{"Type":"RunAnimationAction","NodeData":{"Offset":"(134.999969,200)"},"ID":38,"Name":"Run
         Animation Action","Instant":true,"BossControllerbossController":23,"SkeletonAnimationskeletonAnimation":24,"StringanimName":"Skill_14_Action_Summon
         swarm","SingletimeScale":1,"StringeventShoot":"Shoot","Singleduration":3,"Booleanloop":false,"BooleanwaitDurationEnd":false,"BooleanhasAimingPhase":false,"SharedFloatatkDuration":{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":"durationTimer","IsShared":true,"SinglemValue":0},"SharedIntphaseId":{"Type":"BehaviorDesigner.Runtime.SharedInt","Name":"phaseId","IsShared":true,"Int32mValue":1},"SharedBoolshooting":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"Shooting","IsShared":true,"BooleanmValue":false}},{"Type":"RunAnimationEnd","NodeData":{"Offset":"(205,330)"},"ID":39,"Name":"Run
-        Animation End","Instant":true,"BossControllerbossController":25,"SkeletonAnimationskeletonAnimation":26,"SingletimeScale":1,"SingleoffTime":3,"SharedFloatcdTimer":{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":"offtimeTimer","IsShared":true,"SinglemValue":0},"SharedBoolisShooting":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"Shooting","IsShared":true,"BooleanmValue":false},"SharedBoolcanAtk":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"canAtk","IsShared":true,"BooleanmValue":false},"SharedBoolcanMove":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"canMove","IsShared":true,"BooleanmValue":false},"SharedIntphaseId":{"Type":"BehaviorDesigner.Runtime.SharedInt","Name":"phaseId","IsShared":true,"Int32mValue":1}}]}]}]},{"Type":"BehaviorDesigner.Runtime.Tasks.Parallel","NodeData":{"Offset":"(422.6004,178.116211)"},"ID":40,"Name":"Parallel","Instant":true,"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.Sequence","NodeData":{"Offset":"(-58.0295448,174.681274)"},"ID":41,"Name":"Move","Instant":true,"AbortTypeabortType":"LowerPriority","Children":[{"Type":"CheckIsMovingLock","NodeData":{"Offset":"(-266.9883,126.044922)"},"ID":42,"Name":"Check
+        Animation End","Instant":true,"BossControllerbossController":25,"SkeletonAnimationskeletonAnimation":26,"SingletimeScale":1,"SingleoffTime":3,"SharedFloatcdTimer":{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":"offtimeTimer","IsShared":true,"SinglemValue":0},"SharedBoolisShooting":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"Shooting","IsShared":true,"BooleanmValue":false},"SharedBoolcanAtk":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"canAtk","IsShared":true,"BooleanmValue":false},"SharedBoolcanMove":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"canMove","IsShared":true,"BooleanmValue":false},"SharedIntphaseId":{"Type":"BehaviorDesigner.Runtime.SharedInt","Name":"phaseId","IsShared":true,"Int32mValue":1}}]}]}]},{"Type":"BehaviorDesigner.Runtime.Tasks.Parallel","NodeData":{"Offset":"(657.894348,163.410339)"},"ID":40,"Name":"Parallel","Instant":true,"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.Sequence","NodeData":{"Offset":"(-116.853043,233.504761)"},"ID":41,"Name":"Move","Instant":true,"AbortTypeabortType":"LowerPriority","Children":[{"Type":"CheckIsMovingLock","NodeData":{"Offset":"(-61.1061058,184.868408)"},"ID":42,"Name":"Check
         Is Moving Lock","Instant":true,"BooleanneedCheckMinions":true,"SharedBoolisLock":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"isLock","IsShared":true,"BooleanmValue":false}},{"Type":"BehaviorDesigner.Runtime.Tasks.Repeater","NodeData":{"Offset":"(80.02344,140.222656)"},"ID":43,"Name":"Repeater","Instant":true,"SharedIntcount":{"Type":"BehaviorDesigner.Runtime.SharedInt","Name":null,"Int32mValue":0},"SharedBoolrepeatForever":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":null,"BooleanmValue":true},"SharedBoolendOnFailure":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":null,"BooleanmValue":true},"Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.Sequence","NodeData":{"Offset":"(10.0234375,109.314606)"},"ID":44,"Name":"Sequence","Instant":true,"AbortTypeabortType":"None","Children":[{"Type":"CheckCountDown","NodeData":{"Offset":"(-175.128082,114.163086)"},"ID":45,"Name":"Check
         Count Down","Instant":true,"SharedFloatcountdownTimer":{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":"countdownTimer","IsShared":true,"SinglemValue":3}},{"Type":"ActionMoveToward","NodeData":{"Offset":"(-35.12808,114.163086)"},"ID":46,"Name":"Action
         Move Toward","Instant":true,"BossControllerbossController":27,"SinglemoveDuration":1,"SinglemoveSpeed":1,"BooleanisSpeedBased":false,"BooleanToCenter":false,"Int32moveToCol":-1,"Int32moveToRow":-1,"BooleanToGridCenter":false,"BooleantoPlayerLastPos":false,"SinglemodifiedY":0,"StringplayerTagName":"Player","SharedBoolisMoving":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"isMoving","IsShared":true,"BooleanmValue":false}},{"Type":"ActionResetCountDown","NodeData":{"Offset":"(124.871918,114.163086)"},"ID":47,"Name":"Action
@@ -304,7 +297,7 @@ MonoBehaviour:
         Change Anim","Instant":true,"BossControllerbossController":29,"SkeletonAnimationskeletonAnimation":30,"Booleanloop":true,"SingletimeScale":1,"SharedIntphaseId":{"Type":"BehaviorDesigner.Runtime.SharedInt","Name":"phaseId","IsShared":true,"Int32mValue":1}}]}]}]},{"Type":"BehaviorDesigner.Runtime.Tasks.Sequence","NodeData":{"Offset":"(562.583557,126.541992)"},"ID":49,"Name":"Sequence","Instant":true,"AbortTypeabortType":"LowerPriority","Children":[{"Type":"CheckCanMove","NodeData":{"Offset":"(-82.0845947,111.675781)"},"ID":50,"Name":"Check
         Can Move","Instant":true,"SharedBoolcanAtk":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"canAtk","IsShared":true,"BooleanmValue":false},"SharedBoolcanMove":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"canMove","IsShared":true,"BooleanmValue":false}},{"Type":"NextAction","NodeData":{"Offset":"(89.53703,111.676254)"},"ID":51,"Name":"Next
         Action","Instant":true,"BossControllerbossController":31,"SharedBoolcanAtk":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"canAtk","IsShared":true,"BooleanmValue":false},"SharedBoolcanMove":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"canMove","IsShared":true,"BooleanmValue":false},"SharedBoolisShooting":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"Shooting","IsShared":true,"BooleanmValue":false},"SharedBoolisMoving":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"isMoving","IsShared":true,"BooleanmValue":false},"SharedBoolphaseChanging":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"phaseChanging","IsShared":true,"BooleanmValue":false},"SharedIntphaseId":{"Type":"BehaviorDesigner.Runtime.SharedInt","Name":"phaseId","IsShared":true,"Int32mValue":1},"SharedIntatkParternId":{"Type":"BehaviorDesigner.Runtime.SharedInt","Name":"atkParternId","IsShared":true,"Int32mValue":0},"SharedFloatofftimeCD":{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":"offtimeTimer","IsShared":true,"SinglemValue":0}}]}]},{"Type":"ActionChangeAnim","NodeData":{"Offset":"(879.561951,160.163086)"},"ID":52,"Name":"Action
-        Change Anim","Instant":true,"BossControllerbossController":32,"SkeletonAnimationskeletonAnimation":33,"Booleanloop":true,"SingletimeScale":1,"SharedIntphaseId":{"Type":"BehaviorDesigner.Runtime.SharedInt","Name":"phaseId","IsShared":true,"Int32mValue":1}}]},"Variables":[{"Type":"BehaviorDesigner.Runtime.SharedBehaviour","Name":"bossController","IsShared":true,"BehaviourmValue":34},{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"Shooting","IsShared":true,"BooleanmValue":false},{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"isMoving","IsShared":true,"BooleanmValue":false},{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"phaseChanging","IsShared":true,"BooleanmValue":false},{"Type":"BehaviorDesigner.Runtime.SharedInt","Name":"atkParternId","IsShared":true,"Int32mValue":0},{"Type":"BehaviorDesigner.Runtime.SharedInt","Name":"phaseId","IsShared":true,"Int32mValue":1},{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"canAtk","IsShared":true,"BooleanmValue":false},{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"canMove","IsShared":true,"BooleanmValue":false},{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":"durationTimer","IsShared":true,"SinglemValue":0},{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":"offtimeTimer","IsShared":true,"SinglemValue":0},{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"isLock","IsShared":true,"BooleanmValue":false},{"Type":"BehaviorDesigner.Runtime.SharedBehaviour","Name":"skeletonAnimation","IsShared":true,"BehaviourmValue":35},{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":"countdownTimer","IsShared":true,"SinglemValue":3},{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"Dead","IsShared":true,"BooleanmValue":false}]}'
+        Change Anim","Instant":true,"BossControllerbossController":32,"SkeletonAnimationskeletonAnimation":33,"Booleanloop":true,"SingletimeScale":1,"SharedIntphaseId":{"Type":"BehaviorDesigner.Runtime.SharedInt","Name":"phaseId","IsShared":true,"Int32mValue":1}}]},"Variables":[{"Type":"BehaviorDesigner.Runtime.SharedBehaviour","Name":"bossController","IsShared":true,"BehaviourmValue":34},{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"Shooting","IsShared":true,"BooleanmValue":false},{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"isMoving","IsShared":true,"BooleanmValue":false},{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"phaseChanging","IsShared":true,"BooleanmValue":false},{"Type":"BehaviorDesigner.Runtime.SharedInt","Name":"atkParternId","IsShared":true,"Int32mValue":0},{"Type":"BehaviorDesigner.Runtime.SharedInt","Name":"phaseId","IsShared":true,"Int32mValue":1},{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"canAtk","IsShared":true,"BooleanmValue":false},{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"canMove","IsShared":true,"BooleanmValue":false},{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":"durationTimer","IsShared":true,"SinglemValue":0},{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":"offtimeTimer","IsShared":true,"SinglemValue":0},{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"isLock","IsShared":true,"BooleanmValue":false},{"Type":"BehaviorDesigner.Runtime.SharedBehaviour","Name":"skeletonAnimation","IsShared":true,"BehaviourmValue":35},{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":"countdownTimer","IsShared":true,"SinglemValue":3}]}'
       fieldSerializationData:
         typeName: []
         fieldNameHash: 
@@ -424,12 +417,12 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1790484075533382507}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 4932019829600123099}
+  m_Father: {fileID: 1790484075583714357}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!23 &7544003896880810035
@@ -564,343 +557,3 @@ MonoBehaviour:
   flipBy180DegreeRotation: 0
   skeletonRenderer: {fileID: 7996064388267809548}
   skeletonGraphic: {fileID: 0}
---- !u!1 &5832582393481225605
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 4932019829600123099}
-  m_Layer: 0
-  m_Name: GameObject
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &4932019829600123099
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5832582393481225605}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.33, z: 0}
-  m_LocalScale: {x: 0.2, y: 0.2, z: 0.2}
-  m_ConstrainProportionsScale: 1
-  m_Children:
-  - {fileID: 1790484075583714368}
-  m_Father: {fileID: 1790484075583714357}
-  m_RootOrder: 0
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &2708750297650508173
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    m_TransformParent: {fileID: 1790484075583714357}
-    m_Modifications:
-    - target: {fileID: 703333476414106933, guid: 5beda58431d7f3a4dba2c48714dd7a67, type: 3}
-      propertyPath: m_Name
-      value: ShotBlade5waves
-      objectReference: {fileID: 0}
-    - target: {fileID: 3256210402172668098, guid: 5beda58431d7f3a4dba2c48714dd7a67, type: 3}
-      propertyPath: m_RootOrder
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 3256210402172668098, guid: 5beda58431d7f3a4dba2c48714dd7a67, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3256210402172668098, guid: 5beda58431d7f3a4dba2c48714dd7a67, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.6
-      objectReference: {fileID: 0}
-    - target: {fileID: 3256210402172668098, guid: 5beda58431d7f3a4dba2c48714dd7a67, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3256210402172668098, guid: 5beda58431d7f3a4dba2c48714dd7a67, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3256210402172668098, guid: 5beda58431d7f3a4dba2c48714dd7a67, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3256210402172668098, guid: 5beda58431d7f3a4dba2c48714dd7a67, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3256210402172668098, guid: 5beda58431d7f3a4dba2c48714dd7a67, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3256210402172668098, guid: 5beda58431d7f3a4dba2c48714dd7a67, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3256210402172668098, guid: 5beda58431d7f3a4dba2c48714dd7a67, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3256210402172668098, guid: 5beda58431d7f3a4dba2c48714dd7a67, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8140916573516894667, guid: 5beda58431d7f3a4dba2c48714dd7a67, type: 3}
-      propertyPath: atkParternId
-      value: 3
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 5beda58431d7f3a4dba2c48714dd7a67, type: 3}
---- !u!4 &623475940438980943 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 3256210402172668098, guid: 5beda58431d7f3a4dba2c48714dd7a67, type: 3}
-  m_PrefabInstance: {fileID: 2708750297650508173}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &6155631752135155782 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8140916573516894667, guid: 5beda58431d7f3a4dba2c48714dd7a67, type: 3}
-  m_PrefabInstance: {fileID: 2708750297650508173}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cbcccadee068505d0f38df8aa4496e02, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!1001 &3009673610039208852
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    m_TransformParent: {fileID: 1790484075583714357}
-    m_Modifications:
-    - target: {fileID: 703333476414106933, guid: 184250f398e1ccd4db62c43fd426e183, type: 3}
-      propertyPath: m_Name
-      value: ShotCallMeteor
-      objectReference: {fileID: 0}
-    - target: {fileID: 3256210402172668098, guid: 184250f398e1ccd4db62c43fd426e183, type: 3}
-      propertyPath: m_RootOrder
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 3256210402172668098, guid: 184250f398e1ccd4db62c43fd426e183, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3256210402172668098, guid: 184250f398e1ccd4db62c43fd426e183, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -1.65
-      objectReference: {fileID: 0}
-    - target: {fileID: 3256210402172668098, guid: 184250f398e1ccd4db62c43fd426e183, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3256210402172668098, guid: 184250f398e1ccd4db62c43fd426e183, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3256210402172668098, guid: 184250f398e1ccd4db62c43fd426e183, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3256210402172668098, guid: 184250f398e1ccd4db62c43fd426e183, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3256210402172668098, guid: 184250f398e1ccd4db62c43fd426e183, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3256210402172668098, guid: 184250f398e1ccd4db62c43fd426e183, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3256210402172668098, guid: 184250f398e1ccd4db62c43fd426e183, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3256210402172668098, guid: 184250f398e1ccd4db62c43fd426e183, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8140916573516894667, guid: 184250f398e1ccd4db62c43fd426e183, type: 3}
-      propertyPath: atkParternId
-      value: 1
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 184250f398e1ccd4db62c43fd426e183, type: 3}
---- !u!4 &357156733395542870 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 3256210402172668098, guid: 184250f398e1ccd4db62c43fd426e183, type: 3}
-  m_PrefabInstance: {fileID: 3009673610039208852}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &6430817348333189727 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8140916573516894667, guid: 184250f398e1ccd4db62c43fd426e183, type: 3}
-  m_PrefabInstance: {fileID: 3009673610039208852}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cbcccadee068505d0f38df8aa4496e02, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!1001 &5507808353415243855
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    m_TransformParent: {fileID: 1790484075583714357}
-    m_Modifications:
-    - target: {fileID: -1695142323213517868, guid: 5c30caea00809384f9506d764c69674a, type: 3}
-      propertyPath: atkParternId
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 2213742396061677650, guid: 5c30caea00809384f9506d764c69674a, type: 3}
-      propertyPath: m_RootOrder
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2213742396061677650, guid: 5c30caea00809384f9506d764c69674a, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2213742396061677650, guid: 5c30caea00809384f9506d764c69674a, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -0.1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2213742396061677650, guid: 5c30caea00809384f9506d764c69674a, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2213742396061677650, guid: 5c30caea00809384f9506d764c69674a, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2213742396061677650, guid: 5c30caea00809384f9506d764c69674a, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2213742396061677650, guid: 5c30caea00809384f9506d764c69674a, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2213742396061677650, guid: 5c30caea00809384f9506d764c69674a, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2213742396061677650, guid: 5c30caea00809384f9506d764c69674a, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2213742396061677650, guid: 5c30caea00809384f9506d764c69674a, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2213742396061677650, guid: 5c30caea00809384f9506d764c69674a, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7146700695005965101, guid: 5c30caea00809384f9506d764c69674a, type: 3}
-      propertyPath: m_Name
-      value: SpriralRight
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 5c30caea00809384f9506d764c69674a, type: 3}
---- !u!114 &2600282936357819291 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: -1695142323213517868, guid: 5c30caea00809384f9506d764c69674a, type: 3}
-  m_PrefabInstance: {fileID: 5507808353415243855}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cbcccadee068505d0f38df8aa4496e02, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!4 &5969345929567064093 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 2213742396061677650, guid: 5c30caea00809384f9506d764c69674a, type: 3}
-  m_PrefabInstance: {fileID: 5507808353415243855}
-  m_PrefabAsset: {fileID: 0}
---- !u!1001 &6135029619298807844
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    m_TransformParent: {fileID: 1790484075583714357}
-    m_Modifications:
-    - target: {fileID: 703333476414106933, guid: b3ef8f2166388e0449dc5b3bb4c8743e, type: 3}
-      propertyPath: m_Name
-      value: ShotCallMinions
-      objectReference: {fileID: 0}
-    - target: {fileID: 3256210402172668098, guid: b3ef8f2166388e0449dc5b3bb4c8743e, type: 3}
-      propertyPath: m_RootOrder
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 3256210402172668098, guid: b3ef8f2166388e0449dc5b3bb4c8743e, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3256210402172668098, guid: b3ef8f2166388e0449dc5b3bb4c8743e, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -1.65
-      objectReference: {fileID: 0}
-    - target: {fileID: 3256210402172668098, guid: b3ef8f2166388e0449dc5b3bb4c8743e, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3256210402172668098, guid: b3ef8f2166388e0449dc5b3bb4c8743e, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3256210402172668098, guid: b3ef8f2166388e0449dc5b3bb4c8743e, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3256210402172668098, guid: b3ef8f2166388e0449dc5b3bb4c8743e, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3256210402172668098, guid: b3ef8f2166388e0449dc5b3bb4c8743e, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3256210402172668098, guid: b3ef8f2166388e0449dc5b3bb4c8743e, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3256210402172668098, guid: b3ef8f2166388e0449dc5b3bb4c8743e, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3256210402172668098, guid: b3ef8f2166388e0449dc5b3bb4c8743e, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8140916573516894667, guid: b3ef8f2166388e0449dc5b3bb4c8743e, type: 3}
-      propertyPath: atkParternId
-      value: 4
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: b3ef8f2166388e0449dc5b3bb4c8743e, type: 3}
---- !u!114 &2728715811112788463 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8140916573516894667, guid: b3ef8f2166388e0449dc5b3bb4c8743e, type: 3}
-  m_PrefabInstance: {fileID: 6135029619298807844}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cbcccadee068505d0f38df8aa4496e02, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!4 &8652649587814775014 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 3256210402172668098, guid: b3ef8f2166388e0449dc5b3bb4c8743e, type: 3}
-  m_PrefabInstance: {fileID: 6135029619298807844}
-  m_PrefabAsset: {fileID: 0}

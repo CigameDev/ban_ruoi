@@ -106,9 +106,25 @@ MonoBehaviour:
   enemyLayer:
     serializedVersion: 2
     m_Bits: 0
+  ability:
+    id: 0
+    name: 
+    sprite: 
+    imageSprite: {fileID: 0}
+    description: 
+    requiredId: 
+    limit: 0
+    unlockAt: 0
+    piority: 0
+    tag: 
+    abilityTag: 0
+    nameCodeI2: 
+    atkPartern: 0
+    abilitiParams: []
   objectPool: {fileID: 0}
+  dmgMultiply: 0
   baseWeaponEffect: {fileID: 5571287801615047377}
-  radius: 3
+  radius: 10
   parentTransform: {fileID: 4928119680011842732}
   orbitPrefab: {fileID: 6054864345056105887, guid: 8da929b3ce56e02478f26edbff164cf0, type: 3}
 --- !u!95 &25159714500327799
@@ -39191,7 +39207,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &6578458942463260150
 Transform:
   m_ObjectHideFlags: 0
@@ -39200,7 +39216,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6583727757659835884}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 4, z: 0}
+  m_LocalPosition: {x: 0, y: 8, z: 0}
   m_LocalScale: {x: 0.25, y: 0.5, z: 0.5}
   m_ConstrainProportionsScale: 0
   m_Children:
