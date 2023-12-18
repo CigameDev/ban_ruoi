@@ -218,9 +218,10 @@ public class EnemyController : BaseEnemy
 
 	private void OnTriggerEnter2D(Collider2D c)
 	{
+		Vector3 position = c.transform.position;
+
 		if (c.tag.Equals("PlayerBullet"))
 		{
-			Vector3 position = c.transform.position;
 			UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(c.gameObject);
 			if (position != Vector3.zero)
 			{
@@ -236,10 +237,21 @@ public class EnemyController : BaseEnemy
 		} else if (c.tag.Equals("Blast"))
         {
 			TakeEffect(c.GetComponent<BlastEffect>().weaponEffect);
-        }
+			if (position != Vector3.zero)
+			{
+				explosionBulletPlayer.Spawn(objectPool, position);
+			}
+			HitEnemy(c.GetComponent<BaseWeapon>()._Power);
+		}
 		else if (c.tag.Equals("Orbit"))
 		{
 			TakeEffect(c.GetComponent<BaseWeaponEffect>().weaponEffect);
+			if (position != Vector3.zero)
+			{
+				explosionBulletPlayer.Spawn(objectPool, position);
+			}
+			var orbitEffect = c.GetComponent<OrbitEffect>();
+			HitEnemy(orbitEffect.GetBaseWeapon()._Power);
 		}
 		else if (c.tag.Equals("Missile"))
 		{
@@ -875,7 +887,8 @@ public class EnemyController : BaseEnemy
 				}
 				var chargeTime = partern.chargeTime > 0 ? partern.chargeTime : 1f;
 				var returnTime = partern.returnTime > 0 ? partern.returnTime : 1f;
-				var tween = base.transform.DOMove(targetPos, chargeTime).SetEase(Ease.Linear).OnComplete(  // charge
+				var tween = base.transform.DOMove(targetPos, chargeTime).SetEase(Ease.Linear).SetSpeedBased(true);
+				tween.OnComplete(  // charge
 					() => {
 						shooter.Spawn(objectPool, base.transform.position); // shoot
 						//base.transform.DOMove(returnPos, returnTime).OnComplete(() => { // return
@@ -937,7 +950,7 @@ public class EnemyController : BaseEnemy
 		if (speedMultiplier > 0) returnTime *= (1 / speedMultiplier);
 		var targetPos = PlaneController.Instance != null && PlaneController.Instance.gameObject.activeInHierarchy ? PlaneController.Instance.transform.position : new Vector3(0, -3.5f, 0);
 		var randomCrashPosX = new System.Random();
-		var tweenCrash = base.transform.DOMove(targetPos, chargeTime).SetEase(Ease.InQuint);
+		var tweenCrash = base.transform.DOMove(targetPos, chargeTime).SetEase(Ease.InQuint).SetSpeedBased(true);
 		tweenCrash.OnComplete(() => { 
 			isAttaking = false;
 			Vector3 returnPos = Vector3.zero;

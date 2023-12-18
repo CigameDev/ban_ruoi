@@ -14,6 +14,8 @@ public class BaseWeapon : MonoBehaviour
 
     public float dmgMultiply;
 
+    public float _Power = 1f;
+
     public virtual void SetWeaponEffect(WeaponEffect effect)
     {
         weaponEffect = effect;
@@ -28,5 +30,11 @@ public class BaseWeapon : MonoBehaviour
     public void UpdateDamage(float dmg)
     {
         dmgMultiply = dmg;
+    }
+
+    public void UpdatePower()
+    {
+        var power = PlaneController.Instance.outputDamage;
+        _Power = power * dmgMultiply;
     }
 }
