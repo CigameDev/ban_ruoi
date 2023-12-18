@@ -16,7 +16,6 @@ public class LoadingManager : MonoBehaviour
     private void Awake()
     {
         fillLoadingImage.fillAmount = 0;
-        
     }
     private void Start()
     {
