@@ -10,8 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1790484075583714347}
   - component: {fileID: 1790484079073375505}
-  - component: {fileID: -9054079525482695910}
   - component: {fileID: 25159714500327799}
+  - component: {fileID: -9054079525482695910}
   m_Layer: 2
   m_Name: OrbitWeapon
   m_TagString: Orbit
@@ -88,6 +88,26 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!95 &25159714500327799
+Animator:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1790484075533382490}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 9c2756e33eb9ff1499656767fd713bf8, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorControllerStateOnDisable: 0
 --- !u!114 &-9054079525482695910
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -123,30 +143,12 @@ MonoBehaviour:
     abilitiParams: []
   objectPool: {fileID: 0}
   dmgMultiply: 0
+  _Power: 1
   baseWeaponEffect: {fileID: 5571287801615047377}
   radius: 10
+  speed: 0
   parentTransform: {fileID: 4928119680011842732}
   orbitPrefab: {fileID: 6054864345056105887, guid: 8da929b3ce56e02478f26edbff164cf0, type: 3}
---- !u!95 &25159714500327799
-Animator:
-  serializedVersion: 4
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1790484075533382490}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 9c2756e33eb9ff1499656767fd713bf8, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
 --- !u!1 &5116526646653940868
 GameObject:
   m_ObjectHideFlags: 0
@@ -39198,8 +39200,6 @@ GameObject:
   - component: {fileID: 6456165967333825822}
   - component: {fileID: 6456502154356513880}
   - component: {fileID: 6545469668313994920}
-  - component: {fileID: 7344318577606428591}
-  - component: {fileID: 7327990922196938697}
   - component: {fileID: 5571287801615047377}
   m_Layer: 0
   m_Name: vfx_Projectile_SpinYellow_Mobile
@@ -44125,53 +44125,6 @@ Animation:
   m_PlayAutomatically: 1
   m_AnimatePhysics: 0
   m_CullingType: 0
---- !u!50 &7344318577606428591
-Rigidbody2D:
-  serializedVersion: 4
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6583727757659835884}
-  m_BodyType: 0
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 1
-  m_LinearDrag: 0
-  m_AngularDrag: 0.05
-  m_GravityScale: 0
-  m_Material: {fileID: 0}
-  m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 1
-  m_Constraints: 0
---- !u!61 &7327990922196938697
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6583727757659835884}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: 0.00000011920929, y: -0.025702536}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.6, y: 1.33}
-    newSize: {x: 0.42, y: 0.89}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  serializedVersion: 2
-  m_Size: {x: 1.0718272, y: 1.051405}
-  m_EdgeRadius: 0
 --- !u!114 &5571287801615047377
 MonoBehaviour:
   m_ObjectHideFlags: 0

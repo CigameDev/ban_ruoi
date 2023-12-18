@@ -101,6 +101,8 @@ public class PlaneController : MonoBehaviour
 
 	public AtkParternController atkParternController;
 
+	public float outputDamage;
+
 	[Header("Anim")]
 
 	public SkeletonAnimation animController;
