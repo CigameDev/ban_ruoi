@@ -20,7 +20,7 @@ public class IconMoveToPlane : MonoBehaviour
     private void OnEnable()
     {
         rectTransform.localScale = new Vector3(1, 1, 1);
-        Invoke(nameof(MoveToPlane), 2f);
+        Invoke(nameof(MoveToPlane), 1.5f);
     }
 
     private void MoveToPlane()
@@ -36,8 +36,6 @@ public class IconMoveToPlane : MonoBehaviour
         MessageDispatcher.SendMessage(EventsMessages.PLAY_WAVE_START, 1f);
 
         VfxManager.instance.SpawnAbilityVfx(UIManager.Instance.player.GetPlanePosition());
-
-        //UIManager.Instance.ShakeScreen(0.02f, 0.5f);
     }
 
     public void SetPosition(Vector3 pos)

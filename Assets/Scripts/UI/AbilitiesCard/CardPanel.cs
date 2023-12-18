@@ -59,7 +59,7 @@ public class CardPanel : MonoBehaviour
         btnReRoll.onClick.AddListener(OnReRoll);
         btnShowListAbilities.onClick.AddListener(OnShowListAbilities);
         toolTipBg.onClick.AddListener(OnToolTipClick);
-        listBg.onClick.AddListener(OnClickCloseButton);
+        listBg.onClick.AddListener(OnToolTipClick);
         closeButton.onClick.AddListener(OnClickCloseButton);
 
 
@@ -131,7 +131,8 @@ public class CardPanel : MonoBehaviour
     private void OnCheckSelectedItem(IMessage msg)
     {
         AbilityItem ability = (AbilityItem)msg.Data;
-        toolTipBg.gameObject.SetActive(true);
+        //toolTipBg.gameObject.SetActive(true);
+        toolTipBg.transform.parent.gameObject.SetActive(true);
 
         if (localizeNameToolTip == null) Debug.LogError("localizeNameToolTip = null");
         localizeNameToolTip.SetTerm(ability.nameCodeI2 + "_NAME");
@@ -149,12 +150,12 @@ public class CardPanel : MonoBehaviour
 
     private void OnToolTipClick()
     {
-        toolTipBg.gameObject.SetActive(false);
+        toolTipBg.transform.parent.gameObject.SetActive(false);
     }
 
     private void OnClickCloseButton()
     {
-        toolTipBg.gameObject.SetActive(false);
+        toolTipBg.transform.parent.gameObject.SetActive(false);
         abilitiesPanel.SetActive(false);
     }
 
