@@ -104,7 +104,7 @@ namespace Game02ToolEditor
                 txtWaveId.text += $" - Boss";
             }
             
-            txtFormationName.text = _wave.formations[0].formationData.name;
+            if(_wave.formations.Count > 0) txtFormationName.text = _wave.formations[0].formationData.name;
         }
 
         public WaveData GetWaveData()
