@@ -222,6 +222,7 @@ namespace Game02ToolEditor
             {
                 groupDropdown.options.Add(new TMP_Dropdown.OptionData() { text = $"{group.Key}" });
             }
+            groupDropdown.value = 1;
         }
     }
 }
