@@ -14,12 +14,19 @@ public class UbhHomingShot : UbhBaseShot
 
 	public Transform _TargetTransform;
 
+	public bool twoWays;
+
 	protected override void Awake()
 	{
 		base.Awake();
 	}
 
-	public override void Shot()
+    private void Start()
+    {
+        
+    }
+
+    public override void Shot()
 	{
 		StartCoroutine(ShotCoroutine());
 	}
@@ -52,10 +59,24 @@ public class UbhHomingShot : UbhBaseShot
 				{
 					_TargetTransform = UbhUtil.GetTransformFromTagName(_TargetTagName);
 				}
+				bullet.transform.rotation = new Quaternion(0, 0, 0, 0);
+				var missile = bullet.GetComponent<MissileProjectile>();
+				if (i % 2 == 0)
+                {
+					missile.oppositePos = -1;
+				} else
+                {
+					missile.oppositePos = 1;
+                }
 				ShotBullet(angle: UbhUtil.GetAngleFromTwoPosition(base.transform, _TargetTransform, base.ShotCtrl._AxisMove), bullet: bullet, speed: _BulletSpeed, homing: true, homingTarget: _TargetTransform, homingAngleSpeed: _HomingAngleSpeed);
 				AutoReleaseBulletGameObject(bullet.gameObject);
 			}
 			FinishedShot();
+			if (bossAtkPartern != null && bossAtkPartern.offTime > 0)
+			{
+				yield return new WaitForSeconds(bossAtkPartern.offTime);
+			}
+			TriggerCallback();
 		}
 	}
 }

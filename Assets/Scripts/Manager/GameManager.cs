@@ -1,0 +1,62 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class GameManager : MonoBehaviour
+{
+    public static GameManager Instance;
+
+    [SerializeField] private Transform _transformPlayer;
+    public Transform transformPlayer=> _transformPlayer;
+
+    [HideInInspector] public float screenPosYMax;
+    [HideInInspector] public float screenPosXMax;
+
+    private Camera cam;
+
+    private void Awake()
+    {
+        if(Instance == null)
+        {
+            Instance = this;
+        }    
+        else
+        {
+            Destroy(gameObject);
+        }    
+        cam = Camera.main;
+    }
+
+    private void Start()
+    {
+#if UNITY_EDITOR
+        screenPosXMax = 3f;
+        screenPosYMax = 5.2f;
+#else
+        screenPosYMax = WorldSreenHeight();
+        screenPosXMax = WorldScreenWidth();
+#endif
+
+    }
+
+    private float WorldScreenWidth()
+    {
+        float x  = cam.orthographicSize  * cam.aspect;
+        return x;
+    }   
+    
+    private float WorldSreenHeight()
+    {
+        float y = cam.orthographicSize;
+        return y;
+    }    
+
+    private Vector3 GetScreenCornerPosition(Vector2 position)
+    {
+        Vector3 screenPos = new Vector3(position.x * screenPosXMax, position.y * screenPosYMax);
+        Vector3 worldPos = cam.ScreenToWorldPoint(screenPos);
+        return worldPos;
+    }    
+
+
+}

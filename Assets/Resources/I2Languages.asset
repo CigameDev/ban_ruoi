@@ -1,0 +1,688 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f0b0c553be8edd4682e9180fdd13e37, type: 3}
+  m_Name: I2Languages
+  m_EditorClassIdentifier: 
+  mSource:
+    UserAgreesToHaveItOnTheScene: 0
+    UserAgreesToHaveItInsideThePluginsFolder: 0
+    GoogleLiveSyncIsUptoDate: 1
+    mTerms:
+    - Term: AP_Spread_Pattern_DES
+      TermType: 0
+      Description: 
+      Languages:
+      - 'Spread Pattern: Bullet Will Spread'
+      - "\u0110\u1EA1n b\u1EAFn t\u1ECFa theo h\xECnh qu\u1EA1t{[CritDamageIncrease]}"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Spread_Pattern_NAME
+      TermType: 0
+      Description: 
+      Languages:
+      - Spread Pattern
+      - "B\u1EAFn T\u1ECFa"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Focus_Pattern_DES
+      TermType: 0
+      Description: 
+      Languages:
+      - Focus Pattern
+      - "t\u1EADp trung"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Focus_Pattern_NAME
+      TermType: 0
+      Description: 
+      Languages:
+      - Focus Pattern
+      - "\u0111\u1EA1n t\u1EADp trung"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Twist_Pattern_DES
+      TermType: 0
+      Description: 
+      Languages:
+      - Twist Pattern
+      - "xo\u1EAFn"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Twist_Pattern_NAME
+      TermType: 0
+      Description: 
+      Languages:
+      - Twist Pattern
+      - "\u0111\u1EA1n xo\u1EAFn"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Parralel_Pattern_DES
+      TermType: 0
+      Description: 
+      Languages:
+      - Parralel Pattern
+      - Vietnamese
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Parralel_Pattern_NAME
+      TermType: 0
+      Description: 
+      Languages:
+      - Parralel Pattern
+      - "\u0110\u1EA1n b\u1EAFn t\u1ECFa theo h\xECnh qu\u1EA1t"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Crossing Pattern_DES
+      TermType: 0
+      Description: 
+      Languages:
+      - Crossing Pattern {[WINNER]}
+      - "B\u1EAFn T\u1ECFa {WINNER} {[NUM PLAYERS]} s"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Crossing Pattern_NAME
+      TermType: 0
+      Description: 
+      Languages:
+      - Crossing Pattern
+      - "t\u1EADp trung"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Gatling_Pattern_DES
+      TermType: 0
+      Description: 
+      Languages:
+      - Gatling Pattern
+      - "\u0111\u1EA1n t\u1EADp trung"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Gatling_Pattern_NAME
+      TermType: 0
+      Description: 
+      Languages:
+      - Gatling Pattern
+      - "xo\u1EAFn"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Shotgun_Pattern_DES
+      TermType: 0
+      Description: 
+      Languages:
+      - AP_Shotgun_Pattern
+      - "\u0111\u1EA1n xo\u1EAFn"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Shotgun_Pattern_NAME
+      TermType: 0
+      Description: 
+      Languages:
+      - AP_Shotgun_Pattern
+      - Vietnamese
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Laser_Pattern_DES
+      TermType: 0
+      Description: 
+      Languages:
+      - AP_Laser_Pattern
+      - "\u0110\u1EA1n b\u1EAFn t\u1ECFa theo h\xECnh qu\u1EA1t"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Laser_Pattern_NAME
+      TermType: 0
+      Description: 
+      Languages:
+      - AP_Laser_Pattern
+      - "B\u1EAFn T\u1ECFa"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Blade_Pattern_DES
+      TermType: 0
+      Description: 
+      Languages:
+      - Blade Pattern
+      - "t\u1EADp trung"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Blade_Pattern_NAME
+      TermType: 0
+      Description: 
+      Languages:
+      - Blade Pattern
+      - "\u0111\u1EA1n t\u1EADp trung"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Pong_Pattern_DES
+      TermType: 0
+      Description: 
+      Languages:
+      - Pong Pattern
+      - "xo\u1EAFn"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Pong_Pattern_NAME
+      TermType: 0
+      Description: 
+      Languages:
+      - Pong Pattern
+      - "\u0111\u1EA1n xo\u1EAFn"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Bullet_power_DES
+      TermType: 0
+      Description: 
+      Languages:
+      - "Nh\u1EADn \u0111\u01B0\u1EE3c 1 l\u1EA7n h\u1ED3i sinh khi ch\u1EBFt, \u0111\u1EA7y
+        m\xE1u v\xE0 clear to\xE0n b\u1ED9 enemy tr\xEAn m\xE0n h\xECnh ( Dmg clear
+        kh\xF4ng c\xF3 t\xE1c d\u1EE5ng v\u1EDBi boss )"
+      - "Nh\u1EADn \u0111\u01B0\u1EE3c 1 l\u1EA7n h\u1ED3i sinh khi ch\u1EBFt, \u0111\u1EA7y
+        m\xE1u v\xE0 clear to\xE0n b\u1ED9 enemy tr\xEAn m\xE0n h\xECnh ( Dmg clear
+        kh\xF4ng c\xF3 t\xE1c d\u1EE5ng v\u1EDBi boss )"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Bullet_power_NAME
+      TermType: 0
+      Description: 
+      Languages:
+      - Bullet power
+      - Bullet power
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Revive_DES
+      TermType: 0
+      Description: 
+      Languages:
+      - "Nh\u1EADn \u0111\u01B0\u1EE3c 1 l\u1EA7n h\u1ED3i sinh khi ch\u1EBFt, \u0111\u1EA7y
+        m\xE1u v\xE0 clear to\xE0n b\u1ED9 enemy tr\xEAn m\xE0n h\xECnh ( Dmg clear
+        kh\xF4ng c\xF3 t\xE1c d\u1EE5ng v\u1EDBi boss )"
+      - "Nh\u1EADn \u0111\u01B0\u1EE3c 1 l\u1EA7n h\u1ED3i sinh khi ch\u1EBFt, \u0111\u1EA7y
+        m\xE1u v\xE0 clear to\xE0n b\u1ED9 enemy tr\xEAn m\xE0n h\xECnh ( Dmg clear
+        kh\xF4ng c\xF3 t\xE1c d\u1EE5ng v\u1EDBi boss )"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Revive_NAME
+      TermType: 0
+      Description: 
+      Languages:
+      - Revive
+      - "H\u1ED3i sinh"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Invincible_DES
+      TermType: 0
+      Description: 
+      Languages:
+      - Invincible
+      - "T\u1EA1o l\u1EDBp shield b\u1EA5t t\u1EED trong 2 gi\xE2y , c\xF3 th\u1EDDi
+        gian h\u1ED3i chi\xEAu = 10s v\xE0 t\u1EF1 \u0111\u1ED9ng s\u1EED d\u1EE5ng
+        khi h\u1ED3i l\u1EA1i. L\xFAc k\u1EF9 n\u0103ng c\xF3 t\xE1c d\u1EE5ng s\u1EBD
+        c\xF3 VFX th\xF4ng b\xE1o."
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Invincible_NAME
+      TermType: 0
+      Description: 
+      Languages:
+      - Invincible
+      - "xo\u1EAFn"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Side_shoot_DES
+      TermType: 0
+      Description: 
+      Languages:
+      - 
+      - "Th\xEAm 2 vi\xEAn \u0111\u1EA1n b\u1EAFn sang 2 b\xEAn g\xF3c 45 \u0111\u1ED9"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Side_shoot_NAME
+      TermType: 0
+      Description: 
+      Languages:
+      - Side shoot
+      - Vietnamese
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Radiant_Blast_DES
+      TermType: 0
+      Description: 
+      Languages:
+      - Radiant Blast
+      - "Khi ch\u1EBFt enemy n\u1ED5 1 l\u1EA7n g\xE2y s\xE1t th\u01B0\u01A1ng di\u1EC7n
+        r\u1ED9ng , s\xE1t th\u01B0\u01A1ng = 50% weapon damage v\xE0 l\xE0m ch\u1EADm
+        to\xE0n b\u1ED9 \u0111\u1ED1i th\u1EE7 b\u1ECB \u1EA3nh h\u01B0\u1EDFng nh\u1EADn
+        hi\u1EC7u \u1EE9ng radiant"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Radiant_Blast_NAME
+      TermType: 0
+      Description: 
+      Languages:
+      - Radiant Blast
+      - Vietnamese
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Ice_Blast_DES
+      TermType: 0
+      Description: 
+      Languages:
+      - 
+      - "Khi ch\u1EBFt enemy n\u1ED5 1 l\u1EA7n g\xE2y s\xE1t th\u01B0\u01A1ng di\u1EC7n
+        r\u1ED9ng , s\xE1t th\u01B0\u01A1ng = 50% weapon damage v\xE0 l\xE0m ch\u1EADm
+        to\xE0n b\u1ED9 \u0111\u1ED1i th\u1EE7 b\u1ECB \u1EA3nh h\u01B0\u1EDFng nh\u1EADn
+        hi\u1EC7u \u1EE9ng \u0111\xF3ng b\u0103ng trong 1 gi\xE2y"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Ice_Blast_NAME
+      TermType: 0
+      Description: 
+      Languages:
+      - Ice Blast
+      - "\u0111\u1EA1n t\u1EADp trung"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Corrosive_Blast_DES
+      TermType: 0
+      Description: 
+      Languages:
+      - 
+      - "Khi ch\u1EBFt enemy n\u1ED5 1 l\u1EA7n g\xE2y s\xE1t th\u01B0\u01A1ng di\u1EC7n
+        r\u1ED9ng , s\xE1t th\u01B0\u01A1ng = 50% weapon damage v\xE0 l\xE0m ch\u1EADm
+        to\xE0n b\u1ED9 \u0111\u1ED1i th\u1EE7 b\u1ECB \u1EA3nh h\u01B0\u1EDFng nh\u1EADn
+        hi\u1EC7u \u1EE9ng corrosive"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Corrosive_Blast_NAME
+      TermType: 0
+      Description: 
+      Languages:
+      - Corrosive Blast
+      - "\u0111\u1EA1n xo\u1EAFn"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Electric_Blast_DES
+      TermType: 0
+      Description: 
+      Languages:
+      - 
+      - "Khi ch\u1EBFt enemy ph\xF3ng 2 tia s\xE9t gi\u1EADt v\u1EC1 ph\xEDa k\u1EBB
+        \u0111\u1ECBch ng\u1EABu nhi\xEAn, m\u1ED7i tia s\xE9t g\xE2y 50% weapon
+        dmg"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Electric_Blast_NAME
+      TermType: 0
+      Description: 
+      Languages:
+      - Electric Blast
+      - "\u0110\u1EA1n b\u1EAFn t\u1ECFa theo h\xECnh qu\u1EA1t"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Atk_Boost_DES
+      TermType: 0
+      Description: 
+      Languages:
+      - 
+      - "T\u0103ng 30% base dmg"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Atk_Boost_NAME
+      TermType: 0
+      Description: 
+      Languages:
+      - Atk Boost
+      - "t\u1EADp trung"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Atk_Speed_Boost_DES
+      TermType: 0
+      Description: 
+      Languages:
+      - 
+      - "T\u0103ng {DAMAGE}% base atk speed"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Atk_Speed_Boost_NAME
+      TermType: 0
+      Description: 
+      Languages:
+      - 'Atk Speed Boost '
+      - "xo\u1EAFn"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Crit_master_DES
+      TermType: 0
+      Description: 
+      Languages:
+      - 
+      - "T\u0103ng crit rate th\xEAm 10% v\xE0 crit damage th\xEAm 30%"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Crit_master_NAME
+      TermType: 0
+      Description: 
+      Languages:
+      - Crit master
+      - Vietnamese
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Hp_boost_DES
+      TermType: 0
+      Description: 
+      Languages:
+      - 
+      - "T\u0103ng 20% max hp c\u1EE7a player"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Hp_boost_NAME
+      TermType: 0
+      Description: 
+      Languages:
+      - Hp boost
+      - "B\u1EAFn T\u1ECFa"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Blood_thirst_DES
+      TermType: 0
+      Description: 
+      Languages:
+      - 
+      - "M\u1ED7i khi gi\u1EBFt \u0111\u01B0\u1EE3c 1 enemy s\u1EBD h\u1ED3i l\u1EA1i
+        0.1% max hp"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Blood_thirst_NAME
+      TermType: 0
+      Description: 
+      Languages:
+      - Blood thirst
+      - "\u0111\u1EA1n t\u1EADp trung"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Corrosive_laser_DES
+      TermType: 0
+      Description: 
+      Languages:
+      - 
+      - "M\u1ED7i X gi\xE2y, b\u1EAFn 1 tia laser th\u1EB3ng xuy\xEAn to\xE0n b\u1ED9,
+        g\xE2y X% dmg v\xE0 hi\u1EC7u \u1EE9ng corrosive, tia laser c\xF3 m\xE0u
+        xanh l\xE1"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Corrosive_laser_NAME
+      TermType: 0
+      Description: 
+      Languages:
+      - Corrosive laser
+      - "\u0111\u1EA1n xo\u1EAFn"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Frozen_laser_DES
+      TermType: 0
+      Description: 
+      Languages:
+      - 
+      - "M\u1ED7i X gi\xE2y, b\u1EAFn 1 tia laser th\u1EB3ng xuy\xEAn to\xE0n b\u1ED9,
+        g\xE2y X% dmg v\xE0 hi\u1EC7u \u1EE9ng frozne, tia laser c\xF3 m\xE0u xanh
+        c\u1EE7a b\u0103ng"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Frozen_laser_NAME
+      TermType: 0
+      Description: 
+      Languages:
+      - Frozen laser
+      - "\u0110\u1EA1n b\u1EAFn t\u1ECFa theo h\xECnh qu\u1EA1t"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Radiation_laser_DES
+      TermType: 0
+      Description: 
+      Languages:
+      - 
+      - "M\u1ED7i X gi\xE2y, b\u1EAFn 1 tia laser th\u1EB3ng xuy\xEAn to\xE0n b\u1ED9,
+        g\xE2y X% dmg v\xE0 hi\u1EC7u \u1EE9ng burn, tia laser c\xF3 m\xE0u \u0111\u1ECF"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Radiation_laser_NAME
+      TermType: 0
+      Description: 
+      Languages:
+      - Radiation laser
+      - "t\u1EADp trung"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Electric_laser_DES
+      TermType: 0
+      Description: 
+      Languages:
+      - 
+      - "M\u1ED7i X gi\xE2y, b\u1EAFn 1 tia laser th\u1EB3ng xuy\xEAn to\xE0n b\u1ED9,
+        g\xE2y X% dmg v\xE0 hi\u1EC7u \u1EE9ng electric, tia laser c\xF3 m\xE0u v\xE0ng
+        k\xE8m FX s\xE9t bao quanh"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Electric_laser_NAME
+      TermType: 0
+      Description: 
+      Languages:
+      - Electric laser
+      - "xo\u1EAFn"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Corrosive_circle_DES
+      TermType: 0
+      Description: 
+      Languages:
+      - 
+      - "T\u1EA1o 1 v\xF2ng tr\xF2n v\xE0 s\u1EBD c\xF3 1 qu\u1EA3 c\u1EA7u quay
+        xung quanh,G\xE2y ra 70% weapon dmg khi va ch\u1EA1m v\u1EDBi \u0111\u1ECBch
+        v\xE0 g\xE2y ra hi\u1EC7u \u1EE9ng corrsive l\xEAn k\u1EBB \u0111\u1ECBch"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Corrosive_circle_NAME
+      TermType: 0
+      Description: 
+      Languages:
+      - Corrosive circle
+      - Vietnamese
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Frozen_circle_DES
+      TermType: 0
+      Description: 
+      Languages:
+      - 
+      - "T\u1EA1o 1 v\xF2ng tr\xF2n v\xE0 s\u1EBD c\xF3 1 qu\u1EA3 c\u1EA7u quay
+        xung quanh,G\xE2y ra 70% weapon dmg khi va ch\u1EA1m v\u1EDBi \u0111\u1ECBch
+        v\xE0 g\xE2y ra hi\u1EC7u \u1EE9ng frozen l\xEAn k\u1EBB \u0111\u1ECBch"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Frozen_circle_NAME
+      TermType: 0
+      Description: 
+      Languages:
+      - Frozen circle
+      - "B\u1EAFn T\u1ECFa"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Radiation_circle_DES
+      TermType: 0
+      Description: 
+      Languages:
+      - 
+      - "T\u1EA1o 1 v\xF2ng tr\xF2n v\xE0 s\u1EBD c\xF3 1 qu\u1EA3 c\u1EA7u quay
+        xung quanh,G\xE2y ra 70% weapon dmg khi va ch\u1EA1m v\u1EDBi \u0111\u1ECBch
+        v\xE0 g\xE2y ra hi\u1EC7u \u1EE9ng radiation l\xEAn k\u1EBB \u0111\u1ECBch"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Radiation_circle_NAME
+      TermType: 0
+      Description: 
+      Languages:
+      - Radiation circle
+      - "\u0111\u1EA1n t\u1EADp trung"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Electric_circle_DES
+      TermType: 0
+      Description: 
+      Languages:
+      - 
+      - "T\u1EA1o 1 v\xF2ng tr\xF2n v\xE0 s\u1EBD c\xF3 1 qu\u1EA3 c\u1EA7u quay
+        xung quanh,G\xE2y ra 70% weapon dmg khi va ch\u1EA1m v\u1EDBi \u0111\u1ECBch
+        v\xE0 g\xE2y ra hi\u1EC7u \u1EE9ng electric l\xEAn k\u1EBB \u0111\u1ECBch"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_Electric_circle_NAME
+      TermType: 0
+      Description: 
+      Languages:
+      - ' Electric circle'
+      - "\u0111\u1EA1n xo\u1EAFn"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_corrosive_missile_DES
+      TermType: 0
+      Description: 
+      Languages:
+      - 
+      - "M\u1ED7i 5 gi\xE2y, b\u1EAFn 1 t\xEAn l\u1EEDa t\u1EA7m nhi\u1EC7t v\xE0o
+        1 k\u1EBB \u0111\u1ECBch ng\u1EABu nhi\xEAn g\xE2y 250% weapon dmg v\xE0
+        hi\u1EC7u \u1EE9ng corrosive"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_corrosive_missile_NAME
+      TermType: 0
+      Description: 
+      Languages:
+      - corrosive missile
+      - "\u0110\u1EA1n b\u1EAFn t\u1ECFa theo h\xECnh qu\u1EA1t"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_frozen_missile_DES
+      TermType: 0
+      Description: 
+      Languages:
+      - 
+      - "M\u1ED7i 5,1 gi\xE2y, b\u1EAFn 1 t\xEAn l\u1EEDa t\u1EA7m nhi\u1EC7t v\xE0o
+        1 k\u1EBB \u0111\u1ECBch ng\u1EABu nhi\xEAn g\xE2y 250% weapon dmg v\xE0
+        hi\u1EC7u \u1EE9ng frozen"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: AP_frozen_missile_NAME
+      TermType: 0
+      Description: 
+      Languages:
+      - frozen missile
+      - 
+      Flags: 0000
+      Languages_Touch: []
+    - Term: UI/LOADING
+      TermType: 0
+      Description: 
+      Languages:
+      - Loading
+      - "\u0110ang t\u1EA3i"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: UI/PLAY
+      TermType: 0
+      Description: 
+      Languages:
+      - PLAY
+      - "CH\u01A0I"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: UI/PAUSE
+      TermType: 0
+      Description: 
+      Languages:
+      - Pause
+      - "T\u1EA1m d\u1EEBng"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: UI/ACQUIRED_SKILLS
+      TermType: 0
+      Description: 
+      Languages:
+      - Acquired skills
+      - "K\u0129 n\u0103ng"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: UI/MENU
+      TermType: 0
+      Description: 
+      Languages:
+      - ---- Menu ----
+      - "---- M\u1EE5c l\u1EE5c ----"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: UI/CONTROLS
+      TermType: 0
+      Description: 
+      Languages:
+      - ---- Controls ----
+      - "---- \u0110i\u1EC1u khi\u1EC3n ----"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: UI/SELECT_NEW_SKILL
+      TermType: 0
+      Description: 
+      Languages:
+      - Select new skill
+      - "Ch\u1ECDn k\u0129 n\u0103ng m\u1EDBi"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: UI/REROLL
+      TermType: 0
+      Description: 
+      Languages:
+      - Reroll
+      - "Ch\u1ECDn m\u1EDBi"
+      Flags: 0000
+      Languages_Touch: []
+    - Term: UI/MY_SKILLS
+      TermType: 0
+      Description: 
+      Languages:
+      - My skills
+      - "K\u0129 n\u0103ng"
+      Flags: 0000
+      Languages_Touch: []
+    CaseInsensitiveTerms: 0
+    OnMissingTranslation: 1
+    mTerm_AppName: 
+    mLanguages:
+    - Name: English
+      Code: en
+      Flags: 0
+    - Name: Vietnamese
+      Code: vi
+      Flags: 0
+    IgnoreDeviceLanguage: 1
+    _AllowUnloadingLanguages: 0
+    Google_WebServiceURL: https://script.google.com/macros/s/AKfycbxIvTd_ALgGPH2-itOnmnAHHdHh0yQ5l4ZIV9PdX2J6uDIXUh5YYhaxn9xPyOETZqJRlw/exec
+    Google_SpreadsheetKey: 1dwvqpm_b9YFYkyr8c9oT15AUIt9zxfLISUVdWKLCHsg
+    Google_SpreadsheetName: I2Loc Game02ToolEditor Localization
+    Google_LastUpdatedVersion: 1702446487513
+    Google_Password: change_this
+    GoogleUpdateFrequency: 3
+    GoogleInEditorCheckFrequency: 2
+    GoogleUpdateSynchronization: 1
+    GoogleUpdateDelay: 0
+    Assets: []
+    Spreadsheet_LocalFileName: 
+    Spreadsheet_LocalCSVSeparator: ','
+    Spreadsheet_LocalCSVEncoding: utf-8
+    Spreadsheet_SpecializationAsRows: 1
+    Spreadsheet_SortRows: 1

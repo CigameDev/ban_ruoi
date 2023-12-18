@@ -1,3 +1,4 @@
+using com.ootii.Messages;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -28,6 +29,18 @@ public class UbhShotCtrl : UbhMonoBehaviour
 
 	private bool _Shooting;
 
+	public int weight;
+
+	public PhaseName phase;
+
+	public int atkParternId;
+
+	public BossAtkPartern bossAtkPartern;
+
+	public bool allowShot;
+
+	public bool isEnemy;
+
 	private IEnumerator Start()
 	{
 		if (_StartOnAwake)
@@ -38,6 +51,10 @@ public class UbhShotCtrl : UbhMonoBehaviour
 			}
 			StartShotRoutine();
 		}
+		if (atkParternId < 0)
+        {
+			allowShot = true;
+        }
 	}
 
 	private void OnDisable()
@@ -109,11 +126,22 @@ public class UbhShotCtrl : UbhMonoBehaviour
 						yield return new WaitForSeconds(0.75f);
 					}
 					tmpShotInfoList[nowIndex]._ShotObj.SetShotCtrl(this);
-					tmpShotInfoList[nowIndex]._ShotObj.Shot();
+					if(!allowShot && bossAtkPartern != null && atkParternId > 0 && !bossAtkPartern.aming)
+                    {
+						if(nowIndex == 0) MessageDispatcher.SendMessage(this, EventsMessages.ON_BOSS_PRE_SHOOTING, bossAtkPartern, 0f);
+						break;
+					} else
+                    {
+						tmpShotInfoList[nowIndex]._ShotObj.Shot();
+						//if (isEnemy) Debug.Log($"tmpShotInfoList.Count {tmpShotInfoList.Count} {nowIndex} {allowShot}");
+					}
 				}
-				if (0f < tmpShotInfoList[nowIndex]._AfterDelay)
+				var atkSpeedMultiple = Manager.Instance != null? Math.Min(Manager.Instance.GetAttackSpeed(), 0.75f):0f;
+				if (isEnemy) atkSpeedMultiple = 0;
+				var atkSpeed = tmpShotInfoList[nowIndex]._AfterDelay - (tmpShotInfoList[nowIndex]._AfterDelay * atkSpeedMultiple);
+				if (0f < atkSpeed)
 				{
-					yield return StartCoroutine(UbhUtil.WaitForSeconds(tmpShotInfoList[nowIndex]._AfterDelay));
+					yield return StartCoroutine(UbhUtil.WaitForSeconds(atkSpeed));
 				}
 				if (_AtRandom)
 				{
@@ -131,6 +159,7 @@ public class UbhShotCtrl : UbhMonoBehaviour
 				{
 					if (!_Loop && tmpShotInfoList.Count - 1 <= nowIndex)
 					{
+						allowShot = false;
 						break;
 					}
 					nowIndex = (int)Mathf.Repeat((float)nowIndex + 1f, tmpShotInfoList.Count);
@@ -144,5 +173,11 @@ public class UbhShotCtrl : UbhMonoBehaviour
 	{
 		StopAllCoroutines();
 		_Shooting = false;
+	}
+
+	public bool CheckisShooting()
+    {
+		return _Shooting;
+
 	}
 }

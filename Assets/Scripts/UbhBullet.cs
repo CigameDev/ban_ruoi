@@ -27,7 +27,7 @@ public class UbhBullet : UbhMonoBehaviour
 		}
 	}
 
-	private IEnumerator MoveCoroutine(float speed, float angle, float accelSpeed, float accelTurn, bool homing, Transform homingTarget, float homingAngleSpeed, bool wave, float waveSpeed, float waveRangeSize, bool pauseAndResume, float pauseTime, float resumeTime, UbhUtil.AXIS axisMove)
+	public virtual IEnumerator MoveCoroutine(float speed, float angle, float accelSpeed, float accelTurn, bool homing, Transform homingTarget, float homingAngleSpeed, bool wave, float waveSpeed, float waveRangeSize, bool pauseAndResume, float pauseTime, float resumeTime, UbhUtil.AXIS axisMove)
 	{
 		if (axisMove == UbhUtil.AXIS.X_AND_Z)
 		{
@@ -73,7 +73,7 @@ public class UbhBullet : UbhMonoBehaviour
 				angle += accelTurn * UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime;
 				if (0f < waveSpeed && 0f < waveRangeSize)
 				{
-					float num2 = angle + waveRangeSize / 2f * Mathf.Sin(selfFrameCnt * waveSpeed / 100f);
+					float num2 = angle - waveRangeSize / 2f * Mathf.Sin(selfFrameCnt * waveSpeed / 100f);
 					if (axisMove == UbhUtil.AXIS.X_AND_Z)
 					{
 						base.transform.SetEulerAnglesY(0f - num2);
@@ -131,7 +131,7 @@ public class UbhBullet : UbhMonoBehaviour
 		}
 	}
 
-	private float TinhGoc(Vector2 vec2, Vector2 vec1)
+	public float TinhGoc(Vector2 vec2, Vector2 vec1)
 	{
 		Vector2 to = vec2 - vec1;
 		float num = (!(vec2.y < vec1.y)) ? 1f : (-1f);

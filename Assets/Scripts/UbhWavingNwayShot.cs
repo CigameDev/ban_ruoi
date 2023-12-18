@@ -23,6 +23,7 @@ public class UbhWavingNwayShot : UbhBaseShot
 	protected override void Awake()
 	{
 		base.Awake();
+		
 	}
 
 	public override void Shot()
@@ -59,13 +60,19 @@ public class UbhWavingNwayShot : UbhBaseShot
 				{
 					break;
 				}
-				float centerAngle = _WaveCenterAngle + _WaveRangeSize / 2f * Mathf.Sin(UbhSingletonMonoBehavior<UbhTimer>.Instance.FrameCount * _WaveSpeed / 100f);
+				float centerAngle = _WaveCenterAngle - _WaveRangeSize / 2f * Mathf.Sin(UbhSingletonMonoBehavior<UbhTimer>.Instance.FrameCount * _WaveSpeed / 100f);
 				float baseAngle = (_WayNum % 2 != 0) ? centerAngle : (centerAngle - _BetweenAngle / 2f);
 				ShotBullet(angle: UbhUtil.GetShiftedAngle(wayIndex, baseAngle, _BetweenAngle), bullet: bullet, speed: _BulletSpeed);
 				AutoReleaseBulletGameObject(bullet.gameObject);
 				wayIndex++;
 			}
+			
 			FinishedShot();
+			if (bossAtkPartern != null && bossAtkPartern.offTime > 0)
+			{
+				yield return new WaitForSeconds(bossAtkPartern.offTime);
+			}
+			TriggerCallback();
 		}
 	}
 }

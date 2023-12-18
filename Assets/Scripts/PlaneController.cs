@@ -1,3 +1,6 @@
+using com.ootii.Messages;
+using Spine.Unity;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -27,7 +30,7 @@ public class PlaneController : MonoBehaviour
 
 	private Vector2 tPos2;
 
-	private int lv;
+	private int lv = 5;
 
 	private Vector3 playerPosBeforeClicked;
 
@@ -50,6 +53,8 @@ public class PlaneController : MonoBehaviour
 	public Transform pointBornPlayer;
 
 	public GameObject shield;
+
+	public PlaneAttackPartern planeATKPartern;
 
 	public bool isCountDown;
 
@@ -87,10 +92,33 @@ public class PlaneController : MonoBehaviour
 
 	public float MagnettimeItemActive;
 
+	[Header("Attack Partern Prefab")]
+	public GameObject spreadPartern;
+
+	public GameObject twistPartern;
+
+	public GameObject crossingPartern;
+
+	public AtkParternController atkParternController;
+
+	public float outputDamage;
+
+	[Header("Anim")]
+
+	public SkeletonAnimation animController;
+	private Spine.AnimationState animState;
+
 	private float height;
 
 	private float width;
 
+	private bool turning;
+
+	private float enemyDmg;
+
+	private float crashDamage;
+
+	private HPPlaneManager hPPlaneManager;
 	public static PlaneController Instance
 	{
 		get;
@@ -104,6 +132,7 @@ public class PlaneController : MonoBehaviour
 
 	private void Start()
 	{
+		StartCoroutine("ApplySettings");
 		Vector3 vector = Camera.main.ScreenToWorldPoint(new Vector3(Screen.height, 0f, 0f));
 		float x = vector.x;
 		Vector3 vector2 = Camera.main.ScreenToWorldPoint(new Vector3(0f, 0f, 0f));
@@ -113,13 +142,27 @@ public class PlaneController : MonoBehaviour
 		Vector3 vector4 = Camera.main.ScreenToWorldPoint(new Vector3(0f, 0f, 0f));
 		width = x2 - vector4.x;
 		genEnemy = GameObject.FindGameObjectWithTag("GenEnemy");
+		//UpdateAtkPartern(PlaneAttackPartern.Twist);
+		animState = animController.AnimationState;
+
+		hPPlaneManager = GetComponentInChildren<HPPlaneManager>();
+	}
+
+    private void OnEnable()
+    {
+		MessageDispatcher.AddListener(EventsMessages.ON_ENEMY_DIE, OnEnemyDie);
+    }
+
+    private void OnDisable()
+	{
+		MessageDispatcher.AddListener(EventsMessages.ON_ENEMY_DIE, OnEnemyDie);
 	}
 
 	private void Update()
 	{
 		if (isCountDown)
 		{
-			UIManager.Instance.ActiveCountDownItem(1f - (Time.time - startTime) / timeItemActive);
+			//UIManager.Instance.ActiveCountDownItem(1f - (Time.time - startTime) / timeItemActive);
 			if (Time.time - startTime >= timeItemActive)
 			{
 				isCountDown = false;
@@ -128,7 +171,7 @@ public class PlaneController : MonoBehaviour
 		}
 		if (isAimCountDown)
 		{
-			UIManager.Instance.ActiveCountDownAim(1f - (Time.time - AimstartTime) / AimtimeItemActive);
+			//UIManager.Instance.ActiveCountDownAim(1f - (Time.time - AimstartTime) / AimtimeItemActive);
 			if (Time.time - AimstartTime >= AimtimeItemActive)
 			{
 				isAimCountDown = false;
@@ -137,7 +180,7 @@ public class PlaneController : MonoBehaviour
 		}
 		if (isDantoaCountDown)
 		{
-			UIManager.Instance.ActiveCountDownDantoa(1f - (Time.time - DantoastartTime) / DantoatimeItemActive);
+			//UIManager.Instance.ActiveCountDownDantoa(1f - (Time.time - DantoastartTime) / DantoatimeItemActive);
 			if (Time.time - DantoastartTime >= DantoatimeItemActive)
 			{
 				isDantoaCountDown = false;
@@ -146,7 +189,7 @@ public class PlaneController : MonoBehaviour
 		}
 		if (isLaserCountDown)
 		{
-			UIManager.Instance.ActiveCountDownLaser(1f - (Time.time - LaserstartTime) / LasertimeItemActive);
+			//UIManager.Instance.ActiveCountDownLaser(1f - (Time.time - LaserstartTime) / LasertimeItemActive);
 			if (Time.time - LaserstartTime >= LasertimeItemActive)
 			{
 				isLaserCountDown = false;
@@ -155,7 +198,7 @@ public class PlaneController : MonoBehaviour
 		}
 		if (isShieldCountDown)
 		{
-			UIManager.Instance.ActiveCountDownShield(1f - (Time.time - ShieldstartTime) / ShieldtimeItemActive);
+			//UIManager.Instance.ActiveCountDownShield(1f - (Time.time - ShieldstartTime) / ShieldtimeItemActive);
 			if (Time.time - ShieldstartTime >= ShieldtimeItemActive)
 			{
 				isShieldCountDown = false;
@@ -164,7 +207,7 @@ public class PlaneController : MonoBehaviour
 		}
 		if (isMagnetCountDown)
 		{
-			UIManager.Instance.ActiveCountDownMagnet(1f - (Time.time - MagnetstartTime) / MagnettimeItemActive);
+			//UIManager.Instance.ActiveCountDownMagnet(1f - (Time.time - MagnetstartTime) / MagnettimeItemActive);
 			if (Time.time - MagnetstartTime >= MagnettimeItemActive)
 			{
 				isMagnetCountDown = false;
@@ -173,7 +216,8 @@ public class PlaneController : MonoBehaviour
 		}
 		if (!Manager.Instance.isEndGame)
 		{
-			switch (PlayerPrefs.GetInt("Move"))
+			//switch (PlayerPrefs.GetInt("Move"))
+			switch (DataPlayer.alldata.moveMode)//Chien
 			{
 			case 0:
 				MoveOnModeDirect();
@@ -182,7 +226,9 @@ public class PlaneController : MonoBehaviour
 				MoveOnModeTouch();
 				break;
 			}
-			UIManager.Instance.SetScorePlayPanel();
+			//UIManager.Instance.SetScorePlayPanel();
+
+
 		}
 	}
 
@@ -190,14 +236,16 @@ public class PlaneController : MonoBehaviour
 	{
 		if (collision.tag.Equals("EnemyBullet"))
 		{
-			OnHit(collision.gameObject.GetComponent<BulletController>()._Power + (float)(genEnemy.GetComponent<GenEnemy>().level / 15));
+			OnHit(Mathf.Max(1, enemyDmg * (float)(genEnemy.GetComponent<GenEnemy>().GetDmgMul())));
 			UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(collision.gameObject);
 		}
 		if (collision.tag.Equals("Enemy"))
 		{
-			OnHit(collision.GetComponent<EnemyController>()._Hp / 10f + 1f);
-			collision.gameObject.GetComponent<EnemyController>().HitEnemy(10f);
+			//OnHit(collision.GetComponent<EnemyController>()._Hp / 10f + 1f);
+			OnHit(Mathf.Max(1, enemyDmg * (float)(genEnemy.GetComponent<GenEnemy>().GetDmgMul())));
+			//collision.gameObject.GetComponent<EnemyController>()?.HitEnemy(crashDamage);
 		}
+
 		UIManager.Instance.SetHealthBarPlayPanel();
 	}
 
@@ -214,6 +262,34 @@ public class PlaneController : MonoBehaviour
 			{
 				a.x = (0f - width) / 2f + 0.25f;
 			}
+
+            if (a.x > (0f - width) / 2f + 0.25f && a.x < -0.25f)
+            {
+                if (!turning)
+                {
+					turning = true;
+					animState.SetAnimation(0, "lean_left", false);
+					animState.AddAnimation(0, "idle", true, 0);
+				}
+				
+			}
+
+			if (a.x > -0.25f && a.x < 0.25f)
+            {
+				turning = false;
+            }
+
+			if (a.x < width / 2f + 0.25f && a.x > 0.25f)
+            {
+				if (!turning)
+				{
+					turning = true;
+					animState.SetAnimation(0, "lean_right", false);
+					animState.AddAnimation(0, "idle", true, 0);
+					//Instantiate(chainLightning, transform.position, Quaternion.identity);
+				}
+			}
+
 			if (a.x > width / 2f - 0.25f)
 			{
 				a.x = width / 2f - 0.25f;
@@ -263,6 +339,26 @@ public class PlaneController : MonoBehaviour
 			{
 				position.x = (0f - width) / 2f + 0.5f;
 			}
+			if (position.x > (0f - width) / 2f + 0.25f && position.x < -0.25f)
+			{
+				if (!turning)
+				{
+					turning = true;
+					animState.SetAnimation(0, "lean_left", false);
+					animState.AddAnimation(0, "idle", true, 0);
+				}
+
+			}
+			if (position.x < width / 2f + 0.25f && position.x > 0.25f)
+			{
+				if (!turning)
+				{
+					turning = true;
+					animState.SetAnimation(0, "lean_right", false);
+					animState.AddAnimation(0, "idle", true, 0);
+					//Instantiate(chainLightning, transform.position, Quaternion.identity);
+				}
+			}
 			if (position.x > width / 2f - 0.5f)
 			{
 				position.x = width / 2f - 0.5f;
@@ -287,6 +383,7 @@ public class PlaneController : MonoBehaviour
 	{
 		preHP = HPmax;
 		UIManager.Instance.SetHealthBarPlayPanel();
+		hPPlaneManager.SetValueHealthBar(1f);
 	}
 
 	public void AddShield()
@@ -295,14 +392,18 @@ public class PlaneController : MonoBehaviour
 		SetShield();
 	}
 
+	private const int maxLevel = 7;
+
 	public void AddUpLvItem()
 	{
 		lv++;
-		if (lv > 3)
+		if (lv > maxLevel)
 		{
-			lv = 3;
+			lv = maxLevel;
 		}
-		SetShoot();
+		//SetShoot();
+		if (atkParternController != null) atkParternController.UpdateLevel(lv);
+		else SetShoot();
 	}
 
 	public void AddCoin(int money)
@@ -331,7 +432,7 @@ public class PlaneController : MonoBehaviour
 
 	public void AddBoom()
 	{
-		boomItem.SetActive(value: true);
+		//boomItem.SetActive(value: true);
 	}
 
 	public void AddLaser()
@@ -360,27 +461,35 @@ public class PlaneController : MonoBehaviour
 		}
 	}
 
-	public void SetShoot()
+	public void SetShoot(bool canShoot = true)
 	{
-		GameObject[] lvPlayers = LvPlayers;
-		foreach (GameObject gameObject in lvPlayers)
+		if (atkParternController != null)
 		{
-			if (gameObject.name.Contains(string.Empty + lv))
-			{
-				gameObject.SetActive(value: true);
-				UbhShotCtrl[] componentsInChildren = gameObject.GetComponentsInChildren<UbhShotCtrl>();
-				UbhShotCtrl[] array = componentsInChildren;
-				foreach (UbhShotCtrl ubhShotCtrl in array)
-				{
-					ubhShotCtrl.StartShotRoutine();
-				}
-			}
-			else
-			{
-				gameObject.SetActive(value: false);
-			}
+			atkParternController.SetShoot(false);
+			atkParternController.SetShoot(canShoot);
+			return;
 		}
-	}
+        GameObject[] lvPlayers = LvPlayers;
+        foreach (GameObject gameObject in lvPlayers)
+        {
+            if (gameObject.name.Contains(string.Empty + lv))
+            {
+                gameObject.SetActive(value: true);
+                UbhShotCtrl[] componentsInChildren = gameObject.GetComponentsInChildren<UbhShotCtrl>();
+                UbhShotCtrl[] array = componentsInChildren;
+                foreach (UbhShotCtrl ubhShotCtrl in array)
+                {
+                    if (canShoot) ubhShotCtrl.StartShotRoutine();
+                    else ubhShotCtrl.StopShotRoutine();
+
+				}
+            }
+            else
+            {
+                gameObject.SetActive(value: false);
+            }
+        }
+    }
 
 	public void SetShield()
 	{
@@ -401,11 +510,15 @@ public class PlaneController : MonoBehaviour
 			anim.SetTrigger("isDamage");
 			base.gameObject.GetComponent<ShakeCamera>().Shake(0.1f, 0.1f);
 			preHP -= power;
-			if (preHP <= 0f)
+
+            hPPlaneManager.SetValueHealthBar(preHP / HPmax);
+
+            if (preHP <= 0f)
 			{
 				Die();
 				Manager.Instance.isEndGame = true;
 			}
+			Manager.Instance.saveData.hp = preHP;
 		}
 	}
 
@@ -419,27 +532,28 @@ public class PlaneController : MonoBehaviour
 	{
 		if (param)
 		{
-			Manager.isShowVideo = true;
+			Manager.Instance.isEndGame = false;
+			//Manager.isShowVideo = true;
 			Time.timeScale = 1f;
-			UIManager.Instance.gameOverPanel.SetActive(value: false);
+			//UIManager.Instance.gameOverPanel.SetActive(value: false);
 			base.gameObject.SetActive(value: true);
 			base.transform.position = pointBornPlayer.position;
-			if (PlayerPrefs.GetInt("Mode") == 0)
+			/*if (PlayerPrefs.GetInt("Mode") == 0)
 			{
 				HPmax = 10f;
 			}
 			else
 			{
 				HPmax = 1f;
-			}
+			}*/
 			preHP = HPmax;
 			isAim = false;
 			canController = true;
 			isShield = false;
 			SetShoot();
 			SetShield();
-			boomItem.SetActive(value: false);
-			UIManager.Instance.OnContinueGame();
+			//boomItem.SetActive(value: false);
+			//UIManager.Instance.OnContinueGame();
 			if (laser.activeSelf)
 			{
 				laser.GetComponent<LaserBeam>().Reset();
@@ -447,6 +561,8 @@ public class PlaneController : MonoBehaviour
 			}
 			bulletSpread.SetActive(value: false);
 			UIManager.Instance.SetHealthBarPlayPanel();
+			hPPlaneManager.SetValueHealthBar(1f);
+			Manager.Instance.saveData.hp = preHP;
 		}
 	}
 
@@ -454,14 +570,14 @@ public class PlaneController : MonoBehaviour
 	{
 		base.gameObject.SetActive(value: true);
 		base.transform.position = pointBornPlayer.position;
-		if (PlayerPrefs.GetInt("Mode") == 0)
+		/*if (PlayerPrefs.GetInt("Mode") == 0)
 		{
 			HPmax = 10f;
 		}
 		else
 		{
 			HPmax = 1f;
-		}
+		}*/
 		preHP = HPmax;
 		lv = 1;
 		isAim = false;
@@ -469,21 +585,29 @@ public class PlaneController : MonoBehaviour
 		isShield = false;
 		SetShoot();
 		SetShield();
-		boomItem.SetActive(value: false);
+		//boomItem.SetActive(value: false);
 		if (laser.activeSelf)
 		{
 			laser.GetComponent<LaserBeam>().Reset();
 			laser.SetActive(value: false);
 		}
 		bulletSpread.SetActive(value: false);
-		UIManager.Instance.DeactiveCountDownItem();
+		//UIManager.Instance.DeactiveCountDownItem();
 		UIManager.Instance.SetHealthBarPlayPanel();
-		UIManager.Instance.SetScorePlayPanel();
+		//UIManager.Instance.SetScorePlayPanel();
+		if(GameServiceManager.Instance.isResumeGame && Manager.Instance.saveData != null)
+        {
+			preHP = Manager.Instance.saveData.hp;
+			
+		} else
+        {
+			Manager.Instance.saveData.hp = preHP;
+		}
 	}
 
 	public void Reset()
 	{
-		UIManager.Instance.DeactiveCountDownItem();
+		//UIManager.Instance.DeactiveCountDownItem();
 		isShield = false;
 		isAim = false;
 		bulletSpread.SetActive(value: false);
@@ -498,21 +622,21 @@ public class PlaneController : MonoBehaviour
 
 	public void ResetAim()
 	{
-		UIManager.Instance.DeactiveCountDownAim();
+		//UIManager.Instance.DeactiveCountDownAim();
 		isAim = false;
 		SetShoot();
 	}
 
 	public void ResetDantoa()
 	{
-		UIManager.Instance.DeactiveCountDownDantoa();
+		//UIManager.Instance.DeactiveCountDownDantoa();
 		bulletSpread.SetActive(value: false);
 		SetShoot();
 	}
 
 	public void ResetLaser()
 	{
-		UIManager.Instance.DeactiveCountDownLaser();
+		//UIManager.Instance.DeactiveCountDownLaser();
 		if (laser.activeSelf)
 		{
 			laser.GetComponent<LaserBeam>().Reset();
@@ -523,7 +647,7 @@ public class PlaneController : MonoBehaviour
 
 	public void ResetShield()
 	{
-		UIManager.Instance.DeactiveCountDownShield();
+		//UIManager.Instance.DeactiveCountDownShield();
 		isShield = false;
 		SetShoot();
 		SetShield();
@@ -531,6 +655,102 @@ public class PlaneController : MonoBehaviour
 
 	public void ResetMagnet()
 	{
-		UIManager.Instance.DeactiveCountDownMagnet();
+		//UIManager.Instance.DeactiveCountDownMagnet();
 	}
+
+	public void SetEnableControll(bool enable = true) {
+		canController = enable;
+		SetShoot(enable);
+	}
+
+	public int GetPlaneLevel()
+    {
+		return lv;
+    }
+
+	public void UpdateAtkPartern(PlaneAttackPartern partern = PlaneAttackPartern.undefined)
+    {
+		SetShoot(false);
+		planeATKPartern = partern;
+		GameObject applyPartern;
+        switch (planeATKPartern)
+        {
+			case PlaneAttackPartern.Spread:
+				applyPartern = spreadPartern;
+				break;
+			case PlaneAttackPartern.Twist:
+				applyPartern = twistPartern;
+				break;
+			case PlaneAttackPartern.Crossing:
+				applyPartern = crossingPartern;
+				break;
+			default:
+				applyPartern = twistPartern;
+				break;
+        }
+
+		GameObject[] lvPlayers = LvPlayers;
+		foreach (GameObject gameObject in lvPlayers)
+		{
+			if (!gameObject.tag.Equals("Particles"))
+			{
+				gameObject.SetActive(value: false);
+			}
+		}
+		if (atkParternController == null)
+		{
+			var spreadObj = Instantiate(applyPartern, transform);
+			atkParternController = spreadObj.GetComponent<AtkParternController>();
+			atkParternController.SetShoot();
+			
+		}
+		//lv = 4;
+		atkParternController.UpdateLevel(lv);
+	}
+
+	public void RecoverHP()
+    {
+		if (preHP >= HPmax) return;
+		var recoverRate = Manager.Instance.recoverRate;
+		preHP += recoverRate * HPmax;
+		UIManager.Instance.SetHealthBarPlayPanel();
+
+		hPPlaneManager.SetValueHealthBar(preHP / HPmax);
+		Manager.Instance.saveData.hp = preHP;
+	}
+
+	private void OnEnemyDie(IMessage rMessage)
+	{
+		RecoverHP();
+	}
+
+	private IEnumerator ApplySettings()
+    {
+		yield return new WaitUntil(() => GameServiceManager.Instance.planeSettings != null);
+		var settings = GameServiceManager.Instance.planeSettings;
+		HPmax = settings.baseHP;
+		preHP = HPmax;
+		crashDamage = settings.crashDamage;	
+		var enemySettings = GameServiceManager.Instance.enemySettings;
+		enemyDmg = enemySettings.baseDamage;
+
+		var atkParternSettings = GameServiceManager.Instance.atkParternSettings;
+		GameObject[] lvPlayers = LvPlayers;
+		foreach (GameObject gameObject in lvPlayers)
+        {
+            UbhShotCtrl[] componentsInChildren = gameObject.GetComponentsInChildren<UbhShotCtrl>();
+            UbhShotCtrl[] array = componentsInChildren;
+            foreach (UbhShotCtrl ubhShotCtrl in array)
+            {
+                ubhShotCtrl._ShotList[0]._AfterDelay = atkParternSettings.fireRateNormal;
+            }
+        }
+    }
+
+	public Vector3 GetPlanePosition()
+	{
+		return transform.position;
+	}	
 }
+
+

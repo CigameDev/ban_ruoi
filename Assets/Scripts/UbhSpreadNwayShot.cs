@@ -17,9 +17,10 @@ public class UbhSpreadNwayShot : UbhBaseShot
 	protected override void Awake()
 	{
 		base.Awake();
+		
 	}
 
-	public override void Shot()
+    public override void Shot()
 	{
 		StartCoroutine(ShotCoroutine());
 	}
@@ -59,7 +60,13 @@ public class UbhSpreadNwayShot : UbhBaseShot
 				AutoReleaseBulletGameObject(bullet.gameObject);
 				num++;
 			}
+			
 			FinishedShot();
+			if (bossAtkPartern != null && bossAtkPartern.offTime > 0)
+			{
+				yield return new WaitForSeconds(bossAtkPartern.offTime);
+			}
+			TriggerCallback();
 		}
 	}
 }

@@ -59,6 +59,11 @@ public class UbhNwayShot : UbhBaseShot
 				wayIndex++;
 			}
 			FinishedShot();
+			if (bossAtkPartern != null && bossAtkPartern.offTime > 0)
+			{
+				yield return new WaitForSeconds(bossAtkPartern.offTime);
+			}
+			TriggerCallback();
 		}
 	}
 }

@@ -1,0 +1,154 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+using TMPro;
+using com.ootii.Messages;
+using Game02ToolEditor;
+using DG.Tweening;
+using System;
+
+public class PlayPanel : MonoBehaviour
+{
+    [SerializeField] Slider sliderExp;
+    [SerializeField] TMP_Text levelText;
+    [SerializeField] CardPanel cardPanel;
+    [SerializeField] TMP_Text txtFps;
+
+    private List<ExpConfig> listExps;
+    private float curExp = 0;
+    private float remainExp = 0;
+    private float level = 1;
+    private int lastWaveIndex;
+
+    public float updateInterval = 0.5f;
+
+    float accum = 0.0f;
+    int frames = 0;
+    float timeleft;
+    float fps;
+
+    private void Start()
+    {
+        var dataExp = Resources.Load<ListExpConfig>("ListExpConfig");
+        listExps = dataExp.listExpConfig;
+        if (GameServiceManager.Instance.isResumeGame)
+        {
+            StartCoroutine("LoadData");
+        }
+    }
+
+    private IEnumerator LoadData()
+    {
+        if (!GameServiceManager.Instance.isResumeGame) yield break;
+        yield return new WaitUntil(() => { return Manager.Instance.saveData != null; });
+
+        level = Manager.Instance.saveData.level;
+        curExp = Manager.Instance.saveData.exp;
+        remainExp = Manager.Instance.saveData.expRemain;
+        levelText.text = level.ToString();
+        sliderExp.value = remainExp / 1000;
+    }
+
+    private void OnEnable()
+    {
+        MessageDispatcher.AddListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
+        MessageDispatcher.AddListener(EventsMessages.PLAY_WAVE_START, OnStartWave);
+    }
+
+    private void OnDisable()
+    {
+        MessageDispatcher.RemoveListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
+        MessageDispatcher.RemoveListener(EventsMessages.PLAY_WAVE_START, OnStartWave);
+    }
+
+    void Update()
+    {
+        timeleft -= Time.deltaTime;
+        accum += Time.timeScale / Time.deltaTime;
+        ++frames;
+
+        // Interval ended - update GUI text and start new interval
+        if (timeleft <= 0.0)
+        {
+            // display two fractional digits (f2 format)
+            fps = (accum / frames);
+            timeleft = updateInterval;
+            accum = 0.0f;
+            frames = 0;
+            txtFps.text = $"{fps} FPS";
+        }
+    }
+
+    private void OnWaveEnd(IMessage mes)
+    {
+        UIManager.Instance.ShowClearImage();
+
+        var waveIndex = (int)mes.Data;
+        //Time.timeScale = 0f;
+        var mapIndex = MapManager.Instance.GetCurrentMapIndex() + 1;
+        var expConfig = listExps.Find(e => e.wave == waveIndex && e.level == mapIndex);
+        if (expConfig == null)
+        {
+            waveIndex = lastWaveIndex;
+            expConfig = listExps.Find(e => e.wave == waveIndex && e.level == mapIndex); // for endless play
+        }
+        if (expConfig != null && expConfig.expReward + remainExp >= 1000)
+        {
+            lastWaveIndex = waveIndex;
+            curExp += expConfig.expReward;
+            remainExp = (expConfig.expReward + remainExp) % 1000;
+            var time = (int)Math.Floor((expConfig.expReward + remainExp) / 1000);
+            sliderExp.DOValue(1, 2.5f).SetLoops(time - 1 > -1 ? time - 1 : 0).OnComplete(() => {
+
+                TweenRemain(true);
+            });
+            //
+        } else if(expConfig != null && expConfig.expReward + remainExp < 1000)
+        {
+            curExp += expConfig.expReward;
+            remainExp += expConfig.expReward;
+            TweenRemain(false);
+        } else
+        {
+            UIManager.Instance.OnGameOver();
+        }
+        Manager.Instance.saveData.exp = curExp;
+        Manager.Instance.saveData.level = level;
+        Manager.Instance.saveData.expRemain = remainExp;
+
+    }
+
+    private void TweenRemain(bool levelUp) {
+        if (levelUp)
+        {
+            levelText.text = $"{++level}";
+            sliderExp.value = 0;
+            Manager.Instance.UpdateLevel();
+        }
+
+        if (remainExp == 0)
+        {
+            cardPanel.Show();
+            UIManager.Instance.SetPlayerControll(false);
+        }
+        else
+        {
+            sliderExp.DOValue(remainExp / 1000, 1f).OnComplete(()=>
+            {
+                if (!levelUp)
+                {
+                    MessageDispatcher.SendMessage(EventsMessages.PLAY_WAVE_START, 0f);
+                    return;
+                }
+                cardPanel.Show();
+                UIManager.Instance.SetPlayerControll(false);
+            });
+        }
+    }
+
+    private void OnStartWave(IMessage mes)
+    {
+        cardPanel.Hide();
+    }
+}

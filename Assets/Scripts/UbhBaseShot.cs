@@ -1,10 +1,14 @@
+using com.ootii.Messages;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 
 public abstract class UbhBaseShot : UbhMonoBehaviour
 {
 	public GameObject _BulletPrefab;
+
+	public int _repeat = 0;
 
 	public int _BulletNum = 10;
 
@@ -33,6 +37,14 @@ public abstract class UbhBaseShot : UbhMonoBehaviour
 	private UbhShotCtrl _ShotCtrl;
 
 	protected bool _Shooting;
+
+	public BossAtkPartern bossAtkPartern;
+
+	public int countShot = 0;
+
+	public float damage;
+
+	public GameObject aimingLine;
 
 	protected UbhShotCtrl ShotCtrl
 	{
@@ -74,6 +86,10 @@ public abstract class UbhBaseShot : UbhMonoBehaviour
 
 	public abstract void Shot();
 
+	public virtual void ShootAfterAim() { 
+		
+	}
+
 	public void SetShotCtrl(UbhShotCtrl shotCtrl)
 	{
 		_ShotCtrl = shotCtrl;
@@ -81,21 +97,35 @@ public abstract class UbhBaseShot : UbhMonoBehaviour
 
 	protected void FinishedShot()
 	{
-		if (_CallbackReceiver != null && !string.IsNullOrEmpty(_CallbackMethod))
+		/*if (_CallbackReceiver != null && !string.IsNullOrEmpty(_CallbackMethod) && _repeat <= 1)
 		{
 			_CallbackReceiver.SendMessage(_CallbackMethod, SendMessageOptions.DontRequireReceiver);
-		}
+		}*/
 		_Shooting = false;
+		
 	}
 
-	protected UbhBullet GetBullet(Vector3 position, Quaternion rotation, bool forceInstantiate = false)
+	public void TriggerCallback()
+    {
+		if (_CallbackReceiver != null && !string.IsNullOrEmpty(_CallbackMethod) && countShot >= _repeat)
+		{
+			_CallbackReceiver.SendMessage(_CallbackMethod, SendMessageOptions.DontRequireReceiver);
+			foreach(UbhShotCtrl.ShotInfo shotInfo in ShotCtrl._ShotList)
+            {
+				shotInfo._ShotObj.countShot = 0;
+			}
+		}
+	}
+
+	protected UbhBullet GetBullet(Vector3 position, Quaternion rotation, bool forceInstantiate = false,GameObject prefab = null)
 	{
 		if (_BulletPrefab == null)
 		{
 			UnityEngine.Debug.LogWarning("Cannot generate a bullet because BulletPrefab is not set.");
 			return null;
 		}
-		GameObject gameObject = UbhSingletonMonoBehavior<UbhObjectPool>.Instance.GetGameObject(_BulletPrefab, position, rotation, forceInstantiate);
+		var bullet = prefab ? prefab : _BulletPrefab;
+		GameObject gameObject = UbhSingletonMonoBehavior<UbhObjectPool>.Instance.GetGameObject(bullet, position, rotation, forceInstantiate);
 		if (gameObject == null)
 		{
 			return null;
@@ -141,5 +171,25 @@ public abstract class UbhBaseShot : UbhMonoBehaviour
 			countUpTime += UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime;
 		}
 		UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(goBullet);
+	}
+
+	public virtual void SetBulletPrefab(GameObject obj)
+    {
+		_BulletPrefab = obj;
+    }
+
+	public virtual void StartAiming()
+    {
+		if (aimingLine != null) aimingLine.SetActive(true);
+    }
+
+	public virtual void StopAiming()
+	{
+		MessageDispatcher.SendMessage(EventsMessages.AIMING_LINE_START_BLINK, 0f);
+	}
+
+	public virtual void DisableAimLine()
+	{
+		if (aimingLine != null) aimingLine.SetActive(false);
 	}
 }

@@ -1,0 +1,169 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+using TMPro;
+using com.ootii.Messages;
+using DG.Tweening;
+using Game02ToolEditor;
+using I2.Loc;
+
+public class CardPanel : MonoBehaviour
+{
+    [SerializeField] List<CardItem> cardItems;
+
+    [SerializeField] Button btnReRoll;
+
+    [SerializeField] Button btnShowListAbilities;
+
+    [SerializeField] GameObject abilitiesPanel;
+
+    [SerializeField] Transform abilitiesWrapper;
+
+    [SerializeField] GameObject abilityPrefab;
+
+    [SerializeField] Button toolTipBg;
+
+    [SerializeField] Button listBg;
+
+    [SerializeField] Button closeButton;
+
+    [SerializeField] TextMeshProUGUI levelText;
+
+    [SerializeField] Localize localizeNameToolTip;
+
+    [SerializeField] Localize localizeDesToolTip;
+
+    [SerializeField] LocalizationParamsManager paramsI2DesToolTip;
+
+    private List<AbilityItem> threeAbilities = new();
+
+    private List<SelectedAbilityItem> listSelectedAbilities = new();
+
+    private CanvasGroup canvasGroup;
+   
+    private void Awake()
+    {
+        canvasGroup = GetComponent<CanvasGroup>();
+    }
+
+
+    private void OnEnable()
+    {
+        MessageDispatcher.AddListener(EventsMessages.CHECK_SELECTED_ITEM_INFO, OnCheckSelectedItem);
+        MessageDispatcher.AddListener(EventsMessages.HIDE_CARD_PANEL, OnHideCardPanel);
+        levelText.text = "Lv." + Manager.Instance.UpgradeLevel;
+    }
+    private void Start()
+    {
+        btnReRoll.onClick.AddListener(OnReRoll);
+        btnShowListAbilities.onClick.AddListener(OnShowListAbilities);
+        toolTipBg.onClick.AddListener(OnToolTipClick);
+        listBg.onClick.AddListener(OnClickCloseButton);
+        closeButton.onClick.AddListener(OnClickCloseButton);
+
+
+    }
+
+
+    private void OnDisable()
+    {
+        MessageDispatcher.RemoveListener(EventsMessages.CHECK_SELECTED_ITEM_INFO, OnCheckSelectedItem);
+        MessageDispatcher.RemoveListener(EventsMessages.HIDE_CARD_PANEL, OnHideCardPanel);
+    }
+
+
+
+    public void Show()
+    {
+        gameObject.SetActive(true);
+        Manager.Instance.ReRoll();
+        StartCoroutine(GetAbilities());
+    }
+
+    private IEnumerator GetAbilities()
+    {
+        Manager.Instance.GetAbilitiesFromPool();
+        yield return new WaitUntil(() => Manager.Instance.AvailableAbilities().Count == 3);
+        threeAbilities = Manager.Instance.AvailableAbilities();
+        UpdateUI();
+    }
+
+    public void Hide()
+    {
+        Manager.Instance.ClearAbilitiesList();
+        gameObject.SetActive(false);
+    }
+
+    public void UpdateUI()
+    {
+        for (var i = 0; i < cardItems.Count; i++)
+        {
+            cardItems[i].UpdateUI(threeAbilities[i]);
+        }
+    }
+
+    public void OnReRoll()
+    {
+        Manager.Instance.ReRoll();
+        StartCoroutine(GetAbilities());
+    }
+
+    public void OnShowListAbilities()
+    {
+        var selectedAbilities = Manager.Instance.GetSelectedAbilities();
+        abilitiesPanel.SetActive(true);
+        for (var i = 0; i < selectedAbilities.Count; i++)
+        {
+            if (i >= listSelectedAbilities.Count)
+            {
+                var itemObj = Instantiate(abilityPrefab, abilitiesWrapper);
+                itemObj.SetActive(true);
+                if (itemObj.TryGetComponent(out SelectedAbilityItem item))
+                {
+                    item.UpdateUI(selectedAbilities[i]);
+                    listSelectedAbilities.Add(item);
+                }
+            }
+        }
+    }
+
+    private void OnCheckSelectedItem(IMessage msg)
+    {
+        AbilityItem ability = (AbilityItem)msg.Data;
+        toolTipBg.gameObject.SetActive(true);
+
+        if (localizeNameToolTip == null) Debug.LogError("localizeNameToolTip = null");
+        localizeNameToolTip.SetTerm(ability.nameCodeI2 + "_NAME");
+
+        if (localizeDesToolTip == null) Debug.LogError("localizeDesToolTip = null");
+        localizeDesToolTip.SetTerm(ability.nameCodeI2 + "_DES");
+
+        if (paramsI2DesToolTip == null) Debug.LogError("paramsI2DesToolTip = null");
+        foreach (AbilitiParams abilitiParam in ability.abilitiParams)
+        {
+            paramsI2DesToolTip.SetParameterValue(abilitiParam.key.ToString(), abilitiParam.valueAbilitiParams.ToString());
+        }
+
+    }
+
+    private void OnToolTipClick()
+    {
+        toolTipBg.gameObject.SetActive(false);
+    }
+
+    private void OnClickCloseButton()
+    {
+        toolTipBg.gameObject.SetActive(false);
+        abilitiesPanel.SetActive(false);
+    }
+
+    private void OnHideCardPanel(IMessage msg)
+    {
+        canvasGroup.DOFade(0, 0.5f).OnComplete(() =>
+        {
+            this.gameObject.SetActive(false);
+            canvasGroup.alpha = 1f;
+        });
+    }
+}

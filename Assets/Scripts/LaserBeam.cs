@@ -31,6 +31,9 @@ public class LaserBeam : MonoBehaviour
 	[Tooltip("The Laser Glow Sprite")]
 	public Transform laserGlow;
 
+	[Tooltip("The Launcher Sprite")]
+	public GameObject launcher;
+
 	private bool laserOn;
 
 	private LineRenderer lineRenderer;
@@ -55,16 +58,28 @@ public class LaserBeam : MonoBehaviour
 
 	public GameObject Eff;
 
+	public WeaponEffect weaponEffect;
+
+	private float dmgMultiply;
+
+	private Vector2 direction;
+
+	private float hitDuration;
+
+	public bool hideLineRenderer;
+
 	private void Start()
 	{
+		AppySettings();
 		laserGlow.gameObject.SetActive(value: false);
 		lineRenderer = GetComponent<LineRenderer>();
 		lineRenderer.enabled = false;
 		lineRenderer.sortingOrder = 5;
-		theAnimator = GetComponent<Animator>();
+        theAnimator = GetComponent<Animator>();
+		power = dmgMultiply * Manager.Instance.baseDamage;
 	}
 
-	private void actvieLaser()
+    public void actvieLaser()
 	{
 		if ((bool)Eff)
 		{
@@ -93,7 +108,7 @@ public class LaserBeam : MonoBehaviour
 		if (laserOn)
 		{
 			float distance = maxLaserSize;
-			Vector2 direction = default(Vector2);
+			direction = default(Vector2);
 			if (base.transform.parent.tag.Equals("Enemy"))
 			{
 				Vector3 position = rayBeginPos.position;
@@ -101,6 +116,8 @@ public class LaserBeam : MonoBehaviour
 				Vector3 position2 = base.transform.position;
 				endPos = new Vector2(x, position2.y - maxLaserSize);
 				direction = Vector2.down;
+				direction = transform.up;
+				endPos = direction * maxLaserSize;
 			}
 			else if (base.transform.parent.tag.Equals("Player"))
 			{
@@ -112,6 +129,7 @@ public class LaserBeam : MonoBehaviour
 			}
 			lineRenderer.enabled = true;
 			RaycastHit2D hit = Physics2D.Raycast(rayBeginPos.position, direction, distance, enemyHitLayer);
+			
 			if (meltParticle == null)
 			{
 				meltParticle = UnityEngine.Object.Instantiate(laserMeltEmitter, rayBeginPos.position, Quaternion.identity);
@@ -119,10 +137,14 @@ public class LaserBeam : MonoBehaviour
 			}
 			if (hit.collider != null)
 			{
+				hitDuration += Time.deltaTime;
 				if (!hit.collider.tag.Equals("Edge"))
 				{
-					lineRenderer.SetPosition(0, rayBeginPos.position);
-					lineRenderer.SetPosition(1, hit.point);
+					if (!hideLineRenderer)
+					{
+						lineRenderer.SetPosition(0, rayBeginPos.position);
+						lineRenderer.SetPosition(1, hit.point);
+					}
 					Vector3 vector = Camera.main.ScreenToWorldPoint(new Vector3(Screen.height, 0f, 0f));
 					float x3 = vector.x;
 					Vector3 vector2 = Camera.main.ScreenToWorldPoint(new Vector3(0f, 0f, 0f));
@@ -138,12 +160,19 @@ public class LaserBeam : MonoBehaviour
 					}
 					if (hit.collider.tag.Equals("Player"))
 					{
-						PlaneController.Instance.OnHit(power);
-						UIManager.Instance.SetHealthBarPlayPanel();
+						
+						if(hitDuration >= 0.1)
+                        {
+							hitDuration = 0;
+							PlaneController.Instance.OnHit(power);
+							Debug.Log($"power {power}");
+							UIManager.Instance.SetHealthBarPlayPanel();
+						}
 					}
 					else if (hit.collider.tag.Equals("Enemy"))
 					{
 						hit.collider.GetComponent<EnemyController>().HitEnemy(power);
+						hit.collider.GetComponent<EnemyController>().TakeEffect(weaponEffect);
 					}
 				}
 			}
@@ -155,8 +184,10 @@ public class LaserBeam : MonoBehaviour
 				}
 				float num2 = _lerpLaser();
 				Vector2 v = Vector2.Lerp(rayBeginPos.position, endPos, num2 * 3f);
-				lineRenderer.SetPosition(0, rayBeginPos.position);
-				lineRenderer.SetPosition(1, v);
+                if (!hideLineRenderer) { 
+					lineRenderer.SetPosition(0, rayBeginPos.position);
+					lineRenderer.SetPosition(1, v);
+				}
 				laserNotColGlow();
 			}
 		}
@@ -196,6 +227,7 @@ public class LaserBeam : MonoBehaviour
 		{
 			theAnimator.SetBool("startLaser", value: true);
 			canFire = false;
+			actvieLaser();
 			Invoke("enableFiring", rayDuration + 2f);
 		}
 	}
@@ -253,7 +285,35 @@ public class LaserBeam : MonoBehaviour
 		{
 			UnityEngine.Object.Destroy(meltParticle);
 		}
-		turnOfLaser();
+		//turnOfLaser();
 		laserGlow.gameObject.SetActive(value: false);
+		SetLauncherActive(false);
 	}
+
+	public void SetWeaponEffect(WeaponEffect effect)
+    {
+		weaponEffect = effect;
+    }
+
+	public void SetLauncherActive(bool active)
+    {
+		if (launcher == null) return;
+		launcher.SetActive(active);
+	}
+
+	private void AppySettings()
+    {
+		var settings = GameServiceManager.Instance.weaponSettings;
+		dmgMultiply = settings.laserDmgMultiply;
+    }
+
+    private void OnDrawGizmos()
+    {
+		Gizmos.DrawLine(transform.position, direction);
+	}
+
+	public void UpdatePower(float dmg)
+    {
+		power = dmg;
+    }
 }
