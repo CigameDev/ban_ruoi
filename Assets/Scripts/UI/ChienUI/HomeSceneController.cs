@@ -32,12 +32,12 @@ public class HomeSceneController : MonoBehaviour
         allMap = DataPlayer.alldata.allMap;
         mapUnlocked = DataPlayer.alldata.mapUnlocked;
         currentMap = mapUnlocked;
-      
     }
     
     private void Start()
     {
         playButton.onClick.AddListener(ClickPlayButton);
+        Time.timeScale = 1f;
 
         //StartCoroutine(WaitMapLoaded());
 

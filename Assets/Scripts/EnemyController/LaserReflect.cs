@@ -114,7 +114,6 @@ public class LaserReflect : MonoBehaviour
                     {
                         hitDuration = 0;
                         PlaneController.Instance.OnHit(power);
-                        UIManager.Instance.SetHealthBarPlayPanel();
                         hitParticle.gameObject.SetActive(true);
                     }
                 }

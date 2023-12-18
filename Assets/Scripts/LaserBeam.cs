@@ -166,7 +166,6 @@ public class LaserBeam : MonoBehaviour
 							hitDuration = 0;
 							PlaneController.Instance.OnHit(power);
 							Debug.Log($"power {power}");
-							UIManager.Instance.SetHealthBarPlayPanel();
 						}
 					}
 					else if (hit.collider.tag.Equals("Enemy"))
