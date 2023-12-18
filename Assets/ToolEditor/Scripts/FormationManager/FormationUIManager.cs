@@ -111,6 +111,13 @@ namespace Game02ToolEditor
             var found = DataManagerLocal.Instance.savedFormations.formations != null ? DataManagerLocal.Instance.savedFormations.formations.Find(p => p.id == formationData.id) : null;
             if (found != null)
             {
+                var foundByNameAndID = DataManagerLocal.Instance.savedFormations.formations != null ? DataManagerLocal.Instance.savedFormations.formations.Find(p => p.name == inputFormationName.text && p.id != found.id) : null;
+                if (foundByNameAndID != null)
+                {
+                    Debug.LogError("Trung ten");
+                    GameServiceManager.Instance.ShowFloatMessage($"Name is already used for Formation: {foundByNameAndID.id}");
+                    return;
+                }
                 found.name = inputFormationName.text;
                 found.formation = JsonConvert.SerializeObject(gridData, Formatting.Indented);
                 found.imagePath = inputImagePath.text;
@@ -121,6 +128,13 @@ namespace Game02ToolEditor
             }
             else
             {
+                var foundByName = DataManagerLocal.Instance.savedFormations.formations != null ? DataManagerLocal.Instance.savedFormations.formations.Find(p => p.name == inputFormationName.text) : null;
+                if (foundByName != null)
+                {
+                    Debug.LogError("Trung ten");
+                    GameServiceManager.Instance.ShowFloatMessage("Name is already used");
+                    return;
+                }
                 if (DataManagerLocal.Instance.savedFormations.formations == null) DataManagerLocal.Instance.savedFormations.formations = new List<FormationData>();
                 DataManagerLocal.Instance.savedFormations.formations.Insert(0, formationData);
                 formationList.UpdateNewItem(formationData); // List Formation
@@ -235,13 +249,7 @@ namespace Game02ToolEditor
 
         public void CaptureImage()
         {
-            var foundByName = DataManagerLocal.Instance.savedFormations.formations != null ? DataManagerLocal.Instance.savedFormations.formations.Find(p => p.name == inputFormationName.text) : null;
-            if (foundByName != null)
-            {
-                Debug.LogError("Trung ten");
-                GameServiceManager.Instance.ShowFloatMessage("Name is already used");
-                return;
-            }
+            
             StartCoroutine("TakeSnapShotAndSave");
 
         }

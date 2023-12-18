@@ -16,15 +16,18 @@ namespace Game02ToolEditor
         [SerializeField] private PathItem pathItemPrefab;
         [SerializeField] private Transform pathItemContainer;
         [SerializeField] private Toggle toggleSortByName;
+        [SerializeField] private TMP_Dropdown groupDropdown;
 
         private List<PathItem> pathItems = new List<PathItem>();
         private List<PathData> _paths;
+        private Dictionary<string, List<PathData>> _pathGroups = new();
         // Start is called before the first frame update
         void Start()
         {
             EventDispatcher.RegisterListener(EventMessages.SET_PATH_FROM_UI);
             EventDispatcher.AddListener(EventMessages.LOAD_PATH_DATA_COMPLETE, OnDataLoaded);
             toggleSortByName.onValueChanged.AddListener(OnSortByName);
+            groupDropdown.onValueChanged.AddListener(OnSelectGroup);
             StartCoroutine("LoadData");
         }
 
@@ -32,6 +35,8 @@ namespace Game02ToolEditor
         {
             yield return new WaitUntil(()=> DataManagerLocal.Instance.savePaths != null);
             var pathData = DataManagerLocal.Instance.savePaths;
+            SetGroupPaths(pathData.paths);
+            _paths = pathData.paths;
             UpdateUI(pathData.paths);
         }
         /*private void OnEnable()
@@ -42,7 +47,7 @@ namespace Game02ToolEditor
         // Update is called once per frame
         internal void UpdateUI(List<PathData> paths, bool sortByName = false)
         {
-            _paths = paths;
+           
             if (paths == null) return;
             for (int i = 0; i < paths.Count; i++)
             {
@@ -139,6 +144,58 @@ namespace Game02ToolEditor
         public void OnSortByName(bool isCheck)
         {
             UpdateUI(_paths, isCheck);
+        }
+
+        public void OnSelectGroup(int value)
+        {
+            var valueText = groupDropdown.options[value].text;
+            var paths = _paths;
+            if (_pathGroups.ContainsKey(valueText))
+            {
+                paths = _pathGroups[valueText];
+            }
+            var sortByName = toggleSortByName.isOn;
+            UpdateUI(paths, sortByName);
+        }
+
+        private void SetGroupPaths(List<PathData> paths)
+        {
+            _pathGroups = new();
+            foreach (PathData path in paths)
+            {
+                var groupName = path.groupName;
+                if (!string.IsNullOrEmpty(groupName))
+                {
+                    if (!_pathGroups.ContainsKey(groupName))
+                    {
+                        _pathGroups[groupName] = new List<PathData>();
+                    }
+                    if (_pathGroups.ContainsKey(groupName))
+                    {
+                        _pathGroups[groupName].Add(path);
+                    }
+                }
+                else
+                {
+                    if (!_pathGroups.ContainsKey("Default"))
+                    {
+                        _pathGroups["Default"] = new List<PathData>();
+                    }
+                    _pathGroups["Default"].Add(path);
+                }
+            }
+            UpdateGroupDropdown();
+        }
+
+        private void UpdateGroupDropdown()
+        {
+            groupDropdown.ClearOptions();
+            groupDropdown.options.Add(new TMP_Dropdown.OptionData() { text = "All" });
+            foreach (KeyValuePair<string, List<PathData>> group in _pathGroups)
+            {
+                groupDropdown.options.Add(new TMP_Dropdown.OptionData() { text = $"{group.Key}" });
+            }
+            groupDropdown.value = 1;
         }
     }
 }

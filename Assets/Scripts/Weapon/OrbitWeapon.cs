@@ -9,6 +9,8 @@ public class OrbitWeapon : BaseWeapon, IWeapon
 
     public float radius = 2f;
 
+    public float speedMultiply;
+
     public Transform parentTransform;
 
     public GameObject orbitPrefab;
@@ -17,6 +19,8 @@ public class OrbitWeapon : BaseWeapon, IWeapon
     private float startTime;
 
     private List<OrbitEffect> listOrbits = new();
+
+    private Animator orbitAnimator;
 
     public void DealDamage(Transform target)
     {
@@ -36,7 +40,8 @@ public class OrbitWeapon : BaseWeapon, IWeapon
     {
         var settings = GameServiceManager.Instance.weaponSettings;
         radius = settings.circleRadius;
-        if(settings.circlePrefab != null)
+        speedMultiply = settings.circleSpeedMultiply;
+        if (settings.circlePrefab != null)
         {
             orbitPrefab = settings.circlePrefab;
         }
@@ -50,7 +55,7 @@ public class OrbitWeapon : BaseWeapon, IWeapon
         transform.SetParent(PlaneController.Instance.transform);
         transform.SetLocalPosition(0,0,0);
         StartCoroutine("SetEffectToChild");
-        ApplySettings();
+        
 
     }
 
@@ -72,7 +77,10 @@ public class OrbitWeapon : BaseWeapon, IWeapon
         var orbitEffect = orbitObj.GetComponent<OrbitEffect>();
         orbitEffect.SetWeaponEffect(effect);
         listOrbits.Add(orbitEffect);
+        ApplySettings();
         SetOrbitPosition();
+        SetOrbitSpeed();
+        //StartCoroutine(LaunchOrbit());
     }
 
     private void SetOrbitPosition()
@@ -86,49 +94,51 @@ public class OrbitWeapon : BaseWeapon, IWeapon
         }
     }
 
-    /*IEnumerator LaunchOrbit()
+    IEnumerator LaunchOrbit()
     {
         yield return new WaitForEndOfFrame();
         float selfFrameCnt = 0f;
         var dir = 1;
         var basePos = PlaneController.Instance.transform.position;
-        var curPos = basePos + Vector3.up * dir*2f;
-        var curvePoint = basePos + Vector3.left * dir *0.1f;
-        var target = basePos + Vector3.down * dir * 2f;
+        var curPos = basePos + Vector3.up * dir * radius;
+        var curvePoint = basePos + Vector3.left * dir * 0.1f;
+        var target = basePos + Vector3.down * dir * radius;
         while (true)
         {
-            if (PlaneController.Instance.transform.position != basePos) {
+            if (PlaneController.Instance.transform.position != basePos)
+            {
                 var offset = PlaneController.Instance.transform.position - basePos;
                 basePos = PlaneController.Instance.transform.position;
-                curPos = basePos + Vector3.up * dir * 2f;
+                curPos = basePos + Vector3.up * dir * radius;
                 curvePoint = basePos + Vector3.left * dir * 0.1f;
-                target = basePos + Vector3.down * dir * 2f;
+                target = basePos + Vector3.down * dir * radius;
                 base.transform.position += offset;
-                //yield return new WaitForEndOfFrame();
+                yield return new WaitForEndOfFrame();
                 //continue;
             }
             var lastPos = transform.position;
-            selfFrameCnt += UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime * 1.5f;
+            selfFrameCnt += UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime * speedMultiply;
             if (selfFrameCnt < 1f)
             {
                 var startRelativeCenter = curPos - curvePoint;
                 var endRelativeCenter = target - curvePoint;
-                
+
                 base.transform.position = basePos + Vector3.Slerp(startRelativeCenter, endRelativeCenter, selfFrameCnt);
                 float angleFromTwoPosition = GetZangleFromTwoPosition(lastPos, transform.position);
                 base.transform.SetEulerAnglesZ(angleFromTwoPosition);
-            } else
+            }
+            else
             {
-                dir = -1*dir;
-                curPos = basePos + Vector3.up * dir * 2f;
+                dir = -1 * dir;
+                curPos = basePos + Vector3.up * dir * radius;
                 curvePoint = basePos + Vector3.left * dir * 0.1f;
-                target = basePos + Vector3.down * dir * 2f;
+                target = basePos + Vector3.down * dir * radius;
                 selfFrameCnt = 0;
             }
-            
+
             yield return 0;
         }
-    }*/
+    }
 
     private float GetZangleFromTwoPosition(Vector3 fromTrans, Vector3 toTrans)
     {
@@ -151,5 +161,14 @@ public class OrbitWeapon : BaseWeapon, IWeapon
     public float ConvertToDegree(float angle)
     {
         return (float)(System.Math.PI / 180) * angle;
+    }
+
+    private void SetOrbitSpeed()
+    {
+        if(orbitAnimator == null)
+        {
+            orbitAnimator = GetComponent<Animator>();
+        }
+        orbitAnimator.speed = speedMultiply;
     }
 }

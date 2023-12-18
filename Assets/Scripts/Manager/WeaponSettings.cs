@@ -30,6 +30,7 @@ public class WeaponSettings : ScriptableObject
 
     [Header("Circle")]
     public float circleRadius = 2f;
+    public float circleSpeedMultiply = 1.5f;
     public GameObject circlePrefab;
     public float circleDmgMultiply = 0.7f;
 
