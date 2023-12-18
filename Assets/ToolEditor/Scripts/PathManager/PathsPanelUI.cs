@@ -67,14 +67,34 @@ namespace Game02ToolEditor
                 }
             }
 
+           
+
+            for (var i = 0; i < pathItems.Count; i++)
+            {
+                if (i < paths.Count)
+                {
+                    pathItems[i].gameObject.SetActive(true);
+                }
+                else
+                {
+                    pathItems[i].gameObject.SetActive(false);
+                }
+            }
+
             if (sortByName)
             {
                 pathItems = pathItems.OrderBy(m => m.GetPathData().name).ToList();
                 var i = 0;
                 foreach (PathItem item in pathItems)
                 {
-                    item.transform.SetSiblingIndex(i);
-                    i++;
+                    if (item.gameObject.activeSelf)
+                    {
+                        item.transform.SetSiblingIndex(i);
+                        i++;
+                    } else
+                    {
+                        item.transform.SetSiblingIndex(99);
+                    }
                 }
             }
         }
@@ -143,7 +163,13 @@ namespace Game02ToolEditor
 
         public void OnSortByName(bool isCheck)
         {
-            UpdateUI(_paths, isCheck);
+            var valueText = groupDropdown.options[groupDropdown.value].text;
+            var paths = _paths;
+            if (_pathGroups.ContainsKey(valueText))
+            {
+                paths = _pathGroups[valueText];
+            }
+            UpdateUI(paths, isCheck);
         }
 
         public void OnSelectGroup(int value)

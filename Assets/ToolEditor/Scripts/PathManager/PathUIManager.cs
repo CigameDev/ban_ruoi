@@ -206,14 +206,14 @@ namespace Game02ToolEditor
         }
 
         void OnSetPathfromUI(IMessage data) {
-            if(pointPanel.GetCountPoints() > 0)
+            /*if(pointPanel.GetCountPoints() > 0)
             {
                 OnSaveClicked();
                 if (string.IsNullOrEmpty(inputPathName.text))
                 {
                     return;
                 }
-            }
+            }*/
             _path = (PathData)data.Data;
             DataManagerLocal.Instance.SetCurrentPath(_path);
             btnDelete.interactable = true;
