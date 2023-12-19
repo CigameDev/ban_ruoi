@@ -57,8 +57,16 @@ public class RunAnimationPre : Action
         preTrack.End += delegate (TrackEntry trackEntry) {
             isAnimFinish = true;
         };
-        //animState.AddAnimation(0, $"Idle_{phaseId}1", true, anim.Duration);
-        animState.AddEmptyAnimation(preTrack.TrackIndex, 0.2f, anim.Duration);
+        var idleAnim = listAnimations.Find(a => a.Name.Contains($"Idle_{phaseId}1"));
+        if (idleAnim != null)
+        {
+            animState.AddAnimation(0, $"Idle_{phaseId}1", true, anim.Duration);
+        } else
+        {
+            animState.AddEmptyAnimation(preTrack.TrackIndex, 0.2f, anim.Duration);
+        }
+        
+        
     }
 
     // Update is called once per frame
