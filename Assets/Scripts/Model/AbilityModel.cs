@@ -48,7 +48,6 @@ public class AbilitiParams
 {
     public AbilitiParamsKey key;
     public float valueAbilitiParams;
-    public bool isMultiply = true;
 }
 
 

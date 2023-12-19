@@ -498,7 +498,7 @@ public class EnemyController : BaseEnemy
 			{
 				GetComponentInChildren<ParticleSystem>(includeInactive: true).gameObject.SetActive(value: true);
 			}*/
-			var offset = new Vector3(0,0,0);
+			var offset = new Vector3(0,0,0); 
 			if(WaveManager.Instance != null) offset = WaveManager.Instance.GetPreviewPanelOffset();
 			for (int i = 0; i < _pathData.points.Count; i++)
 			{
