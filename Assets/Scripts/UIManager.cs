@@ -8,6 +8,9 @@ using UnityEngine.UI;
 
 public class UIManager : MonoBehaviour
 {
+
+	[SerializeField] PauseSettingPanel pauseSettingPanel;
+	[SerializeField] CardPanel cardPanel;
 	public GameObject mainPanel;
 
 	public PlaneController player;
@@ -34,7 +37,7 @@ public class UIManager : MonoBehaviour
 
 	public GameObject gameOverPanel;
 
-	public GameObject pauseSettingPanel;
+	//public GameObject pauseSettingPanel;
 
 	public GameObject completeLevel;
 
@@ -165,7 +168,6 @@ public class UIManager : MonoBehaviour
 		playPanel.SetActive(value: true);
 		gameOverPanel.SetActive(value: false);
 		winPanel.SetActive(value: false);
-		pauseSettingPanel.SetActive(value: false);
 		Manager.Instance.isEndGame = false;
 		mainPanel.SetActive(value: false);
 		//optionPanel.SetActive(value: false);
@@ -200,7 +202,6 @@ public class UIManager : MonoBehaviour
 		playPanel.SetActive(value: true);
 		gameOverPanel.SetActive(value: false);
 		winPanel.SetActive(value: false);
-		pauseSettingPanel.SetActive(value: false);
 		MonoBehaviour.print("=> 03");
 		mainPanel.SetActive(value: false);
 		Manager.Instance.isEndGame = false;
@@ -214,12 +215,13 @@ public class UIManager : MonoBehaviour
         //{
         //admob.ShowAds();
 
-            Time.timeScale = 0f;
+            //Time.timeScale = 0f;
 			player.GetComponent<ShakeCamera>().Shake(0.1f, -1f);
 			playPanel.SetActive(value: false);
 			gameOverPanel.SetActive(value: false);
 			winPanel.SetActive(value: false);
-			pauseSettingPanel.SetActive(value: true);
+			//pauseSettingPanel.SetActive(value: true);
+			pauseSettingPanel.Open();
 			mainPanel.SetActive(value: false);
 		//});
 	}
@@ -227,14 +229,16 @@ public class UIManager : MonoBehaviour
 	public void OnResumeGame()
 	{
 		Time.timeScale = 1f;
-		playPanel.SetActive(value: true);
-		gameOverPanel.SetActive(value: false);
-		winPanel.SetActive(value: false);
-		pauseSettingPanel.SetActive(value: false);
-		mainPanel.SetActive(value: false);
-	}
+		//playPanel.SetActive(value: true);
+		//gameOverPanel.SetActive(value: false);
+		//winPanel.SetActive(value: false);
+		//mainPanel.SetActive(value: false);
 
-	public void OnRestartGame()
+        playPanel.SetActive(value: true);
+
+    }
+
+    public void OnRestartGame()
 	{
 		Time.timeScale = 1f;
 		check = false;
@@ -266,7 +270,6 @@ public class UIManager : MonoBehaviour
 			playPanel.SetActive(value: false);
 			gameOverPanel.SetActive(value: true);
 			winPanel.SetActive(value: false);
-			pauseSettingPanel.SetActive(value: false);
 			//levelTextGameOverPanel.text = levelTextPlayPanel.text;
 		//});
 	}
@@ -290,7 +293,6 @@ public class UIManager : MonoBehaviour
 		playPanel.SetActive(value: false);
 		gameOverPanel.SetActive(value: false);
 		winPanel.SetActive(value: true);
-		pauseSettingPanel.SetActive(value: false);
 		player.gameObject.SetActive(value: false);
 		DestroyGameObject();
 		genEnemy_Right.gameObject.SetActive(value: false);
@@ -408,7 +410,6 @@ public class UIManager : MonoBehaviour
 		playPanel.SetActive(value: false);
 		gameOverPanel.SetActive(value: false);
 		winPanel.SetActive(value: false);
-		pauseSettingPanel.SetActive(value: false);
 		Time.timeScale = 1f;
 		MonoBehaviour.print("HOME!!!" + mainPanel.activeInHierarchy);
 		SceneManager.LoadScene("TitleScene");

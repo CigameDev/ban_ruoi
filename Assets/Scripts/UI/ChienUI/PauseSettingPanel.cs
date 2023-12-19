@@ -6,7 +6,7 @@ using UnityEngine.SceneManagement;
 using com.ootii.Messages;
 using System;
 
-public class PauseSettingPanel : MonoBehaviour
+public class PauseSettingPanel : PopupBase
 {
     [SerializeField] Button musicButton;
     [SerializeField] Button soundEffectButton;
@@ -140,6 +140,7 @@ public class PauseSettingPanel : MonoBehaviour
     private void ClickRemuseButton()
     {
         UIManager.Instance.OnResumeGame();
+        Close();
     }    
 
     private void ClickHomeButton()
@@ -212,6 +213,9 @@ public class PauseSettingPanel : MonoBehaviour
             controlDirectButton.gameObject.GetComponent<CanvasGroup>().alpha = 0.5f;
             controlTouchButton.gameObject.GetComponent<CanvasGroup>().alpha = 1f;
         }    
-    }    
-
+    }
+    protected override void OnCompleteShow()
+    {
+        Time.timeScale = 0f;
+    }
 }

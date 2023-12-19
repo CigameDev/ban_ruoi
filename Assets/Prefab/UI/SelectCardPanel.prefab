@@ -122,6 +122,7 @@ GameObject:
   - component: {fileID: 635702721402438640}
   - component: {fileID: 8781130007971039678}
   - component: {fileID: 7099038685851097383}
+  - component: {fileID: 2066357182307611033}
   m_Layer: 5
   m_Name: Card (1)
   m_TagString: Untagged
@@ -262,6 +263,22 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
+--- !u!114 &2066357182307611033
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 654498284367430829}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4242bae39022644695c9575f1e7a549, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Type: 1
+  ClickEvent:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &692531802671715969
 GameObject:
   m_ObjectHideFlags: 0
@@ -925,6 +942,7 @@ GameObject:
   - component: {fileID: 1402020903124345861}
   - component: {fileID: 8164237822268259791}
   - component: {fileID: 169140161479018977}
+  - component: {fileID: 1494937010036598872}
   m_Layer: 5
   m_Name: Card
   m_TagString: Untagged
@@ -1065,6 +1083,22 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
+--- !u!114 &1494937010036598872
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1509977369816678032}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4242bae39022644695c9575f1e7a549, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Type: 1
+  ClickEvent:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &1886317034544833652
 GameObject:
   m_ObjectHideFlags: 0
@@ -1237,6 +1271,7 @@ GameObject:
   - component: {fileID: 4479391160801274938}
   - component: {fileID: 7637725280146252373}
   - component: {fileID: 8543181094121635687}
+  - component: {fileID: 4924796331089037882}
   m_Layer: 5
   m_Name: ButtonReroll
   m_TagString: Untagged
@@ -1345,6 +1380,22 @@ MonoBehaviour:
   m_Interactable: 1
   m_TargetGraphic: {fileID: 7637725280146252373}
   m_OnClick:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &4924796331089037882
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2344295621746467466}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4242bae39022644695c9575f1e7a549, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Type: 1
+  ClickEvent:
     m_PersistentCalls:
       m_Calls: []
 --- !u!1 &2877283384140826395
@@ -1905,6 +1956,8 @@ GameObject:
   - component: {fileID: 4602487523714400874}
   - component: {fileID: 8138875121675687066}
   - component: {fileID: 522546787599595733}
+  - component: {fileID: 5605546650599653645}
+  - component: {fileID: 7897257399302300990}
   m_Layer: 5
   m_Name: OverlayAbilitiesList
   m_TagString: Untagged
@@ -2015,6 +2068,32 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!225 &5605546650599653645
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3194505753802846998}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
+--- !u!114 &7897257399302300990
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3194505753802846998}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 58b031dca9975b44bae86e9bdc965ba5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  entryMode: 0
+  exitMode: 0
 --- !u!1 &3300041607810886520
 GameObject:
   m_ObjectHideFlags: 0
@@ -2358,6 +2437,7 @@ GameObject:
   - component: {fileID: 2876285681824461725}
   - component: {fileID: 2861344301625706883}
   - component: {fileID: 8161799872178496764}
+  - component: {fileID: 1478113966506993807}
   m_Layer: 5
   m_Name: Card (2)
   m_TagString: Untagged
@@ -2498,6 +2578,22 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
+--- !u!114 &1478113966506993807
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4435851582983234523}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4242bae39022644695c9575f1e7a549, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Type: 1
+  ClickEvent:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &4497201902117994779
 GameObject:
   m_ObjectHideFlags: 0
@@ -2611,7 +2707,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -52.8477}
+  m_AnchoredPosition: {x: 0, y: -52.847717}
   m_SizeDelta: {x: -17, y: -108.4767}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &8901368359036416720
@@ -2758,6 +2854,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 664da9a7d3184744bafcea844002b400, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  entryMode: 3
+  exitMode: 3
   cardItems:
   - {fileID: 1402020903124345861}
   - {fileID: 635702721402438640}
@@ -2765,6 +2863,7 @@ MonoBehaviour:
   btnReRoll: {fileID: 8543181094121635687}
   btnShowListAbilities: {fileID: 2606585957651240455}
   abilitiesPanel: {fileID: 3194505753802846998}
+  _abilitiesPanel: {fileID: 0}
   abilitiesWrapper: {fileID: 314086804827011084}
   abilityPrefab: {fileID: 7090237449520670043}
   toolTipBg: {fileID: 6717303070925123852}
@@ -3972,6 +4071,7 @@ GameObject:
   - component: {fileID: 4704519852191084868}
   - component: {fileID: 8044495671574705619}
   - component: {fileID: 2629146501917026854}
+  - component: {fileID: 5798435861112770777}
   m_Layer: 5
   m_Name: selectedAbility
   m_TagString: Untagged
@@ -4109,6 +4209,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_ShowMaskGraphic: 1
+--- !u!114 &5798435861112770777
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7090237449520670043}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4242bae39022644695c9575f1e7a549, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Type: 1
+  ClickEvent:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &7108058838486028817
 GameObject:
   m_ObjectHideFlags: 0
@@ -4911,6 +5027,7 @@ GameObject:
   - component: {fileID: 350869550019489314}
   - component: {fileID: 448949657952685593}
   - component: {fileID: 2606585957651240455}
+  - component: {fileID: 4136534505260808228}
   m_Layer: 5
   m_Name: ButtonMylist
   m_TagString: Untagged
@@ -5019,6 +5136,22 @@ MonoBehaviour:
   m_Interactable: 1
   m_TargetGraphic: {fileID: 448949657952685593}
   m_OnClick:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &4136534505260808228
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8189757044667414521}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4242bae39022644695c9575f1e7a549, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Type: 1
+  ClickEvent:
     m_PersistentCalls:
       m_Calls: []
 --- !u!1 &8382409517486010672
