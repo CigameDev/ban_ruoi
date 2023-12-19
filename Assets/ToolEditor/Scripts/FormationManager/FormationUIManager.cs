@@ -146,7 +146,7 @@ namespace Game02ToolEditor
 
         void OnSetFormationfromUI(object data)
         {
-            if(gridToolEditor.GetEnemyCount() > 0)
+            /*if(gridToolEditor.GetEnemyCount() > 0)
             {
                 if (string.IsNullOrEmpty(inputFormationName.text))
                 {
@@ -154,7 +154,7 @@ namespace Game02ToolEditor
                     return;
                 }
                 OnSaveClicked();
-            }
+            }*/
             _formation = (FormationData)data;
             //DataManagerLocal.Instance.SetCurrentPath(_path);
             btnDelete.interactable = true;
