@@ -98,6 +98,20 @@ public class EnemyController : BaseEnemy
 
 	public BehaviorTree tree;
 
+	public event Action actionSpawned;
+
+	public event Action actionHit;
+
+	public event Action actionDied;
+
+	public event Action actionDestroy;
+
+	public event Action actionMoving;
+
+	public event Action actionStoped;
+
+	public event Action actionAttacking;
+
 	private float shakeTimer = -1;
 
 	private HpElite hpElite;
@@ -109,6 +123,8 @@ public class EnemyController : BaseEnemy
 
 	private float reduceDamage = 0f;
 	private bool isDying;
+
+	
 
 
 	private void Awake()
@@ -257,6 +273,7 @@ public class EnemyController : BaseEnemy
 		{
 			//TakeEffect(c.GetComponent<MissileEffect>().weaponEffect);
 		}
+		actionHit?.Invoke();
 	}
 
 	public void HitEnemy(float power)
@@ -347,7 +364,7 @@ public class EnemyController : BaseEnemy
 				base.gameObject.Recycle();
 				explosion.Spawn(objectPool, base.transform.position);
 			}
-			
+			actionDied?.Invoke();
 		}
 		 if (_Hp <= 0f && isBoss)
         {
@@ -548,6 +565,7 @@ public class EnemyController : BaseEnemy
 				ToPosition(_waveData.formations);
 			}
 		}
+		actionMoving?.Invoke();
 		/*if (_path.isLoop)
 		{
 			tween.SetLoops(-1);
@@ -781,6 +799,7 @@ public class EnemyController : BaseEnemy
 		}
 		if (formations.Count > 1) StartCoroutine(ShiftFormation(formations, i));
 		if (_path.isMinions) DoLoopCircle();
+		actionStoped?.Invoke();
 	}
 
 	IEnumerator ShiftFormation(List<FormationInWave> formations, int i)
@@ -851,6 +870,7 @@ public class EnemyController : BaseEnemy
 		
 		if ( !_pathData.isLoop && checkCurState == EnemyStates.Move || !_pathData.isLoop && checkCurState == EnemyStates.Atk) return;
 		isAttaking = true;
+		actionAttacking?.Invoke();
 		ChangeState(atkState);
 		if (gameObject == null || !gameObject.activeSelf) return;
 		switch (partern.name)
@@ -980,7 +1000,6 @@ public class EnemyController : BaseEnemy
     {
 		maxHp = hp;
 		_Hp = maxHp;
-
 	}
 
 	private void EnemyIdle()
@@ -993,22 +1012,31 @@ public class EnemyController : BaseEnemy
 			var canMove = tree.GetVariable("canMove");
 			canMove.SetValue(true);
 		}
-
 	}
 
 	private void ApplySettings()
     {
 		var settings = GameServiceManager.Instance.enemySettings;
 		maxHp = settings.baseHP;
+		var enemyNameArr = _path.enemyName.Split("&");
+		var enemyNameStr = enemyNameArr[0];
 		if (!isBoss)
 		{
-			var enemyNameArr = _path.enemyName.Split("&");
-			var enemyNameStr = enemyNameArr[0];
+			
 			var elist = GameServiceManager.Instance.s_ListEnemies;
 			var enemyData = elist.enemies.Find(b => b.name == enemyNameStr);
 			if (enemyData != null && enemyData.hp > 0)
 			{
 				maxHp = enemyData.hp;
+			}
+			_Hp = maxHp;
+		} else
+        {
+			var bossSettings = GameServiceManager.Instance.bossSettings;
+			var bossData = bossSettings.listBosses.Find(b => b.name == enemyNameStr);
+			if (bossData != null && bossData.hp > 0)
+			{
+				maxHp = bossData.hp;
 			}
 			_Hp = maxHp;
 		}
