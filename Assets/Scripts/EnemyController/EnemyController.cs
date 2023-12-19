@@ -660,11 +660,11 @@ public class EnemyController : BaseEnemy
 		
 		if (_pathData.totalLoopTime > 0)
 		{
-			Tween tween = base.transform.DOPath(listPathLoop.ToArray(), _pathData.totalLoopTime, PathType.CatmullRom, PathMode.TopDown2D).SetEase(Ease.Linear).SetLookAt(0.001f).SetLoops(-1);
+			Tween tween = base.transform.DOPath(listPathLoop.ToArray(), _pathData.totalLoopTime, PathType.CatmullRom, PathMode.TopDown2D).SetEase(Ease.Linear).SetLoops(-1);
 		}
         else
         {
-			Tween tween = base.transform.DOPath(listPathLoop.ToArray(), speedMove, PathType.CatmullRom, PathMode.TopDown2D).SetEase(Ease.Linear).SetLookAt(0.001f);
+			Tween tween = base.transform.DOPath(listPathLoop.ToArray(), speedMove, PathType.CatmullRom, PathMode.TopDown2D).SetEase(Ease.Linear);
 			doPathTween = tween;
 			doPathTween.OnWaypointChange(TweenChangeSpeedLoop);
 			tween.OnComplete(DoLoopPath);
@@ -854,6 +854,10 @@ public class EnemyController : BaseEnemy
 		isAttaking = true;
 		ChangeState(atkState);
 		if (gameObject == null || !gameObject.activeSelf) return;
+		if(_pathData.isLoop)
+        {
+			Debug.Log($"loop {partern.name}");
+        }
 		switch (partern.name)
         {
 			case AttackParternName.Shoot:
