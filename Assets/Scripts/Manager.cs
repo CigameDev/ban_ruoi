@@ -218,8 +218,11 @@ public class Manager : MonoBehaviour
 	public void UpdateSelectedAbilities(AbilityItem ability)
     {
 		selectedAbilities.Add(ability);
-		if (ability.atkPartern != PlaneAttackPartern.undefined) PlaneController.Instance.UpdateAtkPartern(ability.atkPartern);
-		
+		if (ability.atkPartern != PlaneAttackPartern.undefined)
+		{
+			PlaneController.Instance.UpdateAtkPartern(ability.atkPartern);
+			UpdateVFXBulletHit(ability.atkPartern);
+		}
 		// check ability tag and move update piority
 		var tag = ability.tag;
 		var abilityCategory = ability.abilityTag;
@@ -434,6 +437,20 @@ public class Manager : MonoBehaviour
 		for (var i = 0; i < saveData.listAbilities.Count; i++)
 		{
 			UpdateSelectedAbilities(saveData.listAbilities[i]);
+		}
+	}
+
+	public void UpdateVFXBulletHit(PlaneAttackPartern atkPartern)
+	{
+		switch (atkPartern)
+		{
+			case PlaneAttackPartern.Spread:
+				break;
+			case PlaneAttackPartern.Twist:
+				break;
+			case PlaneAttackPartern.Crossing:
+				break;
+
 		}
 	}
 }
