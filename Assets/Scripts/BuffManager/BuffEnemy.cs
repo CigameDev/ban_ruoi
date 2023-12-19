@@ -2,11 +2,19 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-[CreateAssetMenu(menuName = "Game02/Buffs/EnemyBuff")]
-public class BuffEnemy : ScriptableBuff
+namespace ScriptableObjects
 {
-    public override BuffAbstract InitializeBuff(GameObject obj)
+    [CreateAssetMenu(menuName = "Game02/Buffs/EnemyBuff")]
+    public class BuffEnemy : ScriptableBuff
     {
-        throw new System.NotImplementedException();
+        public EnemyActionCanSub applyEvent;
+
+        public EnemyActionCanSub endEvent;
+
+        public List<AbilitiParams> abilitiParams;
+        public override BuffAbstract InitializeBuff(GameObject obj)
+        {
+            return new BuffActionEnemy(this, obj);
+        }
     }
 }

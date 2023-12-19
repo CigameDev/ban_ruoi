@@ -1,24 +1,21 @@
+using ScriptableObjects;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class BuffActionEnemy : BuffAbstract
 {
-    public EnemyActionCanSub applyAction;
-
-    public EnemyActionCanSub endAction;
-
-    public List<AbilitiParams> abilitiParams;
-
     private EnemyController enemyController;
 
+    private BuffEnemy _buff;
 
-    public BuffActionEnemy(ScriptableBuff buff, GameObject obj) : base(buff, obj)
+    public BuffActionEnemy(BuffEnemy buff, GameObject obj) : base(buff, obj)
     {
         //Getting MovementComponent, replace with your own implementation
+        _buff = buff;
         enemyController = obj.GetComponent<EnemyController>();
-        SubscribeAction(applyAction, ApplyEffect);
-        SubscribeAction(endAction, End);
+        SubscribeAction(buff.applyEvent, ApplyEffect);
+        SubscribeAction(buff.endEvent, End);
     }
 
     private void SubscribeAction(EnemyActionCanSub selected, System.Action method)
@@ -51,12 +48,19 @@ public class BuffActionEnemy : BuffAbstract
 
     public override void End()
     {
-        throw new System.NotImplementedException();
+        
     }
 
     protected override void ApplyEffect()
     {
-        throw new System.NotImplementedException();
+        foreach (AbilitiParams param in _buff.abilitiParams)
+        {
+            switch (param.key)
+            {
+                case AbilitiParamsKey.DamageReduce:
+                    break;
+            }
+        }
     }
 
     protected override void ApplyTick()

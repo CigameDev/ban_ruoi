@@ -2,18 +2,37 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class IDamageReceiver : MonoBehaviour
+public class DamageReceiver : MonoBehaviour
 {
+    public float debuffDmgAmp;
+    public float selfDmgReceiveApl;
+    public float dmgNegate;
+    public float dmgReceive;
 
-    // Start is called before the first frame update
-    void Start()
+    public void UpdateDamageNegate(float dmg)
     {
-        
+        dmgNegate += dmg;
     }
 
-    // Update is called once per frame
-    void Update()
+    public float GetDamageNegate()
     {
-        
+        return Mathf.Max(0.5f, dmgNegate);
+    }
+
+    public void UpdateDebuffDmgAmp(float dmg)
+    {
+        debuffDmgAmp += dmg;
+    }
+
+    public void UpdateSelfDmgReceiveApl(float dmg)
+    {
+        selfDmgReceiveApl += dmg;
+    }
+
+    public float CalculateDamage(float inputDamage)
+    {
+        var totalDamage = inputDamage*(1 + debuffDmgAmp + selfDmgReceiveApl);
+        totalDamage *= 1 - dmgNegate;
+        return totalDamage;
     }
 }
