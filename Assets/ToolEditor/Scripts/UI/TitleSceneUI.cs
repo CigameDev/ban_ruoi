@@ -23,6 +23,7 @@ namespace Game02ToolEditor
             btnCreateMap.onClick.AddListener(OnBtnCreateMap);
             btnPlay.onClick.AddListener(OnBtnPlay);
             btnResume.onClick.AddListener(OnResumePlay);
+            GameServiceManager.Instance.ChangeResolution(GameServiceManager.Instance.EditorWaveResolutionIndex);
         }
 
         // Update is called once per frame

@@ -95,13 +95,7 @@ namespace Game02ToolEditor
                 GameServiceManager.Instance.ShowFloatMessage("Please enter formation name");
                 return;
             }
-            var foundByName = DataManagerLocal.Instance.savedFormations.formations != null ? DataManagerLocal.Instance.savedFormations.formations.Find(p => p.name == inputFormationName.text) : null;
-            if (foundByName != null)
-            {
-                Debug.LogError("Trung ten");
-                GameServiceManager.Instance.ShowFloatMessage("Name is already used");
-                return;
-            }
+            
             var lastId = !string.IsNullOrEmpty(DataManagerLocal.Instance.savedFormations.curId.ToString()) ? DataManagerLocal.Instance.savedFormations.curId : -1;
             var gridData = gridToolEditor.GetGridData();
             
@@ -117,6 +111,13 @@ namespace Game02ToolEditor
             var found = DataManagerLocal.Instance.savedFormations.formations != null ? DataManagerLocal.Instance.savedFormations.formations.Find(p => p.id == formationData.id) : null;
             if (found != null)
             {
+                var foundByNameAndID = DataManagerLocal.Instance.savedFormations.formations != null ? DataManagerLocal.Instance.savedFormations.formations.Find(p => p.name == inputFormationName.text && p.id != found.id) : null;
+                if (foundByNameAndID != null)
+                {
+                    Debug.LogError("Trung ten");
+                    GameServiceManager.Instance.ShowFloatMessage($"Name is already used for Formation: {foundByNameAndID.id}");
+                    return;
+                }
                 found.name = inputFormationName.text;
                 found.formation = JsonConvert.SerializeObject(gridData, Formatting.Indented);
                 found.imagePath = inputImagePath.text;
@@ -127,6 +128,13 @@ namespace Game02ToolEditor
             }
             else
             {
+                var foundByName = DataManagerLocal.Instance.savedFormations.formations != null ? DataManagerLocal.Instance.savedFormations.formations.Find(p => p.name == inputFormationName.text) : null;
+                if (foundByName != null)
+                {
+                    Debug.LogError("Trung ten");
+                    GameServiceManager.Instance.ShowFloatMessage("Name is already used");
+                    return;
+                }
                 if (DataManagerLocal.Instance.savedFormations.formations == null) DataManagerLocal.Instance.savedFormations.formations = new List<FormationData>();
                 DataManagerLocal.Instance.savedFormations.formations.Insert(0, formationData);
                 formationList.UpdateNewItem(formationData); // List Formation
@@ -138,7 +146,7 @@ namespace Game02ToolEditor
 
         void OnSetFormationfromUI(object data)
         {
-            if(gridToolEditor.GetEnemyCount() > 0)
+            /*if(gridToolEditor.GetEnemyCount() > 0)
             {
                 if (string.IsNullOrEmpty(inputFormationName.text))
                 {
@@ -146,7 +154,7 @@ namespace Game02ToolEditor
                     return;
                 }
                 OnSaveClicked();
-            }
+            }*/
             _formation = (FormationData)data;
             //DataManagerLocal.Instance.SetCurrentPath(_path);
             btnDelete.interactable = true;
@@ -241,6 +249,7 @@ namespace Game02ToolEditor
 
         public void CaptureImage()
         {
+            
             StartCoroutine("TakeSnapShotAndSave");
 
         }

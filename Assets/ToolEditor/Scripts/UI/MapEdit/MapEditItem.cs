@@ -12,9 +12,11 @@ namespace Game02ToolEditor
     {
         [SerializeField] private MapEditList panelUI;
         [SerializeField] private TMP_Text txtWaveId;
+        [SerializeField] private TMP_Text txtFormationName;
         [SerializeField] private TMP_InputField inputGroupId;
         [SerializeField] private TMP_InputField inputHPMul;
         [SerializeField] private TMP_InputField inputDmgMul;
+        [SerializeField] private TMP_InputField inputReduceDmg;
 
         [Header ("Buttons")]
         [SerializeField] private Button btnReward;
@@ -34,6 +36,7 @@ namespace Game02ToolEditor
             inputGroupId.onEndEdit.AddListener(OnGroupIdEdited);
             inputHPMul.onEndEdit.AddListener(OnHPMulEdited);
             inputDmgMul.onEndEdit.AddListener(OnDmgMulEdited);
+            inputReduceDmg.onEndEdit.AddListener(OnReduceDmgChanged);
         }
 
         public void UpdateUI(WaveData wave)
@@ -43,6 +46,7 @@ namespace Game02ToolEditor
             inputGroupId.text = $"{wave.waveGroup}";
             inputHPMul.text = $"{wave.hpMul}";
             inputDmgMul.text = $"{wave.dmgMul}";
+            inputReduceDmg.text = $"{wave.reduceDmgMul}";
             ReadWaveData();
         }
 
@@ -83,6 +87,7 @@ namespace Game02ToolEditor
         {
             _wave.dmgMul = float.Parse(inputDmgMul.text);
             _wave.hpMul = float.Parse(inputHPMul.text);
+            _wave.reduceDmgMul = float.Parse(inputReduceDmg.text);
             _wave.waveGroup = int.Parse(inputGroupId.text);
             panelUI.UpdateWaveData(_wave);
         }
@@ -98,6 +103,18 @@ namespace Game02ToolEditor
             {
                 txtWaveId.text += $" - Boss";
             }
+            
+            if(_wave.formations.Count > 0) txtFormationName.text = _wave.formations[0].formationData.name;
+        }
+
+        public WaveData GetWaveData()
+        {
+            return _wave;
+        }
+
+        private void OnReduceDmgChanged(string text)
+        {
+            UpdateData();
         }
     }
 }

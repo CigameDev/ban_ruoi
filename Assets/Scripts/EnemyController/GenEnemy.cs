@@ -352,6 +352,7 @@ public class GenEnemy : MonoBehaviour
 					enemy._path = path;
 					enemy._pathData = path.pathData;
 					enemy.UpdateHP(waveData.hpMul);
+					enemy.UpdateReduceDamage(waveData.reduceDmgMul);
 					listEnemies.Add(enemy);
 					if (minionHp > 0) enemy.SetHPMax(minionHp);
 				}
@@ -383,7 +384,7 @@ public class GenEnemy : MonoBehaviour
 			StopCoroutine("StartCallReinforcement");
 			StartCoroutine("StartCallReinforcement");
 		}
-		yield return new WaitUntil(() => transform.parent.GetComponentInChildren<EnemyController>() == null);
+		yield return new WaitUntil(() => transform.parent.GetComponentInChildren<EnemyController>() == null && _reinforcement <= 0);
 		
 		allowCall++;
 		if (allowCall > waveData.paths.Count || path.isBoss) allowCall = 1;
@@ -453,20 +454,26 @@ public class GenEnemy : MonoBehaviour
 		if (listEnemies.Count <= 0) yield break;
 		var numAtk = UnityEngine.Random.Range(partern.numAttackMin, partern.numAttackMax);
         
-        yield return new WaitUntil(() => {
+        /*yield return new WaitUntil(() => {  // Check to make sure there is no enemy is attacking
 			if (listEnemies.Count <= 0) return true;
 			while (listEnemies.FindIndex(e => e.isAttaking == true) > -1)
             {
 				return false;
             }
 			return true;
-		});
+		});*/
 		System.Random enemyRandom = new System.Random();
 
 		for (var i = 0; i < numAtk; i++)
 		{
 			var rand = enemyRandom.Next(0, listEnemies.Count);
-			if(listEnemies.Count > 0) listEnemies[rand].Attack(partern);
+			if (listEnemies.Count > 0)
+			{
+				var enemy = listEnemies[rand];
+				if (enemy.checkCurState != EnemyStates.Idle) continue;
+				if (enemy._path.enemyType != EnemyType.Swarm) continue;
+				enemy.Attack(partern);
+			}
 		}
 		StopCoroutine("StartAttack");
         StartCoroutine("StartAttack");
@@ -524,6 +531,12 @@ public class GenEnemy : MonoBehaviour
 				var pathIndex = int.Parse(keyArr[0]);
 				var enemyIndex = int.Parse(keyArr[1]);
 				var path = paths.Find(p => p.index == pathIndex);
+				if (path.enemyType != EnemyType.Swarm)
+                {
+					StopCoroutine(StartCallReinforcement());
+					StartCoroutine(StartCallReinforcement());
+					yield break;
+                }
 				GameObject prefab;
 
 				prefab = enemy[0];
@@ -541,9 +554,15 @@ public class GenEnemy : MonoBehaviour
 				var enemyPos = $"{ path.index }-{enemyIndex}";
 				MessageDispatcher.SendMessage(this, EventsMessages.ON_CALL_REINFORCEMENT, enemyPos, 0f);
 				var spawnPoint = GetReinforcementSpawnPoint(emptyPos.Value, i);
+				var enemyCell = emptyPos.Value;
+				
 				if (pathData.points != null && pathData.points.Count > 0)
 				{
 					var enemyObj = prefab.Spawn(base.transform, spawnPoint + offset);
+					if (enemyCell != null && enemyCell.enemyColor != EnemyColor.none)
+					{
+						SetEnemyColor(enemyObj, enemyCell.enemyColor);
+					}
 					var enemy = enemyObj.GetComponent<EnemyController>();
 					enemy._waveData = waveData;
 					enemy.index = enemyIndex;
@@ -551,7 +570,12 @@ public class GenEnemy : MonoBehaviour
 					enemy._path = path;
 					enemy._pathData = path.pathData;
 					enemy.UpdateHP(waveData.hpMul);
+					enemy.UpdateReduceDamage(waveData.reduceDmgMul);
 					enemy.isReinforcement = true;
+					if(enemy.TryGetComponent(out EnemyEliteApplyConfig eliteConfig))
+                    {
+						eliteConfig.UpdateData(path.enemyName);
+					}
 					listEnemies.Add(enemy);
 				}
 				
@@ -737,5 +761,11 @@ public class GenEnemy : MonoBehaviour
     {
 		return listEnemyGrid[currentGridIndex].GetGridCellPosition(col, row);
 
+	}
+
+	public void UpdateWaveCount()
+    {
+		waveCount++;
+		Manager.Instance.saveData.waveId = waveCount;
 	}
 }

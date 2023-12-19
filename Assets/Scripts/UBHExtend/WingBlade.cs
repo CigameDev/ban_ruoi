@@ -37,11 +37,6 @@ public class WingBlade : UbhLinearShot
 
 	private void Start()
 	{
-		if (bossAtkPartern != null)
-		{
-			aimTime = bossAtkPartern.shotCtrlSetting.aimTime;
-			lockTime = bossAtkPartern.shotCtrlSetting.laserDuration;
-		}
 		if (boss == null)
 		{
 			boss = UbhUtil.FindInParents<BossController>(gameObject);

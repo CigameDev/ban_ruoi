@@ -3,7 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class ShotLaserAim : UbhLinearShot
+public class ShotLaserAim : UbhLinearShot, ILaserConfig
 {
 
 	public bool _SetTargetFromTag = true;
@@ -31,16 +31,6 @@ public class ShotLaserAim : UbhLinearShot
 	protected override void Awake()
 	{
 		base.Awake(); 
-	}
-
-    private void Start()
-    {
-		if (bossAtkPartern != null)
-		{
-			aimTime = bossAtkPartern.shotCtrlSetting.aimTime;
-			lockTime = bossAtkPartern.shotCtrlSetting.laserDuration;
-			if(bossAtkPartern.shotCtrlSetting.bulletSpeed > 0) _BulletSpeed = bossAtkPartern.shotCtrlSetting.bulletSpeed;
-		}
 	}
 
     public override void Shot()
@@ -164,8 +154,7 @@ public class ShotLaserAim : UbhLinearShot
 				bullet.transform.SetParent(transform);
 				var laser = bullet.GetComponent<LaserReflect>();
 				laser.transform.SetEulerAnglesZ(_Angle);
-				/*var dmg = bossAtkPartern.shotCtrlSetting.dmgMultiply * damage;
-				laser.UpdatePower(dmg);*/
+				yield return new WaitForEndOfFrame();
 				laser.gameObject.SetActive(true);
 				//laser.actvieLaser();
 				//ShotBullet(bullet, _BulletSpeed, _Angle);
@@ -182,4 +171,9 @@ public class ShotLaserAim : UbhLinearShot
 			TriggerCallback();
 		}
 	}
+
+    public void UpdateLaserDuration(float value)
+    {
+		stopLaser = value;
+    }
 }

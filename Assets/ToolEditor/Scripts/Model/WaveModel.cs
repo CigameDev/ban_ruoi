@@ -48,6 +48,7 @@ namespace Game02ToolEditor {
         public int waveGroup;
         public float hpMul;
         public float dmgMul;
+        public float reduceDmgMul;
         public List<Dictionary<string, Vector3>> formationsDes;
         public bool moveHorizontal;
         public bool moveVertical;
@@ -66,6 +67,7 @@ namespace Game02ToolEditor {
             newWave.waveGroup = waveGroup;
             newWave.hpMul = hpMul;
             newWave.dmgMul = dmgMul;
+            newWave.reduceDmgMul = reduceDmgMul;
             newWave.moveHorizontal = moveHorizontal;
             newWave.moveVertical = moveVertical;
             newWave.easing = easing;
@@ -89,6 +91,9 @@ namespace Game02ToolEditor {
         public Dictionary<string, Vector3> destOffsets;
         public bool isFlipX;
         public bool isFlipY;
+        public EnemyData enemy;
+        public EnemyRank enemyRank;
+        public EnemyType enemyType;
     }
 
     [Serializable]

@@ -7,7 +7,7 @@ public class MissileWeapon : BaseWeapon, IWeapon
 {
     public float launchCD = 5;
     public PlaneController planeController;
-    public GameObject _missilePrefab;
+    public GameObject [] _missilePrefab;
 
     private bool _Shooting;
 
@@ -108,7 +108,22 @@ public class MissileWeapon : BaseWeapon, IWeapon
 
     private UbhBullet GetBullet(Vector3 position, Quaternion rotation)
     {
-        var bullet = _missilePrefab;
+        int missileIndex = 0;
+        switch(weaponEffect)
+        {
+            case WeaponEffect.Radiant:
+                break;
+            case WeaponEffect.Corrosive:
+                missileIndex = 1;
+                break;
+            case WeaponEffect.Frozen:
+                missileIndex = 2;
+                break;
+            case WeaponEffect.Shock:
+                missileIndex = 3;
+                break;
+        }
+        var bullet = _missilePrefab[missileIndex];
         GameObject gameObject = UbhSingletonMonoBehavior<UbhObjectPool>.Instance.GetGameObject(bullet, position, rotation, false);
         if (gameObject == null)
         {

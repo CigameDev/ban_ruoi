@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class AimingLineReflect : MonoBehaviour
 {
-    [SerializeField] private int rayNumbs;
+    [SerializeField] public int rayNumbs;
     [SerializeField] private LineRenderer line;
     [SerializeField] private LayerMask reflectLayer;
 
@@ -39,7 +39,6 @@ public class AimingLineReflect : MonoBehaviour
                 pos = hit.point;
                 dir = Vector3.Reflect(dir, hit.normal);
                 line.SetPosition(i + 1, hit.point);
-                
             } else
             {
                 line.SetPosition(i + 1, dir * 10f);

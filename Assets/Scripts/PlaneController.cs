@@ -101,6 +101,8 @@ public class PlaneController : MonoBehaviour
 
 	public AtkParternController atkParternController;
 
+	public float outputDamage;
+
 	[Header("Anim")]
 
 	public SkeletonAnimation animController;
@@ -241,7 +243,7 @@ public class PlaneController : MonoBehaviour
 		{
 			//OnHit(collision.GetComponent<EnemyController>()._Hp / 10f + 1f);
 			OnHit(Mathf.Max(1, enemyDmg * (float)(genEnemy.GetComponent<GenEnemy>().GetDmgMul())));
-			collision.gameObject.GetComponent<EnemyController>()?.HitEnemy(crashDamage);
+			//collision.gameObject.GetComponent<EnemyController>()?.HitEnemy(crashDamage);
 		}
 
 	}

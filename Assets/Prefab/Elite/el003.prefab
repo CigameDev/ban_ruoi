@@ -208,6 +208,7 @@ GameObject:
   - component: {fileID: 2289776774239844869}
   - component: {fileID: 7724813533555403110}
   - component: {fileID: -1670214700027689784}
+  - component: {fileID: 6539879965609723160}
   m_Layer: 10
   m_Name: el003
   m_TagString: Enemy
@@ -359,6 +360,18 @@ MonoBehaviour:
     isMinions: 0
     isFlipX: 0
     isFlipY: 0
+    enemy:
+      id: 0
+      name: 
+      prefab: {fileID: 0}
+      avatar: {fileID: 0}
+      isBoss: 0
+      hp: 0
+      damage: 0
+      enemyType: 0
+      enemyRank: 0
+    enemyRank: 0
+    enemyType: 0
   _pathData:
     id: 0
     points: []
@@ -384,6 +397,7 @@ MonoBehaviour:
     waveGroup: 0
     hpMul: 0
     dmgMul: 0
+    reduceDmgMul: 0
     moveHorizontal: 0
     moveVertical: 0
     easing: 0
@@ -505,7 +519,7 @@ Rigidbody2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6027847350399877346}
-  m_BodyType: 0
+  m_BodyType: 1
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
@@ -517,7 +531,23 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 7
+--- !u!114 &6539879965609723160
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6027847350399877346}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b6e27976a910164cb7dfcfbf4e11b52, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  enemyName: 
+  shotCtrl: {fileID: 0}
+  listAimingController: []
+  listShots: []
 --- !u!1 &6167134360576782144
 GameObject:
   m_ObjectHideFlags: 0

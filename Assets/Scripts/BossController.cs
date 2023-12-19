@@ -273,19 +273,21 @@ public class BossController : MonoBehaviour
 			gameObject2.GetComponent<Rigidbody2D>().AddForce(new Vector2(x2, y2));
 			gameObject2.GetComponent<Rigidbody2D>().AddTorque(4.5f);
 		}*/
-		var listAnimations = skeletonAnimation.skeleton.Data.Animations;
+		var listAnimations = skeletonAnimation.Skeleton.Data.Animations;
 		var animState = skeletonAnimation.AnimationState;
 		var destroyAnim = listAnimations.Find(a => a.Name.Contains($"Dead"));
 		explosion.Spawn(objectPool, base.transform.position);
-		if(behaviorTree != null)
+        if (behaviorTree != null)
         {
-			var isDead = behaviorTree.GetVariable("Dead");
-			if (isDead != null) isDead.SetValue(true);
-			behaviorTree.DisableBehavior();
-		}
-        if (destroyAnim != null)
+            var isDead = behaviorTree.GetVariable("Dead");
+            if (isDead != null) isDead.SetValue(true);
+            behaviorTree.DisableBehavior();
+        }
+		animState.ClearTrack(0);
+		if (destroyAnim != null)
         {
-            var track = animState.SetAnimation(0, $"Dead", false);
+			
+			var track = animState.SetAnimation(0, $"Dead", false);
             animState.AddEmptyAnimation(0, 0.2f, destroyAnim.Duration);
             StartCoroutine(IEAfterDestroy(destroyAnim.Duration));
         }
@@ -457,14 +459,9 @@ public class BossController : MonoBehaviour
 			var shotCtrlSetting = bossData.listAtkParterns[i].shotCtrlSetting;
 			foreach (ShotInfo shotInfo in shotCtrl._ShotList)
 			{
-				//shotInfo._AfterDelay = bossData.listAtkParterns[i].shotCtrlSetting.delayAfterShot;
-
 				shotInfo._ShotObj.damage = bossData.damage;
-				shotInfo._ShotObj._repeat = shotCtrlSetting.repeat;
 				shotInfo._ShotObj.bossAtkPartern = bossData.listAtkParterns[i];
 			}
-			shotCtrl._ShotList[0]._ShotObj._BulletNum = shotCtrlSetting.bulletNumb;
-			shotCtrl._ShotList[0]._ShotObj._BulletSpeed = shotCtrlSetting.bulletSpeed;
 			listShotCtrls.Add(shotCtrl);
 		}
 	}

@@ -91,6 +91,7 @@ public class GenTrapEnemy : MonoBehaviour
             countTrapDestroy = 0;
             this.gameObject.SetActive(false);
             level++;
+            GenEnemy.Instance.UpdateWaveCount();
             MessageDispatcher.SendMessage(this, EventsMessages.PLAY_WAVE_END, level, 1f);
         }    
     }

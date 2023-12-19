@@ -45,14 +45,6 @@ public class ShotLaserSweep : UbhBaseShot
 
     private void Start()
     {
-		if (bossAtkPartern != null)
-		{
-			aimTime = bossAtkPartern.shotCtrlSetting.aimTime;
-			sweapSpeed = bossAtkPartern.shotCtrlSetting.laserSweapSpeed > 0? bossAtkPartern.shotCtrlSetting.laserSweapSpeed:0.25f;
-			startAngle = bossAtkPartern.shotCtrlSetting.laserSweapStartAngle;
-			endAngle = bossAtkPartern.shotCtrlSetting.laserSweapEndAngle;
-		}
-
 		enemy = FindInParents<EnemyController>(gameObject);
 		enemyRenderer = enemy.GetComponentInChildren<MeshRenderer>();
 	}
@@ -127,13 +119,11 @@ public class ShotLaserSweep : UbhBaseShot
 
 				bullet.transform.SetParent(transform);
 				var laser = bullet.GetComponent<LaserBeam>();
-				var dmg = bossAtkPartern.shotCtrlSetting.dmgMultiply * damage;
-				laser.UpdatePower(dmg);
-				
 				laser.gameObject.SetActive(true);
 				laser.actvieLaser();
 				//ShotBullet(bullet, _BulletSpeed, _Angle);
 				var angle = _Angle;
+				var start = angle;
 				var end = endAngle;
 				if (countShot % 2 == 1) {
 					end = endAngle*-1;
@@ -142,10 +132,12 @@ public class ShotLaserSweep : UbhBaseShot
 				var enemyTransform = enemyRenderer.transform;
 				enemyTransform.SetEulerAnglesZ(angle);
 				var endValue = Mathf.Abs(end - angle);
+				
 				if (countShot % 2 == 1)
 				{
-					while (Mathf.Abs(enemyTransform.eulerAngles.z - angle) <= endValue)
+					while (Mathf.Abs(angle - start) <= endValue)
 					{
+						Debug.Log($"endValue {endValue} {Mathf.Abs(angle - start)}");
 						angle -= selfTimeCount;
 						ShotCtrl.transform.SetEulerAnglesZ(angle + 180);
 						enemyTransform.SetEulerAnglesZ(angle);
@@ -154,8 +146,9 @@ public class ShotLaserSweep : UbhBaseShot
 					}
 				} else
                 {
-					while (Mathf.Abs(enemyTransform.eulerAngles.z - angle) >= endValue)
+					while (Mathf.Abs(angle - start) <= endValue)
 					{
+						Debug.Log($"endValue {endValue} {Mathf.Abs(angle - start)} {angle} {start}");
 						angle += selfTimeCount;
 						ShotCtrl.transform.SetEulerAnglesZ(angle + 180);
 						enemyTransform.SetEulerAnglesZ(angle);

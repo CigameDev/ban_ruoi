@@ -14,12 +14,15 @@ public class PlayPanel : MonoBehaviour
     [SerializeField] TMP_Text levelText;
     [SerializeField] CardPanel cardPanel;
     [SerializeField] TMP_Text txtFps;
+    [SerializeField] private float expIncreaseTime = 1.5f;
 
     private List<ExpConfig> listExps;
     private float curExp = 0;
     private float remainExp = 0;
     private float level = 1;
     private int lastWaveIndex;
+ 
+
 
     public float updateInterval = 0.5f;
 
@@ -99,7 +102,7 @@ public class PlayPanel : MonoBehaviour
             curExp += expConfig.expReward;
             remainExp = (expConfig.expReward + remainExp) % 1000;
             var time = (int)Math.Floor((expConfig.expReward + remainExp) / 1000);
-            sliderExp.DOValue(1, 2.5f).SetLoops(time - 1 > -1 ? time - 1 : 0).OnComplete(() => {
+            sliderExp.DOValue(1, expIncreaseTime).SetLoops(time - 1 > -1 ? time - 1 : 0).OnComplete(() => {
 
                 TweenRemain(true);
             });
