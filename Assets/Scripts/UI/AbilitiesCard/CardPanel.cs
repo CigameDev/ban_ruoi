@@ -8,7 +8,7 @@ using DG.Tweening;
 using Game02ToolEditor;
 using I2.Loc;
 
-public class CardPanel : MonoBehaviour
+public class CardPanel : PopupBase
 {
     [SerializeField] List<CardItem> cardItems;
 
@@ -16,7 +16,7 @@ public class CardPanel : MonoBehaviour
 
     [SerializeField] Button btnShowListAbilities;
 
-    [SerializeField] GameObject abilitiesPanel;
+    [SerializeField] AbilitiesPanel _abilitiesPanel;
 
     [SerializeField] Transform abilitiesWrapper;
 
@@ -40,12 +40,8 @@ public class CardPanel : MonoBehaviour
 
     private List<SelectedAbilityItem> listSelectedAbilities = new();
 
-    private CanvasGroup canvasGroup;
    
-    private void Awake()
-    {
-        canvasGroup = GetComponent<CanvasGroup>();
-    }
+   
 
 
     private void OnEnable()
@@ -76,7 +72,8 @@ public class CardPanel : MonoBehaviour
 
     public void Show()
     {
-        gameObject.SetActive(true);
+        //gameObject.SetActive(true);
+        Open();
         Manager.Instance.ReRoll();
         StartCoroutine(GetAbilities());
     }
@@ -112,7 +109,7 @@ public class CardPanel : MonoBehaviour
     public void OnShowListAbilities()
     {
         var selectedAbilities = Manager.Instance.GetSelectedAbilities();
-        abilitiesPanel.SetActive(true);
+        _abilitiesPanel.Open();
         for (var i = 0; i < selectedAbilities.Count; i++)
         {
             if (i >= listSelectedAbilities.Count)
@@ -156,7 +153,7 @@ public class CardPanel : MonoBehaviour
     private void OnClickCloseButton()
     {
         toolTipBg.transform.parent.gameObject.SetActive(false);
-        abilitiesPanel.SetActive(false);
+        _abilitiesPanel.Close();
     }
 
     private void OnHideCardPanel(IMessage msg)
