@@ -8,7 +8,7 @@ using DG.Tweening;
 using Game02ToolEditor;
 using I2.Loc;
 
-public class CardPanel : MonoBehaviour
+public class CardPanel : PopupBase
 {
     [SerializeField] List<CardItem> cardItems;
 
@@ -16,7 +16,7 @@ public class CardPanel : MonoBehaviour
 
     [SerializeField] Button btnShowListAbilities;
 
-    [SerializeField] GameObject abilitiesPanel;
+    [SerializeField] AbilitiesPanel _abilitiesPanel;
 
     [SerializeField] Transform abilitiesWrapper;
 
@@ -40,12 +40,8 @@ public class CardPanel : MonoBehaviour
 
     private List<SelectedAbilityItem> listSelectedAbilities = new();
 
-    private CanvasGroup canvasGroup;
    
-    private void Awake()
-    {
-        canvasGroup = GetComponent<CanvasGroup>();
-    }
+   
 
 
     private void OnEnable()
@@ -59,7 +55,7 @@ public class CardPanel : MonoBehaviour
         btnReRoll.onClick.AddListener(OnReRoll);
         btnShowListAbilities.onClick.AddListener(OnShowListAbilities);
         toolTipBg.onClick.AddListener(OnToolTipClick);
-        listBg.onClick.AddListener(OnClickCloseButton);
+        listBg.onClick.AddListener(OnToolTipClick);
         closeButton.onClick.AddListener(OnClickCloseButton);
 
 
@@ -76,7 +72,8 @@ public class CardPanel : MonoBehaviour
 
     public void Show()
     {
-        gameObject.SetActive(true);
+        //gameObject.SetActive(true);
+        Open();
         Manager.Instance.ReRoll();
         StartCoroutine(GetAbilities());
     }
@@ -112,7 +109,7 @@ public class CardPanel : MonoBehaviour
     public void OnShowListAbilities()
     {
         var selectedAbilities = Manager.Instance.GetSelectedAbilities();
-        abilitiesPanel.SetActive(true);
+        _abilitiesPanel.Open();
         for (var i = 0; i < selectedAbilities.Count; i++)
         {
             if (i >= listSelectedAbilities.Count)
@@ -131,7 +128,8 @@ public class CardPanel : MonoBehaviour
     private void OnCheckSelectedItem(IMessage msg)
     {
         AbilityItem ability = (AbilityItem)msg.Data;
-        toolTipBg.gameObject.SetActive(true);
+        //toolTipBg.gameObject.SetActive(true);
+        toolTipBg.transform.parent.gameObject.SetActive(true);
 
         if (localizeNameToolTip == null) Debug.LogError("localizeNameToolTip = null");
         localizeNameToolTip.SetTerm(ability.nameCodeI2 + "_NAME");
@@ -149,13 +147,13 @@ public class CardPanel : MonoBehaviour
 
     private void OnToolTipClick()
     {
-        toolTipBg.gameObject.SetActive(false);
+        toolTipBg.transform.parent.gameObject.SetActive(false);
     }
 
     private void OnClickCloseButton()
     {
-        toolTipBg.gameObject.SetActive(false);
-        abilitiesPanel.SetActive(false);
+        toolTipBg.transform.parent.gameObject.SetActive(false);
+        _abilitiesPanel.Close();
     }
 
     private void OnHideCardPanel(IMessage msg)

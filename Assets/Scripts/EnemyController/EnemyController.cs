@@ -857,8 +857,11 @@ public class EnemyController : BaseEnemy
 		switch (partern.name)
         {
 			case AttackParternName.Shoot:
-				shooter.Spawn(objectPool, base.transform.position);
-				if (!_pathData.isLoop)
+				if(shooter != null)
+				{
+                    shooter.Spawn(objectPool, base.transform.position);
+                }
+                if (!_pathData.isLoop)
 				{
 					ChangeState(idleState);
 				}

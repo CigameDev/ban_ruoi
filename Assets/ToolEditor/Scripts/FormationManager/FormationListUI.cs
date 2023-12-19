@@ -66,17 +66,6 @@ namespace Game02ToolEditor
                 }
             }
 
-            if (sortByName)
-            {
-                formationItems = formationItems.OrderBy(m => m.GetFormationData().name).ToList();
-                var i = 0;
-                foreach (FormationItem item in formationItems)
-                {
-                    item.transform.SetSiblingIndex(i);
-                    i++;
-                }
-            }
-
             for(var i = 0; i < formationItems.Count; i++)
             {
                 if(i < formations.Count)
@@ -86,6 +75,24 @@ namespace Game02ToolEditor
                 } else
                 {
                     formationItems[i].gameObject.SetActive(false);
+                }
+            }
+
+            if (sortByName)
+            {
+                formationItems = formationItems.OrderBy(m => m.GetFormationData().name).ToList();
+                var i = 0;
+                foreach (FormationItem item in formationItems)
+                {
+                    if (item.gameObject.activeSelf)
+                    {
+                        item.transform.SetSiblingIndex(i);
+                        i++;
+                    }
+                    else
+                    {
+                        item.transform.SetSiblingIndex(99);
+                    }
                 }
             }
         }
@@ -170,7 +177,13 @@ namespace Game02ToolEditor
 
         public void OnSortByName(bool isCheck)
         {
-            UpdateUI(_formations, isCheck);
+            var valueText = groupDropdown.options[groupDropdown.value].text;
+            var formations = _formations;
+            if (formationGroups.ContainsKey(valueText))
+            {
+                formations = formationGroups[valueText];
+            }
+            UpdateUI(formations, isCheck);
         }
 
         public void OnGroupChanged(int value)

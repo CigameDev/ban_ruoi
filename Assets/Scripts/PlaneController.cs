@@ -155,7 +155,7 @@ public class PlaneController : MonoBehaviour
 
     private void OnDisable()
 	{
-		MessageDispatcher.AddListener(EventsMessages.ON_ENEMY_DIE, OnEnemyDie);
+		MessageDispatcher.RemoveListener(EventsMessages.ON_ENEMY_DIE, OnEnemyDie);
 	}
 
 	private void Update()
@@ -246,7 +246,6 @@ public class PlaneController : MonoBehaviour
 			//collision.gameObject.GetComponent<EnemyController>()?.HitEnemy(crashDamage);
 		}
 
-		UIManager.Instance.SetHealthBarPlayPanel();
 	}
 
 	private void MoveOnModeDirect()
@@ -382,7 +381,6 @@ public class PlaneController : MonoBehaviour
 	public void AddHP()
 	{
 		preHP = HPmax;
-		UIManager.Instance.SetHealthBarPlayPanel();
 		hPPlaneManager.SetValueHealthBar(1f);
 	}
 
@@ -560,7 +558,6 @@ public class PlaneController : MonoBehaviour
 				laser.SetActive(value: false);
 			}
 			bulletSpread.SetActive(value: false);
-			UIManager.Instance.SetHealthBarPlayPanel();
 			hPPlaneManager.SetValueHealthBar(1f);
 			Manager.Instance.saveData.hp = preHP;
 		}
@@ -593,7 +590,6 @@ public class PlaneController : MonoBehaviour
 		}
 		bulletSpread.SetActive(value: false);
 		//UIManager.Instance.DeactiveCountDownItem();
-		UIManager.Instance.SetHealthBarPlayPanel();
 		//UIManager.Instance.SetScorePlayPanel();
 		if(GameServiceManager.Instance.isResumeGame && Manager.Instance.saveData != null)
         {
@@ -713,7 +709,6 @@ public class PlaneController : MonoBehaviour
 		if (preHP >= HPmax) return;
 		var recoverRate = Manager.Instance.recoverRate;
 		preHP += recoverRate * HPmax;
-		UIManager.Instance.SetHealthBarPlayPanel();
 
 		hPPlaneManager.SetValueHealthBar(preHP / HPmax);
 		Manager.Instance.saveData.hp = preHP;
