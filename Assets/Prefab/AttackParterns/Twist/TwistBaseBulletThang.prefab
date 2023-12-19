@@ -12,9 +12,8 @@ GameObject:
   - component: {fileID: 1790484079073375505}
   - component: {fileID: 1790484077429208392}
   - component: {fileID: 1790484076540015750}
-  - component: {fileID: 97850590920709377}
   m_Layer: 2
-  m_Name: CrossingBulletSmall
+  m_Name: TwistBaseBulletThang
   m_TagString: PlayerBullet
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -31,7 +30,8 @@ Transform:
   m_LocalPosition: {x: -1.76, y: 1.1, z: 0}
   m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 4599648854169619629}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -42,7 +42,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1790484075533382490}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -128,18 +128,69 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 0.1971843, y: 0.53118443}
   m_EdgeRadius: 0
---- !u!114 &97850590920709377
-MonoBehaviour:
+--- !u!1001 &4264058847962480590
+PrefabInstance:
   m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 1790484075583714347}
+    m_Modifications:
+    - target: {fileID: 355206161245186267, guid: b33315ec5ce8c1e409167014d31d1aa5, type: 3}
+      propertyPath: m_Name
+      value: SharpMissileBlue
+      objectReference: {fileID: 0}
+    - target: {fileID: 355206161245186267, guid: b33315ec5ce8c1e409167014d31d1aa5, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 358536093470700387, guid: b33315ec5ce8c1e409167014d31d1aa5, type: 3}
+      propertyPath: m_RootOrder
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 358536093470700387, guid: b33315ec5ce8c1e409167014d31d1aa5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 358536093470700387, guid: b33315ec5ce8c1e409167014d31d1aa5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.73
+      objectReference: {fileID: 0}
+    - target: {fileID: 358536093470700387, guid: b33315ec5ce8c1e409167014d31d1aa5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 358536093470700387, guid: b33315ec5ce8c1e409167014d31d1aa5, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 358536093470700387, guid: b33315ec5ce8c1e409167014d31d1aa5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 358536093470700387, guid: b33315ec5ce8c1e409167014d31d1aa5, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 358536093470700387, guid: b33315ec5ce8c1e409167014d31d1aa5, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 358536093470700387, guid: b33315ec5ce8c1e409167014d31d1aa5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: 358536093470700387, guid: b33315ec5ce8c1e409167014d31d1aa5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 358536093470700387, guid: b33315ec5ce8c1e409167014d31d1aa5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: b33315ec5ce8c1e409167014d31d1aa5, type: 3}
+--- !u!4 &4599648854169619629 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 358536093470700387, guid: b33315ec5ce8c1e409167014d31d1aa5, type: 3}
+  m_PrefabInstance: {fileID: 4264058847962480590}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1790484075533382490}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6f83d490b1ac61a4db7afe881858069c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Left: 0
-  Right: 0
-  Return: 0
