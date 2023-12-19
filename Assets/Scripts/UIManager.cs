@@ -10,7 +10,6 @@ public class UIManager : MonoBehaviour
 {
 
 	[SerializeField] PauseSettingPanel pauseSettingPanel;
-	[SerializeField] CardPanel cardPanel;
 	public GameObject mainPanel;
 
 	public PlaneController player;
@@ -220,7 +219,6 @@ public class UIManager : MonoBehaviour
 			playPanel.SetActive(value: false);
 			gameOverPanel.SetActive(value: false);
 			winPanel.SetActive(value: false);
-			//pauseSettingPanel.SetActive(value: true);
 			pauseSettingPanel.Open();
 			mainPanel.SetActive(value: false);
 		//});
@@ -229,11 +227,6 @@ public class UIManager : MonoBehaviour
 	public void OnResumeGame()
 	{
 		Time.timeScale = 1f;
-		//playPanel.SetActive(value: true);
-		//gameOverPanel.SetActive(value: false);
-		//winPanel.SetActive(value: false);
-		//mainPanel.SetActive(value: false);
-
         playPanel.SetActive(value: true);
 
     }
