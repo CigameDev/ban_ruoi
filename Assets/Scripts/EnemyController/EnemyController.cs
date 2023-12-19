@@ -762,6 +762,7 @@ public class EnemyController : BaseEnemy
 
 		var speed = _path.returnTime > 0f? _path.returnTime: 1f;
 		if (speedMultiplier > 0) speed *= (1 / speedMultiplier);
+		if (isReinforcement) speed = GameServiceManager.Instance.enemySettings.reInforcementTime;
 		// DoMove Method
 		/*var destination = _waveData.formationsDes[i][enemyPos];
 		var tween = base.transform.DOMove(destination, speed).SetEase(Ease.Linear).OnComplete(EnemyIdle);*/
