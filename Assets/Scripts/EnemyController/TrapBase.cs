@@ -62,8 +62,9 @@ public class TrapBase : MonoBehaviour
             {
                 VfxManager.instance.SpawnExplosionBulletPlayer(position);
                 shakeTimer = 1f;
-                BulletController component = c.GetComponent<BulletController>();
-                HitEnemy(component._Power);
+                //BulletController component = c.GetComponent<BulletController>();
+                var bulletPower = PlaneController.Instance.outputDamage;
+                HitEnemy(bulletPower);
             }
         }    
         else if(c.CompareTag("Blast"))
