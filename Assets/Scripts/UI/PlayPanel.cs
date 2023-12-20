@@ -14,7 +14,7 @@ public class PlayPanel : MonoBehaviour
     [SerializeField] TMP_Text levelText;
     [SerializeField] CardPanel cardPanel;
     [SerializeField] TMP_Text txtFps;
-    [SerializeField] private float expIncreaseTime = 0.45f;
+    [SerializeField] private float expIncreaseTime = 0.1f;
 
     private List<ExpConfig> listExps;
     private float curExp = 0;
