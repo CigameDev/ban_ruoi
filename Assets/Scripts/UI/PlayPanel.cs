@@ -14,7 +14,7 @@ public class PlayPanel : MonoBehaviour
     [SerializeField] TMP_Text levelText;
     [SerializeField] CardPanel cardPanel;
     [SerializeField] TMP_Text txtFps;
-    [SerializeField] private float expIncreaseTime = 0.8f;
+    [SerializeField] private float expIncreaseTime = 0.45f;
 
     private List<ExpConfig> listExps;
     private float curExp = 0;
@@ -137,7 +137,7 @@ public class PlayPanel : MonoBehaviour
         }
         else
         {
-            sliderExp.DOValue(remainExp / 1000, 1f).OnComplete(()=>
+            sliderExp.DOValue(remainExp / 1000, expIncreaseTime).OnComplete(()=>
             {
                 if (!levelUp)
                 {
