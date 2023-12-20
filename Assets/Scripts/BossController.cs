@@ -140,10 +140,7 @@ public class BossController : MonoBehaviour
 		}
 
 		//moveArea = new Rect(bossData.moveAreaStart.x + size.x/2, bossData.moveAreaStart.y - size.y/2, bossData.moveAreaWidth - size.x, bossData.moveAreaHeight - size.y);
-		maxHp = bossData.hp;
-		_Hp = maxHp;
-		hp = maxHp;
-		enemyController.UpdateHP(hp);
+		
 		ApplyAttackPartern();
 	}
 
