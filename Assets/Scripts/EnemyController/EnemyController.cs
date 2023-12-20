@@ -134,7 +134,7 @@ public class EnemyController : BaseEnemy
         base.Start();
 		
 		bossController = GetComponent<BossController>();
-		
+		SetDeadAnim();
 	}
 
     private void Update()
@@ -190,20 +190,25 @@ public class EnemyController : BaseEnemy
 			StartCoroutine(Move());
 		}
 
-        if (skeletonAnimation != null)
-        {
-            if (isBoss)
-            {
-                deadAnim = "Dead";
-            }
-            else
-            {
-                deadAnim = "Destroyed";
-            }
-            listAnimations = skeletonAnimation.Skeleton.Data.Animations;
-            animState = skeletonAnimation.AnimationState;
-            destroyAnim = listAnimations.Find(a => a.Name.Contains(deadAnim));
-        }
+		SetDeadAnim();
+	}
+
+	private void SetDeadAnim()
+    {
+		if (skeletonAnimation != null)
+		{
+			if (isBoss)
+			{
+				deadAnim = "Dead";
+			}
+			else
+			{
+				deadAnim = "Destroyed";
+			}
+			listAnimations = skeletonAnimation.Skeleton.Data.Animations;
+			animState = skeletonAnimation.AnimationState;
+			destroyAnim = listAnimations.Find(a => a.Name.Contains(deadAnim));
+		}
 	}
 
 	public void MoveStart(float speed) {
@@ -274,8 +279,8 @@ public class EnemyController : BaseEnemy
 		}
 		if (isBoss)
 		{
-			MessageDispatcher.SendMessage(this, EventsMessages.CHANGE_PRE_HB_BOSS, (_Hp + power) / bossController.maxHp, 0.1f);
-			MessageDispatcher.SendMessage(this,EventsMessages.CHANGE_CUR_HB_BOSS,_Hp/bossController.maxHp, 0);
+			MessageDispatcher.SendMessage(this, EventsMessages.CHANGE_PRE_HB_BOSS, (_Hp + power) / maxHp, 0.1f);
+			MessageDispatcher.SendMessage(this,EventsMessages.CHANGE_CUR_HB_BOSS,_Hp/maxHp, 0);
 			//bossController.CheckBossHP(_Hp);
         }
 		else if(isElite)
@@ -1061,6 +1066,5 @@ public class EnemyController : BaseEnemy
 	public void UpdateReduceDamage(float reduceDmg)
     {
 		reduceDamage = reduceDmg;
-		Debug.Log($"reduceDamage {reduceDamage}");
     }
 }
