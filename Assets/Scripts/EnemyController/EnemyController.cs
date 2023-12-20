@@ -232,8 +232,9 @@ public class EnemyController : BaseEnemy
 			{
 				explosionBulletPlayer.Spawn(objectPool, position);
 				shakeTimer = 1f;
-				BulletController component = c.GetComponent<BulletController>();
-				HitEnemy(component._Power);
+				//BulletController component = c.GetComponent<BulletController>();
+				var bulletPower = PlaneController.Instance.outputDamage;
+				HitEnemy(bulletPower);
 			}
 			if(c.GetComponent<MissileEffect>() != null)
 			{

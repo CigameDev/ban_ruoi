@@ -725,7 +725,8 @@ public class PlaneController : MonoBehaviour
 		var settings = GameServiceManager.Instance.planeSettings;
 		HPmax = settings.baseHP;
 		preHP = HPmax;
-		crashDamage = settings.crashDamage;	
+		crashDamage = settings.crashDamage;
+		outputDamage = settings.baseDamage;
 		var enemySettings = GameServiceManager.Instance.enemySettings;
 		enemyDmg = enemySettings.baseDamage;
 
