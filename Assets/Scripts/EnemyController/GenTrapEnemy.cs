@@ -28,6 +28,8 @@ public class GenTrapEnemy : MonoBehaviour
 
     private int idTrapSpawn;
 
+    private float waveHpMul;
+
     private void Awake()
     {
         Instance = this;
@@ -102,10 +104,13 @@ public class GenTrapEnemy : MonoBehaviour
         var firstTrap = _trapsInWave[0];
         yield return new WaitForSeconds(firstTrap.delay);
         var trapData = listTrap.enemies.Find(t => t.id == firstTrap.trap.id);
-        var trap = firstTrap.trap.prefab != null ? firstTrap.trap.prefab : trapData.prefab;
+        var trap = trapData.prefab;
         if (trap.TryGetComponent(out TrapBase trapComp))
         {
             trapComp.SetSpeed(firstTrap.moveSpeed);
+            float maxHp = trapData.hp;
+            if (waveHpMul > 0) maxHp = trapData.hp * waveHpMul;
+            trapComp.SetHP(maxHp);
         }
         for (int i =0; i < firstTrap.numberOfTraps; i++)
         {
@@ -114,8 +119,9 @@ public class GenTrapEnemy : MonoBehaviour
         }
     }    
 
-    public void SetTrapData(List<TrapInWave> trapsInWave, int lv)
+    public void SetTrapData(List<TrapInWave> trapsInWave, int lv, float hpMul)
     {
+        waveHpMul = hpMul;
         level = lv;
         _trapsInWave = trapsInWave.OrderBy(t => t.delay).ToList();
         var firstTrap = _trapsInWave[0];
