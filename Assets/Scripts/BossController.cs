@@ -176,21 +176,24 @@ public class BossController : MonoBehaviour
 		hp = maxHp;
 		enemyController.UpdateHP(hp);*/
 		//StartCoroutine(BossShot());
+		var animState = skeletonAnimation.AnimationState;
+		if (skeletonAnimation.Skeleton?.Data.FindAnimation($"Idle_{curPhase}1") != null)
+		{
+			animState.SetAnimation(0, $"Idle_{curPhase}1", true);
+		}
+		if (skeletonAnimation.Skeleton?.Data.FindAnimation($"Idle") != null)
+		{
+			animState.SetAnimation(0, $"Idle", true);
+		}
 		StartCoroutine(BossStartMove());
-
     }
     private IEnumerator BossStartMove()
     {
-		yield return new WaitForSeconds(1.5f);
+		yield return new WaitUntil(() => enemyController != null && enemyController.checkCurState != EnemyStates.Move);
 		if (behaviorTree != null)
 		{
 			var sharedCanMove = behaviorTree.GetVariable("canMove");
 			sharedCanMove.SetValue(true);
-			var animState = skeletonAnimation.AnimationState;
-            if (skeletonAnimation.Skeleton?.Data.FindAnimation($"Idle_{curPhase}1") != null)
-            {
-				animState.SetAnimation(0, $"Idle_{curPhase}1", true);
-			}
 		}
 	}
 
