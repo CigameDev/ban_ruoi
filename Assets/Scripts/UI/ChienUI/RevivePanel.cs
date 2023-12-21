@@ -21,6 +21,12 @@ public class RevivePanel : MonoBehaviour
         skipBtn.onClick.AddListener(ClickSkipBtn);
     }
 
+    private void OnDestroy()
+    {
+        adsBtn.onClick.RemoveListener(ClickAdsBtn);
+        reviveBtn.onClick.RemoveListener(ClickReviveBtn);
+        skipBtn.onClick.RemoveListener(ClickSkipBtn);
+    }
     private void ClickSkipBtn()
     {
         this.gameObject.SetActive(false);

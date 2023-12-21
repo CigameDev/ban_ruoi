@@ -18,7 +18,11 @@ public class WinPanel : MonoBehaviour
     {
         continueButton.onClick.AddListener(ClickContinueButton);
     }
+    private void OnDestroy()
+    {
+        continueButton.onClick.RemoveListener(ClickContinueButton);
 
+    }
     private void ClickContinueButton()
     {
         SceneManager.LoadScene("HomeScene");

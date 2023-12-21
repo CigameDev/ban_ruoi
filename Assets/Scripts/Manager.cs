@@ -3,6 +3,7 @@ using UnityEngine;
 using System;
 using System.Collections;
 using Game02ToolEditor;
+using com.ootii.Messages;
 
 public class Manager : MonoBehaviour
 {
@@ -62,6 +63,11 @@ public class Manager : MonoBehaviour
 
 	public SaveLevelData saveData = new();
 
+	[SerializeField] private GameObject spreadImpackEnemyVfx;
+	[SerializeField] private GameObject twistImpackEnemyVfx;
+	[SerializeField] private GameObject crossingImpackEnemyVfx;
+	public GameObject curentImpackEnemyVfx;//default
+
 	public static Manager Instance
 	{
 		get;
@@ -95,6 +101,7 @@ public class Manager : MonoBehaviour
 		}
 		baseDamage = 1f;
 		if(!GameServiceManager.Instance.isResumeGame) Manager.Instance.saveData.mapId = MapManager.Instance.GetCurrentMapId();
+
 	}
 
     private void OnDestroy()
@@ -445,11 +452,17 @@ public class Manager : MonoBehaviour
 		switch (atkPartern)
 		{
 			case PlaneAttackPartern.Spread:
+				Debug.Log("Doi vfx Spread");
+				curentImpackEnemyVfx = spreadImpackEnemyVfx;
 				break;
 			case PlaneAttackPartern.Twist:
-				break;
+                Debug.Log("Doi Vfx Twist");
+				curentImpackEnemyVfx = twistImpackEnemyVfx;
+                break;
 			case PlaneAttackPartern.Crossing:
-				break;
+                Debug.Log("Doi Vfx Crossing");
+				curentImpackEnemyVfx = crossingImpackEnemyVfx;
+                break;
 
 		}
 	}

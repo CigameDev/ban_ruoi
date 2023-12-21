@@ -57,8 +57,6 @@ public class CardPanel : PopupBase
         toolTipBg.onClick.AddListener(OnToolTipClick);
         listBg.onClick.AddListener(OnToolTipClick);
         closeButton.onClick.AddListener(OnClickCloseButton);
-
-
     }
 
 
@@ -66,6 +64,15 @@ public class CardPanel : PopupBase
     {
         MessageDispatcher.RemoveListener(EventsMessages.CHECK_SELECTED_ITEM_INFO, OnCheckSelectedItem);
         MessageDispatcher.RemoveListener(EventsMessages.HIDE_CARD_PANEL, OnHideCardPanel);
+    }
+
+    private void OnDestroy()
+    {
+        btnReRoll.onClick.RemoveListener(OnReRoll);
+        btnShowListAbilities.onClick.RemoveListener(OnShowListAbilities);
+        toolTipBg.onClick.RemoveListener(OnToolTipClick);
+        listBg.onClick.RemoveListener(OnToolTipClick);
+        closeButton.onClick.RemoveListener(OnClickCloseButton);
     }
 
 

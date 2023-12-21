@@ -204,9 +204,12 @@ public class EnemyController : BaseEnemy
             animState = skeletonAnimation.AnimationState;
             destroyAnim = listAnimations.Find(a => a.Name.Contains(deadAnim));
         }
-	}
+		explosionBulletPlayer = Manager.Instance.curentImpackEnemyVfx;
+    }
 
-	public void MoveStart(float speed) {
+    
+
+    public void MoveStart(float speed) {
 		StartCoroutine(Move());
 	}
 
@@ -214,9 +217,10 @@ public class EnemyController : BaseEnemy
 	{
 		reduceDamage = 0;
 		base.transform.DOKill();
-	}
 
-	private void OnTriggerEnter2D(Collider2D c)
+    }
+
+    private void OnTriggerEnter2D(Collider2D c)
 	{
 		Vector3 position = c.transform.position;
 
@@ -458,6 +462,14 @@ public class EnemyController : BaseEnemy
 	
 	public IEnumerator Move()
 	{
+		if(listAnimations != null)
+		{
+            var flyAnim = listAnimations.Find(a => a.Name.Contains("Fly"));
+            if (animState != null && flyAnim != null)
+            {
+                animState.SetAnimation(0, flyAnim, true);
+            }
+        }
 		ChangeState(moveState);
 		yield return new WaitUntil(() => pathIndex > 0);
 		/*if (typePath == TypePath.line)
@@ -1047,4 +1059,5 @@ public class EnemyController : BaseEnemy
 		reduceDamage = reduceDmg;
 		Debug.Log($"reduceDamage {reduceDamage}");
     }
+
 }
