@@ -50,7 +50,9 @@ public class BlastWeapon : BaseWeapon, IWeapon
         var blastEffect = blastObj.GetComponent<BlastEffect>();
         blastEffect.SetWeaponEffect(weaponEffect);
         blastEffect.SetEffectRadius(settings.blastRadius);
-        blastEffect.SetPower(settings.blastDmgMultiply * PlaneController.Instance.outputDamage);
+        var dmg = settings.blastDmgMultiply * PlaneController.Instance.outputDamage;
+        blastEffect.SetPower(dmg);
+        print("dmg is " + settings.blastDmgMultiply * PlaneController.Instance.outputDamage);
         var filter = new ContactFilter2D();
         filter.SetLayerMask(enemyLayer);
         filter.useTriggers = true;
