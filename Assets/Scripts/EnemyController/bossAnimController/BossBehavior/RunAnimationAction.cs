@@ -56,15 +56,15 @@ public class RunAnimationAction : Action
         /*actionTrack.End += delegate (TrackEntry trackEntry) {
             isAnimFinish = true;
         };*/
-        var timeToIdle = Mathf.Min(duration, anim.Duration);
-        if (loop || waitDurationEnd) timeToIdle = duration;
-        var idleAnim = listAnimations.Find(a => a.Name.Contains($"Idle_{phaseId}1"));
+        var timeToStop = Mathf.Min(duration, anim.Duration);
+        if (loop || waitDurationEnd) timeToStop = duration;
+        /*var idleAnim = listAnimations.Find(a => a.Name.Contains($"Idle_{phaseId}1"));
         if (idleAnim != null)
         {  
             animState.AddAnimation(0, $"Idle_{phaseId}1", true, timeToIdle);
-        }
+        }*/
 
-        StartCoroutine(ActionFinish());
+        StartCoroutine(ActionFinish(timeToStop));
     }
 
     // Update is called once per frame
@@ -74,7 +74,6 @@ public class RunAnimationAction : Action
         {
             isAnimFinish = false;
             animState.Event -= HandleAnimationStateEvent;
-            StopCoroutine(ActionFinish());
             return TaskStatus.Success;
         }
         return TaskStatus.Running;
@@ -102,9 +101,9 @@ public class RunAnimationAction : Action
         }
     }
 
-    private IEnumerator ActionFinish()
+    private IEnumerator ActionFinish(float timeToStop)
     {
-        yield return new WaitForSeconds(duration);
+        yield return new WaitForSeconds(timeToStop);
         isAnimFinish = true;
     }
 }

@@ -141,9 +141,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6f83d490b1ac61a4db7afe881858069c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  dmgMultiply: 1
+  power: 0
   Left: 0
   Right: 1
   Return: 0
+  trail: {fileID: 2425758894518422269}
 --- !u!1001 &8482510279420364344
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -201,6 +204,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ab3b186ad54baf144b2d680731b67e0d, type: 3}
+--- !u!96 &2425758894518422269 stripped
+TrailRenderer:
+  m_CorrespondingSourceObject: {fileID: 6061256812121853125, guid: ab3b186ad54baf144b2d680731b67e0d, type: 3}
+  m_PrefabInstance: {fileID: 8482510279420364344}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &8477902233529657264 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4610260685152648, guid: ab3b186ad54baf144b2d680731b67e0d, type: 3}
