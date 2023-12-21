@@ -192,14 +192,8 @@ public class EnemyController : BaseEnemy
 
         if (skeletonAnimation != null)
         {
-            if (isBoss)
-            {
-                deadAnim = "Dead";
-            }
-            else
-            {
-                deadAnim = "Destroyed";
-            }
+            deadAnim = "Dead";
+
             listAnimations = skeletonAnimation.Skeleton.Data.Animations;
             animState = skeletonAnimation.AnimationState;
             destroyAnim = listAnimations.Find(a => a.Name.Contains(deadAnim));
