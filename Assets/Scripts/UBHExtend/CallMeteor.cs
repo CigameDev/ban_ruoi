@@ -92,7 +92,7 @@ public class CallMeteor : UbhBaseShot
 				if(bullet.TryGetComponent(out EnemyController enemy) && bossAtkPartern != null && bossAtkPartern.id > 0)
                 {
 					var boss = UbhUtil.FindInParents<BossController>(ShotCtrl.gameObject);
-					var hp = (bossAtkPartern.hpMul / 100) * boss.maxHp;
+					var hp = (bossAtkPartern.hpMul / 100) * boss.GetMaxHP();
 					enemy.SetHPMax(hp);
 				}
 				if (bullet == null)

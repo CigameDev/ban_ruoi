@@ -610,6 +610,11 @@ public class BossController : MonoBehaviour
 		return enemyController._Hp;
     }
 
+	public float GetMaxHP()
+	{
+		return enemyController.maxHp;
+	}
+
 	public void ResetSkePosition()
     {
 		if (meshRenderer == null) return;
