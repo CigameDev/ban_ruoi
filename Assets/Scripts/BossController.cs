@@ -186,8 +186,18 @@ public class BossController : MonoBehaviour
 			animState.SetAnimation(0, $"Idle", true);
 		}
 		StartCoroutine(BossStartMove());
+		
     }
-    private IEnumerator BossStartMove()
+
+	public void AddPowerToAtkPartern()
+    {
+		if(curShotCtrl != null)
+        {
+			curShotCtrl.power = enemyController.GetPower();
+		}
+    }
+
+	private IEnumerator BossStartMove()
     {
 		yield return new WaitUntil(() => enemyController != null && enemyController.checkCurState != EnemyStates.Move);
 		if (behaviorTree != null)
@@ -444,7 +454,6 @@ public class BossController : MonoBehaviour
 
 	public void ApplyAttackPartern()
 	{
-
 		for (var i = 0; i < bossData.listAtkParterns.Count; i++)
 		{
 			//var parternObj = Instantiate(bossData.listAtkParterns[i].prefab, transform);
@@ -457,9 +466,10 @@ public class BossController : MonoBehaviour
 			shotCtrl.bossAtkPartern = bossData.listAtkParterns[i];
 			shotCtrl.isEnemy = true;
 			var shotCtrlSetting = bossData.listAtkParterns[i].shotCtrlSetting;
+			shotCtrl.power = bossData.damage;
 			foreach (ShotInfo shotInfo in shotCtrl._ShotList)
 			{
-				shotInfo._ShotObj.damage = bossData.damage;
+				
 				shotInfo._ShotObj.bossAtkPartern = bossData.listAtkParterns[i];
 			}
 			listShotCtrls.Add(shotCtrl);
@@ -599,6 +609,11 @@ public class BossController : MonoBehaviour
     {
 		return enemyController._Hp;
     }
+
+	public float GetMaxHP()
+	{
+		return enemyController.maxHp;
+	}
 
 	public void ResetSkePosition()
     {

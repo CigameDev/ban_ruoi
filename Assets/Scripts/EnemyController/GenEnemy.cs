@@ -353,6 +353,7 @@ public class GenEnemy : MonoBehaviour
 					enemy._pathData = path.pathData;
 					enemy.UpdateHP(waveData.hpMul);
 					enemy.UpdateReduceDamage(waveData.reduceDmgMul);
+					enemy.UpdateDamage();
 					listEnemies.Add(enemy);
 					if (minionHp > 0) enemy.SetHPMax(minionHp);
 				}

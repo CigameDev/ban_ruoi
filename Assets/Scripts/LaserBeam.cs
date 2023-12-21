@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class LaserBeam : MonoBehaviour
@@ -68,6 +69,8 @@ public class LaserBeam : MonoBehaviour
 
 	public bool hideLineRenderer;
 
+	private List<int> listHit = new();
+
 	private void Start()
 	{
 		AppySettings();
@@ -86,6 +89,7 @@ public class LaserBeam : MonoBehaviour
 			Eff.SetActive(value: true);
 		}
 		laserOn = true;
+		listHit.Clear();
 		Invoke("deactiveLaser", rayDuration);
 	}
 
@@ -135,7 +139,7 @@ public class LaserBeam : MonoBehaviour
 				meltParticle = UnityEngine.Object.Instantiate(laserMeltEmitter, rayBeginPos.position, Quaternion.identity);
 				meltParticle.transform.parent = base.transform;
 			}
-			if (hit.collider != null)
+			if (hit.collider != null && CheckCanHit(hit.collider))
 			{
 				hitDuration += Time.deltaTime;
 				if (!hit.collider.tag.Equals("Edge"))
@@ -165,13 +169,14 @@ public class LaserBeam : MonoBehaviour
                         {
 							hitDuration = 0;
 							PlaneController.Instance.OnHit(power);
-							Debug.Log($"power {power}");
+							listHit.Add(PlaneController.Instance.gameObject.GetInstanceID());
 						}
 					}
 					else if (hit.collider.tag.Equals("Enemy"))
 					{
 						hit.collider.GetComponent<EnemyController>().HitEnemy(power);
 						hit.collider.GetComponent<EnemyController>().TakeEffect(weaponEffect);
+						listHit.Add(hit.collider.gameObject.GetInstanceID());
 					}
 				}
 			}
@@ -315,4 +320,11 @@ public class LaserBeam : MonoBehaviour
     {
 		power = dmg;
     }
+
+	private bool CheckCanHit(Collider2D collider)
+    {
+		var hitId = collider.gameObject.GetInstanceID();
+		var foundIndex = listHit.FindIndex(h => h == hitId);
+		return foundIndex > -1;
+	}
 }

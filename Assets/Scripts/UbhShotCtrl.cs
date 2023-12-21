@@ -41,6 +41,8 @@ public class UbhShotCtrl : UbhMonoBehaviour
 
 	public bool isEnemy;
 
+	public float power;
+
 	private IEnumerator Start()
 	{
 		if (_StartOnAwake)

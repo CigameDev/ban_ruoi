@@ -69,11 +69,12 @@ public class TrapBase : MonoBehaviour
         }    
         else if(c.CompareTag("Blast"))
         {
-
+            HitEnemy(c.GetComponent<BlastEffect>()._Power);
         }    
         else if(c.CompareTag("Orbit"))
         {
-
+            var orbitEffect = c.GetComponent<OrbitEffect>();
+            HitEnemy(orbitEffect.GetBaseWeapon()._Power);
         }    
         else if(c.CompareTag("Missile"))
         {

@@ -29,6 +29,8 @@ public class LaserWeapon : BaseWeapon, IWeapon
 
     private float electricCD = 5.3f;
 
+    private WeaponSettings settings;
+
     public void DealDamage(Transform target)
     {
         isLaserCountDown = true;
@@ -42,6 +44,7 @@ public class LaserWeapon : BaseWeapon, IWeapon
 
     public override void SetWeaponEffect(WeaponEffect effect)
     {
+        ApplySettings();
         base.SetWeaponEffect(effect);
         switch (effect)
         {
@@ -61,6 +64,7 @@ public class LaserWeapon : BaseWeapon, IWeapon
         var laserObj = Instantiate(laserPrefab, PlaneController.Instance.transform);
         var laserEffect = laserObj.GetComponent<LaserBeam>();
         laserEffect.SetWeaponEffect(effect);
+        laserEffect.UpdatePower(settings.laserDmgMultiply * PlaneController.Instance.outputDamage);
         listLasers.Add(laserEffect);
         SetLaserPosition();
     }
@@ -101,7 +105,7 @@ public class LaserWeapon : BaseWeapon, IWeapon
     {
         SetEvents();
         StartCoroutine("FireLaser");
-        ApplySettings();
+        
     }
 
     void OnDisable()
@@ -157,7 +161,7 @@ public class LaserWeapon : BaseWeapon, IWeapon
 
     private void ApplySettings()
     {
-        var settings = GameServiceManager.Instance.weaponSettings;
+        settings = GameServiceManager.Instance.weaponSettings;
         LasertimeItemActive = settings.laserActiveTime;
         corrosiveCD = settings.laserCorrosiveCD;
         frozenCD = settings.laserFrozenCD;

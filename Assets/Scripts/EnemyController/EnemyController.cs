@@ -109,7 +109,8 @@ public class EnemyController : BaseEnemy
 
 	private float reduceDamage = 0f;
 	private bool isDying;
-
+	private Shooter shootCtrl;
+	private float power;
 
 	private void Awake()
 	{
@@ -191,6 +192,7 @@ public class EnemyController : BaseEnemy
 		}
 
 		SetDeadAnim();
+		
 	}
 
 	private void SetDeadAnim()
@@ -247,7 +249,7 @@ public class EnemyController : BaseEnemy
 			{
 				explosionBulletPlayer.Spawn(objectPool, position);
 			}
-			HitEnemy(c.GetComponent<BaseWeapon>()._Power);
+			HitEnemy(c.GetComponent<BlastEffect>()._Power);
 		}
 		else if (c.tag.Equals("Orbit"))
 		{
@@ -465,6 +467,7 @@ public class EnemyController : BaseEnemy
 	public IEnumerator Move()
 	{
 		ChangeState(moveState);
+		
 		yield return new WaitUntil(() => pathIndex > 0);
 		/*if (typePath == TypePath.line)
 		{
@@ -867,11 +870,8 @@ public class EnemyController : BaseEnemy
 		switch (partern.name)
         {
 			case AttackParternName.Shoot:
-				if(shooter != null)
-				{
-                    shooter.Spawn(objectPool, base.transform.position);
-                }
-                if (!_pathData.isLoop)
+				Shoot();
+				if (!_pathData.isLoop)
 				{
 					ChangeState(idleState);
 				}
@@ -904,7 +904,7 @@ public class EnemyController : BaseEnemy
 				var tween = base.transform.DOMove(targetPos, chargeTime).SetEase(Ease.Linear).SetSpeedBased(true);
 				tween.OnComplete(  // charge
 					() => {
-						shooter.Spawn(objectPool, base.transform.position); // shoot
+						Shoot();// shoot
 						//base.transform.DOMove(returnPos, returnTime).OnComplete(() => { // return
 						base.transform.DOLocalMove(Vector3.zero, returnTime).OnComplete(() => {
 							isAttaking = false;
@@ -991,6 +991,12 @@ public class EnemyController : BaseEnemy
 		_Hp = maxHp;
 	}
 
+	public float GetPower()
+    {
+		var p = power * _waveData.dmgMul;
+		return p;
+	}
+
 	public void SetHPMax(float hp) // minions and meteor, relative enemy
     {
 		maxHp = hp;
@@ -1024,6 +1030,7 @@ public class EnemyController : BaseEnemy
 			if (enemyData != null && enemyData.hp > 0)
 			{
 				maxHp = enemyData.hp;
+				power = enemyData.damage;
 			}
 			_Hp = maxHp;
 		} else
@@ -1060,7 +1067,7 @@ public class EnemyController : BaseEnemy
 	public void MinionAttack()
     {
 		isAttaking = true;
-		shooter.Spawn(objectPool, base.transform.position);
+		Shoot();
 		isAttaking = false;
 	}
 
@@ -1068,4 +1075,38 @@ public class EnemyController : BaseEnemy
     {
 		reduceDamage = reduceDmg;
     }
+
+	public void UpdateDamage()
+    {
+		if(bossController != null)
+        {
+			bossController.AddPowerToAtkPartern();
+		} else
+        {
+			if(TryGetComponent(out BossController boss))
+            {
+				bossController = boss;
+				bossController.AddPowerToAtkPartern();
+			}
+        }
+    }
+
+	private void Shoot()
+    {
+		if (shooter == null) return;
+		if(shootCtrl == null)
+        {
+			var shooterObj = Instantiate(shooter, transform);
+			if (shooterObj.TryGetComponent(out Shooter shoot))
+			{
+				shootCtrl = shoot;
+				var p = GetPower();
+				shootCtrl.UpdateShotPower(p);
+				shootCtrl.StartShoot();
+			}
+		} else
+        {
+			shootCtrl.StartShoot();
+		}
+	}
 }
