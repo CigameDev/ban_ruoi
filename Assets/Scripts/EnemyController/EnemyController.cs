@@ -1067,6 +1067,10 @@ public class EnemyController : BaseEnemy
 	public void MinionAttack()
     {
 		isAttaking = true;
+		if (enemyAnimator != null)
+		{
+			enemyAnimator.SetBool("attack", true);
+		}
 		Shoot();
 		isAttaking = false;
 	}
@@ -1107,6 +1111,10 @@ public class EnemyController : BaseEnemy
 		} else
         {
 			shootCtrl.StartShoot();
+		}
+		if (enemyAnimator != null)
+		{
+			enemyAnimator.SetBool("attack", false);
 		}
 	}
 }
