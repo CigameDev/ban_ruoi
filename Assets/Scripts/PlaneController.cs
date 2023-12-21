@@ -477,8 +477,11 @@ public class PlaneController : MonoBehaviour
                 UbhShotCtrl[] array = componentsInChildren;
                 foreach (UbhShotCtrl ubhShotCtrl in array)
                 {
-                    if (canShoot) ubhShotCtrl.StartShotRoutine();
-                    else ubhShotCtrl.StopShotRoutine();
+					if (canShoot)
+					{
+						ubhShotCtrl.StartShotRoutine();
+					}
+					else ubhShotCtrl.StopShotRoutine();
 
 				}
             }

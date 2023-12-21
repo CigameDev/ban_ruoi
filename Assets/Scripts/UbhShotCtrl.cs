@@ -41,6 +41,8 @@ public class UbhShotCtrl : UbhMonoBehaviour
 
 	public bool isEnemy;
 
+	[SerializeField] GameObject muzzleVfx;
+	[SerializeField] Transform muzzleSpawnPos;
 	private IEnumerator Start()
 	{
 		if (_StartOnAwake)
@@ -142,6 +144,11 @@ public class UbhShotCtrl : UbhMonoBehaviour
 				if (0f < atkSpeed)
 				{
 					yield return StartCoroutine(UbhUtil.WaitForSeconds(atkSpeed));
+					if (muzzleVfx != null)
+					{
+						muzzleVfx.Spawn(muzzleSpawnPos, muzzleSpawnPos.position);
+					}
+
 				}
 				if (_AtRandom)
 				{
