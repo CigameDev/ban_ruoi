@@ -36,7 +36,7 @@ public class CallMinions : UbhBaseShot
 			if (bossAtkPartern != null && bossAtkPartern.id > 0)
 			{
 				var boss = UbhUtil.FindInParents<BossController>(ShotCtrl.gameObject);
-				var hp = (bossAtkPartern.hpMul / 100) * boss.maxHp;
+				var hp = (bossAtkPartern.hpMul / 100) * boss.GetMaxHP();
 				MessageDispatcher.SendMessage(this,EventsMessages.CALL_MINIONS, hp, 0f);
 			}
 			

@@ -134,6 +134,12 @@ public abstract class UbhBaseShot : UbhMonoBehaviour
 		if (ubhBullet == null)
 		{
 			ubhBullet = gameObject.AddComponent<UbhBullet>();
+			
+		}
+		ubhBullet.power = ShotCtrl.power*ubhBullet.dmgMultiply;
+		if (bossAtkPartern != null && bossAtkPartern.dmgMul > 0)
+		{
+			ubhBullet.power *= bossAtkPartern.dmgMul;
 		}
 		return ubhBullet;
 	}

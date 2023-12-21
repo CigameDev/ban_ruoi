@@ -19,6 +19,8 @@ public class LaserReflect : MonoBehaviour
     public float power;
     public WeaponEffect weaponEffect;
 
+    private List<int> listHit = new();
+
     // Start is called before the first frame update
     void Start()
     {
@@ -36,12 +38,14 @@ public class LaserReflect : MonoBehaviour
 
     private void OnEnable()
     {
+
         reflectCount = 0;
         startPos = transform.position;
     }
 
     private void OnDisable()
     {
+        listHit.Clear();
         reflectCount = 0;
         reflectDir = Vector3.zero;
         if(hitParticle != null) hitParticle.gameObject.SetActive(false);
@@ -89,9 +93,12 @@ public class LaserReflect : MonoBehaviour
     private void CheckHitTarget(Vector3 pos, Vector3 dir)
     {
         RaycastHit2D hitTarget = Physics2D.Raycast(pos, dir, 20f, enemyHitLayer);
-
+        
         if (hitTarget.collider != null)
         {
+            var hitId = hitTarget.collider.gameObject.GetInstanceID();
+            var foundIndex = listHit.FindIndex(h => h == hitId);
+            if (foundIndex > -1) return;
             hitDuration += Time.deltaTime;
             if (!hitTarget.collider.tag.Equals("Edge"))
             {
@@ -115,12 +122,14 @@ public class LaserReflect : MonoBehaviour
                         hitDuration = 0;
                         PlaneController.Instance.OnHit(power);
                         hitParticle.gameObject.SetActive(true);
+                        listHit.Add(PlaneController.Instance.gameObject.GetInstanceID());
                     }
                 }
                 else if (hitTarget.collider.tag.Equals("Enemy"))
                 {
                     hitTarget.collider.GetComponent<EnemyController>().HitEnemy(power);
                     hitTarget.collider.GetComponent<EnemyController>().TakeEffect(weaponEffect);
+                    listHit.Add(hitTarget.collider.gameObject.GetInstanceID());
                 }
             }
         }

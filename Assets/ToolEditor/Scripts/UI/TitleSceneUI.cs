@@ -51,6 +51,7 @@ namespace Game02ToolEditor
 
         void OnResumePlay()
         {
+            GameServiceManager.Instance.ChangeResolution(GameServiceManager.Instance.EditorPlayResolutionIndex);
             GameServiceManager.Instance.isResumeGame = true;
             SceneManager.LoadScene("GamePlay");
         }

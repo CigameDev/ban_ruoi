@@ -112,20 +112,6 @@ public class CreateEdge : MonoBehaviour
 
 	private void CamResponsive()
 	{
-		float aspectRatioDesign = (16f / 9f);
-		float orthographicStartSize = 5.6f;
-
-		float currentAspectRatio = (float)Screen.height / (float)Screen.width;
-		float multipleRatio = 1;
-		if (currentAspectRatio > aspectRatioDesign)
-		{
-			multipleRatio = Screen.height / 1920f;
-		}
-		else if (currentAspectRatio < aspectRatioDesign)
-		{
-			multipleRatio = Screen.width / 1080f;
-		}
-
-		if(multipleRatio > 1) Camera.main.orthographicSize = multipleRatio * orthographicStartSize;
+		 
 	}
 }

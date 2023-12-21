@@ -4,6 +4,9 @@ using UnityEngine;
 
 public class UbhBullet : UbhMonoBehaviour
 {
+	public float dmgMultiply = 1f;
+	public float power;
+
 	public bool _Shooting
 	{
 		get;

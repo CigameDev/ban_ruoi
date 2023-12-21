@@ -34,6 +34,7 @@ public class BossAtkPartern
     [Header("Summon Obj Stats")]
     [Range(0, 100)]
     public float hpMul;
+    public float dmgMul;
 }
 
 [Serializable] 
