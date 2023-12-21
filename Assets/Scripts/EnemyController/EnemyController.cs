@@ -235,18 +235,19 @@ public class EnemyController : BaseEnemy
 				var bulletPower = PlaneController.Instance.outputDamage;
 				HitEnemy(bulletPower);
 			}
-			if(c.GetComponent<MissileEffect>() != null)
+			if (c.GetComponent<MissileEffect>() != null)
 			{
 				TakeEffect(c.GetComponent<MissileEffect>().weaponEffect);
 			}
 		} else if (c.tag.Equals("Blast"))
-        {
+		{
 			TakeEffect(c.GetComponent<BlastEffect>().weaponEffect);
 			if (position != Vector3.zero)
 			{
 				explosionBulletPlayer.Spawn(objectPool, position);
 			}
 			HitEnemy(c.GetComponent<BlastEffect>()._Power);
+			Debug.Log($"blast hit {c.GetComponent<BlastEffect>()._Power}");
 		}
 		else if (c.tag.Equals("Orbit"))
 		{
