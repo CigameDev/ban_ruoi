@@ -136,6 +136,7 @@ public class EnemyController : BaseEnemy
 		
 		bossController = GetComponent<BossController>();
 		SetDeadAnim();
+		StartCoroutine(CheckZombieObj());
 	}
 
     private void Update()
@@ -248,6 +249,7 @@ public class EnemyController : BaseEnemy
 				explosionBulletPlayer.Spawn(objectPool, position);
 			}
 			HitEnemy(c.GetComponent<BlastEffect>()._Power);
+			Debug.Log($"{c.gameObject.GetInstanceID()} {gameObject.GetInstanceID()} {_Hp}");
 		}
 		else if (c.tag.Equals("Orbit"))
 		{
@@ -268,7 +270,7 @@ public class EnemyController : BaseEnemy
 
     public void HitEnemy(float power)
 	{
-		if (_Hp <= 0) return;
+		//if (_Hp <= 0) return;
 		if (dmgMultiplier > 0) power += power * dmgMultiplier;
 		if(reduceDamage > 0)
         {
@@ -1128,7 +1130,7 @@ public class EnemyController : BaseEnemy
 	private IEnumerator CheckZombieObj()
     {
 		yield return new WaitForSeconds(1f);
-        if (_Hp < 0 && gameObject.activeSelf)
+        if (_Hp <= 0 && gameObject.activeSelf)
         {
 			_Hp = 1;
         }

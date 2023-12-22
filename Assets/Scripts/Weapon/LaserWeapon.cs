@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class LaserWeapon : BaseWeapon, IWeapon
 {
-    public GameObject laserPrefab;
+    public GameObject[] laserPrefab;
 
     public float cdTime;
 
@@ -31,6 +31,8 @@ public class LaserWeapon : BaseWeapon, IWeapon
 
     private WeaponSettings settings;
 
+    private int laserIndex;
+
     public void DealDamage(Transform target)
     {
         isLaserCountDown = true;
@@ -49,19 +51,24 @@ public class LaserWeapon : BaseWeapon, IWeapon
         switch (effect)
         {
             case WeaponEffect.Corrosive:
+                laserIndex = 0;
                 cdTime = corrosiveCD;
                 break;
             case WeaponEffect.Frozen:
+                laserIndex = 1;
                 cdTime = frozenCD;
                 break;
             case WeaponEffect.Radiant:
+                laserIndex = 2;
                 cdTime = radiationCD;
                 break;
             case WeaponEffect.Shock:
+                laserIndex = 3;
                 cdTime = electricCD;
                 break;
         }
-        var laserObj = Instantiate(laserPrefab, PlaneController.Instance.transform);
+        var laser = laserPrefab[laserIndex];
+        var laserObj = Instantiate(laser, PlaneController.Instance.transform);
         var laserEffect = laserObj.GetComponent<LaserBeam>();
         laserEffect.SetWeaponEffect(effect);
         laserEffect.UpdatePower(settings.laserDmgMultiply * PlaneController.Instance.outputDamage);

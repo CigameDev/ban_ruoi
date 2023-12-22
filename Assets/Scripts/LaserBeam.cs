@@ -132,6 +132,11 @@ public class LaserBeam : MonoBehaviour
 				direction = Vector2.up;
 			}
 			lineRenderer.enabled = true;
+			if (!hideLineRenderer)
+			{
+				lineRenderer.SetPosition(0, transform.position);
+				lineRenderer.SetPosition(1, transform.position + transform.up * 15f);
+			}
 			RaycastHit2D[] hits = Physics2D.RaycastAll(rayBeginPos.position, direction, distance, enemyHitLayer);
 			
 			if (meltParticle == null)
@@ -148,8 +153,8 @@ public class LaserBeam : MonoBehaviour
 					{
 						if (!hideLineRenderer)
 						{
-							lineRenderer.SetPosition(0, rayBeginPos.position);
-							lineRenderer.SetPosition(1, hit.point);
+							/*lineRenderer.SetPosition(0, transform.position);
+							lineRenderer.SetPosition(1, hit.point);*/
 						}
 						Vector3 vector = Camera.main.ScreenToWorldPoint(new Vector3(Screen.height, 0f, 0f));
 						float x3 = vector.x;
@@ -218,7 +223,7 @@ public class LaserBeam : MonoBehaviour
 	{
 		if (!laserGlow.gameObject.activeInHierarchy)
 		{
-			laserGlow.gameObject.SetActive(value: true);
+			//laserGlow.gameObject.SetActive(value: true);
 		}
 		float t = _lerpLaser();
 		float b = endPos.y + maxLaserSize * laserGlowMultiplier;
@@ -244,7 +249,7 @@ public class LaserBeam : MonoBehaviour
 	{
 		if (!laserGlow.gameObject.activeInHierarchy)
 		{
-			laserGlow.gameObject.SetActive(value: true);
+			//laserGlow.gameObject.SetActive(value: true);
 		}
 		Transform transform = laserGlow;
 		Vector3 localScale = laserGlow.localScale;

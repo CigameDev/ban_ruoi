@@ -340,7 +340,7 @@ public class GenEnemy : MonoBehaviour
 						var boss = enemyObj.GetComponent<BossController>();
 						boss.UpdateBossData(path.enemyName);
 					}
-					if (enemyCell != null && enemyCell.enemyColor != EnemyColor.none)
+					if (enemyCell != null && enemyCell.enemyColor != EnemyColor.none && !path.isMinions)
 					{
 						SetEnemyColor(enemyObj, enemyCell.enemyColor);
 					}
