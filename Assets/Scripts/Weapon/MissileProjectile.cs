@@ -6,6 +6,7 @@ public class MissileProjectile : UbhBullet
 {
 	public float oppositePos = 1;
 	public bool isEnemyMissle = false;
+	public float speedPhase1;
 	public float speedAfterLock;
 	[SerializeField] private ParticleSystem particle;
 	private Vector3 curvePointOffset;
@@ -52,8 +53,10 @@ public class MissileProjectile : UbhBullet
 		var curPos = base.transform.position;
 		while (true)
 		{
-			if (selfFrameCnt < 1f) { 
-				selfFrameCnt += UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime * settings.missleSpeed;
+			if (selfFrameCnt < 1f) {
+				var curveSpeed = settings.missleSpeed;
+				if (isEnemyMissle && speedPhase1 > 0) curveSpeed = speedPhase1;
+				selfFrameCnt += UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime * curveSpeed;
 				Vector3 m1 = Vector3.Lerp(curPos, curvePoint, selfFrameCnt);
 				Vector3 m2 = Vector3.Lerp(curvePoint, target, selfFrameCnt);
 
