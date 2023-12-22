@@ -288,7 +288,7 @@ MonoBehaviour:
     name: Atk Boost
     sprite: 
     imageSprite: {fileID: 21300000, guid: 6737bb936d2ef4245b63b507c0ae9390, type: 3}
-    description: "T\u0103ng 30% base dmg"
+    description: "T\u0103ng 20% base dmg"
     requiredId: 
     limit: 3
     unlockAt: 0
@@ -297,12 +297,14 @@ MonoBehaviour:
     abilityTag: 2
     nameCodeI2: AP_Atk_Boost
     atkPartern: 0
-    abilitiParams: []
+    abilitiParams:
+    - key: 4
+      valueAbilitiParams: 20
   - id: 20
     name: 'Atk Speed Boost '
     sprite: 
     imageSprite: {fileID: 21300000, guid: 3741fe9350d81cd40a25905046f18c73, type: 3}
-    description: "T\u0103ng 25% base atk speed"
+    description: "T\u0103ng 15% base atk speed"
     requiredId: 
     limit: 3
     unlockAt: 0
@@ -311,7 +313,9 @@ MonoBehaviour:
     abilityTag: 2
     nameCodeI2: 'AP_Atk_Speed_Boost '
     atkPartern: 0
-    abilitiParams: []
+    abilitiParams:
+    - key: 6
+      valueAbilitiParams: 15
   - id: 21
     name: Crit master
     sprite: 

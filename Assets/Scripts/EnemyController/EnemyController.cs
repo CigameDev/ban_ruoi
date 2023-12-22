@@ -1128,7 +1128,7 @@ public class EnemyController : BaseEnemy
 	private IEnumerator CheckZombieObj()
     {
 		yield return new WaitForSeconds(1f);
-        if (_Hp < 0 && gameObject.activeSelf)
+        if (_Hp <= 0 && gameObject.activeSelf)
         {
 			_Hp = 1;
         }
