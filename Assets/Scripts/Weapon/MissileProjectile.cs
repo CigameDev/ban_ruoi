@@ -64,7 +64,7 @@ public class MissileProjectile : UbhBullet
 			}
             else
             {
-                base.transform.position += base.transform.up.normalized * speed * UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime;
+                base.transform.position += base.transform.up.normalized * settings.missleSpeedAfterLock * UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime;
             }
             if (particle != null)
 			{
