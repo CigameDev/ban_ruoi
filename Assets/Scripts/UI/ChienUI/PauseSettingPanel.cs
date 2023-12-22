@@ -58,6 +58,30 @@ public class PauseSettingPanel : PopupBase
         vietnameseButton.onClick.AddListener(ClickVietnameseButton);
     }
 
+    private void OnDestroy()
+    {
+        musicButton.onClick.RemoveListener(ClickMusicButton);
+
+        soundEffectButton.onClick.RemoveListener(ClickSoundEffectButton);
+
+        vibrationButton.onClick.RemoveListener(ClickVibrationButton);
+
+        dmgOnOffButton.onClick.RemoveListener(ClickDmgOnOffButton);
+
+        animSpeedOnOffButton.onClick.RemoveListener(ClickAnimSpeedOnOffButton);
+
+        controlDirectButton.onClick.RemoveListener(ClickControlDirectButton);
+
+        controlTouchButton.onClick.RemoveListener(ClickControlTouchButton);
+
+        remuseButton.onClick.RemoveListener(ClickRemuseButton);
+
+        homeButton.onClick.RemoveListener(ClickHomeButton);
+
+        englishButton.onClick.RemoveListener(ClickEnglishButton);
+
+        vietnameseButton.onClick.RemoveListener(ClickVietnameseButton);
+    }
     private void ClickVietnameseButton()
     {
         I2.Loc.LocalizationManager.CurrentLanguageCode = "vi";

@@ -203,7 +203,7 @@ public class GenEnemy : MonoBehaviour
 				genTrap.gameObject.SetActive(waveData.isTrap);
                 if (waveData.isTrap)
                 {
-					genTrap.SetTrapData(waveData.listTraps, level);
+					genTrap.SetTrapData(waveData.listTraps, level, waveData.hpMul);
                 }
             }
 		}
@@ -353,6 +353,7 @@ public class GenEnemy : MonoBehaviour
 					enemy._pathData = path.pathData;
 					enemy.UpdateHP(waveData.hpMul);
 					enemy.UpdateReduceDamage(waveData.reduceDmgMul);
+					enemy.UpdateDamage();
 					listEnemies.Add(enemy);
 					if (minionHp > 0) enemy.SetHPMax(minionHp);
 				}
@@ -475,8 +476,8 @@ public class GenEnemy : MonoBehaviour
 				enemy.Attack(partern);
 			}
 		}
-		StopCoroutine("StartAttack");
-        StartCoroutine("StartAttack");
+		StopCoroutine(StartAttack());
+        StartCoroutine(StartAttack());
     }
 
 	public IEnumerator IdleSlowMoving()
@@ -660,8 +661,8 @@ public class GenEnemy : MonoBehaviour
 			if (!path.isMinions) continue;
 			StartCoroutine(SetupEnemyPreview(path));
 		}
-		StopCoroutine("StartAttack");
-		StartCoroutine("MinionAttack");
+		StopCoroutine(StartAttack());
+		StartCoroutine(MinionAttack());
 	}
 
 	private Vector3 GetReinforcementSpawnPoint(EnemyCell cell, int index)
@@ -717,8 +718,8 @@ public class GenEnemy : MonoBehaviour
 				var enemy = listEnemies[rand];
 				if (enemy.isBoss)
 				{
-					StopCoroutine("MinionAttack");
-					StartCoroutine("MinionAttack");
+					StopCoroutine(MinionAttack());
+					StartCoroutine(MinionAttack());
 					yield break;
 				}
 				else

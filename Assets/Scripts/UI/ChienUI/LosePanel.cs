@@ -21,7 +21,10 @@ public class LosePanel : MonoBehaviour
     {
         continueButton.onClick.AddListener(ClickContinueButton);
     }
-
+    private void OnDestroy()
+    {
+        continueButton.onClick.RemoveListener(ClickContinueButton);
+    }
     private void ClickContinueButton()
     {
         Time.timeScale = 1f;

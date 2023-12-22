@@ -119,6 +119,7 @@ public class ShotLaserSweep : UbhBaseShot
 
 				bullet.transform.SetParent(transform);
 				var laser = bullet.GetComponent<LaserBeam>();
+				laser.UpdatePower(ShotCtrl.power);
 				laser.gameObject.SetActive(true);
 				laser.actvieLaser();
 				//ShotBullet(bullet, _BulletSpeed, _Angle);

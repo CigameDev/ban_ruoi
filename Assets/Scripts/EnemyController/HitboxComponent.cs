@@ -7,7 +7,7 @@ using UnityEngine;
 public class HitboxComponent : MonoBehaviour
 {
     [SerializeField] string nameHitbox;
-    [SerializeField] Color hitColor;
+    [SerializeField] Color hitColor = Color.white;
     [SerializeField] float timeChangeColor;
 
     private SkeletonAnimation ske;

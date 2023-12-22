@@ -8,12 +8,13 @@ public class EHomingBullet : UbhBullet
 	public bool Left;
 	public bool Right;
 	public float Return;
+	public TrailRenderer trail;
 	private Vector3 curvePointOffset;
-
+	
 	void Start()
     {
-
-    }
+		if (trail != null) trail.enabled = true;
+	}
 
     public override IEnumerator MoveCoroutine(float speed, float angle, float accelSpeed, float accelTurn, bool homing, Transform homingTarget, float homingAngleSpeed, bool wave, float waveSpeed, float waveRangeSize, bool pauseAndResume, float pauseTime, float resumeTime, UbhUtil.AXIS axisMove)
     {
@@ -37,9 +38,11 @@ public class EHomingBullet : UbhBullet
 		}
 		var target = base.transform.position + Vector3.up*4f;
 		var curPos = base.transform.position;
+		
 		while (true)
         {
 			speed += accelSpeed * UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime;
+			
 			float current;
 			Vector3 eulerAngles2 = base.transform.eulerAngles;
 			current = eulerAngles2.z;
@@ -58,6 +61,7 @@ public class EHomingBullet : UbhBullet
 				
 				num = Mathf.MoveTowardsAngle(current, angleFromTwoPosition, UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime * homingAngleSpeed);
 				base.transform.position = Vector3.Lerp(m1, m2, selfFrameCnt);
+				if (trail != null) trail.enabled = true;
 				base.transform.SetEulerAnglesZ(angleFromTwoPosition);
 			} else
             {
@@ -107,4 +111,15 @@ public class EHomingBullet : UbhBullet
 		curvePointOffset = offset;
 
 	}
+
+    private void OnEnable()
+    {
+		//if (trail != null) trail.enabled = true;
+	}
+
+    protected override void OnDisable()
+    {
+		if (trail != null) trail.enabled = false;
+		base.OnDisable();
+    }
 }
