@@ -476,8 +476,8 @@ public class GenEnemy : MonoBehaviour
 				enemy.Attack(partern);
 			}
 		}
-		StopCoroutine("StartAttack");
-        StartCoroutine("StartAttack");
+		StopCoroutine(StartAttack());
+        StartCoroutine(StartAttack());
     }
 
 	public IEnumerator IdleSlowMoving()
@@ -661,8 +661,8 @@ public class GenEnemy : MonoBehaviour
 			if (!path.isMinions) continue;
 			StartCoroutine(SetupEnemyPreview(path));
 		}
-		StopCoroutine("StartAttack");
-		StartCoroutine("MinionAttack");
+		StopCoroutine(StartAttack());
+		StartCoroutine(MinionAttack());
 	}
 
 	private Vector3 GetReinforcementSpawnPoint(EnemyCell cell, int index)
@@ -718,8 +718,8 @@ public class GenEnemy : MonoBehaviour
 				var enemy = listEnemies[rand];
 				if (enemy.isBoss)
 				{
-					StopCoroutine("MinionAttack");
-					StartCoroutine("MinionAttack");
+					StopCoroutine(MinionAttack());
+					StartCoroutine(MinionAttack());
 					yield break;
 				}
 				else

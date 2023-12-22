@@ -132,67 +132,71 @@ public class LaserBeam : MonoBehaviour
 				direction = Vector2.up;
 			}
 			lineRenderer.enabled = true;
-			RaycastHit2D hit = Physics2D.Raycast(rayBeginPos.position, direction, distance, enemyHitLayer);
+			RaycastHit2D[] hits = Physics2D.RaycastAll(rayBeginPos.position, direction, distance, enemyHitLayer);
 			
 			if (meltParticle == null)
 			{
 				meltParticle = UnityEngine.Object.Instantiate(laserMeltEmitter, rayBeginPos.position, Quaternion.identity);
 				meltParticle.transform.parent = base.transform;
 			}
-			if (hit.collider != null && CheckCanHit(hit.collider))
-			{
-				hitDuration += Time.deltaTime;
-				if (!hit.collider.tag.Equals("Edge"))
+			for (var i = 0; i <  hits.Length; i++) {
+				var hit = hits[i];
+				if (hit.collider != null && CheckCanHit(hit.collider))
 				{
+					hitDuration += Time.deltaTime;
+					if (!hit.collider.tag.Equals("Edge"))
+					{
+						if (!hideLineRenderer)
+						{
+							lineRenderer.SetPosition(0, rayBeginPos.position);
+							lineRenderer.SetPosition(1, hit.point);
+						}
+						Vector3 vector = Camera.main.ScreenToWorldPoint(new Vector3(Screen.height, 0f, 0f));
+						float x3 = vector.x;
+						Vector3 vector2 = Camera.main.ScreenToWorldPoint(new Vector3(0f, 0f, 0f));
+						float num = x3 - vector2.x;
+						hit = laserColGlow(hit, Vector2.Distance(hit.point, rayBeginPos.position) * 4f);
+						if (hitParticle == null)
+						{
+							hitParticle = UnityEngine.Object.Instantiate(laserHitEmitter, hit.point, Quaternion.identity, base.transform);
+						}
+						if (hitParticle != null)
+						{
+							hitParticle.transform.position = hit.point;
+						}
+						if (hit.collider.tag.Equals("Player"))
+						{
+
+							if (hitDuration >= 0.1)
+							{
+								hitDuration = 0;
+								PlaneController.Instance.OnHit(power);
+								listHit.Add(PlaneController.Instance.gameObject.GetInstanceID());
+							}
+						}
+						else if (hit.collider.tag.Equals("Enemy"))
+						{
+							hit.collider.GetComponent<EnemyController>().HitEnemy(power);
+							hit.collider.GetComponent<EnemyController>().TakeEffect(weaponEffect);
+							listHit.Add(hit.collider.gameObject.GetInstanceID());
+						}
+					}
+				}
+				else
+				{
+					if (hitParticle != null)
+					{
+						UnityEngine.Object.Destroy(hitParticle);
+					}
+					float num2 = _lerpLaser();
+					Vector2 v = Vector2.Lerp(rayBeginPos.position, endPos, num2 * 3f);
 					if (!hideLineRenderer)
 					{
 						lineRenderer.SetPosition(0, rayBeginPos.position);
-						lineRenderer.SetPosition(1, hit.point);
+						lineRenderer.SetPosition(1, v);
 					}
-					Vector3 vector = Camera.main.ScreenToWorldPoint(new Vector3(Screen.height, 0f, 0f));
-					float x3 = vector.x;
-					Vector3 vector2 = Camera.main.ScreenToWorldPoint(new Vector3(0f, 0f, 0f));
-					float num = x3 - vector2.x;
-					hit = laserColGlow(hit, Vector2.Distance(hit.point, rayBeginPos.position) * 4f);
-					if (hitParticle == null)
-					{
-						hitParticle = UnityEngine.Object.Instantiate(laserHitEmitter, hit.point, Quaternion.identity, base.transform);
-					}
-					if (hitParticle != null)
-					{
-						hitParticle.transform.position = hit.point;
-					}
-					if (hit.collider.tag.Equals("Player"))
-					{
-						
-						if(hitDuration >= 0.1)
-                        {
-							hitDuration = 0;
-							PlaneController.Instance.OnHit(power);
-							listHit.Add(PlaneController.Instance.gameObject.GetInstanceID());
-						}
-					}
-					else if (hit.collider.tag.Equals("Enemy"))
-					{
-						hit.collider.GetComponent<EnemyController>().HitEnemy(power);
-						hit.collider.GetComponent<EnemyController>().TakeEffect(weaponEffect);
-						listHit.Add(hit.collider.gameObject.GetInstanceID());
-					}
+					laserNotColGlow();
 				}
-			}
-			else
-			{
-				if (hitParticle != null)
-				{
-					UnityEngine.Object.Destroy(hitParticle);
-				}
-				float num2 = _lerpLaser();
-				Vector2 v = Vector2.Lerp(rayBeginPos.position, endPos, num2 * 3f);
-                if (!hideLineRenderer) { 
-					lineRenderer.SetPosition(0, rayBeginPos.position);
-					lineRenderer.SetPosition(1, v);
-				}
-				laserNotColGlow();
 			}
 		}
 		else if (!laserOn)
@@ -325,6 +329,6 @@ public class LaserBeam : MonoBehaviour
     {
 		var hitId = collider.gameObject.GetInstanceID();
 		var foundIndex = listHit.FindIndex(h => h == hitId);
-		return foundIndex > -1;
+		return foundIndex == -1;
 	}
 }

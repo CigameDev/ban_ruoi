@@ -19,12 +19,13 @@ public class ActionEliteMoveToPlayer : Action
         {
             bossController = GetComponent<BossController>();
         }
-         screenPosXMax = GameManager.Instance.screenPosXMax;
+        screenPosXMax = GameManager.Instance.screenPosXMax;
         screenPosYMax = GameManager.Instance.screenPosYMax;
     }
 
     public override void OnStart()
     {
+        bossController.ChangeState(EnemyStates.Atk);
         targetPosition = GameManager.Instance.transformPlayer.position;
         float distance = Vector2.Distance(targetPosition, bossController.transform.position);
         if(distance <minDistanceMove)
@@ -96,6 +97,6 @@ public class ActionEliteMoveToPlayer : Action
 
     private void MoveToPlayer()
     {
-        bossController.transform.position = Vector2.MoveTowards(bossController.transform.position,targetPosition,speedMove* Time.deltaTime);
+        bossController.transform.position = Vector2.MoveTowards(bossController.transform.position, targetPosition, speedMove * Time.deltaTime);
     }
 }

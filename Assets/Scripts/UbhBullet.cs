@@ -13,7 +13,7 @@ public class UbhBullet : UbhMonoBehaviour
 		private set;
 	}
 
-	private void OnDisable()
+	protected virtual void OnDisable()
 	{
 		StopAllCoroutines();
 		base.transform.ResetPosition();

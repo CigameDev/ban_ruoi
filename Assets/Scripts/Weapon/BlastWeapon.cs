@@ -12,6 +12,8 @@ public class BlastWeapon : BaseWeapon, IWeapon
 
     private WeaponSettings settings;
 
+    private int count;
+
     void Start()
     {
         SetEvents();
@@ -52,11 +54,10 @@ public class BlastWeapon : BaseWeapon, IWeapon
         blastEffect.SetEffectRadius(settings.blastRadius);
         var dmg = settings.blastDmgMultiply * PlaneController.Instance.outputDamage;
         blastEffect.SetPower(dmg);
-        print("dmg is " + settings.blastDmgMultiply * PlaneController.Instance.outputDamage);
-        var filter = new ContactFilter2D();
+        /*var filter = new ContactFilter2D();
         filter.SetLayerMask(enemyLayer);
         filter.useTriggers = true;
-        filter.useLayerMask = true;
+        filter.useLayerMask = true;*/
     }
 
 }

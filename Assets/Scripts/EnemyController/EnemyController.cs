@@ -191,29 +191,26 @@ public class EnemyController : BaseEnemy
 			StartCoroutine(Move());
 		}
 
+		explosionBulletPlayer = Manager.Instance.curentImpackEnemyVfx;
 		SetDeadAnim();
-		
+		StartCoroutine(CheckZombieObj());
 	}
 
 	private void SetDeadAnim()
     {
 		if (skeletonAnimation != null)
-		{
-			if (isBoss)
-			{
-				deadAnim = "Dead";
-			}
-			else
-			{
-				deadAnim = "Destroyed";
-			}
-			listAnimations = skeletonAnimation.Skeleton.Data.Animations;
-			animState = skeletonAnimation.AnimationState;
-			destroyAnim = listAnimations.Find(a => a.Name.Contains(deadAnim));
-		}
+        {
+            deadAnim = "Dead";
+
+            listAnimations = skeletonAnimation.Skeleton.Data.Animations;
+            animState = skeletonAnimation.AnimationState;
+            destroyAnim = listAnimations.Find(a => a.Name.Contains(deadAnim));
+        }
 	}
 
-	public void MoveStart(float speed) {
+    
+
+    public void MoveStart(float speed) {
 		StartCoroutine(Move());
 	}
 
@@ -221,9 +218,10 @@ public class EnemyController : BaseEnemy
 	{
 		reduceDamage = 0;
 		base.transform.DOKill();
-	}
 
-	private void OnTriggerEnter2D(Collider2D c)
+    }
+
+    private void OnTriggerEnter2D(Collider2D c)
 	{
 		Vector3 position = c.transform.position;
 
@@ -238,12 +236,12 @@ public class EnemyController : BaseEnemy
 				var bulletPower = PlaneController.Instance.outputDamage;
 				HitEnemy(bulletPower);
 			}
-			if(c.GetComponent<MissileEffect>() != null)
+			if (c.GetComponent<MissileEffect>() != null)
 			{
 				TakeEffect(c.GetComponent<MissileEffect>().weaponEffect);
 			}
 		} else if (c.tag.Equals("Blast"))
-        {
+		{
 			TakeEffect(c.GetComponent<BlastEffect>().weaponEffect);
 			if (position != Vector3.zero)
 			{
@@ -267,9 +265,10 @@ public class EnemyController : BaseEnemy
 		}
 	}
 
-	public void HitEnemy(float power)
+
+    public void HitEnemy(float power)
 	{
-		//if (_Hp <= 0) return;
+		if (_Hp <= 0) return;
 		if (dmgMultiplier > 0) power += power * dmgMultiplier;
 		if(reduceDamage > 0)
         {
@@ -466,6 +465,14 @@ public class EnemyController : BaseEnemy
 	
 	public IEnumerator Move()
 	{
+		if(listAnimations != null)
+		{
+            var flyAnim = listAnimations.Find(a => a.Name.Contains("Fly"));
+            if (animState != null && flyAnim != null)
+            {
+                animState.SetAnimation(0, flyAnim, true);
+            }
+        }
 		ChangeState(moveState);
 		
 		yield return new WaitUntil(() => pathIndex > 0);
@@ -1067,6 +1074,10 @@ public class EnemyController : BaseEnemy
 	public void MinionAttack()
     {
 		isAttaking = true;
+		if (enemyAnimator != null)
+		{
+			enemyAnimator.SetBool("attack", true);
+		}
 		Shoot();
 		isAttaking = false;
 	}
@@ -1108,5 +1119,18 @@ public class EnemyController : BaseEnemy
         {
 			shootCtrl.StartShoot();
 		}
+		if (enemyAnimator != null)
+		{
+			enemyAnimator.SetBool("attack", false);
+		}
 	}
+
+	private IEnumerator CheckZombieObj()
+    {
+		yield return new WaitForSeconds(1f);
+        if (_Hp < 0 && gameObject.activeSelf)
+        {
+			_Hp = 1;
+        }
+    }
 }

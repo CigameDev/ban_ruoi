@@ -241,7 +241,7 @@ public class PlaneController : MonoBehaviour
             {
 				power = bullet.power;
             }
-			OnHit(power);
+			OnHit(0f);
 			UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(collision.gameObject);
 		}
 		if (collision.tag.Equals("Enemy"))
