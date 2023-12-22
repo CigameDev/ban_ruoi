@@ -111,7 +111,7 @@ public class GenEnemy : MonoBehaviour
     {
 		var mapSetup = GameServiceManager.Instance.SetupMap();
 		yield return new WaitUntil(() => mapSetup);
-		Invoke("CallSetupEnemy", 1f);
+		Invoke(nameof(CallSetupEnemy), 1f);
 	}
 
     private void OnDisable()
