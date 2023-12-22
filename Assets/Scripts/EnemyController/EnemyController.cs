@@ -193,6 +193,7 @@ public class EnemyController : BaseEnemy
 
 		explosionBulletPlayer = Manager.Instance.curentImpackEnemyVfx;
 		SetDeadAnim();
+		StartCoroutine(CheckZombieObj());
 	}
 
 	private void SetDeadAnim()
@@ -247,7 +248,6 @@ public class EnemyController : BaseEnemy
 				explosionBulletPlayer.Spawn(objectPool, position);
 			}
 			HitEnemy(c.GetComponent<BlastEffect>()._Power);
-			Debug.Log($"blast hit {c.GetComponent<BlastEffect>()._Power}");
 		}
 		else if (c.tag.Equals("Orbit"))
 		{
@@ -265,9 +265,10 @@ public class EnemyController : BaseEnemy
 		}
 	}
 
-	public void HitEnemy(float power)
+
+    public void HitEnemy(float power)
 	{
-		//if (_Hp <= 0) return;
+		if (_Hp <= 0) return;
 		if (dmgMultiplier > 0) power += power * dmgMultiplier;
 		if(reduceDamage > 0)
         {
@@ -1123,4 +1124,13 @@ public class EnemyController : BaseEnemy
 			enemyAnimator.SetBool("attack", false);
 		}
 	}
+
+	private IEnumerator CheckZombieObj()
+    {
+		yield return new WaitForSeconds(1f);
+        if (_Hp < 0 && gameObject.activeSelf)
+        {
+			_Hp = 1;
+        }
+    }
 }
