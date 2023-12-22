@@ -80,7 +80,7 @@ public class BaseEnemy : MonoBehaviour
         while(_Hp > 0)
         {
             yield return new WaitForSeconds(1f);
-            _Hp -= dmgOvertime;
+           // _Hp -= dmgOvertime;
         }
     }
 
