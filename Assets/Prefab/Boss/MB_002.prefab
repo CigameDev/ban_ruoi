@@ -356,7 +356,7 @@ MonoBehaviour:
         Animation Pre","Instant":true,"BossControllerbossController":27,"SkeletonAnimationskeletonAnimation":28,"BooleanisTarget":false,"SingletimeScale":1,"SharedIntphaseId":{"Type":"BehaviorDesigner.Runtime.SharedInt","Name":"phaseId","IsShared":true,"Int32mValue":1}},{"Type":"RunAnimationAction","NodeData":{"Offset":"(301.6666,200)"},"ID":40,"Name":"Run
         Animation Action","Instant":true,"BossControllerbossController":29,"SkeletonAnimationskeletonAnimation":30,"StringanimName":"Skill_14_Action_Summon
         swarm","SingletimeScale":1,"StringeventShoot":"Shoot","Singleduration":3,"Booleanloop":false,"BooleanwaitDurationEnd":false,"BooleanhasAimingPhase":false,"BooleandisableIdle":false,"SharedFloatatkDuration":{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":"durationTimer","IsShared":true,"SinglemValue":0},"SharedIntphaseId":{"Type":"BehaviorDesigner.Runtime.SharedInt","Name":"phaseId","IsShared":true,"Int32mValue":1},"SharedBoolshooting":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"Shooting","IsShared":true,"BooleanmValue":false}},{"Type":"RunAnimationEnd","NodeData":{"Offset":"(371.666626,330)"},"ID":41,"Name":"Run
-        Animation End","Instant":true,"BossControllerbossController":31,"SkeletonAnimationskeletonAnimation":32,"SingletimeScale":1,"SingleoffTime":3,"SharedFloatcdTimer":{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":"offtimeTimer","IsShared":true,"SinglemValue":0},"SharedBoolisShooting":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"Shooting","IsShared":true,"BooleanmValue":false},"SharedBoolcanAtk":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"canAtk","IsShared":true,"BooleanmValue":false},"SharedBoolcanMove":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"canMove","IsShared":true,"BooleanmValue":false},"SharedIntphaseId":{"Type":"BehaviorDesigner.Runtime.SharedInt","Name":"phaseId","IsShared":true,"Int32mValue":1}}]}]}]},{"Type":"BehaviorDesigner.Runtime.Tasks.Parallel","NodeData":{"Offset":"(422.6004,178.116211)"},"ID":42,"Name":"Parallel","Instant":true,"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.Sequence","NodeData":{"Offset":"(-58.0295448,174.681274)"},"ID":43,"Name":"Move","Instant":true,"AbortTypeabortType":"LowerPriority","Children":[{"Type":"CheckIsMovingLock","NodeData":{"Offset":"(-266.9883,126.044922)"},"ID":44,"Name":"Check
+        Animation End","Instant":true,"BossControllerbossController":31,"SkeletonAnimationskeletonAnimation":32,"SingletimeScale":1,"SingleoffTime":5,"SharedFloatcdTimer":{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":"offtimeTimer","IsShared":true,"SinglemValue":0},"SharedBoolisShooting":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"Shooting","IsShared":true,"BooleanmValue":false},"SharedBoolcanAtk":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"canAtk","IsShared":true,"BooleanmValue":false},"SharedBoolcanMove":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"canMove","IsShared":true,"BooleanmValue":false},"SharedIntphaseId":{"Type":"BehaviorDesigner.Runtime.SharedInt","Name":"phaseId","IsShared":true,"Int32mValue":1}}]}]}]},{"Type":"BehaviorDesigner.Runtime.Tasks.Parallel","NodeData":{"Offset":"(422.6004,178.116211)"},"ID":42,"Name":"Parallel","Instant":true,"AbortTypeabortType":"None","Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.Sequence","NodeData":{"Offset":"(-58.0295448,174.681274)"},"ID":43,"Name":"Move","Instant":true,"AbortTypeabortType":"LowerPriority","Children":[{"Type":"CheckIsMovingLock","NodeData":{"Offset":"(-266.9883,126.044922)"},"ID":44,"Name":"Check
         Is Moving Lock","Instant":true,"BooleanneedCheckMinions":true,"SharedBoolisLock":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"isLock","IsShared":true,"BooleanmValue":false}},{"Type":"BehaviorDesigner.Runtime.Tasks.Repeater","NodeData":{"Offset":"(80.02344,140.222656)"},"ID":45,"Name":"Repeater","Instant":true,"SharedIntcount":{"Type":"BehaviorDesigner.Runtime.SharedInt","Name":null,"Int32mValue":0},"SharedBoolrepeatForever":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":null,"BooleanmValue":true},"SharedBoolendOnFailure":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":null,"BooleanmValue":true},"Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.Sequence","NodeData":{"Offset":"(10.0234375,109.314606)"},"ID":46,"Name":"Sequence","Instant":true,"AbortTypeabortType":"None","Children":[{"Type":"CheckCountDown","NodeData":{"Offset":"(-175.128082,114.163086)"},"ID":47,"Name":"Check
         Count Down","Instant":true,"SharedFloatcountdownTimer":{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":"countdownTimer","IsShared":true,"SinglemValue":3}},{"Type":"ActionChangeAnim","NodeData":{"Offset":"(-15.1280823,114.163086)"},"ID":48,"Name":"Action
         Change Anim","Instant":true,"BossControllerbossController":33,"SkeletonAnimationskeletonAnimation":34,"Booleanloop":true,"StringanimName":"Move_11","SingletimeScale":2,"SharedIntphaseId":{"Type":"BehaviorDesigner.Runtime.SharedInt","Name":"phaseId","IsShared":true,"Int32mValue":1}},{"Type":"ActionMoveToward","NodeData":{"Offset":"(139.871918,114.163086)"},"ID":49,"Name":"Action
@@ -687,8 +687,8 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3744090724051608680}
-  m_LocalRotation: {x: 0, y: 0, z: 1, w: 0.000094012416}
-  m_LocalPosition: {x: 4.968737e-10, y: -0.00114, z: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 1, w: 0.000094250834}
+  m_LocalPosition: {x: 0.05115533, y: -0.00114, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -981,7 +981,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5445905347328256521}
   m_LocalRotation: {x: 0, y: 0, z: 0.99999726, w: 0.0023562452}
-  m_LocalPosition: {x: -3.89994, y: 0.01842, z: 0}
+  m_LocalPosition: {x: -4.1273284, y: 0.01949989, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1068,7 +1068,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6033462843857084539}
   m_LocalRotation: {x: 0, y: 0, z: -0.7071068, w: 0.7071068}
-  m_LocalPosition: {x: 1.07418, y: 0.0048, z: 0}
+  m_LocalPosition: {x: 0.7630881, y: 0.0048, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
