@@ -8,7 +8,6 @@ public class WeaponSettings : ScriptableObject
 {
     [Header("Missle")]
     public float missleSpeed = 1.5f;
-    public float missleSpeedAfterLock = 1.5f;
     public float missleDmgMultiply = 2.5f;
     public float missileCorrosiveCD = 5f;
     public float missileFrozenCD = 5.1f;

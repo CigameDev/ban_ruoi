@@ -6,6 +6,7 @@ public class MissileProjectile : UbhBullet
 {
 	public float oppositePos = 1;
 	public bool isEnemyMissle = false;
+	public float speedAfterLock;
 	[SerializeField] private ParticleSystem particle;
 	private Vector3 curvePointOffset;
 	private System.Random enemyRandom = new System.Random();
@@ -64,7 +65,7 @@ public class MissileProjectile : UbhBullet
 			}
             else
             {
-                base.transform.position += base.transform.up.normalized * settings.missleSpeedAfterLock * UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime;
+                base.transform.position += base.transform.up.normalized * speedAfterLock * UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime;
             }
             if (particle != null)
 			{
