@@ -101,7 +101,7 @@ public class UIManager : MonoBehaviour
 		OnStartGame();
     }
 
-	public void SetScrollBG(float speed = 0.2f)
+	public void SetScrollBG(float speed = 0.036f)
 	{
 		scrollBg.speed = speed;
 	}

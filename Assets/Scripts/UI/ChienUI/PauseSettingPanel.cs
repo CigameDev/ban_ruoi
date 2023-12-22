@@ -26,12 +26,35 @@ public class PauseSettingPanel : PopupBase
     [SerializeField] Transform parentSelectedAbilitiItem;
     [SerializeField] GameObject itemAbilitiPrefab;
 
+    CanvasGroup controlDirectCanvasGroup;
+    CanvasGroup controlTouchCanvasGroup;
+    CanvasGroup englishCanvasGroup;
+    CanvasGroup vietnameCanvasGroup;
+
     private int countItem = 0;
-    
+
+    protected override void Awake()
+    {
+        base.Awake();
+        controlDirectCanvasGroup = controlDirectButton.GetComponent<CanvasGroup>();
+        controlTouchCanvasGroup = controlTouchButton.GetComponent<CanvasGroup> ();
+        englishCanvasGroup = englishButton.GetComponent<CanvasGroup>();
+        vietnameCanvasGroup = vietnameseButton.GetComponent<CanvasGroup>();
+    }
     private void OnEnable()
     {
         DefaultMain();
         SpawnItemAbility();
+        if(I2.Loc.LocalizationManager.CurrentLanguageCode == "vi")
+        {
+            vietnameCanvasGroup.alpha = 1f;
+            englishCanvasGroup.alpha = 0.3f;
+        }   
+        else
+        {
+            vietnameCanvasGroup.alpha = 0.3f;
+            englishCanvasGroup.alpha = 1f;
+        }    
     }
     private void Start()
     {
@@ -85,11 +108,15 @@ public class PauseSettingPanel : PopupBase
     private void ClickVietnameseButton()
     {
         I2.Loc.LocalizationManager.CurrentLanguageCode = "vi";
+        vietnameCanvasGroup.alpha = 1f;
+        englishCanvasGroup.alpha = 0.3f;
     }
 
     private void ClickEnglishButton()
     {
         I2.Loc.LocalizationManager.CurrentLanguageCode = "en";
+        vietnameCanvasGroup.alpha = 0.3f;
+        englishCanvasGroup.alpha = 1f;
     }
 
     private void DefaultMain()
@@ -228,14 +255,16 @@ public class PauseSettingPanel : PopupBase
         if(moveMode == 0)
         {
             //lam sang direct,mo touch
-            controlDirectButton.gameObject.GetComponent<CanvasGroup>().alpha = 1f;
-            controlTouchButton.gameObject.GetComponent <CanvasGroup>().alpha = 0.5f;
+
+            controlDirectCanvasGroup.alpha = 1f;
+            controlTouchCanvasGroup.alpha = 0.5f;
         }
         else//moveMode =1 
         {
             //lam mo direct ,sang touch
-            controlDirectButton.gameObject.GetComponent<CanvasGroup>().alpha = 0.5f;
-            controlTouchButton.gameObject.GetComponent<CanvasGroup>().alpha = 1f;
+
+            controlDirectCanvasGroup.alpha = 0.5f;
+            controlTouchCanvasGroup.alpha = 1f;
         }    
     }
     protected override void OnCompleteShow()
