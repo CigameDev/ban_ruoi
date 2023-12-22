@@ -19,6 +19,7 @@ public class RunAnimationAction : Action
     public bool loop;
     public bool waitDurationEnd;
     public bool hasAimingPhase;
+    public bool disableIdle;
     private bool isAnimFinish;
     [Header("Shared Variable")]
     public SharedFloat atkDuration;
@@ -56,13 +57,13 @@ public class RunAnimationAction : Action
         /*actionTrack.End += delegate (TrackEntry trackEntry) {
             isAnimFinish = true;
         };*/
-        var timeToStop = Mathf.Min(duration, anim.Duration);
+        var timeToStop = Mathf.Max(duration, anim.Duration);
         if (loop || waitDurationEnd) timeToStop = duration;
-        /*var idleAnim = listAnimations.Find(a => a.Name.Contains($"Idle_{phaseId}1"));
-        if (idleAnim != null)
-        {  
-            animState.AddAnimation(0, $"Idle_{phaseId}1", true, timeToIdle);
-        }*/
+        var idleAnim = listAnimations.Find(a => a.Name.Contains($"Idle_{phaseId}1"));
+        if (idleAnim != null && !disableIdle)
+        {
+            animState.AddAnimation(0, $"Idle_{phaseId}1", true, timeToStop);
+        }
 
         StartCoroutine(ActionFinish(timeToStop));
     }

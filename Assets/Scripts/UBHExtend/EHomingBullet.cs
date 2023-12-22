@@ -38,7 +38,7 @@ public class EHomingBullet : UbhBullet
 		}
 		var target = base.transform.position + Vector3.up*4f;
 		var curPos = base.transform.position;
-		
+		if (trail != null) trail.Clear();
 		while (true)
         {
 			speed += accelSpeed * UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime;
@@ -61,7 +61,7 @@ public class EHomingBullet : UbhBullet
 				
 				num = Mathf.MoveTowardsAngle(current, angleFromTwoPosition, UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime * homingAngleSpeed);
 				base.transform.position = Vector3.Lerp(m1, m2, selfFrameCnt);
-				if (trail != null) trail.enabled = true;
+				
 				base.transform.SetEulerAnglesZ(angleFromTwoPosition);
 			} else
             {
@@ -119,7 +119,7 @@ public class EHomingBullet : UbhBullet
 
     protected override void OnDisable()
     {
-		if (trail != null) trail.enabled = false;
+		//if (trail != null) trail.enabled = false;
 		base.OnDisable();
     }
 }

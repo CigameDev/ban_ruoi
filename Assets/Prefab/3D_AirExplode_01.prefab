@@ -14988,8 +14988,6 @@ GameObject:
   - component: {fileID: 1790484078855271649}
   - component: {fileID: 1790484076892337294}
   - component: {fileID: 1790484077429208406}
-  - component: {fileID: 8881129862210017895}
-  - component: {fileID: 152700060972492936}
   - component: {fileID: 1443997948282062317}
   - component: {fileID: 375960785941893737}
   m_Layer: 2
@@ -17575,43 +17573,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   TimeOff: 3
---- !u!58 &8881129862210017895
-CircleCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1790484075533382563}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0}
-  serializedVersion: 2
-  m_Radius: 1
---- !u!50 &152700060972492936
-Rigidbody2D:
-  serializedVersion: 4
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1790484075533382563}
-  m_BodyType: 0
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 1
-  m_LinearDrag: 0
-  m_AngularDrag: 0.05
-  m_GravityScale: 1
-  m_Material: {fileID: 0}
-  m_Interpolate: 0
-  m_SleepingMode: 0
-  m_CollisionDetection: 1
-  m_Constraints: 4
 --- !u!114 &1443997948282062317
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17640,5 +17601,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   weaponEffect: 0
-  effectCollider: {fileID: 8881129862210017895}
+  _Power: 0
+  effectCollider: {fileID: 0}
   effectParticle: {fileID: 1790484078838494376}
