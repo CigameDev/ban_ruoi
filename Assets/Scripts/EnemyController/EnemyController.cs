@@ -344,8 +344,9 @@ public class EnemyController : BaseEnemy
 					
 				} else
                 {
-					base.gameObject.Recycle();
 					explosion.Spawn(objectPool, base.transform.position);
+					base.gameObject.Recycle();
+					
 				}
 				
 			} else if (enemyAnimator != null) {
@@ -353,8 +354,9 @@ public class EnemyController : BaseEnemy
 				explosion.Spawn(objectPool, base.transform.position);
 			} else
             {
-				base.gameObject.Recycle();
 				explosion.Spawn(objectPool, base.transform.position);
+				base.gameObject.Recycle();
+				
 			}
 			
 		}
@@ -799,7 +801,10 @@ public class EnemyController : BaseEnemy
 			i = 0;
 		}
 		if (formations.Count > 1) StartCoroutine(ShiftFormation(formations, i));
-		if (_path.isMinions) DoLoopCircle();
+		if (_path.isMinions)
+		{
+			DoLoopCircle();
+		}
 	}
 
 	IEnumerator ShiftFormation(List<FormationInWave> formations, int i)
