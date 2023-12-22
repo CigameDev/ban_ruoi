@@ -9,7 +9,7 @@ public class HitboxComponent : MonoBehaviour
     [SerializeField] string nameHitbox;
     [SerializeField] Color hitColor = Color.white;
     [SerializeField] float timeChangeColor;
-     float countDownChangeColor = 0.5f;
+    float countDownChangeColor = 0.5f;
 
     private float lastTimeHitBullet;
     private SkeletonAnimation ske;
