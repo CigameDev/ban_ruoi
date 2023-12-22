@@ -246,9 +246,14 @@ public class PlaneController : MonoBehaviour
 		}
 		if (collision.tag.Equals("Enemy"))
 		{
+			float power = 1;
 			//OnHit(collision.GetComponent<EnemyController>()._Hp / 10f + 1f);
-			OnHit(Mathf.Max(1, enemyDmg * (float)(genEnemy.GetComponent<GenEnemy>().GetDmgMul())));
-			//collision.gameObject.GetComponent<EnemyController>()?.HitEnemy(crashDamage);
+			if (collision.TryGetComponent(out UbhBullet bullet))
+			{
+				power = bullet.power;
+			}
+			OnHit(power);
+			collision.gameObject.GetComponent<EnemyController>()?.HitEnemy(crashDamage);
 		}
 
 	}
@@ -482,8 +487,11 @@ public class PlaneController : MonoBehaviour
                 UbhShotCtrl[] array = componentsInChildren;
                 foreach (UbhShotCtrl ubhShotCtrl in array)
                 {
-                    if (canShoot) ubhShotCtrl.StartShotRoutine();
-                    else ubhShotCtrl.StopShotRoutine();
+					if (canShoot)
+					{
+						ubhShotCtrl.StartShotRoutine();
+					}
+					else ubhShotCtrl.StopShotRoutine();
 
 				}
             }

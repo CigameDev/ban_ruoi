@@ -111,7 +111,7 @@ public class GenEnemy : MonoBehaviour
     {
 		var mapSetup = GameServiceManager.Instance.SetupMap();
 		yield return new WaitUntil(() => mapSetup);
-		Invoke("CallSetupEnemy", 1f);
+		Invoke(nameof(CallSetupEnemy), 1f);
 	}
 
     private void OnDisable()
@@ -340,7 +340,7 @@ public class GenEnemy : MonoBehaviour
 						var boss = enemyObj.GetComponent<BossController>();
 						boss.UpdateBossData(path.enemyName);
 					}
-					if (enemyCell != null && enemyCell.enemyColor != EnemyColor.none)
+					if (enemyCell != null && enemyCell.enemyColor != EnemyColor.none && !path.isMinions)
 					{
 						SetEnemyColor(enemyObj, enemyCell.enemyColor);
 					}

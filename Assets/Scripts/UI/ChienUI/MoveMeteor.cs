@@ -38,11 +38,11 @@ public class MoveMeteor : MonoBehaviour
         scale = Random.Range(0.3f, 0.7f);
         if(isRight)
         {
-            posX = Random.Range(2f, 3.5f);
+            posX = Random.Range(2.5f, 3.5f);
         }
         else
         {
-            posX = Random.Range(-3.5f, -2f);
+            posX = Random.Range(-3.5f, -2.5f);
         }
         transform.position = new Vector3(posX, 8f, 0f);
     }
