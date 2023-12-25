@@ -126,6 +126,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1431705207404344615}
+  - {fileID: 2800630778029942516}
   m_Father: {fileID: 4066184952478786735}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -180,6 +181,8 @@ MonoBehaviour:
     hpMul: 0
   allowShot: 0
   isEnemy: 0
+  muzzleVfx: {fileID: 1939834807336279996, guid: 1085fc0331f4db64d861f892bc4cbca8, type: 3}
+  muzzleSpawnPos: {fileID: 2800630778029942516}
 --- !u!1 &1431705206697194241
 GameObject:
   m_ObjectHideFlags: 0
@@ -264,6 +267,8 @@ MonoBehaviour:
     hpMul: 0
   allowShot: 0
   isEnemy: 0
+  muzzleVfx: {fileID: 0}
+  muzzleSpawnPos: {fileID: 0}
 --- !u!1 &1431705207404344612
 GameObject:
   m_ObjectHideFlags: 0
@@ -360,6 +365,37 @@ MonoBehaviour:
   upgradeLevel: 0
   isRightSide: 0
   isLeftSide: 0
+--- !u!1 &4921532442446234158
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2800630778029942516}
+  m_Layer: 15
+  m_Name: MuzzleSpawnPos
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2800630778029942516
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4921532442446234158}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.6, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 1431705205948068370}
+  m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5981099520472131998
 GameObject:
   m_ObjectHideFlags: 0

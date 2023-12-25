@@ -84,6 +84,8 @@ MonoBehaviour:
     hpMul: 0
   allowShot: 0
   isEnemy: 0
+  muzzleVfx: {fileID: 0}
+  muzzleSpawnPos: {fileID: 0}
 --- !u!1 &638926781810005177
 GameObject:
   m_ObjectHideFlags: 0
@@ -261,6 +263,8 @@ MonoBehaviour:
     hpMul: 0
   allowShot: 0
   isEnemy: 0
+  muzzleVfx: {fileID: 0}
+  muzzleSpawnPos: {fileID: 0}
 --- !u!1 &1813930807741563342
 GameObject:
   m_ObjectHideFlags: 0
@@ -345,6 +349,8 @@ MonoBehaviour:
     hpMul: 0
   allowShot: 0
   isEnemy: 0
+  muzzleVfx: {fileID: 0}
+  muzzleSpawnPos: {fileID: 0}
 --- !u!1 &1939672830631794387
 GameObject:
   m_ObjectHideFlags: 0
@@ -438,6 +444,37 @@ MonoBehaviour:
   _WaveSpeed: 4
   _BetweenAngle: 0
   _NextLineDelay: 0.1
+--- !u!1 &2490050660050038180
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5798971771018614571}
+  m_Layer: 0
+  m_Name: MuzzleSpawnPos
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5798971771018614571
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2490050660050038180}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.75, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 2}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 4636027297111101984}
+  m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2719825363085604317
 GameObject:
   m_ObjectHideFlags: 0
@@ -522,6 +559,8 @@ MonoBehaviour:
     hpMul: 0
   allowShot: 0
   isEnemy: 0
+  muzzleVfx: {fileID: 0}
+  muzzleSpawnPos: {fileID: 0}
 --- !u!1 &2982870657758518609
 GameObject:
   m_ObjectHideFlags: 0
@@ -734,6 +773,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3658141740385871847}
+  - {fileID: 5798971771018614571}
   m_Father: {fileID: 4066184952478786735}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -788,6 +828,8 @@ MonoBehaviour:
     hpMul: 0
   allowShot: 0
   isEnemy: 0
+  muzzleVfx: {fileID: 7639905553088070638, guid: 5befdb5da2115374c8fdab59c28071cc, type: 3}
+  muzzleSpawnPos: {fileID: 5798971771018614571}
 --- !u!1 &5235147057411673017
 GameObject:
   m_ObjectHideFlags: 0
@@ -1221,6 +1263,8 @@ MonoBehaviour:
     hpMul: 0
   allowShot: 0
   isEnemy: 0
+  muzzleVfx: {fileID: 0}
+  muzzleSpawnPos: {fileID: 0}
 --- !u!1 &8648302231123205719
 GameObject:
   m_ObjectHideFlags: 0
@@ -1305,3 +1349,5 @@ MonoBehaviour:
     hpMul: 0
   allowShot: 0
   isEnemy: 0
+  muzzleVfx: {fileID: 0}
+  muzzleSpawnPos: {fileID: 0}
