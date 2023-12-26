@@ -20,7 +20,7 @@ namespace MoreMountains.MMInterface
 		/// </summary>
 		public static readonly string[] Symbols = new string[] 
 		{
-			"MOREMOUNTAINS_INTERFACE"
+			// "MOREMOUNTAINS_INTERFACE"
 		};
 
 		/// <summary>
