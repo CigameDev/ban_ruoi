@@ -86,7 +86,7 @@ public class GenEnemy : MonoBehaviour
 
     private void Start()
     {
-		StartCoroutine("WaitWaveLoaded");
+		StartCoroutine(WaitWaveLoaded());
 		listEnemyGrid.Add(enemyGrid);
 	}
 

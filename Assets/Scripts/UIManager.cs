@@ -467,7 +467,6 @@ public class UIManager : MonoBehaviour
 		iconMoveToPlane.gameObject.SetActive(isShow);
 	}	
 
-	
 	public void ShowWarningPanel(bool isShow)
 	{
 		warningPanel.SetActive(isShow);
