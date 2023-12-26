@@ -102,7 +102,7 @@ public class GenEnemy : MonoBehaviour
 
 	private void OnEnable()
 	{
-		StartCoroutine("SetupMapData");
+		StartCoroutine(SetupMapData());
 		MessageDispatcher.AddListener(EventsMessages.PLAY_WAVE_START, OnNewWaveStart);
 		MessageDispatcher.AddListener(EventsMessages.CALL_MINIONS, OnCallMinions);
 	}
@@ -125,14 +125,13 @@ public class GenEnemy : MonoBehaviour
 
 	private void OnNewWaveStart(IMessage data)
     {
-		
 		CallSetupEnemy();
     }
 
 
 	public void CallSetupEnemy()
 	{
-		
+		Debug.Log("Wave moi bat dau");
 		genEnemys = base.transform.root.GetComponentsInChildren<GenEnemy>();
 		/*if (PlayerPrefs.GetInt("Mode") == 0)
 		{
@@ -275,7 +274,7 @@ public class GenEnemy : MonoBehaviour
 		if (waveData != null && allowAtk > waveData.paths.Count)
 		{
 			allowAtk = 1;
-			StartCoroutine("StartAttack");
+			StartCoroutine(StartAttack());
 		}
 		
 		yield return new WaitUntil(() => transform.parent.GetComponentInChildren<EnemyController>() == null);
@@ -372,18 +371,18 @@ public class GenEnemy : MonoBehaviour
 		allowAtk++;
 		if (allowAtk > waveData.paths.Count) {
 			allowAtk = 1;
-			StartCoroutine("StartAttack");
+			StartCoroutine(StartAttack());
 		}
 
         if (!path.pathData.isLoop)
         {
-			StartCoroutine("IdleSlowMoving");
+			StartCoroutine(IdleSlowMoving());
         }
 
 		if (_reinforcement > 0)
 		{
-			StopCoroutine("StartCallReinforcement");
-			StartCoroutine("StartCallReinforcement");
+			StopCoroutine(StartCallReinforcement());
+			StartCoroutine(StartCallReinforcement());
 		}
 		yield return new WaitUntil(() => transform.parent.GetComponentInChildren<EnemyController>() == null && _reinforcement <= 0);
 		
@@ -398,9 +397,9 @@ public class GenEnemy : MonoBehaviour
 			ClearListPath();
 			listEnemies.Clear();
 			dieEnemyPositions.Clear();
-			StopCoroutine("StartAttack");
-			StopCoroutine("StartCallReinforcement");
-			StopCoroutine("IdleSlowMoving");
+			StopCoroutine(StartAttack());
+			StopCoroutine(StartCallReinforcement());
+			StopCoroutine(IdleSlowMoving());
 			MessageDispatcher.SendMessage(this, EventsMessages.PLAY_WAVE_END, level, 1f);
 		}
 	}

@@ -37,7 +37,7 @@ public class PlayPanel : MonoBehaviour
         listExps = dataExp.listExpConfig;
         if (GameServiceManager.Instance.isResumeGame)
         {
-            StartCoroutine("LoadData");
+            StartCoroutine(LoadData());
         }
     }
 
