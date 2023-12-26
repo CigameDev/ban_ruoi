@@ -10,7 +10,8 @@ public class ClearPanel : MonoBehaviour
     private SkeletonGraphic ske;
     private void Awake()
     {
-        ske = GetComponentInChildren<SkeletonGraphic>();
+        //ske = GetComponentInChildren<SkeletonGraphic>();
+        ske = GetComponent<SkeletonGraphic>();
     }
     private void OnEnable()
     {

@@ -131,7 +131,6 @@ public class GenEnemy : MonoBehaviour
 
 	public void CallSetupEnemy()
 	{
-		Debug.Log("Wave moi bat dau");
 		genEnemys = base.transform.root.GetComponentsInChildren<GenEnemy>();
 		/*if (PlayerPrefs.GetInt("Mode") == 0)
 		{
@@ -190,9 +189,10 @@ public class GenEnemy : MonoBehaviour
 				var path = paths[i];	
 				if(path.isBoss)
 				{
-					path.delayTime = 7f;
+					path.delayTime = 4f;
 					//MessageDispatcher.SendMessage(EventsMessages.WAVE_BOSS_START, 0f);
 					UIManager.Instance.ShowWarningPanel(true);
+					VibrationManager.instance.VibrationMedium();
                 }
 				minionHp = 0;
 				if(!path.isMinions) StartCoroutine(SetupEnemyPreview(path));
@@ -384,9 +384,13 @@ public class GenEnemy : MonoBehaviour
 			StopCoroutine(StartCallReinforcement());
 			StartCoroutine(StartCallReinforcement());
 		}
-		yield return new WaitUntil(() => transform.parent.GetComponentInChildren<EnemyController>() == null && _reinforcement <= 0);
-		
-		allowCall++;
+		if (path.isMinions) yield break;
+        yield return new WaitUntil(() => {
+            return listEnemies.Count <= 0 && _reinforcement <= 0;
+        });
+       
+
+        allowCall++;
 		if (allowCall > waveData.paths.Count || path.isBoss) allowCall = 1;
 		if (allowCall == 1)
         {
