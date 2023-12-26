@@ -1,0 +1,64 @@
+﻿using System.Collections;
+using Firebase;
+using Firebase.Crashlytics;
+using UnityEngine;
+
+
+public class MyFirebaseManager : MonoBehaviour
+{
+    #region Propeties
+
+    private static MyFirebaseManager _instance;
+    public static MyFirebaseManager Instance => _instance;
+
+    public static bool FetchDataSuccess;
+    private int indexFecth = 0;
+
+    public bool inited = false;
+    #endregion
+
+
+    #region Methods
+
+    private void Awake()
+    {
+        if (!_instance)
+        {
+            _instance = this;
+            DontDestroyOnLoad(_instance);
+        }
+    }
+
+
+    public IEnumerator FirebaseInit()
+    {
+        Debug.Log("Firebase Manager FirebaseInit 1");
+        yield return FirebaseApp.CheckAndFixDependenciesAsync().ContinueWith(task =>
+        {
+            Debug.Log("Firebase Manager FirebaseInit 2");
+            var dependencyStatus = task.Result;
+            if (dependencyStatus == Firebase.DependencyStatus.Available)
+            {
+                Firebase.FirebaseApp.LogLevel = Firebase.LogLevel.Debug;
+                Debug.Log("Firebase Manager FirebaseInit 3");
+                // FetchDataAsync();
+                // FirebaseAnalytics.SetAnalyticsCollectionEnabled(true);
+                // FirebaseAnalytics.SetSessionTimeoutDuration(new System.TimeSpan(0, 30, 0));
+                inited = true;
+                Crashlytics.ReportUncaughtExceptionsAsFatal = true;
+                // Crashlytics.IsCrashlyticsCollectionEnabled = true;
+            }
+            else
+            {
+                inited = false;
+                Debug.Log($"Firebase Manager FirebaseInit Firebase Unity SDK is not safe to use here:{dependencyStatus}");
+                // Firebase Unity SDK is not safe to use here.
+            }
+        });
+    }
+
+
+    #endregion
+
+
+}
