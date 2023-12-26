@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using SpaceShip.UI;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -15,6 +16,7 @@ public class LosePanel : MonoBehaviour
 
     private void OnEnable()
     {
+        GameGlobalConfig.Instance.playerDataVar.ClearSaveGame();
         SetLevelText();
     }
     private void Start()

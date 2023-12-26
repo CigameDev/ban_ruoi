@@ -40,6 +40,8 @@ public class MyFirebaseManager : MonoBehaviour
             if (dependencyStatus == Firebase.DependencyStatus.Available)
             {
                 Firebase.FirebaseApp.LogLevel = Firebase.LogLevel.Debug;
+                //ensure firebase crashlytic init
+                 var app = Firebase.FirebaseApp.DefaultInstance;
                 Debug.Log("Firebase Manager FirebaseInit 3");
                 // FetchDataAsync();
                 // FirebaseAnalytics.SetAnalyticsCollectionEnabled(true);

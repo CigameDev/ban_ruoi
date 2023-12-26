@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using SpaceShip.UI;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -16,6 +17,7 @@ public class WinPanel : MonoBehaviour
 
     private void Start()
     {
+        GameGlobalConfig.Instance.playerDataVar.ClearSaveGame();
         continueButton.onClick.AddListener(ClickContinueButton);
     }
     private void OnDestroy()

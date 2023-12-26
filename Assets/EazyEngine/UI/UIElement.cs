@@ -88,6 +88,8 @@ namespace EazyEngine.UI
                 }
             }
         }
+        
+        [Button]
         public void close()
         {
             onStartCloseEvent.Invoke();

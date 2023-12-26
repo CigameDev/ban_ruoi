@@ -71,7 +71,7 @@ public class HomeSceneController : MonoBehaviour
 
     }
 
-    private void ClickPlayButton()
+    public void ClickPlayButton()
     {
         //chuyen scene
         SceneManager.LoadScene("GamePlay");

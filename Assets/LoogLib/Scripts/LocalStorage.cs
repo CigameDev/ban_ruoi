@@ -98,7 +98,6 @@ namespace LoogLib
 
     }
 
-#if ES3
     public class ES3DataHanlder : DataHandler
     {
         bool skipSave = false;
@@ -136,7 +135,6 @@ namespace LoogLib
             Debug.Log("Load 3");
         }
     }
-#endif
 
     public interface ProcessDataAfterLoad
     {

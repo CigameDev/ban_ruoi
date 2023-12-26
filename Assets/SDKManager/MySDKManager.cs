@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using EazyEngine.Core;
 using ScriptableObjectArchitecture;
+using SpaceShip.UI;
 using UnityEngine;
 
 #if UNITY_IOS
@@ -15,6 +16,8 @@ public class MySDKManager : PersistentSingleton<MySDKManager>
     public bool isLogged;
 
     public new static MySDKManager Instance => _instance;
+
+    public GameGlobalConfig gameGlobalConfig;
 
     protected override void Awake()
     {
