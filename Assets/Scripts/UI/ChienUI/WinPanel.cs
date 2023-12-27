@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using ScriptableObjectArchitecture;
 using SpaceShip.UI;
 using TMPro;
 using UnityEngine;
@@ -14,10 +15,11 @@ public class WinPanel : MonoBehaviour
     [SerializeField] TextMeshProUGUI chapterText;
     [SerializeField] TextMeshProUGUI levelText;
     [SerializeField] Image fillImageLevel;
+    [SerializeField] PlayerDataVariable playerDataVariable;
 
     private void Start()
     {
-        GameGlobalConfig.Instance.playerDataVar.ClearSaveGame();
+        playerDataVariable.ClearSaveGame();
         continueButton.onClick.AddListener(ClickContinueButton);
     }
     private void OnDestroy()

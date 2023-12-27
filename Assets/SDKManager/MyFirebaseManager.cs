@@ -1,7 +1,9 @@
 ﻿using System.Collections;
+using UnityEngine;
+#if !DISABLED_FIREBASE
 using Firebase;
 using Firebase.Crashlytics;
-using UnityEngine;
+#endif
 
 
 public class MyFirebaseManager : MonoBehaviour
@@ -32,6 +34,7 @@ public class MyFirebaseManager : MonoBehaviour
 
     public IEnumerator FirebaseInit()
     {
+#if !DISABLED_FIREBASE
         Debug.Log("Firebase Manager FirebaseInit 1");
         yield return FirebaseApp.CheckAndFixDependenciesAsync().ContinueWith(task =>
         {
@@ -57,6 +60,9 @@ public class MyFirebaseManager : MonoBehaviour
                 // Firebase Unity SDK is not safe to use here.
             }
         });
+        #else
+        yield return new WaitForEndOfFrame();
+        #endif
     }
 
 
