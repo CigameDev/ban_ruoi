@@ -9,6 +9,7 @@ using com.ootii.Messages;
 using Newtonsoft.Json;
 using DG.Tweening;
 using Spine.Unity;
+using Unity.VisualScripting;
 
 public class GenEnemy : MonoBehaviour
 {
@@ -300,7 +301,9 @@ public class GenEnemy : MonoBehaviour
 			sumEnemy += totalEnemy;
 		}
 		var enemyIndex = 0;
-		while (sumEnemy > 0)
+        bool showWarningWave = false;
+
+        while (sumEnemy > 0)
 		{
 			if (totalEnemy > 0)
 			{
@@ -333,6 +336,14 @@ public class GenEnemy : MonoBehaviour
 				}
 				if (pathData.points != null && pathData.points.Count > 0)
 				{
+					for(int i=0;i < pathData.points.Count;i++)
+					{
+						if (pathData.points[i].position.y <= 0f)
+						{
+							showWarningWave = true;
+;						}	
+					}	
+					
 					var enemyObj = prefab.Spawn(base.transform, spawnPoint);
 					if (path.isBoss)
 					{
@@ -396,6 +407,7 @@ public class GenEnemy : MonoBehaviour
         {
 			level++;
 			waveCount++;
+			Debug.Log("WaveCount " + waveCount);
 			Manager.Instance.saveData.waveId = waveCount;
 			//CallSetupEnemy();
 			ClearListPath();
@@ -405,7 +417,11 @@ public class GenEnemy : MonoBehaviour
 			StopCoroutine(StartCallReinforcement());
 			StopCoroutine(IdleSlowMoving());
 			MessageDispatcher.SendMessage(this, EventsMessages.PLAY_WAVE_END, level, 1f);
-		}
+            if (showWarningWave)
+            {
+                Debug.Log("show Warning wave");
+            }
+        }
 	}
 
 	public void ClearListPath()
