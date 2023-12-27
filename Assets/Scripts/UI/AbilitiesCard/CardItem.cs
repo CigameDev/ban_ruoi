@@ -6,6 +6,8 @@ using TMPro;
 using com.ootii.Messages;
 using DG.Tweening;
 using I2.Loc;
+using MoreMountains.Tools;
+using System;
 
 [RequireComponent(typeof(CanvasGroup))]
 public class CardItem : MonoBehaviour
@@ -98,6 +100,9 @@ public class CardItem : MonoBehaviour
         cardItemFadeAway.gameObject.SetActive(true);
         cardItemFadeAway.SetData(_item);
         cardItemFadeAway.SetPosition(rectTransform.position);
+        MMEventManager.TriggerEvent(new SelectCardEventData(){
+            selectCard = _item
+        });
 
         MessageDispatcher.SendMessage(EventsMessages.HIDE_CARD_PANEL, 0.5f);
 
@@ -107,4 +112,12 @@ public class CardItem : MonoBehaviour
         //cardItemFadeAway.SetPosition(rectTransform.position);
 
     }
+
+
+}
+
+[Serializable]
+public struct SelectCardEventData
+{
+    public AbilityItem selectCard;
 }
