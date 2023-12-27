@@ -1,4 +1,5 @@
 using com.ootii.Messages;
+using Spine;
 using Spine.Unity;
 using System.Collections;
 using UnityEngine;
@@ -518,6 +519,8 @@ public class PlaneController : MonoBehaviour
 
 	public void OnHit(float power)
 	{
+		VibrationManager.instance.VibrationLight();
+		power = 0f;
 		if (!isShield)
 		{
 			anim.SetTrigger("isDamage");
