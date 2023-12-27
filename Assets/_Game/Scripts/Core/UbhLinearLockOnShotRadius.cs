@@ -9,21 +9,21 @@ namespace SpaceShip.Core
         public float radius;
         public Vector3 memoryPos;
 
-        public override void Shot()
-        {
-            var bullet = Instantiate(_BulletPrefab);
-            bullet.transform.position = transform.position;
-            
-            _Angle = UbhUtil.GetAngleFromTwoPosition(transform.position, memoryPos, base.ShotCtrl._AxisMove);
-            bullet.transform.SetEulerAnglesZ(_Angle);
-            
-            if (bullet.TryGetComponent<IReceiveTarget>(out var component))
-            {
-                component.SetTarget(memoryPos);
-            }
-        }
+        // public override void Shot()
+        // {
+        //     var bullet = Instantiate(_BulletPrefab);
+        //     bullet.transform.position = transform.position;
+        //     
+        //     _Angle = UbhUtil.GetAngleFromTwoPosition(transform.position, memoryPos, base.ShotCtrl._AxisMove);
+        //     bullet.transform.SetEulerAnglesZ(_Angle);
+        //     
+        //     if (bullet.TryGetComponent<IReceiveTarget>(out var component))
+        //     {
+        //         component.SetTarget(memoryPos);
+        //     }
+        // }
 
-        /*public override void Shot()
+        public override void Shot()
         {
             if (_Shooting)
             {
@@ -81,7 +81,7 @@ namespace SpaceShip.Core
                     component.SetTarget(memoryPos);
                 }
             }
-        }*/
+        }
     }
 
     public interface IReceiveTarget
