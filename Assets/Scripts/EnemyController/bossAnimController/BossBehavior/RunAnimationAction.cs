@@ -6,6 +6,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using Sirenix.Serialization;
+using SpaceShip.Core;
 
 public class RunAnimationAction : Action
 {
@@ -27,6 +28,8 @@ public class RunAnimationAction : Action
     
     public SharedBool shooting;
     private bool isShooting;
+    public bool shotToPos;
+    public SharedVector2 targetShotPos;
 
     public override void OnAwake()
     {
@@ -90,6 +93,12 @@ public class RunAnimationAction : Action
         {
             isShooting = true;
             shooting.SetValue(true);
+            var linearLockOnShotRadius = bossController.curShotCtrl._ShotList[0]._ShotObj as UbhLinearLockOnShotRadius;
+            if (linearLockOnShotRadius is not null != null)
+            {
+                Debug.Log("Shot To Pos");
+                linearLockOnShotRadius.memoryPos = (Vector2)targetShotPos.GetValue();
+            }
             
             if (hasAimingPhase)
             {

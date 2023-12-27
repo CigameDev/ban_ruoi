@@ -6,6 +6,7 @@ using Game02ToolEditor;
 using com.ootii.Messages;
 using ScriptableObjectArchitecture;
 using MoreMountains.Tools;
+using UnityEngine.Serialization;
 
 public class Manager : MonoBehaviour,MMEventListener<SelectCardEventData>
 {
@@ -436,7 +437,7 @@ public class Manager : MonoBehaviour,MMEventListener<SelectCardEventData>
 	private void Load()
 	{
 		var data = new SaveLevelData();
-		if (playerDataVariable.Value.IsHasLastSaved())
+		if (GameServiceManager.Instance.isResumeGame && playerDataVariable.Value.IsHasLastSaved())
 		{
 			data = playerDataVariable.LoadBattleData();
 		}

@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -6,6 +7,7 @@ using EazyEngine.UI;
 using Game02ToolEditor;
 using ScriptableObjectArchitecture;
 using Sirenix.OdinInspector;
+using SpaceShip.Data;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -49,7 +51,23 @@ namespace SpaceShip.UI
 
         public void OnCancelContinue()
         {
+            playerDataVariable.ClearSaveGame();
             uIElement.close();
+        }
+
+        private void OnEnable()
+        {
+            playerDataVariable.AddListener(OnChaged);
+        }
+
+        private void OnChaged(PlayerData arg0)
+        {
+            playerDataVariable.Value = new PlayerData();
+        }
+
+        private void OnDisable()
+        {
+            
         }
     }
 }

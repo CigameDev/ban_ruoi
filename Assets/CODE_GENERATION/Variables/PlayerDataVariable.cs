@@ -21,21 +21,14 @@ namespace ScriptableObjectArchitecture
         {
             Value.saveLevelData = null;
             Raise();
-            Check();
         }
 
         public void SaveBattleData(SaveLevelData saveLevelData)
         {
             Value.saveLevelData = (SaveLevelData)SerializationUtility.CreateCopy(saveLevelData);
             Raise();
-            Check();
         }
 
-        private void Check()
-        {
-            Debug.Log($"Save Data {(Value.saveLevelData == null ? "Empty" : Value.saveLevelData.mapId.ToString())}" +
-                      Environment.StackTrace);
-        }
 
         public SaveLevelData LoadBattleData()
         {
