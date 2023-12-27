@@ -231,8 +231,16 @@ public class EnemyController : BaseEnemy
 			UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(c.gameObject);
 			if (position != Vector3.zero)
 			{
-				explosionBulletPlayer.Spawn(objectPool, position);
-				shakeTimer = 1f;
+				//explosionBulletPlayer.Spawn(objectPool, position);
+				if(isBoss || isElite)
+				{
+					explosionBulletPlayer.Spawn(objectPool, new Vector3(position.x,position.y +0.5f,position.z));
+				}	
+				else
+				{
+                    explosionBulletPlayer.Spawn(objectPool, transform.position);
+                }
+                shakeTimer = 1f;
 				//BulletController component = c.GetComponent<BulletController>();
 				var bulletPower = PlaneController.Instance.outputDamage;
 				HitEnemy(bulletPower);
