@@ -1,5 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
+using ScriptableObjectArchitecture;
+using SpaceShip.UI;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -12,9 +14,12 @@ public class LosePanel : MonoBehaviour
     [SerializeField] TextMeshProUGUI chapterText;
     [SerializeField] TextMeshProUGUI levelText;
     [SerializeField] Image fillImageLevel;
-
+    
+    [SerializeField] PlayerDataVariable playerDataVariable;
+ 
     private void OnEnable()
     {
+        playerDataVariable.ClearSaveGame();
         SetLevelText();
     }
     private void Start()
