@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using EazyEngine.UI;
+using EazyEngine.UI;
 using Game02ToolEditor;
 using ScriptableObjectArchitecture;
 using Sirenix.OdinInspector;
@@ -12,7 +13,7 @@ namespace SpaceShip.UI
 {
     public class ResumePopup : MonoBehaviour
     {
-        public HomeSceneController homeSceneController;
+        public GameEvent eventCommandPlayGame;
         public PlayerDataVariable playerDataVariable;
         public ListAbilities listAbilities;
 
@@ -43,7 +44,7 @@ namespace SpaceShip.UI
             MapManager.Instance.SetCurMap(playerDataVariable.Value.saveLevelData.mapId);
             GameServiceManager.Instance.isResumeGame = true;
             
-            homeSceneController.ClickPlayButton();
+            eventCommandPlayGame?.Raise();
         }
 
         public void OnCancelContinue()
