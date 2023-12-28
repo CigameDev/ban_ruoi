@@ -1,0 +1,125 @@
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using UnityEngine;
+
+[Serializable]
+public class CharacterStat
+{
+	public float baseValue;
+	public float baseModifier = 1f;
+	public float baseMultiplier = 1f;
+
+	protected bool isDirty = true;
+	protected float lastBaseValue;
+
+	protected float _value;
+	public virtual float Value
+	{
+		get
+		{
+			if (isDirty || lastBaseValue != baseValue)
+			{
+				lastBaseValue = baseValue;
+				_value = CalculateFinalValue();
+				isDirty = false;
+			}
+			return _value;
+		}
+	}
+
+	private List<StatModifier> listFlat;
+	private List<StatModifier> listPercentAdd;
+	private List<StatModifier> listPercentMul;
+
+	protected readonly List<StatModifier> statModifiers;
+	public readonly ReadOnlyCollection<StatModifier> StatModifiers;
+
+	public CharacterStat()
+	{
+		statModifiers = new List<StatModifier>();
+		StatModifiers = statModifiers.AsReadOnly();
+	}
+
+	public CharacterStat(float baseValue) : this()
+	{
+		this.baseValue = baseValue;
+	}
+
+	public virtual void AddModifier(StatModifier mod)
+	{
+		isDirty = true;
+		statModifiers.Add(mod);
+        switch (mod.Type)
+        {
+			case StatModType.Flat:
+				listFlat.Add(mod);
+				break;
+			case StatModType.PercentAdd:
+				listPercentAdd.Add(mod);
+				break;
+			case StatModType.PercentMult:
+				listPercentMul.Add(mod);
+				break;
+		}
+	}
+
+	public virtual bool RemoveModifier(StatModifier mod)
+	{
+        if (listFlat.Contains(mod))
+        {
+			listFlat.Remove(mod);
+        }
+		if (listPercentAdd.Contains(mod))
+		{
+			listPercentAdd.Remove(mod);
+		}
+		if (listPercentMul.Contains(mod))
+		{
+			listPercentMul.Remove(mod);
+		}
+		if (statModifiers.Remove(mod))
+		{
+			isDirty = true;
+			return true;
+		}
+		return false;
+	}
+
+	public virtual bool RemoveAllModifiersFromSource(object source)
+	{
+		int numRemovals = statModifiers.RemoveAll(mod => mod.Source == source);
+
+		if (numRemovals > 0)
+		{
+			isDirty = true;
+			return true;
+		}
+		return false;
+	}
+
+	protected virtual float CalculateFinalValue()
+	{
+		var flatValue = baseValue;
+		foreach (StatModifier flatMod in listFlat)
+        {
+			flatValue += flatMod.Value;
+		}
+
+		var modifiers = baseModifier;
+		foreach (var mod in listPercentAdd)
+        {
+			modifiers += mod.Value;
+		}
+
+		var multipliers = baseMultiplier;
+		foreach (var mul in listPercentMul)
+        {
+			multipliers += mul.Value;
+		}
+
+		var finalValue = flatValue * modifiers * multipliers;
+
+		return (float)Math.Round(finalValue, 4);
+	}
+}
