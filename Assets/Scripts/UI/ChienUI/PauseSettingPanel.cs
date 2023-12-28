@@ -6,7 +6,7 @@ using UnityEngine.SceneManagement;
 using com.ootii.Messages;
 using System;
 
-public class PauseSettingPanel : MonoBehaviour
+public class PauseSettingPanel : PopupBase
 {
     [SerializeField] Button musicButton;
     [SerializeField] Button soundEffectButton;
@@ -26,12 +26,35 @@ public class PauseSettingPanel : MonoBehaviour
     [SerializeField] Transform parentSelectedAbilitiItem;
     [SerializeField] GameObject itemAbilitiPrefab;
 
+    CanvasGroup controlDirectCanvasGroup;
+    CanvasGroup controlTouchCanvasGroup;
+    CanvasGroup englishCanvasGroup;
+    CanvasGroup vietnameCanvasGroup;
+
     private int countItem = 0;
-    
+
+    protected override void Awake()
+    {
+        base.Awake();
+        controlDirectCanvasGroup = controlDirectButton.GetComponent<CanvasGroup>();
+        controlTouchCanvasGroup = controlTouchButton.GetComponent<CanvasGroup> ();
+        englishCanvasGroup = englishButton.GetComponent<CanvasGroup>();
+        vietnameCanvasGroup = vietnameseButton.GetComponent<CanvasGroup>();
+    }
     private void OnEnable()
     {
         DefaultMain();
         SpawnItemAbility();
+        if(I2.Loc.LocalizationManager.CurrentLanguageCode == "vi")
+        {
+            vietnameCanvasGroup.alpha = 1f;
+            englishCanvasGroup.alpha = 0.3f;
+        }   
+        else
+        {
+            vietnameCanvasGroup.alpha = 0.3f;
+            englishCanvasGroup.alpha = 1f;
+        }    
     }
     private void Start()
     {
@@ -58,14 +81,42 @@ public class PauseSettingPanel : MonoBehaviour
         vietnameseButton.onClick.AddListener(ClickVietnameseButton);
     }
 
+    private void OnDestroy()
+    {
+        musicButton.onClick.RemoveListener(ClickMusicButton);
+
+        soundEffectButton.onClick.RemoveListener(ClickSoundEffectButton);
+
+        vibrationButton.onClick.RemoveListener(ClickVibrationButton);
+
+        dmgOnOffButton.onClick.RemoveListener(ClickDmgOnOffButton);
+
+        animSpeedOnOffButton.onClick.RemoveListener(ClickAnimSpeedOnOffButton);
+
+        controlDirectButton.onClick.RemoveListener(ClickControlDirectButton);
+
+        controlTouchButton.onClick.RemoveListener(ClickControlTouchButton);
+
+        remuseButton.onClick.RemoveListener(ClickRemuseButton);
+
+        homeButton.onClick.RemoveListener(ClickHomeButton);
+
+        englishButton.onClick.RemoveListener(ClickEnglishButton);
+
+        vietnameseButton.onClick.RemoveListener(ClickVietnameseButton);
+    }
     private void ClickVietnameseButton()
     {
         I2.Loc.LocalizationManager.CurrentLanguageCode = "vi";
+        vietnameCanvasGroup.alpha = 1f;
+        englishCanvasGroup.alpha = 0.3f;
     }
 
     private void ClickEnglishButton()
     {
         I2.Loc.LocalizationManager.CurrentLanguageCode = "en";
+        vietnameCanvasGroup.alpha = 0.3f;
+        englishCanvasGroup.alpha = 1f;
     }
 
     private void DefaultMain()
@@ -140,17 +191,19 @@ public class PauseSettingPanel : MonoBehaviour
     private void ClickRemuseButton()
     {
         UIManager.Instance.OnResumeGame();
+        Close();
     }    
 
     private void ClickHomeButton()
     {
         Time.timeScale = 1f;
+
 #if UNITY_EDITOR
         SceneManager.LoadScene("TitleScene");
 #else
         SceneManager.LoadScene("HomeScene");
 #endif
-    }    
+    }
 
     private void ClickControlDirectButton()
     {
@@ -202,15 +255,20 @@ public class PauseSettingPanel : MonoBehaviour
         if(moveMode == 0)
         {
             //lam sang direct,mo touch
-            controlDirectButton.gameObject.GetComponent<CanvasGroup>().alpha = 1f;
-            controlTouchButton.gameObject.GetComponent <CanvasGroup>().alpha = 0.5f;
+
+            controlDirectCanvasGroup.alpha = 1f;
+            controlTouchCanvasGroup.alpha = 0.5f;
         }
         else//moveMode =1 
         {
             //lam mo direct ,sang touch
-            controlDirectButton.gameObject.GetComponent<CanvasGroup>().alpha = 0.5f;
-            controlTouchButton.gameObject.GetComponent<CanvasGroup>().alpha = 1f;
-        }    
-    }    
 
+            controlDirectCanvasGroup.alpha = 0.5f;
+            controlTouchCanvasGroup.alpha = 1f;
+        }    
+    }
+    protected override void OnCompleteShow()
+    {
+        Time.timeScale = 0f;
+    }
 }

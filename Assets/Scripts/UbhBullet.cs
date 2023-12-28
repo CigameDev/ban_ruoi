@@ -4,13 +4,16 @@ using UnityEngine;
 
 public class UbhBullet : UbhMonoBehaviour
 {
+	public float dmgMultiply = 1f;
+	public float power;
+
 	public bool _Shooting
 	{
 		get;
 		private set;
 	}
 
-	private void OnDisable()
+	protected virtual void OnDisable()
 	{
 		StopAllCoroutines();
 		base.transform.ResetPosition();

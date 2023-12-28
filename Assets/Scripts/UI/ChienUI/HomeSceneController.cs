@@ -1,6 +1,7 @@
 using Game02ToolEditor;
 using System.Collections;
 using System.Collections.Generic;
+using ScriptableObjectArchitecture;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -18,6 +19,7 @@ public class HomeSceneController : MonoBehaviour
     [SerializeField] Sprite lockSprite;
     [SerializeField] ScrollRect scrollRect;//dieu chinh vi tri ban dau hien thi cua scrollview
     [SerializeField] DataConfigArrow dataConfigArrow;
+    [SerializeField] GameEvent eventCommandShowBlockInput;
 
     private int allMap ; //tong so map,sau nay se load du lieu o cho khac
     private int currentMap ;//map hien tai
@@ -32,12 +34,12 @@ public class HomeSceneController : MonoBehaviour
         allMap = DataPlayer.alldata.allMap;
         mapUnlocked = DataPlayer.alldata.mapUnlocked;
         currentMap = mapUnlocked;
-      
     }
     
     private void Start()
     {
         playButton.onClick.AddListener(ClickPlayButton);
+        Time.timeScale = 1f;
 
         //StartCoroutine(WaitMapLoaded());
 
@@ -71,11 +73,17 @@ public class HomeSceneController : MonoBehaviour
 
     }
 
-    private void ClickPlayButton()
+    public void ClickPlayButton()
     {
+        PlayGame();
+    }
+
+    public void PlayGame()
+    {
+        eventCommandShowBlockInput?.Raise();
         //chuyen scene
         SceneManager.LoadScene("GamePlay");
-    }    
+    }
 
     private void SpawnItemLevel(Maps maps)
     {

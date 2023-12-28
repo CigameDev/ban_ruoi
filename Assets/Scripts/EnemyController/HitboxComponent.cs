@@ -7,9 +7,11 @@ using UnityEngine;
 public class HitboxComponent : MonoBehaviour
 {
     [SerializeField] string nameHitbox;
-    [SerializeField] Color hitColor;
+    [SerializeField] Color hitColor = Color.white;
     [SerializeField] float timeChangeColor;
+    float countDownChangeColor = 0.5f;
 
+    private float lastTimeHitBullet;
     private SkeletonAnimation ske;
     private List<Slot> slots = new();
     private Coroutine coroutine;
@@ -17,6 +19,7 @@ public class HitboxComponent : MonoBehaviour
     private void Awake()
     {
         ske = GetComponentInParent<SkeletonAnimation>();
+        lastTimeHitBullet = Time.time;
     }
 
     private void Start()
@@ -38,6 +41,8 @@ public class HitboxComponent : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D col)
     {
+        if (Time.time - lastTimeHitBullet < countDownChangeColor) return;
+        lastTimeHitBullet = Time.time;
         if(col.CompareTag("PlayerBullet") || col.CompareTag("Blast") || col.CompareTag("Orbit") ||col.CompareTag("Missile") ||col.CompareTag("Player"))
         {
             if(coroutine != null)

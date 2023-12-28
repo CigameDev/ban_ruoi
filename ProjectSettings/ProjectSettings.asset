@@ -135,7 +135,11 @@ PlayerSettings:
     16:9: 1
     Others: 1
   bundleVersion: 0.1.1
-  preloadedAssets: []
+  preloadedAssets:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   metroInputSource: 0
   wsaTransparentSwapchain: 0
   m_HolographicPauseOnTrackingLoss: 1
@@ -164,7 +168,7 @@ PlayerSettings:
   overrideDefaultApplicationIdentifier: 1
   AndroidBundleVersionCode: 1
   AndroidMinSdkVersion: 22
-  AndroidTargetSdkVersion: 0
+  AndroidTargetSdkVersion: 33
   AndroidPreferredInstallLocation: 1
   aotOptions: 
   stripEngineCode: 1
@@ -250,15 +254,15 @@ PlayerSettings:
   AndroidTargetDevices: 0
   AndroidSplashScreenScale: 0
   androidSplashScreen: {fileID: 0}
-  AndroidKeystoreName: '{inproject}: user.keystore'
-  AndroidKeyaliasName: archergame/game002
+  AndroidKeystoreName: '{inproject}: keytest.keystore'
+  AndroidKeyaliasName: 
   AndroidBuildApkPerCpuArchitecture: 0
   AndroidTVCompatibility: 0
   AndroidIsGame: 1
   AndroidEnableTango: 0
   androidEnableBanner: 1
   androidUseLowAccuracyLocation: 0
-  androidUseCustomKeystore: 1
+  androidUseCustomKeystore: 0
   m_AndroidBanners:
   - width: 320
     height: 180
@@ -759,22 +763,23 @@ PlayerSettings:
   webGLThreadsSupport: 0
   webGLDecompressionFallback: 0
   scriptingDefineSymbols:
-    Android: TextMeshPro;OOTII_MD;ODIN_INSPECTOR;ODIN_INSPECTOR_3;ODIN_INSPECTOR_3_1;LEGACY_INPUT_MANAGER
-    CloudRendering: TextMeshPro;LEGACY_INPUT_MANAGER
-    EmbeddedLinux: TextMeshPro;LEGACY_INPUT_MANAGER
+    Android: TextMeshPro;OOTII_MD;ODIN_INSPECTOR;ODIN_INSPECTOR_3;ODIN_INSPECTOR_3_1;LEGACY_INPUT_MANAGER;UNITY_VISUAL_SCRIPTING;DISABLED_FIREBASE
+    CloudRendering: TextMeshPro;LEGACY_INPUT_MANAGER;UNITY_VISUAL_SCRIPTING
+    EmbeddedLinux: TextMeshPro;LEGACY_INPUT_MANAGER;UNITY_VISUAL_SCRIPTING
     GameCoreScarlett: LEGACY_INPUT_MANAGER
     GameCoreXboxOne: TextMeshPro;LEGACY_INPUT_MANAGER
     Lumin: TextMeshPro;LEGACY_INPUT_MANAGER
-    Nintendo Switch: TextMeshPro;LEGACY_INPUT_MANAGER
-    PS4: TextMeshPro;LEGACY_INPUT_MANAGER
+    Nintendo Switch: TextMeshPro;LEGACY_INPUT_MANAGER;UNITY_VISUAL_SCRIPTING
+    PS4: TextMeshPro;LEGACY_INPUT_MANAGER;UNITY_VISUAL_SCRIPTING
     PS5: TextMeshPro;LEGACY_INPUT_MANAGER
+    Server: UNITY_VISUAL_SCRIPTING
     Stadia: TextMeshPro;LEGACY_INPUT_MANAGER
-    Standalone: OOTII_MD;TextMeshPro;ODIN_INSPECTOR;ODIN_INSPECTOR_3;ODIN_INSPECTOR_3_1;LEGACY_INPUT_MANAGER
-    WebGL: TextMeshPro;LEGACY_INPUT_MANAGER
-    Windows Store Apps: TextMeshPro;LEGACY_INPUT_MANAGER
-    XboxOne: TextMeshPro;LEGACY_INPUT_MANAGER
-    iPhone: TextMeshPro;LEGACY_INPUT_MANAGER
-    tvOS: TextMeshPro;LEGACY_INPUT_MANAGER
+    Standalone: OOTII_MD;TextMeshPro;ODIN_INSPECTOR;ODIN_INSPECTOR_3;ODIN_INSPECTOR_3_1;LEGACY_INPUT_MANAGER;UNITY_VISUAL_SCRIPTING
+    WebGL: TextMeshPro;LEGACY_INPUT_MANAGER;UNITY_VISUAL_SCRIPTING
+    Windows Store Apps: TextMeshPro;LEGACY_INPUT_MANAGER;UNITY_VISUAL_SCRIPTING
+    XboxOne: TextMeshPro;LEGACY_INPUT_MANAGER;UNITY_VISUAL_SCRIPTING
+    iPhone: TextMeshPro;LEGACY_INPUT_MANAGER;UNITY_VISUAL_SCRIPTING
+    tvOS: TextMeshPro;LEGACY_INPUT_MANAGER;UNITY_VISUAL_SCRIPTING
   additionalCompilerArguments: {}
   platformArchitecture: {}
   scriptingBackend:

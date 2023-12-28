@@ -14,12 +14,15 @@ public class PlayPanel : MonoBehaviour
     [SerializeField] TMP_Text levelText;
     [SerializeField] CardPanel cardPanel;
     [SerializeField] TMP_Text txtFps;
+     private float expIncreaseTime = 0.5f;
 
     private List<ExpConfig> listExps;
     private float curExp = 0;
     private float remainExp = 0;
     private float level = 1;
     private int lastWaveIndex;
+ 
+
 
     public float updateInterval = 0.5f;
 
@@ -34,7 +37,7 @@ public class PlayPanel : MonoBehaviour
         listExps = dataExp.listExpConfig;
         if (GameServiceManager.Instance.isResumeGame)
         {
-            StartCoroutine("LoadData");
+            StartCoroutine(LoadData());
         }
     }
 
@@ -93,13 +96,14 @@ public class PlayPanel : MonoBehaviour
             waveIndex = lastWaveIndex;
             expConfig = listExps.Find(e => e.wave == waveIndex && e.level == mapIndex); // for endless play
         }
+        Debug.Log($"update exp {waveIndex} {remainExp} {expConfig.wave} {expConfig.expReward}");
         if (expConfig != null && expConfig.expReward + remainExp >= 1000)
         {
             lastWaveIndex = waveIndex;
             curExp += expConfig.expReward;
             remainExp = (expConfig.expReward + remainExp) % 1000;
             var time = (int)Math.Floor((expConfig.expReward + remainExp) / 1000);
-            sliderExp.DOValue(1, 2.5f).SetLoops(time - 1 > -1 ? time - 1 : 0).OnComplete(() => {
+            sliderExp.DOValue(1, expIncreaseTime).SetLoops(time - 1 > -1 ? time - 1 : 0).OnComplete(() => {
 
                 TweenRemain(true);
             });
@@ -134,7 +138,7 @@ public class PlayPanel : MonoBehaviour
         }
         else
         {
-            sliderExp.DOValue(remainExp / 1000, 1f).OnComplete(()=>
+            sliderExp.DOValue(remainExp / 1000, expIncreaseTime).OnComplete(()=>
             {
                 if (!levelUp)
                 {

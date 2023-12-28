@@ -26,6 +26,7 @@ public class AbilityItem
     public int id;
     public string name;
     public string sprite;
+    [ES3NonSerializable]
     public Sprite imageSprite;
     public string description;
     public int[] requiredId;

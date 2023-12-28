@@ -18,8 +18,8 @@ MonoBehaviour:
     prefab: {fileID: 1790484075533382497, guid: 8f6d5f50b8847d64b81d64e0f4df963a, type: 3}
     avatar: {fileID: 0}
     isBoss: 1
-    hp: 1500
-    damage: 1
+    hp: 12000
+    damage: 35
     enemyType: 4
     enemyRank: 4
     moveAreaStart: {x: -2.5, y: 2.5, z: 0}
@@ -32,7 +32,7 @@ MonoBehaviour:
     listAtkParterns:
     - id: 1
       parternName: Dragon breath
-      offTime: 6
+      offTime: 2
       hpThreshHold: 1
       Weight: 3
       prefab: {fileID: 6706012494411620875, guid: 31622bd096263aa43a9c9b53fbebadac, type: 3}
@@ -55,6 +55,7 @@ MonoBehaviour:
         laserSweapStartAngle: -45
         laserSweapEndAngle: 15
       hpMul: 0
+      dmgMul: 0
     - id: 3
       parternName: Rocket barrage
       offTime: 3
@@ -80,6 +81,7 @@ MonoBehaviour:
         laserSweapStartAngle: -45
         laserSweapEndAngle: 15
       hpMul: 0
+      dmgMul: 0
     - id: 4
       parternName: Bullet blossom
       offTime: 6
@@ -105,6 +107,7 @@ MonoBehaviour:
         laserSweapStartAngle: -45
         laserSweapEndAngle: 15
       hpMul: 0
+      dmgMul: 0
     - id: 2
       parternName: Wing sword
       offTime: 15
@@ -130,6 +133,7 @@ MonoBehaviour:
         laserSweapStartAngle: -45
         laserSweapEndAngle: 15
       hpMul: 0
+      dmgMul: 0
     listPhases: []
     recoverHPMultiply: 0.5
   - id: 1
@@ -137,8 +141,8 @@ MonoBehaviour:
     prefab: {fileID: 1790484075533382497, guid: 2073d46ff332a024bbdc51cddc5b2210, type: 3}
     avatar: {fileID: 0}
     isBoss: 1
-    hp: 300
-    damage: 1
+    hp: 15000
+    damage: 50
     enemyType: 4
     enemyRank: 4
     moveAreaStart: {x: -2.5, y: 2.5, z: 0}
@@ -173,7 +177,8 @@ MonoBehaviour:
         laserSweapSpeed: 0
         laserSweapStartAngle: -45
         laserSweapEndAngle: 15
-      hpMul: 10
+      hpMul: 1
+      dmgMul: 0
     - id: 2
       parternName: Spiral wave
       offTime: 10
@@ -199,6 +204,7 @@ MonoBehaviour:
         laserSweapStartAngle: -45
         laserSweapEndAngle: 15
       hpMul: 0
+      dmgMul: 0
     - id: 3
       parternName: Psy wave
       offTime: 10
@@ -224,6 +230,7 @@ MonoBehaviour:
         laserSweapStartAngle: -45
         laserSweapEndAngle: 15
       hpMul: 0
+      dmgMul: 0
     - id: 4
       parternName: Summon swarm
       offTime: 10
@@ -248,188 +255,17 @@ MonoBehaviour:
         laserSweapSpeed: 0
         laserSweapStartAngle: -45
         laserSweapEndAngle: 15
-      hpMul: 3.5
+      hpMul: 1
+      dmgMul: 0
     listPhases: []
-    recoverHPMultiply: 0.5
-  - id: 3
-    name: 'Boss 1- Laser eye  '
-    prefab: {fileID: 1790484075533382497, guid: 988adfd3f20c7e94794eb40be9dafe7b, type: 3}
-    avatar: {fileID: 0}
-    isBoss: 1
-    hp: 350
-    damage: 1
-    enemyType: 4
-    enemyRank: 4
-    moveAreaStart: {x: -2.5, y: 2.5, z: 0}
-    moveAreaEnd: {x: 2.5, y: 0, z: 0}
-    moveMin: 0.5
-    moveMax: 2
-    moveDuration: 1
-    moveDelayMin: 0.5
-    moveDelayMax: 2
-    listAtkParterns:
-    - id: 1
-      parternName: Sonic wave
-      offTime: 5
-      hpThreshHold: 100
-      Weight: 1
-      prefab: {fileID: 703333476414106933, guid: bf159d9799fbb3d4b88f72a7de35059c, type: 3}
-      phase: 0
-      aming: 0
-      shotCtrlSetting:
-        delayAfterShot: 0
-        bulletNumb: 35
-        bulletSpeed: 3
-        repeat: 0
-        delayBetweenWave: 0
-        wayNum: 7
-        betweenAngle: 0
-        shiftAngle: 2
-        dmgMultiply: 1
-        missileSpeed: 0
-        aimTime: 0
-        laserDuration: 0
-        laserSweapSpeed: 0
-        laserSweapStartAngle: -45
-        laserSweapEndAngle: 15
-      hpMul: 0
-    - id: 2
-      parternName: Laser beam
-      offTime: 5
-      hpThreshHold: 100
-      Weight: 1
-      prefab: {fileID: 703333476414106933, guid: 1ac1fd4d1ec8a384181b00a8355f42f7, type: 3}
-      phase: 0
-      aming: 0
-      shotCtrlSetting:
-        delayAfterShot: 1
-        bulletNumb: 1
-        bulletSpeed: 1
-        repeat: 0
-        delayBetweenWave: 0
-        wayNum: 1
-        betweenAngle: 0
-        shiftAngle: 0
-        dmgMultiply: 0.5
-        missileSpeed: 0
-        aimTime: 1.5
-        laserDuration: 0.5
-        laserSweapSpeed: 0
-        laserSweapStartAngle: -45
-        laserSweapEndAngle: 15
-      hpMul: 0
-    - id: 3
-      parternName: Laser shoot
-      offTime: 30
-      hpThreshHold: 100
-      Weight: 5
-      prefab: {fileID: 703333476414106933, guid: 1caf9463b3498c34fb8c34ef0f42af7d, type: 3}
-      phase: 0
-      aming: 1
-      shotCtrlSetting:
-        delayAfterShot: 1
-        bulletNumb: 1
-        bulletSpeed: 10
-        repeat: 0
-        delayBetweenWave: 0
-        wayNum: 1
-        betweenAngle: 0
-        shiftAngle: 0
-        dmgMultiply: 0.5
-        missileSpeed: 0
-        aimTime: 0.7
-        laserDuration: 0.3
-        laserSweapSpeed: 0
-        laserSweapStartAngle: -45
-        laserSweapEndAngle: 15
-      hpMul: 0
-    - id: 1
-      parternName: Dash and chop
-      offTime: 40
-      hpThreshHold: 50
-      Weight: 3
-      prefab: {fileID: 703333476414106933, guid: 38597b000660b8945ab5151626915b9c, type: 3}
-      phase: 1
-      aming: 1
-      shotCtrlSetting:
-        delayAfterShot: 1
-        bulletNumb: 1
-        bulletSpeed: 10
-        repeat: 0
-        delayBetweenWave: 0
-        wayNum: 0
-        betweenAngle: 0
-        shiftAngle: 0
-        dmgMultiply: 1
-        missileSpeed: 0
-        aimTime: 0.7
-        laserDuration: 0.3
-        laserSweapSpeed: 0
-        laserSweapStartAngle: -45
-        laserSweapEndAngle: 15
-      hpMul: 0
-    - id: 2
-      parternName: Laser sweap
-      offTime: 15
-      hpThreshHold: 50
-      Weight: 3
-      prefab: {fileID: 703333476414106933, guid: e22c2d3aa8d16b547a7c8a733b08fa13, type: 3}
-      phase: 1
-      aming: 0
-      shotCtrlSetting:
-        delayAfterShot: 1
-        bulletNumb: 1
-        bulletSpeed: 2
-        repeat: 2
-        delayBetweenWave: 0.5
-        wayNum: 0
-        betweenAngle: 0
-        shiftAngle: 0
-        dmgMultiply: 0.5
-        missileSpeed: 0
-        aimTime: 0.7
-        laserDuration: 0.3
-        laserSweapSpeed: 0
-        laserSweapStartAngle: -45
-        laserSweapEndAngle: 15
-      hpMul: 0
-    - id: 3
-      parternName: Scream
-      offTime: 5
-      hpThreshHold: 50
-      Weight: 3
-      prefab: {fileID: 703333476414106933, guid: 2d5becc226ae83e47bdee60f345ce652, type: 3}
-      phase: 1
-      aming: 0
-      shotCtrlSetting:
-        delayAfterShot: 1
-        bulletNumb: 20
-        bulletSpeed: 5
-        repeat: 0
-        delayBetweenWave: 0
-        wayNum: 20
-        betweenAngle: 20
-        shiftAngle: 0
-        dmgMultiply: 1
-        missileSpeed: 0
-        aimTime: 0
-        laserDuration: 0
-        laserSweapSpeed: 0
-        laserSweapStartAngle: -45
-        laserSweapEndAngle: 15
-      hpMul: 0
-    listPhases:
-    - phase: 1
-      hpThreshold: 0.5
-      sprite: {fileID: 0}
     recoverHPMultiply: 0.5
   - id: 2
     name: 'Boss 1b - Laser eye 2 '
     prefab: {fileID: 1790484075533382497, guid: 4d5692d06cdc1e24a8353d965a0281e4, type: 3}
     avatar: {fileID: 0}
     isBoss: 1
-    hp: 500
-    damage: 1
+    hp: 50000
+    damage: 100
     enemyType: 4
     enemyRank: 4
     moveAreaStart: {x: -2.5, y: 2.5, z: 0}
@@ -465,6 +301,7 @@ MonoBehaviour:
         laserSweapStartAngle: -45
         laserSweapEndAngle: 15
       hpMul: 0
+      dmgMul: 0
     - id: 2
       parternName: Laser beam
       offTime: 5
@@ -490,6 +327,7 @@ MonoBehaviour:
         laserSweapStartAngle: -45
         laserSweapEndAngle: 15
       hpMul: 0
+      dmgMul: 0
     - id: 3
       parternName: Laser shoot
       offTime: 30
@@ -515,6 +353,7 @@ MonoBehaviour:
         laserSweapStartAngle: -45
         laserSweapEndAngle: 15
       hpMul: 0
+      dmgMul: 0
     - id: 1
       parternName: Dash and chop
       offTime: 3
@@ -540,6 +379,7 @@ MonoBehaviour:
         laserSweapStartAngle: -45
         laserSweapEndAngle: 15
       hpMul: 0
+      dmgMul: 0
     - id: 2
       parternName: Laser sweap
       offTime: 15
@@ -565,6 +405,7 @@ MonoBehaviour:
         laserSweapStartAngle: -45
         laserSweapEndAngle: 15
       hpMul: 0
+      dmgMul: 0
     - id: 3
       parternName: Scream
       offTime: 5
@@ -590,6 +431,7 @@ MonoBehaviour:
         laserSweapStartAngle: -45
         laserSweapEndAngle: 15
       hpMul: 0
+      dmgMul: 0
     listPhases:
     - phase: 1
       hpThreshold: 0.5

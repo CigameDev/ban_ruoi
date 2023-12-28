@@ -38,15 +38,17 @@ public class ActionRotate : Action
 
     private void Rotate()
     {
-        var targetTransform = UbhUtil.GetTransformFromTagName(tagetTagName);
-        var angle = UbhUtil.GetAngleFromTwoPosition(bossController.transform, targetTransform, UbhUtil.AXIS.X_AND_Y);
-        var target = new Vector3(0, 0, angle - 180);
-        if (reset)
-        {
-            target = Vector3.zero;
-        }
-        bossController.gameObject.transform.DORotate(target, rotateDuration).OnComplete(() => { finishRotate = true; });
+        //var targetTransform = UbhUtil.GetTransformFromTagName(tagetTagName);
+        //var angle = UbhUtil.GetAngleFromTwoPosition(bossController.transform, targetTransform, UbhUtil.AXIS.X_AND_Y);
+        //var target = new Vector3(0, 0, angle - 180);
+        //if (reset)
+        //{
+        //    target = Vector3.zero;
+        //}
+        bossController.gameObject.transform.DORotate(Vector3.zero, rotateDuration).OnComplete(() => { finishRotate = true; });
         bossController.ResetSkePosition();
+
+        
     }
 
    

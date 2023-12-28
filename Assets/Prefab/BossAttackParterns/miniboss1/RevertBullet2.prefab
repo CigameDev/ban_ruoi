@@ -75,9 +75,9 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 2
+  m_SortingLayerID: -1361175411
+  m_SortingLayer: 10
+  m_SortingOrder: 15
   m_Sprite: {fileID: 21300000, guid: 0108e5d5f9a8422bb64e9f0041ce9929, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -153,9 +153,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7834b2b91b0ff4a4189299dda8cb2490, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  returnTime: 1.5
-  returnSpeed: -1
-  startReturnTime: 0.8
+  returnTime: 0
+  returnSpeed: 0
+  startReturnTime: 0
   particle: {fileID: 0}
 --- !u!1001 &8366718887358143338
 PrefabInstance:
@@ -289,12 +289,28 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 19951098, guid: 4b21d8abf8d26b449b109c8edb5cc78a, type: 3}
+      propertyPath: m_SortingLayer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 19951098, guid: 4b21d8abf8d26b449b109c8edb5cc78a, type: 3}
+      propertyPath: m_SortingLayerID
+      value: -1361175411
+      objectReference: {fileID: 0}
+    - target: {fileID: 19951098, guid: 4b21d8abf8d26b449b109c8edb5cc78a, type: 3}
       propertyPath: m_RenderAlignment
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 19958484, guid: 4b21d8abf8d26b449b109c8edb5cc78a, type: 3}
       propertyPath: m_Flip.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 19958484, guid: 4b21d8abf8d26b449b109c8edb5cc78a, type: 3}
+      propertyPath: m_SortingLayer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 19958484, guid: 4b21d8abf8d26b449b109c8edb5cc78a, type: 3}
+      propertyPath: m_SortingLayerID
+      value: -1361175411
       objectReference: {fileID: 0}
     - target: {fileID: 19958484, guid: 4b21d8abf8d26b449b109c8edb5cc78a, type: 3}
       propertyPath: m_RenderAlignment

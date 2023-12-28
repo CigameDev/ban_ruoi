@@ -154,6 +154,7 @@ public class ShotLaserAim : UbhLinearShot, ILaserConfig
 				bullet.transform.SetParent(transform);
 				var laser = bullet.GetComponent<LaserReflect>();
 				laser.transform.SetEulerAnglesZ(_Angle);
+				laser.UpdatePower(ShotCtrl.power);
 				yield return new WaitForEndOfFrame();
 				laser.gameObject.SetActive(true);
 				//laser.actvieLaser();

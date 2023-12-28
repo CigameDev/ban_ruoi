@@ -97,12 +97,24 @@ namespace EmeraldPowder.CameraScaler
                     break;
 
                 case WorkingMode.MatchWidthOrHeight:
-                    float vSize = initialSize;
+                    /*float vSize = initialSize;
                     float hSize = initialSize * (targetAspect / componentCamera.aspect);
                     float vLog = Mathf.Log(vSize, 2);
                     float hLog = Mathf.Log(hSize, 2);
                     float logWeightedAverage = Mathf.Lerp(hLog, vLog, MatchWidthOrHeight);
-                    componentCamera.orthographicSize = Mathf.Pow(2, logWeightedAverage) / cameraZoom;
+                    componentCamera.orthographicSize = Mathf.Pow(2, logWeightedAverage) / cameraZoom;*/
+
+                    float multipleRatio = 1;
+                    if (componentCamera.aspect < targetAspect)
+                    {
+                        multipleRatio = Screen.height / ReferenceResolution.y;
+                    }
+                    else if (componentCamera.aspect > targetAspect)
+                    {
+                        multipleRatio = Screen.width / ReferenceResolution.x;
+                    }
+
+                    if (multipleRatio > 1) Camera.main.orthographicSize = multipleRatio * initialSize;
                     break;
 
                 case WorkingMode.Expand:

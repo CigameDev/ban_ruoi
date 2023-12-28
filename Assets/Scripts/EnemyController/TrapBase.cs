@@ -27,10 +27,15 @@ public class TrapBase : MonoBehaviour
 
     protected void OnEnable()
     {
-        _Hp = maxHp;
         //speed += UnityEngine.Random.Range(-0.3f, 0.3f);
         scale = localScale * (1 + UnityEngine.Random.Range(-0.2f, 0.1f));
         this.gameObject.transform.localScale = Vector3.one * scale;
+    }
+
+    public void SetHP(float hp)
+    {
+        maxHp = hp;
+        _Hp = hp;
     }
 
     public void SetSpeed(float s)
@@ -57,17 +62,19 @@ public class TrapBase : MonoBehaviour
             {
                 VfxManager.instance.SpawnExplosionBulletPlayer(position);
                 shakeTimer = 1f;
-                BulletController component = c.GetComponent<BulletController>();
-                HitEnemy(component._Power);
+                //BulletController component = c.GetComponent<BulletController>();
+                var bulletPower = PlaneController.Instance.outputDamage;
+                HitEnemy(bulletPower);
             }
         }    
         else if(c.CompareTag("Blast"))
         {
-
+            HitEnemy(c.GetComponent<BlastEffect>()._Power);
         }    
         else if(c.CompareTag("Orbit"))
         {
-
+            var orbitEffect = c.GetComponent<OrbitEffect>();
+            HitEnemy(orbitEffect.GetBaseWeapon()._Power);
         }    
         else if(c.CompareTag("Missile"))
         {

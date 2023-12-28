@@ -12,11 +12,11 @@ public class EnemyIdle : EnemyState
         // Start animation
         var enemySettings = GameServiceManager.Instance.enemySettings;
         var moveSpeed = Random.Range(enemySettings.minMoveDuration, enemySettings.maxMoveDuration);
-        if(enemyController._waveData.moveVertical)
+        if (enemyController._waveData.moveVertical)
         {
             enemyController.transform.DOMoveY(enemyController.transform.position.y + enemySettings.moveOffsetVertical, moveSpeed).SetLoops(-1, LoopType.Yoyo);
         }
-        if(skeletonAnimation != null)
+        if (skeletonAnimation != null)
         {
             /*var animState = skeletonAnimation.AnimationState;
             animState.AddAnimation(0, "Idle", true, 0);*/

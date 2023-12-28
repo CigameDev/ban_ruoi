@@ -23,6 +23,8 @@ public class MissileWeapon : BaseWeapon, IWeapon
 
     private System.Random enemyRandom = new System.Random();
 
+    private WeaponSettings settings;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -53,6 +55,8 @@ public class MissileWeapon : BaseWeapon, IWeapon
             var bullet = GetBullet(planeController.transform.position + new Vector3(0, -0.25f, 0), planeController.transform.rotation) ;
             var missileEffect = bullet.GetComponent<MissileEffect>();
             missileEffect.SetWeaponEffect(weaponEffect);
+            missileEffect.UpdateDamage(settings.missleDmgMultiply);
+            missileEffect.UpdatePower();
             var missile = bullet.GetComponent<UbhBullet>();
             if(missile.TryGetComponent(out MissileProjectile missileProjectile))
             {
@@ -161,7 +165,7 @@ public class MissileWeapon : BaseWeapon, IWeapon
 
     private void ApplySettings()
     {
-        var settings = GameServiceManager.Instance.weaponSettings;
+        settings = GameServiceManager.Instance.weaponSettings;
         corrosiveCD = settings.missileCorrosiveCD;
         frozenCD = settings.missileFrozenCD;
         radiationCD = settings.missileRadiationCD;

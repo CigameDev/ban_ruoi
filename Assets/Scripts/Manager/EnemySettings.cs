@@ -22,4 +22,5 @@ public class EnemySettings : ScriptableObject
     [Header("Stats")]
     public float baseHP;
     public float baseDamage;
+    public float reInforcementTime = 1f;
 }

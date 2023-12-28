@@ -70,7 +70,7 @@ public class BaseEnemy : MonoBehaviour
         if (!gameObject.activeSelf) return;
         currentEffects.Add(WeaponEffect.Corrosive);
         dmgOvertime = 1f;
-        StartCoroutine("StartCorrosiveDmg");
+        //StartCoroutine("StartCorrosiveDmg");
         if(_spriteRenderer != null) _spriteRenderer.color = Color.green;
     }
 
@@ -80,7 +80,7 @@ public class BaseEnemy : MonoBehaviour
         while(_Hp > 0)
         {
             yield return new WaitForSeconds(1f);
-            _Hp -= dmgOvertime;
+           // _Hp -= dmgOvertime;
         }
     }
 

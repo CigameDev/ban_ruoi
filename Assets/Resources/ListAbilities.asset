@@ -288,7 +288,7 @@ MonoBehaviour:
     name: Atk Boost
     sprite: 
     imageSprite: {fileID: 21300000, guid: 6737bb936d2ef4245b63b507c0ae9390, type: 3}
-    description: "T\u0103ng 30% base dmg"
+    description: "T\u0103ng 20% base dmg"
     requiredId: 
     limit: 3
     unlockAt: 0
@@ -297,12 +297,14 @@ MonoBehaviour:
     abilityTag: 2
     nameCodeI2: AP_Atk_Boost
     atkPartern: 0
-    abilitiParams: []
+    abilitiParams:
+    - key: 4
+      valueAbilitiParams: 20
   - id: 20
     name: 'Atk Speed Boost '
     sprite: 
     imageSprite: {fileID: 21300000, guid: 3741fe9350d81cd40a25905046f18c73, type: 3}
-    description: "T\u0103ng 25% base atk speed"
+    description: "T\u0103ng 15% base atk speed"
     requiredId: 
     limit: 3
     unlockAt: 0
@@ -311,7 +313,9 @@ MonoBehaviour:
     abilityTag: 2
     nameCodeI2: 'AP_Atk_Speed_Boost '
     atkPartern: 0
-    abilitiParams: []
+    abilitiParams:
+    - key: 6
+      valueAbilitiParams: 15
   - id: 21
     name: Crit master
     sprite: 
@@ -372,7 +376,7 @@ MonoBehaviour:
   - id: 25
     name: Corrosive laser
     sprite: 
-    imageSprite: {fileID: 21300000, guid: 3dd69a03a5ca8574d881da57fba0da5d, type: 3}
+    imageSprite: {fileID: 21300000, guid: 79d58faab86a7f2459343330c54bb86f, type: 3}
     description: "M\u1ED7i X gi\xE2y, b\u1EAFn 1 tia laser th\u1EB3ng xuy\xEAn to\xE0n
       b\u1ED9, g\xE2y X% dmg v\xE0 hi\u1EC7u \u1EE9ng corrosive, tia laser c\xF3
       m\xE0u xanh l\xE1"
@@ -388,7 +392,7 @@ MonoBehaviour:
   - id: 26
     name: Frozen laser
     sprite: 
-    imageSprite: {fileID: 21300000, guid: 6a21b36f5fd2dc4438c1457c3c86f8eb, type: 3}
+    imageSprite: {fileID: 21300000, guid: 01e67ce5c4a3d0541b9e9be66e20315a, type: 3}
     description: "M\u1ED7i X gi\xE2y, b\u1EAFn 1 tia laser th\u1EB3ng xuy\xEAn to\xE0n
       b\u1ED9, g\xE2y X% dmg v\xE0 hi\u1EC7u \u1EE9ng frozne, tia laser c\xF3 m\xE0u
       xanh c\u1EE7a b\u0103ng"
@@ -404,7 +408,7 @@ MonoBehaviour:
   - id: 27
     name: Radiation laser
     sprite: 
-    imageSprite: {fileID: 21300000, guid: f0a373dbe56745244b89a69957116fa2, type: 3}
+    imageSprite: {fileID: 21300000, guid: 48cf137a07cb8fb48adc156e8945890e, type: 3}
     description: "M\u1ED7i X gi\xE2y, b\u1EAFn 1 tia laser th\u1EB3ng xuy\xEAn to\xE0n
       b\u1ED9, g\xE2y X% dmg v\xE0 hi\u1EC7u \u1EE9ng burn, tia laser c\xF3 m\xE0u
       \u0111\u1ECF"
@@ -420,7 +424,7 @@ MonoBehaviour:
   - id: 28
     name: Electric laser
     sprite: 
-    imageSprite: {fileID: 21300000, guid: 4909d87cad2107f4889d541af1720c6e, type: 3}
+    imageSprite: {fileID: 21300000, guid: 7485ee7f03c73314cbe4d679233504f2, type: 3}
     description: "M\u1ED7i X gi\xE2y, b\u1EAFn 1 tia laser th\u1EB3ng xuy\xEAn to\xE0n
       b\u1ED9, g\xE2y X% dmg v\xE0 hi\u1EC7u \u1EE9ng electric, tia laser c\xF3 m\xE0u
       v\xE0ng k\xE8m FX s\xE9t bao quanh"

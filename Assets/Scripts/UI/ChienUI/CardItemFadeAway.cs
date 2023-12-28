@@ -26,12 +26,12 @@ public class CardItemFadeAway : MonoBehaviour
     private void OnEnable()
     {
         canvasGroup.alpha = 1.0f;
-        Invoke(nameof(FadeAway), 1f);
+        Invoke(nameof(FadeAway), 0.5f);
     }
 
     public void FadeAway()
     {
-        canvasGroup.DOFade(0f, 1f).OnComplete(() =>
+        canvasGroup.DOFade(0f, 0.5f).OnComplete(() =>
         {
             this.gameObject.SetActive(false);
         });

@@ -1,6 +1,6 @@
 {
 "skeleton": {
-	"hash": "RE2hfTJe1Ok",
+	"hash": "zDnfmh2kiUQ",
 	"spine": "4.1.24",
 	"x": -120.25,
 	"y": -120.25,
@@ -56,7 +56,8 @@
 	{ "name": "R_Forearm_11", "bone": "R_Forearm_11", "dark": "000000", "attachment": "R_Forearm_11" },
 	{ "name": "L_Shell_12", "bone": "L_Shell_12", "dark": "000000", "attachment": "L_Shell_12" },
 	{ "name": "R_Shell_12", "bone": "R_Shell_12", "dark": "000000", "attachment": "R_Shell_12" },
-	{ "name": "Shell_11", "bone": "Shell_11", "dark": "000000", "attachment": "Shell_11" }
+	{ "name": "Shell_11", "bone": "Shell_11", "dark": "000000", "attachment": "Shell_11" },
+	{ "name": "EL001_Dead", "bone": "Y2" }
 ],
 "ik": [
 	{
@@ -81,6 +82,9 @@
 					"width": 270,
 					"height": 340
 				}
+			},
+			"EL001_Dead": {
+				"EL001_Dead": { "x": -26.5, "y": -40.99, "rotation": 10.89, "width": 960, "height": 960 }
 			},
 			"Eye_11": {
 				"Eye_11": {
@@ -753,6 +757,15 @@
 					{ "time": 0.3333, "light": "ffffff00", "dark": "ffffff" }
 				]
 			},
+			"EL001_Dead": {
+				"rgba": [
+					{ "time": 0.4, "color": "ffffffff" },
+					{ "time": 0.6, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "time": 0.3333, "name": "EL001_Dead" }
+				]
+			},
 			"Eye_11": {
 				"rgba2": [
 					{ "light": "ffffffff", "dark": "000000" },
@@ -911,11 +924,11 @@
 					{ "time": 0.1, "x": -23.2, "y": -27.84 },
 					{ "time": 0.2, "x": 34.8, "y": -30.16 },
 					{ "time": 0.4, "x": 11.6, "y": -20.88 },
-					{ "time": 0.5333, "x": 34.8, "y": -6.96 }
+					{ "time": 0.6, "x": 34.8, "y": -6.96 }
 				],
 				"scale": [
 					{ "time": 0.3333 },
-					{ "time": 0.5333, "x": 0.977, "y": 0.838 }
+					{ "time": 0.4, "x": 0.977, "y": 0.838 }
 				]
 			},
 			"L_Forearm_11": {
