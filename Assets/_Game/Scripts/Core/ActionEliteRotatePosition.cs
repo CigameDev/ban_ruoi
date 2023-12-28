@@ -51,7 +51,8 @@ namespace SpaceShip.Core
             var aimPos = targetTransform.position;
             if (radiusPos > 0)
             {
-                aimPos = FindAimPos2(aimPos);
+                // aimPos = FindAimPos2(aimPos);
+                aimPos = LogicUtils.FindRandomPosInsideCircleClampScreenSize(aimPos, radiusPos, offsetScreen);
             }
 
             targetPos.SetValue((Vector2)aimPos);
