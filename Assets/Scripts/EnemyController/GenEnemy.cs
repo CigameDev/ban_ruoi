@@ -10,6 +10,7 @@ using Newtonsoft.Json;
 using DG.Tweening;
 using Spine.Unity;
 using Unity.VisualScripting;
+using UnityExtensions;
 
 public class GenEnemy : MonoBehaviour
 {
@@ -132,6 +133,7 @@ public class GenEnemy : MonoBehaviour
 
 	public void CallSetupEnemy()
 	{
+		UIManager.Instance.ShowWaveCount(waveCount +1,_listWavesInMap.Count);
 		genEnemys = base.transform.root.GetComponentsInChildren<GenEnemy>();
 		/*if (PlayerPrefs.GetInt("Mode") == 0)
 		{
@@ -207,7 +209,6 @@ public class GenEnemy : MonoBehaviour
                 }
             }
 		}
-			
 	}
 
 	public WaveData SetPathsInWave()
@@ -291,7 +292,13 @@ public class GenEnemy : MonoBehaviour
 
 	private IEnumerator SetupEnemyPreview(PathInWave path)
 	{
-		yield return new WaitForSeconds(path.delayTime > 0? path.delayTime: 1f);
+		if(CanShowWarningWave(path))
+		{
+			UIManager.Instance.ShowWarningWave();
+		}	
+		
+
+        yield return new WaitForSeconds(path.delayTime > 0? path.delayTime: 1f);
 		int sumEnemy = 0;
 		var totalEnemy = path.totalEnemy;
 		//Debug.Log($"{waveData.id} path totalEnemy {path.totalEnemy} {waveCount} path.index-{path.index}");
@@ -301,8 +308,7 @@ public class GenEnemy : MonoBehaviour
 			sumEnemy += totalEnemy;
 		}
 		var enemyIndex = 0;
-        bool showWarningWave = false;
-
+     
         while (sumEnemy > 0)
 		{
 			if (totalEnemy > 0)
@@ -334,15 +340,9 @@ public class GenEnemy : MonoBehaviour
 					var toGridOffset = enemyCell.transform.position - pathData.points[pathData.points.Count - 1].position;
 					spawnPoint = pathData.points[0].position + toGridOffset;
 				}
+
 				if (pathData.points != null && pathData.points.Count > 0)
 				{
-					for(int i=0;i < pathData.points.Count;i++)
-					{
-						if (pathData.points[i].position.y <= 0f)
-						{
-							showWarningWave = true;
-;						}	
-					}	
 					
 					var enemyObj = prefab.Spawn(base.transform, spawnPoint);
 					if (path.isBoss)
@@ -407,7 +407,6 @@ public class GenEnemy : MonoBehaviour
         {
 			level++;
 			waveCount++;
-			Debug.Log("WaveCount " + waveCount);
 			Manager.Instance.saveData.waveId = waveCount;
 			//CallSetupEnemy();
 			ClearListPath();
@@ -417,10 +416,6 @@ public class GenEnemy : MonoBehaviour
 			StopCoroutine(StartCallReinforcement());
 			StopCoroutine(IdleSlowMoving());
 			MessageDispatcher.SendMessage(this, EventsMessages.PLAY_WAVE_END, level, 1f);
-            if (showWarningWave)
-            {
-                Debug.Log("show Warning wave");
-            }
         }
 	}
 
@@ -788,4 +783,13 @@ public class GenEnemy : MonoBehaviour
 		waveCount++;
 		Manager.Instance.saveData.waveId = waveCount;
 	}
+
+	public bool CanShowWarningWave(PathInWave path)
+	{
+        for (int i = 0; i < path.spawnPoints.Count; i++)
+        {
+            if (path.spawnPoints.ElementAt(i).Value.y < 1f) return true;
+        }
+        return false;
+	}	
 }

@@ -56,9 +56,13 @@ public class HitboxComponent : MonoBehaviour
     private IEnumerator ChangeColor()
     {
 
+        Color solidColor = new Color(hitColor.r, hitColor.g, hitColor.b, 0f);
+        //Color solidColor = Color.white;
+
         for (int i = 0; i < slots.Count; i++)
         {
             slots[i].SetColor(hitColor);
+            //slots[i].SetColor(solidColor);
         }
 
         yield return new WaitForSeconds(timeChangeColor);
