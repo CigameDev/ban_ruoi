@@ -93,11 +93,12 @@ public class RunAnimationAction : Action
         {
             isShooting = true;
             shooting.SetValue(true);
-            var linearLockOnShotRadius = bossController.curShotCtrl._ShotList[0]._ShotObj as UbhLinearLockOnShotRadius;
-            if (linearLockOnShotRadius is not null != null)
+            foreach (var shot in  bossController.curShotCtrl._ShotList)
             {
-                Debug.Log("Shot To Pos");
-                linearLockOnShotRadius.memoryPos = (Vector2)targetShotPos.GetValue();
+                if(shot._ShotObj is IReceiveTarget receiveTarget)
+                {
+                    receiveTarget.SetTarget((Vector2)targetShotPos.GetValue());
+                }
             }
             
             if (hasAimingPhase)

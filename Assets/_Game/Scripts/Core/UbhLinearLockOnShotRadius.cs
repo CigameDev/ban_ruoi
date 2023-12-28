@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace SpaceShip.Core
 {
-    public class UbhLinearLockOnShotRadius : UbhLinearLockOnShot
+    public class UbhLinearLockOnShotRadius : UbhLinearLockOnShot,IReceiveTarget
     {
         public float radius;
         public Vector3 memoryPos;
@@ -81,6 +81,11 @@ namespace SpaceShip.Core
                     component.SetTarget(memoryPos);
                 }
             }
+        }
+
+        public void SetTarget(Vector3 memoryPos)
+        {
+            this.memoryPos = memoryPos;
         }
     }
 
