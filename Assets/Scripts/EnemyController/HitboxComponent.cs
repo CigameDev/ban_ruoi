@@ -1,27 +1,52 @@
+using DG.Tweening;
 using Spine;
 using Spine.Unity;
 using System.Collections;
 using System.Collections.Generic;
+using TheraBytes.BetterUi;
 using UnityEngine;
 
 public class HitboxComponent : MonoBehaviour
 {
-    [SerializeField] string nameHitbox;
-    [SerializeField] Color hitColor = Color.white;
-    [SerializeField] float timeChangeColor;
-    float countDownChangeColor = 0.5f;
+    [SerializeField] Material defaultMaterial;
+    private Material hitMaterialOne;
+    private Material hitMaterialTwo;
+    [SerializeField] Color hitColorOne = new Color(1, 0.95f, 0, 1);
+    [SerializeField] Color hitColorTwo = new Color(1, 0.3764f, 0, 1);
 
+    [SerializeField] string nameHitbox;
+    [SerializeField] int hitDuration = 4;
+    [SerializeField] int coolDownDuration = 10;
+
+    float countDownChangeColor ;
     private float lastTimeHitBullet;
     private SkeletonAnimation ske;
     private List<Slot> slots = new();
     private Coroutine coroutine;
-
     private void Awake()
     {
         ske = GetComponentInParent<SkeletonAnimation>();
+        
         lastTimeHitBullet = Time.time;
+
+
+        countDownChangeColor = (hitDuration + coolDownDuration) * 1f / 60;
+        SetUpMaterial();
     }
 
+    private void SetUpMaterial()
+    {
+        Shader shader1 = Shader.Find("Spine/Skeleton Tint");
+        hitMaterialOne = new Material(defaultMaterial);
+        hitMaterialOne.shader = shader1;
+        hitMaterialOne.SetColor("_FillColor", hitColorOne);
+
+        Shader shader2 = Shader.Find("Spine/Skeleton Fill");
+        hitMaterialTwo = new Material(defaultMaterial);
+        hitMaterialTwo.shader = shader2;
+        hitMaterialTwo.SetColor("_FillColor", hitColorTwo);
+        hitMaterialTwo.SetFloat("_FillPhase", 0.6f);
+    }    
     private void Start()
     {
         GetSlot();
@@ -42,6 +67,7 @@ public class HitboxComponent : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D col)
     {
         if (Time.time - lastTimeHitBullet < countDownChangeColor) return;
+
         lastTimeHitBullet = Time.time;
         if(col.CompareTag("PlayerBullet") || col.CompareTag("Blast") || col.CompareTag("Orbit") ||col.CompareTag("Missile") ||col.CompareTag("Player"))
         {
@@ -55,21 +81,28 @@ public class HitboxComponent : MonoBehaviour
 
     private IEnumerator ChangeColor()
     {
+        DoChangeMaterial(hitMaterialOne);
 
-        Color solidColor = new Color(hitColor.r, hitColor.g, hitColor.b, 0f);
-        //Color solidColor = Color.white;
-
-        for (int i = 0; i < slots.Count; i++)
+        yield return new WaitForSeconds(1f *hitDuration / 60);
+        hitMaterialTwo.SetFloat("_FillPhase", 0.6f);
+        DoChangeMaterial(hitMaterialTwo);
+        for(int i =0; i < coolDownDuration;i++)
         {
-            slots[i].SetColor(hitColor);
-            //slots[i].SetColor(solidColor);
+            yield return new WaitForSeconds(1f / 60);
+
+            hitMaterialTwo.SetFloat("_FillPhase",0.6f*(1-(1f*i)/coolDownDuration));
         }
 
-        yield return new WaitForSeconds(timeChangeColor);
+        DoChangeMaterial(defaultMaterial);
+        coroutine = null;
+    }
 
-        for (int i = 0; i < slots.Count; i++)
+    private void DoChangeMaterial(Material material)
+    {
+        if (slots == null || slots.Count <= 0) return;
+        foreach (var s in slots)
         {
-            slots[i].SetColor(Color.white);
+            ske.CustomSlotMaterials[s] = material;
         }
     }
 }
