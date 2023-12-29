@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using System;
+using Sirenix.OdinInspector;
 
 public enum AbilityPiority
 {
@@ -21,23 +22,36 @@ public class ExpConfig
 
 [Serializable]
 
-public class AbilityItem
+public class AbilityItem : BaseGameData
 {
-    public int id;
-    public string name;
+    #if UNITY_EDITOR
+    public string Label => $"[{id} - {name}]";
+    #endif
+    [BoxGroup("Info")]
     public string sprite;
     [ES3NonSerializable]
+    [BoxGroup("Info")]
     public Sprite imageSprite;
+    [BoxGroup("Info")]
     public string description;
+    [BoxGroup("Config")]
     public int[] requiredId;
+    [BoxGroup("Config")]
     public int limit;
+    [BoxGroup("Config")]
     public int unlockAt;
+    [BoxGroup("Config")]
     public AbilityPiority piority;
+    [BoxGroup("Config")]
     public string tag;
+    [BoxGroup("Config")]
     public AbilityTags abilityTag;
+    [BoxGroup("Config")]
     public string nameCodeI2;
+    [BoxGroup("Config")]
     public PlaneAttackPartern atkPartern;
 
+    [BoxGroup("Config")]
     public List<AbilitiParams> abilitiParams;
 
 }
