@@ -29,6 +29,7 @@ MonoBehaviour:
     abilitiParams:
     - key: 8
       valueAbilitiParams: 20
+    statModifiers: []
   - id: 2
     name: Focus Pattern
     sprite: 
@@ -43,6 +44,7 @@ MonoBehaviour:
     nameCodeI2: AP_Focus_Pattern
     atkPartern: 2
     abilitiParams: []
+    statModifiers: []
   - id: 3
     name: Twist Pattern
     sprite: 
@@ -57,6 +59,7 @@ MonoBehaviour:
     nameCodeI2: AP_Twist_Pattern
     atkPartern: 3
     abilitiParams: []
+    statModifiers: []
   - id: 4
     name: Parralel Pattern
     sprite: 
@@ -71,6 +74,7 @@ MonoBehaviour:
     nameCodeI2: AP_Parralel_Pattern
     atkPartern: 4
     abilitiParams: []
+    statModifiers: []
   - id: 5
     name: Crossing Pattern
     sprite: 
@@ -85,6 +89,7 @@ MonoBehaviour:
     nameCodeI2: AP_Crossing Pattern
     atkPartern: 5
     abilitiParams: []
+    statModifiers: []
   - id: 6
     name: Gatling Pattern
     sprite: 
@@ -99,6 +104,7 @@ MonoBehaviour:
     nameCodeI2: AP_Gatling_Pattern
     atkPartern: 6
     abilitiParams: []
+    statModifiers: []
   - id: 7
     name: Shotgun Pattern
     sprite: 
@@ -113,6 +119,7 @@ MonoBehaviour:
     nameCodeI2: AP_Shotgun_Pattern
     atkPartern: 7
     abilitiParams: []
+    statModifiers: []
   - id: 8
     name: Laser Pattern
     sprite: 
@@ -127,6 +134,7 @@ MonoBehaviour:
     nameCodeI2: AP_Laser_Pattern
     atkPartern: 8
     abilitiParams: []
+    statModifiers: []
   - id: 9
     name: Blade Pattern
     sprite: 
@@ -141,6 +149,7 @@ MonoBehaviour:
     nameCodeI2: AP_Blade_Pattern
     atkPartern: 9
     abilitiParams: []
+    statModifiers: []
   - id: 0
     name: Pong Pattern
     sprite: 
@@ -155,6 +164,7 @@ MonoBehaviour:
     nameCodeI2: AP_Pong_Pattern
     atkPartern: 10
     abilitiParams: []
+    statModifiers: []
   - id: 11
     name: Bullet power
     sprite: 
@@ -169,6 +179,7 @@ MonoBehaviour:
     nameCodeI2: AP_Bullet_power
     atkPartern: 0
     abilitiParams: []
+    statModifiers: []
   - id: -1
     name: Revive
     sprite: 
@@ -185,6 +196,7 @@ MonoBehaviour:
     nameCodeI2: AP_Revive
     atkPartern: 0
     abilitiParams: []
+    statModifiers: []
   - id: -1
     name: Invincible
     sprite: 
@@ -202,6 +214,7 @@ MonoBehaviour:
     nameCodeI2: AP_Invincible
     atkPartern: 0
     abilitiParams: []
+    statModifiers: []
   - id: -1
     name: Side shoot
     sprite: 
@@ -217,6 +230,7 @@ MonoBehaviour:
     nameCodeI2: AP_Side_shoot
     atkPartern: 0
     abilitiParams: []
+    statModifiers: []
   - id: 15
     name: Radiant Blast
     sprite: 
@@ -234,6 +248,7 @@ MonoBehaviour:
     nameCodeI2: AP_Radiant_Blast
     atkPartern: 0
     abilitiParams: []
+    statModifiers: []
   - id: 16
     name: Ice Blast
     sprite: 
@@ -251,6 +266,7 @@ MonoBehaviour:
     nameCodeI2: AP_Ice_Blast
     atkPartern: 0
     abilitiParams: []
+    statModifiers: []
   - id: 17
     name: Corrosive Blast
     sprite: 
@@ -268,6 +284,7 @@ MonoBehaviour:
     nameCodeI2: AP_Corrosive_Blast
     atkPartern: 0
     abilitiParams: []
+    statModifiers: []
   - id: 18
     name: Electric Blast
     sprite: 
@@ -284,6 +301,7 @@ MonoBehaviour:
     nameCodeI2: AP_Electric_Blast
     atkPartern: 0
     abilitiParams: []
+    statModifiers: []
   - id: 19
     name: Atk Boost
     sprite: 
@@ -300,6 +318,10 @@ MonoBehaviour:
     abilitiParams:
     - key: 4
       valueAbilitiParams: 20
+    statModifiers:
+    - statType: 10
+      Value: 0.2
+      Type: 200
   - id: 20
     name: 'Atk Speed Boost '
     sprite: 
@@ -316,6 +338,7 @@ MonoBehaviour:
     abilitiParams:
     - key: 6
       valueAbilitiParams: 15
+    statModifiers: []
   - id: 21
     name: Crit master
     sprite: 
@@ -330,6 +353,13 @@ MonoBehaviour:
     nameCodeI2: AP_Crit_master
     atkPartern: 0
     abilitiParams: []
+    statModifiers:
+    - statType: 60
+      Value: 0.1
+      Type: 200
+    - statType: 70
+      Value: 0.3
+      Type: 200
   - id: -1
     name: Hp boost
     sprite: 
@@ -344,6 +374,10 @@ MonoBehaviour:
     nameCodeI2: AP_Hp_boost
     atkPartern: 0
     abilitiParams: []
+    statModifiers:
+    - statType: 30
+      Value: 0.2
+      Type: 200
   - id: 23
     name: Blood thirst
     sprite: 
@@ -359,6 +393,7 @@ MonoBehaviour:
     nameCodeI2: AP_Blood_thirst
     atkPartern: 0
     abilitiParams: []
+    statModifiers: []
   - id: -1
     name: 
     sprite: 
@@ -373,6 +408,7 @@ MonoBehaviour:
     nameCodeI2: 
     atkPartern: 0
     abilitiParams: []
+    statModifiers: []
   - id: 25
     name: Corrosive laser
     sprite: 
@@ -389,6 +425,7 @@ MonoBehaviour:
     nameCodeI2: AP_Corrosive_laser
     atkPartern: 0
     abilitiParams: []
+    statModifiers: []
   - id: 26
     name: Frozen laser
     sprite: 
@@ -405,6 +442,7 @@ MonoBehaviour:
     nameCodeI2: AP_Frozen_laser
     atkPartern: 0
     abilitiParams: []
+    statModifiers: []
   - id: 27
     name: Radiation laser
     sprite: 
@@ -421,6 +459,7 @@ MonoBehaviour:
     nameCodeI2: AP_Radiation_laser
     atkPartern: 0
     abilitiParams: []
+    statModifiers: []
   - id: 28
     name: Electric laser
     sprite: 
@@ -437,6 +476,7 @@ MonoBehaviour:
     nameCodeI2: AP_Electric_laser
     atkPartern: 0
     abilitiParams: []
+    statModifiers: []
   - id: 29
     name: Corrosive circle
     sprite: 
@@ -453,6 +493,7 @@ MonoBehaviour:
     nameCodeI2: AP_Corrosive_circle
     atkPartern: 0
     abilitiParams: []
+    statModifiers: []
   - id: 30
     name: Frozen circle
     sprite: 
@@ -469,6 +510,7 @@ MonoBehaviour:
     nameCodeI2: AP_Frozen_circle
     atkPartern: 0
     abilitiParams: []
+    statModifiers: []
   - id: 31
     name: Radiation circle
     sprite: 
@@ -485,6 +527,7 @@ MonoBehaviour:
     nameCodeI2: AP_Radiation_circle
     atkPartern: 0
     abilitiParams: []
+    statModifiers: []
   - id: 32
     name: ' Electric circle'
     sprite: 
@@ -501,6 +544,7 @@ MonoBehaviour:
     nameCodeI2: AP_Electric_circle
     atkPartern: 0
     abilitiParams: []
+    statModifiers: []
   - id: 0
     name: 
     sprite: 
@@ -515,6 +559,7 @@ MonoBehaviour:
     nameCodeI2: 
     atkPartern: 0
     abilitiParams: []
+    statModifiers: []
   - id: 0
     name: 
     sprite: 
@@ -529,6 +574,7 @@ MonoBehaviour:
     nameCodeI2: 
     atkPartern: 0
     abilitiParams: []
+    statModifiers: []
   - id: 0
     name: 
     sprite: 
@@ -543,6 +589,7 @@ MonoBehaviour:
     nameCodeI2: 
     atkPartern: 0
     abilitiParams: []
+    statModifiers: []
   - id: 0
     name: 
     sprite: 
@@ -557,6 +604,7 @@ MonoBehaviour:
     nameCodeI2: 
     atkPartern: 0
     abilitiParams: []
+    statModifiers: []
   - id: 0
     name: 
     sprite: 
@@ -571,6 +619,7 @@ MonoBehaviour:
     nameCodeI2: 
     atkPartern: 0
     abilitiParams: []
+    statModifiers: []
   - id: 0
     name: 
     sprite: 
@@ -585,6 +634,7 @@ MonoBehaviour:
     nameCodeI2: 
     atkPartern: 0
     abilitiParams: []
+    statModifiers: []
   - id: 0
     name: 
     sprite: 
@@ -599,6 +649,7 @@ MonoBehaviour:
     nameCodeI2: 
     atkPartern: 0
     abilitiParams: []
+    statModifiers: []
   - id: 0
     name: 
     sprite: 
@@ -613,6 +664,7 @@ MonoBehaviour:
     nameCodeI2: 
     atkPartern: 0
     abilitiParams: []
+    statModifiers: []
   - id: 0
     name: 
     sprite: 
@@ -627,6 +679,7 @@ MonoBehaviour:
     nameCodeI2: 
     atkPartern: 0
     abilitiParams: []
+    statModifiers: []
   - id: 0
     name: 
     sprite: 
@@ -641,6 +694,7 @@ MonoBehaviour:
     nameCodeI2: 
     atkPartern: 0
     abilitiParams: []
+    statModifiers: []
   - id: 0
     name: 
     sprite: 
@@ -655,6 +709,7 @@ MonoBehaviour:
     nameCodeI2: 
     atkPartern: 0
     abilitiParams: []
+    statModifiers: []
   - id: 0
     name: 
     sprite: 
@@ -669,6 +724,7 @@ MonoBehaviour:
     nameCodeI2: 
     atkPartern: 0
     abilitiParams: []
+    statModifiers: []
   - id: 0
     name: 
     sprite: 
@@ -683,6 +739,7 @@ MonoBehaviour:
     nameCodeI2: 
     atkPartern: 0
     abilitiParams: []
+    statModifiers: []
   - id: 0
     name: 
     sprite: 
@@ -697,6 +754,7 @@ MonoBehaviour:
     nameCodeI2: 
     atkPartern: 0
     abilitiParams: []
+    statModifiers: []
   - id: 0
     name: 
     sprite: 
@@ -711,6 +769,7 @@ MonoBehaviour:
     nameCodeI2: 
     atkPartern: 0
     abilitiParams: []
+    statModifiers: []
   - id: 0
     name: 
     sprite: 
@@ -725,6 +784,7 @@ MonoBehaviour:
     nameCodeI2: 
     atkPartern: 0
     abilitiParams: []
+    statModifiers: []
   - id: 0
     name: 
     sprite: 
@@ -739,6 +799,7 @@ MonoBehaviour:
     nameCodeI2: 
     atkPartern: 0
     abilitiParams: []
+    statModifiers: []
   - id: 0
     name: 
     sprite: 
@@ -753,6 +814,7 @@ MonoBehaviour:
     nameCodeI2: 
     atkPartern: 0
     abilitiParams: []
+    statModifiers: []
   - id: 0
     name: 
     sprite: 
@@ -767,6 +829,7 @@ MonoBehaviour:
     nameCodeI2: 
     atkPartern: 0
     abilitiParams: []
+    statModifiers: []
   - id: 0
     name: 
     sprite: 
@@ -781,6 +844,7 @@ MonoBehaviour:
     nameCodeI2: 
     atkPartern: 0
     abilitiParams: []
+    statModifiers: []
   - id: 0
     name: 
     sprite: 
@@ -795,6 +859,7 @@ MonoBehaviour:
     nameCodeI2: 
     atkPartern: 0
     abilitiParams: []
+    statModifiers: []
   - id: 0
     name: 
     sprite: 
@@ -809,6 +874,7 @@ MonoBehaviour:
     nameCodeI2: 
     atkPartern: 0
     abilitiParams: []
+    statModifiers: []
   - id: 0
     name: 
     sprite: 
@@ -823,6 +889,7 @@ MonoBehaviour:
     nameCodeI2: 
     atkPartern: 0
     abilitiParams: []
+    statModifiers: []
   - id: 0
     name: 
     sprite: 
@@ -837,6 +904,7 @@ MonoBehaviour:
     nameCodeI2: 
     atkPartern: 0
     abilitiParams: []
+    statModifiers: []
   - id: 0
     name: 
     sprite: 
@@ -851,6 +919,7 @@ MonoBehaviour:
     nameCodeI2: 
     atkPartern: 0
     abilitiParams: []
+    statModifiers: []
   - id: 0
     name: 
     sprite: 
@@ -865,6 +934,7 @@ MonoBehaviour:
     nameCodeI2: 
     atkPartern: 0
     abilitiParams: []
+    statModifiers: []
   - id: 59
     name: corrosive missile
     sprite: 
@@ -881,6 +951,7 @@ MonoBehaviour:
     nameCodeI2: AP_corrosive_missile
     atkPartern: 0
     abilitiParams: []
+    statModifiers: []
   - id: 60
     name: frozen missile
     sprite: 
@@ -897,6 +968,7 @@ MonoBehaviour:
     nameCodeI2: AP_frozen_missile
     atkPartern: 0
     abilitiParams: []
+    statModifiers: []
   - id: 61
     name: Radiation missile
     sprite: 
@@ -913,6 +985,7 @@ MonoBehaviour:
     nameCodeI2: AP_Radiation_missile
     atkPartern: 0
     abilitiParams: []
+    statModifiers: []
   - id: 62
     name: Electric missile
     sprite: 
@@ -929,3 +1002,4 @@ MonoBehaviour:
     nameCodeI2: AP_Electric_missile
     atkPartern: 0
     abilitiParams: []
+    statModifiers: []

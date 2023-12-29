@@ -28,9 +28,9 @@ public class CharacterStat
 		}
 	}
 
-	private List<StatModifier> listFlat;
-	private List<StatModifier> listPercentAdd;
-	private List<StatModifier> listPercentMul;
+	private List<StatModifier> listFlat = new();
+	private List<StatModifier> listPercentAdd = new();
+	private List<StatModifier> listPercentMul = new();
 
 	protected readonly List<StatModifier> statModifiers;
 	public readonly ReadOnlyCollection<StatModifier> StatModifiers;

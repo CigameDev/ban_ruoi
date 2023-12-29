@@ -75,8 +75,6 @@ public class EnemyController : BaseEnemy
 
 	private Tween doPathTween;
 
-	const float laneWidth = 5.625f;
-
 	private int _curFormation;
 
 	private List<Vector3> listPathLoop;
@@ -98,19 +96,9 @@ public class EnemyController : BaseEnemy
 
 	public BehaviorTree tree;
 
-	public event Action actionSpawned;
+	public CharacterEvents characterEvents;
 
-	public event Action actionHit;
-
-	public event Action actionDied;
-
-	public event Action actionDestroy;
-
-	public event Action actionMoving;
-
-	public event Action actionStoped;
-
-	public event Action actionAttacking;
+	public CharacterStatComponent characterStats;
 
 	private float shakeTimer = -1;
 
@@ -121,10 +109,13 @@ public class EnemyController : BaseEnemy
 	private Spine.Animation destroyAnim;
 	private string deadAnim;
 
-	private float reduceDamage = 0f;
 	private bool isDying;
 	private Shooter shootCtrl;
 	private float power;
+
+	public EnemyData enemyData;
+
+	private StatModifier damageReduceModifier;
 
 	private void Awake()
 	{
@@ -209,6 +200,7 @@ public class EnemyController : BaseEnemy
 		explosionBulletPlayer = Manager.Instance.curentImpackEnemyVfx;
 		SetDeadAnim();
 		StartCoroutine(CheckZombieObj());
+		characterEvents.ActionSpawned();
 	}
 
 	private void SetDeadAnim()
@@ -231,7 +223,7 @@ public class EnemyController : BaseEnemy
 
 	private void OnDisable()
 	{
-		reduceDamage = 0;
+		characterStats.RemoveBuff(damageReduceModifier);
 		base.transform.DOKill();
 
     }
@@ -287,7 +279,7 @@ public class EnemyController : BaseEnemy
 		{
 			//TakeEffect(c.GetComponent<MissileEffect>().weaponEffect);
 		}
-		actionHit?.Invoke();
+		characterEvents.ActionHit();
 	}
 
 
@@ -295,10 +287,7 @@ public class EnemyController : BaseEnemy
 	{
 		//if (_Hp <= 0) return;
 		if (dmgMultiplier > 0) power += power * dmgMultiplier;
-		if(reduceDamage > 0)
-        {
-			power *= 1 - reduceDamage;
-		}
+		power *= 1 - characterStats.stats[(int)StatType.damageReduce].Value;
 		_Hp -= power;
 		if (_Hp <= 0f)
 		{
@@ -381,7 +370,7 @@ public class EnemyController : BaseEnemy
 				base.gameObject.Recycle();
 				
 			}
-			actionDied?.Invoke();
+			characterEvents.ActionDied();
 		}
 		 if (_Hp <= 0f && isBoss)
         {
@@ -591,7 +580,7 @@ public class EnemyController : BaseEnemy
 				ToPosition(_waveData.formations);
 			}
 		}
-		actionMoving?.Invoke();
+		characterEvents.ActionMoving();
 		/*if (_path.isLoop)
 		{
 			tween.SetLoops(-1);
@@ -713,7 +702,7 @@ public class EnemyController : BaseEnemy
 			doPathTween.OnWaypointChange(TweenChangeSpeedLoop);
 			tween.OnComplete(DoLoopPath);
 		}
-		reduceDamage = 0f;
+		characterStats.RemoveBuff(damageReduceModifier);
 	}
 
 	private void TweenChangeSpeedLoop(int index)
@@ -795,7 +784,7 @@ public class EnemyController : BaseEnemy
 	
 	private void ToPosition(List<FormationInWave> formations, int i = 0)
 	{
-		reduceDamage = 0f;
+		characterStats.RemoveBuff(damageReduceModifier);
 		DOTween.To(() => doPathTween.timeScale, x => doPathTween.timeScale = x, 1f, 0);
 		var formation = formations[i];
 		_curFormation = i;
@@ -826,7 +815,7 @@ public class EnemyController : BaseEnemy
 		}
 		if (formations.Count > 1) StartCoroutine(ShiftFormation(formations, i));
 		if (_path.isMinions) DoLoopCircle();
-		actionStoped?.Invoke();
+		characterEvents.ActionStopped();
 	}
 
 	IEnumerator ShiftFormation(List<FormationInWave> formations, int i)
@@ -897,7 +886,7 @@ public class EnemyController : BaseEnemy
 		
 		if ( !_pathData.isLoop && checkCurState == EnemyStates.Move || !_pathData.isLoop && checkCurState == EnemyStates.Atk) return;
 		isAttaking = true;
-		actionAttacking?.Invoke();
+		characterEvents.ActionAttacking();
 		ChangeState(atkState);
 		if (gameObject == null || !gameObject.activeSelf) return;
 		if(_pathData.isLoop)
@@ -1071,17 +1060,6 @@ public class EnemyController : BaseEnemy
 			_Hp = maxHp;
 		} else
         {
-			var enemyNameArr = _path.enemyName.Split("&");
-			var enemyNameStr = enemyNameArr[0];
-			var boss = GameServiceManager.Instance.bossSettings;
-			var bossData = boss.listBosses.Find(b => b.name == enemyNameStr);
-			if (bossData != null && bossData.hp > 0)
-			{
-				maxHp = bossData.hp;
-			}
-			_Hp = maxHp;
-		} else
-        {
 			var bossSettings = GameServiceManager.Instance.bossSettings;
 			var bossData = bossSettings.listBosses.Find(b => b.name == enemyNameStr);
 			if (bossData != null && bossData.hp > 0)
@@ -1122,7 +1100,8 @@ public class EnemyController : BaseEnemy
 
 	public void UpdateReduceDamage(float reduceDmg)
     {
-		reduceDamage = reduceDmg;
+		damageReduceModifier = new StatModifier(reduceDmg, StatModType.Flat, StatType.damageReduce, this);
+		characterStats.AddBuff(damageReduceModifier);
     }
 
 	public void UpdateDamage()

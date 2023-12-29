@@ -12,6 +12,8 @@ GameObject:
   - component: {fileID: 1790484077429208407}
   - component: {fileID: 1790484076489684074}
   - component: {fileID: -7475036867638676853}
+  - component: {fileID: 6617204642503270291}
+  - component: {fileID: 5585774296785893104}
   m_Layer: 10
   m_Name: e001_1
   m_TagString: Enemy
@@ -117,6 +119,7 @@ MonoBehaviour:
       isBoss: 0
       hp: 0
       damage: 0
+      stats: {fileID: 0}
       enemyType: 0
       enemyRank: 0
     enemyRank: 0
@@ -159,6 +162,19 @@ MonoBehaviour:
   enemyCollider: {fileID: 1790484076489684074}
   isReinforcement: 0
   tree: {fileID: 0}
+  characterEvents: {fileID: 5585774296785893104}
+  characterStats: {fileID: 6617204642503270291}
+  enemyData:
+    id: 0
+    name: 
+    prefab: {fileID: 0}
+    avatar: {fileID: 0}
+    isBoss: 0
+    hp: 0
+    damage: 0
+    stats: {fileID: 0}
+    enemyType: 0
+    enemyRank: 0
 --- !u!58 &1790484076489684074
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -196,6 +212,32 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 7
+--- !u!114 &6617204642503270291
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1790484075533382442}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88ba73ac1144bb5409c15d8a4ba818c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  statSettings: {fileID: 11400000, guid: 13c5389d1d1efee42a9a6a2ec9e5d73a, type: 2}
+  characterEvents: {fileID: 5585774296785893104}
+--- !u!114 &5585774296785893104
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1790484075533382442}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf720596df712354ca8508be46723efb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &7785867276434954799
 GameObject:
   m_ObjectHideFlags: 0

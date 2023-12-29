@@ -39,7 +39,7 @@ public class AbilityItem
     public PlaneAttackPartern atkPartern;
 
     public List<AbilitiParams> abilitiParams;
-
+    public List<StatModifier> statModifiers;
 }
 
 

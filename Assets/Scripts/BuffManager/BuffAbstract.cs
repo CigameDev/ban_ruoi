@@ -41,7 +41,7 @@ public abstract class BuffAbstract
      */
     public void Activate()
     {
-        if (Buff.IsEffectStacked || Duration <= 0)
+        if (Buff.canStacked || Duration <= 0)
         {
             ApplyEffect();
             EffectStacks++;

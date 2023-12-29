@@ -2,12 +2,24 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public abstract class ScriptableBuff : ScriptableObject
+[CreateAssetMenu(menuName = "Game02/Buffs/Buff")]
+public class ScriptableBuff : ScriptableObject
 {
     /**
      * Effect value is increased each time the buff is applied.
      */
-    public bool IsEffectStacked;
+    public int buffId;
 
-    public abstract BuffAbstract InitializeBuff(GameObject obj);
+    public string buffName;
+
+    public List<StatModifier> statModifiers; 
+
+    public bool canStacked;
+
+    public float duration = -1;
+
+    public ActionCanSub applyEvent;
+
+    public ActionCanSub endEvent;
+    
 }

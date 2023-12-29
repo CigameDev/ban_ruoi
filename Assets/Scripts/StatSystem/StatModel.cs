@@ -6,7 +6,19 @@ using System;
 [Serializable]
 public class StatModel
 {
-    
+}
+
+[Serializable]
+public class SingleStatData
+{
+    public StatType statType;
+    public float baseValue;
+}
+
+[Serializable]
+public class BaseCharacterModel
+{
+    public StatModel StatConfig;
 }
 
 public enum StatType
@@ -19,4 +31,16 @@ public enum StatType
     dodge = 50,
     criticalRate = 60,
     criticalDamage = 70
+}
+
+public enum ActionCanSub
+{
+    None,
+    Spawned,
+    Hit,
+    Died,
+    Destroy,
+    Moving,
+    Stopped,
+    Attacking
 }

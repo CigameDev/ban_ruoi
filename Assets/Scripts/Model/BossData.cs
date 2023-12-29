@@ -48,6 +48,7 @@ public class EnemyData
     public bool isBoss;
     public int hp;
     public float damage;
+    public StatSO stats;
     public EnemyType enemyType;
     public EnemyRank enemyRank;
 
