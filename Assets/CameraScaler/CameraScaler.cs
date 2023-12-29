@@ -105,11 +105,11 @@ namespace EmeraldPowder.CameraScaler
                     componentCamera.orthographicSize = Mathf.Pow(2, logWeightedAverage) / cameraZoom;*/
 
                     float multipleRatio = 1;
-                    if (componentCamera.aspect > targetAspect)
+                    if (componentCamera.aspect < targetAspect)
                     {
                         multipleRatio = Screen.height / ReferenceResolution.y;
                     }
-                    else if (componentCamera.aspect < targetAspect)
+                    else if (componentCamera.aspect > targetAspect)
                     {
                         multipleRatio = Screen.width / ReferenceResolution.x;
                     }
