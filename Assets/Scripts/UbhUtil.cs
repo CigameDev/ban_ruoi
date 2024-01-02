@@ -78,6 +78,19 @@ public static class UbhUtil
 			return 0f;
 		}
 	}
+	
+	public static float GetAngleFromTwoPosition(Vector3 fromPos, Vector3 toPos, AXIS axisMove)
+	{
+		switch (axisMove)
+		{
+			case AXIS.X_AND_Y:
+				return GetZangleFromTwoPosition(fromPos, toPos);
+			case AXIS.X_AND_Z:
+				return GetYangleFromTwoPosition(fromPos, toPos);
+			default:
+				return 0f;
+		}
+	}
 
 	private static float GetZangleFromTwoPosition(Transform fromTrans, Transform toTrans)
 	{
@@ -96,6 +109,20 @@ public static class UbhUtil
 		float angle = Mathf.Atan2(y, x2) * 57.29578f;
 		return 0f - Get360Angle(angle);
 	}
+	
+	private static float GetZangleFromTwoPosition(Vector3 fromPos, Vector3 toPos)
+	{
+		Vector3 position = toPos;
+		float x = position.x;
+		Vector3 position2 = fromPos;
+		float y = x - position2.x;
+		Vector3 position3 = toPos;
+		float y2 = position3.y;
+		Vector3 position4 = fromPos;
+		float x2 = y2 - position4.y;
+		float angle = Mathf.Atan2(y, x2) * 57.29578f;
+		return 0f - Get360Angle(angle);
+	}
 
 	private static float GetYangleFromTwoPosition(Transform fromTrans, Transform toTrans)
 	{
@@ -110,6 +137,21 @@ public static class UbhUtil
 		Vector3 position3 = toTrans.position;
 		float z = position3.z;
 		Vector3 position4 = fromTrans.position;
+		float x2 = z - position4.z;
+		float angle = Mathf.Atan2(y, x2) * 57.29578f;
+		return 0f - Get360Angle(angle);
+	}
+	
+	
+	private static float GetYangleFromTwoPosition(Vector3 fromPos, Vector3 toPos)
+	{
+		Vector3 position = toPos;
+		float x = position.x;
+		Vector3 position2 = fromPos;
+		float y = x - position2.x;
+		Vector3 position3 = toPos;
+		float z = position3.z;
+		Vector3 position4 = fromPos;
 		float x2 = z - position4.z;
 		float angle = Mathf.Atan2(y, x2) * 57.29578f;
 		return 0f - Get360Angle(angle);

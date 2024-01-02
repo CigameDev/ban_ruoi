@@ -144,7 +144,7 @@ public abstract class UbhBaseShot : UbhMonoBehaviour
 		return ubhBullet;
 	}
 
-	protected void ShotBullet(UbhBullet bullet, float speed, float angle, bool homing = false, Transform homingTarget = null, float homingAngleSpeed = 0f, bool wave = false, float waveSpeed = 0f, float waveRangeSize = 0f)
+	protected virtual void ShotBullet(UbhBullet bullet, float speed, float angle, bool homing = false, Transform homingTarget = null, float homingAngleSpeed = 0f, bool wave = false, float waveSpeed = 0f, float waveRangeSize = 0f)
 	{
 		if (!(bullet == null))
 		{
