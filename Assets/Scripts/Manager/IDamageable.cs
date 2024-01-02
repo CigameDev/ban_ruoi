@@ -9,3 +9,9 @@ public interface IDamageable
     void TakeDamage(int damage);
 }
 
+
+
+public interface IBulletTarget
+{
+    public void OnHit(float power);
+}

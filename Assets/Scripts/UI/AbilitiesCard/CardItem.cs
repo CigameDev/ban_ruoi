@@ -8,6 +8,7 @@ using DG.Tweening;
 using I2.Loc;
 using MoreMountains.Tools;
 using System;
+using SpaceShip.SO_Data;
 
 [RequireComponent(typeof(CanvasGroup))]
 public class CardItem : MonoBehaviour
@@ -22,7 +23,7 @@ public class CardItem : MonoBehaviour
 
     private IconMoveToPlane iconMoveToPlane;
 
-    private AbilityItem _item;
+    private ICardData _item;
 
     private Transform canvasTransform;
 
@@ -31,6 +32,7 @@ public class CardItem : MonoBehaviour
     private Localize localizeName;
     private Localize localizeDes;
     private LocalizationParamsManager paramsI2Des;
+
     private void Awake()
     {
         cardPanel = GetComponentInParent<CardPanel>();
@@ -42,65 +44,65 @@ public class CardItem : MonoBehaviour
         localizeName = abilityName.transform.GetComponent<Localize>();
         localizeDes = abilityDes.transform.GetComponent<Localize>();
         paramsI2Des = GetComponentInChildren<LocalizationParamsManager>();
-       
     }
+
     private void Start()
     {
-
         btnSelect.onClick.AddListener(OnSelected);
 
         canvasTransform = transform.GetComponentInParent<Canvas>().transform;
     }
 
-    public void UpdateUI(AbilityItem item)
+    public void UpdateUI(ICardData item)
     {
         _item = item;
-        if(localizeName == null)
+        if (localizeName == null)
         {
-            abilityName.text = item.name;
+            abilityName.text = item.GetName();
             //lay theo ScripableObject
         }
         else
         {
             //lay theo I2
-            localizeName.SetTerm(item.nameCodeI2 + "_NAME");
+            localizeName.SetTerm(item.GetNameCodeI2() + "_NAME");
         }
+
         if (localizeDes == null)
         {
-            abilityDes.text = item.description;
+            abilityDes.text = item.GetDescription();
         }
         else
         {
-            localizeDes.SetTerm(item.nameCodeI2 + "_DES");
+            localizeDes.SetTerm(item.GetNameCodeI2() + "_DES");
 
             if (paramsI2Des == null) Debug.LogError("ParamI2Des = null");
 
-            foreach(AbilitiParams abilitiParam in item.abilitiParams)
+            foreach (AbilitiParams abilitiParam in item.GetAbilityParam())
             {
-                paramsI2Des.SetParameterValue(abilitiParam.key.ToString(),abilitiParam.valueAbilitiParams.ToString());
+                paramsI2Des.SetParameterValue(abilitiParam.key.ToString(), abilitiParam.valueAbilitiParams.ToString());
             }
         }
 
-        if (item.imageSprite != null)
+        if (item.GetImageSprite() != null)
         {
-            abilityIcon.sprite = item.imageSprite;
+            abilityIcon.sprite = item.GetImageSprite();
         }
-
     }
 
     private void OnSelected()
     {
         UIManager.Instance.SetPlayerControll(true);
-        Manager.Instance.UpdateSelectedAbilities(_item);
+        Manager.Instance.UpdateSelectedAbilities((AbilityItem)_item.GetSourceData());
 
         UIManager.Instance.ShowIconMoveToPlane(true);
         iconMoveToPlane.SetPosition(abilityIcon.gameObject.GetComponent<RectTransform>().position);
-        iconMoveToPlane.SetSpriteIcon(_item.imageSprite);
+        iconMoveToPlane.SetSpriteIcon(_item.GetImageSprite());
 
         cardItemFadeAway.gameObject.SetActive(true);
         cardItemFadeAway.SetData(_item);
         cardItemFadeAway.SetPosition(rectTransform.position);
-        MMEventManager.TriggerEvent(new SelectCardEventData(){
+        MMEventManager.TriggerEvent(new SelectCardEventData()
+        {
             selectCard = _item
         });
 
@@ -110,14 +112,23 @@ public class CardItem : MonoBehaviour
         //cardItemFadeAway.gameObject.SetActive(true);
         //cardItemFadeAway.SetData(_item);
         //cardItemFadeAway.SetPosition(rectTransform.position);
-
     }
-
-
 }
+
+public interface ICardData
+{
+    string GetName();
+    string GetNameCodeI2();
+    string GetDescription();
+    IEnumerable<AbilitiParams> GetAbilityParam();
+    Sprite GetImageSprite();
+    object GetSourceData();
+    int GetId();
+}
+
 
 [Serializable]
 public struct SelectCardEventData
 {
-    public AbilityItem selectCard;
+    public ICardData selectCard;
 }

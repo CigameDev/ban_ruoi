@@ -29,6 +29,7 @@ MonoBehaviour:
     abilitiParams:
     - key: 8
       valueAbilitiParams: 20
+    abilityUpgradeConfigs: []
   - id: 2
     name: Focus Pattern
     sprite: 
@@ -43,6 +44,7 @@ MonoBehaviour:
     nameCodeI2: AP_Focus_Pattern
     atkPartern: 2
     abilitiParams: []
+    abilityUpgradeConfigs: []
   - id: 3
     name: Twist Pattern
     sprite: 
@@ -57,6 +59,7 @@ MonoBehaviour:
     nameCodeI2: AP_Twist_Pattern
     atkPartern: 3
     abilitiParams: []
+    abilityUpgradeConfigs: []
   - id: 4
     name: Parralel Pattern
     sprite: 
@@ -71,6 +74,7 @@ MonoBehaviour:
     nameCodeI2: AP_Parralel_Pattern
     atkPartern: 4
     abilitiParams: []
+    abilityUpgradeConfigs: []
   - id: 5
     name: Crossing Pattern
     sprite: 
@@ -85,6 +89,7 @@ MonoBehaviour:
     nameCodeI2: AP_Crossing Pattern
     atkPartern: 5
     abilitiParams: []
+    abilityUpgradeConfigs: []
   - id: 6
     name: Gatling Pattern
     sprite: 
@@ -99,6 +104,7 @@ MonoBehaviour:
     nameCodeI2: AP_Gatling_Pattern
     atkPartern: 6
     abilitiParams: []
+    abilityUpgradeConfigs: []
   - id: 7
     name: Shotgun Pattern
     sprite: 
@@ -113,6 +119,7 @@ MonoBehaviour:
     nameCodeI2: AP_Shotgun_Pattern
     atkPartern: 7
     abilitiParams: []
+    abilityUpgradeConfigs: []
   - id: 8
     name: Laser Pattern
     sprite: 
@@ -127,6 +134,7 @@ MonoBehaviour:
     nameCodeI2: AP_Laser_Pattern
     atkPartern: 8
     abilitiParams: []
+    abilityUpgradeConfigs: []
   - id: 9
     name: Blade Pattern
     sprite: 
@@ -141,6 +149,7 @@ MonoBehaviour:
     nameCodeI2: AP_Blade_Pattern
     atkPartern: 9
     abilitiParams: []
+    abilityUpgradeConfigs: []
   - id: 0
     name: Pong Pattern
     sprite: 
@@ -155,6 +164,7 @@ MonoBehaviour:
     nameCodeI2: AP_Pong_Pattern
     atkPartern: 10
     abilitiParams: []
+    abilityUpgradeConfigs: []
   - id: 11
     name: Bullet power
     sprite: 
@@ -169,6 +179,36 @@ MonoBehaviour:
     nameCodeI2: AP_Bullet_power
     atkPartern: 0
     abilitiParams: []
+    abilityUpgradeConfigs: []
+  - id: 12
+    name: Cresendal Blade
+    sprite: 
+    imageSprite: {fileID: 21300000, guid: 0c3758bc5d0aa984b987497ebd3e65e5, type: 3}
+    description: Bullet power
+    requiredId: 0100000002000000030000000400000005000000060000000700000008000000090000000a000000
+    limit: 6
+    unlockAt: 0
+    piority: 0
+    tag: 
+    abilityTag: 15
+    nameCodeI2: Cresendal_Blade
+    atkPartern: 0
+    abilitiParams: []
+    abilityUpgradeConfigs:
+    - abilityUpgradeOptions:
+      - {fileID: 11400000, guid: 8e20a389b5554694dbecbd93109d49da, type: 2}
+    - abilityUpgradeOptions:
+      - {fileID: 11400000, guid: c0fd5fb0eff552c4fa5ea7c9f85f019e, type: 2}
+      - {fileID: 11400000, guid: f09aed06eceb9e0498e24705f203db62, type: 2}
+      - {fileID: 11400000, guid: 2050ebf326544a34cb4343242079ba51, type: 2}
+    - abilityUpgradeOptions:
+      - {fileID: 11400000, guid: e60195dee17782b48a96ccb1e0755237, type: 2}
+    - abilityUpgradeOptions:
+      - {fileID: 11400000, guid: c0fd5fb0eff552c4fa5ea7c9f85f019e, type: 2}
+      - {fileID: 11400000, guid: f09aed06eceb9e0498e24705f203db62, type: 2}
+      - {fileID: 11400000, guid: 2050ebf326544a34cb4343242079ba51, type: 2}
+    - abilityUpgradeOptions:
+      - {fileID: 11400000, guid: cc37712d174b2644690a02ec412c95b9, type: 2}
   - id: -1
     name: Revive
     sprite: 
@@ -185,6 +225,7 @@ MonoBehaviour:
     nameCodeI2: AP_Revive
     atkPartern: 0
     abilitiParams: []
+    abilityUpgradeConfigs: []
   - id: -1
     name: Invincible
     sprite: 
@@ -202,88 +243,7 @@ MonoBehaviour:
     nameCodeI2: AP_Invincible
     atkPartern: 0
     abilitiParams: []
-  - id: -1
-    name: Side shoot
-    sprite: 
-    imageSprite: {fileID: 0}
-    description: "Th\xEAm 2 vi\xEAn \u0111\u1EA1n b\u1EAFn sang 2 b\xEAn g\xF3c 45
-      \u0111\u1ED9"
-    requiredId: 
-    limit: 1
-    unlockAt: 0
-    piority: 1
-    tag: 
-    abilityTag: 10
-    nameCodeI2: AP_Side_shoot
-    atkPartern: 0
-    abilitiParams: []
-  - id: 15
-    name: Radiant Blast
-    sprite: 
-    imageSprite: {fileID: 21300000, guid: e0c4dc6cf10aeb7409df7f571764e745, type: 3}
-    description: "Khi ch\u1EBFt enemy n\u1ED5 1 l\u1EA7n g\xE2y s\xE1t th\u01B0\u01A1ng
-      di\u1EC7n r\u1ED9ng , s\xE1t th\u01B0\u01A1ng = 50% weapon damage v\xE0 l\xE0m
-      ch\u1EADm to\xE0n b\u1ED9 \u0111\u1ED1i th\u1EE7 b\u1ECB \u1EA3nh h\u01B0\u1EDFng
-      nh\u1EADn hi\u1EC7u \u1EE9ng radiant"
-    requiredId: 
-    limit: 1
-    unlockAt: 0
-    piority: 2
-    tag: Blast
-    abilityTag: 3
-    nameCodeI2: AP_Radiant_Blast
-    atkPartern: 0
-    abilitiParams: []
-  - id: 16
-    name: Ice Blast
-    sprite: 
-    imageSprite: {fileID: 21300000, guid: a7c06ef1fbb204f409eb972b0d1d4f88, type: 3}
-    description: "Khi ch\u1EBFt enemy n\u1ED5 1 l\u1EA7n g\xE2y s\xE1t th\u01B0\u01A1ng
-      di\u1EC7n r\u1ED9ng , s\xE1t th\u01B0\u01A1ng = 50% weapon damage v\xE0 l\xE0m
-      ch\u1EADm to\xE0n b\u1ED9 \u0111\u1ED1i th\u1EE7 b\u1ECB \u1EA3nh h\u01B0\u1EDFng
-      nh\u1EADn hi\u1EC7u \u1EE9ng \u0111\xF3ng b\u0103ng trong 1 gi\xE2y"
-    requiredId: 
-    limit: 1
-    unlockAt: 0
-    piority: 2
-    tag: Blast
-    abilityTag: 3
-    nameCodeI2: AP_Ice_Blast
-    atkPartern: 0
-    abilitiParams: []
-  - id: 17
-    name: Corrosive Blast
-    sprite: 
-    imageSprite: {fileID: 21300000, guid: 4b10547d56a0848439aed313e80d1fcb, type: 3}
-    description: "Khi ch\u1EBFt enemy n\u1ED5 1 l\u1EA7n g\xE2y s\xE1t th\u01B0\u01A1ng
-      di\u1EC7n r\u1ED9ng , s\xE1t th\u01B0\u01A1ng = 50% weapon damage v\xE0 l\xE0m
-      ch\u1EADm to\xE0n b\u1ED9 \u0111\u1ED1i th\u1EE7 b\u1ECB \u1EA3nh h\u01B0\u1EDFng
-      nh\u1EADn hi\u1EC7u \u1EE9ng corrosive"
-    requiredId: 
-    limit: 1
-    unlockAt: 0
-    piority: 2
-    tag: Blast
-    abilityTag: 3
-    nameCodeI2: AP_Corrosive_Blast
-    atkPartern: 0
-    abilitiParams: []
-  - id: 18
-    name: Electric Blast
-    sprite: 
-    imageSprite: {fileID: 21300000, guid: 204db70cd42194e458ca8dfc2d92de63, type: 3}
-    description: "Khi ch\u1EBFt enemy ph\xF3ng 2 tia s\xE9t gi\u1EADt v\u1EC1 ph\xEDa
-      k\u1EBB \u0111\u1ECBch ng\u1EABu nhi\xEAn, m\u1ED7i tia s\xE9t g\xE2y 50% weapon
-      dmg"
-    requiredId: 
-    limit: 0
-    unlockAt: 1
-    piority: 2
-    tag: Blast
-    abilityTag: 3
-    nameCodeI2: AP_Electric_Blast
-    atkPartern: 0
-    abilitiParams: []
+    abilityUpgradeConfigs: []
   - id: 19
     name: Atk Boost
     sprite: 
@@ -300,6 +260,7 @@ MonoBehaviour:
     abilitiParams:
     - key: 4
       valueAbilitiParams: 20
+    abilityUpgradeConfigs: []
   - id: 20
     name: 'Atk Speed Boost '
     sprite: 
@@ -316,6 +277,7 @@ MonoBehaviour:
     abilitiParams:
     - key: 6
       valueAbilitiParams: 15
+    abilityUpgradeConfigs: []
   - id: 21
     name: Crit master
     sprite: 
@@ -330,20 +292,7 @@ MonoBehaviour:
     nameCodeI2: AP_Crit_master
     atkPartern: 0
     abilitiParams: []
-  - id: -1
-    name: Hp boost
-    sprite: 
-    imageSprite: {fileID: 0}
-    description: "T\u0103ng 20% max hp c\u1EE7a player"
-    requiredId: 
-    limit: 3
-    unlockAt: 0
-    piority: 2
-    tag: 
-    abilityTag: 2
-    nameCodeI2: AP_Hp_boost
-    atkPartern: 0
-    abilitiParams: []
+    abilityUpgradeConfigs: []
   - id: 23
     name: Blood thirst
     sprite: 
@@ -359,573 +308,4 @@ MonoBehaviour:
     nameCodeI2: AP_Blood_thirst
     atkPartern: 0
     abilitiParams: []
-  - id: -1
-    name: 
-    sprite: 
-    imageSprite: {fileID: 0}
-    description: 
-    requiredId: 
-    limit: 0
-    unlockAt: 0
-    piority: 0
-    tag: 
-    abilityTag: 0
-    nameCodeI2: 
-    atkPartern: 0
-    abilitiParams: []
-  - id: 25
-    name: Corrosive laser
-    sprite: 
-    imageSprite: {fileID: 21300000, guid: 79d58faab86a7f2459343330c54bb86f, type: 3}
-    description: "M\u1ED7i X gi\xE2y, b\u1EAFn 1 tia laser th\u1EB3ng xuy\xEAn to\xE0n
-      b\u1ED9, g\xE2y X% dmg v\xE0 hi\u1EC7u \u1EE9ng corrosive, tia laser c\xF3
-      m\xE0u xanh l\xE1"
-    requiredId: 
-    limit: 1
-    unlockAt: 0
-    piority: 3
-    tag: 'Bullet mod  '
-    abilityTag: 6
-    nameCodeI2: AP_Corrosive_laser
-    atkPartern: 0
-    abilitiParams: []
-  - id: 26
-    name: Frozen laser
-    sprite: 
-    imageSprite: {fileID: 21300000, guid: 01e67ce5c4a3d0541b9e9be66e20315a, type: 3}
-    description: "M\u1ED7i X gi\xE2y, b\u1EAFn 1 tia laser th\u1EB3ng xuy\xEAn to\xE0n
-      b\u1ED9, g\xE2y X% dmg v\xE0 hi\u1EC7u \u1EE9ng frozne, tia laser c\xF3 m\xE0u
-      xanh c\u1EE7a b\u0103ng"
-    requiredId: 
-    limit: 1
-    unlockAt: 0
-    piority: 3
-    tag: Bullet mod
-    abilityTag: 6
-    nameCodeI2: AP_Frozen_laser
-    atkPartern: 0
-    abilitiParams: []
-  - id: 27
-    name: Radiation laser
-    sprite: 
-    imageSprite: {fileID: 21300000, guid: 48cf137a07cb8fb48adc156e8945890e, type: 3}
-    description: "M\u1ED7i X gi\xE2y, b\u1EAFn 1 tia laser th\u1EB3ng xuy\xEAn to\xE0n
-      b\u1ED9, g\xE2y X% dmg v\xE0 hi\u1EC7u \u1EE9ng burn, tia laser c\xF3 m\xE0u
-      \u0111\u1ECF"
-    requiredId: 
-    limit: 1
-    unlockAt: 0
-    piority: 3
-    tag: 'Bullet mod  '
-    abilityTag: 6
-    nameCodeI2: AP_Radiation_laser
-    atkPartern: 0
-    abilitiParams: []
-  - id: 28
-    name: Electric laser
-    sprite: 
-    imageSprite: {fileID: 21300000, guid: 7485ee7f03c73314cbe4d679233504f2, type: 3}
-    description: "M\u1ED7i X gi\xE2y, b\u1EAFn 1 tia laser th\u1EB3ng xuy\xEAn to\xE0n
-      b\u1ED9, g\xE2y X% dmg v\xE0 hi\u1EC7u \u1EE9ng electric, tia laser c\xF3 m\xE0u
-      v\xE0ng k\xE8m FX s\xE9t bao quanh"
-    requiredId: 
-    limit: 1
-    unlockAt: 0
-    piority: 3
-    tag: Bullet mod
-    abilityTag: 6
-    nameCodeI2: AP_Electric_laser
-    atkPartern: 0
-    abilitiParams: []
-  - id: 29
-    name: Corrosive circle
-    sprite: 
-    imageSprite: {fileID: 21300000, guid: 9f4dc9cf9275c8546b7bb8e253e23313, type: 3}
-    description: "T\u1EA1o 1 v\xF2ng tr\xF2n v\xE0 s\u1EBD c\xF3 1 qu\u1EA3 c\u1EA7u
-      quay xung quanh,G\xE2y ra 70% weapon dmg khi va ch\u1EA1m v\u1EDBi \u0111\u1ECBch
-      v\xE0 g\xE2y ra hi\u1EC7u \u1EE9ng corrsive l\xEAn k\u1EBB \u0111\u1ECBch"
-    requiredId: 
-    limit: 1
-    unlockAt: 0
-    piority: 1
-    tag: Circle mod
-    abilityTag: 13
-    nameCodeI2: AP_Corrosive_circle
-    atkPartern: 0
-    abilitiParams: []
-  - id: 30
-    name: Frozen circle
-    sprite: 
-    imageSprite: {fileID: 21300000, guid: a8438af8bcb6c9b4da195afd1f36ca08, type: 3}
-    description: "T\u1EA1o 1 v\xF2ng tr\xF2n v\xE0 s\u1EBD c\xF3 1 qu\u1EA3 c\u1EA7u
-      quay xung quanh,G\xE2y ra 70% weapon dmg khi va ch\u1EA1m v\u1EDBi \u0111\u1ECBch
-      v\xE0 g\xE2y ra hi\u1EC7u \u1EE9ng frozen l\xEAn k\u1EBB \u0111\u1ECBch"
-    requiredId: 
-    limit: 0
-    unlockAt: 0
-    piority: 1
-    tag: Circle mod
-    abilityTag: 13
-    nameCodeI2: AP_Frozen_circle
-    atkPartern: 0
-    abilitiParams: []
-  - id: 31
-    name: Radiation circle
-    sprite: 
-    imageSprite: {fileID: 21300000, guid: e14f02ddbc9a5cb49a0cfad34e5180b9, type: 3}
-    description: "T\u1EA1o 1 v\xF2ng tr\xF2n v\xE0 s\u1EBD c\xF3 1 qu\u1EA3 c\u1EA7u
-      quay xung quanh,G\xE2y ra 70% weapon dmg khi va ch\u1EA1m v\u1EDBi \u0111\u1ECBch
-      v\xE0 g\xE2y ra hi\u1EC7u \u1EE9ng radiation l\xEAn k\u1EBB \u0111\u1ECBch"
-    requiredId: 
-    limit: 0
-    unlockAt: 0
-    piority: 1
-    tag: Circle mod
-    abilityTag: 13
-    nameCodeI2: AP_Radiation_circle
-    atkPartern: 0
-    abilitiParams: []
-  - id: 32
-    name: ' Electric circle'
-    sprite: 
-    imageSprite: {fileID: 21300000, guid: b3e8094008bd4694787967b181e1d81e, type: 3}
-    description: "T\u1EA1o 1 v\xF2ng tr\xF2n v\xE0 s\u1EBD c\xF3 1 qu\u1EA3 c\u1EA7u
-      quay xung quanh,G\xE2y ra 70% weapon dmg khi va ch\u1EA1m v\u1EDBi \u0111\u1ECBch
-      v\xE0 g\xE2y ra hi\u1EC7u \u1EE9ng electric l\xEAn k\u1EBB \u0111\u1ECBch"
-    requiredId: 
-    limit: 0
-    unlockAt: 0
-    piority: 1
-    tag: Circle mod
-    abilityTag: 13
-    nameCodeI2: AP_Electric_circle
-    atkPartern: 0
-    abilitiParams: []
-  - id: 0
-    name: 
-    sprite: 
-    imageSprite: {fileID: 0}
-    description: 
-    requiredId: 
-    limit: 0
-    unlockAt: 0
-    piority: 0
-    tag: 
-    abilityTag: 0
-    nameCodeI2: 
-    atkPartern: 0
-    abilitiParams: []
-  - id: 0
-    name: 
-    sprite: 
-    imageSprite: {fileID: 0}
-    description: 
-    requiredId: 
-    limit: 0
-    unlockAt: 0
-    piority: 0
-    tag: 
-    abilityTag: 0
-    nameCodeI2: 
-    atkPartern: 0
-    abilitiParams: []
-  - id: 0
-    name: 
-    sprite: 
-    imageSprite: {fileID: 0}
-    description: 
-    requiredId: 
-    limit: 0
-    unlockAt: 0
-    piority: 0
-    tag: 
-    abilityTag: 0
-    nameCodeI2: 
-    atkPartern: 0
-    abilitiParams: []
-  - id: 0
-    name: 
-    sprite: 
-    imageSprite: {fileID: 0}
-    description: 
-    requiredId: 
-    limit: 0
-    unlockAt: 0
-    piority: 0
-    tag: 
-    abilityTag: 0
-    nameCodeI2: 
-    atkPartern: 0
-    abilitiParams: []
-  - id: 0
-    name: 
-    sprite: 
-    imageSprite: {fileID: 0}
-    description: 
-    requiredId: 
-    limit: 0
-    unlockAt: 0
-    piority: 0
-    tag: 
-    abilityTag: 0
-    nameCodeI2: 
-    atkPartern: 0
-    abilitiParams: []
-  - id: 0
-    name: 
-    sprite: 
-    imageSprite: {fileID: 0}
-    description: 
-    requiredId: 
-    limit: 0
-    unlockAt: 0
-    piority: 0
-    tag: 
-    abilityTag: 0
-    nameCodeI2: 
-    atkPartern: 0
-    abilitiParams: []
-  - id: 0
-    name: 
-    sprite: 
-    imageSprite: {fileID: 0}
-    description: 
-    requiredId: 
-    limit: 0
-    unlockAt: 0
-    piority: 0
-    tag: 
-    abilityTag: 0
-    nameCodeI2: 
-    atkPartern: 0
-    abilitiParams: []
-  - id: 0
-    name: 
-    sprite: 
-    imageSprite: {fileID: 0}
-    description: 
-    requiredId: 
-    limit: 0
-    unlockAt: 0
-    piority: 0
-    tag: 
-    abilityTag: 0
-    nameCodeI2: 
-    atkPartern: 0
-    abilitiParams: []
-  - id: 0
-    name: 
-    sprite: 
-    imageSprite: {fileID: 0}
-    description: 
-    requiredId: 
-    limit: 0
-    unlockAt: 0
-    piority: 0
-    tag: 
-    abilityTag: 0
-    nameCodeI2: 
-    atkPartern: 0
-    abilitiParams: []
-  - id: 0
-    name: 
-    sprite: 
-    imageSprite: {fileID: 0}
-    description: 
-    requiredId: 
-    limit: 0
-    unlockAt: 0
-    piority: 0
-    tag: 
-    abilityTag: 0
-    nameCodeI2: 
-    atkPartern: 0
-    abilitiParams: []
-  - id: 0
-    name: 
-    sprite: 
-    imageSprite: {fileID: 0}
-    description: 
-    requiredId: 
-    limit: 0
-    unlockAt: 0
-    piority: 0
-    tag: 
-    abilityTag: 0
-    nameCodeI2: 
-    atkPartern: 0
-    abilitiParams: []
-  - id: 0
-    name: 
-    sprite: 
-    imageSprite: {fileID: 0}
-    description: 
-    requiredId: 
-    limit: 0
-    unlockAt: 0
-    piority: 0
-    tag: 
-    abilityTag: 0
-    nameCodeI2: 
-    atkPartern: 0
-    abilitiParams: []
-  - id: 0
-    name: 
-    sprite: 
-    imageSprite: {fileID: 0}
-    description: 
-    requiredId: 
-    limit: 0
-    unlockAt: 0
-    piority: 0
-    tag: 
-    abilityTag: 0
-    nameCodeI2: 
-    atkPartern: 0
-    abilitiParams: []
-  - id: 0
-    name: 
-    sprite: 
-    imageSprite: {fileID: 0}
-    description: 
-    requiredId: 
-    limit: 0
-    unlockAt: 0
-    piority: 0
-    tag: 
-    abilityTag: 0
-    nameCodeI2: 
-    atkPartern: 0
-    abilitiParams: []
-  - id: 0
-    name: 
-    sprite: 
-    imageSprite: {fileID: 0}
-    description: 
-    requiredId: 
-    limit: 0
-    unlockAt: 0
-    piority: 0
-    tag: 
-    abilityTag: 0
-    nameCodeI2: 
-    atkPartern: 0
-    abilitiParams: []
-  - id: 0
-    name: 
-    sprite: 
-    imageSprite: {fileID: 0}
-    description: 
-    requiredId: 
-    limit: 0
-    unlockAt: 0
-    piority: 0
-    tag: 
-    abilityTag: 0
-    nameCodeI2: 
-    atkPartern: 0
-    abilitiParams: []
-  - id: 0
-    name: 
-    sprite: 
-    imageSprite: {fileID: 0}
-    description: 
-    requiredId: 
-    limit: 0
-    unlockAt: 0
-    piority: 0
-    tag: 
-    abilityTag: 0
-    nameCodeI2: 
-    atkPartern: 0
-    abilitiParams: []
-  - id: 0
-    name: 
-    sprite: 
-    imageSprite: {fileID: 0}
-    description: 
-    requiredId: 
-    limit: 0
-    unlockAt: 0
-    piority: 0
-    tag: 
-    abilityTag: 0
-    nameCodeI2: 
-    atkPartern: 0
-    abilitiParams: []
-  - id: 0
-    name: 
-    sprite: 
-    imageSprite: {fileID: 0}
-    description: 
-    requiredId: 
-    limit: 0
-    unlockAt: 0
-    piority: 0
-    tag: 
-    abilityTag: 0
-    nameCodeI2: 
-    atkPartern: 0
-    abilitiParams: []
-  - id: 0
-    name: 
-    sprite: 
-    imageSprite: {fileID: 0}
-    description: 
-    requiredId: 
-    limit: 0
-    unlockAt: 0
-    piority: 0
-    tag: 
-    abilityTag: 0
-    nameCodeI2: 
-    atkPartern: 0
-    abilitiParams: []
-  - id: 0
-    name: 
-    sprite: 
-    imageSprite: {fileID: 0}
-    description: 
-    requiredId: 
-    limit: 0
-    unlockAt: 0
-    piority: 0
-    tag: 
-    abilityTag: 0
-    nameCodeI2: 
-    atkPartern: 0
-    abilitiParams: []
-  - id: 0
-    name: 
-    sprite: 
-    imageSprite: {fileID: 0}
-    description: 
-    requiredId: 
-    limit: 0
-    unlockAt: 0
-    piority: 0
-    tag: 
-    abilityTag: 0
-    nameCodeI2: 
-    atkPartern: 0
-    abilitiParams: []
-  - id: 0
-    name: 
-    sprite: 
-    imageSprite: {fileID: 0}
-    description: 
-    requiredId: 
-    limit: 0
-    unlockAt: 0
-    piority: 0
-    tag: 
-    abilityTag: 0
-    nameCodeI2: 
-    atkPartern: 0
-    abilitiParams: []
-  - id: 0
-    name: 
-    sprite: 
-    imageSprite: {fileID: 0}
-    description: 
-    requiredId: 
-    limit: 0
-    unlockAt: 0
-    piority: 0
-    tag: 
-    abilityTag: 0
-    nameCodeI2: 
-    atkPartern: 0
-    abilitiParams: []
-  - id: 0
-    name: 
-    sprite: 
-    imageSprite: {fileID: 0}
-    description: 
-    requiredId: 
-    limit: 0
-    unlockAt: 0
-    piority: 0
-    tag: 
-    abilityTag: 0
-    nameCodeI2: 
-    atkPartern: 0
-    abilitiParams: []
-  - id: 0
-    name: 
-    sprite: 
-    imageSprite: {fileID: 0}
-    description: 
-    requiredId: 
-    limit: 0
-    unlockAt: 0
-    piority: 0
-    tag: 
-    abilityTag: 0
-    nameCodeI2: 
-    atkPartern: 0
-    abilitiParams: []
-  - id: 59
-    name: corrosive missile
-    sprite: 
-    imageSprite: {fileID: 21300000, guid: 406d124c0bef62e4e8bf5004a614bea1, type: 3}
-    description: "M\u1ED7i 5 gi\xE2y, b\u1EAFn 1 t\xEAn l\u1EEDa t\u1EA7m nhi\u1EC7t
-      v\xE0o 1 k\u1EBB \u0111\u1ECBch ng\u1EABu nhi\xEAn g\xE2y 250% weapon dmg v\xE0
-      hi\u1EC7u \u1EE9ng corrosive"
-    requiredId: 
-    limit: 1
-    unlockAt: 0
-    piority: 0
-    tag: Missile
-    abilityTag: 12
-    nameCodeI2: AP_corrosive_missile
-    atkPartern: 0
-    abilitiParams: []
-  - id: 60
-    name: frozen missile
-    sprite: 
-    imageSprite: {fileID: 21300000, guid: 405697bdfd24b7b44849221d72535279, type: 3}
-    description: "M\u1ED7i 5,1 gi\xE2y, b\u1EAFn 1 t\xEAn l\u1EEDa t\u1EA7m nhi\u1EC7t
-      v\xE0o 1 k\u1EBB \u0111\u1ECBch ng\u1EABu nhi\xEAn g\xE2y 250% weapon dmg v\xE0
-      hi\u1EC7u \u1EE9ng frozen"
-    requiredId: 
-    limit: 0
-    unlockAt: 0
-    piority: 0
-    tag: Missile
-    abilityTag: 12
-    nameCodeI2: AP_frozen_missile
-    atkPartern: 0
-    abilitiParams: []
-  - id: 61
-    name: Radiation missile
-    sprite: 
-    imageSprite: {fileID: 21300000, guid: 99ec21fcd494bdd4f87035396ae2c60c, type: 3}
-    description: "M\u1ED7i 5,2 gi\xE2y, b\u1EAFn 1 t\xEAn l\u1EEDa t\u1EA7m nhi\u1EC7t
-      v\xE0o 1 k\u1EBB \u0111\u1ECBch ng\u1EABu nhi\xEAn g\xE2y 250% weapon dmg v\xE0
-      hi\u1EC7u \u1EE9ng radiantion"
-    requiredId: 
-    limit: 0
-    unlockAt: 0
-    piority: 0
-    tag: Missile
-    abilityTag: 12
-    nameCodeI2: AP_Radiation_missile
-    atkPartern: 0
-    abilitiParams: []
-  - id: 62
-    name: Electric missile
-    sprite: 
-    imageSprite: {fileID: 21300000, guid: 49b1cc073fed0254eb71fb15ae8d443c, type: 3}
-    description: "M\u1ED7i 5,3 gi\xE2y, b\u1EAFn 1 t\xEAn l\u1EEDa t\u1EA7m nhi\u1EC7t
-      v\xE0o 1 k\u1EBB \u0111\u1ECBch ng\u1EABu nhi\xEAn g\xE2y 250% weapon dmg v\xE0
-      hi\u1EC7u \u1EE9ng electric"
-    requiredId: 
-    limit: 0
-    unlockAt: 0
-    piority: 0
-    tag: Missile
-    abilityTag: 12
-    nameCodeI2: AP_Electric_missile
-    atkPartern: 0
-    abilitiParams: []
+    abilityUpgradeConfigs: []
