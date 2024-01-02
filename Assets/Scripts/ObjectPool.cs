@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Sirenix.OdinInspector;
 using UnityEngine;
 
 public sealed class ObjectPool : MonoBehaviour
@@ -14,6 +15,7 @@ public sealed class ObjectPool : MonoBehaviour
 	[Serializable]
 	public class StartupPool
 	{
+		private string Label => (prefab?.gameObject?.name ?? "Empty") + $" - {size}";
 		public int size;
 
 		public GameObject prefab;
@@ -29,6 +31,7 @@ public sealed class ObjectPool : MonoBehaviour
 
 	public StartupPoolMode startupPoolMode;
 
+	[ListDrawerSettings(ShowIndexLabels = true, ListElementLabelName = "Label")]
 	public StartupPool[] startupPools;
 
 	private bool startupPoolsCreated;
