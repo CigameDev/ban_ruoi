@@ -232,11 +232,15 @@ public class EnemyController : BaseEnemy
 			if (position != Vector3.zero)
 			{
 				//explosionBulletPlayer.Spawn(objectPool, position);
-				if(isBoss || isElite)
+				if(isBoss)
 				{
-					explosionBulletPlayer.Spawn(objectPool, new Vector3(position.x,position.y +0.5f,position.z));
+					explosionBulletPlayer.Spawn(objectPool, new Vector3(position.x,position.y + 1f,position.z));
 				}	
-				else
+				else if(isElite)
+				{
+                    explosionBulletPlayer.Spawn(objectPool, new Vector3(position.x,position.y + 0.5f,position.z));
+                }
+                else
 				{
                     explosionBulletPlayer.Spawn(objectPool, transform.position);
                 }

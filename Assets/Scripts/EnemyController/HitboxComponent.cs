@@ -1,9 +1,7 @@
-using DG.Tweening;
 using Spine;
 using Spine.Unity;
 using System.Collections;
 using System.Collections.Generic;
-using TheraBytes.BetterUi;
 using UnityEngine;
 
 public class HitboxComponent : MonoBehaviour
@@ -29,19 +27,22 @@ public class HitboxComponent : MonoBehaviour
         
         lastTimeHitBullet = Time.time;
 
-
         countDownChangeColor = (hitDuration + coolDownDuration) * 1f / 60;
+
         SetUpMaterial();
     }
 
     private void SetUpMaterial()
     {
         Shader shader1 = Shader.Find("Spine/Skeleton Tint");
-        hitMaterialOne = new Material(defaultMaterial);
-        hitMaterialOne.shader = shader1;
-        hitMaterialOne.SetColor("_FillColor", hitColorOne);
-
         Shader shader2 = Shader.Find("Spine/Skeleton Fill");
+
+        hitMaterialOne = new Material(defaultMaterial);
+        hitMaterialOne.shader = shader2;
+        hitMaterialOne.SetColor("_FillColor", hitColorOne);
+        hitMaterialOne.SetFloat("_FillPhase", 0.4f);
+
+
         hitMaterialTwo = new Material(defaultMaterial);
         hitMaterialTwo.shader = shader2;
         hitMaterialTwo.SetColor("_FillColor", hitColorTwo);
