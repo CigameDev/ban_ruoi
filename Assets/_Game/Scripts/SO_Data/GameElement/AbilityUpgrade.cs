@@ -52,10 +52,6 @@ namespace SpaceShip.SO_Data
 			return this;
 		}
 
-		public int GetId()
-		{
-			return upgradeController.GetId();
-		}
 	}
 	
 	

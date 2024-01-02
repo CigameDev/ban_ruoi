@@ -123,7 +123,6 @@ public interface ICardData
     IEnumerable<AbilitiParams> GetAbilityParam();
     Sprite GetImageSprite();
     object GetSourceData();
-    int GetId();
 }
 
 

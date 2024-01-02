@@ -39,7 +39,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>
 
     private List<AbilityItem> listAbilities;
 
-    private List<ICardData> threeAbilities = new();
+    private List<AbilityItem> threeAbilities = new();
 
     private List<AbilityItem> poolLow = new();
 
@@ -177,7 +177,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>
         return pool[randomItem];
     }
 
-    public List<ICardData> GetAbilitiesFromPool()
+    public List<AbilityItem> GetAbilitiesFromPool()
     {
         //test specific ability
         /*if (UpgradeLevel > 1)
@@ -190,8 +190,8 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>
             if (cacheAbilities.Count > listAbilities.Count - 3 || cacheAbilities.Count > listAtkParterns.Count - 3 ||
                 cacheAbilities.Count > 9) cacheAbilities.Clear();
             var ability = RandomAbility();
-            var found = threeAbilities.Find(a => a.GetId() == ability.id);
-            var selected = selectedAbilities.FindAll(a => a.id == ability.id);
+            var found = threeAbilities.Find(a =>  a.id == ability.id);
+            var selected = selectedAbilities.FindAll(a =>  a.id == ability.id);
 
             var checkCache = cacheAbilities.FindIndex(i => i == ability.id);
 
