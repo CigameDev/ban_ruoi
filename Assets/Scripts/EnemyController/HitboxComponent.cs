@@ -1,3 +1,4 @@
+using BehaviorDesigner.Runtime.Tasks.Unity.Math;
 using Spine;
 using Spine.Unity;
 using System.Collections;
@@ -63,6 +64,7 @@ public class HitboxComponent : MonoBehaviour
                 slots.Add(slot);
             }
         }
+        
     }
 
     private void OnTriggerEnter2D(Collider2D col)
@@ -90,8 +92,7 @@ public class HitboxComponent : MonoBehaviour
         for(int i =0; i < coolDownDuration;i++)
         {
             yield return new WaitForSeconds(1f / 60);
-
-            hitMaterialTwo.SetFloat("_FillPhase",0.6f*(1-(1f*i)/coolDownDuration));
+            hitMaterialTwo.SetFloat("_FillPhase",Mathf.Lerp(0.6f,0,1f*i/coolDownDuration));
         }
 
         DoChangeMaterial(defaultMaterial);

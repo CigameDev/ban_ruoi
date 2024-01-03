@@ -60,7 +60,6 @@ MonoBehaviour:
     id: 0
     parternName: 
     offTime: 0
-    duration: 0
     hpThreshHold: 0
     Weight: 0
     prefab: {fileID: 0}
@@ -82,8 +81,13 @@ MonoBehaviour:
       laserSweapSpeed: 0
       laserSweapStartAngle: -45
       laserSweapEndAngle: 15
+    hpMul: 0
+    dmgMul: 0
   allowShot: 0
   isEnemy: 0
+  power: 0
+  muzzleVfx: {fileID: 0}
+  muzzleSpawnPos: {fileID: 0}
 --- !u!1 &8046564426689184400
 GameObject:
   m_ObjectHideFlags: 0
@@ -147,7 +151,6 @@ MonoBehaviour:
     id: 0
     parternName: 
     offTime: 0
-    duration: 0
     hpThreshHold: 0
     Weight: 0
     prefab: {fileID: 0}
@@ -169,6 +172,8 @@ MonoBehaviour:
       laserSweapSpeed: 0
       laserSweapStartAngle: -45
       laserSweapEndAngle: 15
+    hpMul: 0
+    dmgMul: 0
   countShot: 0
   damage: 0
   aimingLine: {fileID: 2606207838559465580}
@@ -241,6 +246,14 @@ PrefabInstance:
     - target: {fileID: 8930247542240247519, guid: ad25011952fc45148ba2acc64dd0b0e8, type: 3}
       propertyPath: m_Name
       value: AimingController
+      objectReference: {fileID: 0}
+    - target: {fileID: 8930247542240247519, guid: ad25011952fc45148ba2acc64dd0b0e8, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8954434769496907335, guid: ad25011952fc45148ba2acc64dd0b0e8, type: 3}
+      propertyPath: m_Mesh
+      value: 
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ad25011952fc45148ba2acc64dd0b0e8, type: 3}
