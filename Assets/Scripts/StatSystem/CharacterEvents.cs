@@ -19,6 +19,10 @@ public class CharacterEvents : MonoBehaviour
 
     public event Action actionAttacking;
 
+    public event Action actionOnCorrosive;
+
+    public event Action actionOnRadiant;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -58,5 +62,15 @@ public class CharacterEvents : MonoBehaviour
     public void ActionAttacking()
     {
         actionAttacking?.Invoke();
+    }
+
+    public void ActionOnCorrosive()
+    {
+        actionOnCorrosive?.Invoke();
+    }
+
+    public void ActionOnRadiant()
+    {
+        actionOnRadiant?.Invoke();
     }
 }

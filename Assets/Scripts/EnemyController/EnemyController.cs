@@ -96,7 +96,7 @@ public class EnemyController : BaseEnemy
 
 	public BehaviorTree tree;
 
-	public CharacterEvents characterEvents;
+	public CharacterEventsListener characterEvents;
 
 	public CharacterStatComponent characterStats;
 
@@ -203,7 +203,7 @@ public class EnemyController : BaseEnemy
 		SetDeadAnim();
 		StartCoroutine(CheckZombieObj());
 		
-		characterEvents.ActionSpawned();
+		characterEvents.OnSpawned();
 	}
 
 	private void OnDisable()
@@ -269,12 +269,12 @@ public class EnemyController : BaseEnemy
             }
             if (c.GetComponent<MissileEffect>() != null)
             {
-                TakeEffect(c.GetComponent<MissileEffect>().weaponEffect);
+                TakeEffect(c.GetComponent<MissileEffect>().weaponEffect, c.GetComponent<UbhBullet>().GetOwner());
             }
         }
         else if (c.tag.Equals("Blast"))
         {
-            TakeEffect(c.GetComponent<BlastEffect>().weaponEffect);
+            TakeEffect(c.GetComponent<BlastEffect>().weaponEffect, c.GetComponent<BlastEffect>().GetOwner());
             if (position != Vector3.zero)
             {
                 explosionBulletPlayer.Spawn(objectPool, position);
@@ -285,16 +285,17 @@ public class EnemyController : BaseEnemy
         }
         else if (c.tag.Equals("Orbit"))
         {
-            TakeEffect(c.GetComponent<BaseWeaponEffect>().weaponEffect);
+			var orbitEffect = c.GetComponent<OrbitEffect>();
+			TakeEffect(c.GetComponent<BaseWeaponEffect>().weaponEffect, orbitEffect.GetOwner());
             if (position != Vector3.zero)
             {
                 explosionBulletPlayer.Spawn(objectPool, position);
             }
-            var orbitEffect = c.GetComponent<OrbitEffect>();
+            
 			var dmgResult = DamageCalculator.DamageCalculation(orbitEffect.GetOwner(), characterStats, WeaponEffect.None, false);
 			HitEnemy(dmgResult.damageAmount);
         }
-        characterEvents.ActionHit();
+        characterEvents.OnHit();
     }
 
 
@@ -323,7 +324,7 @@ public class EnemyController : BaseEnemy
 		}	
     }
 
-	public void TakeEffect(WeaponEffect effect)
+	public void TakeEffect(WeaponEffect effect, CharacterStatComponent source)
     {
 
         switch (effect)
@@ -332,16 +333,18 @@ public class EnemyController : BaseEnemy
 
 				break;
 			case WeaponEffect.Frozen:
-				TakeFrozenEffect();
+				TakeFrozenEffect(source);
 				break;
 			case WeaponEffect.Corrosive:
-				TakeCorrosiveEffect();
+				characterEvents.OnCorrosive();
+				TakeCorrosiveEffect(source);
 				break;
 			case WeaponEffect.Shock:
-				TakeElectricEffect();
+				TakeElectricEffect(source);
 				break;
 			case WeaponEffect.Radiant:
-				TakeRadiantEffect();
+				characterEvents.OnRadiant();
+				TakeRadiantEffect(source);
 				break;
 			case WeaponEffect.Burn:
 				break;
@@ -354,6 +357,7 @@ public class EnemyController : BaseEnemy
 		if (isDying) return;
 		isDying = true;
 		enemyCollider.enabled = false;
+		RecyleVFX();
 		if (_Hp <= 0f)
 		{
 			base.transform.DOKill();
@@ -385,7 +389,7 @@ public class EnemyController : BaseEnemy
 				base.gameObject.Recycle();
 				
 			}
-			characterEvents.ActionDied();
+			characterEvents.OnDied();
 		}
 		 if (_Hp <= 0f && isBoss)
         {
@@ -595,7 +599,7 @@ public class EnemyController : BaseEnemy
 				ToPosition(_waveData.formations);
 			}
 		}
-		characterEvents.ActionMoving();
+		characterEvents.OnMoving();
 		/*if (_path.isLoop)
 		{
 			tween.SetLoops(-1);
@@ -830,7 +834,7 @@ public class EnemyController : BaseEnemy
 		}
 		if (formations.Count > 1) StartCoroutine(ShiftFormation(formations, i));
 		if (_path.isMinions) DoLoopCircle();
-		characterEvents.ActionStopped();
+		characterEvents.OnStopped();
 	}
 
 	IEnumerator ShiftFormation(List<FormationInWave> formations, int i)
@@ -901,7 +905,7 @@ public class EnemyController : BaseEnemy
 		
 		if ( !_pathData.isLoop && checkCurState == EnemyStates.Move || !_pathData.isLoop && checkCurState == EnemyStates.Atk) return;
 		isAttaking = true;
-		characterEvents.ActionAttacking();
+		characterEvents.OnAttacking();
 		ChangeState(atkState);
 		if (gameObject == null || !gameObject.activeSelf) return;
 		if(_pathData.isLoop)
@@ -1168,4 +1172,47 @@ public class EnemyController : BaseEnemy
 			_Hp = 1;
         }
     }
+
+	public override void TakeRadiantEffect(CharacterStatComponent source)
+    {
+		base.TakeCorrosiveEffect(source);
+		if (vfxRadiant == null) vfxRadiant = VfxManager.instance.SpawnRadiantVfx(transform.position);
+		StartCoroutine(DamageOverTime(source));
+	}
+
+	public override void TakeCorrosiveEffect(CharacterStatComponent source)
+	{
+		base.TakeCorrosiveEffect(source);
+		if(vfxCorrosive == null) vfxCorrosive = VfxManager.instance.SpawnCorrosiveVfx(transform.position);
+		StartCoroutine(DamageOverTime(source));
+	}
+
+	protected override void DamageAfterFreeze(CharacterStatComponent source)
+    {
+		base.DamageAfterFreeze(source);
+		var damageResult = DamageCalculator.DamageCalculation(source, characterStats);
+		HitEnemy(damageResult.damageAmount);
+	}
+
+	private IEnumerator DamageOverTime(CharacterStatComponent source)
+    {
+		var dot = characterStats.GetStatValue(StatType.damageOverTime);
+		var weaponDmg = source.GetStatValue(StatType.damage);
+		var damageResult = weaponDmg * dot;
+		while(_Hp > 0)
+        {
+			HitEnemy(damageResult);
+			yield return new WaitForSeconds(1f);
+		}
+    }
+
+	private void RecyleVFX()
+    {
+		VfxManager.instance.RecycleVfx(vfxCorrosive);
+		VfxManager.instance.RecycleVfx(vfxRadiant);
+		VfxManager.instance.RecycleVfx(vfxFrozen);
+		vfxCorrosive = null;
+		vfxRadiant = null;
+		vfxFrozen = null;
+	}
 }

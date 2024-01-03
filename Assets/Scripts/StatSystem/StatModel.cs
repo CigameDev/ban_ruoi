@@ -32,7 +32,10 @@ public enum StatType
     moveSpeed = 40,
     dodge = 50,
     criticalRate = 60,
-    criticalDamage = 70
+    criticalDamage = 70,
+    damageOverTime = 80,
+    healthOnKill = 90,
+    bodyScale = 100,
 }
 
 public enum ActionCanSub

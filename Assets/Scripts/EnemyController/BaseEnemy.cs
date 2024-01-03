@@ -36,6 +36,12 @@ public class BaseEnemy : MonoBehaviour
 
     private EnemyState currentState;
 
+    public GameObject vfxRadiant;
+
+    public GameObject vfxCorrosive;
+
+    public GameObject vfxFrozen;
+
     // Start is called before the first frame update
     protected virtual void Start()
     {
@@ -51,30 +57,23 @@ public class BaseEnemy : MonoBehaviour
     }
 
 
-    public virtual void TakeSlowEffect()
+    public virtual void TakeSlowEffect(CharacterStatComponent source)
     {
         currentEffects.Add(WeaponEffect.Slow);
-        speedMultiplier = 0.5f;
-        if (_spriteRenderer != null) _spriteRenderer.color = new Color(255, 240, 0, 255);
     }
 
-    public virtual void TakeRadiantEffect()
+    public virtual void TakeRadiantEffect(CharacterStatComponent source)
     {
         currentEffects.Add(WeaponEffect.Radiant);
-        dmgMultiplier = 0.5f;
-        if (_spriteRenderer != null) _spriteRenderer.color = new Color(255, 240, 0, 255);
     }
 
-    public virtual void TakeCorrosiveEffect()
+    public virtual void TakeCorrosiveEffect(CharacterStatComponent source)
     {
         if (!gameObject.activeSelf) return;
         currentEffects.Add(WeaponEffect.Corrosive);
-        dmgOvertime = 1f;
-        //StartCoroutine("StartCorrosiveDmg");
-        if(_spriteRenderer != null) _spriteRenderer.color = Color.green;
     }
 
-    IEnumerator StartCorrosiveDmg()
+    IEnumerator StartCorrosiveDmg(CharacterStatComponent source)
     {
         if (!gameObject.activeSelf) yield break;
         while(_Hp > 0)
@@ -84,23 +83,21 @@ public class BaseEnemy : MonoBehaviour
         }
     }
 
-    public virtual void TakeFrozenEffect()
+    public virtual void TakeFrozenEffect(CharacterStatComponent source)
     {
         if (!gameObject.activeSelf) return;
         currentEffects.Add(WeaponEffect.Frozen);
         var time = 1f;
         isFrozen = true;
-        StartCoroutine(UnFreezeCo(time));
-        if(TryGetComponent(out SpriteRenderer renderer))
-        {
-            renderer.color = Color.blue;
-        }
+        if(vfxFrozen == null) vfxFrozen = VfxManager.instance.SpawnFrozenVfx(transform.position);
+        StartCoroutine(UnFreezeCo(time, source));
     }
 
-    IEnumerator UnFreezeCo(float time)
+    IEnumerator UnFreezeCo(float time, CharacterStatComponent source)
     {
         if (!gameObject.activeSelf) {
-            UnFreeze();    
+            UnFreeze(source);
+            
             yield break; 
         }
         //AnimSetBool("isFreezing", true);
@@ -108,20 +105,24 @@ public class BaseEnemy : MonoBehaviour
             yield break;
 
         yield return new WaitForSeconds(time);
-        UnFreeze();
+        UnFreeze(source);
     }
 
-    void UnFreeze()
+    void UnFreeze(CharacterStatComponent source)
     {
+        VfxManager.instance.RecycleVfx(vfxFrozen);
         if (!isFrozen)
             return;
         isFrozen = false;
         var effectIndex = currentEffects.FindIndex(e => e == WeaponEffect.Frozen);
         if (effectIndex >= -1) currentEffects.RemoveAt(effectIndex);
         //AnimSetBool("isFreezing", false);
+        DamageAfterFreeze(source);
     }
 
-    public void TakeElectricEffect()
+    protected virtual void DamageAfterFreeze(CharacterStatComponent source) { }
+
+    public void TakeElectricEffect(CharacterStatComponent source)
     {
         if(beenStruck != null)
         {
@@ -129,7 +130,11 @@ public class BaseEnemy : MonoBehaviour
         }
         if (chainLightning != null)
         {
-            Instantiate(chainLightning, transform.position, Quaternion.identity);
+            var lightningObj = Instantiate(chainLightning, transform.position, Quaternion.identity);
+            if(lightningObj.TryGetComponent(out ChainLightning chainLightningComp))
+            {
+                chainLightningComp.source = source;
+            }
         }
     }
 

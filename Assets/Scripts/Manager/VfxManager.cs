@@ -10,6 +10,9 @@ public class VfxManager : MonoBehaviour
     [SerializeField] private GameObject explosionVfx;
     [SerializeField] private GameObject explosionBulletPlayerVfx;
     [SerializeField] private GameObject vfxCrit;
+    [SerializeField] private GameObject vfxCorrosive;
+    [SerializeField] private GameObject vfxRadiant;
+    [SerializeField] private GameObject vfxFrozen;
 
     [SerializeField] Transform objectPool;
 
@@ -43,5 +46,25 @@ public class VfxManager : MonoBehaviour
     public void SpawnVFXCrit(Vector3 position)
     {
         vfxCrit.Spawn(objectPool, position);
+    }
+
+    public GameObject SpawnCorrosiveVfx(Vector3 position)
+    {
+        return vfxCorrosive.Spawn(objectPool, position);
+    }
+
+    public GameObject SpawnRadiantVfx(Vector3 position)
+    {
+        return vfxRadiant.Spawn(objectPool, position);
+    }
+
+    public GameObject SpawnFrozenVfx(Vector3 position)
+    {
+        return vfxFrozen.Spawn(objectPool, position);
+    }
+
+    public void RecycleVfx(GameObject vfx)
+    {
+        if(vfx != null) vfx.Recycle();
     }
 }

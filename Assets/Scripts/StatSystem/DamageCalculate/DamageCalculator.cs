@@ -43,7 +43,6 @@ public static class DamageCalculator
             CombatEvents.Instance.OnDamageBlocked(result);
         }*/
 
-        result.damageAmount = Mathf.Round(result.damageAmount);
         return result;
     }
 
@@ -78,9 +77,9 @@ public static class DamageCalculator
     {
         float resistancePercent = targetEntity.GetStatValue(StatType.damageReduce);
         //float penetrationPercent = GetPenetrations(casterCharComp, 0);  // For penetrations
-        if (!(resistancePercent > 0)) return damage;
+        //if (!(resistancePercent > 0)) return damage;
         var finalBaseTypeRES = resistancePercent;
-        if (finalBaseTypeRES < 0) finalBaseTypeRES = 0;
+        //if (finalBaseTypeRES < 0) finalBaseTypeRES = 0;
         finalBaseTypeRES = 1 - finalBaseTypeRES;
         damage *= finalBaseTypeRES;
 

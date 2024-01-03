@@ -519,7 +519,7 @@ public class PlaneController : MonoBehaviour
 
 	public void OnHit(float power)
 	{
-		VibrationManager.instance.VibrationLight();
+		
 		// power = 0f;
 		if (!isShield)
 		{
@@ -536,6 +536,7 @@ public class PlaneController : MonoBehaviour
 			}
 			Manager.Instance.saveData.hp = preHP;
 		}
+		if(VibrationManager.instance != null) VibrationManager.instance.VibrationLight();
 	}
 
 	public void Die()

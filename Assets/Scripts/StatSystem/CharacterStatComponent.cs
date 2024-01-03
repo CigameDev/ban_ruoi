@@ -113,7 +113,12 @@ public class CharacterStatComponent : MonoBehaviour
         if (listApplyBuffs.ContainsKey((int)actionTrigger))
         {
             var buff = listApplyBuffs[(int)actionTrigger];
+            if (!buff.canStacked)
+            {
+                RemoveBuff(buff.statModifiers);
+            }
             AddBuff(buff.statModifiers);
+            Debug.Log($"{buff.statModifiers[0].statType} {GetStatValue(buff.statModifiers[0].statType)}");
             CheckForRemove(buff);
         }
         if (listRemoveBuffs.ContainsKey((int)actionTrigger))

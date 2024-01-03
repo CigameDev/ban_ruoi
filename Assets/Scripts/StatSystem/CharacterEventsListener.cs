@@ -4,31 +4,8 @@ using UnityEngine;
 
 public class CharacterEventsListener : MonoBehaviour, ICharacterEventsListener
 {
-    public CharacterEvents characterEvents;
 
     public CharacterStatComponent charStats;
-
-    protected virtual void OnEnable()
-    {
-        characterEvents.actionSpawned += OnSpawned;
-        characterEvents.actionAttacking += OnAttacking;
-        characterEvents.actionMoving += OnMoving;
-        characterEvents.actionStopped += OnStopped;
-        characterEvents.actionHit += OnHit;
-        characterEvents.actionDied += OnDied;
-        characterEvents.actionDestroy += OnDestroy;
-    }
-
-    protected virtual void OnDisable()
-    {
-        characterEvents.actionSpawned -= OnSpawned;
-        characterEvents.actionAttacking -= OnAttacking;
-        characterEvents.actionMoving -= OnMoving;
-        characterEvents.actionStopped -= OnStopped;
-        characterEvents.actionHit -= OnHit;
-        characterEvents.actionDied -= OnDied;
-        characterEvents.actionDestroy -= OnDestroy;
-    }
 
     public void OnSpawned()
     {
@@ -63,5 +40,15 @@ public class CharacterEventsListener : MonoBehaviour, ICharacterEventsListener
     public void OnAttacking()
     {
         charStats.EventTriggered(ActionCanSub.Attacking);
+    }
+
+    public void OnCorrosive()
+    {
+        charStats.EventTriggered(ActionCanSub.OnCorrosive);
+    }
+
+    public void OnRadiant()
+    {
+        charStats.EventTriggered(ActionCanSub.OnRadiant);
     }
 }
