@@ -2,16 +2,17 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using MoreMountains.Tools;
-public class PlaneStatComponent : CharacterStatComponent, MMEventListener<SelectCardEventData>
+public class PlaneStatComponent : MonoBehaviour, MMEventListener<SelectCardEventData>
 {
-    protected override void OnEnable()
+    public CharacterStatComponent charStatComp;
+    private void OnEnable()
     {
-        
+        MMEventManager.AddListener(this);
     }
 
-    protected override void OnDisable()
+    private void OnDisable()
     {
-
+        MMEventManager.RemoveListener(this);
     }
 
     public void OnMMEvent(SelectCardEventData eventType)
@@ -19,7 +20,7 @@ public class PlaneStatComponent : CharacterStatComponent, MMEventListener<Select
         AbilityItem selectCard = eventType.selectCard;
         if(selectCard.statModifiers.Count > 0)
         {
-            AddBuff(selectCard.statModifiers);
+            charStatComp.AddBuff(selectCard.statModifiers);
         }
     }
 }

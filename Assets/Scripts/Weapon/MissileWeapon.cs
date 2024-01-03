@@ -55,8 +55,7 @@ public class MissileWeapon : BaseWeapon, IWeapon
             var bullet = GetBullet(planeController.transform.position + new Vector3(0, -0.25f, 0), planeController.transform.rotation) ;
             var missileEffect = bullet.GetComponent<MissileEffect>();
             missileEffect.SetWeaponEffect(weaponEffect);
-            missileEffect.UpdateDamage(settings.missleDmgMultiply);
-            missileEffect.UpdatePower();
+            
             var missile = bullet.GetComponent<UbhBullet>();
             if(missile.TryGetComponent(out MissileProjectile missileProjectile))
             {
@@ -134,6 +133,7 @@ public class MissileWeapon : BaseWeapon, IWeapon
             return null;
         }
         UbhBullet ubhBullet = gameObject.GetComponent<UbhBullet>();
+        ubhBullet.owner = weaponStats;
         return ubhBullet;
     }
 
@@ -145,6 +145,9 @@ public class MissileWeapon : BaseWeapon, IWeapon
     public override void SetWeaponEffect(WeaponEffect effect)
     {
         ApplySettings();
+        var planeStatComp = planeController.GetComponent<CharacterStatComponent>(); // apply stat damage base and multiply
+        UpdateBaseStats(planeStatComp);
+        weaponStats.AddBuff(settings.missileStatModifiers);
         base.SetWeaponEffect(effect);
         switch (effect)
         {
@@ -170,5 +173,6 @@ public class MissileWeapon : BaseWeapon, IWeapon
         frozenCD = settings.missileFrozenCD;
         radiationCD = settings.missileRadiationCD;
         electricCD = settings.missileElectricCD;
+        
     }
 }

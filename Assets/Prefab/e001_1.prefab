@@ -14,6 +14,9 @@ GameObject:
   - component: {fileID: -7475036867638676853}
   - component: {fileID: 6617204642503270291}
   - component: {fileID: 5585774296785893104}
+  - component: {fileID: -8216106005705904384}
+  - component: {fileID: 8198840057279211448}
+  - component: {fileID: 6487039090894932815}
   m_Layer: 10
   m_Name: e001_1
   m_TagString: Enemy
@@ -164,6 +167,7 @@ MonoBehaviour:
   tree: {fileID: 0}
   characterEvents: {fileID: 5585774296785893104}
   characterStats: {fileID: 6617204642503270291}
+  healthManager: {fileID: 6487039090894932815}
   enemyData:
     id: 0
     name: 
@@ -225,7 +229,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   statSettings: {fileID: 11400000, guid: 13c5389d1d1efee42a9a6a2ec9e5d73a, type: 2}
-  characterEvents: {fileID: 5585774296785893104}
+  alignment:
+    unityObjectReference: {fileID: 0}
 --- !u!114 &5585774296785893104
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -238,6 +243,51 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf720596df712354ca8508be46723efb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &-8216106005705904384
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1790484075533382442}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c94290b82a3c3b4ba2670d54853c468, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  characterEvents: {fileID: 5585774296785893104}
+  charStats: {fileID: 6617204642503270291}
+--- !u!114 &8198840057279211448
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1790484075533382442}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4885db61f80896242ae1626c262d86ef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  healthManager: {fileID: 0}
+  charStats: {fileID: 0}
+--- !u!114 &6487039090894932815
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1790484075533382442}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17077f0ceff1a1d489298bca73fa5186, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  configuration:
+    maxHealth: 0
+    startingHealth: 0
+    alignment:
+      unityObjectReference: {fileID: 0}
 --- !u!1 &7785867276434954799
 GameObject:
   m_ObjectHideFlags: 0

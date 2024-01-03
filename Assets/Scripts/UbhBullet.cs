@@ -2,11 +2,11 @@ using DG.Tweening;
 using System.Collections;
 using UnityEngine;
 
-public class UbhBullet : UbhMonoBehaviour
+public class UbhBullet : UbhMonoBehaviour, IDamager
 {
 	public float dmgMultiply = 1f;
 	public float power;
-
+	public CharacterStatComponent owner;
 	public bool _Shooting
 	{
 		get;
@@ -20,6 +20,11 @@ public class UbhBullet : UbhMonoBehaviour
 		base.transform.ResetRotation();
 		_Shooting = false;
 	}
+
+	public void SetOwner(CharacterStatComponent _owner)
+    {
+		owner = _owner;
+    }
 
 	public void Shot(float speed, float angle, float accelSpeed, float accelTurn, bool homing, Transform homingTarget, float homingAngleSpeed, bool wave, float waveSpeed, float waveRangeSize, bool pauseAndResume, float pauseTime, float resumeTime, UbhUtil.AXIS axisMove)
 	{
@@ -140,4 +145,9 @@ public class UbhBullet : UbhMonoBehaviour
 		float num = (!(vec2.y < vec1.y)) ? 1f : (-1f);
 		return Vector2.Angle(Vector2.right, to) * num;
 	}
+
+    public CharacterStatComponent GetOwner()
+    {
+		return owner;
+    }
 }

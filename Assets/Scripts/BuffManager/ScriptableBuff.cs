@@ -18,6 +18,10 @@ public class ScriptableBuff : ScriptableObject
 
     public float duration = -1;
 
+    public string broadcastEventStart;
+
+    public string broadcastEventEnd;
+
     public ActionCanSub applyEvent;
 
     public ActionCanSub endEvent;

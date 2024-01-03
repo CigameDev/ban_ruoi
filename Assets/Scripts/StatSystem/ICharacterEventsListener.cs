@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public interface ICharacterEventsListener
+public interface IEnemyEventsListener
 {
     public void OnSpawned();
     public void OnHit();

@@ -587,6 +587,8 @@ MonoBehaviour:
   enemyCollider: {fileID: 0}
   isReinforcement: 0
   tree: {fileID: 0}
+  characterEvents: {fileID: 0}
+  characterStats: {fileID: 0}
   enemyData:
     id: 0
     name: 
@@ -800,6 +802,8 @@ MonoBehaviour:
   enemyCollider: {fileID: 0}
   isReinforcement: 0
   tree: {fileID: 0}
+  characterEvents: {fileID: 0}
+  characterStats: {fileID: 0}
   enemyData:
     id: 0
     name: 
@@ -1013,6 +1017,8 @@ MonoBehaviour:
   enemyCollider: {fileID: 0}
   isReinforcement: 0
   tree: {fileID: 0}
+  characterEvents: {fileID: 0}
+  characterStats: {fileID: 0}
   enemyData:
     id: 0
     name: 
@@ -1039,6 +1045,9 @@ GameObject:
   - component: {fileID: 8665722016382185555}
   - component: {fileID: 6926574289677872178}
   - component: {fileID: -5789656401806239218}
+  - component: {fileID: 7951222959420902962}
+  - component: {fileID: 7162417629350796302}
+  - component: {fileID: 6261296492332665027}
   m_Layer: 0
   m_Name: B_001
   m_TagString: Enemy
@@ -1229,6 +1238,8 @@ MonoBehaviour:
   enemyCollider: {fileID: 5879251405836083410}
   isReinforcement: 0
   tree: {fileID: 8665722016382185555}
+  characterEvents: {fileID: 7951222959420902962}
+  characterStats: {fileID: 7162417629350796302}
   enemyData:
     id: 0
     name: 
@@ -1466,6 +1477,47 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
+--- !u!114 &7951222959420902962
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1790484075533382497}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf720596df712354ca8508be46723efb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &7162417629350796302
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1790484075533382497}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88ba73ac1144bb5409c15d8a4ba818c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  statSettings: {fileID: 11400000, guid: a2651f82512339d4da422e8b8e9636b9, type: 2}
+  alignment:
+    unityObjectReference: {fileID: 0}
+--- !u!114 &6261296492332665027
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1790484075533382497}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c94290b82a3c3b4ba2670d54853c468, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  characterEvents: {fileID: 7951222959420902962}
+  charStats: {fileID: 7162417629350796302}
 --- !u!1 &1790484075533382507
 GameObject:
   m_ObjectHideFlags: 0
@@ -1480,6 +1532,7 @@ GameObject:
   - component: {fileID: 8982446585489265695}
   - component: {fileID: 2789522020300321854}
   - component: {fileID: 4310483983344940370}
+  - component: {fileID: 5647347826250025274}
   m_Layer: 10
   m_Name: Enemy
   m_TagString: Enemy
@@ -1646,6 +1699,32 @@ MonoBehaviour:
   flipBy180DegreeRotation: 0
   skeletonRenderer: {fileID: 8982446585489265695}
   skeletonGraphic: {fileID: 0}
+--- !u!114 &5647347826250025274
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1790484075533382507}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f21c9538588898a45a3da22bf4779ab3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  rootMotionBoneName: root
+  transformPositionX: 1
+  transformPositionY: 1
+  transformRotation: 0
+  rootMotionScaleX: 1
+  rootMotionScaleY: 1
+  rootMotionScaleRotation: 1
+  rootMotionTranslateXPerY: 0
+  rootMotionTranslateYPerX: 0
+  rigidBody2D: {fileID: -5789656401806239218}
+  applyRigidbody2DGravity: 0
+  rigidBody: {fileID: 0}
+  disableOnOverride: 1
+  animationTrackFlags: -1
 --- !u!1 &1790484075533382521
 GameObject:
   m_ObjectHideFlags: 0
@@ -1848,6 +1927,8 @@ MonoBehaviour:
   enemyCollider: {fileID: 0}
   isReinforcement: 0
   tree: {fileID: 0}
+  characterEvents: {fileID: 0}
+  characterStats: {fileID: 0}
   enemyData:
     id: 0
     name: 

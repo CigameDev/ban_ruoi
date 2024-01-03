@@ -13,6 +13,7 @@ public class SingleStatData
 {
     public StatType statType;
     public float baseValue;
+    public float maxValue;
 }
 
 [Serializable]
@@ -27,6 +28,7 @@ public enum StatType
     damage = 10,
     damageReduce = 20,
     maxHp = 30,
+    atkSpeed = 35,
     moveSpeed = 40,
     dodge = 50,
     criticalRate = 60,
@@ -42,5 +44,9 @@ public enum ActionCanSub
     Destroy,
     Moving,
     Stopped,
-    Attacking
+    Attacking,
+    OnRadiant,
+    OnCorrosive,
+    OnFrozen,
+    OnShock
 }

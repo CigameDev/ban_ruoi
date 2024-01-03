@@ -100,6 +100,8 @@ public class EnemyController : BaseEnemy
 
 	public CharacterStatComponent characterStats;
 
+	public HealthManager healthManager;
+
 	private float shakeTimer = -1;
 
 	private HpElite hpElite;
@@ -200,7 +202,15 @@ public class EnemyController : BaseEnemy
 		explosionBulletPlayer = Manager.Instance.curentImpackEnemyVfx;
 		SetDeadAnim();
 		StartCoroutine(CheckZombieObj());
+		
 		characterEvents.ActionSpawned();
+	}
+
+	private void OnDisable()
+	{
+		characterStats.RemoveBuff(damageReduceModifier);
+		base.transform.DOKill();
+
 	}
 
 	private void SetDeadAnim()
@@ -221,73 +231,74 @@ public class EnemyController : BaseEnemy
 		StartCoroutine(Move());
 	}
 
-	private void OnDisable()
-	{
-		characterStats.RemoveBuff(damageReduceModifier);
-		base.transform.DOKill();
 
-    }
 
     private void OnTriggerEnter2D(Collider2D c)
-	{
-		Vector3 position = c.transform.position;
+    {
+        Vector3 position = c.transform.position;
 
-		if (c.tag.Equals("PlayerBullet"))
-		{
-			UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(c.gameObject);
-			if (position != Vector3.zero)
-			{
-				//explosionBulletPlayer.Spawn(objectPool, position);
-				if(isBoss || isElite)
-				{
-					explosionBulletPlayer.Spawn(objectPool, new Vector3(position.x,position.y +0.5f,position.z));
-				}	
-				else
-				{
+        if (c.tag.Equals("PlayerBullet"))
+        {
+            UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(c.gameObject);
+            if (position != Vector3.zero)
+            {
+                //explosionBulletPlayer.Spawn(objectPool, position);
+                if (isBoss || isElite)
+                {
+                    explosionBulletPlayer.Spawn(objectPool, new Vector3(position.x, position.y + 0.5f, position.z));
+                }
+                else
+                {
                     explosionBulletPlayer.Spawn(objectPool, transform.position);
                 }
                 shakeTimer = 1f;
-				//BulletController component = c.GetComponent<BulletController>();
-				var bulletPower = PlaneController.Instance.outputDamage;
-				HitEnemy(bulletPower);
-			}
-			if (c.GetComponent<MissileEffect>() != null)
-			{
-				TakeEffect(c.GetComponent<MissileEffect>().weaponEffect);
-			}
-		} else if (c.tag.Equals("Blast"))
-		{
-			TakeEffect(c.GetComponent<BlastEffect>().weaponEffect);
-			if (position != Vector3.zero)
-			{
-				explosionBulletPlayer.Spawn(objectPool, position);
-			}
-			HitEnemy(c.GetComponent<BlastEffect>()._Power);
-			Debug.Log($"{c.gameObject.GetInstanceID()} {gameObject.GetInstanceID()} {_Hp}");
-		}
-		else if (c.tag.Equals("Orbit"))
-		{
-			TakeEffect(c.GetComponent<BaseWeaponEffect>().weaponEffect);
-			if (position != Vector3.zero)
-			{
-				explosionBulletPlayer.Spawn(objectPool, position);
-			}
-			var orbitEffect = c.GetComponent<OrbitEffect>();
-			HitEnemy(orbitEffect.GetBaseWeapon()._Power);
-		}
-		else if (c.tag.Equals("Missile"))
-		{
-			//TakeEffect(c.GetComponent<MissileEffect>().weaponEffect);
-		}
-		characterEvents.ActionHit();
-	}
+                //BulletController component = c.GetComponent<BulletController>();
+                UbhBullet ubhBullet = c.GetComponent<UbhBullet>();
+                var dmgResult = DamageCalculator.DamageCalculation(ubhBullet.owner, characterStats, WeaponEffect.None, false);
+                if (dmgResult.isCritical)
+                {
+                    Debug.LogWarning("Critical!!");
+                    VfxManager.instance.SpawnVFXCrit(transform.position);
+                }
+                Debug.LogWarning("dmgResult.damageAmount " + dmgResult.damageAmount);
+                HitEnemy(dmgResult.damageAmount);
+            }
+            if (c.GetComponent<MissileEffect>() != null)
+            {
+                TakeEffect(c.GetComponent<MissileEffect>().weaponEffect);
+            }
+        }
+        else if (c.tag.Equals("Blast"))
+        {
+            TakeEffect(c.GetComponent<BlastEffect>().weaponEffect);
+            if (position != Vector3.zero)
+            {
+                explosionBulletPlayer.Spawn(objectPool, position);
+            }
+			var dmgResult = DamageCalculator.DamageCalculation(c.GetComponent<BlastEffect>().GetOwner(), characterStats, WeaponEffect.None, false);
+			HitEnemy(dmgResult.damageAmount);
+            //Debug.Log($"{c.gameObject.GetInstanceID()} {gameObject.GetInstanceID()} {dmgResult.damageAmount} {_Hp}");
+        }
+        else if (c.tag.Equals("Orbit"))
+        {
+            TakeEffect(c.GetComponent<BaseWeaponEffect>().weaponEffect);
+            if (position != Vector3.zero)
+            {
+                explosionBulletPlayer.Spawn(objectPool, position);
+            }
+            var orbitEffect = c.GetComponent<OrbitEffect>();
+			var dmgResult = DamageCalculator.DamageCalculation(orbitEffect.GetOwner(), characterStats, WeaponEffect.None, false);
+			HitEnemy(dmgResult.damageAmount);
+        }
+        characterEvents.ActionHit();
+    }
 
 
     public void HitEnemy(float power)
 	{
 		//if (_Hp <= 0) return;
-		if (dmgMultiplier > 0) power += power * dmgMultiplier;
-		power *= 1 - characterStats.stats[(int)StatType.damageReduce].Value;
+		//if (dmgMultiplier > 0) power += power * dmgMultiplier;
+		//power *= 1 - characterStats.stats[(int)StatType.damageReduce].Value;
 		_Hp -= power;
 		if (_Hp <= 0f)
 		{
@@ -1015,6 +1026,9 @@ public class EnemyController : BaseEnemy
 		if (HpMul <= 0) return;
 		maxHp *= HpMul;
 		_Hp = maxHp;
+		var hpModifier = new StatModifier(HpMul, StatModType.PercentMult, StatType.maxHp, this);
+		characterStats.AddBuff(hpModifier);
+		if(healthManager != null)healthManager.Init(characterStats);
 	}
 
 	public float GetPower()

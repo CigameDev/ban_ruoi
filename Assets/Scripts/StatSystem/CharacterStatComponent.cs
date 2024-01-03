@@ -4,11 +4,9 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class CharacterStatComponent : MonoBehaviour, ICharacterEventsListener
+public class CharacterStatComponent : MonoBehaviour
 {
     public StatSO statSettings;
-
-    public CharacterEvents characterEvents;
 
     public Dictionary<int, CharacterStat> stats = new();
 
@@ -19,6 +17,19 @@ public class CharacterStatComponent : MonoBehaviour, ICharacterEventsListener
     protected Dictionary<string, CoroutineHandle> listBuffRunning = new();
 
     protected Dictionary<string, CoroutineHandle> listBuffStacking = new();
+
+    /// <summary>
+	/// The alignment of the damager
+	/// </summary>
+	public SerializableIAlignmentProvider alignment;
+
+    /// <summary>
+    /// Gets the alignment of the damager
+    /// </summary>
+    public IAlignmentProvider alignmentProvider
+    {
+        get { return alignment != null ? alignment.GetInterface() : null; }
+    }
 
     private void Awake()
     {
@@ -33,28 +44,15 @@ public class CharacterStatComponent : MonoBehaviour, ICharacterEventsListener
             listApplyBuffs[(int)buff.applyEvent] = buff;
             listRemoveBuffs[(int)buff.endEvent] = buff;
         }
+        alignment = statSettings.alignment;
     }
 
     protected virtual void OnEnable()
     {
-        characterEvents.actionSpawned += OnSpawned;
-        characterEvents.actionAttacking += OnAttacking;
-        characterEvents.actionMoving += OnMoving;
-        characterEvents.actionStopped += OnStopped;
-        characterEvents.actionHit += OnHit;
-        characterEvents.actionDied += OnDied;
-        characterEvents.actionDestroy += OnDestroy;
     }
 
     protected virtual void OnDisable()
     {
-        characterEvents.actionSpawned -= OnSpawned;
-        characterEvents.actionAttacking -= OnAttacking;
-        characterEvents.actionMoving -= OnMoving;
-        characterEvents.actionStopped -= OnStopped;
-        characterEvents.actionHit -= OnHit;
-        characterEvents.actionDied -= OnDied;
-        characterEvents.actionDestroy -= OnDestroy;
         Timing.KillCoroutines();
     }
 
@@ -74,6 +72,24 @@ public class CharacterStatComponent : MonoBehaviour, ICharacterEventsListener
             StatModifier mod = statModifiers[i];
             if (stats.ContainsKey((int)mod.statType)) stats[(int)mod.statType].RemoveModifier(mod);
         }
+    }
+
+    public void RemoveAllBuff(StatType statType = StatType.none)
+    {
+        if(statType != StatType.none)
+        {
+            if (stats.ContainsKey((int)statType))
+            {
+                stats[(int)statType].ClearAllModifiers();
+            }
+        } else
+        {
+            foreach(KeyValuePair<int, CharacterStat> stat in stats)
+            {
+                stat.Value.ClearAllModifiers();
+            }
+        }
+        
     }
 
     public void AddBuff(StatModifier modifier)
@@ -154,38 +170,12 @@ public class CharacterStatComponent : MonoBehaviour, ICharacterEventsListener
         CheckForRemove(buff);
     }
 
-    public void OnSpawned()
-    {
-        EventTriggered(ActionCanSub.Spawned);
-    }
-
-    public void OnHit()
-    {
-        EventTriggered(ActionCanSub.Hit);
-    }
-
-    public void OnDied()
-    {
-        EventTriggered(ActionCanSub.Died);
-    }
-
-    public void OnDestroy()
-    {
-        EventTriggered(ActionCanSub.Destroy);
-    }
-
-    public void OnMoving()
-    {
-        EventTriggered(ActionCanSub.Moving);
-    }
-
-    public void OnStopped()
-    {
-        EventTriggered(ActionCanSub.Stopped);
-    }
-
-    public void OnAttacking()
-    {
-        EventTriggered(ActionCanSub.Attacking);
+    public float GetStatValue(StatType statType) {
+        if (stats.ContainsKey((int)statType)) { 
+            return stats[(int)statType].Value;
+        } else
+        {
+            return 0f;
+        }
     }
 }

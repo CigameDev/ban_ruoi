@@ -773,4 +773,19 @@ public class GenEnemy : MonoBehaviour
 		waveCount++;
 		Manager.Instance.saveData.waveId = waveCount;
 	}
+
+	public float GetHPMul()
+    {
+		return waveData.hpMul;
+    }
+
+	public float GetAtkMul()
+    {
+		return waveData.dmgMul;
+    }
+
+	public float GetDmgReduceMul()
+    {
+		return waveData.reduceDmgMul;
+	}
 }

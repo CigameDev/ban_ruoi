@@ -9,6 +9,7 @@ public class CharacterStat
 	public float baseValue;
 	public float baseModifier = 1f;
 	public float baseMultiplier = 1f;
+	public float maxValue;
 
 	protected bool isDirty = true;
 	protected float lastBaseValue;
@@ -98,6 +99,14 @@ public class CharacterStat
 		return false;
 	}
 
+	public virtual void ClearAllModifiers()
+    {
+		statModifiers.Clear();
+		listFlat.Clear();
+		listPercentAdd.Clear();
+		listPercentMul.Clear();
+    }
+
 	protected virtual float CalculateFinalValue()
 	{
 		var flatValue = baseValue;
@@ -106,20 +115,24 @@ public class CharacterStat
 			flatValue += flatMod.Value;
 		}
 
-		var modifiers = baseModifier;
+		var modifiers = 0f;
 		foreach (var mod in listPercentAdd)
         {
 			modifiers += mod.Value;
 		}
-
-		var multipliers = baseMultiplier;
+		modifiers = modifiers == 0 ? 1f : modifiers;
+		var multipliers = 0f;
 		foreach (var mul in listPercentMul)
         {
 			multipliers += mul.Value;
 		}
-
+		multipliers = multipliers == 0 ? 1f : multipliers;
 		var finalValue = flatValue * modifiers * multipliers;
-
+		var roundedValue = (float)Math.Round(finalValue, 4);
+		if (maxValue != 0)
+        {
+			return Math.Min(roundedValue, maxValue);
+        }
 		return (float)Math.Round(finalValue, 4);
 	}
 }

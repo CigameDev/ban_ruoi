@@ -141,6 +141,8 @@ public abstract class UbhBaseShot : UbhMonoBehaviour
 		{
 			ubhBullet.power *= bossAtkPartern.dmgMul;
 		}
+		if (ShotCtrl.owner != null) ubhBullet.SetOwner(ShotCtrl.owner);
+
 		return ubhBullet;
 	}
 

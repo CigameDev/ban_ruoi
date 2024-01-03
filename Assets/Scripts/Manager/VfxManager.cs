@@ -9,7 +9,7 @@ public class VfxManager : MonoBehaviour
     [SerializeField] private GameObject abilityVfx;
     [SerializeField] private GameObject explosionVfx;
     [SerializeField] private GameObject explosionBulletPlayerVfx;
-
+    [SerializeField] private GameObject vfxCrit;
 
     [SerializeField] Transform objectPool;
 
@@ -39,4 +39,9 @@ public class VfxManager : MonoBehaviour
     {
         explosionBulletPlayerVfx.Spawn(objectPool, position);
     }    
+
+    public void SpawnVFXCrit(Vector3 position)
+    {
+        vfxCrit.Spawn(objectPool, position);
+    }
 }

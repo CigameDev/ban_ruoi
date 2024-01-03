@@ -43,6 +43,8 @@ public class UbhShotCtrl : UbhMonoBehaviour
 
 	public float power;
 
+	public CharacterStatComponent owner;
+
 	[SerializeField] GameObject muzzleVfx;
 	[SerializeField] Transform muzzleSpawnPos;
 	private IEnumerator Start()
@@ -59,6 +61,8 @@ public class UbhShotCtrl : UbhMonoBehaviour
         {
 			allowShot = true;
         }
+
+		owner = UbhUtil.FindInParents<CharacterStatComponent>(gameObject);
 	}
 
 	private void OnDisable()
@@ -68,6 +72,7 @@ public class UbhShotCtrl : UbhMonoBehaviour
 
 	public void StartShotRoutine()
 	{
+		if(owner == null) owner = UbhUtil.FindInParents<CharacterStatComponent>(gameObject);
 		StartCoroutine(ShotCoroutine());
 	}
 
@@ -140,9 +145,8 @@ public class UbhShotCtrl : UbhMonoBehaviour
 						//if (isEnemy) Debug.Log($"tmpShotInfoList.Count {tmpShotInfoList.Count} {nowIndex} {allowShot}");
 					}
 				}
-				var atkSpeedMultiple = Manager.Instance != null? Math.Min(Manager.Instance.GetAttackSpeed(), 0.75f):0f;
-				if (isEnemy) atkSpeedMultiple = 0;
-				var atkSpeed = tmpShotInfoList[nowIndex]._AfterDelay - (tmpShotInfoList[nowIndex]._AfterDelay * atkSpeedMultiple);
+				
+				var atkSpeed = tmpShotInfoList[nowIndex]._AfterDelay - (tmpShotInfoList[nowIndex]._AfterDelay * owner.GetStatValue(StatType.atkSpeed));
 				if (0f < atkSpeed)
 				{
 					yield return StartCoroutine(UbhUtil.WaitForSeconds(atkSpeed));

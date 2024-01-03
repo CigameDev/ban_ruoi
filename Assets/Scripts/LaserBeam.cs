@@ -61,6 +61,8 @@ public class LaserBeam : MonoBehaviour
 
 	public WeaponEffect weaponEffect;
 
+	public CharacterStatComponent owner;
+
 	private float dmgMultiply;
 
 	private Vector2 direction;
@@ -175,13 +177,15 @@ public class LaserBeam : MonoBehaviour
 							if (hitDuration >= 0.1)
 							{
 								hitDuration = 0;
-								PlaneController.Instance.OnHit(power);
+								var damageResult = DamageCalculator.DamageCalculation(owner, hit.collider.gameObject.GetComponent<CharacterStatComponent>());
+								PlaneController.Instance.OnHit(damageResult.damageAmount);
 								listHit.Add(PlaneController.Instance.gameObject.GetInstanceID());
 							}
 						}
 						else if (hit.collider.tag.Equals("Enemy"))
 						{
-							hit.collider.GetComponent<EnemyController>().HitEnemy(power);
+							var damageResult = DamageCalculator.DamageCalculation(owner, hit.collider.gameObject.GetComponent<CharacterStatComponent>());
+							hit.collider.GetComponent<EnemyController>().HitEnemy(damageResult.damageAmount);
 							hit.collider.GetComponent<EnemyController>().TakeEffect(weaponEffect);
 							listHit.Add(hit.collider.gameObject.GetInstanceID());
 						}
@@ -335,5 +339,10 @@ public class LaserBeam : MonoBehaviour
 		var hitId = collider.gameObject.GetInstanceID();
 		var foundIndex = listHit.FindIndex(h => h == hitId);
 		return foundIndex == -1;
+	}
+
+	public void SetOwner(CharacterStatComponent _owner)
+    {
+		owner = _owner;
 	}
 }

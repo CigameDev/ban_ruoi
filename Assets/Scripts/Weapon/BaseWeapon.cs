@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class BaseWeapon : MonoBehaviour
 {
+    public CharacterStatComponent owner;
+    public CharacterStatComponent weaponStats;
     public WeaponType weaponType = WeaponType.Blast;
     public WeaponEffect weaponEffect;
     public WeaponEffect weaponSideEffect;
@@ -16,6 +18,11 @@ public class BaseWeapon : MonoBehaviour
 
     public float _Power = 1f;
 
+    public void SetOwner(CharacterStatComponent _owner)
+    {
+        owner = _owner;
+    }
+
     public virtual void SetWeaponEffect(WeaponEffect effect)
     {
         weaponEffect = effect;
@@ -27,14 +34,14 @@ public class BaseWeapon : MonoBehaviour
         objectPool = pool;
     }
 
-    public void UpdateDamage(float dmg)
+    public void UpdateBaseStats(CharacterStatComponent ownerStats)
     {
-        dmgMultiply = dmg;
-    }
-
-    public void UpdatePower()
-    {
-        var power = PlaneController.Instance.outputDamage;
-        _Power = power * dmgMultiply;
+        foreach(KeyValuePair<int,CharacterStat> weaponStat in weaponStats.stats)
+        {
+            if (ownerStats.stats.ContainsKey(weaponStat.Key))
+            {
+                weaponStat.Value.baseValue = ownerStats.stats[weaponStat.Key].Value;
+            }
+        }
     }
 }

@@ -473,8 +473,9 @@ GameObject:
   - component: {fileID: 3934604848046334359}
   - component: {fileID: 3934604847912116625}
   - component: {fileID: 3934604887774781650}
-  - component: {fileID: 2089336818686167884}
   - component: {fileID: -3335912796019553097}
+  - component: {fileID: 4350704450402910137}
+  - component: {fileID: 797224435991131877}
   m_Layer: 15
   m_Name: Player
   m_TagString: Player
@@ -563,6 +564,7 @@ MonoBehaviour:
   atkParternController: {fileID: 0}
   outputDamage: 0
   animController: {fileID: 3333672546074810840}
+  characterStats: {fileID: 797224435991131877}
 --- !u!50 &3934604848046334359
 Rigidbody2D:
   serializedVersion: 4
@@ -617,20 +619,6 @@ MonoBehaviour:
   smoothTimeY: 0.05
   cam: {fileID: 0}
   shakeTimer: 0
---- !u!114 &2089336818686167884
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3934604848834863362}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 88ba73ac1144bb5409c15d8a4ba818c1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  statSettings: {fileID: 11400000, guid: a87c247d684b7f34ca2140922fa3eb05, type: 2}
-  characterEvents: {fileID: -3335912796019553097}
 --- !u!114 &-3335912796019553097
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -643,6 +631,34 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf720596df712354ca8508be46723efb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &4350704450402910137
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3934604848834863362}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37d8818ff2e184f459aa0fa4d2ed055f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  charStatComp: {fileID: 797224435991131877}
+--- !u!114 &797224435991131877
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3934604848834863362}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88ba73ac1144bb5409c15d8a4ba818c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  statSettings: {fileID: 11400000, guid: a87c247d684b7f34ca2140922fa3eb05, type: 2}
+  alignment:
+    unityObjectReference: {fileID: 0}
 --- !u!1 &3934604848834863363
 GameObject:
   m_ObjectHideFlags: 0
@@ -981,6 +997,7 @@ MonoBehaviour:
   allowShot: 0
   isEnemy: 0
   power: 0
+  owner: {fileID: 0}
   muzzleVfx: {fileID: 0}
   muzzleSpawnPos: {fileID: 0}
 --- !u!1 &3934604848834863374
@@ -1102,6 +1119,7 @@ MonoBehaviour:
   allowShot: 0
   isEnemy: 0
   power: 0
+  owner: {fileID: 0}
   muzzleVfx: {fileID: 0}
   muzzleSpawnPos: {fileID: 0}
 --- !u!1 &3934604848834863384
@@ -4066,6 +4084,7 @@ MonoBehaviour:
   allowShot: 0
   isEnemy: 0
   power: 0
+  owner: {fileID: 0}
   muzzleVfx: {fileID: 0}
   muzzleSpawnPos: {fileID: 0}
 --- !u!1 &3934604848834863785
@@ -6708,6 +6727,7 @@ MonoBehaviour:
   allowShot: 0
   isEnemy: 0
   power: 0
+  owner: {fileID: 0}
   muzzleVfx: {fileID: 0}
   muzzleSpawnPos: {fileID: 0}
 --- !u!1 &3934604848834863826
@@ -9435,6 +9455,7 @@ MonoBehaviour:
   allowShot: 0
   isEnemy: 0
   power: 0
+  owner: {fileID: 0}
   muzzleVfx: {fileID: 0}
   muzzleSpawnPos: {fileID: 0}
 --- !u!1 &3934604848834863847
@@ -10033,6 +10054,7 @@ MonoBehaviour:
   allowShot: 0
   isEnemy: 0
   power: 0
+  owner: {fileID: 0}
   muzzleVfx: {fileID: 0}
   muzzleSpawnPos: {fileID: 0}
 --- !u!1 &3934604848834863871
@@ -10121,5 +10143,6 @@ MonoBehaviour:
   allowShot: 0
   isEnemy: 0
   power: 0
+  owner: {fileID: 0}
   muzzleVfx: {fileID: 0}
   muzzleSpawnPos: {fileID: 0}

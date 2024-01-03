@@ -6,6 +6,7 @@ using UnityEngine;
 public class StatSO : ScriptableObject
 {
     public string nameCode;
+    public SerializableIAlignmentProvider alignment;
     public List<SingleStatData> listStats;
     public List<ScriptableBuff> listBuffs;
 }
