@@ -22,6 +22,7 @@ public class HitboxComponent : MonoBehaviour
     private SkeletonAnimation ske;
     private List<Slot> slots = new();
     private Coroutine coroutine;
+    private Material mat;
     private void Awake()
     {
         ske = GetComponentInParent<SkeletonAnimation>();
