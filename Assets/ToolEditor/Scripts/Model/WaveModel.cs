@@ -2,9 +2,10 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using System;
+using Sirenix.OdinInspector;
 
-namespace Game02ToolEditor {
-
+namespace Game02ToolEditor
+{
     [Serializable]
     public class Maps
     {
@@ -18,24 +19,25 @@ namespace Game02ToolEditor {
     {
         public int id;
         public List<int> waveIds;
-        
+
         public MapData(int i, List<int> w = null)
         {
             id = i;
-            waveIds = w != null?w:new List<int>();
+            waveIds = w != null ? w : new List<int>();
         }
     }
 
-    [Serializable] 
-
+    [Serializable]
     public class Waves
     {
+        [ListDrawerSettings(ShowIndexLabels = true, ListElementLabelName = "ID")]
         public List<WaveData> waveDatas;
     }
 
     [Serializable]
     public class WaveData
     {
+        public string ID => "Wave ID:" + id.ToString();
         public int id;
         public List<PathInWave> paths;
         public List<FormationInWave> formations;
@@ -55,7 +57,9 @@ namespace Game02ToolEditor {
         public DG.Tweening.Ease easing;
         public bool isTrap;
         public List<TrapInWave> listTraps;
-        public void CopyTo(WaveData newWave) {
+
+        public void CopyTo(WaveData newWave)
+        {
             newWave.paths = paths;
             newWave.formations = formations;
             newWave.attackParterns = attackParterns;
@@ -108,7 +112,6 @@ namespace Game02ToolEditor {
     }
 
     [Serializable]
-
     public class AttackPartern
     {
         public int index;
@@ -123,8 +126,7 @@ namespace Game02ToolEditor {
         public float chargeTime;
     }
 
-    [Serializable] 
-
+    [Serializable]
     public class EnemyGridCell
     {
         public int col;
@@ -154,7 +156,6 @@ namespace Game02ToolEditor {
     }
 
     [Serializable]
-
     public class EnemyInWave
     {
         public string enemyPos;
@@ -163,7 +164,6 @@ namespace Game02ToolEditor {
     }
 
     [Serializable]
-
     public class TrapInWave
     {
         public int index;

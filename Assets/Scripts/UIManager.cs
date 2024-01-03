@@ -10,6 +10,8 @@ public class UIManager : MonoBehaviour
 {
 
 	[SerializeField] PauseSettingPanel pauseSettingPanel;
+	[SerializeField] WarningWave warningWave;
+	public WaveCount waveCount;
 	public GameObject mainPanel;
 
 	public PlaneController player;
@@ -463,4 +465,15 @@ public class UIManager : MonoBehaviour
 	{
 		gameOverPanel.SetActive(true);
 	}
+
+	public void ShowWarningWave()
+	{
+		warningWave.gameObject.SetActive(true);
+	}	
+
+	public void ShowWaveCount(int waveCurrent,int totalWave)
+	{
+		waveCount.Open();
+		waveCount.SetWaveText(waveCurrent,totalWave);
+	}	
 }

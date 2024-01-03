@@ -237,18 +237,22 @@ public class EnemyController : BaseEnemy
     {
         Vector3 position = c.transform.position;
 
-        if (c.tag.Equals("PlayerBullet"))
-        {
-            UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(c.gameObject);
-            if (position != Vector3.zero)
-            {
-                //explosionBulletPlayer.Spawn(objectPool, position);
-                if (isBoss || isElite)
-                {
-                    explosionBulletPlayer.Spawn(objectPool, new Vector3(position.x, position.y + 0.5f, position.z));
+		if (c.tag.Equals("PlayerBullet"))
+		{
+			UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(c.gameObject);
+			if (position != Vector3.zero)
+			{
+				//explosionBulletPlayer.Spawn(objectPool, position);
+				if(isBoss)
+				{
+					explosionBulletPlayer.Spawn(objectPool, new Vector3(position.x,position.y + 1f,position.z));
+				}	
+				else if(isElite)
+				{
+                    explosionBulletPlayer.Spawn(objectPool, new Vector3(position.x,position.y + 0.5f,position.z));
                 }
                 else
-                {
+				{
                     explosionBulletPlayer.Spawn(objectPool, transform.position);
                 }
                 shakeTimer = 1f;

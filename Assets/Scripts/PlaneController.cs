@@ -520,7 +520,7 @@ public class PlaneController : MonoBehaviour
 	public void OnHit(float power)
 	{
 		VibrationManager.instance.VibrationLight();
-		power = 0f;
+		// power = 0f;
 		if (!isShield)
 		{
 			anim.SetTrigger("isDamage");
