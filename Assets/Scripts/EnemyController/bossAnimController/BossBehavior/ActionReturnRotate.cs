@@ -5,11 +5,9 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class ActionRotate : Action
+public class ActionReturnRotate : Action
 {
     public BossController bossController;
-    public string tagetTagName = "Player";
-    public bool reset;
     public float rotateDuration = 0.5f;
     private bool finishRotate;
 
@@ -26,7 +24,6 @@ public class ActionRotate : Action
         Rotate();
     }
 
-    // Update is called once per frame
     public override TaskStatus OnUpdate()
     {
         if (finishRotate)
@@ -38,18 +35,7 @@ public class ActionRotate : Action
 
     private void Rotate()
     {
-        //var targetTransform = UbhUtil.GetTransformFromTagName(tagetTagName);
-        //var angle = UbhUtil.GetAngleFromTwoPosition(bossController.transform, targetTransform, UbhUtil.AXIS.X_AND_Y);
-        //var target = new Vector3(0, 0, angle - 180);
-        //if (reset)
-        //{
-        //    target = Vector3.zero;
-        //}
         bossController.gameObject.transform.DORotate(Vector3.zero, rotateDuration).OnComplete(() => { finishRotate = true; });
         bossController.ResetSkePosition();
-
-        
     }
-
-   
 }

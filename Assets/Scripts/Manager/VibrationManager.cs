@@ -39,7 +39,7 @@ public class VibrationManager : MonoBehaviour
 
 #if UNITY_ANDROID
         Vibration.CancelAndroid();
-        Vibration.VibrateAndroid(200);
+        Vibration.VibrateAndroid(300);
 #elif UNITY_IPHONE
         Vibration.VibrateIOS(ImpactFeedbackStyle.Medium);
 #endif

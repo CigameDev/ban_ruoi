@@ -88,7 +88,8 @@ public class BossController : MonoBehaviour
 
 	private void Awake()
 	{
-		objectPool = GameObject.FindGameObjectWithTag("ObjectPool").transform;
+		//objectPool = GameObject.FindGameObjectWithTag("ObjectPool").transform;
+		objectPool = ObjectPool.instance.transform;
 		Vector3 vector = Camera.main.ScreenToWorldPoint(new Vector3(Screen.height, 0f, 0f));
 		float x = vector.x;
 		Vector3 vector2 = Camera.main.ScreenToWorldPoint(new Vector3(0f, 0f, 0f));
