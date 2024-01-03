@@ -11,7 +11,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class EnemyController : BaseEnemy,IBulletTarget
+public class EnemyController : BaseEnemy
 {
 	public Sprite[] spriteEnemy;
 
@@ -228,6 +228,7 @@ public class EnemyController : BaseEnemy,IBulletTarget
 
 		if (c.tag.Equals("PlayerBullet"))
 		{
+			UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(c.gameObject);
 			if (position != Vector3.zero)
 			{
 				//explosionBulletPlayer.Spawn(objectPool, position);
@@ -245,22 +246,13 @@ public class EnemyController : BaseEnemy,IBulletTarget
                 }
                 shakeTimer = 1f;
 				//BulletController component = c.GetComponent<BulletController>();
-				if (c.TryGetComponent<UbhBullet>(out var ubhBullet))
-				{
-					ubhBullet.HitTarget(this);
-					return;
-				}
-				else
-				{
-					var bulletPower = PlaneController.Instance.outputDamage;
-					HitEnemy(bulletPower);
-				}
+				var bulletPower = PlaneController.Instance.outputDamage;
+				HitEnemy(bulletPower);
 			}
 			if (c.GetComponent<MissileEffect>() != null)
 			{
 				TakeEffect(c.GetComponent<MissileEffect>().weaponEffect);
 			}
-			UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(c.gameObject);
 		} else if (c.tag.Equals("Blast"))
 		{
 			TakeEffect(c.GetComponent<BlastEffect>().weaponEffect);
@@ -290,10 +282,6 @@ public class EnemyController : BaseEnemy,IBulletTarget
 
     public void HitEnemy(float power)
 	{
-		if (power == 0)
-		{
-			power = PlaneController.Instance.outputDamage;
-		}
 		//if (_Hp <= 0) return;
 		if (dmgMultiplier > 0) power += power * dmgMultiplier;
 		if(reduceDamage > 0)
@@ -1164,11 +1152,4 @@ public class EnemyController : BaseEnemy,IBulletTarget
 			_Hp = 1;
         }
     }
-
-	public void OnHit(float power)
-	{
-		var hp = _Hp;
-		HitEnemy(power);
-		Debug.Log($"Enemy Get Hit {power} {hp} => {_Hp}");
-	}
 }

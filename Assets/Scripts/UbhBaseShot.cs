@@ -46,7 +46,6 @@ public abstract class UbhBaseShot : UbhMonoBehaviour
 
 	public GameObject aimingLine;
 
-	public UnityAction<UbhBullet> OnBulletReady;
 	protected UbhShotCtrl ShotCtrl
 	{
 		get
@@ -137,7 +136,6 @@ public abstract class UbhBaseShot : UbhMonoBehaviour
 			ubhBullet = gameObject.AddComponent<UbhBullet>();
 			
 		}
-		OnBulletReady?.Invoke(ubhBullet);
 		ubhBullet.power = ShotCtrl.power*ubhBullet.dmgMultiply;
 		if (bossAtkPartern != null && bossAtkPartern.dmgMul > 0)
 		{

@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using System;
 using Sirenix.OdinInspector;
-using SpaceShip.SO_Data;
 
 public enum AbilityPiority
 {
@@ -23,7 +22,7 @@ public class ExpConfig
 
 [Serializable]
 
-public class AbilityItem : BaseGameData,ICardData
+public class AbilityItem : BaseGameData
 {
     #if UNITY_EDITOR
     public string Label => $"[{id} - {name}]";
@@ -55,86 +54,8 @@ public class AbilityItem : BaseGameData,ICardData
     [BoxGroup("Config")]
     public List<AbilitiParams> abilitiParams;
 
-    [HideInInspector]
-    public string upgrade;
-
-    public List<AbilityUpgradeConfig> abilityUpgradeConfigs;
-
-    public int GetUpgradeLevel()
-    {
-        if (string.IsNullOrWhiteSpace(upgrade.Trim()))
-        {
-            return 0;
-        }
-
-        var arrayUpgrade = upgrade.Split(",");
-        return arrayUpgrade.Length;
-    }
-
-    public IEnumerable<int> GetUpgradeLog()
-    {
-        foreach (var upgradeIndex in upgrade.Split(","))
-        {
-            yield return Convert.ToInt32(upgradeIndex);
-        }
-    }
-
-    public void RecordUpgrade(int indexUpgrade)
-    {
-        upgrade = upgrade.Trim();
-        if (upgrade.Length > 0)
-        {
-            upgrade += ",";
-        }
-        upgrade += indexUpgrade;
-    }
-
-    #region implement icard data
-
-    
-    public string GetName()
-    {
-        return name;
-    }
-
-    public string GetNameCodeI2()
-    {
-        return nameCodeI2;
-    }
-
-    public string GetDescription()
-    {
-        return description;
-    }
-
-    public IEnumerable<AbilitiParams> GetAbilityParam()
-    {
-        return abilitiParams;
-    }
-
-    public Sprite GetImageSprite()
-    {
-        return imageSprite;
-    }
-
-    public object GetSourceData()
-    {
-        return this;
-    }
-
-    public int GetId()
-    {
-        return id;
-    }
-
-    #endregion
 }
 
-[System.Serializable]
-public class AbilityUpgradeConfig
-{
-    public List<AbilityUpgrade> abilityUpgradeOptions;
-}
 
 
 [Serializable]
@@ -198,8 +119,7 @@ public enum AbilityTags
     ReactiveArmor,
     Missile,
     Circle,
-    Special,
-    Shooter
+    Special
 }
 
 public enum PlaneAttackPartern

@@ -36,7 +36,7 @@ public class CardPanel : PopupBase
 
     [SerializeField] LocalizationParamsManager paramsI2DesToolTip;
 
-    private List<ICardData> threeAbilities = new();
+    private List<AbilityItem> threeAbilities = new();
 
     private List<SelectedAbilityItem> listSelectedAbilities = new();
 
