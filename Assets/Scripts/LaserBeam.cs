@@ -178,15 +178,15 @@ public class LaserBeam : MonoBehaviour
 							{
 								hitDuration = 0;
 								var damageResult = DamageCalculator.DamageCalculation(owner, hit.collider.gameObject.GetComponent<CharacterStatComponent>());
-								PlaneController.Instance.OnHit(damageResult.damageAmount);
+								PlaneController.Instance.OnHited(damageResult);
 								listHit.Add(PlaneController.Instance.gameObject.GetInstanceID());
 							}
 						}
 						else if (hit.collider.tag.Equals("Enemy"))
 						{
 							var damageResult = DamageCalculator.DamageCalculation(owner, hit.collider.gameObject.GetComponent<CharacterStatComponent>());
-							hit.collider.GetComponent<EnemyController>().HitEnemy(damageResult.damageAmount);
-							hit.collider.GetComponent<EnemyController>().TakeEffect(weaponEffect, owner);
+							hit.collider.GetComponent<EnemyController>().HitedEnemy(damageResult);
+							hit.collider.GetComponent<DamageEffectManager>().TakeEffect(weaponEffect, owner);
 							listHit.Add(hit.collider.gameObject.GetInstanceID());
 						}
 					}

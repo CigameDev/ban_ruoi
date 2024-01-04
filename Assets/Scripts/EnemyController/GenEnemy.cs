@@ -195,7 +195,7 @@ public class GenEnemy : MonoBehaviour
 					path.delayTime = 4f;
 					//MessageDispatcher.SendMessage(EventsMessages.WAVE_BOSS_START, 0f);
 					UIManager.Instance.ShowWarningPanel(true);
-					VibrationManager.instance.VibrationMedium();
+					if(VibrationManager.instance != null) VibrationManager.instance.VibrationMedium();
                 }
 				minionHp = 0;
 				if(!path.isMinions) StartCoroutine(SetupEnemyPreview(path));
@@ -702,8 +702,8 @@ public class GenEnemy : MonoBehaviour
 			var enemy = listEnemies[i];
 			if (!enemy.isBoss)
 			{
-				enemy._Hp = 0;
-				enemy.EnemyDie();
+				enemy.healthManager.configuration.currentHealth = 0;
+				enemy.EnemyDie(enemy.healthManager);
 			}
 		}
 	}

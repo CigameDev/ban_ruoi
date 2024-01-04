@@ -608,12 +608,12 @@ public class BossController : MonoBehaviour
 
 	public float GetBossHP()
     {
-		return enemyController._Hp;
+		return enemyController.healthManager.configuration.currentHealth;
     }
 
 	public float GetMaxHP()
 	{
-		return enemyController.maxHp;
+		return enemyController.healthManager.configuration.maxHealth;
 	}
 
 	public void ResetSkePosition()

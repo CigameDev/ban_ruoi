@@ -165,7 +165,7 @@ public class ChainLightning : MonoBehaviour
                 EmitParticles(endObject.transform.position);
                 EmitParticles((startObject.transform.position + endObject.transform.position) / 2);
                 var damageResult = DamageCalculator.DamageCalculation(source, target.GetComponent<CharacterStatComponent>());
-                target.GetComponent<EnemyController>().HitEnemy(damageResult.damageAmount);
+                target.GetComponent<EnemyController>().HitedEnemy(damageResult);
             }
         }
         Destroy(gameObject, 0.5f);

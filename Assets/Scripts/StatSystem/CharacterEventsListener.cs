@@ -6,6 +6,7 @@ public class CharacterEventsListener : MonoBehaviour, ICharacterEventsListener
 {
     public CharacterEvents characterEvents;
     public CharacterStatComponent charStats;
+    public DamageEffectManager damageEffectManager;
 
     protected virtual void OnEnable()
     {
@@ -16,8 +17,11 @@ public class CharacterEventsListener : MonoBehaviour, ICharacterEventsListener
         characterEvents.actionHit += OnHit;
         characterEvents.actionDied += OnDied;
         characterEvents.actionDestroy += OnDestroy;
-        characterEvents.actionOnCorrosive += OnCorrosive;
-        characterEvents.actionOnRadiant += OnRadiant;
+        if(damageEffectManager != null)
+        {
+            damageEffectManager.actionOnCorrosive += OnCorrosive;
+            damageEffectManager.actionOnRadiant += OnRadiant;
+        }
     }
 
     protected virtual void OnDisable()
@@ -29,8 +33,11 @@ public class CharacterEventsListener : MonoBehaviour, ICharacterEventsListener
         characterEvents.actionHit -= OnHit;
         characterEvents.actionDied -= OnDied;
         characterEvents.actionDestroy -= OnDestroy;
-        characterEvents.actionOnCorrosive -= OnCorrosive;
-        characterEvents.actionOnRadiant -= OnRadiant;
+        if(damageEffectManager != null)
+        {
+            damageEffectManager.actionOnCorrosive -= OnCorrosive;
+            damageEffectManager.actionOnRadiant -= OnRadiant;
+        }        
     }
 
     public void OnSpawned()
@@ -68,12 +75,12 @@ public class CharacterEventsListener : MonoBehaviour, ICharacterEventsListener
         charStats.EventTriggered(ActionCanSub.Attacking);
     }
 
-    public void OnCorrosive()
+    public void OnCorrosive(CharacterStatComponent source)
     {
         charStats.EventTriggered(ActionCanSub.OnCorrosive);
     }
 
-    public void OnRadiant()
+    public void OnRadiant(CharacterStatComponent source)
     {
         charStats.EventTriggered(ActionCanSub.OnRadiant);
     }

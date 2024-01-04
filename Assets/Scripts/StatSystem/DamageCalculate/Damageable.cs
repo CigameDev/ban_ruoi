@@ -21,7 +21,7 @@ public class Damageable
 	/// <summary>
 	/// Gets the current health.
 	/// </summary>
-	[SerializeField]public float currentHealth { protected set; get; }
+	[SerializeField] public float currentHealth;
 
 	/// <summary>
 	/// Gets the normalised health.

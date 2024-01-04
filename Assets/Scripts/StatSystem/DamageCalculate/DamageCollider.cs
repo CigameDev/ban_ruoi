@@ -8,7 +8,10 @@ public class DamageCollider : MonoBehaviour
 	public HealthManager healthManager;
 
 	public CharacterStatComponent charStats;
-	 
+
+	public DamageEffectManager damageEffectManager;
+
+
 	protected void OnTriggerEnter2D(Collider2D c)
 	{
 		var damager = (IDamager)c.gameObject.GetComponent(typeof(IDamager));
@@ -23,8 +26,29 @@ public class DamageCollider : MonoBehaviour
 		c.GetContacts(contacts);
 		Vector3 collisionPosition = ConvertContactsToPosition(contacts);
 		if (!otherOwner.alignmentProvider.CanHarm(charStats.alignmentProvider)) return;
+
+		
 		var damageResult = DamageCalculator.DamageCalculation(otherOwner, charStats);
+		if (c.tag.Equals("Blast") || c.tag.Equals("Orbit"))
+		{
+			var baseWeaponEffect = (BaseWeaponEffect)c.gameObject.GetComponent(typeof(BaseWeaponEffect));
+			damageResult = DamageCalculator.DamageCalculation(baseWeaponEffect.weaponStats, charStats);
+		}
+
 		healthManager.TakeDamage(damageResult.damageAmount, collisionPosition, otherOwner.alignmentProvider, damageResult);
+
+		// DestroyBullet
+        if (c.tag.Equals("PlayerBullet") || c.tag.Equals("EnemyBullet"))
+        {
+			UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(c.gameObject);
+		}
+
+		// ApplyEffect
+		if (c.gameObject.GetComponent(typeof(BaseWeaponEffect)))
+		{
+			var baseWeaponEffect = (BaseWeaponEffect)c.gameObject.GetComponent(typeof(BaseWeaponEffect));
+			damageEffectManager.TakeEffect(baseWeaponEffect.weaponEffect, otherOwner);
+		}
 	}
 
 	/// <summary>
@@ -67,5 +91,11 @@ public class DamageCollider : MonoBehaviour
 		}
 
 		charStats = GetComponent<CharacterStatComponent>();
+	}
+
+	protected void LoadDamageEffect()
+    {
+		if (damageEffectManager != null) return;
+		damageEffectManager = GetComponent<DamageEffectManager>();
 	}
 }

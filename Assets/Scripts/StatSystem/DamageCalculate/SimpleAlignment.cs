@@ -5,6 +5,7 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "Alignment.asset", menuName = "Game02/Simple Alignment", order = 1)]
 public class SimpleAlignment : ScriptableObject, IAlignmentProvider
 {
+	public bool isBullet;
 	/// <summary>
 	/// A collection of other alignment objects that we can harm
 	/// </summary>

@@ -6,6 +6,7 @@ public class EnemyVFXController : MonoBehaviour
 {
     public Transform enemyTransform;
     public CharacterEvents characterEvents;
+    public DamageEffectManager damageEffectManager;
     public EnemyVFX_SO enemyVfxSO;
 
     private GameObject vfxRadiant;
@@ -21,24 +22,28 @@ public class EnemyVFXController : MonoBehaviour
 
     private void OnEnable()
     {
-        characterEvents.actionOnCorrosive += OnCorrosive;
-        characterEvents.actionOnRadiant += OnRadiant;
-        characterEvents.actionOnFrozen += OnFrozen;
-        characterEvents.actionOnUnFrozen += OnUnFrozen;
+        damageEffectManager.actionOnCorrosive += OnCorrosive;
+        damageEffectManager.actionEndCorrosive += EndCorrosive;
+        damageEffectManager.actionOnRadiant += OnRadiant;
+        damageEffectManager.actionEndRadiant += EndRadiant;
+        damageEffectManager.actionOnFrozen += OnFrozen;
+        damageEffectManager.actionOnUnFrozen += OnUnFrozen;
         characterEvents.actionDied += DisableVFX;
     }
 
     private void OnDisable()
     {
-        characterEvents.actionOnCorrosive -= OnCorrosive;
-        characterEvents.actionOnRadiant -= OnRadiant;
-        characterEvents.actionOnFrozen -= OnFrozen;
-        characterEvents.actionOnUnFrozen -= OnUnFrozen;
+        damageEffectManager.actionOnCorrosive -= OnCorrosive;
+        damageEffectManager.actionEndCorrosive -= EndCorrosive;
+        damageEffectManager.actionOnRadiant -= OnRadiant;
+        damageEffectManager.actionEndRadiant -= EndRadiant;
+        damageEffectManager.actionOnFrozen -= OnFrozen;
+        damageEffectManager.actionOnUnFrozen -= OnUnFrozen;
         characterEvents.actionDied -= DisableVFX;
         DisableVFX();
     }
 
-    private void OnCorrosive()
+    private void OnCorrosive(CharacterStatComponent source)
     {
         if(vfxCorrosive == null)
         {
@@ -49,7 +54,7 @@ public class EnemyVFXController : MonoBehaviour
         }
     }
 
-    private void OnRadiant()
+    private void OnRadiant(CharacterStatComponent source)
     {
         if (vfxRadiant == null)
         {
@@ -61,7 +66,7 @@ public class EnemyVFXController : MonoBehaviour
         }
     }
 
-    private void OnFrozen()
+    private void OnFrozen(CharacterStatComponent source)
     {
         if (vfxFrozen == null)
         {
@@ -73,11 +78,26 @@ public class EnemyVFXController : MonoBehaviour
         }
     }
 
-    private void OnUnFrozen()
+    private void OnUnFrozen(CharacterStatComponent source)
     {
         if (vfxFrozen != null)
         { 
             vfxFrozen.gameObject.SetActive(false);
+        }
+    }
+
+    private void EndCorrosive(CharacterStatComponent source)
+    {
+        if (vfxCorrosive != null)
+        {
+            vfxCorrosive.gameObject.SetActive(false);
+        }
+    }
+
+    private void EndRadiant(CharacterStatComponent source)
+    {
+        if(vfxRadiant != null){
+            vfxRadiant.gameObject.SetActive(false);
         }
     }
 

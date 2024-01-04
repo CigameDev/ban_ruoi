@@ -50,6 +50,7 @@ public class ActionFollow : Action
     public Vector3 GetTargetPosition()
     {
         var targetTransform = UbhUtil.GetTransformFromTagName(playerTagName);
+        if (targetTransform == null) return Vector3.zero;
         var moveToY = transform.position.y;
         if (modifiedY != 0) moveToY = modifiedY;
         var targetPos = new Vector3(targetTransform.position.x, moveToY, 0);

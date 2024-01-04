@@ -122,7 +122,7 @@ public class LaserReflect : MonoBehaviour
                     {
                         hitDuration = 0;
                         var damageResult = DamageCalculator.DamageCalculation(owner, hitTarget.collider.gameObject.GetComponent<CharacterStatComponent>());
-                        PlaneController.Instance.OnHit(damageResult.damageAmount);
+                        PlaneController.Instance.OnHited(damageResult);
                         hitParticle.gameObject.SetActive(true);
                         listHit.Add(PlaneController.Instance.gameObject.GetInstanceID());
                     }
@@ -130,8 +130,8 @@ public class LaserReflect : MonoBehaviour
                 else if (hitTarget.collider.tag.Equals("Enemy"))
                 {
                     var damageResult = DamageCalculator.DamageCalculation(owner, hitTarget.collider.gameObject.GetComponent<CharacterStatComponent>());
-                    hitTarget.collider.GetComponent<EnemyController>().HitEnemy(damageResult.damageAmount);
-                    hitTarget.collider.GetComponent<EnemyController>().TakeEffect(weaponEffect, owner);
+                    hitTarget.collider.GetComponent<EnemyController>().HitedEnemy(damageResult);
+                    hitTarget.collider.GetComponent<DamageEffectManager>().TakeEffect(weaponEffect, owner);
                     listHit.Add(hitTarget.collider.gameObject.GetInstanceID());
                 }
             }

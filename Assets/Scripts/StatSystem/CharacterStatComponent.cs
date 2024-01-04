@@ -122,7 +122,7 @@ public class CharacterStatComponent : MonoBehaviour
                 RemoveBuff(buff.statModifiers);
             }
             AddBuff(buff.statModifiers);
-            Debug.Log($"{buff.statModifiers[0].statType} {GetStatValue(buff.statModifiers[0].statType)}");
+            
             CheckForRemove(buff);
         }
         if (listRemoveBuffs.ContainsKey((int)actionTrigger))
@@ -137,7 +137,7 @@ public class CharacterStatComponent : MonoBehaviour
         {
             if (!listBuffRunning.ContainsKey(buff.name))
             {
-                listBuffRunning[buff.name] = Timing.RunCoroutine(_RemoveBuff(buff), buff.name);
+                listBuffRunning[buff.name] = Timing.RunCoroutine(_RemoveBuff(buff), Segment.Update, buff.name);
             } else
             {
                 CheckBuffStack(buff);
@@ -156,7 +156,7 @@ public class CharacterStatComponent : MonoBehaviour
             Timing.KillCoroutines(buff.name);
             RemoveBuff(buff.statModifiers);
             AddBuff(buff.statModifiers);
-            Timing.RunCoroutine(_RemoveBuff(buff), buff.name);
+            Timing.RunCoroutine(_RemoveBuff(buff), Segment.Update, buff.name);
         }
     }
 
@@ -165,10 +165,9 @@ public class CharacterStatComponent : MonoBehaviour
         var duration = buff.duration; 
         while(duration > 0)
         {
-            duration -= Time.deltaTime;
-            yield return Timing.WaitForOneFrame;
+            yield return Timing.WaitForSeconds(0.5f);
+            duration--;
         }
-        
         RemoveBuff(buff.statModifiers);
         listBuffRunning.Remove(buff.name);
     }

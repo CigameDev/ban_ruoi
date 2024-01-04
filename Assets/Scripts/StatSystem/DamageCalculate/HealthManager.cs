@@ -60,7 +60,7 @@ public class HealthManager : MonoBehaviour
 	/// </summary>
 	public event Action<HealthManager> died;
 
-
+	public event Action<Vector3> hitVisualized;
 	/// <summary>
 	/// Takes the damage and also provides a position for the damage being dealt
 	/// </summary>
@@ -75,6 +75,10 @@ public class HealthManager : MonoBehaviour
 		{
 			hit(damageResult);
 		}
+        if (hitVisualized != null && !damageResult.isDamageOverTime)
+        {
+			hitVisualized(damagePoint);
+        }
 	}
 
 	/// <summary>
