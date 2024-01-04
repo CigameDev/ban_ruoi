@@ -279,7 +279,7 @@ public class EnemyController : BaseEnemy
             {
                 explosionBulletPlayer.Spawn(objectPool, position);
             }
-			var dmgResult = DamageCalculator.DamageCalculation(c.GetComponent<BlastEffect>().GetOwner(), characterStats, WeaponEffect.None, false);
+			var dmgResult = DamageCalculator.DamageCalculation(c.GetComponent<BlastEffect>().weaponStats, characterStats, WeaponEffect.None, false);
 			HitEnemy(dmgResult.damageAmount);
             //Debug.Log($"{c.gameObject.GetInstanceID()} {gameObject.GetInstanceID()} {dmgResult.damageAmount} {_Hp}");
         }
@@ -292,7 +292,7 @@ public class EnemyController : BaseEnemy
                 explosionBulletPlayer.Spawn(objectPool, position);
             }
             
-			var dmgResult = DamageCalculator.DamageCalculation(orbitEffect.GetOwner(), characterStats, WeaponEffect.None, false);
+			var dmgResult = DamageCalculator.DamageCalculation(orbitEffect.weaponStats, characterStats, WeaponEffect.None, false);
 			HitEnemy(dmgResult.damageAmount);
         }
         characterEvents.ActionHit();
@@ -333,6 +333,7 @@ public class EnemyController : BaseEnemy
 
 				break;
 			case WeaponEffect.Frozen:
+				characterEvents.ActionOnFrozen();
 				TakeFrozenEffect(source);
 				break;
 			case WeaponEffect.Corrosive:
@@ -1186,6 +1187,7 @@ public class EnemyController : BaseEnemy
 
 	protected override void DamageAfterFreeze(CharacterStatComponent source)
     {
+		characterEvents.ActionOnUnFrozen();
 		base.DamageAfterFreeze(source);
 		var damageResult = DamageCalculator.DamageCalculation(source, characterStats);
 		HitEnemy(damageResult.damageAmount);

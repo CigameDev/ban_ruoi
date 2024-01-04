@@ -33,6 +33,10 @@ public class CharacterStatComponent : MonoBehaviour
 
     private void Awake()
     {
+        if (statSettings == null)
+        {
+            return;
+        }
         foreach(SingleStatData stat in statSettings.listStats)
         {
             stats[(int)stat.statType] = new CharacterStat();

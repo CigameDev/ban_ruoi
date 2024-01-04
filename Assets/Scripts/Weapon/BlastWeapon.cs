@@ -66,7 +66,8 @@ public class BlastWeapon : BaseWeapon, IWeapon
         var dmg = weaponStats.GetStatValue(StatType.damage);
 
         blastEffect.SetPower(dmg);
-        blastEffect.SetOwner(weaponStats);
+        blastEffect.SetOwner(planeStatComp);
+        blastEffect.SetWeaponStats(weaponStats);
         yield return new WaitForSeconds(cooldown);
         canBlast = true;
         //blastEffect.DealDamage(settings.blastRadius);
