@@ -36,12 +36,6 @@ public class BaseEnemy : MonoBehaviour
 
     private EnemyState currentState;
 
-    public GameObject vfxRadiant;
-
-    public GameObject vfxCorrosive;
-
-    public GameObject vfxFrozen;
-
     // Start is called before the first frame update
     protected virtual void Start()
     {
@@ -89,7 +83,6 @@ public class BaseEnemy : MonoBehaviour
         currentEffects.Add(WeaponEffect.Frozen);
         var time = 1f;
         isFrozen = true;
-        if(vfxFrozen == null) vfxFrozen = VfxManager.instance.SpawnFrozenVfx(transform.position);
         StartCoroutine(UnFreezeCo(time, source));
     }
 
@@ -110,7 +103,6 @@ public class BaseEnemy : MonoBehaviour
 
     void UnFreeze(CharacterStatComponent source)
     {
-        VfxManager.instance.RecycleVfx(vfxFrozen);
         if (!isFrozen)
             return;
         isFrozen = false;

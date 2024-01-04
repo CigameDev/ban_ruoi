@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: -8216106005705904384}
   - component: {fileID: 8198840057279211448}
   - component: {fileID: 6487039090894932815}
+  - component: {fileID: 2609222999869975187}
   m_Layer: 10
   m_Name: e001_1
   m_TagString: Enemy
@@ -165,7 +166,7 @@ MonoBehaviour:
   enemyCollider: {fileID: 1790484076489684074}
   isReinforcement: 0
   tree: {fileID: 0}
-  characterEvents: {fileID: -8216106005705904384}
+  characterEvents: {fileID: 5585774296785893104}
   characterStats: {fileID: 6617204642503270291}
   healthManager: {fileID: 6487039090894932815}
   enemyData:
@@ -255,6 +256,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4c94290b82a3c3b4ba2670d54853c468, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  characterEvents: {fileID: 5585774296785893104}
   charStats: {fileID: 6617204642503270291}
 --- !u!114 &8198840057279211448
 MonoBehaviour:
@@ -287,6 +289,21 @@ MonoBehaviour:
     startingHealth: 0
     alignment:
       unityObjectReference: {fileID: 0}
+--- !u!114 &2609222999869975187
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1790484075533382442}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f41bd1ecd62d4b54ba905f7573105ca0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  enemyTransform: {fileID: 1790484075583714327}
+  characterEvents: {fileID: 5585774296785893104}
+  enemyVfxSO: {fileID: 11400000, guid: c1384a6d7d937044ca08923ad2c3f740, type: 2}
 --- !u!1 &7785867276434954799
 GameObject:
   m_ObjectHideFlags: 0
