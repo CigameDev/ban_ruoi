@@ -233,7 +233,7 @@ CircleCollider2D:
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0}
   serializedVersion: 2
-  m_Radius: 0.63
+  m_Radius: 0.45
 --- !u!114 &2289776774239844869
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -322,6 +322,7 @@ MonoBehaviour:
   curShotCtrl: {fileID: 4917984568098830720}
   isEliteEnemy: 1
   powerVfx: {fileID: 8840618857888404740}
+  boxShootSkill13_MB002: {fileID: 0}
 --- !u!50 &5376813923928072673
 Rigidbody2D:
   serializedVersion: 4
@@ -458,6 +459,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4927894739964802188}
+  - component: {fileID: 6536956206491212665}
   m_Layer: 10
   m_Name: GameObject
   m_TagString: Untagged
@@ -481,6 +483,22 @@ Transform:
   m_Father: {fileID: 6027847350399877350}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!58 &6536956206491212665
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6913343630029004729}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  serializedVersion: 2
+  m_Radius: 0.5
 --- !u!1 &7836475065679432364
 GameObject:
   m_ObjectHideFlags: 0

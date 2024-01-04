@@ -9,6 +9,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4000393142014476510}
+  - component: {fileID: 3140054069335896534}
+  - component: {fileID: 2421052789899169227}
   m_Layer: 0
   m_Name: GameObject
   m_TagString: Untagged
@@ -32,6 +34,38 @@ Transform:
   m_Father: {fileID: 6027847350399877350}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!58 &3140054069335896534
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4409374817241450326}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  serializedVersion: 2
+  m_Radius: 0.5
+--- !u!114 &2421052789899169227
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4409374817241450326}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aff855e0017ed4c47bf6883796a03584, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  hitColorOne: {r: 1, g: 0.95, b: 0, a: 1}
+  hitColorTwo: {r: 1, g: 0.3764, b: 0, a: 1}
+  hitDuration: 4
+  coolDownDuration: 5
 --- !u!1 &6027847350185243518
 GameObject:
   m_ObjectHideFlags: 0
@@ -425,7 +459,7 @@ CircleCollider2D:
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0}
   serializedVersion: 2
-  m_Radius: 0.65
+  m_Radius: 0.45
 --- !u!114 &2289776774239844869
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -514,6 +548,7 @@ MonoBehaviour:
   curShotCtrl: {fileID: 6167134372136282462}
   isEliteEnemy: 1
   powerVfx: {fileID: 0}
+  boxShootSkill13_MB002: {fileID: 0}
 --- !u!50 &-1670214700027689784
 Rigidbody2D:
   serializedVersion: 4
@@ -638,6 +673,8 @@ MonoBehaviour:
   allowShot: 0
   isEnemy: 0
   power: 0
+  muzzleVfx: {fileID: 0}
+  muzzleSpawnPos: {fileID: 0}
 --- !u!114 &8964104676776243353
 MonoBehaviour:
   m_ObjectHideFlags: 0
