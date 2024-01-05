@@ -35,19 +35,19 @@ public class DamageCollider : MonoBehaviour
 			damageResult = DamageCalculator.DamageCalculation(baseWeaponEffect.weaponStats, charStats);
 		}
 
+		// ApplyEffect
+		if (c.gameObject.GetComponent(typeof(BaseWeaponEffect)))
+		{
+			var baseWeaponEffect = (BaseWeaponEffect)c.gameObject.GetComponent(typeof(BaseWeaponEffect));
+			damageEffectManager.TakeEffect(baseWeaponEffect.weaponEffect, otherOwner);
+		}
+
 		healthManager.TakeDamage(damageResult.damageAmount, collisionPosition, otherOwner.alignmentProvider, damageResult);
 
 		// DestroyBullet
         if (c.tag.Equals("PlayerBullet") || c.tag.Equals("EnemyBullet"))
         {
 			UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(c.gameObject);
-		}
-
-		// ApplyEffect
-		if (c.gameObject.GetComponent(typeof(BaseWeaponEffect)))
-		{
-			var baseWeaponEffect = (BaseWeaponEffect)c.gameObject.GetComponent(typeof(BaseWeaponEffect));
-			damageEffectManager.TakeEffect(baseWeaponEffect.weaponEffect, otherOwner);
 		}
 	}
 

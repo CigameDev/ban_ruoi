@@ -14,14 +14,11 @@ public class BaseEnemy : MonoBehaviour
 
     [HideInInspector] public EnemyStates checkCurState;
 
-    public SpriteRenderer _spriteRenderer;
-
     private EnemyState currentState;
 
     // Start is called before the first frame update
     protected virtual void Start()
     {
-        _spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
     void Update()

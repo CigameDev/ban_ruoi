@@ -9,6 +9,8 @@ public class CharacterEvents : MonoBehaviour
 
     public event Action actionHit;
 
+    public event Action<Vector3> actionHitVisualized;
+
     public event Action actionDied;
 
     public event Action actionDestroy;
@@ -58,5 +60,10 @@ public class CharacterEvents : MonoBehaviour
     public void ActionAttacking()
     {
         actionAttacking?.Invoke();
+    }
+
+    public void ActionHitVisualized(Vector3 pos)
+    {
+        actionHitVisualized?.Invoke(pos);
     }
 }

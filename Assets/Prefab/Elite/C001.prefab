@@ -19,6 +19,10 @@ GameObject:
   - component: {fileID: -2208410677089218503}
   - component: {fileID: 1087634904450388499}
   - component: {fileID: -822686278241065975}
+  - component: {fileID: 1921918043531729116}
+  - component: {fileID: 4166288317493726953}
+  - component: {fileID: -4983763092678614468}
+  - component: {fileID: 1014553610890363314}
   m_Layer: 10
   m_Name: C001
   m_TagString: Enemy
@@ -110,17 +114,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemySettings: {fileID: 0}
-  maxHp: 10
-  _Hp: 10
-  chainLightning: {fileID: 6169965077897104053, guid: d7fd6cefb97372941be87c072d5854d7, type: 3}
-  beenStruck: {fileID: 2060623958462115920, guid: 114e5d7176a76a24cbf4ee777b7b4065, type: 3}
-  currentEffects: 
-  speedMultiplier: 0
-  dmgMultiplier: 0
-  dmgOvertime: 0
-  isFrozen: 0
   checkCurState: 0
-  _spriteRenderer: {fileID: 0}
   spriteEnemy: []
   point: 10
   speedMove: 0
@@ -223,8 +217,9 @@ MonoBehaviour:
   isReinforcement: 0
   tree: {fileID: 2289776774239844869}
   characterEvents: {fileID: -2208410677089218503}
+  damageEffectManager: {fileID: 1921918043531729116}
   characterStats: {fileID: 1087634904450388499}
-  healthManager: {fileID: 0}
+  healthManager: {fileID: 4166288317493726953}
   enemyData:
     id: 0
     name: 
@@ -420,6 +415,73 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   characterEvents: {fileID: -2208410677089218503}
   charStats: {fileID: 1087634904450388499}
+  damageEffectManager: {fileID: 1921918043531729116}
+--- !u!114 &1921918043531729116
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6027847350399877346}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4cbcae81c71b9c4ebbc8a7e8617590f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  chainLightning: {fileID: 6169965077897104053, guid: d7fd6cefb97372941be87c072d5854d7, type: 3}
+  beenStruck: {fileID: 2060623958462115920, guid: 114e5d7176a76a24cbf4ee777b7b4065, type: 3}
+  currentEffects: 
+  isFrozen: 0
+--- !u!114 &4166288317493726953
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6027847350399877346}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17077f0ceff1a1d489298bca73fa5186, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  configuration:
+    maxHealth: 0
+    startingHealth: 0
+    alignment:
+      unityObjectReference: {fileID: 0}
+    currentHealth: 0
+--- !u!114 &-4983763092678614468
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6027847350399877346}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4885db61f80896242ae1626c262d86ef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  healthManager: {fileID: 4166288317493726953}
+  charStats: {fileID: 1087634904450388499}
+  damageEffectManager: {fileID: 1921918043531729116}
+--- !u!114 &1014553610890363314
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6027847350399877346}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f41bd1ecd62d4b54ba905f7573105ca0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  enemyTransform: {fileID: 6027847350399877350}
+  characterEvents: {fileID: -2208410677089218503}
+  damageEffectManager: {fileID: 1921918043531729116}
+  enemyVfxSO: {fileID: 11400000, guid: c1384a6d7d937044ca08923ad2c3f740, type: 2}
+  objectPool: {fileID: 0}
 --- !u!1 &6312784593701431295
 GameObject:
   m_ObjectHideFlags: 0
@@ -1057,6 +1119,10 @@ PrefabInstance:
     - target: {fileID: 8930247542240247519, guid: ad25011952fc45148ba2acc64dd0b0e8, type: 3}
       propertyPath: m_Name
       value: AimingController
+      objectReference: {fileID: 0}
+    - target: {fileID: 8954434769496907335, guid: ad25011952fc45148ba2acc64dd0b0e8, type: 3}
+      propertyPath: m_Mesh
+      value: 
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ad25011952fc45148ba2acc64dd0b0e8, type: 3}

@@ -205,7 +205,7 @@ public class GenEnemy : MonoBehaviour
 				genTrap.gameObject.SetActive(waveData.isTrap);
                 if (waveData.isTrap)
                 {
-					genTrap.SetTrapData(waveData.listTraps, level, waveData.hpMul);
+					genTrap.SetTrapData(waveData.listTraps, level, waveData.hpMul, waveData.dmgMul);
                 }
             }
 		}
@@ -702,7 +702,7 @@ public class GenEnemy : MonoBehaviour
 			var enemy = listEnemies[i];
 			if (!enemy.isBoss)
 			{
-				enemy.healthManager.configuration.currentHealth = 0;
+				enemy.healthManager.configuration.SetHealth(0);
 				enemy.EnemyDie(enemy.healthManager);
 			}
 		}

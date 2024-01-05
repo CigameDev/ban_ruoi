@@ -115,7 +115,7 @@ public class CharacterStat
 			flatValue += flatMod.Value;
 		}
 
-		var modifiers = 0f;
+		var modifiers = 1f;
 		foreach (var mod in listPercentAdd)
         {
 			modifiers += mod.Value;

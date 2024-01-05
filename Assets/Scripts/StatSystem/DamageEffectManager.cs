@@ -5,6 +5,11 @@ using System;
 
 public class DamageEffectManager : MonoBehaviour
 {
+    public ICharacter enemyInterface;
+
+    public GameObject chainLightning;
+
+    public GameObject beenStruck;
 
     public event Action<CharacterStatComponent> actionOnCorrosive;
 
@@ -18,10 +23,6 @@ public class DamageEffectManager : MonoBehaviour
 
     public event Action<CharacterStatComponent> actionOnUnFrozen;
 
-    public GameObject chainLightning;
-
-    public GameObject beenStruck;
-
     [HideInInspector] public List<WeaponEffect> currentEffects = new();
 
     [HideInInspector] public bool isFrozen;
@@ -29,13 +30,7 @@ public class DamageEffectManager : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        enemyInterface = (ICharacter)GetComponent(typeof(ICharacter));
     }
 
 	public void TakeEffect(WeaponEffect effect, CharacterStatComponent source)
@@ -64,12 +59,14 @@ public class DamageEffectManager : MonoBehaviour
     public virtual void TakeRadiantEffect(CharacterStatComponent source)
     {
         currentEffects.Add(WeaponEffect.Radiant);
+        StartCoroutine(DamageOverTime(source, WeaponEffect.Radiant));
     }
 
     public virtual void TakeCorrosiveEffect(CharacterStatComponent source)
     {
         if (!gameObject.activeSelf) return;
         currentEffects.Add(WeaponEffect.Corrosive);
+        StartCoroutine(DamageOverTime(source, WeaponEffect.Corrosive));
     }
 
     public virtual void TakeFrozenEffect(CharacterStatComponent source)
@@ -110,6 +107,11 @@ public class DamageEffectManager : MonoBehaviour
 
     protected virtual void DamageAfterFreeze(CharacterStatComponent source) {
         ActionOnUnFrozen(source);
+        var characterStats = enemyInterface.GetCharacterStats();
+        var healthManager = enemyInterface.GetHealthManager();
+        var damageResult = DamageCalculator.DamageCalculation(source, characterStats);
+        //HitedEnemy(damageResult);
+        healthManager.TakeDamage(damageResult.damageAmount, transform.position, source.alignmentProvider, damageResult);
     }
 
     public void TakeElectricEffect(CharacterStatComponent source)
@@ -162,5 +164,31 @@ public class DamageEffectManager : MonoBehaviour
     public void ActionOnUnFrozen(CharacterStatComponent source)
     {
         actionOnUnFrozen?.Invoke(source);
+    }
+
+    private IEnumerator DamageOverTime(CharacterStatComponent source, WeaponEffect weaponEffect)
+    {
+        var characterStats = enemyInterface.GetCharacterStats();
+        var healthManager = enemyInterface.GetHealthManager();
+        var dot = characterStats.GetStatValue(StatType.damageOverTime);
+        var weaponDmg = source.GetStatValue(StatType.damage);
+        var dmgAmount = weaponDmg * dot;
+        DamageCalculator.DamageResult dmgResult = new DamageCalculator.DamageResult { caster = source, target = characterStats, damageAmount = dmgAmount, isDamageOverTime = true };
+        while (dot > 0)
+        {
+            healthManager.TakeDamage(dmgAmount, transform.position, source.alignmentProvider, dmgResult);
+            dot = characterStats.GetStatValue(StatType.damageOverTime);
+            yield return new WaitForSeconds(1f);
+        }
+        switch (weaponEffect)
+        {
+            case WeaponEffect.Radiant:
+                ActionEndRadiant(source);
+                break;
+            case WeaponEffect.Corrosive:
+                ActionEndCorrosive(source);
+                break;
+        }
+
     }
 }

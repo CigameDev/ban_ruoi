@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 1790484076540015750}
   - component: {fileID: 7514158122467162436}
   - component: {fileID: -8469934767122118372}
+  - component: {fileID: -1117465882870320029}
   m_Layer: 2
   m_Name: MissileProjectileCorrosive
   m_TagString: PlayerBullet
@@ -171,7 +172,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   owner: {fileID: 0}
-  weaponStats: {fileID: 0}
+  weaponStats: {fileID: -1117465882870320029}
   weaponType: 2
   weaponEffect: 0
   weaponSideEffect: 0
@@ -197,6 +198,21 @@ MonoBehaviour:
   objectPool: {fileID: 0}
   dmgMultiply: 0
   _Power: 1
+--- !u!114 &-1117465882870320029
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1790484075533382490}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88ba73ac1144bb5409c15d8a4ba818c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  statSettings: {fileID: 11400000, guid: e35409ed552af5249ab255b282037cce, type: 2}
+  alignment:
+    unityObjectReference: {fileID: 0}
 --- !u!1 &5116526646653940868
 GameObject:
   m_ObjectHideFlags: 0

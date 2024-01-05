@@ -8,6 +8,7 @@ public class EnemyVFXController : MonoBehaviour
     public CharacterEvents characterEvents;
     public DamageEffectManager damageEffectManager;
     public EnemyVFX_SO enemyVfxSO;
+    public ObjectPool objectPool;
 
     private GameObject vfxRadiant;
 
@@ -15,9 +16,16 @@ public class EnemyVFXController : MonoBehaviour
 
     private GameObject vfxFrozen;
 
+    private GameObject explosionBulletPlayer;
+
     private void Start()
     {
         if (enemyTransform == null) enemyTransform = transform;
+        if(objectPool == null)
+        {
+            var obj = GameObject.FindGameObjectWithTag("ObjectPool");
+            objectPool = obj.GetComponent<ObjectPool>();
+        }
     }
 
     private void OnEnable()
@@ -29,6 +37,9 @@ public class EnemyVFXController : MonoBehaviour
         damageEffectManager.actionOnFrozen += OnFrozen;
         damageEffectManager.actionOnUnFrozen += OnUnFrozen;
         characterEvents.actionDied += DisableVFX;
+        characterEvents.actionDied += OnDied;
+        characterEvents.actionHitVisualized += OnHitVisualized;
+        explosionBulletPlayer = Manager.Instance.curentImpackEnemyVfx;
     }
 
     private void OnDisable()
@@ -40,6 +51,8 @@ public class EnemyVFXController : MonoBehaviour
         damageEffectManager.actionOnFrozen -= OnFrozen;
         damageEffectManager.actionOnUnFrozen -= OnUnFrozen;
         characterEvents.actionDied -= DisableVFX;
+        characterEvents.actionDied -= OnDied;
+        characterEvents.actionHitVisualized -= OnHitVisualized;
         DisableVFX();
     }
 
@@ -106,5 +119,15 @@ public class EnemyVFXController : MonoBehaviour
         if(vfxCorrosive != null) vfxCorrosive.gameObject.SetActive(false);
         if (vfxRadiant != null) vfxRadiant.gameObject.SetActive(false);
         if (vfxFrozen != null) vfxFrozen.gameObject.SetActive(false);
+    }
+
+    private void OnDied()
+    {
+       if(enemyVfxSO.prefabVfxExplosion != null) enemyVfxSO.prefabVfxExplosion.Spawn(objectPool.transform, transform.position);
+    }
+
+    private void OnHitVisualized(Vector3 pos)
+    {
+        if (explosionBulletPlayer != null) explosionBulletPlayer.Spawn(objectPool.transform, transform.position);
     }
 }

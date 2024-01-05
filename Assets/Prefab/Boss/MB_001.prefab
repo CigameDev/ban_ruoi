@@ -637,6 +637,10 @@ GameObject:
   - component: {fileID: 8381279248448884818}
   - component: {fileID: -4020854918362181773}
   - component: {fileID: 8198470504620224608}
+  - component: {fileID: 3443487979182834862}
+  - component: {fileID: 3517314520498236097}
+  - component: {fileID: 1291286810064976095}
+  - component: {fileID: 8945151519399135013}
   m_Layer: 0
   m_Name: MB_001
   m_TagString: Enemy
@@ -719,17 +723,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemySettings: {fileID: 0}
-  maxHp: 0
-  _Hp: 0
-  chainLightning: {fileID: 0}
-  beenStruck: {fileID: 0}
-  currentEffects: 
-  speedMultiplier: 0
-  dmgMultiplier: 0
-  dmgOvertime: 0
-  isFrozen: 0
   checkCurState: 0
-  _spriteRenderer: {fileID: 0}
   spriteEnemy: []
   point: 0
   speedMove: 0
@@ -824,8 +818,9 @@ MonoBehaviour:
   isReinforcement: 0
   tree: {fileID: 4037830559526813020}
   characterEvents: {fileID: 8381279248448884818}
+  damageEffectManager: {fileID: 3517314520498236097}
   characterStats: {fileID: -4020854918362181773}
-  healthManager: {fileID: 0}
+  healthManager: {fileID: 3443487979182834862}
   enemyData:
     id: 0
     name: 
@@ -1095,6 +1090,73 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   characterEvents: {fileID: 8381279248448884818}
   charStats: {fileID: -4020854918362181773}
+  damageEffectManager: {fileID: 3517314520498236097}
+--- !u!114 &3443487979182834862
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1790484075533382497}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17077f0ceff1a1d489298bca73fa5186, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  configuration:
+    maxHealth: 0
+    startingHealth: 0
+    alignment:
+      unityObjectReference: {fileID: 0}
+    currentHealth: 0
+--- !u!114 &3517314520498236097
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1790484075533382497}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4cbcae81c71b9c4ebbc8a7e8617590f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  chainLightning: {fileID: 6169965077897104053, guid: d7fd6cefb97372941be87c072d5854d7, type: 3}
+  beenStruck: {fileID: 2060623958462115920, guid: 114e5d7176a76a24cbf4ee777b7b4065, type: 3}
+  currentEffects: 
+  isFrozen: 0
+--- !u!114 &1291286810064976095
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1790484075533382497}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f41bd1ecd62d4b54ba905f7573105ca0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  enemyTransform: {fileID: 1790484075583714357}
+  characterEvents: {fileID: 8381279248448884818}
+  damageEffectManager: {fileID: 3517314520498236097}
+  enemyVfxSO: {fileID: 11400000, guid: 1ccb91590edeb154c9016e0adca04ecf, type: 2}
+  objectPool: {fileID: 0}
+--- !u!114 &8945151519399135013
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1790484075533382497}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4885db61f80896242ae1626c262d86ef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  healthManager: {fileID: 3443487979182834862}
+  charStats: {fileID: -4020854918362181773}
+  damageEffectManager: {fileID: 3517314520498236097}
 --- !u!1 &1790484075533382507
 GameObject:
   m_ObjectHideFlags: 0

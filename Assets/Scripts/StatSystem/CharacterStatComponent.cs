@@ -33,17 +33,24 @@ public class CharacterStatComponent : MonoBehaviour
 
     private void Awake()
     {
+        CharacterStatInit();
+    }
+
+    public void CharacterStatInit()
+    {
         if (statSettings == null)
         {
             return;
         }
-        foreach(SingleStatData stat in statSettings.listStats)
+        stats.Clear();
+        foreach (SingleStatData stat in statSettings.listStats)
         {
             stats[(int)stat.statType] = new CharacterStat();
             stats[(int)stat.statType].baseValue = stat.baseValue;
         }
-
-        foreach(ScriptableBuff buff in statSettings.listBuffs)
+        listApplyBuffs.Clear();
+        listRemoveBuffs.Clear();
+        foreach (ScriptableBuff buff in statSettings.listBuffs)
         {
             listApplyBuffs[(int)buff.applyEvent] = buff;
             listRemoveBuffs[(int)buff.endEvent] = buff;

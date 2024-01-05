@@ -178,17 +178,19 @@ public class BossController : MonoBehaviour
 		enemyController.UpdateHP(hp);*/
 		//StartCoroutine(BossShot());
 		var animState = skeletonAnimation.AnimationState;
-		if (skeletonAnimation.Skeleton?.Data.FindAnimation($"Idle_{curPhase}1") != null)
+		if (skeletonAnimation.Skeleton?.Data.FindAnimation($"Idle_11") != null)
 		{
-			animState.SetAnimation(0, $"Idle_{curPhase}1", true);
+			animState.SetAnimation(0, "Idle_11", true);
 		}
 		if (skeletonAnimation.Skeleton?.Data.FindAnimation($"Idle") != null)
 		{
 			animState.SetAnimation(0, $"Idle", true);
 		}
-		StartCoroutine(BossStartMove());
-		
-    }
+		if (skeletonAnimation.Skeleton?.Data.FindAnimation($"Apeart_11") != null)
+		{
+			animState.SetAnimation(0, "Apeart_11", true);
+		}
+	}
 
 	public void AddPowerToAtkPartern()
     {
@@ -197,16 +199,6 @@ public class BossController : MonoBehaviour
 			curShotCtrl.power = enemyController.GetPower();
 		}
     }
-
-	private IEnumerator BossStartMove()
-    {
-		yield return new WaitUntil(() => enemyController != null && enemyController.checkCurState != EnemyStates.Move);
-		if (behaviorTree != null)
-		{
-			var sharedCanMove = behaviorTree.GetVariable("canMove");
-			sharedCanMove.SetValue(true);
-		}
-	}
 
 	private void OnDisable()
 	{
