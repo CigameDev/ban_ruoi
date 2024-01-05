@@ -4,7 +4,9 @@ using Spine.Unity;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-
+/// <summary>
+/// Use for Boss and MiniBoss
+/// </summary>
 public class HitboxComponent : MonoBehaviour
 {
     [SerializeField] Color hitColorOne = new Color(1, 0.95f, 0, 1);

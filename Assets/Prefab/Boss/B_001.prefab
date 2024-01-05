@@ -1497,6 +1497,7 @@ MonoBehaviour:
   curShotCtrl: {fileID: 0}
   isEliteEnemy: 0
   powerVfx: {fileID: 0}
+  boxShootSkill13_MB002: {fileID: 0}
 --- !u!114 &6782165374491889331
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4591,12 +4592,20 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 703333476414106933, guid: 2d5becc226ae83e47bdee60f345ce652, type: 3}
       propertyPath: m_Name
-      value: ShotCircle3Waves
+      value: SKill23
       objectReference: {fileID: 0}
     - target: {fileID: 703333476414106933, guid: 2d5becc226ae83e47bdee60f345ce652, type: 3}
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 980066293609016593, guid: 2d5becc226ae83e47bdee60f345ce652, type: 3}
+      propertyPath: _BulletPrefab
+      value: 
+      objectReference: {fileID: 6502840843654095917, guid: c24f21d199f1d924aa73aafb15bca8b5, type: 3}
+    - target: {fileID: 1731581486122727995, guid: 2d5becc226ae83e47bdee60f345ce652, type: 3}
+      propertyPath: _BulletPrefab
+      value: 
+      objectReference: {fileID: 6502840843654095917, guid: c24f21d199f1d924aa73aafb15bca8b5, type: 3}
     - target: {fileID: 3256210402172668098, guid: 2d5becc226ae83e47bdee60f345ce652, type: 3}
       propertyPath: m_RootOrder
       value: 0
@@ -4649,6 +4658,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6155431107581511958, guid: 2d5becc226ae83e47bdee60f345ce652, type: 3}
+      propertyPath: _BulletPrefab
+      value: 
+      objectReference: {fileID: 6502840843654095917, guid: c24f21d199f1d924aa73aafb15bca8b5, type: 3}
     - target: {fileID: 8140916573516894667, guid: 2d5becc226ae83e47bdee60f345ce652, type: 3}
       propertyPath: phase
       value: 1
@@ -4684,12 +4697,20 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 703333476414106933, guid: 1ac1fd4d1ec8a384181b00a8355f42f7, type: 3}
       propertyPath: m_Name
-      value: ShotLaser
+      value: Skill_12
       objectReference: {fileID: 0}
     - target: {fileID: 703333476414106933, guid: 1ac1fd4d1ec8a384181b00a8355f42f7, type: 3}
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 900130366028523093, guid: 1ac1fd4d1ec8a384181b00a8355f42f7, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 900130366028523093, guid: 1ac1fd4d1ec8a384181b00a8355f42f7, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 9fe634051c51d9d4d88cc80f4960e481, type: 2}
     - target: {fileID: 3256210402172668098, guid: 1ac1fd4d1ec8a384181b00a8355f42f7, type: 3}
       propertyPath: m_RootOrder
       value: 1
@@ -4753,6 +4774,10 @@ PrefabInstance:
     - target: {fileID: 5784838072683241502, guid: 1ac1fd4d1ec8a384181b00a8355f42f7, type: 3}
       propertyPath: m_LocalScale.y
       value: 277.49136
+      objectReference: {fileID: 0}
+    - target: {fileID: 6282702357014124660, guid: 1ac1fd4d1ec8a384181b00a8355f42f7, type: 3}
+      propertyPath: m_Mesh
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 8140916573516894667, guid: 1ac1fd4d1ec8a384181b00a8355f42f7, type: 3}
       propertyPath: atkParternId
@@ -4847,6 +4872,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7570405495681208698, guid: bf159d9799fbb3d4b88f72a7de35059c, type: 3}
+      propertyPath: _BulletPrefab
+      value: 
+      objectReference: {fileID: 7471714376912503828, guid: c86e5bf3de2d52c45aee2b34abeb8645, type: 3}
     - target: {fileID: 8140916573516894667, guid: bf159d9799fbb3d4b88f72a7de35059c, type: 3}
       propertyPath: atkParternId
       value: 1
@@ -4999,7 +5028,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 703333476414106933, guid: 38597b000660b8945ab5151626915b9c, type: 3}
       propertyPath: m_Name
-      value: Charge
+      value: Skill_21
       objectReference: {fileID: 0}
     - target: {fileID: 703333476414106933, guid: 38597b000660b8945ab5151626915b9c, type: 3}
       propertyPath: m_IsActive
@@ -5092,7 +5121,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 703333476414106933, guid: e22c2d3aa8d16b547a7c8a733b08fa13, type: 3}
       propertyPath: m_Name
-      value: ShotLaserSweep
+      value: Skill_22
       objectReference: {fileID: 0}
     - target: {fileID: 703333476414106933, guid: e22c2d3aa8d16b547a7c8a733b08fa13, type: 3}
       propertyPath: m_IsActive

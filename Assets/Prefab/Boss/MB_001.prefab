@@ -361,10 +361,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1e4b4e4de8b022d48b231af5e48b17c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  defaultMaterial: {fileID: 2100000, guid: c78001b0bc97b8e4aba3a5c0db133129, type: 2}
-  hitMaterialOne: {fileID: 2100000, guid: 960c07a615cd77e4db372431a2cf8cf8, type: 2}
-  hitMaterialTwo: {fileID: 2100000, guid: 197ed389de4e0b44fb134db8f9d56b9d, type: 2}
-  nameHitbox: Hitbox_L
   hitColorOne: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   hitColorTwo: {r: 0.9843137, g: 0.5882353, b: 0.37254903, a: 0.8}
   hitDuration: 4
@@ -705,6 +701,7 @@ MonoBehaviour:
   curShotCtrl: {fileID: 0}
   isEliteEnemy: 0
   powerVfx: {fileID: 0}
+  boxShootSkill13_MB002: {fileID: 0}
 --- !u!114 &6782165374491889331
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2227,10 +2224,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1e4b4e4de8b022d48b231af5e48b17c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  defaultMaterial: {fileID: 2100000, guid: c78001b0bc97b8e4aba3a5c0db133129, type: 2}
-  hitMaterialOne: {fileID: 2100000, guid: 960c07a615cd77e4db372431a2cf8cf8, type: 2}
-  hitMaterialTwo: {fileID: 2100000, guid: 197ed389de4e0b44fb134db8f9d56b9d, type: 2}
-  nameHitbox: Hitbox_T
   hitColorOne: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   hitColorTwo: {r: 0.9843137, g: 0.5882353, b: 0.37254903, a: 0.8}
   hitDuration: 4
@@ -2309,10 +2302,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1e4b4e4de8b022d48b231af5e48b17c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  defaultMaterial: {fileID: 2100000, guid: c78001b0bc97b8e4aba3a5c0db133129, type: 2}
-  hitMaterialOne: {fileID: 2100000, guid: 960c07a615cd77e4db372431a2cf8cf8, type: 2}
-  hitMaterialTwo: {fileID: 2100000, guid: 197ed389de4e0b44fb134db8f9d56b9d, type: 2}
-  nameHitbox: Hitbox_R
   hitColorOne: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   hitColorTwo: {r: 0.9843138, g: 0.5882353, b: 0.37254903, a: 0.8}
   hitDuration: 4
@@ -2562,7 +2551,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6706012494411620875, guid: 31622bd096263aa43a9c9b53fbebadac, type: 3}
       propertyPath: m_Name
-      value: ShotWaving4Ways
+      value: Skill_11
       objectReference: {fileID: 0}
     - target: {fileID: 6706012516708541694, guid: 31622bd096263aa43a9c9b53fbebadac, type: 3}
       propertyPath: atkParternId
@@ -2580,6 +2569,10 @@ PrefabInstance:
       propertyPath: _BulletSpeed
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 7435856983329500284, guid: 31622bd096263aa43a9c9b53fbebadac, type: 3}
+      propertyPath: _BulletPrefab
+      value: 
+      objectReference: {fileID: 1473320174933002929, guid: 37e20e52c0dba764393456ff076f324c, type: 3}
     - target: {fileID: 7435856983329500284, guid: 31622bd096263aa43a9c9b53fbebadac, type: 3}
       propertyPath: _NextLineDelay
       value: 0.5
@@ -2615,7 +2608,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 703333476414106933, guid: cc61344406582d64ebb5e2e032712aef, type: 3}
       propertyPath: m_Name
-      value: ShotWingAim
+      value: Skill_12
       objectReference: {fileID: 0}
     - target: {fileID: 1112760278104358855, guid: cc61344406582d64ebb5e2e032712aef, type: 3}
       propertyPath: _repeat
@@ -2712,12 +2705,20 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 703333476414106933, guid: ac84c6f4011a824458288e23417d1561, type: 3}
       propertyPath: m_Name
-      value: ShotCircle3Waves
+      value: Skill_14
       objectReference: {fileID: 0}
+    - target: {fileID: 980066293609016593, guid: ac84c6f4011a824458288e23417d1561, type: 3}
+      propertyPath: _BulletPrefab
+      value: 
+      objectReference: {fileID: 9003970158455688476, guid: 87933328b586cfa49a5c57da55bc8eea, type: 3}
     - target: {fileID: 980066293609016593, guid: ac84c6f4011a824458288e23417d1561, type: 3}
       propertyPath: _AccelerationSpeed
       value: -1
       objectReference: {fileID: 0}
+    - target: {fileID: 3216013641378394990, guid: ac84c6f4011a824458288e23417d1561, type: 3}
+      propertyPath: _BulletPrefab
+      value: 
+      objectReference: {fileID: 9003970158455688476, guid: 87933328b586cfa49a5c57da55bc8eea, type: 3}
     - target: {fileID: 3256210402172668098, guid: ac84c6f4011a824458288e23417d1561, type: 3}
       propertyPath: m_RootOrder
       value: 0
@@ -2770,6 +2771,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4948039332955979912, guid: ac84c6f4011a824458288e23417d1561, type: 3}
+      propertyPath: _BulletPrefab
+      value: 
+      objectReference: {fileID: 9003970158455688476, guid: 87933328b586cfa49a5c57da55bc8eea, type: 3}
+    - target: {fileID: 5082522587725210553, guid: ac84c6f4011a824458288e23417d1561, type: 3}
+      propertyPath: _BulletPrefab
+      value: 
+      objectReference: {fileID: 9003970158455688476, guid: 87933328b586cfa49a5c57da55bc8eea, type: 3}
+    - target: {fileID: 6336551147872184629, guid: ac84c6f4011a824458288e23417d1561, type: 3}
+      propertyPath: _BulletPrefab
+      value: 
+      objectReference: {fileID: 9003970158455688476, guid: 87933328b586cfa49a5c57da55bc8eea, type: 3}
     - target: {fileID: 8140916573516894667, guid: ac84c6f4011a824458288e23417d1561, type: 3}
       propertyPath: atkParternId
       value: 4
@@ -2794,6 +2807,10 @@ PrefabInstance:
       propertyPath: _ShotList.Array.data[5]._AfterDelay
       value: 0.7
       objectReference: {fileID: 0}
+    - target: {fileID: 9027569537747029377, guid: ac84c6f4011a824458288e23417d1561, type: 3}
+      propertyPath: _BulletPrefab
+      value: 
+      objectReference: {fileID: 9003970158455688476, guid: 87933328b586cfa49a5c57da55bc8eea, type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ac84c6f4011a824458288e23417d1561, type: 3}
 --- !u!114 &4178900476656533288 stripped
@@ -2881,7 +2898,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6663297398968653222, guid: f8b98a2dd88d858468aa7db37c1f8c64, type: 3}
       propertyPath: m_Name
-      value: MissileWeapon
+      value: Skill_13
       objectReference: {fileID: 0}
     - target: {fileID: 8285091681141049431, guid: f8b98a2dd88d858468aa7db37c1f8c64, type: 3}
       propertyPath: _BulletNum
@@ -2891,6 +2908,10 @@ PrefabInstance:
       propertyPath: _BulletSpeed
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 8285091681141049431, guid: f8b98a2dd88d858468aa7db37c1f8c64, type: 3}
+      propertyPath: _BulletPrefab
+      value: 
+      objectReference: {fileID: 776767400274608712, guid: d6af52c90a3b26e4b9e4c2bec386deb9, type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f8b98a2dd88d858468aa7db37c1f8c64, type: 3}
 --- !u!114 &6344993892186502327 stripped
