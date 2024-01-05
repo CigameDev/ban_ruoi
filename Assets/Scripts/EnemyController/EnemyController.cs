@@ -104,8 +104,6 @@ public class EnemyController : BaseEnemy, ICharacter
 
 	public HealthManager healthManager;
 
-	private float shakeTimer = -1;
-
 	private HpElite hpElite;
 
 	private ExposedList<Spine.Animation> listAnimations;
@@ -122,7 +120,8 @@ public class EnemyController : BaseEnemy, ICharacter
 	private StatModifier damageReduceModifier;
 	private StatModifier damageModifier;
 	private StatModifier hpModifier;
-
+	private EnemyStates prevEnemyState;
+	private AttackPartern curAttackPartern;
 	private void Awake()
 	{
 		Vector3 vector = Camera.main.ScreenToWorldPoint(new Vector3(Screen.height, 0f, 0f));
@@ -150,6 +149,11 @@ public class EnemyController : BaseEnemy, ICharacter
 
     private void OnEnable()
 	{
+		if(damageEffectManager != null)
+        {
+			damageEffectManager.actionOnFrozen += Frozen;
+			damageEffectManager.actionOnUnFrozen += UnFrozen;
+		}
 		if (healthManager != null)
 		{
 			healthManager.hit += HitedEnemy;
@@ -198,6 +202,11 @@ public class EnemyController : BaseEnemy, ICharacter
 
 	private void OnDisable()
 	{
+		if (damageEffectManager != null)
+		{
+			damageEffectManager.actionOnFrozen -= Frozen;
+			damageEffectManager.actionOnUnFrozen -= UnFrozen;
+		}
 		if (healthManager != null)
 		{
 			healthManager.hit -= HitedEnemy;
@@ -858,6 +867,7 @@ public class EnemyController : BaseEnemy, ICharacter
         {
 			Debug.Log($"loop {partern.name}");
         }
+		curAttackPartern = partern;
 		switch (partern.name)
         {
 			case AttackParternName.Shoot:
@@ -875,37 +885,7 @@ public class EnemyController : BaseEnemy, ICharacter
 				AttackCrash(partern);
 				break;
 			case AttackParternName.FlyAndShoot:
-				var randomPosX = new System.Random();
-				var randomPosY = new System.Random();
-				List<Vector3> path = new();
-				
-				var targetPos =	new Vector3(randomPosX.Next(-2, 2), randomPosY.Next(-2,2), 0);
-				var returnPos = Vector3.zero;
-				if (_pathData.isLoop)
-				{
-					doPathTween.Kill();
-					returnPos = listPath[listPath.Count - 1];
-				}
-				else
-				{
-					returnPos = GetPositionInFormation(_curFormation);
-				}
-				var chargeTime = partern.chargeTime > 0 ? partern.chargeTime : 1f;
-				var returnTime = partern.returnTime > 0 ? partern.returnTime : 1f;
-				var tween = base.transform.DOMove(targetPos, chargeTime).SetEase(Ease.Linear).SetSpeedBased(true);
-				tween.OnComplete(  // charge
-					() => {
-						Shoot();// shoot
-						//base.transform.DOMove(returnPos, returnTime).OnComplete(() => { // return
-						base.transform.DOLocalMove(Vector3.zero, returnTime).OnComplete(() => {
-							isAttaking = false;
-							ChangeState(idleState);
-							if (_pathData.isLoop)
-							{
-								DoLoopPath();
-							}
-						});
-					});
+				AttackFlyAndShoot(partern);
 				break;
 			default:
 				break;
@@ -974,6 +954,41 @@ public class EnemyController : BaseEnemy, ICharacter
 		});
 	}
 
+	private void AttackFlyAndShoot(AttackPartern partern)
+    {
+		var randomPosX = new System.Random();
+		var randomPosY = new System.Random();
+		List<Vector3> path = new();
+
+		var targetPos = new Vector3(randomPosX.Next(-2, 2), randomPosY.Next(-2, 2), 0);
+		var returnPos = Vector3.zero;
+		if (_pathData.isLoop)
+		{
+			doPathTween.Kill();
+			returnPos = listPath[listPath.Count - 1];
+		}
+		else
+		{
+			returnPos = GetPositionInFormation(_curFormation);
+		}
+		var chargeTime = partern.chargeTime > 0 ? partern.chargeTime : 1f;
+		var returnTime = partern.returnTime > 0 ? partern.returnTime : 1f;
+		var tween = base.transform.DOMove(targetPos, chargeTime).SetEase(Ease.Linear).SetSpeedBased(true);
+		tween.OnComplete(  // charge
+			() => {
+				Shoot();// shoot
+						//base.transform.DOMove(returnPos, returnTime).OnComplete(() => { // return
+						base.transform.DOLocalMove(Vector3.zero, returnTime).OnComplete(() => {
+					isAttaking = false;
+					ChangeState(idleState);
+					if (_pathData.isLoop)
+					{
+						DoLoopPath();
+					}
+				});
+			});
+	}
+
 	public void UpdateHP(float HpMul)
     {
 		if (HpMul <= 0) HpMul = 1;
@@ -1010,16 +1025,6 @@ public class EnemyController : BaseEnemy, ICharacter
 		{
 			var canMove = tree.GetVariable("canMove");
 			canMove.SetValue(true);
-		}
-	}
-
-	private void BossMove()
-    {
-		Debug.Log("boss move");
-		ChangeState(idleState);
-		if (bossController != null)
-		{
-			//bossController.BossMove();
 		}
 	}
 
@@ -1093,5 +1098,46 @@ public class EnemyController : BaseEnemy, ICharacter
     public HealthManager GetHealthManager()
     {
 		return healthManager;
+	}
+
+	private void Frozen(CharacterStatComponent source)
+    {
+		prevEnemyState = checkCurState;
+		DOTween.To(() => doPathTween.timeScale, x => doPathTween.timeScale = x, 0f, 0);
+		ChangeState(EnemyStates.Frozen);
+	}
+
+	private void UnFrozen(CharacterStatComponent source)
+    {
+		DOTween.To(() => doPathTween.timeScale, x => doPathTween.timeScale = x, 1f, 0);
+		
+        switch (prevEnemyState)
+        {
+			case EnemyStates.Move:
+				ChangeState(EnemyStates.Move);
+				if (_pathData.isLoop)
+				{
+					if (_path.isMinions)
+					{
+						DoLoopCircle();
+					}
+					else
+					{
+						doPathTween.Kill();
+						var returnPos = listPath[listPath.Count - 1];
+					} 
+				}
+				else
+				{
+					ToPosition(_waveData.formations);
+				}
+				break;
+			case EnemyStates.Atk:
+				Attack(curAttackPartern);
+				break;
+			case EnemyStates.Idle:
+				ChangeState(EnemyStates.Idle);
+				break;
+        }
 	}
 }

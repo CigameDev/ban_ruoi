@@ -12,6 +12,8 @@ public class BaseEnemy : MonoBehaviour
 
     [HideInInspector] public EnemyMove moveState = new EnemyMove();
 
+    [HideInInspector] public EnemyFrozen frozenState = new EnemyFrozen();
+
     [HideInInspector] public EnemyStates checkCurState;
 
     private EnemyState currentState;
@@ -58,6 +60,9 @@ public class BaseEnemy : MonoBehaviour
                 break;
             case EnemyStates.Move:
                 newState = moveState;
+                break;
+            case EnemyStates.Frozen:
+                newState = frozenState;
                 break;
         }
         currentState = newState;

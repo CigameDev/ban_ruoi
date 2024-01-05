@@ -42,5 +42,6 @@ public enum EnemyStates
     None,
     Idle,
     Atk,
-    Move
+    Move,
+    Frozen
 }

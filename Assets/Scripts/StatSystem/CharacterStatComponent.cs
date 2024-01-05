@@ -172,7 +172,7 @@ public class CharacterStatComponent : MonoBehaviour
         var duration = buff.duration; 
         while(duration > 0)
         {
-            yield return Timing.WaitForSeconds(0.5f);
+            yield return Timing.WaitForSeconds(0.2f);
             duration--;
         }
         RemoveBuff(buff.statModifiers);
