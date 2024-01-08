@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 1790484076540015750}
   - component: {fileID: 7514158122467162436}
   - component: {fileID: -8469934767122118372}
+  - component: {fileID: -1117465882870320029}
   m_Layer: 2
   m_Name: MissileProjectileCorrosive
   m_TagString: PlayerBullet
@@ -107,6 +108,11 @@ MonoBehaviour:
   _Power: 2
   dmgMultiple: 0
   genEnemy: {fileID: 0}
+  damage:
+    baseValue: 0
+    baseModifier: 1
+    baseMultiplier: 1
+    maxValue: 0
 --- !u!61 &1790484076540015750
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -145,8 +151,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 79b48e861d1e9744398da01504706bf1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  dmgMultiply: 1
+  power: 0
+  owner: {fileID: 0}
   oppositePos: 1
   isEnemyMissle: 0
+  speedPhase1: 0
+  speedAfterLock: 10
   particle: {fileID: 0}
 --- !u!114 &-8469934767122118372
 MonoBehaviour:
@@ -160,6 +171,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3cc1e430ef3d91d479db65bf9b127290, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  owner: {fileID: 0}
+  weaponStats: {fileID: -1117465882870320029}
   weaponType: 2
   weaponEffect: 0
   weaponSideEffect: 0
@@ -181,8 +194,25 @@ MonoBehaviour:
     nameCodeI2: 
     atkPartern: 0
     abilitiParams: []
+    statModifiers: []
   objectPool: {fileID: 0}
   dmgMultiply: 0
+  _Power: 1
+--- !u!114 &-1117465882870320029
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1790484075533382490}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88ba73ac1144bb5409c15d8a4ba818c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  statSettings: {fileID: 11400000, guid: e35409ed552af5249ab255b282037cce, type: 2}
+  alignment:
+    unityObjectReference: {fileID: 0}
 --- !u!1 &5116526646653940868
 GameObject:
   m_ObjectHideFlags: 0

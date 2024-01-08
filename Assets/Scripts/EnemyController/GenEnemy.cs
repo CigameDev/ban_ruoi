@@ -195,7 +195,7 @@ public class GenEnemy : MonoBehaviour
 					path.delayTime = 4f;
 					//MessageDispatcher.SendMessage(EventsMessages.WAVE_BOSS_START, 0f);
 					UIManager.Instance.ShowWarningPanel(true);
-					VibrationManager.instance.VibrationMedium();
+					if(VibrationManager.instance != null) VibrationManager.instance.VibrationMedium();
                 }
 				minionHp = 0;
 				if(!path.isMinions) StartCoroutine(SetupEnemyPreview(path));
@@ -205,7 +205,7 @@ public class GenEnemy : MonoBehaviour
 				genTrap.gameObject.SetActive(waveData.isTrap);
                 if (waveData.isTrap)
                 {
-					genTrap.SetTrapData(waveData.listTraps, level, waveData.hpMul);
+					genTrap.SetTrapData(waveData.listTraps, level, waveData.hpMul, waveData.dmgMul);
                 }
             }
 		}
@@ -485,7 +485,7 @@ public class GenEnemy : MonoBehaviour
 			if (listEnemies.Count > 0)
 			{
 				var enemy = listEnemies[rand];
-				if (enemy.checkCurState == EnemyStates.Atk) continue;
+				if (enemy.checkCurState == EnemyStates.Atk || enemy.checkCurState == EnemyStates.Frozen) continue;
 				if (enemy._path.enemyType != EnemyType.Swarm) continue;
 				enemy.Attack(partern);
 			}
@@ -587,6 +587,7 @@ public class GenEnemy : MonoBehaviour
 					enemy.UpdateHP(waveData.hpMul);
 					enemy.UpdateReduceDamage(waveData.reduceDmgMul);
 					enemy.isReinforcement = true;
+					enemy.enemyData = path.enemy;
 					if(enemy.TryGetComponent(out EnemyEliteApplyConfig eliteConfig))
                     {
 						eliteConfig.UpdateData(path.enemyName);
@@ -701,8 +702,8 @@ public class GenEnemy : MonoBehaviour
 			var enemy = listEnemies[i];
 			if (!enemy.isBoss)
 			{
-				enemy._Hp = 0;
-				enemy.EnemyDie();
+				enemy.healthManager.configuration.SetHealth(0);
+				enemy.EnemyDie(enemy.healthManager);
 			}
 		}
 	}
@@ -784,6 +785,20 @@ public class GenEnemy : MonoBehaviour
 		Manager.Instance.saveData.waveId = waveCount;
 	}
 
+	public float GetHPMul()
+    {
+		return waveData.hpMul;
+    }
+
+	public float GetAtkMul()
+    {
+		return waveData.dmgMul;
+    }
+
+	public float GetDmgReduceMul()
+    {
+		return waveData.reduceDmgMul;
+	}
 	public bool CanShowWarningWave(PathInWave path)
 	{
         for (int i = 0; i < path.spawnPoints.Count; i++)

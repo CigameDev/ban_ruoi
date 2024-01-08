@@ -1,0 +1,55 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using System;
+
+[Serializable]
+public class StatModel
+{
+}
+
+[Serializable]
+public class SingleStatData
+{
+    public StatType statType;
+    public float baseValue;
+    public float maxValue;
+}
+
+[Serializable]
+public class BaseCharacterModel
+{
+    public StatModel StatConfig;
+}
+
+public enum StatType
+{
+    none = 1,
+    damage = 10,
+    damageReduce = 20,
+    maxHp = 30,
+    atkSpeed = 35,
+    moveSpeed = 40,
+    dodge = 50,
+    criticalRate = 60,
+    criticalDamage = 70,
+    damageOverTime = 80,
+    healthOnKill = 90,
+    bodyScale = 100,
+}
+
+public enum ActionCanSub
+{
+    None,
+    Spawned,
+    Hit,
+    Died,
+    Destroy,
+    Moving,
+    Stopped,
+    Attacking,
+    OnRadiant,
+    OnCorrosive,
+    OnFrozen,
+    OnShock
+}

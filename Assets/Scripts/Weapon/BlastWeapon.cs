@@ -14,6 +14,10 @@ public class BlastWeapon : BaseWeapon, IWeapon
 
     private int count;
 
+    private float cooldown = 0.3f;
+
+    private bool canBlast = true;
+
     void Start()
     {
         SetEvents();
@@ -43,17 +47,29 @@ public class BlastWeapon : BaseWeapon, IWeapon
     private void OnEnemyDie(IMessage rMessage)
     {
         var target = (System.Tuple<string, Transform>)rMessage.Data;
-        DealDamage(target.Item2);
+        StartCoroutine(DealDamage(target.Item2));
     }
 
-    public void DealDamage(Transform target)
+    public IEnumerator DealDamage(Transform target)
     {
+        if (!canBlast) yield break;
+        canBlast = false;
         var blastObj = _ExplosionBlast.Spawn(objectPool, target.position);
         var blastEffect = blastObj.GetComponent<BlastEffect>();
         blastEffect.SetWeaponEffect(weaponEffect);
         blastEffect.SetEffectRadius(settings.blastRadius);
-        var dmg = settings.blastDmgMultiply * PlaneController.Instance.outputDamage;
+        var planeStatComp = PlaneController.Instance.GetComponent<CharacterStatComponent>(); // apply stat damage base and multiply
+        UpdateBaseStats(planeStatComp);
+        weaponStats.RemoveAllBuff();
+        weaponStats.AddBuff(settings.blastStatModifiers);
+
+        var dmg = weaponStats.GetStatValue(StatType.damage);
+
         blastEffect.SetPower(dmg);
+        blastEffect.SetOwner(planeStatComp);
+        blastEffect.SetWeaponStats(weaponStats);
+        yield return new WaitForSeconds(cooldown);
+        canBlast = true;
         //blastEffect.DealDamage(settings.blastRadius);
         /*var filter = new ContactFilter2D();
         filter.SetLayerMask(enemyLayer);
@@ -61,4 +77,8 @@ public class BlastWeapon : BaseWeapon, IWeapon
         filter.useLayerMask = true;*/
     }
 
+    void IWeapon.DealDamage(Transform target)
+    {
+        throw new NotImplementedException();
+    }
 }

@@ -119,7 +119,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6027847350185243518}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: -1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -267,6 +267,13 @@ GameObject:
   - component: {fileID: 7724813533555403110}
   - component: {fileID: 2313779529072520460}
   - component: {fileID: -4121107062272573994}
+  - component: {fileID: -1014453353288330151}
+  - component: {fileID: 1958210958658210094}
+  - component: {fileID: -8752538640906167598}
+  - component: {fileID: 4016563031060354455}
+  - component: {fileID: 487634962019009311}
+  - component: {fileID: 397387082470734710}
+  - component: {fileID: -5806648066620272532}
   m_Layer: 10
   m_Name: C003
   m_TagString: Enemy
@@ -357,17 +364,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemySettings: {fileID: 0}
-  maxHp: 10
-  _Hp: 10
-  chainLightning: {fileID: 6169965077897104053, guid: d7fd6cefb97372941be87c072d5854d7, type: 3}
-  beenStruck: {fileID: 2060623958462115920, guid: 114e5d7176a76a24cbf4ee777b7b4065, type: 3}
-  currentEffects: 
-  speedMultiplier: 0
-  dmgMultiplier: 0
-  dmgOvertime: 0
-  isFrozen: 0
   checkCurState: 0
-  _spriteRenderer: {fileID: 0}
   spriteEnemy: []
   point: 10
   speedMove: 0
@@ -426,6 +423,7 @@ MonoBehaviour:
       isBoss: 0
       hp: 0
       damage: 0
+      stats: {fileID: 0}
       enemyType: 0
       enemyRank: 0
     enemyRank: 0
@@ -468,6 +466,21 @@ MonoBehaviour:
   enemyCollider: {fileID: 6027847350399877345}
   isReinforcement: 0
   tree: {fileID: 2289776774239844869}
+  characterEvents: {fileID: -1014453353288330151}
+  damageEffectManager: {fileID: 487634962019009311}
+  characterStats: {fileID: 1958210958658210094}
+  healthManager: {fileID: 4016563031060354455}
+  enemyData:
+    id: 0
+    name: 
+    prefab: {fileID: 0}
+    avatar: {fileID: 0}
+    isBoss: 0
+    hp: 0
+    damage: 0
+    stats: {fileID: 0}
+    enemyType: 0
+    enemyRank: 0
 --- !u!58 &6027847350399877345
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -570,6 +583,7 @@ MonoBehaviour:
   curShotCtrl: {fileID: 6167134372136282462}
   isEliteEnemy: 1
   powerVfx: {fileID: 0}
+  boxShootSkill13_MB002: {fileID: 0}
 --- !u!50 &2313779529072520460
 Rigidbody2D:
   serializedVersion: 4
@@ -607,6 +621,114 @@ MonoBehaviour:
   shotCtrl: {fileID: 0}
   listAimingController: []
   listShots: []
+--- !u!114 &-1014453353288330151
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6027847350399877346}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf720596df712354ca8508be46723efb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1958210958658210094
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6027847350399877346}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88ba73ac1144bb5409c15d8a4ba818c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  statSettings: {fileID: 11400000, guid: d44ea88a905249f499a8e5f349005697, type: 2}
+  alignment:
+    unityObjectReference: {fileID: 0}
+--- !u!114 &-8752538640906167598
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6027847350399877346}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c94290b82a3c3b4ba2670d54853c468, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  characterEvents: {fileID: -1014453353288330151}
+  charStats: {fileID: 1958210958658210094}
+  damageEffectManager: {fileID: 487634962019009311}
+--- !u!114 &4016563031060354455
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6027847350399877346}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17077f0ceff1a1d489298bca73fa5186, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  configuration:
+    maxHealth: 0
+    startingHealth: 0
+    alignment:
+      unityObjectReference: {fileID: 0}
+    currentHealth: 0
+--- !u!114 &487634962019009311
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6027847350399877346}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4cbcae81c71b9c4ebbc8a7e8617590f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  chainLightning: {fileID: 6169965077897104053, guid: d7fd6cefb97372941be87c072d5854d7, type: 3}
+  beenStruck: {fileID: 2060623958462115920, guid: 114e5d7176a76a24cbf4ee777b7b4065, type: 3}
+  currentEffects: 
+  isFrozen: 0
+--- !u!114 &397387082470734710
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6027847350399877346}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4885db61f80896242ae1626c262d86ef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  healthManager: {fileID: 4016563031060354455}
+  charStats: {fileID: 1958210958658210094}
+  damageEffectManager: {fileID: 487634962019009311}
+--- !u!114 &-5806648066620272532
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6027847350399877346}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f41bd1ecd62d4b54ba905f7573105ca0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  enemyTransform: {fileID: 6027847350399877350}
+  characterEvents: {fileID: -1014453353288330151}
+  damageEffectManager: {fileID: 487634962019009311}
+  enemyVfxSO: {fileID: 11400000, guid: c1384a6d7d937044ca08923ad2c3f740, type: 2}
+  objectPool: {fileID: 0}
 --- !u!1 &6167134360576782144
 GameObject:
   m_ObjectHideFlags: 0
@@ -701,6 +823,7 @@ MonoBehaviour:
   allowShot: 0
   isEnemy: 0
   power: 0
+  owner: {fileID: 0}
   muzzleVfx: {fileID: 0}
   muzzleSpawnPos: {fileID: 0}
 --- !u!114 &8964104676776243353
@@ -834,6 +957,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1928718389575264934}
+  - component: {fileID: 7531618458432439809}
+  - component: {fileID: 508674776703131636}
   m_Layer: 0
   m_Name: GameObject
   m_TagString: Untagged
@@ -849,14 +974,47 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8297000345812299417}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.59, z: 0}
-  m_LocalScale: {x: 0.15, y: 0.15, z: 0.15}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6027847350185243392}
   m_Father: {fileID: 6027847350399877350}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!58 &7531618458432439809
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8297000345812299417}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  serializedVersion: 2
+  m_Radius: 0.7
+--- !u!114 &508674776703131636
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8297000345812299417}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 408ce226210f20d49bf03878273ab7ae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  hitColorOne: {r: 1, g: 0.95, b: 0, a: 1}
+  hitColorTwo: {r: 1, g: 0.3764, b: 0, a: 1}
+  hitDuration: 4
+  coolDownDuration: 5
+  isSpecial: 0
 --- !u!1 &8971058302494940907
 GameObject:
   m_ObjectHideFlags: 0
@@ -964,7 +1122,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3232673984932293035, guid: 31b63499ee4a0c647ab0102331826fc6, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1
+      value: 1.25
       objectReference: {fileID: 0}
     - target: {fileID: 3232673984932293035, guid: 31b63499ee4a0c647ab0102331826fc6, type: 3}
       propertyPath: m_LocalPosition.z

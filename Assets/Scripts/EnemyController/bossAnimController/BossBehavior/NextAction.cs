@@ -77,6 +77,7 @@ public class NextAction : Action
     private void ChooseNextAtk()
     {
         UbhShotCtrl atkPartern = bossController.ChooseAtkPartern();
+        Debug.Log("atkPartern"+atkPartern.name);
         bossController.curShotCtrl = atkPartern;
         phaseId.SetValue(atkPartern.phase + 1);
         atkParternId.SetValue(atkPartern.atkParternId);

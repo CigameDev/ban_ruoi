@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 1790484079073375505}
   - component: {fileID: 25159714500327799}
   - component: {fileID: -9054079525482695910}
+  - component: {fileID: -2730509783560425686}
   m_Layer: 2
   m_Name: OrbitWeapon
   m_TagString: Orbit
@@ -120,6 +121,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 26cd0033c3e19064ab5877fb3755e2d0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  owner: {fileID: 0}
+  weaponStats: {fileID: -2730509783560425686}
   weaponType: 6
   weaponEffect: 0
   weaponSideEffect: 0
@@ -141,14 +144,30 @@ MonoBehaviour:
     nameCodeI2: 
     atkPartern: 0
     abilitiParams: []
+    statModifiers: []
   objectPool: {fileID: 0}
   dmgMultiply: 0
   _Power: 1
   baseWeaponEffect: {fileID: 5571287801615047377}
   radius: 10
-  speed: 0
+  speedMultiply: 0
   parentTransform: {fileID: 4928119680011842732}
   orbitPrefab: {fileID: 6054864345056105887, guid: 8da929b3ce56e02478f26edbff164cf0, type: 3}
+--- !u!114 &-2730509783560425686
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1790484075533382490}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88ba73ac1144bb5409c15d8a4ba818c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  statSettings: {fileID: 11400000, guid: f2e1150e276b80347bf14f30c56db06f, type: 2}
+  alignment:
+    unityObjectReference: {fileID: 0}
 --- !u!1 &5116526646653940868
 GameObject:
   m_ObjectHideFlags: 0
@@ -44138,6 +44157,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   weaponEffect: 0
+  _Power: 0
+  owner: {fileID: 0}
 --- !u!1 &8162289488985681856
 GameObject:
   m_ObjectHideFlags: 0

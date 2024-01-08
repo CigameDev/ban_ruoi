@@ -5,20 +5,25 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class TrapBase : MonoBehaviour
+public class TrapBase : BaseEnemy, ICharacter, IDamager
 {
+    public CharacterEvents characterEvents;
 
-    [HideInInspector] public float dmgMultiplier = 1f;
+    public DamageEffectManager damageEffectManager;
+
+    public CharacterStatComponent characterStats;
+
+    public HealthManager healthManager;
 
     [SerializeField] protected float speed;
     private float localScale;
     private float scale;
 
-
-    public float maxHp;
-    public float _Hp;
-
     protected float shakeTimer = -1;
+
+    private StatModifier damageModifier;
+    private StatModifier hpModifier;
+    private bool canMove = true;
 
     protected void Awake()
     {
@@ -27,15 +32,62 @@ public class TrapBase : MonoBehaviour
 
     protected void OnEnable()
     {
+        if (healthManager != null)
+        {
+            healthManager.hit += HitedEnemy;
+            healthManager.died += RecycleTrap;
+            healthManager.hitVisualized += HitVisualized;
+        }
+        if (damageEffectManager != null)
+        {
+            damageEffectManager.actionOnFrozen += Frozen;
+            damageEffectManager.actionOnUnFrozen += UnFrozen;
+        }
         //speed += UnityEngine.Random.Range(-0.3f, 0.3f);
         scale = localScale * (1 + UnityEngine.Random.Range(-0.2f, 0.1f));
         this.gameObject.transform.localScale = Vector3.one * scale;
+        canMove = true;
     }
 
-    public void SetHP(float hp)
+    private void OnDisable()
     {
-        maxHp = hp;
-        _Hp = hp;
+        if (healthManager != null)
+        {
+            healthManager.hit -= HitedEnemy;
+            healthManager.died -= RecycleTrap;
+            healthManager.hitVisualized -= HitVisualized;
+        }
+        if (damageEffectManager != null)
+        {
+            damageEffectManager.actionOnFrozen -= Frozen;
+            damageEffectManager.actionOnUnFrozen -= UnFrozen;
+        }
+        if (damageModifier != null) characterStats.RemoveBuff(damageModifier);
+        if (hpModifier != null) characterStats.RemoveBuff(hpModifier);
+        damageModifier = null;
+        hpModifier = null;
+        base.transform.DOKill();
+    }
+
+    public void UpdateHP(float HpMul)
+    {
+        if (HpMul <= 0) HpMul = 1;
+        if (characterStats.stats.Count <= 0) characterStats.CharacterStatInit();
+        hpModifier = new StatModifier(HpMul, StatModType.PercentMult, StatType.maxHp, this);
+        characterStats.AddBuff(hpModifier);
+        if (healthManager != null)
+        {
+            healthManager.Init(characterStats);
+        }
+    }
+
+    public void UpdatePower(float dmgMul)
+    {
+        if (damageModifier == null)
+        {
+            damageModifier = new StatModifier(dmgMul, StatModType.PercentMult, StatType.damage, this);
+            characterStats.AddBuff(damageModifier);
+        }
     }
 
     public void SetSpeed(float s)
@@ -45,69 +97,71 @@ public class TrapBase : MonoBehaviour
 
     private void Update()
     {
-        Move();
+        if (canMove)
+        {
+            Move();
+        }
     }
     private void Move()
     {
-        transform.Translate(Vector2.down*speed *Time.deltaTime);
+        transform.Translate(Vector2.down * speed * Time.deltaTime);
+    }
+
+    protected void RecycleTrap(HealthManager health)
+    {
+        characterEvents.ActionDied();
+        base.gameObject.Recycle();
+        GenTrapEnemy.Instance.CheckEndWaveTrap();
+    }
+
+    public void HitedEnemy(DamageCalculator.DamageResult damageResult)
+    {
+    }
+
+    public void HitVisualized(Vector3 position)
+    {
+        characterEvents.ActionHitVisualized(position);
+    }
+
+    public CharacterStatComponent GetCharacterStats()
+    {
+        return characterStats;
+    }
+
+    public HealthManager GetHealthManager()
+    {
+        return healthManager;
     }
 
     protected void OnTriggerEnter2D(Collider2D c)
     {
-        if(c.CompareTag("PlayerBullet"))
+        if (c.CompareTag("OutZone"))
         {
-            Vector3 position = c.transform.position;
-            UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(c.gameObject);
-            if (position != Vector3.zero)
-            {
-                VfxManager.instance.SpawnExplosionBulletPlayer(position);
-                shakeTimer = 1f;
-                //BulletController component = c.GetComponent<BulletController>();
-                var bulletPower = PlaneController.Instance.outputDamage;
-                HitEnemy(bulletPower);
-            }
-        }    
-        else if(c.CompareTag("Blast"))
-        {
-            HitEnemy(c.GetComponent<BlastEffect>()._Power);
-        }    
-        else if(c.CompareTag("Orbit"))
-        {
-            var orbitEffect = c.GetComponent<OrbitEffect>();
-            HitEnemy(orbitEffect.GetBaseWeapon()._Power);
-        }    
-        else if(c.CompareTag("Missile"))
-        {
-
-        }   
-        else if(c.CompareTag("OutZone"))
-        {
-            RecycleTrap();
-        }    
-        else if(c.CompareTag("Player"))
-        {
-            RecycleTrap();
-        }    
-    }
-
-    public void HitEnemy(float power)
-    {
-
-        if (dmgMultiplier > 0) power += power * dmgMultiplier;
-        _Hp -= power;
-        if (_Hp <= 0f)
-        {
-            RecycleTrap();
+            base.gameObject.Recycle();
+            GenTrapEnemy.Instance.CheckEndWaveTrap();
         }
-        
     }
 
-    protected void RecycleTrap()
+    public CharacterStatComponent GetOwner()
     {
-        base.gameObject.Recycle();
-        GenTrapEnemy.Instance.CheckEndWaveTrap();
-        VfxManager.instance.SpawnExplosionVfx(base.transform.position);
+        return characterStats;
     }
 
+    private void Frozen(CharacterStatComponent source)
+    {
+        canMove = false;
+    }
 
+    private void UnFrozen(CharacterStatComponent source)
+    {
+        canMove = true;
+        DamageAfterFreeze(source);
+    }
+
+    private void DamageAfterFreeze(CharacterStatComponent source)
+    {
+        var damageResult = DamageCalculator.DamageCalculation(source, characterStats);
+        //HitedEnemy(damageResult);
+        healthManager.TakeDamage(damageResult.damageAmount, transform.position, source.alignmentProvider, damageResult);
+    }
 }

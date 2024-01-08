@@ -71,7 +71,11 @@ public class LaserWeapon : BaseWeapon, IWeapon
         var laserObj = Instantiate(laser, PlaneController.Instance.transform);
         var laserEffect = laserObj.GetComponent<LaserBeam>();
         laserEffect.SetWeaponEffect(effect);
-        laserEffect.UpdatePower(settings.laserDmgMultiply * PlaneController.Instance.outputDamage);
+        var planeStatComp = PlaneController.Instance.GetComponent<CharacterStatComponent>(); // apply stat damage base and multiply
+        UpdateBaseStats(planeStatComp);
+        weaponStats.AddBuff(settings.laseStatModifiers);
+        laserEffect.SetOwner(weaponStats);
+        laserEffect.UpdatePower(weaponStats.GetStatValue(StatType.damage));
         listLasers.Add(laserEffect);
         SetLaserPosition();
     }

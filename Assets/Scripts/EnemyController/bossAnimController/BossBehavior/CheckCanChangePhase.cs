@@ -39,7 +39,7 @@ public class CheckCanChangePhase : Conditional
     public override TaskStatus OnUpdate()
     {
         
-        if (canChangePhase && !isMoving.Value && !isShooting.Value)
+        if (canChangePhase && !isShooting.Value)
         {
             return TaskStatus.Success;
         }
@@ -55,7 +55,7 @@ public class CheckCanChangePhase : Conditional
         for (var i = 0; i < phases.Count; i++)
         {
             var phase = phases[i];
-            if (hp <= phase.hpThreshold * bossController.maxHp && curPhase < phase.phase)
+            if (hp <= phase.hpThreshold * bossController.GetMaxHP() && curPhase < phase.phase)
             {
                 bossController.UpdatePhase(phase.phase);
                 canChangePhase = true;

@@ -85,6 +85,7 @@ public class BossController : MonoBehaviour
 	private SkeletonAnimation skeletonAnimation;
 	private Vector3 meshOriginalPos = Vector3.zero;
 
+	[SerializeField] private Transform boxShootSkill13_MB002;
 
 	private void Awake()
 	{
@@ -139,56 +140,29 @@ public class BossController : MonoBehaviour
 		{
 			size = spriteRenderer.bounds.size;
 		}
-
-		//moveArea = new Rect(bossData.moveAreaStart.x + size.x/2, bossData.moveAreaStart.y - size.y/2, bossData.moveAreaWidth - size.x, bossData.moveAreaHeight - size.y);
 		
 		ApplyAttackPartern();
 	}
 
 	private void OnEnable()
 	{
-		/*genEnemy = base.transform.parent.GetComponent<GenEnemy>();
-		path = genEnemy.listPath.ToArray();
-		_Hp = maxHp + (float)(genEnemy.level / 10) * (hp / 4f);
-		hp = maxHp + (float)(genEnemy.level / 10) * (hp / 4f);
-		if (isMove)
-		{
-			if (speedMove > 0f)
-			{
-				base.transform.position = path[0];
-			}
-			else
-			{
-				base.transform.position = new Vector3(0f, 4.25f, 0f);
-			}
-			savePos = base.transform.position;
-			base.transform.position = new Vector3(0f, height / 2f + 0.5f, 0f);
-			Tween tween = base.transform.DOMove(savePos, 2.5f).SetEase(Ease.Linear).OnComplete(ActiveBoss);
-		}
-		else
-		{
-			ActiveBoss();
-		}*/
-
 		MessageDispatcher.AddListener(EventsMessages.CALL_MINIONS, OnCallMinions);
 		enemyController = GetComponent<EnemyController>();
-		/*maxHp = bossData.hp;
-		_Hp = maxHp;
-		hp = maxHp;
-		enemyController.UpdateHP(hp);*/
-		//StartCoroutine(BossShot());
+		
 		var animState = skeletonAnimation.AnimationState;
-		if (skeletonAnimation.Skeleton?.Data.FindAnimation($"Idle_{curPhase}1") != null)
+		if (skeletonAnimation.Skeleton?.Data.FindAnimation($"Idle_11") != null)
 		{
-			animState.SetAnimation(0, $"Idle_{curPhase}1", true);
+			animState.SetAnimation(0, "Idle_11", true);
 		}
 		if (skeletonAnimation.Skeleton?.Data.FindAnimation($"Idle") != null)
 		{
 			animState.SetAnimation(0, $"Idle", true);
 		}
-		StartCoroutine(BossStartMove());
-		
-    }
+		if (skeletonAnimation.Skeleton?.Data.FindAnimation($"Apeart_11") != null)
+		{
+			animState.SetAnimation(0, "Apeart_11", true);
+		}
+	}
 
 	public void AddPowerToAtkPartern()
     {
@@ -197,16 +171,6 @@ public class BossController : MonoBehaviour
 			curShotCtrl.power = enemyController.GetPower();
 		}
     }
-
-	private IEnumerator BossStartMove()
-    {
-		yield return new WaitUntil(() => enemyController != null && enemyController.checkCurState != EnemyStates.Move);
-		if (behaviorTree != null)
-		{
-			var sharedCanMove = behaviorTree.GetVariable("canMove");
-			sharedCanMove.SetValue(true);
-		}
-	}
 
 	private void OnDisable()
 	{
@@ -224,24 +188,6 @@ public class BossController : MonoBehaviour
 		{
 			enemyController.transform.DOKill();
 			enemyController.transform.localPosition = Vector3.zero;
-		}
-	}
-
-	private void ActiveBoss()
-	{
-		if (isMove && speedMove > 0f)
-		{
-			if (!isRotate)
-			{
-				base.transform.DOPath(path, speedMove).SetLoops(-1).SetEase(Ease.Linear);
-				return;
-			}
-			base.transform.DOPath(path, speedMove).SetLoops(-1).SetEase(Ease.Linear);
-			base.transform.DORotate(new Vector3(0f, 0f, 360f), speedRotate, RotateMode.FastBeyond360).SetEase(Ease.Linear).SetLoops(-1);
-		}
-		else
-		{
-			StartCoroutine(ChildCanMove());
 		}
 	}
 
@@ -308,12 +254,6 @@ public class BossController : MonoBehaviour
         }
         UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseAll();
 		
-		//PlaneController.Instance.AddCoin(point);
-
-		//if (isEliteEnemy)
-		//{
-		//	UIManager.Instance.ShowHPEnemy(false);
-		//}
 		UIManager.Instance.ShowHPEnemy(false);
 
 	}
@@ -608,12 +548,12 @@ public class BossController : MonoBehaviour
 
 	public float GetBossHP()
     {
-		return enemyController._Hp;
+		return enemyController.healthManager.configuration.currentHealth;
     }
 
 	public float GetMaxHP()
 	{
-		return enemyController.maxHp;
+		return enemyController.healthManager.configuration.maxHealth;
 	}
 
 	public void ResetSkePosition()
@@ -647,10 +587,12 @@ public class BossController : MonoBehaviour
 	{
         base.gameObject.Recycle();
 	}	
+
 	public void PlayExplosionVfx()
 	{
         explosion.Spawn(base.transform.parent, transform.position);
     }
+
 	public bool CheckMinionsExist()
     {
 		var hasMinions = false;
@@ -663,4 +605,14 @@ public class BossController : MonoBehaviour
 		return hasMinions;
     }
 
+	public void SpawnSpinePsywave_MB02()
+	{
+		if (boxShootSkill13_MB002 == null) Debug.LogError("Xem lai ,vi tri spawn bi null");
+		VfxManager.instance.SpawnSpineMB02Psywave(new Vector2(boxShootSkill13_MB002.position.x,boxShootSkill13_MB002.position.y +0.5f));
+	}	
+	public void StopShootCoroutine()
+	{
+		StopCoroutine(BossShot());
+		curShotCtrl.StopAllCoroutines();
+	}
 }

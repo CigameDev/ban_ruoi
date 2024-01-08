@@ -53,7 +53,7 @@ public class AbilityItem : BaseGameData
 
     [BoxGroup("Config")]
     public List<AbilitiParams> abilitiParams;
-
+    public List<StatModifier> statModifiers;
 }
 
 

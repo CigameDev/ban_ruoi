@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class MissileProjectile : UbhBullet
+public class MissileProjectile : UbhBullet, IDamager
 {
 	public float oppositePos = 1;
 	public bool isEnemyMissle = false;

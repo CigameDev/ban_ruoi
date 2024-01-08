@@ -8,6 +8,8 @@ public class BulletController : MonoBehaviour
 
 	public GenEnemy genEnemy;
 
+	public CharacterStat damage;
+
 	private Rigidbody2D rigid;
 
 	private void Awake()
