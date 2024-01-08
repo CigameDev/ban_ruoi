@@ -155,18 +155,20 @@ public class PlaneController : MonoBehaviour
 		animState = animController.AnimationState;
 
 		hPPlaneManager = GetComponentInChildren<HPPlaneManager>();
-		healthManager.Init(characterStats);
 		healthManager.hit += OnHited;
 		healthManager.died += OnDie;
+		healthManager.Init(characterStats);
+		
 	}
 
     private void OnEnable()
     {
 		if (healthManager != null)
 		{
-			healthManager.Init(characterStats);
 			healthManager.hit += OnHited;
 			healthManager.died += OnDie;
+			healthManager.Init(characterStats);
+			
 		}
 		MessageDispatcher.AddListener(EventsMessages.ON_ENEMY_DIE, OnEnemyDie);
     }
@@ -558,6 +560,11 @@ public class PlaneController : MonoBehaviour
 		}
 		if(VibrationManager.instance != null) VibrationManager.instance.VibrationLight();
 	}*/
+
+	public void OnHit(DamageCalculator.DamageResult damageResult)
+    {
+		Debug.Log("hit");
+    }
 
 	public void OnHited(DamageCalculator.DamageResult damageResult)
     {
