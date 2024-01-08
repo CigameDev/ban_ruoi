@@ -71,11 +71,9 @@ public class HealthManager : MonoBehaviour
 	{
 		HealthChangeInfo info;
 		configuration.TakeDamage(damageValue, alignment, out info);
-		if (hit != null)
-		{
-			hit(damageResult);
-		}
-        if (hitVisualized != null && !damageResult.isDamageOverTime)
+		hit?.Invoke(damageResult);
+
+		if (hitVisualized != null && !damageResult.isDamageOverTime)
         {
 			hitVisualized(damagePoint);
         }
