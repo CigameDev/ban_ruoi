@@ -37,7 +37,7 @@ public class PlayPanel : MonoBehaviour
         listExps = dataExp.listExpConfig;
         if (GameServiceManager.Instance.isResumeGame)
         {
-            StartCoroutine("LoadData");
+            StartCoroutine(LoadData());
         }
     }
 
@@ -96,6 +96,7 @@ public class PlayPanel : MonoBehaviour
             waveIndex = lastWaveIndex;
             expConfig = listExps.Find(e => e.wave == waveIndex && e.level == mapIndex); // for endless play
         }
+        Debug.Log($"update exp {waveIndex} {remainExp} {expConfig.wave} {expConfig.expReward}");
         if (expConfig != null && expConfig.expReward + remainExp >= 1000)
         {
             lastWaveIndex = waveIndex;

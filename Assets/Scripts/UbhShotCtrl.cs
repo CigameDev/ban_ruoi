@@ -150,7 +150,6 @@ public class UbhShotCtrl : UbhMonoBehaviour
 					{
 						muzzleVfx.Spawn(muzzleSpawnPos, muzzleSpawnPos.position);
 					}
-
 				}
 				if (_AtRandom)
 				{

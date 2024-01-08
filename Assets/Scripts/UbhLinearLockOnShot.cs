@@ -43,7 +43,7 @@ public class UbhLinearLockOnShot : UbhLinearShot
 		}
 	}
 
-	private void AimTarget()
+	protected virtual void AimTarget()
 	{
 		if (_TargetTransform == null && _SetTargetFromTag)
 		{
@@ -55,7 +55,7 @@ public class UbhLinearLockOnShot : UbhLinearShot
 		}
 	}
 
-	private IEnumerator AimingCoroutine()
+	protected IEnumerator AimingCoroutine()
 	{
 		while (_Aiming && _Shooting)
 		{

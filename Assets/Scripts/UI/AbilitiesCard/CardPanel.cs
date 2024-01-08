@@ -85,6 +85,7 @@ public class CardPanel : PopupBase
         StartCoroutine(GetAbilities());
     }
 
+    
     private IEnumerator GetAbilities()
     {
         Manager.Instance.GetAbilitiesFromPool();

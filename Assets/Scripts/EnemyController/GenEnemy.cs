@@ -9,6 +9,8 @@ using com.ootii.Messages;
 using Newtonsoft.Json;
 using DG.Tweening;
 using Spine.Unity;
+using Unity.VisualScripting;
+using UnityExtensions;
 
 public class GenEnemy : MonoBehaviour
 {
@@ -86,7 +88,7 @@ public class GenEnemy : MonoBehaviour
 
     private void Start()
     {
-		StartCoroutine("WaitWaveLoaded");
+		StartCoroutine(WaitWaveLoaded());
 		listEnemyGrid.Add(enemyGrid);
 	}
 
@@ -102,7 +104,7 @@ public class GenEnemy : MonoBehaviour
 
 	private void OnEnable()
 	{
-		StartCoroutine("SetupMapData");
+		StartCoroutine(SetupMapData());
 		MessageDispatcher.AddListener(EventsMessages.PLAY_WAVE_START, OnNewWaveStart);
 		MessageDispatcher.AddListener(EventsMessages.CALL_MINIONS, OnCallMinions);
 	}
@@ -125,14 +127,13 @@ public class GenEnemy : MonoBehaviour
 
 	private void OnNewWaveStart(IMessage data)
     {
-		
 		CallSetupEnemy();
     }
 
 
 	public void CallSetupEnemy()
 	{
-		
+		UIManager.Instance.ShowWaveCount(waveCount +1,_listWavesInMap.Count);
 		genEnemys = base.transform.root.GetComponentsInChildren<GenEnemy>();
 		/*if (PlayerPrefs.GetInt("Mode") == 0)
 		{
@@ -191,9 +192,10 @@ public class GenEnemy : MonoBehaviour
 				var path = paths[i];	
 				if(path.isBoss)
 				{
-					path.delayTime = 7f;
+					path.delayTime = 4f;
 					//MessageDispatcher.SendMessage(EventsMessages.WAVE_BOSS_START, 0f);
 					UIManager.Instance.ShowWarningPanel(true);
+					VibrationManager.instance.VibrationMedium();
                 }
 				minionHp = 0;
 				if(!path.isMinions) StartCoroutine(SetupEnemyPreview(path));
@@ -207,7 +209,6 @@ public class GenEnemy : MonoBehaviour
                 }
             }
 		}
-			
 	}
 
 	public WaveData SetPathsInWave()
@@ -275,7 +276,7 @@ public class GenEnemy : MonoBehaviour
 		if (waveData != null && allowAtk > waveData.paths.Count)
 		{
 			allowAtk = 1;
-			StartCoroutine("StartAttack");
+			StartCoroutine(StartAttack());
 		}
 		
 		yield return new WaitUntil(() => transform.parent.GetComponentInChildren<EnemyController>() == null);
@@ -291,7 +292,13 @@ public class GenEnemy : MonoBehaviour
 
 	private IEnumerator SetupEnemyPreview(PathInWave path)
 	{
-		yield return new WaitForSeconds(path.delayTime > 0? path.delayTime: 1f);
+		if(CanShowWarningWave(path))
+		{
+			UIManager.Instance.ShowWarningWave();
+		}	
+		
+
+        yield return new WaitForSeconds(path.delayTime > 0? path.delayTime: 1f);
 		int sumEnemy = 0;
 		var totalEnemy = path.totalEnemy;
 		//Debug.Log($"{waveData.id} path totalEnemy {path.totalEnemy} {waveCount} path.index-{path.index}");
@@ -301,7 +308,8 @@ public class GenEnemy : MonoBehaviour
 			sumEnemy += totalEnemy;
 		}
 		var enemyIndex = 0;
-		while (sumEnemy > 0)
+     
+        while (sumEnemy > 0)
 		{
 			if (totalEnemy > 0)
 			{
@@ -332,8 +340,10 @@ public class GenEnemy : MonoBehaviour
 					var toGridOffset = enemyCell.transform.position - pathData.points[pathData.points.Count - 1].position;
 					spawnPoint = pathData.points[0].position + toGridOffset;
 				}
+
 				if (pathData.points != null && pathData.points.Count > 0)
 				{
+					
 					var enemyObj = prefab.Spawn(base.transform, spawnPoint);
 					if (path.isBoss)
 					{
@@ -372,22 +382,26 @@ public class GenEnemy : MonoBehaviour
 		allowAtk++;
 		if (allowAtk > waveData.paths.Count) {
 			allowAtk = 1;
-			StartCoroutine("StartAttack");
+			StartCoroutine(StartAttack());
 		}
 
         if (!path.pathData.isLoop)
         {
-			StartCoroutine("IdleSlowMoving");
+			StartCoroutine(IdleSlowMoving());
         }
 
 		if (_reinforcement > 0)
 		{
-			StopCoroutine("StartCallReinforcement");
-			StartCoroutine("StartCallReinforcement");
+			StopCoroutine(StartCallReinforcement());
+			StartCoroutine(StartCallReinforcement());
 		}
-		yield return new WaitUntil(() => transform.parent.GetComponentInChildren<EnemyController>() == null && _reinforcement <= 0);
-		
-		allowCall++;
+		if (path.isMinions) yield break;
+        yield return new WaitUntil(() => {
+            return listEnemies.Count <= 0 && _reinforcement <= 0;
+        });
+       
+
+        allowCall++;
 		if (allowCall > waveData.paths.Count || path.isBoss) allowCall = 1;
 		if (allowCall == 1)
         {
@@ -398,11 +412,11 @@ public class GenEnemy : MonoBehaviour
 			ClearListPath();
 			listEnemies.Clear();
 			dieEnemyPositions.Clear();
-			StopCoroutine("StartAttack");
-			StopCoroutine("StartCallReinforcement");
-			StopCoroutine("IdleSlowMoving");
+			StopCoroutine(StartAttack());
+			StopCoroutine(StartCallReinforcement());
+			StopCoroutine(IdleSlowMoving());
 			MessageDispatcher.SendMessage(this, EventsMessages.PLAY_WAVE_END, level, 1f);
-		}
+        }
 	}
 
 	public void ClearListPath()
@@ -769,4 +783,13 @@ public class GenEnemy : MonoBehaviour
 		waveCount++;
 		Manager.Instance.saveData.waveId = waveCount;
 	}
+
+	public bool CanShowWarningWave(PathInWave path)
+	{
+        for (int i = 0; i < path.spawnPoints.Count; i++)
+        {
+            if (path.spawnPoints.ElementAt(i).Value.y < 1f) return true;
+        }
+        return false;
+	}	
 }

@@ -39,10 +39,11 @@ public class BossAtkPartern
 
 [Serializable] 
 
-public class EnemyData
+public class EnemyData : BaseGameData
 {
-    public int id;
-    public string name;
+#if UNITY_EDITOR
+    public string Label => $"[{id} - {name}]";
+#endif
     public GameObject prefab;
     public Sprite avatar;
     public bool isBoss;

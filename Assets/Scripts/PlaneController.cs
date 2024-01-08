@@ -1,4 +1,5 @@
 using com.ootii.Messages;
+using Spine;
 using Spine.Unity;
 using System.Collections;
 using UnityEngine;
@@ -67,7 +68,7 @@ public class PlaneController : MonoBehaviour
 	public float AimstartTime;
 
 	public float AimtimeItemActive;
-
+	
 	public bool isDantoaCountDown;
 
 	public float DantoastartTime;
@@ -118,6 +119,8 @@ public class PlaneController : MonoBehaviour
 
 	private float crashDamage;
 
+	private bool _isLoadSettingsDone;
+	
 	private HPPlaneManager hPPlaneManager;
 	public static PlaneController Instance
 	{
@@ -516,6 +519,8 @@ public class PlaneController : MonoBehaviour
 
 	public void OnHit(float power)
 	{
+		VibrationManager.instance.VibrationLight();
+		// power = 0f;
 		if (!isShield)
 		{
 			anim.SetTrigger("isDamage");
@@ -580,6 +585,13 @@ public class PlaneController : MonoBehaviour
 	{
 		base.gameObject.SetActive(value: true);
 		base.transform.position = pointBornPlayer.position;
+		GameServiceManager.Instance.StartCoroutine(CorouStart());
+	}
+
+	private IEnumerator CorouStart()
+	{
+		yield return new WaitUntil(()=> _isLoadSettingsDone);
+		
 		/*if (PlayerPrefs.GetInt("Mode") == 0)
 		{
 			HPmax = 10f;
@@ -605,11 +617,11 @@ public class PlaneController : MonoBehaviour
 		//UIManager.Instance.DeactiveCountDownItem();
 		//UIManager.Instance.SetScorePlayPanel();
 		if(GameServiceManager.Instance.isResumeGame && Manager.Instance.saveData != null)
-        {
+		{
 			preHP = Manager.Instance.saveData.hp;
 			
 		} else
-        {
+		{
 			Manager.Instance.saveData.hp = preHP;
 		}
 	}
@@ -754,6 +766,8 @@ public class PlaneController : MonoBehaviour
                 ubhShotCtrl._ShotList[0]._AfterDelay = atkParternSettings.fireRateNormal;
             }
         }
+
+        _isLoadSettingsDone = true;
     }
 
 	public Vector3 GetPlanePosition()

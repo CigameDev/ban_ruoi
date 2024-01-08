@@ -10,13 +10,13 @@ public class UIManager : MonoBehaviour
 {
 
 	[SerializeField] PauseSettingPanel pauseSettingPanel;
+	[SerializeField] WarningWave warningWave;
+	public WaveCount waveCount;
 	public GameObject mainPanel;
 
 	public PlaneController player;
 
 	public GenEnemy genEnemy_Left;
-
-	public GenEnemy genEnemy_Right;
 
 	public Image coundDownItem;
 
@@ -151,9 +151,7 @@ public class UIManager : MonoBehaviour
 		
 		Time.timeScale = 1f;
 		genEnemy_Left.level = 0;
-		genEnemy_Right.level = 0;
 		player.coin = 0;
-		genEnemy_Right.gameObject.SetActive(value: true);
 		genEnemy_Left.gameObject.SetActive(value: true);
 		player.OnStart();
 		if (PlayerPrefs.GetInt("Mode") == 0)
@@ -204,7 +202,6 @@ public class UIManager : MonoBehaviour
 		MonoBehaviour.print("=> 03");
 		mainPanel.SetActive(value: false);
 		Manager.Instance.isEndGame = false;
-		genEnemy_Right.gameObject.SetActive(value: true);
 		genEnemy_Left.gameObject.SetActive(value: true);
 	}
 
@@ -236,12 +233,10 @@ public class UIManager : MonoBehaviour
 		Time.timeScale = 1f;
 		check = false;
 		genEnemy_Left.level = 0;
-		genEnemy_Right.level = 0;
 		OnStartGame();
 		player.coin = 0;
 		player.OnStart();
 		DestroyGameObject();
-		genEnemy_Right.gameObject.SetActive(value: true);
 		genEnemy_Left.gameObject.SetActive(value: true);
 	}
 
@@ -273,7 +268,6 @@ public class UIManager : MonoBehaviour
         //{
         //admob.ShowAds();
         DestroyGameObject();
-			genEnemy_Right.gameObject.SetActive(value: false);
 			genEnemy_Left.gameObject.SetActive(value: false);
 			MonoBehaviour.print("=> 06");
 			mainPanel.SetActive(value: false);
@@ -288,7 +282,6 @@ public class UIManager : MonoBehaviour
 		winPanel.SetActive(value: true);
 		player.gameObject.SetActive(value: false);
 		DestroyGameObject();
-		genEnemy_Right.gameObject.SetActive(value: false);
 		genEnemy_Left.gameObject.SetActive(value: false);
 		player.gameObject.SetActive(value: false);
 		MonoBehaviour.print("=> 07");
@@ -303,10 +296,8 @@ public class UIManager : MonoBehaviour
 
 	public void RestartBtnPausePanel()
 	{
-		genEnemy_Right.gameObject.SetActive(value: false);
 		genEnemy_Left.gameObject.SetActive(value: false);
 		genEnemy_Left.level = 0;
-		genEnemy_Right.level = 0;
 		DestroyGameObject();
 		completeLevel.GetComponent<Animator>().SetBool("levelAnim", value: false);
 		Time.timeScale = 1f;
@@ -394,7 +385,6 @@ public class UIManager : MonoBehaviour
 	{
 		player.gameObject.SetActive(value: false);
 		DestroyGameObject();
-		genEnemy_Right.gameObject.SetActive(value: false);
 		genEnemy_Left.gameObject.SetActive(value: false);
 		//levelText.gameObject.SetActive(value: false);
 		completeLevel.GetComponent<Animator>().SetBool("levelAnim", value: false);
@@ -420,7 +410,6 @@ public class UIManager : MonoBehaviour
 
 	public void DestroyGameObject()
 	{
-		genEnemy_Right.DestroyAllEnemies();
 		genEnemy_Left.DestroyAllEnemies();
 		GameObject[] array = GameObject.FindGameObjectsWithTag("Item");
 		GameObject[] array2 = array;
@@ -467,7 +456,6 @@ public class UIManager : MonoBehaviour
 		iconMoveToPlane.gameObject.SetActive(isShow);
 	}	
 
-	
 	public void ShowWarningPanel(bool isShow)
 	{
 		warningPanel.SetActive(isShow);
@@ -477,4 +465,15 @@ public class UIManager : MonoBehaviour
 	{
 		gameOverPanel.SetActive(true);
 	}
+
+	public void ShowWarningWave()
+	{
+		warningWave.gameObject.SetActive(true);
+	}	
+
+	public void ShowWaveCount(int waveCurrent,int totalWave)
+	{
+		waveCount.Open();
+		waveCount.SetWaveText(waveCurrent,totalWave);
+	}	
 }
