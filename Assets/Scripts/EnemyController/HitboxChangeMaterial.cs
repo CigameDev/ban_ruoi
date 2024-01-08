@@ -36,15 +36,7 @@ public class HitboxChangeMaterial : MonoBehaviour
         countDownChangeColor = (hitDuration + coolDownDuration) * 1f / 60;
 
         myRenderer = ske.GetComponent<Renderer>();
-        if(myRenderer != null )
-        {
-            Debug.Log("MyRenderer khac null ");
-        }    
-        else
-        {
-            Debug.Log("MyRenderer bang null ");
-
-        }
+       
         defaultMaterial = myRenderer.materials;
         hitMaterialOne = defaultMaterial;
         hitMaterialTwo = defaultMaterial;
