@@ -18,7 +18,7 @@ public class SimpleAlignment : ScriptableObject, IAlignmentProvider
 	{
 		if (other == null)
 		{
-			return true;
+			return false;
 		}
 
 		var otherAlignment = other as SimpleAlignment;

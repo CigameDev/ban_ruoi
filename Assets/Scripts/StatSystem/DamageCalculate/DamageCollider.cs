@@ -25,7 +25,8 @@ public class DamageCollider : MonoBehaviour
 		ContactPoint2D[] contacts = new ContactPoint2D[2];
 		c.GetContacts(contacts);
 		Vector3 collisionPosition = ConvertContactsToPosition(contacts);
-		if (!otherOwner.alignmentProvider.CanHarm(charStats.alignmentProvider)) return;
+		var targetAlignmetnProvider = charStats.alignmentProvider;
+		if (!otherOwner.alignmentProvider.CanHarm(targetAlignmetnProvider)) return;
 
 		
 		var damageResult = DamageCalculator.DamageCalculation(otherOwner, charStats);
