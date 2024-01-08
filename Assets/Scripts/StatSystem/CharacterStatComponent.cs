@@ -28,7 +28,7 @@ public class CharacterStatComponent : MonoBehaviour
     /// </summary>
     public IAlignmentProvider alignmentProvider
     {
-        get { return alignment != null ? alignment.GetInterface() : null; }
+        get { return statSettings.alignment != null ? statSettings.alignment.GetInterface() : null; }
     }
 
     private void Awake()

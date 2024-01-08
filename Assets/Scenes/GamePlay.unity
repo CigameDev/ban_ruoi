@@ -680,7 +680,7 @@ Transform:
   m_GameObject: {fileID: 251079706}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0.88, z: 0}
-  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
+  m_LocalScale: {x: 0.3, y: 0.3, z: 0.3}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 758808152}
@@ -5242,6 +5242,7 @@ GameObject:
   - component: {fileID: 1790484077429208011}
   - component: {fileID: 1790484077429208010}
   - component: {fileID: 1790484077429208009}
+  - component: {fileID: 1790484077429208013}
   m_Layer: 15
   m_Name: Player
   m_TagString: Player
@@ -7519,8 +7520,8 @@ MonoBehaviour:
   atkParternController: {fileID: 0}
   outputDamage: 0
   animController: {fileID: 440339149}
-  characterStats: {fileID: 0}
-  healthManager: {fileID: 0}
+  characterStats: {fileID: 1790484077429208012}
+  healthManager: {fileID: 1790484077429208011}
 --- !u!114 &1790484077429208007
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7621,7 +7622,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   healthManager: {fileID: 3881454006097493638, guid: 3700d72cb89dc1c4b89cedc12f17e605, type: 3}
   charStats: {fileID: 5723797760042178125, guid: 3700d72cb89dc1c4b89cedc12f17e605, type: 3}
-  damageEffectManager: {fileID: 0}
+  damageEffectManager: {fileID: 1790484077429208013}
 --- !u!114 &1790484077429208011
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7655,6 +7656,22 @@ MonoBehaviour:
   statSettings: {fileID: 11400000, guid: a87c247d684b7f34ca2140922fa3eb05, type: 2}
   alignment:
     unityObjectReference: {fileID: 0}
+--- !u!114 &1790484077429208013
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1790484075533382167}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4cbcae81c71b9c4ebbc8a7e8617590f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  chainLightning: {fileID: 0}
+  beenStruck: {fileID: 0}
+  currentEffects: 
+  isFrozen: 0
 --- !u!114 &1790484077429208016
 MonoBehaviour:
   m_ObjectHideFlags: 0

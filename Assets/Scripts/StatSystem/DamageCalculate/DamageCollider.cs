@@ -26,6 +26,7 @@ public class DamageCollider : MonoBehaviour
 		c.GetContacts(contacts);
 		Vector3 collisionPosition = ConvertContactsToPosition(contacts);
 		var targetAlignmetnProvider = charStats.alignmentProvider;
+		if (otherOwner.alignmentProvider == targetAlignmetnProvider) return;
 		if (!otherOwner.alignmentProvider.CanHarm(targetAlignmetnProvider)) return;
 
 		
@@ -86,7 +87,7 @@ public class DamageCollider : MonoBehaviour
 	}
 
 	protected void LoadStatComp() {
-		if (charStats != null)
+		if (charStats != null && charStats.alignment != null)
 		{
 			return;
 		}
