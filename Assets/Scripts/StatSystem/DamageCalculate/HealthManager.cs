@@ -20,6 +20,23 @@ public class HealthManager : MonoBehaviour
 	}
 
 	/// <summary>
+	/// Occurs when damage is taken
+	/// </summary>
+	public event Action<DamageCalculator.DamageResult> hit;
+
+	/// <summary>
+	/// Event that is fired when this instance is removed, such as when pooled or destroyed
+	/// </summary>
+	public event Action<HealthManager> removed;
+
+	/// <summary>
+	/// Event that is fired when this instance is killed
+	/// </summary>
+	public event Action<HealthManager> died;
+
+	public event Action<Vector3> hitVisualized;
+
+	/// <summary>
 	/// The position of the transform
 	/// </summary>
 	public virtual Vector3 position
@@ -45,22 +62,6 @@ public class HealthManager : MonoBehaviour
 		configuration.SetMaxHealth(maxHp);
 	}
 
-    /// <summary>
-    /// Occurs when damage is taken
-    /// </summary>
-    public event Action<DamageCalculator.DamageResult> hit;
-
-	/// <summary>
-	/// Event that is fired when this instance is removed, such as when pooled or destroyed
-	/// </summary>
-	public event Action<HealthManager> removed;
-
-	/// <summary>
-	/// Event that is fired when this instance is killed
-	/// </summary>
-	public event Action<HealthManager> died;
-
-	public event Action<Vector3> hitVisualized;
 	/// <summary>
 	/// Takes the damage and also provides a position for the damage being dealt
 	/// </summary>
@@ -71,6 +72,7 @@ public class HealthManager : MonoBehaviour
 	{
 		HealthChangeInfo info;
 		configuration.TakeDamage(damageValue, alignment, out info);
+		Debug.Log(this);
 		hit?.Invoke(damageResult);
 
 		if (hitVisualized != null && !damageResult.isDamageOverTime)
