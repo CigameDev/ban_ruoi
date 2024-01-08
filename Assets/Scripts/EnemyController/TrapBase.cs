@@ -5,7 +5,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class TrapBase : MonoBehaviour, ICharacter, IDamager
+public class TrapBase : BaseEnemy, ICharacter, IDamager
 {
     public CharacterEvents characterEvents;
 
@@ -23,6 +23,7 @@ public class TrapBase : MonoBehaviour, ICharacter, IDamager
 
     private StatModifier damageModifier;
     private StatModifier hpModifier;
+    private bool canMove = true;
 
     protected void Awake()
     {
@@ -37,15 +38,15 @@ public class TrapBase : MonoBehaviour, ICharacter, IDamager
             healthManager.died += RecycleTrap;
             healthManager.hitVisualized += HitVisualized;
         }
-        if (characterEvents != null)
+        if (damageEffectManager != null)
         {
-            damageEffectManager.actionOnCorrosive += TakeCorrosiveEffect;
-            damageEffectManager.actionOnRadiant += TakeRadiantEffect;
-            damageEffectManager.actionOnUnFrozen += DamageAfterFreeze;
+            damageEffectManager.actionOnFrozen += Frozen;
+            damageEffectManager.actionOnUnFrozen += UnFrozen;
         }
         //speed += UnityEngine.Random.Range(-0.3f, 0.3f);
         scale = localScale * (1 + UnityEngine.Random.Range(-0.2f, 0.1f));
         this.gameObject.transform.localScale = Vector3.one * scale;
+        canMove = true;
     }
 
     private void OnDisable()
@@ -56,11 +57,10 @@ public class TrapBase : MonoBehaviour, ICharacter, IDamager
             healthManager.died -= RecycleTrap;
             healthManager.hitVisualized -= HitVisualized;
         }
-        if (characterEvents != null)
+        if (damageEffectManager != null)
         {
-            damageEffectManager.actionOnCorrosive -= TakeCorrosiveEffect;
-            damageEffectManager.actionOnRadiant -= TakeRadiantEffect;
-            damageEffectManager.actionOnUnFrozen -= DamageAfterFreeze;
+            damageEffectManager.actionOnFrozen -= Frozen;
+            damageEffectManager.actionOnUnFrozen -= UnFrozen;
         }
         if (damageModifier != null) characterStats.RemoveBuff(damageModifier);
         if (hpModifier != null) characterStats.RemoveBuff(hpModifier);
@@ -97,7 +97,10 @@ public class TrapBase : MonoBehaviour, ICharacter, IDamager
 
     private void Update()
     {
-        Move();
+        if (canMove)
+        {
+            Move();
+        }
     }
     private void Move()
     {
@@ -118,47 +121,6 @@ public class TrapBase : MonoBehaviour, ICharacter, IDamager
     public void HitVisualized(Vector3 position)
     {
         characterEvents.ActionHitVisualized(position);
-    }
-
-    public void TakeRadiantEffect(CharacterStatComponent source)
-    {
-        StartCoroutine(DamageOverTime(source, WeaponEffect.Radiant));
-    }
-
-    public void TakeCorrosiveEffect(CharacterStatComponent source)
-    {
-        StartCoroutine(DamageOverTime(source, WeaponEffect.Corrosive));
-    }
-
-    private void DamageAfterFreeze(CharacterStatComponent source)
-    {
-        var damageResult = DamageCalculator.DamageCalculation(source, characterStats);
-        //HitedEnemy(damageResult);
-        healthManager.TakeDamage(damageResult.damageAmount, transform.position, source.alignmentProvider, damageResult);
-    }
-
-    private IEnumerator DamageOverTime(CharacterStatComponent source, WeaponEffect weaponEffect)
-    {
-        var dot = characterStats.GetStatValue(StatType.damageOverTime);
-        var weaponDmg = source.GetStatValue(StatType.damage);
-        var dmgAmount = weaponDmg * dot;
-        DamageCalculator.DamageResult dmgResult = new DamageCalculator.DamageResult { caster = source, target = characterStats, damageAmount = dmgAmount, isDamageOverTime = true };
-        while (dot > 0)
-        {
-            healthManager.TakeDamage(dmgAmount, transform.position, source.alignmentProvider, dmgResult);
-            dot = characterStats.GetStatValue(StatType.damageOverTime);
-            yield return new WaitForSeconds(1f);
-        }
-        switch (weaponEffect)
-        {
-            case WeaponEffect.Radiant:
-                damageEffectManager.ActionEndRadiant(source);
-                break;
-            case WeaponEffect.Corrosive:
-                damageEffectManager.ActionEndCorrosive(source);
-                break;
-        }
-
     }
 
     public CharacterStatComponent GetCharacterStats()
@@ -183,5 +145,23 @@ public class TrapBase : MonoBehaviour, ICharacter, IDamager
     public CharacterStatComponent GetOwner()
     {
         return characterStats;
+    }
+
+    private void Frozen(CharacterStatComponent source)
+    {
+        canMove = false;
+    }
+
+    private void UnFrozen(CharacterStatComponent source)
+    {
+        canMove = true;
+        DamageAfterFreeze(source);
+    }
+
+    private void DamageAfterFreeze(CharacterStatComponent source)
+    {
+        var damageResult = DamageCalculator.DamageCalculation(source, characterStats);
+        //HitedEnemy(damageResult);
+        healthManager.TakeDamage(damageResult.damageAmount, transform.position, source.alignmentProvider, damageResult);
     }
 }

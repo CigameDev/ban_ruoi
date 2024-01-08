@@ -102,16 +102,7 @@ public class DamageEffectManager : MonoBehaviour
         var effectIndex = currentEffects.FindIndex(e => e == WeaponEffect.Frozen);
         if (effectIndex >= -1) currentEffects.RemoveAt(effectIndex);
         //AnimSetBool("isFreezing", false);
-        DamageAfterFreeze(source);
-    }
-
-    protected virtual void DamageAfterFreeze(CharacterStatComponent source) {
         ActionOnUnFrozen(source);
-        var characterStats = enemyInterface.GetCharacterStats();
-        var healthManager = enemyInterface.GetHealthManager();
-        var damageResult = DamageCalculator.DamageCalculation(source, characterStats);
-        //HitedEnemy(damageResult);
-        healthManager.TakeDamage(damageResult.damageAmount, transform.position, source.alignmentProvider, damageResult);
     }
 
     public void TakeElectricEffect(CharacterStatComponent source)

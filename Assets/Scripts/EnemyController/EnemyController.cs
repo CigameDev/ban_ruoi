@@ -839,12 +839,6 @@ public class EnemyController : BaseEnemy, ICharacter
 		Tween tween = base.transform.DOPath(path.ToArray(), 10f, PathType.CatmullRom, PathMode.TopDown2D).SetEase(Ease.Linear).SetLoops(-1);
 	}
 
-	IEnumerable RotateFormation()
-    {
-		yield return new WaitUntil(() => checkCurState == EnemyStates.Idle);
-
-	}
-
 	private Vector3 GetPositionInFormation(int i = 0)
 	{
 		_curFormation = i;
@@ -1102,13 +1096,17 @@ public class EnemyController : BaseEnemy, ICharacter
 
 	private void Frozen(CharacterStatComponent source)
     {
+		if (checkCurState == EnemyStates.Frozen) return;
+		if (isBoss) return;
 		prevEnemyState = checkCurState;
+		Debug.Log($"prevEnemyState {prevEnemyState}");
+		ChangeState(frozenState);
 		DOTween.To(() => doPathTween.timeScale, x => doPathTween.timeScale = x, 0f, 0);
-		ChangeState(EnemyStates.Frozen);
 	}
 
 	private void UnFrozen(CharacterStatComponent source)
     {
+		if (isBoss) return;
 		DOTween.To(() => doPathTween.timeScale, x => doPathTween.timeScale = x, 1f, 0);
 		
         switch (prevEnemyState)
@@ -1125,7 +1123,11 @@ public class EnemyController : BaseEnemy, ICharacter
 					{
 						doPathTween.Kill();
 						var returnPos = listPath[listPath.Count - 1];
-					} 
+						base.transform.DOMove(returnPos, 1f).OnComplete(() =>
+						{
+							DoLoopPath();
+						});
+					}
 				}
 				else
 				{
@@ -1139,5 +1141,13 @@ public class EnemyController : BaseEnemy, ICharacter
 				ChangeState(EnemyStates.Idle);
 				break;
         }
+		DamageAfterFreeze(source);
+	}
+
+	private void DamageAfterFreeze(CharacterStatComponent source)
+	{
+		var damageResult = DamageCalculator.DamageCalculation(source, characterStats);
+		//HitedEnemy(damageResult);
+		healthManager.TakeDamage(damageResult.damageAmount, transform.position, source.alignmentProvider, damageResult);
 	}
 }
