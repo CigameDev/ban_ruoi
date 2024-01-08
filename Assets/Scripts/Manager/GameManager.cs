@@ -25,6 +25,7 @@ public class GameManager : MonoBehaviour
             Destroy(gameObject);
         }    
         cam = Camera.main;
+
     }
 
     private void Start()

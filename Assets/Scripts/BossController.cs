@@ -85,6 +85,7 @@ public class BossController : MonoBehaviour
 	private SkeletonAnimation skeletonAnimation;
 	private Vector3 meshOriginalPos = Vector3.zero;
 
+	[SerializeField] private Transform boxShootSkill13_MB002;
 
 	private void Awake()
 	{
@@ -663,4 +664,9 @@ public class BossController : MonoBehaviour
 		return hasMinions;
     }
 
+	public void SpawnSpinePsywave_MB02()
+	{
+		if (boxShootSkill13_MB002 == null) Debug.LogError("Xem lai ,vi tri spawn bi null");
+		VfxManager.instance.SpawnSpineMB02Psywave(new Vector2(boxShootSkill13_MB002.position.x,boxShootSkill13_MB002.position.y +0.5f));
+	}	
 }

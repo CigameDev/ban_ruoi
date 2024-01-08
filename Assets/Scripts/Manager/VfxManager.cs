@@ -9,6 +9,7 @@ public class VfxManager : MonoBehaviour
     [SerializeField] private GameObject abilityVfx;
     [SerializeField] private GameObject explosionVfx;
     [SerializeField] private GameObject explosionBulletPlayerVfx;
+    [SerializeField] private GameObject spineMB2Psywave;//Spine song nao
 
 
     [SerializeField] Transform objectPool;
@@ -39,4 +40,10 @@ public class VfxManager : MonoBehaviour
     {
         explosionBulletPlayerVfx.Spawn(objectPool, position);
     }    
+
+
+    public void SpawnSpineMB02Psywave(Vector2 position)
+    {
+        spineMB2Psywave.Spawn(objectPool, position);
+    }
 }

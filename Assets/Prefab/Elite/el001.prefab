@@ -9,6 +9,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 551815157496210874}
+  - component: {fileID: 3298059237056351125}
+  - component: {fileID: 3285012680991590536}
   m_Layer: 10
   m_Name: GameObject
   m_TagString: Untagged
@@ -32,6 +34,39 @@ Transform:
   m_Father: {fileID: 3364640147637558553}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!58 &3298059237056351125
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 17118177668241694}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  serializedVersion: 2
+  m_Radius: 0.5
+--- !u!114 &3285012680991590536
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 17118177668241694}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 408ce226210f20d49bf03878273ab7ae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  hitColorOne: {r: 1, g: 0.95, b: 0, a: 1}
+  hitColorTwo: {r: 1, g: 0.3764, b: 0, a: 1}
+  hitDuration: 4
+  coolDownDuration: 5
+  isSpecial: 0
 --- !u!1 &2020015252610691657
 GameObject:
   m_ObjectHideFlags: 0
@@ -453,7 +488,7 @@ CircleCollider2D:
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0}
   serializedVersion: 2
-  m_Radius: 0.63
+  m_Radius: 0.4
 --- !u!114 &6557584038866846909
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -551,6 +586,7 @@ MonoBehaviour:
   curShotCtrl: {fileID: 2020015222831133783}
   isEliteEnemy: 1
   powerVfx: {fileID: 8239558107097763350}
+  boxShootSkill13_MB002: {fileID: 0}
 --- !u!50 &-5262832060452956424
 Rigidbody2D:
   serializedVersion: 4
