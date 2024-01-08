@@ -1,3 +1,4 @@
+using BehaviorDesigner.Runtime;
 using Spine.Unity;
 using System.Collections;
 using System.Collections.Generic;
@@ -42,5 +43,6 @@ public enum EnemyStates
     None,
     Idle,
     Atk,
-    Move
+    Move,
+    Frozen
 }

@@ -1,0 +1,134 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using System;
+
+public class HealthManager : MonoBehaviour
+{
+	/// <summary>
+	/// The Damageable object
+	/// </summary>
+	public Damageable configuration;
+
+	/// <summary>
+	/// Gets whether this <see cref="HealthManager" /> is dead.
+	/// </summary>
+	/// <value>True if dead</value>
+	public bool isDead
+	{
+		get { return configuration.isDead; }
+	}
+
+	/// <summary>
+	/// The position of the transform
+	/// </summary>
+	public virtual Vector3 position
+	{
+		get { return transform.position; }
+	}
+
+    private void Start()
+    {
+		
+	}
+
+	public void Init(CharacterStatComponent characterStats)
+    {
+		configuration.alignment = characterStats.alignment;
+		SetMaxHp(characterStats.GetStatValue(StatType.maxHp));
+		configuration.Init();
+		configuration.died += OnConfigurationDied;
+	}
+
+	public void SetMaxHp(float maxHp)
+    {
+		configuration.SetMaxHealth(maxHp);
+	}
+
+    /// <summary>
+    /// Occurs when damage is taken
+    /// </summary>
+    public event Action<DamageCalculator.DamageResult> hit;
+
+	/// <summary>
+	/// Event that is fired when this instance is removed, such as when pooled or destroyed
+	/// </summary>
+	public event Action<HealthManager> removed;
+
+	/// <summary>
+	/// Event that is fired when this instance is killed
+	/// </summary>
+	public event Action<HealthManager> died;
+
+	public event Action<Vector3> hitVisualized;
+	/// <summary>
+	/// Takes the damage and also provides a position for the damage being dealt
+	/// </summary>
+	/// <param name="damageValue">Damage value.</param>
+	/// <param name="damagePoint">Damage point.</param>
+	/// <param name="alignment">Alignment value</param>
+	public virtual void TakeDamage(float damageValue, Vector3 damagePoint, IAlignmentProvider alignment, DamageCalculator.DamageResult damageResult)
+	{
+		HealthChangeInfo info;
+		configuration.TakeDamage(damageValue, alignment, out info);
+		if (hit != null)
+		{
+			hit(damageResult);
+		}
+        if (hitVisualized != null && !damageResult.isDamageOverTime)
+        {
+			hitVisualized(damagePoint);
+        }
+	}
+
+	/// <summary>
+	/// Kills this damageable
+	/// </summary>
+	protected virtual void Kill()
+	{
+		HealthChangeInfo healthChangeInfo;
+		configuration.TakeDamage(configuration.currentHealth, null, out healthChangeInfo);
+	}
+
+
+	/// <summary>
+	/// Removes this damageable without killing it
+	/// </summary>
+	public virtual void Remove()
+	{
+		// Set health to zero so that this behaviour appears to be dead. This will not fire death events
+		configuration.SetHealth(0);
+		OnRemoved();
+	}
+
+	/// <summary>
+	/// Fires kill events
+	/// </summary>
+	void OnDeath()
+	{
+		if (died != null)
+		{
+			died(this);
+		}
+	}
+
+	/// <summary>
+	/// Fires the removed event
+	/// </summary>
+	void OnRemoved()
+	{
+		if (removed != null)
+		{
+			removed(this);
+		}
+	}
+
+	/// <summary>
+	/// Event fired when Damageable takes critical damage
+	/// </summary>
+	void OnConfigurationDied(HealthChangeInfo changeInfo)
+	{
+		OnDeath();
+		Remove();
+	}
+}

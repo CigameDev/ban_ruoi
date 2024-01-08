@@ -110,6 +110,7 @@ public class ChainLightning : MonoBehaviour
     public GameObject effect;
     public GameObject beenStruck;
     public int amountToChain = 2;
+    public CharacterStatComponent source;
 
     private GameObject startObject;
     private GameObject endObject;
@@ -118,6 +119,7 @@ public class ChainLightning : MonoBehaviour
     private System.Random enemyRandom = new System.Random();
     private GenEnemy genEnemy;
     private int countTargets;
+    
 
     // Start is called before the first frame update
     void Start()
@@ -162,6 +164,8 @@ public class ChainLightning : MonoBehaviour
                 EmitParticles(startObject.transform.position);
                 EmitParticles(endObject.transform.position);
                 EmitParticles((startObject.transform.position + endObject.transform.position) / 2);
+                var damageResult = DamageCalculator.DamageCalculation(source, target.GetComponent<CharacterStatComponent>());
+                target.GetComponent<EnemyController>().HitedEnemy(damageResult);
             }
         }
         Destroy(gameObject, 0.5f);

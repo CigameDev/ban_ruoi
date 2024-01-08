@@ -10,7 +10,7 @@ public class Laser : MonoBehaviour
     {
         if(c.CompareTag("Player"))
         {
-            c.GetComponent<PlaneController>().OnHit(damage);
+            //c.GetComponent<PlaneController>().OnHit(damage);
         }    
     }
 }

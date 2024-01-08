@@ -107,6 +107,12 @@ public class PlaneController : MonoBehaviour
 	[Header("Anim")]
 
 	public SkeletonAnimation animController;
+
+	[Header("Character Stats")]
+	public CharacterStatComponent characterStats;
+
+	public HealthManager healthManager;
+
 	private Spine.AnimationState animState;
 
 	private float height;
@@ -149,6 +155,12 @@ public class PlaneController : MonoBehaviour
 		animState = animController.AnimationState;
 
 		hPPlaneManager = GetComponentInChildren<HPPlaneManager>();
+		if (healthManager != null)
+		{
+			healthManager.Init(characterStats);
+			healthManager.hit += OnHited;
+			healthManager.died += OnDie;
+		}
 	}
 
     private void OnEnable()
@@ -235,7 +247,7 @@ public class PlaneController : MonoBehaviour
 		}
 	}
 
-	private void OnTriggerEnter2D(Collider2D collision)
+	/*private void OnTriggerEnter2D(Collider2D collision)
 	{
 		if (collision.tag.Equals("EnemyBullet"))
 		{
@@ -259,7 +271,7 @@ public class PlaneController : MonoBehaviour
 			collision.gameObject.GetComponent<EnemyController>()?.HitEnemy(crashDamage);
 		}
 
-	}
+	}*/
 
 	private void MoveOnModeDirect()
 	{
@@ -468,7 +480,7 @@ public class PlaneController : MonoBehaviour
 		EnemyController[] array = componentsInChildren;
 		foreach (EnemyController enemyController in array)
 		{
-			enemyController.HitEnemy(10f);
+			//enemyController.HitedEnemy(10f);
 		}
 	}
 
@@ -517,9 +529,9 @@ public class PlaneController : MonoBehaviour
 		}
 	}
 
-	public void OnHit(float power)
+	/*public void OnHit(float power)
 	{
-		VibrationManager.instance.VibrationLight();
+		
 		// power = 0f;
 		if (!isShield)
 		{
@@ -536,6 +548,27 @@ public class PlaneController : MonoBehaviour
 			}
 			Manager.Instance.saveData.hp = preHP;
 		}
+		if(VibrationManager.instance != null) VibrationManager.instance.VibrationLight();
+	}*/
+
+	public void OnHited(DamageCalculator.DamageResult damageResult)
+    {
+		if (!isShield)
+		{
+			anim.SetTrigger("isDamage");
+			base.gameObject.GetComponent<ShakeCamera>().Shake(0.1f, 0.1f);
+
+			hPPlaneManager.SetValueHealthBar(healthManager.configuration.currentHealth / healthManager.configuration.maxHealth);
+
+			Manager.Instance.saveData.hp = healthManager.configuration.currentHealth;
+		}
+		if (VibrationManager.instance != null) VibrationManager.instance.VibrationLight();
+	}
+
+	public void OnDie(HealthManager health)
+    {
+		Die();
+		Manager.Instance.isEndGame = true;
 	}
 
 	public void Die()
@@ -748,8 +781,7 @@ public class PlaneController : MonoBehaviour
     {
 		yield return new WaitUntil(() => GameServiceManager.Instance.planeSettings != null);
 		var settings = GameServiceManager.Instance.planeSettings;
-		HPmax = settings.baseHP;
-		preHP = HPmax;
+		
 		crashDamage = settings.crashDamage;
 		outputDamage = settings.baseDamage;
 		var enemySettings = GameServiceManager.Instance.enemySettings;

@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1827328022804272271}
   - component: {fileID: -7567908617770728758}
+  - component: {fileID: 2284182176102287392}
   m_Layer: 0
   m_Name: LaserWeapon
   m_TagString: Untagged
@@ -44,6 +45,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ede4c2c962957d6418f5a69b0e0d0ecf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  owner: {fileID: 0}
+  weaponStats: {fileID: 2284182176102287392}
   weaponType: 5
   weaponEffect: 0
   weaponSideEffect: 0
@@ -65,6 +68,7 @@ MonoBehaviour:
     nameCodeI2: 
     atkPartern: 0
     abilitiParams: []
+    statModifiers: []
   objectPool: {fileID: 0}
   dmgMultiply: 0
   _Power: 1
@@ -76,3 +80,18 @@ MonoBehaviour:
   cdTime: 5
   LasertimeItemActive: 0.6
   gap: 0.75
+--- !u!114 &2284182176102287392
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 186375696023088964}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88ba73ac1144bb5409c15d8a4ba818c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  statSettings: {fileID: 11400000, guid: 5a7a6c951fd36f443ba3fa403610f1f5, type: 2}
+  alignment:
+    unityObjectReference: {fileID: 0}

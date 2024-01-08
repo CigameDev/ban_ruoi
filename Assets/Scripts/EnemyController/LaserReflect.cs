@@ -10,6 +10,7 @@ public class LaserReflect : MonoBehaviour
     public Vector3 reflectDir;
     public LayerMask reflectLayer;
     public LayerMask enemyHitLayer;
+    public CharacterStatComponent owner;
     [SerializeField] private LineRenderer line;
 
     [Tooltip("Emitter when laser collide with Enemy/EnemyHitLayer")]
@@ -120,15 +121,17 @@ public class LaserReflect : MonoBehaviour
                     if (hitDuration >= 0.15)
                     {
                         hitDuration = 0;
-                        PlaneController.Instance.OnHit(power);
+                        var damageResult = DamageCalculator.DamageCalculation(owner, hitTarget.collider.gameObject.GetComponent<CharacterStatComponent>());
+                        PlaneController.Instance.OnHited(damageResult);
                         hitParticle.gameObject.SetActive(true);
                         listHit.Add(PlaneController.Instance.gameObject.GetInstanceID());
                     }
                 }
                 else if (hitTarget.collider.tag.Equals("Enemy"))
                 {
-                    hitTarget.collider.GetComponent<EnemyController>().HitEnemy(power);
-                    hitTarget.collider.GetComponent<EnemyController>().TakeEffect(weaponEffect);
+                    var damageResult = DamageCalculator.DamageCalculation(owner, hitTarget.collider.gameObject.GetComponent<CharacterStatComponent>());
+                    hitTarget.collider.GetComponent<EnemyController>().HitedEnemy(damageResult);
+                    hitTarget.collider.GetComponent<DamageEffectManager>().TakeEffect(weaponEffect, owner);
                     listHit.Add(hitTarget.collider.gameObject.GetInstanceID());
                 }
             }
@@ -139,4 +142,10 @@ public class LaserReflect : MonoBehaviour
     {
         power = dmg;
     }
+
+    public void SetOwner(CharacterStatComponent _owner)
+    {
+        owner = _owner;
+    }
+
 }

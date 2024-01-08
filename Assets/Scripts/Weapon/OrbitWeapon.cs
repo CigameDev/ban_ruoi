@@ -22,6 +22,8 @@ public class OrbitWeapon : BaseWeapon, IWeapon
 
     private Animator orbitAnimator;
 
+    private WeaponSettings settings;
+
     public void DealDamage(Transform target)
     {
         
@@ -38,7 +40,7 @@ public class OrbitWeapon : BaseWeapon, IWeapon
 
     private void ApplySettings()
     {
-        var settings = GameServiceManager.Instance.weaponSettings;
+        settings = GameServiceManager.Instance.weaponSettings;
         radius = settings.circleRadius;
         speedMultiply = settings.circleSpeedMultiply;
         if (settings.circlePrefab != null)
@@ -80,6 +82,11 @@ public class OrbitWeapon : BaseWeapon, IWeapon
         ApplySettings();
         SetOrbitPosition();
         SetOrbitSpeed();
+        var planeStatComp = PlaneController.Instance.GetComponent<CharacterStatComponent>(); // apply stat damage base and multiply
+        UpdateBaseStats(planeStatComp);
+        weaponStats.AddBuff(settings.circleStatModifiers);
+        orbitEffect.SetOwner(planeStatComp);
+        orbitEffect.SetWeaponStats(weaponStats);
         //StartCoroutine(LaunchOrbit());
     }
 

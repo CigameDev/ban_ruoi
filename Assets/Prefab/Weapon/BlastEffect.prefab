@@ -15531,8 +15531,8 @@ ParticleSystem:
       countCurve:
         serializedVersion: 2
         minMaxState: 3
-        scalar: 30
-        minScalar: 10
+        scalar: 1
+        minScalar: 1
         maxCurve:
           serializedVersion: 2
           m_Curve: []
@@ -17625,6 +17625,10 @@ MonoBehaviour:
   _Power: 0.5
   dmgMultiple: 0
   genEnemy: {fileID: 0}
+  damage:
+    baseValue: 0
+    baseModifier: 1
+    baseMultiplier: 1
 --- !u!114 &375960785941893737
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17639,6 +17643,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weaponEffect: 0
   _Power: 0
+  owner: {fileID: 0}
   effectCollider: {fileID: 1709098378236383836}
   effectParticle: {fileID: 1790484078838494376}
 --- !u!58 &1709098378236383836

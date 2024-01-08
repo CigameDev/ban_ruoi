@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 1790484079073375505}
   - component: {fileID: 1790484077429208392}
   - component: {fileID: 1790484076540015750}
+  - component: {fileID: -7164351456098947530}
   m_Layer: 2
   m_Name: PlayerBullet
   m_TagString: PlayerBullet
@@ -127,3 +128,19 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 0.1971843, y: 0.53118443}
   m_EdgeRadius: 0
+--- !u!114 &-7164351456098947530
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1790484075533382490}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be447edc0ee75f7438a3c5589686b233, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  damage:
+    baseValue: 0
+    baseModifier: 1
+    baseMultiplier: 1

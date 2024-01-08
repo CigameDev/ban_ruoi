@@ -59,7 +59,9 @@ public class ShotLaser : UbhBaseShot
 				
 				bullet.transform.SetParent(enemy.transform);
 				var laser = bullet.GetComponent<LaserBeam>();
-				laser.UpdatePower(ShotCtrl.power);
+				//laser.UpdatePower(ShotCtrl.power);
+				laser.UpdatePower(ShotCtrl.owner.GetStatValue(StatType.damage));
+				laser.SetOwner(ShotCtrl.owner);
 				laser.transform.SetEulerAnglesZ(180);
 				laser.gameObject.SetActive(true);
 				laser.actvieLaser();

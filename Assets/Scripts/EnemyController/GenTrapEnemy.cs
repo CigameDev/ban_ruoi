@@ -29,7 +29,7 @@ public class GenTrapEnemy : MonoBehaviour
     private int idTrapSpawn;
 
     private float waveHpMul;
-
+    private float waveDamageMul;
     private void Awake()
     {
         Instance = this;
@@ -105,23 +105,26 @@ public class GenTrapEnemy : MonoBehaviour
         yield return new WaitForSeconds(firstTrap.delay);
         var trapData = listTrap.enemies.Find(t => t.id == firstTrap.trap.id);
         var trap = trapData.prefab;
-        if (trap.TryGetComponent(out TrapBase trapComp))
-        {
-            trapComp.SetSpeed(firstTrap.moveSpeed);
-            float maxHp = trapData.hp;
-            if (waveHpMul > 0) maxHp = trapData.hp * waveHpMul;
-            trapComp.SetHP(maxHp);
-        }
+        
         for (int i =0; i < firstTrap.numberOfTraps; i++)
         {
             yield return new WaitForSeconds(firstTrap.spawnInterval);
-            trap.Spawn(objectPool, listPosTrap[i]);
+            var newTrap = trap.Spawn(objectPool, listPosTrap[i]);
+            yield return new WaitForEndOfFrame();
+            if (newTrap.TryGetComponent(out TrapBase trapComp))
+            {
+                trapComp.SetSpeed(firstTrap.moveSpeed);
+                float maxHp = trapData.hp;
+                trapComp.UpdateHP(waveHpMul);
+                trapComp.UpdatePower(waveDamageMul);
+            }
         }
     }    
 
-    public void SetTrapData(List<TrapInWave> trapsInWave, int lv, float hpMul)
+    public void SetTrapData(List<TrapInWave> trapsInWave, int lv, float hpMul, float dmgMul)
     {
         waveHpMul = hpMul;
+        waveDamageMul = dmgMul;
         level = lv;
         _trapsInWave = trapsInWave.OrderBy(t => t.delay).ToList();
         var firstTrap = _trapsInWave[0];

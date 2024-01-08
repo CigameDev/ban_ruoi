@@ -19,6 +19,10 @@ MonoBehaviour:
   missileRadiationCD: 2.2
   missileElectricCD: 2.3
   missleCurveOffset: {x: -4, y: -4, z: 0}
+  missileStatModifiers:
+  - statType: 10
+    Value: 2.13
+    Type: 300
   laserActiveTime: 0.3
   laserDmgMultiply: 2
   laserCorrosiveCD: 3
@@ -26,10 +30,22 @@ MonoBehaviour:
   laserRadiationCD: 3
   laserElectricCD: 3
   laserSpacing: 0.5
+  laseStatModifiers:
+  - statType: 10
+    Value: 2
+    Type: 300
   blastRadius: 1
   blastDmgMultiply: 0.1
+  blastStatModifiers:
+  - statType: 10
+    Value: 0.1
+    Type: 300
   circleRadius: 7
   circleSpeedMultiply: 0.75
   circlePrefab: {fileID: 0}
   circleDmgMultiply: 0.7
+  circleStatModifiers:
+  - statType: 10
+    Value: 0.7
+    Type: 300
   chainLightingNumb: 1
