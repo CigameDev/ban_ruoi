@@ -93,7 +93,7 @@ Transform:
   m_GameObject: {fileID: 2020015252610691657}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: -0.579, z: 0}
-  m_LocalScale: {x: 0.5, y: 0.5, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2020015252593915337}
@@ -200,7 +200,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c2f0b7d94a053fa4ead0cb7c0bd54b06, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _BulletPrefab: {fileID: 7804465453814468892, guid: bf67742dc614e454d83baee3c982ae3c, type: 3}
+  _BulletPrefab: {fileID: 5714469233286148279, guid: 70d5fc2b2887d0c4985516ac31b1d445, type: 3}
   _repeat: 0
   _BulletNum: 1
   _BulletSpeed: 10
@@ -857,6 +857,34 @@ PrefabInstance:
     - target: {fileID: 8930247542240247519, guid: ad25011952fc45148ba2acc64dd0b0e8, type: 3}
       propertyPath: m_Name
       value: AimingController
+      objectReference: {fileID: 0}
+    - target: {fileID: 8954434769496907328, guid: ad25011952fc45148ba2acc64dd0b0e8, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8954434769496907328, guid: ad25011952fc45148ba2acc64dd0b0e8, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8954434769496907328, guid: ad25011952fc45148ba2acc64dd0b0e8, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8954434769496907333, guid: ad25011952fc45148ba2acc64dd0b0e8, type: 3}
+      propertyPath: _animationName
+      value: Pre_Vfx_Elite-Laser
+      objectReference: {fileID: 0}
+    - target: {fileID: 8954434769496907334, guid: ad25011952fc45148ba2acc64dd0b0e8, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8954434769496907334, guid: ad25011952fc45148ba2acc64dd0b0e8, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 9fe634051c51d9d4d88cc80f4960e481, type: 2}
+    - target: {fileID: 8954434769496907335, guid: ad25011952fc45148ba2acc64dd0b0e8, type: 3}
+      propertyPath: m_Mesh
+      value: 
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ad25011952fc45148ba2acc64dd0b0e8, type: 3}
