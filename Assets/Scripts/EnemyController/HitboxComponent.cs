@@ -15,9 +15,9 @@ public class HitboxComponent : MonoBehaviour
     [SerializeField] int hitDuration = 4;
     [SerializeField] int coolDownDuration = 10;
 
-    private Material defaultMaterial;
-    private Material hitMaterialOne;
-    private Material hitMaterialTwo;
+    [SerializeField]private Material defaultMaterial;
+    [SerializeField]private Material hitMaterialOne;
+    [SerializeField]private Material hitMaterialTwo;
 
     private float countDownChangeColor ;
     private float lastTimeHitBullet;
@@ -37,7 +37,7 @@ public class HitboxComponent : MonoBehaviour
 
         countDownChangeColor = (hitDuration + coolDownDuration) * 1f / 60;
 
-        defaultMaterial = ske.GetComponent<Renderer>().sharedMaterial;
+        //defaultMaterial = ske.GetComponent<Renderer>().sharedMaterial;
 
         SetNameHitbox();
     }
@@ -70,18 +70,18 @@ public class HitboxComponent : MonoBehaviour
     }    
     private void SetUpMaterial()
     {
-        Shader newShader = Shader.Find("Spine/Skeleton Fill");
-        if (newShader == null) Debug.LogError("Xem lai duong dan ,co ve nhu khong ton tai shader tren");
+        //Shader newShader = Shader.Find("Spine/Skeleton Fill");
+        //if (newShader == null) Debug.LogError("Xem lai duong dan ,co ve nhu khong ton tai shader tren");
          
 
-        hitMaterialOne = new Material(defaultMaterial);
-        hitMaterialOne.shader = newShader;
+        //hitMaterialOne = new Material(defaultMaterial);
+        //hitMaterialOne.shader = newShader;
         hitMaterialOne.SetColor("_FillColor", hitColorOne);
         hitMaterialOne.SetFloat("_FillPhase", 0.4f);
 
 
-        hitMaterialTwo = new Material(defaultMaterial);
-        hitMaterialTwo.shader = newShader;
+        //hitMaterialTwo = new Material(defaultMaterial);
+        //hitMaterialTwo.shader = newShader;
         hitMaterialTwo.SetColor("_FillColor", hitColorTwo);
         hitMaterialTwo.SetFloat("_FillPhase", 0.6f);
     }    

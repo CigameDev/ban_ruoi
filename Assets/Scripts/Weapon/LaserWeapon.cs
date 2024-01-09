@@ -91,7 +91,7 @@ public class LaserWeapon : BaseWeapon, IWeapon
             {
                 xOffset = (0 - gap * (float)(i + 1) / 2f);
             }
-            var yOffset = 0.75f;
+            var yOffset = 0.25f;
             if (i > 1)
             {
                 yOffset = 0f;

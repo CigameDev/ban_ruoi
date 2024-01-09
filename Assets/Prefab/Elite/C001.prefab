@@ -275,8 +275,8 @@ MonoBehaviour:
       parentIndex: 
       startIndex: 
       variableStartIndex: 
-      JSONSerialization: '{"EntryTask":{"Type":"BehaviorDesigner.Runtime.Tasks.EntryTask","NodeData":{"Offset":"(-294.890442,-9985.171)"},"ID":0,"Name":"Entry","Instant":true},"RootTask":{"Type":"BehaviorDesigner.Runtime.Tasks.Repeater","NodeData":{"Offset":"(24.0453186,119.591843)"},"ID":1,"Name":"Repeater","Instant":true,"SharedIntcount":{"Type":"BehaviorDesigner.Runtime.SharedInt","Name":null,"Int32mValue":0},"SharedBoolrepeatForever":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":null,"BooleanmValue":true},"SharedBoolendOnFailure":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":null,"BooleanmValue":false},"Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.Sequence","NodeData":{"Offset":"(2.93432617,129.5918)"},"ID":2,"Name":"Attack","Instant":true,"AbortTypeabortType":"None","Children":[{"Type":"CheckCanAttack","NodeData":{"Offset":"(-522.8553,167.3708)"},"ID":3,"Name":"Check
-        Can Attack","Instant":true,"DamageEffectManagerdamageEffectManager":0,"SharedBoolcanAtk":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"canAtk","IsShared":true,"BooleanmValue":false}},{"Type":"BehaviorDesigner.Runtime.Tasks.Wait","NodeData":{"Offset":"(-330.399048,168.783478)"},"ID":4,"Name":"Wait","Instant":true,"SharedFloatwaitTime":{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":null,"SinglemValue":1},"SharedBoolrandomWait":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":null,"BooleanmValue":true},"SharedFloatrandomWaitMin":{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":null,"SinglemValue":1},"SharedFloatrandomWaitMax":{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":null,"SinglemValue":3}},{"Type":"BehaviorDesigner.Runtime.Tasks.Parallel","NodeData":{"Offset":"(-34.1027222,184.776367)"},"ID":5,"Name":"Parallel","Instant":true,"AbortTypeabortType":"None","Children":[{"Type":"ActionEliteRotatePlayer","NodeData":{"Offset":"(-429.186981,208.480469)"},"ID":6,"Name":"Action
+      JSONSerialization: '{"EntryTask":{"Type":"BehaviorDesigner.Runtime.Tasks.EntryTask","NodeData":{"Offset":"(-294.890442,-9985.171)"},"ID":0,"Name":"Entry","Instant":true},"RootTask":{"Type":"BehaviorDesigner.Runtime.Tasks.Repeater","NodeData":{"Offset":"(24.0453186,119.591843)"},"ID":1,"Name":"Repeater","Instant":true,"SharedIntcount":{"Type":"BehaviorDesigner.Runtime.SharedInt","Name":null,"Int32mValue":0},"SharedBoolrepeatForever":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":null,"BooleanmValue":true},"SharedBoolendOnFailure":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":null,"BooleanmValue":false},"Children":[{"Type":"BehaviorDesigner.Runtime.Tasks.Sequence","NodeData":{"Offset":"(2.93432617,129.5918)"},"ID":2,"Name":"Attack","Instant":true,"AbortTypeabortType":"None","Children":[{"Type":"CheckDisarm","NodeData":{"Offset":"(-515.67334,199.77832)"},"ID":3,"Name":"Check
+        Disarm","Instant":true,"DamageEffectManagerdamageEffectManager":0,"SharedBoolcanAtk":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"canAtk","IsShared":true,"BooleanmValue":false}},{"Type":"BehaviorDesigner.Runtime.Tasks.Wait","NodeData":{"Offset":"(-330.399048,168.783478)"},"ID":4,"Name":"Wait","Instant":true,"SharedFloatwaitTime":{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":null,"SinglemValue":1},"SharedBoolrandomWait":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":null,"BooleanmValue":true},"SharedFloatrandomWaitMin":{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":null,"SinglemValue":1},"SharedFloatrandomWaitMax":{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":null,"SinglemValue":3}},{"Type":"BehaviorDesigner.Runtime.Tasks.Parallel","NodeData":{"Offset":"(-34.1027222,184.776367)"},"ID":5,"Name":"Parallel","Instant":true,"AbortTypeabortType":"None","Children":[{"Type":"ActionEliteRotatePlayer","NodeData":{"Offset":"(-429.186981,208.480469)"},"ID":6,"Name":"Action
         Elite Rotate Player","Instant":true,"BossControllerbossController":1,"StringtagetTagName":"Player","Booleanreset":false,"Singlespeed":3,"SinglerotateDuration":0.8},{"Type":"ActionShowPoweVfx","NodeData":{"Offset":"(-213.698746,208.480469)"},"ID":7,"Name":"Action
         Show Powe Vfx","Instant":true,"BossControllerbossController":2,"BooleanfinishTask":false,"SingletimePowerVfx":1},{"Type":"ActionAiming","NodeData":{"Offset":"(-52.9242325,217.740234)"},"ID":8,"Name":"Action
         Aiming","Instant":true,"BossControllerbossController":3,"SingleaimDuration":0.5,"SinglelockDuration":0.3},{"Type":"RunAnimationAction","NodeData":{"Offset":"(165.0892,226.999023)"},"ID":9,"Name":"Run
@@ -512,7 +512,7 @@ Transform:
   m_GameObject: {fileID: 6312784593701431295}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: -0.387, z: 0}
-  m_LocalScale: {x: 0.5, y: 0.5, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2577783313568624011}
@@ -585,6 +585,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4927894739964802188}
   - component: {fileID: 6536956206491212665}
+  - component: {fileID: 4941826800478324108}
   m_Layer: 10
   m_Name: GameObject
   m_TagString: Untagged
@@ -624,6 +625,26 @@ CircleCollider2D:
   m_Offset: {x: 0, y: 0}
   serializedVersion: 2
   m_Radius: 0.6
+--- !u!114 &4941826800478324108
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6913343630029004729}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cd0eebb82ff9cb4f86de23cec1a1579, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isSpecial: 0
+  hitColorOne: {r: 1, g: 0.95, b: 0, a: 1}
+  hitColorTwo: {r: 1, g: 0.3764, b: 0, a: 1}
+  hitDuration: 4
+  coolDownDuration: 5
+  defaultMaterial: {fileID: 2100000, guid: be96ea52726ae6f4fb55eb124bba347e, type: 2}
+  hitMaterialOne: {fileID: 2100000, guid: ded7828329dcf714c969437026fdb939, type: 2}
+  hitMaterialTwo: {fileID: 2100000, guid: 057407c21baa59a4696b332681c1cee2, type: 2}
 --- !u!1 &7836475065679432364
 GameObject:
   m_ObjectHideFlags: 0
@@ -1141,6 +1162,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: AimingController
       objectReference: {fileID: 0}
+    - target: {fileID: 8954434769496907333, guid: ad25011952fc45148ba2acc64dd0b0e8, type: 3}
+      propertyPath: _animationName
+      value: Pre_Vfx_Elite-Laser
+      objectReference: {fileID: 0}
+    - target: {fileID: 8954434769496907334, guid: ad25011952fc45148ba2acc64dd0b0e8, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8954434769496907334, guid: ad25011952fc45148ba2acc64dd0b0e8, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 9fe634051c51d9d4d88cc80f4960e481, type: 2}
     - target: {fileID: 8954434769496907335, guid: ad25011952fc45148ba2acc64dd0b0e8, type: 3}
       propertyPath: m_Mesh
       value: 
