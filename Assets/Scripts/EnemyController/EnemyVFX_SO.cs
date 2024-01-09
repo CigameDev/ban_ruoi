@@ -7,6 +7,7 @@ public class EnemyVFX_SO : ScriptableObject
 {
     public GameObject prefabVfxRadiant;
     public GameObject prefabVfxFrozen;
+    public GameObject prefabVfxUnFrozen;
     public GameObject prefabVfxCorrosive;
     public GameObject prefabVfxStatic;
     public GameObject prefabVfxExplosion;
