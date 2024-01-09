@@ -23,9 +23,15 @@ public class DamageEffectManager : MonoBehaviour
 
     public event Action<CharacterStatComponent> actionOnUnFrozen;
 
+    public event Action<CharacterStatComponent> actionOnDisarm;
+
+    public event Action<CharacterStatComponent> actionRemoveDisarm;
+
     [HideInInspector] public List<WeaponEffect> currentEffects = new();
 
     [HideInInspector] public bool isFrozen;
+
+    [HideInInspector] public bool isDisarm;
 
     // Start is called before the first frame update
     void Start()
@@ -47,6 +53,7 @@ public class DamageEffectManager : MonoBehaviour
 				TakeCorrosiveEffect(source);
 				break;
 			case WeaponEffect.Shock:
+                ActionOnShock(source);
 				TakeElectricEffect(source);
 				break;
 			case WeaponEffect.Radiant:
@@ -73,9 +80,10 @@ public class DamageEffectManager : MonoBehaviour
     {
         if (!gameObject.activeSelf) return;
         currentEffects.Add(WeaponEffect.Frozen);
-        var time = 1f;
+        var characterStats = enemyInterface.GetCharacterStats();
+        var time = characterStats.GetStatValue(StatType.freezeTime);
         isFrozen = true;
-        StartCoroutine(UnFreezeCo(time, source));
+        if(time > 0)StartCoroutine(UnFreezeCo(time, source));
     }
 
     IEnumerator UnFreezeCo(float time, CharacterStatComponent source)
@@ -119,6 +127,37 @@ public class DamageEffectManager : MonoBehaviour
                 chainLightningComp.source = source;
             }
         }
+        currentEffects.Add(WeaponEffect.Shock);
+        var characterStats = enemyInterface.GetCharacterStats();
+        var time = characterStats.GetStatValue(StatType.disarmTime);
+        isDisarm = true;
+        if(time > 0) StartCoroutine(RemoveDisarmCo(time, source));
+    }
+
+    IEnumerator RemoveDisarmCo(float time, CharacterStatComponent source)
+    {
+        if (!gameObject.activeSelf)
+        {
+            RemoveDisarm(source);
+
+            yield break;
+        }
+        //AnimSetBool("isFreezing", true);
+        if (!isDisarm)
+            yield break;
+
+        yield return new WaitForSeconds(time);
+        RemoveDisarm(source);
+    }
+
+    void RemoveDisarm(CharacterStatComponent source)
+    {
+        if (!isDisarm)
+            return;
+        isDisarm = false;
+        var effectIndex = currentEffects.FindIndex(e => e == WeaponEffect.Shock);
+        if (effectIndex >= -1) currentEffects.RemoveAt(effectIndex);
+        ActionOnRemoveDisarm(source);
     }
 
     public void ResetAllEffect()
@@ -155,6 +194,16 @@ public class DamageEffectManager : MonoBehaviour
     public void ActionOnUnFrozen(CharacterStatComponent source)
     {
         actionOnUnFrozen?.Invoke(source);
+    }
+
+    public void ActionOnShock(CharacterStatComponent source)
+    {
+        actionOnDisarm?.Invoke(source);
+    }
+
+    public void ActionOnRemoveDisarm(CharacterStatComponent source)
+    {
+        actionRemoveDisarm?.Invoke(source);
     }
 
     private IEnumerator DamageOverTime(CharacterStatComponent source, WeaponEffect weaponEffect)

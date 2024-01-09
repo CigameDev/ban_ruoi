@@ -1,3 +1,4 @@
+using SpaceShip.UI;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -14,6 +15,8 @@ namespace Game02ToolEditor
         [SerializeField] private Button btnCreateMap;
         [SerializeField] private Button btnPlay;
         [SerializeField] private Button btnResume;
+        [SerializeField] private ResumePopup resumePopup;
+        private object eventCommandShowBlockInput;
 
         // Start is called before the first frame update
         void Start()
@@ -24,6 +27,7 @@ namespace Game02ToolEditor
             btnPlay.onClick.AddListener(OnBtnPlay);
             btnResume.onClick.AddListener(OnResumePlay);
             GameServiceManager.Instance.ChangeResolution(GameServiceManager.Instance.EditorWaveResolutionIndex);
+            resumePopup.uIElement.close();
         }
 
         // Update is called once per frame
@@ -51,8 +55,16 @@ namespace Game02ToolEditor
 
         void OnResumePlay()
         {
-            GameServiceManager.Instance.ChangeResolution(GameServiceManager.Instance.EditorPlayResolutionIndex);
+            /*GameServiceManager.Instance.ChangeResolution(GameServiceManager.Instance.EditorPlayResolutionIndex);
             GameServiceManager.Instance.isResumeGame = true;
+            SceneManager.LoadScene("GamePlay");*/
+            resumePopup.Show();
+        }
+
+        public void PlayGame()
+        {
+            GameServiceManager.Instance.ChangeResolution(GameServiceManager.Instance.EditorPlayResolutionIndex);
+            //chuyen scene
             SceneManager.LoadScene("GamePlay");
         }
     }
