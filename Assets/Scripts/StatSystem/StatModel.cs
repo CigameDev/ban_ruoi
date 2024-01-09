@@ -36,6 +36,8 @@ public enum StatType
     damageOverTime = 80,
     healthOnKill = 90,
     bodyScale = 100,
+    freezeTime = 101,
+    disarmTime = 102,
 }
 
 public enum ActionCanSub
