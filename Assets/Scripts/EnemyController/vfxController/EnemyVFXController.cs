@@ -34,14 +34,17 @@ public class EnemyVFXController : MonoBehaviour
 
     private void OnEnable()
     {
-        damageEffectManager.actionOnCorrosive += OnCorrosive;
-        damageEffectManager.actionEndCorrosive += EndCorrosive;
-        damageEffectManager.actionOnRadiant += OnRadiant;
-        damageEffectManager.actionEndRadiant += EndRadiant;
-        damageEffectManager.actionOnFrozen += OnFrozen;
-        damageEffectManager.actionOnUnFrozen += OnUnFrozen;
-        damageEffectManager.actionOnDisarm += OnDisarm;
-        damageEffectManager.actionRemoveDisarm += OnRemoveDisarm;
+        if (damageEffectManager != null && damageEffectManager.enabled)
+        {
+            damageEffectManager.actionOnCorrosive += OnCorrosive;
+            damageEffectManager.actionEndCorrosive += EndCorrosive;
+            damageEffectManager.actionOnRadiant += OnRadiant;
+            damageEffectManager.actionEndRadiant += EndRadiant;
+            damageEffectManager.actionOnFrozen += OnFrozen;
+            damageEffectManager.actionOnUnFrozen += OnUnFrozen;
+            damageEffectManager.actionOnDisarm += OnDisarm;
+            damageEffectManager.actionRemoveDisarm += OnRemoveDisarm;
+        }
         characterEvents.actionDied += DisableVFX;
         characterEvents.actionDied += OnDied;
         characterEvents.actionHitVisualized += OnHitVisualized;
@@ -50,14 +53,17 @@ public class EnemyVFXController : MonoBehaviour
 
     private void OnDisable()
     {
-        damageEffectManager.actionOnCorrosive -= OnCorrosive;
-        damageEffectManager.actionEndCorrosive -= EndCorrosive;
-        damageEffectManager.actionOnRadiant -= OnRadiant;
-        damageEffectManager.actionEndRadiant -= EndRadiant;
-        damageEffectManager.actionOnFrozen -= OnFrozen;
-        damageEffectManager.actionOnUnFrozen -= OnUnFrozen;
-        damageEffectManager.actionOnDisarm -= OnDisarm;
-        damageEffectManager.actionRemoveDisarm -= OnRemoveDisarm;
+        if (damageEffectManager != null && damageEffectManager.enabled)
+        {
+            damageEffectManager.actionOnCorrosive -= OnCorrosive;
+            damageEffectManager.actionEndCorrosive -= EndCorrosive;
+            damageEffectManager.actionOnRadiant -= OnRadiant;
+            damageEffectManager.actionEndRadiant -= EndRadiant;
+            damageEffectManager.actionOnFrozen -= OnFrozen;
+            damageEffectManager.actionOnUnFrozen -= OnUnFrozen;
+            damageEffectManager.actionOnDisarm -= OnDisarm;
+            damageEffectManager.actionRemoveDisarm -= OnRemoveDisarm;
+        }
         characterEvents.actionDied -= DisableVFX;
         characterEvents.actionDied -= OnDied;
         characterEvents.actionHitVisualized -= OnHitVisualized;

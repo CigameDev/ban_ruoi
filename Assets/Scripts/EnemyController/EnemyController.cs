@@ -149,7 +149,7 @@ public class EnemyController : BaseEnemy, ICharacter
 
     private void OnEnable()
 	{
-		if(damageEffectManager != null)
+		if(damageEffectManager != null && damageEffectManager.enabled)
         {
 			damageEffectManager.actionOnFrozen += Frozen;
 			damageEffectManager.actionOnUnFrozen += UnFrozen;
@@ -202,7 +202,7 @@ public class EnemyController : BaseEnemy, ICharacter
 
 	private void OnDisable()
 	{
-		if (damageEffectManager != null)
+		if (damageEffectManager != null && damageEffectManager.enabled)
 		{
 			damageEffectManager.actionOnFrozen -= Frozen;
 			damageEffectManager.actionOnUnFrozen -= UnFrozen;
@@ -372,13 +372,14 @@ public class EnemyController : BaseEnemy, ICharacter
 		if (isBoss)
 		{
 			genEnemy.DestroyAllMinions();
+			UIManager.Instance.ShowHPEnemy(false);
 		}
 
 		if(bossController != null)
         {
 			bossController.Die();
         }
-        UIManager.Instance.ShowHPEnemy(false);
+        
 		var dataMessage = new Tuple<string, Transform>($"{pathIndex}-{index}", transform);
 		MessageDispatcher.SendMessage(this, EventsMessages.ON_ENEMY_DIE, dataMessage, 0f);
         genEnemy?.UpdateListEnemies(this);
@@ -1171,6 +1172,6 @@ public class EnemyController : BaseEnemy, ICharacter
 
 	public bool CheckDisarm()
     {
-		return damageEffectManager.isDisarm;
+		return damageEffectManager != null &&  damageEffectManager.isDisarm;
 	}
 }

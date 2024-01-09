@@ -158,10 +158,6 @@ public class BossController : MonoBehaviour
 		{
 			animState.SetAnimation(0, $"Idle", true);
 		}
-		if (skeletonAnimation.Skeleton?.Data.FindAnimation($"Apeart_11") != null)
-		{
-			animState.SetAnimation(0, "Apeart_11", true);
-		}
 		if (behaviorTree != null) behaviorTree.EnableBehavior();
 	}
 
