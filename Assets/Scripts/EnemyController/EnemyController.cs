@@ -331,6 +331,7 @@ public class EnemyController : BaseEnemy, ICharacter
 
 	public void EnemyDie(HealthManager health)
 	{
+		characterEvents.ActionDied();
 		isAttaking = false;
 		if (isDying)
 		{
@@ -362,7 +363,7 @@ public class EnemyController : BaseEnemy, ICharacter
         {
 			base.gameObject.Recycle();
 		}
-		characterEvents.ActionDied();
+		
 
 		if (isBoss)
 		{
@@ -1017,6 +1018,7 @@ public class EnemyController : BaseEnemy, ICharacter
     {
 		if (healthManager != null)
 		{
+			healthManager.Init(characterStats);
 			healthManager.SetMaxHp(hp);
 			healthManager.configuration.Init();
 		}
