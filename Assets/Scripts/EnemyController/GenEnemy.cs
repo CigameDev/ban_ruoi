@@ -192,10 +192,12 @@ public class GenEnemy : MonoBehaviour
 				var path = paths[i];	
 				if(path.isBoss)
 				{
-					path.delayTime = 4f;
+					path.delayTime = 4.5f;
 					//MessageDispatcher.SendMessage(EventsMessages.WAVE_BOSS_START, 0f);
-					UIManager.Instance.ShowWarningPanel(true);
-					if(VibrationManager.instance != null) VibrationManager.instance.VibrationMedium();
+
+					//UIManager.Instance.ShowWarningPanel(true);
+					//VibrationManager.instance.VibrationMedium();
+					StartCoroutine(IEWarningBoss(1.5f));
                 }
 				minionHp = 0;
 				if(!path.isMinions) StartCoroutine(SetupEnemyPreview(path));
@@ -210,7 +212,13 @@ public class GenEnemy : MonoBehaviour
             }
 		}
 	}
+	private IEnumerator IEWarningBoss(float timeDelay)
+	{
+		yield return new WaitForSeconds(timeDelay);
+        UIManager.Instance.ShowWarningPanel(true);
+        VibrationManager.instance.VibrationMedium();
 
+    }	
 	public WaveData SetPathsInWave()
     {
 		if (MapManager.Instance == null) return null;
@@ -776,7 +784,6 @@ public class GenEnemy : MonoBehaviour
 	public Vector3 GetGridCellPosition(int col, int row)
     {
 		return listEnemyGrid[currentGridIndex].GetGridCellPosition(col, row);
-
 	}
 
 	public void UpdateWaveCount()

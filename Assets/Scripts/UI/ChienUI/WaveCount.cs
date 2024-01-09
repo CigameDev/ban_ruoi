@@ -10,14 +10,15 @@ public class WaveCount : PopupBase
 
     private void OnEnable()
     {
-        Invoke(nameof(Close), 2f);
+        Invoke(nameof(Close), 1.5f);
     }
 
     public void SetWaveText(int waveCurrent, int totalWave)
     {
-        //waveText.text = "Wave " + waveCurrent + "/" +totalWave;
         waveText.text = "Wave " + waveCurrent;
-    }    
+    }
+
+   
 
 
 }
