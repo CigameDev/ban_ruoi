@@ -78,7 +78,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1.06, y: 1.18}
+  m_Size: {x: 1.06, y: 1.11}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -162,7 +162,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 0.22, y: 0.73}
+  m_Size: {x: 0.22, y: 0.63}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -252,7 +252,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 0.15, y: 0.31}
+  m_Size: {x: 0.58, y: 0.99}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -310,6 +310,11 @@ MonoBehaviour:
   _Power: 1
   dmgMultiple: 0
   genEnemy: {fileID: 0}
+  damage:
+    baseValue: 0
+    baseModifier: 1
+    baseMultiplier: 1
+    maxValue: 0
 --- !u!114 &6150985704290082142
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -324,6 +329,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   dmgMultiply: 1
   power: 0
+  owner: {fileID: 0}
   returnTime: 0
   returnSpeed: 0
   startReturnTime: 0

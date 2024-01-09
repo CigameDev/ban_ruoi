@@ -84,7 +84,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 0.236, y: 0.5}
+  m_Size: {x: 0.58, y: 1.14}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -105,6 +105,11 @@ MonoBehaviour:
   _Power: 1
   dmgMultiple: 0
   genEnemy: {fileID: 0}
+  damage:
+    baseValue: 0
+    baseModifier: 1
+    baseMultiplier: 1
+    maxValue: 0
 --- !u!61 &776767401147024788
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -123,7 +128,7 @@ BoxCollider2D:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
     oldSize: {x: 0.58, y: 1.14}
-    newSize: {x: 0.236, y: 0.5}
+    newSize: {x: 0.58, y: 1.14}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
@@ -145,6 +150,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   dmgMultiply: 1
   power: 0
+  owner: {fileID: 0}
   oppositePos: 1
   isEnemyMissle: 1
   speedPhase1: 1
@@ -162,30 +168,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3cc1e430ef3d91d479db65bf9b127290, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  weaponType: 2
   weaponEffect: 0
-  weaponSideEffect: 0
-  enemyLayer:
-    serializedVersion: 2
-    m_Bits: 0
-  ability:
-    id: 0
-    name: 
-    sprite: 
-    imageSprite: {fileID: 0}
-    description: 
-    requiredId: 
-    limit: 0
-    unlockAt: 0
-    piority: 0
-    tag: 
-    abilityTag: 0
-    nameCodeI2: 
-    atkPartern: 0
-    abilitiParams: []
-  objectPool: {fileID: 0}
-  dmgMultiply: 0
   _Power: 1
+  owner: {fileID: 0}
+  weaponStats: {fileID: 0}
 --- !u!1 &2221601404664112049
 GameObject:
   m_ObjectHideFlags: 0
@@ -264,7 +250,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 0.5, y: 2.15}
+  m_Size: {x: 0.58, y: 2.26}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -348,7 +334,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 0.74, y: 1.19}
+  m_Size: {x: 1.12, y: 1.63}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
