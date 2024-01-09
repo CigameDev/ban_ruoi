@@ -332,10 +332,14 @@ public class EnemyController : BaseEnemy, ICharacter
 	public void EnemyDie(HealthManager health)
 	{
 		isAttaking = false;
-		if (isDying) return;
+		if (isDying)
+		{
+			base.gameObject.Recycle();
+			return;
+		}
 		isDying = true;
 		enemyCollider.enabled = false;
-		
+		ChangeState(idleState);
 		base.transform.DOKill();
 		if(tree != null) tree.DisableBehavior();
 		if (skeletonAnimation != null)
@@ -351,17 +355,25 @@ public class EnemyController : BaseEnemy, ICharacter
 			} else
             {
 				base.gameObject.Recycle();
-					
-			}		} else if (enemyAnimator != null) {
+			}		
+		} else if (enemyAnimator != null) {
 			enemyAnimator.SetTrigger("destroy");
 		} else
         {
 			base.gameObject.Recycle();
 		}
 		characterEvents.ActionDied();
-		
-		if(isBoss) genEnemy.DestroyAllMinions();
-		UIManager.Instance.ShowHPEnemy(false);
+
+		if (isBoss)
+		{
+			genEnemy.DestroyAllMinions();
+		}
+
+		if(bossController != null)
+        {
+			bossController.Die();
+        }
+        UIManager.Instance.ShowHPEnemy(false);
 		var dataMessage = new Tuple<string, Transform>($"{pathIndex}-{index}", transform);
 		MessageDispatcher.SendMessage(this, EventsMessages.ON_ENEMY_DIE, dataMessage, 0f);
         genEnemy?.UpdateListEnemies(this);
