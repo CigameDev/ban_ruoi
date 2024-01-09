@@ -145,8 +145,12 @@ public class UbhShotCtrl : UbhMonoBehaviour
 						//if (isEnemy) Debug.Log($"tmpShotInfoList.Count {tmpShotInfoList.Count} {nowIndex} {allowShot}");
 					}
 				}
-				
-				var atkSpeed = tmpShotInfoList[nowIndex]._AfterDelay - (tmpShotInfoList[nowIndex]._AfterDelay * owner.GetStatValue(StatType.atkSpeed));
+				var bonusAtkSpeed = owner.GetStatValue(StatType.atkSpeed);
+				if(bonusAtkSpeed < 1)
+                {
+					Debug.Log($"bonusAtkSpeed {bonusAtkSpeed}");
+                }
+				var atkSpeed = tmpShotInfoList[nowIndex]._AfterDelay - (tmpShotInfoList[nowIndex]._AfterDelay * bonusAtkSpeed);
 				if (0f < atkSpeed)
 				{
 					yield return StartCoroutine(UbhUtil.WaitForSeconds(atkSpeed));

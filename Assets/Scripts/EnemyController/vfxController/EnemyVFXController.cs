@@ -16,6 +16,8 @@ public class EnemyVFXController : MonoBehaviour
 
     private GameObject vfxFrozen;
 
+    private GameObject vfxStatic;
+
     private GameObject explosionBulletPlayer;
 
     private void Start()
@@ -36,6 +38,8 @@ public class EnemyVFXController : MonoBehaviour
         damageEffectManager.actionEndRadiant += EndRadiant;
         damageEffectManager.actionOnFrozen += OnFrozen;
         damageEffectManager.actionOnUnFrozen += OnUnFrozen;
+        damageEffectManager.actionOnDisarm += OnDisarm;
+        damageEffectManager.actionRemoveDisarm += OnRemoveDisarm;
         characterEvents.actionDied += DisableVFX;
         characterEvents.actionDied += OnDied;
         characterEvents.actionHitVisualized += OnHitVisualized;
@@ -50,6 +54,8 @@ public class EnemyVFXController : MonoBehaviour
         damageEffectManager.actionEndRadiant -= EndRadiant;
         damageEffectManager.actionOnFrozen -= OnFrozen;
         damageEffectManager.actionOnUnFrozen -= OnUnFrozen;
+        damageEffectManager.actionOnDisarm -= OnDisarm;
+        damageEffectManager.actionRemoveDisarm -= OnRemoveDisarm;
         characterEvents.actionDied -= DisableVFX;
         characterEvents.actionDied -= OnDied;
         characterEvents.actionHitVisualized -= OnHitVisualized;
@@ -99,6 +105,26 @@ public class EnemyVFXController : MonoBehaviour
         }
     }
 
+    private void OnDisarm(CharacterStatComponent source)
+    {
+        if (vfxStatic == null)
+        {
+            vfxStatic = enemyVfxSO.prefabVfxStatic.Spawn(enemyTransform, enemyTransform.position);
+        }
+        else
+        {
+            vfxStatic.gameObject.SetActive(true);
+        }
+    }
+
+    private void OnRemoveDisarm(CharacterStatComponent source)
+    {
+        if (vfxStatic != null)
+        {
+            vfxStatic.gameObject.SetActive(false);
+        }
+    }
+
     private void EndCorrosive(CharacterStatComponent source)
     {
         if (vfxCorrosive != null)
@@ -116,9 +142,10 @@ public class EnemyVFXController : MonoBehaviour
 
     private void DisableVFX()
     {
-        if(vfxCorrosive != null) vfxCorrosive.gameObject.SetActive(false);
+        if (vfxCorrosive != null) vfxCorrosive.gameObject.SetActive(false);
         if (vfxRadiant != null) vfxRadiant.gameObject.SetActive(false);
         if (vfxFrozen != null) vfxFrozen.gameObject.SetActive(false);
+        if (vfxStatic != null) vfxStatic.gameObject.SetActive(false);
     }
 
     private void OnDied()

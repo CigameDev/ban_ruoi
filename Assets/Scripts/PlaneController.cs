@@ -610,7 +610,7 @@ public class PlaneController : MonoBehaviour
 			{
 				HPmax = 1f;
 			}*/
-			preHP = HPmax;
+			healthManager.configuration.Init();
 			isAim = false;
 			canController = true;
 			isShield = false;
@@ -625,7 +625,7 @@ public class PlaneController : MonoBehaviour
 			}
 			bulletSpread.SetActive(value: false);
 			hPPlaneManager.SetValueHealthBar(1f);
-			Manager.Instance.saveData.hp = preHP;
+			Manager.Instance.saveData.hp = healthManager.configuration.currentHealth;
 		}
 	}
 
@@ -666,11 +666,10 @@ public class PlaneController : MonoBehaviour
 		//UIManager.Instance.SetScorePlayPanel();
 		if(GameServiceManager.Instance.isResumeGame && Manager.Instance.saveData != null)
 		{
-			preHP = Manager.Instance.saveData.hp;
-			
+			healthManager.configuration.SetHealth(Manager.Instance.saveData.hp);
 		} else
 		{
-			Manager.Instance.saveData.hp = preHP;
+			Manager.Instance.saveData.hp = healthManager.configuration.currentHealth;
 		}
 	}
 

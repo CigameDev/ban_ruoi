@@ -851,7 +851,7 @@ public class EnemyController : BaseEnemy, ICharacter
 	}
 
 	public void Attack(AttackPartern partern) {
-		
+		if (CheckDisarm()) return;
 		if ( !_pathData.isLoop && checkCurState == EnemyStates.Move || !_pathData.isLoop && checkCurState == EnemyStates.Atk) return;
 		isAttaking = true;
 		characterEvents.ActionAttacking();
@@ -1149,5 +1149,10 @@ public class EnemyController : BaseEnemy, ICharacter
 		var damageResult = DamageCalculator.DamageCalculation(source, characterStats);
 		//HitedEnemy(damageResult);
 		healthManager.TakeDamage(damageResult.damageAmount, transform.position, source.alignmentProvider, damageResult);
+	}
+
+	public bool CheckDisarm()
+    {
+		return damageEffectManager.isDisarm;
 	}
 }
