@@ -44,11 +44,6 @@ public class HealthManager : MonoBehaviour
 		get { return transform.position; }
 	}
 
-    private void Start()
-    {
-		
-	}
-
 	public void Init(CharacterStatComponent characterStats)
     {
 		configuration.alignment = characterStats.alignment;
