@@ -162,6 +162,7 @@ public class BossController : MonoBehaviour
 		{
 			animState.SetAnimation(0, "Apeart_11", true);
 		}
+		if (behaviorTree != null) behaviorTree.EnableBehavior();
 	}
 
 	public void AddPowerToAtkPartern()
@@ -189,6 +190,7 @@ public class BossController : MonoBehaviour
 			enemyController.transform.DOKill();
 			enemyController.transform.localPosition = Vector3.zero;
 		}
+		if (behaviorTree != null) behaviorTree.DisableBehavior();
 	}
 
 	private IEnumerator ChildCanMove()
@@ -221,7 +223,6 @@ public class BossController : MonoBehaviour
 				Object.Instantiate(item, ExplosionPos(), Quaternion.identity);
 			}
 		}*/
-		explosion.Spawn(base.transform.parent, ExplosionPos());
 		/*for (int i = 0; i < countCoin; i++)
 		{
 			GameObject gameObject2 = coin.Spawn(objectPool, ExplosionPos());
@@ -230,28 +231,6 @@ public class BossController : MonoBehaviour
 			gameObject2.GetComponent<Rigidbody2D>().AddForce(new Vector2(x2, y2));
 			gameObject2.GetComponent<Rigidbody2D>().AddTorque(4.5f);
 		}*/
-		var listAnimations = skeletonAnimation.Skeleton.Data.Animations;
-		var animState = skeletonAnimation.AnimationState;
-		var destroyAnim = listAnimations.Find(a => a.Name.Contains($"Dead"));
-		explosion.Spawn(objectPool, base.transform.position);
-        if (behaviorTree != null)
-        {
-            var isDead = behaviorTree.GetVariable("Dead");
-            if (isDead != null) isDead.SetValue(true);
-            behaviorTree.DisableBehavior();
-        }
-		animState.ClearTrack(0);
-		if (destroyAnim != null)
-        {
-			
-			var track = animState.SetAnimation(0, $"Dead", false);
-            animState.AddEmptyAnimation(0, 0.2f, destroyAnim.Duration);
-            StartCoroutine(IEAfterDestroy(destroyAnim.Duration));
-        }
-        else
-        {
-            base.gameObject.Recycle();
-        }
         UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseAll();
 		
 		UIManager.Instance.ShowHPEnemy(false);
