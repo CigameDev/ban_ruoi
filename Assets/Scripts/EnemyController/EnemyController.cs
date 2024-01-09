@@ -322,6 +322,10 @@ public class EnemyController : BaseEnemy, ICharacter
 				hpElite.SetValueHealthBar(healthManager.configuration.currentHealth / healthManager.configuration.maxHealth);
 			}
 		}
+		if (damageResult.isCritical)
+		{
+			VfxManager.instance.SpawnVFXCrit(transform.position);
+		}
 	}
 
 	public void HitVisualized(Vector3 position)
