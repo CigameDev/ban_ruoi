@@ -15,7 +15,8 @@ public class WaveCount : PopupBase
 
     public void SetWaveText(int waveCurrent, int totalWave)
     {
-        waveText.text = "Wave\n" + waveCurrent + "/" +totalWave;
+        //waveText.text = "Wave " + waveCurrent + "/" +totalWave;
+        waveText.text = "Wave " + waveCurrent;
     }    
 
 
