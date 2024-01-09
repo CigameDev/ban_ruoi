@@ -50,7 +50,7 @@ public class ActionMoveToward : Action
         if (moveToCol != -1 && moveToRow != -1)
         {
             toPoint = bossController.GetGridCellPosition(moveToCol, moveToRow);
-            Debug.Log($"toPoint {toPoint}");
+            
         }
         if (toPlayerLastPos)
         {
@@ -58,7 +58,6 @@ public class ActionMoveToward : Action
 
         }
         isMoving.SetValue(true);
-       
         StartCoroutine(TriggerFinishMove());
     }
 
