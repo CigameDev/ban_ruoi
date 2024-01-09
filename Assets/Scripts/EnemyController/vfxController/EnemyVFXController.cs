@@ -16,6 +16,8 @@ public class EnemyVFXController : MonoBehaviour
 
     private GameObject vfxFrozen;
 
+    private GameObject vfxUnfrozen;
+
     private GameObject vfxStatic;
 
     private GameObject explosionBulletPlayer;
@@ -103,6 +105,10 @@ public class EnemyVFXController : MonoBehaviour
         { 
             vfxFrozen.gameObject.SetActive(false);
         }
+        if(vfxUnfrozen == null)
+        {
+            vfxUnfrozen = enemyVfxSO.prefabVfxUnFrozen.Spawn(enemyTransform, enemyTransform.position); 
+        }
     }
 
     private void OnDisarm(CharacterStatComponent source)
@@ -142,10 +148,11 @@ public class EnemyVFXController : MonoBehaviour
 
     private void DisableVFX()
     {
-        if (vfxCorrosive != null) vfxCorrosive.gameObject.SetActive(false);
-        if (vfxRadiant != null) vfxRadiant.gameObject.SetActive(false);
-        if (vfxFrozen != null) vfxFrozen.gameObject.SetActive(false);
-        if (vfxStatic != null) vfxStatic.gameObject.SetActive(false);
+        if (vfxCorrosive != null) vfxCorrosive.Recycle();
+        if (vfxRadiant != null) vfxRadiant.Recycle();
+        if (vfxFrozen != null) vfxFrozen.Recycle();
+        if (vfxStatic != null) vfxStatic.Recycle();
+        if (vfxUnfrozen != null) vfxUnfrozen.Recycle();
     }
 
     private void OnDied()
