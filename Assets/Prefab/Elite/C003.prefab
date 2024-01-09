@@ -836,7 +836,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1928718389575264934}
   - component: {fileID: 7531618458432439809}
-  - component: {fileID: 508674776703131636}
+  - component: {fileID: 8182243800667014601}
   m_Layer: 0
   m_Name: GameObject
   m_TagString: Untagged
@@ -876,7 +876,7 @@ CircleCollider2D:
   m_Offset: {x: 0, y: 0}
   serializedVersion: 2
   m_Radius: 0.7
---- !u!114 &508674776703131636
+--- !u!114 &8182243800667014601
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -885,14 +885,17 @@ MonoBehaviour:
   m_GameObject: {fileID: 8297000345812299417}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 408ce226210f20d49bf03878273ab7ae, type: 3}
+  m_Script: {fileID: 11500000, guid: 0cd0eebb82ff9cb4f86de23cec1a1579, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isSpecial: 0
   hitColorOne: {r: 1, g: 0.95, b: 0, a: 1}
   hitColorTwo: {r: 1, g: 0.3764, b: 0, a: 1}
   hitDuration: 4
   coolDownDuration: 5
-  isSpecial: 0
+  defaultMaterial: {fileID: 2100000, guid: 4e98c7633d87abb4aba1fd906808c18a, type: 2}
+  hitMaterialOne: {fileID: 2100000, guid: d8bbb53e4597d294fbe29236b543b46b, type: 2}
+  hitMaterialTwo: {fileID: 2100000, guid: 70c160ca08cd5fc4680dcb87ff6f01b5, type: 2}
 --- !u!1 &8971058302494940907
 GameObject:
   m_ObjectHideFlags: 0
