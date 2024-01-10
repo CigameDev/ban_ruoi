@@ -1,5 +1,5 @@
 {
-"skeleton": { "hash": "Y/zFYjLZhfI", "spine": "4.1.24", "images": "../../Data/RTFX Generator + 440 FX pack/AE-project/(Footage)/Source/RAW/", "audio": "D:/Thuatnt/G_02/Mini Boss 2 - V2.0/../VFX" },
+"skeleton": { "hash": "TfVffg14pWc", "spine": "4.1.24", "images": "../../Data/RTFX Generator + 440 FX pack/AE-project/(Footage)/Source/RAW/", "audio": "D:/Thuatnt/G_02/Mini Boss 2 - V2.0/../VFX" },
 "bones": [
 	{ "name": "root" },
 	{ "name": "bone", "parent": "root", "length": 165.24, "x": 1000, "color": "59ee02ff" },
@@ -117,7 +117,9 @@
 				"Images/EF_Loop/Layer21": { "x": 0.72, "y": 28.75, "scaleX": 0.25, "scaleY": 0.25, "width": 256, "height": 256 }
 			},
 			"Images/EF_Loop/Ellipse11": {
-				"Images/EF_Loop/Ellipse11": { "x": -1.87, "y": -0.1, "rotation": -43.78, "width": 258, "height": 258 }
+				"Images/EF_Loop/Ellipse11": { "x": -1.87, "y": -0.1, "rotation": -43.78, "width": 258, "height": 258 },
+				"Images/EF_Loop/Layer31": { "x": -1.87, "y": -0.1, "rotation": -43.78, "width": 256, "height": 256 },
+				"Images/EF_Loop/Layer32": { "x": -1.87, "y": -0.1, "rotation": -43.78, "width": 256, "height": 256 }
 			},
 			"Images/EF_Loop/Layer11": {
 				"Images/EF_Loop/Layer11": { "width": 258, "height": 258 },
@@ -129,7 +131,9 @@
 				"Images/EF_Loop/Layer11": { "width": 258, "height": 258 },
 				"Images/EF_Loop/Layer12": { "width": 258, "height": 258 },
 				"Images/EF_Loop/Layer13": { "width": 258, "height": 258 },
-				"Images/EF_Loop/Layer14": { "width": 258, "height": 258 }
+				"Images/EF_Loop/Layer14": { "width": 258, "height": 258 },
+				"Images/EF_Loop/Layer15": { "width": 256, "height": 256 },
+				"Images/EF_Loop/Layer17": { "width": 256, "height": 256 }
 			},
 			"Images/EF_Loop/Layer13": {
 				"Images/EF_Loop/Layer11": { "width": 258, "height": 258 },
@@ -2509,6 +2513,97 @@
 					"Sparks 016 Impact/Frame 1": {
 						"sequence": [
 							{ "mode": "loop", "delay": 0.0625 }
+						]
+					}
+				}
+			}
+		}
+	},
+	"VFX_Warning_Elite": {
+		"slots": {
+			"Images/EF_Loop/Ellipse11": {
+				"attachment": [
+					{ "time": 0.0667, "name": "Images/EF_Loop/Layer31" },
+					{ "time": 0.1667, "name": "Images/EF_Loop/Layer32" },
+					{ "time": 0.4, "name": "Images/EF_Loop/Layer31" }
+				]
+			},
+			"Images/EF_Loop/Layer12": {
+				"alpha": [
+					{ "value": 0 },
+					{ "time": 0.1333, "value": 1, "curve": "stepped" },
+					{ "time": 0.3333, "value": 1 },
+					{ "time": 0.5333, "value": 0.1674 }
+				],
+				"attachment": [
+					{ "name": "Images/EF_Loop/Layer17" },
+					{ "time": 0.3333, "name": "Images/EF_Loop/Layer14" },
+					{ "time": 0.5333 }
+				]
+			},
+			"Sparks 016 Impact/Frame 1": {
+				"alpha": [
+					{ "value": 0.8991 },
+					{ "time": 0.2333, "value": 0.551 }
+				],
+				"attachment": [
+					{ "name": "Sparks 016 Impact/Frame 1" },
+					{ "time": 0.2333 }
+				]
+			}
+		},
+		"bones": {
+			"Loop": {
+				"translate": [
+					{ "y": 400 }
+				],
+				"scale": [
+					{ "x": 0.731, "y": 0.731 }
+				]
+			},
+			"EF_2": {
+				"rotate": [
+					{},
+					{ "time": 0.3333, "value": -303.97 }
+				],
+				"scale": [
+					{ "x": 1.615, "y": 1.615 },
+					{ "time": 0.2, "x": 0.79, "y": 0.79 },
+					{ "time": 0.3333, "x": 1.218, "y": 1.218 },
+					{ "time": 0.5333, "x": 1.5, "y": 1.5 }
+				]
+			},
+			"Images/EF_Loop/Ellipse11": {
+				"rotate": [
+					{ "time": 0.0667, "value": -2.69 },
+					{ "time": 0.2667, "value": -128.28 },
+					{ "time": 0.4667, "value": -36.44 }
+				],
+				"scale": [
+					{ "time": 0.0667, "x": 1.354, "y": 1.354 },
+					{ "time": 0.2667, "x": 1.2, "y": 1.2 },
+					{ "time": 0.4, "x": 1.354, "y": 1.354 },
+					{ "time": 0.4667, "x": 0.664, "y": 0.664 }
+				]
+			},
+			"bone4": {
+				"scale": [
+					{},
+					{ "time": 0.2333, "x": 0.233, "y": 0.233 }
+				]
+			},
+			"bone": {
+				"translate": [
+					{ "x": -1000 }
+				]
+			}
+		},
+		"attachments": {
+			"default": {
+				"Sparks 016 Impact/Frame 1": {
+					"Sparks 016 Impact/Frame 1": {
+						"sequence": [
+							{ "mode": "onceReverse", "delay": 0.0833 }
 						]
 					}
 				}

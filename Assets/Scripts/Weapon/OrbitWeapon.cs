@@ -84,6 +84,7 @@ public class OrbitWeapon : BaseWeapon, IWeapon
         SetOrbitSpeed();
         var planeStatComp = PlaneController.Instance.GetComponent<CharacterStatComponent>(); // apply stat damage base and multiply
         UpdateBaseStats(planeStatComp);
+        weaponStats.RemoveAllBuff();
         weaponStats.AddBuff(settings.circleStatModifiers);
         orbitEffect.SetOwner(planeStatComp);
         orbitEffect.SetWeaponStats(weaponStats);

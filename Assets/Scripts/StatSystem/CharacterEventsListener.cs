@@ -17,7 +17,7 @@ public class CharacterEventsListener : MonoBehaviour, ICharacterEventsListener
         characterEvents.actionHit += OnHit;
         characterEvents.actionDied += OnDied;
         characterEvents.actionDestroy += OnDestroy;
-        if(damageEffectManager != null)
+        if(damageEffectManager != null && damageEffectManager.enabled)
         {
             damageEffectManager.actionOnCorrosive += OnCorrosive;
             damageEffectManager.actionOnRadiant += OnRadiant;
@@ -33,7 +33,7 @@ public class CharacterEventsListener : MonoBehaviour, ICharacterEventsListener
         characterEvents.actionHit -= OnHit;
         characterEvents.actionDied -= OnDied;
         characterEvents.actionDestroy -= OnDestroy;
-        if(damageEffectManager != null)
+        if(damageEffectManager != null && damageEffectManager.enabled)
         {
             damageEffectManager.actionOnCorrosive -= OnCorrosive;
             damageEffectManager.actionOnRadiant -= OnRadiant;
