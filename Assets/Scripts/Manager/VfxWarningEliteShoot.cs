@@ -1,3 +1,4 @@
+using Spine;
 using Spine.Unity;
 using System.Collections;
 using System.Collections.Generic;
@@ -7,7 +8,10 @@ public class VfxWarningEliteShoot : MonoBehaviour
 {
     private SkeletonAnimation ske;
     [SpineAnimation] public string vfxWarningElite;
+    [SpineAnimation] public string vfxPreAttack;
+    [SpineAnimation] public string vfxLoop;
 
+    [HideInInspector] public TrackEntry trackEntry;
     private void Awake()
     {
         ske = GetComponent<SkeletonAnimation>();
@@ -22,13 +26,23 @@ public class VfxWarningEliteShoot : MonoBehaviour
         }
 
         ske.AnimationState.ClearTrack(0);
-        ske.AnimationState.SetAnimation(0, vfxWarningElite, false);
+        //ske.AnimationState.SetAnimation(0, vfxWarningElite, false).TimeScale = 1f;//0.5
+        //ske.AnimationState.AddAnimation(0,vfxPreAttack,false,0).TimeScale = 0.5f;//0.26
+        //ske.AnimationState.AddAnimation(0,vfxLoop,true,0).TimeScale = 0.5f;
 
-        Invoke(nameof(Hide), 0.5f);
     }
 
-    private void Hide()
+    public void SetAnimation(string nameAnim,float timeScale,bool isLoop)
     {
-        this.gameObject.SetActive(false);
+        ske.AnimationState.ClearTrack(0);
+        trackEntry = ske.AnimationState.SetAnimation(0,nameAnim,isLoop);
+        trackEntry.TimeScale = timeScale;
+        //ske.AnimationState.SetAnimation(0,nameAnim,false).TimeScale = timeScale;
+    }    
+
+    public  bool IsSuccessTrackEntry()
+    {
+        if(trackEntry == null)return false;
+        return trackEntry.IsComplete;
     }    
 }

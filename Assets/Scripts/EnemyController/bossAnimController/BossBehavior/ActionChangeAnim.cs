@@ -15,6 +15,7 @@ public class ActionChangeAnim : Action
     public bool loop;
 
     public string animName;
+    public string animNameNext;
     public float timeScale = 1;
     private bool isAnimFinish;
 
@@ -59,6 +60,16 @@ public class ActionChangeAnim : Action
         if (idleAnim != null)
         {
             animState.AddAnimation(0, $"Idle_{phaseId}1", true, anim.Duration);
+        }
+        else if(anim == null && idleAnim == null)
+        {
+            animState.AddEmptyAnimation(0, 0, anim.Duration);
+        }
+
+        if (!string.IsNullOrEmpty(animNameNext))
+        {
+            var animNext = listAnimations.Find(a => a.Name.Contains(animNameNext));
+            if(animNext != null) animState.AddAnimation(0, animNext, true, 0);
         }
     }
 
