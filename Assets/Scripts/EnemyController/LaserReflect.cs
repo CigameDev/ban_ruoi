@@ -139,7 +139,7 @@ public class LaserReflect : MonoBehaviour
                     {
                         healthManager.TakeDamage(damageResult.damageAmount, transform.position, owner.alignmentProvider, damageResult);
                     }
-                    hitTarget.collider.GetComponent<DamageEffectManager>().TakeEffect(weaponEffect, owner);
+                    hitTarget.collider.GetComponent<DamageEffectManager>().TakeEffect(weaponEffect, owner, hitTarget.point);
                     listHit.Add(hitTarget.collider.gameObject.GetInstanceID());
                 }
             }

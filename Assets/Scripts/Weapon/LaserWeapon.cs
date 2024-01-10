@@ -90,7 +90,7 @@ public class LaserWeapon : BaseWeapon, IWeapon
             var xOffset = (i % 2 != 0) ? (gap * Mathf.Ceil((float)i / 2f)) : (0 - gap * (float)i / 2f);
             if(listLasers.Count%2 == 0 && i % 2 == 0)
             {
-                xOffset = (0 - gap * (float)(i + 1) / 2f);
+                xOffset = (gap * Mathf.Ceil((float)(i + 1) / 2f))*-1;
             }
             var yOffset = 0.25f;
             if (i > 1)

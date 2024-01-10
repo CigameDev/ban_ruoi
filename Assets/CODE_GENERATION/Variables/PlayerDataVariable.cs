@@ -19,6 +19,7 @@ namespace ScriptableObjectArchitecture
     {
         public void ClearSaveGame()
         {
+            if(GameServiceManager.Instance != null) GameServiceManager.Instance.isResumeGame = false;
             Value.saveLevelData = null;
             Raise();
         }

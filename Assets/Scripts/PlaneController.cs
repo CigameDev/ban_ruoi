@@ -5,7 +5,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-public class PlaneController : MonoBehaviour
+public class PlaneController : MonoBehaviour, IDamager
 {
 	public bool isShield;
 
@@ -382,6 +382,10 @@ public class PlaneController : MonoBehaviour
 					animState.AddAnimation(0, "idle", true, 0);
 				}
 
+			}
+			if (position.x > -0.25f && position.x < 0.25f)
+			{
+				turning = false;
 			}
 			if (position.x < width / 2f + 0.25f && position.x > 0.25f)
 			{
@@ -778,12 +782,12 @@ public class PlaneController : MonoBehaviour
 
 	public void RecoverHP()
     {
-		if (preHP >= HPmax) return;
+		if (healthManager.configuration.isAtMaxHealth) return;
 		var recoverRate = Manager.Instance.recoverRate;
-		preHP += recoverRate * HPmax;
-
-		hPPlaneManager.SetValueHealthBar(preHP / HPmax);
-		Manager.Instance.saveData.hp = preHP;
+		var recoverHP = recoverRate * healthManager.configuration.maxHealth;
+		healthManager.configuration.IncreaseHealth(recoverHP);
+		hPPlaneManager.SetValueHealthBar(healthManager.configuration.currentHealth / healthManager.configuration.maxHealth);
+		Manager.Instance.saveData.hp = healthManager.configuration.currentHealth;
 	}
 
 	private void OnEnemyDie(IMessage rMessage)
@@ -819,7 +823,11 @@ public class PlaneController : MonoBehaviour
 	public Vector3 GetPlanePosition()
 	{
 		return transform.position;
-	}	
+	}
+	public CharacterStatComponent GetOwner()
+	{
+		return characterStats;
+	}
 }
 
 

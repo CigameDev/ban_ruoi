@@ -11,19 +11,19 @@ public class DamageEffectManager : MonoBehaviour
 
     public GameObject beenStruck;
 
-    public event Action<CharacterStatComponent> actionOnCorrosive;
+    public event Action<CharacterStatComponent, Vector3> actionOnCorrosive;
 
     public event Action<CharacterStatComponent> actionEndCorrosive;
 
-    public event Action<CharacterStatComponent> actionOnRadiant;
+    public event Action<CharacterStatComponent, Vector3> actionOnRadiant;
 
     public event Action<CharacterStatComponent> actionEndRadiant;
 
-    public event Action<CharacterStatComponent> actionOnFrozen;
+    public event Action<CharacterStatComponent, Vector3> actionOnFrozen;
 
     public event Action<CharacterStatComponent> actionOnUnFrozen;
 
-    public event Action<CharacterStatComponent> actionOnDisarm;
+    public event Action<CharacterStatComponent, Vector3> actionOnDisarm;
 
     public event Action<CharacterStatComponent> actionRemoveDisarm;
 
@@ -39,25 +39,25 @@ public class DamageEffectManager : MonoBehaviour
         enemyInterface = (ICharacter)GetComponent(typeof(ICharacter));
     }
 
-	public void TakeEffect(WeaponEffect effect, CharacterStatComponent source)
+	public void TakeEffect(WeaponEffect effect, CharacterStatComponent source, Vector3 pos)
 	{
 
 		switch (effect)
 		{
 			case WeaponEffect.Frozen:
-				ActionOnFrozen(source);
+				ActionOnFrozen(source, pos);
 				TakeFrozenEffect(source);
 				break;
 			case WeaponEffect.Corrosive:
-				ActionOnCorrosive(source);
+				ActionOnCorrosive(source, pos);
 				TakeCorrosiveEffect(source);
 				break;
 			case WeaponEffect.Shock:
-                ActionOnShock(source);
+                ActionOnShock(source, pos);
 				TakeElectricEffect(source);
 				break;
 			case WeaponEffect.Radiant:
-				ActionOnRadiant(source);
+				ActionOnRadiant(source, pos);
 				TakeRadiantEffect(source);
 				break;
 		}
@@ -79,6 +79,7 @@ public class DamageEffectManager : MonoBehaviour
     public virtual void TakeFrozenEffect(CharacterStatComponent source)
     {
         if (!gameObject.activeSelf) return;
+        if (enemyInterface == null) return;
         currentEffects.Add(WeaponEffect.Frozen);
         var characterStats = enemyInterface.GetCharacterStats();
         var time = characterStats.GetStatValue(StatType.freezeTime);
@@ -115,6 +116,7 @@ public class DamageEffectManager : MonoBehaviour
 
     public void TakeElectricEffect(CharacterStatComponent source)
     {
+        if (enemyInterface == null) return;
         if (beenStruck != null)
         {
             Instantiate(beenStruck, transform);
@@ -128,6 +130,7 @@ public class DamageEffectManager : MonoBehaviour
             }
         }
         currentEffects.Add(WeaponEffect.Shock);
+        
         var characterStats = enemyInterface.GetCharacterStats();
         var time = characterStats.GetStatValue(StatType.disarmTime);
         isDisarm = true;
@@ -166,9 +169,9 @@ public class DamageEffectManager : MonoBehaviour
         isFrozen = false;
     }
 
-    public void ActionOnCorrosive(CharacterStatComponent source)
+    public void ActionOnCorrosive(CharacterStatComponent source, Vector3 pos)
     {
-        actionOnCorrosive?.Invoke(source);
+        actionOnCorrosive?.Invoke(source, pos);
     }
 
     public void ActionEndCorrosive(CharacterStatComponent source)
@@ -176,9 +179,9 @@ public class DamageEffectManager : MonoBehaviour
         actionEndCorrosive?.Invoke(source);
     }
 
-    public void ActionOnRadiant(CharacterStatComponent source)
+    public void ActionOnRadiant(CharacterStatComponent source, Vector3 pos)
     {
-        actionOnRadiant?.Invoke(source);
+        actionOnRadiant?.Invoke(source, pos);
     }
 
     public void ActionEndRadiant(CharacterStatComponent source)
@@ -186,9 +189,9 @@ public class DamageEffectManager : MonoBehaviour
         actionEndRadiant?.Invoke(source);
     }
 
-    public void ActionOnFrozen(CharacterStatComponent source)
+    public void ActionOnFrozen(CharacterStatComponent source, Vector3 pos)
     {
-        actionOnFrozen?.Invoke(source);
+        actionOnFrozen?.Invoke(source, pos);
     }
 
     public void ActionOnUnFrozen(CharacterStatComponent source)
@@ -196,9 +199,9 @@ public class DamageEffectManager : MonoBehaviour
         actionOnUnFrozen?.Invoke(source);
     }
 
-    public void ActionOnShock(CharacterStatComponent source)
+    public void ActionOnShock(CharacterStatComponent source, Vector3 pos)
     {
-        actionOnDisarm?.Invoke(source);
+        actionOnDisarm?.Invoke(source, pos);
     }
 
     public void ActionOnRemoveDisarm(CharacterStatComponent source)
@@ -208,6 +211,7 @@ public class DamageEffectManager : MonoBehaviour
 
     private IEnumerator DamageOverTime(CharacterStatComponent source, WeaponEffect weaponEffect)
     {
+        if (enemyInterface == null) yield break;
         var characterStats = enemyInterface.GetCharacterStats();
         var healthManager = enemyInterface.GetHealthManager();
         var dot = characterStats.GetStatValue(StatType.damageOverTime);

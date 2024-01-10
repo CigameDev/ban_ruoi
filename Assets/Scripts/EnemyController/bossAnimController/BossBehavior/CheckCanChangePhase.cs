@@ -38,12 +38,12 @@ public class CheckCanChangePhase : Conditional
 
     public override TaskStatus OnUpdate()
     {
-        
-        if (canChangePhase && !isShooting.Value)
+        CheckBossHP();
+        if (canChangePhase)
         {
             return TaskStatus.Success;
         }
-        CheckBossHP();
+        
         return TaskStatus.Failure;
     }
 

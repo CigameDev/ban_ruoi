@@ -34,6 +34,11 @@ public class BlastWeapon : BaseWeapon, IWeapon
         RemoveEvents();
     }
 
+    void OnDestroy()
+    {
+        RemoveEvents();
+    }
+
     public void SetEvents()
     {
         MessageDispatcher.AddListener(EventsMessages.ON_ENEMY_DIE, OnEnemyDie);

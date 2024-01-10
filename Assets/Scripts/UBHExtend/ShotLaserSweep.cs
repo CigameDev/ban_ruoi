@@ -1,3 +1,4 @@
+using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -60,20 +61,20 @@ public class ShotLaserSweep : UbhBaseShot
 		{
 			countShot = 0;
 		}
-		
-		
-		if (_Aiming)
+		_Angle = startAngle;
+		if (countShot % 2 == 1) _Angle = startAngle * -1;
+
+		if (enemyRenderer != null)
 		{
-			StartCoroutine(AimingCoroutine());
+			enemyRenderer.transform.DORotate(new Vector3(enemyRenderer.transform.rotation.x, enemyRenderer.transform.rotation.x, _Angle), 0.3f).OnComplete(() => {
+				StartCoroutine(AimingCoroutine());
+			});
 		}
 	}
 
 	private void AimTarget()
 	{
-		_Angle = startAngle;
-		if (countShot % 2 == 1) _Angle = startAngle * -1;
-		if (enemyRenderer != null) enemyRenderer.transform.SetEulerAnglesZ(_Angle);
-		aimingLine.SetActive(true);
+        aimingLine.SetActive(true);
 		ShotCtrl.transform.SetEulerAnglesZ(_Angle + 180);
 	}
 
@@ -139,7 +140,7 @@ public class ShotLaserSweep : UbhBaseShot
 				{
 					while (Mathf.Abs(angle - start) <= endValue)
 					{
-						Debug.Log($"endValue {endValue} {Mathf.Abs(angle - start)}");
+						Debug.Log($"endValue count{countShot} {endValue} {Mathf.Abs(angle - start)}");
 						angle -= selfTimeCount;
 						ShotCtrl.transform.SetEulerAnglesZ(angle + 180);
 						enemyTransform.SetEulerAnglesZ(angle);
@@ -160,7 +161,7 @@ public class ShotLaserSweep : UbhBaseShot
 				}
 				laser.Reset();
 				laser.gameObject.SetActive(value: false);
-				if (enemyRenderer != null) enemyRenderer.transform.SetEulerAnglesZ(0);
+				if (enemyRenderer != null) enemyRenderer.transform.DORotate(Vector3.zero, 0.3f);
 			}
 			FinishedShot();
 			countShot++;

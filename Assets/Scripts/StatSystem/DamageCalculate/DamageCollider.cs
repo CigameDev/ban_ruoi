@@ -22,10 +22,8 @@ public class DamageCollider : MonoBehaviour
 		LazyLoad();
 		LoadStatComp();
 		var otherOwner = damager.GetOwner();
-		ContactPoint2D[] contacts = new ContactPoint2D[2];
-		c.GetContacts(contacts);
-		Vector3 collisionPosition = ConvertContactsToPosition(contacts);
-		var targetAlignmetnProvider = charStats.alignmentProvider;
+		Vector3 collisionPosition = c.transform.position;
+		var targetAlignmetnProvider = charStats.alignmentProvider; 
 		if (otherOwner.alignmentProvider == targetAlignmetnProvider) return;
 		if (!otherOwner.alignmentProvider.CanHarm(targetAlignmetnProvider)) return;
 
@@ -41,7 +39,7 @@ public class DamageCollider : MonoBehaviour
 		if (c.gameObject.GetComponent(typeof(BaseWeaponEffect)))
 		{
 			var baseWeaponEffect = (BaseWeaponEffect)c.gameObject.GetComponent(typeof(BaseWeaponEffect));
-			damageEffectManager.TakeEffect(baseWeaponEffect.weaponEffect, otherOwner);
+			if(damageEffectManager.enabled) damageEffectManager.TakeEffect(baseWeaponEffect.weaponEffect, otherOwner, collisionPosition);
 		}
 
 		healthManager.TakeDamage(damageResult.damageAmount, collisionPosition, otherOwner.alignmentProvider, damageResult);

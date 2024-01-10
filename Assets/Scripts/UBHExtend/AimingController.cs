@@ -9,6 +9,8 @@ public class AimingController : MonoBehaviour
     [SerializeField] public GameObject aimingReflect;
     [SerializeField] public bool isReflect;
 
+    private Renderer aimingLineRenderer;
+    private Renderer reflectRenderer;
 
     private Animator animator;
 
@@ -40,6 +42,8 @@ public class AimingController : MonoBehaviour
         if (!isReflect)
         {
             aimingLine.SetActive(true);
+            LazyLoadAimingLineRenderer();
+            aimingLineRenderer.enabled = true;
             aimingReflect.SetActive(false);
             animator = aimingLine.GetComponent<Animator>();
         }
@@ -47,7 +51,25 @@ public class AimingController : MonoBehaviour
         {
             aimingLine.SetActive(false);
             aimingReflect.SetActive(true);
+            LazyLoadAimingLineReflect();
+            reflectRenderer.enabled = true;
             animator = aimingReflect.GetComponent<Animator>();
+        }
+    }
+
+    private void LazyLoadAimingLineRenderer()
+    {
+        if(aimingLineRenderer == null)
+        {
+            aimingLineRenderer = aimingLine.GetComponent<Renderer>();
+        }
+    }
+
+    private void LazyLoadAimingLineReflect()
+    {
+        if (reflectRenderer == null)
+        {
+            reflectRenderer = aimingReflect.GetComponent<Renderer>();
         }
     }
 }

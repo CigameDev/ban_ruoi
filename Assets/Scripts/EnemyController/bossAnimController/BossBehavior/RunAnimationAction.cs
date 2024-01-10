@@ -14,6 +14,7 @@ public class RunAnimationAction : Action
     public SkeletonAnimation skeletonAnimation;
     public Spine.AnimationState animState;
     public string animName;
+    public string animNameNext;
     public float timeScale = 1;
     public string eventShoot = "Shoot";
     public float duration;
@@ -65,7 +66,13 @@ public class RunAnimationAction : Action
         var idleAnim = listAnimations.Find(a => a.Name.Contains($"Idle_{phaseId}1"));
         if (idleAnim != null && !disableIdle)
         {
-            animState.AddAnimation(0, $"Idle_{phaseId}1", true, timeToStop);
+            animState.AddAnimation(0, $"Idle_{phaseId}1", true, 0);
+        }
+
+        if (!string.IsNullOrEmpty(animNameNext))
+        {
+            var animNext = listAnimations.Find(a => a.Name.Contains(animNameNext));
+            if(animNext != null) animState.AddAnimation(0, animNext, true, 0);
         }
 
         StartCoroutine(ActionFinish(timeToStop));

@@ -65,10 +65,24 @@ public class SpreadController : AtkParternController
                 break;
 
             case 5:
-                bulletSlot1._ShotList[0]._ShotObj._BulletNum = 6;
-                bulletSlot1.transform.localPosition = Vector3.zero;
-                EnWayShot1.isLeftSide = false;
-                bulletSlot2.gameObject.SetActive(false);
+                bulletSlot2.gameObject.SetActive(true);
+                bulletSlot1._ShotList[0]._ShotObj._BulletNum = 3;
+                bulletSlot2._ShotList[0]._ShotObj._BulletNum = 3;
+                bulletSlot1.transform.localPosition += new Vector3(-0.05f, 0f, 0f);
+                bulletSlot2.transform.localPosition += new Vector3(0.05f, 0f, 0f);
+                if (EnWayShot1 != null)
+                {
+                    EnWayShot1.upgradeLevel = 5;
+                }
+                if (EnWayShot2 != null)
+                {
+                    EnWayShot2.isRightSide = true;
+                }
+
+                if (EnWayShot1 != null)
+                {
+                    EnWayShot1.isLeftSide = true;
+                }
                 break;
             case 6:
                 bulletSlot1._ShotList[0]._ShotObj._BulletNum = 7;

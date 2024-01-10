@@ -54,7 +54,8 @@ public class PauseSettingPanel : PopupBase
         {
             vietnameCanvasGroup.alpha = 0.3f;
             englishCanvasGroup.alpha = 1f;
-        }    
+        }
+        PlaneController.Instance.SetEnableControll(false);
     }
     private void Start()
     {
@@ -192,6 +193,7 @@ public class PauseSettingPanel : PopupBase
     {
         UIManager.Instance.OnResumeGame();
         Close();
+        PlaneController.Instance.SetEnableControll(true);
     }    
 
     private void ClickHomeButton()

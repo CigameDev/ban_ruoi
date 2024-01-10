@@ -11,7 +11,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class EnemyController : BaseEnemy, ICharacter
+public class EnemyController : BaseEnemy, ICharacter, IDamager
 {
 	public Sprite[] spriteEnemy;
 
@@ -1113,7 +1113,7 @@ public class EnemyController : BaseEnemy, ICharacter
 		return healthManager;
 	}
 
-	private void Frozen(CharacterStatComponent source)
+	private void Frozen(CharacterStatComponent source, Vector3 pos)
     {
 		if (checkCurState == EnemyStates.Frozen) return;
 		if (isBoss) return;
@@ -1174,4 +1174,9 @@ public class EnemyController : BaseEnemy, ICharacter
     {
 		return damageEffectManager != null &&  damageEffectManager.isDisarm;
 	}
+
+    public CharacterStatComponent GetOwner()
+    {
+		return characterStats;
+    }
 }

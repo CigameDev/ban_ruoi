@@ -70,22 +70,22 @@ public class EnemyVFXController : MonoBehaviour
         DisableVFX();
     }
 
-    private void OnCorrosive(CharacterStatComponent source)
+    private void OnCorrosive(CharacterStatComponent source, Vector3 pos)
     {
         if(vfxCorrosive == null)
         {
-            vfxCorrosive = enemyVfxSO.prefabVfxCorrosive.Spawn(enemyTransform, enemyTransform.position);
+            vfxCorrosive = enemyVfxSO.prefabVfxCorrosive.Spawn(enemyTransform, pos != Vector3.zero ? pos : enemyTransform.position);
         } else
         {
             vfxCorrosive.gameObject.SetActive(true);
         }
     }
 
-    private void OnRadiant(CharacterStatComponent source)
+    private void OnRadiant(CharacterStatComponent source, Vector3 pos)
     {
         if (vfxRadiant == null)
         {
-            vfxRadiant = enemyVfxSO.prefabVfxRadiant.Spawn(enemyTransform, enemyTransform.position);
+            vfxRadiant = enemyVfxSO.prefabVfxRadiant.Spawn(enemyTransform, pos != Vector3.zero ? pos : enemyTransform.position);
         }
         else
         {
@@ -93,11 +93,11 @@ public class EnemyVFXController : MonoBehaviour
         }
     }
 
-    private void OnFrozen(CharacterStatComponent source)
+    private void OnFrozen(CharacterStatComponent source, Vector3 pos)
     {
         if (vfxFrozen == null)
         {
-            vfxFrozen = enemyVfxSO.prefabVfxFrozen.Spawn(enemyTransform, enemyTransform.position);
+            vfxFrozen = enemyVfxSO.prefabVfxFrozen.Spawn(enemyTransform, pos != Vector3.zero ? pos : enemyTransform.position);
         }
         else
         {
@@ -117,11 +117,11 @@ public class EnemyVFXController : MonoBehaviour
         }
     }
 
-    private void OnDisarm(CharacterStatComponent source)
+    private void OnDisarm(CharacterStatComponent source, Vector3 pos)
     {
         if (vfxStatic == null)
         {
-            vfxStatic = enemyVfxSO.prefabVfxStatic.Spawn(enemyTransform, enemyTransform.position);
+            vfxStatic = enemyVfxSO.prefabVfxStatic.Spawn(enemyTransform, pos != Vector3.zero? pos:enemyTransform.position);
         }
         else
         {
@@ -168,6 +168,7 @@ public class EnemyVFXController : MonoBehaviour
 
     private void OnHitVisualized(Vector3 pos)
     {
-        if (explosionBulletPlayer != null) explosionBulletPlayer.Spawn(objectPool.transform, transform.position);
+        if (pos == Vector3.zero) return;
+        if (explosionBulletPlayer != null) explosionBulletPlayer.Spawn(objectPool.transform, pos);
     }
 }

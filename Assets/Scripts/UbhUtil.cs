@@ -45,12 +45,12 @@ public static class UbhUtil
 
 	public static float GetShiftedAngleLeft(int wayIndex, float baseAngle, float betweenAngle)
 	{
-		return baseAngle + betweenAngle * Mathf.Ceil((float)wayIndex / 2f);
+		return baseAngle + betweenAngle * Mathf.Ceil((float)wayIndex);
 	}
 
 	public static float GetShiftedAngleRight(int wayIndex, float baseAngle, float betweenAngle)
 	{
-		return baseAngle - betweenAngle * Mathf.Ceil((float)wayIndex / 2f);
+		return baseAngle - betweenAngle * Mathf.Ceil((float)wayIndex);
 	}
 
 	public static float Get360Angle(float angle)

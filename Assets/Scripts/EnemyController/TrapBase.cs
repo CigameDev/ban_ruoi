@@ -38,11 +38,7 @@ public class TrapBase : BaseEnemy, ICharacter, IDamager
             healthManager.died += RecycleTrap;
             healthManager.hitVisualized += HitVisualized;
         }
-        if (damageEffectManager != null)
-        {
-            damageEffectManager.actionOnFrozen += Frozen;
-            damageEffectManager.actionOnUnFrozen += UnFrozen;
-        }
+        
         //speed += UnityEngine.Random.Range(-0.3f, 0.3f);
         scale = localScale * (1 + UnityEngine.Random.Range(-0.2f, 0.1f));
         this.gameObject.transform.localScale = Vector3.one * scale;
@@ -57,11 +53,7 @@ public class TrapBase : BaseEnemy, ICharacter, IDamager
             healthManager.died -= RecycleTrap;
             healthManager.hitVisualized -= HitVisualized;
         }
-        if (damageEffectManager != null)
-        {
-            damageEffectManager.actionOnFrozen -= Frozen;
-            damageEffectManager.actionOnUnFrozen -= UnFrozen;
-        }
+        
         if (damageModifier != null) characterStats.RemoveBuff(damageModifier);
         if (hpModifier != null) characterStats.RemoveBuff(hpModifier);
         damageModifier = null;
@@ -147,7 +139,7 @@ public class TrapBase : BaseEnemy, ICharacter, IDamager
         return characterStats;
     }
 
-    private void Frozen(CharacterStatComponent source)
+    private void Frozen(CharacterStatComponent source, Vector3 pos)
     {
         canMove = false;
     }

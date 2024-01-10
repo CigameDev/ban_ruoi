@@ -75,12 +75,12 @@ public class CharacterEventsListener : MonoBehaviour, ICharacterEventsListener
         charStats.EventTriggered(ActionCanSub.Attacking);
     }
 
-    public void OnCorrosive(CharacterStatComponent source)
+    public void OnCorrosive(CharacterStatComponent source, Vector3 pos)
     {
         charStats.EventTriggered(ActionCanSub.OnCorrosive);
     }
 
-    public void OnRadiant(CharacterStatComponent source)
+    public void OnRadiant(CharacterStatComponent source, Vector3 pos)
     {
         charStats.EventTriggered(ActionCanSub.OnRadiant);
     }

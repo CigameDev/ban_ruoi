@@ -195,7 +195,7 @@ public class LaserBeam : MonoBehaviour
 								healthManager.TakeDamage(damageResult.damageAmount, transform.position, owner.alignmentProvider, damageResult);
 							}
 							var enemyDmgEffect = hit.collider.GetComponent<DamageEffectManager>();
-							if(enemyDmgEffect != null) enemyDmgEffect.TakeEffect(weaponEffect, owner);
+							if(enemyDmgEffect != null) enemyDmgEffect.TakeEffect(weaponEffect, owner, hit.point);
 							listHit.Add(hit.collider.gameObject.GetInstanceID());
 						}
 					}

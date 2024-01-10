@@ -40,12 +40,13 @@ public class ActionChangePhase : Action
         }
         var actionTrack = animState.SetAnimation(0, animName, false);
         actionTrack.TimeScale = timeScale;
+        startPhase += 1;
+        phaseId.SetValue((int)phaseId.GetValue() + 1);
+        Debug.Log($"Idle_{(int)phaseId.GetValue()}1");
+        animState.AddAnimation(0, $"Idle_{(int)phaseId.GetValue()}1", true, 0);
         actionTrack.End += delegate (TrackEntry trackEntry) {
             isAnimFinish = true;
         };
-        startPhase += 1;
-        phaseId.SetValue((int)startPhase);
-        animState.AddAnimation(0, $"Idle_{(int)startPhase}1", true, 0);
     }
 
     // Update is called once per frame
