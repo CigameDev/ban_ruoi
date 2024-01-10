@@ -1,6 +1,7 @@
 using BehaviorDesigner.Runtime;
 using com.ootii.Messages;
 using DG.Tweening;
+using Sirenix.Serialization;
 using Spine.Unity;
 using System.Collections;
 using System.Collections.Generic;
@@ -86,6 +87,8 @@ public class BossController : MonoBehaviour
 	private Vector3 meshOriginalPos = Vector3.zero;
 
 	[SerializeField] private Transform boxShootSkill13_MB002;
+	public VfxWarningEliteShoot warningAttackElite;
+	[SerializeField] private GameObject sparkVfxElite;
 
 	private void Awake()
 	{
@@ -590,4 +593,29 @@ public class BossController : MonoBehaviour
 		StopCoroutine(BossShot());
 		curShotCtrl.StopAllCoroutines();
 	}
+
+	public void ShowWarningAttakElite(bool isShow)
+	{
+		if (warningAttackElite == null)
+		{
+			Debug.LogError("Warning Elite bi null,xem lai di");
+			return;
+		}	
+		warningAttackElite.gameObject.SetActive(isShow);
+	}
+
+	public void ShowSparkEliteVfx()
+	{
+        if (warningAttackElite == null)
+        {
+            Debug.LogError("Spark Elite bi null,xem lai di");
+            return;
+        }
+        sparkVfxElite.SetActive(true);
+	}	
+
+	public void TriggerAnimWarningWithName(string nameAnim,float timeScale,bool isLoop)
+	{
+		warningAttackElite.SetAnimation(nameAnim, timeScale,isLoop);
+	}	
 }

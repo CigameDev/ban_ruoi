@@ -74,6 +74,11 @@ public class RunAnimationAction : Action
             var animNext = listAnimations.Find(a => a.Name.Contains(animNameNext));
             if(animNext != null) animState.AddAnimation(0, animNext, true, 0);
         }
+        if (!string.IsNullOrEmpty(animNameNext))
+        {
+            var animNext = listAnimations.Find(a => a.Name.Contains(animNameNext));
+            if (animNext != null) animState.AddAnimation(0, animNext, true, 0);
+        }
 
         StartCoroutine(ActionFinish(timeToStop));
     }
