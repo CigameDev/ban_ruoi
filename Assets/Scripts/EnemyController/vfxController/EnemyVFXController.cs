@@ -97,7 +97,7 @@ public class EnemyVFXController : MonoBehaviour
     {
         if (vfxFrozen == null)
         {
-            vfxFrozen = enemyVfxSO.prefabVfxFrozen.Spawn(enemyTransform, pos != Vector3.zero ? pos : enemyTransform.position);
+            if(enemyVfxSO.prefabVfxFrozen != null) vfxFrozen = enemyVfxSO.prefabVfxFrozen.Spawn(enemyTransform, pos != Vector3.zero ? pos : enemyTransform.position);
         }
         else
         {
@@ -113,7 +113,7 @@ public class EnemyVFXController : MonoBehaviour
         }
         if(vfxUnfrozen == null)
         {
-            vfxUnfrozen = enemyVfxSO.prefabVfxUnFrozen.Spawn(enemyTransform, enemyTransform.position); 
+            if (enemyVfxSO.prefabVfxUnFrozen != null) vfxUnfrozen = enemyVfxSO.prefabVfxUnFrozen.Spawn(enemyTransform, enemyTransform.position); 
         }
     }
 
@@ -121,7 +121,7 @@ public class EnemyVFXController : MonoBehaviour
     {
         if (vfxStatic == null)
         {
-            vfxStatic = enemyVfxSO.prefabVfxStatic.Spawn(enemyTransform, pos != Vector3.zero? pos:enemyTransform.position);
+            if (enemyVfxSO.prefabVfxStatic != null) vfxStatic = enemyVfxSO.prefabVfxStatic.Spawn(enemyTransform, pos != Vector3.zero? pos:enemyTransform.position);
         }
         else
         {
