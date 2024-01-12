@@ -90,7 +90,10 @@ public class GenEnemy : MonoBehaviour
     {
 		StartCoroutine(WaitWaveLoaded());
 		listEnemyGrid.Add(enemyGrid);
-	}
+
+        waveCount = Manager.Instance.saveData.waveId;
+
+    }
 
 
     IEnumerator WaitWaveLoaded()

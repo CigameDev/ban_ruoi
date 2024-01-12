@@ -308,7 +308,6 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager
 
 	public void HitedEnemy(DamageCalculator.DamageResult damageResult)
 	{
-		Debug.Log($"damageResult {damageResult.damageAmount}");
 		characterEvents.ActionHit();
 		if (isBoss)
 		{

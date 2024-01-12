@@ -148,7 +148,6 @@ public class UbhShotCtrl : UbhMonoBehaviour
 				var bonusAtkSpeed = owner.GetStatValue(StatType.atkSpeed);
 				if(bonusAtkSpeed < 1)
                 {
-					Debug.Log($"bonusAtkSpeed {bonusAtkSpeed}");
                 }
 				var atkSpeed = tmpShotInfoList[nowIndex]._AfterDelay - (tmpShotInfoList[nowIndex]._AfterDelay * bonusAtkSpeed);
 				if (0f < atkSpeed)

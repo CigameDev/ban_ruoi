@@ -192,19 +192,8 @@ public class UIManager : MonoBehaviour
 		Manager.Instance.ApplyAbilities();
 	}
 
-	public void OnContinueGame()
-	{
-		Time.timeScale = 1f;
-		player.OnStart();
-		playPanel.SetActive(value: true);
-		gameOverPanel.SetActive(value: false);
-		winPanel.SetActive(value: false);
-		MonoBehaviour.print("=> 03");
-		mainPanel.SetActive(value: false);
-		Manager.Instance.isEndGame = false;
-		genEnemy_Left.gameObject.SetActive(value: true);
-	}
 
+	//dang dung o inspector ,cho vao trong sau
 	public void OnPauseGame()
 	{
         //Advertisements.Instance.ShowInterstitial((UnityAction)delegate
@@ -262,29 +251,14 @@ public class UIManager : MonoBehaviour
 		//});
 	}
 
-	public void GameOver2()
-	{
-        //Advertisements.Instance.ShowInterstitial((UnityAction)delegate
-        //{
-        //admob.ShowAds();
-        DestroyGameObject();
-			genEnemy_Left.gameObject.SetActive(value: false);
-			MonoBehaviour.print("=> 06");
-			mainPanel.SetActive(value: false);
-			PressedButtonBack();
-		//});
-	}
-
 	public void OnWinGame()
 	{
 		playPanel.SetActive(value: false);
 		gameOverPanel.SetActive(value: false);
 		winPanel.SetActive(value: true);
-		player.gameObject.SetActive(value: false);
 		DestroyGameObject();
 		genEnemy_Left.gameObject.SetActive(value: false);
 		player.gameObject.SetActive(value: false);
-		MonoBehaviour.print("=> 07");
 		mainPanel.SetActive(value: false);
 	}
 

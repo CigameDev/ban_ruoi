@@ -23,7 +23,7 @@ public class UbhAutoDespawnParticle : UbhMonoBehaviour
 			{
 				UnityEngine.Object.Destroy(base.gameObject);
 				Manager.Instance.isEndGame = true;
-				UIManager.Instance.OnGameOver();
+				//UIManager.Instance.OnGameOver();
 			}
 		}
 	}
