@@ -12,7 +12,5 @@ public class CommonConfigSO : ScriptableObject
     [Header(" Khoang thoi gian (RealTime) TimeScale bi giam truoc khi tro lai binh thuong")]
     public float timeDelayPlayerDie = 1f;
 
-    [Header(" Khoang thoi gian (RealTime) Player nhap nhay,bat tu khi dinh dan")]
-    public float timeFlashHitPlayer = 1f;
 }
 

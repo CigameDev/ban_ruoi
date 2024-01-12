@@ -52,7 +52,6 @@ public class FlickerManager : MonoBehaviour
         }
 
         coroutine = null; 
-
     }    
 
     public void TriggerFlicker(float timeFlicker)
