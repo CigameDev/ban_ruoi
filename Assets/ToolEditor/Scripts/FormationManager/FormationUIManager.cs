@@ -7,7 +7,6 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
-using UnityGoogleDrive;
 
 namespace Game02ToolEditor
 {
@@ -111,7 +110,7 @@ namespace Game02ToolEditor
             var found = DataManagerLocal.Instance.savedFormations.formations != null ? DataManagerLocal.Instance.savedFormations.formations.Find(p => p.id == formationData.id) : null;
             if (found != null)
             {
-                var foundByNameAndID = DataManagerLocal.Instance.savedFormations.formations != null ? DataManagerLocal.Instance.savedFormations.formations.Find(p => p.name == inputFormationName.text && p.id != found.id) : null;
+                var foundByNameAndID = DataManagerLocal.Instance.savedFormations.formations != null ? DataManagerLocal.Instance.savedFormations.formations.Find(p => p.name == inputFormationName.text && p.id != found.id && p.groupName == found.groupName) : null;
                 if (foundByNameAndID != null)
                 {
                     Debug.LogError("Trung ten");
@@ -285,20 +284,11 @@ namespace Game02ToolEditor
 
             //Save the screenshot to disk
             byte[] byteArray = ss.EncodeToPNG();
-            string savePath = Application.persistentDataPath + "/ScreenshotSave.png";
-            //System.IO.File.WriteAllBytes(savePath, byteArray);
+            string savePath = Application.dataPath + $"/ToolEditor/Images/Formations/{inputFormationName.text}-{inputGroupName.text}.png";
+            System.IO.File.WriteAllBytes(savePath, byteArray);
             Debug.Log("Screenshot Path : " + savePath);
-            var parents = new string[] { "1Ox6BjFwCgL4uTAXsIKs6Qr2XpCCSXEAl" };
-            var lastId = !string.IsNullOrEmpty(DataManagerLocal.Instance.savedFormations.curId.ToString()) ? DataManagerLocal.Instance.savedFormations.curId : -1;
-            var id = (string.IsNullOrEmpty(inputFormationId.text) || int.Parse(inputFormationId.text) <= 0) ? ++lastId : int.Parse(inputFormationId.text);
-            var file = new UnityGoogleDrive.Data.File { Name = $"Formation_{id}.png", Content = byteArray, Parents = parents.ToList() };
-            var request = GoogleDriveFiles.Create(file);
-            request.Fields = new List<string> { "id" };
-            GameServiceManager.Instance.ShowLoading();
-            yield return request.Send();
-            Debug.Log(request.ResponseData.Id);
             GameServiceManager.Instance.ShowLoading(false);
-            inputImagePath.text = request.ResponseData.Id;
+            inputImagePath.text = savePath;
             // Destroy texture to avoid memory leaks
             Destroy(ss);
             OnSaveClicked();

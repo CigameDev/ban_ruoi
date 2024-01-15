@@ -69,7 +69,9 @@ namespace Game02ToolEditor
             {
                 for (int y = 0; y < rowLength; y++)
                 {
+                    if (y >= colLength) continue;
                     var gridItem = gridItems.Find(i => i.col == x && i.row == y);
+                    Debug.Log($"{x} {y} {rowLength} {colLength}");
                     if (formationData[x, y] != "0") enemyCount++;
                     gridItem.ToggleOn(formationData[x, y] != "0");
                 }
