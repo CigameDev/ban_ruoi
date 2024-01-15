@@ -47,18 +47,6 @@ namespace SpaceShip.Core
 
             if (slot != null)
             {
-                // auto use Item when add inventory
-                if (
-                    item && item.useIfExistInventory && item.useItemControllers != null &&
-                    quantityCanAdd > 0 && !(item is IEquipAble))
-                {
-                    item.UseItem(Owner, slot: slot);
-                    if (item.removeAfterUse)
-                    {
-                        slot.quantity -= quantityCanAdd;
-                    }
-                }
-
                 if (newSlot && slot.quantity > 0)
                 {
                     if (item && item is IEquipAble)
@@ -66,14 +54,6 @@ namespace SpaceShip.Core
                         if (slot.dataExtend == null)
                         {
                             slot.dataExtend = item.Data;
-                        }
-
-                        if (slot.dataExtend is IEquipData equipData && equipData.IsEquip)
-                        {
-                            for (int i = 0; i < quantity; ++i)
-                            {
-                                Owner.EquipBehavior.EquipItem(slot);
-                            }
                         }
                     }
                 }
@@ -107,6 +87,17 @@ namespace SpaceShip.Core
             return slot;
         }
 		
+		
+		public SlotInventory AddItem(string itemID, CategoryItem categoryItem, int quantity, IExtendData data = null)
+		{
+			var item = GameDatabase.Instance.GetItem<BaseItem>(itemID, categoryItem.ID);
+			if (item)
+			{
+				AddItem(item, quantity, data);
+			}
+
+			return null;
+		}
 		
 		public float GetWeight(SlotInventory slot)
 		{
