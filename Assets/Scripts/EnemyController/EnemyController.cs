@@ -381,6 +381,8 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager
 		if(bossController != null)
         {
 			bossController.Die();
+			bossController.ShowSparkEliteVfx(false);
+			bossController.DisableAimingLine();
         }
         
         genEnemy?.UpdateListEnemies(this);
