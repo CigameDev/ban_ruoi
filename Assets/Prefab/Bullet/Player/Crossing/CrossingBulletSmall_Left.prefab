@@ -15013,6 +15013,7 @@ GameObject:
   - component: {fileID: 4599531481575338671}
   - component: {fileID: 4599531521119236961}
   - component: {fileID: 2762501882928370406}
+  - component: {fileID: 3547833320069752423}
   m_Layer: 2
   m_Name: CrossingBulletSmall_Left
   m_TagString: PlayerBullet
@@ -15105,6 +15106,11 @@ MonoBehaviour:
   _Power: 2
   dmgMultiple: 0
   genEnemy: {fileID: 0}
+  damage:
+    baseValue: 0
+    baseModifier: 1
+    baseMultiplier: 1
+    maxValue: 0
 --- !u!61 &4599531521119236961
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -15145,7 +15151,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   dmgMultiply: 1
   power: 0
+  owner: {fileID: 0}
   Left: 1
   Right: 0
   Return: 0
   trail: {fileID: 8255563709572882325}
+--- !u!114 &3547833320069752423
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4599531521588999357}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5ba27bd275f23b4c8d963b060f48b12, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bullet_SO: {fileID: 11400000, guid: 7836e7586cfd9a14f864898195e0c9e6, type: 2}
+  bulletVfx: {fileID: 0}
+  bulletSize: 0

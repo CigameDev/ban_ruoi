@@ -33,20 +33,8 @@ public class SpreadController : AtkParternController
                 bulletSlot1.transform.localPosition = Vector3.zero;
                 break;
             case 2:
-                bulletSlot2.gameObject.SetActive(true);
-                bulletSlot1._ShotList[0]._ShotObj._BulletNum = 2;
-                bulletSlot2._ShotList[0]._ShotObj._BulletNum = 2;
-                bulletSlot1.transform.localPosition += new Vector3(-0.05f, 0f, 0f);
-                bulletSlot2.transform.localPosition += new Vector3(0.05f, 0f, 0f);
-                if (EnWayShot2 != null)
-                {
-                    EnWayShot2.isRightSide = true;
-                }
-
-                if (EnWayShot1 != null)
-                {
-                    EnWayShot1.isLeftSide = true;
-                }
+                bulletSlot1._ShotList[0]._ShotObj._BulletNum = 4;
+                
                 break;
             case 3:
                 EnWayShot1._BulletNum = 5;
@@ -65,24 +53,12 @@ public class SpreadController : AtkParternController
                 break;
 
             case 5:
-                bulletSlot2.gameObject.SetActive(true);
-                bulletSlot1._ShotList[0]._ShotObj._BulletNum = 3;
-                bulletSlot2._ShotList[0]._ShotObj._BulletNum = 3;
-                bulletSlot1.transform.localPosition += new Vector3(-0.05f, 0f, 0f);
-                bulletSlot2.transform.localPosition += new Vector3(0.05f, 0f, 0f);
+                bulletSlot1._ShotList[0]._ShotObj._BulletNum = 6;
                 if (EnWayShot1 != null)
                 {
                     EnWayShot1.upgradeLevel = 5;
                 }
-                if (EnWayShot2 != null)
-                {
-                    EnWayShot2.isRightSide = true;
-                }
-
-                if (EnWayShot1 != null)
-                {
-                    EnWayShot1.isLeftSide = true;
-                }
+                
                 break;
             case 6:
                 bulletSlot1._ShotList[0]._ShotObj._BulletNum = 7;

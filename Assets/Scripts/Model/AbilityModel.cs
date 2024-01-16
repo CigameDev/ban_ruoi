@@ -164,3 +164,10 @@ public class AnimEventModifyData
     [Range(0, 1)]
     public float fireAt;
 }
+
+public enum BulletSize
+{
+    Small,
+    Medium,
+    Large
+}

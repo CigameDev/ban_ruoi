@@ -206,6 +206,7 @@ namespace Game02ToolEditor
 
         public int GetCurrentMapId()
         {
+            if (_mapData == null) return 0;
             //_mapData = _maps.maps.Find(m => m.waveIds.Count > 0 && m.id == 0);
             return _mapData.id;
         }

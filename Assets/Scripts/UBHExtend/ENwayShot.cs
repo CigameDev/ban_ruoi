@@ -65,17 +65,26 @@ public class ENwayShot : UbhBaseShot, ISpreadConfig
 						yield return StartCoroutine(UbhUtil.WaitForSeconds(_NextLineDelay));
 					}
 				}*/
+				Vector3 bulletPosition = base.transform.position;
 				float baseAngle = (_WayNum % 2 != 0) ? _CenterAngle : (_CenterAngle - _BetweenAngle / 2f);
 				var angle = UbhUtil.GetShiftedAngle(wayIndex, baseAngle, _BetweenAngle);
-                if (isRightSide)
+				if(_BulletNum %2 == 0)
                 {
-					angle = UbhUtil.GetShiftedAngleRight(wayIndex, baseAngle, _BetweenAngle);
-				}
 
-                if (isLeftSide)
-                {
-					angle = UbhUtil.GetShiftedAngleLeft(wayIndex, baseAngle, _BetweenAngle);
-                }
+					if (i == 0)
+					{
+						bulletPosition += new Vector3(0.1f, 0, 0);
+						angle = 0;
+					}
+					else if (i == 1)
+					{
+						bulletPosition += new Vector3(-0.1f, 0, 0);
+						angle = 0;
+					} else
+                    {
+						angle = (i % 2 == 0) ? UbhUtil.GetShiftedAngleRight(wayIndex, baseAngle, _BetweenAngle) : UbhUtil.GetShiftedAngleLeft(wayIndex - 1, baseAngle, _BetweenAngle);
+					}
+				}
 
                 GameObject prefab;
 				if ((upgradeLevel == 4 || upgradeLevel == 7) && angle == 0)
@@ -91,7 +100,7 @@ public class ENwayShot : UbhBaseShot, ISpreadConfig
 					prefab = _mediumBulletSprite;
                 }
 
-				UbhBullet bullet = GetBullet(base.transform.position, base.transform.rotation, false, prefab);
+				UbhBullet bullet = GetBullet(bulletPosition, base.transform.rotation, false, prefab);
                 
 				if (bullet == null)
 				{

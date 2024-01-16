@@ -80,6 +80,22 @@ namespace Game02ToolEditor
             MapManager.Instance.AddNewMap(map);
         }
 
+        public void DuplicateMap(MapData sampleMapData)
+        {
+            var lastId = !string.IsNullOrEmpty(_maps.curMapId.ToString()) ? _maps.curMapId : -1;
+            var map = new MapData(++lastId, sampleMapData.waveIds);
+            var mapItemObj = Instantiate(mapItemPrefab, mapContainer);
+            mapItemObj.gameObject.SetActive(true);
+            mapItemObj.transform.SetSiblingIndex(0);
+            if (mapItemObj.TryGetComponent(out MapItem mapItem))
+            {
+                mapItems.Add(mapItem);
+                mapItem.UpdateUI(map);
+            }
+
+            MapManager.Instance.AddNewMap(map);
+        }
+
         private void OnBtnBack()
         {
             SceneManager.LoadScene("TitleScene");

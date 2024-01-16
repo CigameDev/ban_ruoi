@@ -3,7 +3,6 @@ using System.IO;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using UnityGoogleDrive;
 
 namespace Game02ToolEditor { 
     public class FormationItem : MonoBehaviour
@@ -65,13 +64,11 @@ namespace Game02ToolEditor {
 
         IEnumerator DownloadFromDrive(string imagePath)
         {
-            var request = GoogleDriveFiles.Download(imagePath);
-
-            yield return request.Send();
-            if (request.IsError) yield break;
-            var downloadContent = request.ResponseData.Content;
+            yield return new WaitForEndOfFrame();
+            byte[] fileData;
+            fileData = File.ReadAllBytes(imagePath);
             Texture2D tex = new Texture2D(2, 2);                 // 2.create a texture named tex
-            tex.LoadImage(downloadContent);
+            tex.LoadImage(fileData);
             Rect rec = new Rect(0, 0, tex.width, tex.height);    // 4.create a rect using the textute dimensions
             Sprite spriteToUse = Sprite.Create(tex, rec, new Vector2(0.5f, 0.5f), 100); //5. convert the texture in sprite
             imagePreview.sprite = spriteToUse;

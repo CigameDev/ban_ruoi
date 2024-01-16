@@ -8,7 +8,6 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
-using UnityGoogleDrive;
 
 namespace Game02ToolEditor
 {
@@ -169,7 +168,7 @@ namespace Game02ToolEditor
             var found = DataManagerLocal.Instance.savePaths.paths != null?DataManagerLocal.Instance.savePaths.paths.Find(p => p.id == pathData.id):null;
             if (found != null)
             {
-                var foundByNameAndID = DataManagerLocal.Instance.savePaths.paths != null ? DataManagerLocal.Instance.savePaths.paths.Find(p => p.name == inputPathName.text && p.id != found.id) : null;
+                var foundByNameAndID = DataManagerLocal.Instance.savePaths.paths != null ? DataManagerLocal.Instance.savePaths.paths.Find(p => p.name == inputPathName.text && p.id != found.id && p.groupName == found.groupName) : null;
                 if (foundByNameAndID != null)
                 {
                     Debug.LogError("Trung ten");
@@ -373,20 +372,11 @@ namespace Game02ToolEditor
 
             //Save the screenshot to disk
             byte[] byteArray = ss.EncodeToPNG();
-            string savePath = Application.persistentDataPath + "/ScreenshotSave.png";
-            //System.IO.File.WriteAllBytes(savePath, byteArray);
+            string savePath = Application.dataPath + $"/ToolEditor/Images/Paths/{inputPathName.text}-{inputGroupName.text}.png";
+            System.IO.File.WriteAllBytes(savePath, byteArray);
             Debug.Log("Screenshot Path : " + savePath);
-            var parents = new string[] { "1Ox6BjFwCgL4uTAXsIKs6Qr2XpCCSXEAl" };
-            var lastId = !string.IsNullOrEmpty(DataManagerLocal.Instance.savePaths.curId.ToString()) ? DataManagerLocal.Instance.savePaths.curId : -1;
-            var id = (string.IsNullOrEmpty(inputPathId.text) || int.Parse(inputPathId.text) <= 0) ? ++lastId : int.Parse(inputPathId.text);
-            var file = new UnityGoogleDrive.Data.File { Name = $"Image_{id}.png", Content = byteArray, Parents = parents.ToList() };
-            var request = GoogleDriveFiles.Create(file);
-            request.Fields = new List<string> { "id" };
-            GameServiceManager.Instance.ShowLoading();
-            yield return request.Send();
-            Debug.Log(request.ResponseData.Id);
             GameServiceManager.Instance.ShowLoading(false);
-            inputImagePath.text = request.ResponseData.Id;
+            inputImagePath.text = savePath;
             // Destroy texture to avoid memory leaks
             Destroy(ss);
             OnSaveClicked();

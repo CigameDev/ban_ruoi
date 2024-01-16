@@ -604,18 +604,19 @@ public class BossController : MonoBehaviour
 		warningAttackElite.gameObject.SetActive(isShow);
 	}
 
-	public void ShowSparkEliteVfx()
+	public void ShowSparkEliteVfx(bool show = true)
 	{
         if (warningAttackElite == null)
         {
             Debug.LogError("Spark Elite bi null,xem lai di");
             return;
         }
-        sparkVfxElite.SetActive(true);
+        sparkVfxElite.SetActive(show);
 	}	
 
 	public void TriggerAnimWarningWithName(string nameAnim,float timeScale,bool isLoop)
 	{
 		warningAttackElite.SetAnimation(nameAnim, timeScale,isLoop);
 	}	
+
 }

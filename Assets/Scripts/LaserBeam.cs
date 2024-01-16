@@ -299,6 +299,7 @@ public class LaserBeam : MonoBehaviour
 		}
 		lineRenderer.enabled = false;
 		currentLerpTime = 0f;
+		listHit.Clear();
 	}
 
 	public void Reset()
