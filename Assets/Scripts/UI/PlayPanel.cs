@@ -21,7 +21,8 @@ public class PlayPanel : MonoBehaviour
     private float remainExp = 0;
     private float level = 1;
     private int lastWaveIndex;
- 
+
+    private int countWavePass = 0;
 
 
     public float updateInterval = 0.5f;
@@ -83,11 +84,26 @@ public class PlayPanel : MonoBehaviour
         }
     }
 
+    private void WinMap()
+    {
+        countWavePass = 0;
+        int mapUnlocked = DataPlayer.alldata.mapUnlocked;
+        mapUnlocked++;
+        DataPlayer.SetMapUnlockedValue(mapUnlocked);
+        UIManager.Instance.ShowWinPanel();
+    }    
     private void OnWaveEnd(IMessage mes)
     {
+        countWavePass++;
         UIManager.Instance.ShowClearImage();
 
         var waveIndex = (int)mes.Data;
+        Debug.Log("Count Wave Pass = " + countWavePass);
+        if(countWavePass == MapManager.Instance._mapData.waveIds.Count)
+        {
+            WinMap();
+            return;
+        }    
         //Time.timeScale = 0f;
         var mapIndex = MapManager.Instance.GetCurrentMapIndex() + 1;
         var expConfig = listExps.Find(e => e.wave == waveIndex && e.level == mapIndex);

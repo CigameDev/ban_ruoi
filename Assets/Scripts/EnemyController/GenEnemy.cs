@@ -136,6 +136,7 @@ public class GenEnemy : MonoBehaviour
 
 	public void CallSetupEnemy()
 	{
+		
 		UIManager.Instance.ShowWaveCount(waveCount +1,_listWavesInMap.Count);
 		genEnemys = base.transform.root.GetComponentsInChildren<GenEnemy>();
 		/*if (PlayerPrefs.GetInt("Mode") == 0)

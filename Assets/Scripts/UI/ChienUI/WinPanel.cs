@@ -8,7 +8,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-public class WinPanel : MonoBehaviour
+public class WinPanel : PopupBase
 {
     [SerializeField] Button continueButton;
     [SerializeField] TextMeshProUGUI waveText;

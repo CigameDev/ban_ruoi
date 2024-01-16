@@ -7,6 +7,13 @@ public class HealthManager : MonoBehaviour
 {
 	public ImmortalManager immortalManager;
 	public FlickerManager flickerManager;
+	private bool canTakeDamage = true;
+	public bool CanTakeDamage
+	{
+		get { return canTakeDamage; }
+		set { canTakeDamage = value; }
+	} 
+		
 
 	/// <summary>
 	/// The Damageable object
@@ -83,7 +90,8 @@ public class HealthManager : MonoBehaviour
 					flickerManager.TriggerFlicker(timeFlicker);
 				}	
 			}	
-		}	
+		}
+		
 		HealthChangeInfo info;
 		configuration.TakeDamage(damageValue, alignment, out info);
 		hit?.Invoke(damageResult);

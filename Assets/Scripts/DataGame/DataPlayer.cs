@@ -13,7 +13,7 @@ public static class DataPlayer
         {
             alldata = new AllData
             {
-                allMap = 19,
+                allMap = 3,
                 mapUnlocked = 1,
                 hasMusic = true,
                 hasSoundEffect = true,
