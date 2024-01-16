@@ -42,9 +42,8 @@ public class MenuMapView : PopupBase
 
     private void ShowSelectButton()
     {
-        bool isShow = idPanelCentered <= DataPlayer.alldata.mapUnlocked -1;
+        bool isShow = idPanelCentered <= (DataPlayer.alldata.mapUnlocked -1);
         selectBtn.gameObject.SetActive(isShow);
-
     }    
    
     private void OnClickSelectBtn()

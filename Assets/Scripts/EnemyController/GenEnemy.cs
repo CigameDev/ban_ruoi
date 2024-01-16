@@ -93,6 +93,7 @@ public class GenEnemy : MonoBehaviour
 
         waveCount = Manager.Instance.saveData.waveId;
 
+		Debug.Log(MapManager.Instance._mapData.waveIds.Count + "So wave");
     }
 
 
