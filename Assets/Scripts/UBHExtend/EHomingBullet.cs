@@ -8,7 +8,6 @@ public class EHomingBullet : UbhBullet
 	public bool Left;
 	public bool Right;
 	public float Return;
-	public TrailRenderer trail;
 	private Vector3 curvePointOffset;
 	
 	void Start()

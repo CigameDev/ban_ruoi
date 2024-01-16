@@ -16,6 +16,7 @@ namespace Game02ToolEditor
         [SerializeField] private Button btnEditMap;
         [SerializeField] private Button btnDeleteMap;
         [SerializeField] private Button btnDuplicate;
+        [SerializeField] private Button btnPreview;
         [SerializeField] private bool isPlayMode;
 
         private MapData _map;
@@ -24,7 +25,8 @@ namespace Game02ToolEditor
         {
             btnEditMap.onClick.AddListener(OnEditMapClicked);
             btnDeleteMap.onClick.AddListener(OnDeleteMapClicked);
-            btnDuplicate.onClick.AddListener(OnDuplicate);
+            if(btnDuplicate != null) btnDuplicate.onClick.AddListener(OnDuplicate);
+            if (btnPreview != null) btnPreview.onClick.AddListener(OnPreview);
         }
 
         public void UpdateUI(MapData map)

@@ -1,4 +1,5 @@
 using DG.Tweening;
+using System;
 using System.Collections;
 using UnityEngine;
 
@@ -12,6 +13,15 @@ public class UbhBullet : UbhMonoBehaviour, IDamager
 		get;
 		private set;
 	}
+	public TrailRenderer trail;
+	public TrailRenderer[] trails;
+	public event Action bulletStartMove;
+
+	protected virtual void OnEnable()
+    {
+		trail = GetComponentInChildren<TrailRenderer>();
+		trails = GetComponentsInChildren<TrailRenderer>();
+    }
 
 	protected virtual void OnDisable()
 	{
@@ -31,6 +41,12 @@ public class UbhBullet : UbhMonoBehaviour, IDamager
 		if (!_Shooting)
 		{
 			_Shooting = true;
+			bulletStartMove?.Invoke();
+			if (trail != null) trail.Clear();
+			for(var i = 0; i < trails.Length; i++)
+            {
+				trails[i].Clear();
+            }
 			StartCoroutine(MoveCoroutine(speed, angle, accelSpeed, accelTurn, homing, homingTarget, homingAngleSpeed, wave, waveSpeed, waveRangeSize, pauseAndResume, pauseTime, resumeTime, axisMove));
 		}
 	}
