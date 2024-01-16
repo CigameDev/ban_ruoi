@@ -7,6 +7,7 @@ namespace SpaceShip.Core
 	
 	public interface IBaseUseItemController
 	{
+		public IFindEffectOwner GetFindOwner();
 		bool IsActive { get; set; }
 		string ID { get; }
 		GameObject InstanceObject { get; set; }
@@ -22,6 +23,12 @@ namespace SpaceShip.Core
 		void RefreshData();
 		IBaseUseItemController Clone();
 
+		void Init(IOwnerEffect owner, BaseItem mainItem, SlotInventory slot);
 	}
-	
+
+
+	public interface IFindEffectOwner
+	{
+		public IOwnerEffect GetOwner();
+	}
 }

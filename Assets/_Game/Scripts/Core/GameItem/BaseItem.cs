@@ -9,7 +9,6 @@ namespace SpaceShip.Core
 	[CreateAssetMenu(menuName = "Game Item SO/Base Item",fileName = "BaseItem.asset",order = 0)]
 	public class BaseItem : BaseAbstractItem
 	{
-		public CategoryItem category;
 		public int rank;
 		public int weightInventory;
 		public virtual IExtendData Data => new ItemInstance()

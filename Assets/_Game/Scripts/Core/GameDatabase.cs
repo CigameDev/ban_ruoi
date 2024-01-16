@@ -56,13 +56,16 @@ namespace SpaceShip.Core
                 });   
             }
         }
-        public T GetItem<T>(string item, string category) where T : BaseAbstractItem
+        public T GetItem<T>(string item, string category = "") where T : BaseAbstractItem
         {
-            for (int i = 0; i < categories.Count; i++)
+            if (!string.IsNullOrWhiteSpace(category))
             {
-                if (categories[i].ID == category)
+                for (int i = 0; i < categories.Count; i++)
                 {
-                    return (T) categoryAndItems[i].items.FirstOrDefault(x => x.ID == item);
+                    if (categories[i].ID == category)
+                    {
+                        return (T) categoryAndItems[i].items.FirstOrDefault(x => x is T && x.ID == item);
+                    }
                 }
             }
             return (T)(items.FirstOrDefault(x => x.ID == item && x is T));

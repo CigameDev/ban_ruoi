@@ -17,6 +17,11 @@ public class StatModifier
 		Source = source;
 		statType = sType;
 	}
+
+	public StatModifier Clone()
+	{
+		return new StatModifier(Value,Type,statType,null);
+	}
 }
 
 public enum StatModType
