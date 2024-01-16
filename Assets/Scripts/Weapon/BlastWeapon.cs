@@ -18,10 +18,17 @@ public class BlastWeapon : BaseWeapon, IWeapon
 
     private bool canBlast = true;
 
+    private CharacterStatComponent planeStatComp;
+
     void Start()
     {
         SetEvents();
         settings = GameServiceManager.Instance.weaponSettings;
+        planeStatComp = PlaneController.Instance.GetComponent<CharacterStatComponent>(); // apply stat damage base and multiply
+        UpdateBaseStats(planeStatComp);
+        weaponStats.RemoveAllBuff();
+        weaponStats.AddBuff(settings.blastStatModifiers);
+
     }
 
     void OnEnable()
@@ -63,11 +70,7 @@ public class BlastWeapon : BaseWeapon, IWeapon
         var blastEffect = blastObj.GetComponent<BlastEffect>();
         blastEffect.SetWeaponEffect(weaponEffect);
         blastEffect.SetEffectRadius(settings.blastRadius);
-        var planeStatComp = PlaneController.Instance.GetComponent<CharacterStatComponent>(); // apply stat damage base and multiply
-        UpdateBaseStats(planeStatComp);
-        weaponStats.RemoveAllBuff();
-        weaponStats.AddBuff(settings.blastStatModifiers);
-
+        
         var dmg = weaponStats.GetStatValue(StatType.damage);
 
         blastEffect.SetPower(dmg);

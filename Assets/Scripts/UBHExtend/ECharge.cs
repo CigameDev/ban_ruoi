@@ -1,4 +1,5 @@
 using DG.Tweening;
+using Spine.Unity.Examples;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -21,6 +22,8 @@ public class ECharge : UbhLinearShot
 	private bool _Charging;
 
 	private bool stillAim;
+
+	private SkeletonGhost skeletonGhost;
 
 	protected override void Awake()
 	{
@@ -108,6 +111,8 @@ public class ECharge : UbhLinearShot
 
 	private void Charge()
     {
+		LoadSkeletonGhost();
+		skeletonGhost.enabled = true;
 		StartCoroutine(ChargeCoroutine());
 		countShot++;
 	}
@@ -162,6 +167,11 @@ public class ECharge : UbhLinearShot
 				yield return 0;
 			}
 		}
-		
+		skeletonGhost.enabled = false;
 	}
+
+	private void LoadSkeletonGhost()
+    {
+		if (skeletonGhost == null) skeletonGhost = UbhUtil.FindInParents<SkeletonGhost>(gameObject);
+    }
 }

@@ -140,7 +140,6 @@ public class ShotLaserSweep : UbhBaseShot
 				{
 					while (Mathf.Abs(angle - start) <= endValue)
 					{
-						Debug.Log($"endValue count{countShot} {endValue} {Mathf.Abs(angle - start)}");
 						angle -= selfTimeCount;
 						ShotCtrl.transform.SetEulerAnglesZ(angle + 180);
 						enemyTransform.SetEulerAnglesZ(angle);
@@ -151,7 +150,6 @@ public class ShotLaserSweep : UbhBaseShot
                 {
 					while (Mathf.Abs(angle - start) <= endValue)
 					{
-						Debug.Log($"endValue {endValue} {Mathf.Abs(angle - start)} {angle} {start}");
 						angle += selfTimeCount;
 						ShotCtrl.transform.SetEulerAnglesZ(angle + 180);
 						enemyTransform.SetEulerAnglesZ(angle);

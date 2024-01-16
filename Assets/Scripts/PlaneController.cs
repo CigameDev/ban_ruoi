@@ -145,14 +145,7 @@ public class PlaneController : MonoBehaviour, IDamager
 	private void Start()
 	{
 		StartCoroutine("ApplySettings");
-		Vector3 vector = Camera.main.ScreenToWorldPoint(new Vector3(Screen.height, 0f, 0f));
-		float x = vector.x;
-		Vector3 vector2 = Camera.main.ScreenToWorldPoint(new Vector3(0f, 0f, 0f));
-		height = x - vector2.x;
-		Vector3 vector3 = Camera.main.ScreenToWorldPoint(new Vector3(Screen.width, 0f, 0f));
-		float x2 = vector3.x;
-		Vector3 vector4 = Camera.main.ScreenToWorldPoint(new Vector3(0f, 0f, 0f));
-		width = x2 - vector4.x;
+		UpdatePlayZone();
 		genEnemy = GameObject.FindGameObjectWithTag("GenEnemy");
 		//UpdateAtkPartern(PlaneAttackPartern.Twist);
 		animState = animController.AnimationState;
@@ -162,6 +155,18 @@ public class PlaneController : MonoBehaviour, IDamager
 		healthManager.died += OnDie;
 		healthManager.Init(characterStats);
 		
+	}
+
+	public void UpdatePlayZone()
+    {
+		Vector3 vector = Camera.main.ScreenToWorldPoint(new Vector3(Screen.height, 0f, 0f));
+		float x = vector.x;
+		Vector3 vector2 = Camera.main.ScreenToWorldPoint(new Vector3(0f, 0f, 0f));
+		height = x - vector2.x;
+		Vector3 vector3 = Camera.main.ScreenToWorldPoint(new Vector3(Screen.width, 0f, 0f));
+		float x2 = vector3.x;
+		Vector3 vector4 = Camera.main.ScreenToWorldPoint(new Vector3(0f, 0f, 0f));
+		width = x2 - vector4.x;
 	}
 
     private void OnEnable()
@@ -690,6 +695,7 @@ public class PlaneController : MonoBehaviour, IDamager
 		{
 			Manager.Instance.saveData.hp = healthManager.configuration.currentHealth;
 		}
+		hPPlaneManager.SetValueHealthBar(healthManager.configuration.currentHealth / healthManager.configuration.maxHealth);
 	}
 
 	public void Reset()
