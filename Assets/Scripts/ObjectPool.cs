@@ -20,6 +20,15 @@ public sealed class ObjectPool : MonoBehaviour
 
 		public GameObject prefab;
 	}
+	
+	[Serializable]
+	public class WarmupPool
+	{
+		private string Label => (prefab?.gameObject?.name ?? "Empty") + $" - {size}";
+		public int size;
+
+		public GameObject prefab;
+	}
 
 	private static ObjectPool _instance;
 
@@ -33,8 +42,11 @@ public sealed class ObjectPool : MonoBehaviour
 
 	[ListDrawerSettings(ShowIndexLabels = true, ListElementLabelName = "Label")]
 	public StartupPool[] startupPools;
+	[ListDrawerSettings(ShowIndexLabels = true, ListElementLabelName = "Label")]
+	public WarmupPool[] warmupPools;
 
 	private bool startupPoolsCreated;
+	private bool warmupPoolsCreated;
 
 	public static ObjectPool instance
 	{
@@ -64,6 +76,7 @@ public sealed class ObjectPool : MonoBehaviour
 		if (startupPoolMode == StartupPoolMode.Awake)
 		{
 			CreateStartupPools();
+			CreateWarmupPools();
 		}
 	}
 
@@ -88,6 +101,23 @@ public sealed class ObjectPool : MonoBehaviour
 			for (int i = 0; i < array.Length; i++)
 			{
 				CreatePool(array[i].prefab, array[i].size);
+			}
+		}
+	}
+	
+	public static void CreateWarmupPools()
+	{
+		if (instance.warmupPoolsCreated)
+		{
+			return;
+		}
+		instance.warmupPoolsCreated = true;
+		WarmupPool[] array = instance.warmupPools;
+		if (array != null && array.Length > 0)
+		{
+			for (int i = 0; i < array.Length; i++)
+			{
+				CreatePoolWarmup(array[i].prefab, array[i].size);
 			}
 		}
 	}
@@ -120,6 +150,31 @@ public sealed class ObjectPool : MonoBehaviour
 		}
 	}
 
+	
+	public static void CreatePoolWarmup(GameObject prefab, int initialPoolSize)
+	{
+		if (!(prefab != null) || instance.pooledObjects.ContainsKey(prefab))
+		{
+			return;
+		}
+		List<GameObject> list = new List<GameObject>();
+		instance.pooledObjects.Add(prefab, list);
+		if (initialPoolSize > 0)
+		{
+			bool activeSelf = prefab.activeSelf;
+			prefab.SetActive(value: false);
+			Transform transform = instance.transform;
+			while (list.Count < initialPoolSize)
+			{
+				GameObject gameObject = UnityEngine.Object.Instantiate(prefab);
+				gameObject.transform.parent = transform;
+				gameObject.transform.localPosition = Vector3.one * -1000f;
+				gameObject.SetActive(true);
+				list.Add(gameObject);
+			}
+			prefab.SetActive(activeSelf);
+		}
+	}
 	public static T Spawn<T>(T prefab, Transform parent, Vector3 position, Quaternion rotation) where T : Component
 	{
 		return Spawn(prefab.gameObject, parent, position, rotation).GetComponent<T>();

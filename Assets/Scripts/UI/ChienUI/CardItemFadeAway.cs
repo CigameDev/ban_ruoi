@@ -37,16 +37,16 @@ public class CardItemFadeAway : MonoBehaviour
         });
     }    
 
-    public void SetData(AbilityItem abilityItem)
+    public void SetData(ICardData cardData)
     {
 
-        localizeDes.SetTerm(abilityItem.nameCodeI2 +"_DES");
-        localizeName.SetTerm(abilityItem.nameCodeI2 +"_NAME");
-        iconImage.sprite = abilityItem.imageSprite;
+        localizeDes.SetTerm(cardData.GetNameCodeI2() +"_DES");
+        localizeName.SetTerm(cardData.GetNameCodeI2() +"_NAME");
+        iconImage.sprite = cardData.GetImageSprite();
 
         if (paramsI2Des == null) Debug.LogError("paramsI2Des = null");
 
-        foreach (AbilitiParams abilitiParam in abilityItem.abilitiParams)
+        foreach (AbilitiParams abilitiParam in cardData.GetAbilityParam())
         {
             paramsI2Des.SetParameterValue(abilitiParam.key.ToString(), abilitiParam.valueAbilitiParams.ToString());
         }

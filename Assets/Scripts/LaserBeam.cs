@@ -1,180 +1,203 @@
+using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class LaserBeam : MonoBehaviour
 {
-	[Tooltip("Laser instantiate position")]
-	public Transform rayBeginPos;
+    [Tooltip("Laser instantiate position")]
+    public Transform rayBeginPos;
 
-	[Tooltip("Laser Hit Layer")]
-	public LayerMask enemyHitLayer;
+    [Tooltip("Laser Hit Layer")] public LayerMask enemyHitLayer;
 
-	[Tooltip("Allocate the The Laser Size")]
-	[Range(5f, 50f)]
-	public float maxLaserSize;
+    [Tooltip("Allocate the The Laser Size")] [Range(5f, 50f)]
+    public float maxLaserSize;
 
-	[Range(1f, 20f)]
-	public float laserGlowMultiplier;
+    [Range(1f, 20f)] public float laserGlowMultiplier;
 
-	[Space]
-	[Tooltip("Emitter when laser collide with Enemy/EnemyHitLayer")]
-	public GameObject laserHitEmitter;
+    [Space] [Tooltip("Emitter when laser collide with Enemy/EnemyHitLayer")]
+    public GameObject laserHitEmitter;
 
-	[Tooltip("Emitter when laser start firingr")]
-	public GameObject laserMeltEmitter;
+    [Tooltip("Emitter when laser start firingr")]
+    public GameObject laserMeltEmitter;
 
-	[Tooltip("Laser Damage amount for enemy")]
-	public int laserDamage;
+    [Tooltip("Laser Damage amount for enemy")]
+    public int laserDamage;
 
-	[Tooltip("Laser Firing Duration")]
-	public float rayDuration;
+    [Tooltip("Laser Firing Duration")] public float rayDuration;
 
-	[Tooltip("The Laser Glow Sprite")]
-	public Transform laserGlow;
+    [Tooltip("The Laser Glow Sprite")] public Transform laserGlow;
 
-	[Tooltip("The Launcher Sprite")]
-	public GameObject launcher;
+    [Tooltip("The Launcher Sprite")] public GameObject launcher;
 
-	private bool laserOn;
+    private bool laserOn;
 
-	private LineRenderer lineRenderer;
+    private LineRenderer lineRenderer;
 
-	private Animator theAnimator;
+    private Animator theAnimator;
 
-	private float length;
+    private float length;
 
-	private float lerpTime = 1f;
+    private float lerpTime = 1f;
 
-	private float currentLerpTime;
+    private float currentLerpTime;
 
-	private GameObject hitParticle;
+    private GameObject hitParticle;
 
-	private GameObject meltParticle;
+    private GameObject meltParticle;
 
-	private Vector2 endPos;
+    private Vector2 endPos;
 
-	private bool canFire = true;
+    private bool canFire = true;
 
-	public float power;
+    public float power;
 
-	public GameObject Eff;
+    public GameObject Eff;
 
-	public WeaponEffect weaponEffect;
+    public WeaponEffect weaponEffect;
 
 	public CharacterStatComponent owner;
+    private float dmgMultiply;
 
-	private float dmgMultiply;
+    private Vector2 direction;
 
-	private Vector2 direction;
+    private float hitDuration;
 
-	private float hitDuration;
+    public bool hideLineRenderer;
 
-	public bool hideLineRenderer;
+    private List<int> listHit = new();
 
-	private List<int> listHit = new();
+    private bool isEnemy;
+    private bool isPlayer;
 
-	private void Start()
-	{
-		AppySettings();
-		laserGlow.gameObject.SetActive(value: false);
-		lineRenderer = GetComponent<LineRenderer>();
-		lineRenderer.enabled = false;
-		lineRenderer.sortingOrder = 5;
+    private UbhBullet _bullet;
+
+    public float laserWidthSize = 0.6f;
+    public float cooldownHit = 0.5f;
+
+    private void Start()
+    {
+        AppySettings();
+        laserGlow.gameObject.SetActive(value: false);
+        lineRenderer = GetComponent<LineRenderer>();
+        lineRenderer.enabled = false;
+        lineRenderer.sortingOrder = 5;
         theAnimator = GetComponent<Animator>();
-		power = dmgMultiply * Manager.Instance.baseDamage;
-	}
+        power = dmgMultiply * Manager.Instance.baseDamage;
+    }
+
+
+    public void UpdateOwner()
+    {
+        _bullet = GetComponent<UbhBullet>();
+        isEnemy = base.transform.parent.tag.Equals("Enemy");
+        isPlayer = base.transform.parent.tag.Equals("Player");
+    }
 
     public void actvieLaser()
-	{
-		if ((bool)Eff)
-		{
-			Eff.SetActive(value: true);
-		}
-		laserOn = true;
-		listHit.Clear();
-		Invoke("deactiveLaser", rayDuration);
-	}
+    {
+        if ((bool)Eff)
+        {
+            Eff.SetActive(value: true);
+        }
 
-	private void deactiveLaser()
-	{
-		if (base.transform.parent.tag.Equals("Enemy"))
-		{
-			theAnimator.SetBool("startLaser", value: false);
-			laserOn = false;
-		}
-		if ((bool)Eff)
-		{
-			Eff.SetActive(value: false);
-		}
-	}
+        laserOn = true;
+        listHit.Clear();
+        _bullet.noLife = true;
+        _bullet.OnShot?.Invoke();
+        Invoke("deactiveLaser", rayDuration);
+    }
 
-	private void Update()
-	{
-		FireLaser();
-		if (laserOn)
-		{
-			float distance = maxLaserSize;
-			direction = default(Vector2);
-			if (base.transform.parent.tag.Equals("Enemy"))
-			{
-				Vector3 position = rayBeginPos.position;
-				float x = position.x;
-				Vector3 position2 = base.transform.position;
-				endPos = new Vector2(x, position2.y - maxLaserSize);
-				direction = Vector2.down;
-				direction = transform.up;
-				endPos = direction * maxLaserSize;
-			}
-			else if (base.transform.parent.tag.Equals("Player"))
-			{
-				Vector3 position3 = rayBeginPos.position;
-				float x2 = position3.x;
-				Vector3 position4 = base.transform.position;
-				endPos = new Vector2(x2, position4.y + maxLaserSize);
-				direction = Vector2.up;
-			}
-			lineRenderer.enabled = true;
-			if (!hideLineRenderer)
-			{
-				lineRenderer.SetPosition(0, transform.position);
-				lineRenderer.SetPosition(1, transform.position + transform.up * 15f);
-			}
-			RaycastHit2D[] hits = Physics2D.RaycastAll(rayBeginPos.position, direction, distance, enemyHitLayer);
-			
-			if (meltParticle == null)
-			{
-				meltParticle = UnityEngine.Object.Instantiate(laserMeltEmitter, rayBeginPos.position, Quaternion.identity);
-				meltParticle.transform.parent = base.transform;
-			}
-			for (var i = 0; i <  hits.Length; i++) {
-				var hit = hits[i];
-				if (hit.collider != null && CheckCanHit(hit.collider))
-				{
-					hitDuration += Time.deltaTime;
-					if (!hit.collider.tag.Equals("Edge"))
-					{
-						if (!hideLineRenderer)
-						{
-							/*lineRenderer.SetPosition(0, transform.position);
-							lineRenderer.SetPosition(1, hit.point);*/
-						}
-						Vector3 vector = Camera.main.ScreenToWorldPoint(new Vector3(Screen.height, 0f, 0f));
-						float x3 = vector.x;
-						Vector3 vector2 = Camera.main.ScreenToWorldPoint(new Vector3(0f, 0f, 0f));
-						float num = x3 - vector2.x;
-						hit = laserColGlow(hit, Vector2.Distance(hit.point, rayBeginPos.position) * 4f);
-						if (hitParticle == null)
-						{
-							hitParticle = UnityEngine.Object.Instantiate(laserHitEmitter, hit.point, Quaternion.identity, base.transform);
-						}
-						if (hitParticle != null)
-						{
-							hitParticle.transform.position = hit.point;
-						}
-						if (hit.collider.tag.Equals("Player"))
-						{
+    private void deactiveLaser()
+    {
+        if (isEnemy)
+        {
+            theAnimator.SetBool("startLaser", value: false);
+            laserOn = false;
+        }
 
-							if (hitDuration >= 0.1)
+        if ((bool)Eff)
+        {
+            Eff.SetActive(value: false);
+        }
+    }
+    private void Update()
+    {
+        FireLaser();
+        if (laserOn)
+        {
+            float distance = maxLaserSize;
+            direction = default(Vector2);
+            if (isEnemy)
+            {
+                Vector3 position = rayBeginPos.position;
+                float x = position.x;
+                Vector3 position2 = base.transform.position;
+                endPos = new Vector2(x, position2.y - maxLaserSize);
+                direction = Vector2.down;
+                direction = transform.up;
+                endPos = direction * maxLaserSize;
+            }
+            else if (isPlayer)
+            {
+                Vector3 position3 = rayBeginPos.position;
+                float x2 = position3.x;
+                Vector3 position4 = base.transform.position;
+                endPos = new Vector2(x2, position4.y + maxLaserSize);
+                direction = Vector2.up;
+            }
+
+            lineRenderer.enabled = true;
+            if (!hideLineRenderer)
+            {
+                lineRenderer.SetPosition(0, transform.position);
+                lineRenderer.SetPosition(1, transform.position + transform.up * 15f);
+            }
+
+            // RaycastHit2D[] hits = Physics2D.RaycastAll(rayBeginPos.position, direction, distance, enemyHitLayer);
+            RaycastHit2D[] hits = Physics2D.CircleCastAll(rayBeginPos.position, (laserWidthSize/2f) * transform.lossyScale.x,
+                direction, distance, enemyHitLayer);
+            if (meltParticle == null)
+            {
+                meltParticle =
+                    UnityEngine.Object.Instantiate(laserMeltEmitter, rayBeginPos.position, Quaternion.identity);
+                meltParticle.transform.parent = base.transform;
+            }
+
+            for (var i = 0; i < hits.Length; i++)
+            {
+                var hit = hits[i];
+                if (hit.collider != null && CheckCanHit(hit.collider))
+                {
+                    // hitDuration += Time.deltaTime;
+                    if (!hit.collider.tag.Equals("Edge"))
+                    {
+                        if (!hideLineRenderer)
+                        {
+                            /*lineRenderer.SetPosition(0, transform.position);
+                            lineRenderer.SetPosition(1, hit.point);*/
+                        }
+
+                        Vector3 vector = Camera.main.ScreenToWorldPoint(new Vector3(Screen.height, 0f, 0f));
+                        float x3 = vector.x;
+                        Vector3 vector2 = Camera.main.ScreenToWorldPoint(new Vector3(0f, 0f, 0f));
+                        float num = x3 - vector2.x;
+                        hit = laserColGlow(hit, Vector2.Distance(hit.point, rayBeginPos.position) * 4f);
+                        if (hitParticle == null)
+                        {
+                            hitParticle = UnityEngine.Object.Instantiate(laserHitEmitter, hit.point,
+                                Quaternion.identity, base.transform);
+                        }
+
+                        if (hitParticle != null)
+                        {
+                            hitParticle.transform.position = hit.point;
+                        }
+
+                        if (hit.collider.tag.Equals("Player"))
+                        {
+                            PlaneController.Instance.OnHit(power);
+                            /*if (hitDuration >= 0.1)
 							{
 								hitDuration = 0;
 								var damageResult = DamageCalculator.DamageCalculation(owner, hit.collider.gameObject.GetComponent<CharacterStatComponent>());
@@ -184,11 +207,12 @@ public class LaserBeam : MonoBehaviour
 									healthManager.TakeDamage(damageResult.damageAmount, transform.position, owner.alignmentProvider, damageResult);
 								}
 								listHit.Add(PlaneController.Instance.gameObject.GetInstanceID());
-							}
-						}
-						else if (hit.collider.tag.Equals("Enemy"))
-						{
-							var damageResult = DamageCalculator.DamageCalculation(owner, hit.collider.gameObject.GetComponent<CharacterStatComponent>());
+							}*/
+                        }
+                        else if (hit.collider.tag.Equals("Enemy"))
+                        {
+                            _bullet.HitTarget(hit.collider.GetComponent<EnemyController>());
+                            /*var damageResult = DamageCalculator.DamageCalculation(owner, hit.collider.gameObject.GetComponent<CharacterStatComponent>());
 							var healthManager = hit.collider.GetComponent<HealthManager>();
 							if (healthManager != null)
 							{
@@ -196,161 +220,200 @@ public class LaserBeam : MonoBehaviour
 							}
 							var enemyDmgEffect = hit.collider.GetComponent<DamageEffectManager>();
 							if(enemyDmgEffect != null) enemyDmgEffect.TakeEffect(weaponEffect, owner, hit.point);
-							listHit.Add(hit.collider.gameObject.GetInstanceID());
-						}
-					}
-				}
-				else
-				{
-					if (hitParticle != null)
-					{
-						UnityEngine.Object.Destroy(hitParticle);
-					}
-					float num2 = _lerpLaser();
-					Vector2 v = Vector2.Lerp(rayBeginPos.position, endPos, num2 * 3f);
-					if (!hideLineRenderer)
-					{
-						lineRenderer.SetPosition(0, rayBeginPos.position);
-						lineRenderer.SetPosition(1, v);
-					}
-					laserNotColGlow();
-				}
-			}
-		}
-		else if (!laserOn)
-		{
-			if (hitParticle != null)
-			{
-				UnityEngine.Object.Destroy(hitParticle);
-			}
-			if (meltParticle != null)
-			{
-				UnityEngine.Object.Destroy(meltParticle);
-			}
-			turnOfLaser();
-			laserGlow.gameObject.SetActive(value: false);
-		}
-	}
+							listHit.Add(hit.collider.gameObject.GetInstanceID());*/
+                        }
+                    }
+                }
+                else
+                {
+                    if (hitParticle != null)
+                    {
+                        UnityEngine.Object.Destroy(hitParticle);
+                    }
 
-	private void laserNotColGlow()
-	{
-		if (!laserGlow.gameObject.activeInHierarchy)
-		{
-			//laserGlow.gameObject.SetActive(value: true);
-		}
-		float t = _lerpLaser();
-		float b = endPos.y + maxLaserSize * laserGlowMultiplier;
-		Vector3 localScale = laserGlow.localScale;
-		float y = Mathf.Lerp(localScale.y, b, t);
-		Transform transform = laserGlow;
-		Vector3 localScale2 = laserGlow.localScale;
-		transform.localScale = new Vector2(localScale2.x, y);
-	}
+                    float num2 = _lerpLaser();
+                    Vector2 v = Vector2.Lerp(rayBeginPos.position, endPos, num2 * 3f);
+                    if (!hideLineRenderer)
+                    {
+                        lineRenderer.SetPosition(0, rayBeginPos.position);
+                        lineRenderer.SetPosition(1, v);
+                    }
 
-	private void FireLaser()
-	{
-		if (canFire)
-		{
-			theAnimator.SetBool("startLaser", value: true);
-			canFire = false;
-			actvieLaser();
-			Invoke("enableFiring", rayDuration + 2f);
-		}
-	}
+                    laserNotColGlow();
+                }
+            }
+        }
+        else if (!laserOn)
+        {
+            if (hitParticle != null)
+            {
+                UnityEngine.Object.Destroy(hitParticle);
+            }
 
-	private RaycastHit2D laserColGlow(RaycastHit2D hit, float distance)
-	{
-		if (!laserGlow.gameObject.activeInHierarchy)
-		{
-			//laserGlow.gameObject.SetActive(value: true);
-		}
-		Transform transform = laserGlow;
-		Vector3 localScale = laserGlow.localScale;
-		transform.localScale = new Vector2(localScale.x, distance);
-		return hit;
-	}
+            if (meltParticle != null)
+            {
+                UnityEngine.Object.Destroy(meltParticle);
+            }
 
-	private float _lerpLaser()
-	{
-		currentLerpTime += Time.deltaTime;
-		if (currentLerpTime > lerpTime)
-		{
-			currentLerpTime = lerpTime;
-		}
-		return currentLerpTime / lerpTime;
-	}
+            turnOfLaser();
+            laserGlow.gameObject.SetActive(value: false);
+        }
+    }
+    
 
-	private void enableFiring()
-	{
-		canFire = true;
-	}
+    
 
-	private void turnOfLaser()
-	{
-		Vector2 b = lineRenderer.GetPosition(0);
-		Vector2 a = lineRenderer.GetPosition(1);
-		length = (a - b).magnitude;
-		float t = _lerpLaser();
-		Vector2 v = Vector2.Lerp(a, b, t);
-		if (length > 0.3f)
-		{
-			lineRenderer.SetPosition(1, v);
-			return;
-		}
-		lineRenderer.enabled = false;
-		currentLerpTime = 0f;
-		listHit.Clear();
-	}
-
-	public void Reset()
-	{
-		if (hitParticle != null)
-		{
-			UnityEngine.Object.Destroy(hitParticle);
-		}
-		if (meltParticle != null)
-		{
-			UnityEngine.Object.Destroy(meltParticle);
-		}
-		//turnOfLaser();
-		laserGlow.gameObject.SetActive(value: false);
-		SetLauncherActive(false);
-	}
-
-	public void SetWeaponEffect(WeaponEffect effect)
+    private void laserNotColGlow()
     {
-		weaponEffect = effect;
+        if (!laserGlow.gameObject.activeInHierarchy)
+        {
+            //laserGlow.gameObject.SetActive(value: true);
+        }
+
+        float t = _lerpLaser();
+        float b = endPos.y + maxLaserSize * laserGlowMultiplier;
+        Vector3 localScale = laserGlow.localScale;
+        float y = Mathf.Lerp(localScale.y, b, t);
+        Transform transform = laserGlow;
+        Vector3 localScale2 = laserGlow.localScale;
+        transform.localScale = new Vector2(localScale2.x, y);
     }
 
-	public void SetLauncherActive(bool active)
+    private void FireLaser()
     {
-		if (launcher == null) return;
-		launcher.SetActive(active);
-	}
+        if (canFire)
+        {
+            theAnimator.SetBool("startLaser", value: true);
+            canFire = false;
+            actvieLaser();
+            Invoke("enableFiring", rayDuration + 2f);
+        }
+    }
 
-	private void AppySettings()
+    private RaycastHit2D laserColGlow(RaycastHit2D hit, float distance)
     {
-		var settings = GameServiceManager.Instance.weaponSettings;
-		dmgMultiply = settings.laserDmgMultiply;
+        if (!laserGlow.gameObject.activeInHierarchy)
+        {
+            //laserGlow.gameObject.SetActive(value: true);
+        }
+
+        Transform transform = laserGlow;
+        Vector3 localScale = laserGlow.localScale;
+        transform.localScale = new Vector2(localScale.x, distance);
+        return hit;
+    }
+
+    private float _lerpLaser()
+    {
+        currentLerpTime += Time.deltaTime;
+        if (currentLerpTime > lerpTime)
+        {
+            currentLerpTime = lerpTime;
+        }
+
+        return currentLerpTime / lerpTime;
+    }
+
+    private void enableFiring()
+    {
+        canFire = true;
+    }
+
+    private void turnOfLaser()
+    {
+        Vector2 b = lineRenderer.GetPosition(0);
+        Vector2 a = lineRenderer.GetPosition(1);
+        length = (a - b).magnitude;
+        float t = _lerpLaser();
+        Vector2 v = Vector2.Lerp(a, b, t);
+        if (length > 0.3f)
+        {
+            lineRenderer.SetPosition(1, v);
+            return;
+        }
+
+        lineRenderer.enabled = false;
+        currentLerpTime = 0f;
+    }
+
+    public void Reset()
+    {
+        if (hitParticle != null)
+        {
+            UnityEngine.Object.Destroy(hitParticle);
+        }
+
+        if (meltParticle != null)
+        {
+            UnityEngine.Object.Destroy(meltParticle);
+        }
+
+        //turnOfLaser();
+        laserGlow.gameObject.SetActive(value: false);
+        SetLauncherActive(false);
+    }
+
+    private void OnDisable()
+    {
+        memoryHitTarget.Clear();
+    }
+
+    public void SetWeaponEffect(WeaponEffect effect)
+    {
+        weaponEffect = effect;
+    }
+
+    public void SetLauncherActive(bool active)
+    {
+        if (launcher == null) return;
+        launcher.SetActive(active);
+    }
+
+    private void AppySettings()
+    {
+        var settings = GameServiceManager.Instance.weaponSettings;
+        dmgMultiply = settings.laserDmgMultiply;
     }
 
     private void OnDrawGizmos()
     {
-		Gizmos.DrawLine(transform.position, direction);
-	}
-
-	public void UpdatePower(float dmg)
-    {
-		power = dmg;
+        Gizmos.DrawLine(transform.position, direction);
     }
 
-	private bool CheckCanHit(Collider2D collider)
+    public void UpdatePower(float dmg)
     {
-		var hitId = collider.gameObject.GetInstanceID();
-		var foundIndex = listHit.FindIndex(h => h == hitId);
-		return foundIndex == -1;
-	}
+        UpdateOwner();
+        power = dmg;
+    }
 
+    private bool CheckCanHit(Collider2D collider)
+    {
+        // var hitId = collider.gameObject.GetInstanceID();
+        // var foundIndex = listHit.FindIndex(h => h == hitId);
+        // return foundIndex == -1;
+        
+        var hitId = collider.gameObject.GetInstanceID();
+        float prevTime = Time.time;
+        if (!memoryHitTarget.Keys.Contains(hitId))
+        {
+            memoryHitTarget.Add(hitId,Time.time);
+            return true;
+        }
+        else
+        {
+            prevTime = memoryHitTarget[hitId];
+            if (Time.time - prevTime >= cooldownHit)
+            {
+                memoryHitTarget[hitId] = Time.time;
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private Dictionary<int, float> memoryHitTarget = new Dictionary<int, float>();
+    
 	public void SetOwner(CharacterStatComponent _owner)
     {
 		owner = _owner;

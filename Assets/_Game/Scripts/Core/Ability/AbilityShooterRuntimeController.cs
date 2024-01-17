@@ -420,11 +420,6 @@ namespace SpaceShip.Core
 
         private void OnBulletReady(UbhBullet bullet)
         {
-            if (bullet.TryGetComponent<LaserBeam>(out var beam))
-            {
-                beam.debugId = "test";
-            }
-
             foreach (var b in bulletBehaviors)
             {
                 bullet.AddBulletBehavior(b.Clone());

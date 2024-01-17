@@ -2,198 +2,321 @@ using com.ootii.Messages;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
+using Ilumisoft.VisualStateMachine;
+using Sirenix.OdinInspector;
 using UnityEngine;
+using UnityEngine.Events;
 
 [AddComponentMenu("UniBulletHell/Controller/Shot Controller")]
 public class UbhShotCtrl : UbhMonoBehaviour
 {
-	[Serializable]
-	public class ShotInfo
-	{
-		public UbhBaseShot _ShotObj;
+    [Serializable]
+    public class ShotInfo
+    {
+        public UbhBaseShot _ShotObj;
 
-		public float _AfterDelay;
-	}
+        [MinValue(0.02f)] public float _AfterDelay;
 
-	public UbhUtil.AXIS _AxisMove;
+        public bool isEnable = true;
+    }
 
-	public bool _StartOnAwake = true;
+    public UbhUtil.AXIS _AxisMove;
 
-	public float _StartOnAwakeDelay = 1f;
+    public bool _StartOnAwake = true;
 
-	public bool _Loop = true;
+    public float _StartOnAwakeDelay = 1f;
 
-	public bool _AtRandom;
+    public bool _Loop = true;
 
-	public List<ShotInfo> _ShotList = new List<ShotInfo>();
+    public bool _AtRandom;
 
-	private bool _Shooting;
+    public List<ShotInfo> _ShotList = new List<ShotInfo>();
 
-	public int weight;
+    private bool _Shooting;
 
-	public PhaseName phase;
+    public int weight;
 
-	public int atkParternId;
+    public PhaseName phase;
 
-	public BossAtkPartern bossAtkPartern;
+    public int atkParternId;
 
-	public bool allowShot;
+    public BossAtkPartern bossAtkPartern;
 
-	public bool isEnemy;
+    public bool allowShot;
 
-	public float power;
+    public bool isEnemy;
 
+    public bool isCalculateDamage = false;
+    public float power;
 	public CharacterStatComponent owner;
+    public float multiDamage = 1;
 
-	[SerializeField] GameObject muzzleVfx;
-	[SerializeField] Transform muzzleSpawnPos;
-	private IEnumerator Start()
-	{
-		if (_StartOnAwake)
-		{
-			if (0f < _StartOnAwakeDelay)
-			{
-				yield return StartCoroutine(UbhUtil.WaitForSeconds(_StartOnAwakeDelay));
-			}
-			StartShotRoutine();
-		}
-		if (atkParternId < 0)
+    public float Power
+    {
+        get => power * multiDamage;
+        set
         {
-			allowShot = true;
+            power = value;
+            foreach (var s in _ShotList)
+            {
+                if (s._ShotObj != null)
+                {
+                    s._ShotObj.damage = Power;
+                }
+            }
+        }
+    }
+
+    public StateMachine stateMachine;
+
+    public UnityAction<UbhShotCtrl, UbhBullet> OnBulletReady;
+
+    [SerializeField] GameObject muzzleVfx;
+    [SerializeField] Transform muzzleSpawnPos;
+
+    private IEnumerator Start()
+    {
+        if (_StartOnAwake)
+        {
+            if (0f < _StartOnAwakeDelay)
+            {
+                yield return StartCoroutine(UbhUtil.WaitForSeconds(_StartOnAwakeDelay));
+            }
+
+            StartShotRoutine();
+        }
+
+        if (atkParternId < 0)
+        {
+            allowShot = true;
         }
 
 		owner = UbhUtil.FindInParents<CharacterStatComponent>(gameObject);
-	}
+    }
 
-	private void OnDisable()
-	{
-		_Shooting = false;
-	}
+    private void OnEnable()
+    {
+        Power = power;//set power to shot list
+        foreach (var shot in _ShotList)
+        {
+            shot._ShotObj.OnBulletReady += OnBulletReadyForShot;
+        }
+    }
 
-	public void StartShotRoutine()
-	{
-		if(owner == null) owner = UbhUtil.FindInParents<CharacterStatComponent>(gameObject);
-		StartCoroutine(ShotCoroutine());
-	}
+    private void OnDisable()
+    {
+        foreach (var shot in _ShotList)
+        {
+            shot._ShotObj.OnBulletReady -= OnBulletReadyForShot;
+        }
 
-	private IEnumerator ShotCoroutine()
-	{
-		if (_ShotList == null || _ShotList.Count <= 0)
-		{
-			UnityEngine.Debug.LogWarning("Cannot shot because ShotList is not set.");
-			yield break;
-		}
-		bool enableShot = false;
-		for (int i = 0; i < _ShotList.Count; i++)
-		{
-			if (_ShotList[i]._ShotObj != null)
-			{
-				enableShot = true;
-				break;
-			}
-		}
-		bool enableDelay = false;
-		for (int j = 0; j < _ShotList.Count; j++)
-		{
-			if (0f < _ShotList[j]._AfterDelay)
-			{
-				enableDelay = true;
-				break;
-			}
-		}
-		if (!enableShot || !enableDelay)
-		{
-			if (!enableShot)
-			{
-				UnityEngine.Debug.LogWarning("Cannot shot because all ShotObj of ShotList is not set.");
-			}
-			if (!enableDelay)
-			{
-				UnityEngine.Debug.LogWarning("Cannot shot because all AfterDelay of ShotList is zero.");
-			}
-		}
-		else
-		{
-			if (_Shooting)
-			{
-				yield break;
-			}
-			_Shooting = true;
-			List<ShotInfo> tmpShotInfoList = new List<ShotInfo>(_ShotList);
-			int nowIndex = 0;
-			while (true)
-			{
-				if (_AtRandom)
-				{
-					nowIndex = UnityEngine.Random.Range(0, tmpShotInfoList.Count);
-				}
-				if (tmpShotInfoList[nowIndex]._ShotObj != null)
-				{
-					if (GetComponent<Animator>() != null)
-					{
-						GetComponent<Animator>().SetTrigger("isAnim");
-						yield return new WaitForSeconds(0.75f);
-					}
-					tmpShotInfoList[nowIndex]._ShotObj.SetShotCtrl(this);
-					if(!allowShot && bossAtkPartern != null && atkParternId > 0 && !bossAtkPartern.aming)
+        _Shooting = false;
+        StopShotRoutine();
+    }
+
+    private void OnBulletReadyForShot(UbhBullet bullet)
+    {
+        OnBulletReady?.Invoke(this, bullet);
+        // if (isCalculateDamage)
+        // {
+        //     bullet.onBulletHit += OnBulletHitTarget;
+        // }
+    }
+
+    private bool OnBulletHitTarget(IBulletTarget bulletTarget, UbhBullet bullet)
+    {
+        bulletTarget.OnHit(Power);
+        return false; //false meaning no apply power of bullet
+    }
+
+    [Button]
+    public void StartShotRoutine()
+    {
+        StartCoroutine(ShotCoroutine());
+    }
+
+    public void RestartShotCoroutine()
+    {
+        _Shooting = false;
+        StopAllCoroutines();
+        StartCoroutine(ShotCoroutine());
+    }
+    private IEnumerator ShotCoroutine()
+    {
+        if (_ShotList == null || _ShotList.Count <= 0)
+        {
+            UnityEngine.Debug.LogWarning("Cannot shot because ShotList is not set.");
+            yield break;
+        }
+
+        bool enableShot = false;
+        for (int i = 0; i < _ShotList.Count; i++)
+        {
+            if (_ShotList[i]._ShotObj != null && _ShotList[i].isEnable)
+            {
+                enableShot = true;
+                break;
+            }
+        }
+
+        bool enableDelay = false;
+        for (int j = 0; j < _ShotList.Count; j++)
+        {
+            if (0f < _ShotList[j]._AfterDelay && _ShotList[j].isEnable)
+            {
+                enableDelay = true;
+                break;
+            }
+        }
+
+        if (!enableShot || !enableDelay)
+        {
+            if (!enableShot)
+            {
+                UnityEngine.Debug.LogWarning("Cannot shot because all ShotObj of ShotList is not set.");
+            }
+
+            if (!enableDelay)
+            {
+                UnityEngine.Debug.LogWarning("Cannot shot because all AfterDelay of ShotList is zero.");
+            }
+        }
+        else
+        {
+            if (_Shooting)
+            {
+                yield break;
+            }
+
+            _Shooting = true;
+            List<ShotInfo> tmpShotInfoList = new List<ShotInfo>(_ShotList.Where(x => x.isEnable));
+            int nowIndex = 0;
+            while (true)
+            {
+                if (_AtRandom)
+                {
+                    nowIndex = UnityEngine.Random.Range(0, tmpShotInfoList.Count);
+                }
+
+                if (tmpShotInfoList[nowIndex]._ShotObj != null)
+                {
+                    if (GetComponent<Animator>() != null)
                     {
-						if(nowIndex == 0) MessageDispatcher.SendMessage(this, EventsMessages.ON_BOSS_PRE_SHOOTING, bossAtkPartern, 0f);
-						break;
-					} else
+                        GetComponent<Animator>().SetTrigger("isAnim");
+                        yield return new WaitForSeconds(0.75f);
+                    }
+
+                    tmpShotInfoList[nowIndex]._ShotObj.SetShotCtrl(this);
+                    if (!allowShot && bossAtkPartern != null && atkParternId > 0 && !bossAtkPartern.aming)
                     {
-						tmpShotInfoList[nowIndex]._ShotObj.Shot();
-						//if (isEnemy) Debug.Log($"tmpShotInfoList.Count {tmpShotInfoList.Count} {nowIndex} {allowShot}");
-					}
-				}
+                        if (nowIndex == 0)
+                            MessageDispatcher.SendMessage(this, EventsMessages.ON_BOSS_PRE_SHOOTING, bossAtkPartern,
+                                0f);
+                        break;
+                    }
+                    else
+                    {
+                        tmpShotInfoList[nowIndex]._ShotObj.Shot();
+                        //if (isEnemy) Debug.Log($"tmpShotInfoList.Count {tmpShotInfoList.Count} {nowIndex} {allowShot}");
+                    }
+                }
 				var bonusAtkSpeed = owner.GetStatValue(StatType.atkSpeed);
 				if(bonusAtkSpeed < 1)
                 {
 					Debug.Log($"bonusAtkSpeed {bonusAtkSpeed}");
                 }
 				var atkSpeed = tmpShotInfoList[nowIndex]._AfterDelay - (tmpShotInfoList[nowIndex]._AfterDelay * bonusAtkSpeed);
-				if (0f < atkSpeed)
-				{
-					yield return StartCoroutine(UbhUtil.WaitForSeconds(atkSpeed));
-					if (muzzleVfx != null)
-					{
-						muzzleVfx.Spawn(muzzleSpawnPos, muzzleSpawnPos.position);
-					}
-				}
-				if (_AtRandom)
-				{
-					tmpShotInfoList.RemoveAt(nowIndex);
-					if (tmpShotInfoList.Count <= 0)
-					{
-						if (!_Loop)
-						{
-							break;
-						}
-						tmpShotInfoList = new List<ShotInfo>(_ShotList);
-					}
-				}
-				else
-				{
-					if (!_Loop && tmpShotInfoList.Count - 1 <= nowIndex)
-					{
-						allowShot = false;
-						break;
-					}
-					nowIndex = (int)Mathf.Repeat((float)nowIndex + 1f, tmpShotInfoList.Count);
-				}
-			}
-			_Shooting = false;
-		}
-	}
+                if (0f < atkSpeed)
+                {
+                    yield return StartCoroutine(UbhUtil.WaitForSeconds(atkSpeed));
+                    if (muzzleVfx != null)
+                    {
+                        muzzleVfx.Spawn(muzzleSpawnPos, muzzleSpawnPos.position);
+                    }
+                }
 
-	public void StopShotRoutine()
-	{
-		StopAllCoroutines();
-		_Shooting = false;
-	}
+                if (_AtRandom)
+                {
+                    tmpShotInfoList.RemoveAt(nowIndex);
+                    if (tmpShotInfoList.Count <= 0)
+                    {
+                        if (!_Loop)
+                        {
+                            break;
+                        }
 
-	public bool CheckisShooting()
+                        tmpShotInfoList = new List<ShotInfo>(_ShotList);
+                    }
+                }
+                else
+                {
+                    if (!_Loop && tmpShotInfoList.Count - 1 <= nowIndex)
+                    {
+                        allowShot = false;
+                        break;
+                    }
+
+                    nowIndex = (int)Mathf.Repeat((float)nowIndex + 1f, tmpShotInfoList.Count);
+                }
+            }
+
+            _Shooting = false;
+        }
+    }
+
+    public void DoShot()
     {
-		return _Shooting;
+        
+    }
 
-	}
+    public void SetShotAtIndexEnable(int index)
+    {
+        SetStateShotAtIndex(index, true);
+    }
+    
+    public void SetShotAtIndexDisabled(int index)
+    {
+        SetStateShotAtIndex(index, false);
+    }
+    
+    public void SetShotEnable(UbhBaseShot shot)
+    {
+        SetStateShotAtIndex(shot, true);
+    }
+    
+    public void SetShotDisabled(UbhBaseShot shot)
+    {
+        SetStateShotAtIndex(shot, false);
+    }
+
+    public void SetStateShotAtIndex(int index, bool state)
+    {
+        if (_ShotList.Count > index && _ShotList[index]._ShotObj != null)
+        {
+            _ShotList[index].isEnable = state;
+        }
+    }
+
+    public void SetStateShotAtIndex(UbhBaseShot shot, bool state)
+    {
+        foreach (var s in _ShotList)
+        {
+            if (s._ShotObj == shot)
+            {
+                s.isEnable = state;
+            }
+        }
+    }
+
+    public void StopShotRoutine()
+    {
+        StopAllCoroutines();
+        _Shooting = false;
+    }
+
+    public bool CheckisShooting()
+    {
+        return _Shooting;
+    }
 }
