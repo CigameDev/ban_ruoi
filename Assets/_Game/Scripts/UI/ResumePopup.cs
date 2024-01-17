@@ -3,7 +3,6 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using EazyEngine.UI;
-using EazyEngine.UI;
 using Game02ToolEditor;
 using ScriptableObjectArchitecture;
 using Sirenix.OdinInspector;

@@ -11,8 +11,14 @@ using UnityEngine.Serialization;
 namespace SpaceShip.Core
 {
     [CreateAssetMenu]
+    [InitializeOnLoad]
     public class GameDatabase : GlobalConfig<GameDatabase>
     {
+        private void OnEnable()
+        {
+            ReloadData();
+        }
+
         public List<BaseAbstractItem> categories;
         public List<BaseAbstractItem> items;
         public List<CategoryAndItems> categoryAndItems;
@@ -23,6 +29,11 @@ namespace SpaceShip.Core
         {
             items.Clear();
             string[] guids = AssetDatabase.FindAssets("t:" + typeof(BaseAbstractItem).Name);
+            if (guids.Length == items.Count)
+            {
+                Debug.LogWarning("Skip reload because no change about number item");
+                return;
+            }
 
             foreach (string guid in guids)
             {
