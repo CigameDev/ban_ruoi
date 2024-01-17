@@ -2,10 +2,12 @@ using com.ootii.Messages;
 using Spine;
 using Spine.Unity;
 using System.Collections;
+using System.Collections.Generic;
+using SpaceShip.Core;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-public class PlaneController : MonoBehaviour, IDamager
+public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
 {
 	public bool isShield;
 
@@ -180,6 +182,8 @@ public class PlaneController : MonoBehaviour, IDamager
 			healthManager.hit -= OnHited;
 			healthManager.died -= OnDie;
 		}
+
+		RemoveAllEffect();
 		MessageDispatcher.RemoveListener(EventsMessages.ON_ENEMY_DIE, OnEnemyDie);
 	}
 
@@ -827,6 +831,22 @@ public class PlaneController : MonoBehaviour, IDamager
 	public CharacterStatComponent GetOwner()
 	{
 		return characterStats;
+	}
+
+	private List<IBaseUseItemController> effectControllers = new();
+	public void AddUseItemController(IBaseUseItemController controller)
+	{
+		effectControllers.Add(controller);
+		controller.OnStart();
+	}
+
+	private void RemoveAllEffect()
+	{
+		foreach (var effect in effectControllers)
+		{
+			effect.OnDestroy();
+		}
+		effectControllers.Clear();
 	}
 }
 

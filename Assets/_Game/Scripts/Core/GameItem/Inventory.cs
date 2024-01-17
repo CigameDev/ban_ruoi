@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Serialization;
@@ -103,6 +104,11 @@ namespace SpaceShip.Core
 		{
 			var item = slot.GetItem();
 			return item.weightInventory * slot.quantity;
+		}
+
+		public IEnumerable<SlotInventory> GetItems<T>()
+		{
+			return slots.Where(x => x.GetItem() is T);
 		}
 	}
 	

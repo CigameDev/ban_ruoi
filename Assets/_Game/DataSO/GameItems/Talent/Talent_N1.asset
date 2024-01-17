@@ -26,13 +26,11 @@ MonoBehaviour:
   - state: Default
     value: {fileID: 0}
   category: {fileID: 11400000, guid: ceb6bd773b7f95f40bf3f201380d1ad4, type: 2}
-  effectActiveConfigs:
-  - effect:
-      rid: 3804253404542533644
-    levelStats:
-      baseUnit: 30
-      progressLevel:
-        rid: 3804253404542533640
+  rank: 0
+  weightInventory: 0
+  useItemControllers:
+  - rid: 5379551231374262291
+  isSpecial: 0
   upgradeCostConfigs:
   - itemCost: {fileID: 11400000, guid: b12edfd94f853a34c882e7ccd7be1607, type: 2}
     amountByLevel:
@@ -47,12 +45,8 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 3804253404542533640
-      type: {class: AddictiveLevel, ns: , asm: Assembly-CSharp}
-      data:
-        extraEachLevel:
-        - fromLevel: 2
-          value: 30
+    - rid: -2
+      type: {class: , ns: , asm: }
     - rid: 3804253404542533642
       type: {class: AddictiveLevel, ns: , asm: Assembly-CSharp}
       data:
@@ -65,7 +59,31 @@ MonoBehaviour:
         extraEachLevel:
         - fromLevel: 2
           value: 0
-    - rid: 3804253404542533644
-      type: {class: EffectModifyPlaneStats, ns: SpaceShip.Core, asm: Assembly-CSharp}
+    - rid: 5379551231374262291
+      type: {class: TalentBuffStatsEffectController, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
-        targetStats: 10
+        id: 
+        oneShotItem: 0
+        _isSingleton: 0
+        durationType: 0
+        duration: 1
+        levelMathDuration:
+          rid: -2
+        findEffectOwner:
+          rid: 5379551231374262292
+        statModifier:
+          statType: 10
+          Value: 0
+          Type: 100
+        levelStats:
+          baseUnit: 1
+          progressLevel:
+            rid: 5379551231374262293
+    - rid: 5379551231374262292
+      type: {class: Manager/FindOwnerInventoryPlane, ns: , asm: Assembly-CSharp}
+    - rid: 5379551231374262293
+      type: {class: AddictiveLevel, ns: , asm: Assembly-CSharp}
+      data:
+        extraEachLevel:
+        - fromLevel: 2
+          value: 1
