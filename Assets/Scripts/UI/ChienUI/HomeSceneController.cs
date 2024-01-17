@@ -31,7 +31,7 @@ public class HomeSceneController : MonoBehaviour
 
     private void Awake()
     {
-        allMap = DataPlayer.alldata.allMap;
+        allMap = GameConst.ALL_MAP;
         mapUnlocked = DataPlayer.alldata.mapUnlocked;
         currentMap = mapUnlocked;
     }

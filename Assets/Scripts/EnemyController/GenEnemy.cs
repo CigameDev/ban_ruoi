@@ -213,7 +213,9 @@ public class GenEnemy : MonoBehaviour
                 if (waveData.isTrap)
                 {
 					genTrap.SetTrapData(waveData.listTraps, level, waveData.hpMul, waveData.dmgMul);
+					level++;
                 }
+
             }
 		}
 	}

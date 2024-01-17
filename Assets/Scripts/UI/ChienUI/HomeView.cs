@@ -19,7 +19,6 @@ public class HomeView : MonoBehaviour
     [SerializeField] Sprite[] spriteArray;
 
 
-    private int allMap; //tong so map,sau nay se load du lieu o cho khac
     private int currentMap;//map hien tai
     private int mapUnlocked;//map da unlock
 
@@ -28,9 +27,9 @@ public class HomeView : MonoBehaviour
 
     private void Awake()
     {
-        allMap = DataPlayer.alldata.allMap;
         mapUnlocked = DataPlayer.alldata.mapUnlocked;
         currentMap = mapUnlocked;
+        DataPlayer.SetMapCurrent(currentMap);
         Time.timeScale = 1f;
 
     }
@@ -115,7 +114,7 @@ public class HomeView : MonoBehaviour
     public void PlayGame()
     {
         eventCommandShowBlockInput?.Raise();
-        SceneManager.LoadScene("GamePlay");
+        SceneManager.LoadScene(GameConst.GAMEPLAY);
     }
     private void OnDestroy()
     {
@@ -141,6 +140,7 @@ public class HomeView : MonoBehaviour
             return;
         }
         this.currentMap = currentMap;
+        DataPlayer.SetMapCurrent(this.currentMap);
         iconMapImage.sprite = spriteArray[this.currentMap -1];
 
         int curMapId = _maps.maps[this.currentMap - 1].id;

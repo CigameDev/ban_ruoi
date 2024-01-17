@@ -22,9 +22,6 @@ public class PlayPanel : MonoBehaviour
     private float level = 1;
     private int lastWaveIndex;
 
-    private int countWavePass = 0;
-
-
     public float updateInterval = 0.5f;
 
     float accum = 0.0f;
@@ -86,32 +83,41 @@ public class PlayPanel : MonoBehaviour
 
     private void WinMap()
     {
-        countWavePass = 0;
+        GameManager.Instance.countWavePass = 0;
         int mapUnlocked = DataPlayer.alldata.mapUnlocked;
-        mapUnlocked++;
-        DataPlayer.SetMapUnlockedValue(mapUnlocked);
+        int mapCurrent = DataPlayer.alldata.mapCurrent;
+        
+        if(mapCurrent == mapUnlocked && mapUnlocked < GameConst.ALL_MAP)
+        {
+            mapUnlocked++;
+            DataPlayer.SetMapUnlockedValue(mapUnlocked);
+            DataPlayer.SetMapCurrent(mapUnlocked);
+        }
+        
         UIManager.Instance.ShowWinPanel();
     }    
     private void OnWaveEnd(IMessage mes)
     {
-        countWavePass++;
+        GameManager.Instance.countWavePass++;
         UIManager.Instance.ShowClearImage();
 
         var waveIndex = (int)mes.Data;
-        Debug.Log("Count Wave Pass = " + countWavePass);
-        if(countWavePass == MapManager.Instance._mapData.waveIds.Count)
+        Debug.Log("Count Wave Pass = " + GameManager.Instance.countWavePass);
+        if(GameManager.Instance.countWavePass == MapManager.Instance._mapData.waveIds.Count)
         {
-            WinMap();
+            Invoke(nameof(WinMap), 1.5f);
             return;
         }    
         //Time.timeScale = 0f;
         var mapIndex = MapManager.Instance.GetCurrentMapIndex() + 1;
         var expConfig = listExps.Find(e => e.wave == waveIndex && e.level == mapIndex);
-        if (expConfig == null)
-        {
-            waveIndex = lastWaveIndex;
-            expConfig = listExps.Find(e => e.wave == waveIndex && e.level == mapIndex); // for endless play
-        }
+
+        //if (expConfig == null)
+        //{
+        //    waveIndex = lastWaveIndex;
+        //    expConfig = listExps.Find(e => e.wave == waveIndex && e.level == mapIndex); // for endless play
+        //}
+
         //Debug.Log($"update exp {waveIndex} {remainExp} {expConfig.wave} {expConfig.expReward}");
         if (expConfig != null && expConfig.expReward + remainExp >= 1000)
         {

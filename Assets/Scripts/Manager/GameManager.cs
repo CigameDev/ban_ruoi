@@ -12,7 +12,7 @@ public class GameManager : MonoBehaviour
 
     [HideInInspector] public float screenPosYMax;
     [HideInInspector] public float screenPosXMax;
-
+    [HideInInspector] public int countWavePass;
     private Camera cam;
 
     private void Awake()

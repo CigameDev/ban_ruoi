@@ -7,7 +7,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 
-public class LosePanel : MonoBehaviour
+public class LosePanel : PopupBase
 {
     [SerializeField] Button continueButton;
     [SerializeField] TextMeshProUGUI waveText;
@@ -21,6 +21,8 @@ public class LosePanel : MonoBehaviour
     {
         playerDataVariable.ClearSaveGame();
         SetLevelText();
+        SetWavetext();
+        SetChapterText();
     }
     private void Start()
     {
@@ -33,11 +35,24 @@ public class LosePanel : MonoBehaviour
     private void ClickContinueButton()
     {
         Time.timeScale = 1f;
-        SceneManager.LoadScene("HomeScene");
+        SceneManager.LoadScene(GameConst.HOMESCENE);
     }
 
     private void SetLevelText()
     {
-        levelText.text = string.Empty + (UIManager.Instance.genEnemy_Left.level + 1);
+        int value = UIManager.Instance.genEnemy_Left.level + 1;
+        levelText.text = string.Empty + value;
+        fillImageLevel.fillAmount = value * 1.0f / GameConst.ALL_LEVEL;
     }    
+
+    private void SetWavetext()
+    {
+        waveText.text = "Wave\n" + GameManager.Instance.countWavePass;
+    }    
+
+    private void SetChapterText()
+    {
+        chapterText.text = "CHAPTER " + DataPlayer.alldata.mapCurrent;
+    }    
+
 }

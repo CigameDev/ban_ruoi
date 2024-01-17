@@ -13,8 +13,8 @@ public static class DataPlayer
         {
             alldata = new AllData
             {
-                allMap = 3,
                 mapUnlocked = 1,
+                mapCurrent =1,
                 hasMusic = true,
                 hasSoundEffect = true,
                 hasVibration = true,
@@ -36,12 +36,19 @@ public static class DataPlayer
     {
         return alldata.mapUnlocked;
     }
+
+   
     public static void SetMapUnlockedValue(int level)
     {
         alldata.mapUnlocked = level;
         SaveData();
     }
 
+    public static void SetMapCurrent(int value)
+    {
+        alldata.mapCurrent = value;
+        SaveData();
+    }
     public static bool GetHasMusic()
     {
         return alldata.hasMusic;
@@ -93,8 +100,9 @@ public static class DataPlayer
 
 public class AllData
 {
-    public int allMap;
     public int mapUnlocked;
+    public int mapCurrent;
+    public int allLevel;
     public bool hasMusic;
     public bool hasSoundEffect;
     public bool hasVibration;
