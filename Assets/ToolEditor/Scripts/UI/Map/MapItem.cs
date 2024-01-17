@@ -15,6 +15,7 @@ namespace Game02ToolEditor
         [SerializeField] private TMP_Text txtWaveCount;
         [SerializeField] private Button btnEditMap;
         [SerializeField] private Button btnDeleteMap;
+        [SerializeField] private Button btnDuplicate;
         [SerializeField] private Button btnPreview;
         [SerializeField] private bool isPlayMode;
 
@@ -24,7 +25,8 @@ namespace Game02ToolEditor
         {
             btnEditMap.onClick.AddListener(OnEditMapClicked);
             btnDeleteMap.onClick.AddListener(OnDeleteMapClicked);
-            btnPreview.onClick.AddListener(OnPreview);
+            if(btnDuplicate != null) btnDuplicate.onClick.AddListener(OnDuplicate);
+            if (btnPreview != null) btnPreview.onClick.AddListener(OnPreview);
         }
 
         public void UpdateUI(MapData map)
@@ -61,6 +63,11 @@ namespace Game02ToolEditor
                 SceneManager.LoadScene("GamePlay");
             }
             GameServiceManager.Instance.ChangeResolution(GameServiceManager.Instance.EditorPlayResolutionIndex);
+        }
+
+        void OnDuplicate()
+        {
+            panelUI.DuplicateMap(_map);
         }
        
     }

@@ -122,6 +122,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager
 	private StatModifier hpModifier;
 	private EnemyStates prevEnemyState;
 	private AttackPartern curAttackPartern;
+	private int lastPathIndex;
 	private void Awake()
 	{
 		Vector3 vector = Camera.main.ScreenToWorldPoint(new Vector3(Screen.height, 0f, 0f));
@@ -345,6 +346,8 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager
 		isDying = true;
 		enemyCollider.enabled = false;
 		ChangeState(idleState);
+		var dataMessage = new Tuple<string, Transform>($"{pathIndex}-{index}", transform);
+		MessageDispatcher.SendMessage(this, EventsMessages.ON_ENEMY_DIE, dataMessage, 0f);
 		base.transform.DOKill();
 		if(tree != null) tree.DisableBehavior();
 		if (skeletonAnimation != null)
@@ -378,10 +381,10 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager
 		if(bossController != null)
         {
 			bossController.Die();
+			bossController.ShowSparkEliteVfx(false);
+			bossController.DisableAimingLine();
         }
         
-		var dataMessage = new Tuple<string, Transform>($"{pathIndex}-{index}", transform);
-		MessageDispatcher.SendMessage(this, EventsMessages.ON_ENEMY_DIE, dataMessage, 0f);
         genEnemy?.UpdateListEnemies(this);
         //ResetAllEffect();
 		return;
@@ -646,7 +649,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager
         if (_pathData == null) return;
 		if (index >= _pathData.points.Count) return;
         var point = _pathData.points[index];
-        
+		lastPathIndex = index;
 		var speed = point.realSpeed;
 		//Debug.Log($"change speed {speed} {index}");
 		if (speed > 0) DOTween.To(() => doPathTween.timeScale, x => doPathTween.timeScale = x, speed, 0);
@@ -701,6 +704,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager
     {
 		if (listPointsLoop == null) return;
 		if (index >= listPointsLoop.Count) return;
+		lastPathIndex = index;
 		var point = listPointsLoop[index];
 		float nextPointDistance = CalculateDistance(point.segments);
 		float pathDistance = 0f;
@@ -1132,26 +1136,48 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager
         {
 			case EnemyStates.Move:
 				ChangeState(EnemyStates.Move);
-				if (_pathData.isLoop)
-				{
-					if (_path.isMinions)
+                if (_path.isMinions)
+                {
+					DoLoopCircle();
+                } else
+                {
+					if (lastPathIndex + 1 >= listPath.Count) lastPathIndex = 0;
+					var lastPathPoint = _pathData.points[lastPathIndex];
+					listPathLoop = new List<Vector3>();
+					listPointsLoop = new List<PointData>();
+					//Debug.Log($"_pathData.points.Count {_pathData.points.Count}");
+					listPathLoop.Add(lastPathPoint.position);
+					listPointsLoop.Add(lastPathPoint);
+
+					listPathLoop.Add(transform.position);
+					var curPointData = new PointData() { position = transform.position, index = lastPathPoint.index, realSpeed = lastPathPoint.realSpeed, speed = lastPathPoint.speed };
+					listPointsLoop.Add(curPointData);
+
+					var offset = new Vector3(0, 0, 0);
+					if (WaveManager.Instance != null) offset = WaveManager.Instance.GetPreviewPanelOffset();
+					
+					for (var i = lastPathIndex + 1; i < listPath.Count; i++)
 					{
-						DoLoopCircle();
+						listPathLoop.Add(listPath[i]);
+						listPointsLoop.Add(_pathData.points[i]);
 					}
-					else
+					DOTween.To(() => doPathTween.timeScale, x => doPathTween.timeScale = x, 1f, 0);
+					for (int i = 0; i < listPointsLoop.Count; i++)
 					{
-						doPathTween.Kill();
-						var returnPos = listPath[listPath.Count - 1];
-						base.transform.DOMove(returnPos, 1f).OnComplete(() =>
+						speedMove += listPointsLoop[i].speed;
+					}
+					Tween tween = base.transform.DOPath(listPathLoop.ToArray(), speedMove, PathType.CatmullRom, PathMode.TopDown2D).SetEase(Ease.Linear);
+					tween.OnComplete(()=> {
+						if (_pathData.isLoop)
 						{
 							DoLoopPath();
-						});
-					}
+						} else
+                        {
+							ToPosition(_waveData.formations);
+                        }
+					});
 				}
-				else
-				{
-					ToPosition(_waveData.formations);
-				}
+				
 				break;
 			case EnemyStates.Atk:
 				Attack(curAttackPartern);

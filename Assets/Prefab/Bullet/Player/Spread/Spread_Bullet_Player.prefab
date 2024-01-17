@@ -14787,6 +14787,7 @@ GameObject:
   - component: {fileID: 7048802450529518780}
   - component: {fileID: 7048802448952460517}
   - component: {fileID: 7048802421890811179}
+  - component: {fileID: 2842027179613437773}
   m_Layer: 2
   m_Name: Spread_Bullet_Player
   m_TagString: PlayerBullet
@@ -14879,6 +14880,11 @@ MonoBehaviour:
   _Power: 1
   dmgMultiple: 0
   genEnemy: {fileID: 0}
+  damage:
+    baseValue: 0
+    baseModifier: 1
+    baseMultiplier: 1
+    maxValue: 0
 --- !u!61 &7048802421890811179
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -14905,6 +14911,21 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 0.2, y: 0.5}
   m_EdgeRadius: 0
+--- !u!114 &2842027179613437773
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7048802421823701751}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5ba27bd275f23b4c8d963b060f48b12, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bullet_SO: {fileID: 11400000, guid: ac726015aa5605f4782d61909949ad26, type: 2}
+  bulletVfx: {fileID: 0}
+  bulletSize: 0
 --- !u!1 &7472380007104285168
 GameObject:
   m_ObjectHideFlags: 0

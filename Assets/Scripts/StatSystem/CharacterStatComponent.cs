@@ -60,11 +60,15 @@ public class CharacterStatComponent : MonoBehaviour
 
     protected virtual void OnEnable()
     {
+
     }
 
     protected virtual void OnDisable()
     {
-        Timing.KillCoroutines();
+        foreach(var buffCoroutine in listBuffRunning)
+        {
+            Timing.KillCoroutines(buffCoroutine.Value);
+        }
     }
 
     public void AddBuff(List<StatModifier> statModifiers)

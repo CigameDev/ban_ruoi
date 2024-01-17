@@ -10410,6 +10410,7 @@ GameObject:
   - component: {fileID: 8553524941008398400}
   - component: {fileID: 3340940812570009501}
   - component: {fileID: 8553524892773902734}
+  - component: {fileID: -3229374170338237603}
   m_Layer: 2
   m_Name: TwistBaseBullet_Left
   m_TagString: PlayerBullet
@@ -10502,6 +10503,11 @@ MonoBehaviour:
   _Power: 2
   dmgMultiple: 0
   genEnemy: {fileID: 0}
+  damage:
+    baseValue: 0
+    baseModifier: 1
+    baseMultiplier: 1
+    maxValue: 0
 --- !u!114 &3340940812570009501
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10516,6 +10522,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   dmgMultiply: 1
   power: 0
+  owner: {fileID: 0}
   Left: 1
   Right: 0
   Return: 0
@@ -10545,3 +10552,18 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 0.2, y: 0.55}
   m_EdgeRadius: 0
+--- !u!114 &-3229374170338237603
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8553524893512101458}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5ba27bd275f23b4c8d963b060f48b12, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bullet_SO: {fileID: 11400000, guid: 9070a4052df72024c9bde84626cb3d74, type: 2}
+  bulletVfx: {fileID: 8553524893512101458}
+  bulletSize: 1

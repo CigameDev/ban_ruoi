@@ -96,6 +96,7 @@ GameObject:
   - component: {fileID: 5618404761934309896}
   - component: {fileID: 5618404764518001233}
   - component: {fileID: 5618404716384168863}
+  - component: {fileID: 8808131919976309482}
   m_Layer: 2
   m_Name: CrossBullet
   m_TagString: PlayerBullet
@@ -187,6 +188,11 @@ MonoBehaviour:
   _Power: 1
   dmgMultiple: 0
   genEnemy: {fileID: 0}
+  damage:
+    baseValue: 0
+    baseModifier: 1
+    baseMultiplier: 1
+    maxValue: 0
 --- !u!61 &5618404716384168863
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -213,6 +219,21 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 0.1971843, y: 0.53118443}
   m_EdgeRadius: 0
+--- !u!114 &8808131919976309482
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5618404715914406979}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5ba27bd275f23b4c8d963b060f48b12, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bullet_SO: {fileID: 11400000, guid: 7836e7586cfd9a14f864898195e0c9e6, type: 2}
+  bulletVfx: {fileID: 0}
+  bulletSize: 0
 --- !u!1 &6450868503487888095
 GameObject:
   m_ObjectHideFlags: 0

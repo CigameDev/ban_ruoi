@@ -97,24 +97,34 @@ namespace EmeraldPowder.CameraScaler
                     break;
 
                 case WorkingMode.MatchWidthOrHeight:
-                    /*float vSize = initialSize;
+                    float multipleRatio = 1;
+                    if (componentCamera.aspect < targetAspect)
+                    {
+
+                        //multipleRatio = Screen.height / ReferenceResolution.y;
+                        var widthRatio = 1f;
+                        if (ReferenceResolution.x > Screen.width)
+                        {
+                            widthRatio = ReferenceResolution.x / Screen.width;
+                        }
+                        multipleRatio = (Screen.height * widthRatio) / ReferenceResolution.y ;
+                        MatchWidthOrHeight = 0;
+                    }
+                    else if (componentCamera.aspect > targetAspect)
+                    {
+                        //multipleRatio = Screen.width / ReferenceResolution.x;
+                        multipleRatio = Screen.height / ReferenceResolution.y;
+                        MatchWidthOrHeight = 1;
+                    }
+
+                    //if (multipleRatio > 1) Camera.main.orthographicSize = multipleRatio * initialSize;
+                    float vSize = initialSize;
                     float hSize = initialSize * (targetAspect / componentCamera.aspect);
                     float vLog = Mathf.Log(vSize, 2);
                     float hLog = Mathf.Log(hSize, 2);
                     float logWeightedAverage = Mathf.Lerp(hLog, vLog, MatchWidthOrHeight);
-                    componentCamera.orthographicSize = Mathf.Pow(2, logWeightedAverage) / cameraZoom;*/
-
-                    float multipleRatio = 1;
-                    if (componentCamera.aspect < targetAspect)
-                    {
-                        multipleRatio = Screen.height / ReferenceResolution.y;
-                    }
-                    else if (componentCamera.aspect > targetAspect)
-                    {
-                        multipleRatio = Screen.width / ReferenceResolution.x;
-                    }
-
-                    if (multipleRatio > 1) Camera.main.orthographicSize = multipleRatio * initialSize;
+                    componentCamera.orthographicSize = Mathf.Pow(2, logWeightedAverage) / cameraZoom;
+                    if(PlaneController.Instance != null)PlaneController.Instance.UpdatePlayZone();
                     break;
 
                 case WorkingMode.Expand:
