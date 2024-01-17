@@ -1,0 +1,121 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using BehaviorDesigner.Runtime.Tasks.Unity.UnityGameObject;
+using Sirenix.OdinInspector;
+using SpaceShip.Core;
+using Unity.VisualScripting;
+using UnityEngine;
+
+namespace SpaceShip.SO_Data
+{
+    [CreateAssetMenu(
+        fileName = "AbilityShooterConfig.asset",
+        menuName = "AbilityUpgrade/AbilityShooterConfig",
+        order = 120)]
+    public class AbilityShooterConfig : ScriptableObject
+    {
+        [ListDrawerSettings(ShowIndexLabels = true,ListElementLabelName = "@Label")]
+        public List<AbilityShooterInitConfig> abilityShooterInitConfigs;
+
+        public AbilityShooterInitConfig GetAbilityShooterByID(int idAbility)
+        {
+            return abilityShooterInitConfigs.FirstOrDefault(x => x.idAbility == idAbility);
+        }
+    }
+
+
+    [System.Serializable]
+    public class AbilityShooterInitConfig
+    {
+        public string Label =>  abilityShooterController?.prefabAbility!=null ? (idAbility + " " +abilityShooterController.prefabAbility.name  ) : "Undefined";
+        public int idAbility;
+        [SerializeReference] public AbilityShooterController abilityShooterController;
+    }
+
+    [System.Serializable]
+    public class AbilityShooterController
+    {
+        #region runtime field
+
+        [HideInInspector] public int idAbility;
+        private GameObject _owner;
+        private AbilityShooterRuntimeController _runtimeController;
+        private List<IAbilityUpgradeController> _abilityUpgradeControllers = new();
+        [SerializeReference] [ListDrawerSettings(ShowIndexLabels = true)]
+        public List<IAbilityUpgradeController> defaultUpgrades;
+
+        #endregion
+
+        public GameObject prefabAbility;
+
+
+        [ListDrawerSettings(ShowIndexLabels = true,ListElementLabelName = "@Label")]
+        public List<AbilityUpgradeConfig> abilityUpgradeConfigs;
+
+        public void UpgradeLevel(AbilityUpgrade upgrade)
+        {
+            if (upgrade?.upgradeControllers == null || upgrade.upgradeControllers.Count == 0) return;
+            foreach (var u in upgrade.upgradeControllers)
+            {
+                var newUpgradeController = u.Clone();
+                _abilityUpgradeControllers.Add(newUpgradeController);
+                newUpgradeController.Init(_runtimeController);
+                _runtimeController.Add(newUpgradeController);
+            }
+        }
+
+        public void Init(GameObject owner)
+        {
+            this._owner = owner;
+            var newPrefab = Object.Instantiate(prefabAbility, this._owner.transform);
+            _runtimeController = newPrefab.GetComponent<AbilityShooterRuntimeController>();
+            _runtimeController.Init(_owner);
+            foreach (var u in defaultUpgrades)
+            {
+                var newUpgradeController = u.Clone();
+                _abilityUpgradeControllers.Add(newUpgradeController);
+                newUpgradeController.Init(_runtimeController);
+                _runtimeController.Add(newUpgradeController);
+            }
+        }
+
+        public AbilityShooterController Clone()
+        {
+            var newInstance = new AbilityShooterController();
+            newInstance.prefabAbility = this.prefabAbility;
+            newInstance.abilityUpgradeConfigs = this.abilityUpgradeConfigs;
+            newInstance.defaultUpgrades = this.defaultUpgrades.Select(x=> x.Clone()).ToList();
+            return newInstance;
+        }
+
+        public AbilityUpgrade GetUpgradeLevel(int indexLevel, string upgradeId = "")
+        {
+            if (indexLevel >= 0 && abilityUpgradeConfigs.Count > indexLevel)
+            {
+                if (string.IsNullOrWhiteSpace(upgradeId))
+                {
+                    return abilityUpgradeConfigs[indexLevel].abilityUpgradeOptions.First();
+                }
+                return abilityUpgradeConfigs[indexLevel].abilityUpgradeOptions.FirstOrDefault(x => x.id == upgradeId);
+            }
+
+            return null;
+        }
+        
+        public List<AbilityUpgrade> GetAllUpgradeLevel(int indexLevel)
+        {
+            if (indexLevel >= 0 && abilityUpgradeConfigs.Count > indexLevel )
+            {
+                return abilityUpgradeConfigs[indexLevel].abilityUpgradeOptions;
+            }
+
+            return null;
+        }
+
+        public void Refresh()
+        {
+            _runtimeController.Refresh();
+        }
+    }
+}

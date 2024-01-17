@@ -1,0 +1,198 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 667ce201733776747b1c4c51189b2f04, type: 3}
+  m_Name: ShotGunEvo2
+  m_EditorClassIdentifier: 
+  id: 4
+  imageSprite: {fileID: 21300000, guid: 0c3758bc5d0aa984b987497ebd3e65e5, type: 3}
+  upgradeControllers:
+  - rid: 3804253240495439886
+  - rid: 3804253240495439887
+  - rid: 3804253240495439889
+  abilityName: ShotGunEvo2
+  nameCodeI2: ShotGunEvo2
+  description: "B\u1EAFn li\xEAn ti\u1EBFp 2 l\u1EA7n"
+  abilitiParams: []
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 3804253240495439886
+      type: {class: AbilityUpgradeChangeState, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        upgradeController:
+          upgradeController:
+            upgradeController:
+              upgradeController:
+                upgradeController:
+                  upgradeController:
+                    upgradeController:
+                      upgradeController:
+                        upgradeController:
+                          upgradeController:
+                            upgradeController:
+                              priority: 0
+                              state: 
+                            priority: 0
+                            state: 
+                          priority: 0
+                          state: 
+                        priority: 0
+                        state: 
+                      priority: 0
+                      state: 
+                    priority: 0
+                    state: 
+                  priority: 0
+                  state: 
+                priority: 0
+                state: 
+              priority: 0
+              state: 
+            priority: 0
+            state: 
+          priority: 0
+          state: 
+        priority: 0
+        state: evo2
+    - rid: 3804253240495439887
+      type: {class: AbilityUpgradeBulletBehavior, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        upgradeController:
+          upgradeController:
+            upgradeController:
+              upgradeController:
+                upgradeController:
+                  upgradeController:
+                    upgradeController:
+                      upgradeController:
+                        upgradeController:
+                          upgradeController:
+                            upgradeController:
+                              priority: 0
+                            priority: 0
+                            bulletBehavior:
+                              rid: -2
+                          priority: 0
+                          bulletBehavior:
+                            rid: -2
+                        priority: 0
+                        bulletBehavior:
+                          rid: -2
+                      priority: 0
+                      bulletBehavior:
+                        rid: -2
+                    priority: 0
+                    bulletBehavior:
+                      rid: -2
+                  priority: 0
+                  bulletBehavior:
+                    rid: -2
+                priority: 0
+                bulletBehavior:
+                  rid: -2
+              priority: 0
+              bulletBehavior:
+                rid: -2
+            priority: 0
+            bulletBehavior:
+              rid: -2
+          priority: 0
+          bulletBehavior:
+            rid: -2
+        priority: 1
+        bulletBehavior:
+          rid: 3804253240495439888
+    - rid: 3804253240495439888
+      type: {class: UbhBullet/BulletSizeBiggerOverTime, ns: , asm: Assembly-CSharp}
+      data:
+        autoDestroy: 1
+        valueModified:
+          priority: 0
+          value: -1
+          modifiedType: 0
+        timeApply: 0.02
+        options: {x: 1, y: 1, z: 1}
+        maxValue: 1
+        minValue: 0.7
+        startValue: 0.7
+    - rid: 3804253240495439889
+      type: {class: AbilityUpgradeBulletDamage, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        upgradeController:
+          upgradeController:
+            upgradeController:
+              upgradeController:
+                upgradeController:
+                  upgradeController:
+                    upgradeController:
+                      upgradeController:
+                        upgradeController:
+                          upgradeController:
+                            upgradeController:
+                              priority: 0
+                            priority: 0
+                            valueModified:
+                              priority: 0
+                              value: 0
+                              modifiedType: 0
+                          priority: 0
+                          valueModified:
+                            priority: 0
+                            value: 0
+                            modifiedType: 0
+                        priority: 0
+                        valueModified:
+                          priority: 0
+                          value: 0
+                          modifiedType: 0
+                      priority: 0
+                      valueModified:
+                        priority: 0
+                        value: 0
+                        modifiedType: 0
+                    priority: 0
+                    valueModified:
+                      priority: 0
+                      value: 0
+                      modifiedType: 0
+                  priority: 0
+                  valueModified:
+                    priority: 0
+                    value: 0
+                    modifiedType: 0
+                priority: 0
+                valueModified:
+                  priority: 0
+                  value: 0
+                  modifiedType: 0
+              priority: 0
+              valueModified:
+                priority: 0
+                value: 0
+                modifiedType: 0
+            priority: 0
+            valueModified:
+              priority: 0
+              value: 0
+              modifiedType: 0
+          priority: 0
+          valueModified:
+            priority: 0
+            value: 0
+            modifiedType: 0
+        priority: 0
+        valueModified:
+          priority: 1
+          value: 0.75
+          modifiedType: 1

@@ -1,0 +1,134 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 667ce201733776747b1c4c51189b2f04, type: 3}
+  m_Name: DeathExplodeEvo2
+  m_EditorClassIdentifier: 
+  id: 4
+  imageSprite: {fileID: 21300000, guid: 0c3758bc5d0aa984b987497ebd3e65e5, type: 3}
+  upgradeControllers:
+  - rid: 3804253286525829139
+  - rid: 3804253240495439895
+  abilityName: DeathExplodeEvo2
+  nameCodeI2: DeathExplodeEvo2
+  description: "G\xE2y b\u1ECFng"
+  abilitiParams: []
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 3804253240495439895
+      type: {class: AbilityUpgradeBulletBehavior, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        upgradeController:
+          upgradeController:
+            upgradeController:
+              upgradeController:
+                upgradeController:
+                  upgradeController:
+                    upgradeController:
+                      upgradeController:
+                        upgradeController:
+                          upgradeController:
+                            upgradeController:
+                              priority: 0
+                            priority: 0
+                            bulletBehavior:
+                              rid: -2
+                          priority: 0
+                          bulletBehavior:
+                            rid: -2
+                        priority: 0
+                        bulletBehavior:
+                          rid: -2
+                      priority: 0
+                      bulletBehavior:
+                        rid: -2
+                    priority: 0
+                    bulletBehavior:
+                      rid: -2
+                  priority: 0
+                  bulletBehavior:
+                    rid: -2
+                priority: 0
+                bulletBehavior:
+                  rid: -2
+              priority: 0
+              bulletBehavior:
+                rid: -2
+            priority: 0
+            bulletBehavior:
+              rid: -2
+          priority: 0
+          bulletBehavior:
+            rid: -2
+        priority: 0
+        bulletBehavior:
+          rid: 3804253240495439896
+    - rid: 3804253240495439896
+      type: {class: UbhBullet/BulletAttachSubPart, ns: , asm: Assembly-CSharp}
+      data:
+        autoDestroy: 1
+        subPartPrefab: {fileID: 1764599210692804336, guid: c16cc02c20b48e54f801e845721b4928, type: 3}
+    - rid: 3804253286525829139
+      type: {class: AbilityUpgradeBulletBehavior, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        upgradeController:
+          upgradeController:
+            upgradeController:
+              upgradeController:
+                upgradeController:
+                  upgradeController:
+                    upgradeController:
+                      upgradeController:
+                        upgradeController:
+                          upgradeController:
+                            upgradeController:
+                              priority: 0
+                            priority: 0
+                            bulletBehavior:
+                              rid: -2
+                          priority: 0
+                          bulletBehavior:
+                            rid: -2
+                        priority: 0
+                        bulletBehavior:
+                          rid: -2
+                      priority: 0
+                      bulletBehavior:
+                        rid: -2
+                    priority: 0
+                    bulletBehavior:
+                      rid: -2
+                  priority: 0
+                  bulletBehavior:
+                    rid: -2
+                priority: 0
+                bulletBehavior:
+                  rid: -2
+              priority: 0
+              bulletBehavior:
+                rid: -2
+            priority: 0
+            bulletBehavior:
+              rid: -2
+          priority: 0
+          bulletBehavior:
+            rid: -2
+        priority: 0
+        bulletBehavior:
+          rid: 3804253286525829140
+    - rid: 3804253286525829140
+      type: {class: UbhBullet/BulletChangeState, ns: , asm: Assembly-CSharp}
+      data:
+        autoDestroy: 1
+        state: evo2

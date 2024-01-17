@@ -1,0 +1,122 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 667ce201733776747b1c4c51189b2f04, type: 3}
+  m_Name: RocketEvo2
+  m_EditorClassIdentifier: 
+  id: 4
+  imageSprite: {fileID: 21300000, guid: 0c3758bc5d0aa984b987497ebd3e65e5, type: 3}
+  upgradeControllers:
+  - rid: 3804253149827956774
+  - rid: 3804253149827956778
+  abilityName: RocketEvo2
+  nameCodeI2: RocketEvo2
+  description: "T\xEAn l\u1EEDa g\xE2y hi\u1EC7u \u1EE9ng \u0103n m\xF2n"
+  abilitiParams: []
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 3804253149827956774
+      type: {class: AbilityUpgradeBulletModel, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        upgradeController:
+          upgradeController:
+            upgradeController:
+              upgradeController:
+                upgradeController:
+                  upgradeController:
+                    upgradeController:
+                      upgradeController:
+                        upgradeController:
+                          upgradeController:
+                            upgradeController:
+                              priority: 0
+                            priority: 0
+                            prefabBullet: {fileID: 0}
+                          priority: 0
+                          prefabBullet: {fileID: 0}
+                        priority: 0
+                        prefabBullet: {fileID: 0}
+                      priority: 0
+                      prefabBullet: {fileID: 0}
+                    priority: 0
+                    prefabBullet: {fileID: 0}
+                  priority: 0
+                  prefabBullet: {fileID: 0}
+                priority: 0
+                prefabBullet: {fileID: 0}
+              priority: 0
+              prefabBullet: {fileID: 0}
+            priority: 0
+            prefabBullet: {fileID: 0}
+          priority: 0
+          prefabBullet: {fileID: 0}
+        priority: 2
+        prefabBullet: {fileID: 1497589032378854456, guid: d1e32a17786f1e44eaa9097ae8757771, type: 3}
+    - rid: 3804253149827956778
+      type: {class: AbilityUpgradeBulletBehavior, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        upgradeController:
+          upgradeController:
+            upgradeController:
+              upgradeController:
+                upgradeController:
+                  upgradeController:
+                    upgradeController:
+                      upgradeController:
+                        upgradeController:
+                          upgradeController:
+                            upgradeController:
+                              priority: 0
+                            priority: 0
+                            bulletBehavior:
+                              rid: -2
+                          priority: 0
+                          bulletBehavior:
+                            rid: -2
+                        priority: 0
+                        bulletBehavior:
+                          rid: -2
+                      priority: 0
+                      bulletBehavior:
+                        rid: -2
+                    priority: 0
+                    bulletBehavior:
+                      rid: -2
+                  priority: 0
+                  bulletBehavior:
+                    rid: -2
+                priority: 0
+                bulletBehavior:
+                  rid: -2
+              priority: 0
+              bulletBehavior:
+                rid: -2
+            priority: 0
+            bulletBehavior:
+              rid: -2
+          priority: 0
+          bulletBehavior:
+            rid: -2
+        priority: 2
+        bulletBehavior:
+          rid: 3804253149827956779
+    - rid: 3804253149827956779
+      type: {class: UbhBullet/BulletSpawnGameObjectEvent, ns: , asm: Assembly-CSharp}
+      data:
+        autoDestroy: 1
+        prefabSpawn: {fileID: 9005641157373882331, guid: 15f807e4e77b85345b6195a7c3cdc256, type: 3}
+        spawnMode: 1
+        eventSubscribeName: arrived
+        timeLimit: -1
+        offset: {x: 0, y: 0, z: 0}

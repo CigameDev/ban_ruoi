@@ -1,0 +1,134 @@
+using System;
+using System.Collections;
+using DigitalRuby.ThunderAndLightning;
+using UnityEngine;
+using Random = UnityEngine.Random;
+
+namespace SpaceShip.Core
+{
+    public class ThunderFxCtrl : MonoBehaviour
+    {
+        public GameObject[] points;
+        public GameObject fxHolder;
+        private ISupplyPosition _from;
+        private ISupplyPosition _to;
+        private bool isShow = false;
+        private float random = 0.5f;
+        private LightningSplineScript _lightning;
+        private bool _isRecycle = false;
+        private Vector3 _lastFromPos;
+
+        private LightningSplineScript LightningSplineScript
+        {
+            get
+            {
+                if (_lightning == null)
+                {
+                    _lightning = GetComponentInChildren<LightningSplineScript>();
+                }
+
+                return _lightning;
+            }
+        }
+
+        private void OnEnable()
+        {
+            _isRecycle = false;
+        }
+
+        private void OnDisable()
+        {
+            if (isShow)
+            {
+                Clear();
+            }
+        }
+
+        private void Update()
+        {
+            if(!isShow) return;
+            // _from == null || ReferenceEquals(_from,null) || 
+            if (_to == null || ReferenceEquals(_to,null))
+            {
+                LightningSplineScript.StopAllCoroutines();
+                Recycle();
+            }
+
+            if (_from != null && !ReferenceEquals(_from, null))
+            {
+                _lastFromPos = _from.GetPosition();
+            }
+            transform.position = _lastFromPos;
+            var distance = Vector3.Distance(transform.position, _to.GetPosition());
+            var totalSpace = points.Length - 1;
+            var spaceDistance = distance / totalSpace;
+
+            points[^1].transform.position = _to.GetPosition();
+
+            var vDirection = (_to.GetPosition() - transform.position).normalized;
+            var perDirection = new Vector3(-vDirection.x, vDirection.y,0);
+            for (int i = 1; i < (points.Length - 1); i++)
+            {
+                points[i].transform.position = (_lastFromPos + vDirection * (spaceDistance * i))
+                    + (perDirection * Random.Range(0,random))
+                    ;
+            }
+            
+        }
+
+        public void Show(ISupplyPosition from, ISupplyPosition to)
+        {
+            _from = from;
+            _to = to;
+            isShow = true;
+            fxHolder.gameObject.SetActive(true);
+            _from.RegisterOnStopSupply(OnFromTargetStop);
+            _to.RegisterOnStopSupply(OnToTargetStop);
+        }
+
+        private void Clear()
+        {
+            if (_to != null)
+            {
+                _to.UnRegisterOnStopSupply(OnToTargetStop);
+                _to = null;
+            }
+            if (_from != null)
+            {
+                _from.UnRegisterOnStopSupply(OnFromTargetStop);
+                _from = null;
+            }
+            LightningSplineScript.StopAllCoroutines();
+            isShow = false;
+            Recycle();
+        }
+        private void OnToTargetStop()
+        {
+            Recycle();
+        }
+
+        private void OnFromTargetStop()
+        {
+            _from = null;
+        }
+
+        public void SetDuration(float timeDone)
+        {
+            StartCoroutine(DelayRecycle(timeDone));
+        }
+
+        private IEnumerator DelayRecycle(float time)
+        {
+            yield return new WaitForSeconds(time);
+            Recycle();
+        }
+
+        private void Recycle()
+        {
+            if (gameObject.activeSelf)
+            {
+                gameObject.Recycle();
+            }
+        }
+    }
+}

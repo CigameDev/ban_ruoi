@@ -1,0 +1,120 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 667ce201733776747b1c4c51189b2f04, type: 3}
+  m_Name: ShotGunEvo1
+  m_EditorClassIdentifier: 
+  id: 3
+  imageSprite: {fileID: 21300000, guid: 0c3758bc5d0aa984b987497ebd3e65e5, type: 3}
+  upgradeControllers:
+  - rid: 3804253149827956737
+  - rid: 3804253240495439879
+  abilityName: ShotGunEvo1
+  nameCodeI2: ShotGunEvo1
+  description: "Xuy\xEAn th\u1EA5u k\u1EBB \u0111\u1ECBch"
+  abilitiParams: []
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 3804253149827956737
+      type: {class: AbilityUpgradeBulletModel, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        upgradeController:
+          upgradeController:
+            upgradeController:
+              upgradeController:
+                upgradeController:
+                  upgradeController:
+                    upgradeController:
+                      upgradeController:
+                        upgradeController:
+                          upgradeController:
+                            upgradeController:
+                              priority: 0
+                            priority: 0
+                            prefabBullet: {fileID: 0}
+                          priority: 0
+                          prefabBullet: {fileID: 0}
+                        priority: 0
+                        prefabBullet: {fileID: 0}
+                      priority: 0
+                      prefabBullet: {fileID: 0}
+                    priority: 0
+                    prefabBullet: {fileID: 0}
+                  priority: 0
+                  prefabBullet: {fileID: 0}
+                priority: 0
+                prefabBullet: {fileID: 0}
+              priority: 0
+              prefabBullet: {fileID: 0}
+            priority: 0
+            prefabBullet: {fileID: 0}
+          priority: 0
+          prefabBullet: {fileID: 0}
+        priority: 1
+        prefabBullet: {fileID: 8086005036415801961, guid: dbb2ecd0dacf715419a7cfef578cae8f, type: 3}
+    - rid: 3804253240495439879
+      type: {class: AbilityUpgradeAddSubController, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        upgradeController:
+          upgradeController:
+            upgradeController:
+              upgradeController:
+                upgradeController:
+                  upgradeController:
+                    upgradeController:
+                      upgradeController:
+                        upgradeController:
+                          upgradeController:
+                            upgradeController:
+                              priority: 0
+                            priority: 0
+                            subController:
+                              rid: -2
+                          priority: 0
+                          subController:
+                            rid: -2
+                        priority: 0
+                        subController:
+                          rid: -2
+                      priority: 0
+                      subController:
+                        rid: -2
+                    priority: 0
+                    subController:
+                      rid: -2
+                  priority: 0
+                  subController:
+                    rid: -2
+                priority: 0
+                subController:
+                  rid: -2
+              priority: 0
+              subController:
+                rid: -2
+            priority: 0
+            subController:
+              rid: -2
+          priority: 0
+          subController:
+            rid: -2
+        priority: 0
+        subController:
+          rid: 3804253240495439880
+    - rid: 3804253240495439880
+      type: {class: SubControllerIncreaseLifeTimeBullet, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        valueModified:
+          priority: 0
+          value: 1
+          modifiedType: 0

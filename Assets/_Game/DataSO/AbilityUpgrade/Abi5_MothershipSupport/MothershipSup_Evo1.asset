@@ -1,0 +1,96 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 667ce201733776747b1c4c51189b2f04, type: 3}
+  m_Name: MothershipSup_Evo1
+  m_EditorClassIdentifier: 
+  id: 1
+  imageSprite: {fileID: 21300000, guid: 0c3758bc5d0aa984b987497ebd3e65e5, type: 3}
+  upgradeControllers:
+  - rid: 3804253177357533192
+  abilityName: MothershipSup_Evo1
+  nameCodeI2: MothershipSup_Evo1
+  description: "B\u1EAFn 2 l\u1EA7n li\xEAn ti\u1EBFp"
+  abilitiParams: []
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 3804253177357533192
+      type: {class: AbilityUpgradeAddSubController, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        upgradeController:
+          upgradeController:
+            upgradeController:
+              upgradeController:
+                upgradeController:
+                  upgradeController:
+                    upgradeController:
+                      upgradeController:
+                        upgradeController:
+                          upgradeController:
+                            upgradeController:
+                              priority: 0
+                            priority: 0
+                            subController:
+                              rid: -2
+                          priority: 0
+                          subController:
+                            rid: -2
+                        priority: 0
+                        subController:
+                          rid: -2
+                      priority: 0
+                      subController:
+                        rid: -2
+                    priority: 0
+                    subController:
+                      rid: -2
+                  priority: 0
+                  subController:
+                    rid: -2
+                priority: 0
+                subController:
+                  rid: -2
+              priority: 0
+              subController:
+                rid: -2
+            priority: 0
+            subController:
+              rid: -2
+          priority: 0
+          subController:
+            rid: -2
+        priority: 0
+        subController:
+          rid: 3804253177357533193
+    - rid: 3804253177357533193
+      type: {class: AddSubShooterDependShotAfterTime, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        prefabShooter: {fileID: 2239610394537498236, guid: a0fdbce59eec4a340acffb694bc59351, type: 3}
+        delay: 1
+        modifiedShotParams: []
+        bulletBehaviors:
+        - rid: 3804253177357533196
+    - rid: 3804253177357533196
+      type: {class: UbhBullet/BulletSizeBiggerOverTime, ns: , asm: Assembly-CSharp}
+      data:
+        autoDestroy: 1
+        valueModified:
+          priority: 0
+          value: -1
+          modifiedType: 1
+        timeApply: 0.02
+        options: {x: 1, y: 0, z: 0}
+        maxValue: 1
+        minValue: 0.5
+        startValue: 0.5
