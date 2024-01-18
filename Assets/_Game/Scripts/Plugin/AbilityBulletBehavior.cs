@@ -462,17 +462,25 @@ public class BulletDamageChangedImpact : BaseBulletBehavior<BulletDamageChangedI
     {
         base.Init(bullet);
         countAppy = 0;
-        bullet.OnBulletHitTargetAfter += OnTriggerCastEffect;
+        bullet.OnBulletHitTargetBefore += OnBeforeHit;
+        bullet.OnBulletHitTargetAfter += OnAfterHit;
     }
 
-    private void OnTriggerCastEffect(IBulletTarget target)
+    private void OnBeforeHit(IBulletTarget arg0)
+    {
+        countAppy++;
+        if (countAppy > timeApply)
+        {
+            statHolder = LogicUtils.AddBuffStat(_bullet.gameObject, valueModified, StatType.damage, this);
+        }
+    }
+
+    private void OnAfterHit(IBulletTarget target)
     {
         // _bullet.power = valueModified.GetValue(_bullet.power);
-        statHolder = LogicUtils.AddBuffStat(_bullet.gameObject, valueModified, StatType.damage, this);
-        countAppy++;
-        if (countAppy >= timeApply)
+        if (countAppy > timeApply)
         {
-            _bullet.OnBulletHitTargetAfter -= OnTriggerCastEffect;
+            statHolder.RemoveStatModified(this);;
         }
     }
 
@@ -486,7 +494,8 @@ public class BulletDamageChangedImpact : BaseBulletBehavior<BulletDamageChangedI
 
     public override void OnDestroy()
     {
-        _bullet.OnBulletHitTargetAfter -= OnTriggerCastEffect;
+        _bullet.OnBulletHitTargetBefore -= OnBeforeHit;
+        _bullet.OnBulletHitTargetAfter -= OnAfterHit;
         if (statHolder != null)
         {
             statHolder.RemoveStatModified(this);;

@@ -23,4 +23,6 @@ public interface IBulletTarget
 public interface IBulletDealDamage
 {
     void HitTarget(IBulletTarget bulletTarget);
+    bool IsDmgOnImpact();
+    void HitTargetBefore(IBulletTarget bulletTarget);
 }

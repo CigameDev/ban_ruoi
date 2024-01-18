@@ -23,6 +23,7 @@ public class DamageCollider : MonoBehaviour,IBulletTarget
 		RaiseEndLifeEvent();
 	}
 
+	private IBulletDealDamage _bullet;
 	protected void OnTriggerEnter2D(Collider2D c)
 	{
 		var damager = (IDamager)c.gameObject.GetComponent<IDamager>();
@@ -30,6 +31,17 @@ public class DamageCollider : MonoBehaviour,IBulletTarget
 		{
 			return;
 		}
+
+		_bullet = null;
+		// DestroyBullet
+		if (c.tag.Equals("PlayerBullet") || c.tag.Equals("EnemyBullet"))
+		{
+			if (c.TryGetComponent<IBulletDealDamage>(out _bullet))
+			{
+				_bullet?.HitTargetBefore(this);
+			}
+		}
+		
 		LazyLoad();
 		LoadStatComp();
 		var otherOwner = damager.GetOwner();
@@ -40,7 +52,7 @@ public class DamageCollider : MonoBehaviour,IBulletTarget
 
 		
 		var damageResult = DamageCalculator.DamageCalculation(otherOwner, charStats);
-		Debug.Log($"damage deal is {damageResult.damageAmount}");
+		// Debug.Log($"damage deal is {damageResult.damageAmount}");
 		if (c.tag.Equals("Blast") || c.tag.Equals("Orbit"))
 		{
 			var baseWeaponEffect = (BaseWeaponEffect)c.gameObject.GetComponent(typeof(BaseWeaponEffect));
@@ -54,21 +66,21 @@ public class DamageCollider : MonoBehaviour,IBulletTarget
 			if(damageEffectManager.enabled) damageEffectManager.TakeEffect(baseWeaponEffect.weaponEffect, otherOwner, collisionPosition);
 		}
 
-		healthManager.TakeDamage(damageResult.damageAmount, collisionPosition, otherOwner.alignmentProvider, damageResult);
-
-		// DestroyBullet
-        if (c.tag.Equals("PlayerBullet") || c.tag.Equals("EnemyBullet"))
-        {
-			if (c.TryGetComponent<IBulletDealDamage>(out var ubhBullet))
-			{
-				//bullet may be strike through
-				ubhBullet.HitTarget(this);
-			}
-			else
-			{
-				UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(c.gameObject);
-			}
+		if (_bullet != null && _bullet.IsDmgOnImpact())
+		{
+			healthManager.TakeDamage(damageResult.damageAmount, collisionPosition, otherOwner.alignmentProvider, damageResult);
 		}
+
+		if (_bullet != null)
+		{
+			_bullet?.HitTarget(this);
+		}
+		else
+		{
+			UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(c.gameObject);
+		}
+		
+		
 	}
 
 	/// <summary>

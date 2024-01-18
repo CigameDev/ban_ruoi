@@ -132,7 +132,7 @@ namespace SpaceShip.Core
             if (stats.TryGetValue((int)statType, out var mod))
             {
                 mod.baseValue = value;
-                Debug.Log($"CharacterStatComponentAgent Alter Stats from {value} to {mod.Value}");
+                // Debug.Log($"CharacterStatComponentAgent Alter Stats from {value} to {mod.Value}");
                 return mod.Value;
             }
 

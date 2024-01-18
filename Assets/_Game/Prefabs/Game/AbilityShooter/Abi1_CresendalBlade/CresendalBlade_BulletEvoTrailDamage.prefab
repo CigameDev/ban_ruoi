@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 1790484076489684080}
   - component: {fileID: 924136815418034532}
   - component: {fileID: 9103945804930662072}
+  - component: {fileID: 2747926797658612291}
   m_Layer: 2
   m_Name: CresendalBlade_BulletEvoTrailDamage
   m_TagString: PlayerBullet
@@ -170,6 +171,25 @@ MonoBehaviour:
   dotDamageDelay: 0.5
   trail: {fileID: 0}
   trails: []
+--- !u!114 &2747926797658612291
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1790484075533382524}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2180f98c0e1a8ef448aa01225a6ee9e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  statSettings: {fileID: 0}
+  alignment:
+    unityObjectReference: {fileID: 0}
+  statModifiers:
+  - statType: 10
+    Value: 0.05
+    Type: 300
 --- !u!1 &7235661208360796910
 GameObject:
   m_ObjectHideFlags: 0

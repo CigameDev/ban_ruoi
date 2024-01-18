@@ -329,6 +329,11 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
         return Vector2.Angle(Vector2.right, to) * num;
     }
 
+    public void HitTargetBefore(IBulletTarget bulletTarget)
+    {
+        if (bulletTarget == null) return;
+        OnBulletHitTargetBefore?.Invoke(bulletTarget);
+    }
     public void HitTarget(IBulletTarget bulletTarget)
     {
         if (bulletTarget == null) return;
@@ -350,6 +355,12 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
         }
     }
 
+    public bool IsDmgOnImpact()
+    {
+        return !isDamageOverTime;
+    }
+
+
     public void OnTriggerExit2D(Collider2D other)
     {
         foreach (var target in other.GetComponentsInChildren<IBulletTarget>())
@@ -364,20 +375,34 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
 
     private void DealDamageTarget(IBulletTarget bulletTarget, bool isOverTime = false)
     {
-        if (bulletTarget == null) return;
-        OnBulletHitTargetBefore?.Invoke(bulletTarget);
         // Debug.Log(
         //     $"Deal Damage on {(bulletTarget as EnemyController)?.GetInstanceID()} Over Time: {isOverTime} Damage: {power * dmgMultiply}");
-        if (onBulletHit != null)
+        /*if (onBulletHit != null)
         {
             if (onBulletHit.Invoke(bulletTarget, this))
             {
-                bulletTarget.OnHit(Power * dmgMultiply);
+                // bulletTarget.OnHit(Power * dmgMultiply);
             }
         }
         else
         {
-            bulletTarget.OnHit(Power * dmgMultiply);
+            // bulletTarget.OnHit(Power * dmgMultiply);
+        }*/
+
+        if (isOverTime)
+        {
+            var charStats = (bulletTarget as MonoBehaviour)?.GetComponent<CharacterStatComponent>();
+            if (charStats != null)
+            {
+                var damageResult = DamageCalculator.DamageCalculation(owner, charStats);
+                // Debug.Log($"Deal damage over time {damageResult.damageAmount}");
+                var healthManager = charStats.GetComponent<HealthManager>();
+                if (healthManager != null)
+                {
+                    healthManager.TakeDamage(damageResult.damageAmount, transform.position, owner.alignmentProvider, damageResult);
+                }
+                // var enemyDmgEffect = hit.collider.GetComponent<DamageEffectManager>();
+            }
         }
 
         OnBulletHitTargetAfter?.Invoke(bulletTarget);
@@ -394,7 +419,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
             return;
         }
 
-        Debug.DrawLine(transform.position, ((bulletTarget as EnemyController).transform.position), Color.green, 5f);
+        // Debug.DrawLine(transform.position, ((bulletTarget as EnemyController).transform.position), Color.green, 5f);
         _memoryBulletTargets.Add(bulletTarget);
 
         // Debug.Log(
