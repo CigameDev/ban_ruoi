@@ -327,12 +327,12 @@ public class UbhShotCtrl : UbhMonoBehaviour,IDamager
         if (owner == null)
         {
             owner = UbhUtil.FindInParents<CharacterStatComponent>(gameObject);
-            var statsCompAgent = GetComponent<CharacterStatComponentAgent>();
-            if (statsCompAgent)
-            {
-                statsCompAgent.SetParent(owner);
-                owner = statsCompAgent;
-            }
+            // var statsCompAgent = GetComponent<CharacterStatComponentAgent>();
+            // if (statsCompAgent)
+            // {
+            //     statsCompAgent.SetParent(owner);
+            //     owner = statsCompAgent;
+            // }
             UpdateOwnerSubShot();
         }
     }

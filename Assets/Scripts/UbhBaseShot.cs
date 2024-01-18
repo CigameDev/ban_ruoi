@@ -263,12 +263,12 @@ public abstract class UbhBaseShot : UbhMonoBehaviour,IDamager
     {
         if (owner == null)
         {
-            var statsCompAgent = GetComponent<CharacterStatComponentAgent>();
-            if (statsCompAgent)
-            {
-                statsCompAgent.SetParent(owner);
-                owner = statsCompAgent;
-            }
+            // var statsCompAgent = GetComponent<CharacterStatComponentAgent>();
+            // if (statsCompAgent)
+            // {
+            //     statsCompAgent.SetParent(owner);
+            //     owner = statsCompAgent;
+            // }
         }
     }
 

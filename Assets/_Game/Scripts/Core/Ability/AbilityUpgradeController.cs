@@ -18,7 +18,7 @@ namespace SpaceShip.Core
         protected AbilityShooterRuntimeController _abilityRuntimeCtrl;
         public int priority;
         private bool _isUpgraded;
-        
+
 
         public virtual void Init()
         {
@@ -401,7 +401,7 @@ namespace SpaceShip.Core
             SizeWidth
         }
     }
-    
+
     [System.Serializable]
     public class AbilityUpgradeShooterParam : AbilityUpgradeController<AbilityUpgradeShooterParam>
     {
@@ -418,27 +418,28 @@ namespace SpaceShip.Core
             {
                 foreach (var shot in shotCtrl._ShotList)
                 {
-                        bool valid = true;
-                        float originValue = 0f;
-                        switch (shooterParam)
-                        {
-                            case ShooterParam.ThunderDuration:
-                                if (shot._ShotObj is ThunderShooter thunderShooter)
-                                {
-                                    originValue = thunderShooter.duration;
-                                    thunderShooter.duration = valueModified.GetValue(originValue);
-                                }
-                                break;
-                            default:
-                                valid = false;
-                                break;
-                        }
+                    bool valid = true;
+                    float originValue = 0f;
+                    switch (shooterParam)
+                    {
+                        case ShooterParam.ThunderDuration:
+                            if (shot._ShotObj is ThunderShooter thunderShooter)
+                            {
+                                originValue = thunderShooter.duration;
+                                thunderShooter.duration = valueModified.GetValue(originValue);
+                            }
 
-                        if (valid)
-                        {
-                            _originValue.Add(originValue);
-                            _baseShots.Add(shot._ShotObj);
-                        }
+                            break;
+                        default:
+                            valid = false;
+                            break;
+                    }
+
+                    if (valid)
+                    {
+                        _originValue.Add(originValue);
+                        _baseShots.Add(shot._ShotObj);
+                    }
                 }
             }
         }
@@ -637,17 +638,23 @@ namespace SpaceShip.Core
     public class AbilityUpgradeBulletDamage : AbilityUpgradeController<AbilityUpgradeBulletDamage>
     {
         public ValueModified valueModified;
+        private CharacterStatComponentAgent _statsHolder;
 
         protected override void DoUpgrade()
         {
-            var mod = valueModified.Clone();
-            mod.owner = this;
-            _abilityRuntimeCtrl.AddDamageModified(mod);
+            // var mod = valueModified.Clone();
+            // mod.owner = this;
+            // _abilityRuntimeCtrl.AddDamageModified(mod);
+            _statsHolder = LogicUtils.AddBuffStat(_abilityRuntimeCtrl.gameObject, valueModified, StatType.damage, this);
         }
 
         protected override void DoDownGrade()
         {
-            _abilityRuntimeCtrl.RemoveDamageModified(this);
+            // _abilityRuntimeCtrl.RemoveDamageModified(this);
+            if (_statsHolder != null)
+            {
+                _statsHolder.RemoveStatModified(this);
+            }
         }
 
         public override IAbilityUpgradeController Clone()
@@ -760,6 +767,7 @@ namespace SpaceShip.Core
         public GameObject prefabShooter;
         private List<UbhShotCtrl> _ubhShotCtrls;
         private GameObject _newShooter;
+
         public override void Init(AbilityShooterRuntimeController abilityShooterRuntimeController)
         {
             base.Init(abilityShooterRuntimeController);
@@ -777,13 +785,13 @@ namespace SpaceShip.Core
                 s.StartShotRoutine();
             }
         }
-    
+
         protected override void DoDownGrade()
         {
             for (int i = _ubhShotCtrls.Count - 1; i >= 0; i--)
             {
                 _ubhShotCtrls[i].gameObject.SetActive(false);
-                _abilityRuntimeCtrl.UnRegisterShotCtrl( _ubhShotCtrls[i]);
+                _abilityRuntimeCtrl.UnRegisterShotCtrl(_ubhShotCtrls[i]);
             }
         }
 

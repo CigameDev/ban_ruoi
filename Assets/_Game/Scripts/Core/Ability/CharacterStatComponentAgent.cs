@@ -16,6 +16,7 @@ namespace SpaceShip.Core
         {
             get { return _parentCharacterStatComponent?.alignmentProvider; }
         }
+
         // public new IAlignmentProvider alignmentProvider
         // {
         //     get
@@ -25,18 +26,73 @@ namespace SpaceShip.Core
         // }
         private void Awake()
         {
-            foreach (var mod  in statModifiers)
+            var iDamager = GetComponent<IDamager>();
+            if (iDamager == null)
             {
-                if (!stats.ContainsKey((int)mod.statType))
+                enabled = false;
+                return;
+            }
+
+            var originOwner = iDamager.GetOwner();
+
+            SetParent(originOwner);
+            iDamager.SetOwner(this);
+
+            foreach (var mod in statModifiers)
+            {
+                AddStatModRuntime(mod);
+            }
+        }
+        private void AddStatModRuntime(StatModifier mod)
+        {
+            if (!stats.ContainsKey((int)mod.statType))
+            {
+                stats.Add((int)mod.statType, new CharacterStat());
+            }
+
+            stats[(int)mod.statType].AddModifier(mod);
+        }
+        public void AddStatModified(StatModifier mod)
+        {
+            statModifiers.Add(mod);
+            AddStatModRuntime(mod);
+        }
+
+        public void RemoveStatModified(StatModifier mod)
+        {
+            statModifiers.Remove(mod);
+            if (stats.ContainsKey((int)mod.statType))
+            {
+                stats[(int)mod.statType].RemoveModifier(mod);
+            }
+        }
+
+        public void RemoveStatModified(object source)
+        {
+            for (int i = statModifiers.Count - 1; i >= 0; i--)
+            {
+                var mod = statModifiers[i];
+                if (mod.Source == source)
                 {
-                    stats.Add((int)mod.statType,new CharacterStat());
+                    statModifiers.RemoveAt(i);
+                    stats[(int)mod.statType].RemoveModifier(mod);
                 }
-                stats[(int)mod.statType].AddModifier(mod);
             }
         }
 
         public void SetParent(CharacterStatComponent parent)
         {
+            if (parent == this)
+            {
+                Debug.LogError("Parent CharacterStatComponentAgent should not is self");
+                return;
+            }
+
+            if (parent != null && parent.gameObject == this.gameObject)
+            {
+                Debug.LogError("Parent CharacterStatComponentAgent should not on same game object");
+            }
+
             _parentCharacterStatComponent = parent;
         }
 
@@ -73,12 +129,13 @@ namespace SpaceShip.Core
         public override float GetStatValue(StatType statType)
         {
             var value = _parentCharacterStatComponent.GetStatValue(statType);
-            if (stats.TryGetValue((int)statType,out var mod))
+            if (stats.TryGetValue((int)statType, out var mod))
             {
                 mod.baseValue = value;
                 Debug.Log($"CharacterStatComponentAgent Alter Stats from {value} to {mod.Value}");
                 return mod.Value;
             }
+
             return value;
         }
     }

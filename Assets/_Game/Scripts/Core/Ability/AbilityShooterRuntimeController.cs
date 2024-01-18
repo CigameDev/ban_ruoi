@@ -171,12 +171,12 @@ namespace SpaceShip.Core
         {
             if (owner == null)
             {
-                var statsCompAgent = GetComponent<CharacterStatComponentAgent>();
-                if (statsCompAgent)
-                {
-                    statsCompAgent.SetParent(owner);
-                    owner = statsCompAgent;
-                }
+                // var statsCompAgent = GetComponent<CharacterStatComponentAgent>();
+                // if (statsCompAgent)
+                // {
+                //     statsCompAgent.SetParent(owner);
+                //     owner = statsCompAgent;
+                // }
             }
         }
     
@@ -207,6 +207,18 @@ namespace SpaceShip.Core
         public ModifiedType modifiedType = ModifiedType.FlatAdd;
         public object owner;
 
+        public StatModifier GetValue(StatType statType,object source)
+        {
+            switch (modifiedType)
+            {
+                case ModifiedType.FlatAdd: return new StatModifier(value,StatModType.Flat,statType,source);
+                case ModifiedType.Multi: return new StatModifier(value,StatModType.PercentMult,statType,source);
+                case ModifiedType.Fixed: return new StatModifier(value,StatModType.Fixed,statType,source);
+                default: return new StatModifier(value,StatModType.Flat,statType,source);
+            }
+        }
+        
+        
         public float GetValue(float originValue)
         {
             switch (modifiedType)
@@ -643,15 +655,16 @@ namespace SpaceShip.Core
         public ValueModified valueModified;
         private float _originValue;
         public ShotParam targetParam;
-
+        private CharacterStatComponentAgent _modHelper;
         public override void DoModified(UbhBaseShot shot)
         {
             switch (targetParam)
             {
                 case ShotParam.Damage:
-                    float newValue = (int)valueModified.GetValue(shot.damage);
-                    _originValue = shot.damage;
-                    shot.damage = newValue;
+                    _modHelper = LogicUtils.AddBuffStat(shot.gameObject, valueModified, StatType.damage, this);
+                    // float newValue = (int)valueModified.GetValue(shot.damage);
+                    // _originValue = shot.damage;
+                    // shot.damage = newValue;
                     break;
                 default:
                     break;
@@ -663,7 +676,8 @@ namespace SpaceShip.Core
             switch (targetParam)
             {
                 case ShotParam.Damage:
-                    shot.damage = _originValue;
+                    // shot.damage = _originValue;
+                    _modHelper.RemoveStatModified(this);
                     break;
                 default:
                     break;

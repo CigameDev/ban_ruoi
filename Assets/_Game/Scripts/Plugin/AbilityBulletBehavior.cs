@@ -457,7 +457,7 @@ public class BulletDamageChangedImpact : BaseBulletBehavior<BulletDamageChangedI
     public ValueModified valueModified;
     public int timeApply = 1;
     private int countAppy = 0;
-
+    private CharacterStatComponentAgent statHolder;
     public override void Init(UbhBullet bullet)
     {
         base.Init(bullet);
@@ -467,7 +467,8 @@ public class BulletDamageChangedImpact : BaseBulletBehavior<BulletDamageChangedI
 
     private void OnTriggerCastEffect(IBulletTarget target)
     {
-        _bullet.power = valueModified.GetValue(_bullet.power);
+        // _bullet.power = valueModified.GetValue(_bullet.power);
+        statHolder = LogicUtils.AddBuffStat(_bullet.gameObject, valueModified, StatType.damage, this);
         countAppy++;
         if (countAppy >= timeApply)
         {
@@ -486,6 +487,11 @@ public class BulletDamageChangedImpact : BaseBulletBehavior<BulletDamageChangedI
     public override void OnDestroy()
     {
         _bullet.OnBulletHitTargetAfter -= OnTriggerCastEffect;
+        if (statHolder != null)
+        {
+            statHolder.RemoveStatModified(this);;
+            statHolder = null;
+        }
 
         base.OnDestroy();
     }

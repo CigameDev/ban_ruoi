@@ -10,7 +10,6 @@ namespace SpaceShip.Core
     {
         public UnityAction OnReflect;
         private MemoryDataMove _memoryDataMove;
-        public string debugId;
 
 
         private  float _timeStartMove;

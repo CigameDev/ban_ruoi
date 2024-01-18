@@ -33,11 +33,13 @@ namespace SpaceShip.Core
             var instance = goSpawn.Spawn();
             foreach (var shot in goSpawn.GetComponentsInChildren<UbhBaseShot>())
             {
-                shot.damage = _bullet.Power;
+                // shot.damage = _bullet.Power;
+                shot.SetOwner(_bullet.GetOwner());
             }
             foreach (var bullet in goSpawn.GetComponentsInChildren<UbhBullet>())
             {
-                bullet.Power = _bullet.Power;
+                // bullet.Power = _bullet.Power;
+                bullet.SetOwner(_bullet.GetOwner());
             }
 
             if (spawnInheritScale)

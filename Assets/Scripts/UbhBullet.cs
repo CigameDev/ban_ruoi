@@ -118,12 +118,12 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
     {
         if (owner == null)
         {
-            var statsCompAgent = GetComponent<CharacterStatComponentAgent>();
-            if (statsCompAgent)
-            {
-                statsCompAgent.SetParent(owner);
-                owner = statsCompAgent;
-            }
+            // var statsCompAgent = GetComponent<CharacterStatComponentAgent>();
+            // if (statsCompAgent)
+            // {
+            //     statsCompAgent.SetParent(owner);
+            //     owner = statsCompAgent;
+            // }
         }
     }
 
@@ -462,12 +462,12 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
     {
         if (subSpawn.TryGetComponent<UbhBullet>(out var bullet))
         {
-            bullet.Power = this.Power;
+            bullet.SetOwner(GetOwner());
         }
 
         if (subSpawn.TryGetComponent<UbhShotCtrl>(out var shotCtrl))
         {
-            shotCtrl.Power = this.Power;
+            shotCtrl.SetOwner(GetOwner());
         }
     }
 
