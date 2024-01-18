@@ -18,6 +18,7 @@ namespace SpaceShip.Core
         protected AbilityShooterRuntimeController _abilityRuntimeCtrl;
         public int priority;
         private bool _isUpgraded;
+        
 
         public virtual void Init()
         {

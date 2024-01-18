@@ -12,13 +12,6 @@ namespace SpaceShip.Core
         private MemoryDataMove _memoryDataMove;
         public string debugId;
 
-        private void Update()
-        {
-            if (debugId == "test")
-            {
-                var stop = true;
-            }
-        }
 
         private  float _timeStartMove;
 

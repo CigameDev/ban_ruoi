@@ -25,7 +25,7 @@ public class DamageCollider : MonoBehaviour,IBulletTarget
 
 	protected void OnTriggerEnter2D(Collider2D c)
 	{
-		var damager = (IDamager)c.gameObject.GetComponent(typeof(IDamager));
+		var damager = (IDamager)c.gameObject.GetComponent<IDamager>();
 		if (damager == null)
 		{
 			return;
@@ -34,12 +34,13 @@ public class DamageCollider : MonoBehaviour,IBulletTarget
 		LoadStatComp();
 		var otherOwner = damager.GetOwner();
 		Vector3 collisionPosition = c.transform.position;
-		var targetAlignmetnProvider = charStats.alignmentProvider; 
+		var targetAlignmetnProvider = charStats.alignmentProvider;
 		if (otherOwner.alignmentProvider == targetAlignmetnProvider) return;
 		if (!otherOwner.alignmentProvider.CanHarm(targetAlignmetnProvider)) return;
 
 		
 		var damageResult = DamageCalculator.DamageCalculation(otherOwner, charStats);
+		Debug.Log($"damage deal is {damageResult.damageAmount}");
 		if (c.tag.Equals("Blast") || c.tag.Equals("Orbit"))
 		{
 			var baseWeaponEffect = (BaseWeaponEffect)c.gameObject.GetComponent(typeof(BaseWeaponEffect));

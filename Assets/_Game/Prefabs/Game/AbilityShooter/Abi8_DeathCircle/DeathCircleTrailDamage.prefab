@@ -121,6 +121,11 @@ MonoBehaviour:
   _Power: 1
   dmgMultiple: 0
   genEnemy: {fileID: 0}
+  damage:
+    baseValue: 0
+    baseModifier: 1
+    baseMultiplier: 1
+    maxValue: 0
 --- !u!114 &617179161717771699
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -149,11 +154,14 @@ MonoBehaviour:
   allowRecycle: 1
   dmgMultiply: 0.1
   power: 0
+  owner: {fileID: 0}
   bulletLife: 1
   noLife: 1
   stateMachine: {fileID: 0}
   isDamageOverTime: 1
   dotDamageDelay: 0.5
+  trail: {fileID: 0}
+  trails: []
 --- !u!114 &1661457987720781997
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -355,4 +363,3 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bullet: {fileID: 6256844974022341876}
-  isTest: 0

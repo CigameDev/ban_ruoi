@@ -93,16 +93,16 @@ public class UbhShotCtrl : UbhMonoBehaviour,IDamager
             allowShot = true;
         }
 
-        LoadOwner();
     }
 
     private void OnEnable()
     {
-        Power = power;//set power to shot list
-        foreach (var shot in _ShotList)
-        {
-            shot._ShotObj.OnBulletReady += OnBulletReadyForShot;
-        }
+        LoadOwner();
+        // Power = power;//set power to shot list
+        // foreach (var shot in _ShotList)
+        // {
+        //     shot._ShotObj.OnBulletReady += OnBulletReadyForShot;
+        // }
     }
 
     private void OnDisable()
@@ -222,11 +222,11 @@ public class UbhShotCtrl : UbhMonoBehaviour,IDamager
                         //if (isEnemy) Debug.Log($"tmpShotInfoList.Count {tmpShotInfoList.Count} {nowIndex} {allowShot}");
                     }
                 }
-				var bonusAtkSpeed = owner.GetStatValue(StatType.atkSpeed);
-				if(bonusAtkSpeed < 1)
-                {
-					Debug.Log($"bonusAtkSpeed {bonusAtkSpeed}");
-                }
+				var bonusAtkSpeed = GetOwner().GetStatValue(StatType.atkSpeed);
+				// if(bonusAtkSpeed < 1)
+    //             {
+				// 	Debug.Log($"bonusAtkSpeed {bonusAtkSpeed}");
+    //             }
 				var atkSpeed = tmpShotInfoList[nowIndex]._AfterDelay - (tmpShotInfoList[nowIndex]._AfterDelay * bonusAtkSpeed);
                 if (0f < atkSpeed)
                 {
@@ -333,6 +333,7 @@ public class UbhShotCtrl : UbhMonoBehaviour,IDamager
                 statsCompAgent.SetParent(owner);
                 owner = statsCompAgent;
             }
+            UpdateOwnerSubShot();
         }
     }
     
@@ -351,6 +352,18 @@ public class UbhShotCtrl : UbhMonoBehaviour,IDamager
         else
         {
             owner = characterStatComponent;
+        }
+        UpdateOwnerSubShot();
+    }
+
+    private void UpdateOwnerSubShot()
+    {
+        foreach (var s in _ShotList)
+        {
+            if (s._ShotObj != null)
+            {
+                s._ShotObj.SetOwner(GetOwner());
+            }
         }
     }
 }

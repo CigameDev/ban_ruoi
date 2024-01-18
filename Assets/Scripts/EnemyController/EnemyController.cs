@@ -397,6 +397,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,IBulletTarget,ISu
 		characterEvents.ActionDied();
 		isAttaking = false;
 		if (isDying || !gameObject.activeSelf) return;
+		
 		Manager.Instance.currentEnemyDie++;
 		if(Manager.Instance.currentEnemyDie==10)
         {
@@ -419,6 +420,11 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,IBulletTarget,ISu
 		ChangeState(idleState);
 		var dataMessage = new Tuple<string, Transform>($"{pathIndex}-{index}", transform);
 		MessageDispatcher.SendMessage(this, EventsMessages.ON_ENEMY_DIE, dataMessage, 0f);
+		
+		MMEventManager.TriggerEvent(new EnemyDieEvent()
+		{
+			enemy = this
+		});
 			base.transform.DOKill();
 			if(tree != null) tree.DisableBehavior();
 			if (skeletonAnimation != null)

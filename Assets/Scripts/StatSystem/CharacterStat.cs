@@ -32,6 +32,7 @@ public class CharacterStat
 	private List<StatModifier> listFlat = new();
 	private List<StatModifier> listPercentAdd = new();
 	private List<StatModifier> listPercentMul = new();
+	private List<StatModifier> listFixed = new();
 
 	protected readonly List<StatModifier> statModifiers;
 	public readonly ReadOnlyCollection<StatModifier> StatModifiers;
@@ -62,6 +63,9 @@ public class CharacterStat
 			case StatModType.PercentMult:
 				listPercentMul.Add(mod);
 				break;
+			case StatModType.Fixed:
+				listFixed.Add(mod);
+				break;
 		}
 	}
 
@@ -78,6 +82,10 @@ public class CharacterStat
 		if (listPercentMul.Contains(mod))
 		{
 			listPercentMul.Remove(mod);
+		}
+		if (listFixed.Contains(mod))
+		{
+			listFixed.Remove(mod);
 		}
 		if (statModifiers.Remove(mod))
 		{
@@ -105,10 +113,15 @@ public class CharacterStat
 		listFlat.Clear();
 		listPercentAdd.Clear();
 		listPercentMul.Clear();
+		listFixed.Clear();
     }
 
 	protected virtual float CalculateFinalValue()
 	{
+		if (listFixed.Count > 0)
+		{
+			return listFixed[^1].Value;
+		}
 		var flatValue = baseValue;
 		foreach (StatModifier flatMod in listFlat)
         {

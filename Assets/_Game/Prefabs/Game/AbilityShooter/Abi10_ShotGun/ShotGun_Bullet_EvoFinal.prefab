@@ -167,13 +167,16 @@ MonoBehaviour:
   allowRecycle: 1
   dmgMultiply: 1
   power: 0
+  owner: {fileID: 0}
   bulletLife: 1
   noLife: 0
   stateMachine: {fileID: 0}
   isDamageOverTime: 0
   dotDamageDelay: 0.5
+  trail: {fileID: 0}
+  trails: []
   selectPosition:
-    rid: 3804253240495439882
+    rid: 3804253469596188673
   moveCtrl:
     rid: 3804253240495439885
   delay: 0.7
@@ -181,12 +184,14 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 3804253240495439882
-      type: {class: FindEnemyTarget, ns: SpaceShip.Core, asm: Assembly-CSharp}
     - rid: 3804253240495439885
       type: {class: SwordMove, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         timeMove: 0.3
+    - rid: 3804253469596188673
+      type: {class: FindEnemyTarget, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        channel: 0
 --- !u!60 &2811268719087542330
 PolygonCollider2D:
   m_ObjectHideFlags: 0

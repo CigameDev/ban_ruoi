@@ -11,7 +11,7 @@ using StateMachine = Ilumisoft.VisualStateMachine.StateMachine;
 
 namespace SpaceShip.Core
 {
-    public class AbilityShooterRuntimeController : MonoBehaviour
+    public class AbilityShooterRuntimeController : MonoBehaviour,IDamager
     {
         private GameObject _owner;
         private PlaneController _planeController;
@@ -46,12 +46,14 @@ namespace SpaceShip.Core
         public void Refresh()
         {
             RefreshUpgrade();
-            _ownerDamage = _planeController.GetCurrentDamage();
+            SetOwner(_planeController.GetOwner());
+            // _ownerDamage = _planeController.GetCurrentDamage();
             foreach (var shot in _shotControllers)
             {
                 // shot.isCalculateDamage = true;
                 // shot.Power = (_ownerDamage + GetFinalDamage()) * damageMulti;
-                shot.Power = GetFinalDamage(_ownerDamage * damageMulti + abiExtraRawDamage);
+                // shot.Power = GetFinalDamage(_ownerDamage * damageMulti + abiExtraRawDamage);
+                shot.SetOwner(GetOwner());
             }
         }
 
@@ -158,6 +160,41 @@ namespace SpaceShip.Core
             for (int i = 0; i < subCtrls.Count; i++)
             {
                 subCtrls[i].Active();
+            }
+        }
+
+
+        private CharacterStatComponent owner;
+        
+        
+        private void LoadOwner()
+        {
+            if (owner == null)
+            {
+                var statsCompAgent = GetComponent<CharacterStatComponentAgent>();
+                if (statsCompAgent)
+                {
+                    statsCompAgent.SetParent(owner);
+                    owner = statsCompAgent;
+                }
+            }
+        }
+    
+        public CharacterStatComponent GetOwner()
+        {
+            LoadOwner();
+            return owner;
+        }
+
+        public void SetOwner(CharacterStatComponent characterStatComponent)
+        {
+            if (owner != null && owner is CharacterStatComponentAgent ownerAgent)
+            {
+                ownerAgent.SetParent(characterStatComponent);
+            }
+            else
+            {
+                owner = characterStatComponent;
             }
         }
     }

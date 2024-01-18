@@ -12,6 +12,17 @@ namespace SpaceShip.Core
 
         private Dictionary<int, CharacterStat> stats = new();
 
+        public override IAlignmentProvider alignmentProvider
+        {
+            get { return _parentCharacterStatComponent?.alignmentProvider; }
+        }
+        // public new IAlignmentProvider alignmentProvider
+        // {
+        //     get
+        //     {
+        //         return _parentCharacterStatComponent?.alignmentProvider;
+        //     }
+        // }
         private void Awake()
         {
             foreach (var mod  in statModifiers)
@@ -29,42 +40,43 @@ namespace SpaceShip.Core
             _parentCharacterStatComponent = parent;
         }
 
-        public new void AddBuff(List<StatModifier> statModifiers)
+        public override void AddBuff(List<StatModifier> statModifiers)
         {
             _parentCharacterStatComponent.AddBuff(statModifiers);
         }
 
-        public new void RemoveBuff(List<StatModifier> statModifiers)
+        public override void RemoveBuff(List<StatModifier> statModifiers)
         {
             _parentCharacterStatComponent.RemoveBuff(statModifiers);
         }
 
-        public new void RemoveAllBuff(StatType statType = StatType.none)
+        public override void RemoveAllBuff(StatType statType = StatType.none)
         {
             _parentCharacterStatComponent.RemoveAllBuff(statType);
         }
 
-        public new void AddBuff(StatModifier modifier)
+        public override void AddBuff(StatModifier modifier)
         {
             _parentCharacterStatComponent.AddBuff(modifier);
         }
 
-        public new void RemoveBuff(StatModifier modifier)
+        public override void RemoveBuff(StatModifier modifier)
         {
             _parentCharacterStatComponent.RemoveBuff(modifier);
         }
 
-        public new void EventTriggered(ActionCanSub actionTrigger)
+        public override void EventTriggered(ActionCanSub actionTrigger)
         {
             _parentCharacterStatComponent.EventTriggered(actionTrigger);
         }
 
-        public new float GetStatValue(StatType statType)
+        public override float GetStatValue(StatType statType)
         {
             var value = _parentCharacterStatComponent.GetStatValue(statType);
             if (stats.TryGetValue((int)statType,out var mod))
             {
                 mod.baseValue = value;
+                Debug.Log($"CharacterStatComponentAgent Alter Stats from {value} to {mod.Value}");
                 return mod.Value;
             }
             return value;

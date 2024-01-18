@@ -353,10 +353,10 @@ MonoBehaviour:
   power: 0.5
   Eff: {fileID: 0}
   weaponEffect: 0
+  owner: {fileID: 0}
   hideLineRenderer: 1
   laserWidthSize: 0.16666667
   cooldownHit: 0.3
-  debugId: 
 --- !u!120 &7804465428229214824
 LineRenderer:
   m_ObjectHideFlags: 0
@@ -501,6 +501,11 @@ MonoBehaviour:
   _Power: 0
   dmgMultiple: 0
   genEnemy: {fileID: 0}
+  damage:
+    baseValue: 0
+    baseModifier: 1
+    baseMultiplier: 1
+    maxValue: 0
   eventOnArrived:
     m_PersistentCalls:
       m_Calls: []

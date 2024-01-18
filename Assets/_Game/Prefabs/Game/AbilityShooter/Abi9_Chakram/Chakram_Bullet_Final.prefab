@@ -95,17 +95,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 66a0925cd6cb13d4ba57e9da5c87c5b0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  mainBullet: {fileID: 0}
+  allowRecycle: 1
   dmgMultiply: 1
   power: 0
+  owner: {fileID: 0}
   bulletLife: 1
   noLife: 1
   stateMachine: {fileID: 0}
   isDamageOverTime: 0
   dotDamageDelay: 0.5
+  trail: {fileID: 0}
+  trails: []
   delayRotate: 0.5
   speedMoveOut: 0.25
   speedMoveRotate: 90
-  centerPoint: {x: 0, y: 0, z: 0}
+  localSpace: 0
 --- !u!114 &2461640945421084449
 MonoBehaviour:
   m_ObjectHideFlags: 0

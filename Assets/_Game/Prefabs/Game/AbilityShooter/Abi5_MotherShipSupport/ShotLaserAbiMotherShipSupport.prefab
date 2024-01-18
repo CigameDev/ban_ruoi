@@ -45,7 +45,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cbcccadee068505d0f38df8aa4496e02, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  idDebug: 
   _AxisMove: 0
   _StartOnAwake: 1
   _StartOnAwakeDelay: 2.5
@@ -89,6 +88,7 @@ MonoBehaviour:
   isEnemy: 0
   isCalculateDamage: 0
   power: 0
+  owner: {fileID: 0}
   multiDamage: 1
   stateMachine: {fileID: 0}
   muzzleVfx: {fileID: 0}
@@ -155,6 +155,18 @@ PrefabInstance:
     - target: {fileID: 5461669742445696418, guid: a0fdbce59eec4a340acffb694bc59351, type: 3}
       propertyPath: multiDamage
       value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 5461669742445696418, guid: a0fdbce59eec4a340acffb694bc59351, type: 3}
+      propertyPath: selectTargetPosition
+      value: 3804253469596188672
+      objectReference: {fileID: 0}
+    - target: {fileID: 5461669742445696418, guid: a0fdbce59eec4a340acffb694bc59351, type: 3}
+      propertyPath: managedReferences[3804253469596188672]
+      value: Assembly-CSharp SpaceShip.Core.FindEnemyTarget
+      objectReference: {fileID: 0}
+    - target: {fileID: 5461669742445696418, guid: a0fdbce59eec4a340acffb694bc59351, type: 3}
+      propertyPath: managedReferences[3804253469596188672].channel
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a0fdbce59eec4a340acffb694bc59351, type: 3}

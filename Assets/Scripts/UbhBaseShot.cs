@@ -178,13 +178,14 @@ public abstract class UbhBaseShot : UbhMonoBehaviour,IDamager
             ubhBullet = gameObject.AddComponent<UbhBullet>();
         }
 
-		ubhBullet.power = ShotCtrl.power*ubhBullet.dmgMultiply;
+		// ubhBullet.power = ShotCtrl.power*ubhBullet.dmgMultiply;
+   //      if (bossAtkPartern != null && bossAtkPartern.dmgMul > 0)
+   //      {
+			// ubhBullet.power *= bossAtkPartern.dmgMul;
+   //      }
+        ubhBullet.SetOwner(GetOwner());
         OnBulletReady?.Invoke(ubhBullet);
-        if (bossAtkPartern != null && bossAtkPartern.dmgMul > 0)
-        {
-			ubhBullet.power *= bossAtkPartern.dmgMul;
-        }
-		if (ShotCtrl.owner != null) ubhBullet.SetOwner(ShotCtrl.owner);
+		// if (ShotCtrl.owner != null) ubhBullet.SetOwner(ShotCtrl.owner);
 
         return ubhBullet;
     }

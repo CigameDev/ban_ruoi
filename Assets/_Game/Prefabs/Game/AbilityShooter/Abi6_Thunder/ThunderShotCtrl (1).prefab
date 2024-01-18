@@ -48,7 +48,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cbcccadee068505d0f38df8aa4496e02, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  idDebug: 
   _AxisMove: 0
   _StartOnAwake: 1
   _StartOnAwakeDelay: 0
@@ -95,6 +94,7 @@ MonoBehaviour:
   isEnemy: 0
   isCalculateDamage: 0
   power: 0
+  owner: {fileID: 0}
   multiDamage: 1
   stateMachine: {fileID: 765332535091721571}
   muzzleVfx: {fileID: 0}
@@ -200,7 +200,7 @@ MonoBehaviour:
     - rid: 3804253426105450504
       type: {class: FindEnemyTarget, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
-        channel: 0
+        channel: 1
 --- !u!1 &6587661394283283640
 GameObject:
   m_ObjectHideFlags: 1
@@ -540,11 +540,13 @@ MonoBehaviour:
   duration: 3
   _BetweenDelay: 0.3
   selectPosition:
-    rid: -2
+    rid: 3804253469366550529
   prefabThunderFx: {fileID: 176202, guid: 27c2dd15b79b0ed428092debcfb6523c, type: 3}
   particle: {fileID: 0}
   references:
     version: 2
     RefIds:
-    - rid: -2
-      type: {class: , ns: , asm: }
+    - rid: 3804253469366550529
+      type: {class: FindEnemyTarget, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        channel: 1

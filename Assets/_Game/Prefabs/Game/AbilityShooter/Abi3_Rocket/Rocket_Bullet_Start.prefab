@@ -3370,7 +3370,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bullet: {fileID: 0}
-  isTest: 0
 --- !u!1 &2171521748975691494
 GameObject:
   m_ObjectHideFlags: 0
@@ -34220,8 +34219,6 @@ MeshRenderer:
   m_RendererPriority: 0
   m_Materials:
   - {fileID: 2100000, guid: ac993465bb72e9641a99ac3a3e197e0d, type: 2}
-  - {fileID: 2100000, guid: 232c4ecee6b5a784e87fec4855ad2c7a, type: 2}
-  - {fileID: 2100000, guid: ac993465bb72e9641a99ac3a3e197e0d, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -42280,11 +42277,14 @@ MonoBehaviour:
   allowRecycle: 1
   dmgMultiply: 1
   power: 100
+  owner: {fileID: 0}
   bulletLife: 9999
   noLife: 0
   stateMachine: {fileID: 0}
   isDamageOverTime: 0
   dotDamageDelay: 0.5
+  trail: {fileID: 0}
+  trails: []
 --- !u!1001 &1859452527249920074
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -42457,6 +42457,11 @@ MonoBehaviour:
   _Power: 0
   dmgMultiple: 0
   genEnemy: {fileID: 0}
+  damage:
+    baseValue: 0
+    baseModifier: 1
+    baseMultiplier: 1
+    maxValue: 0
   eventOnArrived:
     m_PersistentCalls:
       m_Calls: []

@@ -808,7 +808,7 @@ public void OnHit(DamageCalculator.DamageResult damageResult)
             atkParternController.SetShoot();
             foreach (var shot in spreadObj.GetComponentsInChildren<UbhShotCtrl>())
             {
-                shot.Power = outputDamage;
+                shot.SetOwner(GetOwner());
             }
         }
 
