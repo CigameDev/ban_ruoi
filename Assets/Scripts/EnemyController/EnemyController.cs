@@ -1286,7 +1286,12 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,IBulletTarget,ISu
 		return characterStats;
     }
 
-	public void OnHit(float power)
+    public void SetOwner(CharacterStatComponent characterStatComponent)
+    {
+	    Debug.LogError("Enemy controller should not has owner");
+    }
+
+    public void OnHit(float power)
 	{
 		// var hp = _Hp;
 		// HitEnemy(power);

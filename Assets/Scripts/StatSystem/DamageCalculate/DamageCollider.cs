@@ -1,8 +1,10 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 
-public class DamageCollider : MonoBehaviour
+public class DamageCollider : MonoBehaviour,IBulletTarget
 {
 	
 	public HealthManager healthManager;
@@ -11,6 +13,15 @@ public class DamageCollider : MonoBehaviour
 
 	public DamageEffectManager damageEffectManager;
 
+	private void OnEnable()
+	{
+		
+	}
+
+	private void OnDisable()
+	{
+		RaiseEndLifeEvent();
+	}
 
 	protected void OnTriggerEnter2D(Collider2D c)
 	{
@@ -47,7 +58,15 @@ public class DamageCollider : MonoBehaviour
 		// DestroyBullet
         if (c.tag.Equals("PlayerBullet") || c.tag.Equals("EnemyBullet"))
         {
-			UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(c.gameObject);
+			if (c.TryGetComponent<IBulletDealDamage>(out var ubhBullet))
+			{
+				//bullet may be strike through
+				ubhBullet.HitTarget(this);
+			}
+			else
+			{
+				UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(c.gameObject);
+			}
 		}
 	}
 
@@ -97,5 +116,27 @@ public class DamageCollider : MonoBehaviour
     {
 		if (damageEffectManager != null) return;
 		damageEffectManager = GetComponent<DamageEffectManager>();
+	}
+
+	public void OnHit(float power)
+	{
+		
+	}
+
+	private UnityAction<GameObject> _onEndLife;
+	
+	private void RaiseEndLifeEvent()
+	{
+		_onEndLife?.Invoke(gameObject);
+		_onEndLife = null;
+	}
+	public void RegisterOnEndLife(UnityAction<GameObject> action)
+	{
+		_onEndLife += action;
+	}
+
+	public void UnRegisterOnEndLife(UnityAction<GameObject> action)
+	{
+		_onEndLife -= action;
 	}
 }

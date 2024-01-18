@@ -6,7 +6,7 @@ using UnityEngine;
 namespace SpaceShip.Core
 {
 	
-	public class BulletSubPartBurnArea : MonoBehaviour,UbhBullet.IBulletSubPartCtrl
+	public class BulletSubPartBurnArea : MonoBehaviour,IBulletSubPartCtrl
 	{
 		public void Init(UbhBullet bullet)
 		{

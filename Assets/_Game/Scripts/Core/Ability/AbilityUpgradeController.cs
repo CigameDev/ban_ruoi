@@ -15,7 +15,6 @@ namespace SpaceShip.Core
     public abstract class AbilityUpgradeController<T> : IAbilityUpgradeController
         where T : AbilityUpgradeController<T>, new()
     {
-        [HideInInspector] public T upgradeController;
         protected AbilityShooterRuntimeController _abilityRuntimeCtrl;
         public int priority;
         private bool _isUpgraded;
@@ -712,10 +711,10 @@ namespace SpaceShip.Core
     [System.Serializable]
     public class AbilityUpgradeBulletBehavior : AbilityUpgradeController<AbilityUpgradeBulletBehavior>
     {
-        [SerializeReference] public UbhBullet.IBulletBehavior bulletBehavior;
+        [SerializeReference] public IBulletBehavior bulletBehavior;
 
         private List<UbhBaseShot> _baseShots = new();
-        private UbhBullet.IBulletBehavior _cacheBulletBehavior;
+        private IBulletBehavior _cacheBulletBehavior;
 
         protected override void DoUpgrade()
         {

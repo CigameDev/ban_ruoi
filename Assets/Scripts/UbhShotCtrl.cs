@@ -5,11 +5,12 @@ using System.Collections.Generic;
 using System.Linq;
 using Ilumisoft.VisualStateMachine;
 using Sirenix.OdinInspector;
+using SpaceShip.Core;
 using UnityEngine;
 using UnityEngine.Events;
 
 [AddComponentMenu("UniBulletHell/Controller/Shot Controller")]
-public class UbhShotCtrl : UbhMonoBehaviour
+public class UbhShotCtrl : UbhMonoBehaviour,IDamager
 {
     [Serializable]
     public class ShotInfo
@@ -92,7 +93,7 @@ public class UbhShotCtrl : UbhMonoBehaviour
             allowShot = true;
         }
 
-		owner = UbhUtil.FindInParents<CharacterStatComponent>(gameObject);
+        LoadOwner();
     }
 
     private void OnEnable()
@@ -318,5 +319,38 @@ public class UbhShotCtrl : UbhMonoBehaviour
     public bool CheckisShooting()
     {
         return _Shooting;
+    }
+
+
+    private void LoadOwner()
+    {
+        if (owner == null)
+        {
+            owner = UbhUtil.FindInParents<CharacterStatComponent>(gameObject);
+            var statsCompAgent = GetComponent<CharacterStatComponentAgent>();
+            if (statsCompAgent)
+            {
+                statsCompAgent.SetParent(owner);
+                owner = statsCompAgent;
+            }
+        }
+    }
+    
+    public CharacterStatComponent GetOwner()
+    {
+        LoadOwner();
+        return owner;
+    }
+
+    public void SetOwner(CharacterStatComponent characterStatComponent)
+    {
+        if (owner != null && owner is CharacterStatComponentAgent ownerAgent)
+        {
+            ownerAgent.SetParent(characterStatComponent);
+        }
+        else
+        {
+            owner = characterStatComponent;
+        }
     }
 }

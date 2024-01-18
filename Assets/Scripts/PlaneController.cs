@@ -881,7 +881,12 @@ public void OnHit(DamageCalculator.DamageResult damageResult)
 		return characterStats;
 	}
 
-	private List<IBaseUseItemController> effectControllers = new();
+    public void SetOwner(CharacterStatComponent characterStatComponent)
+    {
+        Debug.LogError("Plane should not has owner");
+    }
+
+    private List<IBaseUseItemController> effectControllers = new();
 	public void AddUseItemController(IBaseUseItemController controller)
 	{
 		effectControllers.Add(controller);

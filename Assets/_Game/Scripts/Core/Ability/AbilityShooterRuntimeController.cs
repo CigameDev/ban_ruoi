@@ -404,7 +404,7 @@ namespace SpaceShip.Core
         private UbhBaseShot _shot;
         private UbhBaseShot _subShot;
         [SerializeReference] public List<IModifiedShotParam> modifiedShotParams;
-        [SerializeReference] public List<UbhBullet.IBulletBehavior> bulletBehaviors;
+        [SerializeReference] public List<IBulletBehavior> bulletBehaviors;
 
         protected override void OnActive()
         {

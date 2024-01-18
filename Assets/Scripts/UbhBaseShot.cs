@@ -8,7 +8,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Serialization;
 
-public abstract class UbhBaseShot : UbhMonoBehaviour
+public abstract class UbhBaseShot : UbhMonoBehaviour,IDamager
 {
     public GameObject _BulletPrefab;
 
@@ -178,12 +178,13 @@ public abstract class UbhBaseShot : UbhMonoBehaviour
             ubhBullet = gameObject.AddComponent<UbhBullet>();
         }
 
-        ubhBullet.Power = this.damage * multiDamage;
+		ubhBullet.power = ShotCtrl.power*ubhBullet.dmgMultiply;
         OnBulletReady?.Invoke(ubhBullet);
         if (bossAtkPartern != null && bossAtkPartern.dmgMul > 0)
         {
-            ubhBullet.Power *= bossAtkPartern.dmgMul;
+			ubhBullet.power *= bossAtkPartern.dmgMul;
         }
+		if (ShotCtrl.owner != null) ubhBullet.SetOwner(ShotCtrl.owner);
 
         return ubhBullet;
     }
@@ -199,7 +200,7 @@ public abstract class UbhBaseShot : UbhMonoBehaviour
                 knownShooter.SetShooter(this);
             }
 
-            angle = Vector2.SignedAngle(Vector2.up, transform.up) + angle;
+            angle = Vector2.SignedAngle(Vector2.up, transform.up) + angle; //add rotate of parent
             bullet.Shot(speed, angle, _AccelerationSpeed, _AccelerationTurn, homing, homingTarget, homingAngleSpeed,
                 wave, waveSpeed, waveRangeSize, _UsePauseAndResume, _PauseTime, _ResumeTime,
                 (ShotCtrl != null) ? ShotCtrl._AxisMove : UbhUtil.AXIS.X_AND_Y);
@@ -254,5 +255,38 @@ public abstract class UbhBaseShot : UbhMonoBehaviour
     public virtual void DisableAimLine()
     {
         if (aimingLine != null) aimingLine.SetActive(false);
+    }
+
+    private CharacterStatComponent owner;
+    private void LoadOwner()
+    {
+        if (owner == null)
+        {
+            var statsCompAgent = GetComponent<CharacterStatComponentAgent>();
+            if (statsCompAgent)
+            {
+                statsCompAgent.SetParent(owner);
+                owner = statsCompAgent;
+            }
+        }
+    }
+
+    public CharacterStatComponent GetOwner()
+    {
+        LoadOwner();
+        return owner;
+    }
+
+    public void SetOwner(CharacterStatComponent characterStatComponent)
+    {
+        LoadOwner();
+        if (owner != null && owner is CharacterStatComponentAgent ownerAgent)
+        {
+            ownerAgent.SetParent(characterStatComponent);
+        }
+        else
+        {
+            owner = characterStatComponent;
+        }
     }
 }

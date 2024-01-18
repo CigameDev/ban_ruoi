@@ -6,7 +6,7 @@ using UnityEngine.Events;
 
 namespace SpaceShip.Core
 {
-    public class BulletSubpartEndLifeShooter : MonoBehaviour, UbhBullet.IBulletSubPartCtrl
+    public class BulletSubpartEndLifeShooter : MonoBehaviour, IBulletSubPartCtrl
     {
         public UnityEvent onBulletEndLife;
         public GameObject goSpawn;
