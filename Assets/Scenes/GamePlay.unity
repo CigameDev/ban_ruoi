@@ -62,7 +62,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.3708985, g: 0.3783704, b: 0.35722548, a: 1}
+  m_IndirectSpecularColor: {r: 0.37089851, g: 0.3783701, b: 0.3572253, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &9999993
 LightmapSettings:
@@ -1776,6 +1776,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: SelectCardEvo
       objectReference: {fileID: 0}
+    - target: {fileID: 1439204843368544171, guid: d5faa86ffda53d44790b750f90cd42c6, type: 3}
+      propertyPath: cardItemFadeAway
+      value: 
+      objectReference: {fileID: 1622731835}
+    - target: {fileID: 2839362531990347827, guid: d5faa86ffda53d44790b750f90cd42c6, type: 3}
+      propertyPath: cardItemFadeAway
+      value: 
+      objectReference: {fileID: 1622731835}
+    - target: {fileID: 4378048565201700806, guid: d5faa86ffda53d44790b750f90cd42c6, type: 3}
+      propertyPath: cardItemFadeAway
+      value: 
+      objectReference: {fileID: 1622731835}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d5faa86ffda53d44790b750f90cd42c6, type: 3}
 --- !u!224 &798444437 stripped
@@ -5723,10 +5735,12 @@ MonoBehaviour:
   - size: 0
     prefab: {fileID: 250220347832096312, guid: 9977a8bfe7385cd488e74a880fda100a, type: 3}
   warmupPools:
-  - size: 10
+  - size: 6
     prefab: {fileID: 176202, guid: b77170dd4da9b0b42b26af7e673a5ef9, type: 3}
-  - size: 10
+    delay: 10
+  - size: 6
     prefab: {fileID: 176202, guid: 27c2dd15b79b0ed428092debcfb6523c, type: 3}
+    delay: 10
 --- !u!124 &1790484077596979858
 Behaviour:
   m_ObjectHideFlags: 0

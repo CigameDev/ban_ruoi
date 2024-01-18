@@ -76,6 +76,11 @@ public class UbhShotCtrl : UbhMonoBehaviour,IDamager
     [SerializeField] GameObject muzzleVfx;
     [SerializeField] Transform muzzleSpawnPos;
 
+    private void Awake()
+    {
+        owner = null;
+    }
+
     private IEnumerator Start()
     {
         if (_StartOnAwake)
@@ -345,6 +350,7 @@ public class UbhShotCtrl : UbhMonoBehaviour,IDamager
 
     public void SetOwner(CharacterStatComponent characterStatComponent)
     {
+        if(owner == characterStatComponent) return;
         if (owner != null && owner is CharacterStatComponentAgent ownerAgent)
         {
             ownerAgent.SetParent(characterStatComponent);
@@ -352,8 +358,8 @@ public class UbhShotCtrl : UbhMonoBehaviour,IDamager
         else
         {
             owner = characterStatComponent;
+            UpdateOwnerSubShot();
         }
-        UpdateOwnerSubShot();
     }
 
     private void UpdateOwnerSubShot()

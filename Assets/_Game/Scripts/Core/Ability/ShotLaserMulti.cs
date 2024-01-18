@@ -79,6 +79,7 @@ namespace SpaceShip.Core
                     var laser = bullet.GetComponent<LaserBeam>();
                     activeLaser.Add(laser);
                     laser.UpdatePower(damage * multiDamage);
+                    laser.SetOwner(ShotCtrl.owner);
                     // laser.transform.SetEulerAnglesZ(0);
                     laser.gameObject.SetActive(true);
                     laser.actvieLaser();

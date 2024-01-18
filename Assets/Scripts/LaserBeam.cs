@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using SpaceShip.Core;
 using UnityEngine;
 
 public class LaserBeam : MonoBehaviour
@@ -196,8 +197,8 @@ public class LaserBeam : MonoBehaviour
 
                         if (hit.collider.tag.Equals("Player"))
                         {
-                            PlaneController.Instance.OnHit(power);
-                            /*if (hitDuration >= 0.1)
+                            // PlaneController.Instance.OnHit(power);
+                            if (hitDuration >= 0.1)
 							{
 								hitDuration = 0;
 								var damageResult = DamageCalculator.DamageCalculation(owner, hit.collider.gameObject.GetComponent<CharacterStatComponent>());
@@ -206,13 +207,13 @@ public class LaserBeam : MonoBehaviour
 								{
 									healthManager.TakeDamage(damageResult.damageAmount, transform.position, owner.alignmentProvider, damageResult);
 								}
-								listHit.Add(PlaneController.Instance.gameObject.GetInstanceID());
-							}*/
+								// listHit.Add(PlaneController.Instance.gameObject.GetInstanceID());
+							}
                         }
                         else if (hit.collider.tag.Equals("Enemy"))
                         {
-                            _bullet.HitTarget(hit.collider.GetComponent<EnemyController>());
-                            /*var damageResult = DamageCalculator.DamageCalculation(owner, hit.collider.gameObject.GetComponent<CharacterStatComponent>());
+                            // _bullet.HitTarget(hit.collider.GetComponent<EnemyController>());
+                            var damageResult = DamageCalculator.DamageCalculation(owner, hit.collider.gameObject.GetComponent<CharacterStatComponent>());
 							var healthManager = hit.collider.GetComponent<HealthManager>();
 							if (healthManager != null)
 							{
@@ -220,7 +221,7 @@ public class LaserBeam : MonoBehaviour
 							}
 							var enemyDmgEffect = hit.collider.GetComponent<DamageEffectManager>();
 							if(enemyDmgEffect != null) enemyDmgEffect.TakeEffect(weaponEffect, owner, hit.point);
-							listHit.Add(hit.collider.gameObject.GetInstanceID());*/
+							// listHit.Add(hit.collider.gameObject.GetInstanceID());
                         }
                     }
                 }
@@ -414,8 +415,16 @@ public class LaserBeam : MonoBehaviour
 
     private Dictionary<int, float> memoryHitTarget = new Dictionary<int, float>();
     
-	public void SetOwner(CharacterStatComponent _owner)
+    public void SetOwner(CharacterStatComponent characterStatComponent)
     {
-		owner = _owner;
-	}
+        if(owner == characterStatComponent) return;
+        if (owner != null && owner is CharacterStatComponentAgent ownerAgent)
+        {
+            ownerAgent.SetParent(characterStatComponent);
+        }
+        else
+        {
+            owner = characterStatComponent;
+        }
+    }
 }

@@ -86,8 +86,8 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
 
     private void Awake()
     {
-        _ubhBullets = GetComponentsInChildren<UbhBullet>().ToList();
-        _ubhBaseShots = GetComponentsInChildren<UbhBaseShot>().ToList();
+        _ubhBullets = GetComponentsInChildren<UbhBullet>(true).Where(x => x != this).ToList();
+        _ubhBaseShots = GetComponentsInChildren<UbhBaseShot>(true).ToList();
         _originBulletLife = bulletLife;
     }
 
@@ -136,6 +136,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
     public void SetOwner(CharacterStatComponent characterStatComponent)
     {
         LoadOwner();
+        if(owner == characterStatComponent) return;
         if (owner != null && owner is CharacterStatComponentAgent ownerAgent)
         {
             ownerAgent.SetParent(characterStatComponent);
@@ -143,6 +144,15 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
         else
         {
             owner = characterStatComponent;
+            foreach (var bullet in _ubhBullets)
+            {
+                bullet.SetOwner(GetOwner());
+            }
+
+            foreach (var shot in _ubhBaseShots)
+            {
+                shot.SetOwner(GetOwner());
+            }
         }
     }
 
