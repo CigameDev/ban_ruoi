@@ -7,6 +7,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using ScriptableObjectArchitecture;
+using I2.Loc;
 
 public class HomeView : MonoBehaviour
 {
@@ -17,7 +18,7 @@ public class HomeView : MonoBehaviour
     [SerializeField] GameEvent eventCommandShowBlockInput;
     [SerializeField] MenuMapView menuMapView;
     [SerializeField] Sprite[] spriteArray;
-
+    [SerializeField] Localize i2NameMap;
 
     private int currentMap;//map hien tai
     private int mapUnlocked;//map da unlock
@@ -30,6 +31,7 @@ public class HomeView : MonoBehaviour
         mapUnlocked = DataPlayer.alldata.mapUnlocked;
         currentMap = mapUnlocked;
         DataPlayer.SetMapCurrent(currentMap);
+        SetTermNameMap(currentMap);
         Time.timeScale = 1f;
 
     }
@@ -148,5 +150,9 @@ public class HomeView : MonoBehaviour
         MapManager.Instance.SetCurMap(curMapId);
     }    
 
+    public void SetTermNameMap(int mapIndex)
+    {
+        i2NameMap.SetTerm(GameConst.MAP_NAME + mapIndex);
+    }    
    
 }

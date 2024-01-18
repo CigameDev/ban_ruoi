@@ -93,12 +93,20 @@ public class PlayPanel : MonoBehaviour
             DataPlayer.SetMapUnlockedValue(mapUnlocked);
             DataPlayer.SetMapCurrent(mapUnlocked);
         }
-        
+        if(mapUnlocked == GameConst.ALL_MAP)
+        {
+            DataPlayer.SetWinAll();
+        }    
         UIManager.Instance.ShowWinPanel();
     }    
     private void OnWaveEnd(IMessage mes)
     {
         GameManager.Instance.countWavePass++;
+        int indexCurMap = DataPlayer.alldata.mapCurrent;
+        if(GameManager.Instance.countWavePass > DataPlayer.alldata.listWavePassed[indexCurMap -1])
+        {
+            DataPlayer.SetListWavePassed(indexCurMap - 1,GameManager.Instance.countWavePass);
+        }    
         UIManager.Instance.ShowClearImage();
 
         var waveIndex = (int)mes.Data;

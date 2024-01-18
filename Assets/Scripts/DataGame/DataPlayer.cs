@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public static class DataPlayer
@@ -14,14 +15,16 @@ public static class DataPlayer
             alldata = new AllData
             {
                 mapUnlocked = 1,
-                mapCurrent =1,
+                mapCurrent = 1,
                 hasMusic = true,
                 hasSoundEffect = true,
                 hasVibration = true,
                 hasDmgOnOff = true,
                 hasAnimSpeedOnOff = true,
-                moveMode = 1,//cham vao may bay ,=0 khong can cham vao may bay
-            };
+                moveMode = 0,//cham vao may bay ,=0 khong can cham vao may bay
+                winAll = false,
+                listWavePassed = new List<int>(),
+        };
             SaveData();
         }
     }
@@ -95,18 +98,35 @@ public static class DataPlayer
         alldata.moveMode = moveMode;
         SaveData();
     }
-  
+    public static void SetWinAll()
+    {
+        alldata.winAll = true;
+        SaveData();
+    }
+
+    public static void SetListWavePassed(int index,int value)
+    {
+        alldata.listWavePassed[index] = value;
+        SaveData() ;
+    }
+    public static void AddValueListWavePassed(int value)
+    {
+        alldata.listWavePassed.Add(value);
+        SaveData() ;
+    }
 }
 
 public class AllData
 {
     public int mapUnlocked;
     public int mapCurrent;
-    public int allLevel;
     public bool hasMusic;
     public bool hasSoundEffect;
     public bool hasVibration;
     public bool hasDmgOnOff;
     public bool hasAnimSpeedOnOff;
     public int moveMode;
+    public bool winAll;
+    public List<int> listWavePassed;
+
 }

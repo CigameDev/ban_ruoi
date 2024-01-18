@@ -6,6 +6,8 @@ using DanielLochner.Assets.SimpleScrollSnap;
 using System;
 using TMPro;
 using UnityEngine.EventSystems;
+using I2.Loc;
+using Game02ToolEditor;
 
 public class MenuMapView : PopupBase
 {
@@ -14,14 +16,25 @@ public class MenuMapView : PopupBase
     [SerializeField] Button backBtn;
     [SerializeField] Button selectBtn;
     [SerializeField] HomeView homeView;
-    [SerializeField] TextMeshProUGUI nameMap;
-    [SerializeField] TextMeshProUGUI waveCompletedText;//ex 17/30
-    [SerializeField] TextMeshProUGUI descriptionMap;
-    [SerializeField] TextMeshProUGUI textPassed;
-    [SerializeField] TextMeshProUGUI textComplete;
 
+    [SerializeField] Transform nameMapTf;
+    [SerializeField] Transform numberWavePassedTf;
+    [SerializeField] Transform desMapTf;
+    [SerializeField] Transform rewardReceivedTf;
+    [SerializeField] Transform abilityUnlockTf;
+    [SerializeField] Transform selectButtonTf;
+
+
+    //I2 value
+    [SerializeField] Localize localizeName;
+    [SerializeField] Localize localizeDes;
+
+    [SerializeField]
+    LocalizationParamsManager paramWavePassed;
+
+    EventTrigger trigger;
     int idPanelCentered;
-    bool isSelect = false;
+    bool isCentered;
 
     protected override void Awake()
     {
@@ -32,6 +45,34 @@ public class MenuMapView : PopupBase
     {
         simpleScrollSnap.StartingPanel = homeView.CurrentMap - 1;
         simpleScrollSnap.GoToPanel(homeView.CurrentMap -1);
+        localizeName.SetTerm(GameConst.MAP_NAME + homeView.CurrentMap);
+        localizeDes.SetTerm(GameConst.MAP_DES + homeView.CurrentMap);
+        if(DataPlayer.alldata.listWavePassed.Count == 0)
+        {
+            for(int i =0; i< GameConst.ALL_MAP;i++)
+            {
+                DataPlayer.AddValueListWavePassed(0);
+            }
+        }
+
+
+        paramWavePassed.SetParameterValue(GameConst.WAVE_PASSED, DataPlayer.alldata.listWavePassed[homeView.CurrentMap - 1].ToString());
+
+
+        paramWavePassed.SetParameterValue(GameConst.NUMBER_WAVE, 5.ToString());
+
+        if(homeView.CurrentMap < DataPlayer.alldata.mapUnlocked || DataPlayer.alldata.winAll)
+        {
+            //Map hien tai nho map da unlocked
+            rewardReceivedTf.gameObject.SetActive(true);
+            abilityUnlockTf.gameObject.SetActive(false);
+        }   
+        else
+        {
+            //Map hien tai bang voi map da unlocked
+            rewardReceivedTf.gameObject.SetActive(false);
+            abilityUnlockTf.gameObject.SetActive(true);
+        }    
     }
     private void Start()
     {
@@ -40,67 +81,40 @@ public class MenuMapView : PopupBase
 
         simpleScrollSnap.OnPanelCentered.AddListener(OnPanelCentered);
         simpleScrollSnap.OnPanelSelected.AddListener(OnPanelSelected);
-        simpleScrollSnap.OnPanelSelecting.AddListener(OnPanelSelecting);
-        simpleScrollSnap.OnPanelCentering.AddListener(OnPanelCentering);
-        
+
+        trigger = simpleScrollSnap.gameObject.AddComponent<EventTrigger>();
+        EventTrigger.Entry entry = new EventTrigger.Entry();
+        entry.eventID = EventTriggerType.BeginDrag;
+        entry.callback.AddListener((data) => { OnBeginDragDelegate((PointerEventData)data); });
+        trigger.triggers.Add(entry);
     }
 
-    private void OnPanelCentering(int arg0, int arg1)
+    private void OnBeginDragDelegate(PointerEventData data)
     {
-        //Debug.Log(arg0 + " centering " + arg1);
+        HideAll();
     }
-
-    private void OnPanelSelecting(int arg0)
-    {
-        //if(isSelect == false)
-        //{
-        //    isSelect = true;
-        //    Debug.Log("Hide");
-        //}
-        Debug.Log("Hide"+arg0);
-
-    }
-
+  
     private void OnPanelSelected(int arg0)
     {
-        //Tha tay ra se thuc hien some Action
-        Debug.Log("Arg0 = " + arg0);
-        if(arg0 +1 < DataPlayer.alldata.mapUnlocked)
-        {
-            //Map da hoan thanh
-            Debug.Log("Map Da Pass");
-        }    
-        else if(arg0 +1 == DataPlayer.alldata.mapUnlocked)
-        {
-            //Map dang choi do
-            Debug.Log("Map Chua Pass");
-
-        }
-        else
-        {
-            //Map chua unlock
-            Debug.Log("map chua unlock");
-        }    
-        isSelect = false;
-
+        StartCoroutine(IESelected(arg0));
     }
 
     private void OnPanelCentered(int arg0, int arg1)
     {
+        isCentered = true;
         idPanelCentered = arg0;
-        ShowSelectButton();
-        Debug.Log(arg0 + "OnPanel Centered" + arg1);
+        localizeName.SetTerm(GameConst.MAP_NAME + (arg0+1));
+        localizeDes.SetTerm(GameConst.MAP_DES + (arg0+1));
+        paramWavePassed.SetParameterValue(GameConst.WAVE_PASSED, DataPlayer.alldata.listWavePassed[arg0].ToString());
+
+        StartCoroutine(IECentered(arg0));
     }
 
-    private void ShowSelectButton()
-    {
-        bool isShow = idPanelCentered <= (DataPlayer.alldata.mapUnlocked -1);
-        selectBtn.gameObject.SetActive(isShow);
-    }    
    
     private void OnClickSelectBtn()
     {
         homeView.SetCurrentMap(idPanelCentered +1);
+        homeView.SetTermNameMap(idPanelCentered +1);
         Close();
     }
 
@@ -109,6 +123,70 @@ public class MenuMapView : PopupBase
         Close();
     }
 
+    private IEnumerator IECentered(int x)
+    {
+        yield return new WaitForSeconds(0.5f);
+        if (x + 1 < DataPlayer.alldata.mapUnlocked || DataPlayer.alldata.winAll)
+        {
+            ShowPassed();
+        }
+        else if (x + 1 == DataPlayer.alldata.mapUnlocked)
+        {
+            ShowUnlocked();
+        }
+        else
+        {
+            ShowNotPassYet();
+        }
+    }
+
+    private IEnumerator IESelected(int x)
+    {
+        yield return new WaitForSeconds(0.6f);
+        if(!isCentered)
+        {
+            if( x +1 < DataPlayer.alldata.mapUnlocked || DataPlayer.alldata.winAll)
+            {
+                ShowPassed();
+
+            }
+            else if(x +1 == DataPlayer.alldata.mapUnlocked)
+            {
+                ShowUnlocked();
+
+            }
+            else
+            {
+                ShowNotPassYet();
+
+            }
+        }
+
+        isCentered= false;
+    }
+
+    private void ShowPassed()
+    {
+        Show(nameMapTf);
+        Show(numberWavePassedTf);
+        Show(desMapTf);
+        Show(selectButtonTf);
+        Show(rewardReceivedTf);
+    }  
+    private void ShowUnlocked()
+    {
+        Show(nameMapTf);
+        Show(numberWavePassedTf);
+        Show(desMapTf);
+        Show(selectButtonTf);
+        Show(abilityUnlockTf);
+    }  
+    private void ShowNotPassYet()
+    {
+        Show(nameMapTf);
+        Show(desMapTf);
+        Show(abilityUnlockTf);
+    }    
     private void OnDestroy()
     {
         backBtn.onClick.RemoveListener(OnClickBackBtn);
@@ -116,6 +194,44 @@ public class MenuMapView : PopupBase
 
         simpleScrollSnap.OnPanelCentered.RemoveListener(OnPanelCentered);
         simpleScrollSnap.OnPanelSelected.RemoveListener(OnPanelSelected);
-        simpleScrollSnap.OnPanelSelecting.RemoveListener(OnPanelSelecting);
     }
+
+    private void Show(Transform tf)
+    {
+        if (tf.gameObject.activeInHierarchy == true) return;
+
+        PopupBase popupBase = tf.GetComponent<PopupBase>();
+        if(popupBase != null)
+        {
+            popupBase.Open();
+        } 
+        else
+        {
+            tf.gameObject.SetActive(true);
+        }    
+    }    
+
+    private void Hide(Transform tf)
+    {
+        if (tf.gameObject.activeInHierarchy == false) return;
+        PopupBase popupBase = tf.GetComponent<PopupBase>();
+        if(popupBase != null)
+        {
+            popupBase.Close();
+        }    
+        else
+        {
+            tf.gameObject.SetActive(false);
+        }    
+    }
+    private void HideAll()
+    {
+        Hide(nameMapTf);
+        Hide(numberWavePassedTf);
+        Hide(desMapTf);
+        Hide(rewardReceivedTf);
+        Hide(abilityUnlockTf);
+        Hide(selectButtonTf);
+    }    
+
 }
