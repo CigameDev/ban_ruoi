@@ -133,7 +133,7 @@ public class GenEnemy : MonoBehaviour
 
 	public void CallSetupEnemy()
 	{
-		UIManager.Instance.ShowWaveCount(waveCount +1,_listWavesInMap.Count);
+		UIManager.Instance?.ShowWaveCount(waveCount +1,_listWavesInMap.Count);
 		genEnemys = base.transform.root.GetComponentsInChildren<GenEnemy>();
 		/*if (PlayerPrefs.GetInt("Mode") == 0)
 		{
@@ -215,8 +215,8 @@ public class GenEnemy : MonoBehaviour
 	private IEnumerator IEWarningBoss(float timeDelay)
 	{
 		yield return new WaitForSeconds(timeDelay);
-        UIManager.Instance.ShowWarningPanel(true);
-        VibrationManager.instance.VibrationMedium();
+        UIManager.Instance?.ShowWarningPanel(true);
+        VibrationManager.instance?.VibrationMedium();
 
     }	
 	public WaveData SetPathsInWave()

@@ -440,3 +440,75 @@ MonoBehaviour:
       hpThreshold: 0.5
       sprite: {fileID: 0}
     recoverHPMultiply: 0.5
+  - id: 3
+    name: Mini Boss 4 - Sting Bee
+    prefab: {fileID: 8439515550059585019, guid: 4e4d54d5f4b203a41adfd182ee0e1721, type: 3}
+    avatar: {fileID: 0}
+    isBoss: 1
+    hp: 12000
+    damage: 50
+    stats: {fileID: 11400000, guid: 3513249862087234484d4480b8dd20a4, type: 2}
+    enemyType: 4
+    enemyRank: 4
+    moveAreaStart: {x: -2.5, y: 2.5, z: 0}
+    moveAreaEnd: {x: 2.5, y: 0, z: 0}
+    moveMin: 0.5
+    moveMax: 2
+    moveDuration: 1
+    moveDelayMin: 0.5
+    moveDelayMax: 2
+    listAtkParterns:
+    - id: 1
+      parternName: Telekinesis
+      offTime: 9
+      hpThreshHold: 100
+      Weight: 2
+      prefab: {fileID: 703333476414106933, guid: 184250f398e1ccd4db62c43fd426e183, type: 3}
+      phase: 0
+      aming: 0
+      shotCtrlSetting:
+        delayAfterShot: 0
+        bulletNumb: 10
+        bulletSpeed: 13
+        repeat: 0
+        delayBetweenWave: 0.25
+        wayNum: 1
+        betweenAngle: 0
+        shiftAngle: 0
+        dmgMultiply: 1
+        missileSpeed: 0
+        aimTime: 0
+        laserDuration: 0
+        laserSweapSpeed: 0
+        laserSweapStartAngle: -45
+        laserSweapEndAngle: 15
+      hpMul: 0.5
+      dmgMul: 0
+    - id: 2
+      parternName: Spiral wave
+      offTime: 10
+      hpThreshHold: 100
+      Weight: 3
+      prefab: {fileID: 7146700695005965101, guid: 5c30caea00809384f9506d764c69674a, type: 3}
+      phase: 0
+      aming: 0
+      shotCtrlSetting:
+        delayAfterShot: 1
+        bulletNumb: 150
+        bulletSpeed: 4.5
+        repeat: 0
+        delayBetweenWave: 0.05
+        wayNum: 1
+        betweenAngle: 0
+        shiftAngle: -18
+        dmgMultiply: 1
+        missileSpeed: 0
+        aimTime: 0
+        laserDuration: 0
+        laserSweapSpeed: 0
+        laserSweapStartAngle: -45
+        laserSweapEndAngle: 15
+      hpMul: 0
+      dmgMul: 0
+    listPhases: []
+    recoverHPMultiply: 0.5

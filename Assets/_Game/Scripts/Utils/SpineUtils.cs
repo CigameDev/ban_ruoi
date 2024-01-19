@@ -1,0 +1,112 @@
+using System.Collections;
+using System.Collections.Generic;
+using CogentWhir.Participle.Utilities;
+using Sirenix.OdinInspector;
+using Spine;
+using Spine.Unity;
+using UnityEngine;
+
+namespace SpaceShip.Utils
+{
+	
+	public class SpineUtils : MonoBehaviour
+	{
+		public SkeletonAnimation _skeletonAnimationkeletonAnimation;
+
+		public SkeletonAnimation SkeletonAnimation
+		{
+			get
+			{
+				if (_skeletonAnimationkeletonAnimation == null)
+				{
+					_skeletonAnimationkeletonAnimation = GetComponentInChildren<SkeletonAnimation>();
+				}
+
+				return _skeletonAnimationkeletonAnimation;
+			}
+		}
+
+
+		[Button]
+		private void ClearBoundingBox(bool del=false)
+		{
+			foreach (var box in FindChildObjectsByNameStartsWith(SkeletonAnimation.transform,"[BoundingBox]"))
+			{
+				Debug.Log($"Found {box.name}");
+				if (del)
+				{
+					DestroyImmediate(box.gameObject);
+				}
+			}
+		}
+		
+		[Button]
+		public void FindBox(string skinName,bool generateBox=false)
+		{
+			Skin skin = string.IsNullOrWhiteSpace(skinName) ? SkeletonAnimation.Skeleton.Data.DefaultSkin : SkeletonAnimation.Skeleton.Data.FindSkin(skinName);
+			foreach (var s in SkeletonAnimation.Skeleton.Data.Slots)
+			{
+				// Debug.Log(s.Name);
+				// Debug.Log(s.AttachmentName);
+				Slot slot = SkeletonAnimation.Skeleton.FindSlot(s.Name);
+				if (slot.Data.Name == "Shell_11" || slot.Data.BoneData.Name =="Shell_11")
+				{
+					var stop = true;
+				}
+				if (!string.IsNullOrWhiteSpace(s.AttachmentName))
+				{
+					Attachment attachment = slot != null ? skin.GetAttachment(slot.Data.Index, s.AttachmentName) : null;
+					if (attachment is BoundingBoxAttachment box)
+					{
+						Debug.Log($"Slot {s} has At bone {s.BoneData.Name} attachment {attachment.Name}");
+						if (generateBox)
+						{
+							var holder = SkeletonAnimation.transform.FindDeepChild(slot.Data.BoneData.Name);
+							Debug.Log($"Found Bone GO {holder.name}");
+							SkeletonUtility.AddBoundingBoxGameObject(null, box, slot, holder);
+							// SkeletonUtility.AddBoundingBoxGameObject(box.Name, box, slot, parent, isTrigger);
+						}
+					}
+				}
+			}
+			
+				
+			// 	Slot slot = skeleton.FindSlot(slotName);
+			// Attachment attachment = slot != null ? skin.GetAttachment(slot.Data.Index, attachmentName) : null;
+			// if (attachment == null) {
+			// 	Debug.LogFormat("Attachment in slot '{0}' named '{1}' not found in skin '{2}'.", slotName, attachmentName, skin.Name);
+			// 	return null;
+			// }
+			//
+			// BoundingBoxAttachment box = attachment as BoundingBoxAttachment;
+		}
+		
+		GameObject[] FindChildObjectsByNameStartsWith(Transform parent, string nameStartsWith)
+		{
+			// List to store matching child objects
+			List<GameObject> matchingChildren = new List<GameObject>();
+
+			// Iterate through each child of the parent transform
+			foreach (Transform child in parent)
+			{
+				// Check if the child's name starts with the specified string
+				if (child.name.StartsWith(nameStartsWith))
+				{
+					// Add the matching child to the list
+					matchingChildren.Add(child.gameObject);
+				}
+
+				// Recursively call the function for nested children
+				GameObject[] nestedMatchingChildren = FindChildObjectsByNameStartsWith(child, nameStartsWith);
+
+				// Add nested matching children to the list
+				matchingChildren.AddRange(nestedMatchingChildren);
+			}
+
+			// Convert the list to an array and return it
+			return matchingChildren.ToArray();
+		}
+		
+	}
+	
+}
