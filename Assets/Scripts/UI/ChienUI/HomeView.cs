@@ -11,14 +11,15 @@ using I2.Loc;
 
 public class HomeView : MonoBehaviour
 {
-    [SerializeField] TextMeshProUGUI chapterName;
+    [SerializeField] TextMeshProUGUI chapterName,levelText;
     [SerializeField] Button packCardBtn, growthPackBtn, dailyPackBtn, missionPackBtn, dailyRewardBtn, bagBtn, eventBtn;
     [SerializeField] Button showMapBtn,chapterRewardBtn, idleRewardBtn, playBtn;
-    [SerializeField] Image iconMapImage;
+    [SerializeField] Image iconMapImage,fillImageLevel;
     [SerializeField] GameEvent eventCommandShowBlockInput;
     [SerializeField] MenuMapView menuMapView;
     [SerializeField] Sprite[] spriteArray;
     [SerializeField] Localize i2NameMap;
+    public GameObjectVariable homeUIAddress;
 
     private int currentMap;//map hien tai
     private int mapUnlocked;//map da unlock
@@ -33,8 +34,10 @@ public class HomeView : MonoBehaviour
         DataPlayer.SetMapCurrent(currentMap);
         SetTermNameMap(currentMap);
         Time.timeScale = 1f;
-
+        SetVisualLevel(20);
     }
+
+
     private void Start()
     {
         packCardBtn.onClick.AddListener(ClickPackCardBtn);
@@ -59,6 +62,17 @@ public class HomeView : MonoBehaviour
 
     }
 
+    private void OnEnable()
+    {
+        //homeUIAddress.Value
+    }
+
+    public void SetVisualLevel(int level)
+    {
+        string text = I2.Loc.LocalizationManager.GetTranslation(GameConst.HOME_LEVEL);
+        levelText.text = $"{text} {level}";
+        fillImageLevel.fillAmount = 1.0f * level / GameConst.ALL_LEVEL;
+    }    
     private void ClickIdleRewardBtn()
     {
         

@@ -17,6 +17,7 @@ public class MenuMapView : PopupBase
     [SerializeField] Button selectBtn;
     [SerializeField] HomeView homeView;
 
+    [Header("Transform")]
     [SerializeField] Transform nameMapTf;
     [SerializeField] Transform numberWavePassedTf;
     [SerializeField] Transform desMapTf;
@@ -24,9 +25,11 @@ public class MenuMapView : PopupBase
     [SerializeField] Transform abilityUnlockTf;
     [SerializeField] Transform selectButtonTf;
 
-
+    [Header("TextMesh")]
+    [SerializeField] TextMeshProUGUI nameMap;
+    [SerializeField] TextMeshProUGUI desMap;
     //I2 value
-    [SerializeField] Localize localizeName;
+    [Header("I2Localize")]
     [SerializeField] Localize localizeDes;
 
     [SerializeField]
@@ -35,31 +38,35 @@ public class MenuMapView : PopupBase
     EventTrigger trigger;
     int idPanelCentered;
     bool isCentered;
+    List<MapData> listMapData = new List<MapData>();
 
     protected override void Awake()
     {
         base.Awake();
         simpleScrollSnap = GetComponentInChildren<SimpleScrollSnap>();
+        listMapData = MapManager.Instance.GetMaps().maps;
+
     }
     private void OnEnable()
     {
         simpleScrollSnap.StartingPanel = homeView.CurrentMap - 1;
         simpleScrollSnap.GoToPanel(homeView.CurrentMap -1);
-        localizeName.SetTerm(GameConst.MAP_NAME + homeView.CurrentMap);
+        
         localizeDes.SetTerm(GameConst.MAP_DES + homeView.CurrentMap);
+        SetNameMap(homeView.CurrentMap);
         if(DataPlayer.alldata.listWavePassed.Count == 0)
         {
             for(int i =0; i< GameConst.ALL_MAP;i++)
             {
                 DataPlayer.AddValueListWavePassed(0);
             }
+            
         }
-
 
         paramWavePassed.SetParameterValue(GameConst.WAVE_PASSED, DataPlayer.alldata.listWavePassed[homeView.CurrentMap - 1].ToString());
 
 
-        paramWavePassed.SetParameterValue(GameConst.NUMBER_WAVE, 5.ToString());
+        paramWavePassed.SetParameterValue(GameConst.NUMBER_WAVE, listMapData[homeView.CurrentMap -1].waveIds.Count.ToString());
 
         if(homeView.CurrentMap < DataPlayer.alldata.mapUnlocked || DataPlayer.alldata.winAll)
         {
@@ -74,6 +81,14 @@ public class MenuMapView : PopupBase
             abilityUnlockTf.gameObject.SetActive(true);
         }    
     }
+
+    private void SetNameMap(int indexMap)
+    {
+        string name = I2.Loc.LocalizationManager.GetTranslation(GameConst.MAP_NAME + indexMap);
+        nameMap.text = $"{indexMap}.{name}";
+    }
+        
+        
     private void Start()
     {
         backBtn.onClick.AddListener(OnClickBackBtn);
@@ -103,9 +118,10 @@ public class MenuMapView : PopupBase
     {
         isCentered = true;
         idPanelCentered = arg0;
-        localizeName.SetTerm(GameConst.MAP_NAME + (arg0+1));
+        SetNameMap(arg0 + 1);
         localizeDes.SetTerm(GameConst.MAP_DES + (arg0+1));
         paramWavePassed.SetParameterValue(GameConst.WAVE_PASSED, DataPlayer.alldata.listWavePassed[arg0].ToString());
+        paramWavePassed.SetParameterValue(GameConst.NUMBER_WAVE, listMapData[arg0].waveIds.Count.ToString());
 
         StartCoroutine(IECentered(arg0));
     }

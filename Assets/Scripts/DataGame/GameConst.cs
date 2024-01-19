@@ -17,6 +17,7 @@ public class GameConst
     public const string NUMBER_WAVE = "NUMBER_WAVE";
     public const string MAP_NAME = "MapName/Map_Name_";
     public const string MAP_DES = "MapDes/Map_Des_";
+    public const string HOME_LEVEL = "HomeUI/Home_Level";
 
 
 }

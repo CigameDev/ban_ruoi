@@ -41,7 +41,7 @@ public class LosePanel : PopupBase
     private void SetLevelText()
     {
         int value = UIManager.Instance.genEnemy_Left.level + 1;
-        levelText.text = string.Empty + value;
+        levelText.text = $"{value}";
         fillImageLevel.fillAmount = value * 1.0f / GameConst.ALL_LEVEL;
     }    
 
