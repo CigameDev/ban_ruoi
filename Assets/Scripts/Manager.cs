@@ -223,7 +223,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
             {
                 var abilityCheckSelect = GetSelectedAbilities().FirstOrDefault(x => x.id == ability.id);
                 var abilityConfig = abilityShooterConfig.GetAbilityShooterByID(ability.id);
-                isShooterUpgrade = abilityCheckSelect == null || ability.GetUpgradeLevel() <
+                isShooterUpgrade = abilityCheckSelect == null || abilityCheckSelect.GetUpgradeLevel() <
                     abilityConfig.abilityShooterController.abilityUpgradeConfigs.Count;
             }
 

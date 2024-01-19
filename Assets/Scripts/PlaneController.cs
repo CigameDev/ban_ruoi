@@ -12,7 +12,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
 
-public class PlaneController : MonoBehaviour, IDamager, IBulletTarget,IOwnerEffect
+public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
 {
     public bool isShield;
 
@@ -303,6 +303,17 @@ public class PlaneController : MonoBehaviour, IDamager, IBulletTarget,IOwnerEffe
             });
         }
     }*/
+    
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.tag.Equals("Coin"))
+        {
+            MMEventManager.TriggerEvent(new LootItem()
+            {
+                item = collision.gameObject
+            });
+        }
+    }
 
     private void MoveOnModeDirect()
     {

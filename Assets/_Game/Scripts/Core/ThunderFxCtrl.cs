@@ -24,7 +24,7 @@ namespace SpaceShip.Core
             {
                 if (_lightning == null)
                 {
-                    _lightning = GetComponentInChildren<LightningSplineScript>();
+                    _lightning = GetComponentInChildren<LightningSplineScript>(true);
                 }
 
                 return _lightning;

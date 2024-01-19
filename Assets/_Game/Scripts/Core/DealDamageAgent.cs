@@ -25,6 +25,11 @@ namespace SpaceShip.Core
 			bullet.HitTargetBefore(bulletTarget);
 		}
 
+		public bool IsCanHit(IBulletTarget bulletTarget)
+		{
+			return bullet.IsCanHit(bulletTarget);
+		}
+
 		public void OnTriggerExit2D(Collider2D other)
 		{
 			bullet?.OnTriggerExit2D(other);

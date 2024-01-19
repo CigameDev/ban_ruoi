@@ -779,11 +779,11 @@ namespace SpaceShip.Core
         protected override void DoUpgrade()
         {
             _newShooter.gameObject.SetActive(true);
-            foreach (var s in _ubhShotCtrls)
-            {
-                _abilityRuntimeCtrl.RegisterShotCtrl(s);
-                s.StartShotRoutine();
-            }
+            // foreach (var s in _ubhShotCtrls)
+            // {
+            //     _abilityRuntimeCtrl.RegisterShotCtrl(s);
+            // }
+            _abilityRuntimeCtrl.RefreshShotControllerList();
         }
 
         protected override void DoDownGrade()

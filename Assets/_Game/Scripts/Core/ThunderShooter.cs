@@ -17,6 +17,7 @@ namespace SpaceShip.Core
         private List<GameObject> lstFx = new();
         public override void Shot()
         {
+            Debug.Log("Thunder Shot");
             StartCoroutine(ShotCoroutine());
         }
 
@@ -64,6 +65,7 @@ namespace SpaceShip.Core
                         ctrl.SetDuration(timeDone);
                         lstFx.Add(fx);
                         lstTarget.Add(targetShot);
+                        enemyCtrl.RegisterOnEndLife(OnTargetEndLife);
                         
                         UbhBullet bullet = GetBullet(base.transform.position, base.transform.rotation);
                         if (bullet == null)
@@ -92,7 +94,11 @@ namespace SpaceShip.Core
 
                 foreach (var target in lstTarget)
                 {
-                    (target.GetComponent<EnemyController>() as IMarkTarget)?.UnMarkTarget(this);
+                    if (target.TryGetComponent<EnemyController>(out var enemyCtrl))
+                    {
+                        enemyCtrl.UnMarkTarget(this);
+                        enemyCtrl.UnRegisterOnEndLife(OnTargetEndLife);
+                    }
                 }
                 lstFx.Clear();
                 FinishedShot();
@@ -104,6 +110,16 @@ namespace SpaceShip.Core
                 }
 
                 TriggerCallback();
+            }
+        }
+
+        private void OnTargetEndLife(GameObject target)
+        {
+            if (target.TryGetComponent<EnemyController>(out var enemyCtrl))
+            {
+                lstTarget.Remove(target.transform);
+                enemyCtrl.UnMarkTarget(this);
+                enemyCtrl.UnRegisterOnEndLife(OnTargetEndLife);
             }
         }
 

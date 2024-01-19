@@ -16,7 +16,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using Random = UnityEngine.Random;
 
-public class EnemyController : BaseEnemy, ICharacter, IDamager,IBulletTarget,ISupplyPosition,IMarkTarget
+public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,IMarkTarget
 {
 	public Sprite[] spriteEnemy;
 
@@ -366,7 +366,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,IBulletTarget,ISu
 
     public void HitedEnemy(DamageCalculator.DamageResult damageResult)
 	{
-		Debug.Log($"damageResult {damageResult.damageAmount}");
+		// Debug.Log($"damageResult {damageResult.damageAmount}");
 		characterEvents.ActionHit();
 		if (isBoss)
 		{

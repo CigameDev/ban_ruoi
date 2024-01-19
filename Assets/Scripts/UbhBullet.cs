@@ -56,7 +56,8 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
     public StateMachine stateMachine;
     public bool isDamageOverTime = false;
     public float dotDamageDelay = 0.5f;
-
+    public bool singleTarget = false;
+    private IBulletTarget _lockTarget;
 
     public void RaiseOnAttack()
     {
@@ -97,6 +98,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
 
     protected void OnEnable()
     {
+        _lockTarget = null;
         trail = GetComponentInChildren<TrailRenderer>();
         trails = GetComponentsInChildren<TrailRenderer>();
     }
@@ -111,6 +113,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
         transform.ResetPosition();
         transform.ResetRotation();
         _Shooting = false;
+        _lockTarget = null;
         ResetState();
     }
 
@@ -332,8 +335,23 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
     public void HitTargetBefore(IBulletTarget bulletTarget)
     {
         if (bulletTarget == null) return;
+        if (singleTarget)
+        {
+            _lockTarget = bulletTarget;
+        }
         OnBulletHitTargetBefore?.Invoke(bulletTarget);
     }
+
+    
+    public bool IsCanHit(IBulletTarget damageCollider)
+    {
+        if (singleTarget && _lockTarget != null)
+        {
+            return false;
+        }
+        return true;
+    }
+
     public void HitTarget(IBulletTarget bulletTarget)
     {
         if (bulletTarget == null) return;
@@ -414,6 +432,12 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
 
     private void StartDotDamage(IBulletTarget bulletTarget)
     {
+        if (singleTarget && _lockTarget != null && _lockTarget != bulletTarget)
+        {
+            // Debug.Log("Single Target Bullet Return");
+            return;
+        }
+        
         if (_memoryBulletTargets.IndexOf(bulletTarget) >= 0)
         {
             return;
@@ -425,7 +449,8 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
         // Debug.Log(
         //     $"Debug DamageOverTime {GetInstanceID()} Add {_memoryBulletTargets?.Count ?? 0} {(bulletTarget as EnemyController)?.GetInstanceID()}");
         bulletTarget.RegisterOnEndLife(OnTargetEndLife);
-        if (_corouDotDamage == null)
+        // Debug.Log($"OnTargetEndLife add {((DamageCollider)bulletTarget).GetInstanceID()}");
+        if (_corouDotDamage == null && gameObject.activeInHierarchy)
         {
             _corouDotDamage = StartCoroutine(CorouDotDamage());
         }
@@ -444,6 +469,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
     private void OnTargetEndLife(GameObject go)
     {
         RemoveTargetDotDamage(go.GetComponent<IBulletTarget>());
+        // Debug.Log($"OnTargetEndLife remove {go.GetComponent<DamageCollider>().GetInstanceID()}");
     }
 
     private void StopCorouDotDamage()

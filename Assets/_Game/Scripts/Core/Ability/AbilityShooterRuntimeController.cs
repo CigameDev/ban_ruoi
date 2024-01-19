@@ -33,6 +33,7 @@ namespace SpaceShip.Core
             _shotControllers = GetComponentsInChildren<UbhShotCtrl>().ToList();
             foreach (var s in _shotControllers)
             {
+                s.StopShotRoutine();
                 s.StartShotRoutine();
             }
         }
