@@ -31,7 +31,6 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
             {
                 bullet.power = value;
             }
-
             foreach (var shot in _ubhBaseShots)
             {
                 shot.damage = value;
@@ -84,11 +83,13 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
 
     private List<UbhBullet> _ubhBullets = new();
     private List<UbhBaseShot> _ubhBaseShots = new();
+    private List<UbhShotCtrl> _shotCtrls = new();
 
     private void Awake()
     {
         _ubhBullets = GetComponentsInChildren<UbhBullet>(true).Where(x => x != this).ToList();
         _ubhBaseShots = GetComponentsInChildren<UbhBaseShot>(true).ToList();
+        _shotCtrls = GetComponentsInChildren<UbhShotCtrl>(true).ToList();
         _originBulletLife = bulletLife;
     }
 
@@ -154,7 +155,10 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
             {
                 bullet.SetOwner(GetOwner());
             }
-
+            foreach (var shot in _shotCtrls)
+            {
+                shot.SetOwner(GetOwner());
+            }
             foreach (var shot in _ubhBaseShots)
             {
                 shot.SetOwner(GetOwner());
@@ -532,6 +536,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
         {
             bullet.SetOwner(GetOwner());
         }
+        
 
         if (subSpawn.TryGetComponent<UbhShotCtrl>(out var shotCtrl))
         {

@@ -5,6 +5,7 @@ using Sirenix.Serialization;
 using Spine.Unity;
 using System.Collections;
 using System.Collections.Generic;
+using SpaceShip.Core;
 using UnityEngine;
 using static UbhShotCtrl;
 
@@ -352,6 +353,7 @@ public class BossController : MonoBehaviour
 
 	public void StartShot()
 	{
+		SetTargetAttack();
 		if (!curShotCtrl.bossAtkPartern.aming)
 		{
 			curShotCtrl.allowShot = true;
@@ -362,6 +364,20 @@ public class BossController : MonoBehaviour
 			StartShotAfterAim();
 		}
 	}
+
+	private void SetTargetAttack()
+	{
+		var shareTarget = behaviorTree.GetVariable("targetPos");
+		if(shareTarget==null) return;
+		foreach (var shotObj in curShotCtrl._ShotList)
+		{
+			if(shotObj._ShotObj  is IReceiveTarget receiveTarget)
+			{
+				receiveTarget.SetTarget((Vector2)shareTarget.GetValue());
+			}
+		}
+	}
+	
 
 	public void StartShotAfterAim()
 	{

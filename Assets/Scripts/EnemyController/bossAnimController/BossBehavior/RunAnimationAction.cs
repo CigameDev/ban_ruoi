@@ -11,7 +11,32 @@ using SpaceShip.Core;
 public class RunAnimationAction : Action
 {
     public BossController bossController;
+    public BossController BossController
+    {
+        get
+        {
+            if (bossController == null)
+            {
+                bossController =this.GetComponent<BossController>();
+            }
+
+            return bossController;
+        }
+    }
     public SkeletonAnimation skeletonAnimation;
+
+    public SkeletonAnimation SkeletonAnimation
+    {
+        get
+        {
+            if (skeletonAnimation == null)
+            {
+                skeletonAnimation = BossController.GetComponent<EnemyController>()?.skeletonAnimation;
+            }
+
+            return skeletonAnimation;
+        }
+    }
     public Spine.AnimationState animState;
     public string animName;
     public string animNameNext;
@@ -43,9 +68,9 @@ public class RunAnimationAction : Action
     public override void OnStart()
     {
         isShooting = false;
-        animState = skeletonAnimation.AnimationState;
+        animState = SkeletonAnimation.AnimationState;
         animState.Event += HandleAnimationStateEvent;
-        var listAnimations = skeletonAnimation.skeleton.Data.Animations;
+        var listAnimations = SkeletonAnimation.skeleton.Data.Animations;
         var anim = listAnimations.Find(a => a.Name.Contains(animName));
 
         if (anim == null)

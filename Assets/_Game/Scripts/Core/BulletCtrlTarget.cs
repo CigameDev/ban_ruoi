@@ -183,6 +183,7 @@ namespace SpaceShip.Core
             isArrived = true;
             // Debug.Log($"OnArrived {GetInstanceID()} ");
             StopAllCoroutines();
+            Bullet.StopMove();
             // Bullet.StopAllCoroutines();
             fbArrived?.PlayFeedbacks();
             Bullet.RaiseCustomEvent("arrived");

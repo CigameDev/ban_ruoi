@@ -34,6 +34,10 @@ public class CharacterStatComponent : MonoBehaviour
     private void Awake()
     {
         CharacterStatInit();
+        foreach (var v in GetComponentsInChildren<IDamager>())
+        {
+            v.SetOwner(this);
+        }
     }
 
     public void CharacterStatInit()

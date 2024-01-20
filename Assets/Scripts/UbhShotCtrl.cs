@@ -83,7 +83,7 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
 
     private void Awake()
     {
-        owner = null;
+        // owner = null;
     }
 
     private IEnumerator Start()
@@ -103,7 +103,7 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
             allowShot = true;
         }
 
-        owner = UbhUtil.FindInParents<CharacterStatComponent>(gameObject);
+        // owner = UbhUtil.FindInParents<CharacterStatComponent>(gameObject);
     }
 
     private void OnEnable()
@@ -347,7 +347,10 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
             //     statsCompAgent.SetParent(owner);
             //     owner = statsCompAgent;
             // }
-            UpdateOwnerSubShot();
+            if (owner != null)
+            {
+                UpdateOwnerSubShot();
+            }
         }
     }
 

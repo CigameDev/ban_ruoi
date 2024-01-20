@@ -1294,7 +1294,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 
     public void SetOwner(CharacterStatComponent characterStatComponent)
     {
-	    Debug.LogError("Enemy controller should not has owner");
+	    // Debug.LogError("Enemy controller should not has owner");
     }
 
     public void OnHit(float power)
