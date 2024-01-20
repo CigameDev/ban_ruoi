@@ -10,6 +10,18 @@ public class RunAnimationEnd : Action
 {
     public BossController bossController;
     public SkeletonAnimation skeletonAnimation;
+    public SkeletonAnimation SkeletonAnimation
+    {
+        get
+        {
+            if (skeletonAnimation == null)
+            {
+                skeletonAnimation = bossController.GetComponent<EnemyController>()?.skeletonAnimation;
+            }
+
+            return skeletonAnimation;
+        }
+    }
     public Spine.AnimationState animState;
     public string animName;
     public float timeScale = 1;
@@ -31,8 +43,8 @@ public class RunAnimationEnd : Action
 
     public override void OnStart()
     {
-        animState = skeletonAnimation.AnimationState;
-        var listAnimations = skeletonAnimation.skeleton.Data.Animations;
+        animState = SkeletonAnimation.AnimationState;
+        var listAnimations = SkeletonAnimation.skeleton.Data.Animations;
         if (string.IsNullOrEmpty(animName))
         {
             isAnimFinish = true;

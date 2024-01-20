@@ -39,6 +39,12 @@ public class UbhShotCtrl : UbhMonoBehaviour
 
 	public bool allowShot;
 
+	public bool AllowShot
+	{
+		get => allowShot;
+		set => allowShot = value;
+	}
+
 	public bool isEnemy;
 
 	public float power;
@@ -196,4 +202,16 @@ public class UbhShotCtrl : UbhMonoBehaviour
 		return _Shooting;
 
 	}
+	
+	#if UNITY_EDITOR
+	public bool gizmoDirection = false;
+	private void OnDrawGizmos()
+	{
+		if (gizmoDirection)
+		{
+			Gizmos.color=Color.red;
+			Gizmos.DrawLine(transform.position,transform.position+(transform.up*1f));
+		}
+	}
+	#endif
 }

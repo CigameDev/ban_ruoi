@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Collections.Generic;
 using BehaviorDesigner.Runtime.Tasks;
 using DG.Tweening;
 using UnityEngine;

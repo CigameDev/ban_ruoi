@@ -378,6 +378,7 @@ public class BossController : MonoBehaviour
 			//var parternObj = Instantiate(bossData.listAtkParterns[i].prefab, transform);
 			//var shotCtrl = parternObj.GetComponent<UbhShotCtrl>();
 			var atkPartern = bossData.listAtkParterns[i];
+			if(!atkPartern.IsEnable) continue;
 			var shotCtrl = listShotCtrl.Find(sCtrl => sCtrl.atkParternId == atkPartern.id && sCtrl.phase == atkPartern.phase);
 			shotCtrl.weight = bossData.listAtkParterns[i].Weight;
 			shotCtrl.phase = bossData.listAtkParterns[i].phase;
