@@ -26,7 +26,7 @@ public class CharacterStatComponent : MonoBehaviour
     /// <summary>
     /// Gets the alignment of the damager
     /// </summary>
-    public IAlignmentProvider alignmentProvider
+    public virtual IAlignmentProvider alignmentProvider
     {
         get { return statSettings.alignment != null ? statSettings.alignment.GetInterface() : null; }
     }
@@ -71,7 +71,7 @@ public class CharacterStatComponent : MonoBehaviour
         }
     }
 
-    public void AddBuff(List<StatModifier> statModifiers)
+    public virtual void AddBuff(List<StatModifier> statModifiers)
     {
         for (int i = 0; i < statModifiers.Count; i++)
         {
@@ -80,7 +80,7 @@ public class CharacterStatComponent : MonoBehaviour
         }
     }
 
-    public void RemoveBuff(List<StatModifier> statModifiers)
+    public virtual void RemoveBuff(List<StatModifier> statModifiers)
     {
         for (int i = 0; i < statModifiers.Count; i++)
         {
@@ -89,7 +89,7 @@ public class CharacterStatComponent : MonoBehaviour
         }
     }
 
-    public void RemoveAllBuff(StatType statType = StatType.none)
+    public virtual void RemoveAllBuff(StatType statType = StatType.none)
     {
         if(statType != StatType.none)
         {
@@ -107,7 +107,7 @@ public class CharacterStatComponent : MonoBehaviour
         
     }
 
-    public void AddBuff(StatModifier modifier)
+    public virtual void AddBuff(StatModifier modifier)
     {
         if (stats.ContainsKey((int)modifier.statType))
         {
@@ -115,7 +115,7 @@ public class CharacterStatComponent : MonoBehaviour
         }
     }
 
-    public void RemoveBuff(StatModifier modifier)
+    public virtual void RemoveBuff(StatModifier modifier)
     {
         if (stats.ContainsKey((int)modifier.statType))
         {
@@ -123,7 +123,7 @@ public class CharacterStatComponent : MonoBehaviour
         }
     }
 
-    public void EventTriggered(ActionCanSub actionTrigger)
+    public virtual void EventTriggered(ActionCanSub actionTrigger)
     {
         if (listApplyBuffs.ContainsKey((int)actionTrigger))
         {
@@ -189,7 +189,7 @@ public class CharacterStatComponent : MonoBehaviour
         CheckForRemove(buff);
     }
 
-    public float GetStatValue(StatType statType) {
+    public virtual float GetStatValue(StatType statType) {
         if (stats.ContainsKey((int)statType)) { 
             return stats[(int)statType].Value;
         } else

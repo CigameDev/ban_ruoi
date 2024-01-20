@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
@@ -36,12 +37,11 @@ public class CardPanel : PopupBase
 
     [SerializeField] LocalizationParamsManager paramsI2DesToolTip;
 
-    private List<AbilityItem> threeAbilities = new();
+    private List<ICardData> threeAbilities = new();
 
     private List<SelectedAbilityItem> listSelectedAbilities = new();
 
-   
-   
+
 
 
     private void OnEnable()
@@ -90,7 +90,7 @@ public class CardPanel : PopupBase
     {
         Manager.Instance.GetAbilitiesFromPool();
         yield return new WaitUntil(() => Manager.Instance.AvailableAbilities().Count == 3);
-        threeAbilities = Manager.Instance.AvailableAbilities();
+        threeAbilities = Manager.Instance.AvailableAbilities().Cast<ICardData>().ToList();
         UpdateUI();
     }
 

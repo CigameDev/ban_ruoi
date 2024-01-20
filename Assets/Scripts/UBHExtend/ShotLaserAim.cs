@@ -178,4 +178,9 @@ public class ShotLaserAim : UbhLinearShot, ILaserConfig
     {
 		stopLaser = value;
     }
+
+    public float GetCurrentLaserDuration()
+    {
+	    return stopLaser;
+    }
 }

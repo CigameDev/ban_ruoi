@@ -1,101 +1,167 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 
-public class DamageCollider : MonoBehaviour
+public class DamageCollider : MonoBehaviour, IBulletTarget
 {
-	
-	public HealthManager healthManager;
+    public HealthManager healthManager;
 
-	public CharacterStatComponent charStats;
+    public CharacterStatComponent charStats;
 
-	public DamageEffectManager damageEffectManager;
+    public DamageEffectManager damageEffectManager;
 
-
-	protected void OnTriggerEnter2D(Collider2D c)
-	{
-		var damager = (IDamager)c.gameObject.GetComponent(typeof(IDamager));
-		if (damager == null)
-		{
-			return;
-		}
-		LazyLoad();
-		LoadStatComp();
-		var otherOwner = damager.GetOwner();
-		Vector3 collisionPosition = c.transform.position;
-		var targetAlignmetnProvider = charStats.alignmentProvider; 
-		if (otherOwner.alignmentProvider == targetAlignmetnProvider) return;
-		if (!otherOwner.alignmentProvider.CanHarm(targetAlignmetnProvider)) return;
-
-		
-		var damageResult = DamageCalculator.DamageCalculation(otherOwner, charStats);
-		if (c.tag.Equals("Blast") || c.tag.Equals("Orbit"))
-		{
-			var baseWeaponEffect = (BaseWeaponEffect)c.gameObject.GetComponent(typeof(BaseWeaponEffect));
-			damageResult = DamageCalculator.DamageCalculation(baseWeaponEffect.weaponStats, charStats);
-		}
-
-		// ApplyEffect
-		if (c.gameObject.GetComponent(typeof(BaseWeaponEffect)))
-		{
-			var baseWeaponEffect = (BaseWeaponEffect)c.gameObject.GetComponent(typeof(BaseWeaponEffect));
-			if(damageEffectManager.enabled) damageEffectManager.TakeEffect(baseWeaponEffect.weaponEffect, otherOwner, collisionPosition);
-		}
-
-		healthManager.TakeDamage(damageResult.damageAmount, collisionPosition, otherOwner.alignmentProvider, damageResult);
-
-		// DestroyBullet
-        if (c.tag.Equals("PlayerBullet") || c.tag.Equals("EnemyBullet"))
-        {
-			UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(c.gameObject);
-		}
-	}
-
-	/// <summary>
-	/// Averages the contacts to get the position.
-	/// </summary>
-	/// <returns>The average position.</returns>
-	/// <param name="contacts">Contacts.</param>
-	protected Vector2 ConvertContactsToPosition(ContactPoint2D[] contacts)
-	{
-		Vector2 output = Vector2.zero;
-		int length = contacts.Length;
-
-		if (length == 0)
-		{
-			return output;
-		}
-
-		for (int i = 0; i < length; i++)
-		{
-			output += contacts[i].point;
-		}
-
-		output = output / length;
-		return output;
-	}
-	protected void LazyLoad()
-	{
-		if (healthManager != null)
-		{
-			return;
-		}
-
-		healthManager = GetComponent<HealthManager>();
-	}
-
-	protected void LoadStatComp() {
-		if (charStats != null && charStats.alignment != null)
-		{
-			return;
-		}
-
-		charStats = GetComponent<CharacterStatComponent>();
-	}
-
-	protected void LoadDamageEffect()
+    private void OnEnable()
     {
-		if (damageEffectManager != null) return;
-		damageEffectManager = GetComponent<DamageEffectManager>();
-	}
+    }
+
+    private void OnDisable()
+    {
+        RaiseEndLifeEvent();
+    }
+
+    private IBulletDealDamage _bulletDealDamage;
+
+    protected void OnTriggerEnter2D(Collider2D c)
+    {
+        var damager = (IDamager)c.gameObject.GetComponent<IDamager>();
+        if (damager == null)
+        {
+            return;
+        }
+
+        _bulletDealDamage = null;
+        // DestroyBullet
+        var isBullet = (c.tag.Equals("PlayerBullet") || c.tag.Equals("EnemyBullet"));
+        if (isBullet)
+        {
+            if (c.TryGetComponent<IBulletDealDamage>(out _bulletDealDamage))
+            {
+                if (!_bulletDealDamage.IsCanHit(this))
+                {
+                    // Debug.Log("Single Target Damage Collider Return");
+                    return;
+                }
+                _bulletDealDamage?.HitTargetBefore(this);
+            }
+        }
+
+
+        LazyLoad();
+        LoadStatComp();
+        var otherOwner = damager.GetOwner();
+        Vector3 collisionPosition = c.transform.position;
+        var targetAlignmetnProvider = charStats.alignmentProvider;
+        if (otherOwner.alignmentProvider == targetAlignmetnProvider) return;
+        if (!otherOwner.alignmentProvider.CanHarm(targetAlignmetnProvider)) return;
+
+
+        var damageResult = DamageCalculator.DamageCalculation(otherOwner, charStats);
+        // Debug.Log($"damage deal is {damageResult.damageAmount}");
+        if (c.tag.Equals("Blast") || c.tag.Equals("Orbit"))
+        {
+            var baseWeaponEffect = (BaseWeaponEffect)c.gameObject.GetComponent(typeof(BaseWeaponEffect));
+            damageResult = DamageCalculator.DamageCalculation(baseWeaponEffect.weaponStats, charStats);
+        }
+
+        // ApplyEffect
+        if (c.gameObject.GetComponent(typeof(BaseWeaponEffect)))
+        {
+            var baseWeaponEffect = (BaseWeaponEffect)c.gameObject.GetComponent(typeof(BaseWeaponEffect));
+            if (damageEffectManager.enabled)
+                damageEffectManager.TakeEffect(baseWeaponEffect.weaponEffect, otherOwner, collisionPosition);
+        }
+
+        
+        if (_bulletDealDamage == null || _bulletDealDamage.IsDmgOnImpact()) //allow custom deal damage
+        {
+            healthManager.TakeDamage(damageResult.damageAmount, collisionPosition, otherOwner.alignmentProvider,
+                damageResult);
+        }
+
+        if (isBullet)
+        {
+            if (_bulletDealDamage != null)
+            {
+                _bulletDealDamage?.HitTarget(this);
+            }
+            else
+            {
+                UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(c.gameObject);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Averages the contacts to get the position.
+    /// </summary>
+    /// <returns>The average position.</returns>
+    /// <param name="contacts">Contacts.</param>
+    protected Vector2 ConvertContactsToPosition(ContactPoint2D[] contacts)
+    {
+        Vector2 output = Vector2.zero;
+        int length = contacts.Length;
+
+        if (length == 0)
+        {
+            return output;
+        }
+
+        for (int i = 0; i < length; i++)
+        {
+            output += contacts[i].point;
+        }
+
+        output = output / length;
+        return output;
+    }
+
+    protected void LazyLoad()
+    {
+        if (healthManager != null)
+        {
+            return;
+        }
+
+        healthManager = GetComponent<HealthManager>();
+    }
+
+    protected void LoadStatComp()
+    {
+        if (charStats != null && charStats.alignment != null)
+        {
+            return;
+        }
+
+        charStats = GetComponent<CharacterStatComponent>();
+    }
+
+    protected void LoadDamageEffect()
+    {
+        if (damageEffectManager != null) return;
+        damageEffectManager = GetComponent<DamageEffectManager>();
+    }
+
+    public void OnHit(float power)
+    {
+    }
+
+    private UnityAction<GameObject> _onEndLife;
+
+    private void RaiseEndLifeEvent()
+    {
+        _onEndLife?.Invoke(gameObject);
+        _onEndLife = null;
+    }
+
+    public void RegisterOnEndLife(UnityAction<GameObject> action)
+    {
+        _onEndLife += action;
+    }
+
+    public void UnRegisterOnEndLife(UnityAction<GameObject> action)
+    {
+        _onEndLife -= action;
+    }
 }

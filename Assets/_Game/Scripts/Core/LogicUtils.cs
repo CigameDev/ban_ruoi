@@ -37,6 +37,19 @@ namespace SpaceShip.Core
 			// Debug.Log($"FindAimPos2 {r2}/{pureX}/{minY}/{maxY}/{posX}/{posY}");
 			return new Vector2(posX, posY);
 		}
+
+		public static CharacterStatComponentAgent AddBuffStat(GameObject gameObject,ValueModified valueModified,StatType statType,object source)
+		{
+			var iDamager = gameObject.GetComponent<IDamager>();
+			if (iDamager != null)
+			{
+				var statHolder = gameObject.GetOrAddComponent<CharacterStatComponentAgent>();
+				statHolder.AddStatModified(valueModified.GetValue(statType, source));
+				return statHolder;
+			}
+
+			return null;
+		}
 	}
 	
 }

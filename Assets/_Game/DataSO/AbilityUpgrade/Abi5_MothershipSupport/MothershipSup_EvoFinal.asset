@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 667ce201733776747b1c4c51189b2f04, type: 3}
+  m_Name: MothershipSup_EvoFinal
+  m_EditorClassIdentifier: 
+  id: 4
+  imageSprite: {fileID: 21300000, guid: 0c3758bc5d0aa984b987497ebd3e65e5, type: 3}
+  upgradeControllers:
+  - rid: 3804253173130199050
+  abilityName: MothershipSup_EvoFinal
+  nameCodeI2: MothershipSup_EvoFinal
+  description: "Laser t\u1ED1i th\u01B0\u1EE3ng"
+  abilitiParams: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 3804253173130199050
+      type: {class: AbilityUpgradeBulletModel, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        priority: 5
+        prefabBullet: {fileID: 7804465453814468892, guid: b54187758f6a43c41b90e21ba92dd62e, type: 3}
