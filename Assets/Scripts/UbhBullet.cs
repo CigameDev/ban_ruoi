@@ -96,6 +96,8 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
     public TrailRenderer[] trails;
     public event Action bulletStartMove;
 
+
+
     protected void OnEnable()
     {
         _lockTarget = null;
@@ -105,6 +107,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
 
     protected virtual void OnDisable()
     {
+
         StopCorouDotDamage();
         RaiseCustomEvent("endLife");
         OnEndLife?.Invoke();
@@ -139,7 +142,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
     public void SetOwner(CharacterStatComponent characterStatComponent)
     {
         LoadOwner();
-        if(owner == characterStatComponent) return;
+        if (owner == characterStatComponent) return;
         if (owner != null && owner is CharacterStatComponentAgent ownerAgent)
         {
             ownerAgent.SetParent(characterStatComponent);
@@ -215,6 +218,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
         {
             base.transform.SetEulerAnglesZ(angle);
         }
+
 
         float selfFrameCnt = 0f;
         float selfTimeCount = 0f;
@@ -339,16 +343,18 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
         {
             _lockTarget = bulletTarget;
         }
+
         OnBulletHitTargetBefore?.Invoke(bulletTarget);
     }
 
-    
+
     public bool IsCanHit(IBulletTarget damageCollider)
     {
         if (singleTarget && _lockTarget != null)
         {
             return false;
         }
+
         return true;
     }
 
@@ -417,7 +423,8 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
                 var healthManager = charStats.GetComponent<HealthManager>();
                 if (healthManager != null)
                 {
-                    healthManager.TakeDamage(damageResult.damageAmount, transform.position, owner.alignmentProvider, damageResult);
+                    healthManager.TakeDamage(damageResult.damageAmount, transform.position, owner.alignmentProvider,
+                        damageResult);
                 }
                 // var enemyDmgEffect = hit.collider.GetComponent<DamageEffectManager>();
             }
@@ -437,7 +444,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
             // Debug.Log("Single Target Bullet Return");
             return;
         }
-        
+
         if (_memoryBulletTargets.IndexOf(bulletTarget) >= 0)
         {
             return;

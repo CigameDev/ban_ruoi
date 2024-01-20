@@ -54,6 +54,16 @@ public class EdgeController : MonoBehaviour
 
 	private IEnumerator DestroyAfter(Transform colTrans)
     {
+	    if (colTrans.TryGetComponent<UbhBullet>(out var bullet))
+	    {
+		    bullet.SetDestroyDelay(3f);
+		    yield break;
+	    }
+	    if (colTrans.TryGetComponent<DealDamageAgent>(out var ddAgent))
+	    {
+		    ddAgent.bullet.SetDestroyDelay(3f);
+		    yield break;
+	    }
 		yield return new WaitForSeconds(3f);
 		HitCheck(colTrans);
 	}

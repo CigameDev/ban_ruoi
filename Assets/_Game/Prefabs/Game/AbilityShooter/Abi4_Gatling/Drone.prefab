@@ -159,6 +159,7 @@ MonoBehaviour:
       laserSweapEndAngle: 15
     hpMul: 0
     dmgMul: 0
+    disable: 0
   allowShot: 0
   isEnemy: 0
   isCalculateDamage: 0
@@ -168,6 +169,7 @@ MonoBehaviour:
   stateMachine: {fileID: 8856043774439374121}
   muzzleVfx: {fileID: 0}
   muzzleSpawnPos: {fileID: 0}
+  gizmoDirection: 0
 --- !u!114 &6357888631934899169
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -219,6 +221,7 @@ MonoBehaviour:
       laserSweapEndAngle: 15
     hpMul: 0
     dmgMul: 0
+    disable: 0
   allowShot: 0
   isEnemy: 0
   isCalculateDamage: 0
@@ -228,6 +231,7 @@ MonoBehaviour:
   stateMachine: {fileID: 8856043774439374121}
   muzzleVfx: {fileID: 0}
   muzzleSpawnPos: {fileID: 0}
+  gizmoDirection: 0
 --- !u!1 &2458608510843582289
 GameObject:
   m_ObjectHideFlags: 0
@@ -497,10 +501,12 @@ MonoBehaviour:
       laserSweapEndAngle: 15
     hpMul: 0
     dmgMul: 0
+    disable: 0
   countShot: 0
   damage: 0
   multiDamage: 1
   aimingLine: {fileID: 0}
+  bulletAlignShot: 1
   _WayNum: 1
   _CenterAngle: 0
   _BetweenAngle: 30
@@ -576,6 +582,8 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
+  - {fileID: 2100000, guid: ac993465bb72e9641a99ac3a3e197e0d, type: 2}
+  - {fileID: 2100000, guid: 232c4ecee6b5a784e87fec4855ad2c7a, type: 2}
   - {fileID: 2100000, guid: ac993465bb72e9641a99ac3a3e197e0d, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
@@ -1671,10 +1679,12 @@ MonoBehaviour:
       laserSweapEndAngle: 15
     hpMul: 0
     dmgMul: 0
+    disable: 0
   countShot: 0
   damage: 0
   multiDamage: 1
   aimingLine: {fileID: 0}
+  bulletAlignShot: 0
   _Angle: 0
   _BetweenDelay: 0.15
 --- !u!1 &7736596449538201575
@@ -1809,10 +1819,12 @@ MonoBehaviour:
       laserSweapEndAngle: 15
     hpMul: 0
     dmgMul: 0
+    disable: 0
   countShot: 0
   damage: 0
   multiDamage: 1
   aimingLine: {fileID: 0}
+  bulletAlignShot: 1
   _WayNum: 1
   _CenterAngle: 0
   _BetweenAngle: 30

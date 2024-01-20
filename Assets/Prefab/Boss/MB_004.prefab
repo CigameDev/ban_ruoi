@@ -502,7 +502,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 5236202257091584967}
+  - {fileID: 5836616363669325395}
   m_Father: {fileID: 2665955870929888302}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 150}
@@ -524,8 +524,9 @@ MonoBehaviour:
   _Loop: 0
   _AtRandom: 0
   _ShotList:
-  - _ShotObj: {fileID: 1072866151683920888}
+  - _ShotObj: {fileID: 5240950036933741563}
     _AfterDelay: 0.1
+    isEnable: 1
   weight: 0
   phase: 0
   atkParternId: 4
@@ -559,8 +560,11 @@ MonoBehaviour:
     disable: 0
   allowShot: 1
   isEnemy: 0
+  isCalculateDamage: 0
   power: 0
   owner: {fileID: 0}
+  multiDamage: 1
+  stateMachine: {fileID: 0}
   muzzleVfx: {fileID: 0}
   muzzleSpawnPos: {fileID: 0}
   gizmoDirection: 1
@@ -912,6 +916,176 @@ MonoBehaviour:
   zPosition: 1
   overrideAlpha: 1
   hierarchy: {fileID: 4603869172959969241}
+--- !u!1 &1727364881375167533
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5836616363669325395}
+  - component: {fileID: 7439450483752871786}
+  - component: {fileID: 5240950036933741563}
+  m_Layer: 0
+  m_Name: SpreadAllWays20 (2)
+  m_TagString: 
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5836616363669325395
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1727364881375167533}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2957185474422487790}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7439450483752871786
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1727364881375167533}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3547b87d23686a4e87682b3867937a4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _BulletPrefab: {fileID: 9003970158455688476, guid: 84e8ed08fb00dee43b12618a0441339d, type: 3}
+  _repeat: 2
+  _BulletNum: 3
+  _BulletSpeed: 5
+  _AccelerationSpeed: 0
+  _AccelerationTurn: 0
+  _UsePauseAndResume: 0
+  _PauseTime: 0
+  _ResumeTime: 0
+  _InitialPooling: 0
+  _UseAutoRelease: 0
+  _AutoReleaseTime: 10
+  _CallbackReceiver: {fileID: 0}
+  _CallbackMethod: 
+  bossAtkPartern:
+    id: 0
+    parternName: 
+    offTime: 0
+    hpThreshHold: 0
+    Weight: 0
+    prefab: {fileID: 0}
+    phase: 0
+    aming: 0
+    shotCtrlSetting:
+      delayAfterShot: 0
+      bulletNumb: 0
+      bulletSpeed: 0
+      repeat: 0
+      delayBetweenWave: 0
+      wayNum: 0
+      betweenAngle: 0
+      shiftAngle: 0
+      dmgMultiply: 0
+      missileSpeed: 0
+      aimTime: 0
+      laserDuration: 0
+      laserSweapSpeed: 0
+      laserSweapStartAngle: -45
+      laserSweapEndAngle: 15
+    hpMul: 0
+    dmgMul: 0
+    disable: 0
+  countShot: 0
+  damage: 0
+  multiDamage: 1
+  aimingLine: {fileID: 0}
+  bulletAlignShot: 0
+  _WayNum: 1
+  _CenterAngle: 0
+  _BetweenAngle: 10
+  _NextLineDelay: 0.1
+  _bigBulletSprite: {fileID: 0}
+  _mediumBulletSprite: {fileID: 0}
+  upgradeLevel: 0
+  isRightSide: 0
+  isLeftSide: 0
+  ignoreSettingGlobal: 0
+  autoDistributeAngle: 0
+  randomAngle: 0
+  offsetForward: 0.1
+--- !u!114 &5240950036933741563
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1727364881375167533}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 108456cea23b98863f09ab2a2f708642, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _BulletPrefab: {fileID: 9003970158455688476, guid: 84e8ed08fb00dee43b12618a0441339d, type: 3}
+  _repeat: 0
+  _BulletNum: 3
+  _BulletSpeed: 5
+  _AccelerationSpeed: 0
+  _AccelerationTurn: 0
+  _UsePauseAndResume: 0
+  _PauseTime: 0
+  _ResumeTime: 0
+  _InitialPooling: 0
+  _UseAutoRelease: 0
+  _AutoReleaseTime: 10
+  _CallbackReceiver: {fileID: 0}
+  _CallbackMethod: 
+  bossAtkPartern:
+    id: 0
+    parternName: 
+    offTime: 0
+    hpThreshHold: 0
+    Weight: 0
+    prefab: {fileID: 0}
+    phase: 0
+    aming: 0
+    shotCtrlSetting:
+      delayAfterShot: 0
+      bulletNumb: 0
+      bulletSpeed: 0
+      repeat: 0
+      delayBetweenWave: 0
+      wayNum: 0
+      betweenAngle: 0
+      shiftAngle: 0
+      dmgMultiply: 0
+      missileSpeed: 0
+      aimTime: 0
+      laserDuration: 0
+      laserSweapSpeed: 0
+      laserSweapStartAngle: -45
+      laserSweapEndAngle: 15
+    hpMul: 0
+    dmgMul: 0
+    disable: 0
+  countShot: 0
+  damage: 0
+  multiDamage: 1
+  aimingLine: {fileID: 0}
+  bulletAlignShot: 0
+  _Angle: 0
+  _BetweenDelay: 0.1
+  _SetTargetFromTag: 1
+  _TargetTagName: Player
+  _TargetTransform: {fileID: 0}
+  _Aiming: 0
 --- !u!1 &1807058520238742629
 GameObject:
   m_ObjectHideFlags: 0
@@ -965,99 +1139,6 @@ MonoBehaviour:
   zPosition: 1
   overrideAlpha: 1
   hierarchy: {fileID: 4603869172959969241}
---- !u!1 &1979270969862842737
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2556665885023096678}
-  - component: {fileID: 4303199024089845713}
-  m_Layer: 0
-  m_Name: SpreadAllWays20 (1)
-  m_TagString: 
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2556665885023096678
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1979270969862842737}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 3179493537205400622}
-  m_RootOrder: 0
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &4303199024089845713
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1979270969862842737}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e60d11e5aee6fdc2ba7d5a3d54b5ffd7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _BulletPrefab: {fileID: 9003970158455688476, guid: 87933328b586cfa49a5c57da55bc8eea, type: 3}
-  _repeat: 0
-  _BulletNum: 1
-  _BulletSpeed: 6
-  _AccelerationSpeed: -1
-  _AccelerationTurn: 0
-  _UsePauseAndResume: 0
-  _PauseTime: 0
-  _ResumeTime: 0
-  _InitialPooling: 0
-  _UseAutoRelease: 0
-  _AutoReleaseTime: 10
-  _CallbackReceiver: {fileID: 0}
-  _CallbackMethod: 
-  bossAtkPartern:
-    id: 0
-    parternName: 
-    offTime: 0
-    hpThreshHold: 0
-    Weight: 0
-    prefab: {fileID: 0}
-    phase: 0
-    aming: 0
-    shotCtrlSetting:
-      delayAfterShot: 0
-      bulletNumb: 0
-      bulletSpeed: 0
-      repeat: 0
-      delayBetweenWave: 0
-      wayNum: 0
-      betweenAngle: 0
-      shiftAngle: 0
-      dmgMultiply: 0
-      missileSpeed: 0
-      aimTime: 0
-      laserDuration: 0
-      laserSweapSpeed: 0
-      laserSweapStartAngle: -45
-      laserSweapEndAngle: 15
-    hpMul: 0
-    dmgMul: 0
-    disable: 0
-  countShot: 0
-  damage: 0
-  aimingLine: {fileID: 0}
-  _WayNum: 20
-  _CenterAngle: 180
-  _BetweenAngle: 20
-  _DiffSpeed: 0.5
 --- !u!1 &2105339583193872692
 GameObject:
   m_ObjectHideFlags: 0
@@ -2130,7 +2211,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 2556665885023096678}
+  - {fileID: 3473933944802182715}
+  - {fileID: 4206615514601340547}
   m_Father: {fileID: 2665955870929888302}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: -145}
@@ -2152,8 +2234,9 @@ MonoBehaviour:
   _Loop: 0
   _AtRandom: 0
   _ShotList:
-  - _ShotObj: {fileID: 4303199024089845713}
+  - _ShotObj: {fileID: 8173260154446248390}
     _AfterDelay: 0.1
+    isEnable: 1
   weight: 0
   phase: 0
   atkParternId: 4
@@ -2187,8 +2270,11 @@ MonoBehaviour:
     disable: 0
   allowShot: 1
   isEnemy: 0
+  isCalculateDamage: 0
   power: 0
   owner: {fileID: 0}
+  multiDamage: 1
+  stateMachine: {fileID: 0}
   muzzleVfx: {fileID: 0}
   muzzleSpawnPos: {fileID: 0}
   gizmoDirection: 1
@@ -2282,6 +2368,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1129026439055419582}
   - component: {fileID: 4411462711419837753}
+  - component: {fileID: 8868367669434264325}
   m_Layer: 0
   m_Name: '[BoundingBox]Hitbox_L'
   m_TagString: Untagged
@@ -2336,6 +2423,25 @@ PolygonCollider2D:
       - {x: -3.8823998, y: 0.32009998}
       - {x: -1.2649, y: -1.7754999}
       - {x: 2.372, y: -2.0648}
+--- !u!114 &8868367669434264325
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4332490384115392335}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e4b4e4de8b022d48b231af5e48b17c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  hitColorOne: {r: 1, g: 0.95, b: 0, a: 1}
+  hitColorTwo: {r: 1, g: 0.3764, b: 0, a: 1}
+  hitDuration: 4
+  coolDownDuration: 10
+  defaultMaterial: {fileID: 2100000, guid: c7d902b5d29603241af785f50b1cc3c2, type: 2}
+  hitMaterialOne: {fileID: 2100000, guid: 2aeb61f94d23af9408dc5c25093e3143, type: 2}
+  hitMaterialTwo: {fileID: 2100000, guid: 64f51564f83c41a4e81b1555c1ddf3c4, type: 2}
 --- !u!1 &4332977410510673265
 GameObject:
   m_ObjectHideFlags: 0
@@ -2388,11 +2494,9 @@ PlayableDirector:
   - key: {fileID: -789376031957757041, guid: 7c873c180c4edaa4cba22e48552b917d, type: 2}
     value: {fileID: 3974515475012217282}
   - key: {fileID: 1068260965316426960, guid: 7c873c180c4edaa4cba22e48552b917d, type: 2}
-    value: {fileID: 3313979067903010059}
-  - key: {fileID: -2135830398549498201, guid: 7c873c180c4edaa4cba22e48552b917d, type: 2}
     value: {fileID: 9152677035353996424}
-  - key: {fileID: 8661250295896402594, guid: 7c873c180c4edaa4cba22e48552b917d, type: 2}
-    value: {fileID: 8968955326794429445}
+  - key: {fileID: -2135830398549498201, guid: 7c873c180c4edaa4cba22e48552b917d, type: 2}
+    value: {fileID: 3313979067903010059}
   m_ExposedReferences:
     m_References: []
 --- !u!1 &4368034429368255018
@@ -2590,6 +2694,176 @@ Transform:
   m_Father: {fileID: 4777985598478126532}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &4698559292419559636
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4206615514601340547}
+  - component: {fileID: 4193807174490964741}
+  - component: {fileID: 8173260154446248390}
+  m_Layer: 0
+  m_Name: SpreadAllWays20 (3)
+  m_TagString: 
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4206615514601340547
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4698559292419559636}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3179493537205400622}
+  m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4193807174490964741
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4698559292419559636}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3547b87d23686a4e87682b3867937a4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _BulletPrefab: {fileID: 9003970158455688476, guid: 84e8ed08fb00dee43b12618a0441339d, type: 3}
+  _repeat: 2
+  _BulletNum: 3
+  _BulletSpeed: 5
+  _AccelerationSpeed: 0
+  _AccelerationTurn: 0
+  _UsePauseAndResume: 0
+  _PauseTime: 0
+  _ResumeTime: 0
+  _InitialPooling: 0
+  _UseAutoRelease: 0
+  _AutoReleaseTime: 10
+  _CallbackReceiver: {fileID: 0}
+  _CallbackMethod: 
+  bossAtkPartern:
+    id: 0
+    parternName: 
+    offTime: 0
+    hpThreshHold: 0
+    Weight: 0
+    prefab: {fileID: 0}
+    phase: 0
+    aming: 0
+    shotCtrlSetting:
+      delayAfterShot: 0
+      bulletNumb: 0
+      bulletSpeed: 0
+      repeat: 0
+      delayBetweenWave: 0
+      wayNum: 0
+      betweenAngle: 0
+      shiftAngle: 0
+      dmgMultiply: 0
+      missileSpeed: 0
+      aimTime: 0
+      laserDuration: 0
+      laserSweapSpeed: 0
+      laserSweapStartAngle: -45
+      laserSweapEndAngle: 15
+    hpMul: 0
+    dmgMul: 0
+    disable: 0
+  countShot: 0
+  damage: 0
+  multiDamage: 1
+  aimingLine: {fileID: 0}
+  bulletAlignShot: 0
+  _WayNum: 1
+  _CenterAngle: 0
+  _BetweenAngle: 10
+  _NextLineDelay: 0.1
+  _bigBulletSprite: {fileID: 0}
+  _mediumBulletSprite: {fileID: 0}
+  upgradeLevel: 0
+  isRightSide: 0
+  isLeftSide: 0
+  ignoreSettingGlobal: 0
+  autoDistributeAngle: 0
+  randomAngle: 0
+  offsetForward: 0.1
+--- !u!114 &8173260154446248390
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4698559292419559636}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 108456cea23b98863f09ab2a2f708642, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _BulletPrefab: {fileID: 9003970158455688476, guid: 84e8ed08fb00dee43b12618a0441339d, type: 3}
+  _repeat: 0
+  _BulletNum: 3
+  _BulletSpeed: 5
+  _AccelerationSpeed: 0
+  _AccelerationTurn: 0
+  _UsePauseAndResume: 0
+  _PauseTime: 0
+  _ResumeTime: 0
+  _InitialPooling: 0
+  _UseAutoRelease: 0
+  _AutoReleaseTime: 10
+  _CallbackReceiver: {fileID: 0}
+  _CallbackMethod: 
+  bossAtkPartern:
+    id: 0
+    parternName: 
+    offTime: 0
+    hpThreshHold: 0
+    Weight: 0
+    prefab: {fileID: 0}
+    phase: 0
+    aming: 0
+    shotCtrlSetting:
+      delayAfterShot: 0
+      bulletNumb: 0
+      bulletSpeed: 0
+      repeat: 0
+      delayBetweenWave: 0
+      wayNum: 0
+      betweenAngle: 0
+      shiftAngle: 0
+      dmgMultiply: 0
+      missileSpeed: 0
+      aimTime: 0
+      laserDuration: 0
+      laserSweapSpeed: 0
+      laserSweapStartAngle: -45
+      laserSweapEndAngle: 15
+    hpMul: 0
+    dmgMul: 0
+    disable: 0
+  countShot: 0
+  damage: 0
+  multiDamage: 1
+  aimingLine: {fileID: 0}
+  bulletAlignShot: 0
+  _Angle: 0
+  _BetweenDelay: 0.1
+  _SetTargetFromTag: 1
+  _TargetTagName: Player
+  _TargetTransform: {fileID: 0}
+  _Aiming: 0
 --- !u!1 &4716762205088498273
 GameObject:
   m_ObjectHideFlags: 0
@@ -2792,6 +3066,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5332200335802599307}
   - component: {fileID: 5246777074333692169}
+  - component: {fileID: 9008510622422687245}
   m_Layer: 0
   m_Name: '[BoundingBox]Hitbox_T'
   m_TagString: Untagged
@@ -2847,6 +3122,25 @@ PolygonCollider2D:
       - {x: -2.9143999, y: -2.8057997}
       - {x: -0.062199995, y: -3.7315}
       - {x: 1.5661999, y: -3.0801}
+--- !u!114 &9008510622422687245
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4929560940988934682}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e4b4e4de8b022d48b231af5e48b17c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  hitColorOne: {r: 1, g: 0.95, b: 0, a: 1}
+  hitColorTwo: {r: 1, g: 0.3764, b: 0, a: 1}
+  hitDuration: 4
+  coolDownDuration: 10
+  defaultMaterial: {fileID: 2100000, guid: c7d902b5d29603241af785f50b1cc3c2, type: 2}
+  hitMaterialOne: {fileID: 2100000, guid: 2aeb61f94d23af9408dc5c25093e3143, type: 2}
+  hitMaterialTwo: {fileID: 2100000, guid: 64f51564f83c41a4e81b1555c1ddf3c4, type: 2}
 --- !u!1 &5211220466097702829
 GameObject:
   m_ObjectHideFlags: 0
@@ -2999,6 +3293,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5111721991844521238}
   - component: {fileID: 4155300316266818105}
+  - component: {fileID: 9099223139208969160}
   m_Layer: 0
   m_Name: GameObject (1)
   m_TagString: Untagged
@@ -3035,6 +3330,26 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _skeletonAnimationkeletonAnimation: {fileID: 3974515475012217282}
+  templateHitboxComponent: {fileID: 0}
+--- !u!114 &9099223139208969160
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5529248574329579734}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e4b4e4de8b022d48b231af5e48b17c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  hitColorOne: {r: 1, g: 0.95, b: 0, a: 1}
+  hitColorTwo: {r: 1, g: 0.3764, b: 0, a: 1}
+  hitDuration: 4
+  coolDownDuration: 10
+  defaultMaterial: {fileID: 2100000, guid: c7d902b5d29603241af785f50b1cc3c2, type: 2}
+  hitMaterialOne: {fileID: 2100000, guid: 2aeb61f94d23af9408dc5c25093e3143, type: 2}
+  hitMaterialTwo: {fileID: 2100000, guid: 64f51564f83c41a4e81b1555c1ddf3c4, type: 2}
 --- !u!1 &5799515950899644371
 GameObject:
   m_ObjectHideFlags: 0
@@ -3045,6 +3360,7 @@ GameObject:
   m_Component:
   - component: {fileID: 656931493518298539}
   - component: {fileID: 5190587192031266305}
+  - component: {fileID: 8968425519871041739}
   m_Layer: 0
   m_Name: '[BoundingBox]R_Hitbox_R'
   m_TagString: Untagged
@@ -3096,6 +3412,25 @@ PolygonCollider2D:
       - {x: 1.0142, y: -1.6158999}
       - {x: 1.5692999, y: -1.0356}
       - {x: 0.66089994, y: 0.8316}
+--- !u!114 &8968425519871041739
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5799515950899644371}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e4b4e4de8b022d48b231af5e48b17c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  hitColorOne: {r: 1, g: 0.95, b: 0, a: 1}
+  hitColorTwo: {r: 1, g: 0.3764, b: 0, a: 1}
+  hitDuration: 4
+  coolDownDuration: 10
+  defaultMaterial: {fileID: 2100000, guid: c7d902b5d29603241af785f50b1cc3c2, type: 2}
+  hitMaterialOne: {fileID: 2100000, guid: 2aeb61f94d23af9408dc5c25093e3143, type: 2}
+  hitMaterialTwo: {fileID: 2100000, guid: 64f51564f83c41a4e81b1555c1ddf3c4, type: 2}
 --- !u!1 &5848684023680732700
 GameObject:
   m_ObjectHideFlags: 0
@@ -3422,6 +3757,110 @@ MonoBehaviour:
   zPosition: 1
   overrideAlpha: 1
   hierarchy: {fileID: 4603869172959969241}
+--- !u!1 &6452472059746304626
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3473933944802182715}
+  - component: {fileID: 7412416770891854652}
+  m_Layer: 0
+  m_Name: SpreadAllWays20 (3)
+  m_TagString: 
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &3473933944802182715
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6452472059746304626}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3179493537205400622}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7412416770891854652
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6452472059746304626}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3547b87d23686a4e87682b3867937a4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _BulletPrefab: {fileID: 1790484075533382555, guid: d8435620367b50d428e91c47aaf7f494, type: 3}
+  _repeat: 2
+  _BulletNum: 3
+  _BulletSpeed: 5
+  _AccelerationSpeed: 0
+  _AccelerationTurn: 0
+  _UsePauseAndResume: 0
+  _PauseTime: 0
+  _ResumeTime: 0
+  _InitialPooling: 0
+  _UseAutoRelease: 0
+  _AutoReleaseTime: 10
+  _CallbackReceiver: {fileID: 0}
+  _CallbackMethod: 
+  bossAtkPartern:
+    id: 0
+    parternName: 
+    offTime: 0
+    hpThreshHold: 0
+    Weight: 0
+    prefab: {fileID: 0}
+    phase: 0
+    aming: 0
+    shotCtrlSetting:
+      delayAfterShot: 0
+      bulletNumb: 0
+      bulletSpeed: 0
+      repeat: 0
+      delayBetweenWave: 0
+      wayNum: 0
+      betweenAngle: 0
+      shiftAngle: 0
+      dmgMultiply: 0
+      missileSpeed: 0
+      aimTime: 0
+      laserDuration: 0
+      laserSweapSpeed: 0
+      laserSweapStartAngle: -45
+      laserSweapEndAngle: 15
+    hpMul: 0
+    dmgMul: 0
+    disable: 0
+  countShot: 0
+  damage: 0
+  multiDamage: 1
+  aimingLine: {fileID: 0}
+  bulletAlignShot: 0
+  _WayNum: 1
+  _CenterAngle: 0
+  _BetweenAngle: 10
+  _NextLineDelay: 0.1
+  _bigBulletSprite: {fileID: 0}
+  _mediumBulletSprite: {fileID: 0}
+  upgradeLevel: 0
+  isRightSide: 0
+  isLeftSide: 0
+  ignoreSettingGlobal: 0
+  autoDistributeAngle: 0
+  randomAngle: 0
+  offsetForward: 0.1
 --- !u!1 &6462490590212135584
 GameObject:
   m_ObjectHideFlags: 0
@@ -3432,6 +3871,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4749436628483557410}
   - component: {fileID: 1258648715641337282}
+  - component: {fileID: 8030056616167176367}
   m_Layer: 0
   m_Name: '[BoundingBox]L_Hitbox_L'
   m_TagString: Untagged
@@ -3483,6 +3923,25 @@ PolygonCollider2D:
       - {x: 1.0102999, y: -0.45999998}
       - {x: 1.1518, y: 1.5496}
       - {x: 0.625, y: 1.9602}
+--- !u!114 &8030056616167176367
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6462490590212135584}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e4b4e4de8b022d48b231af5e48b17c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  hitColorOne: {r: 1, g: 0.95, b: 0, a: 1}
+  hitColorTwo: {r: 1, g: 0.3764, b: 0, a: 1}
+  hitDuration: 4
+  coolDownDuration: 10
+  defaultMaterial: {fileID: 2100000, guid: c7d902b5d29603241af785f50b1cc3c2, type: 2}
+  hitMaterialOne: {fileID: 2100000, guid: 2aeb61f94d23af9408dc5c25093e3143, type: 2}
+  hitMaterialTwo: {fileID: 2100000, guid: 64f51564f83c41a4e81b1555c1ddf3c4, type: 2}
 --- !u!1 &6642917851604067640
 GameObject:
   m_ObjectHideFlags: 0
@@ -3547,6 +4006,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7232948682186509072}
   - component: {fileID: 4629261433441892097}
+  - component: {fileID: 8726599240789238405}
   m_Layer: 0
   m_Name: '[BoundingBox]Hitbox_R'
   m_TagString: Untagged
@@ -3601,99 +4061,25 @@ PolygonCollider2D:
       - {x: 4.1442, y: -0.66209996}
       - {x: 2.8, y: -1.9163}
       - {x: -3.7849998, y: -1.6248}
---- !u!1 &6946690586658522822
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 5236202257091584967}
-  - component: {fileID: 1072866151683920888}
-  m_Layer: 0
-  m_Name: SpreadAllWays20 (1)
-  m_TagString: 
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &5236202257091584967
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6946690586658522822}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 2957185474422487790}
-  m_RootOrder: 0
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1072866151683920888
+--- !u!114 &8726599240789238405
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6946690586658522822}
+  m_GameObject: {fileID: 6833587964094359952}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e60d11e5aee6fdc2ba7d5a3d54b5ffd7, type: 3}
+  m_Script: {fileID: 11500000, guid: 1e4b4e4de8b022d48b231af5e48b17c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _BulletPrefab: {fileID: 9003970158455688476, guid: 87933328b586cfa49a5c57da55bc8eea, type: 3}
-  _repeat: 0
-  _BulletNum: 1
-  _BulletSpeed: 6
-  _AccelerationSpeed: -1
-  _AccelerationTurn: 0
-  _UsePauseAndResume: 0
-  _PauseTime: 0
-  _ResumeTime: 0
-  _InitialPooling: 0
-  _UseAutoRelease: 0
-  _AutoReleaseTime: 10
-  _CallbackReceiver: {fileID: 0}
-  _CallbackMethod: 
-  bossAtkPartern:
-    id: 0
-    parternName: 
-    offTime: 0
-    hpThreshHold: 0
-    Weight: 0
-    prefab: {fileID: 0}
-    phase: 0
-    aming: 0
-    shotCtrlSetting:
-      delayAfterShot: 0
-      bulletNumb: 0
-      bulletSpeed: 0
-      repeat: 0
-      delayBetweenWave: 0
-      wayNum: 0
-      betweenAngle: 0
-      shiftAngle: 0
-      dmgMultiply: 0
-      missileSpeed: 0
-      aimTime: 0
-      laserDuration: 0
-      laserSweapSpeed: 0
-      laserSweapStartAngle: -45
-      laserSweapEndAngle: 15
-    hpMul: 0
-    dmgMul: 0
-    disable: 0
-  countShot: 0
-  damage: 0
-  aimingLine: {fileID: 0}
-  _WayNum: 20
-  _CenterAngle: 180
-  _BetweenAngle: 20
-  _DiffSpeed: 0.5
+  hitColorOne: {r: 1, g: 0.95, b: 0, a: 1}
+  hitColorTwo: {r: 1, g: 0.3764, b: 0, a: 1}
+  hitDuration: 4
+  coolDownDuration: 10
+  defaultMaterial: {fileID: 2100000, guid: c7d902b5d29603241af785f50b1cc3c2, type: 2}
+  hitMaterialOne: {fileID: 2100000, guid: 2aeb61f94d23af9408dc5c25093e3143, type: 2}
+  hitMaterialTwo: {fileID: 2100000, guid: 64f51564f83c41a4e81b1555c1ddf3c4, type: 2}
 --- !u!1 &6998694771758036595
 GameObject:
   m_ObjectHideFlags: 0
@@ -5220,7 +5606,7 @@ PolygonCollider2D:
   m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0, y: 0.96}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -5395,6 +5781,7 @@ MonoBehaviour:
   damageEffectManager: {fileID: 9187883981504026835}
   characterStats: {fileID: 809803619659906507}
   healthManager: {fileID: 7530290427125529757}
+  isDying: 0
   enemyData:
     id: 0
     name: 

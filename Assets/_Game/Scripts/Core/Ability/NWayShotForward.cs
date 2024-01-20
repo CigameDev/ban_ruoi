@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -70,5 +71,25 @@ namespace SpaceShip.Core
             }
         }
 
+        private void OnDrawGizmos()
+        {
+            for (int i = 0; i < _BulletNum; i++)
+            {
+                float baseAngle = (_WayNum % 2 != 0) ? _CenterAngle : (_CenterAngle - _BetweenAngle / 2f);
+                var angle = UbhUtil.GetShiftedAngle(i, baseAngle, _BetweenAngle);
+                if (isRightSide)
+                {
+                    angle = UbhUtil.GetShiftedAngleRight(i, baseAngle, _BetweenAngle);
+                }
+
+                if (isLeftSide)
+                {
+                    angle = UbhUtil.GetShiftedAngleLeft(i, baseAngle, _BetweenAngle);
+                }
+                
+                
+                Gizmos.DrawLine(transform.position,transform.position + Quaternion.Euler(0f, 0f, angle) * transform.up * offsetForward);
+            }
+        }
     }
 }

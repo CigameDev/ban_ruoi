@@ -51,6 +51,8 @@ public abstract class UbhBaseShot : UbhMonoBehaviour,IDamager
 
     public GameObject aimingLine;
 
+    public bool bulletAlignShot;
+
     public UnityAction<UbhBullet> OnBulletReady;
 
     public UnityAction OnFinishedShot;
@@ -201,7 +203,11 @@ public abstract class UbhBaseShot : UbhMonoBehaviour,IDamager
                 knownShooter.SetShooter(this);
             }
 
-            angle = Vector2.SignedAngle(Vector2.up, transform.up) + angle; //add rotate of parent
+            if (bulletAlignShot)
+            {
+                angle = Vector2.SignedAngle(Vector2.up, transform.up) + angle; //add rotate of parent
+            }
+
             bullet.Shot(speed, angle, _AccelerationSpeed, _AccelerationTurn, homing, homingTarget, homingAngleSpeed,
                 wave, waveSpeed, waveRangeSize, _UsePauseAndResume, _PauseTime, _ResumeTime,
                 (ShotCtrl != null) ? ShotCtrl._AxisMove : UbhUtil.AXIS.X_AND_Y);

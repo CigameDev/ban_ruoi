@@ -4,6 +4,8 @@ using CogentWhir.Participle.Utilities;
 using Sirenix.OdinInspector;
 using Spine;
 using Spine.Unity;
+using Unity.VisualScripting;
+using UnityEditor;
 using UnityEngine;
 
 namespace SpaceShip.Utils
@@ -79,6 +81,56 @@ namespace SpaceShip.Utils
 			// }
 			//
 			// BoundingBoxAttachment box = attachment as BoundingBoxAttachment;
+		}
+
+		public Component templateHitboxComponent;
+		[Button]
+		private void SetupHitBoxEffect()
+		{
+			Component component = GetComponent<HitboxComponent>();
+			if (templateHitboxComponent != null)
+			{
+				component = templateHitboxComponent;
+			}
+			if (component == null)
+			{
+				Debug.LogError("Need Setup template hixbox");
+				return;
+			}
+			foreach (var box in FindChildObjectsByNameStartsWith(SkeletonAnimation.transform,"[BoundingBox]"))
+			{
+				Debug.Log($"Found {box.name}");
+				if (box.name.ToLower().Contains("hit"))
+				{
+					foreach (var c in box.gameObject.GetComponents(component.GetType()))
+					{
+						DestroyImmediate(c);
+					}
+
+					var newComp = box.gameObject.AddComponent(component.GetType());
+					EditorUtility.CopySerialized(component, newComp);
+				}
+			}
+		}
+
+		[Button]
+		private void ClearHitboxComponent()
+		{
+			Component component = GetComponent<HitboxComponent>();
+			if (templateHitboxComponent != null)
+			{
+				component = templateHitboxComponent;
+			}
+			if (component == null)
+			{
+				Debug.LogError("Need Setup template hixbox");
+				return;
+			}
+			foreach (var c in SkeletonAnimation.transform.GetComponentsInChildren(component.GetType()))
+			{
+				Debug.Log($"Found {c.gameObject.name}");
+				DestroyImmediate(c);
+			}
 		}
 		
 		GameObject[] FindChildObjectsByNameStartsWith(Transform parent, string nameStartsWith)
