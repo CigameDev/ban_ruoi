@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -11,7 +12,7 @@ public class GameManager : MonoBehaviour
 
     [HideInInspector] public float screenPosYMax;
     [HideInInspector] public float screenPosXMax;
-
+    [HideInInspector] public int countWavePass;
     private Camera cam;
 
     private void Awake()
@@ -57,6 +58,26 @@ public class GameManager : MonoBehaviour
         Vector3 screenPos = new Vector3(position.x * screenPosXMax, position.y * screenPosYMax);
         Vector3 worldPos = cam.ScreenToWorldPoint(screenPos);
         return worldPos;
+    }
+
+    private void ChangeTimeScale(float timeScale)
+    {
+        Time.timeScale = timeScale;
+        //Time.maximumDeltaTime = timeScale;
+        //Time.fixedDeltaTime = timeScale * 0.02f;
+    }
+
+    private IEnumerator IEChangeTimeScaleRealtime(float timeScale,float timeDelay,Action action)
+    {
+        ChangeTimeScale(timeScale);
+        yield return new WaitForSecondsRealtime(timeDelay);
+        ChangeTimeScale(1f);
+        action?.Invoke();
+    }    
+
+    public void ChangeTimeScaleRealtime(float timeScale,float timeDelay,Action action)
+    {
+        StartCoroutine(IEChangeTimeScaleRealtime(timeScale, timeDelay,action));
     }    
 
 

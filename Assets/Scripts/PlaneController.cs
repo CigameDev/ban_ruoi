@@ -1,6 +1,7 @@
 using com.ootii.Messages;
 using Spine;
 using Spine.Unity;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using SpaceShip.Core;
@@ -130,6 +131,8 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
 	private bool _isLoadSettingsDone;
 	
 	private HPPlaneManager hPPlaneManager;
+
+	private Action actionPlaneDie;
 	public static PlaneController Instance
 	{
 		get;
@@ -178,10 +181,15 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
 			
 		}
 		MessageDispatcher.AddListener(EventsMessages.ON_ENEMY_DIE, OnEnemyDie);
+		actionPlaneDie += ActionPlaneDie;
     }
 
     private void OnDisable()
 	{
+		if(!Manager.Instance.isEndGame)
+		{
+			return;
+		}	
 		if (healthManager != null)
 		{
 			healthManager.hit -= OnHited;
@@ -190,6 +198,7 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
 
 		RemoveAllEffect();
 		MessageDispatcher.RemoveListener(EventsMessages.ON_ENEMY_DIE, OnEnemyDie);
+		actionPlaneDie = null;
 	}
 
 	private void Update()
@@ -601,11 +610,17 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
 
 	public void Die()
 	{
-		Object.Instantiate(_ExplosionPrefab, base.transform.position, Quaternion.identity);
-		base.gameObject.SetActive(value: false);
-	}
+		UnityEngine.Object.Instantiate(_ExplosionPrefab, base.transform.position, Quaternion.identity);
+		GameManager.Instance.ChangeTimeScaleRealtime(Manager.Instance.commonConfigSO.timeScalePlayerDie, Manager.Instance.commonConfigSO.timeDelayPlayerDie, actionPlaneDie);
 
-	public void HoiSinh(bool param)
+	}
+	private void ActionPlaneDie()
+	{
+        base.gameObject.SetActive(value: false);
+		UIManager.Instance.OnGameOver();
+    }
+
+    public void HoiSinh(bool param)
 	{
 		if (param)
 		{

@@ -21,8 +21,6 @@ public class PlayPanel : MonoBehaviour
     private float remainExp = 0;
     private float level = 1;
     private int lastWaveIndex;
- 
-
 
     public float updateInterval = 0.5f;
 
@@ -83,20 +81,52 @@ public class PlayPanel : MonoBehaviour
         }
     }
 
+    private void WinMap()
+    {
+        GameManager.Instance.countWavePass = 0;
+        int mapUnlocked = DataPlayer.alldata.mapUnlocked;
+        int mapCurrent = DataPlayer.alldata.mapCurrent;
+        
+        if(mapCurrent == mapUnlocked && mapUnlocked < GameConst.ALL_MAP)
+        {
+            mapUnlocked++;
+            DataPlayer.SetMapUnlockedValue(mapUnlocked);
+            DataPlayer.SetMapCurrent(mapUnlocked);
+        }
+        if(mapUnlocked == GameConst.ALL_MAP)
+        {
+            DataPlayer.SetWinAll();
+        }    
+        UIManager.Instance.ShowWinPanel();
+    }    
     private void OnWaveEnd(IMessage mes)
     {
+        GameManager.Instance.countWavePass++;
+        int indexCurMap = DataPlayer.alldata.mapCurrent;
+        if(GameManager.Instance.countWavePass > DataPlayer.alldata.listWavePassed[indexCurMap -1])
+        {
+            DataPlayer.SetListWavePassed(indexCurMap - 1,GameManager.Instance.countWavePass);
+        }    
         UIManager.Instance.ShowClearImage();
 
         var waveIndex = (int)mes.Data;
+        Debug.Log("Count Wave Pass = " + GameManager.Instance.countWavePass);
+        if(GameManager.Instance.countWavePass == MapManager.Instance._mapData.waveIds.Count)
+        {
+            Invoke(nameof(WinMap), 1.5f);
+            return;
+        }    
         //Time.timeScale = 0f;
         var mapIndex = MapManager.Instance.GetCurrentMapIndex() + 1;
         var expConfig = listExps.Find(e => e.wave == waveIndex && e.level == mapIndex);
-        if (expConfig == null)
-        {
-            waveIndex = lastWaveIndex;
-            expConfig = listExps.Find(e => e.wave == waveIndex && e.level == mapIndex); // for endless play
-        }
-        Debug.Log($"update exp {waveIndex} {remainExp} {expConfig.wave} {expConfig.expReward}");
+
+        //if (expConfig == null)
+        //{
+        //    waveIndex = lastWaveIndex;
+        //    expConfig = listExps.Find(e => e.wave == waveIndex && e.level == mapIndex); // for endless play
+        //}
+
+        //Debug.Log($"update exp {waveIndex} {remainExp} {expConfig.wave} {expConfig.expReward}");
         if (expConfig != null && expConfig.expReward + remainExp >= 1000)
         {
             lastWaveIndex = waveIndex;

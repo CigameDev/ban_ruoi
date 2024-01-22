@@ -69,6 +69,7 @@ public class Manager : MonoBehaviour,MMEventListener<SelectCardEventData>,IOwner
 	public SaveLevelData saveData = new();
 
 	public PlayerDataVariable playerDataVariable;
+	public CommonConfigSO commonConfigSO;
 
 	[SerializeField] private GameObject spreadImpackEnemyVfx;
 	[SerializeField] private GameObject twistImpackEnemyVfx;

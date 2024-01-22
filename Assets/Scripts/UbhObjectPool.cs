@@ -84,7 +84,6 @@ public class UbhObjectPool : UbhSingletonMonoBehavior<UbhObjectPool>
 
 	public void ReleaseAll(bool destroy = false)
     {
-		Debug.Log("ReleaseAll");
 		for (int i = 0; i < _PooledKeyList.Count; i++)
 		{
 			int key = _PooledKeyList[i];

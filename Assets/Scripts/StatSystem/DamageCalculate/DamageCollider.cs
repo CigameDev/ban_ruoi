@@ -12,9 +12,10 @@ public class DamageCollider : MonoBehaviour
 	public DamageEffectManager damageEffectManager;
 
 
-	protected void OnTriggerEnter2D(Collider2D c)
+    protected void OnTriggerEnter2D(Collider2D c)
 	{
-		var damager = (IDamager)c.gameObject.GetComponent(typeof(IDamager));
+		
+        var damager = (IDamager)c.gameObject.GetComponent(typeof(IDamager));
 		if (damager == null)
 		{
 			return;
@@ -50,6 +51,7 @@ public class DamageCollider : MonoBehaviour
 			UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(c.gameObject);
 		}
 	}
+
 
 	/// <summary>
 	/// Averages the contacts to get the position.

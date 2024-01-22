@@ -309,7 +309,6 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager
 
 	public void HitedEnemy(DamageCalculator.DamageResult damageResult)
 	{
-		Debug.Log($"damageResult {damageResult.damageAmount}");
 		characterEvents.ActionHit();
 		if (isBoss)
 		{
@@ -1122,7 +1121,6 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager
 		if (checkCurState == EnemyStates.Frozen) return;
 		if (isBoss) return;
 		prevEnemyState = checkCurState;
-		Debug.Log($"prevEnemyState {prevEnemyState}");
 		ChangeState(frozenState);
 		DOTween.To(() => doPathTween.timeScale, x => doPathTween.timeScale = x, 0f, 0);
 	}

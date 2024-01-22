@@ -90,7 +90,11 @@ public class GenEnemy : MonoBehaviour
     {
 		StartCoroutine(WaitWaveLoaded());
 		listEnemyGrid.Add(enemyGrid);
-	}
+
+        waveCount = Manager.Instance.saveData.waveId;
+
+		Debug.Log(MapManager.Instance._mapData.waveIds.Count + "So wave");
+    }
 
 
     IEnumerator WaitWaveLoaded()
@@ -133,6 +137,7 @@ public class GenEnemy : MonoBehaviour
 
 	public void CallSetupEnemy()
 	{
+		
 		UIManager.Instance.ShowWaveCount(waveCount +1,_listWavesInMap.Count);
 		genEnemys = base.transform.root.GetComponentsInChildren<GenEnemy>();
 		/*if (PlayerPrefs.GetInt("Mode") == 0)
@@ -208,7 +213,9 @@ public class GenEnemy : MonoBehaviour
                 if (waveData.isTrap)
                 {
 					genTrap.SetTrapData(waveData.listTraps, level, waveData.hpMul, waveData.dmgMul);
+					level++;
                 }
+
             }
 		}
 	}
