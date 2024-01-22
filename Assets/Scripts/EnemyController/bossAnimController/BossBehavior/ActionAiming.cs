@@ -13,6 +13,7 @@ public class ActionAiming : Action
     public float lockDuration;
     private bool finishAim;
     public UnityEvent onDoneAim;
+    public UnityEvent onDoneLock;
 
     public override void OnAwake()
     {
@@ -42,6 +43,7 @@ public class ActionAiming : Action
         bossController.StartAim();
         yield return new WaitForSeconds(aimDuration);
         bossController.StopAim();
+        onDoneLock?.Invoke();
         yield return new WaitForSeconds(lockDuration);
         bossController.DisableAimingLine();
         finishAim = true;

@@ -168,7 +168,7 @@ public class ECharge : UbhLinearShot
 				yield return 0;
 			}
 		}
-		// skeletonGhost.enabled = false;
+		skeletonGhost.enabled = false;
 	}
 
 	private void LoadSkeletonGhost()

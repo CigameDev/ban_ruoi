@@ -25,7 +25,7 @@ namespace SpaceShip.Core
 
         public override void OnStart()
         {
-            // keepRotatePlayer.Value = true;
+            keepRotatePlayer.Value = true;
             targetTransform = UbhUtil.GetTransformFromTagName(tagetTagName);
         }
 

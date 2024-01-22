@@ -238,7 +238,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
     {
 		if (skeletonAnimation != null)
         {
-            deadAnim = "Dead_Minion";
+            deadAnim = "Dead";
 
             listAnimations = skeletonAnimation.Skeleton.Data.Animations;
             animState = skeletonAnimation.AnimationState;

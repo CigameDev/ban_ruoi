@@ -114,7 +114,7 @@ namespace SpaceShip.Core
                         if (dataWave[j] == "1")
                         {
                             var spawnPoint = new Vector3( -dimWidthHalf + j * cellSize + cellSize / 2f, dimHeightHalf + 1.5f, 0);
-                            UbhBullet bullet = GetBullet(spawnPoint, base.transform.rotation);
+                            UbhBullet bullet = GetBullet(spawnPoint, Quaternion.identity);
                             if (bullet.TryGetComponent(out EnemyController enemy) && bossAtkPartern != null &&
                                 bossAtkPartern.id > 0)
                             {
