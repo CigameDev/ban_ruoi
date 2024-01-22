@@ -162,7 +162,7 @@ public class BossController : MonoBehaviour
 		{
 			animState.SetAnimation(0, $"Idle", true);
 		}
-		if (behaviorTree != null) behaviorTree.EnableBehavior();
+		// if (behaviorTree != null) behaviorTree.EnableBehavior();
 	}
 
 	public void AddPowerToAtkPartern()
@@ -338,12 +338,15 @@ public class BossController : MonoBehaviour
 		//curShotCtrl.StartShotRoutine();
 		if (behaviorTree != null)
 		{
-			var sharedPhaseId = behaviorTree.GetVariable("phaseId");
-			sharedPhaseId.SetValue(curShotCtrl.phase + 1);
-			var sharedAtkParternId = behaviorTree.GetVariable("atkParternId");
-			sharedAtkParternId.SetValue(curShotCtrl.atkParternId);
-			var sharedAtkBool = behaviorTree.GetVariable("canAtk");
-			sharedAtkBool.SetValue(true);
+			if (curShotCtrl != null)
+			{
+				var sharedPhaseId = behaviorTree.GetVariable("phaseId");
+				sharedPhaseId.SetValue(curShotCtrl.phase + 1);
+				var sharedAtkParternId = behaviorTree.GetVariable("atkParternId");
+				sharedAtkParternId.SetValue(curShotCtrl.atkParternId);
+				var sharedAtkBool = behaviorTree.GetVariable("canAtk");
+				sharedAtkBool.SetValue(true);
+			}
 		} else
 		{
 			curShotCtrl.StartShotRoutine();
@@ -354,7 +357,7 @@ public class BossController : MonoBehaviour
 	public void StartShot()
 	{
 		SetTargetAttack();
-		if (!curShotCtrl.bossAtkPartern.aming)
+		if (curShotCtrl&& !curShotCtrl.bossAtkPartern.aming)
 		{
 			curShotCtrl.allowShot = true;
 			curShotCtrl.StopShotRoutine();
@@ -368,7 +371,7 @@ public class BossController : MonoBehaviour
 	private void SetTargetAttack()
 	{
 		var shareTarget = behaviorTree.GetVariable("targetPos");
-		if(shareTarget==null) return;
+		if(shareTarget==null || curShotCtrl==null) return;
 		foreach (var shotObj in curShotCtrl._ShotList)
 		{
 			if(shotObj._ShotObj  is IReceiveTarget receiveTarget)
@@ -443,6 +446,7 @@ public class BossController : MonoBehaviour
 
 	public UbhShotCtrl ChooseAtkPartern()
 	{
+		if(listShotCtrls==null || listShotCtrls.Count==0) return null;
 		var totalWeight = 0;
 		foreach (UbhShotCtrl ubhShotCtrl in listShotCtrls)
 		{

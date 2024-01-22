@@ -206,9 +206,11 @@ namespace SpaceShip.Utils
 
         protected override void CustomPlayFeedback(Vector3 position, float feedbacksIntensity = 1)
         {
-            var animState = skeletonAnimation.Skeleton.Data;
+            // var animState = skeletonAnimation.Skeleton.Data;
             skeletonAnimation.Skeleton.SetSkin(skinName);
-            skeletonAnimation.Skeleton.SetToSetupPose();;
+            skeletonAnimation.Skeleton.SetSlotsToSetupPose(); // 2. Make sure it refreshes.
+            skeletonAnimation.AnimationState.Apply(skeletonAnimation.Skeleton); 
+            skeletonAnimation.Update(0);
             skeletonAnimation.LateUpdate();
         }
     }
