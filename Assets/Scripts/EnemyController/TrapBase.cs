@@ -141,6 +141,7 @@ public class TrapBase : BaseEnemy, ICharacter, IDamager
 
     public void SetOwner(CharacterStatComponent characterStatComponent)
     {
+        characterStats = characterStatComponent;
         // Debug.LogError("Trap should not has owner");
     }
 

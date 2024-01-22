@@ -56,12 +56,6 @@ namespace SpaceShip.UI
 
         private void OnEnable()
         {
-            playerDataVariable.AddListener(OnChaged);
-        }
-
-        private void OnChaged(PlayerData arg0)
-        {
-            // playerDataVariable.Value = new PlayerData();
         }
 
         private void OnDisable()

@@ -23,7 +23,7 @@ public class ECharge : UbhLinearShot
 
 	private bool stillAim;
 
-	private SkeletonGhost skeletonGhost;
+	public SkeletonGhost skeletonGhost;
 
 	protected override void Awake()
 	{
@@ -150,7 +150,8 @@ public class ECharge : UbhLinearShot
 		var cam = Camera.main;
 		if (Mathf.Abs(originalPos.x) > cam.orthographicSize/2 || Mathf.Abs(originalPos.y) > cam.orthographicSize)
         {
-			while (Vector3.Distance(originalPos, trans.position) < Mathf.Sqrt(Mathf.Pow(cam.orthographicSize, 2) + Mathf.Pow(cam.orthographicSize * 2, 2)) + cam.orthographicSize)
+			while (Vector3.Distance(originalPos, trans.position) < 
+			       Mathf.Sqrt(Mathf.Pow(cam.orthographicSize, 2) + Mathf.Pow(cam.orthographicSize * 2, 2)) + 2 * cam.orthographicSize)
 			{
 				if (!_Charging) yield break;
 				trans.position += -trans.up.normalized * speed * UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime;
@@ -159,7 +160,7 @@ public class ECharge : UbhLinearShot
 			}
 		} else
         {
-			while (Mathf.Abs(trans.position.x) < cam.orthographicSize && Mathf.Abs(trans.position.y) < cam.orthographicSize*1.5f)
+			while (Mathf.Abs(trans.position.x) < cam.orthographicSize && Mathf.Abs(trans.position.y) < 2* cam.orthographicSize*1.5f)
 			{
 				if (!_Charging) yield break;
 				trans.position += -trans.up.normalized * speed * UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime;
@@ -167,7 +168,7 @@ public class ECharge : UbhLinearShot
 				yield return 0;
 			}
 		}
-		skeletonGhost.enabled = false;
+		// skeletonGhost.enabled = false;
 	}
 
 	private void LoadSkeletonGhost()
