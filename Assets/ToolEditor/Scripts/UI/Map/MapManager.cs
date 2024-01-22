@@ -74,6 +74,7 @@ namespace Game02ToolEditor
             //EventDispatcher.AddListener(EventMessages.UPDATE_PATH_IN_WAVE, OnUpdatePathFromUI);
             //GameServiceManager.Instance.EventOnGetMapSuccess += OnGetMapDataSuccess;
             StartCoroutine("LoadData");
+           
         }
 
         IEnumerator LoadAsync()
