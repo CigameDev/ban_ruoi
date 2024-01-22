@@ -146,6 +146,7 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
     [Button]
     public void StartShotRoutine()
     {
+        if(owner == null) owner = UbhUtil.FindInParents<CharacterStatComponent>(gameObject);
         StartCoroutine(ShotCoroutine());
     }
 

@@ -1,0 +1,172 @@
+using Game02ToolEditor;
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+using UnityEngine.SceneManagement;
+using ScriptableObjectArchitecture;
+using I2.Loc;
+
+public class HomeView : MonoBehaviour
+{
+    [SerializeField] TextMeshProUGUI chapterName,levelText;
+    [SerializeField] Button packCardBtn, growthPackBtn, dailyPackBtn, missionPackBtn, dailyRewardBtn, bagBtn, eventBtn;
+    [SerializeField] Button showMapBtn,chapterRewardBtn, idleRewardBtn, playBtn;
+    [SerializeField] Image iconMapImage,fillImageLevel;
+    [SerializeField] GameEvent eventCommandShowBlockInput;
+    [SerializeField] MenuMapView menuMapView;
+    [SerializeField] Sprite[] spriteArray;
+    [SerializeField] Localize i2NameMap;
+    public GameObjectVariable homeUIAddress;
+
+    private int currentMap;//map hien tai
+    private int mapUnlocked;//map da unlock
+
+    public int CurrentMap => currentMap;
+    private Maps _maps;
+
+    private void Awake()
+    {
+        mapUnlocked = DataPlayer.alldata.mapUnlocked;
+        currentMap = mapUnlocked;
+        DataPlayer.SetMapCurrent(currentMap);
+        SetTermNameMap(currentMap);
+        Time.timeScale = 1f;
+        SetVisualLevel(20);
+    }
+
+
+    private void Start()
+    {
+        packCardBtn.onClick.AddListener(ClickPackCardBtn);
+        growthPackBtn.onClick.AddListener(ClickGrowthCardBtn);
+        dailyPackBtn.onClick.AddListener(ClickDailyCardBtn);
+        missionPackBtn.onClick.AddListener(ClickMissionCardBtn);
+        dailyRewardBtn.onClick.AddListener(ClickDailyRewardBtn);
+        bagBtn.onClick.AddListener(ClickBagBtn);
+        eventBtn.onClick.AddListener(ClickEventBtn);
+        showMapBtn.onClick.AddListener(ClickShowMapBtn);
+        chapterRewardBtn.onClick.AddListener(ClickChapterRewardBtn);
+        idleRewardBtn.onClick.AddListener(ClickIdleRewardBtn);
+        playBtn.onClick.AddListener(ClickPlayButton);
+
+        _maps = MapManager.Instance.GetMaps();
+        SetCurrentMap(currentMap);
+
+
+        int curMapId = _maps.maps[currentMap -1].id;
+
+        MapManager.Instance.SetCurMap(curMapId);
+
+    }
+
+    private void OnEnable()
+    {
+        //homeUIAddress.Value
+    }
+
+    public void SetVisualLevel(int level)
+    {
+        string text = I2.Loc.LocalizationManager.GetTranslation(GameConst.HOME_LEVEL);
+        levelText.text = $"{text} {level}";
+        fillImageLevel.fillAmount = 1.0f * level / GameConst.ALL_LEVEL;
+    }    
+    private void ClickIdleRewardBtn()
+    {
+        
+    }
+
+    private void ClickChapterRewardBtn()
+    {
+        
+    }
+
+    private void ClickShowMapBtn()
+    {
+        menuMapView.Open();
+    }
+
+    private void ClickEventBtn()
+    {
+        
+    }
+
+    private void ClickBagBtn()
+    {
+        
+    }
+
+    private void ClickDailyRewardBtn()
+    {
+        
+    }
+
+    private void ClickMissionCardBtn()
+    {
+        
+    }
+
+    private void ClickDailyCardBtn()
+    {
+        
+    }
+
+    private void ClickGrowthCardBtn()
+    {
+        
+    }
+
+    private void ClickPackCardBtn()
+    {
+        
+    }
+
+    private void ClickPlayButton()
+    {
+        PlayGame();
+    }
+    public void PlayGame()
+    {
+        eventCommandShowBlockInput?.Raise();
+        SceneManager.LoadScene(GameConst.GAMEPLAY);
+    }
+    private void OnDestroy()
+    {
+        packCardBtn.onClick.RemoveListener(ClickPackCardBtn);
+        growthPackBtn.onClick.RemoveListener(ClickGrowthCardBtn);
+        dailyPackBtn.onClick.RemoveListener(ClickDailyCardBtn);
+        missionPackBtn.onClick.RemoveListener(ClickMissionCardBtn);
+        dailyRewardBtn.onClick.RemoveListener(ClickDailyRewardBtn);
+        bagBtn.onClick.RemoveListener(ClickBagBtn);
+        eventBtn.onClick.RemoveListener(ClickEventBtn);
+        showMapBtn.onClick.RemoveListener(ClickShowMapBtn);
+        chapterRewardBtn.onClick.RemoveListener(ClickChapterRewardBtn);
+        idleRewardBtn.onClick.RemoveListener(ClickIdleRewardBtn);
+        playBtn.onClick.RemoveListener(ClickPlayButton);
+    }
+
+
+    public void SetCurrentMap(int currentMap)
+    {
+        if (iconMapImage == null || spriteArray == null || spriteArray.Length <= 0)
+        {
+            Debug.LogError("Chua co IconMapImage/HomeView/SetSpriteIconMap");
+            return;
+        }
+        this.currentMap = currentMap;
+        DataPlayer.SetMapCurrent(this.currentMap);
+        iconMapImage.sprite = spriteArray[this.currentMap -1];
+
+        int curMapId = _maps.maps[this.currentMap - 1].id;
+
+        MapManager.Instance.SetCurMap(curMapId);
+    }    
+
+    public void SetTermNameMap(int mapIndex)
+    {
+        i2NameMap.SetTerm(GameConst.MAP_NAME + mapIndex);
+    }    
+   
+}

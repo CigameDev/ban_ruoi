@@ -5,6 +5,16 @@ using System;
 
 public class HealthManager : MonoBehaviour
 {
+	public ImmortalManager immortalManager;
+	public FlickerManager flickerManager;
+	private bool canTakeDamage = true;
+	public bool CanTakeDamage
+	{
+		get { return canTakeDamage; }
+		set { canTakeDamage = value; }
+	} 
+		
+
 	/// <summary>
 	/// The Damageable object
 	/// </summary>
@@ -65,9 +75,25 @@ public class HealthManager : MonoBehaviour
 	/// <param name="alignment">Alignment value</param>
 	public virtual void TakeDamage(float damageValue, Vector3 damagePoint, IAlignmentProvider alignment, DamageCalculator.DamageResult damageResult)
 	{
+		if(immortalManager != null)
+		{
+			if(immortalManager.notHit)
+			{
+				return;
+			}	
+			else
+			{
+				immortalManager.TriggerCountDownNotHit();
+				if(flickerManager != null)
+				{
+					float timeFlicker = immortalManager.CountDownNotHit;
+					flickerManager.TriggerFlicker(timeFlicker);
+				}	
+			}	
+		}
+		
 		HealthChangeInfo info;
 		configuration.TakeDamage(damageValue, alignment, out info);
-		// Debug.Log(this);
 		hit?.Invoke(damageResult);
 
 		if (hitVisualized != null && !damageResult.isDamageOverTime)

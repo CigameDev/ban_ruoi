@@ -77,6 +77,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
     [SerializeField] private GameObject twistImpackEnemyVfx;
     [SerializeField] private GameObject crossingImpackEnemyVfx;
     public GameObject curentImpackEnemyVfx; //default
+	public CommonConfigSO commonConfigSO;
 
 
     public static Manager Instance { get; private set; }

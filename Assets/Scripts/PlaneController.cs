@@ -1,6 +1,7 @@
 using com.ootii.Messages;
 using Spine;
 using Spine.Unity;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -130,11 +131,16 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
     private float enemyDmg;
 
     private float crashDamage;
+	private bool _isLoadSettingsDone;
+	
+	private HPPlaneManager hPPlaneManager;
 
-    private bool _isLoadSettingsDone;
-
-    private HPPlaneManager hPPlaneManager;
-    public static PlaneController Instance { get; private set; }
+	private Action actionPlaneDie;
+	public static PlaneController Instance
+	{
+		get;
+		private set;
+	}
 
     private void Awake()
     {
@@ -177,12 +183,16 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
 			healthManager.Init(characterStats);
 			
 		}
-        MessageDispatcher.AddListener(EventsMessages.ON_ENEMY_DIE, OnEnemyDie);
+		MessageDispatcher.AddListener(EventsMessages.ON_ENEMY_DIE, OnEnemyDie);
+		actionPlaneDie += ActionPlaneDie;
     }
 
     private void OnDisable()
-    {
-        OnEndLifeGO?.Invoke(gameObject);
+	{
+		if(!Manager.Instance.isEndGame)
+		{
+			return;
+		}	
 		if (healthManager != null)
 		{
 			healthManager.hit -= OnHited;
@@ -190,8 +200,9 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
 		}
 
 		RemoveAllEffect();
-        MessageDispatcher.RemoveListener(EventsMessages.ON_ENEMY_DIE, OnEnemyDie);
-    }
+		MessageDispatcher.RemoveListener(EventsMessages.ON_ENEMY_DIE, OnEnemyDie);
+		actionPlaneDie = null;
+	}
 
     private void Update()
     {
@@ -630,30 +641,37 @@ public void OnHit(DamageCalculator.DamageResult damageResult)
 		Die();
 		Manager.Instance.isEndGame = true;
 	}
-    public void Die()
-    {
-        Object.Instantiate(_ExplosionPrefab, base.transform.position, Quaternion.identity);
+
+	public void Die()
+	{
+		UnityEngine.Object.Instantiate(_ExplosionPrefab, base.transform.position, Quaternion.identity);
+		GameManager.Instance.ChangeTimeScaleRealtime(Manager.Instance.commonConfigSO.timeScalePlayerDie, Manager.Instance.commonConfigSO.timeDelayPlayerDie, actionPlaneDie);
+
+	}
+	private void ActionPlaneDie()
+	{
         base.gameObject.SetActive(value: false);
+		UIManager.Instance.OnGameOver();
     }
 
     public void HoiSinh(bool param)
-    {
-        if (param)
-        {
-            Manager.Instance.isEndGame = false;
-            //Manager.isShowVideo = true;
-            Time.timeScale = 1f;
-            //UIManager.Instance.gameOverPanel.SetActive(value: false);
-            base.gameObject.SetActive(value: true);
-            base.transform.position = pointBornPlayer.position;
-            /*if (PlayerPrefs.GetInt("Mode") == 0)
-            {
-                HPmax = 10f;
-            }
-            else
-            {
-                HPmax = 1f;
-            }*/
+	{
+		if (param)
+		{
+			Manager.Instance.isEndGame = false;
+			//Manager.isShowVideo = true;
+			Time.timeScale = 1f;
+			//UIManager.Instance.gameOverPanel.SetActive(value: false);
+			base.gameObject.SetActive(value: true);
+			base.transform.position = pointBornPlayer.position;
+			/*if (PlayerPrefs.GetInt("Mode") == 0)
+			{
+				HPmax = 10f;
+			}
+			else
+			{
+				HPmax = 1f;
+			}*/
 			healthManager.configuration.Init();
             isAim = false;
             canController = true;
