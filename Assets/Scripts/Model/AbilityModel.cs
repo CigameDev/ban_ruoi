@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 using System;
+using System.Linq;
 using Sirenix.OdinInspector;
+using SpaceShip.SO_Data;
 
 public enum AbilityPiority
 {
@@ -21,41 +23,120 @@ public class ExpConfig
 
 
 [Serializable]
-
-public class AbilityItem : BaseGameData
+public class AbilityItem : BaseGameData, ICardData
 {
-    #if UNITY_EDITOR
+#if UNITY_EDITOR
     public string Label => $"[{id} - {name}]";
-    #endif
-    [BoxGroup("Info")]
-    public string sprite;
-    [ES3NonSerializable]
-    [BoxGroup("Info")]
-    public Sprite imageSprite;
-    [BoxGroup("Info")]
-    public string description;
-    [BoxGroup("Config")]
-    public int[] requiredId;
-    [BoxGroup("Config")]
-    public int limit;
-    [BoxGroup("Config")]
-    public int unlockAt;
-    [BoxGroup("Config")]
-    public AbilityPiority piority;
-    [BoxGroup("Config")]
-    public string tag;
-    [BoxGroup("Config")]
-    public AbilityTags abilityTag;
-    [BoxGroup("Config")]
-    public string nameCodeI2;
-    [BoxGroup("Config")]
-    public PlaneAttackPartern atkPartern;
+#endif
+    [BoxGroup("Info")] public string sprite;
 
-    [BoxGroup("Config")]
-    public List<AbilitiParams> abilitiParams;
-    public List<StatModifier> statModifiers;
+    [ES3NonSerializable] [BoxGroup("Info")]
+    public Sprite imageSprite;
+
+    [BoxGroup("Info")] public string description;
+    [BoxGroup("Config")] public int[] requiredId;
+    [BoxGroup("Config")] public int limit;
+    [BoxGroup("Config")] public int unlockAt;
+    [BoxGroup("Config")] public AbilityPiority piority;
+    [BoxGroup("Config")] public string tag;
+    [BoxGroup("Config")] public AbilityTags abilityTag;
+    [BoxGroup("Config")] public string nameCodeI2;
+    [BoxGroup("Config")] public PlaneAttackPartern atkPartern;
+
+    [BoxGroup("Config")] public List<AbilitiParams> abilitiParams;
+    [BoxGroup("Config")] public List<StatModifier> statModifiers;
+
+    public string upgrade = "";
+
+    public List<AbilityUpgradeConfig> abilityUpgradeConfigs;
+    public bool acquired;
+
+    public int GetUpgradeLevel()
+    {
+        if (string.IsNullOrWhiteSpace(upgrade.Trim()))
+        {
+            return 0;
+        }
+
+        var arrayUpgrade = upgrade.Split(",");
+        return arrayUpgrade.Length;
+    }
+
+    public IEnumerable<string> GetUpgradeLog()
+    {
+        if (string.IsNullOrWhiteSpace(upgrade))
+        {
+            yield break;
+        }
+
+        foreach (var upgradeId in upgrade.Split(","))
+        {
+            if (!string.IsNullOrWhiteSpace(upgradeId))
+            {
+                yield return upgradeId;
+            }
+        }
+    }
+
+    public void RecordUpgrade(string upgradeId)
+    {
+        upgrade = upgrade.Trim();
+        if (upgrade.Length > 0)
+        {
+            upgrade += ",";
+        }
+
+        upgrade += upgradeId;
+    }
+
+    #region implement icard data
+
+    public string GetName()
+    {
+        return name;
+    }
+
+    public string GetNameCodeI2()
+    {
+        return nameCodeI2;
+    }
+
+    public string GetDescription()
+    {
+        return description;
+    }
+
+    public IEnumerable<AbilitiParams> GetAbilityParam()
+    {
+        return abilitiParams;
+    }
+
+    public Sprite GetImageSprite()
+    {
+        return imageSprite;
+    }
+
+    public object GetSourceData()
+    {
+        return this;
+    }
+
+    public int GetId()
+    {
+        return id;
+    }
+
+    #endregion
 }
 
+[System.Serializable]
+public class AbilityUpgradeConfig
+{
+    public string Label =>
+        $"x{abilityUpgradeOptions.Count} {string.Join(" ", abilityUpgradeOptions.Select(x => x.name.Split("_").Last()))}";
+
+    public List<AbilityUpgrade> abilityUpgradeOptions;
+}
 
 
 [Serializable]
@@ -119,7 +200,8 @@ public enum AbilityTags
     ReactiveArmor,
     Missile,
     Circle,
-    Special
+    Special,
+    Shooter
 }
 
 public enum PlaneAttackPartern

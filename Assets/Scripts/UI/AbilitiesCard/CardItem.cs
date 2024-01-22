@@ -8,6 +8,8 @@ using DG.Tweening;
 using I2.Loc;
 using MoreMountains.Tools;
 using System;
+using System.Linq;
+using SpaceShip.SO_Data;
 
 [RequireComponent(typeof(CanvasGroup))]
 public class CardItem : MonoBehaviour
@@ -22,7 +24,8 @@ public class CardItem : MonoBehaviour
 
     private IconMoveToPlane iconMoveToPlane;
 
-    private AbilityItem _item;
+    private ICardData _item;
+    private AbilityItem _cardDataShooterAbility;
 
     private Transform canvasTransform;
 
@@ -31,6 +34,26 @@ public class CardItem : MonoBehaviour
     private Localize localizeName;
     private Localize localizeDes;
     private LocalizationParamsManager paramsI2Des;
+    public AbilityShooterConfig abilityShooterConfig;
+    public List<AbilityUpgrade> upgradeOptions;
+    public SelectCardNeedEvo dataOptions;
+    public AbilityItem upgradeAbility;
+    public int upgradeIndex;
+    public Button buttonSelect;
+
+    public Button ButtonSelect
+    {
+        get
+        {
+            if (buttonSelect == null)
+            {
+                buttonSelect = GetComponent<Button>();
+            }
+
+            return buttonSelect;
+        }
+    }
+
     private void Awake()
     {
         cardPanel = GetComponentInParent<CardPanel>();
@@ -39,68 +62,129 @@ public class CardItem : MonoBehaviour
 
         iconMoveToPlane = UIManager.Instance.iconMoveToPlane;
 
-        localizeName = abilityName.transform.GetComponent<Localize>();
-        localizeDes = abilityDes.transform.GetComponent<Localize>();
+        // localizeName = abilityName.transform.GetComponent<Localize>();
+        // localizeDes = abilityDes.transform.GetComponent<Localize>();
         paramsI2Des = GetComponentInChildren<LocalizationParamsManager>();
-       
     }
+
     private void Start()
     {
-
         btnSelect.onClick.AddListener(OnSelected);
 
         canvasTransform = transform.GetComponentInParent<Canvas>().transform;
     }
 
-    public void UpdateUI(AbilityItem item)
+    public void UpdateUI(ICardData item)
     {
         _item = item;
-        if(localizeName == null)
+        _cardDataShooterAbility = null;
+        upgradeOptions = null;
+        ButtonSelect.interactable = true;
+        if (item is not AbilityUpgrade)
         {
-            abilityName.text = item.name;
+            var checkAbilityShooter = abilityShooterConfig.GetAbilityShooterByID(((AbilityItem)item).id);
+            if (checkAbilityShooter != null)
+            {
+                _cardDataShooterAbility = (AbilityItem)item;
+                if (_cardDataShooterAbility.acquired)
+                {
+                    var level = _cardDataShooterAbility.GetUpgradeLevel();
+                    upgradeOptions = checkAbilityShooter.abilityShooterController.GetAllUpgradeLevel(level);
+                    if (upgradeOptions.Count == 1)
+                    {
+                        _item = upgradeOptions[0];
+                    }
+                }
+                else
+                {
+                    _cardDataShooterAbility = null;
+                }
+            }
+        }
+        else
+        {
+            foreach (var upgradeId in upgradeAbility.GetUpgradeLog())
+            {
+                if (upgradeId == ((AbilityUpgrade)_item).id)
+                {
+                    ButtonSelect.interactable = false;
+                    break;
+                }
+            }
+        }
+
+        if (localizeName == null)
+        {
+            abilityName.text = _item.GetName();
             //lay theo ScripableObject
         }
         else
         {
             //lay theo I2
-            localizeName.SetTerm(item.nameCodeI2 + "_NAME");
+            localizeName.SetTerm(_item.GetNameCodeI2() + "_NAME");
         }
+
         if (localizeDes == null)
         {
-            abilityDes.text = item.description;
+            abilityDes.text = _item.GetDescription();
         }
         else
         {
-            localizeDes.SetTerm(item.nameCodeI2 + "_DES");
+            localizeDes.SetTerm(_item.GetNameCodeI2() + "_DES");
 
             if (paramsI2Des == null) Debug.LogError("ParamI2Des = null");
 
-            foreach(AbilitiParams abilitiParam in item.abilitiParams)
+            foreach (AbilitiParams abilitiParam in _item.GetAbilityParam())
             {
-                paramsI2Des.SetParameterValue(abilitiParam.key.ToString(),abilitiParam.valueAbilitiParams.ToString());
+                paramsI2Des.SetParameterValue(abilitiParam.key.ToString(), abilitiParam.valueAbilitiParams.ToString());
             }
         }
 
-        if (item.imageSprite != null)
+        if (_item.GetImageSprite() != null)
         {
-            abilityIcon.sprite = item.imageSprite;
+            abilityIcon.sprite = _item.GetImageSprite();
         }
-
     }
 
     private void OnSelected()
     {
         UIManager.Instance.SetPlayerControll(true);
-        Manager.Instance.UpdateSelectedAbilities(_item);
+        if (_cardDataShooterAbility != null && upgradeOptions.Count > 1)
+        {
+            MessageDispatcher.SendMessage(EventsMessages.HIDE_CARD_PANEL);
+            MMEventManager.TriggerEvent(new SelectCardNeedEvo()
+            {
+                selectCard = _cardDataShooterAbility,
+                upgrades = upgradeOptions.ToList()
+            });
+            return;
+        }
+        else if (_cardDataShooterAbility != null && upgradeOptions.Count == 1)
+        {
+            Manager.Instance.UpgradeAbility(_cardDataShooterAbility, string.Empty);
+        }
+        else
+        {
+            if (_item is AbilityItem)
+            {
+                Manager.Instance.UpdateSelectedAbilities((AbilityItem)_item.GetSourceData());
+            }
+            else
+            {
+                AbilityUpgrade abiUpdate = (AbilityUpgrade)_item;
+                Manager.Instance.UpgradeAbility(upgradeAbility, abiUpdate.id);
+            }
+        }
 
         UIManager.Instance.ShowIconMoveToPlane(true);
         iconMoveToPlane.SetPosition(abilityIcon.gameObject.GetComponent<RectTransform>().position);
-        iconMoveToPlane.SetSpriteIcon(_item.imageSprite);
+        iconMoveToPlane.SetSpriteIcon(_item.GetImageSprite());
 
         cardItemFadeAway.gameObject.SetActive(true);
         cardItemFadeAway.SetData(_item);
         cardItemFadeAway.SetPosition(rectTransform.position);
-        MMEventManager.TriggerEvent(new SelectCardEventData(){
+        MMEventManager.TriggerEvent(new SelectCardEventData()
+        {
             selectCard = _item
         });
 
@@ -110,14 +194,29 @@ public class CardItem : MonoBehaviour
         //cardItemFadeAway.gameObject.SetActive(true);
         //cardItemFadeAway.SetData(_item);
         //cardItemFadeAway.SetPosition(rectTransform.position);
-
     }
-
-
 }
+
+public interface ICardData
+{
+    string GetName();
+    string GetNameCodeI2();
+    string GetDescription();
+    IEnumerable<AbilitiParams> GetAbilityParam();
+    Sprite GetImageSprite();
+    object GetSourceData();
+}
+
 
 [Serializable]
 public struct SelectCardEventData
 {
-    public AbilityItem selectCard;
+    public ICardData selectCard;
+}
+
+[Serializable]
+public struct SelectCardNeedEvo
+{
+    public ICardData selectCard;
+    public List<AbilityUpgrade> upgrades;
 }

@@ -17,10 +17,13 @@ public class PlaneStatComponent : MonoBehaviour, MMEventListener<SelectCardEvent
 
     public void OnMMEvent(SelectCardEventData eventType)
     {
-        AbilityItem selectCard = eventType.selectCard;
-        if(selectCard.statModifiers.Count > 0)
+        var selectCard = eventType.selectCard;
+        if (selectCard is AbilityItem abilityItem)
         {
-            charStatComp.AddBuff(selectCard.statModifiers);
+            if(abilityItem.statModifiers.Count > 0)
+            {
+                charStatComp.AddBuff(abilityItem.statModifiers);
+            }
         }
     }
 }

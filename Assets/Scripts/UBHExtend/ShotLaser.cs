@@ -3,7 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class ShotLaser : UbhBaseShot
+public class ShotLaser : UbhBaseShot,ILaserConfig
 {
 	[Range(0f, 360f)]
 	public float _Angle = 180f;
@@ -31,7 +31,7 @@ public class ShotLaser : UbhBaseShot
 		countShot++;
 	}
 
-	private IEnumerator ShotCoroutine()
+	protected virtual IEnumerator ShotCoroutine()
 	{
 		if (_BulletNum <= 0 || _BulletSpeed <= 0f)
 		{
@@ -105,5 +105,15 @@ public class ShotLaser : UbhBaseShot
 	public override void StopAiming()
 	{
 		base.StopAiming();
+	}
+
+	public void UpdateLaserDuration(float value)
+	{
+		stopLaser = value;
+	}
+
+	public float GetCurrentLaserDuration()
+	{
+		return stopLaser;
 	}
 }

@@ -586,7 +586,7 @@ namespace CogentWhir.Participle
             // Reference to the user-specified client data for this particle, if any.
             protected ParticleInfoClientData m_clientData;
 
-            // Init internal member variables.
+            // Upgrade internal member variables.
             protected void BaseInit(ParticleEventDispatcher dispatcher,
                 ParticleSystem particleSystem,
                 ParticleSystem.Particle[] particles,
@@ -891,7 +891,7 @@ namespace CogentWhir.Participle
             // The uid for the trigger associated with this event.
             protected int m_uid;
 
-            // Init internal member variables.
+            // Upgrade internal member variables.
             protected void BaseInit(ParticleEventDispatcher dispatcher,
                 ParticleSystem particleSystem,
                 int uid)
@@ -1213,6 +1213,10 @@ namespace CogentWhir.Participle
         }
 
 
+        public bool isCustomScale = false;
+        public Transform referenceScaneTransform;
+        public float ratioScale = 1f;
+
         /// <summary>
         /// Attach a GameObject to the specified particle. The position of the attached
         /// game object will be updated each frame to track the position of the particle.
@@ -1263,7 +1267,16 @@ namespace CogentWhir.Participle
                     ParticleHelper.ParticlePositionToWorldSpace(partSystem, particleInfo[particleID].particle.position)
                         + attachment.offset;
 
-                attachment.go.transform.localScale = Vector3.one * particleInfo[particleID].particle.GetCurrentSize(partSystem);
+                if (isCustomScale)
+                {
+                    var scaleRef = referenceScaneTransform.transform.lossyScale;
+                    attachment.go.transform.localScale = scaleRef * ratioScale ;
+                }
+                else
+                {
+                    attachment.go.transform.localScale = Vector3.one * particleInfo[particleID].particle.GetCurrentSize(partSystem);
+                }
+
 
                 if (attachment.alignToTravel)
                 {
@@ -4360,12 +4373,12 @@ namespace CogentWhir.Participle
                 triggerReference.Add(trigger.uid, trigger);
             }
 
-            // Init dispatcher state.
+            // Upgrade dispatcher state.
             numParticlesLiving = 0;
             numParticlesDeceased = 0;
             numParticlesDispatchDisabled = 0;
 
-            // Init the event handler timer.
+            // Upgrade the event handler timer.
             eventHandlerTimer = new System.Diagnostics.Stopwatch();
 
             // Allocate the trigger states queue.
@@ -4490,7 +4503,7 @@ namespace CogentWhir.Participle
 
             numParticlesLiving++;
 
-            // Init a new entry for the particle info dictionary.
+            // Upgrade a new entry for the particle info dictionary.
             workInfoItem = new ParticleInfoItem();
             workInfoItem.keep = true;
             workInfoItem.particle = workParticle;
@@ -4509,7 +4522,7 @@ namespace CogentWhir.Participle
             foreach (EventTrigger trigger in globalTriggers)
             {
                 //if (nextParticleID == 1) {
-                //	print("Init particle triggers: name=" + trigger.name);
+                //	print("Upgrade particle triggers: name=" + trigger.name);
                 //}
 
                 workTriggerState = CreateTriggerStateFromTrigger(trigger);
@@ -4781,7 +4794,7 @@ namespace CogentWhir.Participle
                             / triggerState.deltaFloat) * triggerState.deltaFloat;
                     }
 
-                    // Init event info and dispatch the event.
+                    // Upgrade event info and dispatch the event.
                     workConditionalInfo.Init(this, partSystem, particles, infoItem.particle,
                         pSysIndex, particleID, triggerState.triggerDescriptor.uid, infoItem.clientData);
                     eventHandlerTimer.Reset();
@@ -4873,7 +4886,7 @@ namespace CogentWhir.Participle
                         //print("nextTriggerFloat=" + triggerState.nextTriggerFloat);
                     }
 
-                    // Init event info and dispatch the event.
+                    // Upgrade event info and dispatch the event.
                     workConditionalInfo.Init(this, partSystem, particles, infoItem.particle,
                         pSysIndex, particleID, triggerState.triggerDescriptor.uid, infoItem.clientData);
                     eventHandlerTimer.Reset();
@@ -4983,7 +4996,7 @@ namespace CogentWhir.Participle
                         //print("nextTriggerFloat= " + triggerState.nextTriggerFloat);
                     }
 
-                    // Init event info and dispatch the event.
+                    // Upgrade event info and dispatch the event.
                     workConditionalInfo.Init(this, partSystem, particles, infoItem.particle,
                         pSysIndex, particleID, triggerState.triggerDescriptor.uid, infoItem.clientData);
                     eventHandlerTimer.Reset();
@@ -5067,7 +5080,7 @@ namespace CogentWhir.Participle
                                 / triggerState.deltaFloat) * triggerState.deltaFloat;
                     }
 
-                    // Init event info and dispatch the event.
+                    // Upgrade event info and dispatch the event.
                     workConditionalInfo.Init(this, partSystem, particles, infoItem.particle,
                         pSysIndex, particleID, triggerState.triggerDescriptor.uid, infoItem.clientData);
                     eventHandlerTimer.Reset();
@@ -5180,7 +5193,7 @@ namespace CogentWhir.Participle
                         //print("nextTriggerFloat= " + triggerState.nextTriggerFloat);
                     }
 
-                    // Init event info and dispatch the event.
+                    // Upgrade event info and dispatch the event.
                     workConditionalInfo.Init(this, partSystem, particles, infoItem.particle,
                         pSysIndex, particleID, triggerState.triggerDescriptor.uid, infoItem.clientData);
                     eventHandlerTimer.Reset();
@@ -5208,7 +5221,7 @@ namespace CogentWhir.Participle
                 {
                     triggerState.numTimesTriggered++;
 
-                    // Init event info and dispatch the event.
+                    // Upgrade event info and dispatch the event.
                     workConditionalInfo.Init(this, partSystem, particles, infoItem.particle,
                         pSysIndex, particleID, triggerState.triggerDescriptor.uid, infoItem.clientData);
                     eventHandlerTimer.Reset();
@@ -5230,7 +5243,7 @@ namespace CogentWhir.Participle
             if (triggerState.triggerDescriptor.customEvaluator != null)
             {
 
-                // Init custom trigger info and invoke the custom trigger evaluator.
+                // Upgrade custom trigger info and invoke the custom trigger evaluator.
                 workCustomTriggerInfo.Init(this, partSystem, particles, infoItem.particle,
                     pSysIndex, particleID, triggerState.triggerDescriptor.uid, infoItem.clientData,
                     false);
@@ -5250,7 +5263,7 @@ namespace CogentWhir.Participle
                     {
                         triggerState.numTimesTriggered++;
 
-                        // Init event info and dispatch the event.
+                        // Upgrade event info and dispatch the event.
                         workConditionalInfo.Init(this, partSystem, particles, infoItem.particle,
                             pSysIndex, particleID, triggerState.triggerDescriptor.uid, infoItem.clientData);
                         eventHandlerTimer.Reset();
@@ -5359,7 +5372,7 @@ namespace CogentWhir.Participle
                                 / triggerState.deltaFloat) * triggerState.deltaFloat;
                     }
 
-                    // Init event info and dispatch the event.
+                    // Upgrade event info and dispatch the event.
                     workConditionalInfo.Init(this, partSystem, particles, infoItem.particle,
                         pSysIndex, particleID, triggerState.triggerDescriptor.uid, infoItem.clientData);
                     eventHandlerTimer.Reset();
@@ -5766,9 +5779,9 @@ namespace CogentWhir.Participle
         }
 
 
+        
         private void OnDisable()
         {
-
             //Debug.Log("ParticleEventDispatcher - OnDisable: called for " + this.name);
 
             if (cleanupOnDisable)

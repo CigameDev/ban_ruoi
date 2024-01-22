@@ -161,7 +161,7 @@ namespace CogentWhir.Participle.Examples {
 			spawnEventDispatch = effectObject.GetComponent<ParticleEventDispatcher>();
 			spawnPartNoise = effectObject.noise;
 
-			// Init the noise module state of the spawned system as requested.
+			// Upgrade the noise module state of the spawned system as requested.
 			if (noiseMode == NoiseMode.off) {
 				spawnPartNoise.enabled = false;
 			} else if (noiseMode == NoiseMode.on) {

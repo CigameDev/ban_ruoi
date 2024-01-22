@@ -61,4 +61,9 @@ public class UbhLinearShot : UbhBaseShot, ILinearConfig
     {
 		if (value > 0) _BetweenDelay = value;
     }
+
+    public float GetBetweenDelay()
+    {
+	    return _BetweenDelay;
+    }
 }

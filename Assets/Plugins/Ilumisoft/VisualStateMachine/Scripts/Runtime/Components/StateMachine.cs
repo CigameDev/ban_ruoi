@@ -21,6 +21,7 @@
         /// Returns the ID of the currently active state or string. Empty if none is active
         /// </summary>
         public string CurrentState { get; protected set; } = string.Empty;
+        
 
         /// <summary>
         /// Gets  the graph of the state machine, which contains all nodes and transitions
@@ -65,7 +66,7 @@
         public UnityAction<Transition> OnExitTransition = null;
         #endregion
 
-        public void Start()
+        private void Awake()
         {
             // Don't reset state machine, if it has already been started.
             // When the state machine is created at runtime, this method might get called multiple times
@@ -74,6 +75,10 @@
             {
                 Restart();
             }
+        }
+
+        public void Start()
+        {
         }
 
         private void Update()
@@ -119,6 +124,7 @@
             {
                 if (targetNode is State state)
                 {
+                    StopAllCoroutines();
                     this.PreviousState = CurrentState;
                     this.CurrentState = state.ID;
 
@@ -265,12 +271,12 @@
                 {
                     if (transition.OriginID != CurrentState)
                     {
-                        Debug.LogWarningFormat("Failed to trigger transition with id {0}, because the current state is not its origin", transitionID);
+                        // Debug.LogWarningFormat("Failed to trigger transition with id {0}, because the current state is not its origin", transitionID); 
                     }
                 }
                 else
                 {
-                    Debug.LogWarningFormat("Failed to trigger transition with id {0}, because no transition with this id exists", transitionID);
+                    // Debug.LogWarningFormat("Failed to trigger transition with id {0}, because no transition with this id exists", transitionID);
                 }
             }
         }

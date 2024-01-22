@@ -61,7 +61,7 @@ namespace SpaceShip.UI
 
         private void OnChaged(PlayerData arg0)
         {
-            playerDataVariable.Value = new PlayerData();
+            // playerDataVariable.Value = new PlayerData();
         }
 
         private void OnDisable()

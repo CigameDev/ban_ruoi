@@ -65,6 +65,7 @@ public class HitboxComponent : MonoBehaviour
         }    
         else
         {
+            nameHitbox = nameObject;
             Debug.LogError("Xem lai ten cua Object,sai o dau do");
         }    
     }    
@@ -97,7 +98,12 @@ public class HitboxComponent : MonoBehaviour
                 slots.Add(slot);
             }
         }
-        
+        if (slots == null || slots.Count <= 0)
+        {
+            Debug.LogError("slots bi null hoac khong chua phan tu nao");
+            DestroyImmediate(this);
+            return;
+        }    
     }
 
     private void OnTriggerEnter2D(Collider2D col)

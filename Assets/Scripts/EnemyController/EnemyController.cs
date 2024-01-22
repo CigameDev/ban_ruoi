@@ -9,9 +9,14 @@ using Spine.Unity;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
+using MoreMountains.Tools;
+using SpaceShip.Core;
 using UnityEngine;
+using UnityEngine.Events;
+using Random = UnityEngine.Random;
 
-public class EnemyController : BaseEnemy, ICharacter, IDamager
+public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,IMarkTarget
 {
 	public Sprite[] spriteEnemy;
 
@@ -75,6 +80,8 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager
 
 	private Tween doPathTween;
 
+	const float laneWidth = 5.625f;
+
 	private int _curFormation;
 
 	private List<Vector3> listPathLoop;
@@ -111,7 +118,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager
 	private Spine.Animation destroyAnim;
 	private string deadAnim;
 
-	private bool isDying;
+	public bool isDying;
 	private Shooter shootCtrl;
 	private float power;
 
@@ -137,7 +144,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager
 		skeletonAnimation = GetComponentInChildren<SkeletonAnimation>();
 
 		hpElite = GetComponentInChildren<HpElite>();
-		
+
     }
 
     protected override void Start()
@@ -147,6 +154,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager
 		bossController = GetComponent<BossController>();
 		SetDeadAnim();
 	}
+
 
     private void OnEnable()
 	{
@@ -161,7 +169,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager
 			healthManager.died += EnemyDie;
 			healthManager.hitVisualized += HitVisualized;
 		}
-		listPath.Clear();
+        listPath.Clear();
 		if(enemyCollider == null)
         {
 			enemyCollider = GetComponent<Collider2D>();
@@ -197,12 +205,14 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager
 		}
 
 		explosionBulletPlayer = Manager.Instance.curentImpackEnemyVfx;
-		SetDeadAnim();		
+		SetDeadAnim();
 		characterEvents.ActionSpawned();
 	}
 
-	private void OnDisable()
+    private void OnDisable()
 	{
+		OnEndLife?.Invoke();
+		OnEndLifeGO?.Invoke(gameObject);
 		if (damageEffectManager != null && damageEffectManager.enabled)
 		{
 			damageEffectManager.actionOnFrozen -= Frozen;
@@ -242,73 +252,121 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager
 		StartCoroutine(Move());
 	}
 
-    /*private void OnTriggerEnter2D(Collider2D c)
-    {
-        Vector3 position = c.transform.position;
+    
+	// private Vector3 _triggerEnterPos;
+    // private void OnTriggerEnter2D(Collider2D c)
+	// {
+	// 	_triggerEnterPos = c.transform.position;
 
-		if (c.tag.Equals("PlayerBullet"))
-		{
-			UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(c.gameObject);
-			if (position != Vector3.zero)
-			{
-				//explosionBulletPlayer.Spawn(objectPool, position);
-				if(isBoss)
-				{
-					explosionBulletPlayer.Spawn(objectPool, new Vector3(position.x,position.y + 1f,position.z));
-				}	
-				else if(isElite)
-				{
-                    explosionBulletPlayer.Spawn(objectPool, new Vector3(position.x,position.y + 0.5f,position.z));
-                }
-                else
-				{
-                    explosionBulletPlayer.Spawn(objectPool, transform.position);
-                }
-                shakeTimer = 1f;
-                //BulletController component = c.GetComponent<BulletController>();
-                UbhBullet ubhBullet = c.GetComponent<UbhBullet>();
-                var dmgResult = DamageCalculator.DamageCalculation(ubhBullet.owner, characterStats, WeaponEffect.None, false);
-                if (dmgResult.isCritical)
-                {
-                    Debug.LogWarning("Critical!!");
-                    VfxManager.instance.SpawnVFXCrit(transform.position);
-                }
-                Debug.LogWarning("dmgResult.damageAmount " + dmgResult.damageAmount);
-                HitedEnemy(dmgResult);
-            }
-            if (c.GetComponent<MissileEffect>() != null)
-            {
-                TakeEffect(c.GetComponent<MissileEffect>().weaponEffect, c.GetComponent<UbhBullet>().GetOwner());
-            }
-        }
-        else if (c.tag.Equals("Blast"))
-        {
-            TakeEffect(c.GetComponent<BlastEffect>().weaponEffect, c.GetComponent<BlastEffect>().GetOwner());
-            if (position != Vector3.zero)
-            {
-                explosionBulletPlayer.Spawn(objectPool, position);
-            }
-			var dmgResult = DamageCalculator.DamageCalculation(c.GetComponent<BlastEffect>().weaponStats, characterStats, WeaponEffect.None, false);
-			HitedEnemy(dmgResult);
-            //Debug.Log($"{c.gameObject.GetInstanceID()} {gameObject.GetInstanceID()} {dmgResult.damageAmount} {_Hp}");
-        }
-        else if (c.tag.Equals("Orbit"))
-        {
-			var orbitEffect = c.GetComponent<OrbitEffect>();
-			TakeEffect(c.GetComponent<BaseWeaponEffect>().weaponEffect, orbitEffect.GetOwner());
-            if (position != Vector3.zero)
-            {
-                explosionBulletPlayer.Spawn(objectPool, position);
-            }
-            
-			var dmgResult = DamageCalculator.DamageCalculation(orbitEffect.weaponStats, characterStats, WeaponEffect.None, false);
-			HitedEnemy(dmgResult);
-        }
-        characterEvents.ActionHit();
-    }*/
+	// 	if (c.tag.Equals("PlayerBullet"))
+	// 	{
+	// 		if (_triggerEnterPos != Vector3.zero)
+	// 		{
+	// 			//explosionBulletPlayer.Spawn(objectPool, position);
+	// 			/*if(isBoss || isElite)
+	// 			{
+	// 				explosionBulletPlayer.Spawn(objectPool, new Vector3(position.x,position.y +0.5f,position.z));
+	// 			}	
+	// 			else
+	// 			{
+    //                 explosionBulletPlayer.Spawn(objectPool, transform.position);
+    //             }
+    //             shakeTimer = 1f;*/
+	// 			//BulletController component = c.GetComponent<BulletController>();
+	// 			// if (c.TryGetComponent<UbhBullet>(out var ubhBullet))
+	// 			if (c.TryGetComponent<IBulletDealDamage>(out var ubhBullet))
+	// 			{
+	// 				ubhBullet.HitTarget(this);
+	// 				return;
+	// 			}
+	// 			else
+	// 			{
+	// 				var bulletPower = PlaneController.Instance.outputDamage;
+	// 				HitEnemy(bulletPower);
+	// 			}
+	// 		}
+	// 		if (c.GetComponent<MissileEffect>() != null)
+	// 		{
+	// 			TakeEffect(c.GetComponent<MissileEffect>().weaponEffect);
+	// 		}
+	// 		UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(c.gameObject);
+	// 	} else if (c.tag.Equals("Blast"))
+	// 	{
+	// 		TakeEffect(c.GetComponent<BlastEffect>().weaponEffect);
+	// 		if (_triggerEnterPos != Vector3.zero)
+	// 		{
+	// 			explosionBulletPlayer.Spawn(objectPool, _triggerEnterPos);
+	// 		}
+	// 		HitEnemy(c.GetComponent<BlastEffect>()._Power);
+	// 		Debug.Log($"{c.gameObject.GetInstanceID()} {gameObject.GetInstanceID()} {_Hp}");
+	// 	}
+	// 	else if (c.tag.Equals("Orbit"))
+	// 	{
+	// 		TakeEffect(c.GetComponent<BaseWeaponEffect>().weaponEffect);
+	// 		if (_triggerEnterPos != Vector3.zero)
+	// 		{
+	// 			explosionBulletPlayer.Spawn(objectPool, _triggerEnterPos);
+	// 		}
+	// 		var orbitEffect = c.GetComponent<OrbitEffect>();
+	// 		HitEnemy(orbitEffect.GetBaseWeapon()._Power);
+	// 	}
+	// 	else if (c.tag.Equals("Missile"))
+	// 	{
+	// 		//TakeEffect(c.GetComponent<MissileEffect>().weaponEffect);
+	// 	}
+	// }
+    
 
-	public void HitedEnemy(DamageCalculator.DamageResult damageResult)
+
+    // public void HitEnemy(float _power)
+	// {
+	// 	// if (power == 0)
+	// 	// {
+	// 	// 	power = PlaneController.Instance.outputDamage;
+	// 	// }
+	// 	//if (_Hp <= 0) return;
+	// 	if (dmgMultiplier > 0) _power += _power * dmgMultiplier;
+	// 	if(reduceDamage > 0)
+    //     {
+	// 		_power *= 1 - reduceDamage;
+	// 	}
+
+	// 	if (_power > 0)
+	// 	{
+	// 		if(isBoss || isElite)
+	// 		{
+	// 			explosionBulletPlayer.Spawn(objectPool, new Vector3(_triggerEnterPos.x,_triggerEnterPos.y +0.5f,_triggerEnterPos.z));
+	// 		}	
+	// 		else
+	// 		{
+	// 			explosionBulletPlayer.Spawn(objectPool, transform.position);
+	// 		}
+	// 		shakeTimer = 1f;
+	// 	}
+	// 	_Hp -= _power;
+	// 	if (_Hp <= 0f)
+	// 	{
+	// 		EnemyDie();
+	// 	}
+	// 	if (isBoss)
+	// 	{
+	// 		MessageDispatcher.SendMessage(this, EventsMessages.CHANGE_PRE_HB_BOSS, (_Hp + _power) / maxHp, 0.1f);
+	// 		MessageDispatcher.SendMessage(this,EventsMessages.CHANGE_CUR_HB_BOSS,_Hp/maxHp, 0);
+	// 		//bossController.CheckBossHP(_Hp);
+    //     }
+	// 	else if(isElite)
+	// 	{
+	// 		if(hpElite != null)
+	// 		{
+	// 			hpElite.SetValueHealthBar(_Hp / maxHp);
+	// 		}
+	// 	}	
+    // }
+
+
+    public void HitedEnemy(DamageCalculator.DamageResult damageResult)
 	{
+		// Debug.Log($"damageResult {damageResult.damageAmount}");
 		characterEvents.ActionHit();
 		if (isBoss)
 		{
@@ -333,49 +391,71 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager
 		characterEvents.ActionHitVisualized(position);
 	}
 
+
 	public void EnemyDie(HealthManager health)
 	{
 		characterEvents.ActionDied();
 		isAttaking = false;
-		if (isDying)
+		if (isDying || !gameObject.activeSelf) return;
+		
+		Manager.Instance.currentEnemyDie++;
+		if(Manager.Instance.currentEnemyDie==10)
+        {
+			SpawnItem();
+		}			
+		if (Manager.Instance.currentEnemyDie % Manager.Instance.gamePlayConfig.numberEnemyMustDrop == 0)
 		{
-			base.gameObject.Recycle();
-			return;
+			SpawnItem();
 		}
+		else
+		{
+			if (Random.Range(0f, 1f) < Manager.Instance.gamePlayConfig.rateDrop)
+			{
+				SpawnItem();
+			}
+		}
+	
 		isDying = true;
 		enemyCollider.enabled = false;
 		ChangeState(idleState);
 		var dataMessage = new Tuple<string, Transform>($"{pathIndex}-{index}", transform);
 		MessageDispatcher.SendMessage(this, EventsMessages.ON_ENEMY_DIE, dataMessage, 0f);
-		base.transform.DOKill();
-		if(tree != null) tree.DisableBehavior();
-		if (skeletonAnimation != null)
+		
+		MMEventManager.TriggerEvent(new EnemyDieEvent()
 		{
-			animState.ClearTracks();
-			if (destroyAnim != null)
-            {
-                var track = animState.SetAnimation(0, deadAnim, false);
-				animState.AddEmptyAnimation(0, 0.2f, destroyAnim.Duration);
-				StartCoroutine(IEAfterDestroy(destroyAnim.Duration));
-                //track.End += AfterDestroyed;
+			enemy = this
+		});
+			base.transform.DOKill();
+			if(tree != null) tree.DisableBehavior();
+			if (skeletonAnimation != null)
+			{
+				animState.ClearTracks();
+				if (destroyAnim != null)
+                {
+                    var track = animState.SetAnimation(0, deadAnim, false);
+					animState.AddEmptyAnimation(0, 0.2f, destroyAnim.Duration);
+					StartCoroutine(IEAfterDestroy(destroyAnim.Duration));
+                    //track.End += AfterDestroyed;
 					
+				} else
+                {
+					base.gameObject.Recycle();
+					
+				}
+				
+			} else if (enemyAnimator != null) {
+				enemyAnimator.SetTrigger("destroy");
 			} else
             {
 				base.gameObject.Recycle();
-			}		
-		} else if (enemyAnimator != null) {
-			enemyAnimator.SetTrigger("destroy");
-		} else
+				
+			}
+			
+		 if (isBoss)
         {
-			base.gameObject.Recycle();
-		}
-		
-
-		if (isBoss)
-		{
 			genEnemy.DestroyAllMinions();
-			UIManager.Instance.ShowHPEnemy(false);
-		}
+            UIManager.Instance.ShowHPEnemy(false);
+        }
 
 		if(bossController != null)
         {
@@ -383,7 +463,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager
 			bossController.ShowSparkEliteVfx(false);
 			bossController.DisableAimingLine();
         }
-        
+
         genEnemy?.UpdateListEnemies(this);
         //ResetAllEffect();
 		return;
@@ -482,7 +562,14 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager
 		base.transform.DOKill();
 		base.gameObject.Recycle();
 	}
-	
+
+	private void SpawnItem()
+	{
+		
+			// Manager.Instance.gamePlayConfig.prefabItem.Spawn(null,transform.position);
+		
+	}
+
 	public IEnumerator Move()
 	{
 		if(listAnimations != null)
@@ -496,7 +583,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager
 		ChangeState(moveState);
 		
 		yield return new WaitUntil(() => pathIndex > 0);
-		
+
 		if (!isChildOfBoss)
 		{
 			/*if (genEnemy.isQueue)
@@ -507,7 +594,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager
 			{
 				GetComponentInChildren<ParticleSystem>(includeInactive: true).gameObject.SetActive(value: true);
 			}*/
-			var offset = new Vector3(0,0,0); 
+			var offset = new Vector3(0,0,0);
 			if(WaveManager.Instance != null) offset = WaveManager.Instance.GetPreviewPanelOffset();
 			for (int i = 0; i < _pathData.points.Count; i++)
 			{
@@ -549,7 +636,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager
 				speedMove += _pathData.points[i].speed;
 			}
 		}
-		//if (speedMultiplier > 0) speedMove *= (1 / speedMultiplier);
+		// if (speedMultiplier > 0) speedMove *= (1 / speedMultiplier);
 		var easing = _waveData.easing != Ease.Unset ? _waveData.easing : Ease.Linear;
         if (!isReinforcement)
         {
@@ -1041,13 +1128,13 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager
 		{
 			var canMove = tree.GetVariable("canMove");
 			canMove.SetValue(true);
-		}
+	    }
 	}
 
 	private IEnumerator IEAfterDestroy(float time)
 	{
 		yield return new WaitForSeconds(time);
-		isDying = false;
+		isDying = false; 
 		base.gameObject.Recycle();
 	}	
 
@@ -1106,7 +1193,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager
 		}
 	}
 
-    public CharacterStatComponent GetCharacterStats()
+	public CharacterStatComponent GetCharacterStats()
     {
 		return characterStats;
     }
@@ -1203,4 +1290,88 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager
     {
 		return characterStats;
     }
+
+    public void SetOwner(CharacterStatComponent characterStatComponent)
+    {
+	    // Debug.LogError("Enemy controller should not has owner");
+    }
+
+    public void OnHit(float power)
+	{
+		// var hp = _Hp;
+		// HitEnemy(power);
+	}
+
+	public Vector3 GetPosition()
+	{
+		return transform.position;
+	}
+
+	private UnityAction OnEndLife;
+	private UnityAction<GameObject> OnEndLifeGO;
+
+	public void RegisterOnStopSupply(UnityAction onStopSupply)
+	{
+		OnEndLife += onStopSupply;
+	}
+
+	public void UnRegisterOnStopSupply(UnityAction onStopSupply)
+	{
+		OnEndLife -= onStopSupply;
+	}
+	
+	public void RegisterOnEndLife(UnityAction<GameObject> onEndLife)
+	{
+		OnEndLifeGO += onEndLife;
+	}
+
+	public void UnRegisterOnEndLife(UnityAction<GameObject> onEndLife)
+	{
+		OnEndLifeGO -= onEndLife;
+	}
+
+
+	private List<TargetMarkInfo> _markInfos = new();
+	private List<int> channelMark = new();
+	
+	public void MarkTarget(int chanel, object source)
+	{
+		if (_markInfos.FirstOrDefault(x => x.source == source)!=null)
+		{
+			return;
+		}
+		
+		_markInfos.Add(new TargetMarkInfo()
+		{
+			channel = chanel,
+			source = source
+		});
+		if (!channelMark.Contains(chanel))
+		{
+			channelMark.Add(chanel);
+		}
+	}
+
+	public void UnMarkTarget(object source)
+	{
+		_markInfos.RemoveAll(x => x.source == source);
+		channelMark = _markInfos.Select(x => x.channel).Distinct().ToList();
+	}
+
+	public List<TargetMarkInfo> GetCurrentMarkInfos()
+	{
+		return _markInfos;
+	}
+
+	public bool IsMarkByChannel(int channel)
+	{
+		return channelMark.IndexOf(channel) >= 0;
+	}
+}
+
+
+[System.Serializable]
+public struct EnemyDieEvent
+{
+	public EnemyController enemy;
 }

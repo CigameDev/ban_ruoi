@@ -5,4 +5,6 @@ using UnityEngine;
 public interface IDamager
 {
     public CharacterStatComponent GetOwner();
+
+    public void SetOwner(CharacterStatComponent characterStatComponent);
 }

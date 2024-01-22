@@ -1,9 +1,14 @@
 using System.Collections;
 using System.Collections.Generic;
+using SpaceShip.Core;
+using UnityEditor;
 using UnityEngine;
+using SerializationUtility = Sirenix.Serialization.SerializationUtility;
 
+[System.Serializable]
 public class ENwayShot : UbhBaseShot, ISpreadConfig
 {
+	
 	public int _WayNum = 5;
 
 	[Range(0f, 360f)]
@@ -24,16 +29,18 @@ public class ENwayShot : UbhBaseShot, ISpreadConfig
 
 	public bool isLeftSide;
 
-	protected override void Awake()
-	{
-		base.Awake();
-	}
+	public bool ignoreSettingGlobal = false;
 
+	public bool autoDistributeAngle = false;
+	public bool randomAngle = false;
     private void Start()
     {
 		var settings = GameServiceManager.Instance.atkParternSettings;
 
-		_BetweenAngle = settings.spreadAngle;
+		if (!ignoreSettingGlobal)
+		{
+			_BetweenAngle = settings.spreadAngle;
+		}
 	}
 
     public override void Shot()
@@ -41,7 +48,7 @@ public class ENwayShot : UbhBaseShot, ISpreadConfig
 		StartCoroutine(ShotCoroutine());
 	}
 
-	private IEnumerator ShotCoroutine()
+	protected virtual IEnumerator ShotCoroutine()
 	{
 		if (_BulletNum <= 0 || _BulletSpeed <= 0f || _WayNum <= 0)
 		{
@@ -67,8 +74,12 @@ public class ENwayShot : UbhBaseShot, ISpreadConfig
 				}*/
 				Vector3 bulletPosition = base.transform.position;
 				float baseAngle = (_WayNum % 2 != 0) ? _CenterAngle : (_CenterAngle - _BetweenAngle / 2f);
+				if (autoDistributeAngle)
+				{
+					_BetweenAngle = 360f / _BulletNum;
+				}
 				var angle = UbhUtil.GetShiftedAngle(wayIndex, baseAngle, _BetweenAngle);
-				if(_BulletNum %2 == 0)
+                if(_BulletNum %2 == 0)
                 {
 
 					if (i == 0)
@@ -106,9 +117,11 @@ public class ENwayShot : UbhBaseShot, ISpreadConfig
 				{
 					break;
 				}
-				
-				
-				
+
+				if (randomAngle)
+				{
+					angle = Random.Range(-70f, 70f);
+				}
 				ShotBullet(angle: angle, bullet: bullet, speed: _BulletSpeed);
 				AutoReleaseBulletGameObject(bullet.gameObject);
 				wayIndex++;
@@ -122,13 +135,29 @@ public class ENwayShot : UbhBaseShot, ISpreadConfig
 		}
 	}
 
+
     public void UpdateShiftAngle(float value)
     {
 		_BetweenAngle = value;
 	}
 
-    public void UpdateWayNum(int numb)
+    public void UpdateWayNum(int numb,bool alsoBulletNum = false)
     {
 		_WayNum = numb;
+		if (alsoBulletNum)
+		{
+			_BulletNum = _WayNum;
+		}
     }
+
+    public int GetCurrentWayNum()
+    {
+	    return _WayNum;
+    }
+
+    public float GetCurrentShiftAngle()
+    {
+	    return _BetweenAngle;
+    }
+
 }

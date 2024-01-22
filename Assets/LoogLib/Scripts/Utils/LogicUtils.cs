@@ -134,6 +134,14 @@ namespace LoogLib.Utils
                 // }
             }
         }
+        
+        private static Component GetOrAddComponent(GameObject go, Type type)
+        {
+            var c = go.GetComponent(type);
+            if (c != null)
+                return c;
+            return go.AddComponent(type);
+        }
 
         public static void DestroyObject(GameObject target, bool immediate = false)
         {

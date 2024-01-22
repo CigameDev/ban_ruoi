@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using CogentWhir.Participle;
 using CogentWhir.Participle.Utilities;
 using LoogLib.Utils;
+using UnityEngine.Events;
 
 namespace CogentWhir.Participle.Examples
 {
@@ -77,6 +78,8 @@ namespace CogentWhir.Participle.Examples
         public bool isFixedRotation = false;
         public Vector3 fixedRotation;
 
+        public UnityEvent<GameObject> OnNewGOSpawn;
+
         /* ------------------------------------------------------------------------------------------------------*/
 
 
@@ -117,6 +120,7 @@ namespace CogentWhir.Participle.Examples
 #else
             GameObject go = FuncSupplyGO?.Invoke(prefab);
 #endif
+            OnNewGOSpawn?.Invoke(go);
             // go.GetComponent<IResponseToParticle>()?.SetParticleInfo(eventInfo.dispatcher, eventInfo.particleID);
             eventInfo.dispatcher.AddPositionAttachment(eventInfo.particleID, go, offset, alignToTravel && !mode2D);
             OnSpawnObject?.Invoke(go, (int)eventInfo.particleID);
