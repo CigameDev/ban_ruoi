@@ -184,7 +184,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         }
 
         if (pool.Count <= 0) return RandomAbility();
-        //if (UpgradeLevel == 2) pool = listAtkParterns; // Get list atk parterns to random at level 2
+        if (UpgradeLevel == 2) pool = listAtkParterns; // Get list atk parterns to random at level 2
         randomInPool = new();
         var randomItem = randomInPool.Next(0, pool.Count);
         // Check required

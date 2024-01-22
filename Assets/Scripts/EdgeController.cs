@@ -56,12 +56,18 @@ public class EdgeController : MonoBehaviour
     {
 	    if (colTrans.TryGetComponent<UbhBullet>(out var bullet))
 	    {
-		    bullet.SetDestroyDelay(3f);
+		    if (bullet.gameObject.activeInHierarchy)
+		    {
+			    bullet.SetDestroyDelay(3f);
+		    }
 		    yield break;
 	    }
 	    if (colTrans.TryGetComponent<DealDamageAgent>(out var ddAgent))
 	    {
-		    ddAgent.bullet.SetDestroyDelay(3f);
+		    if (ddAgent.bullet.gameObject.activeInHierarchy)
+		    {
+			    ddAgent.bullet.SetDestroyDelay(3f);
+		    }
 		    yield break;
 	    }
 		yield return new WaitForSeconds(3f);
