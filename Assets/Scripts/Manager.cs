@@ -6,9 +6,11 @@ using Game02ToolEditor;
 using com.ootii.Messages;
 using ScriptableObjectArchitecture;
 using MoreMountains.Tools;
+using SpaceShip.Core;
+using Unity.VisualScripting;
 using UnityEngine.Serialization;
 
-public class Manager : MonoBehaviour,MMEventListener<SelectCardEventData>
+public class Manager : MonoBehaviour,MMEventListener<SelectCardEventData>,IOwnerEffect
 {
 	public static bool isShowVideo;
 
@@ -90,6 +92,7 @@ public class Manager : MonoBehaviour,MMEventListener<SelectCardEventData>
 	{
 		Load();
 		StartCoroutine("LoadData");
+		StartCoroutine(LoadTalent());
 		StartCoroutine("ApplySettings");
 		Input.multiTouchEnabled = false;
 		AudioListener.volume = PlayerPrefs.GetFloat("Audio");
@@ -455,6 +458,20 @@ public class Manager : MonoBehaviour,MMEventListener<SelectCardEventData>
 		if (saveData.level > 0) UpgradeLevel = (int)saveData.level;
 	}
 
+	private IEnumerator LoadTalent()
+	{
+		yield return new WaitUntil(() => PlaneController.Instance != null);
+		foreach (var slot in playerDataVariable.Value.inventory.GetItems<TalentItem>())
+		{
+			var item = slot.GetItem();
+			foreach (var useItem in item.useItemControllers)
+			{
+				var useCtrl = useItem.Clone();
+				useCtrl.Init(useItem.GetFindOwner()?.GetOwner(),slot.GetItem(),slot);
+			}
+		}
+	}
+
 	private void Save()
 	{
 		saveData.listAbilities = selectedAbilities;
@@ -496,6 +513,19 @@ public class Manager : MonoBehaviour,MMEventListener<SelectCardEventData>
 	public void OnMMEvent(SelectCardEventData eventType)
 	{
 		Save();
+	}
+
+	[System.Serializable]
+	public class FindOwnerInventoryPlane : IFindEffectOwner
+	{
+		public IOwnerEffect GetOwner()
+		{
+			return PlaneController.Instance;
+		}
+	}
+
+	public void AddUseItemController(IBaseUseItemController controller)
+	{
 	}
 }
 
