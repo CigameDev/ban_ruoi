@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using DG.Tweening;
 using com.ootii.Messages;
+using UnityEngine.Events;
 
 public class ActionAiming : Action
 {
@@ -11,6 +12,8 @@ public class ActionAiming : Action
     public float aimDuration;
     public float lockDuration;
     private bool finishAim;
+    public UnityEvent onDoneAim;
+    public UnityEvent onDoneLock;
 
     public override void OnAwake()
     {
@@ -40,8 +43,10 @@ public class ActionAiming : Action
         bossController.StartAim();
         yield return new WaitForSeconds(aimDuration);
         bossController.StopAim();
+        onDoneLock?.Invoke();
         yield return new WaitForSeconds(lockDuration);
         bossController.DisableAimingLine();
         finishAim = true;
+        onDoneAim?.Invoke();
     }
 }

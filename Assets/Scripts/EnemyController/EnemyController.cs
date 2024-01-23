@@ -1293,6 +1293,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 
     public void SetOwner(CharacterStatComponent characterStatComponent)
     {
+	    characterStats = characterStatComponent;
 	    // Debug.LogError("Enemy controller should not has owner");
     }
 
