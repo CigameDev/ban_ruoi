@@ -22,7 +22,7 @@ namespace SpaceShip.Core
         public List<ValueModified> valueModifieds = new();
         public List<IAbilitySubController> abilitySubControllers = new();
         public StateMachine stateMachine;
-
+        
         private void Awake()
         {
             _shotControllers = GetComponentsInChildren<UbhShotCtrl>().ToList();
@@ -165,7 +165,7 @@ namespace SpaceShip.Core
         }
 
 
-        private CharacterStatComponent owner;
+        public CharacterStatComponent owner;
         
         
         private void LoadOwner()
@@ -189,7 +189,7 @@ namespace SpaceShip.Core
 
         public void SetOwner(CharacterStatComponent characterStatComponent)
         {
-            if (owner != null && owner is CharacterStatComponentAgent ownerAgent)
+            if (owner != null && owner is CharacterStatComponentAgent ownerAgent && ownerAgent.gameObject == gameObject)
             {
                 ownerAgent.SetParent(characterStatComponent);
             }

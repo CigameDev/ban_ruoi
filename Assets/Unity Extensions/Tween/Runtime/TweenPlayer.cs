@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -121,6 +122,7 @@ namespace UnityExtensions.Tween
             _normalizedTime = 0;
             Sample(1);
         }
+
 
         protected override void OnEnable()
         {
