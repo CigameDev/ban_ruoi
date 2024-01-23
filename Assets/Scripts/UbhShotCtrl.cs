@@ -47,7 +47,16 @@ public class UbhShotCtrl : UbhMonoBehaviour
 
 	[SerializeField] GameObject muzzleVfx;
 	[SerializeField] Transform muzzleSpawnPos;
-	private IEnumerator Start()
+
+    private void Awake()
+    {
+		foreach (ShotInfo shotInfo in _ShotList)
+		{
+			shotInfo._ShotObj.SetShotCtrl(this);
+		}
+	}
+
+    private IEnumerator Start()
 	{
 		if (_StartOnAwake)
 		{
@@ -61,7 +70,7 @@ public class UbhShotCtrl : UbhMonoBehaviour
         {
 			allowShot = true;
         }
-
+        
 		owner = UbhUtil.FindInParents<CharacterStatComponent>(gameObject);
 	}
 

@@ -352,7 +352,7 @@ public class BossController : MonoBehaviour
 
 	public void StartShot()
 	{
-		if (!curShotCtrl.bossAtkPartern.aming)
+		if (curShotCtrl != null && !curShotCtrl.bossAtkPartern.aming)
 		{
 			curShotCtrl.allowShot = true;
 			curShotCtrl.StopShotRoutine();

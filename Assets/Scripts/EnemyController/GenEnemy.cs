@@ -216,7 +216,7 @@ public class GenEnemy : MonoBehaviour
 	{
 		yield return new WaitForSeconds(timeDelay);
         UIManager.Instance.ShowWarningPanel(true);
-        VibrationManager.instance.VibrationMedium();
+        //VibrationManager.instance.VibrationMedium();
 
     }	
 	public WaveData SetPathsInWave()
