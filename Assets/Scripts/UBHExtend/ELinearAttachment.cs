@@ -89,5 +89,10 @@ public class ELinearAttachment: UbhBaseShot, ILinearConfig
 		float angle = Mathf.Atan2(y, x2) * 57.29578f;
 		return 0f - UbhUtil.Get360Angle(angle);
 	}
+
+    public float GetBetweenDelay()
+    {
+        throw new System.NotImplementedException();
+    }
 }
 

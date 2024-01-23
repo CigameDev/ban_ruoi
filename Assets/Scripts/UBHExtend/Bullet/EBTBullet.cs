@@ -33,7 +33,6 @@ public class EBTBullet : UbhBullet, IDamager
 				if (trajectory.turningSpeed != 0)
 				{
 					float addAngle = trajectory.turningSpeed * Time.deltaTime;
-					Debug.Log($"angle {angle}");
 					//transform.AddEulerAnglesZ(angle);
 					newRotation = Quaternion.Euler(myAngles.x, myAngles.y, myAngles.z + addAngle);
 				}
