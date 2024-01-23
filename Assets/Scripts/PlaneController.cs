@@ -912,6 +912,7 @@ public void OnHit(DamageCalculator.DamageResult damageResult)
 
     public void SetOwner(CharacterStatComponent characterStatComponent)
     {
+        characterStats = characterStatComponent;
         // Debug.LogError("Plane should not has owner");
     }
 
