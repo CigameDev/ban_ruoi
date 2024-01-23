@@ -45,7 +45,6 @@ public class MenuMapView : PopupBase
         base.Awake();
         simpleScrollSnap = GetComponentInChildren<SimpleScrollSnap>();
         listMapData = MapManager.Instance.GetMaps().maps;
-
     }
     private void OnEnable()
     {
