@@ -31,6 +31,7 @@ namespace SpaceShip.Core
                 return;
             }
 
+            AimTarget();
             if (_TargetTransform == null)
             {
                 UnityEngine.Debug.LogWarning("Cannot shot because TargetTransform is not set.");
@@ -108,8 +109,11 @@ namespace SpaceShip.Core
                     }
 
                     // _Angle = GetZangleFromTwoPosition(spawnPoint, _TargetTransform.position);
-                    // ShotBullet(bullet, _BulletSpeed, 0);
-                    bullet.transform.position = spawnPoint;
+                    ShotBullet(bullet, _BulletSpeed, 0);
+                    if (bullet.TryGetComponent<IReceiveTarget>(out var receiveTarget))
+                    {
+                        receiveTarget.SetTarget(spawnPoint);
+                    }
                     AutoReleaseBulletGameObject(bullet.gameObject);
                 }
 
