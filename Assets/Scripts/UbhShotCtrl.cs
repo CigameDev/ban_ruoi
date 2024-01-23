@@ -364,7 +364,7 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
     public void SetOwner(CharacterStatComponent characterStatComponent)
     {
         if (owner == characterStatComponent) return;
-        if (owner != null && owner is CharacterStatComponentAgent ownerAgent)
+        if (owner != null && owner is CharacterStatComponentAgent ownerAgent && ownerAgent.gameObject == gameObject)
         {
             ownerAgent.SetParent(characterStatComponent);
         }
