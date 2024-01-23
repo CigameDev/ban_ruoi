@@ -108,17 +108,13 @@ namespace LoogLib
 
         protected override void SaveData(LocalDataConfig cf)
         {
-            Debug.Log("Save");
             if (skipSave)
             {
-                Debug.Log("Save 1");
                 skipSave = false;
                 return;
             }
-            Debug.Log("Save 2");
             var cast = cf.dataVariable;
             ES3.Save(cf.key, cf.dataVariable.BaseValue);
-            Debug.Log("Save 3");
         }
 
         protected override void LoadData(LocalDataConfig cf)

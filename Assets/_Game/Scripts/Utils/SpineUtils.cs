@@ -1,0 +1,217 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using CogentWhir.Participle.Utilities;
+using EazyEngine.Core;
+using MoreMountains.Feedbacks;
+using Sirenix.OdinInspector;
+using Spine;
+using Spine.Unity;
+using Unity.VisualScripting;
+using UnityEditor;
+using UnityEngine;
+
+namespace SpaceShip.Utils
+{
+    public class SpineUtils : MonoBehaviour
+    {
+        public SkeletonAnimation _skeletonAnimationkeletonAnimation;
+
+        public SkeletonAnimation SkeletonAnimation
+        {
+            get
+            {
+                if (_skeletonAnimationkeletonAnimation == null)
+                {
+                    _skeletonAnimationkeletonAnimation = GetComponentInChildren<SkeletonAnimation>();
+                }
+
+                return _skeletonAnimationkeletonAnimation;
+            }
+        }
+
+
+        [Button]
+        private void ClearBoundingBox(bool del = false)
+        {
+            foreach (var box in FindChildObjectsByNameStartsWith(SkeletonAnimation.transform, "[BoundingBox]"))
+            {
+                Debug.Log($"Found {box.name}");
+                if (del)
+                {
+                    DestroyImmediate(box.gameObject);
+                }
+            }
+        }
+
+        [Button]
+        public void FindBox(string skinName, bool generateBox = false)
+        {
+            Skin skin = string.IsNullOrWhiteSpace(skinName)
+                ? SkeletonAnimation.Skeleton.Data.DefaultSkin
+                : SkeletonAnimation.Skeleton.Data.FindSkin(skinName);
+            foreach (var s in SkeletonAnimation.Skeleton.Data.Slots)
+            {
+                // Debug.Log(s.Name);
+                // Debug.Log(s.AttachmentName);
+                Slot slot = SkeletonAnimation.Skeleton.FindSlot(s.Name);
+                if (slot.Data.Name == "Shell_11" || slot.Data.BoneData.Name == "Shell_11")
+                {
+                    var stop = true;
+                }
+
+                if (!string.IsNullOrWhiteSpace(s.AttachmentName))
+                {
+                    Attachment attachment = slot != null ? skin.GetAttachment(slot.Data.Index, s.AttachmentName) : null;
+                    if (attachment is BoundingBoxAttachment box)
+                    {
+                        Debug.Log($"Slot {s} has At bone {s.BoneData.Name} attachment {attachment.Name}");
+                        if (generateBox)
+                        {
+                            var holder = SkeletonAnimation.transform.FindDeepChild(slot.Data.BoneData.Name);
+                            Debug.Log($"Found Bone GO {holder.name}");
+                            SkeletonUtility.AddBoundingBoxGameObject(null, box, slot, holder);
+                            // SkeletonUtility.AddBoundingBoxGameObject(box.Name, box, slot, parent, isTrigger);
+                        }
+                    }
+                }
+            }
+
+
+            // 	Slot slot = skeleton.FindSlot(slotName);
+            // Attachment attachment = slot != null ? skin.GetAttachment(slot.Data.Index, attachmentName) : null;
+            // if (attachment == null) {
+            // 	Debug.LogFormat("Attachment in slot '{0}' named '{1}' not found in skin '{2}'.", slotName, attachmentName, skin.Name);
+            // 	return null;
+            // }
+            //
+            // BoundingBoxAttachment box = attachment as BoundingBoxAttachment;
+        }
+
+        public MonoBehaviour templateHitboxComponent;
+
+        private void OnValidate()
+        {
+            if (templateHitboxComponent != null)
+            {
+                ((MonoBehaviour)templateHitboxComponent).enabled = false;
+            }
+        }
+
+        [Button]
+        private void SetupHitBoxEffect()
+        {
+            MonoBehaviour component = GetComponent<HitboxComponent>();
+            component.enabled = false;
+            if (templateHitboxComponent != null)
+            {
+                component = templateHitboxComponent;
+            }
+
+            if (component == null)
+            {
+                Debug.LogError("Need Setup template hixbox");
+                return;
+            }
+
+            foreach (var box in FindChildObjectsByNameStartsWith(SkeletonAnimation.transform, "[BoundingBox]"))
+            {
+                Debug.Log($"Found {box.name}");
+                if (box.name.ToLower().Contains("hit"))
+                {
+                    foreach (var c in box.gameObject.GetComponents(component.GetType()))
+                    {
+                        DestroyImmediate(c);
+                    }
+
+                    var newComp = box.gameObject.AddComponent(component.GetType()) as MonoBehaviour;
+                    EditorUtility.CopySerialized(component, newComp);
+                    newComp.enabled = true;
+                }
+            }
+        }
+
+        [Button]
+        private void ClearHitboxComponent()
+        {
+            Component component = GetComponent<HitboxComponent>();
+            if (templateHitboxComponent != null)
+            {
+                component = templateHitboxComponent;
+            }
+
+            if (component == null)
+            {
+                Debug.LogError("Need Setup template hixbox");
+                return;
+            }
+
+            foreach (var c in SkeletonAnimation.transform.GetComponentsInChildren(component.GetType()))
+            {
+                Debug.Log($"Found {c.gameObject.name}");
+                DestroyImmediate(c);
+            }
+        }
+
+        GameObject[] FindChildObjectsByNameStartsWith(Transform parent, string nameStartsWith)
+        {
+            // List to store matching child objects
+            List<GameObject> matchingChildren = new List<GameObject>();
+
+            // Iterate through each child of the parent transform
+            foreach (Transform child in parent)
+            {
+                // Check if the child's name starts with the specified string
+                if (child.name.StartsWith(nameStartsWith))
+                {
+                    // Add the matching child to the list
+                    matchingChildren.Add(child.gameObject);
+                }
+
+                // Recursively call the function for nested children
+                GameObject[] nestedMatchingChildren = FindChildObjectsByNameStartsWith(child, nameStartsWith);
+
+                // Add nested matching children to the list
+                matchingChildren.AddRange(nestedMatchingChildren);
+            }
+
+            // Convert the list to an array and return it
+            return matchingChildren.ToArray();
+        }
+    }
+
+    [FeedbackPath("Archer/Animation Play")]
+    [System.Serializable]
+    public class SetAnimationSpine : MMF_Feedback
+    {
+        [MMFInspectorGroup("Info", true, 16)] public string animName;
+        public bool isLoop;
+        public float timeScale = 1f;
+        public SkeletonAnimation skeletonAnimation;
+
+        protected override void CustomPlayFeedback(Vector3 position, float feedbacksIntensity = 1)
+        {
+            var animState = skeletonAnimation.AnimationState;
+            var actionTrack = animState.SetAnimation(0, animName, isLoop);
+            actionTrack.TimeScale = timeScale;
+        }
+    }
+    
+    [FeedbackPath("Archer/ChangeSkinSpine")]
+    [System.Serializable]
+    public class ChangeSkinSpine : MMF_Feedback
+    {
+        [MMFInspectorGroup("Info", true, 16)] public string skinName;
+        public SkeletonAnimation skeletonAnimation;
+
+        protected override void CustomPlayFeedback(Vector3 position, float feedbacksIntensity = 1)
+        {
+            // var animState = skeletonAnimation.Skeleton.Data;
+            skeletonAnimation.Skeleton.SetSkin(skinName);
+            skeletonAnimation.Skeleton.SetSlotsToSetupPose(); // 2. Make sure it refreshes.
+            skeletonAnimation.AnimationState.Apply(skeletonAnimation.Skeleton); 
+            skeletonAnimation.Update(0);
+            skeletonAnimation.LateUpdate();
+        }
+    }
+}

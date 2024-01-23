@@ -9,6 +9,18 @@ using BehaviorDesigner.Runtime;
 public class ActionChangeAnim : Action
 {
     public BossController bossController;
+    public BossController BossController
+    {
+        get
+        {
+            if (bossController == null)
+            {
+                bossController =this.GetComponent<BossController>();
+            }
+
+            return bossController;
+        }
+    }
     public SkeletonAnimation skeletonAnimation;
 
     public SkeletonAnimation SkeletonAnimation
@@ -17,7 +29,7 @@ public class ActionChangeAnim : Action
         {
             if (skeletonAnimation == null)
             {
-                skeletonAnimation = bossController?.GetComponent<EnemyController>()?.skeletonAnimation;
+                skeletonAnimation = BossController.GetComponent<EnemyController>()?.skeletonAnimation;
             }
 
             return skeletonAnimation;

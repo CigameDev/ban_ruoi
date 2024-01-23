@@ -5,6 +5,7 @@ using Sirenix.Serialization;
 using Spine.Unity;
 using System.Collections;
 using System.Collections.Generic;
+using SpaceShip.Core;
 using UnityEngine;
 using static UbhShotCtrl;
 
@@ -161,7 +162,7 @@ public class BossController : MonoBehaviour
 		{
 			animState.SetAnimation(0, $"Idle", true);
 		}
-		if (behaviorTree != null) behaviorTree.EnableBehavior();
+		// if (behaviorTree != null) behaviorTree.EnableBehavior();
 	}
 
 	public void AddPowerToAtkPartern()
@@ -337,12 +338,15 @@ public class BossController : MonoBehaviour
 		//curShotCtrl.StartShotRoutine();
 		if (behaviorTree != null)
 		{
-			var sharedPhaseId = behaviorTree.GetVariable("phaseId");
-			sharedPhaseId.SetValue(curShotCtrl.phase + 1);
-			var sharedAtkParternId = behaviorTree.GetVariable("atkParternId");
-			sharedAtkParternId.SetValue(curShotCtrl.atkParternId);
-			var sharedAtkBool = behaviorTree.GetVariable("canAtk");
-			sharedAtkBool.SetValue(true);
+			if (curShotCtrl != null)
+			{
+				var sharedPhaseId = behaviorTree.GetVariable("phaseId");
+				sharedPhaseId.SetValue(curShotCtrl.phase + 1);
+				var sharedAtkParternId = behaviorTree.GetVariable("atkParternId");
+				sharedAtkParternId.SetValue(curShotCtrl.atkParternId);
+				var sharedAtkBool = behaviorTree.GetVariable("canAtk");
+				sharedAtkBool.SetValue(true);
+			}
 		} else
 		{
 			curShotCtrl.StartShotRoutine();
@@ -352,6 +356,8 @@ public class BossController : MonoBehaviour
 
 	public void StartShot()
 	{
+		
+		SetTargetAttack();
 		if (curShotCtrl != null && !curShotCtrl.bossAtkPartern.aming)
 		{
 			curShotCtrl.allowShot = true;
@@ -362,6 +368,20 @@ public class BossController : MonoBehaviour
 			StartShotAfterAim();
 		}
 	}
+
+	private void SetTargetAttack()
+	{
+		var shareTarget = behaviorTree.GetVariable("targetPos");
+		if(shareTarget==null || curShotCtrl==null) return;
+		foreach (var shotObj in curShotCtrl._ShotList)
+		{
+			if(shotObj._ShotObj  is IReceiveTarget receiveTarget)
+			{
+				receiveTarget.SetTarget((Vector2)shareTarget.GetValue());
+			}
+		}
+	}
+	
 
 	public void StartShotAfterAim()
 	{
@@ -378,6 +398,7 @@ public class BossController : MonoBehaviour
 			//var parternObj = Instantiate(bossData.listAtkParterns[i].prefab, transform);
 			//var shotCtrl = parternObj.GetComponent<UbhShotCtrl>();
 			var atkPartern = bossData.listAtkParterns[i];
+			if(!atkPartern.IsEnable) continue;
 			var shotCtrl = listShotCtrl.Find(sCtrl => sCtrl.atkParternId == atkPartern.id && sCtrl.phase == atkPartern.phase);
 			shotCtrl.weight = bossData.listAtkParterns[i].Weight;
 			shotCtrl.phase = bossData.listAtkParterns[i].phase;
@@ -426,6 +447,7 @@ public class BossController : MonoBehaviour
 
 	public UbhShotCtrl ChooseAtkPartern()
 	{
+		if(listShotCtrls==null || listShotCtrls.Count==0) return null;
 		var totalWeight = 0;
 		foreach (UbhShotCtrl ubhShotCtrl in listShotCtrls)
 		{

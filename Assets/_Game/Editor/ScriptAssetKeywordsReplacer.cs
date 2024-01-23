@@ -28,7 +28,7 @@ namespace LoogLib.Editor
 
         public static readonly string[] notApplyFolder =
         {
-        // "LoogLib/Scripts/Common"
+        "_Game/Scripts/Plugin"
     };
 
         public static bool useScriptFolderInNameSpace = false;

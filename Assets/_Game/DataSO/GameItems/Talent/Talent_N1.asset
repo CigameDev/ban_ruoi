@@ -1,0 +1,89 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d854cd42273c4944aa77dee4350e46a, type: 3}
+  m_Name: Talent_N1
+  m_EditorClassIdentifier: 
+  ID: n1
+  Names:
+  - state: Default
+    value: 
+  Descriptions:
+  - state: Default
+    value: 
+  Icons:
+  - state: Default
+    value: {fileID: 0}
+  Models:
+  - state: Default
+    value: {fileID: 0}
+  category: {fileID: 11400000, guid: ceb6bd773b7f95f40bf3f201380d1ad4, type: 2}
+  rank: 0
+  weightInventory: 0
+  useItemControllers:
+  - rid: 5379551231374262291
+  isSpecial: 0
+  upgradeCostConfigs:
+  - itemCost: {fileID: 11400000, guid: b12edfd94f853a34c882e7ccd7be1607, type: 2}
+    amountByLevel:
+      baseUnit: 500
+      progressLevel:
+        rid: 3804253404542533642
+  - itemCost: {fileID: 11400000, guid: 8ece72f4b3c05eb4682aeaadf89226e0, type: 2}
+    amountByLevel:
+      baseUnit: 1
+      progressLevel:
+        rid: 3804253404542533643
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 3804253404542533642
+      type: {class: AddictiveLevel, ns: , asm: Assembly-CSharp}
+      data:
+        extraEachLevel:
+        - fromLevel: 2
+          value: 500
+    - rid: 3804253404542533643
+      type: {class: AddictiveLevel, ns: , asm: Assembly-CSharp}
+      data:
+        extraEachLevel:
+        - fromLevel: 2
+          value: 0
+    - rid: 5379551231374262291
+      type: {class: TalentBuffStatsEffectController, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        id: 
+        oneShotItem: 0
+        _isSingleton: 0
+        durationType: 0
+        duration: 1
+        levelMathDuration:
+          rid: -2
+        findEffectOwner:
+          rid: 5379551231374262292
+        statModifier:
+          statType: 10
+          Value: 0
+          Type: 100
+        levelStats:
+          baseUnit: 1
+          progressLevel:
+            rid: 5379551231374262293
+    - rid: 5379551231374262292
+      type: {class: FindOwnerInventoryPlane, ns: , asm: Assembly-CSharp}
+    - rid: 5379551231374262293
+      type: {class: AddictiveLevel, ns: , asm: Assembly-CSharp}
+      data:
+        extraEachLevel:
+        - fromLevel: 2
+          value: 1

@@ -1,0 +1,142 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace SpaceShip.Core
+{
+    public class CharacterStatComponentAgent : CharacterStatComponent
+    {
+        private CharacterStatComponent _parentCharacterStatComponent;
+
+        public List<StatModifier> statModifiers = new List<StatModifier>();
+
+        private Dictionary<int, CharacterStat> stats = new();
+
+        public override IAlignmentProvider alignmentProvider
+        {
+            get { return _parentCharacterStatComponent?.alignmentProvider; }
+        }
+
+        // public new IAlignmentProvider alignmentProvider
+        // {
+        //     get
+        //     {
+        //         return _parentCharacterStatComponent?.alignmentProvider;
+        //     }
+        // }
+        private void Awake()
+        {
+            var iDamager = GetComponent<IDamager>();
+            if (iDamager == null)
+            {
+                enabled = false;
+                return;
+            }
+
+            var originOwner = iDamager.GetOwner();
+
+            SetParent(originOwner);
+            iDamager.SetOwner(this);
+
+            foreach (var mod in statModifiers)
+            {
+                AddStatModRuntime(mod);
+            }
+        }
+        private void AddStatModRuntime(StatModifier mod)
+        {
+            if (!stats.ContainsKey((int)mod.statType))
+            {
+                stats.Add((int)mod.statType, new CharacterStat());
+            }
+
+            stats[(int)mod.statType].AddModifier(mod);
+        }
+        public void AddStatModified(StatModifier mod)
+        {
+            statModifiers.Add(mod);
+            AddStatModRuntime(mod);
+        }
+
+        public void RemoveStatModified(StatModifier mod)
+        {
+            statModifiers.Remove(mod);
+            if (stats.ContainsKey((int)mod.statType))
+            {
+                stats[(int)mod.statType].RemoveModifier(mod);
+            }
+        }
+
+        public void RemoveStatModified(object source)
+        {
+            for (int i = statModifiers.Count - 1; i >= 0; i--)
+            {
+                var mod = statModifiers[i];
+                if (mod.Source == source)
+                {
+                    statModifiers.RemoveAt(i);
+                    stats[(int)mod.statType].RemoveModifier(mod);
+                }
+            }
+        }
+
+        public void SetParent(CharacterStatComponent parent)
+        {
+            if (parent == this)
+            {
+                Debug.LogError("Parent CharacterStatComponentAgent should not is self");
+                return;
+            }
+
+            if (parent != null && parent.gameObject == this.gameObject)
+            {
+                Debug.LogError("Parent CharacterStatComponentAgent should not on same game object");
+            }
+
+            _parentCharacterStatComponent = parent;
+        }
+
+        public override void AddBuff(List<StatModifier> statModifiers)
+        {
+            _parentCharacterStatComponent.AddBuff(statModifiers);
+        }
+
+        public override void RemoveBuff(List<StatModifier> statModifiers)
+        {
+            _parentCharacterStatComponent.RemoveBuff(statModifiers);
+        }
+
+        public override void RemoveAllBuff(StatType statType = StatType.none)
+        {
+            _parentCharacterStatComponent.RemoveAllBuff(statType);
+        }
+
+        public override void AddBuff(StatModifier modifier)
+        {
+            _parentCharacterStatComponent.AddBuff(modifier);
+        }
+
+        public override void RemoveBuff(StatModifier modifier)
+        {
+            _parentCharacterStatComponent.RemoveBuff(modifier);
+        }
+
+        public override void EventTriggered(ActionCanSub actionTrigger)
+        {
+            _parentCharacterStatComponent.EventTriggered(actionTrigger);
+        }
+
+        public override float GetStatValue(StatType statType)
+        {
+            var value = _parentCharacterStatComponent.GetStatValue(statType);
+            if (stats.TryGetValue((int)statType, out var mod))
+            {
+                mod.baseValue = value;
+                // Debug.Log($"CharacterStatComponentAgent Alter Stats from {value} to {mod.Value}");
+                return mod.Value;
+            }
+
+            return value;
+        }
+    }
+}

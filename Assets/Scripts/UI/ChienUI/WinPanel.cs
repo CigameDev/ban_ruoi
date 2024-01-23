@@ -8,15 +8,17 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-public class WinPanel : MonoBehaviour
+public class WinPanel : PopupBase
 {
     [SerializeField] Button continueButton;
-    [SerializeField] TextMeshProUGUI waveText;
-    [SerializeField] TextMeshProUGUI chapterText;
     [SerializeField] TextMeshProUGUI levelText;
     [SerializeField] Image fillImageLevel;
     [SerializeField] PlayerDataVariable playerDataVariable;
 
+    private void OnEnable()
+    {
+        SetLevelText();
+    }
     private void Start()
     {
         playerDataVariable.ClearSaveGame();
@@ -29,6 +31,13 @@ public class WinPanel : MonoBehaviour
     }
     private void ClickContinueButton()
     {
-        SceneManager.LoadScene("HomeScene");
+        SceneManager.LoadScene(GameConst.HOMESCENE);
+    }
+
+    private void SetLevelText()
+    {
+        int value = UIManager.Instance.genEnemy_Left.level + 1;
+        levelText.text = string.Empty + value;
+        fillImageLevel.fillAmount = value * 1.0f / GameConst.ALL_LEVEL;
     }
 }

@@ -35,6 +35,8 @@ public class BossAtkPartern
     [Range(0, 100)]
     public float hpMul;
     public float dmgMul;
+    public bool disable;
+    public bool IsEnable => !disable;
 }
 
 [Serializable] 

@@ -17,6 +17,11 @@ public class StatModifier
 		Source = source;
 		statType = sType;
 	}
+
+	public StatModifier Clone()
+	{
+		return new StatModifier(Value,Type,statType,null);
+	}
 }
 
 public enum StatModType
@@ -24,4 +29,5 @@ public enum StatModType
 	Flat = 100,
 	PercentAdd = 200,
 	PercentMult = 300,
+	Fixed = 400,
 }

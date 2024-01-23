@@ -139,6 +139,12 @@ public class TrapBase : BaseEnemy, ICharacter, IDamager
         return characterStats;
     }
 
+    public void SetOwner(CharacterStatComponent characterStatComponent)
+    {
+        characterStats = characterStatComponent;
+        // Debug.LogError("Trap should not has owner");
+    }
+
     private void Frozen(CharacterStatComponent source, Vector3 pos)
     {
         canMove = false;
