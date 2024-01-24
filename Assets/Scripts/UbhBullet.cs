@@ -16,6 +16,7 @@ using Random = UnityEngine.Random;
 
 public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
 {
+    [Header("Main Bullet for Main Recycle")]
     public UbhBullet mainBullet;
     public bool allowRecycle = true;
     public float dmgMultiply = 1f;
@@ -376,7 +377,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
             DealDamageTarget(bulletTarget);
         }
 
-        if (noLife) bulletLife = 1;
+        if (noLife || isDamageOverTime) bulletLife = 1;
         if (bulletLife <= 0)
         {
             UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(gameObject);
@@ -423,7 +424,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
             if (charStats != null)
             {
                 var damageResult = DamageCalculator.DamageCalculation(owner, charStats);
-                // Debug.Log($"Deal damage over time {damageResult.damageAmount}");
+                Debug.Log($"Deal damage over time {damageResult.damageAmount}");
                 var healthManager = charStats.GetComponent<HealthManager>();
                 if (healthManager != null)
                 {

@@ -17,7 +17,7 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
     {
         public UbhBaseShot _ShotObj;
 
-        [MinValue(0.02f)] public float _AfterDelay;
+        public float _AfterDelay;
 
         public bool isEnable = true;
     }
@@ -44,6 +44,7 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
 
     public BossAtkPartern bossAtkPartern;
     public bool allowShot;
+    public bool alwaysShot;
 
     public bool AllowShot
     {
@@ -175,7 +176,7 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
             }
         }
 
-        bool enableDelay = false;
+        bool enableDelay = true;
         for (int j = 0; j < _ShotList.Count; j++)
         {
             if (0f < _ShotList[j]._AfterDelay && _ShotList[j].isEnable)
@@ -185,7 +186,13 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
             }
         }
 
-        if (!enableShot || !enableDelay)
+        float extraCd = 0f;
+        if (!enableDelay)
+        {
+            extraCd = 0.02f;
+        }
+        // if (!enableShot || !enableDelay)
+        if (!enableShot)
         {
             if (!enableShot)
             {
@@ -223,7 +230,7 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
                     }
 
                     tmpShotInfoList[nowIndex]._ShotObj.SetShotCtrl(this);
-                    if (!allowShot && bossAtkPartern != null && atkParternId > 0 && !bossAtkPartern.aming)
+                    if (!alwaysShot && !allowShot && bossAtkPartern != null && atkParternId > 0 && !bossAtkPartern.aming)
                     {
                         if (nowIndex == 0)
                             MessageDispatcher.SendMessage(this, EventsMessages.ON_BOSS_PRE_SHOOTING, bossAtkPartern,
@@ -278,6 +285,10 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
                 }
             }
 
+            if (extraCd > 0)
+            {
+                yield return new WaitForSeconds(extraCd);
+            }
             _Shooting = false;
         }
     }
