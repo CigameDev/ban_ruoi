@@ -89,7 +89,6 @@ namespace EazyEngine.UI
             }
         }
         
-        [Button]
         public void close()
         {
             onStartCloseEvent.Invoke();
@@ -116,6 +115,13 @@ namespace EazyEngine.UI
             {
                 gameObject.SetActive(false);
             }
+        }
+
+
+        [Button]
+        private void ResetTween()
+        {
+            localTweenShow.normalizedTime = 0f;
         }
         public void close(bool imediately)
         {

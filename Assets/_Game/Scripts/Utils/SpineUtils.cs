@@ -7,6 +7,7 @@ using MoreMountains.Feedbacks;
 using Sirenix.OdinInspector;
 using Spine;
 using Spine.Unity;
+using Spine.Unity.Examples;
 using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
@@ -188,10 +189,24 @@ namespace SpaceShip.Utils
         public bool isLoop;
         public float timeScale = 1f;
         public SkeletonAnimation skeletonAnimation;
+        public Transform lookUpTransform;
+
+        public SkeletonAnimation SkeletonAnimation
+        {
+            get
+            {
+                if (skeletonAnimation == null)
+                {
+                    skeletonAnimation = lookUpTransform.GetComponentInChildren<SkeletonAnimation>();
+                }
+
+                return skeletonAnimation;
+            }
+        }
 
         protected override void CustomPlayFeedback(Vector3 position, float feedbacksIntensity = 1)
         {
-            var animState = skeletonAnimation.AnimationState;
+            var animState = SkeletonAnimation.AnimationState;
             var actionTrack = animState.SetAnimation(0, animName, isLoop);
             actionTrack.TimeScale = timeScale;
         }
@@ -203,15 +218,55 @@ namespace SpaceShip.Utils
     {
         [MMFInspectorGroup("Info", true, 16)] public string skinName;
         public SkeletonAnimation skeletonAnimation;
+        public Transform lookUpTransform;
 
+        public SkeletonAnimation SkeletonAnimation
+        {
+            get
+            {
+                if (skeletonAnimation == null)
+                {
+                    skeletonAnimation = lookUpTransform.GetComponentInChildren<SkeletonAnimation>();
+                }
+
+                return skeletonAnimation;
+            }
+        }
         protected override void CustomPlayFeedback(Vector3 position, float feedbacksIntensity = 1)
         {
             // var animState = skeletonAnimation.Skeleton.Data;
-            skeletonAnimation.Skeleton.SetSkin(skinName);
-            skeletonAnimation.Skeleton.SetSlotsToSetupPose(); // 2. Make sure it refreshes.
-            skeletonAnimation.AnimationState.Apply(skeletonAnimation.Skeleton); 
-            skeletonAnimation.Update(0);
-            skeletonAnimation.LateUpdate();
+            SkeletonAnimation.Skeleton.SetSkin(skinName);
+            SkeletonAnimation.Skeleton.SetSlotsToSetupPose(); // 2. Make sure it refreshes.
+            SkeletonAnimation.AnimationState.Apply(skeletonAnimation.Skeleton); 
+            SkeletonAnimation.Update(0);
+            SkeletonAnimation.LateUpdate();
+        }
+    }
+    
+    [FeedbackPath("Archer/ChangeSpineGhostState")]
+    [System.Serializable]
+    public class ChangeSpineGhostState : MMF_Feedback
+    {
+        [MMFInspectorGroup("Info", true, 16)] 
+        public bool state;
+        public SkeletonGhost skeletonGhost;
+        public Transform lookUpTransform;
+
+        public SkeletonGhost SkeletonGhost
+        {
+            get
+            {
+                if (skeletonGhost == null)
+                {
+                    skeletonGhost = lookUpTransform.GetComponentInChildren<SkeletonGhost>();
+                }
+
+                return skeletonGhost;
+            }
+        }
+        protected override void CustomPlayFeedback(Vector3 position, float feedbacksIntensity = 1)
+        {
+            SkeletonGhost.enabled = state;
         }
     }
 }

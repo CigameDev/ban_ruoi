@@ -8,8 +8,8 @@ namespace SpaceShip.Core
     {
         public string debugId;
         [SerializeReference] public ISelectPosition selectTargetPosition;
-
-
+        
+        
         public float offsetForward = 0f;
         public float stopLaser = 0.5f;
         public GameObject prefabAim;
@@ -92,11 +92,7 @@ namespace SpaceShip.Core
                     // yield return new WaitForSeconds(stopLaser);
                 }
                 yield return new WaitForSeconds(stopLaser);
-                foreach (var laser in activeLaser)
-                {
-                    laser.Reset();
-                    laser.gameObject.SetActive(value: false);
-                }
+                ForceStopLaser();
 
                 FinishedShot();
                 if (bossAtkPartern != null && bossAtkPartern.offTime > 0)
@@ -106,6 +102,23 @@ namespace SpaceShip.Core
 
                 TriggerCallback();
             }
+        }
+
+        protected override void OnDisable()
+        {
+            base.OnDisable();
+            StopAllCoroutines();
+        }
+
+        public void ForceStopLaser()
+        {
+            foreach (var laser in activeLaser)
+            {
+                laser.Reset();
+                laser.gameObject.SetActive(value: false);
+            }
+            FinishedShot();
+            TriggerCallback();
         }
 
         public void UpdateSelectTargetPattern(ISelectPosition _selectPosition)

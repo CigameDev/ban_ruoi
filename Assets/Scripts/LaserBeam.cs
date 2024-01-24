@@ -75,7 +75,10 @@ public class LaserBeam : MonoBehaviour
 
     public float laserWidthSize = 0.6f;
     public float cooldownHit = 0.5f;
-
+    public float warmupTime = 0f;
+    private float _currentWarmUp = 0f;
+    public float NormalizeWarmUp =>   Mathf.Min(1, warmupTime <= 0 ? 1 : _currentWarmUp / warmupTime);
+    public Transform lengthLaserCtrl;
     private void Start()
     {
         AppySettings();
@@ -93,6 +96,16 @@ public class LaserBeam : MonoBehaviour
         _bullet = GetComponent<UbhBullet>();
         isEnemy = base.transform.parent.tag.Equals("Enemy");
         isPlayer = base.transform.parent.tag.Equals("Player");
+    }
+
+    private void OnEnable()
+    {
+        _currentWarmUp = 0f;
+        if (lengthLaserCtrl)
+        {
+            //expect control by y scale
+            lengthLaserCtrl.localScale = new Vector3(1,NormalizeWarmUp,1);
+        }
     }
 
     public void actvieLaser()
@@ -127,7 +140,13 @@ public class LaserBeam : MonoBehaviour
         FireLaser();
         if (laserOn)
         {
-            float distance = maxLaserSize;
+            _currentWarmUp += Time.deltaTime;
+            float distance = maxLaserSize * NormalizeWarmUp;
+            if (lengthLaserCtrl)
+            {
+                //expect control by y scale
+                lengthLaserCtrl.localScale = new Vector3(1,NormalizeWarmUp,1);
+            }
             direction = default(Vector2);
             if (isEnemy)
             {
@@ -198,9 +217,9 @@ public class LaserBeam : MonoBehaviour
                         if (hit.collider.tag.Equals("Player"))
                         {
                             // PlaneController.Instance.OnHit(power);
-                            if (hitDuration >= 0.1)
-							{
-								hitDuration = 0;
+       //                      if (hitDuration >= 0.1)
+							// {
+							// 	hitDuration = 0;
 								var damageResult = DamageCalculator.DamageCalculation(owner, hit.collider.gameObject.GetComponent<CharacterStatComponent>());
 								var healthManager = hit.collider.GetComponent<HealthManager>();
 								if (healthManager != null)
@@ -208,7 +227,7 @@ public class LaserBeam : MonoBehaviour
 									healthManager.TakeDamage(damageResult.damageAmount, transform.position, owner.alignmentProvider, damageResult);
 								}
 								// listHit.Add(PlaneController.Instance.gameObject.GetInstanceID());
-							}
+							// }
                         }
                         else if (hit.collider.tag.Equals("Enemy"))
                         {
@@ -426,5 +445,20 @@ public class LaserBeam : MonoBehaviour
         {
             owner = characterStatComponent;
         }
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        Gizmos.color=Color.red;
+        var center = transform.position;
+        var centerLeft = transform.position + -transform.right * laserWidthSize;
+        var centerRight = transform.position + transform.right * laserWidthSize;
+        var farLeft = centerLeft + transform.up * maxLaserSize;
+        var farRight = centerRight + transform.up * maxLaserSize;
+        
+        Gizmos.DrawLine(centerLeft,centerRight);
+        Gizmos.DrawLine(centerLeft,farLeft);
+        Gizmos.DrawLine(centerRight,farRight);  
+        Gizmos.DrawLine(farLeft,farRight);
     }
 }
