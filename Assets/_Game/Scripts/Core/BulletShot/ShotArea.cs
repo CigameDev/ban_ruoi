@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace SpaceShip.Core
 {
@@ -18,6 +19,8 @@ namespace SpaceShip.Core
         public float ratioSceneHeightSize = 1f;
         public Vector2 normalizePos = new Vector2(0.5f, 0.5f);
         public bool centerPlayer = false;
+        [Header("If Vector zero inherit shot rotation")]
+        public Vector3 bulletRotation = Vector2.up;
 
         protected override void Awake()
         {
@@ -92,9 +95,14 @@ namespace SpaceShip.Core
                         Random.Range(-ratioSceneWidthSize * dimWidthHalf,ratioSceneWidthSize * dimWidthHalf),
                         Random.Range(-ratioSceneHeightSize * dimHeightHalf,ratioSceneHeightSize * dimHeightHalf)
                         );
-                    
 
-                    UbhBullet bullet = GetBullet(spawnPoint, Quaternion.identity);
+                    var rotation = bulletRotation;
+                    if (rotation == Vector3.zero)
+                    {
+                        rotation = transform.rotation.eulerAngles;
+                    }
+                    
+                    UbhBullet bullet = GetBullet(spawnPoint, Quaternion.Euler(rotation));
                     if (bullet.TryGetComponent(out EnemyController enemy) && bossAtkPartern != null &&
                         bossAtkPartern.id > 0)
                     {
@@ -109,7 +117,7 @@ namespace SpaceShip.Core
                     }
 
                     // _Angle = GetZangleFromTwoPosition(spawnPoint, _TargetTransform.position);
-                    ShotBullet(bullet, _BulletSpeed, 0);
+                    ShotBullet(bullet, _BulletSpeed, rotation.z);
                     if (bullet.TryGetComponent<IReceiveTarget>(out var receiveTarget))
                     {
                         receiveTarget.SetTarget(spawnPoint);
