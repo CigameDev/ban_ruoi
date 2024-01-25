@@ -97,6 +97,7 @@ GameObject:
   - component: {fileID: 1867950209733115807}
   - component: {fileID: 5201370198499421685}
   - component: {fileID: 7993666572580179902}
+  - component: {fileID: 6082987995303523993}
   m_Layer: 2
   m_Name: bullet_B002_12 2
   m_TagString: EnemyBullet
@@ -237,3 +238,22 @@ MonoBehaviour:
   _angle: 0
   startPos: {x: 0, y: 0, z: 0}
   bulletTrajectory: {fileID: 11400000, guid: f2944ee624efaca4fade9327e8a695a8, type: 2}
+--- !u!114 &6082987995303523993
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6502840843654095917}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2180f98c0e1a8ef448aa01225a6ee9e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  statSettings: {fileID: 11400000, guid: 43e5523363e7368458da3d6dfa2843e5, type: 2}
+  alignment:
+    unityObjectReference: {fileID: 0}
+  statModifiers:
+  - statType: 10
+    Value: 0.25
+    Type: 400
