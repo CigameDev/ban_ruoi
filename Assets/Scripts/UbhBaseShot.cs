@@ -288,7 +288,7 @@ public abstract class UbhBaseShot : UbhMonoBehaviour,IDamager
     {
         LoadOwner();
         if(owner == characterStatComponent) return;
-        if (owner != null && owner is CharacterStatComponentAgent ownerAgent)
+        if (owner != null && owner is CharacterStatComponentAgent ownerAgent && ownerAgent.gameObject == gameObject)
         {
             ownerAgent.SetParent(characterStatComponent);
         }

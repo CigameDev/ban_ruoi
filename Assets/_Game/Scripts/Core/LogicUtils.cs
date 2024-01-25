@@ -50,6 +50,32 @@ namespace SpaceShip.Core
 
 			return null;
 		}
+		
+		public static GameObject[] FindChildObjectsByNameStartsWith(Transform parent, string nameStartsWith)
+		{
+			// List to store matching child objects
+			List<GameObject> matchingChildren = new List<GameObject>();
+
+			// Iterate through each child of the parent transform
+			foreach (Transform child in parent)
+			{
+				// Check if the child's name starts with the specified string
+				if (child.name.StartsWith(nameStartsWith))
+				{
+					// Add the matching child to the list
+					matchingChildren.Add(child.gameObject);
+				}
+
+				// Recursively call the function for nested children
+				GameObject[] nestedMatchingChildren = FindChildObjectsByNameStartsWith(child, nameStartsWith);
+
+				// Add nested matching children to the list
+				matchingChildren.AddRange(nestedMatchingChildren);
+			}
+
+			// Convert the list to an array and return it
+			return matchingChildren.ToArray();
+		}
 	}
 	
 }
