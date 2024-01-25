@@ -64,6 +64,11 @@ namespace SpaceShip.Core
             this.memoryPos = memoryPos;
         }
 
+        public void SetTargetV2(Vector2 memoryPos)
+        {
+            this.memoryPos = memoryPos;
+        }
+
         public void SetTargetTransform(ISupplyPosition target)
         {
             SetTarget(target.GetPosition());

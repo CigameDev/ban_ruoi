@@ -55,6 +55,10 @@ public class UbhWavingNwayShot : UbhBaseShot
 						yield return StartCoroutine(UbhUtil.WaitForSeconds(_NextLineDelay));
 					}
 				}
+				if (!ShotCtrl.allowShot)
+				{
+					break;
+				}
 				UbhBullet bullet = GetBullet(base.transform.position, base.transform.rotation);
 				if (bullet == null)
 				{

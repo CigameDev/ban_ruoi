@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 using Action = BehaviorDesigner.Runtime.Tasks.Action;
 
 namespace SpaceShip.Core
@@ -11,7 +12,6 @@ namespace SpaceShip.Core
 	{
 		[SerializeReference]
 		public Action behaviorAction;
-
 		private bool update;
 
 		private void Update()

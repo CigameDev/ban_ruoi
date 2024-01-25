@@ -15,21 +15,23 @@ namespace EazyEngine.UI
         int GetIndex();
         bool BlockHere();
     }
+
     public class UIElement : MonoBehaviour, ISerializationCallbackReceiver, IBackBehaviour
     {
         public TweenAsset tweenShow;
         public TweenAsset tweenClose;
         public TweenAsset tweenActive;
         public UnityEvent onStartCloseEvent, onStartShow, onCompleteShow;
-        [NonSerialized]
-        public AnimationInfo cacheShowAnim, cacheShowClose;
+        [NonSerialized] public AnimationInfo cacheShowAnim, cacheShowClose;
 
         public TweenPlayer localTweenShow;
         public TweenPlayer localTweenHide;
+
         public void showRelative()
         {
             show(false);
         }
+
         public void hideRelative()
         {
             close(false);
@@ -46,11 +48,13 @@ namespace EazyEngine.UI
                 close();
             }
         }
+
         [Button]
         public void show()
         {
             show(false);
         }
+
         public void show(bool imediately)
         {
             onStartShow?.Invoke();
@@ -88,20 +92,22 @@ namespace EazyEngine.UI
                 }
             }
         }
-        
+
         public void close()
         {
             onStartCloseEvent.Invoke();
             if (tweenClose)
             {
-                TweenBehavior.Instance.pushAnimation(cacheShowClose ?? (cacheShowClose = (AnimationInfo)SerializationUtility.CreateCopy(tweenClose._animation)), gameObject);
+                TweenBehavior.Instance.pushAnimation(
+                    cacheShowClose ?? (cacheShowClose =
+                        (AnimationInfo)SerializationUtility.CreateCopy(tweenClose._animation)), gameObject);
             }
             else if (tweenShow)
             {
                 TweenBehavior.Instance.pushAnimation(
                     cacheShowAnim ?? (cacheShowAnim =
-                        (AnimationInfo)SerializationUtility.CreateCopy(tweenShow._animation)), gameObject, PlayDirection.Back);
-
+                        (AnimationInfo)SerializationUtility.CreateCopy(tweenShow._animation)), gameObject,
+                    PlayDirection.Back);
             }
             else if (localTweenHide)
             {
@@ -123,16 +129,15 @@ namespace EazyEngine.UI
         {
             localTweenShow.normalizedTime = 0f;
         }
+
         public void close(bool imediately)
         {
-
             if (imediately)
             {
                 if (tweenShow)
                 {
                     cacheShowAnim.normalizedTime = 0;
                     cacheShowAnim._onBackArrived?.Invoke();
-
                 }
                 else if (localTweenShow)
                 {
@@ -141,7 +146,8 @@ namespace EazyEngine.UI
                 }
                 else
                 {
-                    gameObject.SetActive(false);
+                    if (gameObject.activeSelf)
+                        gameObject.SetActive(false);
                 }
             }
         }
@@ -161,26 +167,19 @@ namespace EazyEngine.UI
                     {
                         cacheShowAnim._onBackArrived = new UnityEvent();
                     }
-                    cacheShowAnim._onBackArrived.AddListener(() =>
-                    {
-                        gameObject.SetActive(false);
-                    });
-                }
 
+                    cacheShowAnim._onBackArrived.AddListener(() => { gameObject.SetActive(false); });
+                }
             }
             else if (localTweenShow)
             {
-                localTweenShow.onBackArrived += () =>
-                {
-                    gameObject.SetActive(false);
-                };
+                localTweenShow.onBackArrived += () => { gameObject.SetActive(false); };
             }
-
         }
 
         public bool RegisterOnBack;
-        [ShowIf("RegisterOnBack")]
-        public int indexLayer;
+        [ShowIf("RegisterOnBack")] public int indexLayer;
+
         public void OnBack()
         {
             if (RegisterOnBack)
@@ -221,4 +220,3 @@ namespace EazyEngine.UI
         }
     }
 }
-

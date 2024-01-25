@@ -75,6 +75,9 @@ public class LaserBeam : MonoBehaviour
 
     public float laserWidthSize = 0.6f;
     public float cooldownHit = 0.5f;
+
+    public GameObject _laserBeam;
+
     public float warmupTime = 0f;
     private float _currentWarmUp = 0f;
     public float NormalizeWarmUp =>   Mathf.Min(1, warmupTime <= 0 ? 1 : _currentWarmUp / warmupTime);
@@ -126,7 +129,7 @@ public class LaserBeam : MonoBehaviour
     {
         if (isEnemy)
         {
-            theAnimator.SetBool("startLaser", value: false);
+            theAnimator?.SetBool("startLaser", value: false);
             laserOn = false;
         }
 
@@ -137,16 +140,17 @@ public class LaserBeam : MonoBehaviour
     }
     private void Update()
     {
+        _currentWarmUp += Time.deltaTime;
+        if (lengthLaserCtrl)
+        {
+            Debug.Log($"Laser Scale {NormalizeWarmUp}");
+            //expect control by y scale
+            lengthLaserCtrl.localScale = new Vector3(1,NormalizeWarmUp,1);
+        }
         FireLaser();
         if (laserOn)
         {
-            _currentWarmUp += Time.deltaTime;
             float distance = maxLaserSize * NormalizeWarmUp;
-            if (lengthLaserCtrl)
-            {
-                //expect control by y scale
-                lengthLaserCtrl.localScale = new Vector3(1,NormalizeWarmUp,1);
-            }
             direction = default(Vector2);
             if (isEnemy)
             {
@@ -184,6 +188,10 @@ public class LaserBeam : MonoBehaviour
                 meltParticle.transform.parent = base.transform;
             }
 
+            if(_laserBeam != null)
+            {
+                _laserBeam.gameObject.SetActive(true);
+            }
             for (var i = 0; i < hits.Length; i++)
             {
                 var hit = hits[i];
@@ -258,7 +266,10 @@ public class LaserBeam : MonoBehaviour
                         lineRenderer.SetPosition(0, rayBeginPos.position);
                         lineRenderer.SetPosition(1, v);
                     }
-
+                    if (_laserBeam != null)
+                    {
+                        _laserBeam.gameObject.SetActive(false);
+                    }
                     laserNotColGlow();
                 }
             }
@@ -301,7 +312,7 @@ public class LaserBeam : MonoBehaviour
 
     private void FireLaser()
     {
-        if (canFire)
+        if (canFire && _bullet != null)
         {
             theAnimator.SetBool("startLaser", value: true);
             canFire = false;
@@ -451,10 +462,11 @@ public class LaserBeam : MonoBehaviour
     {
         Gizmos.color=Color.red;
         var center = transform.position;
-        var centerLeft = transform.position + -transform.right * laserWidthSize;
-        var centerRight = transform.position + transform.right * laserWidthSize;
-        var farLeft = centerLeft + transform.up * maxLaserSize;
-        var farRight = centerRight + transform.up * maxLaserSize;
+        var centerLeft = transform.position + -transform.right * laserWidthSize/2f;
+        var centerRight = transform.position + transform.right * laserWidthSize/2f;
+        var laserSize = (Application.isPlaying ? NormalizeWarmUp : 1) * maxLaserSize;
+        var farLeft = centerLeft + transform.up * laserSize;
+        var farRight = centerRight + transform.up * laserSize;
         
         Gizmos.DrawLine(centerLeft,centerRight);
         Gizmos.DrawLine(centerLeft,farLeft);
