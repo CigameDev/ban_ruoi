@@ -1,3 +1,4 @@
+using Sirenix.Serialization;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -83,7 +84,7 @@ namespace Game02ToolEditor
         public void DuplicateMap(MapData sampleMapData)
         {
             var lastId = !string.IsNullOrEmpty(_maps.curMapId.ToString()) ? _maps.curMapId : -1;
-            var map = new MapData(++lastId, sampleMapData.waveIds);
+            var map = new MapData(++lastId, (List<int>)SerializationUtility.CreateCopy(sampleMapData.waveIds));
             var mapItemObj = Instantiate(mapItemPrefab, mapContainer);
             mapItemObj.gameObject.SetActive(true);
             mapItemObj.transform.SetSiblingIndex(0);

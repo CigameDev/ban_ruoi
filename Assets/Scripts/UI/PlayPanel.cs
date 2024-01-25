@@ -103,7 +103,12 @@ public class PlayPanel : MonoBehaviour
     {
         GameManager.Instance.countWavePass++;
         int indexCurMap = DataPlayer.alldata.mapCurrent;
-        if(GameManager.Instance.countWavePass > DataPlayer.alldata.listWavePassed[indexCurMap -1])
+        if (DataPlayer.alldata.listWavePassed.Count == 0)
+        {
+            DataPlayer.AddValueListWavePassed(0);
+        }
+        
+        if (GameManager.Instance.countWavePass > DataPlayer.alldata.listWavePassed[indexCurMap -1])
         {
             DataPlayer.SetListWavePassed(indexCurMap - 1,GameManager.Instance.countWavePass);
         }    
