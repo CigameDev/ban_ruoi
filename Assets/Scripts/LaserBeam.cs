@@ -76,6 +76,8 @@ public class LaserBeam : MonoBehaviour
     public float laserWidthSize = 0.6f;
     public float cooldownHit = 0.5f;
 
+    public GameObject _laserBeam;
+
     private void Start()
     {
         AppySettings();
@@ -113,7 +115,7 @@ public class LaserBeam : MonoBehaviour
     {
         if (isEnemy)
         {
-            theAnimator.SetBool("startLaser", value: false);
+            theAnimator?.SetBool("startLaser", value: false);
             laserOn = false;
         }
 
@@ -165,6 +167,10 @@ public class LaserBeam : MonoBehaviour
                 meltParticle.transform.parent = base.transform;
             }
 
+            if(_laserBeam != null)
+            {
+                _laserBeam.gameObject.SetActive(true);
+            }
             for (var i = 0; i < hits.Length; i++)
             {
                 var hit = hits[i];
@@ -239,7 +245,10 @@ public class LaserBeam : MonoBehaviour
                         lineRenderer.SetPosition(0, rayBeginPos.position);
                         lineRenderer.SetPosition(1, v);
                     }
-
+                    if (_laserBeam != null)
+                    {
+                        _laserBeam.gameObject.SetActive(false);
+                    }
                     laserNotColGlow();
                 }
             }
@@ -282,7 +291,7 @@ public class LaserBeam : MonoBehaviour
 
     private void FireLaser()
     {
-        if (canFire)
+        if (canFire && _bullet != null)
         {
             theAnimator.SetBool("startLaser", value: true);
             canFire = false;

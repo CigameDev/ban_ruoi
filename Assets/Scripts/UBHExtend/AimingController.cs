@@ -29,10 +29,17 @@ public class AimingController : MonoBehaviour
     private void OnDisable()
     {
         animator.enabled = false;
+        aimingLine.SetActive(false);
+        aimingReflect.SetActive(false);
         MessageDispatcher.RemoveListener(EventsMessages.AIMING_LINE_START_BLINK, EnableBlink);
     }
 
     public void EnableBlink(IMessage msg)
+    {
+        animator.enabled = true;
+    }
+
+    public void EnableBlink()
     {
         animator.enabled = true;
     }

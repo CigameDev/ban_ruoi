@@ -66,7 +66,7 @@ public class HitboxComponent : MonoBehaviour
         else
         {
             nameHitbox = nameObject;
-            Debug.LogError("Xem lai ten cua Object,sai o dau do");
+            //Debug.LogError("Xem lai ten cua Object,sai o dau do");
         }    
     }    
     private void SetUpMaterial()

@@ -249,7 +249,7 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
                     yield return StartCoroutine(UbhUtil.WaitForSeconds(atkSpeed));
                     if (muzzleVfx != null)
                     {
-                        muzzleVfx.Spawn(muzzleSpawnPos, muzzleSpawnPos.position);
+                        muzzleVfx.Spawn(muzzleSpawnPos, muzzleSpawnPos.position, muzzleVfx.transform.rotation);
                     }
                 }
 

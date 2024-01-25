@@ -93,7 +93,9 @@ MeshRenderer:
   m_RayTraceProcedural: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
-  m_Materials: []
+  m_Materials:
+  - {fileID: 2100000, guid: 9fe634051c51d9d4d88cc80f4960e481, type: 2}
+  - {fileID: 2100000, guid: 1f96cbe9d58c174438685186d558bb55, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -2914,6 +2916,8 @@ MonoBehaviour:
   weaponEffect: 0
   owner: {fileID: 0}
   hideLineRenderer: 1
+  laserWidthSize: 0.6
+  cooldownHit: 0.5
 --- !u!120 &7565800788132217759
 LineRenderer:
   m_ObjectHideFlags: 0
