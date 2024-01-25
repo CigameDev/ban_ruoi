@@ -137,16 +137,17 @@ public class LaserBeam : MonoBehaviour
     }
     private void Update()
     {
+        _currentWarmUp += Time.deltaTime;
+        if (lengthLaserCtrl)
+        {
+            Debug.Log($"Laser Scale {NormalizeWarmUp}");
+            //expect control by y scale
+            lengthLaserCtrl.localScale = new Vector3(1,NormalizeWarmUp,1);
+        }
         FireLaser();
         if (laserOn)
         {
-            _currentWarmUp += Time.deltaTime;
             float distance = maxLaserSize * NormalizeWarmUp;
-            if (lengthLaserCtrl)
-            {
-                //expect control by y scale
-                lengthLaserCtrl.localScale = new Vector3(1,NormalizeWarmUp,1);
-            }
             direction = default(Vector2);
             if (isEnemy)
             {
@@ -451,10 +452,11 @@ public class LaserBeam : MonoBehaviour
     {
         Gizmos.color=Color.red;
         var center = transform.position;
-        var centerLeft = transform.position + -transform.right * laserWidthSize;
-        var centerRight = transform.position + transform.right * laserWidthSize;
-        var farLeft = centerLeft + transform.up * maxLaserSize;
-        var farRight = centerRight + transform.up * maxLaserSize;
+        var centerLeft = transform.position + -transform.right * laserWidthSize/2f;
+        var centerRight = transform.position + transform.right * laserWidthSize/2f;
+        var laserSize = (Application.isPlaying ? NormalizeWarmUp : 1) * maxLaserSize;
+        var farLeft = centerLeft + transform.up * laserSize;
+        var farRight = centerRight + transform.up * laserSize;
         
         Gizmos.DrawLine(centerLeft,centerRight);
         Gizmos.DrawLine(centerLeft,farLeft);

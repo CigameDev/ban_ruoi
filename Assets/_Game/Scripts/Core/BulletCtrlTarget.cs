@@ -71,7 +71,7 @@ namespace SpaceShip.Core
         {
             isArrived = false;
             target = memoryPos;
-            Debug.Log("MonoBehaviorEventUtils SetTarget");
+            // Debug.Log("MonoBehaviorEventUtils SetTarget");
             OnStartMove();
             // transform.DOMove(target, speed);
             StartCoroutine(WaitForArrived());
