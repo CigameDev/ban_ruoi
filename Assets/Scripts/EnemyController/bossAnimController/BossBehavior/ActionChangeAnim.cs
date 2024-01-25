@@ -61,6 +61,7 @@ public class ActionChangeAnim : Action
             isAnimFinish = true;
             return;
         }
+        animName = string.Format(animName, phaseId);
         var listAnimations = SkeletonAnimation.skeleton.Data.Animations;
         var anim = listAnimations.Find(a => a.Name.Contains(animName));
 
