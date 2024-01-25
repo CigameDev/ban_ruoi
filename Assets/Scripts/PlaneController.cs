@@ -615,7 +615,8 @@ public void OnHit(DamageCalculator.DamageResult damageResult)
 
     public void OnHited(DamageCalculator.DamageResult damageResult)
     {
-		if (!isShield)
+        Debug.Log($"hit {damageResult.damageAmount}");
+        if (!isShield)
 		{
 			anim.SetTrigger("isDamage");
 			base.gameObject.GetComponent<ShakeCamera>().Shake(0.1f, 0.1f);
