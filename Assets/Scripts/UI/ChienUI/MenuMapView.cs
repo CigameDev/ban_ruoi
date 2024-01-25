@@ -24,6 +24,9 @@ public class MenuMapView : PopupBase
     [SerializeField] Transform rewardReceivedTf;
     [SerializeField] Transform abilityUnlockTf;
     [SerializeField] Transform selectButtonTf;
+    [SerializeField] Image iconMapPrefab;
+    [SerializeField] Transform parrentIconMap;
+    [SerializeField] ListSpriteMap listSpriteMap;
 
     [Header("TextMesh")]
     [SerializeField] TextMeshProUGUI nameMap;
@@ -45,6 +48,8 @@ public class MenuMapView : PopupBase
         base.Awake();
         simpleScrollSnap = GetComponentInChildren<SimpleScrollSnap>();
         listMapData = MapManager.Instance.GetMaps().maps;
+
+        SpawnIconMap();
     }
     private void OnEnable()
     {
@@ -53,17 +58,17 @@ public class MenuMapView : PopupBase
         
         localizeDes.SetTerm(GameConst.MAP_DES + homeView.CurrentMap);
         SetNameMap(homeView.CurrentMap);
-        if(DataPlayer.alldata.listWavePassed.Count == 0)
+       
+
+
+        if (homeView.CurrentMap < DataPlayer.alldata.mapUnlocked)
         {
-            for(int i =0; i< GameConst.ALL_MAP;i++)
-            {
-                DataPlayer.AddValueListWavePassed(0);
-            }
-            
+            paramWavePassed.SetParameterValue(GameConst.WAVE_PASSED, listMapData[homeView.CurrentMap - 1].waveIds.Count.ToString());
         }
-
-        paramWavePassed.SetParameterValue(GameConst.WAVE_PASSED, DataPlayer.alldata.listWavePassed[homeView.CurrentMap - 1].ToString());
-
+        else if (homeView.CurrentMap == DataPlayer.alldata.mapUnlocked)
+        {
+            paramWavePassed.SetParameterValue(GameConst.WAVE_PASSED, DataPlayer.alldata.wavePassed.ToString());
+        }
 
         paramWavePassed.SetParameterValue(GameConst.NUMBER_WAVE, listMapData[homeView.CurrentMap -1].waveIds.Count.ToString());
 
@@ -119,7 +124,16 @@ public class MenuMapView : PopupBase
         idPanelCentered = arg0;
         SetNameMap(arg0 + 1);
         localizeDes.SetTerm(GameConst.MAP_DES + (arg0+1));
-        paramWavePassed.SetParameterValue(GameConst.WAVE_PASSED, DataPlayer.alldata.listWavePassed[arg0].ToString());
+
+        if(arg0 +1 < DataPlayer.alldata.mapUnlocked)
+        {
+            paramWavePassed.SetParameterValue(GameConst.WAVE_PASSED, listMapData[arg0].waveIds.Count.ToString());
+
+        }
+        else if(arg0 +1 ==  DataPlayer.alldata.mapUnlocked)
+        {
+            paramWavePassed.SetParameterValue(GameConst.WAVE_PASSED, DataPlayer.alldata.wavePassed.ToString());
+        }
         paramWavePassed.SetParameterValue(GameConst.NUMBER_WAVE, listMapData[arg0].waveIds.Count.ToString());
 
         StartCoroutine(IECentered(arg0));
@@ -138,14 +152,14 @@ public class MenuMapView : PopupBase
         Close();
     }
 
-    private IEnumerator IECentered(int x)
+    private IEnumerator IECentered(int mapTarget)
     {
         yield return new WaitForSeconds(0.5f);
-        if (x + 1 < DataPlayer.alldata.mapUnlocked || DataPlayer.alldata.winAll)
+        if (mapTarget + 1 < DataPlayer.alldata.mapUnlocked || DataPlayer.alldata.winAll)
         {
             ShowPassed();
         }
-        else if (x + 1 == DataPlayer.alldata.mapUnlocked)
+        else if (mapTarget + 1 == DataPlayer.alldata.mapUnlocked)
         {
             ShowUnlocked();
         }
@@ -155,17 +169,17 @@ public class MenuMapView : PopupBase
         }
     }
 
-    private IEnumerator IESelected(int x)
+    private IEnumerator IESelected(int mapTarget)
     {
         yield return new WaitForSeconds(0.6f);
         if(!isCentered)
         {
-            if( x +1 < DataPlayer.alldata.mapUnlocked || DataPlayer.alldata.winAll)
+            if( mapTarget +1 < DataPlayer.alldata.mapUnlocked || DataPlayer.alldata.winAll)
             {
                 ShowPassed();
 
             }
-            else if(x +1 == DataPlayer.alldata.mapUnlocked)
+            else if(mapTarget +1 == DataPlayer.alldata.mapUnlocked)
             {
                 ShowUnlocked();
 
@@ -247,6 +261,15 @@ public class MenuMapView : PopupBase
         Hide(rewardReceivedTf);
         Hide(abilityUnlockTf);
         Hide(selectButtonTf);
+    }    
+
+    private void SpawnIconMap()
+    {
+        for(int i =0; i < MapManager.Instance.NumberMap;i++)
+        {
+            Image image = Instantiate(iconMapPrefab, parrentIconMap);
+            image.sprite = listSpriteMap.spritesMap[i];
+        }    
     }    
 
 }

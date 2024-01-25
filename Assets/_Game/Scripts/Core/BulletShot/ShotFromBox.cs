@@ -22,6 +22,9 @@ namespace SpaceShip.Core
 
         protected virtual IEnumerator ShotCoroutine()
         {
+            int r = UnityEngine.Random.Range(1, 3);//Random 1 hoac 2 vien dan 
+            _BulletNum = r;
+
             if (_BulletNum <= 0 || _BulletSpeed <= 0f)
             {
                 UnityEngine.Debug.LogWarning("Cannot shot because BulletNum or BulletSpeed or WayNum is not set.");
