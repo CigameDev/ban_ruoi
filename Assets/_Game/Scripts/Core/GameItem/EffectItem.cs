@@ -25,5 +25,11 @@ namespace SpaceShip.Core
     public class EffectModifyPlaneStats : EffectController<EffectModifyPlaneStats>
     {
         public StatType targetStats;
-    }   
+    }
+
+    [System.Serializable]
+    public class EffectDamageOverTime : EffectController<EffectModifyPlaneStats>
+    {
+        public int channel;
+    }
 }

@@ -18,6 +18,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
 {
     [Header("Main Bullet for Main Recycle")]
     public UbhBullet mainBullet;
+
     public bool allowRecycle = true;
     public float dmgMultiply = 1f;
     public float power;
@@ -32,6 +33,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
             {
                 bullet.power = value;
             }
+
             foreach (var shot in _ubhBaseShots)
             {
                 shot.damage = value;
@@ -99,7 +101,6 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
     public event Action bulletStartMove;
 
 
-
     protected void OnEnable()
     {
         _lockTarget = null;
@@ -109,7 +110,6 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
 
     protected virtual void OnDisable()
     {
-
         StopCorouDotDamage();
         RaiseCustomEvent("endLife");
         OnEndLife?.Invoke();
@@ -156,10 +156,12 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
             {
                 bullet.SetOwner(GetOwner());
             }
+
             foreach (var shot in _shotCtrls)
             {
                 shot.SetOwner(GetOwner());
             }
+
             foreach (var shot in _ubhBaseShots)
             {
                 shot.SetOwner(GetOwner());
@@ -537,7 +539,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
         {
             bullet.SetOwner(GetOwner());
         }
-        
+
 
         if (subSpawn.TryGetComponent<UbhShotCtrl>(out var shotCtrl))
         {
@@ -603,6 +605,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
 
     public void SetDestroyDelay(float timeDone)
     {
+        if (!allowRecycle) return;
         StartCoroutine(DelayRecycle(timeDone));
     }
 
