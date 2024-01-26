@@ -7,6 +7,7 @@ using System.Collections;
 using System.Collections.Generic;
 using SpaceShip.Core;
 using UnityEngine;
+using UnityEngine.Serialization;
 using static UbhShotCtrl;
 
 public class BossController : MonoBehaviour
@@ -69,6 +70,20 @@ public class BossController : MonoBehaviour
 
 	[Header("Behaviour tree")]
 	public BehaviorTree behaviorTree;
+
+	public BehaviorTree BehaviorTree
+	{
+		get
+		{
+			if (behaviorTree == null)
+			{
+				behaviorTree = GetComponent<BehaviorTree>();
+			}
+
+			return behaviorTree;
+		}
+	}
+
 
 	[Header("List Attack Parterns")]
 	public List<UbhShotCtrl> listShotCtrl;
@@ -190,7 +205,7 @@ public class BossController : MonoBehaviour
 			enemyController.transform.DOKill();
 			enemyController.transform.localPosition = Vector3.zero;
 		}
-		if (behaviorTree != null) behaviorTree.DisableBehavior();
+		if (BehaviorTree != null) BehaviorTree.DisableBehavior();
 	}
 
 	private IEnumerator ChildCanMove()
@@ -336,15 +351,15 @@ public class BossController : MonoBehaviour
 		//curShotCtrl = ChooseAtkPartern();
 		//bossAnimator.SetTrigger($"skill_{(int)curPhase + 1}_{curShotCtrl.atkParternId}");
 		//curShotCtrl.StartShotRoutine();
-		if (behaviorTree != null)
+		if (BehaviorTree != null)
 		{
 			if (curShotCtrl != null)
 			{
-				var sharedPhaseId = behaviorTree.GetVariable("phaseId");
+				var sharedPhaseId = BehaviorTree.GetVariable("phaseId");
 				sharedPhaseId.SetValue(curShotCtrl.phase + 1);
-				var sharedAtkParternId = behaviorTree.GetVariable("atkParternId");
+				var sharedAtkParternId = BehaviorTree.GetVariable("atkParternId");
 				sharedAtkParternId.SetValue(curShotCtrl.atkParternId);
-				var sharedAtkBool = behaviorTree.GetVariable("canAtk");
+				var sharedAtkBool = BehaviorTree.GetVariable("canAtk");
 				sharedAtkBool.SetValue(true);
 			}
 		} else
@@ -371,7 +386,7 @@ public class BossController : MonoBehaviour
 
 	private void SetTargetAttack()
 	{
-		var shareTarget = behaviorTree.GetVariable("targetPos");
+		var shareTarget = BehaviorTree.GetVariable("targetPos");
 		if(shareTarget==null || curShotCtrl==null) return;
 		foreach (var shotObj in curShotCtrl._ShotList)
 		{

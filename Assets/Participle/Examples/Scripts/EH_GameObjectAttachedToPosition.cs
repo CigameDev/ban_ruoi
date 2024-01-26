@@ -105,6 +105,15 @@ namespace CogentWhir.Participle.Examples
             }
         }*/
 
+        public float rate = 1;
+        public int trackingQuantity = 0;
+        public int totalQuantity = 0;
+
+        private void OnEnable()
+        {
+            trackingQuantity = 0;
+            totalQuantity = 0;
+        }
 
         /* ------------------------------------------------------------------------------------------------------
             -- Birth --
@@ -115,6 +124,17 @@ namespace CogentWhir.Participle.Examples
            ------------------------------------------------------------------------------------------------------- */
         public void Birth(ParticleEventDispatcher.ParticleBirthInfo eventInfo)
         {
+            totalQuantity++;
+            if (trackingQuantity == (int)(1 / rate))
+            {
+                trackingQuantity = 0;
+            }
+            trackingQuantity++;
+            if (trackingQuantity != 1)
+            {
+                // Debug.Log($"Tracking Birth birth {trackingQuantity}/{totalQuantity}");
+                return;
+            }
 #if HellTap
             GameObject go = prefab.SpawnFromPool(POOL_NAME);
 #else
@@ -186,8 +206,11 @@ namespace CogentWhir.Participle.Examples
         {
             GameObject[] gameObjects;
             gameObjects = eventInfo.dispatcher.GetAttachments(eventInfo.particleID);
+            totalQuantity--;
             if (gameObjects != null)
             {
+                // Debug.Log($"Death Particle Found");
+                // Debug.Log($"Death Particle Found {totalQuantity}");
                 // Tell the dispatcher to stop tracking these attachments.
                 eventInfo.dispatcher.RemoveAllAttachments(eventInfo.particleID);
 
@@ -208,6 +231,11 @@ namespace CogentWhir.Participle.Examples
 
                 gameObjects = null;
             }
+            else
+            {
+                // Debug.Log($"Death Particle Found Not");
+                // Debug.Log($"Death Particle Found Not {totalQuantity}");
+            }
         }
 
         private ParticleSystem.Particle workParticle;
@@ -226,7 +254,7 @@ namespace CogentWhir.Participle.Examples
             }
         }
 
-
+        
         public void ClearAll()
         {
             var particleEventHandle = GetComponent<ParticleEventDispatcher>();
