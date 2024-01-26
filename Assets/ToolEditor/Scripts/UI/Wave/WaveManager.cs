@@ -40,7 +40,10 @@ namespace Game02ToolEditor.Wave {
 
         [SerializeField] private Button btnPreview;
         [SerializeField] private Button btnHideUI;
-        
+
+        [SerializeField] private Button btnNext;
+        [SerializeField] private Button btnPrev;
+
 
         public Waves _waves { get; private set; }
         private WaveData _waveData;
@@ -84,6 +87,9 @@ namespace Game02ToolEditor.Wave {
             {
                 UpdateUIWithData(MapManager.Instance._waveData);
             }
+
+            if (btnNext != null) btnNext.onClick.AddListener(NextWave);
+            if (btnPrev != null) btnPrev.onClick.AddListener(PrevWave);
         }
 
         IEnumerator LoadAsync()
@@ -290,6 +296,47 @@ namespace Game02ToolEditor.Wave {
                 formationPanel.SetActive(false);
             }
             
+        }
+
+        private void NextWave()
+        {
+            var _map = MapManager.Instance._mapData;
+            var curWaveIndex = _map.waveIds.FindIndex(w => w == _waveData.id);
+            if(curWaveIndex + 1 < _waves.waveDatas.Count)
+            {
+                var nextWave = _waves.waveDatas.Find(w => w.id == _map.waveIds[curWaveIndex + 1]);
+                MapManager.Instance.SetCurWaveData(nextWave);
+                if (nextWave.isTrap)
+                {
+                    SceneManager.LoadScene("WaveTrapScene");
+                    return;
+                }
+                SceneManager.LoadScene("WaveScene");
+            } else
+            {
+                GameServiceManager.Instance.ShowFloatMessage($"This is the last wave");
+            }
+        }
+
+        private void PrevWave()
+        {
+            var _map = MapManager.Instance._mapData;
+            var curWaveIndex = _map.waveIds.FindIndex(w => w == _waveData.id);
+            if (curWaveIndex - 1 > -1)
+            {
+                var prevWave = _waves.waveDatas.Find(w => w.id == _map.waveIds[curWaveIndex - 1]);
+                MapManager.Instance.SetCurWaveData(prevWave);
+                if (prevWave.isTrap)
+                {
+                    SceneManager.LoadScene("WaveTrapScene");
+                    return;
+                }
+                SceneManager.LoadScene("WaveScene");
+            }
+            else
+            {
+                GameServiceManager.Instance.ShowFloatMessage($"This is the first wave");
+            }
         }
     }
 }
