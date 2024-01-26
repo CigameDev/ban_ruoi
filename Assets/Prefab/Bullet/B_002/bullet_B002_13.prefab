@@ -235,6 +235,18 @@ MonoBehaviour:
         PlayEvents:
           m_PersistentCalls:
             m_Calls:
+            - m_Target: {fileID: 4638888946070004232}
+              m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+              m_MethodName: SetActive
+              m_Mode: 6
+              m_Arguments:
+                m_ObjectArgument: {fileID: 0}
+                m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+                m_IntArgument: 0
+                m_FloatArgument: 0
+                m_StringArgument: 
+                m_BoolArgument: 0
+              m_CallState: 2
             - m_Target: {fileID: 3010979995867735098}
               m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
               m_MethodName: SetActive
@@ -259,10 +271,10 @@ MonoBehaviour:
                 m_StringArgument: 
                 m_BoolArgument: 0
               m_CallState: 2
-            - m_Target: {fileID: 5989528415598761462}
-              m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-              m_MethodName: SetActive
-              m_Mode: 6
+            - m_Target: {fileID: 9008818000073732295}
+              m_TargetAssemblyTypeName: SpaceShip.Core.BulletCtrlTarget, Assembly-CSharp
+              m_MethodName: ReleaseBullet
+              m_Mode: 1
               m_Arguments:
                 m_ObjectArgument: {fileID: 0}
                 m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -271,10 +283,10 @@ MonoBehaviour:
                 m_StringArgument: 
                 m_BoolArgument: 0
               m_CallState: 2
-            - m_Target: {fileID: 9008818000073732295}
-              m_TargetAssemblyTypeName: SpaceShip.Core.BulletCtrlTarget, Assembly-CSharp
-              m_MethodName: ReleaseBullet
-              m_Mode: 1
+            - m_Target: {fileID: 5989528415598761462}
+              m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+              m_MethodName: SetActive
+              m_Mode: 6
               m_Arguments:
                 m_ObjectArgument: {fileID: 0}
                 m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -529,7 +541,7 @@ MonoBehaviour:
     - rid: 4101605507485138944
       type: {class: SetAnimationSpine, ns: SpaceShip.Utils, asm: Assembly-CSharp}
       data:
-        Active: 1
+        Active: 0
         UniqueID: -1618849970
         Label: Animation Play
         ChannelMode: 0
@@ -594,10 +606,11 @@ MonoBehaviour:
         RemapRangeFalloff: {x: 0, y: 1}
         Owner: {fileID: 7290092364692740777}
         DebugActive: 0
-        animName: VFX_Explode
+        animName: Idle_Egg_11
         isLoop: 0
         timeScale: 1
         skeletonAnimation: {fileID: 9108576016719776817}
+        lookUpTransform: {fileID: 0}
 --- !u!1 &1790484075533382524
 GameObject:
   m_ObjectHideFlags: 0
@@ -608,10 +621,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1790484075583714233}
   - component: {fileID: 1790484079073375497}
-  - component: {fileID: 1790484076355466328}
-  - component: {fileID: 1790484076489684080}
   - component: {fileID: 9008818000073732295}
-  - component: {fileID: 7803108146191014870}
   m_Layer: 2
   m_Name: bullet_B002_13
   m_TagString: EnemyBullet
@@ -692,43 +702,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!50 &1790484076355466328
-Rigidbody2D:
-  serializedVersion: 4
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1790484075533382524}
-  m_BodyType: 0
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 1
-  m_LinearDrag: 0
-  m_AngularDrag: 0.05
-  m_GravityScale: 0
-  m_Material: {fileID: 0}
-  m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 0
-  m_Constraints: 0
---- !u!58 &1790484076489684080
-CircleCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1790484075533382524}
-  m_Enabled: 0
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: -0.009771705, y: 0.21}
-  serializedVersion: 2
-  m_Radius: 0.2203909
 --- !u!114 &9008818000073732295
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -769,31 +742,6 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
---- !u!114 &7803108146191014870
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1790484075533382524}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6c387986fb89619b9d53a1eae6af9326, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  mainBullet: {fileID: 0}
-  allowRecycle: 1
-  dmgMultiply: 1
-  power: 0
-  owner: {fileID: 0}
-  bulletLife: 1
-  noLife: 0
-  stateMachine: {fileID: 0}
-  isDamageOverTime: 0
-  dotDamageDelay: 0.5
-  singleTarget: 0
-  trail: {fileID: 0}
-  trails: []
 --- !u!1 &3010979995867735098
 GameObject:
   m_ObjectHideFlags: 0
@@ -881,6 +829,7 @@ MonoBehaviour:
     dmgMul: 0
     disable: 0
   allowShot: 0
+  alwaysShot: 0
   isEnemy: 0
   isCalculateDamage: 0
   power: 0
@@ -1025,7 +974,7 @@ MonoBehaviour:
   FeedbacksList:
   - rid: 2945143675910094849
   - rid: 2945143675910094850
-  - rid: 3804253520863428608
+  - rid: 4101605556736491521
   - rid: 1749719460340563968
   - rid: 2945143675910094853
   KeepPlayModeChanges: 0
@@ -1557,11 +1506,11 @@ MonoBehaviour:
         ResetEvents:
           m_PersistentCalls:
             m_Calls: []
-    - rid: 3804253520863428608
+    - rid: 4101605556736491521
       type: {class: SetAnimationSpine, ns: SpaceShip.Utils, asm: Assembly-CSharp}
       data:
         Active: 1
-        UniqueID: -334951128
+        UniqueID: 1368300523
         Label: Animation Play
         ChannelMode: 0
         Channel: 0
@@ -1626,9 +1575,10 @@ MonoBehaviour:
         Owner: {fileID: 5385301861237801229}
         DebugActive: 0
         animName: Action_Egg_11
-        isLoop: 0
+        isLoop: 1
         timeScale: 1
         skeletonAnimation: {fileID: 9108576016719776817}
+        lookUpTransform: {fileID: 0}
 --- !u!1 &4638888946070004232
 GameObject:
   m_ObjectHideFlags: 0
@@ -1709,8 +1659,8 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 510796049
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!114 &9108576016719776817
@@ -1753,7 +1703,7 @@ MonoBehaviour:
   disableRenderingOnOverride: 1
   updateTiming: 1
   unscaledTime: 0
-  _animationName: Idle_Egg_11
+  _animationName: Action_Egg_11
   loop: 1
   timeScale: 1
 --- !u!1 &5562020401295305143
@@ -7084,8 +7034,8 @@ MonoBehaviour:
   DebugActive: 0
   FeedbacksList:
   - rid: 2945143675910094848
-  - rid: 2945143675910094852
   - rid: 3804253520863428609
+  - rid: 2945143675910094852
   - rid: 4101605507485138945
   KeepPlayModeChanges: 0
   PerformanceMode: 0
@@ -7258,7 +7208,19 @@ MonoBehaviour:
         DebugActive: 0
         PlayEvents:
           m_PersistentCalls:
-            m_Calls: []
+            m_Calls:
+            - m_Target: {fileID: 4638888946070004232}
+              m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+              m_MethodName: SetActive
+              m_Mode: 6
+              m_Arguments:
+                m_ObjectArgument: {fileID: 0}
+                m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+                m_IntArgument: 0
+                m_FloatArgument: 0
+                m_StringArgument: 
+                m_BoolArgument: 1
+              m_CallState: 2
         StopEvents:
           m_PersistentCalls:
             m_Calls: []
@@ -7340,6 +7302,7 @@ MonoBehaviour:
         isLoop: 1
         timeScale: 1
         skeletonAnimation: {fileID: 9108576016719776817}
+        lookUpTransform: {fileID: 0}
     - rid: 4101605507485138945
       type: {class: MMF_Rotation, ns: MoreMountains.Feedbacks, asm: MoreMountains.Feedbacks}
       data:
@@ -7628,7 +7591,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 84de13f1dc2f6a6166e630966f9ff587, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _BulletPrefab: {fileID: 1790484075533382555, guid: f263712118ff410bb34ecefd3ef01586, type: 3}
+  _BulletPrefab: {fileID: 1790484075533382555, guid: 25f11f949ea9d9a4a8b94b24b3f993fe, type: 3}
   _repeat: 5
   _BulletNum: 10
   _BulletSpeed: 2
@@ -7745,9 +7708,12 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5941295631342295719}
+  - component: {fileID: 1380451994895345076}
+  - component: {fileID: 5036627078472839869}
+  - component: {fileID: 6654915959925648899}
   m_Layer: 2
   m_Name: GameObject
-  m_TagString: Untagged
+  m_TagString: EnemyBullet
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -7768,6 +7734,66 @@ Transform:
   m_Father: {fileID: 1790484075583714233}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!58 &1380451994895345076
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7235661208360796910}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  serializedVersion: 2
+  m_Radius: 0.25
+--- !u!114 &5036627078472839869
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7235661208360796910}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c387986fb89619b9d53a1eae6af9326, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  mainBullet: {fileID: 0}
+  allowRecycle: 0
+  dmgMultiply: 1
+  power: 0
+  owner: {fileID: 0}
+  bulletLife: 1
+  noLife: 1
+  stateMachine: {fileID: 0}
+  isDamageOverTime: 0
+  dotDamageDelay: 0.5
+  singleTarget: 0
+  trail: {fileID: 0}
+  trails: []
+--- !u!114 &6654915959925648899
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7235661208360796910}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2180f98c0e1a8ef448aa01225a6ee9e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  statSettings: {fileID: 11400000, guid: 43e5523363e7368458da3d6dfa2843e5, type: 2}
+  alignment:
+    unityObjectReference: {fileID: 0}
+  statModifiers:
+  - statType: 10
+    Value: 1.1
+    Type: 300
 --- !u!1001 &8567603048395145085
 PrefabInstance:
   m_ObjectHideFlags: 0

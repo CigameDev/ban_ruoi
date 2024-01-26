@@ -12,6 +12,7 @@ namespace SpaceShip.Core
     {
         public BossController bossController;
         public string tagetTagName = "Player";
+        [Header("negative no rotate")]
         public float rotateDuration = 0.5f;
         private bool finishRotate;
         public Vector2 offsetScreen = Vector2.zero;
@@ -56,6 +57,12 @@ namespace SpaceShip.Core
             }
 
             targetPos.SetValue((Vector2)aimPos);
+
+            if (rotateDuration < 0) //no rotate if rotateduration below 0
+            {
+                finishRotate = true;
+                return;
+            }
 
             // var angle = UbhUtil.GetAngleFromTwoPosition(bossController.transform, targetTransform, UbhUtil.AXIS.X_AND_Y);
             var angle = UbhUtil.GetAngleFromTwoPosition(bossController.transform.position, aimPos,

@@ -1394,9 +1394,16 @@ namespace CogentWhir.Participle
             List<GameObject> gameObjects = new List<GameObject>();
             foreach (var keyPair in particleInfo)
             {
+                if (keyPair.Value == null || keyPair.Value.attachments == null)
+                {
+                    continue;
+                }
                 foreach (var attachment in keyPair.Value.attachments)
                 {
-                    gameObjects.Add(attachment.go);
+                    if (attachment.go != null)
+                    {
+                        gameObjects.Add(attachment.go);
+                    }
                 }
             }
             // if (particleInfo.ContainsKey(particleID)) {
