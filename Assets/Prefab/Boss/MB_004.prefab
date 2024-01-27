@@ -345,7 +345,7 @@ Animator:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 95089317547860187}
-  m_Enabled: 1
+  m_Enabled: 0
   m_Avatar: {fileID: 0}
   m_Controller: {fileID: 9100000, guid: b9fb90e146c5a5a4799e7ae82dc13c8c, type: 2}
   m_CullingMode: 0
@@ -2367,18 +2367,6 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
-        - m_Target: {fileID: 7672878544187429691}
-          m_TargetAssemblyTypeName: SpaceShip.Core.BehaviorTreeAction, Assembly-CSharp
-          m_MethodName: EndAction
-          m_Mode: 1
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: 
-            m_BoolArgument: 0
-          m_CallState: 2
     - m_PersistentCalls:
         m_Calls:
         - m_Target: {fileID: 7191050795289199235}
@@ -2393,17 +2381,17 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
-        - m_Target: {fileID: 7672878544187429691}
-          m_TargetAssemblyTypeName: SpaceShip.Core.BehaviorTreeAction, Assembly-CSharp
-          m_MethodName: DoAction
-          m_Mode: 1
+        - m_Target: {fileID: 7667026892231267245}
+          m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_MethodName: SetActive
+          m_Mode: 6
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
             m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
             m_IntArgument: 0
             m_FloatArgument: 0
             m_StringArgument: 
-            m_BoolArgument: 0
+            m_BoolArgument: 1
           m_CallState: 2
 --- !u!114 &621135421691077623
 MonoBehaviour:
@@ -5780,7 +5768,7 @@ Animator:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4630994052042633476}
-  m_Enabled: 1
+  m_Enabled: 0
   m_Avatar: {fileID: 0}
   m_Controller: {fileID: 9100000, guid: 24ffebb4fd24adf4c870334f8abe2e07, type: 2}
   m_CullingMode: 0
@@ -6449,41 +6437,14 @@ MonoBehaviour:
   m_Events:
     m_Signals:
     - {fileID: 11400000, guid: 05993a88e79a49b498a8a5f3a8f4660c, type: 2}
-    - {fileID: 11400000, guid: 3c9681764cd95994d82960f3ceb80a38, type: 2}
     - {fileID: 11400000, guid: 9ef728f95e160294b9e52637ff6305f4, type: 2}
     - {fileID: 11400000, guid: 52e6b1768ba7f9f419b34d3a41be0601, type: 2}
     m_Events:
     - m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 7672878544187429691}
-          m_TargetAssemblyTypeName: SpaceShip.Core.BehaviorTreeAction, Assembly-CSharp
-          m_MethodName: DoAction
-          m_Mode: 1
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: 
-            m_BoolArgument: 0
-          m_CallState: 2
         - m_Target: {fileID: 4784428191970760150}
           m_TargetAssemblyTypeName: SpaceShip.Core.BehaviorTreeAction, Assembly-CSharp
           m_MethodName: DoAction
-          m_Mode: 1
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: 
-            m_BoolArgument: 0
-          m_CallState: 2
-    - m_PersistentCalls:
-        m_Calls:
-        - m_Target: {fileID: 7672878544187429691}
-          m_TargetAssemblyTypeName: SpaceShip.Core.BehaviorTreeAction, Assembly-CSharp
-          m_MethodName: EndAction
           m_Mode: 1
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
@@ -6519,6 +6480,18 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
+        - m_Target: {fileID: 7667026892231267245}
+          m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_MethodName: SetActive
+          m_Mode: 6
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
     - m_PersistentCalls:
         m_Calls:
         - m_Target: {fileID: 5059378407969101366}
@@ -6540,7 +6513,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5059378407969101366}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e446d758403f5e046877af8ba6ff4745, type: 3}
   m_Name: 
@@ -8173,8 +8146,8 @@ Transform:
   m_GameObject: {fileID: 7667026892231267245}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 0.6, y: 0.6, z: 0.6}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 5280443040272024799}
   - {fileID: 95089317547860184}
@@ -8403,7 +8376,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _BulletPrefab: {fileID: 0}
-  _repeat: 3
+  _repeat: 0
   _BulletNum: 10
   _BulletSpeed: 30
   _AccelerationSpeed: 0
@@ -8424,7 +8397,7 @@ MonoBehaviour:
     Weight: 0
     prefab: {fileID: 0}
     phase: 0
-    aming: 1
+    aming: 0
     shotCtrlSetting:
       delayAfterShot: 0
       bulletNumb: 0
@@ -9080,6 +9053,36 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
+--- !u!60 &1922574343963652758
+PolygonCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8439515550059585019}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 1.47}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: 0, y: 0.5}
+      - {x: -0.47552824, y: 0.30901697}
+      - {x: -0.2938926, y: -0.80901706}
+      - {x: 0.2938927, y: -0.80901694}
+      - {x: 0.47552824, y: 0.30901712}
 --- !u!114 &809803619659906507
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9537,36 +9540,6 @@ MonoBehaviour:
   currentEffects: 
   isFrozen: 0
   isDisarm: 0
---- !u!60 &1922574343963652758
-PolygonCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8439515550059585019}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 1.47}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0, y: 0}
-    oldSize: {x: 0, y: 0}
-    newSize: {x: 0, y: 0}
-    adaptiveTilingThreshold: 0
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Points:
-    m_Paths:
-    - - {x: 0, y: 0.5}
-      - {x: -0.47552824, y: 0.30901697}
-      - {x: -0.2938926, y: -0.80901706}
-      - {x: 0.2938927, y: -0.80901694}
-      - {x: 0.47552824, y: 0.30901712}
 --- !u!4 &8965966954453723529 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6708375562675135807, guid: 143097896bfa6e641b4a5524dab34047, type: 3}
