@@ -565,9 +565,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 
 	private void SpawnItem()
 	{
-		
-			// Manager.Instance.gamePlayConfig.prefabItem.Spawn(null,transform.position);
-		
+		//Manager.Instance.gamePlayConfig.prefabItem.Spawn(null,transform.position);	
 	}
 
 	public IEnumerator Move()

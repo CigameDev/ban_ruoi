@@ -317,13 +317,13 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
     
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        // if (collision.tag.Equals("Coin"))
-        // {
-        //     MMEventManager.TriggerEvent(new LootItem()
-        //     {
-        //         item = collision.gameObject
-        //     });
-        // }
+        if (collision.tag.Equals("Coin"))
+        {
+            MMEventManager.TriggerEvent(new LootItem()
+            {
+                item = collision.gameObject
+            });
+        }
     }
 
     private void MoveOnModeDirect()

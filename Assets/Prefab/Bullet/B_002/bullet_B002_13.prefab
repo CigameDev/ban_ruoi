@@ -235,6 +235,18 @@ MonoBehaviour:
         PlayEvents:
           m_PersistentCalls:
             m_Calls:
+            - m_Target: {fileID: 4638888946070004232}
+              m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+              m_MethodName: SetActive
+              m_Mode: 6
+              m_Arguments:
+                m_ObjectArgument: {fileID: 0}
+                m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+                m_IntArgument: 0
+                m_FloatArgument: 0
+                m_StringArgument: 
+                m_BoolArgument: 0
+              m_CallState: 2
             - m_Target: {fileID: 3010979995867735098}
               m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
               m_MethodName: SetActive
@@ -259,10 +271,10 @@ MonoBehaviour:
                 m_StringArgument: 
                 m_BoolArgument: 0
               m_CallState: 2
-            - m_Target: {fileID: 5989528415598761462}
-              m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-              m_MethodName: SetActive
-              m_Mode: 6
+            - m_Target: {fileID: 9008818000073732295}
+              m_TargetAssemblyTypeName: SpaceShip.Core.BulletCtrlTarget, Assembly-CSharp
+              m_MethodName: ReleaseBullet
+              m_Mode: 1
               m_Arguments:
                 m_ObjectArgument: {fileID: 0}
                 m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -271,10 +283,10 @@ MonoBehaviour:
                 m_StringArgument: 
                 m_BoolArgument: 0
               m_CallState: 2
-            - m_Target: {fileID: 9008818000073732295}
-              m_TargetAssemblyTypeName: SpaceShip.Core.BulletCtrlTarget, Assembly-CSharp
-              m_MethodName: ReleaseBullet
-              m_Mode: 1
+            - m_Target: {fileID: 5989528415598761462}
+              m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+              m_MethodName: SetActive
+              m_Mode: 6
               m_Arguments:
                 m_ObjectArgument: {fileID: 0}
                 m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -529,7 +541,7 @@ MonoBehaviour:
     - rid: 4101605507485138944
       type: {class: SetAnimationSpine, ns: SpaceShip.Utils, asm: Assembly-CSharp}
       data:
-        Active: 1
+        Active: 0
         UniqueID: -1618849970
         Label: Animation Play
         ChannelMode: 0
@@ -594,7 +606,7 @@ MonoBehaviour:
         RemapRangeFalloff: {x: 0, y: 1}
         Owner: {fileID: 7290092364692740777}
         DebugActive: 0
-        animName: VFX_Explode
+        animName: Idle_Egg_11
         isLoop: 0
         timeScale: 1
         skeletonAnimation: {fileID: 9108576016719776817}
@@ -962,7 +974,7 @@ MonoBehaviour:
   FeedbacksList:
   - rid: 2945143675910094849
   - rid: 2945143675910094850
-  - rid: 3804253520863428608
+  - rid: 4101605556736491521
   - rid: 1749719460340563968
   - rid: 2945143675910094853
   KeepPlayModeChanges: 0
@@ -1494,11 +1506,11 @@ MonoBehaviour:
         ResetEvents:
           m_PersistentCalls:
             m_Calls: []
-    - rid: 3804253520863428608
+    - rid: 4101605556736491521
       type: {class: SetAnimationSpine, ns: SpaceShip.Utils, asm: Assembly-CSharp}
       data:
         Active: 1
-        UniqueID: -334951128
+        UniqueID: 1368300523
         Label: Animation Play
         ChannelMode: 0
         Channel: 0
@@ -1563,7 +1575,7 @@ MonoBehaviour:
         Owner: {fileID: 5385301861237801229}
         DebugActive: 0
         animName: Action_Egg_11
-        isLoop: 0
+        isLoop: 1
         timeScale: 1
         skeletonAnimation: {fileID: 9108576016719776817}
         lookUpTransform: {fileID: 0}
@@ -1647,8 +1659,8 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 510796049
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!114 &9108576016719776817
@@ -1691,7 +1703,7 @@ MonoBehaviour:
   disableRenderingOnOverride: 1
   updateTiming: 1
   unscaledTime: 0
-  _animationName: Idle_Egg_11
+  _animationName: Action_Egg_11
   loop: 1
   timeScale: 1
 --- !u!1 &5562020401295305143
@@ -7022,8 +7034,8 @@ MonoBehaviour:
   DebugActive: 0
   FeedbacksList:
   - rid: 2945143675910094848
-  - rid: 2945143675910094852
   - rid: 3804253520863428609
+  - rid: 2945143675910094852
   - rid: 4101605507485138945
   KeepPlayModeChanges: 0
   PerformanceMode: 0
@@ -7196,7 +7208,19 @@ MonoBehaviour:
         DebugActive: 0
         PlayEvents:
           m_PersistentCalls:
-            m_Calls: []
+            m_Calls:
+            - m_Target: {fileID: 4638888946070004232}
+              m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+              m_MethodName: SetActive
+              m_Mode: 6
+              m_Arguments:
+                m_ObjectArgument: {fileID: 0}
+                m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+                m_IntArgument: 0
+                m_FloatArgument: 0
+                m_StringArgument: 
+                m_BoolArgument: 1
+              m_CallState: 2
         StopEvents:
           m_PersistentCalls:
             m_Calls: []
@@ -7274,7 +7298,7 @@ MonoBehaviour:
         RemapRangeFalloff: {x: 0, y: 1}
         Owner: {fileID: 6561548572307260546}
         DebugActive: 0
-        animName: Idle_Egg_11
+        animName: Move_Egg_11
         isLoop: 1
         timeScale: 1
         skeletonAnimation: {fileID: 9108576016719776817}
@@ -7689,7 +7713,7 @@ GameObject:
   - component: {fileID: 6654915959925648899}
   m_Layer: 2
   m_Name: GameObject
-  m_TagString: Untagged
+  m_TagString: EnemyBullet
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -7739,12 +7763,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   mainBullet: {fileID: 0}
-  allowRecycle: 1
+  allowRecycle: 0
   dmgMultiply: 1
   power: 0
   owner: {fileID: 0}
   bulletLife: 1
-  noLife: 0
+  noLife: 1
   stateMachine: {fileID: 0}
   isDamageOverTime: 0
   dotDamageDelay: 0.5
