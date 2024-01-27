@@ -34,7 +34,9 @@ public class EBTBullet : UbhBullet, IDamager
 				{
 					float addAngle = trajectory.turningSpeed * Time.deltaTime;
 					//transform.AddEulerAnglesZ(angle);
-					newRotation = Quaternion.Euler(myAngles.x, myAngles.y, myAngles.z + addAngle);
+					_angle = myAngles.z + addAngle;
+					newRotation = Quaternion.Euler(myAngles.x, myAngles.y, _angle);
+					if (Mathf.Abs(Mathf.DeltaAngle(_angle, angle)) >= trajectory.targetAngle) break;
 				}
 				Vector3 newPosition = transform.position;
 				if (trajectory.maxDistance > 0)
