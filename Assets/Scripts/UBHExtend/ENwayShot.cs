@@ -23,6 +23,12 @@ public class ENwayShot : UbhBaseShot, ISpreadConfig
 
 	public GameObject _mediumBulletSprite;
 
+	public GameObject _maxLevelBulletLG;
+
+	public GameObject _maxLevelBulletMD;
+
+	public GameObject _maxLevelBulletSM;
+
 	public int upgradeLevel;
 
 	public bool isRightSide;
@@ -100,15 +106,15 @@ public class ENwayShot : UbhBaseShot, ISpreadConfig
                 GameObject prefab;
 				if ((upgradeLevel == 4 || upgradeLevel == 7) && angle == 0)
 				{
-					prefab = _bigBulletSprite;
+					prefab = _maxLevelBulletLG;
 				} else
                 {
-					prefab = null;
+					prefab = _maxLevelBulletSM;
                 }
 
 				if(upgradeLevel == 7 && Mathf.Floor((wayIndex + 1)/2) == Mathf.Floor(upgradeLevel/2))
                 {
-					prefab = _mediumBulletSprite;
+					prefab = _maxLevelBulletMD;
                 }
 
 				UbhBullet bullet = GetBullet(bulletPosition, base.transform.rotation, false, prefab);

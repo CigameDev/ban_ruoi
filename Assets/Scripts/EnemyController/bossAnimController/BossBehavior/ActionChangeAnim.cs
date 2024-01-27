@@ -61,9 +61,9 @@ public class ActionChangeAnim : Action
             isAnimFinish = true;
             return;
         }
-        animName = string.Format(animName, phaseId);
+        var curAnimName = string.Format(animName, phaseId);
         var listAnimations = SkeletonAnimation.skeleton.Data.Animations;
-        var anim = listAnimations.Find(a => a.Name.Contains(animName));
+        var anim = listAnimations.Find(a => a.Name.Contains(curAnimName));
 
         if (anim == null)
         {
@@ -71,7 +71,7 @@ public class ActionChangeAnim : Action
             isAnimFinish = true;
             return;
         }
-        var actionTrack = animState.SetAnimation(0, animName, loop);
+        var actionTrack = animState.SetAnimation(0, curAnimName, loop);
         actionTrack.TimeScale = timeScale;
         actionTrack.End += delegate (TrackEntry trackEntry) {
             isAnimFinish = true;
