@@ -17,7 +17,7 @@ public class HomeView : MonoBehaviour
     [SerializeField] Image iconMapImage,fillImageLevel;
     [SerializeField] GameEvent eventCommandShowBlockInput;
     [SerializeField] MenuMapView menuMapView;
-    [SerializeField] Sprite[] spriteArray;
+    [SerializeField] ListSpriteMap listSpriteMap;
     [SerializeField] Localize i2NameMap;
     public GameObjectVariable homeUIAddress;
 
@@ -150,15 +150,16 @@ public class HomeView : MonoBehaviour
 
     public void SetCurrentMap(int currentMap)
     {
-        if (iconMapImage == null || spriteArray == null || spriteArray.Length <= 0)
+       
+        if(listSpriteMap== null || listSpriteMap.spritesMap.Count <=0)
         {
-            Debug.LogError("Chua co IconMapImage/HomeView/SetSpriteIconMap");
+            Debug.LogError("Chua co List Sprite map");
             return;
-        }
+        }    
         this.currentMap = currentMap;
         DataPlayer.SetMapCurrent(this.currentMap);
-        iconMapImage.sprite = spriteArray[this.currentMap -1];
-
+        //iconMapImage.sprite = spriteArray[this.currentMap -1];
+        iconMapImage.sprite = listSpriteMap.spritesMap[this.currentMap -1];
         int curMapId = _maps.maps[this.currentMap - 1].id;
 
         MapManager.Instance.SetCurMap(curMapId);
