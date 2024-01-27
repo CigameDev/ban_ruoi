@@ -12,6 +12,7 @@ public class HitboxComponent : MonoBehaviour
     [SerializeField] Color hitColorOne = new Color(1, 0.95f, 0, 1);
     [SerializeField] Color hitColorTwo = new Color(1, 0.3764f, 0, 1);
 
+    [SerializeField] bool isSpecial = false;
     [SerializeField] int hitDuration = 4;
     [SerializeField] int coolDownDuration = 10;
 
@@ -85,8 +86,11 @@ public class HitboxComponent : MonoBehaviour
         //hitMaterialTwo.shader = newShader;
         hitMaterialTwo.SetColor("_FillColor", hitColorTwo);
         hitMaterialTwo.SetFloat("_FillPhase", 0.6f);
-    }    
-    
+
+        if (isSpecial) hitMaterialTwo.SetColor("_FillColor", Color.white);
+
+    }
+
     private void GetSlot()
     {
         Slot[] slotArray = ske.Skeleton.Slots.Items;
@@ -117,7 +121,15 @@ public class HitboxComponent : MonoBehaviour
             {
                 StopCoroutine(coroutine);
             }
-            coroutine = StartCoroutine(ChangeColor());
+
+            if (!isSpecial)
+            {
+                coroutine = StartCoroutine(ChangeColor());
+            }
+            else
+            {
+                coroutine = StartCoroutine(ChangeColorSpecial());
+            }
         }    
     }
 
@@ -134,6 +146,21 @@ public class HitboxComponent : MonoBehaviour
         {
             yield return new WaitForSeconds(1f / 60);
             hitMaterialTwo.SetFloat("_FillPhase",Mathf.Lerp(0.6f,0,1f*i/coolDownDuration));
+        }
+
+        DoChangeMaterial(defaultMaterial);
+        coroutine = null;
+    }
+
+    private IEnumerator ChangeColorSpecial()
+    {
+        if (defaultMaterial == null) Debug.LogError("Material bi null");
+
+        DoChangeMaterial(hitMaterialTwo);
+        for (int i = 0; i < (hitDuration + coolDownDuration); i++)
+        {
+            yield return new WaitForSeconds(1f / 60);
+            hitMaterialTwo.SetFloat("_FillPhase", Mathf.Lerp(0.6f, 0, 1f * i / (hitDuration + coolDownDuration)));
         }
 
         DoChangeMaterial(defaultMaterial);
