@@ -87,13 +87,14 @@ public class PlayPanel : MonoBehaviour
         int mapUnlocked = DataPlayer.alldata.mapUnlocked;
         int mapCurrent = DataPlayer.alldata.mapCurrent;
         
-        if(mapCurrent == mapUnlocked && mapUnlocked < GameConst.ALL_MAP)
+        if(mapCurrent == mapUnlocked && mapUnlocked < MapManager.Instance.NumberMap)
         {
             mapUnlocked++;
             DataPlayer.SetMapUnlockedValue(mapUnlocked);
             DataPlayer.SetMapCurrent(mapUnlocked);
+            DataPlayer.SetValueWavePassed(0);
         }
-        if(mapUnlocked == GameConst.ALL_MAP)
+        if(mapUnlocked == MapManager.Instance.NumberMap)
         {
             DataPlayer.SetWinAll();
         }    
@@ -103,15 +104,17 @@ public class PlayPanel : MonoBehaviour
     {
         GameManager.Instance.countWavePass++;
         int indexCurMap = DataPlayer.alldata.mapCurrent;
-        if (DataPlayer.alldata.listWavePassed.Count == 0)
+          
+        if(DataPlayer.alldata.mapCurrent == DataPlayer.alldata.mapUnlocked)
         {
-            DataPlayer.AddValueListWavePassed(0);
-        }
-        
-        if (GameManager.Instance.countWavePass > DataPlayer.alldata.listWavePassed[indexCurMap -1])
-        {
-            DataPlayer.SetListWavePassed(indexCurMap - 1,GameManager.Instance.countWavePass);
+            int wavePassed = DataPlayer.alldata.wavePassed;
+            if(GameManager.Instance.countWavePass > wavePassed)
+            {
+                wavePassed++;
+                DataPlayer.SetValueWavePassed(wavePassed);
+            }    
         }    
+
         UIManager.Instance.ShowClearImage();
 
         var waveIndex = (int)mes.Data;

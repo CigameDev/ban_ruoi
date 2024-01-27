@@ -20,6 +20,7 @@ namespace SpaceShip.Core
         {
             var shotCtrl = ShotCtrl; //preload
             StartCoroutine(ShotCoroutine());
+            Debug.Log("ban laser");
         }
 
         protected IEnumerator ShotCoroutine()

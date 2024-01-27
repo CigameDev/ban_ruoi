@@ -21,6 +21,7 @@ namespace Game02ToolEditor
 
         public IDataManager dataManagerJson;
 
+        [HideInInspector] public int NumberMap;
         // creating a public accessor that will get the instace
         public static MapManager Instance
         {
@@ -60,6 +61,7 @@ namespace Game02ToolEditor
             }
             dataManagerJson = new JsonDB(file);
             dataManager = new PantryDB(TableName.Map);
+
         }
 
         void Start()
@@ -73,7 +75,8 @@ namespace Game02ToolEditor
             EventDispatcher.RegisterListener(EventMessages.ON_LOAD_MAP_COMPLETE);
             //EventDispatcher.AddListener(EventMessages.UPDATE_PATH_IN_WAVE, OnUpdatePathFromUI);
             //GameServiceManager.Instance.EventOnGetMapSuccess += OnGetMapDataSuccess;
-            StartCoroutine("LoadData");
+
+            StartCoroutine(LoadData());
         }
 
         IEnumerator LoadAsync()
@@ -99,6 +102,7 @@ namespace Game02ToolEditor
         {
             yield return new WaitUntil(() => { return _maps != null; });
             EventDispatcher.TriggerEvent(EventMessages.ON_LOAD_MAP_COMPLETE, _maps);
+            NumberMap = _maps.maps.Count;
         }
 
         void OnGetMapDataSuccess(string json) {

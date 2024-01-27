@@ -450,4 +450,14 @@ public class UIManager : MonoBehaviour
 	{
 		winPanel.Open();
 	}	
+
+	public bool IsPlaneRightScreen()
+	{
+		if(player == null)
+		{
+			Debug.LogError("Player bi null");
+		}
+
+		return player.transform.position.x >= 0;
+	}	
 }
