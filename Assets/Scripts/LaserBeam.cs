@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using SpaceShip.Core;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class LaserBeam : MonoBehaviour
 {
@@ -367,6 +368,7 @@ public class LaserBeam : MonoBehaviour
         currentLerpTime = 0f;
     }
 
+    public UnityEvent OnStopLaser;
     public void Reset()
     {
         if (hitParticle != null)
@@ -378,6 +380,7 @@ public class LaserBeam : MonoBehaviour
         {
             UnityEngine.Object.Destroy(meltParticle);
         }
+        OnStopLaser?.Invoke();
 
         //turnOfLaser();
         laserGlow.gameObject.SetActive(value: false);
@@ -419,6 +422,7 @@ public class LaserBeam : MonoBehaviour
 
     private bool CheckCanHit(Collider2D collider)
     {
+        return false;
         // var hitId = collider.gameObject.GetInstanceID();
         // var foundIndex = listHit.FindIndex(h => h == hitId);
         // return foundIndex == -1;

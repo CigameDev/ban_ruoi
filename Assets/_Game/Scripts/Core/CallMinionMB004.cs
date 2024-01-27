@@ -90,10 +90,13 @@ namespace SpaceShip.Core
                 _Shooting = true;
                 for (int i = 0; i < _BulletNum; i++)
                 {
-                    if (0 < i && 0f < _BetweenDelay)
+                    var delay = callMinionConfig.GetDelayBetween();
+                    if (0 < i && 0f < delay)
                     {
-                        yield return StartCoroutine(UbhUtil.WaitForSeconds(_BetweenDelay));
+                        yield return StartCoroutine(UbhUtil.WaitForSeconds(delay));
                     }
+
+                    Debug.Log($"Spawn Wave {i}");
 
 
                     var camSize = Camera.main.orthographicSize;
@@ -101,7 +104,7 @@ namespace SpaceShip.Core
                     var dimWidthHalf = Camera.main.aspect * dimHeightHalf;
 
                     var cellSize = dimWidthHalf * 2 / callMinionConfig.totalColumn;
-                    var wave = callMinionConfig.GetWavePath(-1);
+                    var wave = callMinionConfig.GetWavePath(i);
                     _currentWave++;
                     if (_currentWave >= callMinionConfig.totalWave)
                     {

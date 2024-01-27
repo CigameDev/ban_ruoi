@@ -218,7 +218,8 @@ public abstract class UbhBaseShot : UbhMonoBehaviour,IDamager
     {
         if (_UseAutoRelease && !(_AutoReleaseTime < 0f))
         {
-            UbhCoroutine.StartIE(AutoReleaseBulletGameObjectCoroutine(goBullet));
+            goBullet.GetComponent<UbhBullet>().SetAutoRelease(_AutoReleaseTime);
+            // UbhCoroutine.StartIE(AutoReleaseBulletGameObjectCoroutine(goBullet));
         }
     }
 

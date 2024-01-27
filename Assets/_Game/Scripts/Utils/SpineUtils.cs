@@ -118,7 +118,7 @@ namespace SpaceShip.Utils
             foreach (var box in FindChildObjectsByNameStartsWith(SkeletonAnimation.transform, "[BoundingBox]"))
             {
                 Debug.Log($"Found {box.name}");
-                if (box.name.ToLower().Contains("hit"))
+               if (box.name.ToLower().Contains("hit"))
                 {
                     foreach (var c in box.gameObject.GetComponents(component.GetType()))
                     {
