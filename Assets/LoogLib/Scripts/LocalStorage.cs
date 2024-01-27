@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using ScriptableObjectArchitecture;
+using SpaceShip.Core;
 using UnityEngine;
 
 namespace LoogLib
@@ -10,6 +11,7 @@ namespace LoogLib
     {
         public List<LocalDataConfig> configs;
         private List<Action> callbackValueChanged;
+        public GameDatabase gameDatabase;
 
         void Awake()
         {
