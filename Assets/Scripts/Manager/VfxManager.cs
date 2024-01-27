@@ -32,7 +32,8 @@ public class VfxManager : MonoBehaviour
 
    public void SpawnAbilityVfx(Vector2 position)
     {
-        abilityVfx.Spawn(objectPool, position);
+        var spawnPos = position + new Vector2(0f, -0.05f);
+        abilityVfx.Spawn(objectPool, spawnPos);
     }    
 
     public void SpawnExplosionVfx(Vector2 position)

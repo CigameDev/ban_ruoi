@@ -30,6 +30,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1666470758276752316}
+  - {fileID: 1615448744547328944}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -48,17 +49,14 @@ MonoBehaviour:
   _AxisMove: 0
   _StartOnAwake: 0
   _StartOnAwakeDelay: 0
-  _Loop: 0
+  _Loop: 1
   _AtRandom: 0
   _ShotList:
-  - _ShotObj: {fileID: 8308888307748910004}
-    _AfterDelay: 0.001
-    isEnable: 1
-  - _ShotObj: {fileID: 0}
-    _AfterDelay: 0.001
+  - _ShotObj: {fileID: 4935970584112041723}
+    _AfterDelay: 0.2
     isEnable: 1
   weight: 0
-  phase: 0
+  phase: 1
   atkParternId: 1
   bossAtkPartern:
     id: 0
@@ -89,6 +87,7 @@ MonoBehaviour:
     dmgMul: 0
     disable: 0
   allowShot: 0
+  alwaysShot: 0
   isEnemy: 0
   isCalculateDamage: 0
   power: 0
@@ -107,7 +106,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1666470758276752316}
-  - component: {fileID: 8308888307748910004}
+  - component: {fileID: 4935970584112041723}
   m_Layer: 10
   m_Name: SpiralMultiRightShot
   m_TagString: 
@@ -131,7 +130,7 @@ Transform:
   m_Father: {fileID: 1666470758276752279}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &8308888307748910004
+--- !u!114 &4935970584112041723
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -140,21 +139,21 @@ MonoBehaviour:
   m_GameObject: {fileID: 1666470758159312015}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2605335e25a0ae443af5368b50f418a1, type: 3}
+  m_Script: {fileID: 11500000, guid: 10cdd958962a2614087f1423038b6b8f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _BulletPrefab: {fileID: 7471714376912503828, guid: 5338318e0bed6bd4d9157109ba3996df, type: 3}
+  _BulletPrefab: {fileID: 7471714376912503828, guid: 2656012a4d985db4caf893c7e19f4a10, type: 3}
   _repeat: 0
-  _BulletNum: 1
-  _BulletSpeed: 3
+  _BulletNum: 2
+  _BulletSpeed: 5
   _AccelerationSpeed: 0
   _AccelerationTurn: 0
   _UsePauseAndResume: 0
   _PauseTime: 0
   _ResumeTime: 0
-  _InitialPooling: 1
-  _UseAutoRelease: 1
-  _AutoReleaseTime: 5
+  _InitialPooling: 0
+  _UseAutoRelease: 0
+  _AutoReleaseTime: 10
   _CallbackReceiver: {fileID: 0}
   _CallbackMethod: 
   bossAtkPartern:
@@ -190,9 +189,11 @@ MonoBehaviour:
   multiDamage: 1
   aimingLine: {fileID: 0}
   bulletAlignShot: 0
-  _Angle: 120
+  _Angle: 180
   _BetweenDelay: 0.1
-  targetTransform: {fileID: 1078694143211206250}
+  targetTransform: {fileID: 0}
+  maxOffset: 3
+  stepOffset: 1
 --- !u!1 &8015931137649512951
 GameObject:
   m_ObjectHideFlags: 0
@@ -224,3 +225,65 @@ Transform:
   m_Father: {fileID: 1666470758276752316}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &6751814053370772482
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 1666470758276752279}
+    m_Modifications:
+    - target: {fileID: 5465251227832917937, guid: 8e4fb863212adf8429bf49587eb81f74, type: 3}
+      propertyPath: m_Name
+      value: B_002_Black Hole_1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5465251227832917938, guid: 8e4fb863212adf8429bf49587eb81f74, type: 3}
+      propertyPath: m_RootOrder
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5465251227832917938, guid: 8e4fb863212adf8429bf49587eb81f74, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5465251227832917938, guid: 8e4fb863212adf8429bf49587eb81f74, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5465251227832917938, guid: 8e4fb863212adf8429bf49587eb81f74, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.13
+      objectReference: {fileID: 0}
+    - target: {fileID: 5465251227832917938, guid: 8e4fb863212adf8429bf49587eb81f74, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.9987819
+      objectReference: {fileID: 0}
+    - target: {fileID: 5465251227832917938, guid: 8e4fb863212adf8429bf49587eb81f74, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.04934372
+      objectReference: {fileID: 0}
+    - target: {fileID: 5465251227832917938, guid: 8e4fb863212adf8429bf49587eb81f74, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5465251227832917938, guid: 8e4fb863212adf8429bf49587eb81f74, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5465251227832917938, guid: 8e4fb863212adf8429bf49587eb81f74, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 5.657
+      objectReference: {fileID: 0}
+    - target: {fileID: 5465251227832917938, guid: 8e4fb863212adf8429bf49587eb81f74, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5465251227832917938, guid: 8e4fb863212adf8429bf49587eb81f74, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 8e4fb863212adf8429bf49587eb81f74, type: 3}
+--- !u!4 &1615448744547328944 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5465251227832917938, guid: 8e4fb863212adf8429bf49587eb81f74, type: 3}
+  m_PrefabInstance: {fileID: 6751814053370772482}
+  m_PrefabAsset: {fileID: 0}

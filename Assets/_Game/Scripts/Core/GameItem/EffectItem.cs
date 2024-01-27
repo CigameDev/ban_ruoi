@@ -25,5 +25,13 @@ namespace SpaceShip.Core
     public class EffectModifyPlaneStats : EffectController<EffectModifyPlaneStats>
     {
         public StatType targetStats;
-    }   
+        public List<StatModifier> listStatModifiers;
+    }
+
+    [System.Serializable]
+    public class EffectFireRocket : EffectController<EffectModifyPlaneStats>
+    {
+        public UbhShotCtrl rocketShotCtrl;
+        public bool hasRocket;
+    }
 }
