@@ -4,6 +4,7 @@ using System;
 using System.Linq;
 using Sirenix.OdinInspector;
 using SpaceShip.SO_Data;
+using SpaceShip.Core;
 
 public enum AbilityPiority
 {
@@ -252,4 +253,34 @@ public enum BulletSize
     Small,
     Medium,
     Large
+}
+
+[Serializable]
+public class DropItem:BaseGameData
+{
+    public GameObject itemPrefab;
+    public List<DropItemRateMultiple> dropItemRates;
+
+}
+
+[Serializable] 
+public class DropItemRateMultiple
+{
+    public EnemyType enemyType;
+    public float multiple;
+}
+
+[Serializable]
+
+public class DropItemRateByLevel
+{
+    public int level;
+    public List<DropItemRateConfig> listDropItemConfig;
+} 
+
+public class DropItemRateConfig
+{
+    public BaseAbstractItem item;
+    public float rate;
+    public float amount;
 }
