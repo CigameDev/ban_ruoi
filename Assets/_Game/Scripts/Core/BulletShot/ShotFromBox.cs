@@ -14,7 +14,8 @@ namespace SpaceShip.Core
         [Header("x size back, y size forward")]
         public Vector2 heightBoxSize = Vector2.one;
 
-
+        private int minNumBullet =2;
+        private int maxNumBullet =5;
         public override void Shot()
         {
             StartCoroutine(ShotCoroutine());
@@ -22,9 +23,9 @@ namespace SpaceShip.Core
 
         protected virtual IEnumerator ShotCoroutine()
         {
-            int r = UnityEngine.Random.Range(1, 3);//Random 1 hoac 2 vien dan 
-            _BulletNum = r;
 
+            int r = UnityEngine.Random.Range(minNumBullet, maxNumBullet + 1);
+            _BulletNum = r;
             if (_BulletNum <= 0 || _BulletSpeed <= 0f)
             {
                 UnityEngine.Debug.LogWarning("Cannot shot because BulletNum or BulletSpeed or WayNum is not set.");
@@ -90,6 +91,12 @@ namespace SpaceShip.Core
                 Gizmos.DrawLine(centerC,centerD);
                 Gizmos.DrawLine(centerD,centerA);
             }
+        }
+
+        public void SetBulletNum(int min,int max)
+        {
+            maxNumBullet = max;
+            minNumBullet = min;
         }
     }
 }
