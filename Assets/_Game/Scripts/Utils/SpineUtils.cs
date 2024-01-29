@@ -34,7 +34,7 @@ namespace SpaceShip.Utils
         }
 
 
-        [Button]
+        [Button] 
         private void ClearBoundingBox(bool del = false)
         {
             foreach (var box in FindChildObjectsByNameStartsWith(SkeletonAnimation.transform, "[BoundingBox]"))
@@ -181,9 +181,9 @@ namespace SpaceShip.Utils
             // Convert the list to an array and return it
             return matchingChildren.ToArray();
         }
-    }
-    
+
 #endif
+    }
 
     [FeedbackPath("Archer/Animation Play")]
     [System.Serializable]

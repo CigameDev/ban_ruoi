@@ -825,7 +825,7 @@ GameObject:
   - component: {fileID: -6256068226528301168}
   m_Layer: 0
   m_Name: bullet_B002_22_Laser
-  m_TagString: 
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -868,7 +868,7 @@ MonoBehaviour:
   enemyHitLayer:
     serializedVersion: 2
     m_Bits: 32768
-  maxLaserSize: 15
+  maxLaserSize: 30
   laserGlowMultiplier: 5.3
   laserHitEmitter: {fileID: 1790484075533382558, guid: 2d5a1a43d3cc49718537dbc625edaf75, type: 3}
   laserMeltEmitter: {fileID: 1790484075533382401, guid: 7351575d821d420b9341ed6d4a1f0450, type: 3}
@@ -876,16 +876,23 @@ MonoBehaviour:
   rayDuration: 5
   laserGlow: {fileID: 7804465453797692040}
   launcher: {fileID: 7243410511759749284}
+  laserOn: 0
   power: 0.5
   Eff: {fileID: 0}
   weaponEffect: 2
   owner: {fileID: 0}
   hideLineRenderer: 1
+  isEnemy: 1
+  isPlayer: 0
   laserWidthSize: 0.6
   cooldownHit: 0.5
   _laserBeam: {fileID: 1595760355234000084}
   warmupTime: 0
   lengthLaserCtrl: {fileID: 0}
+  hasAimingPhase: 1
+  OnStopLaser:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!120 &7804465428229214824
 LineRenderer:
   m_ObjectHideFlags: 0

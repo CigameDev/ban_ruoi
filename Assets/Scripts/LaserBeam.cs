@@ -32,7 +32,7 @@ public class LaserBeam : MonoBehaviour
 
     [Tooltip("The Launcher Sprite")] public GameObject launcher;
 
-    private bool laserOn;
+    public bool laserOn;
 
     private LineRenderer lineRenderer;
 
@@ -69,8 +69,8 @@ public class LaserBeam : MonoBehaviour
 
     private List<int> listHit = new();
 
-    private bool isEnemy;
-    private bool isPlayer;
+    public bool isEnemy;
+    public bool isPlayer;
 
     private UbhBullet _bullet;
 
@@ -83,6 +83,8 @@ public class LaserBeam : MonoBehaviour
     private float _currentWarmUp = 0f;
     public float NormalizeWarmUp =>   Mathf.Min(1, warmupTime <= 0 ? 1 : _currentWarmUp / warmupTime);
     public Transform lengthLaserCtrl;
+
+    public bool hasAimingPhase;
     private void Start()
     {
         AppySettings();
@@ -96,7 +98,7 @@ public class LaserBeam : MonoBehaviour
 
 
     public void UpdateOwner()
-    {
+    { 
         _bullet = GetComponent<UbhBullet>();
         isEnemy = base.transform.parent.tag.Equals("Enemy");
         isPlayer = base.transform.parent.tag.Equals("Player");
@@ -123,15 +125,16 @@ public class LaserBeam : MonoBehaviour
         listHit.Clear();
         _bullet.noLife = true;
         _bullet.OnShot?.Invoke();
-        Invoke("deactiveLaser", rayDuration);
+        //Invoke("deactiveLaser", rayDuration);
     }
 
-    private void deactiveLaser()
+    public void deactiveLaser()
     {
+        laserOn = false;
         if (isEnemy)
         {
             theAnimator?.SetBool("startLaser", value: false);
-            laserOn = false;
+            
         }
 
         if ((bool)Eff)
@@ -286,7 +289,11 @@ public class LaserBeam : MonoBehaviour
             {
                 UnityEngine.Object.Destroy(meltParticle);
             }
-
+            if (_laserBeam != null)
+            {
+                Debug.Log($"_laserBeam.gameObject {_laserBeam.gameObject.activeSelf}");
+                _laserBeam.gameObject.SetActive(false);
+            }
             turnOfLaser();
             laserGlow.gameObject.SetActive(value: false);
         }
@@ -313,7 +320,7 @@ public class LaserBeam : MonoBehaviour
 
     private void FireLaser()
     {
-        if (canFire && _bullet != null)
+        if (canFire && _bullet != null && !hasAimingPhase)
         {
             theAnimator.SetBool("startLaser", value: true);
             canFire = false;
@@ -385,6 +392,7 @@ public class LaserBeam : MonoBehaviour
         //turnOfLaser();
         laserGlow.gameObject.SetActive(value: false);
         SetLauncherActive(false);
+        deactiveLaser();
     }
 
     private void OnDisable()

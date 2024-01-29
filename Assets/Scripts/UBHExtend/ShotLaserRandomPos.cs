@@ -57,7 +57,7 @@ public class ShotLaserRandomPos : UbhBaseShot, ILaserConfig, IReceiveTarget
 				yield break;
 			}
 			yield return new WaitForEndOfFrame();
-			
+			bullet.transform.SetParent(transform);
 			//ShotBullet(bullet, _BulletSpeed, _Angle);
 			AutoReleaseBulletGameObject(bullet.gameObject);
             if (bullet.TryGetComponent(out LaserAimingComp laserAimingComp))
