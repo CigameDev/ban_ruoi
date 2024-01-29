@@ -535,6 +535,7 @@ public class BossController : MonoBehaviour
 
 	public void StopAim()
 	{
+		if (curShotCtrl == null) return;
 		foreach (ShotInfo shotInfo in curShotCtrl._ShotList)
 		{
 			var baseShot = shotInfo._ShotObj;
@@ -544,6 +545,7 @@ public class BossController : MonoBehaviour
 
 	public void DisableAimingLine()
     {
+		if (curShotCtrl == null) return;
 		foreach (ShotInfo shotInfo in curShotCtrl._ShotList)
 		{
 			var baseShot = shotInfo._ShotObj;
@@ -643,7 +645,7 @@ public class BossController : MonoBehaviour
 
 	public void ShowSparkEliteVfx(bool show = true)
 	{
-        if (warningAttackElite == null)
+        if (sparkVfxElite == null)
         {
             Debug.LogError("Spark Elite bi null,xem lai di");
             return;

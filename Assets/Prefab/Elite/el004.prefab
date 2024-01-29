@@ -378,6 +378,7 @@ MonoBehaviour:
   damageEffectManager: {fileID: 8412597809496353397}
   characterStats: {fileID: 1161015646873079764}
   healthManager: {fileID: 5591290413958853934}
+  isDying: 0
   enemyData:
     id: 0
     name: 
@@ -507,7 +508,7 @@ MonoBehaviour:
   isEliteEnemy: 1
   powerVfx: {fileID: 0}
   boxShootSkill13_MB002: {fileID: 0}
-  warningAttackElite: {fileID: 879387603594012316}
+  warningAttackElite: {fileID: 8274806839623169838}
   sparkVfxElite: {fileID: 0}
 --- !u!50 &-946947417415682010
 Rigidbody2D:
@@ -649,6 +650,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 17077f0ceff1a1d489298bca73fa5186, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  immortalManager: {fileID: 0}
+  flickerManager: {fileID: 0}
   configuration:
     maxHealth: 0
     startingHealth: 0
@@ -802,6 +805,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 8352602679635339411, guid: d05b79a988162f54e912a364bee5e2fc, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8352602679635339421, guid: d05b79a988162f54e912a364bee5e2fc, type: 3}
       propertyPath: m_RootOrder
       value: 2
@@ -853,8 +860,14 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8352602679635339421, guid: d05b79a988162f54e912a364bee5e2fc, type: 3}
   m_PrefabInstance: {fileID: 9213891771945815565}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &879387603594012316 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8352602679635339409, guid: d05b79a988162f54e912a364bee5e2fc, type: 3}
+--- !u!114 &8274806839623169838 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 939094278306511139, guid: d05b79a988162f54e912a364bee5e2fc, type: 3}
   m_PrefabInstance: {fileID: 9213891771945815565}
   m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a387efec27ebb8469bcca6c2bf598ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

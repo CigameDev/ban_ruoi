@@ -957,6 +957,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 	}
 
 	public void Attack(AttackPartern partern) {
+		curAttackPartern = partern;
 		if (CheckDisarm()) return;
 		if ( !_pathData.isLoop && checkCurState == EnemyStates.Move || !_pathData.isLoop && checkCurState == EnemyStates.Atk) return;
 		isAttaking = true;
@@ -967,7 +968,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
         {
 			Debug.Log($"loop {partern.name}");
         }
-		curAttackPartern = partern;
+		
 		switch (partern.name)
         {
 			case AttackParternName.Shoot:
