@@ -63,6 +63,8 @@ MeshRenderer:
   m_RendererPriority: 0
   m_Materials:
   - {fileID: 2100000, guid: 29be9ff459af5fc47b5caad16dcad25c, type: 2}
+  - {fileID: 2100000, guid: 21b1439d2f11bcb43ad41e53712d60f7, type: 2}
+  - {fileID: 2100000, guid: 29be9ff459af5fc47b5caad16dcad25c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -526,9 +528,12 @@ MonoBehaviour:
         friendlyName: 
         instant: 1
         timeMove: 30
-        speedMove: 3
+        speedMove: 7
         target: {fileID: 8061654843756609085}
         transDirection: {fileID: 7358053138553536552}
+        OnArrived:
+          m_PersistentCalls:
+            m_Calls: []
 --- !u!114 &7350645417408540369
 MonoBehaviour:
   m_ObjectHideFlags: 0
