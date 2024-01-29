@@ -50,7 +50,7 @@ MonoBehaviour:
   _id: 
   _foldoutControl: 1
   _foldoutEvents: 1
-  _duration: 0.5
+  _duration: 3
   timeMode: 1
   wrapMode: 0
   arrivedAction: 1
@@ -152,7 +152,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5597745181249580002}
-  m_LocalRotation: {x: -0, y: -0, z: 0.17364816, w: 0.9848078}
+  m_LocalRotation: {x: 0, y: 0, z: 0.5, w: 0.8660254}
   m_LocalPosition: {x: -1.5, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -160,7 +160,7 @@ Transform:
   - {fileID: 5215287219422319661}
   m_Father: {fileID: 5235505271417859234}
   m_RootOrder: 0
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 20}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 60}
 --- !u!114 &5597745181249580007
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -214,7 +214,7 @@ MonoBehaviour:
         _foldout: 1
         _comment: 
         runtimeFrom: 0
-        from: {x: -0, y: 0, z: 20}
+        from: {x: -0, y: 0, z: 60}
         to: {x: -0, y: 0, z: -10}
         relative: 0
         target: {fileID: 5597745181249580001}
@@ -247,7 +247,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5597745181338708035}
-  m_LocalRotation: {x: -0, y: -0, z: -0.17364825, w: 0.9848078}
+  m_LocalRotation: {x: 0, y: 0, z: -0.5, w: 0.8660254}
   m_LocalPosition: {x: 1.5, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -255,7 +255,7 @@ Transform:
   - {fileID: 5215287219190607551}
   m_Father: {fileID: 5235505271417859234}
   m_RootOrder: 1
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -20}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -60}
 --- !u!114 &5597745181338708032
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -309,8 +309,8 @@ MonoBehaviour:
         _foldout: 1
         _comment: 
         runtimeFrom: 0
-        from: {x: 0, y: 0, z: 340}
-        to: {x: 0, y: 0, z: 370}
+        from: {x: 0, y: 0, z: -60}
+        to: {x: 0, y: 0, z: 10}
         relative: 0
         target: {fileID: 5597745181338708034}
         toggle:
@@ -338,7 +338,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &5597745182405310015
 Transform:
   m_ObjectHideFlags: 0
@@ -1487,6 +1487,9 @@ MonoBehaviour:
   _NextLineDelay: 0.1
   _bigBulletSprite: {fileID: 0}
   _mediumBulletSprite: {fileID: 0}
+  _maxLevelBulletLG: {fileID: 0}
+  _maxLevelBulletMD: {fileID: 0}
+  _maxLevelBulletSM: {fileID: 0}
   upgradeLevel: 0
   isRightSide: 0
   isLeftSide: 0
@@ -1655,6 +1658,9 @@ MonoBehaviour:
   _NextLineDelay: 0.1
   _bigBulletSprite: {fileID: 0}
   _mediumBulletSprite: {fileID: 0}
+  _maxLevelBulletLG: {fileID: 0}
+  _maxLevelBulletMD: {fileID: 0}
+  _maxLevelBulletSM: {fileID: 0}
   upgradeLevel: 0
   isRightSide: 0
   isLeftSide: 0
