@@ -17,6 +17,7 @@ public enum AbilityPiority
 [Serializable]
 public class ExpConfig
 {
+    public string Label => $"Level: {level} - Wave: {wave}";
     public int level;
     public int wave;
     public float expReward;
