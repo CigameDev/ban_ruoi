@@ -14,6 +14,8 @@ public class PlayPanel : MonoBehaviour
     [SerializeField] TMP_Text levelText;
     [SerializeField] CardPanel cardPanel;
     [SerializeField] TMP_Text txtFps;
+
+    [SerializeField] Button cheatButton;
      private float expIncreaseTime = 1f;
 
     private List<ExpConfig> listExps;
@@ -37,6 +39,13 @@ public class PlayPanel : MonoBehaviour
         {
             StartCoroutine(LoadData());
         }
+
+        cheatButton.onClick.AddListener(OnClickCheatButton);
+    }
+
+    private void OnClickCheatButton()
+    {
+        UIManager.Instance.ShowCheatPanel();
     }
 
     private IEnumerator LoadData()
@@ -61,6 +70,11 @@ public class PlayPanel : MonoBehaviour
     {
         MessageDispatcher.RemoveListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
         MessageDispatcher.RemoveListener(EventsMessages.PLAY_WAVE_START, OnStartWave);
+    }
+
+    private void OnDestroy()
+    {
+        cheatButton.onClick.RemoveListener(OnClickCheatButton);
     }
 
     void Update()

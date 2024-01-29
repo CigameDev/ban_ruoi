@@ -73,6 +73,8 @@ public class UIManager : MonoBehaviour
 	[SerializeField] GameObject clearImage;
 
 	[SerializeField] GameObject warningPanel;
+
+	[SerializeField] GameObject cheatPanel;
 	
     //public Admobs admob;
 
@@ -399,6 +401,12 @@ public class UIManager : MonoBehaviour
 			UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(go2);
 		}
 	}
+
+	public void ShowCheatPanel()
+	{
+		if (cheatPanel == null) return;
+		cheatPanel.gameObject.SetActive(true);
+	}	
 
 	public void ShakeScreen(float power,float duration)
 	{
