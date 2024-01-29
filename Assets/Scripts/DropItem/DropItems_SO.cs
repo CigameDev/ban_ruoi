@@ -9,14 +9,15 @@ using SerializationUtility = Sirenix.Serialization.SerializationUtility;
 using UnityEditor;
 #endif
 
+[CreateAssetMenu(fileName = "DropItemsList", menuName = "Game02/DropItems", order = 1)]
 public class DropItems_SO : BaseListGameData<DropItem>
 {
     [ListDrawerSettings(ShowIndexLabels = true, ListElementLabelName = "Label")]
-    public List<DropItem> listTrajectories;
+    public List<DropItem> listDropItems;
 
 
 #if UNITY_EDITOR
-    protected override List<DropItem> Data => listTrajectories;
+    protected override List<DropItem> Data => listDropItems;
 
 #endif
 }

@@ -10,13 +10,26 @@ namespace SpaceShip.Core
     public class BehaviorTreeUpdateFloatShareVar : MonoBehaviour
     {
         public BehaviorTree tree;
+
+        public BehaviorTree Tree
+        {
+            get
+            {
+                if (tree == null)
+                {
+                    tree = GetComponentInParent<BehaviorTree>();
+                }
+
+                return tree;
+            }
+        }
         public string varName = "waitFloatValue";
 
         public SharedFloat floatVariable;
 
         void Start()
         {
-            floatVariable = (SharedFloat)tree.GetVariable(varName);
+            floatVariable = (SharedFloat)Tree.GetVariable(varName);
         }
 
 

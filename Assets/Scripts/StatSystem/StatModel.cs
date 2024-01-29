@@ -27,6 +27,7 @@ public enum StatType
     none = 1,
     damage = 10,
     damageReduce = 20,
+    hp = 29,
     maxHp = 30,
     atkSpeed = 35,
     moveSpeed = 40,

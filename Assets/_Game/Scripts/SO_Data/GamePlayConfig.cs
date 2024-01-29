@@ -21,7 +21,7 @@ namespace SpaceShip.SO_Data
         
         public float rateDrop;
 
-        
+#if UNITY_EDITOR
         private static IEnumerable GetAllAbilities()
         {
             var lstAbilityies = UnityEditor.AssetDatabase.LoadAssetAtPath<ListAbilities>("Assets/Resources/ListAbilities.asset");
@@ -33,6 +33,7 @@ namespace SpaceShip.SO_Data
                 .Select(x => UnityEditor.AssetDatabase.GUIDToAssetPath(x))
                 .Select(x => new ValueDropdownItem(x, UnityEditor.AssetDatabase.LoadAssetAtPath<ScriptableObject>(x)));
         }
-        
+#endif
+
     }
 }

@@ -258,7 +258,7 @@ public enum BulletSize
 [Serializable]
 public class DropItem:BaseGameData
 {
-    public GameObject itemPrefab;
+    public BaseAbstractItem item;
     public List<DropItemRateMultiple> dropItemRates;
 
 }
@@ -266,21 +266,23 @@ public class DropItem:BaseGameData
 [Serializable] 
 public class DropItemRateMultiple
 {
-    public EnemyType enemyType;
+    public EnemyRank enemyRank;
     public float multiple;
 }
 
 [Serializable]
 
-public class DropItemRateByLevel
+public class DropItemRateByLevel:BaseGameData
 {
     public int level;
     public List<DropItemRateConfig> listDropItemConfig;
-} 
+}
 
+[Serializable]
 public class DropItemRateConfig
 {
     public BaseAbstractItem item;
     public float rate;
-    public float amount;
+    public float amountMin;
+    public float amountMax;
 }

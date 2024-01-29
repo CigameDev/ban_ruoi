@@ -31,5 +31,13 @@ namespace SpaceShip.Core
     public class EffectDamageOverTime : EffectController<EffectModifyPlaneStats>
     {
         public int channel;
+        public List<StatModifier> listStatModifiers;
+    }
+
+    [System.Serializable]
+    public class EffectFireRocket : EffectController<EffectModifyPlaneStats>
+    {
+        public UbhShotCtrl rocketShotCtrl;
+        public bool hasRocket;
     }
 }

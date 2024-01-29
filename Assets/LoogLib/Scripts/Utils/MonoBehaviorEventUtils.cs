@@ -30,6 +30,7 @@ public class MonoBehaviorEventUtils : MonoBehaviour
 
     private void OnEnable()
     {
+        Debug.Log("Behavior");
         eventOnEnable?.Invoke();   
     }
 
