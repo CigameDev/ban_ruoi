@@ -8,5 +8,7 @@ public class BossSettings : BaseListGameData<BossData>
 {
     [ListDrawerSettings(ShowIndexLabels = true, ListElementLabelName = "Label")]
     public List<BossData> listBosses;
+#if UNITY_EDITOR
     protected override List<BossData> Data => listBosses;
+#endif
 }

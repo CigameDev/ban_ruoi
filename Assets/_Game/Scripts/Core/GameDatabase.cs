@@ -4,19 +4,23 @@ using System.Collections.Generic;
 using System.Linq;
 using Sirenix.OdinInspector;
 using Sirenix.Utilities;
+#if UNITY_EDITOR
 using UnityEditor;
+#endif
 using UnityEngine;
 using UnityEngine.Serialization;
 
 namespace SpaceShip.Core
 {
     [CreateAssetMenu]
-    [InitializeOnLoad]
     public class GameDatabase : GlobalConfig<GameDatabase>
     {
         private void OnEnable()
         {
+
+#if UNITY_EDITOR
             ReloadData();
+#endif
         }
 
         public List<BaseAbstractItem> categories;

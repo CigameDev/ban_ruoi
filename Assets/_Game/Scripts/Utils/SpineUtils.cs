@@ -8,14 +8,16 @@ using Sirenix.OdinInspector;
 using Spine;
 using Spine.Unity;
 using Spine.Unity.Examples;
-using Unity.VisualScripting;
+#if UNITY_EDITOR
 using UnityEditor;
+#endif
 using UnityEngine;
 
 namespace SpaceShip.Utils
 {
     public class SpineUtils : MonoBehaviour
     {
+#if UNITY_EDITOR
         public SkeletonAnimation _skeletonAnimationkeletonAnimation;
 
         public SkeletonAnimation SkeletonAnimation
@@ -180,6 +182,8 @@ namespace SpaceShip.Utils
             return matchingChildren.ToArray();
         }
     }
+    
+#endif
 
     [FeedbackPath("Archer/Animation Play")]
     [System.Serializable]
