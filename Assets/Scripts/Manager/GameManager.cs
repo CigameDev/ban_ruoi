@@ -7,6 +7,7 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
 
+    [SerializeField] ListBGSO listBGSO;
     [SerializeField] private Transform _transformPlayer;
     public Transform transformPlayer=> _transformPlayer;
 
@@ -26,7 +27,9 @@ public class GameManager : MonoBehaviour
             Destroy(gameObject);
         }    
         cam = Camera.main;
-
+        int indexMap = DataPlayer.alldata.mapCurrent;
+        Instantiate(listBGSO.listBackGround[indexMap -1],Vector3.zero,Quaternion.identity);
+        //Instantiate(listBGSO.listBackGround[1],Vector3.zero,Quaternion.identity);
     }
 
     private void Start()
