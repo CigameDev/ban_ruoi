@@ -1264,7 +1264,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 				
 				break;
 			case EnemyStates.Atk:
-				Attack(curAttackPartern);
+				if(curAttackPartern != null) Attack(curAttackPartern);
 				break;
 			case EnemyStates.Idle:
 				ChangeState(EnemyStates.Idle);

@@ -630,7 +630,7 @@ public class BossController : MonoBehaviour
 	public void StopShootCoroutine()
 	{
 		StopCoroutine(BossShot());
-		curShotCtrl.StopAllCoroutines();
+		curShotCtrl?.StopAllCoroutines();
 	}
 
 	public void ShowWarningAttakElite(bool isShow)
