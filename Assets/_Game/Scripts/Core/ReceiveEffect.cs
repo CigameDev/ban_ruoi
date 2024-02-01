@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -18,14 +17,31 @@ namespace SpaceShip.Core
                     return;
                 }
             }
-            
+
+            bool isStack = false;
+            foreach (var effExists in effectInstances)
+            {
+                if (effExists.effectItem == effect)
+                {
+                    isStack = effExists.effectController.DoStack(effExists);
+                }
+
+                if (isStack) return;
+            }
+
+            effectInstances.Add(new EffectInstance()
+            {
+                effectController = effect.effectController.Clone(),
+                effectItem = effect
+            });
+            effectInstances[^1].effectController.InitEffect(this, effect);
         }
     }
 
     [System.Serializable]
     public class EffectInstance
     {
-        public IEffectController effectController;
+        [SerializeReference] public IEffectController effectController;
         public EffectItem effectItem;
     }
 }
