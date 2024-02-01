@@ -13,7 +13,6 @@ public class GameManager : MonoBehaviour
 
     [HideInInspector] public float screenPosYMax;
     [HideInInspector] public float screenPosXMax;
-    [HideInInspector] public int countWavePass;
     private Camera cam;
 
     private void Awake()
@@ -30,8 +29,10 @@ public class GameManager : MonoBehaviour
         int indexMap = DataPlayer.alldata.mapCurrent;
         Instantiate(listBGSO.listBackGround[indexMap -1],Vector3.zero,Quaternion.identity);
         //Instantiate(listBGSO.listBackGround[1],Vector3.zero,Quaternion.identity);
+
     }
 
+  
     private void Start()
     {
 #if UNITY_EDITOR

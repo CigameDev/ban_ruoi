@@ -47,7 +47,7 @@ public class LosePanel : PopupBase
 
     private void SetWavetext()
     {
-        waveText.text = "Wave\n" + GameManager.Instance.countWavePass;
+        waveText.text = "Wave\n" + Manager.Instance.saveData.waveId;
     }    
 
     private void SetChapterText()
