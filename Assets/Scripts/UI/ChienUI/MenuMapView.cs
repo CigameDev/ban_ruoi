@@ -179,6 +179,10 @@ public class MenuMapView : PopupBase
         }
         else
         {
+            //de phong truong hop vuot qua nhanh,khong kip an nen bi sai logic
+            HideNormal(numberWavePassedTf);
+            HideNormal(selectButtonTf);
+
             ShowNotPassYet();
         }
         centeredCoroutine = null;
