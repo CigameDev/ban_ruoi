@@ -147,7 +147,11 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
     [Button]
     public void StartShotRoutine()
     {
-        if(owner == null) owner = UbhUtil.FindInParents<CharacterStatComponent>(gameObject);
+        if (owner == null)
+        {
+            SetOwner(UbhUtil.FindInParents<CharacterStatComponent>(gameObject));
+        }
+
         StartCoroutine(ShotCoroutine());
     }
 
@@ -191,6 +195,7 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
         {
             extraCd = 0.02f;
         }
+
         // if (!enableShot || !enableDelay)
         if (!enableShot)
         {
@@ -230,7 +235,8 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
                     }
 
                     tmpShotInfoList[nowIndex]._ShotObj.SetShotCtrl(this);
-                    if (!alwaysShot && !allowShot && bossAtkPartern != null && atkParternId > 0 && !bossAtkPartern.aming)
+                    if (!alwaysShot && !allowShot && bossAtkPartern != null && atkParternId > 0 &&
+                        !bossAtkPartern.aming)
                     {
                         if (nowIndex == 0)
                             MessageDispatcher.SendMessage(this, EventsMessages.ON_BOSS_PRE_SHOOTING, bossAtkPartern,
@@ -289,6 +295,7 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
             {
                 yield return new WaitForSeconds(extraCd);
             }
+
             _Shooting = false;
         }
     }

@@ -46,6 +46,10 @@ namespace SpaceShip.Core
                 yield return new WaitForSeconds( UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime);
             }
             // yield return new WaitForSeconds(delay);
+            while (!selectPosition.GetTargetTransform(out _))
+            {
+                yield return new WaitForEndOfFrame();
+            }
             StopCoroutine(_moveCoroutine);
             StartMoveAlter();
         }

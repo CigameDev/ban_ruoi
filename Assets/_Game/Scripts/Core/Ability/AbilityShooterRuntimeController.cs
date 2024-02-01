@@ -41,6 +41,7 @@ namespace SpaceShip.Core
         {
             _owner = owner;
             _planeController = owner.GetComponent<PlaneController>();
+            // SetOwner(_planeController.GetOwner());
             Refresh();
         }
 
