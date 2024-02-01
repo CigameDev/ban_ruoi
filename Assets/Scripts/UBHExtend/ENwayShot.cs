@@ -150,21 +150,25 @@ public class ENwayShot : UbhBaseShot, ISpreadConfig
 	}
     public void UpdateShiftAngle(float value)
     {
-        throw new System.NotImplementedException();
+	    _BetweenAngle = value;
     }
 
     public void UpdateWayNum(int numb, bool alsoBulletNum = false)
     {
-        throw new System.NotImplementedException();
+	    _WayNum = numb;
+	    if (alsoBulletNum)
+	    {
+		    _BulletNum = numb;
+	    }
     }
 
     public int GetCurrentWayNum()
     {
-        throw new System.NotImplementedException();
+	    return _WayNum;
     }
 
     public float GetCurrentShiftAngle()
     {
-        throw new System.NotImplementedException();
+	    return _BetweenAngle;
     }
 }

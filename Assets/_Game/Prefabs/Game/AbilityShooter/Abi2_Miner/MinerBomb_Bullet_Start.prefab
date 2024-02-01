@@ -3814,6 +3814,7 @@ MonoBehaviour:
   stateMachine: {fileID: 0}
   isDamageOverTime: 1
   dotDamageDelay: 0.5
+  singleTarget: 0
   trail: {fileID: 0}
   trails: []
 --- !u!1 &2658967143746604709
@@ -34731,6 +34732,8 @@ MeshRenderer:
   m_RendererPriority: 0
   m_Materials:
   - {fileID: 2100000, guid: ac993465bb72e9641a99ac3a3e197e0d, type: 2}
+  - {fileID: 2100000, guid: 232c4ecee6b5a784e87fec4855ad2c7a, type: 2}
+  - {fileID: 2100000, guid: ac993465bb72e9641a99ac3a3e197e0d, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -40194,6 +40197,30 @@ MonoBehaviour:
                 m_StringArgument: 
                 m_BoolArgument: 0
               m_CallState: 2
+            - m_Target: {fileID: 8213541494819312126}
+              m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+              m_MethodName: SetActive
+              m_Mode: 6
+              m_Arguments:
+                m_ObjectArgument: {fileID: 0}
+                m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+                m_IntArgument: 0
+                m_FloatArgument: 0
+                m_StringArgument: 
+                m_BoolArgument: 0
+              m_CallState: 2
+            - m_Target: {fileID: 9014678298760292093}
+              m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+              m_MethodName: SetActive
+              m_Mode: 6
+              m_Arguments:
+                m_ObjectArgument: {fileID: 0}
+                m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+                m_IntArgument: 0
+                m_FloatArgument: 0
+                m_StringArgument: 
+                m_BoolArgument: 0
+              m_CallState: 2
         StopEvents:
           m_PersistentCalls:
             m_Calls: []
@@ -42755,6 +42782,7 @@ MonoBehaviour:
   stateMachine: {fileID: 0}
   isDamageOverTime: 0
   dotDamageDelay: 0.5
+  singleTarget: 0
   trail: {fileID: 0}
   trails: []
 --- !u!1001 &5596834011402984542

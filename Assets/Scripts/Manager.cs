@@ -235,7 +235,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
             {
                 if (selected.Count == 0 ||
                     (isShooterUpgrade && checkCache==-1) ||
-                    (selected.Count > 0 && ability.limit > 0 && selected.Count < ability.limit))
+                    (ability.abilityTag!= AbilityTags.Shooter && selected.Count > 0 && ability.limit > 0 && selected.Count < ability.limit))
                 {
                     if (isShooterUpgrade && selected.Count > 0)
                     {
