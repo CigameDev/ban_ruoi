@@ -231,6 +231,10 @@ public class MenuMapView : PopupBase
         Show(nameMapTf);
         Show(desMapTf);
         Show(abilityUnlockTf);
+
+        //de phong truong hop vuot qua nhanh
+        HideNormal(numberWavePassedTf);
+        HideNormal(selectButtonTf);
     }    
     private void OnDestroy()
     {
@@ -255,7 +259,11 @@ public class MenuMapView : PopupBase
             tf.gameObject.SetActive(true);
         }    
     }    
-
+    private void HideNormal(Transform tf)
+    {
+        if (tf.gameObject.activeInHierarchy == false) return;
+        tf.gameObject.SetActive(false);
+    }
     private void Hide(Transform tf)
     {
         if (tf.gameObject.activeInHierarchy == false) return;
