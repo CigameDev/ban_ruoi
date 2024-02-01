@@ -42,6 +42,8 @@ public class MenuMapView : PopupBase
     int idPanelCentered;
     bool isCentered;
     List<MapData> listMapData = new List<MapData>();
+    Coroutine centeredCoroutine;
+    Coroutine selectedCoroutine;
 
     protected override void Awake()
     {
@@ -110,12 +112,24 @@ public class MenuMapView : PopupBase
 
     private void OnBeginDragDelegate(PointerEventData data)
     {
+        if(centeredCoroutine != null)
+        {
+            StopCoroutine(centeredCoroutine);
+            centeredCoroutine = null;
+        }    
+        if(selectedCoroutine != null)
+        {
+            StopCoroutine(selectedCoroutine);
+            selectedCoroutine = null;
+        }
+        isCentered = false;
         HideAll();
     }
   
     private void OnPanelSelected(int arg0)
     {
-        StartCoroutine(IESelected(arg0));
+        selectedCoroutine = StartCoroutine(IESelected(arg0));
+
     }
 
     private void OnPanelCentered(int arg0, int arg1)
@@ -136,7 +150,7 @@ public class MenuMapView : PopupBase
         }
         paramWavePassed.SetParameterValue(GameConst.NUMBER_WAVE, listMapData[arg0].waveIds.Count.ToString());
 
-        StartCoroutine(IECentered(arg0));
+        centeredCoroutine = StartCoroutine(IECentered(arg0));
     }
 
    
@@ -167,6 +181,7 @@ public class MenuMapView : PopupBase
         {
             ShowNotPassYet();
         }
+        centeredCoroutine = null;
     }
 
     private IEnumerator IESelected(int mapTarget)
@@ -192,6 +207,7 @@ public class MenuMapView : PopupBase
         }
 
         isCentered= false;
+        selectedCoroutine = null;
     }
 
     private void ShowPassed()

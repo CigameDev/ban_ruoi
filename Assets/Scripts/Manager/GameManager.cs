@@ -27,8 +27,8 @@ public class GameManager : MonoBehaviour
         }    
         cam = Camera.main;
         int indexMap = DataPlayer.alldata.mapCurrent;
-        Instantiate(listBGSO.listBackGround[indexMap -1],Vector3.zero,Quaternion.identity);
-        //Instantiate(listBGSO.listBackGround[1],Vector3.zero,Quaternion.identity);
+        //Instantiate(listBGSO.listBackGround[indexMap -1],Vector3.zero,Quaternion.identity);
+        Instantiate(listBGSO.listBackGround[0],Vector3.zero,Quaternion.identity);
 
     }
 
