@@ -379,7 +379,7 @@ namespace SpaceShip.Core
             if (_targetCtrl != null)
             {
                 _targetCtrl.transform.DOKill();
-                Debug.Log($"Sword {_targetCtrl.gameObject.GetInstanceID()} Move OnDisable");
+                // Debug.Log($"Sword {_targetCtrl.gameObject.GetInstanceID()} Move OnDisable");
             }
         }
 
