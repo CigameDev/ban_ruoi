@@ -205,7 +205,8 @@ public class UIManager : MonoBehaviour
 			player.GetComponent<ShakeCamera>().Shake(0.1f, -1f);
 			playPanel.SetActive(value: false);
 			gameOverPanel.SetActive(value: false);
-			pauseSettingPanel.Open();
+			//pauseSettingPanel.Open();
+			pauseSettingPanel.ShowPopup();
 			mainPanel.SetActive(value: false);
 		//});
 	}
@@ -456,7 +457,7 @@ public class UIManager : MonoBehaviour
 
 	public void ShowWinPanel()
 	{
-		winPanel.Open();
+		winPanel.ShowPopup();
 	}	
 
 	public bool IsPlaneRightScreen()

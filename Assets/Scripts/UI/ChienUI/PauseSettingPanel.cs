@@ -6,7 +6,7 @@ using UnityEngine.SceneManagement;
 using com.ootii.Messages;
 using System;
 
-public class PauseSettingPanel : PopupBase
+public class PauseSettingPanel : ViewBase
 {
     [SerializeField] Button musicButton;
     [SerializeField] Button soundEffectButton;
@@ -192,7 +192,8 @@ public class PauseSettingPanel : PopupBase
     private void ClickRemuseButton()
     {
         UIManager.Instance.OnResumeGame();
-        Close();
+        //Close();
+        HidePopup();
         PlaneController.Instance.SetEnableControll(true);
     }    
 
@@ -269,8 +270,8 @@ public class PauseSettingPanel : PopupBase
             controlTouchCanvasGroup.alpha = 1f;
         }    
     }
-    protected override void OnCompleteShow()
-    {
-        Time.timeScale = 0f;
-    }
+    //protected override void OnCompleteShow()
+    //{
+    //    Time.timeScale = 0f;
+    //}
 }

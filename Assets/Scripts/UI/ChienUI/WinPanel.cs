@@ -8,7 +8,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-public class WinPanel : PopupBase
+public class WinPanel : ViewBase
 {
     [SerializeField] Button continueButton;
     [SerializeField] TextMeshProUGUI levelText;

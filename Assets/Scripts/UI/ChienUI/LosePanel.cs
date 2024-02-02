@@ -7,7 +7,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 
-public class LosePanel : PopupBase
+public class LosePanel : ViewBase
 {
     [SerializeField] Button continueButton;
     [SerializeField] TextMeshProUGUI waveText;
