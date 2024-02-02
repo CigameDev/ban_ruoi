@@ -1,0 +1,64 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace SpaceShip.Core
+{
+    [System.Serializable]
+    public class FindEnemyMainBossTarget : ISelectPosition
+    {
+        private FindEnemyTarget _findEnemyTarget;
+
+        private FindEnemyTarget FindEnemyTarget
+        {
+            get
+            {
+                if (_findEnemyTarget == null)
+                {
+                    _findEnemyTarget = new FindEnemyTarget();
+                }
+
+                return _findEnemyTarget;
+            }
+        }
+
+        public Vector3 GetTarget()
+        {
+            Vector3 target = new Vector3(0, 100f, 0);
+            if (GenEnemy.Instance.ListBossActive.Count > 0)
+            {
+                return GenEnemy.Instance.ListBossActive[Random.Range(0, GenEnemy.Instance.ListBossActive.Count)]
+                    .transform.position;
+            }
+
+            return FindEnemyTarget.GetTarget();
+        }
+
+        public bool GetTarget(out Vector3 target)
+        {
+            target = new Vector3(0, 100f, 0);
+            if (GenEnemy.Instance.ListBossActive.Count > 0)
+            {
+                target = GenEnemy.Instance.ListBossActive[Random.Range(0, GenEnemy.Instance.ListBossActive.Count)]
+                    .transform.position;
+                return true;
+            }
+
+            return FindEnemyTarget.GetTarget(out target);
+        }
+
+        public bool GetTargetTransform(out Transform targetTransform, List<Transform> excludeList = null)
+        {
+            targetTransform = null;
+            if (GenEnemy.Instance.ListBossActive.Count > 0)
+            {
+                targetTransform = GenEnemy.Instance
+                    .ListBossActive[Random.Range(0, GenEnemy.Instance.ListBossActive.Count)]
+                    .transform;
+                return true;
+            }
+
+            return FindEnemyTarget.GetTargetTransform(out targetTransform);
+        }
+    }
+}

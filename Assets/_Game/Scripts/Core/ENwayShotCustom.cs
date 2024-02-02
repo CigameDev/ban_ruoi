@@ -5,7 +5,7 @@ using UnityEngine;
 namespace SpaceShip.Core
 {
 	
-	public class ENwayShotCustom : ENwayShot
+	public class ENwayShotCustom : UbhNwayShot
 	{
 		//override start
 	    void Start()

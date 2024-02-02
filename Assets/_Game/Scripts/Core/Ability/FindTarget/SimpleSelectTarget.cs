@@ -1,0 +1,45 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace SpaceShip.Core
+{
+	
+	[System.Serializable]
+	public class SimpleSelectTarget : ISelectPosition
+	{
+		public Vector3 GetTarget()
+		{
+			var camSize = Camera.main.orthographicSize;
+			var dimHeightHalf = camSize;
+			var dimWidthHalf = Camera.main.aspect * dimHeightHalf;
+			return new Vector3(
+				Random.Range(-dimWidthHalf, dimWidthHalf),
+				Random.Range(0f, dimHeightHalf),
+				0f
+			);
+		}
+
+		public bool GetTarget(out Vector3 target)
+		{
+			var camSize = Camera.main.orthographicSize;
+			var dimHeightHalf = camSize;
+			var dimWidthHalf = Camera.main.aspect * dimHeightHalf;
+			target = new Vector3(
+				Random.Range(-dimWidthHalf, dimWidthHalf),
+				Random.Range(0f, dimHeightHalf),
+				0f
+			);
+			return true;
+		}
+
+
+		public bool GetTargetTransform(out Transform targetTransform, List<Transform> excludeList = null)
+		{
+			Debug.LogWarning("SimpleSelectTarget not support Get Target Transform");
+			targetTransform = null;
+			return false;
+		}
+	}
+	
+}

@@ -1,0 +1,74 @@
+using System.Collections;
+using System.Collections.Generic;
+using MoreMountains.Tools;
+using UnityEngine;
+using UnityEngine.Events;
+
+namespace SpaceShip.Core
+{
+    [System.Serializable]
+    public class FindEnemyDeath : ISelectPositionSelfActive, MMEventListener<EnemyDieEvent>
+    {
+        private bool _isFound = false;
+        private Vector3 _foundTargetPos;
+        private Transform _foundTarget;
+        private MonoBehaviour _owner;
+        private UnityAction OnTargetDetect;
+
+        public void Active(MonoBehaviour owner)
+        {
+            _owner = owner;
+            MMEventManager.AddListener(this);
+        }
+
+        public void DeActive()
+        {
+            OnTargetDetect = null;
+            MMEventManager.RemoveListener(this);
+        }
+
+        public bool GetTarget(out Vector3 target)
+        {
+            target = Vector3.zero;
+            ;
+            if (_isFound)
+            {
+                target = _foundTargetPos;
+                return true;
+            }
+
+            return false;
+        }
+
+        public bool GetTargetTransform(out Transform targetTransform, List<Transform> excludeList = null)
+        {
+            targetTransform = null;
+            if (_isFound)
+            {
+                targetTransform = _foundTarget;
+                return true;
+            }
+
+            return false;
+        }
+
+
+        public void RegisterOnTargetDetect(UnityAction callback)
+        {
+            OnTargetDetect += callback;
+        }
+
+        public void UnRegisterOnTargetDetect(UnityAction callback)
+        {
+            OnTargetDetect -= callback;
+        }
+
+        public void OnMMEvent(EnemyDieEvent eventType)
+        {
+            _isFound = true;
+            _foundTarget = eventType.enemy.transform;
+            _foundTargetPos = _foundTarget.position;
+            OnTargetDetect?.Invoke();
+        }
+    }
+}

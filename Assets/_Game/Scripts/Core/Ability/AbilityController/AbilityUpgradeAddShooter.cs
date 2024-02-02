@@ -1,0 +1,51 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+
+namespace SpaceShip.Core
+{
+	
+	[System.Serializable]
+	public class AbilityUpgradeAddShooter : AbilityUpgradeController<AbilityUpgradeAddShooter>
+	{
+		public GameObject prefabShooter;
+		private List<UbhShotCtrl> _ubhShotCtrls;
+		private GameObject _newShooter;
+
+		public override void Init(AbilityShooterRuntimeController abilityShooterRuntimeController)
+		{
+			base.Init(abilityShooterRuntimeController);
+			_newShooter = Object.Instantiate(prefabShooter, _abilityRuntimeCtrl.transform);
+			_ubhShotCtrls = _newShooter.GetComponents<UbhShotCtrl>().ToList();
+			_newShooter.gameObject.SetActive(false);
+		}
+
+		protected override void DoUpgrade()
+		{
+			_newShooter.gameObject.SetActive(true);
+			// foreach (var s in _ubhShotCtrls)
+			// {
+			//     _abilityRuntimeCtrl.RegisterShotCtrl(s);
+			// }
+			_abilityRuntimeCtrl.RefreshShotControllerList();
+		}
+
+		protected override void DoDownGrade()
+		{
+			for (int i = _ubhShotCtrls.Count - 1; i >= 0; i--)
+			{
+				_ubhShotCtrls[i].gameObject.SetActive(false);
+				_abilityRuntimeCtrl.UnRegisterShotCtrl(_ubhShotCtrls[i]);
+			}
+		}
+
+		public override IAbilityUpgradeController Clone()
+		{
+			var clone = (AbilityUpgradeAddShooter)base.Clone();
+			clone.prefabShooter = this.prefabShooter;
+			return clone;
+		}
+	}
+	
+}

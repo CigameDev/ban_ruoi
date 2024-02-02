@@ -1,0 +1,47 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace SpaceShip.Core
+{
+	
+	[System.Serializable]
+	public class AbilityUpgradeShooterChangeState : AbilityUpgradeController<AbilityUpgradeShooterChangeState>
+	{
+		public string state;
+		private List<UbhShotCtrl> _baseShots = new();
+		private List<string> _originState;
+
+		protected override void DoUpgrade()
+		{
+			_baseShots = new List<UbhShotCtrl>();
+			_originState = new List<string>();
+			foreach (var shotCtrl in _abilityRuntimeCtrl._shotControllers)
+			{
+				if (shotCtrl.stateMachine != null)
+				{
+					_baseShots.Add(shotCtrl);
+					_originState.Add(shotCtrl.stateMachine.CurrentState);
+					shotCtrl.stateMachine.ForceEnterState(state);
+				}
+			}
+		}
+
+		protected override void DoDownGrade()
+		{
+			for (int i = 0; i < _baseShots.Count; i++)
+			{
+				_baseShots[i].stateMachine.ForceEnterState(_originState[i]);
+			}
+		}
+
+
+		public override IAbilityUpgradeController Clone()
+		{
+			var clone = (AbilityUpgradeShooterChangeState)base.Clone();
+			clone.state = state;
+			return clone;
+		}
+	}
+	
+}
