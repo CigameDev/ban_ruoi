@@ -16,7 +16,7 @@ public class LosePanel : ViewBase
     [SerializeField] Image fillImageLevel;
     
     [SerializeField] PlayerDataVariable playerDataVariable;
- 
+
     private void OnEnable()
     {
         //playerDataVariable.ClearSaveGame();
