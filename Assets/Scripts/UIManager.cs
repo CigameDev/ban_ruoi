@@ -34,8 +34,6 @@ public class UIManager : MonoBehaviour
 
 	public GameObject playPanel;
 
-	public GameObject gameOverPanel;
-
 	public GameObject completeLevel;
 
 	public GameObject healthObj;
@@ -201,7 +199,6 @@ public class UIManager : MonoBehaviour
             //Time.timeScale = 0f;
 			player.GetComponent<ShakeCamera>().Shake(0.1f, -1f);
 			playPanel.SetActive(value: false);
-			//pauseSettingPanel.Open();
 			pauseSettingPanel.ShowPopup();
 			mainPanel.SetActive(value: false);
 		//});
@@ -242,7 +239,6 @@ public class UIManager : MonoBehaviour
         Time.timeScale = 0f;
 			//btnShowVideo.interactable = !Manager.isShowVideo;
 			playPanel.SetActive(value: false);
-			//gameOverPanel.SetActive(value: true);
 			losePanel.ShowPopup();
 			//levelTextGameOverPanel.text = levelTextPlayPanel.text;
 		//});
@@ -355,7 +351,6 @@ public class UIManager : MonoBehaviour
 		player.gameObject.SetActive(value: false);
 		DestroyGameObject();
 		genEnemy_Left.gameObject.SetActive(value: false);
-		//levelText.gameObject.SetActive(value: false);
 		completeLevel.GetComponent<Animator>().SetBool("levelAnim", value: false);
 		MonoBehaviour.print("=> 11");
 		mainPanel.SetActive(value: true);
@@ -436,7 +431,6 @@ public class UIManager : MonoBehaviour
 
 	public void ShowGameOverPanel()
 	{
-		//gameOverPanel.SetActive(true);
 		losePanel.ShowPopup();
 	}
 

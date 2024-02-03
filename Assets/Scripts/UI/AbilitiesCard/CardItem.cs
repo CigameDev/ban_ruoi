@@ -60,8 +60,6 @@ public class CardItem : MonoBehaviour
         btnSelect = GetComponent<Button>();
         rectTransform = GetComponent<RectTransform>();
 
-        iconMoveToPlane = UIManager.Instance.iconMoveToPlane;
-
         // localizeName = abilityName.transform.GetComponent<Localize>();
         // localizeDes = abilityDes.transform.GetComponent<Localize>();
         paramsI2Des = GetComponentInChildren<LocalizationParamsManager>();
@@ -69,6 +67,8 @@ public class CardItem : MonoBehaviour
 
     private void Start()
     {
+        iconMoveToPlane = UIManager.Instance.iconMoveToPlane;
+
         btnSelect.onClick.AddListener(OnSelected);
 
         canvasTransform = transform.GetComponentInParent<Canvas>().transform;
