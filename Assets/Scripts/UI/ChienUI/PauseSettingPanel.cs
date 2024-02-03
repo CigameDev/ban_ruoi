@@ -194,8 +194,7 @@ public class PauseSettingPanel : ViewBase
     }
     private void ClickRemuseButton()
     {
-        UIManager.Instance.OnResumeGame();
-        //Close();
+        //UIManager.Instance.OnResumeGame();
         HidePopup();
         PlaneController.Instance.SetEnableControll(true);
     }    
@@ -282,6 +281,8 @@ public class PauseSettingPanel : ViewBase
 
     public override void OnCompleteHide()
     {
-        Time.timeScale = 1f;
+        UIManager.Instance.OnResumeGame();
     }
+
+   
 }
