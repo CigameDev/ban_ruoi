@@ -7,7 +7,7 @@ namespace SpaceShip.Core
 	public class ConditionShooter: UbhBaseShot
 	{
 		[SerializeReference]
-		public ISelectPositionSelfActive lookingTarget;
+		public IFindTargetSelfActive lookingTarget;
 
 		public float _betweenDelay = 0.5f;
 		private float _lastTime = -1;

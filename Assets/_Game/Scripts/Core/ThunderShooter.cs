@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Serialization;
 
 namespace SpaceShip.Core
 {
@@ -12,7 +13,7 @@ namespace SpaceShip.Core
         public float _BetweenDelay = 0.1f;
         private float delayImpact = 1f;
 
-        [SerializeReference] public ISelectPosition selectPosition;
+        [SerializeReference] public IFindTarget findTarget;
         private List<Transform> lstTarget = new();
         private List<GameObject> lstFx = new();
         public override void Shot()
@@ -46,7 +47,7 @@ namespace SpaceShip.Core
                         yield return StartCoroutine(UbhUtil.WaitForSeconds(_BetweenDelay));
                     }
 
-                    if (selectPosition.GetTargetTransform(out var targetShot, lstTarget))
+                    if (findTarget.GetTargetTransform(out var targetShot, lstTarget))
                     {
                         var enemyCtrl = targetShot.GetComponent<EnemyController>();
                         if (enemyCtrl is IMarkTarget  markTarget)
@@ -123,14 +124,14 @@ namespace SpaceShip.Core
             }
         }
 
-        public void UpdateSelectTargetPattern(ISelectPosition _selectPosition)
+        public void UpdateSelectTargetPattern(IFindTarget findTarget)
         {
-            selectPosition = _selectPosition;
+            this.findTarget = findTarget;
         }
 
-        public ISelectPosition GetCurrentSelectTargetPattern()
+        public IFindTarget GetCurrentSelectTargetPattern()
         {
-            return selectPosition;
+            return findTarget;
         }
 
         public GameObject prefabThunderFx;

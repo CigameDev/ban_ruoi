@@ -5,7 +5,10 @@ using UnityEngine.Events;
 
 namespace SpaceShip.Core
 {
-	
+
+	/// <summary>
+	/// interface for tracking position consecutive
+	/// </summary>
 	public interface ISupplyPosition
 	{
 		Vector3 GetPosition();

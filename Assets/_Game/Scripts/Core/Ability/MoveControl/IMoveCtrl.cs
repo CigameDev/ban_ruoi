@@ -9,7 +9,6 @@ namespace SpaceShip.Core
 		void DoMove(Vector3 target, GameObject gameObject, MonoBehaviour monoBehaviour);
 		void DoMove(ISupplyPosition target, GameObject gameObject, MonoBehaviour monoBehaviour);
 		void OnDisable();
-
 		IMoveCtrl Clone();
 	}
 }

@@ -7,7 +7,7 @@ using UnityEngine.Events;
 namespace SpaceShip.Core
 {
     [System.Serializable]
-    public class FindEnemyDeath : ISelectPositionSelfActive, MMEventListener<EnemyDieEvent>
+    public class FindEnemyDeath : IFindTargetSelfActive, MMEventListener<EnemyDieEvent>
     {
         private bool _isFound = false;
         private Vector3 _foundTargetPos;
@@ -50,6 +50,14 @@ namespace SpaceShip.Core
             }
 
             return false;
+        }
+
+        public ISupplyPosition GetLockOn()
+        {
+            return new SupplyPositionPoint()
+            {
+                point = _foundTargetPos
+            };
         }
 
 

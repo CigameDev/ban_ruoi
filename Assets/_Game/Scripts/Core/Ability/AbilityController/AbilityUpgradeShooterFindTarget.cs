@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Sirenix.Serialization;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace SpaceShip.Core
 {
@@ -9,14 +10,14 @@ namespace SpaceShip.Core
 	[System.Serializable]
 	public class AbilityUpgradeShooterFindTarget : AbilityUpgradeController<AbilityUpgradeShooterFindTarget>
 	{
-		[SerializeReference] public ISelectPosition selectPosition;
+		[FormerlySerializedAs("selectPosition")] [SerializeReference] public IFindTarget findTarget;
 		private List<ICustomFindTarget> _baseShots = new();
-		private List<ISelectPosition> _originSelectPositions;
+		private List<IFindTarget> _originSelectPositions;
 
 		protected override void DoUpgrade()
 		{
 			_baseShots = new List<ICustomFindTarget>();
-			_originSelectPositions = new List<ISelectPosition>();
+			_originSelectPositions = new List<IFindTarget>();
 			foreach (var shotCtrl in _abilityRuntimeCtrl._shotControllers)
 			{
 				foreach (var shot in shotCtrl._ShotList)
@@ -26,7 +27,7 @@ namespace SpaceShip.Core
 						_originSelectPositions.Add(iFindTarget.GetCurrentSelectTargetPattern());
 						_baseShots.Add(iFindTarget);
 						iFindTarget.UpdateSelectTargetPattern(
-							(ISelectPosition)SerializationUtility.CreateCopy(selectPosition));
+							(IFindTarget)SerializationUtility.CreateCopy(findTarget));
 					}
 				}
 			}
@@ -44,7 +45,7 @@ namespace SpaceShip.Core
 		public override IAbilityUpgradeController Clone()
 		{
 			var clone = (AbilityUpgradeShooterFindTarget)base.Clone();
-			clone.selectPosition = (ISelectPosition)SerializationUtility.CreateCopy(selectPosition);
+			clone.findTarget = (IFindTarget)SerializationUtility.CreateCopy(findTarget);
 			return clone;
 		}
 	}

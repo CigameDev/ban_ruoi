@@ -6,30 +6,25 @@ namespace SpaceShip.Core
 {
 	
 	[System.Serializable]
-	public class SimpleSelectTarget : ISelectPosition
+	public class SimpleSelectTarget : IFindTarget
 	{
+		private Vector3 _memoryTarget;
 		public Vector3 GetTarget()
 		{
 			var camSize = Camera.main.orthographicSize;
 			var dimHeightHalf = camSize;
 			var dimWidthHalf = Camera.main.aspect * dimHeightHalf;
-			return new Vector3(
+			_memoryTarget = new Vector3(
 				Random.Range(-dimWidthHalf, dimWidthHalf),
 				Random.Range(0f, dimHeightHalf),
 				0f
 			);
+			return _memoryTarget;
 		}
 
 		public bool GetTarget(out Vector3 target)
 		{
-			var camSize = Camera.main.orthographicSize;
-			var dimHeightHalf = camSize;
-			var dimWidthHalf = Camera.main.aspect * dimHeightHalf;
-			target = new Vector3(
-				Random.Range(-dimWidthHalf, dimWidthHalf),
-				Random.Range(0f, dimHeightHalf),
-				0f
-			);
+			target = GetTarget();
 			return true;
 		}
 
@@ -39,6 +34,11 @@ namespace SpaceShip.Core
 			Debug.LogWarning("SimpleSelectTarget not support Get Target Transform");
 			targetTransform = null;
 			return false;
+		}
+
+		public ISupplyPosition GetLockOn()
+		{
+			return new SupplyPositionPoint() { point = _memoryTarget };
 		}
 	}
 	

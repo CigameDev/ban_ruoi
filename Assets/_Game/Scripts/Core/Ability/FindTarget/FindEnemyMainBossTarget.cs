@@ -5,7 +5,7 @@ using UnityEngine;
 namespace SpaceShip.Core
 {
     [System.Serializable]
-    public class FindEnemyMainBossTarget : ISelectPosition
+    public class FindEnemyMainBossTarget : IFindTarget
     {
         private FindEnemyTarget _findEnemyTarget;
 
@@ -22,6 +22,8 @@ namespace SpaceShip.Core
             }
         }
 
+        private Vector3 _memoryTarget;
+        private Transform _memoryTargetTransform;
         public Vector3 GetTarget()
         {
             Vector3 target = new Vector3(0, 100f, 0);
@@ -55,10 +57,19 @@ namespace SpaceShip.Core
                 targetTransform = GenEnemy.Instance
                     .ListBossActive[Random.Range(0, GenEnemy.Instance.ListBossActive.Count)]
                     .transform;
+                _memoryTargetTransform = targetTransform;
                 return true;
             }
 
             return FindEnemyTarget.GetTargetTransform(out targetTransform);
+        }
+
+        public ISupplyPosition GetLockOn()
+        {
+            return new SupplyPositionTransform()
+            {
+                target = _memoryTargetTransform
+            };
         }
     }
 }

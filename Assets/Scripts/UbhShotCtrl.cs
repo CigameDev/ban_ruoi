@@ -12,6 +12,9 @@ using UnityEngine.Events;
 [AddComponentMenu("UniBulletHell/Controller/Shot Controller")]
 public class UbhShotCtrl : UbhMonoBehaviour, IDamager
 {
+    [SerializeReference]
+    public IFindTarget findTargetShot;
+    
     [Serializable]
     public class ShotInfo
     {
@@ -34,7 +37,7 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
 
     public List<ShotInfo> _ShotList = new List<ShotInfo>();
 
-    private bool _Shooting;
+    protected bool _Shooting;
 
     public int weight;
 
@@ -87,7 +90,7 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
         // owner = null;
     }
 
-    private IEnumerator Start()
+    protected virtual IEnumerator Start()
     {
         if (_StartOnAwake)
         {
@@ -104,21 +107,16 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
             allowShot = true;
         }
 
-        // owner = UbhUtil.FindInParents<CharacterStatComponent>(gameObject);
+        // owner = UbhUtil.FindInParents<CharacterStatComponent>(gameObject); //thangtt remove for enemy or plane set to also trigger update child shot
     }
 
-    private void OnEnable()
+    protected virtual void OnEnable()
     {
         LoadOwner();
-        // Power = power;//set power to shot list
-        // foreach (var shot in _ShotList)
-        // {
-        //     shot._ShotObj.OnBulletReady += OnBulletReadyForShot;
-        // }
     }
 
 
-    private void OnDisable()
+    protected virtual void OnDisable()
     {
         foreach (var shot in _ShotList)
         {
@@ -132,27 +130,26 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
     private void OnBulletReadyForShot(UbhBullet bullet)
     {
         OnBulletReady?.Invoke(this, bullet);
-        // if (isCalculateDamage)
-        // {
-        //     bullet.onBulletHit += OnBulletHitTarget;
-        // }
     }
-
-    private bool OnBulletHitTarget(IBulletTarget bulletTarget, UbhBullet bullet)
+    
+    /// <summary>
+    /// Call DoShot ignore _Shooting state
+    /// </summary>
+    public void DoShot()
     {
-        bulletTarget.OnHit(Power);
-        return false; //false meaning no apply power of bullet
+        StartCoroutine(ShotCoroutine());
     }
-
+    
     [Button]
     public void StartShotRoutine()
     {
-        if (owner == null)
-        {
-            SetOwner(UbhUtil.FindInParents<CharacterStatComponent>(gameObject));
-        }
+        if(_Shooting) return;
 
-        StartCoroutine(ShotCoroutine());
+        _Shooting = true;
+        StartCoroutine(ShotCoroutine(() =>
+        {
+            _Shooting = false;
+        }));
     }
 
     public void RestartShotCoroutine()
@@ -162,8 +159,12 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
         StartCoroutine(ShotCoroutine());
     }
 
-    private IEnumerator ShotCoroutine()
+    private IEnumerator ShotCoroutine(UnityAction onDoneShot = null)
     {
+        if (owner == null)
+        {
+            SetOwner(UbhUtil.FindInParents<CharacterStatComponent>(gameObject));
+        }
         if (_ShotList == null || _ShotList.Count <= 0)
         {
             UnityEngine.Debug.LogWarning("Cannot shot because ShotList is not set.");
@@ -211,12 +212,7 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
         }
         else
         {
-            if (_Shooting)
-            {
-                yield break;
-            }
-
-            _Shooting = true;
+            var supplyTarget = findTargetShot?.GetLockOn();
             List<ShotInfo> tmpShotInfoList = new List<ShotInfo>(_ShotList.Where(x => x.isEnable));
             int nowIndex = 0;
             while (true)
@@ -246,6 +242,7 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
                     else
                     {
                         tmpShotInfoList[nowIndex]._ShotObj.Shot();
+                        tmpShotInfoList[nowIndex]._ShotObj.TargetLockOnInfo = supplyTarget;
                         //if (isEnemy) Debug.Log($"tmpShotInfoList.Count {tmpShotInfoList.Count} {nowIndex} {allowShot}");
                     }
                 }
@@ -296,12 +293,8 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
                 yield return new WaitForSeconds(extraCd);
             }
 
-            _Shooting = false;
+            onDoneShot?.Invoke();
         }
-    }
-
-    public void DoShot()
-    {
     }
 
     public void SetShotAtIndexEnable(int index)

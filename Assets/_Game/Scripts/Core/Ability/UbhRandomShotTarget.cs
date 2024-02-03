@@ -10,9 +10,9 @@ namespace SpaceShip.Core
     [AddComponentMenu("UniBulletHell/Shot Pattern/Random Shot Target")]
     public class UbhRandomShotTarget : UbhLinearLockOnShotRadius, ICustomFindTarget
     {
-        [SerializeReference] public ISelectPosition selectPosition;
+        [SerializeReference] public IFindTarget selectPosition;
 
-        public ISelectPosition SelectPosition
+        public IFindTarget SelectPosition
         {
             get
             {
@@ -38,12 +38,12 @@ namespace SpaceShip.Core
             _TargetTransform = this.transform;
         }
 
-        public void UpdateSelectTargetPattern(ISelectPosition _selectPosition)
+        public void UpdateSelectTargetPattern(IFindTarget _selectPosition)
         {
             this.selectPosition = _selectPosition;
         }
 
-        public ISelectPosition GetCurrentSelectTargetPattern()
+        public IFindTarget GetCurrentSelectTargetPattern()
         {
             return selectPosition;
         }

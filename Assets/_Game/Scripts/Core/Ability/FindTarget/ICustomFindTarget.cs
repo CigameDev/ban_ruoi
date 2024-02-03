@@ -8,8 +8,8 @@ namespace SpaceShip.Core
 
 	public interface ICustomFindTarget
 	{
-		void UpdateSelectTargetPattern(ISelectPosition _selectPosition);
-		ISelectPosition GetCurrentSelectTargetPattern();
+		void UpdateSelectTargetPattern(IFindTarget findTarget);
+		IFindTarget GetCurrentSelectTargetPattern();
 	}
 
 }

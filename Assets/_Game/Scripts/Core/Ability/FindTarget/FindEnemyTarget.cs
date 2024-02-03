@@ -7,9 +7,11 @@ namespace SpaceShip.Core
 {
 	
 	[System.Serializable]
-    public class FindEnemyTarget : ISelectPosition
+    public class FindEnemyTarget : IFindTarget
     {
         public int channel;
+        private Vector3 _memoryTarget;
+        private Transform _memoryTargetTransform;
         public Vector3 GetTarget()
         {
             Vector3 target = new Vector3(0, 100f, 0);
@@ -71,6 +73,11 @@ namespace SpaceShip.Core
             }
 
             return false;
+        }
+
+        public ISupplyPosition GetLockOn()
+        {
+            return new SupplyPositionTransform() { target = _memoryTargetTransform };
         }
     }
 	

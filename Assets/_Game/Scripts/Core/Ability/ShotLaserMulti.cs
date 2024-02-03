@@ -8,7 +8,7 @@ namespace SpaceShip.Core
     public class ShotLaserMulti : ENwayShot, ICustomFindTarget,ILaserConfig
     {
         public string debugId;
-        [SerializeReference] public ISelectPosition selectTargetPosition;
+        [SerializeReference] public IFindTarget selectTargetPosition;
         
         
         public float offsetForward = 0f;
@@ -126,12 +126,12 @@ namespace SpaceShip.Core
             TriggerCallback();
         }
 
-        public void UpdateSelectTargetPattern(ISelectPosition _selectPosition)
+        public void UpdateSelectTargetPattern(IFindTarget findTarget)
         {
-            selectTargetPosition = _selectPosition;
+            selectTargetPosition = findTarget;
         }
 
-        public ISelectPosition GetCurrentSelectTargetPattern()
+        public IFindTarget GetCurrentSelectTargetPattern()
         {
             return selectTargetPosition;
         }

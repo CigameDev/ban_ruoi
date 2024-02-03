@@ -7,7 +7,7 @@ namespace SpaceShip.Core
     public class ShotLaserCustom : ShotLaser, ICustomFindTarget
     {
         public string debugId;
-        [SerializeReference] public ISelectPosition selectTargetPosition;
+        [SerializeReference] public IFindTarget selectTargetPosition;
 
         public GameObject prefabAim;
         public float timeAim;
@@ -90,12 +90,12 @@ namespace SpaceShip.Core
             }
         }
 
-        public void UpdateSelectTargetPattern(ISelectPosition _selectPosition)
+        public void UpdateSelectTargetPattern(IFindTarget findTarget)
         {
-            selectTargetPosition = _selectPosition;
+            selectTargetPosition = findTarget;
         }
 
-        public ISelectPosition GetCurrentSelectTargetPattern()
+        public IFindTarget GetCurrentSelectTargetPattern()
         {
             return selectTargetPosition;
         }

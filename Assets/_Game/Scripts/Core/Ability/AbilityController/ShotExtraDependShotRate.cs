@@ -21,7 +21,7 @@ namespace SpaceShip.Core
         protected override void OnActive()
         {
             _shot = _abilityShooterRuntime._shotControllers.First()._ShotList[0]._ShotObj;
-            _shot.AlterFinishedShot += OnShotFinished;
+            _shot.alterFinishedShot += OnShotFinished;
         }
 
         private Action _callbackMemory;
@@ -47,7 +47,7 @@ namespace SpaceShip.Core
                 _waitEndShot = true;
                 Timing.CallDelayed(delayTime, Segment.Update, () =>
                 {
-                    _shot.Shot(true);
+                    _shot.ForceShot(true);
                 });
             }
             else
@@ -77,7 +77,7 @@ namespace SpaceShip.Core
         {
             if (_shot != null)
             {
-                _shot.AlterFinishedShot -= OnShotFinished;
+                _shot.alterFinishedShot -= OnShotFinished;
             }
         }
 
