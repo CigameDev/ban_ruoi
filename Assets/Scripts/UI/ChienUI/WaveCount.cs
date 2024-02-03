@@ -4,18 +4,13 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class WaveCount : PopupBase
+public class WaveCount : ViewBase
 {
     [SerializeField] TextMeshProUGUI waveText;
 
-    private void OnEnable()
-    {
-        Invoke(nameof(Close), 1.5f);
-    }
-
     public void SetWaveText(int waveCurrent, int totalWave)
     {
-        waveText.text = "Wave " + waveCurrent;
+        waveText.text = $"Wave {waveCurrent}";
     }
 
    

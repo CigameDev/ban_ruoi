@@ -447,7 +447,7 @@ public class UIManager : MonoBehaviour
 
 	public void ShowWaveCount(int waveCurrent,int totalWave)
 	{
-		waveCount.Open();
+		waveCount.ShowPopup();
 		waveCount.SetWaveText(waveCurrent,totalWave);
 	}	
 
