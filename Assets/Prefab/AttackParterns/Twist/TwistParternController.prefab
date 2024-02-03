@@ -53,6 +53,7 @@ MonoBehaviour:
   _ShotList:
   - _ShotObj: {fileID: 8624384612907551564}
     _AfterDelay: 1
+    isEnable: 1
   weight: 0
   phase: 0
   atkParternId: 0
@@ -83,12 +84,18 @@ MonoBehaviour:
       laserSweapEndAngle: 15
     hpMul: 0
     dmgMul: 0
+    disable: 0
   allowShot: 0
+  alwaysShot: 0
   isEnemy: 0
+  isCalculateDamage: 0
   power: 0
   owner: {fileID: 0}
+  multiDamage: 1
+  stateMachine: {fileID: 0}
   muzzleVfx: {fileID: 0}
   muzzleSpawnPos: {fileID: 0}
+  gizmoDirection: 0
 --- !u!1 &638926781810005177
 GameObject:
   m_ObjectHideFlags: 0
@@ -174,9 +181,12 @@ MonoBehaviour:
       laserSweapEndAngle: 15
     hpMul: 0
     dmgMul: 0
+    disable: 0
   countShot: 0
   damage: 0
+  multiDamage: 1
   aimingLine: {fileID: 0}
+  bulletAlignShot: 0
   _WayNum: 1
   _CenterAngle: 0
   _WaveRangeSize: 100
@@ -236,6 +246,7 @@ MonoBehaviour:
   _ShotList:
   - _ShotObj: {fileID: 4634073707330345712}
     _AfterDelay: 1
+    isEnable: 1
   weight: 0
   phase: 0
   atkParternId: 0
@@ -266,12 +277,18 @@ MonoBehaviour:
       laserSweapEndAngle: 15
     hpMul: 0
     dmgMul: 0
+    disable: 0
   allowShot: 0
+  alwaysShot: 0
   isEnemy: 0
+  isCalculateDamage: 0
   power: 0
   owner: {fileID: 0}
+  multiDamage: 1
+  stateMachine: {fileID: 0}
   muzzleVfx: {fileID: 0}
   muzzleSpawnPos: {fileID: 0}
+  gizmoDirection: 0
 --- !u!1 &1813930807741563342
 GameObject:
   m_ObjectHideFlags: 0
@@ -325,6 +342,7 @@ MonoBehaviour:
   _ShotList:
   - _ShotObj: {fileID: 3865803069106987329}
     _AfterDelay: 1
+    isEnable: 1
   weight: 0
   phase: 0
   atkParternId: 0
@@ -355,12 +373,18 @@ MonoBehaviour:
       laserSweapEndAngle: 15
     hpMul: 0
     dmgMul: 0
+    disable: 0
   allowShot: 0
+  alwaysShot: 0
   isEnemy: 0
+  isCalculateDamage: 0
   power: 0
   owner: {fileID: 0}
+  multiDamage: 1
+  stateMachine: {fileID: 0}
   muzzleVfx: {fileID: 0}
   muzzleSpawnPos: {fileID: 0}
+  gizmoDirection: 0
 --- !u!1 &1939672830631794387
 GameObject:
   m_ObjectHideFlags: 0
@@ -446,9 +470,12 @@ MonoBehaviour:
       laserSweapEndAngle: 15
     hpMul: 0
     dmgMul: 0
+    disable: 0
   countShot: 0
   damage: 0
+  multiDamage: 1
   aimingLine: {fileID: 0}
+  bulletAlignShot: 0
   _WayNum: 1
   _CenterAngle: 0
   _WaveRangeSize: 80
@@ -539,6 +566,7 @@ MonoBehaviour:
   _ShotList:
   - _ShotObj: {fileID: 3892730391892880108}
     _AfterDelay: 1
+    isEnable: 1
   weight: 0
   phase: 0
   atkParternId: 0
@@ -569,12 +597,18 @@ MonoBehaviour:
       laserSweapEndAngle: 15
     hpMul: 0
     dmgMul: 0
+    disable: 0
   allowShot: 0
+  alwaysShot: 0
   isEnemy: 0
+  isCalculateDamage: 0
   power: 0
   owner: {fileID: 0}
+  multiDamage: 1
+  stateMachine: {fileID: 0}
   muzzleVfx: {fileID: 0}
   muzzleSpawnPos: {fileID: 0}
+  gizmoDirection: 0
 --- !u!1 &2982870657758518609
 GameObject:
   m_ObjectHideFlags: 0
@@ -660,9 +694,12 @@ MonoBehaviour:
       laserSweapEndAngle: 15
     hpMul: 0
     dmgMul: 0
+    disable: 0
   countShot: 0
   damage: 0
+  multiDamage: 1
   aimingLine: {fileID: 0}
+  bulletAlignShot: 0
   _WayNum: 1
   _CenterAngle: 0
   _WaveRangeSize: 75
@@ -754,9 +791,12 @@ MonoBehaviour:
       laserSweapEndAngle: 15
     hpMul: 0
     dmgMul: 0
+    disable: 0
   countShot: 0
   damage: 0
+  multiDamage: 1
   aimingLine: {fileID: 0}
+  bulletAlignShot: 0
   _Angle: 0
   _BetweenDelay: 0.15
 --- !u!1 &4841099185083557061
@@ -813,6 +853,7 @@ MonoBehaviour:
   _ShotList:
   - _ShotObj: {fileID: 9121095941426750904}
     _AfterDelay: 1
+    isEnable: 1
   weight: 0
   phase: 0
   atkParternId: 0
@@ -843,12 +884,18 @@ MonoBehaviour:
       laserSweapEndAngle: 15
     hpMul: 0
     dmgMul: 0
+    disable: 0
   allowShot: 0
+  alwaysShot: 0
   isEnemy: 0
+  isCalculateDamage: 0
   power: 0
   owner: {fileID: 0}
+  multiDamage: 1
+  stateMachine: {fileID: 0}
   muzzleVfx: {fileID: 7639905553088070638, guid: 5befdb5da2115374c8fdab59c28071cc, type: 3}
   muzzleSpawnPos: {fileID: 5798971771018614571}
+  gizmoDirection: 0
 --- !u!1 &5235147057411673017
 GameObject:
   m_ObjectHideFlags: 0
@@ -934,9 +981,12 @@ MonoBehaviour:
       laserSweapEndAngle: 15
     hpMul: 0
     dmgMul: 0
+    disable: 0
   countShot: 0
   damage: 0
+  multiDamage: 1
   aimingLine: {fileID: 0}
+  bulletAlignShot: 0
   _WayNum: 1
   _CenterAngle: 0
   _WaveRangeSize: 75
@@ -1028,9 +1078,12 @@ MonoBehaviour:
       laserSweapEndAngle: 15
     hpMul: 0
     dmgMul: 0
+    disable: 0
   countShot: 0
   damage: 0
+  multiDamage: 1
   aimingLine: {fileID: 0}
+  bulletAlignShot: 0
   _WayNum: 1
   _CenterAngle: 0
   _WaveRangeSize: 100
@@ -1104,9 +1157,9 @@ MonoBehaviour:
   bulletSlot5: {fileID: 1339925434658150583}
   bulletSlot6: {fileID: 7301040579641037525}
   bulletSlot7: {fileID: 7033860735147050272}
-  bulletMediumLinear: {fileID: 1790484075533382490, guid: 6aca994963215144492f6ddd62e16d50, type: 3}
-  bulletMediumL: {fileID: 1790484075533382490, guid: 346c3cc2cb474e44fb3557b0fbb80c53, type: 3}
-  bulletMediumR: {fileID: 1790484075533382490, guid: 777a8451a7d55694c943e5e85c6c28fa, type: 3}
+  bulletMediumLinear: {fileID: 1790484075533382490, guid: 608b3392173e1414ab5a041689e71a22, type: 3}
+  bulletMediumL: {fileID: 8553524893512101458, guid: 999b364a85e560f4db2ae562093552bd, type: 3}
+  bulletMediumR: {fileID: 6827938057463780115, guid: ad1f5199d6c6f1a4999182eb928ee606, type: 3}
 --- !u!1 &6190788981386363402
 GameObject:
   m_ObjectHideFlags: 0
@@ -1192,9 +1245,12 @@ MonoBehaviour:
       laserSweapEndAngle: 15
     hpMul: 0
     dmgMul: 0
+    disable: 0
   countShot: 0
   damage: 0
+  multiDamage: 1
   aimingLine: {fileID: 0}
+  bulletAlignShot: 0
   _WayNum: 1
   _CenterAngle: 0
   _WaveRangeSize: 80
@@ -1254,6 +1310,7 @@ MonoBehaviour:
   _ShotList:
   - _ShotObj: {fileID: 6603578061071983212}
     _AfterDelay: 1
+    isEnable: 1
   weight: 0
   phase: 0
   atkParternId: 0
@@ -1284,12 +1341,18 @@ MonoBehaviour:
       laserSweapEndAngle: 15
     hpMul: 0
     dmgMul: 0
+    disable: 0
   allowShot: 0
+  alwaysShot: 0
   isEnemy: 0
+  isCalculateDamage: 0
   power: 0
   owner: {fileID: 0}
+  multiDamage: 1
+  stateMachine: {fileID: 0}
   muzzleVfx: {fileID: 0}
   muzzleSpawnPos: {fileID: 0}
+  gizmoDirection: 0
 --- !u!1 &8648302231123205719
 GameObject:
   m_ObjectHideFlags: 0
@@ -1343,6 +1406,7 @@ MonoBehaviour:
   _ShotList:
   - _ShotObj: {fileID: 821961453243948387}
     _AfterDelay: 1
+    isEnable: 1
   weight: 0
   phase: 0
   atkParternId: 0
@@ -1373,9 +1437,15 @@ MonoBehaviour:
       laserSweapEndAngle: 15
     hpMul: 0
     dmgMul: 0
+    disable: 0
   allowShot: 0
+  alwaysShot: 0
   isEnemy: 0
+  isCalculateDamage: 0
   power: 0
   owner: {fileID: 0}
+  multiDamage: 1
+  stateMachine: {fileID: 0}
   muzzleVfx: {fileID: 0}
   muzzleSpawnPos: {fileID: 0}
+  gizmoDirection: 0

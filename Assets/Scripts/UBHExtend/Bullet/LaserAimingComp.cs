@@ -31,14 +31,14 @@ public class LaserAimingComp : MonoBehaviour
 
     private IEnumerator LaserAimingCoroutine(UbhBullet bullet, UbhShotCtrl shotCtrl)
     {
+        var laser = bullet.GetComponent<LaserBeam>();
+        laser.deactiveLaser();
         var aimingController = bullet.GetComponentInChildren<AimingController>(true);
         aimingController.enabled = true; // Start Aiming
         yield return new WaitForSeconds(aimingDuration);
         aimingController.EnableBlink(); // Start Warning
         yield return new WaitForSeconds(warningDuration);
-        aimingController.enabled = false; // Stop Aiming
-        Debug.Log("StopAiming");
-        var laser = bullet.GetComponent<LaserBeam>();
+        aimingController.enabled = false; // Stop Aiming        
         //laser.UpdatePower(ShotCtrl.power);
         laser.UpdatePower(shotCtrl.owner.GetStatValue(StatType.damage));
         laser.SetOwner(shotCtrl.owner);

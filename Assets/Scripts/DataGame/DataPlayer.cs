@@ -23,7 +23,7 @@ public static class DataPlayer
                 hasAnimSpeedOnOff = true,
                 moveMode = 0,//cham vao may bay ,=0 khong can cham vao may bay
                 winAll = false,
-                listWavePassed = new List<int>(),
+                wavePassed = 0,
         };
             SaveData();
         }
@@ -104,15 +104,10 @@ public static class DataPlayer
         SaveData();
     }
 
-    public static void SetListWavePassed(int index,int value)
+    public static void SetValueWavePassed(int value)
     {
-        alldata.listWavePassed[index] = value;
-        SaveData() ;
-    }
-    public static void AddValueListWavePassed(int value)
-    {
-        alldata.listWavePassed.Add(value);
-        SaveData() ;
+        alldata.wavePassed = value;
+        SaveData();
     }
 }
 
@@ -127,6 +122,5 @@ public class AllData
     public bool hasAnimSpeedOnOff;
     public int moveMode;
     public bool winAll;
-    public List<int> listWavePassed;
-
+    public int wavePassed;
 }

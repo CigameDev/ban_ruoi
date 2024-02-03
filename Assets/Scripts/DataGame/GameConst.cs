@@ -6,7 +6,6 @@ using UnityEngine;
 public class GameConst 
 {
     //int
-    public const int ALL_MAP = 3;
     public const int ALL_LEVEL = 100;
 
     //String

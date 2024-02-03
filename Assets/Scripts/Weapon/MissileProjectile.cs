@@ -53,7 +53,7 @@ public class MissileProjectile : UbhBullet, IDamager
 		var curPos = base.transform.position;
 		while (true)
 		{
-			if (selfFrameCnt < 1f) {
+			if (selfFrameCnt < 0.5f) {
 				var curveSpeed = settings.missleSpeed;
 				if (isEnemyMissle && speedPhase1 > 0) curveSpeed = speedPhase1;
 				selfFrameCnt += UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime * curveSpeed;
@@ -64,10 +64,18 @@ public class MissileProjectile : UbhBullet, IDamager
 
 				base.transform.position = Vector3.Lerp(m1, m2, selfFrameCnt);
 				base.transform.SetEulerAnglesZ(angleFromTwoPosition);
-				
 			}
             else
             {
+                if (homingTarget != null && homingTarget.gameObject.activeSelf)
+                {
+					float current;
+					Vector3 eulerAngles2 = base.transform.eulerAngles;
+					current = eulerAngles2.z;
+					float angleFromTwoPosition = GetZangleFromTwoPosition(base.transform.position, homingTarget.position);
+					float num = Mathf.MoveTowardsAngle(current, angleFromTwoPosition, UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime * homingAngleSpeed*2f);
+					base.transform.SetEulerAnglesZ(angleFromTwoPosition);
+				}
                 base.transform.position += base.transform.up.normalized * speedAfterLock * UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime;
             }
             if (particle != null)

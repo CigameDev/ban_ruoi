@@ -23,6 +23,12 @@ public class ENwayShot : UbhBaseShot, ISpreadConfig
 
 	public GameObject _mediumBulletSprite;
 
+	public GameObject _maxLevelBulletLG;
+
+	public GameObject _maxLevelBulletMD;
+
+	public GameObject _maxLevelBulletSM;
+
 	public int upgradeLevel;
 
 	public bool isRightSide;
@@ -79,8 +85,8 @@ public class ENwayShot : UbhBaseShot, ISpreadConfig
 					_BetweenAngle = 360f / _BulletNum;
 				}
 				var angle = UbhUtil.GetShiftedAngle(wayIndex, baseAngle, _BetweenAngle);
-                if(_BulletNum %2 == 0)
-                {
+				if (_BulletNum % 2 == 0)
+				{
 
 					if (i == 0)
 					{
@@ -91,28 +97,36 @@ public class ENwayShot : UbhBaseShot, ISpreadConfig
 					{
 						bulletPosition += new Vector3(-0.1f, 0, 0);
 						angle = 0;
-					} else
-                    {
+					}
+					else
+					{
 						angle = (i % 2 == 0) ? UbhUtil.GetShiftedAngleRight(wayIndex, baseAngle, _BetweenAngle) : UbhUtil.GetShiftedAngleLeft(wayIndex - 1, baseAngle, _BetweenAngle);
 					}
 				}
 
-                GameObject prefab;
+				GameObject prefab = _BulletPrefab;
+				if (upgradeLevel == 7)
+				{
+					prefab = _maxLevelBulletSM;
+				}
 				if ((upgradeLevel == 4 || upgradeLevel == 7) && angle == 0)
 				{
-					prefab = _bigBulletSprite;
-				} else
-                {
-					prefab = null;
-                }
-
-				if(upgradeLevel == 7 && Mathf.Floor((wayIndex + 1)/2) == Mathf.Floor(upgradeLevel/2))
-                {
-					prefab = _mediumBulletSprite;
-                }
+					if (upgradeLevel == 4)
+					{
+						prefab = _bigBulletSprite;
+					}
+					else if (upgradeLevel == 7)
+					{
+						prefab = _maxLevelBulletLG;
+					}
+				}
+				if (upgradeLevel == 7 && Mathf.Floor((wayIndex + 1) / 2) == Mathf.Floor(upgradeLevel / 2))
+				{
+					prefab = _maxLevelBulletMD;
+				}
 
 				UbhBullet bullet = GetBullet(bulletPosition, base.transform.rotation, false, prefab);
-                
+
 				if (bullet == null)
 				{
 					break;
@@ -134,30 +148,23 @@ public class ENwayShot : UbhBaseShot, ISpreadConfig
 			TriggerCallback();
 		}
 	}
-
-
     public void UpdateShiftAngle(float value)
     {
-		_BetweenAngle = value;
-	}
+        throw new System.NotImplementedException();
+    }
 
-    public void UpdateWayNum(int numb,bool alsoBulletNum = false)
+    public void UpdateWayNum(int numb, bool alsoBulletNum = false)
     {
-		_WayNum = numb;
-		if (alsoBulletNum)
-		{
-			_BulletNum = _WayNum;
-		}
+        throw new System.NotImplementedException();
     }
 
     public int GetCurrentWayNum()
     {
-	    return _WayNum;
+        throw new System.NotImplementedException();
     }
 
     public float GetCurrentShiftAngle()
     {
-	    return _BetweenAngle;
+        throw new System.NotImplementedException();
     }
-
 }

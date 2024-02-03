@@ -160,7 +160,7 @@ public class ECharge : UbhLinearShot
 			}
 		} else
         {
-			while (Mathf.Abs(trans.position.x) < cam.orthographicSize && Mathf.Abs(trans.position.y) < 2* cam.orthographicSize*1.5f)
+			while (Mathf.Abs(trans.position.x) < cam.orthographicSize && Mathf.Abs(trans.position.y) < 2* cam.orthographicSize)
 			{
 				if (!_Charging) yield break;
 				trans.position += -trans.up.normalized * speed * UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime;

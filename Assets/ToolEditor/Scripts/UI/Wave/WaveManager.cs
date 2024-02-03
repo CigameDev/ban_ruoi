@@ -8,7 +8,7 @@ using TMPro;
 using UnityEngine.SceneManagement;
 using UnityEngine.Networking;
 
-namespace Game02ToolEditor.Wave { 
+namespace Game02ToolEditor.Wave {
     public class WaveManager : MonoBehaviour
     {
         public static WaveManager Instance { get; private set; }
@@ -28,7 +28,7 @@ namespace Game02ToolEditor.Wave {
         [SerializeField] private TMP_InputField inputReinforcementTime;
         [SerializeField] private Toggle toggleMovingHorizontal;
         [SerializeField] private Toggle toggleMovingVertical;
-        
+
 
         [SerializeField] private TMP_Dropdown dropdownEasing;
 
@@ -40,7 +40,10 @@ namespace Game02ToolEditor.Wave {
 
         [SerializeField] private Button btnPreview;
         [SerializeField] private Button btnHideUI;
-        
+
+        [SerializeField] private Button btnNext;
+        [SerializeField] private Button btnPrev;
+
 
         public Waves _waves { get; private set; }
         private WaveData _waveData;
@@ -51,7 +54,6 @@ namespace Game02ToolEditor.Wave {
         {
             Instance = this;
             dataManagerJson = new JsonDB(file);
-            dataManager = new PantryDB(TableName.Wave);
         }
         void Start()
         {
@@ -68,9 +70,9 @@ namespace Game02ToolEditor.Wave {
             EventDispatcher.AddListener(EventMessages.UPDATE_FORMATION_IN_WAVE, OnUpdateFormation);
             EventDispatcher.AddListener(EventMessages.UPDATE_TRAP_IN_WAVE, OnUpdateTrap);
             StartCoroutine("LoadData");
-            
+
             if (btnSave != null) btnSave.onClick.AddListener(OnSaveClicked);
-            if(btnBack != null) btnBack.onClick.AddListener(OnBackClicked);
+            if (btnBack != null) btnBack.onClick.AddListener(OnBackClicked);
             if (btnPreview != null) btnPreview.onClick.AddListener(OnPreviewClicked);
             if (btnHideUI != null) btnHideUI.onClick.AddListener(OnHideUIClicked);
             var easing = Enum.GetNames(typeof(DG.Tweening.Ease));
@@ -84,6 +86,9 @@ namespace Game02ToolEditor.Wave {
             {
                 UpdateUIWithData(MapManager.Instance._waveData);
             }
+
+            if (btnNext != null) btnNext.onClick.AddListener(NextWave);
+            if (btnPrev != null) btnPrev.onClick.AddListener(PrevWave);
         }
 
         IEnumerator LoadAsync()
@@ -114,7 +119,7 @@ namespace Game02ToolEditor.Wave {
         // Update is called once per frame
         void Update()
         {
-        
+
         }
 
         public void Save()
@@ -179,11 +184,18 @@ namespace Game02ToolEditor.Wave {
         private void OnSaveClicked()
         {
             SaveWaveData();
-            var found = _waves.waveDatas != null? _waves.waveDatas.FindIndex(w => w.id == _waveData.id): -1;
-            if(found > -1)
+            SaveToMap();
+            Invoke(nameof(LoadMapEditScene), 0.5f);
+        }
+
+        private void SaveToMap()
+        {
+            var found = _waves.waveDatas != null ? _waves.waveDatas.FindIndex(w => w.id == _waveData.id) : -1;
+            if (found > -1)
             {
                 _waves.waveDatas[found] = _waveData;
-            } else
+            }
+            else
             {
                 var newId = MapManager.Instance.GetCurWaveID();
                 newId = !string.IsNullOrEmpty(newId.ToString()) ? newId : -1;
@@ -193,7 +205,6 @@ namespace Game02ToolEditor.Wave {
             }
             Save();
             MapManager.Instance.SaveWaveToMap(_waveData);
-            Invoke(nameof(LoadMapEditScene), 0.5f);
         }
 
         private void LoadMapEditScene()
@@ -290,6 +301,69 @@ namespace Game02ToolEditor.Wave {
                 formationPanel.SetActive(false);
             }
             
+        }
+
+        private void NextWave()
+        {
+            SaveToMap();
+            var _map = MapManager.Instance._mapData;
+            var curWaveIndex = _map.waveIds.FindIndex(w => w == _waveData.id);
+            if(curWaveIndex + 1 < _waves.waveDatas.Count)
+            {
+                var nextWave = _waves.waveDatas.Find(w => w.id == _map.waveIds[curWaveIndex + 1]);
+                MapManager.Instance.SetCurWaveData(nextWave);
+                if (nextWave.isTrap)
+                {
+                    SceneManager.LoadScene("WaveTrapScene");
+                    return;
+                }
+                SceneManager.LoadScene("WaveScene");
+            } else
+            {
+                GameServiceManager.Instance.ShowFloatMessage($"This is the last wave");
+            }
+        }
+
+        private void PrevWave()
+        {
+            SaveToMap();
+            var _map = MapManager.Instance._mapData;
+            var curWaveIndex = _map.waveIds.FindIndex(w => w == _waveData.id);
+            if (curWaveIndex - 1 > -1)
+            {
+                var prevWave = _waves.waveDatas.Find(w => w.id == _map.waveIds[curWaveIndex - 1]);
+                MapManager.Instance.SetCurWaveData(prevWave);
+                if (prevWave.isTrap)
+                {
+                    SceneManager.LoadScene("WaveTrapScene");
+                    return;
+                }
+                SceneManager.LoadScene("WaveScene");
+            }
+            else
+            {
+                GameServiceManager.Instance.ShowFloatMessage($"This is the first wave");
+            }
+        }
+
+        public List<int> DuplicateAllWaves(List<int> wavesInMap) 
+        {
+            var newList = new List<int>();
+            foreach (int waveId in wavesInMap)
+            {
+                var waveData = _waves.waveDatas.Find(w => w.id == waveId);
+                var newWaveData = new WaveData();
+                waveData.CopyTo(newWaveData);
+                var curId = MapManager.Instance.GetCurWaveID();
+                curId = !string.IsNullOrEmpty(curId.ToString()) ? curId : -1;
+                newWaveData.id = ++curId;
+                Debug.Log($"{waveId} {newWaveData.id}");
+                _waves.waveDatas.Add(newWaveData);
+                Save();
+                MapManager.Instance.UpdateCurWaveId(newWaveData.id);
+                newList.Add(newWaveData.id);
+            }
+            return newList;
         }
     }
 }

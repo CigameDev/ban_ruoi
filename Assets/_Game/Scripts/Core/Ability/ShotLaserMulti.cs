@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using MEC;
 using UnityEngine;
 
 namespace SpaceShip.Core
@@ -19,6 +20,7 @@ namespace SpaceShip.Core
         {
             var shotCtrl = ShotCtrl; //preload
             StartCoroutine(ShotCoroutine());
+            Debug.Log("ban laser");
         }
 
         protected IEnumerator ShotCoroutine()
@@ -115,7 +117,10 @@ namespace SpaceShip.Core
             foreach (var laser in activeLaser)
             {
                 laser.Reset();
-                laser.gameObject.SetActive(value: false);
+                Timing.CallDelayed(laser.warmupTime, Segment.Update, () =>
+                {
+                    laser.gameObject.SetActive(value: false);
+                });
             }
             FinishedShot();
             TriggerCallback();

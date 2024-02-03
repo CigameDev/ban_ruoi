@@ -154,7 +154,6 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         for (int i = 0; i < 1000; i++)
         {
             double randomNumber = rand.NextDouble() * (max - min) + min;
-            randomNumber = 0.3;
             if (randomNumber <= low)
             {
                 //Debug.Log("Low Pool");
@@ -311,6 +310,12 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         {
             PlaneController.Instance.UpdateAtkPartern(ability.atkPartern);
             UpdateVFXBulletHit(ability.atkPartern);
+        }
+
+        var charStatComp = PlaneController.Instance.GetCharacterStatComponent();
+        if (ability.statModifiers.Count > 0)
+        {
+            charStatComp.AddBuff(ability.statModifiers);
         }
 
         // check ability tag and move update piority

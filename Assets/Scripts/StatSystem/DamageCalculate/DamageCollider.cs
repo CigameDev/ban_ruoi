@@ -69,8 +69,10 @@ public class DamageCollider : MonoBehaviour, IBulletTarget
         if (c.gameObject.GetComponent(typeof(BaseWeaponEffect)))
         {
             var baseWeaponEffect = (BaseWeaponEffect)c.gameObject.GetComponent(typeof(BaseWeaponEffect));
-            if (damageEffectManager.enabled)
+            if (damageEffectManager != null && damageEffectManager.enabled)
+            {
                 damageEffectManager.TakeEffect(baseWeaponEffect.weaponEffect, otherOwner, collisionPosition);
+            }
         }
 
         

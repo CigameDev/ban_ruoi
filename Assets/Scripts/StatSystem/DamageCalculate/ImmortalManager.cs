@@ -20,4 +20,9 @@ public class ImmortalManager : MonoBehaviour
     {
         StartCoroutine(IECountDownNotHit());
     }    
+
+    public void SetImmortal(bool isHit)
+    {
+        notHit = isHit;
+    }    
 }

@@ -73,6 +73,8 @@ public class UIManager : MonoBehaviour
 	[SerializeField] GameObject clearImage;
 
 	[SerializeField] GameObject warningPanel;
+
+	[SerializeField] GameObject cheatPanel;
 	
     //public Admobs admob;
 
@@ -400,6 +402,12 @@ public class UIManager : MonoBehaviour
 		}
 	}
 
+	public void ShowCheatPanel()
+	{
+		if (cheatPanel == null) return;
+		cheatPanel.gameObject.SetActive(true);
+	}	
+
 	public void ShakeScreen(float power,float duration)
 	{
         player.GetComponent<ShakeCamera>().Shake(power, duration);
@@ -449,5 +457,15 @@ public class UIManager : MonoBehaviour
 	public void ShowWinPanel()
 	{
 		winPanel.Open();
+	}	
+
+	public bool IsPlaneRightScreen()
+	{
+		if(player == null)
+		{
+			Debug.LogError("Player bi null");
+		}
+
+		return player.transform.position.x >= 0;
 	}	
 }

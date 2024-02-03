@@ -133,7 +133,7 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
     private float crashDamage;
 	private bool _isLoadSettingsDone;
 	
-	private HPPlaneManager hPPlaneManager;
+	public HPPlaneManager hPPlaneManager;
 
 	private Action actionPlaneDie;
 	public static PlaneController Instance
@@ -155,7 +155,6 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
         //UpdateAtkPartern(PlaneAttackPartern.Twist);
         animState = animController.AnimationState;
 
-        hPPlaneManager = GetComponentInChildren<HPPlaneManager>();
 		healthManager.hit += OnHited;
 		healthManager.died += OnDie;
 		healthManager.Init(characterStats);
@@ -317,13 +316,13 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
     
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        // if (collision.tag.Equals("Coin"))
-        // {
-        //     MMEventManager.TriggerEvent(new LootItem()
-        //     {
-        //         item = collision.gameObject
-        //     });
-        // }
+        if (collision.tag.Equals("Coin"))
+        {
+            MMEventManager.TriggerEvent(new LootItem()
+            {
+                item = collision.gameObject
+            });
+        }
     }
 
     private void MoveOnModeDirect()
@@ -959,6 +958,11 @@ public void OnHit(DamageCalculator.DamageResult damageResult)
     public float GetCurrentDamage()
     {
         return outputDamage;
+    }
+
+    public CharacterStatComponent GetCharacterStatComponent()
+    {
+        return characterStats;
     }
 }
 

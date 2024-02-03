@@ -8,14 +8,16 @@ using Sirenix.OdinInspector;
 using Spine;
 using Spine.Unity;
 using Spine.Unity.Examples;
-using Unity.VisualScripting;
+#if UNITY_EDITOR
 using UnityEditor;
+#endif
 using UnityEngine;
 
 namespace SpaceShip.Utils
 {
     public class SpineUtils : MonoBehaviour
     {
+#if UNITY_EDITOR
         public SkeletonAnimation _skeletonAnimationkeletonAnimation;
 
         public SkeletonAnimation SkeletonAnimation
@@ -32,7 +34,7 @@ namespace SpaceShip.Utils
         }
 
 
-        [Button]
+        [Button] 
         private void ClearBoundingBox(bool del = false)
         {
             foreach (var box in FindChildObjectsByNameStartsWith(SkeletonAnimation.transform, "[BoundingBox]"))
@@ -118,7 +120,7 @@ namespace SpaceShip.Utils
             foreach (var box in FindChildObjectsByNameStartsWith(SkeletonAnimation.transform, "[BoundingBox]"))
             {
                 Debug.Log($"Found {box.name}");
-                if (box.name.ToLower().Contains("hit"))
+               if (box.name.ToLower().Contains("hit"))
                 {
                     foreach (var c in box.gameObject.GetComponents(component.GetType()))
                     {
@@ -179,6 +181,8 @@ namespace SpaceShip.Utils
             // Convert the list to an array and return it
             return matchingChildren.ToArray();
         }
+
+#endif
     }
 
     [FeedbackPath("Archer/Animation Play")]

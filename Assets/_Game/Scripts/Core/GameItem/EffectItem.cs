@@ -70,6 +70,14 @@ namespace SpaceShip.Core
             clone.channel = channel;
             return clone;
         }
+        public List<StatModifier> listStatModifiers;
+    }
+
+    [System.Serializable]
+    public class EffectFireRocket : EffectController<EffectModifyPlaneStats>
+    {
+        public UbhShotCtrl rocketShotCtrl;
+        public bool hasRocket;
     }
     
 }

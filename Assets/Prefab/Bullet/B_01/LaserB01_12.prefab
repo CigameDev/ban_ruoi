@@ -2996,9 +2996,11 @@ GameObject:
   - component: {fileID: 5951657837947691034}
   - component: {fileID: 5951657838048354585}
   - component: {fileID: 5951657837628924166}
+  - component: {fileID: 806287870668396511}
+  - component: {fileID: 2382698970349245948}
   m_Layer: 0
   m_Name: LaserB01_12
-  m_TagString: 
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3048,10 +3050,23 @@ MonoBehaviour:
   rayDuration: 5
   laserGlow: {fileID: 5951657861737783801}
   launcher: {fileID: 6508349948078375893}
+  laserOn: 0
   power: 0.5
   Eff: {fileID: 0}
   weaponEffect: 2
+  owner: {fileID: 0}
   hideLineRenderer: 1
+  isEnemy: 1
+  isPlayer: 0
+  laserWidthSize: 0.6
+  cooldownHit: 0.5
+  _laserBeam: {fileID: 0}
+  warmupTime: 0
+  lengthLaserCtrl: {fileID: 0}
+  hasAimingPhase: 0
+  OnStopLaser:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!120 &5951657838048354585
 LineRenderer:
   m_ObjectHideFlags: 0
@@ -3181,6 +3196,47 @@ Animator:
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorControllerStateOnDisable: 0
+--- !u!114 &806287870668396511
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5951657861821669997}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c387986fb89619b9d53a1eae6af9326, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  mainBullet: {fileID: 0}
+  allowRecycle: 1
+  dmgMultiply: 1
+  power: 0
+  owner: {fileID: 0}
+  bulletLife: 1
+  noLife: 0
+  stateMachine: {fileID: 0}
+  isDamageOverTime: 0
+  dotDamageDelay: 0.5
+  singleTarget: 0
+  trail: {fileID: 0}
+  trails: []
+--- !u!114 &2382698970349245948
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5951657861821669997}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2180f98c0e1a8ef448aa01225a6ee9e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  statSettings: {fileID: 11400000, guid: a2651f82512339d4da422e8b8e9636b9, type: 2}
+  alignment:
+    unityObjectReference: {fileID: 0}
+  statModifiers: []
 --- !u!1 &5951657861821670001
 GameObject:
   m_ObjectHideFlags: 0

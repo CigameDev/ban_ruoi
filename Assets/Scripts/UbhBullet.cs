@@ -609,7 +609,10 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
         StartCoroutine(DelayRecycle(timeDone));
     }
 
-
+    public void SetAutoRelease(float timeDone)
+    {
+        StartCoroutine(DelayRecycle(timeDone));
+    }
     private IEnumerator DelayRecycle(float time)
     {
         yield return new WaitForSeconds(time);

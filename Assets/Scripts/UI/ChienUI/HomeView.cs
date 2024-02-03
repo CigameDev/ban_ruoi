@@ -8,19 +8,24 @@ using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using ScriptableObjectArchitecture;
 using I2.Loc;
+using DG.Tweening;
 
 public class HomeView : MonoBehaviour
 {
     [SerializeField] TextMeshProUGUI chapterName,levelText;
     [SerializeField] Button packCardBtn, growthPackBtn, dailyPackBtn, missionPackBtn, dailyRewardBtn, bagBtn, eventBtn;
     [SerializeField] Button showMapBtn,chapterRewardBtn, idleRewardBtn, playBtn;
+    [SerializeField] Transform shopTf, inventoryTf, battleTf, specialModeTf, talentTreeTf,selectedImageTf;
     [SerializeField] Image iconMapImage,fillImageLevel;
+    [SerializeField] Image iconSelectedImage;
     [SerializeField] GameEvent eventCommandShowBlockInput;
     [SerializeField] MenuMapView menuMapView;
-    [SerializeField] Sprite[] spriteArray;
+    [SerializeField] ListSpriteMap listSpriteMap;
     [SerializeField] Localize i2NameMap;
+    [SerializeField] Sprite selectedShopSprite, selectedInventorySprite, selectedBattleSprite, selectedSpecialModeSprite, selectedTalentTreeSprite;
     public GameObjectVariable homeUIAddress;
 
+    private Button shopBtn, inventoryBtn, battleBtn, specialModeBtn, talentTreeBtn;
     private int currentMap;//map hien tai
     private int mapUnlocked;//map da unlock
 
@@ -35,6 +40,12 @@ public class HomeView : MonoBehaviour
         SetTermNameMap(currentMap);
         Time.timeScale = 1f;
         SetVisualLevel(20);
+
+        shopBtn = shopTf.GetComponent<Button>();
+        inventoryBtn = inventoryTf.GetComponent<Button>();
+        battleBtn = battleTf.GetComponent<Button>();
+        specialModeBtn = specialModeTf.GetComponent<Button>();
+        talentTreeBtn = talentTreeTf.GetComponent<Button>();
     }
 
 
@@ -52,6 +63,12 @@ public class HomeView : MonoBehaviour
         idleRewardBtn.onClick.AddListener(ClickIdleRewardBtn);
         playBtn.onClick.AddListener(ClickPlayButton);
 
+        shopBtn.onClick.AddListener(ClickShopBtn);
+        inventoryBtn.onClick.AddListener(ClickInventoryBtn);
+        battleBtn.onClick.AddListener(ClickBattleBtn);
+        specialModeBtn.onClick.AddListener(ClickSpecialModeBtn);
+        talentTreeBtn.onClick.AddListener(ClickTalentTreeBtn);
+
         _maps = MapManager.Instance.GetMaps();
         SetCurrentMap(currentMap);
 
@@ -59,6 +76,38 @@ public class HomeView : MonoBehaviour
         int curMapId = _maps.maps[currentMap -1].id;
 
         MapManager.Instance.SetCurMap(curMapId);
+
+    }
+
+    private void ClickTalentTreeBtn()
+    {
+        iconSelectedImage.sprite = selectedTalentTreeSprite;
+        selectedImageTf.DOMoveX(talentTreeTf.position.x, 0.2f);
+    }
+
+    private void ClickSpecialModeBtn()
+    {
+        iconSelectedImage.sprite = selectedSpecialModeSprite;
+        selectedImageTf.DOMoveX(specialModeTf.position.x, 0.2f);
+    }
+
+    private void ClickBattleBtn()
+    {
+        iconSelectedImage.sprite = selectedBattleSprite;
+        selectedImageTf.DOMoveX(battleTf.position.x, 0.2f);
+    }
+
+    private void ClickInventoryBtn()
+    {
+        iconSelectedImage.sprite = selectedInventorySprite;
+        selectedImageTf.DOMoveX(inventoryTf.position.x, 0.2f);
+
+    }
+
+    private void ClickShopBtn()
+    {
+        iconSelectedImage.sprite = selectedShopSprite;
+        selectedImageTf.DOMoveX(shopTf.position.x, 0.2f);
 
     }
 
@@ -145,20 +194,27 @@ public class HomeView : MonoBehaviour
         chapterRewardBtn.onClick.RemoveListener(ClickChapterRewardBtn);
         idleRewardBtn.onClick.RemoveListener(ClickIdleRewardBtn);
         playBtn.onClick.RemoveListener(ClickPlayButton);
+
+        shopBtn.onClick.RemoveListener(ClickShopBtn);
+        inventoryBtn.onClick.RemoveListener(ClickInventoryBtn);
+        battleBtn.onClick.RemoveListener(ClickBattleBtn);
+        specialModeBtn.onClick.RemoveListener(ClickSpecialModeBtn);
+        talentTreeBtn.onClick.RemoveListener(ClickTalentTreeBtn);
     }
 
 
     public void SetCurrentMap(int currentMap)
     {
-        if (iconMapImage == null || spriteArray == null || spriteArray.Length <= 0)
+       
+        if(listSpriteMap== null || listSpriteMap.spritesMap.Count <=0)
         {
-            Debug.LogError("Chua co IconMapImage/HomeView/SetSpriteIconMap");
+            Debug.LogError("Chua co List Sprite map");
             return;
-        }
+        }    
         this.currentMap = currentMap;
         DataPlayer.SetMapCurrent(this.currentMap);
-        iconMapImage.sprite = spriteArray[this.currentMap -1];
-
+        //iconMapImage.sprite = spriteArray[this.currentMap -1];
+        iconMapImage.sprite = listSpriteMap.spritesMap[this.currentMap -1];
         int curMapId = _maps.maps[this.currentMap - 1].id;
 
         MapManager.Instance.SetCurMap(curMapId);
