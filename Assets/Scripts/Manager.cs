@@ -312,6 +312,12 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
             UpdateVFXBulletHit(ability.atkPartern);
         }
 
+        var charStatComp = PlaneController.Instance.GetCharacterStatComponent();
+        if (ability.statModifiers.Count > 0)
+        {
+            charStatComp.AddBuff(ability.statModifiers);
+        }
+
         // check ability tag and move update piority
         var tag = ability.tag;
         var abilityCategory = ability.abilityTag;

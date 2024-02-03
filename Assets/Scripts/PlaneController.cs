@@ -959,6 +959,11 @@ public void OnHit(DamageCalculator.DamageResult damageResult)
     {
         return outputDamage;
     }
+
+    public CharacterStatComponent GetCharacterStatComponent()
+    {
+        return characterStats;
+    }
 }
 
 [System.Serializable]
