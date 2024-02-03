@@ -40,9 +40,12 @@ public class PauseSettingPanel : ViewBase
         controlTouchCanvasGroup = controlTouchButton.GetComponent<CanvasGroup> ();
         englishCanvasGroup = englishButton.GetComponent<CanvasGroup>();
         vietnameCanvasGroup = vietnameseButton.GetComponent<CanvasGroup>();
+
+        
     }
     private void OnEnable()
     {
+        Debug.Log("Bat Pause Setting");
         DefaultMain();
         SpawnItemAbility();
         if(I2.Loc.LocalizationManager.CurrentLanguageCode == "vi")
@@ -55,7 +58,7 @@ public class PauseSettingPanel : ViewBase
             vietnameCanvasGroup.alpha = 0.3f;
             englishCanvasGroup.alpha = 1f;
         }
-        PlaneController.Instance.SetEnableControll(false);
+        //PlaneController.Instance.SetEnableControll(false);
     }
     private void Start()
     {
@@ -270,8 +273,15 @@ public class PauseSettingPanel : ViewBase
             controlTouchCanvasGroup.alpha = 1f;
         }    
     }
-    //protected override void OnCompleteShow()
-    //{
-    //    Time.timeScale = 0f;
-    //}
+    public override void OnCompleteShow()
+    {
+        Time.timeScale = 0f;
+        PlaneController.Instance.SetEnableControll(false);
+
+    }
+
+    public override void OnCompleteHide()
+    {
+        Time.timeScale = 1f;
+    }
 }

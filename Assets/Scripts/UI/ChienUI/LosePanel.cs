@@ -19,10 +19,10 @@ public class LosePanel : ViewBase
  
     private void OnEnable()
     {
-        playerDataVariable.ClearSaveGame();
-        SetLevelText();
-        SetWavetext();
-        SetChapterText();
+        //playerDataVariable.ClearSaveGame();
+        //SetLevelText();
+        //SetWavetext();
+        //SetChapterText();
     }
     private void Start()
     {
@@ -47,12 +47,20 @@ public class LosePanel : ViewBase
 
     private void SetWavetext()
     {
-        waveText.text = "Wave\n" + Manager.Instance.saveData.waveId;
+        waveText.text = $"Wave\n{Manager.Instance.saveData.waveId}";
     }    
 
     private void SetChapterText()
     {
-        chapterText.text = "CHAPTER " + DataPlayer.alldata.mapCurrent;
-    }    
+        chapterText.text = $"CHAPTER {DataPlayer.alldata.mapCurrent}";
+    }
 
+    public override void OnStartShow()
+    {
+        base.OnStartShow();
+        playerDataVariable.ClearSaveGame();
+        SetLevelText();
+        SetWavetext();
+        SetChapterText();
+    }
 }

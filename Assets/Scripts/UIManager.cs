@@ -12,6 +12,7 @@ public class UIManager : MonoBehaviour
 	[SerializeField] PauseSettingPanel pauseSettingPanel;
 	[SerializeField] WarningWave warningWave;
 	[SerializeField] WinPanel winPanel;
+	[SerializeField] LosePanel losePanel;
 	public WaveCount waveCount;
 	public GameObject mainPanel;
 
@@ -33,10 +34,7 @@ public class UIManager : MonoBehaviour
 
 	public GameObject playPanel;
 
-
 	public GameObject gameOverPanel;
-
-	//public GameObject pauseSettingPanel;
 
 	public GameObject completeLevel;
 
@@ -165,7 +163,6 @@ public class UIManager : MonoBehaviour
 			bgLevel.SetActive(value: false);
 		}
 		playPanel.SetActive(value: true);
-		gameOverPanel.SetActive(value: false);
 		Manager.Instance.isEndGame = false;
 		mainPanel.SetActive(value: false);
 		//optionPanel.SetActive(value: false);
@@ -204,7 +201,6 @@ public class UIManager : MonoBehaviour
             //Time.timeScale = 0f;
 			player.GetComponent<ShakeCamera>().Shake(0.1f, -1f);
 			playPanel.SetActive(value: false);
-			gameOverPanel.SetActive(value: false);
 			//pauseSettingPanel.Open();
 			pauseSettingPanel.ShowPopup();
 			mainPanel.SetActive(value: false);
@@ -246,7 +242,8 @@ public class UIManager : MonoBehaviour
         Time.timeScale = 0f;
 			//btnShowVideo.interactable = !Manager.isShowVideo;
 			playPanel.SetActive(value: false);
-			gameOverPanel.SetActive(value: true);
+			//gameOverPanel.SetActive(value: true);
+			losePanel.ShowPopup();
 			//levelTextGameOverPanel.text = levelTextPlayPanel.text;
 		//});
 	}
@@ -254,7 +251,6 @@ public class UIManager : MonoBehaviour
 	public void OnWinGame()
 	{
 		playPanel.SetActive(value: false);
-		gameOverPanel.SetActive(value: false);
 		DestroyGameObject();
 		genEnemy_Left.gameObject.SetActive(value: false);
 		player.gameObject.SetActive(value: false);
@@ -364,7 +360,6 @@ public class UIManager : MonoBehaviour
 		MonoBehaviour.print("=> 11");
 		mainPanel.SetActive(value: true);
 		playPanel.SetActive(value: false);
-		gameOverPanel.SetActive(value: false);
 		Time.timeScale = 1f;
 		MonoBehaviour.print("HOME!!!" + mainPanel.activeInHierarchy);
 		SceneManager.LoadScene("TitleScene");
@@ -441,7 +436,8 @@ public class UIManager : MonoBehaviour
 
 	public void ShowGameOverPanel()
 	{
-		gameOverPanel.SetActive(true);
+		//gameOverPanel.SetActive(true);
+		losePanel.ShowPopup();
 	}
 
 	public void ShowWarningWave()

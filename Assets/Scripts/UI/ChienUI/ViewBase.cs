@@ -14,12 +14,31 @@ public class ViewBase : MonoBehaviour
 
     public void ShowPopup()
     {
-        //this.gameObject.SetActive(true);
         uiView.Show();
     }    
 
     public void HidePopup()
     {
         uiView?.Hide();
+    }
+
+    public virtual void OnCompleteShow()
+    {
+        //Event OnvisibleCallback
+    }
+
+    public virtual void OnCompleteHide()
+    {
+        //Event OnHiddenCallback
+    }
+
+    public virtual void OnStartShow()
+    {
+        //Event OnShowCallback
     }    
+
+    public virtual void OnStartHide()
+    {
+        //Event OnHideCallback
+    }
 }

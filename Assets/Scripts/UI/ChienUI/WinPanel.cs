@@ -17,7 +17,7 @@ public class WinPanel : ViewBase
 
     private void OnEnable()
     {
-        SetLevelText();
+        //SetLevelText();
     }
     private void Start()
     {
@@ -40,4 +40,9 @@ public class WinPanel : ViewBase
         levelText.text = string.Empty + value;
         fillImageLevel.fillAmount = value * 1.0f / GameConst.ALL_LEVEL;
     }
+   
+    public override void OnStartShow()
+    {
+        SetLevelText();
+    }    
 }
