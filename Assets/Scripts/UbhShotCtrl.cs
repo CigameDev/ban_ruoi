@@ -212,7 +212,7 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
         }
         else
         {
-            var supplyTarget = findTargetShot?.GetLockOn();
+            var supplyTarget = findTargetShot?.GetLockOn(true);
             List<ShotInfo> tmpShotInfoList = new List<ShotInfo>(_ShotList.Where(x => x.isEnable));
             int nowIndex = 0;
             while (true)
@@ -221,7 +221,7 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
                 {
                     nowIndex = UnityEngine.Random.Range(0, tmpShotInfoList.Count);
                 }
-
+                tmpShotInfoList[nowIndex]._ShotObj.TargetLockOnInfo = null;
                 if (tmpShotInfoList[nowIndex]._ShotObj != null)
                 {
                     if (GetComponent<Animator>() != null)
@@ -241,8 +241,8 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
                     }
                     else
                     {
-                        tmpShotInfoList[nowIndex]._ShotObj.Shot();
                         tmpShotInfoList[nowIndex]._ShotObj.TargetLockOnInfo = supplyTarget;
+                        tmpShotInfoList[nowIndex]._ShotObj.Shot();
                         //if (isEnemy) Debug.Log($"tmpShotInfoList.Count {tmpShotInfoList.Count} {nowIndex} {allowShot}");
                     }
                 }

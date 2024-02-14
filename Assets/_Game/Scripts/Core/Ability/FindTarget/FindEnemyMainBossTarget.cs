@@ -64,8 +64,12 @@ namespace SpaceShip.Core
             return FindEnemyTarget.GetTargetTransform(out targetTransform);
         }
 
-        public ISupplyPosition GetLockOn()
+        public ISupplyPosition GetLockOn(bool reValidTarget = false)
         {
+            if (reValidTarget)
+            {
+                GetTarget();
+            }
             return new SupplyPositionTransform()
             {
                 target = _memoryTargetTransform

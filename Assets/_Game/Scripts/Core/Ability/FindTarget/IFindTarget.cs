@@ -12,7 +12,7 @@ namespace SpaceShip.Core
     {
         bool GetTarget(out Vector3 target);
         bool GetTargetTransform(out Transform targetTransform, List<Transform> excludeList = null);
-        ISupplyPosition GetLockOn();
+        ISupplyPosition GetLockOn(bool reValidTarget = false);
     }
 
     public interface IFindTargetSelfActive : IFindTarget

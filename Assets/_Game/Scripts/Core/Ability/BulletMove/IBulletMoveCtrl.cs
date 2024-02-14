@@ -14,7 +14,7 @@ namespace SpaceShip.Core
         /// <summary>
         /// if custom move should cancel origin bullet move coroutine at first line of this method
         /// </summary>
-        void OnStartMove(float speed, float angle, float accelSpeed, float accelTurn, bool homing,
+        bool OnStartMove(float speed, float angle, float accelSpeed, float accelTurn, bool homing,
             Transform homingTarget, float homingAngleSpeed, bool wave, float waveSpeed, float waveRangeSize,
             bool pauseAndResume, float pauseTime, float resumeTime, UbhUtil.AXIS axisMove);
 
@@ -28,8 +28,8 @@ namespace SpaceShip.Core
     [System.Serializable]
     public abstract class BaseBulletMoveCtrl<T> : IBulletMoveCtrl where T : BaseBulletMoveCtrl<T>, new()
     {
-        private Action onStartMove;
-        private Action onArrived;
+        protected Action onStartMove;
+        protected Action onArrived;
         protected UbhBullet bullet;
 
         protected bool IsNeedTargetPoint()
@@ -46,13 +46,14 @@ namespace SpaceShip.Core
         {
         }
 
-        public virtual void OnStartMove(float speed, float angle, float accelSpeed, float accelTurn, bool homing,
+        public virtual bool OnStartMove(float speed, float angle, float accelSpeed, float accelTurn, bool homing,
             Transform homingTarget,
             float homingAngleSpeed, bool wave, float waveSpeed, float waveRangeSize, bool pauseAndResume,
             float pauseTime,
             float resumeTime, UbhUtil.AXIS axisMove)
         {
             onStartMove?.Invoke();
+            return true;
         }
 
         protected void CancelOriginBulletMove()
@@ -91,7 +92,6 @@ namespace SpaceShip.Core
     public abstract class BaseBulletMoveCtrlTargetSupply<T> : BaseBulletMoveCtrl<T>, IReceiveTargetSupply
         where T : BaseBulletMoveCtrlTargetSupply<T>, new()
     {
-        public UnityAction onArrived;   
         protected ISupplyPosition _supplyPosition;
         public override void OnEnable(UbhBullet _bullet)
         {

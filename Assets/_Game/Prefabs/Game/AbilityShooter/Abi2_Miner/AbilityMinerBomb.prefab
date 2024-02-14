@@ -25,18 +25,42 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5723229685863565610, guid: ef85db4e9b333bd4a8a39bacc15005fa, type: 3}
       propertyPath: findTargetShot
-      value: 6567689793776648192
+      value: -2
       objectReference: {fileID: 0}
     - target: {fileID: 5723229685863565610, guid: ef85db4e9b333bd4a8a39bacc15005fa, type: 3}
       propertyPath: _ShotList.Array.data[0]._ShotObj
       value: 
-      objectReference: {fileID: 8086347918468350681}
+      objectReference: {fileID: 875868752474816548}
     - target: {fileID: 5723229685863565610, guid: ef85db4e9b333bd4a8a39bacc15005fa, type: 3}
       propertyPath: _ShotList.Array.data[0]._AfterDelay
       value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 5723229685863565610, guid: ef85db4e9b333bd4a8a39bacc15005fa, type: 3}
       propertyPath: managedReferences[6567689793776648192]
+      value: Assembly-CSharp SpaceShip.Core.SimpleSelectTarget
+      objectReference: {fileID: 0}
+    - target: {fileID: 7299551026714755030, guid: ef85db4e9b333bd4a8a39bacc15005fa, type: 3}
+      propertyPath: _BulletNum
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7299551026714755030, guid: ef85db4e9b333bd4a8a39bacc15005fa, type: 3}
+      propertyPath: _BulletSpeed
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7299551026714755030, guid: ef85db4e9b333bd4a8a39bacc15005fa, type: 3}
+      propertyPath: _BetweenDelay
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7299551026714755030, guid: ef85db4e9b333bd4a8a39bacc15005fa, type: 3}
+      propertyPath: _BulletPrefab
+      value: 
+      objectReference: {fileID: 1497589032378854456, guid: 50e4abcb900ae7d409f89dc8cf5b223b, type: 3}
+    - target: {fileID: 7299551026714755030, guid: ef85db4e9b333bd4a8a39bacc15005fa, type: 3}
+      propertyPath: findTargetShot
+      value: 7325098455527063553
+      objectReference: {fileID: 0}
+    - target: {fileID: 7299551026714755030, guid: ef85db4e9b333bd4a8a39bacc15005fa, type: 3}
+      propertyPath: managedReferences[7325098455527063553]
       value: Assembly-CSharp SpaceShip.Core.SimpleSelectTarget
       objectReference: {fileID: 0}
     - target: {fileID: 7421280828533741901, guid: ef85db4e9b333bd4a8a39bacc15005fa, type: 3}
@@ -91,7 +115,7 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 454940309989036413, guid: ef85db4e9b333bd4a8a39bacc15005fa, type: 3}
   m_PrefabInstance: {fileID: 5174052030392946482}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &8086347918468350681
+--- !u!114 &875868752474816548
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -100,9 +124,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 4728121163309571663}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 39b2091dfa13f834cac8660d43174aad, type: 3}
+  m_Script: {fileID: 11500000, guid: d1177fafe7a199906fc8e38f110b68a9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  findTargetShot:
+    rid: -2
   _BulletPrefab: {fileID: 1497589032378854456, guid: 50e4abcb900ae7d409f89dc8cf5b223b, type: 3}
   _repeat: 0
   _BulletNum: 2
@@ -113,7 +139,7 @@ MonoBehaviour:
   _PauseTime: 0
   _ResumeTime: 0
   _InitialPooling: 0
-  _UseAutoRelease: 1
+  _UseAutoRelease: 0
   _AutoReleaseTime: 10
   _CallbackMethod: 
   countShot: 0
@@ -152,6 +178,10 @@ MonoBehaviour:
   bulletAlignShot: 0
   conditionShot:
     rid: -2
+  _WayNum: 2
+  _CenterAngle: 0
+  _BetweenAngle: 30
+  _NextLineDelay: 0.1
   references:
     version: 2
     RefIds:

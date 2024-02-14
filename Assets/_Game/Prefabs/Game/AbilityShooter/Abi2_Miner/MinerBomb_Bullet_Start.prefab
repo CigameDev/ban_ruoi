@@ -4126,7 +4126,7 @@ MonoBehaviour:
                 m_StringArgument: 
                 m_BoolArgument: 0
               m_CallState: 2
-            - m_Target: {fileID: 3069958614788044609}
+            - m_Target: {fileID: 0}
               m_TargetAssemblyTypeName: SpaceShip.Core.BulletCtrlTarget, Assembly-CSharp
               m_MethodName: ReleaseBullet
               m_Mode: 1
@@ -43047,7 +43047,7 @@ PrefabInstance:
       objectReference: {fileID: 3111897035541600781}
     - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
       propertyPath: bulletMoveCtrl
-      value: 6567689794621276160
+      value: 7325098455527063557
       objectReference: {fileID: 0}
     - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
       propertyPath: isDamageOverTime
@@ -43056,6 +43056,42 @@ PrefabInstance:
     - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
       propertyPath: managedReferences[6567689794621276160]
       value: Assembly-CSharp SpaceShip.Core.BulletMoveWaitToTarget
+      objectReference: {fileID: 0}
+    - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
+      propertyPath: managedReferences[7325098455527063557]
+      value: Assembly-CSharp SpaceShip.Core.BulletMoveToTarget
+      objectReference: {fileID: 0}
+    - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
+      propertyPath: managedReferences[7325098455527063558]
+      value: Assembly-CSharp SpaceShip.Core.SimpleSelectTarget
+      objectReference: {fileID: 0}
+    - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
+      propertyPath: managedReferences[7325098455527063557].easeMove
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
+      propertyPath: managedReferences[7325098455527063557].findTarget
+      value: 7325098455527063558
+      objectReference: {fileID: 0}
+    - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
+      propertyPath: managedReferences[7325098455527063557].rotateSpeed
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
+      propertyPath: managedReferences[7325098455527063557].durationMove
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
+      propertyPath: managedReferences[7325098455527063557].endMoveRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
+      propertyPath: managedReferences[7325098455527063557].endMoveRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
+      propertyPath: managedReferences[7325098455527063557].endMoveRotation.z
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8086005036415801961, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
       propertyPath: m_Name
@@ -43069,46 +43105,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 8086005036415801961, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
   m_PrefabInstance: {fileID: 7277750990120629841}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &3069958614788044609
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1497589032378854456}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dbb147aa0060f054ab33d62727bff07b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _Power: 0
-  dmgMultiple: 0
-  genEnemy: {fileID: 0}
-  damage:
-    baseValue: 0
-    baseModifier: 1
-    baseMultiplier: 1
-    maxValue: 0
-  eventOnArrived:
-    m_PersistentCalls:
-      m_Calls: []
-  eventOnAttack:
-    m_PersistentCalls:
-      m_Calls: []
-  eventOnShot:
-    m_PersistentCalls:
-      m_Calls: []
-  fbStartTravel: {fileID: 8433777363480770441}
-  fbArrived: {fileID: 7258089526156636678}
-  fbAttack: {fileID: 0}
-  customMove: 1
-  moveCtrl:
-    rid: -2
-  references:
-    version: 2
-    RefIds:
-    - rid: -2
-      type: {class: , ns: , asm: }
 --- !u!114 &5994133694629014521
 MonoBehaviour:
   m_ObjectHideFlags: 0

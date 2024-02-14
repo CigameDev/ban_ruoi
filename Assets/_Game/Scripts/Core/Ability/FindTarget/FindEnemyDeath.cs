@@ -52,8 +52,12 @@ namespace SpaceShip.Core
             return false;
         }
 
-        public ISupplyPosition GetLockOn()
+        public ISupplyPosition GetLockOn(bool reValidTarget = false)
         {
+            if (reValidTarget)
+            {
+                GetTarget(out _);
+            }
             return new SupplyPositionPoint()
             {
                 point = _foundTargetPos

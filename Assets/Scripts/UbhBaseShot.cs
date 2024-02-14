@@ -11,6 +11,9 @@ using UnityEngine.Serialization;
 
 public abstract class UbhBaseShot : UbhMonoBehaviour, IDamager
 {
+    [SerializeReference]
+    public IFindTarget findTargetShot;
+    
     #region shot parameter
 
     public GameObject _BulletPrefab;
@@ -261,6 +264,15 @@ public abstract class UbhBaseShot : UbhMonoBehaviour, IDamager
             //     angle = Vector2.SignedAngle(Vector2.up, transform.up) + angle; //add rotate of parent
             // }
             bullet.SetShot(this);
+            if (findTargetShot != null)
+            {
+                //priority use find target of base shot
+                TargetLockOnInfo = findTargetShot?.GetLockOn(true);
+            }
+            if (TargetLockOnInfo != null && TargetLockOnInfo is SupplyPositionTransform spt)
+            {
+                homingTarget = spt.target;
+            }
             bullet.Shot(speed, angle, _AccelerationSpeed, _AccelerationTurn, homing, homingTarget, homingAngleSpeed,
                 wave, waveSpeed, waveRangeSize, _UsePauseAndResume, _PauseTime, _ResumeTime,
                 (ShotCtrl != null) ? ShotCtrl._AxisMove : UbhUtil.AXIS.X_AND_Y);

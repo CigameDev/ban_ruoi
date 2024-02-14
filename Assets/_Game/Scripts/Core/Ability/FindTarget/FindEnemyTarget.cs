@@ -75,10 +75,15 @@ namespace SpaceShip.Core
             return false;
         }
 
-        public ISupplyPosition GetLockOn()
+        public ISupplyPosition GetLockOn(bool reValidTarget = false)
         {
+            if (reValidTarget)
+            {
+                GetTarget();
+            }
             return new SupplyPositionTransform() { target = _memoryTargetTransform };
         }
+
     }
 	
 }

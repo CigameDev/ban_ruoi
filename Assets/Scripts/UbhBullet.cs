@@ -229,7 +229,12 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
     {
         OnShot?.Invoke();
         bulletMoveCtrl?.OnEnable(this);
-        bulletMoveCtrl?.OnStartMove(speed, angle, accelSpeed, accelTurn, homing, homingTarget, homingAngleSpeed, wave, waveSpeed, waveRangeSize, pauseAndResume, pauseTime, resumeTime, axisMove);
+        if (bulletMoveCtrl!=null && !bulletMoveCtrl.OnStartMove(speed, angle, accelSpeed, accelTurn, homing, homingTarget, homingAngleSpeed,
+                wave, waveSpeed, waveRangeSize, pauseAndResume, pauseTime, resumeTime, axisMove))
+        {
+            _moveCoroutine = null;
+            yield break;
+        }
         if (axisMove == UbhUtil.AXIS.X_AND_Z)
         {
             base.transform.SetEulerAnglesY(0f - angle);
