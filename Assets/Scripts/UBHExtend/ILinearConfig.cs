@@ -11,4 +11,9 @@ public interface ILinearConfig
     float GetBetweenDelay();
 }
 
+public interface IChangeBulletNumber
+{
+    public void UpdateBulletNum(int newBulletNum);
+    public int GetCurrentBulletNum();
+}
 

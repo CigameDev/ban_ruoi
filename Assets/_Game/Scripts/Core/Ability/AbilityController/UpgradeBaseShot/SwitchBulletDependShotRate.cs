@@ -81,5 +81,4 @@ namespace SpaceShip.Core
             return clone;
         }
     }
-	
 }

@@ -25,7 +25,7 @@ MonoBehaviour:
     version: 2
     RefIds:
     - rid: 3804253149827956774
-      type: {class: AbilityUpgradeBulletModel, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      type: {class: AbilityUpgradeShotBulletModel, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         priority: 2
         prefabBullet: {fileID: 1497589032378854456, guid: d1e32a17786f1e44eaa9097ae8757771, type: 3}
@@ -36,7 +36,7 @@ MonoBehaviour:
         bulletBehavior:
           rid: 3804253149827956779
     - rid: 3804253149827956779
-      type: {class: BulletSpawnGameObjectEvent, ns: , asm: Assembly-CSharp}
+      type: {class: BulletBehaviorSpawnGameObjectEvent, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         autoDestroy: 1
         prefabSpawn: {fileID: 9005641157373882331, guid: 15f807e4e77b85345b6195a7c3cdc256, type: 3}

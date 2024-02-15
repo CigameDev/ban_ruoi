@@ -7,7 +7,7 @@ namespace SpaceShip.Core
 {
 	
 	[System.Serializable]
-	public class AbilityUpgradeAddShooter : AbilityUpgradeController<AbilityUpgradeAddShooter>
+	public class AbilityUpgradeAddShotCtrl : AbilityUpgradeController<AbilityUpgradeAddShotCtrl>
 	{
 		public GameObject prefabShooter;
 		private List<UbhShotCtrl> _ubhShotCtrls;
@@ -42,7 +42,7 @@ namespace SpaceShip.Core
 
 		public override IAbilityUpgradeController Clone()
 		{
-			var clone = (AbilityUpgradeAddShooter)base.Clone();
+			var clone = (AbilityUpgradeAddShotCtrl)base.Clone();
 			clone.prefabShooter = this.prefabShooter;
 			return clone;
 		}

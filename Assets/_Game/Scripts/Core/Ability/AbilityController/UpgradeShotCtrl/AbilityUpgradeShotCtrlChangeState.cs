@@ -6,7 +6,7 @@ namespace SpaceShip.Core
 {
 	
 	[System.Serializable]
-	public class AbilityUpgradeShooterChangeState : AbilityUpgradeController<AbilityUpgradeShooterChangeState>
+	public class AbilityUpgradeShotCtrlChangeState : AbilityUpgradeController<AbilityUpgradeShotCtrlChangeState>
 	{
 		public string state;
 		private List<UbhShotCtrl> _baseShots = new();
@@ -38,7 +38,7 @@ namespace SpaceShip.Core
 
 		public override IAbilityUpgradeController Clone()
 		{
-			var clone = (AbilityUpgradeShooterChangeState)base.Clone();
+			var clone = (AbilityUpgradeShotCtrlChangeState)base.Clone();
 			clone.state = state;
 			return clone;
 		}

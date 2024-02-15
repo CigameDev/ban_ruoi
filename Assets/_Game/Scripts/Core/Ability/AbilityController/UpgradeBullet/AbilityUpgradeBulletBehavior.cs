@@ -4,7 +4,9 @@ using UnityEngine;
 
 namespace SpaceShip.Core
 {
-	
+	/// <summary>
+	/// add custom behavior on bullet
+	/// </summary>
 	[System.Serializable]
 	public class AbilityUpgradeBulletBehavior : AbilityUpgradeController<AbilityUpgradeBulletBehavior>
 	{

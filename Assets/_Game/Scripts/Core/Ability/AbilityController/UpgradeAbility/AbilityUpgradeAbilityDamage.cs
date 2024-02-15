@@ -6,7 +6,7 @@ namespace SpaceShip.Core
 {
 	
 	[System.Serializable]
-	public class AbilityUpgradeBulletDamage : AbilityUpgradeController<AbilityUpgradeBulletDamage>
+	public class AbilityUpgradeAbilityDamage : AbilityUpgradeController<AbilityUpgradeAbilityDamage>
 	{
 		public ValueModified valueModified;
 		private CharacterStatComponentAgent _statsHolder;
@@ -30,7 +30,7 @@ namespace SpaceShip.Core
 
 		public override IAbilityUpgradeController Clone()
 		{
-			var clone = (AbilityUpgradeBulletDamage)base.Clone();
+			var clone = (AbilityUpgradeAbilityDamage)base.Clone();
 			clone.valueModified = this.valueModified.Clone();
 			return clone;
 		}

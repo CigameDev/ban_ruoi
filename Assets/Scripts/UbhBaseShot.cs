@@ -9,7 +9,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Serialization;
 
-public abstract class UbhBaseShot : UbhMonoBehaviour, IDamager
+public abstract class UbhBaseShot : UbhMonoBehaviour, IDamager,IChangeBulletNumber
 {
     [SerializeReference]
     public IFindTarget findTargetShot;
@@ -410,5 +410,15 @@ public abstract class UbhBaseShot : UbhMonoBehaviour, IDamager
     {
         get => _targetLockOnInfo;
         set => _targetLockOnInfo = value;
+    }
+
+    public virtual void UpdateBulletNum(int newBulletNum)
+    {
+        _BulletNum = newBulletNum;
+    }
+
+    public virtual int GetCurrentBulletNum()
+    {
+        return _BulletNum;
     }
 }

@@ -4,8 +4,6 @@ using UnityEngine;
 
 namespace SpaceShip.Core
 {
-	
-	
     [System.Serializable]
     public class AbilityUpgradeShotCtrlParam : AbilityUpgradeController<AbilityUpgradeShotCtrlParam>
     {
@@ -36,7 +34,6 @@ namespace SpaceShip.Core
                                 originValue = conditionShooter.rate;
                                 conditionShooter.rate = valueModified.GetValue(originValue);
                             }
-
                             break;
                         case ShotCtrlParam.AutoRelease:
                             originValue = shot._ShotObj._AutoReleaseTime;
@@ -108,8 +105,9 @@ namespace SpaceShip.Core
         {
             DelayShot,
             ConditionRate,
-            AutoRelease
+            AutoRelease //should not use
         }
     }
-	
+
+
 }

@@ -13,29 +13,18 @@ namespace SpaceShip.Core
 
 		public override void DoModified(UbhBaseShot shot)
 		{
-			int newValue = (int)valueModified.GetValue(shot._BulletNum);
-			_originValue = shot._BulletNum;
-			if (shot is ISpreadConfig spreadConfig)
-			{
-				spreadConfig.UpdateWayNum(newValue,true);
-			}
-			else
-			{
-				shot._BulletNum = newValue;
-			}
-            
+			var cbn = shot as IChangeBulletNumber;
+			if(cbn == null) return;
+			int newValue = (int)valueModified.GetValue(cbn.GetCurrentBulletNum());
+			_originValue = cbn.GetCurrentBulletNum();
+			cbn.UpdateBulletNum(newValue);
 		}
 
 		public override void UnDoModified(UbhBaseShot shot)
 		{
-			if (shot is ISpreadConfig spreadConfig)
-			{
-				spreadConfig.UpdateWayNum(_originValue,true);
-			}
-			else
-			{
-				shot._BulletNum = _originValue;
-			}
+			var cbn = shot as IChangeBulletNumber;
+			if(cbn == null) return;
+			cbn.UpdateBulletNum(_originValue);
 		}
 
 		public override IModifiedShotParam Clone()

@@ -1,15 +1,16 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace SpaceShip.Core
 {
 	
 	[System.Serializable]
-    public class AbilityUpgradeShooterParam : AbilityUpgradeController<AbilityUpgradeShooterParam>
+    public class AbilityUpgradeShotParam : AbilityUpgradeController<AbilityUpgradeShotParam>
     {
         public ValueModified valueModified;
-        public ShooterParam shooterParam;
+        public ShotParam shotParam;
         private List<UbhBaseShot> _baseShots = new();
         private List<float> _originValue;
 
@@ -23,15 +24,14 @@ namespace SpaceShip.Core
                 {
                     bool valid = true;
                     float originValue = 0f;
-                    switch (shooterParam)
+                    switch (shotParam)
                     {
-                        case ShooterParam.ThunderDuration:
+                        case ShotParam.ThunderDuration:
                             if (shot._ShotObj is ThunderShooter thunderShooter)
                             {
                                 originValue = thunderShooter.duration;
                                 thunderShooter.duration = valueModified.GetValue(originValue);
                             }
-
                             break;
                         default:
                             valid = false;
@@ -51,9 +51,9 @@ namespace SpaceShip.Core
         {
             for (int i = 0; i < _baseShots.Count; i++)
             {
-                switch (shooterParam)
+                switch (shotParam)
                 {
-                    case ShooterParam.ThunderDuration:
+                    case ShotParam.ThunderDuration:
                         ((ThunderShooter)_baseShots[i]).duration = _originValue[i];
                         break;
                     default:
@@ -65,13 +65,13 @@ namespace SpaceShip.Core
 
         public override IAbilityUpgradeController Clone()
         {
-            var clone = (AbilityUpgradeShooterParam)base.Clone();
+            var clone = (AbilityUpgradeShotParam)base.Clone();
             clone.valueModified = this.valueModified.Clone();
-            clone.shooterParam = this.shooterParam;
+            clone.shotParam = this.shotParam;
             return clone;
         }
 
-        public enum ShooterParam
+        public enum ShotParam
         {
             ThunderDuration
         }

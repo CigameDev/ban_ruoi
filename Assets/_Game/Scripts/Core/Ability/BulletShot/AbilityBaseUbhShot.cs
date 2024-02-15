@@ -1,17 +1,28 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace SpaceShip.Core
 {
 	
-	public abstract class AbilityBaseUbhShot : UbhBaseShot
+	public abstract class AbilityBaseUbhShot : UbhBaseShot,ILinearConfig
 	{
-
+		[SerializeReference]
+		public IShotBulletCtrl shotBulletCtrl;
 		[Range(0f, 360f)]
 		public float _Angle = 180f;
 		public float _BetweenDelay = 0.1f;
 
+		protected override void OnEnable()
+		{
+			base.OnEnable();
+			shotBulletCtrl?.OnShotEnable(this);
+		}
+
+		protected override void OnDisable()
+		{
+			shotBulletCtrl?.OnShotDisabled();
+			base.OnDisable();
+		}
 
 		public override void Shot()
 		{
@@ -31,6 +42,7 @@ namespace SpaceShip.Core
 					yield break;
 				}
 				_Shooting = true;
+				shotBulletCtrl?.OnStartShot(this);
 				for (int i = 0; i < _BulletNum; i++)
 				{
 					if (0 < i && 0f < _BetweenDelay)
@@ -42,20 +54,38 @@ namespace SpaceShip.Core
 					{
 						break;
 					}
-					ShotBullet(bullet, _BulletSpeed, _Angle);
+
+					if (shotBulletCtrl != null)
+					{
+						yield return shotBulletCtrl.OnBulletSpawn(bullet,i);
+					}
+
+					if (shotBulletCtrl is IShotTimingCtrl stc)
+					{
+						stc.ShotBullet(bullet, _BulletSpeed, _Angle);
+					}
+					else
+					{
+						ShotBullet(bullet, _BulletSpeed, _Angle);
+					}
 					AutoReleaseBulletGameObject(bullet.gameObject);
 				}
+				shotBulletCtrl?.OnFinishShot();
 			
 				FinishedShot();
-
-				if (bossAtkPartern != null && bossAtkPartern.offTime > 0)
-				{
-					yield return new WaitForSeconds(bossAtkPartern.offTime);
-				}
 				TriggerCallback();
 			}
 		}
 
+		public void UpdateBetweenDelay(float value)
+		{
+			_BetweenDelay = value;
+		}
+
+		public float GetBetweenDelay()
+		{
+			return _BetweenDelay;
+		}
 	}
 	
 }

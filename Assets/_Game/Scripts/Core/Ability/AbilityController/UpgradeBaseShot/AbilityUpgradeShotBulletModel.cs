@@ -5,7 +5,7 @@ using UnityEngine;
 namespace SpaceShip.Core
 {
     [System.Serializable]
-    public class AbilityUpgradeBulletModel : AbilityUpgradeController<AbilityUpgradeBulletModel>
+    public class AbilityUpgradeShotBulletModel : AbilityUpgradeController<AbilityUpgradeShotBulletModel>
     {
         public GameObject prefabBullet;
 
@@ -47,7 +47,7 @@ namespace SpaceShip.Core
 
         public override IAbilityUpgradeController Clone()
         {
-            var clone = (AbilityUpgradeBulletModel)base.Clone();
+            var clone = (AbilityUpgradeShotBulletModel)base.Clone();
             clone.prefabBullet = this.prefabBullet;
             return clone;
         }
