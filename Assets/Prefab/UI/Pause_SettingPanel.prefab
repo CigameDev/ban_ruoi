@@ -2389,7 +2389,7 @@ Canvas:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6944385914439159307}
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 3
   m_RenderMode: 2
   m_Camera: {fileID: 0}
@@ -2433,7 +2433,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   MultiplayerInfo: {fileID: 0}
-  OnStartBehaviour: 3
+  OnStartBehaviour: 1
   OnShowCallback:
     EventName: OnShowCallback
     Runners: []
@@ -2533,33 +2533,51 @@ MonoBehaviour:
       Settings:
         PlayMode: 0
         EaseMode: 0
-        Ease: 30
+        Ease: 26
         Curve:
           serializedVersion: 2
           m_Curve:
           - serializedVersion: 3
             time: 0
             value: 0
-            inSlope: 0
-            outSlope: 1
+            inSlope: 0.029616972
+            outSlope: 0.029616972
             tangentMode: 0
             weightedMode: 0
             inWeight: 0
-            outWeight: 0
+            outWeight: 0.17951216
+          - serializedVersion: 3
+            time: 0.22035149
+            value: 0.76288795
+            inSlope: 1.4481529
+            outSlope: 1.4481529
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0.33333334
+            outWeight: 0.33333334
+          - serializedVersion: 3
+            time: 0.8636377
+            value: 0.6601046
+            inSlope: -0.09094004
+            outSlope: -0.09094004
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0.33333334
+            outWeight: 0.33333334
           - serializedVersion: 3
             time: 1
             value: 1
-            inSlope: 1
-            outSlope: 0
+            inSlope: 0.04207796
+            outSlope: 0.04207796
             tangentMode: 0
             weightedMode: 0
-            inWeight: 0
+            inWeight: 0.5248393
             outWeight: 0
           m_PreInfinity: 2
           m_PostInfinity: 2
           m_RotationOrder: 4
         StartDelay: 0
-        Duration: 0.6
+        Duration: 0.2
         Loops: 0
         LoopDelay: 0
         UseRandomStartDelay: 0
@@ -2582,7 +2600,7 @@ MonoBehaviour:
         Vibration: 8
         Elasticity: 1
         FadeOutShake: 0
-      FromValue: {x: -1080, y: 0, z: 0}
+      FromValue: {x: 0, y: 2880, z: 0}
       ToValue: {x: 0, y: 0, z: 0}
       CurrentValue: {x: 0, y: 0, z: 0}
       Enabled: 0
@@ -2594,7 +2612,7 @@ MonoBehaviour:
       ToCustomValue: {x: 0, y: 0, z: 0}
       FromOffset: {x: 0, y: 0, z: 0}
       ToOffset: {x: 0, y: 0, z: 0}
-      FromDirection: 0
+      FromDirection: 1
       ToDirection: 13
     Rotate:
       Settings:
@@ -2608,7 +2626,7 @@ MonoBehaviour:
             time: 0
             value: 0
             inSlope: 0
-            outSlope: 1
+            outSlope: 0
             tangentMode: 0
             weightedMode: 0
             inWeight: 0
@@ -2616,11 +2634,11 @@ MonoBehaviour:
           - serializedVersion: 3
             time: 1
             value: 1
-            inSlope: 1
-            outSlope: 0
+            inSlope: -1.4843314
+            outSlope: -1.4843314
             tangentMode: 0
             weightedMode: 0
-            inWeight: 0
+            inWeight: 0.07993102
             outWeight: 0
           m_PreInfinity: 2
           m_PostInfinity: 2
@@ -2649,22 +2667,22 @@ MonoBehaviour:
         Vibration: 8
         Elasticity: 1
         FadeOutShake: 0
-      FromValue: {x: 0, y: 0, z: 360}
+      FromValue: {x: 0, y: 0, z: 10}
       ToValue: {x: 0, y: 0, z: 0}
       CurrentValue: {x: 0, y: 0, z: 0}
       Enabled: 1
       StartRotation: {x: -0, y: 0, z: 0}
-      FromReferenceValue: 2
+      FromReferenceValue: 0
       ToReferenceValue: 0
-      FromCustomValue: {x: 0, y: 0, z: 360}
+      FromCustomValue: {x: 0, y: 0, z: 0}
       ToCustomValue: {x: 0, y: 0, z: 0}
-      FromOffset: {x: 0, y: 0, z: 45}
+      FromOffset: {x: 0, y: 0, z: 10}
       ToOffset: {x: 0, y: 0, z: 0}
     Scale:
       Settings:
         PlayMode: 0
         EaseMode: 0
-        Ease: 21
+        Ease: 27
         Curve:
           serializedVersion: 2
           m_Curve:
@@ -2678,45 +2696,18 @@ MonoBehaviour:
             inWeight: 0
             outWeight: 0
           - serializedVersion: 3
-            time: 0.3970598
-            value: 0.7557199
-            inSlope: 0.37309936
-            outSlope: 0.37309936
-            tangentMode: 0
-            weightedMode: 0
-            inWeight: 0.07601442
-            outWeight: 0.33333334
-          - serializedVersion: 3
-            time: 0.5813371
-            value: 0.3917923
-            inSlope: -0.1659636
-            outSlope: -0.1659636
-            tangentMode: 0
-            weightedMode: 0
-            inWeight: 0.33333334
-            outWeight: 0.33333334
-          - serializedVersion: 3
-            time: 0.8530261
-            value: 0.84929895
-            inSlope: -5.2734427
-            outSlope: -5.2734427
-            tangentMode: 0
-            weightedMode: 0
-            inWeight: 0.0427425
-            outWeight: 0.33333334
-          - serializedVersion: 3
             time: 1
             value: 1
-            inSlope: 1
-            outSlope: 1
+            inSlope: 5.9879365
+            outSlope: 5.9879365
             tangentMode: 0
             weightedMode: 0
-            inWeight: 0
+            inWeight: 0.022426665
             outWeight: 0
           m_PreInfinity: 2
           m_PostInfinity: 2
           m_RotationOrder: 4
-        StartDelay: 0.6
+        StartDelay: 0
         Duration: 0.4
         Loops: 0
         LoopDelay: 0
@@ -2740,14 +2731,14 @@ MonoBehaviour:
         Vibration: 8
         Elasticity: 1
         FadeOutShake: 0
-      FromValue: {x: 0.8, y: 0.8, z: 0}
+      FromValue: {x: 2, y: 2, z: 0}
       ToValue: {x: 1, y: 1, z: 1}
       CurrentValue: {x: 1, y: 1, z: 1}
-      Enabled: 0
+      Enabled: 1
       StartScale: {x: 1, y: 1, z: 1}
       FromReferenceValue: 2
       ToReferenceValue: 0
-      FromCustomValue: {x: 0.8, y: 0.8, z: 0}
+      FromCustomValue: {x: 2, y: 2, z: 0}
       ToCustomValue: {x: 0, y: 0, z: 0}
       FromOffset: {x: 0, y: 0, z: 0}
       ToOffset: {x: 0, y: 0, z: 0}
@@ -2781,7 +2772,7 @@ MonoBehaviour:
           m_PostInfinity: 2
           m_RotationOrder: 4
         StartDelay: 0
-        Duration: 0.6
+        Duration: 0.3
         Loops: 0
         LoopDelay: 0
         UseRandomStartDelay: 0
@@ -2814,7 +2805,7 @@ MonoBehaviour:
       FromCustomValue: 0
       ToCustomValue: 0
       FromOffset: 0
-      ToOffset: 0
+      ToOffset: 1
   HideAnimation:
     OnPlayCallback:
       m_PersistentCalls:

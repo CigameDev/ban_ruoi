@@ -26,7 +26,6 @@ public class WinPanel : ViewBase
         }    
         playerDataVariable.ClearSaveGame();
         SetLevelText();
-
     }
     private void Start()
     {
