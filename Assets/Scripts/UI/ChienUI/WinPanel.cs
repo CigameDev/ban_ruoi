@@ -15,13 +15,21 @@ public class WinPanel : ViewBase
     [SerializeField] Image fillImageLevel;
     [SerializeField] PlayerDataVariable playerDataVariable;
 
+    private bool initialized = false;
+
     private void OnEnable()
     {
-        //SetLevelText();
+        if(!initialized)
+        {
+            initialized = true;
+            return;
+        }    
+        playerDataVariable.ClearSaveGame();
+        SetLevelText();
+
     }
     private void Start()
     {
-        playerDataVariable.ClearSaveGame();
         continueButton.onClick.AddListener(ClickContinueButton);
     }
     private void OnDestroy()
@@ -43,6 +51,8 @@ public class WinPanel : ViewBase
    
     public override void OnStartShow()
     {
-        SetLevelText();
-    }    
+        //SetLevelText();
+        //playerDataVariable.ClearSaveGame();
+
+    }
 }

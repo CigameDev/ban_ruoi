@@ -32,6 +32,7 @@ public class PauseSettingPanel : ViewBase
     CanvasGroup vietnameCanvasGroup;
 
     private int countItem = 0;
+    private bool initialized = false;
 
     protected override void Awake()
     {
@@ -59,6 +60,20 @@ public class PauseSettingPanel : ViewBase
             englishCanvasGroup.alpha = 1f;
         }
         //PlaneController.Instance.SetEnableControll(false);
+
+        if(!initialized)
+        {
+            initialized = true;
+        }  
+        else
+        {
+            Time.timeScale = 0f;
+        }
+        if (PlaneController.Instance != null)
+        {
+            PlaneController.Instance.SetEnableControll(false);
+
+        }
     }
     private void Start()
     {
@@ -274,15 +289,19 @@ public class PauseSettingPanel : ViewBase
     }
     public override void OnCompleteShow()
     {
-        Time.timeScale = 0f;
-        PlaneController.Instance.SetEnableControll(false);
+        //Time.timeScale = 0f;
+        //PlaneController.Instance.SetEnableControll(false);
 
     }
 
     public override void OnCompleteHide()
     {
+        //UIManager.Instance.OnResumeGame();
+    }
+
+    private void OnDisable()
+    {
         UIManager.Instance.OnResumeGame();
     }
 
-   
 }

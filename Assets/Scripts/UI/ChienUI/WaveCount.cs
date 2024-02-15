@@ -12,8 +12,4 @@ public class WaveCount : ViewBase
     {
         waveText.text = $"Wave {waveCurrent}";
     }
-
-   
-
-
 }

@@ -51,6 +51,8 @@ namespace SpaceShip.UI
             //MessageDispatcher.AddListener(EventsMessages.CHECK_SELECTED_ITEM_INFO, OnCheckSelectedItem);
             //MessageDispatcher.AddListener(EventsMessages.HIDE_CARD_PANEL, OnHideCardPanel);
             //levelText.text = "Lv." + Manager.Instance.UpgradeLevel;
+
+            SetLevelText();
         }
 
         private void Start()
@@ -103,8 +105,8 @@ namespace SpaceShip.UI
         }
         public override void OnStartShow()
         {
-            base.OnStartShow();
-            SetLevelText();
+            //base.OnStartShow();
+            //SetLevelText();
         }
         private IEnumerator GetAbilities()
         {

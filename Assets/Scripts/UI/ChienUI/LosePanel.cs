@@ -17,12 +17,18 @@ public class LosePanel : ViewBase
     
     [SerializeField] PlayerDataVariable playerDataVariable;
 
+    private bool initialized = false;
     private void OnEnable()
     {
-        //playerDataVariable.ClearSaveGame();
-        //SetLevelText();
-        //SetWavetext();
-        //SetChapterText();
+        if(!initialized)
+        {
+            initialized = true;
+            return;
+        }    
+        playerDataVariable.ClearSaveGame();
+        SetLevelText();
+        SetWavetext();
+        SetChapterText();
     }
     private void Start()
     {
@@ -58,9 +64,10 @@ public class LosePanel : ViewBase
     public override void OnStartShow()
     {
         base.OnStartShow();
-        playerDataVariable.ClearSaveGame();
-        SetLevelText();
-        SetWavetext();
-        SetChapterText();
+        //playerDataVariable.ClearSaveGame();
+
+        //SetLevelText();
+        //SetWavetext();
+        //SetChapterText();
     }
 }

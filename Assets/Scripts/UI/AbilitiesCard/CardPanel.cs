@@ -48,8 +48,9 @@ public class CardPanel : ViewBase
     {
         //MessageDispatcher.AddListener(EventsMessages.CHECK_SELECTED_ITEM_INFO, OnCheckSelectedItem);
         //MessageDispatcher.AddListener(EventsMessages.HIDE_CARD_PANEL, OnHideCardPanel);
-
-        levelText.text = "Lv." + Manager.Instance.UpgradeLevel;
+        Debug.Log("Chay vao Onenbale cua selectcard Panel");
+        //levelText.text = "Lv." + Manager.Instance.UpgradeLevel;
+        SetLevelText();
     }
     private void Start()
     {
@@ -88,8 +89,8 @@ public class CardPanel : ViewBase
     }
     public override void OnStartShow()
     {
-        base.OnStartShow();
-        SetLevelText();
+        //base.OnStartShow();
+        //SetLevelText();
     }
     public void Show()
     {
