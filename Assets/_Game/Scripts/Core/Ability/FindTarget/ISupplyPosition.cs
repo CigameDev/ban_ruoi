@@ -13,6 +13,7 @@ namespace SpaceShip.Core
 	{
 		Vector3 GetPosition();
 
+		bool IsHasValidPosition();
 		public void RegisterOnStopSupply(UnityAction onStopSupply);
 		public void UnRegisterOnStopSupply(UnityAction onStopSupply);
 	}

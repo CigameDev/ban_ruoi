@@ -1307,6 +1307,11 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 		return transform.position;
 	}
 
+	public bool IsHasValidPosition()
+	{
+		return true;
+	}
+
 	private UnityAction OnEndLife;
 	private UnityAction<GameObject> OnEndLifeGO;
 

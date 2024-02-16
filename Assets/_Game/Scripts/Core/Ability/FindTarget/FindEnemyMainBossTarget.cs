@@ -75,5 +75,10 @@ namespace SpaceShip.Core
                 target = _memoryTargetTransform
             };
         }
+
+        public IFindTarget Clone()
+        {
+            return new FindEnemyMainBossTarget();
+        }
     }
 }

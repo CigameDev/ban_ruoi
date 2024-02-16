@@ -3,89 +3,97 @@ using UnityEngine;
 
 namespace SpaceShip.Core
 {
-	
-	public abstract class AbilityBaseUbhShot : UbhBaseShot,ILinearConfig
-	{
-		[SerializeReference]
-		public IShotBulletCtrl shotBulletCtrl;
-		[Range(0f, 360f)]
-		public float _Angle = 180f;
-		public float _BetweenDelay = 0.1f;
+    public abstract class AbilityBaseUbhShot : UbhBaseShot, ILinearConfig
+    {
+        [SerializeReference] public IShotBulletCtrl shotBulletCtrl;
+        [Range(0f, 360f)] public float _Angle = 180f;
+        public float _BetweenDelay = 0.1f;
 
-		protected override void OnEnable()
-		{
-			base.OnEnable();
-			shotBulletCtrl?.OnShotEnable(this);
-		}
+        protected override void OnEnable()
+        {
+            base.OnEnable();
+            shotBulletCtrl?.OnShotEnable(this);
+        }
 
-		protected override void OnDisable()
-		{
-			shotBulletCtrl?.OnShotDisabled();
-			base.OnDisable();
-		}
+        protected override void OnDisable()
+        {
+            shotBulletCtrl?.OnShotDisabled();
+            base.OnDisable();
+        }
 
-		public override void Shot()
-		{
-			StartCoroutine(ShotCoroutine());
-		}
-		
-		private IEnumerator ShotCoroutine()
-		{
-			if (_BulletNum <= 0 || _BulletSpeed <= 0f)
-			{
-				UnityEngine.Debug.LogWarning("Cannot shot because BulletNum or BulletSpeed is not set.");
-			}
-			else
-			{
-				if (_Shooting)
-				{
-					yield break;
-				}
-				_Shooting = true;
-				shotBulletCtrl?.OnStartShot(this);
-				for (int i = 0; i < _BulletNum; i++)
-				{
-					if (0 < i && 0f < _BetweenDelay)
-					{
-						yield return StartCoroutine(UbhUtil.WaitForSeconds(_BetweenDelay));
-					}
-					UbhBullet bullet = GetBullet(base.transform.position, base.transform.rotation);
-					if (bullet == null)
-					{
-						break;
-					}
+        public override void Shot()
+        {
+            StartCoroutine(ShotCoroutine());
+        }
 
-					if (shotBulletCtrl != null)
-					{
-						yield return shotBulletCtrl.OnBulletSpawn(bullet,i);
-					}
+        private IEnumerator ShotCoroutine()
+        {
+            if (_BulletNum <= 0 || _BulletSpeed <= 0f)
+            {
+                UnityEngine.Debug.LogWarning("Cannot shot because BulletNum or BulletSpeed is not set.");
+            }
+            else
+            {
+                if (_Shooting)
+                {
+                    yield break;
+                }
 
-					if (shotBulletCtrl is IShotTimingCtrl stc)
-					{
-						stc.ShotBullet(bullet, _BulletSpeed, _Angle);
-					}
-					else
-					{
-						ShotBullet(bullet, _BulletSpeed, _Angle);
-					}
-					AutoReleaseBulletGameObject(bullet.gameObject);
-				}
-				shotBulletCtrl?.OnFinishShot();
-			
-				FinishedShot();
-				TriggerCallback();
-			}
-		}
+                _Shooting = true;
+                shotBulletCtrl?.OnStartShot(this);
+                for (int i = 0; i < _BulletNum; i++)
+                {
+                    if (0 < i && 0f < _BetweenDelay)
+                    {
+                        yield return StartCoroutine(UbhUtil.WaitForSeconds(_BetweenDelay));
+                    }
 
-		public void UpdateBetweenDelay(float value)
-		{
-			_BetweenDelay = value;
-		}
+                    UbhBullet bullet = GetBullet(base.transform.position, base.transform.rotation);
+                    if (bullet == null)
+                    {
+                        break;
+                    }
 
-		public float GetBetweenDelay()
-		{
-			return _BetweenDelay;
-		}
-	}
-	
+                    if (shotBulletCtrl != null)
+                    {
+                        // shotBulletCtrl.OnBulletSpawn(bullet,i);
+                        if (shotBulletCtrl.IsCoroutineSpawn())
+                        {
+                            yield return shotBulletCtrl.OnBulletSpawn(bullet, i);
+                        }
+                        else
+                        {
+                            StartCoroutine(shotBulletCtrl.OnBulletSpawn(bullet, i));
+                        }
+                    }
+
+                    if (shotBulletCtrl is IShotTimingCtrl stc)
+                    {
+                        stc.ShotBullet(bullet, _BulletSpeed, _Angle);
+                    }
+                    else
+                    {
+                        ShotBullet(bullet, _BulletSpeed, _Angle);
+                    }
+
+                    AutoReleaseBulletGameObject(bullet.gameObject);
+                }
+
+                shotBulletCtrl?.OnFinishShot();
+
+                FinishedShot();
+                TriggerCallback();
+            }
+        }
+
+        public void UpdateBetweenDelay(float value)
+        {
+            _BetweenDelay = value;
+        }
+
+        public float GetBetweenDelay()
+        {
+            return _BetweenDelay;
+        }
+    }
 }

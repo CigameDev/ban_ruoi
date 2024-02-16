@@ -44,6 +44,14 @@ namespace SpaceShip.Core
 			}
 			return new SupplyPositionPoint() { point = _memoryTarget };
 		}
+
+		public IFindTarget Clone()
+		{
+			return new SimpleSelectTarget()
+			{
+				
+			};
+		}
 	}
 	
 }

@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -19,8 +20,6 @@ namespace SpaceShip.Core
             bool pauseAndResume, float pauseTime, float resumeTime, UbhUtil.AXIS axisMove);
 
         IBulletMoveCtrl Clone();
-        void RegisterStartMove(Action onStartMove);
-        void UnRegisterStartMove(Action onStartMove);
         void RegisterMoveArrived(Action onMoveArrived);
         void UnRegisterMoveArrived(Action onMoveArrived);
     }
@@ -52,7 +51,6 @@ namespace SpaceShip.Core
             float pauseTime,
             float resumeTime, UbhUtil.AXIS axisMove)
         {
-            onStartMove?.Invoke();
             return true;
         }
 
@@ -66,15 +64,6 @@ namespace SpaceShip.Core
             return new T();
         }
 
-        public void RegisterStartMove(Action _onStartMove)
-        {
-            onStartMove += _onStartMove;
-        }
-
-        public void UnRegisterStartMove(Action _onStartMove)
-        {
-            onStartMove -= _onStartMove;
-        }
 
         public void RegisterMoveArrived(Action _onMoveArrived)
         {
@@ -92,7 +81,22 @@ namespace SpaceShip.Core
     public abstract class BaseBulletMoveCtrlTargetSupply<T> : BaseBulletMoveCtrl<T>, IReceiveTargetSupply
         where T : BaseBulletMoveCtrlTargetSupply<T>, new()
     {
+        [SerializeReference] public IFindTarget findTarget;
         protected ISupplyPosition _supplyPosition;
+
+        protected ISupplyPosition SupplyPosition
+        {
+            get
+            {
+                if (findTarget != null && _supplyPosition == null)
+                {
+                    _supplyPosition = findTarget.GetLockOn(true);
+                }
+
+                return _supplyPosition;
+            }
+        }
+
         public override void OnEnable(UbhBullet _bullet)
         {
             base.OnEnable(_bullet);
@@ -110,6 +114,13 @@ namespace SpaceShip.Core
         protected void OnArrived()
         {
             onArrived?.Invoke();
+        }
+
+        public override IBulletMoveCtrl Clone()
+        {
+            var clone = (BaseBulletMoveCtrlTargetSupply<T>)base.Clone();
+            clone.findTarget = findTarget?.Clone();
+            return clone;
         }
     }
 }

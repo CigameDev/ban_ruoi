@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace SpaceShip.Core
@@ -8,7 +9,8 @@ namespace SpaceShip.Core
     public class ShotBulletCtrlFormation : IShotTimingCtrl
     {
         private AbilityBaseUbhShot _shot;
-        public List<Vector3> lstPos = new();
+        public List<BulletNumberToFormationConfig> formationCollection;
+        private List<Vector3> lstPos = new();
         public bool isWorld;
         public float delayShot;
 
@@ -21,15 +23,25 @@ namespace SpaceShip.Core
 
             if (lstPos.Count > indexBullet && indexBullet >= 0)
             {
-                bullet.transform.localPosition = lstPos[indexBullet];
+                bullet.transform.position = _shot.transform.position + lstPos[indexBullet];
             }
 
-            yield return new WaitForEndOfFrame();
+            yield return null;
+        }
+
+        public bool IsCoroutineSpawn()
+        {
+            return false;
         }
 
         public void OnStartShot(AbilityBaseUbhShot abilityBaseUbhShot)
         {
             _shot = abilityBaseUbhShot;
+            lstPos = formationCollection.FirstOrDefault(x => x.numberBullet.Contains(_shot._BulletNum))?.lstPos;
+            if (lstPos == null)
+            {
+                lstPos = formationCollection.First()?.lstPos;
+            }
         }
 
         public void OnShotEnable(AbilityBaseUbhShot abilityBaseUbhShot)
@@ -69,5 +81,12 @@ namespace SpaceShip.Core
 
             _shot.ShotBullet(bullet, bulletSpeed, angle);
         }
+    }
+
+    [System.Serializable]
+    public class BulletNumberToFormationConfig
+    {
+        public List<int> numberBullet;
+        public List<Vector3> lstPos = new();
     }
 }

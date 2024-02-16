@@ -37,6 +37,7 @@ namespace MoreMountains.Feedbacks
 		protected SerializedProperty _mmfeedbacksDisplayFullDurationDetails;
 		protected SerializedProperty _mmfeedbacksCooldownDuration;
 		protected SerializedProperty _mmfeedbacksInitialDelay;
+		protected SerializedProperty _mmfeedbacksAllowOwnerNotActive;
 		protected SerializedProperty _mmfeedbacksCanPlay;
 		protected SerializedProperty _mmfeedbacksCanPlayWhileAlreadyPlaying;
 		protected SerializedProperty _mmfeedbacksPerformanceMode;
@@ -193,6 +194,7 @@ namespace MoreMountains.Feedbacks
 			_mmfeedbacksCooldownDuration = serializedObject.FindProperty("CooldownDuration");
 			_mmfeedbacksInitialDelay = serializedObject.FindProperty("InitialDelay");
 			_mmfeedbacksCanPlay = serializedObject.FindProperty("CanPlay");
+			_mmfeedbacksAllowOwnerNotActive = serializedObject.FindProperty("AllowPlayWhenOwnerNotActive");
 			_mmfeedbacksCanPlayWhileAlreadyPlaying = serializedObject.FindProperty("CanPlayWhileAlreadyPlaying");
 			_mmfeedbacksFeedbacksIntensity = serializedObject.FindProperty("FeedbacksIntensity");
 			_keepPlayModeChanges = serializedObject.FindProperty("KeepPlayModeChanges");
@@ -413,6 +415,7 @@ namespace MoreMountains.Feedbacks
 
 				EditorGUILayout.Space(10);
 				EditorGUILayout.LabelField(_playConditionsText, EditorStyles.boldLabel);
+				EditorGUILayout.PropertyField(_mmfeedbacksAllowOwnerNotActive);
 				EditorGUILayout.PropertyField(_mmfeedbacksCanPlay);
 				EditorGUILayout.PropertyField(_mmfeedbacksCanPlayWhileAlreadyPlaying);
 				EditorGUILayout.PropertyField(_mmfeedbacksPerformanceMode);

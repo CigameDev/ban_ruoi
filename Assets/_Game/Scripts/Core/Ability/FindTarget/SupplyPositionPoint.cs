@@ -14,6 +14,11 @@ namespace SpaceShip.Core
             return point;
         }
 
+        public bool IsHasValidPosition()
+        {
+            return point.y != 100f;
+        }
+
         public void RegisterOnStopSupply(UnityAction onStopSupply)
         {
         }

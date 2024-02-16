@@ -148,6 +148,11 @@ namespace SpaceShip.Core
             return transform.position;
         }
 
+        public bool IsHasValidPosition()
+        {
+            return true;
+        }
+
         public void RegisterOnStopSupply(UnityAction onStopSupply)
         {
         }

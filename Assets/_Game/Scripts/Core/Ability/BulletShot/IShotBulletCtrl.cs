@@ -14,6 +14,7 @@ namespace SpaceShip.Core
         /// <returns></returns>
         IEnumerator OnBulletSpawn(UbhBullet bullet, int indexBullet);
 
+        bool IsCoroutineSpawn();
         void OnStartShot(AbilityBaseUbhShot abilityBaseUbhShot);
         void OnShotEnable(AbilityBaseUbhShot abilityBaseUbhShot);
         void OnShotDisabled();

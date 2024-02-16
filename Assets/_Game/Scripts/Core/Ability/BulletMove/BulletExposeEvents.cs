@@ -1,6 +1,3 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
 using MoreMountains.Feedbacks;
 using UnityEngine;
 using UnityEngine.Events;
@@ -10,7 +7,6 @@ namespace SpaceShip.Core
     public class BulletExposeEvents : MonoBehaviour
     {
         private UbhBullet ubhBullet;
-
         public UbhBullet Bullet
         {
             get
@@ -27,10 +23,12 @@ namespace SpaceShip.Core
         public UnityEvent eventOnShot;
         public MMF_Player fbStartTravel;
         public MMF_Player fbArrived;
+        public MMF_Player fbOnDeath;
 
         private void OnEnable()
         {
             Bullet.OnShot += OnBulletShot;
+            Bullet.OnEndLife += OnBulletEndLife;
             RegisterBulletMoveEvent();
         }
 
@@ -38,21 +36,22 @@ namespace SpaceShip.Core
         {
             UnRegisterBulletMoveEvent();
             Bullet.OnShot -= OnBulletShot;
+            Bullet.OnEndLife -= OnBulletEndLife;
         }
 
         private void RegisterBulletMoveEvent()
         {
+            Bullet.bulletStartMove += OnStartMove;
             if (Bullet.bulletMoveCtrl != null)
             {
-                Bullet.bulletMoveCtrl.RegisterStartMove(OnStartMove);
                 Bullet.bulletMoveCtrl.RegisterMoveArrived(OnMoveArrived);
             }
         }
         private void UnRegisterBulletMoveEvent()
         {
+            Bullet.bulletStartMove -= OnStartMove;
             if (Bullet.bulletMoveCtrl != null)
             {
-                Bullet.bulletMoveCtrl.UnRegisterStartMove(OnStartMove);
                 Bullet.bulletMoveCtrl.UnRegisterMoveArrived(OnMoveArrived);
             }
         }
@@ -66,11 +65,17 @@ namespace SpaceShip.Core
             if (fbArrived != null) fbArrived.PlayFeedbacks();
         }
 
-
         private void OnBulletShot()
         {
             eventOnShot?.Invoke();
         }
 
+        private void OnBulletEndLife()
+        {
+            if (fbOnDeath != null)
+            {
+                fbOnDeath.PlayFeedbacks();
+            }
+        }
     }
 }

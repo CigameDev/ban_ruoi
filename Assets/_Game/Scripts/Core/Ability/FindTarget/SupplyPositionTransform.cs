@@ -15,6 +15,11 @@ namespace SpaceShip.Core
 			return target.position;
 		}
 
+		public bool IsHasValidPosition()
+		{
+			return target != null;
+		}
+
 		public void RegisterOnStopSupply(UnityAction onStopSupply)
 		{
 			if (target.TryGetComponent(out _targetSupplyPos))

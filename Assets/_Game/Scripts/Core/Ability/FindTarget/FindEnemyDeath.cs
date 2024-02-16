@@ -64,6 +64,11 @@ namespace SpaceShip.Core
             };
         }
 
+        public IFindTarget Clone()
+        {
+            return new FindEnemyDeath();
+        }
+
 
         public void RegisterOnTargetDetect(UnityAction callback)
         {
