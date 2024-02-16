@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -8,6 +9,7 @@ namespace SpaceShip.Core
 {
     public class BulletSubpartEndLifeShooter : MonoBehaviour, IBulletSubPartCtrl
     {
+        [InfoBox("This need config bullet raise attack event to work!",InfoMessageType.Warning)]
         public UnityEvent onBulletEndLife;
         public GameObject goSpawn;
         private UbhBullet _bullet;
@@ -16,19 +18,19 @@ namespace SpaceShip.Core
         public void Init(UbhBullet bullet)
         {
             _bullet = bullet;
-            bullet.OnAttack += OnBulletEndLife;
+            bullet.OnAttack += OnBulletAttack;
         }
 
         private void OnDisable()
         {
             if (_bullet != null)
             {
-                _bullet.OnAttack -= OnBulletEndLife;
+                _bullet.OnAttack -= OnBulletAttack;
             }
             onBulletEndLife = null;
         }
 
-        private void OnBulletEndLife()
+        private void OnBulletAttack()
         {
             var instance = goSpawn.Spawn();
             foreach (var shot in goSpawn.GetComponentsInChildren<UbhBaseShot>())
@@ -48,7 +50,7 @@ namespace SpaceShip.Core
             }
             onBulletEndLife?.Invoke();
             onBulletEndLife = null;
-            _bullet.OnAttack -= OnBulletEndLife;
+            _bullet.OnAttack -= OnBulletAttack;
             _bullet = null;
             instance.transform.position = transform.position;
         }

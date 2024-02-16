@@ -6,6 +6,7 @@ using UnityEngine.Events;
 
 public class MonoBehaviorEventUtils : MonoBehaviour
 {
+    public string idDebug;
     public UnityEvent eventOnAwake;
     public UnityEvent eventOnStart;
     public UnityEvent eventOnDestroy;
@@ -30,12 +31,20 @@ public class MonoBehaviorEventUtils : MonoBehaviour
 
     private void OnEnable()
     {
-        Debug.Log("Behavior");
+        if (!string.IsNullOrWhiteSpace(idDebug))
+        {
+            Debug.Log($"MonoBehaviorEventUtils OnEnable {idDebug}");
+        }
         eventOnEnable?.Invoke();   
     }
 
     private void OnDisable()
     {
+        if (!string.IsNullOrWhiteSpace(idDebug))
+        {
+            Debug.Log($"MonoBehaviorEventUtils OnDisable {idDebug}");
+        }
         eventOnDisable?.Invoke();   
     }
+
 }
