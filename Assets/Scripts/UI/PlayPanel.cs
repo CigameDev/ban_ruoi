@@ -16,7 +16,7 @@ public class PlayPanel : MonoBehaviour
     [SerializeField] TMP_Text txtFps;
     [SerializeField] TextMeshProUGUI waveText;
     [SerializeField] Button cheatButton;
-     private float expIncreaseTime = 1f;
+    private float expIncreaseTime = 1f;
 
     private List<ExpConfig> listExps;
     private float curExp = 0;
@@ -122,7 +122,8 @@ public class PlayPanel : MonoBehaviour
             DataPlayer.SetWinAll();
         }    
         UIManager.Instance.ShowWinPanel();
-    }    
+        UIManager.Instance.SetPlayerControll(false);
+    }
     private void OnWaveEnd(IMessage mes)
     {
         Debug.Log("Da vuot qua " + Manager.Instance.saveData.waveId +" Wave");

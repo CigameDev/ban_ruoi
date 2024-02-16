@@ -156,6 +156,7 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
         animState = animController.AnimationState;
 
         hPPlaneManager = GetComponentInChildren<HPPlaneManager>();
+        
 		healthManager.hit += OnHited;
 		healthManager.died += OnDie;
 		healthManager.Init(characterStats);

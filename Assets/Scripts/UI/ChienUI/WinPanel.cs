@@ -26,6 +26,7 @@ public class WinPanel : ViewBase
         }    
         playerDataVariable.ClearSaveGame();
         SetLevelText();
+
     }
     private void Start()
     {
@@ -34,7 +35,6 @@ public class WinPanel : ViewBase
     private void OnDestroy()
     {
         continueButton.onClick.RemoveListener(ClickContinueButton);
-
     }
     private void ClickContinueButton()
     {

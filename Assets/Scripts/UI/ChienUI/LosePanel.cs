@@ -29,6 +29,8 @@ public class LosePanel : ViewBase
         SetLevelText();
         SetWavetext();
         SetChapterText();
+        UIManager.Instance.SetPlayerControll(false);
+
     }
     private void Start()
     {
