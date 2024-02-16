@@ -151,9 +151,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 79b48e861d1e9744398da01504706bf1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  mainBullet: {fileID: 0}
+  allowRecycle: 1
   dmgMultiply: 1
   power: 0
   owner: {fileID: 0}
+  bulletLife: 1
+  noLife: 0
+  stateMachine: {fileID: 0}
+  isDamageOverTime: 0
+  dotDamageDelay: 0.5
+  singleTarget: 0
+  trail: {fileID: 0}
+  trails: []
   oppositePos: 1
   isEnemyMissle: 0
   speedPhase1: 0
@@ -171,33 +181,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3cc1e430ef3d91d479db65bf9b127290, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  weaponEffect: 2
+  effectItem: {fileID: 0}
+  _Power: 1
   owner: {fileID: 0}
   weaponStats: {fileID: 7640263127184881450}
-  weaponType: 2
-  weaponEffect: 0
-  weaponSideEffect: 0
-  enemyLayer:
-    serializedVersion: 2
-    m_Bits: 0
-  ability:
-    id: 0
-    name: 
-    sprite: 
-    imageSprite: {fileID: 0}
-    description: 
-    requiredId: 
-    limit: 0
-    unlockAt: 0
-    piority: 0
-    tag: 
-    abilityTag: 0
-    nameCodeI2: 
-    atkPartern: 0
-    abilitiParams: []
-    statModifiers: []
-  objectPool: {fileID: 0}
-  dmgMultiply: 0
-  _Power: 1
 --- !u!114 &7640263127184881450
 MonoBehaviour:
   m_ObjectHideFlags: 0

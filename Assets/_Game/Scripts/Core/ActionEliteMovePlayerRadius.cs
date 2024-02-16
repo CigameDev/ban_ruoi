@@ -1,4 +1,5 @@
 using System.Collections;
+using BehaviorDesigner.Runtime;
 using BehaviorDesigner.Runtime.Tasks;
 using DG.Tweening;
 using UnityEngine;
@@ -18,6 +19,7 @@ namespace SpaceShip.Core
         public float timeMove = 10f;
         public float radius;
         public Vector2 offsetScreen;
+        public SharedBool isFrozen;
 
         public override void OnAwake()
         {
@@ -32,6 +34,7 @@ namespace SpaceShip.Core
             bossController.ChangeState(EnemyStates.Atk);
             StartCoroutine(CalculateTargetPosition());
             finishMove = false;
+            Debug.Log("EL 006 OnStart");
             if (timeMove > 0)
             {
                 var sequence = DOTween.Sequence();
@@ -49,9 +52,33 @@ namespace SpaceShip.Core
 
             while (true)
             {
+                if (finishMove) break;
                 yield return new WaitForSeconds(intervalSearchTarget);
                 targetPosition = FindTarget();
             }
+        }
+
+        public override void OnPause(bool paused)
+        {
+            base.OnPause(paused);
+            StopCoroutine(CalculateTargetPosition());
+            Debug.Log("EL 006 OnPause");
+            finishMove = true;
+            StartCoroutine(UnFrozen());
+        }
+
+        private IEnumerator UnFrozen()
+        {
+            if (isFrozen == null) yield break;
+            yield return new WaitUntil(() => { return !(bool)isFrozen.GetValue(); });
+            
+            OnUpdate();
+        }
+
+        public override void OnReset()
+        {
+            Debug.Log("EL 006 OnReset");
+            finishMove = true;
         }
 
         private Vector2 FindTarget()
@@ -63,13 +90,20 @@ namespace SpaceShip.Core
 
         public override TaskStatus OnUpdate()
         {
+            Debug.Log("EL 006 OnUpdate");
             if (finishMove)
             {
+                Debug.Log("EL 006 finishMove");
                 return TaskStatus.Success;
             }
 
             MoveToTarget();
             return TaskStatus.Running;
+        }
+
+        public override void OnFixedUpdate()
+        {
+            Debug.Log("EL 006 OnFixedUpdate");
         }
 
         private void MoveToTarget()

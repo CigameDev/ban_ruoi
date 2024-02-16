@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace SpaceShip.Core
@@ -16,6 +17,8 @@ namespace SpaceShip.Core
         public void InitEffect(ReceiveEffect receiveEffect,EffectItem effectItem);
         public bool DoStack(EffectInstance effectInstance);
         public IEffectController Clone();
+
+        public void ApplyEffectBehaviour(CharacterStatComponent source, CharacterStatComponent target);
     }
  
     public abstract class EffectController<T> : IEffectController where T : IEffectController,new()
@@ -36,6 +39,8 @@ namespace SpaceShip.Core
             var clone = new T();
             return clone;
         }
+
+        public virtual void ApplyEffectBehaviour(CharacterStatComponent source, CharacterStatComponent target) { }
     }
 
     [System.Serializable]
@@ -46,13 +51,19 @@ namespace SpaceShip.Core
         {
             return false;
         }
+        public List<StatModifier> listStatModifiers;
     }
 
     [System.Serializable]
-    public class EffectDamageOverTime : EffectController<EffectModifyPlaneStats>
+    public class EffectDamageOverTime : EffectController<EffectDamageOverTime>
     {
         public int channel;
-        
+        public float duration;
+        public List<StatModifier> statModifiers;
+        public GameObject damageOverTimePrefab;
+        public DamageOverTimeBehaviour damageOverTimeBehaviour;
+        public GameObject prefabVfx;
+
         public override bool DoStack(EffectInstance effectInstance)
         {
             var eff = (EffectDamageOverTime)effectInstance.effectController;
@@ -60,7 +71,6 @@ namespace SpaceShip.Core
             {
                 return true;
             }
-
             return false;
         }
 
@@ -68,9 +78,25 @@ namespace SpaceShip.Core
         {
             var clone = (EffectDamageOverTime)base.Clone();
             clone.channel = channel;
+            clone.duration = duration;
+            clone.statModifiers = statModifiers;
+            clone.damageOverTimePrefab = damageOverTimePrefab;
             return clone;
         }
-        public List<StatModifier> listStatModifiers;
+
+        public override void ApplyEffectBehaviour(CharacterStatComponent source, CharacterStatComponent target)
+        {
+            if (damageOverTimeBehaviour != null)
+            {
+                damageOverTimeBehaviour.ResetCD(this,source, target);
+            }
+            else
+            {
+                var obj = damageOverTimePrefab.Spawn();
+                damageOverTimeBehaviour = obj.GetComponent<DamageOverTimeBehaviour>();
+                damageOverTimeBehaviour.ResetCD(this,source, target);
+            }
+        }
     }
 
     [System.Serializable]
@@ -78,6 +104,11 @@ namespace SpaceShip.Core
     {
         public UbhShotCtrl rocketShotCtrl;
         public bool hasRocket;
+
+        public override bool DoStack(EffectInstance effectInstance)
+        {
+            throw new System.NotImplementedException();
+        }
     }
     
 }

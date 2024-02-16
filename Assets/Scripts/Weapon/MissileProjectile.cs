@@ -67,12 +67,17 @@ public class MissileProjectile : UbhBullet, IDamager
 			}
             else
             {
-                if (homingTarget != null && homingTarget.gameObject.activeSelf)
-                {
+				if (homingTarget != null && homingTarget.gameObject.activeSelf)
+				{
 					float current;
 					Vector3 eulerAngles2 = base.transform.eulerAngles;
 					current = eulerAngles2.z;
-					float angleFromTwoPosition = GetZangleFromTwoPosition(base.transform.position, homingTarget.position);
+					Vector3 offset = Vector3.zero;
+					if (homingTarget.TryGetComponent(out Collider2D collider))
+                    {
+						offset = collider.offset;
+                    }
+					float angleFromTwoPosition = GetZangleFromTwoPosition(base.transform.position, homingTarget.position + offset);
 					float num = Mathf.MoveTowardsAngle(current, angleFromTwoPosition, UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime * homingAngleSpeed*2f);
 					base.transform.SetEulerAnglesZ(angleFromTwoPosition);
 				}

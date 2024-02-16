@@ -7,9 +7,11 @@ namespace SpaceShip.Core
     public class ReceiveEffect : MonoBehaviour
     {
         public List<EffectInstance> effectInstances = new();
+        public CharacterStatComponent target;
 
-        public void ApplyEffect(EffectItem effect)
+        public void ApplyEffect(EffectItem effect, CharacterStatComponent source)
         {
+            LoadTargetComp();
             if (effect.singleton)
             {
                 if (effectInstances.FirstOrDefault(x => x.effectItem == effect) != null)
@@ -26,7 +28,11 @@ namespace SpaceShip.Core
                     isStack = effExists.effectController.DoStack(effExists);
                 }
 
-                if (isStack) return;
+                if (isStack)
+                {
+                    effExists.effectController.ApplyEffectBehaviour(source, target);
+                    return;
+                }
             }
 
             effectInstances.Add(new EffectInstance()
@@ -35,6 +41,12 @@ namespace SpaceShip.Core
                 effectItem = effect
             });
             effectInstances[^1].effectController.InitEffect(this, effect);
+            effectInstances[^1].effectController.ApplyEffectBehaviour(source, target);
+        }
+        
+        public void LoadTargetComp() {
+            if (target != null) return;
+            target = GetComponent<CharacterStatComponent>();
         }
     }
 
