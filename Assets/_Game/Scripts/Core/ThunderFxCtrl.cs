@@ -10,9 +10,9 @@ namespace SpaceShip.Core
     {
         public GameObject[] points;
         public GameObject fxHolder;
-        private ISupplyPosition _from;
-        private ISupplyPosition _to;
-        private bool isShow = false;
+        protected ISupplyPosition _from;
+        protected ISupplyPosition _to;
+        public bool isShow = false;
         private float random = 0.5f;
         private LightningSplineScript _lightning;
         private bool _isRecycle = false;
@@ -44,7 +44,7 @@ namespace SpaceShip.Core
             }
         }
 
-        private void Update()
+        protected virtual void Update()
         {
             if(!isShow) return;
             // _from == null || ReferenceEquals(_from,null) || 
@@ -76,7 +76,8 @@ namespace SpaceShip.Core
             
         }
 
-        public void Show(ISupplyPosition from, ISupplyPosition to)
+        
+        public virtual void Show(ISupplyPosition from, ISupplyPosition to)
         {
             _from = from;
             _to = to;
@@ -86,7 +87,7 @@ namespace SpaceShip.Core
             _to.RegisterOnStopSupply(OnToTargetStop);
         }
 
-        private void Clear()
+        protected virtual void Clear()
         {
             if (_to != null)
             {
@@ -102,12 +103,12 @@ namespace SpaceShip.Core
             isShow = false;
             Recycle();
         }
-        private void OnToTargetStop()
+        protected void OnToTargetStop()
         {
             Recycle();
         }
 
-        private void OnFromTargetStop()
+        protected void OnFromTargetStop()
         {
             _from = null;
         }
@@ -123,7 +124,7 @@ namespace SpaceShip.Core
             Recycle();
         }
 
-        private void Recycle()
+        protected void Recycle()
         {
             if (gameObject.activeSelf)
             {

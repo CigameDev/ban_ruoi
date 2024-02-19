@@ -12,8 +12,6 @@ namespace SpaceShip.Core
 
         public float _BetweenDelay = 0.1f;
         private float delayImpact = 1f;
-
-        [SerializeReference] public IFindTarget findTarget;
         private List<Transform> lstTarget = new();
         private List<GameObject> lstFx = new();
         public override void Shot()
@@ -47,7 +45,7 @@ namespace SpaceShip.Core
                         yield return StartCoroutine(UbhUtil.WaitForSeconds(_BetweenDelay));
                     }
 
-                    if (findTarget.GetTargetTransform(out var targetShot, lstTarget))
+                    if (findTargetShot.GetTargetTransform(out var targetShot, lstTarget))
                     {
                         var enemyCtrl = targetShot.GetComponent<EnemyController>();
                         if (enemyCtrl is IMarkTarget  markTarget)
@@ -126,12 +124,12 @@ namespace SpaceShip.Core
 
         public void UpdateSelectTargetPattern(IFindTarget findTarget)
         {
-            this.findTarget = findTarget;
+            this.findTargetShot = findTarget;
         }
 
         public IFindTarget GetCurrentSelectTargetPattern()
         {
-            return findTarget;
+            return findTargetShot;
         }
 
         public GameObject prefabThunderFx;
