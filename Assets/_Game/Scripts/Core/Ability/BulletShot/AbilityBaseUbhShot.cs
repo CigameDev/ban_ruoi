@@ -9,6 +9,15 @@ namespace SpaceShip.Core
         [Range(0f, 360f)] public float _Angle = 180f;
         public float _BetweenDelay = 0.1f;
 
+        public IShotBulletCtrl ShotBulletCtrl
+        {
+            set
+            {
+                shotBulletCtrl = value;
+                shotBulletCtrl?.OnShotEnable(this);
+            }
+        }
+
         protected override void OnEnable()
         {
             base.OnEnable();

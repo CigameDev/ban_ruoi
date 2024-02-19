@@ -24,11 +24,13 @@ namespace SpaceShip.Core
         public MMF_Player fbStartTravel;
         public MMF_Player fbArrived;
         public MMF_Player fbOnDeath;
+        public MMF_Player fbOnAttack;
 
         private void OnEnable()
         {
             Bullet.OnShot += OnBulletShot;
             Bullet.OnEndLife += OnBulletEndLife;
+            Bullet.OnAttack += OnAttack;
             RegisterBulletMoveEvent();
         }
 
@@ -37,6 +39,7 @@ namespace SpaceShip.Core
             UnRegisterBulletMoveEvent();
             Bullet.OnShot -= OnBulletShot;
             Bullet.OnEndLife -= OnBulletEndLife;
+            Bullet.OnAttack -= OnAttack;
         }
 
         private void RegisterBulletMoveEvent()
@@ -75,6 +78,15 @@ namespace SpaceShip.Core
             if (fbOnDeath != null)
             {
                 fbOnDeath.PlayFeedbacks();
+            }
+        }
+
+        private void OnAttack(Vector3 targetPos)
+        {
+            if (fbOnAttack != null)
+            {
+                //maybe add mechanic calculate impact point
+                fbOnAttack.PlayFeedbacks(transform.position);
             }
         }
     }

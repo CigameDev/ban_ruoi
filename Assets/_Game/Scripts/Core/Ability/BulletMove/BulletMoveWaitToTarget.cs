@@ -20,6 +20,11 @@ namespace SpaceShip.Core
 			return true;
 		}
 
+		protected override void OnTargetLost()
+		{
+			OnArrived();
+		}
+
 		private IEnumerator WaitForArrived()
 		{
 			_lastPos =  bullet.transform.position;

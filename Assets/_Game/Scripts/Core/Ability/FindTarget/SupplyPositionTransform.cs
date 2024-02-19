@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -22,7 +20,7 @@ namespace SpaceShip.Core
 
 		public void RegisterOnStopSupply(UnityAction onStopSupply)
 		{
-			if (target.TryGetComponent(out _targetSupplyPos))
+			if (target!=null && target.TryGetComponent(out _targetSupplyPos))
 			{
 				_targetSupplyPos.RegisterOnStopSupply(onStopSupply);
 			}

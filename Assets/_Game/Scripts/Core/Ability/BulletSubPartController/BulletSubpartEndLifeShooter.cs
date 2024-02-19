@@ -30,7 +30,7 @@ namespace SpaceShip.Core
             onBulletEndLife = null;
         }
 
-        private void OnBulletAttack()
+        private void OnBulletAttack(Vector3 arg0)
         {
             var instance = goSpawn.Spawn();
             foreach (var shot in goSpawn.GetComponentsInChildren<UbhBaseShot>())

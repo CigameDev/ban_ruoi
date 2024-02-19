@@ -88,13 +88,20 @@ namespace SpaceShip.Core
         {
             get
             {
-                if (findTarget != null && _supplyPosition == null)
-                {
-                    _supplyPosition = findTarget.GetLockOn(true);
-                }
-
                 return _supplyPosition;
             }
+        }
+
+
+        public override bool OnStartMove(float speed, float angle, float accelSpeed, float accelTurn, bool homing, Transform homingTarget,
+            float homingAngleSpeed, bool wave, float waveSpeed, float waveRangeSize, bool pauseAndResume, float pauseTime,
+            float resumeTime, UbhUtil.AXIS axisMove)
+        {
+            if (findTarget != null)
+            {
+                SetTarget(findTarget.GetLockOn(true));
+            }
+            return base.OnStartMove(speed, angle, accelSpeed, accelTurn, homing, homingTarget, homingAngleSpeed, wave, waveSpeed, waveRangeSize, pauseAndResume, pauseTime, resumeTime, axisMove);
         }
 
         public override void OnEnable(UbhBullet _bullet)
@@ -106,9 +113,27 @@ namespace SpaceShip.Core
             }
         }
 
+        public override void OnDisable()
+        {
+            if (_supplyPosition != null)
+            {
+                _supplyPosition.UnRegisterOnStopSupply(OnTargetLost);
+                _supplyPosition = null;
+            }
+            base.OnDisable();
+        }
+
         public void SetTarget(ISupplyPosition target)
         {
+            if (_supplyPosition != null)
+            {
+                _supplyPosition.UnRegisterOnStopSupply(OnTargetLost);
+            }
             _supplyPosition = target;
+            if (_supplyPosition != null)
+            {
+                _supplyPosition.RegisterOnStopSupply(OnTargetLost);
+            }
         }
 
         protected void OnArrived()
@@ -122,5 +147,7 @@ namespace SpaceShip.Core
             clone.findTarget = findTarget?.Clone();
             return clone;
         }
+
+        protected abstract void OnTargetLost();
     }
 }

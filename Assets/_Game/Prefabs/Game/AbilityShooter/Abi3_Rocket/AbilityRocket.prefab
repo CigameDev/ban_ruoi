@@ -100,8 +100,8 @@ MonoBehaviour:
   _BulletPrefab: {fileID: 1497589032378854456, guid: c6eab190851158f4fb2d1a105f24b349, type: 3}
   _repeat: 0
   _BulletNum: 2
-  _BulletSpeed: 5
-  _AccelerationSpeed: 0
+  _BulletSpeed: 1
+  _AccelerationSpeed: 15
   _AccelerationTurn: 0
   _UsePauseAndResume: 0
   _PauseTime: 0
@@ -147,36 +147,11 @@ MonoBehaviour:
   conditionShot:
     rid: -2
   shotBulletCtrl:
-    rid: 6567690085756829705
+    rid: -2
   _Angle: 0
-  _BetweenDelay: 0
+  _BetweenDelay: 0.1
   references:
     version: 2
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 6567690085756829705
-      type: {class: ShotBulletCtrlFormation, ns: SpaceShip.Core, asm: Assembly-CSharp}
-      data:
-        formationCollection:
-        - numberBullet: 01000000030000000500000007000000
-          lstPos:
-          - {x: 0, y: 0.5, z: 0}
-          - {x: -0.2, y: 0.35, z: 0}
-          - {x: 0.2, y: 0.35, z: 0}
-          - {x: -0.5, y: 0.15, z: 0}
-          - {x: 0.5, y: 0.15, z: 0}
-          - {x: -0.7, y: 0, z: 0}
-          - {x: 0.7, y: 0, z: 0}
-        - numberBullet: 02000000040000000600000008000000
-          lstPos:
-          - {x: -0.2, y: 0.5, z: 0}
-          - {x: 0.2, y: 0.5, z: 0}
-          - {x: -0.5, y: 0.35, z: 0}
-          - {x: 0.5, y: 0.35, z: 0}
-          - {x: -0.7, y: 0.15, z: 0}
-          - {x: 0.7, y: 0.15, z: 0}
-          - {x: -1, y: 0, z: 0}
-          - {x: 1, y: 0, z: 0}
-        isWorld: 1
-        delayShot: 0

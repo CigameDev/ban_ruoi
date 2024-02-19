@@ -13,6 +13,8 @@ namespace SpaceShip.Core
         public bool isEnemyMissle = false;
         public float speedPhase1;
         public float speedAfterLock;
+        private bool _useLastTargetPos = false;
+        private Vector3 _lastTargetPos;
 
         public override bool OnStartMove(float speed, float angle, float accelSpeed, float accelTurn, bool homing,
             Transform homingTarget,
@@ -22,6 +24,7 @@ namespace SpaceShip.Core
         {
             base.OnStartMove(speed, angle, accelSpeed, accelTurn, homing, homingTarget, homingAngleSpeed, wave,
                 waveSpeed, waveRangeSize, pauseAndResume, pauseTime, resumeTime, axisMove);
+            _useLastTargetPos = false;
             // CancelOriginBulletMove();
             var settings = GameServiceManager.Instance.weaponSettings;
             curvePointOffset = settings.missleCurveOffset;
@@ -33,13 +36,17 @@ namespace SpaceShip.Core
         {
             get
             {
+                if (_useLastTargetPos)
+                {
+                    return _lastTargetPos;
+                }
                 if (SupplyPosition.IsHasValidPosition())
                 {
-                    return SupplyPosition.GetPosition();
+                    _lastTargetPos = SupplyPosition.GetPosition();
+                    return _lastTargetPos;
                 }
 
                 return new Vector3(0, 100f, 0);
-                ;
             }
         }
 
@@ -115,6 +122,12 @@ namespace SpaceShip.Core
             clone.speedPhase1 = speedPhase1;
             clone.speedAfterLock = speedAfterLock;
             return clone;
+        }
+
+        protected override void OnTargetLost()
+        {
+            //should shot to position and dont care target
+            _useLastTargetPos = true;
         }
     }
 }

@@ -63,7 +63,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
     public UnityAction OnShot;
     public UnityAction OnEndLife;
     public UnityAction OnFinishTravel;
-    public UnityAction OnAttack;
+    public UnityAction<Vector3> OnAttack;
     public UnityAction<string> bulletCustomEvent;
     public UnityAction<IBulletTarget> OnBulletHitTargetBefore;
     public UnityAction<IBulletTarget> OnBulletHitTargetAfter;
@@ -84,7 +84,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
 
     public void RaiseOnAttack()
     {
-        OnAttack?.Invoke();
+        OnAttack?.Invoke(transform.position);
     }
 
     public void RaiseCustomEvent(string eventName)
@@ -440,13 +440,14 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
         //     $"Deal Damage on {(bulletTarget as EnemyController)?.GetInstanceID()} Over Time: {isOverTime} Damage: {power * dmgMultiply}");
 
 
+        //normal deal damage already calculate on collider
         if (isOverTime)
         {
             var charStats = (bulletTarget as MonoBehaviour)?.GetComponent<CharacterStatComponent>();
             if (charStats != null)
             {
                 var damageResult = DamageCalculator.DamageCalculation(owner, charStats);
-                Debug.Log($"Deal damage over time {damageResult.damageAmount}");
+                // Debug.Log($"Deal damage over time {damageResult.damageAmount}");
                 var healthManager = charStats.GetComponent<HealthManager>();
                 if (healthManager != null)
                 {
@@ -456,7 +457,8 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
                 // var enemyDmgEffect = hit.collider.GetComponent<DamageEffectManager>();
             }
         }
-
+        OnAttack?.Invoke(((MonoBehaviour)bulletTarget).transform.position);
+        
         OnBulletHitTargetAfter?.Invoke(bulletTarget);
     }
 
@@ -646,13 +648,17 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
     public void Recycle()
     {
         if (!allowRecycle) return;
-        if (mainBullet != null)
+        GameObject mainRecycle = mainBullet != null ? mainBullet.gameObject : gameObject;
+
+        if (ObjectPool.IsGOFreeSpawn(mainRecycle))
         {
-            UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(mainBullet.gameObject);
+            mainRecycle.Recycle();
+            return;
         }
 
-        UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(gameObject);
+        UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(mainRecycle);
     }
+    
 
     #endregion
 

@@ -15,8 +15,7 @@ MonoBehaviour:
   id: 6
   imageSprite: {fileID: 21300000, guid: 0c3758bc5d0aa984b987497ebd3e65e5, type: 3}
   upgradeControllers:
-  - rid: 3804253149827956781
-  - rid: 3804253149827956782
+  - rid: 6567690154601086977
   abilityName: RocketEvoFinal
   nameCodeI2: RocketEvoFinal
   description: "T\xEAn l\u1EEDa h\u01B0 v\xF4: m\u1ED7i \u0111\u1EE3t t\xEAn l\u1EEDa
@@ -30,23 +29,8 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 3804253149827956781
-      type: {class: AbilityUpgradeShotBulletModel, ns: SpaceShip.Core, asm: Assembly-CSharp}
+    - rid: 6567690154601086977
+      type: {class: AbilityUpgradeAddShotCtrl, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
-        priority: 7
-        prefabBullet: {fileID: 1497589032378854456, guid: 4f4c8efba012d0a419538ad94e419668, type: 3}
-    - rid: 3804253149827956782
-      type: {class: AbilityUpgradeBulletBehavior, ns: SpaceShip.Core, asm: Assembly-CSharp}
-      data:
-        priority: 7
-        bulletBehavior:
-          rid: 3804253149827956783
-    - rid: 3804253149827956783
-      type: {class: BulletBehaviorSpawnGameObjectEvent, ns: SpaceShip.Core, asm: Assembly-CSharp}
-      data:
-        autoDestroy: 1
-        prefabSpawn: {fileID: 9005641157373882331, guid: 6339bff7891f1714ab2aa9cb88b2c7f3, type: 3}
-        spawnMode: 1
-        eventSubscribeName: attack
-        timeLimit: -1
-        offset: {x: 0.5, y: 0.5, z: 0}
+        priority: 4
+        prefabShooter: {fileID: 3484745227203878477, guid: 2af0e58fe0ebf2240a74794b6cd63dc6, type: 3}

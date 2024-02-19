@@ -39,6 +39,11 @@ namespace SpaceShip.Core
 			clone.endMoveRotation = endMoveRotation;
 			return clone;
 		}
+
+		protected override void OnTargetLost()
+		{
+			
+		}
 	}
 	
 }
