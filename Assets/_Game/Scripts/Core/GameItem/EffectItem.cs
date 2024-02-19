@@ -23,8 +23,8 @@ namespace SpaceShip.Core
  
     public abstract class EffectController<T> : IEffectController where T : IEffectController,new()
     {
-        private EffectItem _effectItem;
-        private ReceiveEffect _receiveEffect;
+        protected EffectItem _effectItem;
+        protected ReceiveEffect _receiveEffect;
         public virtual void InitEffect(ReceiveEffect receiveEffect,EffectItem effectItem)
         {
             _effectItem = effectItem;
@@ -41,6 +41,7 @@ namespace SpaceShip.Core
         }
 
         public virtual void ApplyEffectBehaviour(CharacterStatComponent source, CharacterStatComponent target) { }
+
     }
 
     [System.Serializable]
@@ -52,17 +53,19 @@ namespace SpaceShip.Core
             return false;
         }
         public List<StatModifier> listStatModifiers;
+
+
     }
 
     [System.Serializable]
     public class EffectDamageOverTime : EffectController<EffectDamageOverTime>
     {
+        public WeaponEffect effect;
         public int channel;
         public float duration;
         public List<StatModifier> statModifiers;
         public GameObject damageOverTimePrefab;
-        public DamageOverTimeBehaviour damageOverTimeBehaviour;
-        public GameObject prefabVfx;
+        public IDamageEffectBehaviour damageEffectBehaviour;
 
         public override bool DoStack(EffectInstance effectInstance)
         {
@@ -81,20 +84,26 @@ namespace SpaceShip.Core
             clone.duration = duration;
             clone.statModifiers = statModifiers;
             clone.damageOverTimePrefab = damageOverTimePrefab;
+            clone.effect = effect;
             return clone;
         }
 
         public override void ApplyEffectBehaviour(CharacterStatComponent source, CharacterStatComponent target)
         {
-            if (damageOverTimeBehaviour != null)
+            if (_receiveEffect.excludeEffects.Contains(effect))
             {
-                damageOverTimeBehaviour.ResetCD(this,source, target);
+                Debug.Log($"excluded {_receiveEffect.excludeEffects.Contains(effect)} {effect}");
+                return;
+            }
+            if (damageEffectBehaviour != null)
+            {
+                damageEffectBehaviour.ResetCD(this,source, target);
             }
             else
             {
-                var obj = damageOverTimePrefab.Spawn();
-                damageOverTimeBehaviour = obj.GetComponent<DamageOverTimeBehaviour>();
-                damageOverTimeBehaviour.ResetCD(this,source, target);
+                var obj = damageOverTimePrefab.Spawn(target.transform, target.transform.position);
+                damageEffectBehaviour = obj.GetComponent<IDamageEffectBehaviour>();
+                damageEffectBehaviour.ResetCD(this,source, target);
             }
         }
     }
@@ -107,8 +116,18 @@ namespace SpaceShip.Core
 
         public override bool DoStack(EffectInstance effectInstance)
         {
-            throw new System.NotImplementedException();
+            return false;
         }
     }
-    
+
+    [System.Serializable]
+    public class EffectRecoverHP : EffectController<EffectRecoverHP>
+    {
+        public StatModifier hpRecoverModifier;
+
+        public override bool DoStack(EffectInstance effectInstance)
+        {
+            return false;
+        }
+    }
 }

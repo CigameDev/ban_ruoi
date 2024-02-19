@@ -640,6 +640,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
     public void OnMMEvent(LootItem eventType)
     {
         Debug.LogError("event");
+        BaseAbstractItem itemData = eventType.item.GetComponent<ItemDrop>().item;
         eventType.item.Recycle();
         var selectedAbility = selectedAbilities.FirstOrDefault(x => x.id == gamePlayConfig.abilityId);
         if(gamePlayConfig.abilityId == 1 && selectedAbility != null)

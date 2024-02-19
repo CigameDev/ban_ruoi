@@ -12,6 +12,11 @@ namespace SpaceShip.Core
         public float timeAlive = 5f;
 
         public float _accumTime = 0;
+
+        public SpriteRenderer icon;
+
+        public BaseAbstractItem item;
+
         // Start is called before the first frame update
         void Start()
         {
@@ -33,6 +38,16 @@ namespace SpaceShip.Core
             transform.position = (Vector2)transform.position + Vector2.down * (speed * Time.deltaTime);
             
             
+        }
+
+        public void UpdateItemData(BaseAbstractItem _item)
+        {
+            item = _item;
+        }
+
+        public void UpdateIcon(Sprite _icon)
+        {
+            icon.sprite = _icon;
         }
 
     }

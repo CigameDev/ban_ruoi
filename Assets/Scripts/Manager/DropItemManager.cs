@@ -1,3 +1,5 @@
+using Game02ToolEditor;
+using SpaceShip.Core;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -7,7 +9,10 @@ public class DropItemManager : MonoBehaviour
     public DropItems_SO dropItems_SO;
     public DropItems_Rate_Level_SO dropItems_Rate_Level_SO;
 
+    private System.Random rand = new();
     public static DropItemManager Instance { get; private set; }
+
+    public GameObject itemDropPrefab;
 
     private void Awake()
     {
@@ -20,8 +25,38 @@ public class DropItemManager : MonoBehaviour
         
     }
 
-    public void SpawnItem()
+    public void SpawnItem(EnemyData enemyData, Vector3 position)
     {
-        
+        var level = MapManager.Instance.GetCurrentMapIndex();
+        double min = 0;
+        double max = 1f;
+
+        var dropRateByLevel = dropItems_Rate_Level_SO.listItemRateByLevel.Find(i => i.level == level);
+        if (dropRateByLevel == null) return;
+
+        foreach (DropItemRateConfig dropItembyLevel in dropRateByLevel.listDropItemConfig)
+        {
+            var dropItemObj = dropItems_SO.listDropItems.Find(item => item.item.name == dropItembyLevel.item.name);
+            if (dropItemObj == null) continue;
+            var rateByEnemyRank = dropItemObj.dropItemRates.Find(rate => rate.enemyRank == enemyData.enemyRank);
+            if (rateByEnemyRank == null) continue;
+            double randomRate = rand.NextDouble() * (max - min) + min;
+            var rate = dropItembyLevel.rate * rateByEnemyRank.multiple;
+            if (randomRate <= rate)
+            {
+                SpawnObj(dropItemObj.item, position);
+            }
+        }
+    }
+
+    private void SpawnObj(BaseAbstractItem item, Vector3 position)
+    {
+        var icon = item.GetIcon(0);
+        var itemObj = itemDropPrefab.Spawn(null, position);
+        if(itemObj.TryGetComponent(out ItemDrop itemDrop))
+        {
+            itemDrop.UpdateItemData(item);
+            itemDrop.UpdateIcon(icon);
+        }
     }
 }

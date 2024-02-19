@@ -6,6 +6,7 @@ namespace SpaceShip.Core
 {
     public class ReceiveEffect : MonoBehaviour
     {
+        public List<WeaponEffect> excludeEffects;
         public List<EffectInstance> effectInstances = new();
         public CharacterStatComponent target;
 

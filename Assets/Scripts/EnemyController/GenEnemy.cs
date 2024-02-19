@@ -372,6 +372,7 @@ public class GenEnemy : MonoBehaviour
 					enemy.pathIndex = path.index;
 					enemy._path = path;
 					enemy._pathData = path.pathData;
+					enemy.enemyData = path.enemy;
 					enemy.UpdateHP(waveData.hpMul);
 					enemy.UpdateReduceDamage(waveData.reduceDmgMul);
 					enemy.UpdateDamage();
