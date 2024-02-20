@@ -3,13 +3,14 @@ using System.Collections;
 using System.Collections.Generic;
 using DG.Tweening;
 using UnityEngine;
+using UnityEngine.Serialization;
 using Random = UnityEngine.Random;
 
 namespace SpaceShip.Core
 {
     public class AIFindTarget : MonoBehaviour
     {
-        [SerializeReference] public ISelectPosition selectPosition;
+        [FormerlySerializedAs("selectPosition")] [SerializeReference] public IFindTarget findTarget;
 
         public float speedTurn = 30f;
         public float timeRecheck = 1f;
@@ -66,7 +67,7 @@ namespace SpaceShip.Core
 
         private IEnumerator FindTarget()
         {
-            if (selectPosition.GetTargetTransform(out var target))
+            if (findTarget.GetTargetTransform(out var target))
             {
                 if (target.TryGetComponent<ISupplyPosition>(out var supplyPosition))
                 {

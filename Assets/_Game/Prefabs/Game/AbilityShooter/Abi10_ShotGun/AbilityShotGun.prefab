@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6757080244415090657}
-  - component: {fileID: 3914122754792434685}
+  - component: {fileID: 2493210099241176437}
   m_Layer: 0
   m_Name: LinearShot (1)
   m_TagString: 
@@ -32,7 +32,7 @@ Transform:
   m_Father: {fileID: 4832719666775782377}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &3914122754792434685
+--- !u!114 &2493210099241176437
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -41,7 +41,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 407186234366826559}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 27682c5fe11c95d4b8e993e2ae6e18b9, type: 3}
+  m_Script: {fileID: 11500000, guid: d1177fafe7a199906fc8e38f110b68a9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _BulletPrefab: {fileID: 8086005036415801961, guid: 71f5d67f392d9524a8056d7cbf9b30b1, type: 3}
@@ -85,22 +85,16 @@ MonoBehaviour:
       laserSweapEndAngle: 15
     hpMul: 0
     dmgMul: 0
+    disable: 0
   countShot: 0
   damage: 0
   multiDamage: 1
   aimingLine: {fileID: 0}
+  bulletAlignShot: 0
   _WayNum: 3
   _CenterAngle: 0
   _BetweenAngle: 10
   _NextLineDelay: 0.1
-  _bigBulletSprite: {fileID: 0}
-  _mediumBulletSprite: {fileID: 0}
-  upgradeLevel: 0
-  isRightSide: 0
-  isLeftSide: 0
-  ignoreSettingGlobal: 0
-  autoDistributeAngle: 0
-  randomAngle: 0
 --- !u!1 &933061064217720276
 GameObject:
   m_ObjectHideFlags: 0
@@ -110,7 +104,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4186750342506892933}
-  - component: {fileID: 794789333699736401}
+  - component: {fileID: 4102341445617022679}
   m_Layer: 0
   m_Name: LinearShot
   m_TagString: 
@@ -133,7 +127,7 @@ Transform:
   m_Father: {fileID: 4832719666775782377}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &794789333699736401
+--- !u!114 &4102341445617022679
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -142,7 +136,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 933061064217720276}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 27682c5fe11c95d4b8e993e2ae6e18b9, type: 3}
+  m_Script: {fileID: 11500000, guid: d1177fafe7a199906fc8e38f110b68a9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _BulletPrefab: {fileID: 8086005036415801961, guid: 71f5d67f392d9524a8056d7cbf9b30b1, type: 3}
@@ -186,22 +180,16 @@ MonoBehaviour:
       laserSweapEndAngle: 15
     hpMul: 0
     dmgMul: 0
+    disable: 0
   countShot: 0
   damage: 0
   multiDamage: 1
   aimingLine: {fileID: 0}
+  bulletAlignShot: 0
   _WayNum: 3
   _CenterAngle: 0
   _BetweenAngle: 10
   _NextLineDelay: 0.1
-  _bigBulletSprite: {fileID: 0}
-  _mediumBulletSprite: {fileID: 0}
-  upgradeLevel: 0
-  isRightSide: 0
-  isLeftSide: 0
-  ignoreSettingGlobal: 0
-  autoDistributeAngle: 0
-  randomAngle: 0
 --- !u!1 &5375587139286313397
 GameObject:
   m_ObjectHideFlags: 0
@@ -408,10 +396,10 @@ MonoBehaviour:
   _Loop: 1
   _AtRandom: 0
   _ShotList:
-  - _ShotObj: {fileID: 794789333699736401}
+  - _ShotObj: {fileID: 4102341445617022679}
     _AfterDelay: 0.25
     isEnable: 1
-  - _ShotObj: {fileID: 3914122754792434685}
+  - _ShotObj: {fileID: 2493210099241176437}
     _AfterDelay: 2.75
     isEnable: 1
   weight: 0
@@ -444,7 +432,9 @@ MonoBehaviour:
       laserSweapEndAngle: 15
     hpMul: 0
     dmgMul: 0
+    disable: 0
   allowShot: 0
+  alwaysShot: 0
   isEnemy: 0
   isCalculateDamage: 0
   power: 0
@@ -453,6 +443,7 @@ MonoBehaviour:
   stateMachine: {fileID: 0}
   muzzleVfx: {fileID: 0}
   muzzleSpawnPos: {fileID: 0}
+  gizmoDirection: 0
 --- !u!1001 &6158738359278278609
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -487,7 +478,7 @@ PrefabInstance:
     - target: {fileID: 5723229685863565610, guid: ef85db4e9b333bd4a8a39bacc15005fa, type: 3}
       propertyPath: _ShotList.Array.data[0]._ShotObj
       value: 
-      objectReference: {fileID: 1924229987782562176}
+      objectReference: {fileID: 2948893438587570231}
     - target: {fileID: 5723229685863565610, guid: ef85db4e9b333bd4a8a39bacc15005fa, type: 3}
       propertyPath: _ShotList.Array.data[0]._AfterDelay
       value: 3
@@ -566,7 +557,7 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 454940309989036413, guid: ef85db4e9b333bd4a8a39bacc15005fa, type: 3}
   m_PrefabInstance: {fileID: 6158738359278278609}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1924229987782562176
+--- !u!114 &2948893438587570231
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -575,7 +566,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 5992178003671353004}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 27682c5fe11c95d4b8e993e2ae6e18b9, type: 3}
+  m_Script: {fileID: 11500000, guid: d1177fafe7a199906fc8e38f110b68a9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _BulletPrefab: {fileID: 8086005036415801961, guid: 71f5d67f392d9524a8056d7cbf9b30b1, type: 3}
@@ -619,22 +610,16 @@ MonoBehaviour:
       laserSweapEndAngle: 15
     hpMul: 0
     dmgMul: 0
+    disable: 0
   countShot: 0
   damage: 0
   multiDamage: 1
   aimingLine: {fileID: 0}
+  bulletAlignShot: 0
   _WayNum: 3
   _CenterAngle: 0
   _BetweenAngle: 15
   _NextLineDelay: 0.1
-  _bigBulletSprite: {fileID: 0}
-  _mediumBulletSprite: {fileID: 0}
-  upgradeLevel: 0
-  isRightSide: 0
-  isLeftSide: 0
-  ignoreSettingGlobal: 0
-  autoDistributeAngle: 0
-  randomAngle: 0
 --- !u!114 &6209997688867315002 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 240498474904472299, guid: ef85db4e9b333bd4a8a39bacc15005fa, type: 3}

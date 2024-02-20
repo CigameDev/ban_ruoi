@@ -1,0 +1,57 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace SpaceShip.Core
+{
+	
+	[System.Serializable]
+	public class SimpleSelectTarget : IFindTarget
+	{
+		private Vector3 _memoryTarget;
+		public Vector3 GetTarget()
+		{
+			var camSize = Camera.main.orthographicSize;
+			var dimHeightHalf = camSize;
+			var dimWidthHalf = Camera.main.aspect * dimHeightHalf;
+			_memoryTarget = new Vector3(
+				Random.Range(-dimWidthHalf, dimWidthHalf),
+				Random.Range(0f, dimHeightHalf),
+				0f
+			);
+			return _memoryTarget;
+		}
+
+		public bool GetTarget(out Vector3 target)
+		{
+			target = GetTarget();
+			return true;
+		}
+
+
+		public bool GetTargetTransform(out Transform targetTransform, List<Transform> excludeList = null)
+		{
+			Debug.LogWarning("SimpleSelectTarget not support Get Target Transform");
+			targetTransform = null;
+			return false;
+		}
+
+		public ISupplyPosition GetLockOn(bool reValidTarget = false)
+		{
+			if (reValidTarget)
+			{
+				GetTarget();
+			}
+			return new SupplyPositionPoint() { point = _memoryTarget };
+		}
+
+		public IFindTarget Clone()
+		{
+			return new SimpleSelectTarget()
+			{
+				
+			};
+		}
+	}
+	
+}

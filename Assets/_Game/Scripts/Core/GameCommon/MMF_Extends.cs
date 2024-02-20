@@ -1,0 +1,37 @@
+using System.Collections;
+using System.Collections.Generic;
+using MoreMountains.Feedbacks;
+using UnityEngine;
+
+namespace SpaceShip.Core
+{
+    public class MMF_Extends
+    {
+    }
+
+
+    [FeedbackPath("Archer/Spawn From Pool")]
+    [System.Serializable]
+    public class SpawnGameObject : MMF_Feedback
+    {
+        [MMFInspectorGroup("Info", true, 16)] public GameObject prefab;
+
+        public Transform parent;
+        public bool isLocal;
+        protected override void CustomPlayFeedback(Vector3 position, float feedbacksIntensity = 1)
+        {
+            if (prefab == null)
+            {
+                return;
+            }
+
+            if (isLocal && parent == null)
+            {
+                parent = Owner.transform;
+            }
+            var spawn = prefab.Spawn(parent, position);
+        }
+        
+        
+    }
+}

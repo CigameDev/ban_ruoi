@@ -24,6 +24,7 @@ namespace MoreMountains.Feedbacks
 			}
 		}
 
+		public bool AllowPlayWhenOwnerNotActive = false;
 		public bool KeepPlayModeChanges = false;
 		[Tooltip("if this is true, the inspector won't refresh while the feedback plays, this saves on performance but feedback inspectors' progress bars for example won't look as smooth")]
 		public bool PerformanceMode = false;
@@ -383,7 +384,7 @@ namespace MoreMountains.Feedbacks
 			}
 
 			// if the game object this player is on disabled, we're not allowed to play
-			if (!this.gameObject.activeInHierarchy)
+			if (!this.gameObject.activeInHierarchy && !AllowPlayWhenOwnerNotActive)
 			{
 				return false;
 			}

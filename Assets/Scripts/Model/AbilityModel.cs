@@ -82,6 +82,11 @@ public class AbilityItem : BaseGameData, ICardData
 
     public void RecordUpgrade(string upgradeId)
     {
+        if (upgrade.IndexOf(upgradeId) >= 0)
+        {
+            //when restore should not record
+            return;
+        }
         upgrade = upgrade.Trim();
         if (upgrade.Length > 0)
         {

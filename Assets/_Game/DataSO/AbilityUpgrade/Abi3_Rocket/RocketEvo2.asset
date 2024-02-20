@@ -16,31 +16,57 @@ MonoBehaviour:
   imageSprite: {fileID: 21300000, guid: 0c3758bc5d0aa984b987497ebd3e65e5, type: 3}
   upgradeControllers:
   - rid: 3804253149827956774
-  - rid: 3804253149827956778
+  - rid: 6567690148689215489
+  - rid: 6567690148689215491
   abilityName: RocketEvo2
   nameCodeI2: RocketEvo2
-  description: "T\xEAn l\u1EEDa g\xE2y hi\u1EC7u \u1EE9ng \u0103n m\xF2n"
+  description: "C\xE1c t\xEAn l\u1EEDa s\u1EBD kh\xF4ng target n\u1EEFa m\xE0 s\u1EBD
+    bay th\u1EB3ng theo \u0111\u1ED9i h\xECnh"
   abilitiParams: []
   references:
     version: 2
     RefIds:
     - rid: 3804253149827956774
-      type: {class: AbilityUpgradeBulletModel, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      type: {class: AbilityUpgradeShotBulletModel, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         priority: 2
-        prefabBullet: {fileID: 1497589032378854456, guid: d1e32a17786f1e44eaa9097ae8757771, type: 3}
-    - rid: 3804253149827956778
-      type: {class: AbilityUpgradeBulletBehavior, ns: SpaceShip.Core, asm: Assembly-CSharp}
+        prefabBullet: {fileID: 1497589032378854456, guid: 24ed086a50aa87142996e4cd0c21bc36, type: 3}
+    - rid: 6567690148689215489
+      type: {class: AbilityUpgradeShooterSpawnBullet, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
-        priority: 2
-        bulletBehavior:
-          rid: 3804253149827956779
-    - rid: 3804253149827956779
-      type: {class: BulletSpawnGameObjectEvent, ns: , asm: Assembly-CSharp}
+        priority: 0
+        shotBulletCtrl:
+          rid: 6567690148689215490
+    - rid: 6567690148689215490
+      type: {class: ShotBulletCtrlFormation, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
-        autoDestroy: 1
-        prefabSpawn: {fileID: 9005641157373882331, guid: 15f807e4e77b85345b6195a7c3cdc256, type: 3}
-        spawnMode: 1
-        eventSubscribeName: arrived
-        timeLimit: -1
-        offset: {x: 0, y: 0, z: 0}
+        formationCollection:
+        - numberBullet: 01000000030000000500000007000000
+          lstPos:
+          - {x: 0, y: 0.5, z: 0}
+          - {x: -0.2, y: 0.35, z: 0}
+          - {x: 0.2, y: 0.35, z: 0}
+          - {x: -0.5, y: 0.15, z: 0}
+          - {x: 0.5, y: 0.15, z: 0}
+          - {x: -0.7, y: 0, z: 0}
+          - {x: 0.7, y: 0, z: 0}
+        - numberBullet: 02000000040000000600000008000000
+          lstPos:
+          - {x: -0.2, y: 0.5, z: 0}
+          - {x: 0.2, y: 0.5, z: 0}
+          - {x: -0.5, y: 0.35, z: 0}
+          - {x: 0.5, y: 0.35, z: 0}
+          - {x: -0.7, y: 0.15, z: 0}
+          - {x: 0.7, y: 0.15, z: 0}
+          - {x: -1, y: 0, z: 0}
+          - {x: 1, y: 0, z: 0}
+        isWorld: 1
+        delayShot: 0
+    - rid: 6567690148689215491
+      type: {class: AbilityUpgradeShooterBetweenDelay, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        priority: 0
+        valueModified:
+          priority: 0
+          value: 0
+          modifiedType: 2

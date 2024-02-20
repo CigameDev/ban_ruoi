@@ -16,19 +16,21 @@ namespace LoogLib.Utils
 	public class CopyComponentValues : MonoBehaviour
 	{
 	#if UNITY_EDITOR
+	    [System.Flags]
 	    public enum CopyMode
 	    {
-	        ComponentValues
-	        , Components
+	        ComponentValues,
+	        ComponentValuesJson,
+	        Components
 	    }
 	
 	    public CopyMode mode = CopyMode.Components;
 	
 	    #region ComponentValues
 	
-	    [ShowIf("@mode", CopyMode.ComponentValues)]
+	    [ShowIf("@mode", CopyMode.ComponentValues | CopyMode.ComponentValuesJson)]
 	    public Component from;
-	    [ShowIf("@mode", CopyMode.ComponentValues)]
+	    [ShowIf("@mode", CopyMode.ComponentValues | CopyMode.ComponentValuesJson)]
 	    public Component to;
 	
 	    private void PerformCopyComponentValues()
@@ -42,6 +44,18 @@ namespace LoogLib.Utils
 	            Debug.LogError($"empty input");
 	        }
 	    }
+	    
+	    private void PerformCopyComponentValuesJson()
+	    {
+		    if (from != null && to != null)
+		    {
+			    CopyComponentJson(from, to);
+		    }
+		    else
+		    {
+			    Debug.LogError($"empty input");
+		    }
+	    }
 	
 	    private void CopyComponent(Component fromC, Component toC)
 	    {
@@ -50,6 +64,15 @@ namespace LoogLib.Utils
 	        // Debug.Log($"To Json {so.ToString()}");
 	        // EditorJsonUtility.FromJsonOverwrite(EditorJsonUtility.ToJson(fromC), toC);
 	        EditorUtility.CopySerialized(fromC, toC);
+	    }
+	    
+	    private void CopyComponentJson(Component fromC, Component toC)
+	    {
+		    // Debug.Log($"To Json {fromC.GetType().GetNiceName()} {JsonUtility.ToJson(fromC)}");
+		    // var so = new SerializedObject(fromC);
+		    // Debug.Log($"To Json {so.ToString()}");
+		    EditorJsonUtility.FromJsonOverwrite(EditorJsonUtility.ToJson(fromC), toC);
+		    // EditorUtility.CopySerialized(fromC, toC);
 	    }
 	
 	
@@ -264,6 +287,9 @@ namespace LoogLib.Utils
 	            case CopyMode.ComponentValues:
 	                PerformCopyComponentValues();
 	                break;
+	            case CopyMode.ComponentValuesJson:
+		            PerformCopyComponentValuesJson();
+		            break;
 	            case CopyMode.Components:
 	                PerformCopyComponents();
 	                break;

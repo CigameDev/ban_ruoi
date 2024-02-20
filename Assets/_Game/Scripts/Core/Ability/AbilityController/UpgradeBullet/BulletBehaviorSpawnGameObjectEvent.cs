@@ -1,0 +1,98 @@
+using System.Collections;
+using System.Collections.Generic;
+using Sirenix.OdinInspector;
+using UnityEngine;
+
+namespace SpaceShip.Core
+{
+	
+	
+	
+	[System.Serializable]
+	public class BulletBehaviorSpawnGameObjectEvent : BaseBulletBehavior<BulletBehaviorSpawnGameObjectEvent>
+	{
+	    public GameObject prefabSpawn;
+	    public SpawnMode spawnMode = SpawnMode.World;
+	
+	    [ValueDropdown("EventOption")] public string eventSubscribeName;
+	
+	    private static IEnumerable EventOption = new ValueDropdownList<string>()
+	    {
+	        { "startMove", "startMove" },
+	        { "attack", "attack" },
+	        { "arrived", "arrived" },
+	        { "hit", "hit" },
+	        { "endLife", "endLife" },
+	    };
+	
+	    public int timeLimit = -1;
+	    private int _countTime;
+	    public Vector3 offset;
+	
+	    public override void Init(UbhBullet bullet)
+	    {
+	        base.Init(bullet);
+	        _countTime = 0;
+	        bullet.bulletCustomEvent += OnEventRaise;
+	    }
+	
+	    private void OnEventRaise(string eventName)
+	    {
+	        if (eventName.Equals(eventSubscribeName))
+	        {
+	            var newInstance = prefabSpawn.Spawn();
+	            if (spawnMode == SpawnMode.Local)
+	            {
+	                newInstance.transform.SetParent(_bullet.transform);
+	                newInstance.transform.localPosition = Vector3.zero + offset;
+	                newInstance.transform.localRotation = Quaternion.identity;
+	            }
+	            else
+	            {
+	                newInstance.transform.position = _bullet.transform.position + offset;
+	                newInstance.transform.localRotation = Quaternion.identity;
+	                newInstance.transform.localScale = _bullet.transform.lossyScale;
+	            }
+	
+	            _bullet.OnSubBulletSpawn(newInstance);
+	
+	            _countTime++;
+	            if (timeLimit >= 0 && _countTime >= timeLimit)
+	            {
+	                _bullet.bulletCustomEvent -= OnEventRaise;
+	            }
+	        }
+	    }
+	
+	    protected override void OnActive()
+	    {
+	    }
+	
+	    protected override void OnDeActive()
+	    {
+	    }
+	
+	    public override void OnDestroy()
+	    {
+	        _bullet.bulletCustomEvent -= OnEventRaise;
+	        base.OnDestroy();
+	    }
+	
+	    public override IBulletBehavior Clone()
+	    {
+	        var clone = (BulletBehaviorSpawnGameObjectEvent)base.Clone();
+	        clone.prefabSpawn = prefabSpawn;
+	        clone.eventSubscribeName = eventSubscribeName;
+	        clone.spawnMode = spawnMode;
+	        clone.timeLimit = timeLimit;
+	        clone.offset = offset;
+	        return clone;
+	    }
+	
+	    public enum SpawnMode
+	    {
+	        Local,
+	        World
+	    }
+	}
+}

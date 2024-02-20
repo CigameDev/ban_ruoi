@@ -13,7 +13,7 @@ namespace SpaceShip.Core
 			bullet.OnAttack += OnBulletEndLife;
 		}
 
-		private void OnBulletEndLife()
+		private void OnBulletEndLife(Vector3 arg0)
 		{
 				
 		}
