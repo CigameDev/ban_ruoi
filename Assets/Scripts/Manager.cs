@@ -59,10 +59,14 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
 
     private List<AbilityItem> shooterAbilitiesOwned = new(); //Danh sach Attack Abilities Owned full =6,if =6 chi random trong list nay
 
+    private Dictionary<AbilityItem,int> dicAttackAbiOwned = new();
+
+    private Dictionary<AbilityItem,int> dicPassiveAbiOwned = new();
+
     private List<AbilityItem> passiveAbilities = new();
 
     private List<AbilityItem> passiveAbilitiesOwned = new(); //Danh sach Passive Abilities Owned full =6,if = 6 chi random trong list nay
-
+    
     private System.Random rand = new();
 
     private System.Random randomInPool = new();
@@ -81,6 +85,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
 
     public PlayerDataVariable playerDataVariable;
 
+    [SerializeField] private ValueConfigRandomAbility valueConfigRandomAbility;
     [SerializeField] private GameObject spreadImpackEnemyVfx;
     [SerializeField] private GameObject twistImpackEnemyVfx;
     [SerializeField] private GameObject crossingImpackEnemyVfx;
@@ -166,32 +171,23 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
     {
         int numberAtkAbiOwned = GetNumberOfAbilitiesAttackOwned();
         float numberLimitRandomAtkAbi = 1f;
-        if(numberAtkAbiOwned ==0)
+      
+        if(valueConfigRandomAbility ==null)
         {
-            numberLimitRandomAtkAbi = 1f;
-        }    
-        else if(numberAtkAbiOwned == 1)
-        {
-            numberLimitRandomAtkAbi = 0.8f;
+            Debug.LogError("Value Config Random Ability null");
         }
-        else if (numberAtkAbiOwned == 2)
-        {
-            numberLimitRandomAtkAbi = 0.7f;
-        }
-        else
-        {
-            numberLimitRandomAtkAbi = 0.5f;
-        }
+        //numberLimitRandomAtkAbi = valueConfigRandomAbility.GetValueConfig(numberAtkAbiOwned);
+        numberLimitRandomAtkAbi = 1;
+
         double max = 1f;
         double min = 0f;
         double randomNumber = rand.NextDouble() * (max - min) + min;
         List<AbilityItem> pool = new List<AbilityItem>();
 
-        Debug.Log("Rand = " + randomNumber);
         if(randomNumber < numberLimitRandomAtkAbi)
         {
             //AttackAbility
-            if(shooterAbilitiesOwned.Count < 6)
+            if(shooterAbilitiesOwned.Count < 3)
             {
                 pool = shooterAbilities;
             }
@@ -199,7 +195,6 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
             {
                 pool = shooterAbilitiesOwned;
             }    
-            Debug.Log("Random ra attack abilities");
         }  
         else
         {
@@ -212,7 +207,6 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
             {
                 pool = passiveAbilitiesOwned;
             }    
-            Debug.Log("Random ra passive abilities");
         }
         randomInPool = new();
         var randomItem = randomInPool.Next(0, pool.Count);
@@ -223,6 +217,14 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         if (!checkRequiredIds) return RandomAbilityVer2();
 
         return pool[randomItem];
+    }    
+
+    public int GetNumberStar(AbilityItem ability)
+    {
+        var abilitySelect = selectedAbilities.FirstOrDefault(x => x.id == ability.id);
+        if(abilitySelect == null) return 0;
+        //if(abilitySelect!= null && )
+        return abilitySelect.GetUpgradeLevel() +1;
     }    
     public AbilityItem RandomAbility()
     {
@@ -280,7 +282,6 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
 
     public List<AbilityItem> GetAbilitiesFromPool()
     {
-        Debug.Log("So luong abilities attack da so huu" + GetNumberOfAbilitiesAttackOwned());
         //test specific ability
         /*if (UpgradeLevel > 1)
         {
@@ -312,6 +313,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
                 var abilityConfig = abilityShooterConfig.GetAbilityShooterByID(ability.id);
                 isShooterUpgrade = abilityCheckSelect == null || abilityCheckSelect.GetUpgradeLevel() <
                     abilityConfig.abilityShooterController.abilityUpgradeConfigs.Count;
+               
             }
 
             var selected = selectedAbilities.FindAll(a => a.id == ability.id);
@@ -384,10 +386,16 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
 
     public void UpdateSelectedAbilities(AbilityItem ability)
     {
+
         var abilitySelect = selectedAbilities.FirstOrDefault(x => x.id == ability.id);
+        if(abilitySelect != null)
+        {
+            Debug.Log(abilitySelect.name + " dang o level " + abilitySelect.GetUpgradeLevel());
+        }
         if (abilitySelect != null && IsAbilityUpgrade(ability.id))
         {
             UpgradeAbility(abilitySelect);
+            Debug.Log(abilitySelect.name + " dang o level " + abilitySelect.GetUpgradeLevel());
             return;
         }
 
@@ -406,10 +414,12 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         if(abilityCategory == AbilityTags.Shooter)
         {
             shooterAbilitiesOwned.Add(ability);
+            dicAttackAbiOwned.Add(ability, 1);
         }   
         else
         {
             passiveAbilitiesOwned.Add(ability);
+            dicPassiveAbiOwned.Add(ability, 1);
         }    
 
         switch (abilityCategory)
@@ -474,7 +484,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
     public void UpgradeAbility(AbilityItem ability, string upgradeId = "")
     {
         int level = ability.GetUpgradeLevel();
-
+        //Debug.Log(ability.name + " dang o level  " + level);
         ApplyShooterEffect(ability, level, upgradeId);
     }
 
@@ -498,6 +508,10 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
 
     public List<AbilityItem> AvailableAbilities()
     {
+        for(int i =0;i < threeAbilities.Count;i++)
+        {
+            Debug.Log(threeAbilities[i].name + " co " + GetNumberStar(threeAbilities[i])+" sao");
+        }    
         return threeAbilities;
     }
 

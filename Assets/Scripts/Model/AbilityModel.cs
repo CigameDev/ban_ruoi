@@ -36,6 +36,7 @@ public class AbilityItem : BaseGameData, ICardData
     public Sprite imageSprite;
 
     [BoxGroup("Info")] public string description;
+    [BoxGroup("Config")] public int[] passiveMatchingWithAttackIds;
     [BoxGroup("Config")] public int[] requiredId;
     [BoxGroup("Config")] public int limit;
     [BoxGroup("Config")] public int unlockAt;
