@@ -1,0 +1,29 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace SpaceShip.Core
+{
+	[System.Serializable]
+	public class BulletMoveToLocalShot : BaseBulletMoveCtrl<BulletMoveToLocalShot>
+	{
+		public float timeStay;
+		public override bool OnStartMove(float speed, float angle, float accelSpeed, float accelTurn, bool homing, Transform homingTarget,
+			float homingAngleSpeed, bool wave, float waveSpeed, float waveRangeSize, bool pauseAndResume, float pauseTime,
+			float resumeTime, UbhUtil.AXIS axisMove)
+		{
+			base.OnStartMove(speed, angle, accelSpeed, accelTurn, homing, homingTarget, homingAngleSpeed, wave, waveSpeed, waveRangeSize, pauseAndResume, pauseTime, resumeTime, axisMove);
+			
+			bullet.transform.SetParent(bullet.SourceShot.transform);
+			bullet.StartCoroutine(WaitTimeStay());
+			return false;
+		}
+
+		private IEnumerator WaitTimeStay()
+		{
+			yield return new WaitForSeconds(timeStay);
+			onArrived?.Invoke();
+		}
+	}
+	
+}

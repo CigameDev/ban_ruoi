@@ -51,6 +51,7 @@ namespace SpaceShip.Core
             float pauseTime,
             float resumeTime, UbhUtil.AXIS axisMove)
         {
+            onStartMove?.Invoke();
             return true;
         }
 
