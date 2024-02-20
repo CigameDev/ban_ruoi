@@ -40,7 +40,7 @@ namespace SpaceShip.Core
                 {
                     if (s._ShotObj != null)
                     {
-                        s._ShotObj.TargetLockOnInfo = findTarget.GetLockOn();
+                        s._ShotObj.TargetLockOnInfo = findTarget.GetLockOn(transform);
                     }
                 }
 

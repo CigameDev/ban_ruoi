@@ -267,7 +267,7 @@ public abstract class UbhBaseShot : UbhMonoBehaviour, IDamager,IChangeBulletNumb
             if (findTargetShot != null)
             {
                 //priority use find target of base shot
-                TargetLockOnInfo = findTargetShot?.GetLockOn(true);
+                TargetLockOnInfo = findTargetShot?.GetLockOn(transform,true);
             }
             if (TargetLockOnInfo != null && TargetLockOnInfo is SupplyPositionTransform spt)
             {

@@ -22,21 +22,21 @@ namespace SpaceShip.Core
 			return _memoryTarget;
 		}
 
-		public bool GetTarget(out Vector3 target)
+		public bool GetTarget(out Vector3 target,Transform requestOwner)
 		{
 			target = GetTarget();
 			return true;
 		}
 
 
-		public bool GetTargetTransform(out Transform targetTransform, List<Transform> excludeList = null)
+		public bool GetTargetTransform(out Transform targetTransform,Transform requestOwner, List<Transform> excludeList = null)
 		{
 			Debug.LogWarning("SimpleSelectTarget not support Get Target Transform");
 			targetTransform = null;
 			return false;
 		}
 
-		public ISupplyPosition GetLockOn(bool reValidTarget = false)
+		public ISupplyPosition GetLockOn(Transform requestOwner,bool reValidTarget = false)
 		{
 			if (reValidTarget)
 			{

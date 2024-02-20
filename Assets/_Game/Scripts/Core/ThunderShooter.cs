@@ -45,7 +45,7 @@ namespace SpaceShip.Core
                         yield return StartCoroutine(UbhUtil.WaitForSeconds(_BetweenDelay));
                     }
 
-                    if (findTargetShot.GetTargetTransform(out var targetShot, lstTarget))
+                    if (findTargetShot.GetTargetTransform(out var targetShot,transform, lstTarget))
                     {
                         var enemyCtrl = targetShot.GetComponent<EnemyController>();
                         if (enemyCtrl is IMarkTarget  markTarget)

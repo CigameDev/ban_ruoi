@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using DigitalRuby.ThunderAndLightning;
+using Sirenix.OdinInspector;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -13,7 +14,7 @@ namespace SpaceShip.Core
         protected ISupplyPosition _from;
         protected ISupplyPosition _to;
         public bool isShow = false;
-        private float random = 0.5f;
+        public float random = 0.5f;
         private LightningSplineScript _lightning;
         private bool _isRecycle = false;
         private Vector3 _lastFromPos;
@@ -76,6 +77,12 @@ namespace SpaceShip.Core
             
         }
 
+        
+        [Button]
+        private void ShowTest(Transform from,Transform to)
+        {
+            Show(new SupplyPositionTransform() { target = from },new SupplyPositionTransform() { target = to });
+        }
         
         public virtual void Show(ISupplyPosition from, ISupplyPosition to)
         {

@@ -41,7 +41,7 @@ namespace SpaceShip.Core
                     }
 
                     var target = Vector3.zero;
-                    var hasTarget = selectTargetPosition?.GetTarget(out target) ?? false;
+                    var hasTarget = selectTargetPosition?.GetTarget(out target,transform) ?? false;
                     
                     if (hasTarget && prefabAim)
                     {
