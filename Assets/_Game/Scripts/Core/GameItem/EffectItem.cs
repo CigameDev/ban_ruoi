@@ -19,6 +19,8 @@ namespace SpaceShip.Core
         public IEffectController Clone();
 
         public void ApplyEffectBehaviour(CharacterStatComponent source, CharacterStatComponent target);
+
+        public void ApplyEffectData(CharacterStatComponent target);
     }
  
     public abstract class EffectController<T> : IEffectController where T : IEffectController,new()
@@ -41,7 +43,7 @@ namespace SpaceShip.Core
         }
 
         public virtual void ApplyEffectBehaviour(CharacterStatComponent source, CharacterStatComponent target) { }
-
+        public virtual void ApplyEffectData(CharacterStatComponent target) { }
     }
 
     [System.Serializable]
@@ -109,7 +111,7 @@ namespace SpaceShip.Core
     }
 
     [System.Serializable]
-    public class EffectFireRocket : EffectController<EffectModifyPlaneStats>
+    public class EffectFireRocket : EffectController<EffectFireRocket>
     {
         public UbhShotCtrl rocketShotCtrl;
         public bool hasRocket;
@@ -121,13 +123,53 @@ namespace SpaceShip.Core
     }
 
     [System.Serializable]
-    public class EffectRecoverHP : EffectController<EffectRecoverHP>
+    public class EffectDropItem : EffectController<EffectDropItem>
     {
-        public StatModifier hpRecoverModifier;
+        public WeaponEffect effect;
+        public int channel;
+        public float duration;
+        public List<StatModifier> statModifiers;
+        public GameObject dropItemPrefab;
+        public IDropItemBehaviour dropItemBehaviour;
 
         public override bool DoStack(EffectInstance effectInstance)
         {
+            var eff = (EffectDropItem)effectInstance.effectController;
+            if (eff.channel == channel)
+            {
+                return true;
+            }
             return false;
+        }
+
+        public override IEffectController Clone()
+        {
+            var clone = (EffectDropItem)base.Clone();
+            clone.channel = channel;
+            clone.duration = duration;
+            clone.statModifiers = statModifiers;
+            clone.dropItemPrefab = dropItemPrefab;
+            clone.effect = effect;
+            return clone;
+        }
+
+        public override void ApplyEffectData( CharacterStatComponent target)
+        {
+            if (_receiveEffect.excludeEffects.Contains(effect))
+            {
+                Debug.Log($"excluded {_receiveEffect.excludeEffects.Contains(effect)} {effect}");
+                return;
+            }
+            if (dropItemBehaviour != null)
+            {
+                dropItemBehaviour.ApplyItem(this, target);
+            }
+            else
+            {
+                var obj = dropItemPrefab.Spawn(target.transform, target.transform.position);
+                dropItemBehaviour = obj.GetComponent<IDropItemBehaviour>();
+                dropItemBehaviour.ApplyItem(this, target);
+            }
         }
     }
 }

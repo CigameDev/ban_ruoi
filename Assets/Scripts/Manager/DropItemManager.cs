@@ -32,9 +32,11 @@ public class DropItemManager : MonoBehaviour
         double max = 1f;
 
         var dropRateByLevel = dropItems_Rate_Level_SO.listItemRateByLevel.Find(i => i.level == level);
-        if (dropRateByLevel == null) return;
-
-        foreach (DropItemRateConfig dropItembyLevel in dropRateByLevel.listDropItemConfig)
+        if (dropRateByLevel == null)
+        {
+            dropRateByLevel = dropItems_Rate_Level_SO.listItemRateByLevel[0];
+        }
+        foreach (DropItemConfig dropItembyLevel in dropRateByLevel.listDropItemConfig)
         {
             var dropItemObj = dropItems_SO.listDropItems.Find(item => item.item.name == dropItembyLevel.item.name);
             if (dropItemObj == null) continue;
@@ -44,19 +46,25 @@ public class DropItemManager : MonoBehaviour
             var rate = dropItembyLevel.rate * rateByEnemyRank.multiple;
             if (randomRate <= rate)
             {
-                SpawnObj(dropItemObj.item, position);
+                SpawnObj(dropItembyLevel, dropItemObj.item, position);
             }
         }
     }
 
-    private void SpawnObj(BaseAbstractItem item, Vector3 position)
+    private void SpawnObj(DropItemConfig itemConfig, EffectItem item, Vector3 position)
     {
-        var icon = item.GetIcon(0);
-        var itemObj = itemDropPrefab.Spawn(null, position);
-        if(itemObj.TryGetComponent(out ItemDrop itemDrop))
+        var itemValue = Random.Range(itemConfig.amountMin, itemConfig.amountMax);
+        var itemNumb = Mathf.FloorToInt(itemValue/itemConfig.basisAmount);
+        for (var i = 0; i < itemNumb; i++)
         {
-            itemDrop.UpdateItemData(item);
-            itemDrop.UpdateIcon(icon);
+            var icon = item.GetIcon(0);
+            var itemObj = itemDropPrefab.Spawn(null, position);
+            if (itemObj.TryGetComponent(out ItemDrop itemDrop))
+            {
+                itemDrop.UpdateItemData(item);
+                itemDrop.UpdateIcon(icon);
+                if (itemNumb > 1) itemDrop.UpdatePosition();
+            }
         }
     }
 }

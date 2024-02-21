@@ -126,14 +126,14 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
     {
         MMEventManager.AddListener<SelectCardEventData>(this);
         MMEventManager.AddListener<SelectCardNeedEvo>(this);
-        MMEventManager.AddListener<LootItem>(this);
+        //MMEventManager.AddListener<LootItem>(this);
     }
 
     private void OnDisable()
     {
         MMEventManager.RemoveListener<SelectCardEventData>(this);
         MMEventManager.RemoveListener<SelectCardNeedEvo>(this);
-        MMEventManager.RemoveListener<LootItem>(this);
+        //MMEventManager.RemoveListener<LootItem>(this);
     }
 
     private void OnDestroy()

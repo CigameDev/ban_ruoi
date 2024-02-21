@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4fc37ac84a70b0f49b21700259ed9517, type: 3}
+  m_Name: DropItemsListByEnemyRank
+  m_EditorClassIdentifier: 
+  listDropItems:
+  - id: 0
+    name: Mini HP
+    item: {fileID: 11400000, guid: ecae19e484e9eca4388496806f7cadf6, type: 2}
+    dropItemRates:
+    - enemyRank: 1
+      multiple: 1
+    - enemyRank: 2
+      multiple: 1.5
+    - enemyRank: 3
+      multiple: 2
+    - enemyRank: 4
+      multiple: 3
+    - enemyRank: 5
+      multiple: 4
+  - id: 1
+    name: Minor HP
+    item: {fileID: 11400000, guid: a3e8c22cd0d806240b624fb03fbce7f1, type: 2}
+    dropItemRates:
+    - enemyRank: 1
+      multiple: 0
+    - enemyRank: 2
+      multiple: 0
+    - enemyRank: 3
+      multiple: 0
+    - enemyRank: 4
+      multiple: 1
+    - enemyRank: 5
+      multiple: 1
+  - id: 2
+    name: Gold
+    item: {fileID: 11400000, guid: 4071b90fb5e3b7d4d8546917f148407e, type: 2}
+    dropItemRates:
+    - enemyRank: 1
+      multiple: 1
+    - enemyRank: 2
+      multiple: 1.5
+    - enemyRank: 3
+      multiple: 2
+    - enemyRank: 4
+      multiple: 3
+    - enemyRank: 5
+      multiple: 3.5
+  - id: 3
+    name: Missile
+    item: {fileID: 11400000, guid: 9444420f934380e44b5e96a543ddf88b, type: 2}
+    dropItemRates:
+    - enemyRank: 1
+      multiple: 1
+    - enemyRank: 2
+      multiple: 1.5
+    - enemyRank: 3
+      multiple: 2
+    - enemyRank: 4
+      multiple: 3
+    - enemyRank: 5
+      multiple: 3.5

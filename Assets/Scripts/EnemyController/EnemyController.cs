@@ -409,10 +409,11 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 		}
 		else
 		{
-			if (Random.Range(0f, 1f) < Manager.Instance.gamePlayConfig.rateDrop)
+			/*if (Random.Range(0f, 1f) < Manager.Instance.gamePlayConfig.rateDrop)
 			{
-				SpawnItem();
-			}
+				
+			}*/
+			SpawnItem();
 		}
 	
 		isDying = true;
