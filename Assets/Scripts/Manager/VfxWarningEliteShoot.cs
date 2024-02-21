@@ -27,8 +27,8 @@ public class VfxWarningEliteShoot : MonoBehaviour
 
         ske.AnimationState.ClearTrack(0);
         //ske.AnimationState.SetAnimation(0, vfxWarningElite, false).TimeScale = 1f;//0.5
-        //ske.AnimationState.AddAnimation(0,vfxPreAttack,false,0).TimeScale = 0.5f;//0.26
-        //ske.AnimationState.AddAnimation(0,vfxLoop,true,0).TimeScale = 0.5f;
+        //ske.AnimationState.AddAnimation(0, vfxPreAttack, false, 0).TimeScale = 0.5f;//0.26
+        //ske.AnimationState.AddAnimation(0, vfxLoop, true, 0).TimeScale = 0.5f;
 
     }
 

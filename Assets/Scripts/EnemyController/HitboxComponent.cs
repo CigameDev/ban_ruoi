@@ -24,12 +24,15 @@ public class HitboxComponent : MonoBehaviour
     private float lastTimeHitBullet;
     private SkeletonAnimation ske;
     private List<Slot> slots = new();
+
+    private List<Slot>[] SlotArr;
     private Coroutine coroutine;
 
     private string nameHitbox;
     private string nameHitbox_R = "Hitbox_R";
     private string nameHitbox_L = "Hitbox_L";
     private string nameHitbox_T = "Hitbox_T";
+    private int randomInt;//random[1,3]
     private void Awake()
     {
         ske = GetComponentInParent<SkeletonAnimation>();
@@ -39,6 +42,7 @@ public class HitboxComponent : MonoBehaviour
         countDownChangeColor = (hitDuration + coolDownDuration) * 1f / 60;
 
         //defaultMaterial = ske.GetComponent<Renderer>().sharedMaterial;
+        InitArraySlot();
 
         SetNameHitbox();
     }
@@ -49,12 +53,21 @@ public class HitboxComponent : MonoBehaviour
         SetUpMaterial();
 
     }
+    private void InitArraySlot()
+    {
+        SlotArr = new List<Slot>[4];
+        for(int i=0; i <SlotArr.Length;i++)
+        {
+            SlotArr[i] = new List<Slot>();
+        }    
+    }    
     private void SetNameHitbox()
     {
         string nameObject = this.gameObject.name;
         if (nameObject.Contains(nameHitbox_R))
         {
             nameHitbox = nameHitbox_R;
+
         }
         else if(nameObject.Contains(nameHitbox_L))
         {
@@ -63,12 +76,13 @@ public class HitboxComponent : MonoBehaviour
         else if(nameObject.Contains(nameHitbox_T))
         {
             nameHitbox = nameHitbox_T;
-        }    
+
+        }
         else
         {
-            nameHitbox = nameObject;
+            //nameHitbox = nameObject;
             //Debug.LogError("Xem lai ten cua Object,sai o dau do");
-        }    
+        }
     }    
     private void SetUpMaterial()
     {
@@ -100,8 +114,19 @@ public class HitboxComponent : MonoBehaviour
             if (slot.Data.Name.Contains(nameHitbox))
             {
                 slots.Add(slot);
+
+                for(int j=0; j < slotArray.Length; j++)
+                {
+                    if(slot.Data.Name.Contains(nameHitbox + "_"+j))
+                    {
+                        SlotArr[j].Add(slot);
+                        break;
+                    }    
+                }    
             }
         }
+        Debug.Log(SlotArr[0].Count+"  "+ SlotArr[1].Count + "  "+SlotArr[2].Count + "  "+SlotArr[3].Count);
+
         if (slots == null || slots.Count <= 0)
         {
             Debug.LogError("slots bi null hoac khong chua phan tu nao");
@@ -115,6 +140,7 @@ public class HitboxComponent : MonoBehaviour
         if (Time.time - lastTimeHitBullet < countDownChangeColor) return;
 
         lastTimeHitBullet = Time.time;
+        randomInt = UnityEngine.Random.Range(1,SlotArr.Length);
         if(col.CompareTag("PlayerBullet") || col.CompareTag("Blast") || col.CompareTag("Orbit") ||col.CompareTag("Missile") ||col.CompareTag("Player"))
         {
             if(coroutine != null)
@@ -173,10 +199,33 @@ public class HitboxComponent : MonoBehaviour
         {
             Debug.LogError("slots bi null hoac khong chua phan tu nao");
             return;
-        }    
-        foreach (var s in slots)
-        {
-            ske.CustomSlotMaterials[s] = material;
         }
+
+        if (SlotArr[0].Count == 0)
+        {
+            //con binh thuong chua sua
+            foreach (var s in slots)
+            {
+                ske.CustomSlotMaterials[s] = material;
+            }
+        }
+        else
+        {
+            //Boss 02
+            foreach (var s in SlotArr[0])
+            {
+                ske.CustomSlotMaterials[s] = material;
+            }
+
+            foreach (var s in SlotArr[randomInt])
+            {
+                ske.CustomSlotMaterials[s] = material;
+            }
+        }    
+
+        
     }
+
+    
+
 }

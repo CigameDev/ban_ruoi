@@ -6,7 +6,7 @@ using UnityEngine.SceneManagement;
 using com.ootii.Messages;
 using System;
 
-public class PauseSettingPanel : PopupBase
+public class PauseSettingPanel : ViewBase
 {
     [SerializeField] Button musicButton;
     [SerializeField] Button soundEffectButton;
@@ -32,6 +32,7 @@ public class PauseSettingPanel : PopupBase
     CanvasGroup vietnameCanvasGroup;
 
     private int countItem = 0;
+    private bool initialized = false;
 
     protected override void Awake()
     {
@@ -40,9 +41,12 @@ public class PauseSettingPanel : PopupBase
         controlTouchCanvasGroup = controlTouchButton.GetComponent<CanvasGroup> ();
         englishCanvasGroup = englishButton.GetComponent<CanvasGroup>();
         vietnameCanvasGroup = vietnameseButton.GetComponent<CanvasGroup>();
+
+        
     }
     private void OnEnable()
     {
+        Debug.Log("Bat Pause Setting");
         DefaultMain();
         SpawnItemAbility();
         if(I2.Loc.LocalizationManager.CurrentLanguageCode == "vi")
@@ -55,7 +59,21 @@ public class PauseSettingPanel : PopupBase
             vietnameCanvasGroup.alpha = 0.3f;
             englishCanvasGroup.alpha = 1f;
         }
-        PlaneController.Instance.SetEnableControll(false);
+        //PlaneController.Instance.SetEnableControll(false);
+
+        if(!initialized)
+        {
+            initialized = true;
+        }  
+        else
+        {
+            Time.timeScale = 0f;
+        }
+        if (PlaneController.Instance != null)
+        {
+            PlaneController.Instance.SetEnableControll(false);
+
+        }
     }
     private void Start()
     {
@@ -191,8 +209,8 @@ public class PauseSettingPanel : PopupBase
     }
     private void ClickRemuseButton()
     {
-        UIManager.Instance.OnResumeGame();
-        Close();
+        //UIManager.Instance.OnResumeGame();
+        HidePopup();
         PlaneController.Instance.SetEnableControll(true);
     }    
 
@@ -269,8 +287,21 @@ public class PauseSettingPanel : PopupBase
             controlTouchCanvasGroup.alpha = 1f;
         }    
     }
-    protected override void OnCompleteShow()
+    public override void OnCompleteShow()
     {
-        Time.timeScale = 0f;
+        //Time.timeScale = 0f;
+        //PlaneController.Instance.SetEnableControll(false);
+
     }
+
+    public override void OnCompleteHide()
+    {
+        //UIManager.Instance.OnResumeGame();
+    }
+
+    private void OnDisable()
+    {
+        UIManager.Instance.OnResumeGame();
+    }
+
 }

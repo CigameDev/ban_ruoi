@@ -1,3 +1,4 @@
+using BehaviorDesigner.Runtime;
 using BehaviorDesigner.Runtime.Tasks;
 using System.Collections;
 using System.Collections.Generic;
@@ -13,6 +14,7 @@ public class ActionEliteMoveToPlayer : Action
     private Vector2 targetPosition;
     private float screenPosXMax;
     private float screenPosYMax;
+    public SharedVector2 targetPlayer;
     public override void OnAwake()
     {
         if (bossController == null)
@@ -26,7 +28,7 @@ public class ActionEliteMoveToPlayer : Action
     public override void OnStart()
     {
         bossController.ChangeState(EnemyStates.Atk);
-        targetPosition = GameManager.Instance.transformPlayer.position;
+        targetPosition = (Vector2)targetPlayer.GetValue();
         float distance = Vector2.Distance(targetPosition, bossController.transform.position);
         if(distance <minDistanceMove)
         {
