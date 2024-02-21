@@ -90,7 +90,14 @@ public class CardPanel : PopupBase
     {
         Manager.Instance.GetAbilitiesFromPool();
         yield return new WaitUntil(() => Manager.Instance.AvailableAbilities().Count == 3);
-        threeAbilities = Manager.Instance.AvailableAbilities().Cast<ICardData>().ToList();
+
+        List<AbilityItem> listAbi = Manager.Instance.AvailableAbilities();
+        threeAbilities = listAbi.Cast<ICardData>().ToList();
+        foreach(AbilityItem item in threeAbilities)
+        {
+            Debug.Log(item.name + " dang o level " + Manager.Instance.GetLevelAbility(item));
+        }
+        //threeAbilities = Manager.Instance.AvailableAbilities().Cast<ICardData>().ToList();
         UpdateUI();
     }
 
