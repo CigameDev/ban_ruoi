@@ -85,9 +85,12 @@ MonoBehaviour:
       laserSweapEndAngle: 15
     hpMul: 0
     dmgMul: 0
+    disable: 0
   countShot: 0
   damage: 0
+  multiDamage: 1
   aimingLine: {fileID: 0}
+  bulletAlignShot: 0
   _Angle: 180
   _BetweenDelay: 0.1
 --- !u!1 &6027847350185243518
@@ -146,9 +149,9 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 4e98c7633d87abb4aba1fd906808c18a, type: 2}
+  - {fileID: 2100000, guid: f15e721d1f28327458cfd8527402d2dc, type: 2}
   - {fileID: 2100000, guid: 94e3762f8045fa04088b054d215c29f8, type: 2}
-  - {fileID: 2100000, guid: 4e98c7633d87abb4aba1fd906808c18a, type: 2}
+  - {fileID: 2100000, guid: f15e721d1f28327458cfd8527402d2dc, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -274,6 +277,7 @@ GameObject:
   - component: {fileID: 2845025671169833544}
   - component: {fileID: 2935024177165954528}
   - component: {fileID: 6554749546689390619}
+  - component: {fileID: -5075052784403201802}
   m_Layer: 10
   m_Name: C003
   m_TagString: Enemy
@@ -470,6 +474,7 @@ MonoBehaviour:
   damageEffectManager: {fileID: 0}
   characterStats: {fileID: 0}
   healthManager: {fileID: 0}
+  isDying: 0
   enemyData:
     id: 0
     name: 
@@ -699,6 +704,7 @@ MonoBehaviour:
   healthManager: {fileID: 0}
   charStats: {fileID: 0}
   damageEffectManager: {fileID: 0}
+  effectReceiver: {fileID: 0}
 --- !u!114 &2935024177165954528
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -728,12 +734,32 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 17077f0ceff1a1d489298bca73fa5186, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  immortalManager: {fileID: 0}
+  flickerManager: {fileID: 0}
   configuration:
     maxHealth: 0
     startingHealth: 0
     alignment:
       unityObjectReference: {fileID: 0}
     currentHealth: 0
+--- !u!114 &-5075052784403201802
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6027847350399877346}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d0ec2b312d49e1408aaaa188b926994, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  excludeEffects: 
+  effectInstances: []
+  target: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &6167134360576782144
 GameObject:
   m_ObjectHideFlags: 0
@@ -792,10 +818,13 @@ MonoBehaviour:
   _ShotList:
   - _ShotObj: {fileID: 8513559112516434745}
     _AfterDelay: 0.001
+    isEnable: 1
   - _ShotObj: {fileID: 3718313535616408577}
     _AfterDelay: 0
+    isEnable: 1
   - _ShotObj: {fileID: 6268449329630311338}
     _AfterDelay: 0
+    isEnable: 1
   weight: 0
   phase: 0
   atkParternId: 0
@@ -826,12 +855,18 @@ MonoBehaviour:
       laserSweapEndAngle: 15
     hpMul: 0
     dmgMul: 0
+    disable: 0
   allowShot: 0
+  alwaysShot: 0
   isEnemy: 0
+  isCalculateDamage: 0
   power: 0
   owner: {fileID: 0}
+  multiDamage: 1
+  stateMachine: {fileID: 0}
   muzzleVfx: {fileID: 0}
   muzzleSpawnPos: {fileID: 0}
+  gizmoDirection: 0
 --- !u!114 &8964104676776243353
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -945,9 +980,12 @@ MonoBehaviour:
       laserSweapEndAngle: 15
     hpMul: 0
     dmgMul: 0
+    disable: 0
   countShot: 0
   damage: 0
+  multiDamage: 1
   aimingLine: {fileID: 0}
+  bulletAlignShot: 0
   _Angle: 180
   _BetweenDelay: 0.1
   _SetTargetFromTag: 1
@@ -1109,9 +1147,12 @@ MonoBehaviour:
       laserSweapEndAngle: 15
     hpMul: 0
     dmgMul: 0
+    disable: 0
   countShot: 0
   damage: 0
+  multiDamage: 1
   aimingLine: {fileID: 0}
+  bulletAlignShot: 0
   _Angle: 180
   _BetweenDelay: 0.1
 --- !u!1001 &5108895161652285457
@@ -1190,6 +1231,10 @@ PrefabInstance:
     - target: {fileID: 8352602679635339410, guid: d05b79a988162f54e912a364bee5e2fc, type: 3}
       propertyPath: m_Mesh
       value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8352602679635339411, guid: d05b79a988162f54e912a364bee5e2fc, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8352602679635339421, guid: d05b79a988162f54e912a364bee5e2fc, type: 3}
       propertyPath: m_RootOrder

@@ -56,7 +56,7 @@ public class EnemyFrozen : EnemyState
     {
         if (bhTree == null)
         {
-            bhTree = enemy.GetComponent<BehaviorTree>();
+            bhTree = enemy.GetComponentInChildren<BehaviorTree>();
         }
     }
 
@@ -66,11 +66,8 @@ public class EnemyFrozen : EnemyState
         {
             animator.speed = 1;
         }
-
         if (bhTree != null)
         {
-            //bhTree.EnableBehavior();
-            bhTree.Start();
             var isFrozenBT = bhTree.GetVariable("isFrozen");
             if(isFrozenBT != null)
             {

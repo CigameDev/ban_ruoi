@@ -23,6 +23,7 @@ GameObject:
   - component: {fileID: 4166288317493726953}
   - component: {fileID: -4983763092678614468}
   - component: {fileID: 1014553610890363314}
+  - component: {fileID: -487311588095185020}
   m_Layer: 10
   m_Name: C001
   m_TagString: Enemy
@@ -220,6 +221,7 @@ MonoBehaviour:
   damageEffectManager: {fileID: 1921918043531729116}
   characterStats: {fileID: 1087634904450388499}
   healthManager: {fileID: 4166288317493726953}
+  isDying: 0
   enemyData:
     id: 0
     name: 
@@ -450,6 +452,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 17077f0ceff1a1d489298bca73fa5186, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  immortalManager: {fileID: 0}
+  flickerManager: {fileID: 0}
   configuration:
     maxHealth: 0
     startingHealth: 0
@@ -471,6 +475,7 @@ MonoBehaviour:
   healthManager: {fileID: 4166288317493726953}
   charStats: {fileID: 1087634904450388499}
   damageEffectManager: {fileID: 1921918043531729116}
+  effectReceiver: {fileID: 0}
 --- !u!114 &1014553610890363314
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -488,6 +493,24 @@ MonoBehaviour:
   damageEffectManager: {fileID: 1921918043531729116}
   enemyVfxSO: {fileID: 11400000, guid: c1384a6d7d937044ca08923ad2c3f740, type: 2}
   objectPool: {fileID: 0}
+--- !u!114 &-487311588095185020
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6027847350399877346}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d0ec2b312d49e1408aaaa188b926994, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  excludeEffects: 
+  effectInstances: []
+  target: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &6312784593701431295
 GameObject:
   m_ObjectHideFlags: 0
@@ -541,6 +564,7 @@ MonoBehaviour:
   _ShotList:
   - _ShotObj: {fileID: 3856095406846442627}
     _AfterDelay: 1.5
+    isEnable: 1
   weight: 0
   phase: 0
   atkParternId: 0
@@ -571,12 +595,18 @@ MonoBehaviour:
       laserSweapEndAngle: 15
     hpMul: 0
     dmgMul: 0
+    disable: 0
   allowShot: 0
+  alwaysShot: 0
   isEnemy: 0
+  isCalculateDamage: 0
   power: 0
   owner: {fileID: 0}
+  multiDamage: 1
+  stateMachine: {fileID: 0}
   muzzleVfx: {fileID: 0}
   muzzleSpawnPos: {fileID: 0}
+  gizmoDirection: 0
 --- !u!1 &6913343630029004729
 GameObject:
   m_ObjectHideFlags: 0
@@ -733,9 +763,12 @@ MonoBehaviour:
       laserSweapEndAngle: 15
     hpMul: 0
     dmgMul: 0
+    disable: 0
   countShot: 0
   damage: 0
+  multiDamage: 1
   aimingLine: {fileID: 2987928045664410940}
+  bulletAlignShot: 0
   _Angle: 180
   _BetweenDelay: 0.1
   _SetTargetFromTag: 1
@@ -803,13 +836,13 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: be96ea52726ae6f4fb55eb124bba347e, type: 2}
+  - {fileID: 2100000, guid: 6ef7fbae7ce2d644d8117b26b25db841, type: 2}
   - {fileID: 2100000, guid: a63d4f5e047f5a9459dbbf846bbb32d6, type: 2}
-  - {fileID: 2100000, guid: be96ea52726ae6f4fb55eb124bba347e, type: 2}
+  - {fileID: 2100000, guid: 6ef7fbae7ce2d644d8117b26b25db841, type: 2}
   - {fileID: 2100000, guid: a63d4f5e047f5a9459dbbf846bbb32d6, type: 2}
-  - {fileID: 2100000, guid: be96ea52726ae6f4fb55eb124bba347e, type: 2}
+  - {fileID: 2100000, guid: 6ef7fbae7ce2d644d8117b26b25db841, type: 2}
   - {fileID: 2100000, guid: a63d4f5e047f5a9459dbbf846bbb32d6, type: 2}
-  - {fileID: 2100000, guid: be96ea52726ae6f4fb55eb124bba347e, type: 2}
+  - {fileID: 2100000, guid: 6ef7fbae7ce2d644d8117b26b25db841, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1170,7 +1203,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8954434769496907334, guid: ad25011952fc45148ba2acc64dd0b0e8, type: 3}
       propertyPath: m_Materials.Array.size
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8954434769496907334, guid: ad25011952fc45148ba2acc64dd0b0e8, type: 3}
       propertyPath: m_Materials.Array.data[0]

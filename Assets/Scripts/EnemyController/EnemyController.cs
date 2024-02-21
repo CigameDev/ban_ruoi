@@ -1216,6 +1216,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 	private void UnFrozen(CharacterStatComponent source)
     {
 		if (isBoss) return;
+		ChangeState(EnemyStates.Idle);
 		DOTween.To(() => doPathTween.timeScale, x => doPathTween.timeScale = x, 1f, 0);
 		
         switch (prevEnemyState)
@@ -1271,8 +1272,11 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 			case EnemyStates.Idle:
 				ChangeState(EnemyStates.Idle);
 				break;
-        }
-		DamageAfterFreeze(source);
+			default:
+				ChangeState(EnemyStates.Idle);
+				break;
+		}
+		//DamageAfterFreeze(source);
 	}
 
 	private void DamageAfterFreeze(CharacterStatComponent source)

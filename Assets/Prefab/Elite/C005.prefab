@@ -270,6 +270,7 @@ GameObject:
   - component: {fileID: 4584554009741831693}
   - component: {fileID: 3949565482925145833}
   - component: {fileID: 6529877389218333636}
+  - component: {fileID: 316717061118249607}
   m_Layer: 10
   m_Name: C005
   m_TagString: Enemy
@@ -735,6 +736,7 @@ MonoBehaviour:
   healthManager: {fileID: 7927109841414312695}
   charStats: {fileID: 5438963332488808129}
   damageEffectManager: {fileID: 4584554009741831693}
+  effectReceiver: {fileID: 0}
 --- !u!114 &6529877389218333636
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -752,6 +754,24 @@ MonoBehaviour:
   damageEffectManager: {fileID: 4584554009741831693}
   enemyVfxSO: {fileID: 11400000, guid: c1384a6d7d937044ca08923ad2c3f740, type: 2}
   objectPool: {fileID: 0}
+--- !u!114 &316717061118249607
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6027847350399877346}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d0ec2b312d49e1408aaaa188b926994, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  excludeEffects: 
+  effectInstances: []
+  target: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &6167134360576782144
 GameObject:
   m_ObjectHideFlags: 0

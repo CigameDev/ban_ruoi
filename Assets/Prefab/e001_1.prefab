@@ -19,6 +19,7 @@ GameObject:
   - component: {fileID: 6487039090894932815}
   - component: {fileID: 2609222999869975187}
   - component: {fileID: 8019142813582327330}
+  - component: {fileID: -4765567379918820015}
   m_Layer: 10
   m_Name: e001_1
   m_TagString: Enemy
@@ -161,6 +162,7 @@ MonoBehaviour:
   damageEffectManager: {fileID: 8019142813582327330}
   characterStats: {fileID: 6617204642503270291}
   healthManager: {fileID: 6487039090894932815}
+  isDying: 0
   enemyData:
     id: 0
     name: 
@@ -266,6 +268,7 @@ MonoBehaviour:
   healthManager: {fileID: 6487039090894932815}
   charStats: {fileID: 6617204642503270291}
   damageEffectManager: {fileID: 8019142813582327330}
+  effectReceiver: {fileID: 0}
 --- !u!114 &6487039090894932815
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -278,6 +281,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 17077f0ceff1a1d489298bca73fa5186, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  immortalManager: {fileID: 0}
+  flickerManager: {fileID: 0}
   configuration:
     maxHealth: 0
     startingHealth: 0
@@ -317,6 +322,25 @@ MonoBehaviour:
   beenStruck: {fileID: 2060623958462115920, guid: 114e5d7176a76a24cbf4ee777b7b4065, type: 3}
   currentEffects: 
   isFrozen: 0
+  isDisarm: 0
+--- !u!114 &-4765567379918820015
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1790484075533382442}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d0ec2b312d49e1408aaaa188b926994, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  excludeEffects: 
+  effectInstances: []
+  target: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &7785867276434954799
 GameObject:
   m_ObjectHideFlags: 0
@@ -374,8 +398,6 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9b241fc5926ee2042bd52546b42d7e7d, type: 2}
-  - {fileID: 2100000, guid: 9634af8a5d004254999555c0725e3e2b, type: 2}
   - {fileID: 2100000, guid: 9b241fc5926ee2042bd52546b42d7e7d, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0

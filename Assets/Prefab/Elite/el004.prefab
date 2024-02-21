@@ -182,6 +182,7 @@ GameObject:
   - component: {fileID: -9150629816966985451}
   - component: {fileID: 8412597809496353397}
   - component: {fileID: 5591290413958853934}
+  - component: {fileID: -3923739267139328703}
   m_Layer: 10
   m_Name: el004
   m_TagString: Enemy
@@ -621,6 +622,7 @@ MonoBehaviour:
   healthManager: {fileID: 5591290413958853934}
   charStats: {fileID: 1161015646873079764}
   damageEffectManager: {fileID: 8412597809496353397}
+  effectReceiver: {fileID: 0}
 --- !u!114 &8412597809496353397
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -658,6 +660,24 @@ MonoBehaviour:
     alignment:
       unityObjectReference: {fileID: 0}
     currentHealth: 0
+--- !u!114 &-3923739267139328703
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6027847350399877346}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d0ec2b312d49e1408aaaa188b926994, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  excludeEffects: 
+  effectInstances: []
+  target: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &8591679529084170522
 GameObject:
   m_ObjectHideFlags: 0
@@ -807,7 +827,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8352602679635339411, guid: d05b79a988162f54e912a364bee5e2fc, type: 3}
       propertyPath: m_Materials.Array.size
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8352602679635339421, guid: d05b79a988162f54e912a364bee5e2fc, type: 3}
       propertyPath: m_RootOrder

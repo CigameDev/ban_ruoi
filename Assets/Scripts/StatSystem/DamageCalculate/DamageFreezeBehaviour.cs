@@ -22,6 +22,7 @@ public class DamageFreezeBehaviour : MonoBehaviour, IDamageEffectBehaviour
     private IEnumerator DamageOverTime(EffectDamageOverTime effect, CharacterStatComponent source, CharacterStatComponent target)
     {
         if (target == null) yield break;
+        InvokeActionOnFrozen(source, target);
         ApplyVfx(target);
         var characterStats = target;
         var healthManager = target.GetComponent<HealthManager>();
@@ -36,6 +37,7 @@ public class DamageFreezeBehaviour : MonoBehaviour, IDamageEffectBehaviour
             yield return new WaitForSeconds(1f);
             curCD += 1;
         }
+        InvokeActionUnFrozen(source, target);
         healthManager.TakeDamage(dmgAmount, transform.position, source.alignmentProvider, dmgResult);
         DisableVfx(target);
     }
@@ -80,6 +82,22 @@ public class DamageFreezeBehaviour : MonoBehaviour, IDamageEffectBehaviour
         if (vfxUnfrozen == null)
         {
             if (prefabUnfozen != null) vfxUnfrozen = prefabUnfozen.Spawn(target.transform, target.transform.position + offset);
+        }
+    }
+
+    private void InvokeActionOnFrozen(CharacterStatComponent source, CharacterStatComponent target)
+    {
+        if(target.TryGetComponent(out DamageEffectManager dmgEffectManager))
+        {
+            dmgEffectManager.ActionOnFrozen(source, target.transform.position);
+        }
+    }
+
+    private void InvokeActionUnFrozen(CharacterStatComponent source, CharacterStatComponent target)
+    {
+        if (target.TryGetComponent(out DamageEffectManager dmgEffectManager))
+        {
+            dmgEffectManager.ActionOnUnFrozen(source);
         }
     }
 }

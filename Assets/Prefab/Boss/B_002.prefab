@@ -1319,6 +1319,7 @@ GameObject:
   - component: {fileID: -2092298769314207668}
   - component: {fileID: -9083185559510231644}
   - component: {fileID: 7201815758943821142}
+  - component: {fileID: 3018453290824124666}
   m_Layer: 0
   m_Name: B_002
   m_TagString: Enemy
@@ -1830,6 +1831,7 @@ MonoBehaviour:
   healthManager: {fileID: -2092298769314207668}
   charStats: {fileID: 1953321367260729804}
   damageEffectManager: {fileID: -742987014190094018}
+  effectReceiver: {fileID: 0}
 --- !u!114 &-2092298769314207668
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1912,6 +1914,24 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
+--- !u!114 &3018453290824124666
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1790484075533382497}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d0ec2b312d49e1408aaaa188b926994, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  excludeEffects: 02000000
+  effectInstances: []
+  target: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &1794673849212276834
 GameObject:
   m_ObjectHideFlags: 0
@@ -9167,6 +9187,10 @@ PrefabInstance:
     - target: {fileID: 703333476414106933, guid: abdf2b4e2c4f9414a8217c74698f6b53, type: 3}
       propertyPath: m_Name
       value: Skill22-ShotLaser
+      objectReference: {fileID: 0}
+    - target: {fileID: 900130366028523093, guid: abdf2b4e2c4f9414a8217c74698f6b53, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3256210402172668098, guid: abdf2b4e2c4f9414a8217c74698f6b53, type: 3}
       propertyPath: m_RootOrder

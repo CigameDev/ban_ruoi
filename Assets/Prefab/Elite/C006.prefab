@@ -34424,6 +34424,7 @@ GameObject:
   - component: {fileID: 6565801105251571586}
   - component: {fileID: 1990379721700255987}
   - component: {fileID: 3121418560585840340}
+  - component: {fileID: -7597418275903799091}
   m_Layer: 10
   m_Name: C006
   m_TagString: Enemy
@@ -34758,7 +34759,7 @@ MonoBehaviour:
         Change Anim","Instant":true,"BossControllerbossController":2,"Booleanloop":true,"StringanimName":"Move","SingletimeScale":1,"SharedIntphaseId":{"Type":"BehaviorDesigner.Runtime.SharedInt","Name":null,"Int32mValue":0}},{"Type":"BehaviorDesigner.Runtime.Tasks.Wait","NodeData":{"Offset":"(77.86435,275.82)"},"ID":7,"Name":"Wait","Instant":true,"SharedFloatwaitTime":{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":null,"SinglemValue":0.2},"SharedBoolrandomWait":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":null,"BooleanmValue":false},"SharedFloatrandomWaitMin":{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":null,"SinglemValue":1},"SharedFloatrandomWaitMax":{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":null,"SinglemValue":1}},{"Type":"BehaviorDesigner.Runtime.Tasks.Sequence","NodeData":{"Offset":"(349.230743,275.384766)"},"ID":8,"Name":"Sequence","Instant":true,"AbortTypeabortType":"LowerPriority","Children":[{"Type":"CheckDisarm","NodeData":{"Offset":"(-205.185028,157.777832)"},"ID":9,"Name":"Check
         Disarm","Instant":true,"DamageEffectManagerdamageEffectManager":3,"SharedBoolcanAtk":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"canAtk","IsShared":true,"BooleanmValue":false}},{"Type":"CheckFrozen","NodeData":{"Offset":"(-65.9500351,169.2268)"},"ID":10,"Name":"Check
         Frozen","Instant":true,"SharedBoolisFrozen":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"isFrozen","IsShared":true,"BooleanmValue":false}},{"Type":"SpaceShip.Core.ActionEliteMovePlayerRadius","NodeData":{"Offset":"(181.4815,157.407532)"},"ID":11,"Name":"Action
-        Elite Move Player Radius","Instant":true,"BossControllerbossController":4,"SinglespeedMove":2,"SinglespeedTurn":120,"SingleintervalSearchTarget":0.1,"SingletimeMove":10,"Singleradius":1,"Vector2offsetScreen":"(0.5,0.5)","SharedBoolisFrozen":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":null,"BooleanmValue":false}}]},{"Type":"ActionChangeAnim","NodeData":{"Offset":"(635.262939,270)","Comment":"End
+        Elite Move Player Radius","Instant":true,"BossControllerbossController":4,"SinglespeedMove":2,"SinglespeedTurn":120,"SingleintervalSearchTarget":0.1,"SingletimeMove":10,"Singleradius":1,"Vector2offsetScreen":"(0.5,0.5)","SharedBoolisFrozen":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"isFrozen","IsShared":true,"BooleanmValue":false}}]},{"Type":"ActionChangeAnim","NodeData":{"Offset":"(635.262939,270)","Comment":"End
         Attack"},"ID":12,"Name":"Action Change Anim","Instant":true,"BossControllerbossController":5,"Booleanloop":true,"StringanimName":"Idle","SingletimeScale":1,"SharedIntphaseId":{"Type":"BehaviorDesigner.Runtime.SharedInt","Name":null,"Int32mValue":0}},{"Type":"ActionEliteMoveLocal","NodeData":{"Offset":"(1054.959,284.348633)"},"ID":13,"Name":"Action
         Elite Move Local","Instant":true,"BossControllerbossController":6,"BooleanchangePosition":false,"SinglespeedMove":0,"Vector2targetPosition":"(0,0)","BooleanchangeRotate":true,"SinglespeedRotate":30,"Vector3targetRotate":"(0,0,0)"},{"Type":"ActionChangeAnim","NodeData":{"Offset":"(1268.29248,296.2002)","Comment":"Return_Idle"},"ID":14,"Name":"Action
         Change Anim","Instant":true,"BossControllerbossController":7,"Booleanloop":true,"StringanimName":"Idle","SingletimeScale":1,"SharedIntphaseId":{"Type":"BehaviorDesigner.Runtime.SharedInt","Name":null,"Int32mValue":0}}]},{"Type":"ActionChangeAnim","NodeData":{"Offset":"(445.621948,205.089844)","Comment":"Fly(Idle)"},"ID":15,"Name":"Action
@@ -34883,6 +34884,7 @@ MonoBehaviour:
   healthManager: {fileID: 5402194162373872839}
   charStats: {fileID: 2112418542625661887}
   damageEffectManager: {fileID: 6565801105251571586}
+  effectReceiver: {fileID: 0}
 --- !u!114 &3121418560585840340
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -34900,6 +34902,24 @@ MonoBehaviour:
   damageEffectManager: {fileID: 6565801105251571586}
   enemyVfxSO: {fileID: 11400000, guid: c1384a6d7d937044ca08923ad2c3f740, type: 2}
   objectPool: {fileID: 0}
+--- !u!114 &-7597418275903799091
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6027847350399877346}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d0ec2b312d49e1408aaaa188b926994, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  excludeEffects: 
+  effectInstances: []
+  target: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &6369395537556020548
 GameObject:
   m_ObjectHideFlags: 0

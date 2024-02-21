@@ -97,6 +97,12 @@ namespace SpaceShip.Core
                 return TaskStatus.Success;
             }
 
+            if ((bool)isFrozen.GetValue())
+            {
+                Debug.Log("EL 006 Frozen");
+                return TaskStatus.Success;
+            }
+
             MoveToTarget();
             return TaskStatus.Running;
         }
