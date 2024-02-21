@@ -2,12 +2,13 @@ using System.Collections;
 using System.Collections.Generic;
 using DG.Tweening;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace SpaceShip.Core
 {
     public class BulletAutoTarget : UbhBullet
     {
-        [SerializeReference] public ISelectPosition selectPosition;
+        [FormerlySerializedAs("selectPosition")] [SerializeReference] public IFindTarget findTarget;
         [SerializeReference] public IMoveCtrl moveCtrl;
 
         public float delay;
@@ -46,6 +47,10 @@ namespace SpaceShip.Core
                 yield return new WaitForSeconds( UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime);
             }
             // yield return new WaitForSeconds(delay);
+            while (!findTarget.GetTargetTransform(out _))
+            {
+                yield return new WaitForEndOfFrame();
+            }
             StopCoroutine(_moveCoroutine);
             StartMoveAlter();
         }
@@ -54,7 +59,7 @@ namespace SpaceShip.Core
 
         private void StartMoveAlter()
         {
-            if (selectPosition.GetTargetTransform(out var targetTransform))
+            if (findTarget.GetTargetTransform(out var targetTransform))
             {
                 if (targetTransform.TryGetComponent(out _supplyPosition))
                 {

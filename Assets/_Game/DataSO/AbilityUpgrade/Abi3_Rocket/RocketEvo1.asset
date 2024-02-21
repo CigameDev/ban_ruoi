@@ -16,9 +16,6 @@ MonoBehaviour:
   imageSprite: {fileID: 21300000, guid: 0c3758bc5d0aa984b987497ebd3e65e5, type: 3}
   upgradeControllers:
   - rid: 3804253149827956767
-  - rid: 3804253149827956763
-  - rid: 3804253149827956768
-  - rid: 3804253149827956770
   abilityName: RocketEvo1
   nameCodeI2: RocketEvo1
   description: "Spread: T\u0103ng s\u1ED1 t\xEAn l\u1EEDa tuy nhi\xEAn s\u1EBD m\u1EA5t
@@ -27,14 +24,6 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 3804253149827956763
-      type: {class: AbilityUpgradeShooterBetweenDelay, ns: SpaceShip.Core, asm: Assembly-CSharp}
-      data:
-        priority: 6
-        valueModified:
-          priority: 0
-          value: 0
-          modifiedType: 1
     - rid: 3804253149827956767
       type: {class: AbilityUpgradeShooterBulletNumber, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
@@ -42,28 +31,4 @@ MonoBehaviour:
         valueModified:
           priority: 0
           value: 2
-          modifiedType: 1
-    - rid: 3804253149827956768
-      type: {class: AbilityUpgradeShooterFindTarget, ns: SpaceShip.Core, asm: Assembly-CSharp}
-      data:
-        priority: 6
-        selectPosition:
-          rid: 3804253149827956769
-    - rid: 3804253149827956769
-      type: {class: SimpleSelectTarget, ns: SpaceShip.Core, asm: Assembly-CSharp}
-    - rid: 3804253149827956770
-      type: {class: AbilityUpgradeBulletBehavior, ns: SpaceShip.Core, asm: Assembly-CSharp}
-      data:
-        priority: 6
-        bulletBehavior:
-          rid: 3804253149827956771
-    - rid: 3804253149827956771
-      type: {class: BulletChangeMovePattern, ns: , asm: Assembly-CSharp}
-      data:
-        autoDestroy: 1
-        moveCtrl:
-          rid: 3804253149827956772
-    - rid: 3804253149827956772
-      type: {class: SimpleMove, ns: SpaceShip.Core, asm: Assembly-CSharp}
-      data:
-        durationMove: 1
+          modifiedType: 0

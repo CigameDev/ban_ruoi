@@ -66,4 +66,10 @@ public class UbhNwayShot : UbhBaseShot
 			TriggerCallback();
 		}
 	}
+
+	public override void UpdateBulletNum(int newBulletNum)
+	{
+		base.UpdateBulletNum(newBulletNum);
+		_WayNum = newBulletNum;
+	}
 }

@@ -185,6 +185,11 @@ namespace SpaceShip.Core
             return PlaneController.Instance.transform.position;
         }
 
+        public bool IsHasValidPosition()
+        {
+            return PlaneController.Instance != null;
+        }
+
         public void RegisterOnStopSupply(UnityAction onStopSupply)
         {
         }

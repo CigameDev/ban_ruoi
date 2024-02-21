@@ -185,19 +185,19 @@ MonoBehaviour:
         prefabAbility: {fileID: 6406734996391347117, guid: ce00293d2bb1ba24482ff743bf059485, type: 3}
         abilityUpgradeConfigs:
         - abilityUpgradeOptions:
+          - {fileID: 11400000, guid: 88ff7252991f4974595ecd2415a5ef53, type: 2}
+        - abilityUpgradeOptions:
           - {fileID: 11400000, guid: 1136123d51afc604e941f0f7d1a6a2b2, type: 2}
           - {fileID: 11400000, guid: c558f05f48f7407439b0336455aa0565, type: 2}
           - {fileID: 11400000, guid: fc0848a4a7bf426479ae86752b40cc8f, type: 2}
+        - abilityUpgradeOptions:
+          - {fileID: 11400000, guid: 6dcc255a906c8c941982b0c43d2b318d, type: 2}
         - abilityUpgradeOptions:
           - {fileID: 11400000, guid: 1136123d51afc604e941f0f7d1a6a2b2, type: 2}
           - {fileID: 11400000, guid: c558f05f48f7407439b0336455aa0565, type: 2}
           - {fileID: 11400000, guid: fc0848a4a7bf426479ae86752b40cc8f, type: 2}
         - abilityUpgradeOptions:
           - {fileID: 11400000, guid: 73e0353edc735384dadddc3c50b976fc, type: 2}
-        - abilityUpgradeOptions:
-          - {fileID: 11400000, guid: 88ff7252991f4974595ecd2415a5ef53, type: 2}
-        - abilityUpgradeOptions:
-          - {fileID: 11400000, guid: 6dcc255a906c8c941982b0c43d2b318d, type: 2}
     - rid: 3804253264635232263
       type: {class: AbilityShooterController, ns: SpaceShip.SO_Data, asm: Assembly-CSharp}
       data:
@@ -268,14 +268,10 @@ MonoBehaviour:
         bulletBehavior:
           rid: 3804253332235878401
     - rid: 3804253332235878401
-      type: {class: BulletSpawnGameObjectEvent, ns: , asm: Assembly-CSharp}
+      type: {class: BulletBehaviorChangeState, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         autoDestroy: 1
-        prefabSpawn: {fileID: 3902885581787297225, guid: 39439b0739fbb7448a4f4fae98e830b9, type: 3}
-        spawnMode: 1
-        eventSubscribeName: hit
-        timeLimit: -1
-        offset: {x: 0, y: 0, z: 0}
+        state: 
     - rid: 3804253336497553408
       type: {class: AbilityUpgradeBulletBehavior, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
@@ -283,7 +279,7 @@ MonoBehaviour:
         bulletBehavior:
           rid: 3804253336497553409
     - rid: 3804253336497553409
-      type: {class: BulletDamageChangedImpact, ns: , asm: Assembly-CSharp}
+      type: {class: BulletBehaviorDamageChangedImpact, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         autoDestroy: 1
         valueModified:

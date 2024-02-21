@@ -306,6 +306,11 @@ public sealed class ObjectPool : MonoBehaviour
         }
     }
 
+    public static bool IsGOFreeSpawn(GameObject obj)
+    {
+        return instance.spawnedObjects.ContainsKey(obj);
+    }
+
     private static void Recycle(GameObject obj, GameObject prefab)
     {
         instance.pooledObjects[prefab].Add(obj);

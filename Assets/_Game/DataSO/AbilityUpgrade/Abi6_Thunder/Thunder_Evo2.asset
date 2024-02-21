@@ -16,15 +16,21 @@ MonoBehaviour:
   imageSprite: {fileID: 21300000, guid: 0c3758bc5d0aa984b987497ebd3e65e5, type: 3}
   upgradeControllers:
   - rid: 3804253240495439872
+  - rid: 6567690155552669697
   abilityName: Thunder_Evo2
   nameCodeI2: Thunder_Evo2
-  description: "B\u1EAFn th\xEAm 1 m\u1EE5c ti\xEAu"
+  description: "B\u1EAFn th\xEAm 2 m\u1EE5c ti\xEAu"
   abilitiParams: []
   references:
     version: 2
     RefIds:
     - rid: 3804253240495439872
-      type: {class: AbilityUpgradeAddShooter, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      type: {class: AbilityUpgradeAddShotCtrl, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        priority: 0
+        prefabShooter: {fileID: 387557669596404169, guid: 914b5bc34a283b941b9fdf11d1207fe3, type: 3}
+    - rid: 6567690155552669697
+      type: {class: AbilityUpgradeAddShotCtrl, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         priority: 0
         prefabShooter: {fileID: 387557669596404169, guid: 914b5bc34a283b941b9fdf11d1207fe3, type: 3}
