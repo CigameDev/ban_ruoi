@@ -22,6 +22,7 @@ namespace SpaceShip.Core
                 {
                     if (shot._ShotObj is AbilityBaseUbhShot abilityBaseUbhShot)
                     {
+                        if(!shot.isEnable) continue;
                         _originShotBulletCtrlLst.Add(abilityBaseUbhShot.shotBulletCtrl);
                         _baseShots.Add(abilityBaseUbhShot);
                         abilityBaseUbhShot.ShotBulletCtrl = shotBulletCtrl.Clone();

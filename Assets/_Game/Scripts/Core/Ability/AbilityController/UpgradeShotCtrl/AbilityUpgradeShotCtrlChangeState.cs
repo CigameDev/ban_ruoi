@@ -11,6 +11,7 @@ namespace SpaceShip.Core
 		public string state;
 		private List<UbhShotCtrl> _baseShots = new();
 		private List<string> _originState;
+		public bool useTrigger = false;
 
 		protected override void DoUpgrade()
 		{
@@ -22,7 +23,11 @@ namespace SpaceShip.Core
 				{
 					_baseShots.Add(shotCtrl);
 					_originState.Add(shotCtrl.stateMachine.CurrentState);
-					shotCtrl.stateMachine.ForceEnterState(state);
+					if(useTrigger) shotCtrl.stateMachine.TriggerByLabel(state);
+					else
+					{
+						shotCtrl.stateMachine.ForceEnterState(state);
+					}
 				}
 			}
 		}
@@ -31,7 +36,11 @@ namespace SpaceShip.Core
 		{
 			for (int i = 0; i < _baseShots.Count; i++)
 			{
-				_baseShots[i].stateMachine.ForceEnterState(_originState[i]);
+				if(useTrigger) _baseShots[i].stateMachine.TriggerByLabel(state);
+				else
+				{
+					_baseShots[i].stateMachine.ForceEnterState(_originState[i]);
+				}
 			}
 		}
 
@@ -40,6 +49,7 @@ namespace SpaceShip.Core
 		{
 			var clone = (AbilityUpgradeShotCtrlChangeState)base.Clone();
 			clone.state = state;
+			clone.useTrigger = useTrigger;
 			return clone;
 		}
 	}

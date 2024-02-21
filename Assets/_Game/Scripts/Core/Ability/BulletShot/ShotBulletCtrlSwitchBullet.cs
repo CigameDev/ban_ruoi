@@ -14,6 +14,7 @@ namespace SpaceShip.Core
         private bool _waitRestore = false;
         private UbhBaseShot _shot;
         private GameObject _originBullet;
+        public bool isReverse;
 
         public IEnumerator OnBulletSpawn(UbhBullet bullet, int indexBullet)
         {
@@ -52,12 +53,14 @@ namespace SpaceShip.Core
             return new ShotBulletCtrlSwitchBullet()
             {
                 prefabBullet = prefabBullet,
-                shotNumber = shotNumber
+                shotNumber = shotNumber,
+                isReverse = isReverse
             };
         }
 
         public void OnBeforeSpawnBullet(int indexBullet)
         {
+            indexBullet = isReverse ? ((_shot._BulletNum -1 ) - indexBullet) : indexBullet;
             if (shotNumber == 0 || (shotNumber - 1) == indexBullet)
             {
                 _originBullet = _shot._BulletPrefab;

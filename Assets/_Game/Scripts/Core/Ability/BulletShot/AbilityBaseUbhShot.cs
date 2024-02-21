@@ -80,7 +80,7 @@ namespace SpaceShip.Core
 
                     if (shotBulletCtrl is IShotTimingCtrl stc)
                     {
-                        stc.ShotBullet(bullet, _BulletSpeed, _Angle);
+                        stc.ShotBullet(i, bullet, _BulletSpeed, _Angle);
                     }
                     else
                     {

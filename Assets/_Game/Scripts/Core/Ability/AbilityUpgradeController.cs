@@ -17,8 +17,10 @@ namespace SpaceShip.Core
     {
         protected AbilityShooterRuntimeController _abilityRuntimeCtrl;
         public int priority;
+        [SerializeReference]
+        public IConditionAbilityUpgrade conditionUpgrade;
         private bool _isUpgraded;
-
+        public bool IsCanUpgrade => conditionUpgrade == null || conditionUpgrade.IsCanUpgrade(_abilityRuntimeCtrl);
 
         public virtual void Init()
         {
@@ -32,6 +34,7 @@ namespace SpaceShip.Core
 
         public virtual void Upgrade()
         {
+            if (!IsCanUpgrade) return;
             DoUpgrade();
             _isUpgraded = true;
         }
@@ -61,6 +64,7 @@ namespace SpaceShip.Core
         {
             var controller = new T();
             controller.priority = priority;
+            controller.conditionUpgrade = conditionUpgrade?.Clone();
             return controller;
         }
     }

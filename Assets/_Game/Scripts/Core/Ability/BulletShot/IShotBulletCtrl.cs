@@ -29,7 +29,7 @@ namespace SpaceShip.Core
     /// </summary>
     public interface IShotTimingCtrl : IShotBulletCtrl
     {
-        void ShotBullet(UbhBullet bullet, float bulletSpeed, float angle);
+        void ShotBullet(int i, UbhBullet bullet, float bulletSpeed, float angle);
     }
 
     [System.Serializable]
@@ -84,7 +84,7 @@ namespace SpaceShip.Core
             
         }
 
-        public virtual void ShotBullet(UbhBullet bullet, float bulletSpeed, float angle)
+        public virtual void ShotBullet(int i, UbhBullet bullet, float bulletSpeed, float angle)
         {
             if (delayShot > 0)
             {

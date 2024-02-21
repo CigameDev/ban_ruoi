@@ -15,7 +15,9 @@ MonoBehaviour:
   id: 1
   imageSprite: {fileID: 21300000, guid: 0c3758bc5d0aa984b987497ebd3e65e5, type: 3}
   upgradeControllers:
-  - rid: 6567690195874349078
+  - rid: 7325098686134616079
+  - rid: 7325098686134616064
+  - rid: 7325098686134616104
   abilityName: Laser_Evo1
   nameCodeI2: Laser_Evo1
   description: None
@@ -23,20 +25,90 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: -2
-      type: {class: , ns: , asm: }
-    - rid: 6567690195874349078
-      type: {class: AbilityUpgradeBulletBehavior, ns: SpaceShip.Core, asm: Assembly-CSharp}
+    - rid: 7325098686134616064
+      type: {class: AbilityUpgradeShooterAddShotBulletCtrl, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         priority: 0
-        bulletBehavior:
-          rid: 6567690195874349079
-        filterShotCtrlAbility:
-          rid: -2
-    - rid: 6567690195874349079
-      type: {class: BulletBehaviorCastEffect, ns: SpaceShip.Core, asm: Assembly-CSharp}
+        conditionUpgrade:
+          rid: 7325098686134616075
+        shotBulletCtrl:
+          rid: 7325098686134616065
+    - rid: 7325098686134616065
+      type: {class: ShotBulletCtrlSwitchBullet, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
-        autoDestroy: 1
-        effectApply: 2
-        isBeforeDmg: 0
-        applyRate: 1
+        prefabBullet: {fileID: 7804465453814468892, guid: 7abe1761407e3a0479f6a412ec31dacd, type: 3}
+        shotNumber: 2
+        isReverse: 0
+    - rid: 7325098686134616075
+      type: {class: MultiConditionAbilityUpgrade, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        evalOperator: 0
+        conditionAbilityUpgrades:
+        - rid: 7325098686134616085
+        - rid: 7325098686134616086
+    - rid: 7325098686134616079
+      type: {class: AbilityUpgradeShooterAddShotBulletCtrl, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        priority: 0
+        conditionUpgrade:
+          rid: 7325098686134616080
+        shotBulletCtrl:
+          rid: 7325098686134616081
+    - rid: 7325098686134616080
+      type: {class: MultiConditionAbilityUpgrade, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        evalOperator: 0
+        conditionAbilityUpgrades:
+        - rid: 7325098686134616087
+    - rid: 7325098686134616081
+      type: {class: ShotBulletCtrlSwitchBullet, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        prefabBullet: {fileID: 7804465453814468892, guid: 7abe1761407e3a0479f6a412ec31dacd, type: 3}
+        shotNumber: 1
+        isReverse: 0
+    - rid: 7325098686134616085
+      type: {class: RequiredAlreadyUpgradedSO, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        abilityUpgrade: {fileID: 11400000, guid: 0e0938334b07fba4582111ecf60a0187, type: 2}
+        needExists: 1
+    - rid: 7325098686134616086
+      type: {class: RequiredAlreadyUpgradedSO, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        abilityUpgrade: {fileID: 11400000, guid: cb82c32323b52ec4eb2ae6cf099a5c93, type: 2}
+        needExists: 1
+    - rid: 7325098686134616087
+      type: {class: RequiredAlreadyUpgradedSO, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        abilityUpgrade: {fileID: 11400000, guid: 0e0938334b07fba4582111ecf60a0187, type: 2}
+        needExists: 0
+    - rid: 7325098686134616104
+      type: {class: AbilityUpgradeShooterAddShotBulletCtrl, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        priority: 0
+        conditionUpgrade:
+          rid: 7325098686134616105
+        shotBulletCtrl:
+          rid: 7325098686134616106
+    - rid: 7325098686134616105
+      type: {class: MultiConditionAbilityUpgrade, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        evalOperator: 0
+        conditionAbilityUpgrades:
+        - rid: 7325098686134616107
+        - rid: 7325098686134616108
+    - rid: 7325098686134616106
+      type: {class: ShotBulletCtrlSwitchBullet, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        prefabBullet: {fileID: 7804465453814468892, guid: 7abe1761407e3a0479f6a412ec31dacd, type: 3}
+        shotNumber: 1
+        isReverse: 0
+    - rid: 7325098686134616107
+      type: {class: RequiredAlreadyUpgradedSO, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        abilityUpgrade: {fileID: 11400000, guid: 0e0938334b07fba4582111ecf60a0187, type: 2}
+        needExists: 1
+    - rid: 7325098686134616108
+      type: {class: RequiredAlreadyUpgradedSO, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        abilityUpgrade: {fileID: 11400000, guid: cb82c32323b52ec4eb2ae6cf099a5c93, type: 2}
+        needExists: 0

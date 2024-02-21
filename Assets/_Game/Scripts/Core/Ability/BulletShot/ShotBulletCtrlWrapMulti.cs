@@ -87,13 +87,13 @@ namespace SpaceShip.Core
             }
         }
 
-        public void ShotBullet(UbhBullet bullet, float bulletSpeed, float angle)
+        public void ShotBullet(int i, UbhBullet bullet, float bulletSpeed, float angle)
         {
             foreach (var c in shotBulletCtrls)
             {
                 if (c is IShotTimingCtrl stc)
                 {
-                    stc.ShotBullet(bullet, bulletSpeed, angle);
+                    stc.ShotBullet(i,bullet, bulletSpeed, angle);
                 }
             }
         }
