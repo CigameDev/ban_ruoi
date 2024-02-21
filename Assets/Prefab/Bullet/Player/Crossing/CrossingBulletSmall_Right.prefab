@@ -70,8 +70,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 66940185
-  m_SortingLayer: 9
+  m_SortingLayerID: 1046660755
+  m_SortingLayer: 3
   m_SortingOrder: 3
   m_Sprite: {fileID: 21300000, guid: 4eae5b87be5d7594a95ea5c51754bb50, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -162,8 +162,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 66940185
-  m_SortingLayer: 9
+  m_SortingLayerID: 1046660755
+  m_SortingLayer: 3
   m_SortingOrder: 4
   m_Sprite: {fileID: 21300000, guid: 3c2b0836478d3b944b9979b725970c8b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -234,9 +234,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6f83d490b1ac61a4db7afe881858069c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  mainBullet: {fileID: 0}
+  allowRecycle: 1
   dmgMultiply: 1
   power: 0
   owner: {fileID: 0}
+  bulletLife: 1
+  noLife: 0
+  stateMachine: {fileID: 0}
+  isDamageOverTime: 0
+  dotDamageDelay: 0.5
+  singleTarget: 0
   trail: {fileID: 5337223623370392862}
   trails: []
   Left: 0
@@ -328,8 +336,8 @@ TrailRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 66940185
-  m_SortingLayer: 9
+  m_SortingLayerID: 1046660755
+  m_SortingLayer: 3
   m_SortingOrder: 1
   m_Time: 0.5
   m_Parameters:
@@ -15299,8 +15307,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 66940185
-  m_SortingLayer: 9
+  m_SortingLayerID: 1046660755
+  m_SortingLayer: 3
   m_SortingOrder: 2
   m_Sprite: {fileID: 21300000, guid: 945d85d247b588548be743aa54013ef2, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}

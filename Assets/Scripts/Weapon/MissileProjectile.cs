@@ -8,11 +8,11 @@ public class MissileProjectile : UbhBullet, IDamager
 	public bool isEnemyMissle = false;
 	public float speedPhase1;
 	public float speedAfterLock;
+	public float findTargetDelay;
 	[SerializeField] private ParticleSystem particle;
 	private Vector3 curvePointOffset;
 	private System.Random enemyRandom = new System.Random();
-
-
+	private float findTargetCountdown;
 	
 	// Start is called before the first frame update
 	void Start()
@@ -67,8 +67,9 @@ public class MissileProjectile : UbhBullet, IDamager
 			}
             else
             {
-				if (homingTarget != null && homingTarget.gameObject.activeSelf)
+				if (homingTarget != null && homingTarget.gameObject.activeSelf && findTargetCountdown <= 0)
 				{
+					findTargetCountdown = findTargetDelay;
 					float current;
 					Vector3 eulerAngles2 = base.transform.eulerAngles;
 					current = eulerAngles2.z;
@@ -78,12 +79,16 @@ public class MissileProjectile : UbhBullet, IDamager
 						offset = collider.offset;
                     }
 					float angleFromTwoPosition = GetZangleFromTwoPosition(base.transform.position, homingTarget.position + offset);
-					float num = Mathf.MoveTowardsAngle(current, angleFromTwoPosition, UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime * homingAngleSpeed*2f);
 					base.transform.SetEulerAnglesZ(angleFromTwoPosition);
+				} else if(homingTarget == null || !homingTarget.gameObject.activeSelf)
+                {
+					base.transform.SetEulerAnglesZ(0);
 				}
-                base.transform.position += base.transform.up.normalized * speedAfterLock * UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime;
+				findTargetCountdown -= UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime;
+
+				base.transform.position += base.transform.up.normalized * speedAfterLock * UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime;
             }
-            if (particle != null)
+            /*if (particle != null)
 			{
 				var main = particle.main;
 				if(transform.position.x >= 0)
@@ -94,7 +99,7 @@ public class MissileProjectile : UbhBullet, IDamager
                 {
 					main.startRotation = transform.rotation.eulerAngles.z - 360;
 				}
-			}
+			}*/
 			yield return 0;
 			selfTimeCount += UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime;
 			if (pauseAndResume && pauseTime >= 0f && resumeTime > pauseTime)
