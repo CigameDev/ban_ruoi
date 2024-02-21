@@ -7,6 +7,16 @@ namespace SpaceShip.Core
 {
     public class ThunderFxCtrlThunderBolt : ThunderFxCtrl
     {
+        protected override void Update()
+        {
+        }
+
+        public override void Show(ISupplyPosition from, ISupplyPosition to)
+        {
+            base.Show(from, to);
+            UpdateThunderPoints();
+        }
+
         protected override void Clear()
         {
             if (_to != null)
