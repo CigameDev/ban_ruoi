@@ -59,8 +59,6 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
 
     private List<AbilityItem> specialAtilities = new();
 
-    private List<AbilityItem> shooterAbilitiesOwned = new(); //Danh sach Attack Abilities Owned full =6,if =6 chi random trong list nay
-
     private List<AbilityItem> passiveAbilities = new();
 
     private System.Random rand = new();
@@ -155,13 +153,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
     }
     private int GetNumberOfAbilitiesAttackOwned()
     {
-        //int count = 0;
-        //for(int i =0; i< selectedAbilities.Count;i++)
-        //{
-        //    if (selectedAbilities[i].abilityTag == AbilityTags.Shooter) count++;
-        //}
-        //return count;
-        return shooterAbilitiesOwned.Count;
+        return selectedAbilities.Count(x => x.abilityTag == AbilityTags.Shooter);
     }    
 
     public AbilityItem RandomAbilityVer2()
@@ -173,8 +165,8 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         {
             Debug.LogError("Value Config Random Ability null");
         }
-        //numberLimitRandomAtkAbi = valueConfigRandomAbility.GetValueConfig(numberAtkAbiOwned);
-        numberLimitRandomAtkAbi = 1;
+        numberLimitRandomAtkAbi = valueConfigRandomAbility.GetValueConfig(numberAtkAbiOwned);
+        //numberLimitRandomAtkAbi = 1;
 
         double max = 1f;
         double min = 0f;
@@ -186,13 +178,12 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
             //AttackAbility
             List<AbilityItem> atkAbi = selectedAbilities.Where(x=>x.abilityTag == AbilityTags.Shooter)
                 .GroupBy(x=>x.id).Select(group=>group.First()).ToList();
-            if(atkAbi.Count < 4)
+            if(atkAbi.Count < 6)
             {
                 pool = shooterAbilities;
             }
             else
             {
-                //pool = shooterAbilitiesOwned;
                 pool = atkAbi;
             }    
         }  
@@ -207,7 +198,6 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
             }
             else
             {
-                //pool = passiveAbilitiesOwned;
                 pool = passiveAbi;
             }    
         }
@@ -229,13 +219,14 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         if (abilitySelect == null) return true;//chua tung xuat hien
 
         int levelAbi = GetLevelAbility(abilitySelect);
-        if (levelAbi < 3) return true;//chua dat 5 sao thi co the xuat hien
-        else if(levelAbi >3) return false;//len toi thong roi
+        if (levelAbi < 5) return true;//chua dat 5 sao thi co the xuat hien
+        else if(levelAbi >5) return false;//len toi thong roi
 
         //neu da 5 sao thi phan lam 2 truong hop attack va passive
 
         if(abilitySelect.abilityTag != AbilityTags.Shooter)return false;//neu 5 sao va khong phai la attack thi khong cho xuat hien nua
         //gio phan lam 2 truong hop ,neu da co passive de ho tro len toi thuong roi thi cho xuat hien lan cuoi de len toi thuong
+
         for(int i=0;i< abilityItem.passiveMatchingWithAttackIds.Length;i++)
         {
             for(int j = 0;j< selectedAbilities.Count;j++)
@@ -450,14 +441,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         var tag = ability.tag;
         var abilityCategory = ability.abilityTag;
 
-        if(abilityCategory == AbilityTags.Shooter)
-        {
-            //if (selectedAbilities.Count(x => x.abilityTag == AbilityTags.Shooter) < 6)
-            //{
-            //    shooterAbilitiesOwned.Add(ability);
-            //}
-            shooterAbilitiesOwned.Add(ability);
-        }   
+        
 
         switch (abilityCategory)
         {
