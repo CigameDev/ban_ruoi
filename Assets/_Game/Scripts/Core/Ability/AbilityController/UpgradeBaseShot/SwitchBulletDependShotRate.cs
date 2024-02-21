@@ -12,7 +12,7 @@ namespace SpaceShip.Core
     public class SwitchBulletDependShotRate : BaseAbilitySubController<SwitchBulletDependShotRate>
     {
         public GameObject prefabBullet;
-        [MinValue(2)] public int everyNShot = 3;
+        [MinValue(1)] public int everyNShot = 3;
         private int _countShot;
         private UbhBaseShot _shot;
         private Func<GameObject> _originSupplyBullet;

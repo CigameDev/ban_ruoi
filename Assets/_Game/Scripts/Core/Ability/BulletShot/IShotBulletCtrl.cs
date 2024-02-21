@@ -21,6 +21,7 @@ namespace SpaceShip.Core
         void OnFinishShot();
 
         IShotBulletCtrl Clone();
+        void OnBeforeSpawnBullet(int indexBullet);
     }
 
     /// <summary>
@@ -76,6 +77,11 @@ namespace SpaceShip.Core
             clone.delayShot = delayShot;
             clone.isWorld = isWorld;
             return clone;
+        }
+
+        public virtual void OnBeforeSpawnBullet(int indexBullet)
+        {
+            
         }
 
         public virtual void ShotBullet(UbhBullet bullet, float bulletSpeed, float angle)

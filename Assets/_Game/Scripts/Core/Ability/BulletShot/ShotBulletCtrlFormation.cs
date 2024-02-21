@@ -14,6 +14,7 @@ namespace SpaceShip.Core
         public List<BulletNumberToFormationConfig> formationCollection;
 
         private List<Vector3> lstPos = new();
+        private List<Vector3> lstRotation = new();
 
         public override IEnumerator OnBulletSpawn(UbhBullet bullet, int indexBullet)
         {
@@ -22,6 +23,11 @@ namespace SpaceShip.Core
             if (lstPos.Count > indexBullet && indexBullet >= 0)
             {
                 bullet.transform.position = shot.transform.position + lstPos[indexBullet];
+            }
+            
+            if (lstRotation.Count > indexBullet && indexBullet >= 0)
+            {
+                bullet.transform.rotation = shot.transform.rotation * Quaternion.Euler(lstRotation[indexBullet]);
             }
 
             yield return null;
@@ -40,6 +46,11 @@ namespace SpaceShip.Core
             {
                 lstPos = formationCollection.First()?.lstPos;
             }
+            lstRotation = formationCollection.FirstOrDefault(x => x.numberBullet.Contains(shot._BulletNum))?.lstRotation;
+            if (lstRotation == null)
+            {
+                lstRotation = formationCollection.First()?.lstRotation;
+            }
         }
 
 
@@ -57,5 +68,6 @@ namespace SpaceShip.Core
     {
         public List<int> numberBullet;
         public List<Vector3> lstPos = new();
+        public List<Vector3> lstRotation = new();
     }
 }

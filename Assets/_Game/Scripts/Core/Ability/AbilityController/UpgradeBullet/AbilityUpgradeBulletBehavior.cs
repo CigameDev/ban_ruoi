@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -14,16 +13,27 @@ namespace SpaceShip.Core
 
 		private List<UbhBaseShot> _baseShots = new();
 		private IBulletBehavior _cacheBulletBehavior;
+		[SerializeReference]
+		public IFilterShotCtrlAbility filterShotCtrlAbility;
+
+		public IFilterShotCtrlAbility FilterShotCtrlAbility
+		{
+			get
+			{
+				if (filterShotCtrlAbility == null)
+				{
+					filterShotCtrlAbility = new FilterGetAllShot();
+				}
+				return filterShotCtrlAbility;
+			}
+		}
 
 		protected override void DoUpgrade()
 		{
-			foreach (var shotCtrl in _abilityRuntimeCtrl._shotControllers)
+			foreach (var shot in FilterShotCtrlAbility.GetValidShot(_abilityRuntimeCtrl))
 			{
-				foreach (var shot in shotCtrl._ShotList)
-				{
-					_baseShots.Add(shot._ShotObj);
-					_baseShots[^1].OnBulletReady += OnBulletReady;
-				}
+				_baseShots.Add(shot);
+				_baseShots[^1].OnBulletReady += OnBulletReady;
 			}
 		}
 

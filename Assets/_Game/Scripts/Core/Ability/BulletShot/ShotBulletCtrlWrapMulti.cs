@@ -1,0 +1,101 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+
+namespace SpaceShip.Core
+{
+    [System.Serializable]
+    public class ShotBulletCtrlWrapMulti : IShotTimingCtrl
+    {
+        [SerializeReference]
+        public List<IShotBulletCtrl> shotBulletCtrls =new();
+
+        public IEnumerator OnBulletSpawn(UbhBullet bullet, int indexBullet)
+        {
+            foreach (var c in shotBulletCtrls)
+            {
+                if (c.IsCoroutineSpawn())
+                {
+                    yield return c.OnBulletSpawn(bullet, indexBullet);
+                }
+                else
+                {
+                    bullet.StartCoroutine(c.OnBulletSpawn(bullet, indexBullet));
+                }
+            }
+        }
+
+        public bool IsCoroutineSpawn()
+        {
+            foreach (var c in shotBulletCtrls)
+            {
+                if (c.IsCoroutineSpawn())
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        public void OnStartShot(AbilityBaseUbhShot abilityBaseUbhShot)
+        {
+            foreach (var c in shotBulletCtrls)
+            {
+                c.OnStartShot(abilityBaseUbhShot);
+            }
+        }
+
+        public void OnShotEnable(AbilityBaseUbhShot abilityBaseUbhShot)
+        {
+            foreach (var c in shotBulletCtrls)
+            {
+                c.OnShotEnable(abilityBaseUbhShot);
+            }
+        }
+
+        public void OnShotDisabled()
+        {
+            foreach (var c in shotBulletCtrls)
+            {
+                c.OnShotDisabled();
+            }
+        }
+
+        public void OnFinishShot()
+        {
+            foreach (var c in shotBulletCtrls)
+            {
+                c.OnFinishShot();
+            }
+        }
+
+        public IShotBulletCtrl Clone()
+        {
+            return new ShotBulletCtrlWrapMulti()
+            {
+                shotBulletCtrls = shotBulletCtrls.Select(x => x.Clone()).ToList()
+            };
+        }
+
+        public void OnBeforeSpawnBullet(int indexBullet)
+        {
+            foreach (var c in shotBulletCtrls)
+            {
+                c.OnBeforeSpawnBullet(indexBullet);
+            }
+        }
+
+        public void ShotBullet(UbhBullet bullet, float bulletSpeed, float angle)
+        {
+            foreach (var c in shotBulletCtrls)
+            {
+                if (c is IShotTimingCtrl stc)
+                {
+                    stc.ShotBullet(bullet, bulletSpeed, angle);
+                }
+            }
+        }
+    }
+}

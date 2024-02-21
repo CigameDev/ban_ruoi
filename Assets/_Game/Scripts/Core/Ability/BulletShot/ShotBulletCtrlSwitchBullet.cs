@@ -1,0 +1,69 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using Sirenix.OdinInspector;
+using UnityEngine;
+
+namespace SpaceShip.Core
+{
+    [System.Serializable]
+    public class ShotBulletCtrlSwitchBullet : IShotBulletCtrl
+    {
+        public GameObject prefabBullet;
+        [MinValue(0)] public int shotNumber = 0;
+        private bool _waitRestore = false;
+        private UbhBaseShot _shot;
+        private GameObject _originBullet;
+
+        public IEnumerator OnBulletSpawn(UbhBullet bullet, int indexBullet)
+        {
+            if (_waitRestore)
+            {
+                _waitRestore = false;
+                _shot._BulletPrefab = _originBullet;
+            }
+            yield return null;
+        }
+
+        public bool IsCoroutineSpawn()
+        {
+            return false;
+        }
+
+        public void OnStartShot(AbilityBaseUbhShot abilityBaseUbhShot)
+        {
+            _shot = abilityBaseUbhShot;
+        }
+
+        public void OnShotEnable(AbilityBaseUbhShot abilityBaseUbhShot)
+        {
+        }
+
+        public void OnShotDisabled()
+        {
+        }
+
+        public void OnFinishShot()
+        {
+        }
+
+        public IShotBulletCtrl Clone()
+        {
+            return new ShotBulletCtrlSwitchBullet()
+            {
+                prefabBullet = prefabBullet,
+                shotNumber = shotNumber
+            };
+        }
+
+        public void OnBeforeSpawnBullet(int indexBullet)
+        {
+            if (shotNumber == 0 || (shotNumber - 1) == indexBullet)
+            {
+                _originBullet = _shot._BulletPrefab;
+                _shot._BulletPrefab = prefabBullet;
+                _waitRestore = true;
+            }
+        }
+    }
+}

@@ -15,8 +15,7 @@ MonoBehaviour:
   id: 2
   imageSprite: {fileID: 21300000, guid: 0c3758bc5d0aa984b987497ebd3e65e5, type: 3}
   upgradeControllers:
-  - rid: 3804253422642790404
-  - rid: 3804253422642790407
+  - rid: 6567690195874349064
   abilityName: Laser_Evo2
   nameCodeI2: Laser_Evo2
   description: "Tia laser duy tr\xEC th\xEAm X gi\xE2y, m\u1ED7i 0.5s s\u1EBD g\xE2y
@@ -25,21 +24,14 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 3804253422642790404
-      type: {class: AbilityUpgradeShooterLaserParam, ns: SpaceShip.Core, asm: Assembly-CSharp}
+    - rid: 6567690195874349064
+      type: {class: AbilityUpgradeShooterAddShotBulletCtrl, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
-        priority: 0
-        valueModified:
-          priority: 0
-          value: 1.5
-          modifiedType: 1
-        laserParam: 0
-    - rid: 3804253422642790407
-      type: {class: AbilityUpgradeShotCtrlParam, ns: SpaceShip.Core, asm: Assembly-CSharp}
+        priority: 1
+        shotBulletCtrl:
+          rid: 6567690195874349065
+    - rid: 6567690195874349065
+      type: {class: ShotBulletCtrlSwitchBullet, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
-        priority: 0
-        valueModified:
-          priority: 0
-          value: 1.5
-          modifiedType: 1
-        targetParam: 0
+        prefabBullet: {fileID: 7804465453814468892, guid: e1fe343a479dc394f9e9322274d4c06c, type: 3}
+        shotNumber: 2
