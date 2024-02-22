@@ -14,9 +14,9 @@ public class PlayPanel : MonoBehaviour
     [SerializeField] TMP_Text levelText;
     [SerializeField] CardPanel cardPanel;
     [SerializeField] TMP_Text txtFps;
-
+    [SerializeField] TextMeshProUGUI waveText;
     [SerializeField] Button cheatButton;
-     private float expIncreaseTime = 1f;
+    private float expIncreaseTime = 1f;
 
     private List<ExpConfig> listExps;
     private float curExp = 0;
@@ -30,7 +30,16 @@ public class PlayPanel : MonoBehaviour
     int frames = 0;
     float timeleft;
     float fps;
+    int totalWave;
+    int currentWave;
 
+    private void Awake()
+    {
+        totalWave = MapManager.Instance._mapData.waveIds.Count;
+        currentWave = Manager.Instance.saveData.waveId + 1;
+
+        Debug.Log("map hien tai co " + totalWave);
+    }
     private void Start()
     {
         var dataExp = Resources.Load<ListExpConfig>("ListExpConfig");
@@ -62,6 +71,7 @@ public class PlayPanel : MonoBehaviour
 
     private void OnEnable()
     {
+        waveText.text = $"{currentWave}/{totalWave}";
         MessageDispatcher.AddListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
         MessageDispatcher.AddListener(EventsMessages.PLAY_WAVE_START, OnStartWave);
     }
@@ -97,7 +107,6 @@ public class PlayPanel : MonoBehaviour
 
     private void WinMap()
     {
-        GameManager.Instance.countWavePass = 0;
         int mapUnlocked = DataPlayer.alldata.mapUnlocked;
         int mapCurrent = DataPlayer.alldata.mapCurrent;
         
@@ -113,16 +122,17 @@ public class PlayPanel : MonoBehaviour
             DataPlayer.SetWinAll();
         }    
         UIManager.Instance.ShowWinPanel();
-    }    
+        UIManager.Instance.SetPlayerControll(false);
+    }
     private void OnWaveEnd(IMessage mes)
     {
-        GameManager.Instance.countWavePass++;
+        Debug.Log("Da vuot qua " + Manager.Instance.saveData.waveId +" Wave");
         int indexCurMap = DataPlayer.alldata.mapCurrent;
           
         if(DataPlayer.alldata.mapCurrent == DataPlayer.alldata.mapUnlocked)
         {
             int wavePassed = DataPlayer.alldata.wavePassed;
-            if(GameManager.Instance.countWavePass > wavePassed)
+            if(Manager.Instance.saveData.waveId > wavePassed)
             {
                 wavePassed++;
                 DataPlayer.SetValueWavePassed(wavePassed);
@@ -132,8 +142,8 @@ public class PlayPanel : MonoBehaviour
         UIManager.Instance.ShowClearImage();
 
         var waveIndex = (int)mes.Data;
-        Debug.Log("Count Wave Pass = " + GameManager.Instance.countWavePass);
-        if(GameManager.Instance.countWavePass == MapManager.Instance._mapData.waveIds.Count)
+
+        if(Manager.Instance.saveData.waveId == totalWave)
         {
             Invoke(nameof(WinMap), 1.5f);
             return;
@@ -205,6 +215,8 @@ public class PlayPanel : MonoBehaviour
 
     private void OnStartWave(IMessage mes)
     {
+        currentWave++;
+        waveText.text = $"{currentWave}/{totalWave}";
         cardPanel.Hide();
     }
 }

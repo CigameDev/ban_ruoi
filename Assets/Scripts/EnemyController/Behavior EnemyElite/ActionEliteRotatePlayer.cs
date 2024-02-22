@@ -1,3 +1,4 @@
+using BehaviorDesigner.Runtime;
 using BehaviorDesigner.Runtime.Tasks;
 using DG.Tweening;
 using System.Collections;
@@ -12,7 +13,7 @@ public class ActionEliteRotatePlayer : Action
     public float speed = 3;
     public float rotateDuration = 0.5f;
     private bool finishRotate;
-
+    public SharedVector2 targetPlayer;
     public override void OnAwake()
     {
         if (bossController == null)
@@ -49,5 +50,8 @@ public class ActionEliteRotatePlayer : Action
         yield return new WaitForSeconds(rotateDuration);
         finishRotate = true;
         bossController.ResetSkePosition();
+        Vector2 x = GameManager.Instance.transformPlayer.position;
+        targetPlayer.SetValue(x);
+
     }
 }

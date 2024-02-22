@@ -133,7 +133,7 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
     private float crashDamage;
 	private bool _isLoadSettingsDone;
 	
-	private HPPlaneManager hPPlaneManager;
+	public HPPlaneManager hPPlaneManager;
 
 	private Action actionPlaneDie;
 	public static PlaneController Instance
@@ -156,8 +156,10 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
         animState = animController.AnimationState;
 
         hPPlaneManager = GetComponentInChildren<HPPlaneManager>();
+        
 		healthManager.hit += OnHited;
 		healthManager.died += OnDie;
+        healthManager.configuration.healthChanged += PlaneHpChange;
 		healthManager.Init(characterStats);
 
     }
@@ -180,7 +182,8 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
 		{
 			healthManager.hit += OnHited;
 			healthManager.died += OnDie;
-			healthManager.Init(characterStats);
+            healthManager.configuration.healthChanged += PlaneHpChange;
+            healthManager.Init(characterStats);
 			
 		}
 		MessageDispatcher.AddListener(EventsMessages.ON_ENEMY_DIE, OnEnemyDie);
@@ -197,6 +200,7 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
 		{
 			healthManager.hit -= OnHited;
 			healthManager.died -= OnDie;
+            healthManager.configuration.healthChanged -= PlaneHpChange;
 		}
 
 		RemoveAllEffect();
@@ -869,13 +873,18 @@ public void OnHit(DamageCalculator.DamageResult damageResult)
 		var recoverRate = Manager.Instance.recoverRate;
 		var recoverHP = recoverRate * healthManager.configuration.maxHealth;
 		healthManager.configuration.IncreaseHealth(recoverHP);
-		hPPlaneManager.SetValueHealthBar(healthManager.configuration.currentHealth / healthManager.configuration.maxHealth);
-		Manager.Instance.saveData.hp = healthManager.configuration.currentHealth;
     }
 
     private void OnEnemyDie(IMessage rMessage)
     {
         RecoverHP();
+    }
+
+    private void PlaneHpChange(HealthChangeInfo obj)
+    {
+        if (obj.oldHealth > obj.newHealth) return; // recover only
+        hPPlaneManager.SetValueHealthBar(healthManager.configuration.currentHealth / healthManager.configuration.maxHealth);
+        Manager.Instance.saveData.hp = healthManager.configuration.currentHealth;
     }
 
     private IEnumerator ApplySettings()
@@ -959,6 +968,11 @@ public void OnHit(DamageCalculator.DamageResult damageResult)
     public float GetCurrentDamage()
     {
         return outputDamage;
+    }
+
+    public CharacterStatComponent GetCharacterStatComponent()
+    {
+        return characterStats;
     }
 }
 

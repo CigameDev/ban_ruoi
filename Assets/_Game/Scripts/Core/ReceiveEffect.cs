@@ -1,23 +1,60 @@
-using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace SpaceShip.Core
 {
-	
-	public class ReceiveEffect : MonoBehaviour
-	{
-	    // Start is called before the first frame update
-	    void Start()
-	    {
-	        
-	    }
-	
-	    // Update is called once per frame
-	    void Update()
-	    {
-	        
-	    }
-	}
-	
+    public class ReceiveEffect : MonoBehaviour
+    {
+        public List<WeaponEffect> excludeEffects;
+        public List<EffectInstance> effectInstances = new();
+        public CharacterStatComponent target;
+
+        public void ApplyEffect(EffectItem effect, CharacterStatComponent source)
+        {
+            LoadTargetComp();
+            if (effect.singleton)
+            {
+                if (effectInstances.FirstOrDefault(x => x.effectItem == effect) != null)
+                {
+                    return;
+                }
+            }
+
+            bool isStack = false;
+            foreach (var effExists in effectInstances)
+            {
+                if (effExists.effectItem == effect)
+                {
+                    isStack = effExists.effectController.DoStack(effExists);
+                }
+
+                if (isStack)
+                {
+                    effExists.effectController.ApplyEffectBehaviour(source, target);
+                    return;
+                }
+            }
+
+            effectInstances.Add(new EffectInstance()
+            {
+                effectController = effect.effectController.Clone(),
+                effectItem = effect
+            });
+            effectInstances[^1].effectController.InitEffect(this, effect);
+            effectInstances[^1].effectController.ApplyEffectBehaviour(source, target);
+        }
+        
+        public void LoadTargetComp() {
+            if (target != null) return;
+            target = GetComponent<CharacterStatComponent>();
+        }
+    }
+
+    [System.Serializable]
+    public class EffectInstance
+    {
+        [SerializeReference] public IEffectController effectController;
+        public EffectItem effectItem;
+    }
 }

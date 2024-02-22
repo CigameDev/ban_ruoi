@@ -9,7 +9,7 @@ using DG.Tweening;
 using Game02ToolEditor;
 using I2.Loc;
 
-public class CardPanel : PopupBase
+public class CardPanel : ViewBase
 {
     [SerializeField] List<CardItem> cardItems;
 
@@ -46,12 +46,17 @@ public class CardPanel : PopupBase
 
     private void OnEnable()
     {
-        MessageDispatcher.AddListener(EventsMessages.CHECK_SELECTED_ITEM_INFO, OnCheckSelectedItem);
-        MessageDispatcher.AddListener(EventsMessages.HIDE_CARD_PANEL, OnHideCardPanel);
-        levelText.text = "Lv." + Manager.Instance.UpgradeLevel;
+        //MessageDispatcher.AddListener(EventsMessages.CHECK_SELECTED_ITEM_INFO, OnCheckSelectedItem);
+        //MessageDispatcher.AddListener(EventsMessages.HIDE_CARD_PANEL, OnHideCardPanel);
+        Debug.Log("Chay vao Onenbale cua selectcard Panel");
+        //levelText.text = "Lv." + Manager.Instance.UpgradeLevel;
+        SetLevelText();
     }
     private void Start()
     {
+        MessageDispatcher.AddListener(EventsMessages.CHECK_SELECTED_ITEM_INFO, OnCheckSelectedItem);
+        MessageDispatcher.AddListener(EventsMessages.HIDE_CARD_PANEL, OnHideCardPanel);
+
         btnReRoll.onClick.AddListener(OnReRoll);
         btnShowListAbilities.onClick.AddListener(OnShowListAbilities);
         toolTipBg.onClick.AddListener(OnToolTipClick);
@@ -62,12 +67,15 @@ public class CardPanel : PopupBase
 
     private void OnDisable()
     {
-        MessageDispatcher.RemoveListener(EventsMessages.CHECK_SELECTED_ITEM_INFO, OnCheckSelectedItem);
-        MessageDispatcher.RemoveListener(EventsMessages.HIDE_CARD_PANEL, OnHideCardPanel);
+        //MessageDispatcher.RemoveListener(EventsMessages.CHECK_SELECTED_ITEM_INFO, OnCheckSelectedItem);
+        //MessageDispatcher.RemoveListener(EventsMessages.HIDE_CARD_PANEL, OnHideCardPanel);
     }
 
     private void OnDestroy()
     {
+        MessageDispatcher.RemoveListener(EventsMessages.CHECK_SELECTED_ITEM_INFO, OnCheckSelectedItem);
+        MessageDispatcher.RemoveListener(EventsMessages.HIDE_CARD_PANEL, OnHideCardPanel);
+
         btnReRoll.onClick.RemoveListener(OnReRoll);
         btnShowListAbilities.onClick.RemoveListener(OnShowListAbilities);
         toolTipBg.onClick.RemoveListener(OnToolTipClick);
@@ -75,12 +83,20 @@ public class CardPanel : PopupBase
         closeButton.onClick.RemoveListener(OnClickCloseButton);
     }
 
-
-
+    private void SetLevelText()
+    {
+        levelText.text = $"Lv.{Manager.Instance.UpgradeLevel}";
+    }
+    public override void OnStartShow()
+    {
+        //base.OnStartShow();
+        //SetLevelText();
+    }
     public void Show()
     {
         //gameObject.SetActive(true);
-        Open();
+        //Open();
+        ShowPopup();
         Manager.Instance.ReRoll();
         StartCoroutine(GetAbilities());
     }
@@ -166,10 +182,11 @@ public class CardPanel : PopupBase
 
     private void OnHideCardPanel(IMessage msg)
     {
-        canvasGroup.DOFade(0, 0.5f).OnComplete(() =>
-        {
-            this.gameObject.SetActive(false);
-            canvasGroup.alpha = 1f;
-        });
+        //canvasGroup.DOFade(0, 0.5f).OnComplete(() =>
+        //{
+        //    this.gameObject.SetActive(false);
+        //    canvasGroup.alpha = 1f;
+        //});
+        HidePopup();
     }
 }

@@ -94,6 +94,7 @@ public class GenEnemy : MonoBehaviour
         waveCount = Manager.Instance.saveData.waveId;
 
 		Debug.Log(MapManager.Instance._mapData.waveIds.Count + "So wave");
+		Debug.Log(waveCount + "wave");
     }
 
 
@@ -372,6 +373,7 @@ public class GenEnemy : MonoBehaviour
 					enemy.pathIndex = path.index;
 					enemy._path = path;
 					enemy._pathData = path.pathData;
+					enemy.enemyData = path.enemy;
 					enemy.UpdateHP(waveData.hpMul);
 					enemy.UpdateReduceDamage(waveData.reduceDmgMul);
 					enemy.UpdateDamage();

@@ -126,14 +126,14 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
     {
         MMEventManager.AddListener<SelectCardEventData>(this);
         MMEventManager.AddListener<SelectCardNeedEvo>(this);
-        MMEventManager.AddListener<LootItem>(this);
+        //MMEventManager.AddListener<LootItem>(this);
     }
 
     private void OnDisable()
     {
         MMEventManager.RemoveListener<SelectCardEventData>(this);
         MMEventManager.RemoveListener<SelectCardNeedEvo>(this);
-        MMEventManager.RemoveListener<LootItem>(this);
+        //MMEventManager.RemoveListener<LootItem>(this);
     }
 
     private void OnDestroy()
@@ -312,6 +312,12 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
             UpdateVFXBulletHit(ability.atkPartern);
         }
 
+        var charStatComp = PlaneController.Instance.GetCharacterStatComponent();
+        if (ability.statModifiers.Count > 0)
+        {
+            charStatComp.AddBuff(ability.statModifiers);
+        }
+
         // check ability tag and move update piority
         var tag = ability.tag;
         var abilityCategory = ability.abilityTag;
@@ -325,7 +331,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
                 ApplyBlastEffect(ability);
                 break;
             case AbilityTags.Missile:
-                ApplyMissileEffect(ability);
+                StartCoroutine(ApplyMissileEffect(ability));
                 break;
             case AbilityTags.Circle:
                 ApplyOrbitEffect(ability);
@@ -441,22 +447,30 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         }
     }
 
-    public void ApplyMissileEffect(AbilityItem ability)
+    public IEnumerator ApplyMissileEffect(AbilityItem ability)
     {
-        var weapon = weaponEffectManager.SpawnWeapon(WeaponType.Missile, ability);
+        
         switch (ability.id)
         {
             case 59:
-                weaponEffectManager.ApplyWeaponEffect<MissileWeapon>(WeaponEffect.Corrosive, weapon);
+                yield return new WaitForSeconds(1f);
+                var weapon1 = weaponEffectManager.SpawnWeapon(WeaponType.Missile, ability);
+                weaponEffectManager.ApplyWeaponEffect<MissileWeapon>(WeaponEffect.Corrosive, weapon1);
                 break;
             case 60:
-                weaponEffectManager.ApplyWeaponEffect<MissileWeapon>(WeaponEffect.Frozen, weapon);
+                yield return new WaitForSeconds(2f);
+                var weapon2 = weaponEffectManager.SpawnWeapon(WeaponType.Missile, ability);
+                weaponEffectManager.ApplyWeaponEffect<MissileWeapon>(WeaponEffect.Frozen, weapon2);
                 break;
             case 61:
-                weaponEffectManager.ApplyWeaponEffect<MissileWeapon>(WeaponEffect.Radiant, weapon);
+                yield return new WaitForSeconds(3f);
+                var weapon3 = weaponEffectManager.SpawnWeapon(WeaponType.Missile, ability);
+                weaponEffectManager.ApplyWeaponEffect<MissileWeapon>(WeaponEffect.Radiant, weapon3);
                 break;
             case 62:
-                weaponEffectManager.ApplyWeaponEffect<MissileWeapon>(WeaponEffect.Shock, weapon);
+                yield return new WaitForSeconds(4f);
+                var weapon4 = weaponEffectManager.SpawnWeapon(WeaponType.Missile, ability);
+                weaponEffectManager.ApplyWeaponEffect<MissileWeapon>(WeaponEffect.Shock, weapon4);
                 break;
         }
     }
@@ -626,6 +640,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
     public void OnMMEvent(LootItem eventType)
     {
         Debug.LogError("event");
+        BaseAbstractItem itemData = eventType.item.GetComponent<ItemDrop>().item;
         eventType.item.Recycle();
         var selectedAbility = selectedAbilities.FirstOrDefault(x => x.id == gamePlayConfig.abilityId);
         if(gamePlayConfig.abilityId == 1 && selectedAbility != null)

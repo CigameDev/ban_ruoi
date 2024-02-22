@@ -26,12 +26,24 @@ MonoBehaviour:
   - state: Default
     value: {fileID: 0}
   category: {fileID: 11400000, guid: d9438cfc4a2516e4a9c8669bb3fe56a9, type: 2}
+  singleton: 0
+  isStackable: 0
   effectController:
-    rid: 3804253632216694785
+    rid: 745296603903950849
   references:
     version: 2
     RefIds:
-    - rid: 3804253632216694785
+    - rid: 745296603903950849
       type: {class: EffectDamageOverTime, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
+        effect: 3
         channel: 0
+        duration: 3
+        statModifiers:
+        - statType: 20
+          Value: -0.25
+          Type: 100
+        - statType: 80
+          Value: 0.1
+          Type: 100
+        damageOverTimePrefab: {fileID: 5998958417524080184, guid: 45c59b71fb6c7df49a6aca95726c43ff, type: 3}

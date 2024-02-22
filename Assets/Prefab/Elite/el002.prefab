@@ -254,6 +254,7 @@ GameObject:
   - component: {fileID: -4938209102394233937}
   - component: {fileID: -4491103387730442036}
   - component: {fileID: 5963780516822237992}
+  - component: {fileID: 4810172650092704633}
   m_Layer: 10
   m_Name: el002
   m_TagString: Enemy
@@ -450,6 +451,7 @@ MonoBehaviour:
   damageEffectManager: {fileID: -4491103387730442036}
   characterStats: {fileID: -42122192451259986}
   healthManager: {fileID: 5963780516822237992}
+  isDying: 0
   enemyData:
     id: 0
     name: 
@@ -510,11 +512,11 @@ MonoBehaviour:
         Show Warning Elite Attack","Instant":true,"BossControllerbossController":0,"BooleanisShow":true},{"Type":"ActionTriggerWarningEliteVfxWithName","NodeData":{"Offset":"(-498.7113,343.72168)","Comment":"xuat
         hien 1 lan,Anim warning Elite"},"ID":11,"Name":"Action Trigger Warning Elite
         Vfx With Name","Instant":true,"BossControllerbossController":1,"StringnameAnim":"VFX_Warning_Elite","BooleanloopAnim":false,"SingletimeScaleAnim":1},{"Type":"BehaviorDesigner.Runtime.Tasks.Parallel","NodeData":{"Offset":"(-212.410309,252.248566)"},"ID":12,"Name":"Parallel","Instant":true,"AbortTypeabortType":"None","Children":[{"Type":"ActionTriggerWarningEliteVfxWithName","NodeData":{"Offset":"(-71.6176758,235.0683)","Comment":"Pre
-        c\u1ee7a vfx"},"ID":13,"Name":"Action Trigger Warning Elite Vfx With Name","Instant":true,"BossControllerbossController":2,"StringnameAnim":"Pre_Vfx_Elite-Gun2","BooleanloopAnim":false,"SingletimeScaleAnim":0.65},{"Type":"ActionChangeAnim","NodeData":{"Offset":"(169.134888,244.11232)","Comment":"PreAttack
+        c\u1ee7a vfx"},"ID":13,"Name":"Action Trigger Warning Elite Vfx With Name","Instant":true,"BossControllerbossController":2,"StringnameAnim":"Pre_Vfx_Elite-Gun","BooleanloopAnim":false,"SingletimeScaleAnim":0.65},{"Type":"ActionChangeAnim","NodeData":{"Offset":"(169.134888,244.11232)","Comment":"PreAttack
         cua Elite"},"ID":14,"Name":"Action Change Anim","Instant":true,"BossControllerbossController":3,"SkeletonAnimationskeletonAnimation":4,"Booleanloop":false,"StringanimName":"Pre_Attack","StringanimNameNext":"Idle_Attack","SingletimeScale":1,"SharedIntphaseId":{"Type":"BehaviorDesigner.Runtime.SharedInt","Name":null,"Int32mValue":0}}]},{"Type":"ActionTriggerWarningEliteVfxWithName","NodeData":{"Offset":"(-3.08165741,233.979736)"},"ID":15,"Name":"Action
-        Trigger Warning Elite Vfx With Name","Instant":true,"StringnameAnim":"Loop_Vfx_Elite-Gun2","BooleanloopAnim":true,"SingletimeScaleAnim":1},{"Type":"BehaviorDesigner.Runtime.Tasks.Parallel","NodeData":{"Offset":"(328.9646,125.253906)"},"ID":16,"Name":"Parallel","Instant":true,"AbortTypeabortType":"None","Children":[{"Type":"ActionShowSparkEliteVfx","NodeData":{"Offset":"(-102.74855,205.555542)","Comment":"Show
+        Trigger Warning Elite Vfx With Name","Instant":true,"StringnameAnim":"Loop_Vfx_Elite-Gun","BooleanloopAnim":true,"SingletimeScaleAnim":1},{"Type":"BehaviorDesigner.Runtime.Tasks.Parallel","NodeData":{"Offset":"(328.9646,125.253906)"},"ID":16,"Name":"Parallel","Instant":true,"AbortTypeabortType":"None","Children":[{"Type":"ActionShowSparkEliteVfx","NodeData":{"Offset":"(-102.74855,205.555542)","Comment":"Show
         Spark"},"ID":17,"Name":"Action Show Spark Elite Vfx","Instant":true,"BossControllerbossController":5},{"Type":"RunAnimationAction","NodeData":{"Offset":"(100,150)"},"ID":18,"Name":"Run
-        Animation Action","Instant":true,"BossControllerbossController":6,"SkeletonAnimationskeletonAnimation":7,"StringanimName":"Attack","StringanimNameNext":"Idle","SingletimeScale":1,"StringeventShoot":"Shoot","Singleduration":1,"Booleanloop":false,"BooleanwaitDurationEnd":false,"BooleanhasAimingPhase":false,"BooleandisableIdle":false,"SharedFloatatkDuration":{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":null,"SinglemValue":0},"SharedIntphaseId":{"Type":"BehaviorDesigner.Runtime.SharedInt","Name":null,"Int32mValue":0},"SharedBoolshooting":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":null,"BooleanmValue":false}}]},{"Type":"ActionShowWarningEliteAttack","NodeData":{"Offset":"(726.8418,249.7002)","Comment":"Hide"},"ID":19,"Name":"Action
+        Animation Action","Instant":true,"BossControllerbossController":6,"SkeletonAnimationskeletonAnimation":7,"StringanimName":"Attack","StringanimNameNext":"Idle","SingletimeScale":1,"StringeventShoot":"Shoot","Singleduration":1,"Booleanloop":false,"BooleanwaitDurationEnd":false,"BooleanhasAimingPhase":false,"BooleandisableIdle":false,"SharedFloatatkDuration":{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":null,"SinglemValue":0},"SharedIntphaseId":{"Type":"BehaviorDesigner.Runtime.SharedInt","Name":null,"Int32mValue":0},"SharedBoolshooting":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":null,"BooleanmValue":false},"BooleanshotToPos":false,"SharedVector2targetShotPos":{"Type":"BehaviorDesigner.Runtime.SharedVector2","Name":null,"Vector2mValue":"(0,0)"}}]},{"Type":"ActionShowWarningEliteAttack","NodeData":{"Offset":"(726.8418,249.7002)","Comment":"Hide"},"ID":19,"Name":"Action
         Show Warning Elite Attack","Instant":true,"BossControllerbossController":8,"BooleanisShow":false},{"Type":"ActionChangeAnim","NodeData":{"Offset":"(925.1949,183.975876)","Comment":"Fly(Idle)"},"ID":20,"Name":"Action
         Change Anim","Instant":true,"BossControllerbossController":9,"SkeletonAnimationskeletonAnimation":10,"Booleanloop":true,"StringanimName":"Fly","SingletimeScale":1,"SharedIntphaseId":{"Type":"BehaviorDesigner.Runtime.SharedInt","Name":null,"Int32mValue":0}}]}]},{"Type":"ActionChangeAnim","NodeData":{"Offset":"(382.580719,173.5478)","Comment":"Fly(Idle)"},"ID":21,"Name":"Action
         Change Anim","Instant":true,"BossControllerbossController":11,"SkeletonAnimationskeletonAnimation":12,"Booleanloop":true,"StringanimName":"Fly","SingletimeScale":1,"SharedIntphaseId":{"Type":"BehaviorDesigner.Runtime.SharedInt","Name":null,"Int32mValue":0}}]},"Variables":[{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"canMove","IsShared":true,"BooleanmValue":false},{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"isMoving","IsShared":true,"BooleanmValue":false},{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"Dead","IsShared":true,"BooleanmValue":false}]}'
@@ -692,6 +694,7 @@ MonoBehaviour:
   healthManager: {fileID: 5963780516822237992}
   charStats: {fileID: -42122192451259986}
   damageEffectManager: {fileID: -4491103387730442036}
+  effectReceiver: {fileID: 0}
 --- !u!114 &-4491103387730442036
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -721,12 +724,32 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 17077f0ceff1a1d489298bca73fa5186, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  immortalManager: {fileID: 0}
+  flickerManager: {fileID: 0}
   configuration:
     maxHealth: 0
     startingHealth: 0
     alignment:
       unityObjectReference: {fileID: 0}
     currentHealth: 0
+--- !u!114 &4810172650092704633
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6027847350399877346}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d0ec2b312d49e1408aaaa188b926994, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  excludeEffects: 
+  effectInstances: []
+  target: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &6167134360576782144
 GameObject:
   m_ObjectHideFlags: 0
@@ -783,6 +806,7 @@ MonoBehaviour:
   _ShotList:
   - _ShotObj: {fileID: 7849589573831201040}
     _AfterDelay: 1.5
+    isEnable: 1
   weight: 0
   phase: 0
   atkParternId: 0
@@ -813,12 +837,18 @@ MonoBehaviour:
       laserSweapEndAngle: 15
     hpMul: 0
     dmgMul: 0
+    disable: 0
   allowShot: 0
+  alwaysShot: 0
   isEnemy: 0
+  isCalculateDamage: 0
   power: 0
   owner: {fileID: -42122192451259986}
+  multiDamage: 1
+  stateMachine: {fileID: 0}
   muzzleVfx: {fileID: 0}
   muzzleSpawnPos: {fileID: 0}
+  gizmoDirection: 0
 --- !u!114 &8964104676776243353
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -917,9 +947,12 @@ MonoBehaviour:
       laserSweapEndAngle: 15
     hpMul: 0
     dmgMul: 0
+    disable: 0
   countShot: 0
   damage: 0
+  multiDamage: 1
   aimingLine: {fileID: 0}
+  bulletAlignShot: 0
   _Angle: 180
   _BetweenDelay: 0.1
 --- !u!1001 &1187101019049506672
@@ -991,6 +1024,14 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 6167134360560003307}
     m_Modifications:
+    - target: {fileID: 939094278306511139, guid: d05b79a988162f54e912a364bee5e2fc, type: 3}
+      propertyPath: vfxLoop
+      value: Loop_Vfx_Elite-Gun
+      objectReference: {fileID: 0}
+    - target: {fileID: 939094278306511139, guid: d05b79a988162f54e912a364bee5e2fc, type: 3}
+      propertyPath: vfxPreAttack
+      value: Pre_Vfx_Elite-Gun
+      objectReference: {fileID: 0}
     - target: {fileID: 8352602679635339409, guid: d05b79a988162f54e912a364bee5e2fc, type: 3}
       propertyPath: m_Name
       value: WarningEliteShoot
@@ -1006,6 +1047,10 @@ PrefabInstance:
     - target: {fileID: 8352602679635339411, guid: d05b79a988162f54e912a364bee5e2fc, type: 3}
       propertyPath: m_SortingOrder
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8352602679635339411, guid: d05b79a988162f54e912a364bee5e2fc, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8352602679635339421, guid: d05b79a988162f54e912a364bee5e2fc, type: 3}
       propertyPath: m_RootOrder
@@ -1123,6 +1168,10 @@ PrefabInstance:
     - target: {fileID: 6097444654156268652, guid: 17fbea02829b3b04495f767970b053ba, type: 3}
       propertyPath: m_Mesh
       value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6097444654156268653, guid: 17fbea02829b3b04495f767970b053ba, type: 3}
+      propertyPath: m_Materials.Array.size
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6097444654156268655, guid: 17fbea02829b3b04495f767970b053ba, type: 3}
       propertyPath: m_Name

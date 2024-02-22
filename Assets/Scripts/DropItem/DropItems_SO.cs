@@ -12,7 +12,7 @@ using UnityEditor;
 [CreateAssetMenu(fileName = "DropItemsList", menuName = "Game02/DropItems", order = 1)]
 public class DropItems_SO : BaseListGameData<DropItem>
 {
-    [ListDrawerSettings(ShowIndexLabels = true, ListElementLabelName = "Label")]
+    [ListDrawerSettings(ShowIndexLabels = true, ListElementLabelName = "item")]
     public List<DropItem> listDropItems;
 
 

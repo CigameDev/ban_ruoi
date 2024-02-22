@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f891a79bd2241848b313fc0bc3566af, type: 3}
+  m_Name: DropItemMissile
+  m_EditorClassIdentifier: 
+  ID: 
+  Names:
+  - state: Default
+    value: Minor HP
+  Descriptions:
+  - state: Default
+    value: Restore alot HP
+  Icons:
+  - state: Default
+    value: {fileID: 21300000, guid: b54fdb4735b4f954ab3f9d61ba505bfb, type: 3}
+  Models:
+  - state: Default
+    value: {fileID: 0}
+  category: {fileID: 11400000, guid: d9438cfc4a2516e4a9c8669bb3fe56a9, type: 2}
+  singleton: 0
+  isStackable: 0
+  effectController:
+    rid: 745296716395971115
+  references:
+    version: 2
+    RefIds:
+    - rid: 745296716395971115
+      type: {class: EffectDropItem, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        effect: 0
+        channel: 2
+        duration: 0
+        statModifiers: []
+        dropItemPrefab: {fileID: 5163629503613548609, guid: b82e3dbe53b865146bbeefa1d8ad7676, type: 3}
