@@ -13,7 +13,7 @@ using SpaceShip.SO_Data;
 
 namespace SpaceShip.UI
 {
-    public class CardSelectEvo : PopupBase
+    public class CardSelectEvo : PopupBase 
     {
         [SerializeField] List<CardItem> cardItems;
 
