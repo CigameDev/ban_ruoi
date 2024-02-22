@@ -49,7 +49,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
 
     private List<AbilityItem> poolMedium = new();
 
-    private List<AbilityItem> poolHigh = new();
+    private List<AbilityItem> poolHigh = new(); 
 
     private List<AbilityItem> poolHighest = new();
 
