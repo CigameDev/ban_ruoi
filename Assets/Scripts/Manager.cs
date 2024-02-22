@@ -63,7 +63,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
 
     private List<AbilityItem> shooterAbilitiesOwned = new();
     public List<AbilityItem> ShooterAbilitiesOwned => shooterAbilitiesOwned;
-
+     
     private List<AbilityItem> passiveAbilitiesOwned = new();
 
     public List<AbilityItem> PassiveAbilitiesOwned => passiveAbilitiesOwned;
