@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "ValueConfigRandomAbility", menuName = "ScriptableObjects/ValueConfigRandomAbility")]
-public class ValueConfigRandomAbility : ScriptableObject
+public class ValueConfigRandomAbility : ScriptableObject  
 {
     public List<float> Values;
 
