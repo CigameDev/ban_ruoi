@@ -39,7 +39,7 @@ public class CardPanel : PopupBase
     [SerializeField] LocalizationParamsManager paramsI2DesToolTip;
 
     [SerializeField] List<Image> listIconAtkOwned;
-
+     
     [SerializeField] List<Image> listIconPassiveOwned;
 
     private List<ICardData> threeAbilities = new();
