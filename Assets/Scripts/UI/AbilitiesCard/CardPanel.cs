@@ -10,7 +10,7 @@ using Game02ToolEditor;
 using I2.Loc;
 using Sirenix.Serialization;
 
-public class CardPanel : PopupBase
+public class CardPanel : PopupBase 
 {
     [SerializeField] List<CardItem> cardItems;
 
