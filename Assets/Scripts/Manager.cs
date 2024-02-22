@@ -24,7 +24,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
 
     public bool isEndGame;
 
-    [Header("Ability Categories")] [SerializeField]
+    [Header("Ability Categories")] [SerializeField] 
     private CategoryPowerUp powerUpCategory;
 
     [SerializeField] private WeaponEffectManager weaponEffectManager;
