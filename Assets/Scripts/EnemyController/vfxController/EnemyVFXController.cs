@@ -36,14 +36,14 @@ public class EnemyVFXController : MonoBehaviour
     {
         if (damageEffectManager != null && damageEffectManager.enabled)
         {
-            damageEffectManager.actionOnCorrosive += OnCorrosive;
+            /*damageEffectManager.actionOnCorrosive += OnCorrosive;
             damageEffectManager.actionEndCorrosive += EndCorrosive;
             damageEffectManager.actionOnRadiant += OnRadiant;
             damageEffectManager.actionEndRadiant += EndRadiant;
             damageEffectManager.actionOnFrozen += OnFrozen;
             damageEffectManager.actionOnUnFrozen += OnUnFrozen;
             damageEffectManager.actionOnDisarm += OnDisarm;
-            damageEffectManager.actionRemoveDisarm += OnRemoveDisarm;
+            damageEffectManager.actionRemoveDisarm += OnRemoveDisarm;*/
         }
         characterEvents.actionDied += DisableVFX;
         characterEvents.actionDied += OnDied;

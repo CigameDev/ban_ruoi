@@ -363,6 +363,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   hitColorOne: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   hitColorTwo: {r: 0.9843137, g: 0.5882353, b: 0.37254903, a: 0.8}
+  isSpecial: 0
   hitDuration: 4
   coolDownDuration: 10
   defaultMaterial: {fileID: 2100000, guid: c78001b0bc97b8e4aba3a5c0db133129, type: 2}
@@ -642,6 +643,7 @@ GameObject:
   - component: {fileID: 2585071733745373823}
   - component: {fileID: 208363508462943954}
   - component: {fileID: 2817873578113294696}
+  - component: {fileID: -1631409114519238168}
   m_Layer: 0
   m_Name: MB_001
   m_TagString: Enemy
@@ -712,6 +714,8 @@ MonoBehaviour:
   isEliteEnemy: 0
   powerVfx: {fileID: 0}
   boxShootSkill13_MB002: {fileID: 0}
+  warningAttackElite: {fileID: 0}
+  sparkVfxElite: {fileID: 0}
 --- !u!114 &6782165374491889331
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -823,6 +827,7 @@ MonoBehaviour:
   damageEffectManager: {fileID: 2585071733745373823}
   characterStats: {fileID: 7081197701466640009}
   healthManager: {fileID: 4707437063146255914}
+  isDying: 0
   enemyData:
     id: 0
     name: 
@@ -1106,6 +1111,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 17077f0ceff1a1d489298bca73fa5186, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  immortalManager: {fileID: 0}
+  flickerManager: {fileID: 0}
   configuration:
     maxHealth: 0
     startingHealth: 0
@@ -1144,6 +1151,7 @@ MonoBehaviour:
   healthManager: {fileID: 4707437063146255914}
   charStats: {fileID: 7081197701466640009}
   damageEffectManager: {fileID: 2585071733745373823}
+  effectReceiver: {fileID: 0}
 --- !u!114 &2817873578113294696
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1161,6 +1169,24 @@ MonoBehaviour:
   damageEffectManager: {fileID: 2585071733745373823}
   enemyVfxSO: {fileID: 11400000, guid: 1ccb91590edeb154c9016e0adca04ecf, type: 2}
   objectPool: {fileID: 0}
+--- !u!114 &-1631409114519238168
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1790484075533382497}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d0ec2b312d49e1408aaaa188b926994, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  excludeEffects: 02000000
+  effectInstances: []
+  target: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &1790484075533382507
 GameObject:
   m_ObjectHideFlags: 0
@@ -2352,6 +2378,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   hitColorOne: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   hitColorTwo: {r: 0.9843137, g: 0.5882353, b: 0.37254903, a: 0.8}
+  isSpecial: 0
   hitDuration: 4
   coolDownDuration: 10
   defaultMaterial: {fileID: 2100000, guid: c78001b0bc97b8e4aba3a5c0db133129, type: 2}
@@ -2433,6 +2460,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   hitColorOne: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   hitColorTwo: {r: 0.9843138, g: 0.5882353, b: 0.37254903, a: 0.8}
+  isSpecial: 0
   hitDuration: 4
   coolDownDuration: 10
   defaultMaterial: {fileID: 2100000, guid: c78001b0bc97b8e4aba3a5c0db133129, type: 2}

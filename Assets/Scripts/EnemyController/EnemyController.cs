@@ -409,10 +409,11 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 		}
 		else
 		{
-			if (Random.Range(0f, 1f) < Manager.Instance.gamePlayConfig.rateDrop)
+			/*if (Random.Range(0f, 1f) < Manager.Instance.gamePlayConfig.rateDrop)
 			{
-				SpawnItem();
-			}
+				
+			}*/
+			SpawnItem();
 		}
 	
 		isDying = true;
@@ -566,6 +567,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 	private void SpawnItem()
 	{
 		//Manager.Instance.gamePlayConfig.prefabItem.Spawn(null,transform.position);	
+		DropItemManager.Instance.SpawnItem(enemyData, transform.position);
 	}
 
 	public IEnumerator Move()
@@ -1214,6 +1216,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 	private void UnFrozen(CharacterStatComponent source)
     {
 		if (isBoss) return;
+		ChangeState(EnemyStates.Idle);
 		DOTween.To(() => doPathTween.timeScale, x => doPathTween.timeScale = x, 1f, 0);
 		
         switch (prevEnemyState)
@@ -1264,13 +1267,16 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 				
 				break;
 			case EnemyStates.Atk:
-				Attack(curAttackPartern);
+				if(curAttackPartern != null) Attack(curAttackPartern);
 				break;
 			case EnemyStates.Idle:
 				ChangeState(EnemyStates.Idle);
 				break;
-        }
-		DamageAfterFreeze(source);
+			default:
+				ChangeState(EnemyStates.Idle);
+				break;
+		}
+		//DamageAfterFreeze(source);
 	}
 
 	private void DamageAfterFreeze(CharacterStatComponent source)

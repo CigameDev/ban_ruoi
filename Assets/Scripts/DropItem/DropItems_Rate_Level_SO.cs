@@ -12,12 +12,12 @@ using UnityEditor;
 [CreateAssetMenu(fileName = "DropItemsRateByLevel", menuName = "Game02/DropItemsRateByLevel", order = 1)]
 public class DropItems_Rate_Level_SO : BaseListGameData<DropItemRateByLevel>
 {
-    [ListDrawerSettings(ShowIndexLabels = true, ListElementLabelName = "Label")]
-    public List<DropItemRateByLevel> listDropItems;
+    [ListDrawerSettings(ShowIndexLabels = true, ListElementLabelName = "name")]
+    public List<DropItemRateByLevel> listItemRateByLevel;
 
 
 #if UNITY_EDITOR
-    protected override List<DropItemRateByLevel> Data => listDropItems;
+    protected override List<DropItemRateByLevel> Data => listItemRateByLevel;
 
 #endif
 }

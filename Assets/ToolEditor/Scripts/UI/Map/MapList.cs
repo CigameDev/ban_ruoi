@@ -1,3 +1,4 @@
+using Game02ToolEditor.Wave;
 using Sirenix.Serialization;
 using System.Collections;
 using System.Collections.Generic;
@@ -29,6 +30,10 @@ namespace Game02ToolEditor
         IEnumerator WaitMapLoaded()
         {
             yield return new WaitUntil(() => { return MapManager.Instance.GetMaps() != null; });
+            if(WaveManager.Instance != null)
+            {
+                yield return new WaitUntil(() => { return WaveManager.Instance._waves != null; });
+            }
             _maps = MapManager.Instance.GetMaps();
             UpdateUI(_maps);
         }
@@ -84,7 +89,8 @@ namespace Game02ToolEditor
         public void DuplicateMap(MapData sampleMapData)
         {
             var lastId = !string.IsNullOrEmpty(_maps.curMapId.ToString()) ? _maps.curMapId : -1;
-            var map = new MapData(++lastId, (List<int>)SerializationUtility.CreateCopy(sampleMapData.waveIds));
+            var newListIds = WaveManager.Instance.DuplicateAllWaves((List<int>)SerializationUtility.CreateCopy(sampleMapData.waveIds));
+            var map = new MapData(++lastId, newListIds);
             var mapItemObj = Instantiate(mapItemPrefab, mapContainer);
             mapItemObj.gameObject.SetActive(true);
             mapItemObj.transform.SetSiblingIndex(0);

@@ -19236,8 +19236,8 @@ TrailRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 1046660755
+  m_SortingLayer: 3
   m_SortingOrder: 0
   m_Time: 0.3
   m_Parameters:
@@ -19375,8 +19375,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 66940185
-  m_SortingLayer: 9
+  m_SortingLayerID: 1046660755
+  m_SortingLayer: 3
   m_SortingOrder: 2
   m_Sprite: {fileID: 21300000, guid: 40c01e88abe52104196e66b27551e5de, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -29187,8 +29187,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 66940185
-  m_SortingLayer: 9
+  m_SortingLayerID: 1046660755
+  m_SortingLayer: 3
   m_SortingOrder: 3
   m_Sprite: {fileID: 21300000, guid: c924730c8ce933c4585ead9fcfc4be6e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -29279,8 +29279,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 66940185
-  m_SortingLayer: 9
+  m_SortingLayerID: 1046660755
+  m_SortingLayer: 3
   m_SortingOrder: 4
   m_Sprite: {fileID: 21300000, guid: 657295ccdd5c2be4db60b04333dcb4f4, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -29325,9 +29325,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fde5935bbea42bc4394e8f3a3a134894, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  mainBullet: {fileID: 0}
+  allowRecycle: 1
   dmgMultiply: 1
   power: 0
   owner: {fileID: 0}
+  bulletLife: 1
+  noLife: 0
+  stateMachine: {fileID: 0}
+  isDamageOverTime: 0
+  dotDamageDelay: 0.5
+  singleTarget: 0
   trail: {fileID: 0}
   trails: []
   Left: 0

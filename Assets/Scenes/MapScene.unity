@@ -376,6 +376,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad9bd55f20870464e82d664c86e881f4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  NumberMap: 0
 --- !u!4 &287557102
 Transform:
   m_ObjectHideFlags: 0
@@ -1275,6 +1276,73 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 988754203}
   m_CullTransparentMesh: 1
+--- !u!1 &999387901
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 999387903}
+  - component: {fileID: 999387902}
+  m_Layer: 0
+  m_Name: WaveManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &999387902
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 999387901}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b205bc322674eda4ba451d7a1591eeaa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isTrap: 0
+  previewPathPanel: {fileID: 0}
+  listPath: {fileID: 0}
+  listFormation: {fileID: 0}
+  formationPanel: {fileID: 0}
+  atkParternPanel: {fileID: 0}
+  btnSave: {fileID: 0}
+  inputWaveGroupId: {fileID: 0}
+  inputTimeShift: {fileID: 0}
+  toggleSelfDestroy: {fileID: 0}
+  toggleIsPre: {fileID: 0}
+  inputReinforcement: {fileID: 0}
+  inputReinforcementTime: {fileID: 0}
+  toggleMovingHorizontal: {fileID: 0}
+  toggleMovingVertical: {fileID: 0}
+  dropdownEasing: {fileID: 0}
+  previewPanel: {fileID: 0}
+  btnBack: {fileID: 0}
+  isEditScene: 1
+  btnPreview: {fileID: 0}
+  btnHideUI: {fileID: 0}
+  btnNext: {fileID: 0}
+  btnPrev: {fileID: 0}
+--- !u!4 &999387903
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 999387901}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 4
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1009889909
 GameObject:
   m_ObjectHideFlags: 0

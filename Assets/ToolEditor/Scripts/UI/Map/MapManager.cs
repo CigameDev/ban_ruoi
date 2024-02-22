@@ -202,6 +202,11 @@ namespace Game02ToolEditor
             return _maps.curWaveId;
         }
 
+        public void UpdateCurWaveId(int newId)
+        {
+            _maps.curWaveId = newId;
+        }
+
         public int GetCurrentMapIndex()
         {
             var findIndex = _maps.maps.FindIndex(m => m.id == _mapData.id);

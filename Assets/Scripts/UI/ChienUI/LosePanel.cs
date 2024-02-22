@@ -7,7 +7,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 
-public class LosePanel : PopupBase
+public class LosePanel : ViewBase
 {
     [SerializeField] Button continueButton;
     [SerializeField] TextMeshProUGUI waveText;
@@ -16,13 +16,21 @@ public class LosePanel : PopupBase
     [SerializeField] Image fillImageLevel;
     
     [SerializeField] PlayerDataVariable playerDataVariable;
- 
+
+    private bool initialized = false;
     private void OnEnable()
     {
+        if(!initialized)
+        {
+            initialized = true;
+            return;
+        }    
         playerDataVariable.ClearSaveGame();
         SetLevelText();
         SetWavetext();
         SetChapterText();
+        UIManager.Instance.SetPlayerControll(false);
+
     }
     private void Start()
     {
@@ -47,12 +55,21 @@ public class LosePanel : PopupBase
 
     private void SetWavetext()
     {
-        waveText.text = "Wave\n" + GameManager.Instance.countWavePass;
+        waveText.text = $"Wave\n{Manager.Instance.saveData.waveId}";
     }    
 
     private void SetChapterText()
     {
-        chapterText.text = "CHAPTER " + DataPlayer.alldata.mapCurrent;
-    }    
+        chapterText.text = $"CHAPTER {DataPlayer.alldata.mapCurrent}";
+    }
 
+    public override void OnStartShow()
+    {
+        base.OnStartShow();
+        //playerDataVariable.ClearSaveGame();
+
+        //SetLevelText();
+        //SetWavetext();
+        //SetChapterText();
+    }
 }

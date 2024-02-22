@@ -85,6 +85,9 @@ public class LaserBeam : MonoBehaviour
     public Transform lengthLaserCtrl;
 
     public bool hasAimingPhase;
+
+    public EffectItem effectItem;
+
     private void Start()
     {
         AppySettings();

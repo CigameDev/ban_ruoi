@@ -66,14 +66,14 @@ public class DamageEffectManager : MonoBehaviour
     public virtual void TakeRadiantEffect(CharacterStatComponent source)
     {
         currentEffects.Add(WeaponEffect.Radiant);
-        StartCoroutine(DamageOverTime(source, WeaponEffect.Radiant));
+        //StartCoroutine(DamageOverTime(source, WeaponEffect.Radiant));
     }
 
     public virtual void TakeCorrosiveEffect(CharacterStatComponent source)
     {
         if (!gameObject.activeSelf) return;
         currentEffects.Add(WeaponEffect.Corrosive);
-        StartCoroutine(DamageOverTime(source, WeaponEffect.Corrosive));
+        //StartCoroutine(DamageOverTime(source, WeaponEffect.Corrosive));
     }
 
     public virtual void TakeFrozenEffect(CharacterStatComponent source)

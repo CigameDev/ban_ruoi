@@ -129,7 +129,7 @@ public class CharacterStatComponent : MonoBehaviour
 
     public virtual void EventTriggered(ActionCanSub actionTrigger)
     {
-        if (listApplyBuffs.ContainsKey((int)actionTrigger))
+        /*if (listApplyBuffs.ContainsKey((int)actionTrigger))
         {
             var buff = listApplyBuffs[(int)actionTrigger];
             if (!buff.canStacked)
@@ -143,7 +143,7 @@ public class CharacterStatComponent : MonoBehaviour
         if (listRemoveBuffs.ContainsKey((int)actionTrigger))
         {
             RemoveBuff(listRemoveBuffs[(int)actionTrigger].statModifiers);
-        }
+        }*/
     }
 
     private void CheckForRemove(ScriptableBuff buff)

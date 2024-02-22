@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8627228401265986303}
+  - component: {fileID: 3580174543900559056}
   m_Layer: 0
   m_Name: DropItemManager
   m_TagString: Untagged
@@ -31,6 +32,21 @@ Transform:
   m_Father: {fileID: 8048374757074931280}
   m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3580174543900559056
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1304490917346873131}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a13f7d8940a2a34c9cdc41687eea961, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  dropItems_SO: {fileID: 11400000, guid: 38dfcf27e3e3a7041b6d680eb6c4a888, type: 2}
+  dropItems_Rate_Level_SO: {fileID: 11400000, guid: 5430863919ec89241a39170841d86226, type: 2}
+  itemDropPrefab: {fileID: 7645336600182568344, guid: ffd2caf174ffbf94bbad506de0832a12, type: 3}
 --- !u!1 &8048374756991045141
 GameObject:
   m_ObjectHideFlags: 0
@@ -149,6 +165,7 @@ MonoBehaviour:
   iconMoveToPlane: {fileID: 0}
   clearImage: {fileID: 0}
   warningPanel: {fileID: 0}
+  cheatPanel: {fileID: 0}
 --- !u!114 &8048374799655505918
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -294,6 +311,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e87bd6226aa6ea446a800dbe32e8e29b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  listBGSO: {fileID: 0}
   _transformPlayer: {fileID: 0}
   screenPosYMax: 0
   screenPosXMax: 0

@@ -19,6 +19,7 @@ GameObject:
   - component: {fileID: 5605706892703467360}
   - component: {fileID: 3974336159819978814}
   - component: {fileID: 176932140817007417}
+  - component: {fileID: 135675869169934205}
   m_Layer: 10
   m_Name: minion
   m_TagString: Enemy
@@ -161,6 +162,7 @@ MonoBehaviour:
   damageEffectManager: {fileID: 2352416063387637772}
   characterStats: {fileID: 5605706892703467360}
   healthManager: {fileID: 6761701084437995360}
+  isDying: 0
   enemyData:
     id: 0
     name: 
@@ -225,6 +227,7 @@ MonoBehaviour:
   beenStruck: {fileID: 2060623958462115920, guid: 114e5d7176a76a24cbf4ee777b7b4065, type: 3}
   currentEffects: 
   isFrozen: 0
+  isDisarm: 0
 --- !u!114 &6761701084437995360
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -237,6 +240,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 17077f0ceff1a1d489298bca73fa5186, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  immortalManager: {fileID: 0}
+  flickerManager: {fileID: 0}
   configuration:
     maxHealth: 0
     startingHealth: 0
@@ -317,6 +322,25 @@ MonoBehaviour:
   healthManager: {fileID: 6761701084437995360}
   charStats: {fileID: 5605706892703467360}
   damageEffectManager: {fileID: 2352416063387637772}
+  effectReceiver: {fileID: 0}
+--- !u!114 &135675869169934205
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1790484075533382442}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d0ec2b312d49e1408aaaa188b926994, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  excludeEffects: 
+  effectInstances: []
+  target: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &7785867276434954799
 GameObject:
   m_ObjectHideFlags: 0

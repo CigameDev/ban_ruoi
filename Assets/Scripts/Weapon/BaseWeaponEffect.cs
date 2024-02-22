@@ -1,3 +1,4 @@
+using SpaceShip.Core;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -5,6 +6,7 @@ using UnityEngine;
 public class BaseWeaponEffect : MonoBehaviour, IDamager
 {
     public WeaponEffect weaponEffect;
+    public EffectItem effectItem;
     public float _Power;
     public CharacterStatComponent owner;
     public CharacterStatComponent weaponStats;

@@ -96,9 +96,6 @@ namespace SpaceShip.Core
                         yield return StartCoroutine(UbhUtil.WaitForSeconds(delay));
                     }
 
-                    Debug.Log($"Spawn Wave {i}");
-
-
                     var camSize = Camera.main.orthographicSize;
                     var dimHeightHalf = camSize;
                     var dimWidthHalf = Camera.main.aspect * dimHeightHalf;

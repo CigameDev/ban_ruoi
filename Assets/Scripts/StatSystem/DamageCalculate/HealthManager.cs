@@ -91,7 +91,8 @@ public class HealthManager : MonoBehaviour
 				}	
 			}	
 		}
-		
+
+
 		HealthChangeInfo info;
 		configuration.TakeDamage(damageValue, alignment, out info);
 		hit?.Invoke(damageResult);

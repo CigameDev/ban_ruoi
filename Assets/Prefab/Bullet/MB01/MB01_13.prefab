@@ -148,15 +148,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 79b48e861d1e9744398da01504706bf1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  mainBullet: {fileID: 0}
+  allowRecycle: 1
   dmgMultiply: 1
   power: 0
   owner: {fileID: 0}
+  bulletLife: 1
+  noLife: 0
+  stateMachine: {fileID: 0}
+  isDamageOverTime: 0
+  dotDamageDelay: 0.5
+  singleTarget: 0
   trail: {fileID: 0}
   trails: []
   oppositePos: 1
   isEnemyMissle: 1
   speedPhase1: 1
   speedAfterLock: 15
+  findTargetDelay: 3
   particle: {fileID: 0}
 --- !u!114 &1759233063224965134
 MonoBehaviour:
@@ -171,6 +180,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   weaponEffect: 0
+  effectItem: {fileID: 0}
   _Power: 1
   owner: {fileID: 0}
   weaponStats: {fileID: 0}

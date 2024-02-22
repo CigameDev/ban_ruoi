@@ -10,15 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2f891a79bd2241848b313fc0bc3566af, type: 3}
-  m_Name: MinorHP
+  m_Name: DropItemMiniHP
   m_EditorClassIdentifier: 
   ID: 
   Names:
   - state: Default
-    value: Minor HP
+    value: Mini HP
   Descriptions:
   - state: Default
-    value: Restore alot HP
+    value: Restore some HP
   Icons:
   - state: Default
     value: {fileID: 21300000, guid: 451e6156d07a4e96b0bf95a2e6be4975, type: 3}
@@ -26,16 +26,21 @@ MonoBehaviour:
   - state: Default
     value: {fileID: 0}
   category: {fileID: 11400000, guid: d9438cfc4a2516e4a9c8669bb3fe56a9, type: 2}
+  singleton: 0
+  isStackable: 0
   effectController:
-    rid: 4101605595481899009
+    rid: 745296716395971118
   references:
     version: 2
     RefIds:
-    - rid: 4101605595481899009
-      type: {class: EffectModifyPlaneStats, ns: SpaceShip.Core, asm: Assembly-CSharp}
+    - rid: 745296716395971118
+      type: {class: EffectDropItem, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
-        targetStats: 29
-        listStatModifiers:
+        effect: 0
+        channel: 0
+        duration: 0
+        statModifiers:
         - statType: 29
-          Value: 0.35
-          Type: 200
+          Value: 0.1
+          Type: 100
+        dropItemPrefab: {fileID: 4683508347535273934, guid: ca4aba18340303a479ecfb7d572a2827, type: 3}
