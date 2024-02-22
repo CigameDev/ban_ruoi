@@ -22,6 +22,7 @@ namespace SpaceShip.Core
 
         IShotBulletCtrl Clone();
         void OnBeforeSpawnBullet(int indexBullet);
+        void OnGetBulletDone(UbhBullet bullet, int i);
     }
 
     /// <summary>
@@ -80,6 +81,11 @@ namespace SpaceShip.Core
         }
 
         public virtual void OnBeforeSpawnBullet(int indexBullet)
+        {
+            
+        }
+
+        public virtual void OnGetBulletDone(UbhBullet bullet, int i)
         {
             
         }

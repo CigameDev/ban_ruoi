@@ -98,7 +98,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   skeletonDataAsset: {fileID: 11400000, guid: d840ae267aa901a4b84290297ed32830, type: 2}
-  initialSkinName: 
+  initialSkinName: Skin_Base
   fixPrefabOverrideViaMeshFilter: 2
   initialFlipX: 0
   initialFlipY: 0
@@ -3064,6 +3064,7 @@ MonoBehaviour:
   warmupTime: 0
   lengthLaserCtrl: {fileID: 0}
   hasAimingPhase: 0
+  effectItem: {fileID: 0}
   OnStopLaser:
     m_PersistentCalls:
       m_Calls: []
@@ -3221,6 +3222,13 @@ MonoBehaviour:
   singleTarget: 0
   trail: {fileID: 0}
   trails: []
+  bulletMoveCtrl:
+    rid: -2
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!114 &2382698970349245948
 MonoBehaviour:
   m_ObjectHideFlags: 0

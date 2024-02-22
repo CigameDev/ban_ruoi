@@ -58,13 +58,13 @@ namespace SpaceShip.Core
         {
             foreach (var upgraded in abilityShooterRuntimeController.AbilityShooterController.AbilityUpgrades)
             {
-                if (needExists && upgraded == abilityUpgrade)
+                if (upgraded == abilityUpgrade)
                 {
+                    return needExists == true; //found ability upgrade should eval by need exists
                 }
-                    return true;
             }
 
-            return !needExists;
+            return needExists == false; //not found ability, return true if need exists false
         }
 
         public IConditionAbilityUpgrade Clone()

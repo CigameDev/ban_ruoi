@@ -18,19 +18,19 @@ MonoBehaviour:
   - rid: 6567690154601086977
   abilityName: RocketEvoFinal
   nameCodeI2: RocketEvoFinal
-  description: "T\xEAn l\u1EEDa h\u01B0 v\xF4: m\u1ED7i \u0111\u1EE3t t\xEAn l\u1EEDa
-    th\u1EE9 3 t\xEAn l\u1EEDa bi\u1EBFn th\xE0nh t\xEAn l\u1EEDa h\xECnh c\xE1 m\u1EADp
-    nh\xECn r\u1EA5t h\u1EA7m h\u1ED1 nguy hi\u1EC3m, t\xEAn l\u1EEDa c\xE1 m\u1EADp
-    n\u1ED5 th\xE0nh v\u1EE5 n\u1ED5 t\xEDm v\xE0 t\u1EA1o ra v\xF9ng h\u01B0 v\xF4
-    t\u1EA1i v\u1ECB tr\xED ph\xE1t n\u1ED5, v\xF9ng h\u01B0 v\xF4 khi\u1EBFn k\u1EBB
-    \u0111\u1ECBch \u0111\u1EE9ng \u1EDF tr\xEAn nh\u1EADn X% dmg m\u1ED7i gi\xE2y,
-    v\xF9ng h\u01B0 v\xF4 t\u1ED3n t\u1EA1i X gi\xE2y"
+  description: "M\u1ED7i X gi\xE2y s\u1EBD t\u1EA1o ra \u0111\u1EE3t t\xEAn l\u1EEDa 
+    g\u1ED3m Y qu\u1EA3  t\xEAn l\u1EEDa bay l\xEAn t\u1EEB ph\xEDa sau ng\u01B0\u1EDDi
+    ch\u01A1i v\xE0 bay th\u1EB3ng l\xEAn"
   abilitiParams: []
   references:
     version: 2
     RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
     - rid: 6567690154601086977
       type: {class: AbilityUpgradeAddShotCtrl, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         priority: 4
+        conditionUpgrade:
+          rid: -2
         prefabShooter: {fileID: 3484745227203878477, guid: 2af0e58fe0ebf2240a74794b6cd63dc6, type: 3}

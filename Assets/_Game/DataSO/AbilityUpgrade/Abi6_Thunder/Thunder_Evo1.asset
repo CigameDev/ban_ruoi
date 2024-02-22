@@ -16,17 +16,23 @@ MonoBehaviour:
   imageSprite: {fileID: 21300000, guid: 0c3758bc5d0aa984b987497ebd3e65e5, type: 3}
   upgradeControllers:
   - rid: 3804253240495439876
-  abilityName: Thunder_Evo1
-  nameCodeI2: Thunder_Evo1
-  description: "S\xE9t gi\u1EADt lan th\xEAm 1 muc ti\xEAu"
+  abilityName: Shock link
+  nameCodeI2: Shock link
+  description: "Khi b\u1EAFn tr\xFAng m\u1EE5c ti\xEAu, gi\u1EADt lan sang 1 m\u1EE5c
+    ti\xEAu ng\u1EABu nhi\xEAn kh\xE1c g\xE2y s\xE1t th\u01B0\u01A1ng t\u01B0\u01A1ng
+    \u0111\u01B0\u01A1ng"
   abilitiParams: []
   references:
     version: 2
     RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
     - rid: 3804253240495439876
       type: {class: AbilityUpgradeShooterBulletNumber, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         priority: 3
+        conditionUpgrade:
+          rid: -2
         valueModified:
           priority: 0
           value: 1

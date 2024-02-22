@@ -130,7 +130,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   skeletonDataAsset: {fileID: 11400000, guid: d840ae267aa901a4b84290297ed32830, type: 2}
-  initialSkinName: 
+  initialSkinName: Skin_Base
   fixPrefabOverrideViaMeshFilter: 2
   initialFlipX: 0
   initialFlipY: 0
@@ -2911,13 +2911,24 @@ MonoBehaviour:
   rayDuration: 5
   laserGlow: {fileID: 7565800760147821439}
   launcher: {fileID: 6932688226202394963}
+  laserOn: 0
   power: 0.5
   Eff: {fileID: 0}
   weaponEffect: 0
   owner: {fileID: 0}
   hideLineRenderer: 1
+  isEnemy: 0
+  isPlayer: 0
   laserWidthSize: 0.6
   cooldownHit: 0.5
+  _laserBeam: {fileID: 0}
+  warmupTime: 0
+  lengthLaserCtrl: {fileID: 0}
+  hasAimingPhase: 0
+  effectItem: {fileID: 0}
+  OnStopLaser:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!120 &7565800788132217759
 LineRenderer:
   m_ObjectHideFlags: 0

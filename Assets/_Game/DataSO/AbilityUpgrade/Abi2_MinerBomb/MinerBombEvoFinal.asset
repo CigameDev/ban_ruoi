@@ -18,17 +18,26 @@ MonoBehaviour:
   - rid: 6634784480242434051
   abilityName: Miner bomb Evo Final
   nameCodeI2: Miner bomb Evo Final
-  description: "T\u0103ng s\u1ED1 l\u01B0\u1EE3ng m\xECn"
+  description: "M\xECn visual h\u1EA7m h\u1ED1 h\u01A1n, M\xECn m\u1ECDc ra c\xE1c
+    l\u01B0\u1EE1i c\u01B0a nh\u1ECF quay quanh b\u1EA3n th\xE2n, g\xE2y X% s\xE1t
+    th\u01B0\u01A1ng m\u1ED7i gi\xE2y l\xEAn c\xE1c k\u1EBB \u0111\u1ECBch trong
+    v\xF9ng l\u01B0\u1EE1i c\u01B0a"
   abilitiParams: []
   references:
     version: 2
     RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
     - rid: 6634784480242434051
       type: {class: AbilityUpgradeBulletBehavior, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         priority: 0
+        conditionUpgrade:
+          rid: -2
         bulletBehavior:
           rid: 6634784480242434052
+        filterShotCtrlAbility:
+          rid: -2
     - rid: 6634784480242434052
       type: {class: BulletBehaviorChangeState, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:

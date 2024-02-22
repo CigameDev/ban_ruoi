@@ -16,19 +16,26 @@ MonoBehaviour:
   imageSprite: {fileID: 21300000, guid: 0c3758bc5d0aa984b987497ebd3e65e5, type: 3}
   upgradeControllers:
   - rid: 6567690148689215493
-  abilityName: RocketEvo3
-  nameCodeI2: RocketEvo3
-  description: "T\u0103ng b\xE1n k\xEDnh v\u1EE5 n\u1ED5"
+  abilityName: Explosive
+  nameCodeI2: Explosive
+  description: "T\xEAn l\u1EEDa ph\xE1t n\u1ED5, g\xE2y X% dmg l\xEAn c\xE1c m\u1EE5c
+    ti\xEAu trong b\xE1n k\xEDnh Y"
   abilitiParams: []
   references:
     version: 2
     RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
     - rid: 6567690148689215493
       type: {class: AbilityUpgradeBulletBehavior, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         priority: 7
+        conditionUpgrade:
+          rid: -2
         bulletBehavior:
           rid: 6567690148689215494
+        filterShotCtrlAbility:
+          rid: -2
     - rid: 6567690148689215494
       type: {class: BulletBehaviorSpawnGameObjectEvent, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:

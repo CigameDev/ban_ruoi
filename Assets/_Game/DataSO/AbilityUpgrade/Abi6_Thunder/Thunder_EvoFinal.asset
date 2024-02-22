@@ -19,18 +19,29 @@ MonoBehaviour:
   - rid: 6567690171498627072
   abilityName: Thunder_EvoFinal
   nameCodeI2: Thunder_EvoFinal
-  description: "Tia s\xE9t t\u1ED1i th\u01B0\u1EE3ng"
+  description: "Tia s\xE9t \u0111\u1ED5i sang m\xE0u \u0111\u1ECF, khi b\u1EAFn ra
+    s\u1EBD duy tr\xEC trong X gi\xE2y, m\u1ED7i gi\xE2y g\xE2y X% dmg (t\xEDnh c\u1EA3
+    tia ph\u1EE5). \u0110\u1ED3ng th\u1EDDi khi \u0111ang b\u1EAFn s\xE9t c\u0169ng
+    t\u1EA1o v\xF2ng tr\xF2n s\xE9t bao quanh ng\u01B0\u1EDDi ch\u01A1i, g\xE2y dmg
+    l\xEAn enemy n\xE0o \u0111\u1EE9ng trong v\xF2ng tr\xF2n"
   abilitiParams: []
   references:
     version: 2
     RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
     - rid: 3804253240495439875
       type: {class: AbilityUpgradeShotCtrlChangeState, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         priority: 1
+        conditionUpgrade:
+          rid: -2
         state: final
+        useTrigger: 0
     - rid: 6567690171498627072
       type: {class: AbilityUpgradeAddShotCtrl, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         priority: 5
+        conditionUpgrade:
+          rid: -2
         prefabShooter: {fileID: 1698462127343163852, guid: 0ac8e46326837594cab61f7d27cdc98d, type: 3}
