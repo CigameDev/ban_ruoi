@@ -141,7 +141,10 @@ public class CardPanel : PopupBase
                         cardItems[i].ImageIconAtkList[j].gameObject.SetActive(true);
                         int idPassive = listAbi[i].passiveMatchingWithAttackIds[j];
                         Sprite sprite = Manager.Instance.GetSpriteAtkOwnedById(idPassive);
-                        cardItems[i].ImageIconAtkList[j].sprite = sprite;
+                        if(sprite != null)
+                        {
+                            cardItems[i].ImageIconAtkList[j].sprite = sprite;
+                        }
                     }    
                     else
                     {
