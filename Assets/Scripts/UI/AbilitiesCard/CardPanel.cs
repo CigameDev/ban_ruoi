@@ -46,7 +46,7 @@ public class CardPanel : PopupBase
 
     private List<SelectedAbilityItem> listSelectedAbilities = new();
 
-    [SerializeField] private Sprite titleNamePassive, titleNameAttack;
+    [SerializeField] private Sprite titleNamePassive, titleNameAttack,bgNormal,bgSupreme;
 
 
     private void OnEnable()
@@ -109,15 +109,48 @@ public class CardPanel : PopupBase
         //threeAbilities = Manager.Instance.AvailableAbilities().Cast<ICardData>().ToList();
         for(int i=0;i< cardItems.Count;i++)
         {
+            if (Manager.Instance.IsAbiSupreme(listAbi[i]))
+            {
+                //neu la toi thuong doi bg sang toi thuong
+                cardItems[i].VisualBGImage(bgSupreme);
+            }   
+            else
+            {
+                //bg binh thuong
+                cardItems[i].VisualBGImage(bgNormal);
+            }    
+
             int numberStarYellow = Manager.Instance.GetLevelAbility(listAbi[i]);
             cardItems[i].VisualStarYellow(numberStarYellow);
             if (listAbi[i].abilityTag ==AbilityTags.Shooter)
             {
                 cardItems[i].UpdateBGTitleName(titleNameAttack);
+                cardItems[i].ShowIconAtkGroup(false);
             }
             else if (listAbi[i].abilityTag != AbilityTags.Special)
             {
                 cardItems[i].UpdateBGTitleName(titleNamePassive);
+                //Update Atk duoc ho tro o day,show ra 
+                cardItems[i].ShowIconAtkGroup(true);
+                int count = listAbi[i].passiveMatchingWithAttackIds.Length;
+                for(int j=0;j<3;j++)
+                {
+                    if(j <count)
+                    {
+                        //hien
+                        cardItems[i].ImageIconAtkList[j].gameObject.SetActive(true);
+                        int idPassive = listAbi[i].passiveMatchingWithAttackIds[j];
+                        Sprite sprite = Manager.Instance.GetSpriteAtkOwnedById(idPassive);
+                        cardItems[i].ImageIconAtkList[j].sprite = sprite;
+                    }    
+                    else
+                    {
+                        //an 
+                        cardItems[i].ImageIconAtkList[j].gameObject.SetActive(false);
+                    }    
+                }    
+
+
             }
         }
         UpdateUI();
