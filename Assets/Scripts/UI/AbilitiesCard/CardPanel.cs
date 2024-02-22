@@ -8,6 +8,7 @@ using com.ootii.Messages;
 using DG.Tweening;
 using Game02ToolEditor;
 using I2.Loc;
+using Sirenix.Serialization;
 
 public class CardPanel : ViewBase
 {
@@ -37,20 +38,26 @@ public class CardPanel : ViewBase
 
     [SerializeField] LocalizationParamsManager paramsI2DesToolTip;
 
+    [SerializeField] List<Image> listIconAtkOwned;
+
+    [SerializeField] List<Image> listIconPassiveOwned;
+
     private List<ICardData> threeAbilities = new();
 
     private List<SelectedAbilityItem> listSelectedAbilities = new();
 
-
+    [SerializeField] private Sprite titleNamePassive, titleNameAttack;
 
 
     private void OnEnable()
     {
-        //MessageDispatcher.AddListener(EventsMessages.CHECK_SELECTED_ITEM_INFO, OnCheckSelectedItem);
-        //MessageDispatcher.AddListener(EventsMessages.HIDE_CARD_PANEL, OnHideCardPanel);
-        Debug.Log("Chay vao Onenbale cua selectcard Panel");
-        //levelText.text = "Lv." + Manager.Instance.UpgradeLevel;
-        SetLevelText();
+        MessageDispatcher.AddListener(EventsMessages.CHECK_SELECTED_ITEM_INFO, OnCheckSelectedItem);
+        MessageDispatcher.AddListener(EventsMessages.HIDE_CARD_PANEL, OnHideCardPanel);
+
+        VisualIconAtk(Manager.Instance.GetNumberAtkAbiOwned());
+        VisualIconPassive(Manager.Instance.GetNumberPassiveAbiOwned());
+
+        levelText.text = "Lv." + Manager.Instance.UpgradeLevel;
     }
     private void Start()
     {
@@ -106,7 +113,27 @@ public class CardPanel : ViewBase
     {
         Manager.Instance.GetAbilitiesFromPool();
         yield return new WaitUntil(() => Manager.Instance.AvailableAbilities().Count == 3);
-        threeAbilities = Manager.Instance.AvailableAbilities().Cast<ICardData>().ToList();
+
+        List<AbilityItem> listAbi = Manager.Instance.AvailableAbilities();
+        threeAbilities = listAbi.Cast<ICardData>().ToList();
+        foreach(AbilityItem item in threeAbilities)
+        {
+            Debug.Log(item.name + " dang o level " + Manager.Instance.GetLevelAbility(item));
+        }
+        //threeAbilities = Manager.Instance.AvailableAbilities().Cast<ICardData>().ToList();
+        for(int i=0;i< cardItems.Count;i++)
+        {
+            int numberStarYellow = Manager.Instance.GetLevelAbility(listAbi[i]);
+            cardItems[i].VisualStarYellow(numberStarYellow);
+            if (listAbi[i].abilityTag ==AbilityTags.Shooter)
+            {
+                cardItems[i].UpdateBGTitleName(titleNameAttack);
+            }
+            else if (listAbi[i].abilityTag != AbilityTags.Special)
+            {
+                cardItems[i].UpdateBGTitleName(titleNamePassive);
+            }
+        }
         UpdateUI();
     }
 
@@ -121,6 +148,7 @@ public class CardPanel : ViewBase
         for (var i = 0; i < cardItems.Count; i++)
         {
             cardItems[i].UpdateUI(threeAbilities[i]);
+
         }
     }
 
@@ -188,5 +216,38 @@ public class CardPanel : ViewBase
         //    canvasGroup.alpha = 1f;
         //});
         HidePopup();
+    }
+
+    private void VisualIconAtk(int numberAtkOwned)
+    {
+        for(int i=0;i< 6;i++)
+        {
+            if(i <numberAtkOwned)
+            {
+                listIconAtkOwned[i].gameObject.SetActive(true);
+                listIconAtkOwned[i].sprite = Manager.Instance.ShooterAbilitiesOwned[i].imageSprite;
+            }
+            else
+            {
+                listIconAtkOwned[i].gameObject.SetActive(false);
+            }
+        }
+    }
+
+    private void VisualIconPassive(int numberPassiveOwned)
+    {
+        for(int i=0;i< 6;i++)
+
+        {
+            if (i < numberPassiveOwned)
+            {
+                listIconPassiveOwned[i].gameObject.SetActive(true);
+                listIconPassiveOwned[i].sprite = Manager.Instance.PassiveAbilitiesOwned[i].imageSprite;
+            }
+            else
+            {
+                listIconPassiveOwned[i].gameObject.SetActive(false);
+            }
+        }
     }
 }

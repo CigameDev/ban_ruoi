@@ -55,6 +55,19 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
 
     private List<AbilityItem> selectedAbilities = new();
 
+    private List<AbilityItem> shooterAbilities = new();
+
+    private List<AbilityItem> specialAtilities = new();
+
+    private List<AbilityItem> passiveAbilities = new();
+
+    private List<AbilityItem> shooterAbilitiesOwned = new();
+    public List<AbilityItem> ShooterAbilitiesOwned => shooterAbilitiesOwned;
+
+    private List<AbilityItem> passiveAbilitiesOwned = new();
+
+    public List<AbilityItem> PassiveAbilitiesOwned => passiveAbilitiesOwned;
+
     private System.Random rand = new();
 
     private System.Random randomInPool = new();
@@ -73,6 +86,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
 
     public PlayerDataVariable playerDataVariable;
 
+    [SerializeField] private ValueConfigRandomAbility valueConfigRandomAbility;
     [SerializeField] private GameObject spreadImpackEnemyVfx;
     [SerializeField] private GameObject twistImpackEnemyVfx;
     [SerializeField] private GameObject crossingImpackEnemyVfx;
@@ -97,7 +111,8 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         StartCoroutine("ApplySettings");
         Input.multiTouchEnabled = false;
         AudioListener.volume = PlayerPrefs.GetFloat("Audio");
-        var abilities = Resources.Load<ListAbilities>("ListAbilities");
+        //var abilities = Resources.Load<ListAbilities>("ListAbilities");
+        var abilities = Resources.Load<ListAbilities>("ListAbilities 2");//CHienhm test
         if (abilities != null)
         {
             listAbilities = abilities.listAbilities.GetRange(10, abilities.listAbilities.Count - 10);
@@ -115,11 +130,23 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
             poolMedium = listAbilities.FindAll(a => a.piority == AbilityPiority.Medium);
             poolHigh = listAbilities.FindAll(a => a.piority == AbilityPiority.High);
             poolHighest = listAbilities.FindAll(a => a.piority == AbilityPiority.Highest);
+            shooterAbilities = listAbilities.FindAll(a =>a.abilityTag == AbilityTags.Shooter);
+            passiveAbilities = listAbilities.FindAll(a => a.abilityTag != AbilityTags.Shooter && a.abilityTag != AbilityTags.Special);
+            specialAtilities = listAbilities.FindAll(a=>a.abilityTag == AbilityTags.Special);//2 abiliti tang vang va tang mau
         }
 
         baseDamage = 1f;
         if (!GameServiceManager.Instance.isResumeGame)
             Manager.Instance.saveData.mapId = MapManager.Instance.GetCurrentMapId();
+
+        //shooterAbilitiesOwned = selectedAbilities.Where(x => x.abilityTag == AbilityTags.Shooter)
+        //        .GroupBy(x => x.id).Select(group => group.First()).ToList();
+
+        //passiveAbilitiesOwned = selectedAbilities.Where(x => x.abilityTag != AbilityTags.Shooter)
+        //        .GroupBy(x => x.id).Select(group => group.First()).ToList();
+
+        UpdateAtkAbiOwned();
+        UpdatePassiveAbiOwned();
     }
 
     private void OnEnable()
@@ -139,6 +166,119 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
     private void OnDestroy()
     {
         // Save();
+    }
+    private int GetNumberOfAbilitiesAttackOwned()
+    {
+        return selectedAbilities.Count(x => x.abilityTag == AbilityTags.Shooter);
+    }    
+
+    public AbilityItem RandomAbilityVer2()
+    {
+        int numberAtkAbiOwned = GetNumberOfAbilitiesAttackOwned();
+        float numberLimitRandomAtkAbi = 1f;
+      
+        if(valueConfigRandomAbility ==null)
+        {
+            Debug.LogError("Value Config Random Ability null");
+        }
+        numberLimitRandomAtkAbi = valueConfigRandomAbility.GetValueConfig(numberAtkAbiOwned);
+        //numberLimitRandomAtkAbi = 1;
+
+        double max = 1f;
+        double min = 0f;
+        double randomNumber = rand.NextDouble() * (max - min) + min;
+        List<AbilityItem> pool = new List<AbilityItem>();
+
+        if(randomNumber < numberLimitRandomAtkAbi)
+        {
+            //AttackAbility
+            List<AbilityItem> atkAbi = selectedAbilities.Where(x=>x.abilityTag == AbilityTags.Shooter)
+                .GroupBy(x=>x.id).Select(group=>group.First()).ToList();
+            if(atkAbi.Count < 6)
+            {
+                pool = shooterAbilities;
+            }
+            else
+            {
+                pool = atkAbi;
+            }    
+        }  
+        else
+        {
+            //PassiveAbility
+            List<AbilityItem> passiveAbi = selectedAbilities.Where(x => x.abilityTag != AbilityTags.Shooter)
+                .GroupBy(x => x.id).Select(group => group.First()).ToList();
+            if (passiveAbi.Count < 6)
+            {
+                pool = passiveAbilities;
+            }
+            else
+            {
+                pool = passiveAbi;
+            }    
+        }
+        randomInPool = new();
+        var randomItem = randomInPool.Next(0, pool.Count);
+        // Check required
+        var ability = pool[randomItem];
+
+        var checkRequiredIds = CheckRequiredIds(ability);
+        bool checkCanShow = CanShowAbility(ability);
+        if (!checkRequiredIds || !checkCanShow) return RandomAbilityVer2();
+
+        return pool[randomItem];
+    }    
+   
+    private bool CanShowAbility(AbilityItem abilityItem)
+    {
+        var abilitySelect = selectedAbilities.FirstOrDefault(x => x.id == abilityItem.id);
+        if (abilitySelect == null) return true;//chua tung xuat hien
+
+        int levelAbi = GetLevelAbility(abilitySelect);
+        if (levelAbi < 5) return true;//chua dat 5 sao thi co the xuat hien
+        else if(levelAbi >5) return false;//len toi thong roi
+
+        //neu da 5 sao thi phan lam 2 truong hop attack va passive
+
+        if(abilitySelect.abilityTag != AbilityTags.Shooter)return false;//neu 5 sao va khong phai la attack thi khong cho xuat hien nua
+        //gio phan lam 2 truong hop ,neu da co passive de ho tro len toi thuong roi thi cho xuat hien lan cuoi de len toi thuong
+
+        for(int i=0;i< abilityItem.passiveMatchingWithAttackIds.Length;i++)
+        {
+            for(int j = 0;j< selectedAbilities.Count;j++)
+            {
+                if (abilityItem.passiveMatchingWithAttackIds[i] == selectedAbilities[j].id) return true;
+            }    
+        }    
+        return false;
+    }
+    
+    public int GetLevelAbility(AbilityItem ability)
+    {
+        var abilitySelect = selectedAbilities.FirstOrDefault(x => x.id == ability.id);
+
+        if(abilitySelect == null) return 0;
+        if(abilitySelect.abilityTag == AbilityTags.Shooter)
+        {
+            return abilitySelect.GetUpgradeLevel() + 1;
+        }
+        else
+        {
+            return selectedAbilities.Count(x=>x.id == abilitySelect.id);    
+        }    
+    }
+
+   
+    private void UpdateAtkAbiOwned()
+    {
+        shooterAbilitiesOwned = selectedAbilities.Where(x => x.abilityTag == AbilityTags.Shooter)
+               .GroupBy(x => x.id).Select(group => group.First()).ToList();
+    }
+
+    private void UpdatePassiveAbiOwned()
+    {
+        passiveAbilitiesOwned = selectedAbilities.Where(x => x.abilityTag != AbilityTags.Shooter && x.abilityTag != AbilityTags.Special)
+                .GroupBy(x => x.id).Select(group => group.First()).ToList();
     }
 
     public AbilityItem RandomAbility()
@@ -207,7 +347,10 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         {
             if (cacheAbilities.Count > listAbilities.Count - 3 || cacheAbilities.Count > listAtkParterns.Count - 3 ||
                 cacheAbilities.Count > 9) cacheAbilities.Clear();
-            var ability = RandomAbility();
+            //var ability = RandomAbility();
+
+            var ability = RandomAbilityVer2();//ChienhmTest
+
             var found = threeAbilities.Find(a => a.id == ability.id);
             // if (IsAbilityUpgrade(ability.id))
             // {
@@ -225,6 +368,16 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
                 var abilityConfig = abilityShooterConfig.GetAbilityShooterByID(ability.id);
                 isShooterUpgrade = abilityCheckSelect == null || abilityCheckSelect.GetUpgradeLevel() <
                     abilityConfig.abilityShooterController.abilityUpgradeConfigs.Count;
+            }
+            else
+            {
+                //chienhm
+                //khong phai attack
+                var abilityCheckSelect = GetSelectedAbilities().FirstOrDefault(x => x.id == ability.id);
+                if(abilityCheckSelect != null)
+                {
+                    abilityCheckSelect.GetUpgradeLevel();
+                }    
             }
 
             var selected = selectedAbilities.FindAll(a => a.id == ability.id);
@@ -297,7 +450,9 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
 
     public void UpdateSelectedAbilities(AbilityItem ability)
     {
+
         var abilitySelect = selectedAbilities.FirstOrDefault(x => x.id == ability.id);
+       
         if (abilitySelect != null && IsAbilityUpgrade(ability.id))
         {
             UpgradeAbility(abilitySelect);
@@ -305,6 +460,9 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         }
 
         selectedAbilities.Add((AbilityItem)SerializationUtility.CreateCopy(ability));
+        UpdateAtkAbiOwned();
+        UpdatePassiveAbiOwned();
+
         ability = selectedAbilities[^1];
         if (ability.atkPartern != PlaneAttackPartern.undefined)
         {
@@ -321,6 +479,8 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         // check ability tag and move update piority
         var tag = ability.tag;
         var abilityCategory = ability.abilityTag;
+
+        
 
         switch (abilityCategory)
         {
@@ -384,7 +544,6 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
     public void UpgradeAbility(AbilityItem ability, string upgradeId = "")
     {
         int level = ability.GetUpgradeLevel();
-
         ApplyShooterEffect(ability, level, upgradeId);
     }
 
@@ -424,6 +583,26 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
     public List<AbilityItem> GetSelectedAbilities()
     {
         return selectedAbilities;
+    }
+
+    public List<AbilityItem> GetAtkAbiOwned()
+    {
+        return shooterAbilitiesOwned;
+    }
+
+    public List<AbilityItem> GetPassiveAbiOwned()
+    {
+        return passiveAbilitiesOwned;
+    }
+
+    public int GetNumberAtkAbiOwned()
+    {
+        return shooterAbilitiesOwned.Count;
+    }
+
+    public int GetNumberPassiveAbiOwned()
+    {
+        return passiveAbilitiesOwned.Count;
     }
 
     public void ApplyBlastEffect(AbilityItem ability)
