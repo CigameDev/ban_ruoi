@@ -45,6 +45,8 @@ namespace SpaceShip.SO_Data
         [SerializeReference] [ListDrawerSettings(ShowIndexLabels = true)]
         public List<IAbilityUpgradeController> defaultUpgrades;
 
+        private List<AbilityUpgrade> _abilityUpgrades = new ();
+        public List<AbilityUpgrade> AbilityUpgrades => _abilityUpgrades;
         #endregion
 
         public GameObject prefabAbility;
@@ -55,6 +57,7 @@ namespace SpaceShip.SO_Data
 
         public void UpgradeLevel(AbilityUpgrade upgrade)
         {
+            _abilityUpgrades.Add(upgrade);
             if (upgrade?.upgradeControllers == null || upgrade.upgradeControllers.Count == 0) return;
             foreach (var u in upgrade.upgradeControllers)
             {
@@ -70,6 +73,7 @@ namespace SpaceShip.SO_Data
             this._owner = owner;
             var newPrefab = Object.Instantiate(prefabAbility, this._owner.transform);
             _runtimeController = newPrefab.GetComponent<AbilityShooterRuntimeController>();
+            _runtimeController.AbilityShooterController = this;
             _runtimeController.Init(_owner);
             foreach (var u in defaultUpgrades)
             {

@@ -28,7 +28,7 @@ namespace SpaceShip.Core
         protected override Vector3 GetTarget()
         {
             var target = Vector3.zero;
-            SelectPosition.GetTarget(out target);
+            SelectPosition.GetTarget(out target,transform);
             return target;
         }
 

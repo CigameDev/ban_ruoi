@@ -27,7 +27,7 @@ namespace SpaceShip.Core
             MMEventManager.RemoveListener(this);
         }
 
-        public bool GetTarget(out Vector3 target)
+        public bool GetTarget(out Vector3 target,Transform requestOwner)
         {
             target = Vector3.zero;
             ;
@@ -40,7 +40,7 @@ namespace SpaceShip.Core
             return false;
         }
 
-        public bool GetTargetTransform(out Transform targetTransform, List<Transform> excludeList = null)
+        public bool GetTargetTransform(out Transform targetTransform,Transform requestOwner, List<Transform> excludeList = null)
         {
             targetTransform = null;
             if (_isFound)
@@ -52,11 +52,11 @@ namespace SpaceShip.Core
             return false;
         }
 
-        public ISupplyPosition GetLockOn(bool reValidTarget = false)
+        public ISupplyPosition GetLockOn(Transform requestOwner,bool reValidTarget = false)
         {
             if (reValidTarget)
             {
-                GetTarget(out _);
+                GetTarget(out _,requestOwner);
             }
             return new SupplyPositionPoint()
             {

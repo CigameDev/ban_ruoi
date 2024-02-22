@@ -5,9 +5,23 @@ using UnityEngine;
 namespace SpaceShip.Core
 {
     [System.Serializable]
-    public class FindEnemyTarget : IFindTarget
+    public class FindEnemyTarget : BaseFindTarget<FindEnemyTarget>
     {
         public int channel;
+        [SerializeReference] public IPriorityTarget priorityTarget;
+
+        public IPriorityTarget PriorityTarget
+        {
+            get
+            {
+                if (priorityTarget == null)
+                {
+                    priorityTarget = new SelectRandomTarget();
+                }
+
+                return priorityTarget;
+            }
+        }
         public ChannelHandleTarget channelHandle = ChannelHandleTarget.AvoidSame;
         private Vector3 _memoryTarget;
         private Transform _memoryTargetTransform;
@@ -40,7 +54,7 @@ namespace SpaceShip.Core
             return target;
         }
 
-        public bool GetTarget(out Vector3 target)
+        public override bool GetTarget(out Vector3 target, Transform requestOwner)
         {
             target = new Vector3(0, 100f, 0);
             if (GenEnemy == null) return false;
@@ -52,7 +66,8 @@ namespace SpaceShip.Core
             return true;
         }
 
-        public bool GetTargetTransform(out Transform targetTransform, List<Transform> excludeList = null)
+        public override bool GetTargetTransform(out Transform targetTransform, Transform requestOwner,
+            List<Transform> excludeList = null)
         {
             targetTransform = null;
             _memoryTargetTransform = targetTransform;
@@ -71,16 +86,17 @@ namespace SpaceShip.Core
 
             if (listEnemies.Count == 0) return false;
 
-            targetTransform = listEnemies[Random.Range(0, listEnemies.Count)].transform;
+            targetTransform = SelectTarget(listEnemies.Cast<MonoBehaviour>().ToList(), requestOwner);
             _memoryTargetTransform = targetTransform;
             // Debug.Log($"Find Target Select Target {targetTransform.GetInstanceID()}");
             return true;
         }
 
+
         private List<EnemyController> GetPoolTarget()
         {
             var lst1 = GenEnemy.GetListEnemies().Where(x =>
-                !x.isDying 
+                !x.isDying
             );
             var lst2 = lst1.Where(IsCanTargetByChannel);
             var enemyControllers = lst2.ToList();
@@ -95,23 +111,30 @@ namespace SpaceShip.Core
             return !markTarget.IsMarkByChannel(channel);
         }
 
-        public ISupplyPosition GetLockOn(bool reValidTarget = false)
+        public override ISupplyPosition GetLockOn(Transform requestOwner, bool reValidTarget = false)
         {
             if (reValidTarget)
             {
-                GetTargetTransform(out _);
+                GetTargetTransform(out _, requestOwner);
             }
 
             return new SupplyPositionTransform() { target = _memoryTargetTransform };
         }
 
-        public IFindTarget Clone()
+        public override IFindTarget Clone()
         {
-            return new FindEnemyTarget()
-            {
-                channel = channel
-            };
+            var clone = (FindEnemyTarget)base.Clone();
+            clone.channel = channel;
+            clone.channelHandle = channelHandle;
+            clone.priorityTarget = priorityTarget;
+            return clone;
         }
+
+        protected Transform SelectTarget(List<MonoBehaviour> availableTargets, Transform requestOwner)
+        {
+            return PriorityTarget.SelectTarget(availableTargets, requestOwner);
+        }
+
     }
 
     public enum ChannelHandleTarget
@@ -119,5 +142,62 @@ namespace SpaceShip.Core
         Ignore,
         NoSame,
         AvoidSame
+    }
+
+    public enum TargetPriority
+    {
+        Random,
+        Nearest,
+        Farthest
+    }
+
+    public interface IPriorityTarget
+    {
+        public Transform SelectTarget(List<MonoBehaviour> availableTargets, Transform requestOwner);
+    }
+
+    [System.Serializable]
+    public abstract class BasePriorityTarget : IPriorityTarget
+    {
+        public virtual Transform SelectTarget(List<MonoBehaviour> availableTargets, Transform requestOwner)
+        {
+            if (availableTargets == null || availableTargets.Count == 0) return null;
+            return DoSelectTarget(availableTargets, requestOwner);
+        }
+
+        protected abstract Transform DoSelectTarget(List<MonoBehaviour> availableTargets, Transform requestOwner);
+    }
+
+    [System.Serializable]
+    public class SelectNearestTarget : BasePriorityTarget
+    {
+        protected override Transform DoSelectTarget(List<MonoBehaviour> availableTargets, Transform requestOwner)
+        {
+            return availableTargets
+                .OrderBy(x => Vector3.SqrMagnitude(requestOwner.transform.position - x.transform.position))
+                .FirstOrDefault()
+                ?.transform;
+        }
+    }
+
+    [System.Serializable]
+    public class SelectFarthestTarget : BasePriorityTarget
+    {
+        protected override Transform DoSelectTarget(List<MonoBehaviour> availableTargets, Transform requestOwner)
+        {
+            return availableTargets
+                .OrderByDescending(x => Vector3.SqrMagnitude(requestOwner.transform.position - x.transform.position))
+                .FirstOrDefault()
+                ?.transform;
+        }
+    }
+
+    [System.Serializable]
+    public class SelectRandomTarget : BasePriorityTarget
+    {
+        protected override Transform DoSelectTarget(List<MonoBehaviour> availableTargets, Transform requestOwner)
+        {
+            return availableTargets[Random.Range(0, availableTargets.Count)].transform;
+        }
     }
 }

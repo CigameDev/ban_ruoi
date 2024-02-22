@@ -47,7 +47,7 @@ namespace SpaceShip.Core
                 yield return new WaitForSeconds( UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime);
             }
             // yield return new WaitForSeconds(delay);
-            while (!findTarget.GetTargetTransform(out _))
+            while (!findTarget.GetTargetTransform(out _,transform))
             {
                 yield return new WaitForEndOfFrame();
             }
@@ -59,7 +59,7 @@ namespace SpaceShip.Core
 
         private void StartMoveAlter()
         {
-            if (findTarget.GetTargetTransform(out var targetTransform))
+            if (findTarget.GetTargetTransform(out var targetTransform,transform))
             {
                 if (targetTransform.TryGetComponent(out _supplyPosition))
                 {

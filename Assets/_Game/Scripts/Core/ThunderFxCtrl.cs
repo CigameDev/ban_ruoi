@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using DigitalRuby.ThunderAndLightning;
+using Sirenix.OdinInspector;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -13,7 +14,7 @@ namespace SpaceShip.Core
         protected ISupplyPosition _from;
         protected ISupplyPosition _to;
         public bool isShow = false;
-        private float random = 0.5f;
+        public float random = 0.5f;
         private LightningSplineScript _lightning;
         private bool _isRecycle = false;
         private Vector3 _lastFromPos;
@@ -46,18 +47,21 @@ namespace SpaceShip.Core
 
         protected virtual void Update()
         {
-            if(!isShow) return;
-            // _from == null || ReferenceEquals(_from,null) || 
-            if (_to == null || ReferenceEquals(_to,null))
+            if (CheckValidUpdate())
             {
-                LightningSplineScript.StopAllCoroutines();
-                Recycle();
+                UpdateThunderPoints();
             }
+        }
+
+        protected void UpdateThunderPoints()
+        {
+            if (!isShow) return;
 
             if (_from != null && !ReferenceEquals(_from, null))
             {
                 _lastFromPos = _from.GetPosition();
             }
+
             transform.position = _lastFromPos;
             var distance = Vector3.Distance(transform.position, _to.GetPosition());
             var totalSpace = points.Length - 1;
@@ -66,17 +70,34 @@ namespace SpaceShip.Core
             points[^1].transform.position = _to.GetPosition();
 
             var vDirection = (_to.GetPosition() - transform.position).normalized;
-            var perDirection = new Vector3(-vDirection.x, vDirection.y,0);
+            var perDirection = new Vector3(-vDirection.x, vDirection.y, 0);
             for (int i = 1; i < (points.Length - 1); i++)
             {
                 points[i].transform.position = (_lastFromPos + vDirection * (spaceDistance * i))
-                    + (perDirection * Random.Range(0,random))
+                                               + (perDirection * Random.Range(0, random))
                     ;
             }
-            
         }
 
-        
+        protected virtual bool CheckValidUpdate()
+        {
+            if (_to == null || ReferenceEquals(_to, null))
+            {
+                LightningSplineScript.StopAllCoroutines();
+                Recycle();
+                return false;
+            }
+
+            return true;
+        }
+
+
+        [Button]
+        private void ShowTest(Transform from, Transform to)
+        {
+            Show(new SupplyPositionTransform() { target = from }, new SupplyPositionTransform() { target = to });
+        }
+
         public virtual void Show(ISupplyPosition from, ISupplyPosition to)
         {
             _from = from;
@@ -94,15 +115,18 @@ namespace SpaceShip.Core
                 _to.UnRegisterOnStopSupply(OnToTargetStop);
                 _to = null;
             }
+
             if (_from != null)
             {
                 _from.UnRegisterOnStopSupply(OnFromTargetStop);
                 _from = null;
             }
+
             LightningSplineScript.StopAllCoroutines();
             isShow = false;
             Recycle();
         }
+
         protected void OnToTargetStop()
         {
             Recycle();

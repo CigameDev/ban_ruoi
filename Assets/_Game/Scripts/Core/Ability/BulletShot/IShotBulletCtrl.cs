@@ -21,6 +21,7 @@ namespace SpaceShip.Core
         void OnFinishShot();
 
         IShotBulletCtrl Clone();
+        void OnBeforeSpawnBullet(int indexBullet);
     }
 
     /// <summary>
@@ -28,7 +29,7 @@ namespace SpaceShip.Core
     /// </summary>
     public interface IShotTimingCtrl : IShotBulletCtrl
     {
-        void ShotBullet(UbhBullet bullet, float bulletSpeed, float angle);
+        void ShotBullet(int i, UbhBullet bullet, float bulletSpeed, float angle);
     }
 
     [System.Serializable]
@@ -78,7 +79,12 @@ namespace SpaceShip.Core
             return clone;
         }
 
-        public virtual void ShotBullet(UbhBullet bullet, float bulletSpeed, float angle)
+        public virtual void OnBeforeSpawnBullet(int indexBullet)
+        {
+            
+        }
+
+        public virtual void ShotBullet(int i, UbhBullet bullet, float bulletSpeed, float angle)
         {
             if (delayShot > 0)
             {

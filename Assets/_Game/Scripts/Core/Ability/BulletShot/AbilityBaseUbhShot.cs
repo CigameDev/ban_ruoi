@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Events;
 
 namespace SpaceShip.Core
 {
@@ -8,7 +9,7 @@ namespace SpaceShip.Core
         [SerializeReference] public IShotBulletCtrl shotBulletCtrl;
         [Range(0f, 360f)] public float _Angle = 180f;
         public float _BetweenDelay = 0.1f;
-
+        public UnityAction<int> OnBeforeShotBullet;
         public IShotBulletCtrl ShotBulletCtrl
         {
             set
@@ -56,7 +57,8 @@ namespace SpaceShip.Core
                     {
                         yield return StartCoroutine(UbhUtil.WaitForSeconds(_BetweenDelay));
                     }
-
+                    OnBeforeShotBullet?.Invoke(i);
+                    shotBulletCtrl?.OnBeforeSpawnBullet(i);
                     UbhBullet bullet = GetBullet(base.transform.position, base.transform.rotation);
                     if (bullet == null)
                     {
@@ -78,7 +80,7 @@ namespace SpaceShip.Core
 
                     if (shotBulletCtrl is IShotTimingCtrl stc)
                     {
-                        stc.ShotBullet(bullet, _BulletSpeed, _Angle);
+                        stc.ShotBullet(i, bullet, _BulletSpeed, _Angle);
                     }
                     else
                     {

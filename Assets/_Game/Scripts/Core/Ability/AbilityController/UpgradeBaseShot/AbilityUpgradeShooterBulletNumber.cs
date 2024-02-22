@@ -19,6 +19,7 @@ namespace SpaceShip.Core
             {
                 foreach (var shot in shotCtrl._ShotList)
                 {
+                    if(!shot.isEnable) continue;
                     if (shot._ShotObj is IChangeBulletNumber cbnShot)
                     {
                         _originAmount.Add( cbnShot.GetCurrentBulletNum());

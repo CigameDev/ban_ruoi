@@ -123,8 +123,11 @@ public class LaserBeam : MonoBehaviour
 
         laserOn = true;
         listHit.Clear();
-        _bullet.noLife = true;
-        _bullet.OnShot?.Invoke();
+        if (_bullet != null)
+        {
+            _bullet.noLife = true;
+            _bullet.OnShot?.Invoke();
+        }
         //Invoke("deactiveLaser", rayDuration);
     }
 

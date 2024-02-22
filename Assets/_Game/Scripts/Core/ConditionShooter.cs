@@ -32,7 +32,7 @@ namespace SpaceShip.Core
 
 		private void PerformShot()
 		{
-			if (lookingTarget.GetTargetTransform(out var targetShot))
+			if (lookingTarget.GetTargetTransform(out var targetShot,transform))
 			{
 				UbhBullet bullet = GetBullet(transform.position, transform.rotation);
 				if (bullet == null)

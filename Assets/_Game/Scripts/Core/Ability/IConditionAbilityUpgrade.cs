@@ -1,0 +1,127 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using SpaceShip.SO_Data;
+using UnityEngine;
+
+namespace SpaceShip.Core
+{
+    public interface IConditionAbilityUpgrade
+    {
+        public bool IsCanUpgrade(AbilityShooterRuntimeController abilityShooterRuntimeController);
+
+        public IConditionAbilityUpgrade Clone();
+    }
+
+    [System.Serializable]
+    public class MultiConditionAbilityUpgrade : IConditionAbilityUpgrade
+    {
+        public MultiConditionOperator evalOperator;
+        [SerializeReference]
+        public List<IConditionAbilityUpgrade> conditionAbilityUpgrades;
+
+        public bool IsCanUpgrade(AbilityShooterRuntimeController abilityShooterRuntimeController)
+        {
+            if (evalOperator == MultiConditionOperator.OR)
+            {
+                return conditionAbilityUpgrades.FirstOrDefault(x => x.IsCanUpgrade(abilityShooterRuntimeController)) !=
+                       null;
+            }
+            else
+            {
+                return conditionAbilityUpgrades.FirstOrDefault(x => !x.IsCanUpgrade(abilityShooterRuntimeController)) == null;
+            }
+        }
+
+        public IConditionAbilityUpgrade Clone()
+        {
+            return new MultiConditionAbilityUpgrade()
+            {
+                conditionAbilityUpgrades = conditionAbilityUpgrades.Select(x => x.Clone()).ToList()
+            };
+        }
+
+        public enum MultiConditionOperator
+        {
+            AND,
+            OR,
+        }
+    }
+
+    [System.Serializable]
+    public class RequiredAlreadyUpgradedSO : IConditionAbilityUpgrade
+    {
+        public AbilityUpgrade abilityUpgrade;
+        public bool needExists = false;
+
+        public bool IsCanUpgrade(AbilityShooterRuntimeController abilityShooterRuntimeController)
+        {
+            foreach (var upgraded in abilityShooterRuntimeController.AbilityShooterController.AbilityUpgrades)
+            {
+                if (needExists && upgraded == abilityUpgrade)
+                {
+                }
+                    return true;
+            }
+
+            return !needExists;
+        }
+
+        public IConditionAbilityUpgrade Clone()
+        {
+            return new RequiredAlreadyUpgradedSO()
+                { abilityUpgrade = abilityUpgrade, needExists = needExists };
+        }
+    }
+    
+
+    [System.Serializable]
+    public class RequiredAlreadyUpgraded : IConditionAbilityUpgrade
+    {
+        public string idUpgradeRequired;
+        public bool onlyNeedExists = false;
+
+        public bool IsCanUpgrade(AbilityShooterRuntimeController abilityShooterRuntimeController)
+        {
+            foreach (var upgraded in abilityShooterRuntimeController.AbilityUpgradeControllers)
+            {
+                if (upgraded is MarkAbilityUpgradeID mau && mau.upgradeID == idUpgradeRequired)
+                {
+                    return onlyNeedExists || mau.IsUpgrade;
+                }
+            }
+
+            return false;
+        }
+
+        public IConditionAbilityUpgrade Clone()
+        {
+            return new RequiredAlreadyUpgraded()
+                { idUpgradeRequired = idUpgradeRequired, onlyNeedExists = onlyNeedExists };
+        }
+    }
+
+    [System.Serializable]
+    public class MarkAbilityUpgradeID : AbilityUpgradeController<MarkAbilityUpgradeID>
+    {
+        public string upgradeID;
+        public bool IsUpgrade { get; set; }
+
+        protected override void DoUpgrade()
+        {
+            IsUpgrade = true;
+        }
+
+        protected override void DoDownGrade()
+        {
+            IsUpgrade = false;
+        }
+
+        public override IAbilityUpgradeController Clone()
+        {
+            var clone = (MarkAbilityUpgradeID)base.Clone();
+            clone.upgradeID = upgradeID;
+            return clone;
+        }
+    }
+}

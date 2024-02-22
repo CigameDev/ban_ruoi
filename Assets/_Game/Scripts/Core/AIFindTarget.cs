@@ -67,7 +67,7 @@ namespace SpaceShip.Core
 
         private IEnumerator FindTarget()
         {
-            if (findTarget.GetTargetTransform(out var target))
+            if (findTarget.GetTargetTransform(out var target,transform))
             {
                 if (target.TryGetComponent<ISupplyPosition>(out var supplyPosition))
                 {

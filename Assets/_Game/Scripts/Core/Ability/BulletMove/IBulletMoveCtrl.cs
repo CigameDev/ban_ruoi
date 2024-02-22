@@ -51,6 +51,7 @@ namespace SpaceShip.Core
             float pauseTime,
             float resumeTime, UbhUtil.AXIS axisMove)
         {
+            onStartMove?.Invoke();
             return true;
         }
 
@@ -99,7 +100,7 @@ namespace SpaceShip.Core
         {
             if (findTarget != null)
             {
-                SetTarget(findTarget.GetLockOn(true));
+                SetTarget(findTarget.GetLockOn(bullet.transform,true));
             }
             return base.OnStartMove(speed, angle, accelSpeed, accelTurn, homing, homingTarget, homingAngleSpeed, wave, waveSpeed, waveRangeSize, pauseAndResume, pauseTime, resumeTime, axisMove);
         }

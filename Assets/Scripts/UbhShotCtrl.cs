@@ -212,7 +212,7 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
         }
         else
         {
-            var supplyTarget = findTargetShot?.GetLockOn(true);
+            var supplyTarget = findTargetShot?.GetLockOn(transform,true);
             List<ShotInfo> tmpShotInfoList = new List<ShotInfo>(_ShotList.Where(x => x.isEnable));
             int nowIndex = 0;
             while (true)

@@ -6,7 +6,7 @@ using UnityEngine.Serialization;
 
 namespace SpaceShip.Core
 {
-    public class ThunderShooter : UbhBaseShot, ICustomFindTarget,ISupplyPosition
+    public class ThunderShooter : UbhBaseShot, ICustomFindTarget, ISupplyPosition
     {
         public float duration = 3f;
 
@@ -14,6 +14,7 @@ namespace SpaceShip.Core
         private float delayImpact = 1f;
         private List<Transform> lstTarget = new();
         private List<GameObject> lstFx = new();
+
         public override void Shot()
         {
             Debug.Log("Thunder Shot");
@@ -45,14 +46,15 @@ namespace SpaceShip.Core
                         yield return StartCoroutine(UbhUtil.WaitForSeconds(_BetweenDelay));
                     }
 
-                    if (findTargetShot.GetTargetTransform(out var targetShot, lstTarget))
+                    if (findTargetShot.GetTargetTransform(out var targetShot, transform, lstTarget))
                     {
                         var enemyCtrl = targetShot.GetComponent<EnemyController>();
-                        if (enemyCtrl is IMarkTarget  markTarget)
+                        if (enemyCtrl is IMarkTarget markTarget)
                         {
-                            markTarget.MarkTarget(0,this);
+                            markTarget.MarkTarget(0, this);
                         }
-                        var fx = prefabThunderFx.Spawn();
+
+                        var fx = i == 0 ? prefabThunderFx.Spawn() : (prefabThunderFx2 !=null ? prefabThunderFx2.Spawn() : prefabThunderFx.Spawn());
                         var ctrl = fx.GetComponent<ThunderFxCtrl>();
                         // fx.transform.SetParent(transform);
                         // fx.transform.localPosition = Vector3.zero;
@@ -65,15 +67,15 @@ namespace SpaceShip.Core
                         lstFx.Add(fx);
                         lstTarget.Add(targetShot);
                         enemyCtrl.RegisterOnEndLife(OnTargetEndLife);
-                        
+
                         UbhBullet bullet = GetBullet(base.transform.position, base.transform.rotation);
                         if (bullet == null)
                         {
                             // return;
                             break;
                         }
-                        
-                        
+
+
                         ShotBullet(bullet, _BulletSpeed, 0);
                         if (bullet.TryGetComponent<IReceiveTarget>(out var receiveTarget))
                         {
@@ -81,7 +83,7 @@ namespace SpaceShip.Core
                         }
 
                         bullet.SetDestroyDelay(timeDone);
-                        
+
                         // AutoReleaseBulletGameObject(bullet.gameObject);
                     }
                     else
@@ -99,6 +101,7 @@ namespace SpaceShip.Core
                         enemyCtrl.UnRegisterOnEndLife(OnTargetEndLife);
                     }
                 }
+
                 lstFx.Clear();
                 FinishedShot();
 
@@ -133,6 +136,7 @@ namespace SpaceShip.Core
         }
 
         public GameObject prefabThunderFx;
+        public GameObject prefabThunderFx2;
 
         private void EmitParticles(Vector3 position)
         {
@@ -141,6 +145,7 @@ namespace SpaceShip.Core
         }
 
         public ParticleSystem particle;
+
         public Vector3 GetPosition()
         {
             return transform.position;

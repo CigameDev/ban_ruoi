@@ -60,7 +60,7 @@ namespace SpaceShip.Core
                     }
 
 
-                    if (findTarget.GetTargetTransform(out var targetShot, lstTarget))
+                    if (findTarget.GetTargetTransform(out var targetShot,transform, lstTarget))
                     {
                         var fx = prefabThunderFx.Spawn();
                         var ctrl = fx.GetComponent<ThunderFxCtrl>();

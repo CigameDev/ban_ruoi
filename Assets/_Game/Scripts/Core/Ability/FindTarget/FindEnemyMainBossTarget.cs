@@ -36,7 +36,7 @@ namespace SpaceShip.Core
             return FindEnemyTarget.GetTarget();
         }
 
-        public bool GetTarget(out Vector3 target)
+        public bool GetTarget(out Vector3 target,Transform requestOwner)
         {
             target = new Vector3(0, 100f, 0);
             if (GenEnemy.Instance.ListBossActive.Count > 0)
@@ -46,10 +46,10 @@ namespace SpaceShip.Core
                 return true;
             }
 
-            return FindEnemyTarget.GetTarget(out target);
+            return FindEnemyTarget.GetTarget(out target,requestOwner);
         }
 
-        public bool GetTargetTransform(out Transform targetTransform, List<Transform> excludeList = null)
+        public bool GetTargetTransform(out Transform targetTransform,Transform requestOwner, List<Transform> excludeList = null)
         {
             targetTransform = null;
             if (GenEnemy.Instance.ListBossActive.Count > 0)
@@ -61,10 +61,10 @@ namespace SpaceShip.Core
                 return true;
             }
 
-            return FindEnemyTarget.GetTargetTransform(out targetTransform);
+            return FindEnemyTarget.GetTargetTransform(out targetTransform,requestOwner);
         }
 
-        public ISupplyPosition GetLockOn(bool reValidTarget = false)
+        public ISupplyPosition GetLockOn(Transform requestOwner,bool reValidTarget = false)
         {
             if (reValidTarget)
             {

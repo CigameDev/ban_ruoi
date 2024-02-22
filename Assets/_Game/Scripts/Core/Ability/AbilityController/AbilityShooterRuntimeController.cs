@@ -4,6 +4,7 @@ using System.Linq;
 using DG.Tweening;
 using MEC;
 using Sirenix.OdinInspector;
+using SpaceShip.SO_Data;
 using UnityEngine;
 using UnityEngine.Serialization;
 using Object = UnityEngine.Object;
@@ -22,7 +23,6 @@ namespace SpaceShip.Core
         public List<ValueModified> valueModifieds = new();
         public List<IAbilitySubController> abilitySubControllers = new();
         public StateMachine stateMachine;
-        
         private void Awake()
         {
             _shotControllers = GetComponentsInChildren<UbhShotCtrl>().ToList();
@@ -121,6 +121,16 @@ namespace SpaceShip.Core
         }
 
         private List<IAbilityUpgradeController> _abilityUpgradeControllers = new();
+
+        public List<IAbilityUpgradeController> AbilityUpgradeControllers
+        {
+            get
+            {
+                return _abilityUpgradeControllers;
+            }
+        }
+
+        public AbilityShooterController AbilityShooterController { get; set; }
 
         public void Add(IAbilityUpgradeController newUpgradeController)
         {

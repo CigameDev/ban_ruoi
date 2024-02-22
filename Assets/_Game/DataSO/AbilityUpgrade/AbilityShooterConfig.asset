@@ -49,12 +49,15 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
     - rid: 3804253264635232256
       type: {class: AbilityShooterController, ns: SpaceShip.SO_Data, asm: Assembly-CSharp}
       data:
         idAbility: 0
         defaultUpgrades:
         - rid: 3804253336497553408
+        AbilityUpgrades: []
         prefabAbility: {fileID: 6406734996391347117, guid: 1d296c89ba27a844893d30de8d605b23, type: 3}
         abilityUpgradeConfigs:
         - abilityUpgradeOptions:
@@ -76,6 +79,7 @@ MonoBehaviour:
       data:
         idAbility: 0
         defaultUpgrades: []
+        AbilityUpgrades: []
         prefabAbility: {fileID: 5358329765337439054, guid: c02dcd37183d1144e9c18c41a0536b69, type: 3}
         abilityUpgradeConfigs:
         - abilityUpgradeOptions:
@@ -97,6 +101,7 @@ MonoBehaviour:
       data:
         idAbility: 0
         defaultUpgrades: []
+        AbilityUpgrades: []
         prefabAbility: {fileID: 5358329765337439054, guid: 0c449e4a13c8a1e4f97060f5b760f635, type: 3}
         abilityUpgradeConfigs:
         - abilityUpgradeOptions:
@@ -118,6 +123,7 @@ MonoBehaviour:
       data:
         idAbility: 0
         defaultUpgrades: []
+        AbilityUpgrades: []
         prefabAbility: {fileID: 6406734996391347117, guid: fa6889f8f3ad3a448817605ac5058dfb, type: 3}
         abilityUpgradeConfigs:
         - abilityUpgradeOptions:
@@ -139,6 +145,7 @@ MonoBehaviour:
       data:
         idAbility: 0
         defaultUpgrades: []
+        AbilityUpgrades: []
         prefabAbility: {fileID: 6406734996391347117, guid: 7bfb060554534e84b8b4224bc1418dcf, type: 3}
         abilityUpgradeConfigs:
         - abilityUpgradeOptions:
@@ -160,6 +167,7 @@ MonoBehaviour:
       data:
         idAbility: 0
         defaultUpgrades: []
+        AbilityUpgrades: []
         prefabAbility: {fileID: 6406734996391347117, guid: a95bcc6f022be4346a3a062505030c04, type: 3}
         abilityUpgradeConfigs:
         - abilityUpgradeOptions:
@@ -182,6 +190,7 @@ MonoBehaviour:
         idAbility: 0
         defaultUpgrades:
         - rid: 3804253332235878400
+        AbilityUpgrades: []
         prefabAbility: {fileID: 6406734996391347117, guid: ce00293d2bb1ba24482ff743bf059485, type: 3}
         abilityUpgradeConfigs:
         - abilityUpgradeOptions:
@@ -203,6 +212,7 @@ MonoBehaviour:
       data:
         idAbility: 0
         defaultUpgrades: []
+        AbilityUpgrades: []
         prefabAbility: {fileID: 6406734996391347117, guid: 7c85e2c8540b0be4ba005637ee869f60, type: 3}
         abilityUpgradeConfigs:
         - abilityUpgradeOptions:
@@ -224,6 +234,7 @@ MonoBehaviour:
       data:
         idAbility: 0
         defaultUpgrades: []
+        AbilityUpgrades: []
         prefabAbility: {fileID: 6406734996391347117, guid: 8939a896b1cee294f9612974065a9380, type: 3}
         abilityUpgradeConfigs:
         - abilityUpgradeOptions:
@@ -245,6 +256,7 @@ MonoBehaviour:
       data:
         idAbility: 0
         defaultUpgrades: []
+        AbilityUpgrades: []
         prefabAbility: {fileID: 6406734996391347117, guid: 9bf9e5048adf3d14c9c10bc68f3dae57, type: 3}
         abilityUpgradeConfigs:
         - abilityUpgradeOptions:
@@ -265,8 +277,12 @@ MonoBehaviour:
       type: {class: AbilityUpgradeBulletBehavior, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         priority: 6
+        conditionUpgrade:
+          rid: -2
         bulletBehavior:
           rid: 3804253332235878401
+        filterShotCtrlAbility:
+          rid: -2
     - rid: 3804253332235878401
       type: {class: BulletBehaviorChangeState, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
@@ -276,8 +292,12 @@ MonoBehaviour:
       type: {class: AbilityUpgradeBulletBehavior, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         priority: 0
+        conditionUpgrade:
+          rid: -2
         bulletBehavior:
           rid: 3804253336497553409
+        filterShotCtrlAbility:
+          rid: -2
     - rid: 3804253336497553409
       type: {class: BulletBehaviorDamageChangedImpact, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
@@ -292,6 +312,7 @@ MonoBehaviour:
       data:
         idAbility: 0
         defaultUpgrades: []
+        AbilityUpgrades: []
         prefabAbility: {fileID: 6406734996391347117, guid: 1c89c40cda153304a8a60d3699cefa50, type: 3}
         abilityUpgradeConfigs:
         - abilityUpgradeOptions:
@@ -301,10 +322,10 @@ MonoBehaviour:
           - {fileID: 11400000, guid: cb82c32323b52ec4eb2ae6cf099a5c93, type: 2}
           - {fileID: 11400000, guid: 7d0a19a64ca58d042b4e86e810ccbbbb, type: 2}
         - abilityUpgradeOptions:
+          - {fileID: 11400000, guid: ece9123798119474bb4377525c71ec74, type: 2}
+        - abilityUpgradeOptions:
           - {fileID: 11400000, guid: 0e0938334b07fba4582111ecf60a0187, type: 2}
         - abilityUpgradeOptions:
           - {fileID: 11400000, guid: 2f6765ed2d6303b43b97815f90fd38dd, type: 2}
           - {fileID: 11400000, guid: cb82c32323b52ec4eb2ae6cf099a5c93, type: 2}
           - {fileID: 11400000, guid: 7d0a19a64ca58d042b4e86e810ccbbbb, type: 2}
-        - abilityUpgradeOptions:
-          - {fileID: 11400000, guid: ece9123798119474bb4377525c71ec74, type: 2}

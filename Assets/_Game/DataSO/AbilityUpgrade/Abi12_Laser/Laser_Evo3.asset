@@ -15,8 +15,8 @@ MonoBehaviour:
   id: 3
   imageSprite: {fileID: 21300000, guid: 0c3758bc5d0aa984b987497ebd3e65e5, type: 3}
   upgradeControllers:
-  - rid: 3804253426105450497
-  - rid: 3804253426105450503
+  - rid: 6567690195874349076
+  - rid: 7325098686134616138
   abilityName: Laser_Evo3
   nameCodeI2: Laser_Evo3
   description: "B\u1EAFn li\xEAn ti\u1EBFp 2 l\u1EA7n li\xEAn t\u1EE5c, tuy nhi\xEAn
@@ -25,24 +25,51 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 3804253426105450497
-      type: {class: AbilityUpgradeAddSubController, ns: SpaceShip.Core, asm: Assembly-CSharp}
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 6567690195874349076
+      type: {class: AbilityUpgradeShooterSpawnBullet, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         priority: 0
-        subController:
-          rid: 3804253426105450498
-    - rid: 3804253426105450498
-      type: {class: ShotExtraDependShotRate, ns: SpaceShip.Core, asm: Assembly-CSharp}
+        conditionUpgrade:
+          rid: -2
+        shotBulletCtrl:
+          rid: 6567690195874349077
+    - rid: 6567690195874349077
+      type: {class: ShotBulletCtrlFormation, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
-        everyNShot: 2
-        modifiedShotParams: []
-        delayTime: 0.3
-    - rid: 3804253426105450503
-      type: {class: AbilityUpgradeShotCtrlParam, ns: SpaceShip.Core, asm: Assembly-CSharp}
+        delayShot: 0
+        isWorld: 0
+        formationCollection:
+        - numberBullet: 010000000300000005000000
+          lstPos:
+          - {x: 0, y: 0.5, z: 0}
+          - {x: -0.35, y: 0.35, z: 0}
+          - {x: 0.35, y: 0.35, z: 0}
+          - {x: -0.7, y: 0.15, z: 0}
+          - {x: 0.7, y: 0.15, z: 0}
+          lstRotation:
+          - {x: 0, y: 0, z: 0}
+          - {x: 0, y: 0, z: 15}
+          - {x: 0, y: 0, z: -15}
+          - {x: 0, y: 0, z: 30}
+          - {x: 0, y: 0, z: -30}
+        - numberBullet: 0200000004000000
+          lstPos:
+          - {x: -0.2, y: 0.5, z: 0}
+          - {x: 0.2, y: 0.5, z: 0}
+          - {x: -0.5, y: 0.35, z: 0}
+          - {x: 0.5, y: 0.35, z: 0}
+          lstRotation:
+          - {x: 0, y: 0, z: 15}
+          - {x: 0, y: 0, z: -15}
+          - {x: 0, y: 0, z: 30}
+          - {x: 0, y: 0, z: -30}
+    - rid: 7325098686134616138
+      type: {class: AbilityUpgradeShotCtrlChangeState, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
-        priority: 0
-        valueModified:
-          priority: 0
-          value: 1.5
-          modifiedType: 1
-        targetParam: 0
+        priority: 9
+        conditionUpgrade:
+          rid: -2
+        state: spread
+        useTrigger: 1
