@@ -19,6 +19,10 @@ public class CardItem : MonoBehaviour
     [SerializeField] TMP_Text abilityDes;
     [SerializeField] CardItemFadeAway cardItemFadeAway;
 
+    [SerializeField] List<Image> listStarYellow;
+    [SerializeField] Image titleNameImage;
+    
+
     private Button btnSelect;
     private RectTransform rectTransform;
 
@@ -194,6 +198,20 @@ public class CardItem : MonoBehaviour
         //cardItemFadeAway.gameObject.SetActive(true);
         //cardItemFadeAway.SetData(_item);
         //cardItemFadeAway.SetPosition(rectTransform.position);
+    }
+
+    public void VisualStarYellow(int numberStar)
+    {
+        for(int i=0;i< listStarYellow.Count;i++)
+        {
+            bool isShow = i < numberStar;
+            listStarYellow[i].gameObject.SetActive(isShow);
+        }
+    }
+
+    public void UpdateBGTitleName(Sprite sprite)
+    {
+        titleNameImage.sprite = sprite;
     }
 }
 

@@ -61,6 +61,13 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
 
     private List<AbilityItem> passiveAbilities = new();
 
+    private List<AbilityItem> shooterAbilitiesOwned = new();
+    public List<AbilityItem> ShooterAbilitiesOwned => shooterAbilitiesOwned;
+
+    private List<AbilityItem> passiveAbilitiesOwned = new();
+
+    public List<AbilityItem> PassiveAbilitiesOwned => passiveAbilitiesOwned;
+
     private System.Random rand = new();
 
     private System.Random randomInPool = new();
@@ -131,6 +138,15 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         baseDamage = 1f;
         if (!GameServiceManager.Instance.isResumeGame)
             Manager.Instance.saveData.mapId = MapManager.Instance.GetCurrentMapId();
+
+        //shooterAbilitiesOwned = selectedAbilities.Where(x => x.abilityTag == AbilityTags.Shooter)
+        //        .GroupBy(x => x.id).Select(group => group.First()).ToList();
+
+        //passiveAbilitiesOwned = selectedAbilities.Where(x => x.abilityTag != AbilityTags.Shooter)
+        //        .GroupBy(x => x.id).Select(group => group.First()).ToList();
+
+        UpdateAtkAbiOwned();
+        UpdatePassiveAbiOwned();
     }
 
     private void OnEnable()
@@ -250,7 +266,21 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         {
             return selectedAbilities.Count(x=>x.id == abilitySelect.id);    
         }    
-    }    
+    }
+
+   
+    private void UpdateAtkAbiOwned()
+    {
+        shooterAbilitiesOwned = selectedAbilities.Where(x => x.abilityTag == AbilityTags.Shooter)
+               .GroupBy(x => x.id).Select(group => group.First()).ToList();
+    }
+
+    private void UpdatePassiveAbiOwned()
+    {
+        passiveAbilitiesOwned = selectedAbilities.Where(x => x.abilityTag != AbilityTags.Shooter && x.abilityTag != AbilityTags.Special)
+                .GroupBy(x => x.id).Select(group => group.First()).ToList();
+    }
+
     public AbilityItem RandomAbility()
     {
         double low = 0.4f;
@@ -430,6 +460,9 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         }
 
         selectedAbilities.Add((AbilityItem)SerializationUtility.CreateCopy(ability));
+        UpdateAtkAbiOwned();
+        UpdatePassiveAbiOwned();
+
         ability = selectedAbilities[^1];
         if (ability.atkPartern != PlaneAttackPartern.undefined)
         {
@@ -544,6 +577,26 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
     public List<AbilityItem> GetSelectedAbilities()
     {
         return selectedAbilities;
+    }
+
+    public List<AbilityItem> GetAtkAbiOwned()
+    {
+        return shooterAbilitiesOwned;
+    }
+
+    public List<AbilityItem> GetPassiveAbiOwned()
+    {
+        return passiveAbilitiesOwned;
+    }
+
+    public int GetNumberAtkAbiOwned()
+    {
+        return shooterAbilitiesOwned.Count;
+    }
+
+    public int GetNumberPassiveAbiOwned()
+    {
+        return passiveAbilitiesOwned.Count;
     }
 
     public void ApplyBlastEffect(AbilityItem ability)
