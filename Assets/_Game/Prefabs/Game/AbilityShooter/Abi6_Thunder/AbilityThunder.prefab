@@ -162,6 +162,7 @@ MonoBehaviour:
   duration: 3
   _BetweenDelay: 0.3
   prefabThunderFx: {fileID: 176202, guid: b77170dd4da9b0b42b26af7e673a5ef9, type: 3}
+  prefabThunderFx2: {fileID: 0}
   particle: {fileID: 0}
   references:
     version: 2
@@ -172,6 +173,8 @@ MonoBehaviour:
       type: {class: FindEnemyTarget, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         channel: 0
+        priorityTarget:
+          rid: -2
         channelHandle: 2
 --- !u!1001 &8266821579509819024
 PrefabInstance:
@@ -183,10 +186,6 @@ PrefabInstance:
     - target: {fileID: 387557669596404169, guid: 914b5bc34a283b941b9fdf11d1207fe3, type: 3}
       propertyPath: m_Name
       value: ThunderShotCtrl (1)
-      objectReference: {fileID: 0}
-    - target: {fileID: 3203700791640757842, guid: 914b5bc34a283b941b9fdf11d1207fe3, type: 3}
-      propertyPath: _UseAutoRelease
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7814535737658626297, guid: 914b5bc34a283b941b9fdf11d1207fe3, type: 3}
       propertyPath: m_RootOrder
