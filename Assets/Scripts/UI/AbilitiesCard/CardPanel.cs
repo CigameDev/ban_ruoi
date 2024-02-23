@@ -85,7 +85,13 @@ public class CardPanel : PopupBase
     }
 
 
-
+    public void BlockButtonSelect()
+    {
+        for(int i=0;i < cardItems.Count;i++)
+        {
+            cardItems[i].BlockButtonSelect();
+        }
+    }    
     public void Show()
     {
         //gameObject.SetActive(true);
