@@ -21,6 +21,11 @@ public class CardItem : MonoBehaviour
 
     [SerializeField] List<Image> listStarYellow;
     [SerializeField] Image titleNameImage;
+    [SerializeField] GameObject imageTienHoa;
+    [SerializeField] GameObject iconAtkGroup;
+    private List<Image> imageIconAtkList;
+    public List<Image> ImageIconAtkList=>imageIconAtkList;
+    private Image bgImage;
     
 
     private Button btnSelect;
@@ -64,6 +69,10 @@ public class CardItem : MonoBehaviour
         btnSelect = GetComponent<Button>();
         rectTransform = GetComponent<RectTransform>();
 
+        iconMoveToPlane = UIManager.Instance.iconMoveToPlane;
+        bgImage = GetComponent<Image>();
+        imageIconAtkList = iconAtkGroup.GetComponentsInChildren<Image>().ToList();
+
         // localizeName = abilityName.transform.GetComponent<Localize>();
         // localizeDes = abilityDes.transform.GetComponent<Localize>();
         paramsI2Des = GetComponentInChildren<LocalizationParamsManager>();
@@ -71,15 +80,18 @@ public class CardItem : MonoBehaviour
 
     private void Start()
     {
-        iconMoveToPlane = UIManager.Instance.iconMoveToPlane;
-
         btnSelect.onClick.AddListener(OnSelected);
 
         canvasTransform = transform.GetComponentInParent<Canvas>().transform;
     }
-
+    public void ShowIconAtkGroup(bool isShow)
+    {
+        iconAtkGroup.SetActive(isShow);
+    }    
+   
     public void UpdateUI(ICardData item)
     {
+        imageTienHoa.SetActive(false);
         _item = item;
         _cardDataShooterAbility = null;
         upgradeOptions = null;
@@ -98,6 +110,11 @@ public class CardItem : MonoBehaviour
                     {
                         _item = upgradeOptions[0];
                     }
+                    else
+                    {
+                        //show ra tien hoa
+                        imageTienHoa.SetActive(true);
+                    }    
                 }
                 else
                 {
@@ -208,6 +225,11 @@ public class CardItem : MonoBehaviour
             listStarYellow[i].gameObject.SetActive(isShow);
         }
     }
+
+    public void VisualBGImage(Sprite sprite)
+    {
+        bgImage.sprite = sprite;
+    }    
 
     public void UpdateBGTitleName(Sprite sprite)
     {

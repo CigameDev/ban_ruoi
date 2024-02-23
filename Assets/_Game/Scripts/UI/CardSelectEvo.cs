@@ -13,7 +13,7 @@ using SpaceShip.SO_Data;
 
 namespace SpaceShip.UI
 {
-    public class CardSelectEvo : ViewBase
+    public class CardSelectEvo : PopupBase 
     {
         [SerializeField] List<CardItem> cardItems;
 
@@ -48,18 +48,13 @@ namespace SpaceShip.UI
 
         private void OnEnable()
         {
-            //MessageDispatcher.AddListener(EventsMessages.CHECK_SELECTED_ITEM_INFO, OnCheckSelectedItem);
-            //MessageDispatcher.AddListener(EventsMessages.HIDE_CARD_PANEL, OnHideCardPanel);
-            //levelText.text = "Lv." + Manager.Instance.UpgradeLevel;
-
-            SetLevelText();
+            MessageDispatcher.AddListener(EventsMessages.CHECK_SELECTED_ITEM_INFO, OnCheckSelectedItem);
+            MessageDispatcher.AddListener(EventsMessages.HIDE_CARD_PANEL, OnHideCardPanel);
+            levelText.text = "Lv." + Manager.Instance.UpgradeLevel;
         }
 
         private void Start()
         {
-            MessageDispatcher.AddListener(EventsMessages.CHECK_SELECTED_ITEM_INFO, OnCheckSelectedItem);
-            MessageDispatcher.AddListener(EventsMessages.HIDE_CARD_PANEL, OnHideCardPanel);
-
             btnReRoll.gameObject.SetActive(false);
             btnShowListAbilities.onClick.AddListener(OnShowListAbilities);
             toolTipBg.onClick.AddListener(OnToolTipClick);
@@ -70,15 +65,12 @@ namespace SpaceShip.UI
 
         private void OnDisable()
         {
-            //MessageDispatcher.RemoveListener(EventsMessages.CHECK_SELECTED_ITEM_INFO, OnCheckSelectedItem);
-            //MessageDispatcher.RemoveListener(EventsMessages.HIDE_CARD_PANEL, OnHideCardPanel);
+            MessageDispatcher.RemoveListener(EventsMessages.CHECK_SELECTED_ITEM_INFO, OnCheckSelectedItem);
+            MessageDispatcher.RemoveListener(EventsMessages.HIDE_CARD_PANEL, OnHideCardPanel);
         }
 
         private void OnDestroy()
         {
-            MessageDispatcher.RemoveListener(EventsMessages.CHECK_SELECTED_ITEM_INFO, OnCheckSelectedItem);
-            MessageDispatcher.RemoveListener(EventsMessages.HIDE_CARD_PANEL, OnHideCardPanel);
-
             btnShowListAbilities.onClick.RemoveListener(OnShowListAbilities);
             toolTipBg.onClick.RemoveListener(OnToolTipClick);
             listBg.onClick.RemoveListener(OnToolTipClick);
@@ -93,21 +85,12 @@ namespace SpaceShip.UI
         public void Show()
         {
             //gameObject.SetActive(true);
-            //Open();
-            ShowPopup();
+            Open();
             // Manager.Instance.ReRoll();
             StartCoroutine(GetAbilities());
         }
 
-        private void SetLevelText()
-        {
-            levelText.text = $"Lv.{Manager.Instance.UpgradeLevel}";
-        }
-        public override void OnStartShow()
-        {
-            //base.OnStartShow();
-            //SetLevelText();
-        }
+
         private IEnumerator GetAbilities()
         {
             yield return new WaitForEndOfFrame();
@@ -189,12 +172,11 @@ namespace SpaceShip.UI
 
         private void OnHideCardPanel(IMessage msg)
         {
-            //canvasGroup.DOFade(0, 0.5f).OnComplete(() =>
-            //{
-            //    this.gameObject.SetActive(false);
-            //    canvasGroup.alpha = 1f;
-            //});
-            HidePopup();
+            canvasGroup.DOFade(0, 0.5f).OnComplete(() =>
+            {
+                this.gameObject.SetActive(false);
+                canvasGroup.alpha = 1f;
+            });
         }
     }
 }

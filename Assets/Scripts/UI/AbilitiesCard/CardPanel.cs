@@ -10,7 +10,7 @@ using Game02ToolEditor;
 using I2.Loc;
 using Sirenix.Serialization;
 
-public class CardPanel : ViewBase
+public class CardPanel : PopupBase 
 {
     [SerializeField] List<CardItem> cardItems;
 
@@ -39,14 +39,14 @@ public class CardPanel : ViewBase
     [SerializeField] LocalizationParamsManager paramsI2DesToolTip;
 
     [SerializeField] List<Image> listIconAtkOwned;
-
+     
     [SerializeField] List<Image> listIconPassiveOwned;
 
     private List<ICardData> threeAbilities = new();
 
     private List<SelectedAbilityItem> listSelectedAbilities = new();
 
-    [SerializeField] private Sprite titleNamePassive, titleNameAttack;
+    [SerializeField] private Sprite titleNamePassive, titleNameAttack,bgNormal,bgSupreme;
 
 
     private void OnEnable()
@@ -61,9 +61,6 @@ public class CardPanel : ViewBase
     }
     private void Start()
     {
-        MessageDispatcher.AddListener(EventsMessages.CHECK_SELECTED_ITEM_INFO, OnCheckSelectedItem);
-        MessageDispatcher.AddListener(EventsMessages.HIDE_CARD_PANEL, OnHideCardPanel);
-
         btnReRoll.onClick.AddListener(OnReRoll);
         btnShowListAbilities.onClick.AddListener(OnShowListAbilities);
         toolTipBg.onClick.AddListener(OnToolTipClick);
@@ -74,15 +71,12 @@ public class CardPanel : ViewBase
 
     private void OnDisable()
     {
-        //MessageDispatcher.RemoveListener(EventsMessages.CHECK_SELECTED_ITEM_INFO, OnCheckSelectedItem);
-        //MessageDispatcher.RemoveListener(EventsMessages.HIDE_CARD_PANEL, OnHideCardPanel);
+        MessageDispatcher.RemoveListener(EventsMessages.CHECK_SELECTED_ITEM_INFO, OnCheckSelectedItem);
+        MessageDispatcher.RemoveListener(EventsMessages.HIDE_CARD_PANEL, OnHideCardPanel);
     }
 
     private void OnDestroy()
     {
-        MessageDispatcher.RemoveListener(EventsMessages.CHECK_SELECTED_ITEM_INFO, OnCheckSelectedItem);
-        MessageDispatcher.RemoveListener(EventsMessages.HIDE_CARD_PANEL, OnHideCardPanel);
-
         btnReRoll.onClick.RemoveListener(OnReRoll);
         btnShowListAbilities.onClick.RemoveListener(OnShowListAbilities);
         toolTipBg.onClick.RemoveListener(OnToolTipClick);
@@ -90,20 +84,12 @@ public class CardPanel : ViewBase
         closeButton.onClick.RemoveListener(OnClickCloseButton);
     }
 
-    private void SetLevelText()
-    {
-        levelText.text = $"Lv.{Manager.Instance.UpgradeLevel}";
-    }
-    public override void OnStartShow()
-    {
-        //base.OnStartShow();
-        //SetLevelText();
-    }
+
+
     public void Show()
     {
         //gameObject.SetActive(true);
-        //Open();
-        ShowPopup();
+        Open();
         Manager.Instance.ReRoll();
         StartCoroutine(GetAbilities());
     }
@@ -115,7 +101,7 @@ public class CardPanel : ViewBase
         yield return new WaitUntil(() => Manager.Instance.AvailableAbilities().Count == 3);
 
         List<AbilityItem> listAbi = Manager.Instance.AvailableAbilities();
-        threeAbilities = listAbi.Cast<ICardData>().ToList();
+        threeAbilities = listAbi.Cast<ICardData>().ToList(); 
         foreach(AbilityItem item in threeAbilities)
         {
             Debug.Log(item.name + " dang o level " + Manager.Instance.GetLevelAbility(item));
@@ -123,15 +109,51 @@ public class CardPanel : ViewBase
         //threeAbilities = Manager.Instance.AvailableAbilities().Cast<ICardData>().ToList();
         for(int i=0;i< cardItems.Count;i++)
         {
+            if (Manager.Instance.IsAbiSupreme(listAbi[i]))
+            {
+                //neu la toi thuong doi bg sang toi thuong
+                cardItems[i].VisualBGImage(bgSupreme);
+            }   
+            else
+            {
+                //bg binh thuong
+                cardItems[i].VisualBGImage(bgNormal);
+            }    
+
             int numberStarYellow = Manager.Instance.GetLevelAbility(listAbi[i]);
             cardItems[i].VisualStarYellow(numberStarYellow);
             if (listAbi[i].abilityTag ==AbilityTags.Shooter)
             {
                 cardItems[i].UpdateBGTitleName(titleNameAttack);
+                cardItems[i].ShowIconAtkGroup(false);
             }
             else if (listAbi[i].abilityTag != AbilityTags.Special)
             {
                 cardItems[i].UpdateBGTitleName(titleNamePassive);
+                //Update Atk duoc ho tro o day,show ra 
+                cardItems[i].ShowIconAtkGroup(true);
+                int count = listAbi[i].passiveMatchingWithAttackIds.Length;
+                for(int j=0;j<3;j++)
+                {
+                    if(j <count)
+                    {
+                        //hien
+                        cardItems[i].ImageIconAtkList[j].gameObject.SetActive(true);
+                        int idPassive = listAbi[i].passiveMatchingWithAttackIds[j];
+                        Sprite sprite = Manager.Instance.GetSpriteAtkOwnedById(idPassive);
+                        if(sprite != null)
+                        {
+                            cardItems[i].ImageIconAtkList[j].sprite = sprite;
+                        }
+                    }    
+                    else
+                    {
+                        //an 
+                        cardItems[i].ImageIconAtkList[j].gameObject.SetActive(false);
+                    }    
+                }    
+
+
             }
         }
         UpdateUI();
@@ -210,12 +232,11 @@ public class CardPanel : ViewBase
 
     private void OnHideCardPanel(IMessage msg)
     {
-        //canvasGroup.DOFade(0, 0.5f).OnComplete(() =>
-        //{
-        //    this.gameObject.SetActive(false);
-        //    canvasGroup.alpha = 1f;
-        //});
-        HidePopup();
+        canvasGroup.DOFade(0, 0.5f).OnComplete(() =>
+        {
+            this.gameObject.SetActive(false);
+            canvasGroup.alpha = 1f;
+        });
     }
 
     private void VisualIconAtk(int numberAtkOwned)
