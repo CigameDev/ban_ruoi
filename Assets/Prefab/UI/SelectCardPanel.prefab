@@ -12,8 +12,9 @@ GameObject:
   - component: {fileID: 191239213010319422}
   - component: {fileID: 6182714809694407353}
   - component: {fileID: 1344082438558933689}
+  - component: {fileID: 4165839719164315833}
   m_Layer: 5
-  m_Name: ReceiveButton
+  m_Name: btnSelect_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -120,6 +121,22 @@ MonoBehaviour:
   m_Interactable: 1
   m_TargetGraphic: {fileID: 6182714809694407353}
   m_OnClick:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &4165839719164315833
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 80072218572720837}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4242bae39022644695c9575f1e7a549, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Type: 1
+  ClickEvent:
     m_PersistentCalls:
       m_Calls: []
 --- !u!1 &104659137589078533
@@ -752,9 +769,7 @@ GameObject:
   - component: {fileID: 2799292091248233097}
   - component: {fileID: 6571336137606685805}
   - component: {fileID: 635702721402438640}
-  - component: {fileID: 8781130007971039678}
   - component: {fileID: 7099038685851097383}
-  - component: {fileID: 2066357182307611033}
   m_Layer: 5
   m_Name: Card (1)
   m_TagString: Untagged
@@ -876,51 +891,6 @@ MonoBehaviour:
     abilityUpgradeConfigs: []
     acquired: 0
   upgradeIndex: 0
-  buttonSelect: {fileID: 0}
---- !u!114 &8781130007971039678
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 654498284367430829}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Navigation:
-    m_Mode: 3
-    m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
-    m_SelectOnLeft: {fileID: 0}
-    m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
-  m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
-    m_ColorMultiplier: 1
-    m_FadeDuration: 0.1
-  m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
-    m_DisabledSprite: {fileID: 0}
-  m_AnimationTriggers:
-    m_NormalTrigger: Normal
-    m_HighlightedTrigger: Highlighted
-    m_PressedTrigger: Pressed
-    m_SelectedTrigger: Selected
-    m_DisabledTrigger: Disabled
-  m_Interactable: 1
-  m_TargetGraphic: {fileID: 6571336137606685805}
-  m_OnClick:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!225 &7099038685851097383
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -933,22 +903,6 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
---- !u!114 &2066357182307611033
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 654498284367430829}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a4242bae39022644695c9575f1e7a549, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Type: 1
-  ClickEvent:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!1 &692312076223686017
 GameObject:
   m_ObjectHideFlags: 0
@@ -2148,9 +2102,7 @@ GameObject:
   - component: {fileID: 2270990129617086883}
   - component: {fileID: 7449261014793446012}
   - component: {fileID: 1402020903124345861}
-  - component: {fileID: 8164237822268259791}
   - component: {fileID: 169140161479018977}
-  - component: {fileID: 1494937010036598872}
   m_Layer: 5
   m_Name: Card
   m_TagString: Untagged
@@ -2272,51 +2224,6 @@ MonoBehaviour:
     abilityUpgradeConfigs: []
     acquired: 0
   upgradeIndex: 0
-  buttonSelect: {fileID: 0}
---- !u!114 &8164237822268259791
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1509977369816678032}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Navigation:
-    m_Mode: 3
-    m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
-    m_SelectOnLeft: {fileID: 0}
-    m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
-  m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
-    m_ColorMultiplier: 1
-    m_FadeDuration: 0.1
-  m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
-    m_DisabledSprite: {fileID: 0}
-  m_AnimationTriggers:
-    m_NormalTrigger: Normal
-    m_HighlightedTrigger: Highlighted
-    m_PressedTrigger: Pressed
-    m_SelectedTrigger: Selected
-    m_DisabledTrigger: Disabled
-  m_Interactable: 1
-  m_TargetGraphic: {fileID: 7449261014793446012}
-  m_OnClick:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!225 &169140161479018977
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -2329,22 +2236,6 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
---- !u!114 &1494937010036598872
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1509977369816678032}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a4242bae39022644695c9575f1e7a549, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Type: 1
-  ClickEvent:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!1 &1665032295133839656
 GameObject:
   m_ObjectHideFlags: 0
@@ -5815,9 +5706,7 @@ GameObject:
   - component: {fileID: 4294640389062755133}
   - component: {fileID: 4291017516021073759}
   - component: {fileID: 2876285681824461725}
-  - component: {fileID: 2861344301625706883}
   - component: {fileID: 8161799872178496764}
-  - component: {fileID: 1478113966506993807}
   m_Layer: 5
   m_Name: Card (2)
   m_TagString: Untagged
@@ -5939,51 +5828,6 @@ MonoBehaviour:
     abilityUpgradeConfigs: []
     acquired: 0
   upgradeIndex: 0
-  buttonSelect: {fileID: 0}
---- !u!114 &2861344301625706883
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4435851582983234523}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Navigation:
-    m_Mode: 3
-    m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
-    m_SelectOnLeft: {fileID: 0}
-    m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
-  m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
-    m_ColorMultiplier: 1
-    m_FadeDuration: 0.1
-  m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
-    m_DisabledSprite: {fileID: 0}
-  m_AnimationTriggers:
-    m_NormalTrigger: Normal
-    m_HighlightedTrigger: Highlighted
-    m_PressedTrigger: Pressed
-    m_SelectedTrigger: Selected
-    m_DisabledTrigger: Disabled
-  m_Interactable: 1
-  m_TargetGraphic: {fileID: 4291017516021073759}
-  m_OnClick:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!225 &8161799872178496764
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -5996,22 +5840,6 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
---- !u!114 &1478113966506993807
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4435851582983234523}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a4242bae39022644695c9575f1e7a549, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Type: 1
-  ClickEvent:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!1 &4480533112666280645
 GameObject:
   m_ObjectHideFlags: 0
@@ -7311,8 +7139,9 @@ GameObject:
   - component: {fileID: 8720626996739078192}
   - component: {fileID: 8273102820562629805}
   - component: {fileID: 8041531284171535907}
+  - component: {fileID: 6584798705120474324}
   m_Layer: 5
-  m_Name: ReceiveButton
+  m_Name: btnSelect_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7419,6 +7248,22 @@ MonoBehaviour:
   m_Interactable: 1
   m_TargetGraphic: {fileID: 8273102820562629805}
   m_OnClick:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &6584798705120474324
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5096280491504150548}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4242bae39022644695c9575f1e7a549, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Type: 1
+  ClickEvent:
     m_PersistentCalls:
       m_Calls: []
 --- !u!1 &5129074565706867672
@@ -8624,8 +8469,9 @@ GameObject:
   - component: {fileID: 5741969229724541588}
   - component: {fileID: 7037670080461182928}
   - component: {fileID: 1999760292797198922}
+  - component: {fileID: 1369374664753802773}
   m_Layer: 5
-  m_Name: ReceiveButton
+  m_Name: btnSelect_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -8732,6 +8578,22 @@ MonoBehaviour:
   m_Interactable: 1
   m_TargetGraphic: {fileID: 7037670080461182928}
   m_OnClick:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &1369374664753802773
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5933749809627561235}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4242bae39022644695c9575f1e7a549, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Type: 1
+  ClickEvent:
     m_PersistentCalls:
       m_Calls: []
 --- !u!1 &6079019096147398025

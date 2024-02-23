@@ -127,7 +127,7 @@ public class CardPanel : PopupBase
                 cardItems[i].UpdateBGTitleName(titleNameAttack);
                 cardItems[i].ShowIconAtkGroup(false);
             }
-            else if (listAbi[i].abilityTag != AbilityTags.Special)
+            else if (listAbi[i].abilityTag == AbilityTags.Passive)
             {
                 cardItems[i].UpdateBGTitleName(titleNamePassive);
                 //Update Atk duoc ho tro o day,show ra 
