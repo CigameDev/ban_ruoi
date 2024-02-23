@@ -44,6 +44,11 @@ public class DropItemManager : MonoBehaviour
             if (rateByEnemyRank == null) continue;
             double randomRate = rand.NextDouble() * (max - min) + min;
             var rate = dropItembyLevel.rate * rateByEnemyRank.multiple;
+            if(dropItembyLevel.numberEnemyMustDrop != 0)
+            {
+                Debug.Log($"currentEnemyDie {Manager.Instance.currentEnemyDie} {dropItembyLevel.numberEnemyMustDrop} {Manager.Instance.currentEnemyDie % dropItembyLevel.numberEnemyMustDrop}");
+            }
+            
             if (randomRate <= rate || (dropItembyLevel.numberEnemyMustDrop != 0 && Manager.Instance.currentEnemyDie % dropItembyLevel.numberEnemyMustDrop == 0))
             {
                 SpawnObj(dropItembyLevel, dropItemObj.item, position);
