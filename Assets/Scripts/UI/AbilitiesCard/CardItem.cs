@@ -23,6 +23,8 @@ public class CardItem : MonoBehaviour
     [SerializeField] Image titleNameImage;
     [SerializeField] GameObject imageTienHoa;
     [SerializeField] GameObject iconAtkGroup;
+
+    [SerializeField] GameObject starGroup, redStar;
     private List<Image> imageIconAtkList;
     public List<Image> ImageIconAtkList=>imageIconAtkList;
     private Image bgImage;
@@ -94,6 +96,23 @@ public class CardItem : MonoBehaviour
 
         canvasTransform = transform.GetComponentInParent<Canvas>().transform;
     }
+
+    public void ShowStarGroup(bool isShow)
+    {
+        //card evo se khong co stargroup chang han
+        if(starGroup!=null)
+        {
+            starGroup.SetActive(isShow);
+        }    
+    }    
+
+    public void ShowRedStar(bool isShow)
+    {
+        if(redStar!=null)
+        {
+            redStar.SetActive(isShow);
+        }    
+    }    
     public void ShowIconAtkGroup(bool isShow)
     {
         iconAtkGroup.SetActive(isShow);
@@ -187,7 +206,10 @@ public class CardItem : MonoBehaviour
     }    
     private void OnSelected()
     {
-        cardPanel.BlockButtonSelect();
+        if(cardPanel!=null)
+        {
+            cardPanel.BlockButtonSelect();
+        }
         UIManager.Instance.SetPlayerControll(true);
         if (_cardDataShooterAbility != null && upgradeOptions.Count > 1)
         {
