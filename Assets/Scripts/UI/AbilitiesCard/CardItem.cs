@@ -80,6 +80,8 @@ public class CardItem : MonoBehaviour
 
     private void Start()
     {
+        iconMoveToPlane = UIManager.Instance.iconMoveToPlane;
+
         btnSelect.onClick.AddListener(OnSelected);
 
         canvasTransform = transform.GetComponentInParent<Canvas>().transform;

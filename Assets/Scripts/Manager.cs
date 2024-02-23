@@ -152,14 +152,14 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
     {
         MMEventManager.AddListener<SelectCardEventData>(this);
         MMEventManager.AddListener<SelectCardNeedEvo>(this);
-        //MMEventManager.AddListener<LootItem>(this);
+        MMEventManager.AddListener<LootItem>(this);
     }
 
     private void OnDisable()
     {
         MMEventManager.RemoveListener<SelectCardEventData>(this);
         MMEventManager.RemoveListener<SelectCardNeedEvo>(this);
-        //MMEventManager.RemoveListener<LootItem>(this);
+        MMEventManager.RemoveListener<LootItem>(this);
     }
 
     private void OnDestroy()
@@ -362,7 +362,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         }
 
         if (pool.Count <= 0) return RandomAbility();
-        // if (UpgradeLevel == 2) pool = listAtkParterns; // Get list atk parterns to random at level 2
+        if (UpgradeLevel == 2) pool = listAtkParterns; // Get list atk parterns to random at level 2
         randomInPool = new();
         var randomItem = randomInPool.Next(0, pool.Count);
         // Check required
@@ -858,7 +858,6 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
     public void OnMMEvent(LootItem eventType)
     {
         Debug.LogError("event");
-        BaseAbstractItem itemData = eventType.item.GetComponent<ItemDrop>().item;
         eventType.item.Recycle();
         var selectedAbility = selectedAbilities.FirstOrDefault(x => x.id == gamePlayConfig.abilityId);
         if(gamePlayConfig.abilityId == 1 && selectedAbility != null)
@@ -884,6 +883,37 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         if (selectedAbility != null)
         {
            // powerUpCategory.ApplyAbility(selectedAbility);
+
+            UpdateSelectedAbilities(selectedAbility);
+        }
+    }
+    
+    public void PowerUpAtkPartern(int abilityId)
+    {
+        var selectedAbility = selectedAbilities.FirstOrDefault(x => x.id == abilityId);
+        if (abilityId == 1 && selectedAbility != null)
+        {
+            selectedAbility = listAbilities.FirstOrDefault(x => x.id == 11);
+
+        }
+        if (selectedAbility != null && selectedAbility.abilityTag != AbilityTags.Shooter && selectedAbility.limit == 1)
+        {
+            Debug.Log("Ability Limit 1");
+            return;
+        }
+        if (selectedAbility == null)
+        {
+
+            selectedAbility = listAtkParterns.FirstOrDefault(x => x.id == abilityId);
+        }
+        if (selectedAbility == null)
+        {
+            selectedAbility = listAbilities.FirstOrDefault(x => x.id == abilityId);
+        }
+
+        if (selectedAbility != null)
+        {
+            // powerUpCategory.ApplyAbility(selectedAbility);
 
             UpdateSelectedAbilities(selectedAbility);
         }

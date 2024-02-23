@@ -293,4 +293,5 @@ public class DropItemConfig
     public float amountMin;
     public float amountMax;
     public float basisAmount;
+    public int numberEnemyMustDrop;
 }

@@ -20,6 +20,8 @@ namespace SpaceShip.Core
 
         public EffectItem item;
 
+        public DropItemConfig dropItemConfig;
+
         public LayerMask layerPlayer;
 
         private bool isEndWave;

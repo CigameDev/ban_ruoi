@@ -7,8 +7,9 @@ using com.ootii.Messages;
 using Game02ToolEditor;
 using DG.Tweening;
 using System;
+using MoreMountains.Tools;
 
-public class PlayPanel : MonoBehaviour
+public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>
 {
     [SerializeField] Slider sliderExp;
     [SerializeField] TMP_Text levelText;
@@ -16,6 +17,10 @@ public class PlayPanel : MonoBehaviour
     [SerializeField] TMP_Text txtFps;
     [SerializeField] TextMeshProUGUI waveText;
     [SerializeField] Button cheatButton;
+
+    [Header("Gold UI")]
+    public TMP_Text txtGold;
+
     private float expIncreaseTime = 1f;
 
     private List<ExpConfig> listExps;
@@ -32,6 +37,9 @@ public class PlayPanel : MonoBehaviour
     float fps;
     int totalWave;
     int currentWave;
+    private float _goldValue;
+    private float _curGoldValue;
+    
 
     private void Awake()
     {
@@ -74,12 +82,14 @@ public class PlayPanel : MonoBehaviour
         waveText.text = $"{currentWave}/{totalWave}";
         MessageDispatcher.AddListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
         MessageDispatcher.AddListener(EventsMessages.PLAY_WAVE_START, OnStartWave);
+        MMEventManager.AddListener<DropCoinValue>(this);
     }
 
     private void OnDisable()
     {
         MessageDispatcher.RemoveListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
         MessageDispatcher.RemoveListener(EventsMessages.PLAY_WAVE_START, OnStartWave);
+        MMEventManager.AddListener<DropCoinValue>(this);
     }
 
     private void OnDestroy()
@@ -218,5 +228,11 @@ public class PlayPanel : MonoBehaviour
         currentWave++;
         waveText.text = $"{currentWave}/{totalWave}";
         cardPanel.Hide();
+    }
+
+    public void OnMMEvent(DropCoinValue eventType)
+    {
+        _goldValue += eventType.coinValue;
+        txtGold.text = _goldValue.ToString();
     }
 }

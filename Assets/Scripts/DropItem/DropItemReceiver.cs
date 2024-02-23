@@ -20,7 +20,9 @@ public class DropItemReceiver : ReceiveEffect, MMEventListener<LootItem>
     public void OnMMEvent(LootItem eventType)
     {
         Debug.LogError("event");
-        EffectItem effect = eventType.item.GetComponent<ItemDrop>().item;
+        var itemDrop = eventType.item.GetComponent<ItemDrop>();
+        if (itemDrop == null) return;
+        EffectItem effect = itemDrop.item;
         LoadTargetComp();
         bool isStack = false;
         foreach (var effExists in effectInstances)
@@ -42,9 +44,12 @@ public class DropItemReceiver : ReceiveEffect, MMEventListener<LootItem>
             effectController = effect.effectController.Clone(),
             effectItem = effect
         };
+        var dropItemController = (EffectDropItem)newEffectInstance.effectController;
+        dropItemController.dropItemConfig = itemDrop.dropItemConfig;
         effectInstances.Add(newEffectInstance);
         effectInstances[^1].effectController.InitEffect(this, effect);
         effectInstances[^1].effectController.ApplyEffectData(target);
+        
         eventType.item.Recycle();
     }
 }
