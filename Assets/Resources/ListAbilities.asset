@@ -284,7 +284,10 @@ MonoBehaviour:
     abilitiParams:
     - key: 4
       valueAbilitiParams: 20
-    statModifiers: []
+    statModifiers:
+    - statType: 10
+      Value: 0.2
+      Type: 200
     upgrade: 
     abilityUpgradeConfigs: []
     acquired: 0
@@ -305,7 +308,10 @@ MonoBehaviour:
     abilitiParams:
     - key: 6
       valueAbilitiParams: 15
-    statModifiers: []
+    statModifiers:
+    - statType: 35
+      Value: 0.15
+      Type: 100
     upgrade: 
     abilityUpgradeConfigs: []
     acquired: 0
@@ -324,7 +330,13 @@ MonoBehaviour:
     nameCodeI2: AP_Crit_master
     atkPartern: 0
     abilitiParams: []
-    statModifiers: []
+    statModifiers:
+    - statType: 60
+      Value: 5
+      Type: 100
+    - statType: 70
+      Value: 0.3
+      Type: 100
     upgrade: 
     abilityUpgradeConfigs: []
     acquired: 0
@@ -332,8 +344,7 @@ MonoBehaviour:
     name: Increase HP
     sprite: 
     imageSprite: {fileID: 21300000, guid: 83f34c0dab91d3943b0548f3868eca51, type: 3}
-    description: "M\u1ED7i khi gi\u1EBFt \u0111\u01B0\u1EE3c 1 enemy s\u1EBD h\u1ED3i
-      l\u1EA1i 0.1% max hp"
+    description: + 20% max HP
     passiveMatchingWithAttackIds: 230000002500000028000000
     requiredId: 
     limit: 0
@@ -344,7 +355,10 @@ MonoBehaviour:
     nameCodeI2: AP_Blood_thirst
     atkPartern: 0
     abilitiParams: []
-    statModifiers: []
+    statModifiers:
+    - statType: 29
+      Value: 0.2
+      Type: 200
     upgrade: 
     abilityUpgradeConfigs: []
     acquired: 0
@@ -399,25 +413,6 @@ MonoBehaviour:
     tag: 
     abilityTag: 15
     nameCodeI2: Rocket
-    atkPartern: 0
-    abilitiParams: []
-    statModifiers: []
-    upgrade: 
-    abilityUpgradeConfigs: []
-    acquired: 0
-  - id: 33
-    name: Gatling
-    sprite: 
-    imageSprite: {fileID: 21300000, guid: 01e67ce5c4a3d0541b9e9be66e20315a, type: 3}
-    description: Gatling
-    passiveMatchingWithAttackIds: 
-    requiredId: 
-    limit: 6
-    unlockAt: 0
-    piority: 0
-    tag: 
-    abilityTag: 15
-    nameCodeI2: Gatling
     atkPartern: 0
     abilitiParams: []
     statModifiers: []

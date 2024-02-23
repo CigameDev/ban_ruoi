@@ -150,6 +150,7 @@ public class PauseSettingPanel : ViewBase
 
     private void SpawnItemAbility()
     {
+        if (Manager.Instance == null) return;
         List<AbilityItem> abilities = Manager.Instance.GetSelectedAbilities();
         if (abilities == null || abilities.Count == countItem) return;
         //for(int i =0; i < abilities.Count; i++) 
