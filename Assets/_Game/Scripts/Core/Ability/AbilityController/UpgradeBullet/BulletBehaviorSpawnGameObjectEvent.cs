@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using MEC;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
@@ -46,13 +47,16 @@ namespace SpaceShip.Core
 		        {
 			        _bullet.bulletCustomEvent -= OnEventRaise;
 		        }
-		        _bullet.StartCoroutine(IESpawnGameObject());
+
+		        Timing.CallDelayed(delay, Segment.Update, () =>
+		        {
+			        IESpawnGameObject();
+		        });
 	        }
 	    }
 
-	    private IEnumerator IESpawnGameObject()
+	    private void IESpawnGameObject()
 	    {
-		    yield return new WaitForSeconds(delay);
 		    var newInstance = prefabSpawn.Spawn();
 		    if (spawnMode == SpawnMode.Local)
 		    {
