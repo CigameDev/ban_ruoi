@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: MinerBombEvoLevel2
   m_EditorClassIdentifier: 
   id: 2
-  imageSprite: {fileID: 21300000, guid: 0c3758bc5d0aa984b987497ebd3e65e5, type: 3}
+  imageSprite: {fileID: 21300000, guid: 4ae68603389ddd94d9d9fc2c936ec7e3, type: 3}
   upgradeControllers:
   - rid: 6567690080523124736
   abilityName: Miner bomb Evo Level 2
@@ -23,10 +23,14 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
     - rid: 6567690080523124736
       type: {class: AbilityUpgradeAbilityDamage, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         priority: 0
+        conditionUpgrade:
+          rid: -2
         valueModified:
           priority: 4
           value: 2
