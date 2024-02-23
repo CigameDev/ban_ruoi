@@ -128,6 +128,7 @@ public class CardPanel : PopupBase
             }    
 
             int numberStarYellow = Manager.Instance.GetLevelAbility(listAbi[i]);
+            cardItems[i].FlickerStar(numberStarYellow);
             cardItems[i].VisualStarYellow(numberStarYellow);
             if (listAbi[i].abilityTag ==AbilityTags.Shooter)
             {

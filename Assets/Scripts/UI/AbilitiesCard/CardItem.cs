@@ -28,7 +28,6 @@ public class CardItem : MonoBehaviour
     private List<Image> imageIconAtkList;
     public List<Image> ImageIconAtkList=>imageIconAtkList;
     private Image bgImage;
-    
 
     private Button btnSelect;
     public Button ButtonSelect=>btnSelect;
@@ -51,25 +50,12 @@ public class CardItem : MonoBehaviour
     public SelectCardNeedEvo dataOptions;
     public AbilityItem upgradeAbility;
     public int upgradeIndex;
-    //public Button buttonSelect;
 
-    //public Button ButtonSelect
-    //{
-    //    get
-    //    {
-    //        if (buttonSelect == null)
-    //        {
-    //            buttonSelect = GetComponent<Button>();
-    //        }
-
-    //        return buttonSelect;
-    //    }
-    //}
-
+    private Coroutine coroutine;
+   
     private void Awake()
     {
         cardPanel = GetComponentInParent<CardPanel>();
-        //btnSelect = GetComponent<Button>();
         btnSelect = GetComponentInChildren<Button>();
         rectTransform = GetComponent<RectTransform>();
 
@@ -87,6 +73,7 @@ public class CardItem : MonoBehaviour
     private void OnEnable()
     {
         btnSelect.interactable = true;
+        
     }
     private void Start()
     {
@@ -97,6 +84,35 @@ public class CardItem : MonoBehaviour
         canvasTransform = transform.GetComponentInParent<Canvas>().transform;
     }
 
+    public void FlickerStar(int levelAi)
+    {
+        if(coroutine != null)
+        {
+            StopCoroutine(coroutine);
+            coroutine = null;
+        }    
+        coroutine = StartCoroutine(IEFilckerStar(levelAi));
+    }    
+    private IEnumerator IEFilckerStar(int levelAbi)
+    {
+        GameObject star;
+        if(levelAbi <5)
+        {
+            star = listStarYellow[levelAbi].gameObject;
+        }    
+        else
+        {
+            star = redStar.gameObject;
+        }    
+        while(true)
+        {
+            star.SetActive(true);
+            yield return new WaitForSeconds(0.5f);
+            star.SetActive(false);
+            yield return new WaitForSeconds(0.5f);
+        }
+    }    
+   
     public void ShowStarGroup(bool isShow)
     {
         //card evo se khong co stargroup chang han
