@@ -49,7 +49,7 @@ public class DropItemManager : MonoBehaviour
                 Debug.Log($"currentEnemyDie {Manager.Instance.currentEnemyDie} {dropItembyLevel.numberEnemyMustDrop} {Manager.Instance.currentEnemyDie % dropItembyLevel.numberEnemyMustDrop}");
             }
             
-            if (randomRate <= rate || (dropItembyLevel.numberEnemyMustDrop != 0 && Manager.Instance.currentEnemyDie % dropItembyLevel.numberEnemyMustDrop == 0))
+            if (randomRate <= rate || (dropItembyLevel.numberEnemyMustDrop != 0 && Manager.Instance.currentEnemyDie % dropItembyLevel.numberEnemyMustDrop == 0) || (dropItembyLevel.numberEnemyFirstDrop > 0 && Manager.Instance.currentEnemyDie == dropItembyLevel.numberEnemyFirstDrop))
             {
                 SpawnObj(dropItembyLevel, dropItemObj.item, position);
             }
