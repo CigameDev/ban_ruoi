@@ -33,12 +33,12 @@ namespace SpaceShip.Core
         private void OnBulletAttack(Vector3 arg0)
         {
             var instance = goSpawn.Spawn();
-            foreach (var shot in goSpawn.GetComponentsInChildren<UbhBaseShot>())
+            foreach (var shot in instance.GetComponentsInChildren<UbhBaseShot>())
             {
                 // shot.damage = _bullet.Power;
                 shot.SetOwner(_bullet.GetOwner());
             }
-            foreach (var bullet in goSpawn.GetComponentsInChildren<UbhBullet>())
+            foreach (var bullet in instance.GetComponentsInChildren<UbhBullet>())
             {
                 // bullet.Power = _bullet.Power;
                 bullet.SetOwner(_bullet.GetOwner());

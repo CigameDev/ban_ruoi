@@ -18,11 +18,6 @@ namespace SpaceShip.Core
 
         public IEnumerator OnBulletSpawn(UbhBullet bullet, int indexBullet)
         {
-            if (_waitRestore)
-            {
-                _waitRestore = false;
-                _shot._BulletPrefab = _originBullet;
-            }
             yield return null;
         }
 
@@ -58,14 +53,26 @@ namespace SpaceShip.Core
             };
         }
 
+        public void OnGetBulletDone(UbhBullet bullet, int i)
+        {
+            if (_waitRestore)
+            {
+                _waitRestore = false;
+                _shot._BulletPrefab = _originBullet;
+                Debug.Log($"Switch Bullet {_originBullet.gameObject.name} Restore");
+            }
+        }
+
         public void OnBeforeSpawnBullet(int indexBullet)
         {
             indexBullet = isReverse ? ((_shot._BulletNum -1 ) - indexBullet) : indexBullet;
+            Debug.Log($"Switch Bullet Check {indexBullet}/{shotNumber}");
             if (shotNumber == 0 || (shotNumber - 1) == indexBullet)
             {
                 _originBullet = _shot._BulletPrefab;
                 _shot._BulletPrefab = prefabBullet;
                 _waitRestore = true;
+                Debug.Log($"Switch Bullet {prefabBullet.gameObject.name}");
             }
         }
     }

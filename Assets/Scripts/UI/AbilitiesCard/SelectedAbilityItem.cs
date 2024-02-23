@@ -20,7 +20,7 @@ public class SelectedAbilityItem : MonoBehaviour
         _ability = item;
         if(item.imageSprite != null)
         {
-            iconImage.sprite = item.imageSprite;
+            iconImage.sprite = item. imageSprite;
         }
     }
 

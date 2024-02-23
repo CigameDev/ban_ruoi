@@ -1,5 +1,5 @@
 {
-"skeleton": { "hash": "RUqS9APTMiQ", "spine": "4.1.24", "images": "../../Data/RTFX Generator + 440 FX pack/AE-project/(Footage)/Source/RAW/", "audio": "D:/Thuatnt/G_02/Mini Boss 2 - V2.0/../VFX" },
+"skeleton": { "hash": "4VSYK+pMmU4", "spine": "4.1.24", "images": "../../Data/RTFX Generator + 440 FX pack/AE-project/(Footage)/Source/RAW/", "audio": "D:/Thuatnt/G_02/Mini Boss 2 - V2.0/../VFX" },
 "bones": [
 	{ "name": "root" },
 	{ "name": "bone", "parent": "root", "length": 165.24, "x": 1000, "color": "59ee02ff" },
@@ -67,28 +67,6 @@
 	{
 		"name": "default",
 		"attachments": {
-			"Energy 78/Energy 78 Radial 00001": {
-				"Energy 78/Energy 78 Radial 00001": {
-					"path": "Energy 78/Energy 78 Radial 0",
-					"x": 0.28,
-					"y": 0.31,
-					"rotation": -134.77,
-					"width": 1502,
-					"height": 1469,
-					"sequence": { "count": 4, "start": 21, "digits": 4 }
-				}
-			},
-			"Flash 012/Frame 11": {
-				"Flash 012/Frame 11": {
-					"path": "Flash 012/Frame 1",
-					"x": -0.33,
-					"y": 0.16,
-					"rotation": -90,
-					"width": 437,
-					"height": 437,
-					"sequence": { "count": 9 }
-				}
-			},
 			"Images/Bullet_Skill_13-3": {
 				"Images/Bullet_Skill_13-3": { "scaleX": 2, "scaleY": 2, "rotation": -90, "width": 385, "height": 402 }
 			},
@@ -141,9 +119,336 @@
 				"Images/EF_Loop/Layer12": { "width": 258, "height": 258 },
 				"Images/EF_Loop/Layer13": { "width": 258, "height": 258 },
 				"Images/EF_Loop/Layer14": { "width": 258, "height": 258 }
+			}
+		}
+	},
+	{
+		"name": "Skin_11",
+		"attachments": {
+			"Energy 78/Energy 78 Radial 00001": {
+				"Energy 78 Radial 00001": {
+					"name": "Energy 78/Energy 78 Radial 00001",
+					"path": "Energy 78/Energy 78 Radial 0",
+					"x": 0.28,
+					"y": 0.31,
+					"rotation": -134.77,
+					"width": 1502,
+					"height": 1469,
+					"sequence": { "count": 4, "start": 21, "digits": 4 }
+				}
+			},
+			"Flash 012/Frame 11": {
+				"Frame 11": {
+					"name": "Flash 012/Frame 11",
+					"path": "Flash 012/Frame 1",
+					"x": -0.33,
+					"y": 0.16,
+					"rotation": -90,
+					"width": 437,
+					"height": 437,
+					"sequence": { "count": 9 }
+				}
 			},
 			"Images/Rectangle 1": {
-				"Images/Rectangle_21": {
+				"Rectangle_21": { "name": "Images/Rectangle_21", "type": "linkedmesh", "skin": "Skin_Base", "parent": "Rectangle_21", "width": 152, "height": 122 },
+				"Rectangle_22": {
+					"name": "Images/Rectangle_22",
+					"type": "linkedmesh",
+					"path": "Images/Rectangle_21",
+					"skin": "Skin_Base",
+					"parent": "Rectangle_22",
+					"width": 152,
+					"height": 122
+				},
+				"Rectangle_31": { "name": "Images/Rectangle_31", "type": "linkedmesh", "skin": "Skin_Base", "parent": "Rectangle_31", "width": 82, "height": 38 }
+			},
+			"Images/Rectangle 2": {
+				"Rectangle_22": { "name": "Images/Rectangle_22", "type": "linkedmesh", "skin": "Skin_Base", "parent": "Rectangle_22", "width": 272, "height": 122 },
+				"Rectangle_32": { "name": "Images/Rectangle_32", "type": "linkedmesh", "skin": "Skin_Base", "parent": "Rectangle_32", "width": 82, "height": 38 }
+			},
+			"Images/Rectangle 3": {
+				"Rectangle_Blur_22": { "name": "Images/Rectangle_Blur_22", "type": "linkedmesh", "skin": "Skin_Base", "parent": "Rectangle_Blur_22", "width": 272, "height": 122 },
+				"Rectangle_Blur_32": { "name": "Images/Rectangle_Blur_32", "type": "linkedmesh", "skin": "Skin_Base", "parent": "Rectangle_Blur_32", "width": 82, "height": 38 }
+			},
+			"Sparks 016 Impact/Frame 1": {
+				"Frame 1": {
+					"name": "Sparks 016 Impact/Frame 1",
+					"path": "Sparks 016 Impact/Frame_",
+					"x": 4.66,
+					"y": -21.01,
+					"rotation": 138.54,
+					"width": 402,
+					"height": 402,
+					"sequence": { "count": 6 }
+				}
+			},
+			"Sparks 40 Right/Sparks_40_0001": {
+				"Energy Shot 44 Right 00001": {
+					"name": "Energy 44 Shot Right/Energy Shot 44 Right 00001",
+					"path": "Energy 44 Shot Right/Energy Shot 44 Right 0",
+					"x": 321.49,
+					"y": -3.91,
+					"width": 1500,
+					"height": 484,
+					"sequence": { "count": 10, "digits": 4 }
+				},
+				"Sparks_40_0001": {
+					"name": "Sparks 40 Right/Sparks_40_0001",
+					"path": "Sparks 40 Right/Sparks_40_",
+					"x": 745.49,
+					"y": -33.87,
+					"width": 1500,
+					"height": 605,
+					"sequence": { "count": 10, "digits": 4 }
+				},
+				"Sparks Shot 53 Right 00001": {
+					"name": "Sparks 53 Shot Right/Sparks Shot 53 Right 00001",
+					"path": "Sparks 53 Shot Right/Sparks Shot 53 Right 0",
+					"x": 523.36,
+					"width": 1500,
+					"height": 766,
+					"sequence": { "count": 10, "digits": 4 }
+				},
+				"Sparks Shot 55 Right 00001": {
+					"name": "Sparks 55 Shot Right/Sparks Shot 55 Right 00001",
+					"path": "Sparks 55 Shot Right/Sparks Shot 55 Right 0",
+					"x": 394.19,
+					"y": -6.86,
+					"width": 1500,
+					"height": 607,
+					"sequence": { "count": 10, "digits": 4 }
+				}
+			}
+		}
+	},
+	{
+		"name": "Skin_21",
+		"attachments": {
+			"Energy 78/Energy 78 Radial 00001": {
+				"Energy 78 Radial 00001": {
+					"name": "Energy 78/Energy 78 Radial 00001",
+					"path": "Energy 78/Energy 78 Radial 0",
+					"x": 0.28,
+					"y": 0.31,
+					"rotation": -134.77,
+					"width": 1502,
+					"height": 1469,
+					"sequence": { "count": 4, "start": 21, "digits": 4 }
+				}
+			},
+			"Flash 012/Frame 11": {
+				"Frame 11": {
+					"name": "Flash 012/Frame 11",
+					"path": "Flash 012/Frame 2",
+					"x": -0.33,
+					"y": 0.16,
+					"rotation": -90,
+					"width": 439,
+					"height": 439,
+					"sequence": { "count": 9 }
+				}
+			},
+			"Images/Rectangle 1": {
+				"Rectangle_21": { "name": "Images/Rectangle_21", "type": "linkedmesh", "skin": "Skin_Base", "parent": "Rectangle_21", "width": 152, "height": 122 },
+				"Rectangle_22": {
+					"name": "Images/Rectangle_22",
+					"type": "linkedmesh",
+					"path": "Images/Rectangle_21",
+					"skin": "Skin_Base",
+					"parent": "Rectangle_22",
+					"width": 152,
+					"height": 122
+				},
+				"Rectangle_31": { "name": "Images/Rectangle_31", "type": "linkedmesh", "skin": "Skin_Base", "parent": "Rectangle_31", "width": 82, "height": 38 }
+			},
+			"Images/Rectangle 2": {
+				"Rectangle_32": { "name": "Images/Rectangle_32", "type": "linkedmesh", "skin": "Skin_Base", "parent": "Rectangle_32", "width": 82, "height": 38 },
+				"Rectangle_22": { "name": "Images/Rectangle_42", "type": "linkedmesh", "skin": "Skin_Base", "parent": "Rectangle_22", "width": 272, "height": 122 }
+			},
+			"Images/Rectangle 3": {
+				"Rectangle_Blur_32": { "name": "Images/Rectangle_Blur_32", "type": "linkedmesh", "skin": "Skin_Base", "parent": "Rectangle_Blur_32", "width": 82, "height": 38 },
+				"Rectangle_Blur_22": { "name": "Images/Rectangle_Blur_42", "type": "linkedmesh", "skin": "Skin_Base", "parent": "Rectangle_Blur_22", "width": 272, "height": 122 }
+			},
+			"Sparks 016 Impact/Frame 1": {
+				"Frame 1": {
+					"name": "Sparks 016 Impact/Frame 1",
+					"path": "Sparks 016 Impact/Frame_",
+					"x": 4.66,
+					"y": -21.01,
+					"rotation": 138.54,
+					"width": 402,
+					"height": 402,
+					"sequence": { "count": 6 }
+				}
+			},
+			"Sparks 40 Right/Sparks_40_0001": {
+				"Energy Shot 44 Right 00001": {
+					"name": "Energy 44 Shot Right/Energy Shot 44 Right 00001",
+					"path": "Energy 44 Shot Right/Energy Shot 44 Right 0",
+					"x": 321.49,
+					"y": -3.91,
+					"width": 1500,
+					"height": 484,
+					"sequence": { "count": 10, "digits": 4 }
+				},
+				"Sparks_40_0001": {
+					"name": "Sparks 40 Right/Sparks_40_0001",
+					"path": "Sparks 40 Right/Sparks_40_",
+					"x": 745.49,
+					"y": -33.87,
+					"width": 1500,
+					"height": 605,
+					"sequence": { "count": 10, "digits": 4 }
+				},
+				"Sparks Shot 53 Right 00001": {
+					"name": "Sparks 53 Shot Right/Sparks Shot 53 Right 00001",
+					"path": "Sparks 53 Shot Right/Sparks Shot 53 Right 0",
+					"x": 523.36,
+					"width": 1500,
+					"height": 766,
+					"sequence": { "count": 10, "digits": 4 }
+				},
+				"Sparks Shot 55 Right 00001": {
+					"name": "Sparks 55 Shot Right/Sparks Shot 55 Right 00001",
+					"path": "Sparks 55 Shot Right/Sparks Shot 55 Right 0",
+					"x": 394.19,
+					"y": -6.86,
+					"width": 1500,
+					"height": 607,
+					"sequence": { "count": 10, "digits": 4 }
+				}
+			}
+		}
+	},
+	{
+		"name": "Skin_31",
+		"attachments": {
+			"Energy 78/Energy 78 Radial 00001": {
+				"Energy 78 Radial 00001": {
+					"name": "Energy 78/Energy 78 Radial 00001",
+					"path": "Energy 78/Energy 78 Radial 0",
+					"x": 0.28,
+					"y": 0.31,
+					"rotation": -134.77,
+					"width": 1502,
+					"height": 1469,
+					"sequence": { "count": 4, "start": 21, "digits": 4 }
+				}
+			},
+			"Flash 012/Frame 11": {
+				"Frame 11": {
+					"name": "Flash 012/Frame 11",
+					"path": "Flash 012/Frame 3",
+					"x": -0.33,
+					"y": 0.16,
+					"rotation": -90,
+					"width": 439,
+					"height": 439,
+					"sequence": { "count": 9 }
+				}
+			},
+			"Images/Rectangle 1": {
+				"Rectangle_21": { "name": "Images/Rectangle_21", "type": "linkedmesh", "skin": "Skin_Base", "parent": "Rectangle_21", "width": 152, "height": 122 },
+				"Rectangle_22": {
+					"name": "Images/Rectangle_22",
+					"type": "linkedmesh",
+					"path": "Images/Rectangle_21",
+					"skin": "Skin_Base",
+					"parent": "Rectangle_22",
+					"width": 152,
+					"height": 122
+				},
+				"Rectangle_31": { "name": "Images/Rectangle_31", "type": "linkedmesh", "skin": "Skin_Base", "parent": "Rectangle_31", "width": 82, "height": 38 }
+			},
+			"Images/Rectangle 2": {
+				"Rectangle_32": { "name": "Images/Rectangle_32", "type": "linkedmesh", "skin": "Skin_Base", "parent": "Rectangle_32", "width": 82, "height": 38 },
+				"Rectangle_22": { "name": "Images/Rectangle_52", "type": "linkedmesh", "skin": "Skin_Base", "parent": "Rectangle_22", "width": 272, "height": 122 }
+			},
+			"Images/Rectangle 3": {
+				"Rectangle_Blur_32": { "name": "Images/Rectangle_Blur_32", "type": "linkedmesh", "skin": "Skin_Base", "parent": "Rectangle_Blur_32", "width": 82, "height": 38 },
+				"Rectangle_Blur_22": { "name": "Images/Rectangle_Blur_52", "type": "linkedmesh", "skin": "Skin_Base", "parent": "Rectangle_Blur_22", "width": 272, "height": 122 }
+			},
+			"Sparks 016 Impact/Frame 1": {
+				"Frame 1": {
+					"name": "Sparks 016 Impact/Frame 1",
+					"path": "Sparks 016 Impact/Frame_",
+					"x": 4.66,
+					"y": -21.01,
+					"rotation": 138.54,
+					"width": 402,
+					"height": 402,
+					"sequence": { "count": 6 }
+				}
+			},
+			"Sparks 40 Right/Sparks_40_0001": {
+				"Energy Shot 44 Right 00001": {
+					"name": "Energy 44 Shot Right/Energy Shot 44 Right 00001",
+					"path": "Energy 44 Shot Right/Energy Shot 44 Right 0",
+					"x": 321.49,
+					"y": -3.91,
+					"width": 1500,
+					"height": 484,
+					"sequence": { "count": 10, "digits": 4 }
+				},
+				"Sparks_40_0001": {
+					"name": "Sparks 40 Right/Sparks_40_0001",
+					"path": "Sparks 40 Right/Sparks_40_",
+					"x": 745.49,
+					"y": -33.87,
+					"width": 1500,
+					"height": 605,
+					"sequence": { "count": 10, "digits": 4 }
+				},
+				"Sparks Shot 53 Right 00001": {
+					"name": "Sparks 53 Shot Right/Sparks Shot 53 Right 00001",
+					"path": "Sparks 53 Shot Right/Sparks Shot 53 Right 0",
+					"x": 523.36,
+					"width": 1500,
+					"height": 766,
+					"sequence": { "count": 10, "digits": 4 }
+				},
+				"Sparks Shot 55 Right 00001": {
+					"name": "Sparks 55 Shot Right/Sparks Shot 55 Right 00001",
+					"path": "Sparks 55 Shot Right/Sparks Shot 55 Right 0",
+					"x": 394.19,
+					"y": -6.86,
+					"width": 1500,
+					"height": 607,
+					"sequence": { "count": 10, "digits": 4 }
+				}
+			}
+		}
+	},
+	{
+		"name": "Skin_Base",
+		"attachments": {
+			"Energy 78/Energy 78 Radial 00001": {
+				"Energy 78 Radial 00001": {
+					"name": "Energy 78/Energy 78 Radial 00001",
+					"path": "Energy 78/Energy 78 Radial 0",
+					"x": 0.28,
+					"y": 0.31,
+					"rotation": -134.77,
+					"width": 1502,
+					"height": 1469,
+					"sequence": { "count": 4, "start": 21, "digits": 4 }
+				}
+			},
+			"Flash 012/Frame 11": {
+				"Frame 11": {
+					"name": "Flash 012/Frame 11",
+					"path": "Flash 012/Frame 1",
+					"x": -0.33,
+					"y": 0.16,
+					"rotation": -90,
+					"width": 437,
+					"height": 437,
+					"sequence": { "count": 9 }
+				}
+			},
+			"Images/Rectangle 1": {
+				"Rectangle_21": {
+					"name": "Images/Rectangle_21",
 					"type": "mesh",
 					"uvs": [ 1, 1, 0, 1, 0, 0, 1, 0 ],
 					"triangles": [ 1, 2, 3, 1, 3, 0 ],
@@ -153,7 +458,8 @@
 					"width": 152,
 					"height": 122
 				},
-				"Images/Rectangle_22": {
+				"Rectangle_22": {
+					"name": "Images/Rectangle_22",
 					"type": "mesh",
 					"path": "Images/Rectangle_21",
 					"uvs": [ 1, 1, 0, 1, 0, 0, 1, 0 ],
@@ -164,7 +470,8 @@
 					"width": 152,
 					"height": 122
 				},
-				"Images/Rectangle_31": {
+				"Rectangle_31": {
+					"name": "Images/Rectangle_31",
 					"type": "mesh",
 					"uvs": [ 1, 1, 0, 1, 0, 0.66667, 0, 0.33333, 0, 0, 1, 0, 1, 0.33333, 1, 0.66667 ],
 					"triangles": [ 3, 4, 5, 3, 5, 6, 2, 3, 6, 2, 6, 7, 1, 2, 7, 1, 7, 0 ],
@@ -176,7 +483,8 @@
 				}
 			},
 			"Images/Rectangle 2": {
-				"Images/Rectangle_22": {
+				"Rectangle_22": {
+					"name": "Images/Rectangle_22",
 					"type": "mesh",
 					"uvs": [ 1, 1, 0, 1, 0, 0, 1, 0 ],
 					"triangles": [ 1, 2, 3, 1, 3, 0 ],
@@ -186,7 +494,8 @@
 					"width": 272,
 					"height": 122
 				},
-				"Images/Rectangle_32": {
+				"Rectangle_32": {
+					"name": "Images/Rectangle_32",
 					"type": "mesh",
 					"uvs": [ 1, 1, 0, 1, 0, 0.66667, 0, 0.33333, 0, 0, 1, 0, 1, 0.33333, 1, 0.66667 ],
 					"triangles": [ 3, 4, 5, 3, 5, 6, 2, 3, 6, 2, 6, 7, 1, 2, 7, 1, 7, 0 ],
@@ -198,7 +507,8 @@
 				}
 			},
 			"Images/Rectangle 3": {
-				"Images/Rectangle_Blur_22": {
+				"Rectangle_Blur_22": {
+					"name": "Images/Rectangle_Blur_22",
 					"type": "mesh",
 					"uvs": [ 1, 1, 0, 1, 0, 0, 1, 0 ],
 					"triangles": [ 1, 2, 3, 1, 3, 0 ],
@@ -208,7 +518,8 @@
 					"width": 272,
 					"height": 122
 				},
-				"Images/Rectangle_Blur_32": {
+				"Rectangle_Blur_32": {
+					"name": "Images/Rectangle_Blur_32",
 					"type": "mesh",
 					"uvs": [ 1, 1, 0, 1, 0, 0.66667, 0, 0.33333, 0, 0, 1, 0, 1, 0.33333, 1, 0.66667 ],
 					"triangles": [ 3, 4, 5, 3, 5, 6, 2, 3, 6, 2, 6, 7, 1, 2, 7, 1, 7, 0 ],
@@ -220,7 +531,8 @@
 				}
 			},
 			"Sparks 016 Impact/Frame 1": {
-				"Sparks 016 Impact/Frame 1": {
+				"Frame 1": {
+					"name": "Sparks 016 Impact/Frame 1",
 					"path": "Sparks 016 Impact/Frame_",
 					"x": 4.66,
 					"y": -21.01,
@@ -231,7 +543,8 @@
 				}
 			},
 			"Sparks 40 Right/Sparks_40_0001": {
-				"Energy 44 Shot Right/Energy Shot 44 Right 00001": {
+				"Energy Shot 44 Right 00001": {
+					"name": "Energy 44 Shot Right/Energy Shot 44 Right 00001",
 					"path": "Energy 44 Shot Right/Energy Shot 44 Right 0",
 					"x": 321.49,
 					"y": -3.91,
@@ -239,7 +552,8 @@
 					"height": 484,
 					"sequence": { "count": 10, "digits": 4 }
 				},
-				"Sparks 40 Right/Sparks_40_0001": {
+				"Sparks_40_0001": {
+					"name": "Sparks 40 Right/Sparks_40_0001",
 					"path": "Sparks 40 Right/Sparks_40_",
 					"x": 745.49,
 					"y": -33.87,
@@ -247,14 +561,16 @@
 					"height": 605,
 					"sequence": { "count": 10, "digits": 4 }
 				},
-				"Sparks 53 Shot Right/Sparks Shot 53 Right 00001": {
+				"Sparks Shot 53 Right 00001": {
+					"name": "Sparks 53 Shot Right/Sparks Shot 53 Right 00001",
 					"path": "Sparks 53 Shot Right/Sparks Shot 53 Right 0",
 					"x": 523.36,
 					"width": 1500,
 					"height": 766,
 					"sequence": { "count": 10, "digits": 4 }
 				},
-				"Sparks 55 Shot Right/Sparks Shot 55 Right 00001": {
+				"Sparks Shot 55 Right 00001": {
+					"name": "Sparks 55 Shot Right/Sparks Shot 55 Right 00001",
 					"path": "Sparks 55 Shot Right/Sparks Shot 55 Right 0",
 					"x": 394.19,
 					"y": -6.86,
@@ -267,6 +583,842 @@
 	}
 ],
 "animations": {
+	"Ability_Laser_Action_11": {
+		"slots": {
+			"Energy 78/Energy 78 Radial 00001": {
+				"rgba": [
+					{ "color": "ffffff84" },
+					{ "time": 0.1, "color": "ffffffcc" },
+					{ "time": 0.2, "color": "ffffff84" },
+					{ "time": 0.3, "color": "ffffffcc" },
+					{ "time": 0.4, "color": "ffffff84" },
+					{ "time": 0.5, "color": "ffffffcc" },
+					{ "time": 0.6, "color": "ffffff84" },
+					{ "time": 0.7, "color": "ffffffcc" },
+					{ "time": 0.8, "color": "ffffff84" },
+					{ "time": 0.9, "color": "ffffffcc" },
+					{ "time": 1, "color": "ffffff84" }
+				],
+				"attachment": [
+					{ "name": "Energy 78 Radial 00001" }
+				]
+			},
+			"Flash 012/Frame 11": {
+				"rgba": [
+					{ "color": "ffffffff", "curve": "stepped" },
+					{ "time": 0.4667, "color": "ffffff3d", "curve": "stepped" },
+					{ "time": 0.5333, "color": "ffffffff" },
+					{ "time": 1, "color": "ffffff3d" }
+				],
+				"attachment": [
+					{ "name": "Frame 11" },
+					{ "time": 0.4667 },
+					{ "time": 0.5333, "name": "Frame 11" },
+					{ "time": 1 }
+				]
+			},
+			"Images/Rectangle 1": {
+				"attachment": [
+					{ "name": "Rectangle_21" }
+				]
+			},
+			"Images/Rectangle 2": {
+				"attachment": [
+					{ "name": "Rectangle_22" }
+				]
+			},
+			"Images/Rectangle 3": {
+				"attachment": [
+					{ "name": "Rectangle_Blur_22" }
+				]
+			},
+			"Sparks 40 Right/Sparks_40_0001": {
+				"rgba": [
+					{ "color": "ffef67a2" }
+				],
+				"attachment": [
+					{ "name": "Sparks Shot 55 Right 00001" }
+				]
+			}
+		},
+		"bones": {
+			"Energy 78/Energy 78 Radial 00001": {
+				"rotate": [
+					{ "value": 47.1 }
+				],
+				"scale": [
+					{ "x": 0.577, "y": 0.027 },
+					{ "time": 0.1, "x": 0.577, "y": 0.089 },
+					{ "time": 0.2, "x": 0.577, "y": 0.027 },
+					{ "time": 0.3, "x": 0.577, "y": 0.089 },
+					{ "time": 0.4, "x": 0.577, "y": 0.027 },
+					{ "time": 0.5, "x": 0.577, "y": 0.089 },
+					{ "time": 0.6, "x": 0.577, "y": 0.027 },
+					{ "time": 0.7, "x": 0.577, "y": 0.089 },
+					{ "time": 0.8, "x": 0.577, "y": 0.027 },
+					{ "time": 0.9, "x": 0.577, "y": 0.089 },
+					{ "time": 1, "x": 0.577, "y": 0.027 }
+				]
+			},
+			"bone2": {
+				"translate": [
+					{ "y": -19.84 }
+				],
+				"scale": [
+					{ "x": 2.182, "y": 1.236 }
+				]
+			},
+			"bone3": {
+				"translate": [
+					{ "x": -1400 }
+				]
+			},
+			"Flash 012/Frame 11": {
+				"translate": [
+					{},
+					{ "time": 0.1333, "y": 1.95 },
+					{ "time": 0.5333 },
+					{ "time": 0.6667, "y": 1.95 }
+				],
+				"scale": [
+					{ "x": 0.942, "y": 0.942 },
+					{ "time": 0.0667, "x": 1.771, "y": 1.779 },
+					{ "time": 0.1333, "x": 1.204, "y": 1.154 },
+					{ "time": 0.4667, "x": 3, "y": 3, "curve": "stepped" },
+					{ "time": 0.5333, "x": 1.337, "y": 1.337 },
+					{ "time": 0.6, "x": 1.574, "y": 1.511 },
+					{ "time": 0.6667, "x": 1.204, "y": 1.218 },
+					{ "time": 1, "x": 3, "y": 3 }
+				]
+			},
+			"bone": {
+				"translate": [
+					{ "x": -1000 }
+				]
+			},
+			"bone5": {
+				"translate": [
+					{ "y": 5.08 }
+				],
+				"scale": [
+					{ "x": 3.682, "y": 1.673 },
+					{ "time": 0.0667, "x": 3.617, "y": 1.673 },
+					{ "time": 0.1333, "x": 3.772, "y": 1.372 },
+					{ "time": 0.2, "x": 3.617, "y": 1.701 },
+					{ "time": 0.2667, "x": 3.617, "y": 1.372 },
+					{ "time": 0.3333, "x": 3.617, "y": 1.701 },
+					{ "time": 0.4, "x": 3.715, "y": 1.673 },
+					{ "time": 0.4667, "x": 3.617, "y": 1.673 },
+					{ "time": 0.5333, "x": 3.617, "y": 1.372 },
+					{ "time": 0.6, "x": 3.774, "y": 1.701 },
+					{ "time": 0.6667, "x": 3.617, "y": 1.372 },
+					{ "time": 0.7333, "x": 3.617, "y": 1.701 },
+					{ "time": 0.8, "x": 3.697, "y": 1.673 },
+					{ "time": 0.8667, "x": 3.617, "y": 1.673 },
+					{ "time": 0.9333, "x": 3.617, "y": 1.372 },
+					{ "time": 1, "x": 3.617, "y": 1.701 },
+					{ "time": 1.0667, "x": 3.674, "y": 1.673 }
+				]
+			}
+		},
+		"attachments": {
+			"Skin_Base": {
+				"Energy 78/Energy 78 Radial 00001": {
+					"Energy 78 Radial 00001": {
+						"sequence": [
+							{ "mode": "once", "index": 23, "delay": 0.0333 }
+						]
+					}
+				},
+				"Flash 012/Frame 11": {
+					"Frame 11": {
+						"sequence": [
+							{ "index": 3, "delay": 0.0667 },
+							{ "time": 0.1333, "mode": "once", "index": 1, "delay": 0.0417 },
+							{ "time": 0.5333, "index": 3, "delay": 0.0667 },
+							{ "time": 0.6667, "mode": "once", "index": 1, "delay": 0.0417 }
+						]
+					}
+				},
+				"Sparks 40 Right/Sparks_40_0001": {
+					"Sparks_40_0001": {
+						"sequence": [
+							{ "mode": "loop", "delay": 0.0417 }
+						]
+					},
+					"Sparks Shot 55 Right 00001": {
+						"sequence": [
+							{ "mode": "loop", "index": 1, "delay": 0.0417 }
+						]
+					}
+				}
+			}
+		}
+	},
+	"Ability_Laser_Action_21": {
+		"slots": {
+			"Energy 78/Energy 78 Radial 00001": {
+				"rgba": [
+					{ "color": "ffffff84" },
+					{ "time": 0.1, "color": "ffffffcc" },
+					{ "time": 0.2, "color": "ffffff84" },
+					{ "time": 0.3, "color": "ffffffcc" },
+					{ "time": 0.4, "color": "ffffff84" },
+					{ "time": 0.5, "color": "ffffffcc" },
+					{ "time": 0.6, "color": "ffffff84" },
+					{ "time": 0.7, "color": "ffffffcc" },
+					{ "time": 0.8, "color": "ffffff84" },
+					{ "time": 0.9, "color": "ffffffcc" },
+					{ "time": 1, "color": "ffffff84" },
+					{ "time": 1.0667, "color": "ffffffcc" },
+					{ "time": 1.1333, "color": "ffffff84" }
+				],
+				"attachment": [
+					{ "name": "Energy 78 Radial 00001" },
+					{ "time": 1.1333 }
+				]
+			},
+			"Flash 012/Frame 11": {
+				"rgba": [
+					{ "color": "ffffffff", "curve": "stepped" },
+					{ "time": 0.6667, "color": "ffffff3d", "curve": "stepped" },
+					{ "time": 0.7333, "color": "ffffffff" }
+				],
+				"attachment": [
+					{ "name": "Frame 11" },
+					{ "time": 0.6667 }
+				]
+			},
+			"Images/Rectangle 1": {
+				"attachment": [
+					{ "name": "Rectangle_21" },
+					{ "time": 1.1333 }
+				]
+			},
+			"Images/Rectangle 2": {
+				"attachment": [
+					{ "name": "Rectangle_22" },
+					{ "time": 1.1333 }
+				]
+			},
+			"Images/Rectangle 3": {
+				"attachment": [
+					{ "name": "Rectangle_Blur_22" },
+					{ "time": 1.1333 }
+				]
+			},
+			"Sparks 40 Right/Sparks_40_0001": {
+				"rgba": [
+					{ "color": "ffef67a2" }
+				],
+				"attachment": [
+					{ "name": "Sparks Shot 55 Right 00001" },
+					{ "time": 0.4 },
+					{ "time": 0.4333, "name": "Sparks Shot 55 Right 00001" },
+					{ "time": 0.7333 }
+				]
+			}
+		},
+		"bones": {
+			"Energy 78/Energy 78 Radial 00001": {
+				"rotate": [
+					{ "value": 47.1 }
+				],
+				"scale": [
+					{ "x": 0.283, "y": 0.266 },
+					{ "time": 0.1, "x": 0.356, "y": 0.089 },
+					{ "time": 0.2, "x": 0.338, "y": 0.027 },
+					{ "time": 0.3, "x": 0.3, "y": 0.089 },
+					{ "time": 0.4, "x": 0.31, "y": 0.027 },
+					{ "time": 0.5, "x": 0.281, "y": 0.089 },
+					{ "time": 0.6, "x": 0.24, "y": 0.027 },
+					{ "time": 0.9, "x": 0.21, "y": 0.024 },
+					{ "time": 1, "x": 0.139, "y": 0.022 },
+					{ "time": 1.1333, "x": 0.155, "y": 0.027 }
+				]
+			},
+			"bone2": {
+				"rotate": [
+					{ "value": -0.71, "curve": "stepped" },
+					{ "time": 0.4, "value": -0.71 },
+					{ "time": 0.4333 }
+				],
+				"translate": [
+					{ "y": -19.84 },
+					{ "time": 0.6 }
+				],
+				"scale": [
+					{ "x": 1.268, "y": 0.718, "curve": "stepped" },
+					{ "time": 0.2, "x": 1.268, "y": 0.718 },
+					{ "time": 0.2667, "x": 1.711, "y": 0.554 },
+					{ "time": 0.4, "x": 2.926, "y": 1.321, "curve": "stepped" },
+					{ "time": 0.4333, "x": 1.628, "y": 1.208 },
+					{ "time": 0.5, "x": 1.711, "y": 0.554 },
+					{ "time": 0.6, "x": 3.496, "y": 0.556 }
+				]
+			},
+			"bone3": {
+				"translate": [
+					{ "x": -1400 }
+				]
+			},
+			"Flash 012/Frame 11": {
+				"translate": [
+					{},
+					{ "time": 0.1333, "y": 1.95 },
+					{ "time": 0.7333 }
+				],
+				"scale": [
+					{ "x": 0.942, "y": 0.942 },
+					{ "time": 0.0667, "x": 0.385, "y": 0.944 },
+					{
+						"time": 0.1333,
+						"x": 1.204,
+						"y": 1.154,
+						"curve": [ 0.311, 2.02, 0.489, 2.02, 0.311, 2.02, 0.489, 2.02 ]
+					},
+					{ "time": 0.6667, "x": 2.02, "y": 2.02, "curve": "stepped" },
+					{ "time": 0.7333, "x": 1.068, "y": 1.068 }
+				]
+			},
+			"bone": {
+				"translate": [
+					{ "x": -1000 }
+				]
+			},
+			"bone5": {
+				"translate": [
+					{ "y": 7.18, "curve": "stepped" },
+					{ "time": 0.8667, "y": 7.18, "curve": "stepped" },
+					{ "time": 1, "y": -33.89 }
+				],
+				"scale": [
+					{ "x": 3.682, "y": 0.77 },
+					{ "time": 0.0667, "x": 3.617, "y": 0.776 },
+					{ "time": 0.1333, "x": 3.772, "y": 0.599 },
+					{ "time": 0.2, "x": 3.617, "y": 0.804 },
+					{ "time": 0.2667, "x": 3.617, "y": 0.95 },
+					{ "time": 0.3333, "x": 3.617, "y": 0.804 },
+					{ "time": 0.4, "x": 3.715, "y": 0.701 },
+					{ "time": 0.4667, "x": 3.617, "y": 0.776 },
+					{ "time": 0.5333, "x": 3.617, "y": 0.922 },
+					{ "time": 0.6, "x": 3.682, "y": 0.787 },
+					{ "time": 0.6667, "x": 3.617, "y": 0.914 },
+					{ "time": 0.8, "x": 3.715, "y": 0.66 },
+					{ "time": 0.8667, "x": 3.617, "y": 0.614, "curve": "stepped" },
+					{ "time": 1, "x": 3.617, "y": 0.136 },
+					{ "time": 1.1333, "x": 3.617, "y": 0.019 }
+				]
+			}
+		},
+		"attachments": {
+			"Skin_31": {
+				"Sparks 40 Right/Sparks_40_0001": {
+					"Sparks Shot 55 Right 00001": {
+						"sequence": [
+							{ "mode": "loop", "delay": 0.0417 }
+						]
+					}
+				}
+			},
+			"Skin_Base": {
+				"Energy 78/Energy 78 Radial 00001": {
+					"Energy 78 Radial 00001": {
+						"sequence": [
+							{ "mode": "once", "index": 23, "delay": 0.0333 },
+							{ "time": 0.6, "mode": "once", "index": 23 }
+						]
+					}
+				},
+				"Flash 012/Frame 11": {
+					"Frame 11": {
+						"sequence": [
+							{ "index": 3, "delay": 0.0667 },
+							{ "time": 0.1333, "mode": "once", "index": 1, "delay": 0.0625 },
+							{ "time": 0.7333, "index": 3, "delay": 0.0667 }
+						]
+					}
+				},
+				"Sparks 40 Right/Sparks_40_0001": {
+					"Sparks_40_0001": {
+						"sequence": [
+							{ "mode": "loop", "delay": 0.0417 }
+						]
+					},
+					"Sparks Shot 55 Right 00001": {
+						"sequence": [
+							{ "mode": "loop", "index": 1, "delay": 0.0417 },
+							{ "time": 0.4333, "mode": "once", "index": 6, "delay": 0.0625 }
+						]
+					},
+					"Energy Shot 44 Right 00001": {
+						"sequence": [
+							{ "mode": "loop", "delay": 0.0417 }
+						]
+					},
+					"Sparks Shot 53 Right 00001": {
+						"sequence": [
+							{ "mode": "loop", "delay": 0.0417 },
+							{ "time": 0.1333, "mode": "loop", "index": 3, "delay": 0.0625 }
+						]
+					}
+				}
+			}
+		}
+	},
+	"Ability_Laser_Action_31": {
+		"slots": {
+			"Energy 78/Energy 78 Radial 00001": {
+				"rgba": [
+					{ "color": "ffffff84" },
+					{ "time": 0.1, "color": "ffffffcc" },
+					{ "time": 0.2, "color": "ffffff84" },
+					{ "time": 0.3, "color": "ffffffcc" },
+					{ "time": 0.4, "color": "ffffff84" },
+					{ "time": 0.5, "color": "ffffffcc" },
+					{ "time": 0.6, "color": "ffffff84" },
+					{ "time": 0.7, "color": "ffffffcc" },
+					{ "time": 0.8, "color": "ffffff84" },
+					{ "time": 0.9, "color": "ffffffcc" },
+					{ "time": 1, "color": "ffffff84" }
+				],
+				"attachment": [
+					{ "name": "Energy 78 Radial 00001" }
+				]
+			},
+			"Flash 012/Frame 11": {
+				"rgba": [
+					{ "color": "ffffffff" },
+					{ "time": 0.4667, "color": "ffffff3d", "curve": "stepped" },
+					{ "time": 0.5333, "color": "ffffffff" },
+					{ "time": 1, "color": "ffffff3d" }
+				],
+				"attachment": [
+					{ "name": "Frame 11" },
+					{ "time": 0.4667 },
+					{ "time": 0.5333, "name": "Frame 11" },
+					{ "time": 1 }
+				]
+			},
+			"Images/Rectangle 1": {
+				"attachment": [
+					{ "name": "Rectangle_21" }
+				]
+			},
+			"Images/Rectangle 2": {
+				"attachment": [
+					{ "name": "Rectangle_22" }
+				]
+			},
+			"Images/Rectangle 3": {
+				"attachment": [
+					{ "name": "Rectangle_Blur_22" }
+				]
+			},
+			"Sparks 40 Right/Sparks_40_0001": {
+				"rgba": [
+					{ "color": "ffef67a2" }
+				],
+				"attachment": [
+					{ "name": "Sparks Shot 55 Right 00001" }
+				]
+			}
+		},
+		"bones": {
+			"Energy 78/Energy 78 Radial 00001": {
+				"rotate": [
+					{ "value": 47.1 }
+				],
+				"scale": [
+					{ "x": 0.577, "y": 0.027 },
+					{ "time": 0.1, "x": 0.577, "y": 0.089 },
+					{ "time": 0.2, "x": 0.577, "y": 0.027 },
+					{ "time": 0.3, "x": 0.577, "y": 0.089 },
+					{ "time": 0.4, "x": 0.577, "y": 0.027 },
+					{ "time": 0.5, "x": 0.577, "y": 0.089 },
+					{ "time": 0.6, "x": 0.577, "y": 0.027 },
+					{ "time": 0.7, "x": 0.577, "y": 0.089 },
+					{ "time": 0.8, "x": 0.577, "y": 0.027 },
+					{ "time": 0.9, "x": 0.577, "y": 0.089 },
+					{ "time": 1, "x": 0.577, "y": 0.027 }
+				]
+			},
+			"bone2": {
+				"translate": [
+					{ "y": -19.84 }
+				],
+				"scale": [
+					{ "x": 2.182, "y": 1.236 }
+				]
+			},
+			"bone3": {
+				"translate": [
+					{ "x": -1400 }
+				]
+			},
+			"Flash 012/Frame 11": {
+				"translate": [
+					{},
+					{ "time": 0.1333, "y": 1.95 },
+					{ "time": 0.5333 },
+					{ "time": 0.6667, "y": 1.95 }
+				],
+				"scale": [
+					{ "x": 1.337, "y": 1.337 },
+					{ "time": 0.0667, "x": 1.771, "y": 1.779 },
+					{ "time": 0.1333, "x": 1.204, "y": 1.154 },
+					{ "time": 0.4667, "x": 3, "y": 3, "curve": "stepped" },
+					{ "time": 0.5333, "x": 1.337, "y": 1.337 },
+					{ "time": 0.6, "x": 1.574, "y": 1.511 },
+					{ "time": 0.6667, "x": 1.204, "y": 1.218 },
+					{ "time": 1, "x": 3, "y": 3 }
+				]
+			},
+			"bone": {
+				"translate": [
+					{ "x": -1000 }
+				]
+			},
+			"bone5": {
+				"translate": [
+					{ "y": 9.11 }
+				],
+				"scale": [
+					{ "x": 3.682, "y": 1.673 },
+					{ "time": 0.0667, "x": 3.617, "y": 1.673 },
+					{ "time": 0.1333, "x": 3.772, "y": 1.372 },
+					{ "time": 0.2, "x": 3.617, "y": 1.701 },
+					{ "time": 0.2667, "x": 3.617, "y": 1.372 },
+					{ "time": 0.3333, "x": 3.617, "y": 1.701 },
+					{ "time": 0.4, "x": 3.715, "y": 1.673 },
+					{ "time": 0.4667, "x": 3.617, "y": 1.673 },
+					{ "time": 0.5333, "x": 3.617, "y": 1.372 },
+					{ "time": 0.6, "x": 3.774, "y": 1.701 },
+					{ "time": 0.6667, "x": 3.617, "y": 1.372 },
+					{ "time": 0.7333, "x": 3.617, "y": 1.701 },
+					{ "time": 0.8, "x": 3.697, "y": 1.673 },
+					{ "time": 0.8667, "x": 3.617, "y": 1.673 },
+					{ "time": 0.9333, "x": 3.617, "y": 1.372 },
+					{ "time": 1, "x": 3.617, "y": 1.701 },
+					{ "time": 1.0667, "x": 3.674, "y": 1.673 }
+				]
+			}
+		},
+		"attachments": {
+			"Skin_Base": {
+				"Energy 78/Energy 78 Radial 00001": {
+					"Energy 78 Radial 00001": {
+						"sequence": [
+							{ "mode": "once", "index": 23, "delay": 0.0333 }
+						]
+					}
+				},
+				"Flash 012/Frame 11": {
+					"Frame 11": {
+						"sequence": [
+							{ "index": 3, "delay": 0.0667 },
+							{ "time": 0.1333, "mode": "once", "index": 1, "delay": 0.0417 },
+							{ "time": 0.5333, "index": 3, "delay": 0.0667 },
+							{ "time": 0.6667, "mode": "once", "index": 1, "delay": 0.0417 }
+						]
+					}
+				},
+				"Sparks 40 Right/Sparks_40_0001": {
+					"Sparks_40_0001": {
+						"sequence": [
+							{ "mode": "loop", "delay": 0.0417 }
+						]
+					},
+					"Sparks Shot 55 Right 00001": {
+						"sequence": [
+							{ "mode": "loop", "index": 1, "delay": 0.0417 }
+						]
+					}
+				}
+			}
+		}
+	},
+	"Ability_Laser_End_11": {
+		"slots": {
+			"Energy 78/Energy 78 Radial 00001": {
+				"rgba": [
+					{ "color": "ffffff84" },
+					{ "time": 0.1, "color": "ffffffcc" },
+					{ "time": 0.2, "color": "ffffff84" },
+					{ "time": 0.3, "color": "ffffffcc" },
+					{ "time": 0.4, "color": "ffffff84" },
+					{ "time": 0.4667, "color": "ffffffcc" },
+					{ "time": 0.5333, "color": "ffffff84" }
+				],
+				"attachment": [
+					{ "name": "Energy 78 Radial 00001" },
+					{ "time": 0.5333 }
+				]
+			},
+			"Flash 012/Frame 11": {
+				"rgba": [
+					{ "color": "ffffffff" },
+					{ "time": 0.4667, "color": "ffffff3d" }
+				],
+				"attachment": [
+					{ "name": "Frame 11" },
+					{ "time": 0.4667 }
+				]
+			},
+			"Images/Rectangle 1": {
+				"attachment": [
+					{ "name": "Rectangle_21" },
+					{ "time": 0.5333 }
+				]
+			},
+			"Images/Rectangle 2": {
+				"attachment": [
+					{ "name": "Rectangle_22" },
+					{ "time": 0.5333 }
+				]
+			},
+			"Images/Rectangle 3": {
+				"attachment": [
+					{ "name": "Rectangle_Blur_22" },
+					{ "time": 0.5333 }
+				]
+			},
+			"Sparks 40 Right/Sparks_40_0001": {
+				"rgba": [
+					{ "color": "ffef67a2" }
+				],
+				"attachment": [
+					{ "name": "Sparks Shot 55 Right 00001" },
+					{ "time": 0.4 }
+				]
+			}
+		},
+		"bones": {
+			"Energy 78/Energy 78 Radial 00001": {
+				"rotate": [
+					{ "value": 47.1 }
+				],
+				"scale": [
+					{ "x": 0.577, "y": 0.027 },
+					{ "time": 0.3, "x": 0.273, "y": 0.024 },
+					{ "time": 0.4, "x": 0.139, "y": 0.022 },
+					{ "time": 0.5333, "x": 0.155, "y": 0.027 }
+				]
+			},
+			"bone2": {
+				"scale": [
+					{ "x": 1.628, "y": 1.208 },
+					{ "time": 0.1667, "x": 1.433, "y": 0.556 }
+				]
+			},
+			"bone3": {
+				"translate": [
+					{ "x": -1400 }
+				]
+			},
+			"Flash 012/Frame 11": {
+				"translate": [
+					{},
+					{ "time": 0.1333, "y": 1.95 }
+				],
+				"scale": [
+					{ "x": 1.337, "y": 1.337 },
+					{ "time": 0.0667, "x": 1.771, "y": 1.779 },
+					{ "time": 0.1333, "x": 1.204, "y": 1.154 },
+					{ "time": 0.4667, "x": 1.528, "y": 1.526 }
+				]
+			},
+			"bone": {
+				"translate": [
+					{ "x": -1000 }
+				]
+			},
+			"bone5": {
+				"translate": [
+					{ "y": 7.18 }
+				],
+				"scale": [
+					{ "x": 3.682, "y": 1.673 },
+					{ "time": 0.2, "x": 3.715, "y": 0.859 },
+					{ "time": 0.2667, "x": 3.617, "y": 0.995 },
+					{ "time": 0.4, "x": 3.617, "y": 0.136 },
+					{ "time": 0.5333, "x": 3.617, "y": 0.019 }
+				]
+			}
+		},
+		"attachments": {
+			"Skin_Base": {
+				"Energy 78/Energy 78 Radial 00001": {
+					"Energy 78 Radial 00001": {
+						"sequence": [
+							{ "mode": "once", "index": 23, "delay": 0.0333 }
+						]
+					}
+				},
+				"Flash 012/Frame 11": {
+					"Frame 11": {
+						"sequence": [
+							{ "index": 3, "delay": 0.0667 },
+							{ "time": 0.1333, "mode": "once", "index": 1, "delay": 0.0417 }
+						]
+					}
+				},
+				"Sparks 40 Right/Sparks_40_0001": {
+					"Sparks_40_0001": {
+						"sequence": [
+							{ "mode": "loop", "delay": 0.0417 }
+						]
+					},
+					"Sparks Shot 55 Right 00001": {
+						"sequence": [
+							{ "mode": "loop", "index": 1, "delay": 0.0417 }
+						]
+					}
+				}
+			}
+		}
+	},
+	"Ability_Laser_End_31": {
+		"slots": {
+			"Energy 78/Energy 78 Radial 00001": {
+				"rgba": [
+					{ "color": "ffffff84" },
+					{ "time": 0.1, "color": "ffffffcc" },
+					{ "time": 0.2, "color": "ffffff84" },
+					{ "time": 0.3, "color": "ffffffcc" },
+					{ "time": 0.4, "color": "ffffff84" },
+					{ "time": 0.4667, "color": "ffffffcc" },
+					{ "time": 0.5333, "color": "ffffff84" }
+				],
+				"attachment": [
+					{ "name": "Energy 78 Radial 00001" },
+					{ "time": 0.5333 }
+				]
+			},
+			"Flash 012/Frame 11": {
+				"rgba": [
+					{ "color": "ffffffff" },
+					{ "time": 0.4667, "color": "ffffff3d" }
+				],
+				"attachment": [
+					{ "name": "Frame 11" },
+					{ "time": 0.4667 }
+				]
+			},
+			"Images/Rectangle 1": {
+				"attachment": [
+					{ "name": "Rectangle_21" },
+					{ "time": 0.5333 }
+				]
+			},
+			"Images/Rectangle 2": {
+				"attachment": [
+					{ "name": "Rectangle_22" },
+					{ "time": 0.5333 }
+				]
+			},
+			"Images/Rectangle 3": {
+				"attachment": [
+					{ "name": "Rectangle_Blur_22" },
+					{ "time": 0.5333 }
+				]
+			},
+			"Sparks 40 Right/Sparks_40_0001": {
+				"rgba": [
+					{ "color": "ffef67a2" }
+				],
+				"attachment": [
+					{ "name": "Sparks Shot 55 Right 00001" },
+					{ "time": 0.4 }
+				]
+			}
+		},
+		"bones": {
+			"Energy 78/Energy 78 Radial 00001": {
+				"rotate": [
+					{ "value": 47.1 }
+				],
+				"scale": [
+					{ "x": 0.577, "y": 0.027 },
+					{ "time": 0.3, "x": 0.273, "y": 0.024 },
+					{ "time": 0.4, "x": 0.139, "y": 0.022 },
+					{ "time": 0.5333, "x": 0.155, "y": 0.027 }
+				]
+			},
+			"bone2": {
+				"scale": [
+					{ "x": 1.628, "y": 1.208 },
+					{ "time": 0.1667, "x": 1.433, "y": 0.556 }
+				]
+			},
+			"bone3": {
+				"translate": [
+					{ "x": -1400 }
+				]
+			},
+			"Flash 012/Frame 11": {
+				"translate": [
+					{},
+					{ "time": 0.1333, "y": 1.95 }
+				],
+				"scale": [
+					{ "x": 1.337, "y": 1.337 },
+					{ "time": 0.0667, "x": 1.771, "y": 1.779 },
+					{ "time": 0.1333, "x": 1.204, "y": 1.154 },
+					{ "time": 0.4667, "x": 1.528, "y": 1.526 }
+				]
+			},
+			"bone": {
+				"translate": [
+					{ "x": -1000 }
+				]
+			},
+			"bone5": {
+				"translate": [
+					{ "y": 7.05, "curve": "stepped" },
+					{ "time": 0.4, "y": -38.13 }
+				],
+				"scale": [
+					{ "x": 3.682, "y": 1.673 },
+					{ "time": 0.2, "x": 3.715, "y": 0.859 },
+					{ "time": 0.2667, "x": 3.617, "y": 0.995 },
+					{ "time": 0.4, "x": 3.617, "y": 0.136 },
+					{ "time": 0.5333, "x": 3.617, "y": 0.019 }
+				]
+			}
+		},
+		"attachments": {
+			"Skin_Base": {
+				"Energy 78/Energy 78 Radial 00001": {
+					"Energy 78 Radial 00001": {
+						"sequence": [
+							{ "mode": "once", "index": 23, "delay": 0.0333 }
+						]
+					}
+				},
+				"Flash 012/Frame 11": {
+					"Frame 11": {
+						"sequence": [
+							{ "index": 3, "delay": 0.0667 },
+							{ "time": 0.1333, "mode": "once", "index": 1, "delay": 0.0417 }
+						]
+					}
+				},
+				"Sparks 40 Right/Sparks_40_0001": {
+					"Sparks_40_0001": {
+						"sequence": [
+							{ "mode": "loop", "delay": 0.0417 }
+						]
+					},
+					"Sparks Shot 55 Right 00001": {
+						"sequence": [
+							{ "mode": "loop", "index": 1, "delay": 0.0417 }
+						]
+					}
+				}
+			}
+		}
+	},
 	"Loop_Vfx_Elite-Gun": {
 		"slots": {
 			"Images/EF_Loop/Ellipse11": {
@@ -1085,7 +2237,7 @@
 					{ "time": 1, "color": "ffffff84" }
 				],
 				"attachment": [
-					{ "name": "Energy 78/Energy 78 Radial 00001" }
+					{ "name": "Energy 78 Radial 00001" }
 				]
 			},
 			"Flash 012/Frame 11": {
@@ -1098,17 +2250,17 @@
 			},
 			"Images/Rectangle 1": {
 				"attachment": [
-					{ "name": "Images/Rectangle_31" }
+					{ "name": "Rectangle_31" }
 				]
 			},
 			"Images/Rectangle 2": {
 				"attachment": [
-					{ "name": "Images/Rectangle_32" }
+					{ "name": "Rectangle_32" }
 				]
 			},
 			"Images/Rectangle 3": {
 				"attachment": [
-					{ "name": "Images/Rectangle_Blur_32" }
+					{ "name": "Rectangle_Blur_32" }
 				]
 			},
 			"Sparks 40 Right/Sparks_40_0001": {
@@ -1195,26 +2347,26 @@
 			}
 		},
 		"attachments": {
-			"default": {
+			"Skin_Base": {
 				"Energy 78/Energy 78 Radial 00001": {
-					"Energy 78/Energy 78 Radial 00001": {
+					"Energy 78 Radial 00001": {
 						"sequence": [
 							{ "mode": "once", "index": 23, "delay": 0.0333 }
 						]
 					}
 				},
 				"Sparks 40 Right/Sparks_40_0001": {
-					"Sparks 40 Right/Sparks_40_0001": {
+					"Sparks_40_0001": {
 						"sequence": [
 							{ "mode": "loop", "delay": 0.0417 }
 						]
 					},
-					"Sparks 55 Shot Right/Sparks Shot 55 Right 00001": {
+					"Sparks Shot 55 Right 00001": {
 						"sequence": [
 							{ "mode": "loop", "index": 1, "delay": 0.0417 }
 						]
 					},
-					"Energy 44 Shot Right/Energy Shot 44 Right 00001": {
+					"Energy Shot 44 Right 00001": {
 						"sequence": [
 							{ "mode": "loop", "index": 1, "delay": 0.0417 }
 						]
@@ -1227,17 +2379,17 @@
 		"slots": {
 			"Flash 012/Frame 11": {
 				"attachment": [
-					{ "name": "Flash 012/Frame 11" },
+					{ "name": "Frame 11" },
 					{ "time": 0.3333 },
-					{ "time": 0.3667, "name": "Flash 012/Frame 11" },
+					{ "time": 0.3667, "name": "Frame 11" },
 					{ "time": 0.6667 },
-					{ "time": 0.7, "name": "Flash 012/Frame 11" },
+					{ "time": 0.7, "name": "Frame 11" },
 					{ "time": 1.0333 }
 				]
 			},
 			"Sparks 016 Impact/Frame 1": {
 				"attachment": [
-					{ "name": "Sparks 016 Impact/Frame 1" }
+					{ "name": "Frame 1" }
 				]
 			}
 		},
@@ -1291,9 +2443,9 @@
 			}
 		},
 		"attachments": {
-			"default": {
+			"Skin_Base": {
 				"Flash 012/Frame 11": {
-					"Flash 012/Frame 11": {
+					"Frame 11": {
 						"sequence": [
 							{ "mode": "loop", "delay": 0.0333 },
 							{ "time": 0.1667, "mode": "once", "index": 5 },
@@ -1305,7 +2457,7 @@
 					}
 				},
 				"Sparks 016 Impact/Frame 1": {
-					"Sparks 016 Impact/Frame 1": {
+					"Frame 1": {
 						"sequence": [
 							{ "mode": "loop", "delay": 0.0625 }
 						]
@@ -1331,7 +2483,7 @@
 					{ "time": 1, "color": "ffffff84" }
 				],
 				"attachment": [
-					{ "name": "Energy 78/Energy 78 Radial 00001" }
+					{ "name": "Energy 78 Radial 00001" }
 				]
 			},
 			"Flash 012/Frame 11": {
@@ -1342,25 +2494,25 @@
 					{ "time": 1, "color": "ffffff3d" }
 				],
 				"attachment": [
-					{ "name": "Flash 012/Frame 11" },
+					{ "name": "Frame 11" },
 					{ "time": 0.4667 },
-					{ "time": 0.5333, "name": "Flash 012/Frame 11" },
+					{ "time": 0.5333, "name": "Frame 11" },
 					{ "time": 1 }
 				]
 			},
 			"Images/Rectangle 1": {
 				"attachment": [
-					{ "name": "Images/Rectangle_21" }
+					{ "name": "Rectangle_21" }
 				]
 			},
 			"Images/Rectangle 2": {
 				"attachment": [
-					{ "name": "Images/Rectangle_22" }
+					{ "name": "Rectangle_22" }
 				]
 			},
 			"Images/Rectangle 3": {
 				"attachment": [
-					{ "name": "Images/Rectangle_Blur_22" }
+					{ "name": "Rectangle_Blur_22" }
 				]
 			},
 			"Sparks 40 Right/Sparks_40_0001": {
@@ -1368,7 +2520,7 @@
 					{ "color": "ffef67a2" }
 				],
 				"attachment": [
-					{ "name": "Sparks 55 Shot Right/Sparks Shot 55 Right 00001" }
+					{ "name": "Sparks Shot 55 Right 00001" }
 				]
 			}
 		},
@@ -1453,16 +2605,16 @@
 			}
 		},
 		"attachments": {
-			"default": {
+			"Skin_Base": {
 				"Energy 78/Energy 78 Radial 00001": {
-					"Energy 78/Energy 78 Radial 00001": {
+					"Energy 78 Radial 00001": {
 						"sequence": [
 							{ "mode": "once", "index": 23, "delay": 0.0333 }
 						]
 					}
 				},
 				"Flash 012/Frame 11": {
-					"Flash 012/Frame 11": {
+					"Frame 11": {
 						"sequence": [
 							{ "index": 3, "delay": 0.0667 },
 							{ "time": 0.1333, "mode": "once", "index": 1, "delay": 0.0417 },
@@ -1472,12 +2624,12 @@
 					}
 				},
 				"Sparks 40 Right/Sparks_40_0001": {
-					"Sparks 40 Right/Sparks_40_0001": {
+					"Sparks_40_0001": {
 						"sequence": [
 							{ "mode": "loop", "delay": 0.0417 }
 						]
 					},
-					"Sparks 55 Shot Right/Sparks Shot 55 Right 00001": {
+					"Sparks Shot 55 Right 00001": {
 						"sequence": [
 							{ "mode": "loop", "index": 1, "delay": 0.0417 }
 						]
@@ -1499,7 +2651,7 @@
 					{ "time": 0.5333, "color": "ffffff84" }
 				],
 				"attachment": [
-					{ "name": "Energy 78/Energy 78 Radial 00001" },
+					{ "name": "Energy 78 Radial 00001" },
 					{ "time": 0.5333 }
 				]
 			},
@@ -1509,25 +2661,25 @@
 					{ "time": 0.4667, "color": "ffffff3d" }
 				],
 				"attachment": [
-					{ "name": "Flash 012/Frame 11" },
+					{ "name": "Frame 11" },
 					{ "time": 0.4667 }
 				]
 			},
 			"Images/Rectangle 1": {
 				"attachment": [
-					{ "name": "Images/Rectangle_21" },
+					{ "name": "Rectangle_21" },
 					{ "time": 0.5333 }
 				]
 			},
 			"Images/Rectangle 2": {
 				"attachment": [
-					{ "name": "Images/Rectangle_22" },
+					{ "name": "Rectangle_22" },
 					{ "time": 0.5333 }
 				]
 			},
 			"Images/Rectangle 3": {
 				"attachment": [
-					{ "name": "Images/Rectangle_Blur_22" },
+					{ "name": "Rectangle_Blur_22" },
 					{ "time": 0.5333 }
 				]
 			},
@@ -1536,7 +2688,7 @@
 					{ "color": "ffef67a2" }
 				],
 				"attachment": [
-					{ "name": "Sparks 55 Shot Right/Sparks Shot 55 Right 00001" },
+					{ "name": "Sparks Shot 55 Right 00001" },
 					{ "time": 0.4 }
 				]
 			}
@@ -1595,16 +2747,16 @@
 			}
 		},
 		"attachments": {
-			"default": {
+			"Skin_Base": {
 				"Energy 78/Energy 78 Radial 00001": {
-					"Energy 78/Energy 78 Radial 00001": {
+					"Energy 78 Radial 00001": {
 						"sequence": [
 							{ "mode": "once", "index": 23, "delay": 0.0333 }
 						]
 					}
 				},
 				"Flash 012/Frame 11": {
-					"Flash 012/Frame 11": {
+					"Frame 11": {
 						"sequence": [
 							{ "index": 3, "delay": 0.0667 },
 							{ "time": 0.1333, "mode": "once", "index": 1, "delay": 0.0417 }
@@ -1612,12 +2764,12 @@
 					}
 				},
 				"Sparks 40 Right/Sparks_40_0001": {
-					"Sparks 40 Right/Sparks_40_0001": {
+					"Sparks_40_0001": {
 						"sequence": [
 							{ "mode": "loop", "delay": 0.0417 }
 						]
 					},
-					"Sparks 55 Shot Right/Sparks Shot 55 Right 00001": {
+					"Sparks Shot 55 Right 00001": {
 						"sequence": [
 							{ "mode": "loop", "index": 1, "delay": 0.0417 }
 						]
@@ -1634,7 +2786,7 @@
 					{ "time": 1.3333, "color": "fffffff6" }
 				],
 				"attachment": [
-					{ "name": "Energy 78/Energy 78 Radial 00001" }
+					{ "name": "Energy 78 Radial 00001" }
 				]
 			},
 			"Flash 012/Frame 11": {
@@ -1651,7 +2803,7 @@
 					{ "time": 3, "color": "ffffffff" }
 				],
 				"attachment": [
-					{ "name": "Flash 012/Frame 11" }
+					{ "name": "Frame 11" }
 				]
 			}
 		},
@@ -1701,9 +2853,9 @@
 			}
 		},
 		"attachments": {
-			"default": {
+			"Skin_Base": {
 				"Energy 78/Energy 78 Radial 00001": {
-					"Energy 78/Energy 78 Radial 00001": {
+					"Energy 78 Radial 00001": {
 						"sequence": [
 							{ "mode": "once", "index": 23, "delay": 0.0833 },
 							{ "time": 3, "mode": "once", "index": 23 }
@@ -1711,7 +2863,7 @@
 					}
 				},
 				"Flash 012/Frame 11": {
-					"Flash 012/Frame 11": {
+					"Frame 11": {
 						"sequence": [
 							{ "mode": "loopReverse", "delay": 0.0667 },
 							{ "time": 2.8333, "index": 3 }
@@ -1740,7 +2892,7 @@
 					{ "time": 1.1333, "color": "ffffff84" }
 				],
 				"attachment": [
-					{ "name": "Energy 78/Energy 78 Radial 00001" },
+					{ "name": "Energy 78 Radial 00001" },
 					{ "time": 1.1333 }
 				]
 			},
@@ -1751,25 +2903,25 @@
 					{ "time": 0.7333, "color": "ffffffff" }
 				],
 				"attachment": [
-					{ "name": "Flash 012/Frame 11" },
+					{ "name": "Frame 11" },
 					{ "time": 0.6667 }
 				]
 			},
 			"Images/Rectangle 1": {
 				"attachment": [
-					{ "name": "Images/Rectangle_21" },
+					{ "name": "Rectangle_21" },
 					{ "time": 1.1333 }
 				]
 			},
 			"Images/Rectangle 2": {
 				"attachment": [
-					{ "name": "Images/Rectangle_22" },
+					{ "name": "Rectangle_22" },
 					{ "time": 1.1333 }
 				]
 			},
 			"Images/Rectangle 3": {
 				"attachment": [
-					{ "name": "Images/Rectangle_Blur_22" },
+					{ "name": "Rectangle_Blur_22" },
 					{ "time": 1.1333 }
 				]
 			},
@@ -1778,9 +2930,9 @@
 					{ "color": "ffef67a2" }
 				],
 				"attachment": [
-					{ "name": "Sparks 53 Shot Right/Sparks Shot 53 Right 00001" },
+					{ "name": "Sparks Shot 53 Right 00001" },
 					{ "time": 0.4 },
-					{ "time": 0.4333, "name": "Sparks 55 Shot Right/Sparks Shot 55 Right 00001" },
+					{ "time": 0.4333, "name": "Sparks Shot 55 Right 00001" },
 					{ "time": 0.7333 }
 				]
 			}
@@ -1878,9 +3030,9 @@
 			}
 		},
 		"attachments": {
-			"default": {
+			"Skin_Base": {
 				"Energy 78/Energy 78 Radial 00001": {
-					"Energy 78/Energy 78 Radial 00001": {
+					"Energy 78 Radial 00001": {
 						"sequence": [
 							{ "mode": "once", "index": 23, "delay": 0.0333 },
 							{ "time": 0.6, "mode": "once", "index": 23 }
@@ -1888,7 +3040,7 @@
 					}
 				},
 				"Flash 012/Frame 11": {
-					"Flash 012/Frame 11": {
+					"Frame 11": {
 						"sequence": [
 							{ "index": 3, "delay": 0.0667 },
 							{ "time": 0.1333, "mode": "once", "index": 1, "delay": 0.0625 },
@@ -1897,23 +3049,23 @@
 					}
 				},
 				"Sparks 40 Right/Sparks_40_0001": {
-					"Sparks 40 Right/Sparks_40_0001": {
+					"Sparks_40_0001": {
 						"sequence": [
 							{ "mode": "loop", "delay": 0.0417 }
 						]
 					},
-					"Sparks 55 Shot Right/Sparks Shot 55 Right 00001": {
+					"Sparks Shot 55 Right 00001": {
 						"sequence": [
 							{ "mode": "loop", "index": 1, "delay": 0.0417 },
 							{ "time": 0.4333, "mode": "once", "index": 6, "delay": 0.0625 }
 						]
 					},
-					"Energy 44 Shot Right/Energy Shot 44 Right 00001": {
+					"Energy Shot 44 Right 00001": {
 						"sequence": [
 							{ "mode": "loop", "delay": 0.0417 }
 						]
 					},
-					"Sparks 53 Shot Right/Sparks Shot 53 Right 00001": {
+					"Sparks Shot 53 Right 00001": {
 						"sequence": [
 							{ "mode": "loop", "delay": 0.0417 },
 							{ "time": 0.1333, "mode": "loop", "index": 3, "delay": 0.0625 }
@@ -1932,7 +3084,7 @@
 					{ "time": 3, "color": "ffffffe6" }
 				],
 				"attachment": [
-					{ "time": 0.8, "name": "Energy 78/Energy 78 Radial 00001" }
+					{ "time": 0.8, "name": "Energy 78 Radial 00001" }
 				]
 			},
 			"Flash 012/Frame 11": {
@@ -1947,7 +3099,7 @@
 					{ "time": 3, "color": "ffffffff" }
 				],
 				"attachment": [
-					{ "time": 0.6, "name": "Flash 012/Frame 11" }
+					{ "time": 0.6, "name": "Frame 11" }
 				]
 			}
 		},
@@ -1997,9 +3149,9 @@
 			}
 		},
 		"attachments": {
-			"default": {
+			"Skin_Base": {
 				"Energy 78/Energy 78 Radial 00001": {
-					"Energy 78/Energy 78 Radial 00001": {
+					"Energy 78 Radial 00001": {
 						"sequence": [
 							{ "time": 0.8, "mode": "once", "index": 23, "delay": 0.0833 },
 							{ "time": 3, "mode": "once", "index": 23 }
@@ -2007,7 +3159,7 @@
 					}
 				},
 				"Flash 012/Frame 11": {
-					"Flash 012/Frame 11": {
+					"Frame 11": {
 						"sequence": [
 							{ "time": 0.6, "mode": "loopReverse", "delay": 0.0667 },
 							{ "time": 2.8333, "index": 3 }
@@ -2015,7 +3167,7 @@
 					}
 				},
 				"Sparks 40 Right/Sparks_40_0001": {
-					"Sparks 53 Shot Right/Sparks Shot 53 Right 00001": {
+					"Sparks Shot 53 Right 00001": {
 						"sequence": [
 							{ "mode": "pingpong", "delay": 0.0417 }
 						]
@@ -2041,7 +3193,7 @@
 					{ "time": 1, "color": "ffffff84" }
 				],
 				"attachment": [
-					{ "name": "Energy 78/Energy 78 Radial 00001" }
+					{ "name": "Energy 78 Radial 00001" }
 				]
 			},
 			"Flash 012/Frame 11": {
@@ -2052,25 +3204,25 @@
 					{ "time": 1, "color": "ffffff3d" }
 				],
 				"attachment": [
-					{ "name": "Flash 012/Frame 11" },
+					{ "name": "Frame 11" },
 					{ "time": 0.4667 },
-					{ "time": 0.5333, "name": "Flash 012/Frame 11" },
+					{ "time": 0.5333, "name": "Frame 11" },
 					{ "time": 1 }
 				]
 			},
 			"Images/Rectangle 1": {
 				"attachment": [
-					{ "name": "Images/Rectangle_21" }
+					{ "name": "Rectangle_21" }
 				]
 			},
 			"Images/Rectangle 2": {
 				"attachment": [
-					{ "name": "Images/Rectangle_22" }
+					{ "name": "Rectangle_22" }
 				]
 			},
 			"Images/Rectangle 3": {
 				"attachment": [
-					{ "name": "Images/Rectangle_Blur_22" }
+					{ "name": "Rectangle_Blur_22" }
 				]
 			},
 			"Sparks 40 Right/Sparks_40_0001": {
@@ -2078,7 +3230,7 @@
 					{ "color": "ffef67a2" }
 				],
 				"attachment": [
-					{ "name": "Sparks 55 Shot Right/Sparks Shot 55 Right 00001" }
+					{ "name": "Sparks Shot 55 Right 00001" }
 				]
 			}
 		},
@@ -2163,16 +3315,16 @@
 			}
 		},
 		"attachments": {
-			"default": {
+			"Skin_Base": {
 				"Energy 78/Energy 78 Radial 00001": {
-					"Energy 78/Energy 78 Radial 00001": {
+					"Energy 78 Radial 00001": {
 						"sequence": [
 							{ "mode": "once", "index": 23, "delay": 0.0333 }
 						]
 					}
 				},
 				"Flash 012/Frame 11": {
-					"Flash 012/Frame 11": {
+					"Frame 11": {
 						"sequence": [
 							{ "index": 3, "delay": 0.0667 },
 							{ "time": 0.1333, "mode": "once", "index": 1, "delay": 0.0417 },
@@ -2182,12 +3334,12 @@
 					}
 				},
 				"Sparks 40 Right/Sparks_40_0001": {
-					"Sparks 40 Right/Sparks_40_0001": {
+					"Sparks_40_0001": {
 						"sequence": [
 							{ "mode": "loop", "delay": 0.0417 }
 						]
 					},
-					"Sparks 55 Shot Right/Sparks Shot 55 Right 00001": {
+					"Sparks Shot 55 Right 00001": {
 						"sequence": [
 							{ "mode": "loop", "index": 1, "delay": 0.0417 }
 						]
@@ -2209,7 +3361,7 @@
 					{ "time": 0.5333, "color": "ffffff84" }
 				],
 				"attachment": [
-					{ "name": "Energy 78/Energy 78 Radial 00001" },
+					{ "name": "Energy 78 Radial 00001" },
 					{ "time": 0.5333 }
 				]
 			},
@@ -2219,25 +3371,25 @@
 					{ "time": 0.4667, "color": "ffffff3d" }
 				],
 				"attachment": [
-					{ "name": "Flash 012/Frame 11" },
+					{ "name": "Frame 11" },
 					{ "time": 0.4667 }
 				]
 			},
 			"Images/Rectangle 1": {
 				"attachment": [
-					{ "name": "Images/Rectangle_21" },
+					{ "name": "Rectangle_21" },
 					{ "time": 0.5333 }
 				]
 			},
 			"Images/Rectangle 2": {
 				"attachment": [
-					{ "name": "Images/Rectangle_22" },
+					{ "name": "Rectangle_22" },
 					{ "time": 0.5333 }
 				]
 			},
 			"Images/Rectangle 3": {
 				"attachment": [
-					{ "name": "Images/Rectangle_Blur_22" },
+					{ "name": "Rectangle_Blur_22" },
 					{ "time": 0.5333 }
 				]
 			},
@@ -2246,7 +3398,7 @@
 					{ "color": "ffef67a2" }
 				],
 				"attachment": [
-					{ "name": "Sparks 55 Shot Right/Sparks Shot 55 Right 00001" },
+					{ "name": "Sparks Shot 55 Right 00001" },
 					{ "time": 0.4 }
 				]
 			}
@@ -2306,16 +3458,16 @@
 			}
 		},
 		"attachments": {
-			"default": {
+			"Skin_Base": {
 				"Energy 78/Energy 78 Radial 00001": {
-					"Energy 78/Energy 78 Radial 00001": {
+					"Energy 78 Radial 00001": {
 						"sequence": [
 							{ "mode": "once", "index": 23, "delay": 0.0333 }
 						]
 					}
 				},
 				"Flash 012/Frame 11": {
-					"Flash 012/Frame 11": {
+					"Frame 11": {
 						"sequence": [
 							{ "index": 3, "delay": 0.0667 },
 							{ "time": 0.1333, "mode": "once", "index": 1, "delay": 0.0417 }
@@ -2323,12 +3475,12 @@
 					}
 				},
 				"Sparks 40 Right/Sparks_40_0001": {
-					"Sparks 40 Right/Sparks_40_0001": {
+					"Sparks_40_0001": {
 						"sequence": [
 							{ "mode": "loop", "delay": 0.0417 }
 						]
 					},
-					"Sparks 55 Shot Right/Sparks Shot 55 Right 00001": {
+					"Sparks Shot 55 Right 00001": {
 						"sequence": [
 							{ "mode": "loop", "index": 1, "delay": 0.0417 }
 						]
@@ -2345,7 +3497,7 @@
 					{ "time": 1.3333, "color": "fffffff6" }
 				],
 				"attachment": [
-					{ "name": "Energy 78/Energy 78 Radial 00001" }
+					{ "name": "Energy 78 Radial 00001" }
 				]
 			},
 			"Flash 012/Frame 11": {
@@ -2362,7 +3514,7 @@
 					{ "time": 3, "color": "ffffffff" }
 				],
 				"attachment": [
-					{ "name": "Flash 012/Frame 11" }
+					{ "name": "Frame 11" }
 				]
 			}
 		},
@@ -2412,9 +3564,9 @@
 			}
 		},
 		"attachments": {
-			"default": {
+			"Skin_Base": {
 				"Energy 78/Energy 78 Radial 00001": {
-					"Energy 78/Energy 78 Radial 00001": {
+					"Energy 78 Radial 00001": {
 						"sequence": [
 							{ "mode": "once", "index": 23, "delay": 0.0833 },
 							{ "time": 3, "mode": "once", "index": 23 }
@@ -2422,7 +3574,7 @@
 					}
 				},
 				"Flash 012/Frame 11": {
-					"Flash 012/Frame 11": {
+					"Frame 11": {
 						"sequence": [
 							{ "mode": "loopReverse", "delay": 0.0667 },
 							{ "time": 2.8333, "index": 3 }
@@ -2436,17 +3588,17 @@
 		"slots": {
 			"Flash 012/Frame 11": {
 				"attachment": [
-					{ "name": "Flash 012/Frame 11" },
+					{ "name": "Frame 11" },
 					{ "time": 0.3333 },
-					{ "time": 0.3667, "name": "Flash 012/Frame 11" },
+					{ "time": 0.3667, "name": "Frame 11" },
 					{ "time": 0.6667 },
-					{ "time": 0.7, "name": "Flash 012/Frame 11" },
+					{ "time": 0.7, "name": "Frame 11" },
 					{ "time": 1.0333 }
 				]
 			},
 			"Sparks 016 Impact/Frame 1": {
 				"attachment": [
-					{ "name": "Sparks 016 Impact/Frame 1" }
+					{ "name": "Frame 1" }
 				]
 			}
 		},
@@ -2497,9 +3649,9 @@
 			}
 		},
 		"attachments": {
-			"default": {
+			"Skin_Base": {
 				"Flash 012/Frame 11": {
-					"Flash 012/Frame 11": {
+					"Frame 11": {
 						"sequence": [
 							{ "mode": "loop", "delay": 0.0333 },
 							{ "time": 0.1667, "mode": "once", "index": 5 },
@@ -2511,7 +3663,7 @@
 					}
 				},
 				"Sparks 016 Impact/Frame 1": {
-					"Sparks 016 Impact/Frame 1": {
+					"Frame 1": {
 						"sequence": [
 							{ "mode": "loop", "delay": 0.0625 }
 						]
@@ -2546,7 +3698,7 @@
 					{ "time": 0.2333, "value": 0.7062 }
 				],
 				"attachment": [
-					{ "name": "Sparks 016 Impact/Frame 1" },
+					{ "name": "Frame 1" },
 					{ "time": 0.2333 }
 				]
 			}
@@ -2597,9 +3749,9 @@
 			}
 		},
 		"attachments": {
-			"default": {
+			"Skin_Base": {
 				"Sparks 016 Impact/Frame 1": {
-					"Sparks 016 Impact/Frame 1": {
+					"Frame 1": {
 						"sequence": [
 							{ "mode": "onceReverse", "delay": 0.05 }
 						]

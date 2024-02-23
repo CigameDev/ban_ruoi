@@ -1,4 +1,7 @@
+using Sirenix.OdinInspector;
+using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace SpaceShip.Core
@@ -131,7 +134,9 @@ namespace SpaceShip.Core
         public List<StatModifier> statModifiers;
         public GameObject dropItemPrefab;
         public IDropItemBehaviour dropItemBehaviour;
-
+        public DropItemConfig dropItemConfig;
+        [ValueDropdown("GetAllAbilities")]
+        public int abilityId;
         public override bool DoStack(EffectInstance effectInstance)
         {
             var eff = (EffectDropItem)effectInstance.effectController;
@@ -150,6 +155,7 @@ namespace SpaceShip.Core
             clone.statModifiers = statModifiers;
             clone.dropItemPrefab = dropItemPrefab;
             clone.effect = effect;
+            clone.abilityId = abilityId;
             return clone;
         }
 
@@ -171,5 +177,20 @@ namespace SpaceShip.Core
                 dropItemBehaviour.ApplyItem(this, target);
             }
         }
+
+#if UNITY_EDITOR
+        private static IEnumerable GetAllAbilities()
+        {
+            var lstAbilityies = UnityEditor.AssetDatabase.LoadAssetAtPath<ListAbilities>("Assets/Resources/ListAbilities.asset");
+            return lstAbilityies.listAbilities.Where(x => x.id >= 0).Select(x => new ValueDropdownItem(
+                $"{x.id} - {x.name}"
+                , x.id
+            ));
+            return UnityEditor.AssetDatabase.FindAssets("t:ScriptableObject")
+                .Select(x => UnityEditor.AssetDatabase.GUIDToAssetPath(x))
+                .Select(x => new ValueDropdownItem(x, UnityEditor.AssetDatabase.LoadAssetAtPath<ScriptableObject>(x)));
+        }
+#endif
     }
+
 }

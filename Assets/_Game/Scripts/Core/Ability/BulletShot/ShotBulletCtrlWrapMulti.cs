@@ -87,6 +87,14 @@ namespace SpaceShip.Core
             }
         }
 
+        public void OnGetBulletDone(UbhBullet bullet, int i)
+        {
+            foreach (var c in shotBulletCtrls)
+            {
+                c.OnGetBulletDone(bullet,i);
+            }
+        }
+
         public void ShotBullet(int i, UbhBullet bullet, float bulletSpeed, float angle)
         {
             foreach (var c in shotBulletCtrls)

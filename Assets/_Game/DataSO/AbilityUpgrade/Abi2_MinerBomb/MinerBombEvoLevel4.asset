@@ -18,15 +18,19 @@ MonoBehaviour:
   - rid: 3804253149827956747
   abilityName: Miner bomb Evo Level 4
   nameCodeI2: Miner bomb Evo Level 4
-  description: "T\u0103ng s\xE1t th\u01B0\u01A1ng m\xECn"
+  description: "T\u0103ng X% dmg"
   abilitiParams: []
   references:
     version: 2
     RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
     - rid: 3804253149827956747
       type: {class: AbilityUpgradeAbilityDamage, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         priority: 0
+        conditionUpgrade:
+          rid: -2
         valueModified:
           priority: 5
           value: 2

@@ -2761,6 +2761,7 @@ MonoBehaviour:
   - rid: 2945143675910094850
   - rid: 1749719460340563968
   - rid: 2945143675910094853
+  AllowPlayWhenOwnerNotActive: 0
   KeepPlayModeChanges: 0
   PerformanceMode: 0
   ForceStopFeedbacksOnDisable: 1
@@ -3681,6 +3682,7 @@ MonoBehaviour:
   DebugActive: 0
   FeedbacksList:
   - rid: 3804253286525829125
+  AllowPlayWhenOwnerNotActive: 0
   KeepPlayModeChanges: 0
   PerformanceMode: 0
   ForceStopFeedbacksOnDisable: 1
@@ -3819,6 +3821,7 @@ MonoBehaviour:
   trails: []
   bulletMoveCtrl:
     rid: -2
+  isTest: 0
   references:
     version: 2
     RefIds:
@@ -4012,6 +4015,7 @@ MonoBehaviour:
   - rid: 2945143675910094851
   - rid: 2945143675910094854
   - rid: 1749719460340563969
+  AllowPlayWhenOwnerNotActive: 0
   KeepPlayModeChanges: 0
   PerformanceMode: 0
   ForceStopFeedbacksOnDisable: 1
@@ -4126,9 +4130,9 @@ MonoBehaviour:
                 m_StringArgument: 
                 m_BoolArgument: 0
               m_CallState: 2
-            - m_Target: {fileID: 0}
-              m_TargetAssemblyTypeName: SpaceShip.Core.BulletCtrlTarget, Assembly-CSharp
-              m_MethodName: ReleaseBullet
+            - m_Target: {fileID: 3667062811638195753}
+              m_TargetAssemblyTypeName: UbhBullet, Assembly-CSharp
+              m_MethodName: Recycle
               m_Mode: 1
               m_Arguments:
                 m_ObjectArgument: {fileID: 0}
@@ -4356,6 +4360,7 @@ GameObject:
   - component: {fileID: 4524062373811736572}
   - component: {fileID: 1827927674722600391}
   - component: {fileID: 9020221136947341744}
+  - component: {fileID: 3743300415609641389}
   m_Layer: 2
   m_Name: BurnOnOff
   m_TagString: Untagged
@@ -4422,11 +4427,29 @@ MonoBehaviour:
   trails: []
   bulletMoveCtrl:
     rid: -2
+  isTest: 0
   references:
     version: 2
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
+--- !u!114 &3743300415609641389
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4000709195884740995}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77affdadd9f7fcc44bff7265c71e8068, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  weaponEffect: 1
+  effectItem: {fileID: 11400000, guid: c6b7c7f75f4e8ce49976450c4f904103, type: 2}
+  _Power: 0
+  owner: {fileID: 0}
+  weaponStats: {fileID: 0}
 --- !u!1 &4628196461590658817
 GameObject:
   m_ObjectHideFlags: 0
@@ -27210,6 +27233,7 @@ MonoBehaviour:
   FeedbacksList:
   - rid: 6567690085756829696
   - rid: 6567690085756829697
+  AllowPlayWhenOwnerNotActive: 0
   KeepPlayModeChanges: 0
   PerformanceMode: 0
   ForceStopFeedbacksOnDisable: 1
@@ -35325,7 +35349,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &2382281445401824185
 Transform:
   m_ObjectHideFlags: 0
@@ -40565,6 +40589,7 @@ MonoBehaviour:
   FeedbacksList:
   - rid: 2945143675910094848
   - rid: 2945143675910094852
+  AllowPlayWhenOwnerNotActive: 0
   KeepPlayModeChanges: 0
   PerformanceMode: 0
   ForceStopFeedbacksOnDisable: 1
@@ -43364,6 +43389,7 @@ MonoBehaviour:
   trails: []
   bulletMoveCtrl:
     rid: -2
+  isTest: 0
   references:
     version: 2
     RefIds:
@@ -43692,6 +43718,8 @@ MonoBehaviour:
       m_Calls: []
   fbStartTravel: {fileID: 8433777363480770441}
   fbArrived: {fileID: 7258089526156636678}
+  fbOnDeath: {fileID: 0}
+  fbOnAttack: {fileID: 0}
 --- !u!114 &3667062811638195753 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}

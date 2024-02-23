@@ -67,6 +67,7 @@ namespace SpaceShip.Core
 
                     if (shotBulletCtrl != null)
                     {
+                        shotBulletCtrl.OnGetBulletDone(bullet,i);
                         // shotBulletCtrl.OnBulletSpawn(bullet,i);
                         if (shotBulletCtrl.IsCoroutineSpawn())
                         {

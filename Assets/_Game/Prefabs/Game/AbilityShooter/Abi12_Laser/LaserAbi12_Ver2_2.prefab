@@ -843,7 +843,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   skeletonDataAsset: {fileID: 11400000, guid: d840ae267aa901a4b84290297ed32830, type: 2}
-  initialSkinName: 
+  initialSkinName: Skin_Base
   fixPrefabOverrideViaMeshFilter: 2
   initialFlipX: 0
   initialFlipY: 0
@@ -867,7 +867,7 @@ MonoBehaviour:
   disableRenderingOnOverride: 1
   updateTiming: 1
   unscaledTime: 0
-  _animationName: VFX_Skill_12_Action_Laser beam
+  _animationName: Ability_Laser_Action_11
   loop: 1
   timeScale: 1
 --- !u!114 &5932785744105477471
@@ -1408,7 +1408,6 @@ GameObject:
   - component: {fileID: 7804465428615090807}
   - component: {fileID: 600296179382730168}
   - component: {fileID: 748253279968966394}
-  - component: {fileID: 7270662374142459579}
   m_Layer: 0
   m_Name: LaserAbi12_Ver2_2
   m_TagString: 
@@ -1478,6 +1477,7 @@ MonoBehaviour:
   warmupTime: 0.5
   lengthLaserCtrl: {fileID: 8170189995289292189}
   hasAimingPhase: 0
+  effectItem: {fileID: 0}
   OnStopLaser:
     m_PersistentCalls:
       m_Calls:
@@ -1642,7 +1642,7 @@ MonoBehaviour:
   bulletLife: 1
   noLife: 1
   stateMachine: {fileID: 0}
-  isDamageOverTime: 1
+  isDamageOverTime: 0
   dotDamageDelay: 0.5
   singleTarget: 0
   trail: {fileID: 0}
@@ -1675,25 +1675,6 @@ MonoBehaviour:
   fbArrived: {fileID: 4074031956474952626}
   fbOnDeath: {fileID: 0}
   fbOnAttack: {fileID: 0}
---- !u!114 &7270662374142459579
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7804465453814468892}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2180f98c0e1a8ef448aa01225a6ee9e1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  statSettings: {fileID: 0}
-  alignment:
-    unityObjectReference: {fileID: 0}
-  statModifiers:
-  - statType: 10
-    Value: 0.2
-    Type: 300
 --- !u!1 &7804465453814468914
 GameObject:
   m_ObjectHideFlags: 0

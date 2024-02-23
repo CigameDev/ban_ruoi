@@ -240,6 +240,7 @@ public abstract class UbhBaseShot : UbhMonoBehaviour, IDamager,IChangeBulletNumb
         {
             ubhBullet = gameObject.AddComponent<UbhBullet>();
         }
+        
 
         ubhBullet.SetOwner(GetOwner());
 
@@ -259,10 +260,10 @@ public abstract class UbhBaseShot : UbhMonoBehaviour, IDamager,IChangeBulletNumb
             //     knownShooter.SetShooter(this);
             // }
             //
-            // if (bulletAlignShot)
-            // {
-            //     angle = Vector2.SignedAngle(Vector2.up, transform.up) + angle; //add rotate of parent
-            // }
+            if (bulletAlignShot)
+            {
+                angle = Vector2.SignedAngle(Vector2.up, transform.up) + angle; //add rotate of parent
+            }
             bullet.SetShot(this);
             if (findTargetShot != null)
             {

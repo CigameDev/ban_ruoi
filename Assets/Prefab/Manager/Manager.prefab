@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8627228401265986303}
+  - component: {fileID: 3580174543900559056}
   m_Layer: 0
   m_Name: DropItemManager
   m_TagString: Untagged
@@ -31,6 +32,21 @@ Transform:
   m_Father: {fileID: 8048374757074931280}
   m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3580174543900559056
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1304490917346873131}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0a13f7d8940a2a34c9cdc41687eea961, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  dropItems_SO: {fileID: 11400000, guid: 38dfcf27e3e3a7041b6d680eb6c4a888, type: 2}
+  dropItems_Rate_Level_SO: {fileID: 11400000, guid: 5430863919ec89241a39170841d86226, type: 2}
+  itemDropPrefab: {fileID: 7645336600182568344, guid: ffd2caf174ffbf94bbad506de0832a12, type: 3}
 --- !u!1 &8048374756991045141
 GameObject:
   m_ObjectHideFlags: 0
@@ -122,6 +138,7 @@ MonoBehaviour:
   pauseSettingPanel: {fileID: 0}
   warningWave: {fileID: 0}
   winPanel: {fileID: 0}
+  losePanel: {fileID: 0}
   waveCount: {fileID: 0}
   mainPanel: {fileID: 0}
   player: {fileID: 0}
@@ -133,7 +150,6 @@ MonoBehaviour:
   countDownShield: {fileID: 0}
   countDownMagnet: {fileID: 0}
   playPanel: {fileID: 0}
-  gameOverPanel: {fileID: 0}
   completeLevel: {fileID: 0}
   healthObj: {fileID: 0}
   countDownItemObj: {fileID: 0}
@@ -180,6 +196,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63044a56fda29a64baaf7302c178104f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  idDebug: 
   eventOnAwake:
     m_PersistentCalls:
       m_Calls: []
@@ -296,11 +313,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e87bd6226aa6ea446a800dbe32e8e29b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  listBGSO: {fileID: 11400000, guid: 186a13127e7364242adb9ded8793f2f0, type: 2}
+  listBGSO: {fileID: 0}
   _transformPlayer: {fileID: 0}
   screenPosYMax: 0
   screenPosXMax: 0
-  countWavePass: 0
 --- !u!1 &8604269975603807486
 GameObject:
   m_ObjectHideFlags: 0
@@ -345,7 +361,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7efa8548ac4c0bd4db7ac7c6b72c7c4f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  abilityVfx: {fileID: 8634294504077895327, guid: 01a78a889db5c914cb1c984687dd3bab, type: 3}
+  abilityVfx: {fileID: 3123023371659478568, guid: 8d96b0c9b0a86e540bd6c90f7151f61e, type: 3}
   explosionVfx: {fileID: 1790484075533382400, guid: b6bd495f968a4dbb8d2e242a9e8dc091, type: 3}
   explosionBulletPlayerVfx: {fileID: 1790484075533382527, guid: 554a715d58c948a687bde159e738e1a9, type: 3}
   spineMB2Psywave: {fileID: 5060366600218262843, guid: 1c3d100f2f141c04396d619985d7874d, type: 3}
