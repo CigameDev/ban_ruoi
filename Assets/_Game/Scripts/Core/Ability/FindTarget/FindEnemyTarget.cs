@@ -108,6 +108,7 @@ namespace SpaceShip.Core
         {
             var markTarget = targetCheck as IMarkTarget;
             if (markTarget == null || channelHandle == ChannelHandleTarget.Ignore) return true;
+            Debug.Log($"Check Mark By Channel {markTarget.IsMarkByChannel(channel)}");
             return !markTarget.IsMarkByChannel(channel);
         }
 

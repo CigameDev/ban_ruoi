@@ -28,6 +28,7 @@ namespace SpaceShip.Core
 	    public int timeLimit = -1;
 	    private int _countTime;
 	    public Vector3 offset;
+	    public float delay;
 	
 	    public override void Init(UbhBullet bullet)
 	    {
@@ -40,30 +41,36 @@ namespace SpaceShip.Core
 	    {
 	        if (eventName.Equals(eventSubscribeName))
 	        {
-	            var newInstance = prefabSpawn.Spawn();
-	            if (spawnMode == SpawnMode.Local)
-	            {
-	                newInstance.transform.SetParent(_bullet.transform);
-	                newInstance.transform.localPosition = Vector3.zero + offset;
-	                newInstance.transform.localRotation = Quaternion.identity;
-	            }
-	            else
-	            {
-	                newInstance.transform.position = _bullet.transform.position + offset;
-	                newInstance.transform.localRotation = Quaternion.identity;
-	                newInstance.transform.localScale = _bullet.transform.lossyScale;
-	            }
-	
-	            _bullet.OnSubBulletSpawn(newInstance);
-	
-	            _countTime++;
-	            if (timeLimit >= 0 && _countTime >= timeLimit)
-	            {
-	                _bullet.bulletCustomEvent -= OnEventRaise;
-	            }
+		        _countTime++;
+		        if (timeLimit >= 0 && _countTime >= timeLimit)
+		        {
+			        _bullet.bulletCustomEvent -= OnEventRaise;
+		        }
+		        _bullet.StartCoroutine(IESpawnGameObject());
 	        }
 	    }
+
+	    private IEnumerator IESpawnGameObject()
+	    {
+		    yield return new WaitForSeconds(delay);
+		    var newInstance = prefabSpawn.Spawn();
+		    if (spawnMode == SpawnMode.Local)
+		    {
+			    newInstance.transform.SetParent(_bullet.transform);
+			    newInstance.transform.localPosition = Vector3.zero + offset;
+			    newInstance.transform.localRotation = Quaternion.identity;
+		    }
+		    else
+		    {
+			    newInstance.transform.position = _bullet.transform.position + offset;
+			    newInstance.transform.localRotation = Quaternion.identity;
+			    newInstance.transform.localScale = _bullet.transform.lossyScale;
+		    }
 	
+		    _bullet.OnSubBulletSpawn(newInstance);
+	
+	    }
+
 	    protected override void OnActive()
 	    {
 	    }
