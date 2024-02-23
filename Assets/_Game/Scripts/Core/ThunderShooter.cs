@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using MEC;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Serialization;
@@ -11,7 +12,7 @@ namespace SpaceShip.Core
         public float duration = 3f;
 
         public float _BetweenDelay = 0.1f;
-        private float delayImpact = 1f;
+        public float delayImpact = 0.1f;
         private List<Transform> lstTarget = new();
         private List<GameObject> lstFx = new();
 
@@ -68,31 +69,37 @@ namespace SpaceShip.Core
                         lstTarget.Add(targetShot);
                         enemyCtrl.RegisterOnEndLife(OnTargetEndLife);
 
-                        UbhBullet bullet = GetBullet(base.transform.position, base.transform.rotation);
-                        if (bullet == null)
+                        var bulletDone = timeDone;
+                        Timing.CallDelayed(delayImpact,Segment.Update, () =>
                         {
-                            // return;
-                            break;
-                        }
+                            UbhBullet bullet = GetBullet(base.transform.position, base.transform.rotation);
+                            if (bullet == null)
+                            {
+                                return;
+                                // break;
+                            }
 
+                        
+                            ShotBullet(bullet, _BulletSpeed, 0);
+                            if (bullet.TryGetComponent<IReceiveTarget>(out var receiveTarget))
+                            {
+                                receiveTarget.SetTargetTransform(targetShot.GetComponent<EnemyController>());
+                            }
 
-                        ShotBullet(bullet, _BulletSpeed, 0);
-                        if (bullet.TryGetComponent<IReceiveTarget>(out var receiveTarget))
-                        {
-                            receiveTarget.SetTargetTransform(targetShot.GetComponent<EnemyController>());
-                        }
-
-                        bullet.SetDestroyDelay(timeDone);
+                            bullet.SetDestroyDelay(bulletDone);
+                        });
+                        
 
                         // AutoReleaseBulletGameObject(bullet.gameObject);
                     }
                     else
                     {
-                        yield return new WaitForSeconds(timeDone);
+                        // yield return new WaitForSeconds(timeDone);
                         break;
                     }
                 }
 
+                yield return new WaitForSeconds(timeDone);
                 foreach (var target in lstTarget)
                 {
                     if (target.TryGetComponent<EnemyController>(out var enemyCtrl))
