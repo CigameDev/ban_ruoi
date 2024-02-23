@@ -17,5 +17,9 @@ namespace SpaceShip.Core
 		public void RegisterOnStopSupply(UnityAction onStopSupply);
 		public void UnRegisterOnStopSupply(UnityAction onStopSupply);
 	}
-	
+
+	public interface IArea
+	{
+		float GetRadius();
+	}
 }

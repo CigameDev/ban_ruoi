@@ -161,7 +161,9 @@ MonoBehaviour:
     rid: -2
   duration: 3
   _BetweenDelay: 0.3
+  delayImpact: 0.1
   prefabThunderFx: {fileID: 176202, guid: b77170dd4da9b0b42b26af7e673a5ef9, type: 3}
+  prefabThunderFx2: {fileID: 0}
   particle: {fileID: 0}
   references:
     version: 2
@@ -172,6 +174,8 @@ MonoBehaviour:
       type: {class: FindEnemyTarget, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         channel: 0
+        priorityTarget:
+          rid: -2
         channelHandle: 2
 --- !u!1001 &8266821579509819024
 PrefabInstance:

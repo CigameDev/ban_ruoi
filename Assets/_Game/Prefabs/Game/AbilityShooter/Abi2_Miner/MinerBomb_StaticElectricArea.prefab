@@ -131,6 +131,7 @@ GameObject:
   - component: {fileID: 8794721094284840295}
   - component: {fileID: 8780108230185237082}
   - component: {fileID: 4891613726158036200}
+  - component: {fileID: 6099830197894143078}
   m_Layer: 2
   m_Name: MinerBomb_StaticElectricArea
   m_TagString: PlayerBullet
@@ -197,7 +198,6 @@ MonoBehaviour:
   trails: []
   bulletMoveCtrl:
     rid: -2
-  isTest: 1
   references:
     version: 2
     RefIds:
@@ -392,6 +392,25 @@ MonoBehaviour:
         ResetEvents:
           m_PersistentCalls:
             m_Calls: []
+--- !u!114 &6099830197894143078
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8265326733274482115}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2180f98c0e1a8ef448aa01225a6ee9e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  statSettings: {fileID: 0}
+  alignment:
+    unityObjectReference: {fileID: 0}
+  statModifiers:
+  - statType: 10
+    Value: 0.2
+    Type: 300
 --- !u!1001 &4637713046208112559
 PrefabInstance:
   m_ObjectHideFlags: 0
