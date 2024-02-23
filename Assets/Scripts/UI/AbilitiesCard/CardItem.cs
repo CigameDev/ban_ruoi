@@ -82,7 +82,10 @@ public class CardItem : MonoBehaviour
         // localizeDes = abilityDes.transform.GetComponent<Localize>();
         paramsI2Des = GetComponentInChildren<LocalizationParamsManager>();
     }
-
+    private void OnEnable()
+    {
+        btnSelect.interactable = true;
+    }
     private void Start()
     {
         iconMoveToPlane = UIManager.Instance.iconMoveToPlane;
@@ -98,6 +101,7 @@ public class CardItem : MonoBehaviour
    
     public void UpdateUI(ICardData item)
     {
+
         if (imageTienHoa != null)
         {
             imageTienHoa.SetActive(false);
@@ -177,8 +181,13 @@ public class CardItem : MonoBehaviour
         }
     }
 
+    public void BlockButtonSelect()
+    {
+        btnSelect.interactable = false;
+    }    
     private void OnSelected()
     {
+        cardPanel.BlockButtonSelect();
         UIManager.Instance.SetPlayerControll(true);
         if (_cardDataShooterAbility != null && upgradeOptions.Count > 1)
         {
