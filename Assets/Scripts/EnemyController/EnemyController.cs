@@ -399,6 +399,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 		if (isDying || !gameObject.activeSelf) return;
 		
 		Manager.Instance.currentEnemyDie++;
+		
 		if(Manager.Instance.currentEnemyDie==10)
         {
 			SpawnItem();

@@ -209,7 +209,8 @@ public enum AbilityTags
     Missile,
     Circle,
     Special,
-    Shooter
+    Shooter,
+    Passive
 }
 
 public enum PlaneAttackPartern

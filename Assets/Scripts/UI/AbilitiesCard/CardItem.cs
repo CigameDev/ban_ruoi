@@ -23,12 +23,15 @@ public class CardItem : MonoBehaviour
     [SerializeField] Image titleNameImage;
     [SerializeField] GameObject imageTienHoa;
     [SerializeField] GameObject iconAtkGroup;
+
+    [SerializeField] GameObject starGroup, redStar;
     private List<Image> imageIconAtkList;
     public List<Image> ImageIconAtkList=>imageIconAtkList;
     private Image bgImage;
     
 
     private Button btnSelect;
+    public Button ButtonSelect=>btnSelect;
     private RectTransform rectTransform;
 
     private IconMoveToPlane iconMoveToPlane;
@@ -48,25 +51,26 @@ public class CardItem : MonoBehaviour
     public SelectCardNeedEvo dataOptions;
     public AbilityItem upgradeAbility;
     public int upgradeIndex;
-    public Button buttonSelect;
+    //public Button buttonSelect;
 
-    public Button ButtonSelect
-    {
-        get
-        {
-            if (buttonSelect == null)
-            {
-                buttonSelect = GetComponent<Button>();
-            }
+    //public Button ButtonSelect
+    //{
+    //    get
+    //    {
+    //        if (buttonSelect == null)
+    //        {
+    //            buttonSelect = GetComponent<Button>();
+    //        }
 
-            return buttonSelect;
-        }
-    }
+    //        return buttonSelect;
+    //    }
+    //}
 
     private void Awake()
     {
         cardPanel = GetComponentInParent<CardPanel>();
-        btnSelect = GetComponent<Button>();
+        //btnSelect = GetComponent<Button>();
+        btnSelect = GetComponentInChildren<Button>();
         rectTransform = GetComponent<RectTransform>();
 
         iconMoveToPlane = UIManager.Instance.iconMoveToPlane;
@@ -80,15 +84,35 @@ public class CardItem : MonoBehaviour
         // localizeDes = abilityDes.transform.GetComponent<Localize>();
         paramsI2Des = GetComponentInChildren<LocalizationParamsManager>();
     }
-
+    private void OnEnable()
+    {
+        btnSelect.interactable = true;
+    }
     private void Start()
     {
         iconMoveToPlane = UIManager.Instance.iconMoveToPlane;
-
+        cardItemFadeAway = GameManager.Instance.CardItemFadeAway;
         btnSelect.onClick.AddListener(OnSelected);
 
         canvasTransform = transform.GetComponentInParent<Canvas>().transform;
     }
+
+    public void ShowStarGroup(bool isShow)
+    {
+        //card evo se khong co stargroup chang han
+        if(starGroup!=null)
+        {
+            starGroup.SetActive(isShow);
+        }    
+    }    
+
+    public void ShowRedStar(bool isShow)
+    {
+        if(redStar!=null)
+        {
+            redStar.SetActive(isShow);
+        }    
+    }    
     public void ShowIconAtkGroup(bool isShow)
     {
         iconAtkGroup.SetActive(isShow);
@@ -96,6 +120,7 @@ public class CardItem : MonoBehaviour
    
     public void UpdateUI(ICardData item)
     {
+
         if (imageTienHoa != null)
         {
             imageTienHoa.SetActive(false);
@@ -175,8 +200,16 @@ public class CardItem : MonoBehaviour
         }
     }
 
+    public void BlockButtonSelect()
+    {
+        btnSelect.interactable = false;
+    }    
     private void OnSelected()
     {
+        if(cardPanel!=null)
+        {
+            cardPanel.BlockButtonSelect();
+        }
         UIManager.Instance.SetPlayerControll(true);
         if (_cardDataShooterAbility != null && upgradeOptions.Count > 1)
         {

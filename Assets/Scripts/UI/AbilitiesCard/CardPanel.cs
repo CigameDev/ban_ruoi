@@ -85,7 +85,13 @@ public class CardPanel : PopupBase
     }
 
 
-
+    public void BlockButtonSelect()
+    {
+        for(int i=0;i < cardItems.Count;i++)
+        {
+            cardItems[i].BlockButtonSelect();
+        }
+    }    
     public void Show()
     {
         //gameObject.SetActive(true);
@@ -102,10 +108,7 @@ public class CardPanel : PopupBase
 
         List<AbilityItem> listAbi = Manager.Instance.AvailableAbilities();
         threeAbilities = listAbi.Cast<ICardData>().ToList();
-        foreach(AbilityItem item in threeAbilities)
-        {
-            Debug.Log(item.name + " dang o level " + Manager.Instance.GetLevelAbility(item));
-        }
+       
         //threeAbilities = Manager.Instance.AvailableAbilities().Cast<ICardData>().ToList();
         for(int i=0;i< cardItems.Count;i++)
         {
@@ -113,11 +116,15 @@ public class CardPanel : PopupBase
             {
                 //neu la toi thuong doi bg sang toi thuong
                 cardItems[i].VisualBGImage(bgSupreme);
+                cardItems[i].ShowRedStar(true);
+                cardItems[i].ShowStarGroup(false);
             }   
             else
             {
                 //bg binh thuong
                 cardItems[i].VisualBGImage(bgNormal);
+                cardItems[i].ShowRedStar(false);
+                cardItems[i].ShowStarGroup(true);
             }    
 
             int numberStarYellow = Manager.Instance.GetLevelAbility(listAbi[i]);
@@ -127,7 +134,7 @@ public class CardPanel : PopupBase
                 cardItems[i].UpdateBGTitleName(titleNameAttack);
                 cardItems[i].ShowIconAtkGroup(false);
             }
-            else if (listAbi[i].abilityTag != AbilityTags.Special)
+            else if (listAbi[i].abilityTag == AbilityTags.Passive)
             {
                 cardItems[i].UpdateBGTitleName(titleNamePassive);
                 //Update Atk duoc ho tro o day,show ra 
