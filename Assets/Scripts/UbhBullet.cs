@@ -85,6 +85,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
     public void RaiseOnAttack()
     {
         OnAttack?.Invoke(transform.position);
+        RaiseCustomEvent("attack");
     }
 
     public void RaiseCustomEvent(string eventName)
@@ -398,7 +399,6 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
     public void HitTarget(IBulletTarget bulletTarget)
     {
         if (bulletTarget == null) return;
-        RaiseCustomEvent("hit");
         bulletLife--;
         if (isDamageOverTime)
         {
@@ -440,6 +440,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
         //     $"Deal Damage on {(bulletTarget as EnemyController)?.GetInstanceID()} Over Time: {isOverTime} Damage: {power * dmgMultiply}");
 
 
+        RaiseCustomEvent("hit");
         //normal deal damage already calculate on collider
         if (isOverTime)
         {
