@@ -184,7 +184,7 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
         bool enableShot = false;
         for (int i = 0; i < _ShotList.Count; i++)
         {
-            if (_ShotList[i]._ShotObj != null)
+            if (_ShotList[i]._ShotObj != null && _ShotList[i].isEnable)
             {
                 enableShot = true;
                 break;
