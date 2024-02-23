@@ -19,7 +19,6 @@ public class DropItemReceiver : ReceiveEffect, MMEventListener<LootItem>
 
     public void OnMMEvent(LootItem eventType)
     {
-        Debug.LogError("event");
         var itemDrop = eventType.item.GetComponent<ItemDrop>();
         if (itemDrop == null) return;
         EffectItem effect = itemDrop.item;
