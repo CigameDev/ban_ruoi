@@ -1380,25 +1380,16 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 		return channelMark.IndexOf(channel) >= 0;
 	}
 
-	public float GetRadius()
+
+	public Vector3 GetRadius()
 	{
 		var collider = enemyCollider;
 		if (collider != null)
 		{
-			if (collider is CircleCollider2D ccd)
-			{
-				return ccd.radius;
-			}else if (collider is BoxCollider2D bcd)
-			{
-				return bcd.size.x;
-			}
-			else
-			{
-				return 0f;
-			}
+			return collider.bounds.size;
 		}
 
-		return 0f;
+		return Vector3.zero;
 	}
 }
 

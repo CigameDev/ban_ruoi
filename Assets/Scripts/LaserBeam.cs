@@ -187,7 +187,8 @@ public class LaserBeam : MonoBehaviour
                 lineRenderer.SetPosition(0, transform.position);
                 lineRenderer.SetPosition(1, transform.position + transform.up * 15f);
             }
-
+            
+            
             // RaycastHit2D[] hits = Physics2D.RaycastAll(rayBeginPos.position, direction, distance, enemyHitLayer);
             RaycastHit2D[] hits = Physics2D.CircleCastAll(rayBeginPos.position, (laserWidthSize/2f) * transform.lossyScale.x,
                 direction, distance, enemyHitLayer);
@@ -232,7 +233,7 @@ public class LaserBeam : MonoBehaviour
                             hitParticle.transform.position = hit.point;
                         }
 
-                        if (hit.collider.tag.Equals("Player"))
+                        if (hit.collider.tag.Equals("Player") && _bullet!=null)
                         {
                             // PlaneController.Instance.OnHit(power);
        //                      if (hitDuration >= 0.1)
@@ -247,7 +248,7 @@ public class LaserBeam : MonoBehaviour
 								// listHit.Add(PlaneController.Instance.gameObject.GetInstanceID());
 							// }
                         }
-                        else if (hit.collider.tag.Equals("Enemy"))
+                        else if (hit.collider.tag.Equals("Enemy") && _bullet!=null)
                         {
                             // _bullet.HitTarget(hit.collider.GetComponent<EnemyController>());
                             var damageResult = DamageCalculator.DamageCalculation(owner, hit.collider.gameObject.GetComponent<CharacterStatComponent>());

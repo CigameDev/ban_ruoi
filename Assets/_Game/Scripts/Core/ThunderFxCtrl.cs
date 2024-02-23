@@ -70,7 +70,11 @@ namespace SpaceShip.Core
             points[^1].transform.position = _to.GetPosition();
             if (_to is IArea area)
             {
-                points[^1].transform.position += (Vector3)Vector2.one * Random.Range(0f, area.GetRadius());
+                points[^1].transform.position += new Vector3(Random.Range(-area.GetRadius().x,area.GetRadius().x),
+                    Random.Range(-area.GetRadius().y,area.GetRadius().y),
+                    Random.Range(-area.GetRadius().z,area.GetRadius().z)
+                    );
+                // points[^1].transform.position += (Vector3)Vector2.one * Random.Range(0f, area.GetRadius());
             }
 
             var vDirection = (_to.GetPosition() - transform.position).normalized;
