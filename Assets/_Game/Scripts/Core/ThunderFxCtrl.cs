@@ -68,6 +68,10 @@ namespace SpaceShip.Core
             var spaceDistance = distance / totalSpace;
 
             points[^1].transform.position = _to.GetPosition();
+            if (_to is IArea)
+            {
+                
+            }
 
             var vDirection = (_to.GetPosition() - transform.position).normalized;
             var perDirection = new Vector3(-vDirection.x, vDirection.y, 0);

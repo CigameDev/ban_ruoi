@@ -164,8 +164,13 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
         StartCoroutine(ShotCoroutine());
     }
 
+    public bool isTest;
     private IEnumerator ShotCoroutine(UnityAction onDoneShot = null)
     {
+        if (isTest)
+        {
+            Debug.Log($"Shot Ctrl {GetInstanceID()} Perform Shot Call");
+        }
         if (owner == null)
         {
             SetOwner(UbhUtil.FindInParents<CharacterStatComponent>(gameObject));
@@ -217,6 +222,10 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
         }
         else
         {
+            if (isTest)
+            {
+                Debug.Log($"Shot Ctrl {GetInstanceID()} Perform Shot");
+            }
             float timeWaitAtEnd = 0f;
             var supplyTarget = findTargetShot?.GetLockOn(transform,true);
             List<ShotInfo> tmpShotInfoList = new List<ShotInfo>(_ShotList);
