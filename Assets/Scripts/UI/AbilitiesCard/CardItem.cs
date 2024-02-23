@@ -71,7 +71,10 @@ public class CardItem : MonoBehaviour
 
         iconMoveToPlane = UIManager.Instance.iconMoveToPlane;
         bgImage = GetComponent<Image>();
-        imageIconAtkList = iconAtkGroup.GetComponentsInChildren<Image>().ToList();
+        if (iconAtkGroup != null)
+        {
+            imageIconAtkList = iconAtkGroup.GetComponentsInChildren<Image>().ToList();
+        }
 
         // localizeName = abilityName.transform.GetComponent<Localize>();
         // localizeDes = abilityDes.transform.GetComponent<Localize>();
@@ -93,7 +96,10 @@ public class CardItem : MonoBehaviour
    
     public void UpdateUI(ICardData item)
     {
-        imageTienHoa.SetActive(false);
+        if (imageTienHoa != null)
+        {
+            imageTienHoa.SetActive(false);
+        }
         _item = item;
         _cardDataShooterAbility = null;
         upgradeOptions = null;
