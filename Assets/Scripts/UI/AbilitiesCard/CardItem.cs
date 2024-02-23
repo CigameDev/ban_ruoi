@@ -29,6 +29,7 @@ public class CardItem : MonoBehaviour
     
 
     private Button btnSelect;
+    public Button ButtonSelect=>btnSelect;
     private RectTransform rectTransform;
 
     private IconMoveToPlane iconMoveToPlane;
@@ -48,25 +49,26 @@ public class CardItem : MonoBehaviour
     public SelectCardNeedEvo dataOptions;
     public AbilityItem upgradeAbility;
     public int upgradeIndex;
-    public Button buttonSelect;
+    //public Button buttonSelect;
 
-    public Button ButtonSelect
-    {
-        get
-        {
-            if (buttonSelect == null)
-            {
-                buttonSelect = GetComponent<Button>();
-            }
+    //public Button ButtonSelect
+    //{
+    //    get
+    //    {
+    //        if (buttonSelect == null)
+    //        {
+    //            buttonSelect = GetComponent<Button>();
+    //        }
 
-            return buttonSelect;
-        }
-    }
+    //        return buttonSelect;
+    //    }
+    //}
 
     private void Awake()
     {
         cardPanel = GetComponentInParent<CardPanel>();
-        btnSelect = GetComponent<Button>();
+        //btnSelect = GetComponent<Button>();
+        btnSelect = GetComponentInChildren<Button>();
         rectTransform = GetComponent<RectTransform>();
 
         iconMoveToPlane = UIManager.Instance.iconMoveToPlane;
@@ -84,7 +86,7 @@ public class CardItem : MonoBehaviour
     private void Start()
     {
         iconMoveToPlane = UIManager.Instance.iconMoveToPlane;
-
+        cardItemFadeAway = GameManager.Instance.CardItemFadeAway;
         btnSelect.onClick.AddListener(OnSelected);
 
         canvasTransform = transform.GetComponentInParent<Canvas>().transform;

@@ -13,7 +13,7 @@ using SpaceShip.SO_Data;
 using SpaceShip.UI;
 using UnityEngine.Serialization;
 
-public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEventListener<SelectCardNeedEvo>,MMEventListener<LootItem>
+public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEventListener<SelectCardNeedEvo>
 {
     public GamePlayConfig gamePlayConfig;
     public static bool isShowVideo;
@@ -130,7 +130,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
             poolHigh = listAbilities.FindAll(a => a.piority == AbilityPiority.High);
             poolHighest = listAbilities.FindAll(a => a.piority == AbilityPiority.Highest);
             shooterAbilities = listAbilities.FindAll(a =>a.abilityTag == AbilityTags.Shooter);
-            passiveAbilities = listAbilities.FindAll(a => a.abilityTag != AbilityTags.Shooter && a.abilityTag != AbilityTags.Special);
+            passiveAbilities = listAbilities.FindAll(a => a.abilityTag ==AbilityTags.Passive);
             specialAtilities = listAbilities.FindAll(a=>a.abilityTag == AbilityTags.Special);//2 abiliti tang vang va tang mau
         }
 
@@ -138,11 +138,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         if (!GameServiceManager.Instance.isResumeGame)
             Manager.Instance.saveData.mapId = MapManager.Instance.GetCurrentMapId();
 
-        //shooterAbilitiesOwned = selectedAbilities.Where(x => x.abilityTag == AbilityTags.Shooter)
-        //        .GroupBy(x => x.id).Select(group => group.First()).ToList();
-
-        //passiveAbilitiesOwned = selectedAbilities.Where(x => x.abilityTag != AbilityTags.Shooter)
-        //        .GroupBy(x => x.id).Select(group => group.First()).ToList();
+       
 
         UpdateAtkAbiOwned();
         UpdatePassiveAbiOwned();
@@ -152,14 +148,12 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
     {
         MMEventManager.AddListener<SelectCardEventData>(this);
         MMEventManager.AddListener<SelectCardNeedEvo>(this);
-        MMEventManager.AddListener<LootItem>(this);
     }
 
     private void OnDisable()
     {
         MMEventManager.RemoveListener<SelectCardEventData>(this);
         MMEventManager.RemoveListener<SelectCardNeedEvo>(this);
-        MMEventManager.RemoveListener<LootItem>(this);
     }
 
     private void OnDestroy()
@@ -228,31 +222,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
    
     private bool CanShowAbility(AbilityItem abi)
     {
-        //var abilitySelect = selectedAbilities.FirstOrDefault(x => x.id == abi.id);
-        //if (abilitySelect == null) return true;//chua tung xuat hien
-
-        //int levelAbi = GetLevelAbility(abilitySelect);
-        //if (levelAbi < 5) return true;//chua dat 5 sao thi co the xuat hien
-        //else if (levelAbi > 5) return false;//len toi thong roi
-
-        ////neu da 5 sao thi phan lam 2 truong hop attack va passive
-
-        //if (abilitySelect.abilityTag != AbilityTags.Shooter) return false;//neu 5 sao va khong phai la attack thi khong cho xuat hien nua
-        ////gio phan lam 2 truong hop ,neu da co passive de ho tro len toi thuong roi thi cho xuat hien lan cuoi de len toi thuong
-
-        //for (int i = 0; i < passiveAbilitiesOwned.Count; i++)
-        //{
-        //    for (int j = 0; j < passiveAbilitiesOwned[i].passiveMatchingWithAttackIds.Length; j++)
-        //    {
-        //        if (abi.id == passiveAbilitiesOwned[i].passiveMatchingWithAttackIds[j])
-        //        {
-        //            Debug.Log("Len toi thuonggggggggggggggggggggggggggggg");
-        //            return true;
-        //        }
-        //    }
-        //}
-
-        //return false;
+        
 
         int levelAbi = GetLevelAbility(abi);
         if (levelAbi < 5) return true;
@@ -316,7 +286,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
 
     private void UpdatePassiveAbiOwned()
     {
-        passiveAbilitiesOwned = selectedAbilities.Where(x => x.abilityTag != AbilityTags.Shooter && x.abilityTag != AbilityTags.Special)
+        passiveAbilitiesOwned = selectedAbilities.Where(x => x.abilityTag == AbilityTags.Passive )
                 .GroupBy(x => x.id).Select(group => group.First()).ToList();
     }
 
@@ -427,7 +397,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
             {
                 if (selected.Count == 0 ||
                     (isShooterUpgrade && checkCache==-1) ||
-                    (ability.abilityTag!= AbilityTags.Shooter && selected.Count > 0 && ability.limit > 0 && selected.Count < ability.limit))
+                    (ability.abilityTag == AbilityTags.Passive && selected.Count > 0 && ability.limit > 0 && selected.Count < ability.limit))
                 {
                     if (isShooterUpgrade && selected.Count > 0)
                     {
@@ -855,39 +825,6 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         cardPanelEvo.Show();
     }
     bool isPowered = false;
-    public void OnMMEvent(LootItem eventType)
-    {
-        Debug.LogError("event");
-        eventType.item.Recycle();
-        return;
-        var selectedAbility = selectedAbilities.FirstOrDefault(x => x.id == gamePlayConfig.abilityId);
-        if(gamePlayConfig.abilityId == 1 && selectedAbility != null)
-        {
-            selectedAbility = listAbilities.FirstOrDefault(x => x.id == 11);
-
-        }
-        if ( selectedAbility != null && selectedAbility.abilityTag!= AbilityTags.Shooter && selectedAbility.limit == 1)
-        {
-            Debug.Log("Ability Limit 1");
-            return;
-        }
-        if (selectedAbility == null)
-        {
-
-            selectedAbility = listAtkParterns.FirstOrDefault(x => x.id == gamePlayConfig.abilityId);
-        }
-        if (selectedAbility == null)
-        {
-            selectedAbility = listAbilities.FirstOrDefault(x => x.id == gamePlayConfig.abilityId);
-        }
-
-        if (selectedAbility != null)
-        {
-           // powerUpCategory.ApplyAbility(selectedAbility);
-
-            UpdateSelectedAbilities(selectedAbility);
-        }
-    }
     
     public void PowerUpAtkPartern(int abilityId)
     {

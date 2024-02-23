@@ -13,6 +13,8 @@ public class GameManager : MonoBehaviour
 
     [HideInInspector] public float screenPosYMax;
     [HideInInspector] public float screenPosXMax;
+    [SerializeField] CardItemFadeAway cardItemFadeAway;
+    public CardItemFadeAway CardItemFadeAway => cardItemFadeAway;
     private Camera cam;
 
     private void Awake()
