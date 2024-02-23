@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: RocketEvo1
   m_EditorClassIdentifier: 
   id: 3
-  imageSprite: {fileID: 21300000, guid: 0c3758bc5d0aa984b987497ebd3e65e5, type: 3}
+  imageSprite: {fileID: 21300000, guid: 83c47f1baed60ed42a8b88ea705369d4, type: 3}
   upgradeControllers:
   - rid: 3804253149827956767
   abilityName: RocketEvo1
@@ -24,10 +24,14 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
     - rid: 3804253149827956767
       type: {class: AbilityUpgradeShooterBulletNumber, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         priority: 6
+        conditionUpgrade:
+          rid: -2
         valueModified:
           priority: 0
           value: 2
