@@ -28,7 +28,10 @@ public class ExpConfig
 public class AbilityItem : BaseGameData, ICardData
 {
 #if UNITY_EDITOR
-    public string Label => $"[{id} - {name}]";
+    public string Label => $"[{id} - {name}]" +
+                           (abilityTag == AbilityTags.Passive && passiveMatchingWithAttackIds != null
+                               ? "Evo : "+String.Join(",",passiveMatchingWithAttackIds.Select(x => x.ToString()))
+                               : "");
 #endif
     [BoxGroup("Info")] public string sprite;
 

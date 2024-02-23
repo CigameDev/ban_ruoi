@@ -20,6 +20,6 @@ namespace SpaceShip.Core
 
 	public interface IArea
 	{
-		float GetRadius();
+		Vector3 GetRadius();
 	}
 }
