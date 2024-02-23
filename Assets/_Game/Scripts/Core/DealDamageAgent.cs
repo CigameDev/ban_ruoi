@@ -10,6 +10,10 @@ namespace SpaceShip.Core
 	{
 		public UbhBullet bullet;
 
+		private void OnTriggerEnter2D(Collider2D other)
+		{
+		}
+
 		public void HitTarget(IBulletTarget bulletTarget)
 		{
 			bullet.HitTarget(bulletTarget);

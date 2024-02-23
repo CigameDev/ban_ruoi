@@ -434,6 +434,11 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
         }
     }
 
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        
+    }
+
     private void DealDamageTarget(IBulletTarget bulletTarget, bool isOverTime = false)
     {
         // Debug.Log(
