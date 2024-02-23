@@ -16,7 +16,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using Random = UnityEngine.Random;
 
-public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,IMarkTarget
+public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,IMarkTarget,IArea
 {
 	public Sprite[] spriteEnemy;
 
@@ -1378,6 +1378,27 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 	public bool IsMarkByChannel(int channel)
 	{
 		return channelMark.IndexOf(channel) >= 0;
+	}
+
+	public float GetRadius()
+	{
+		var collider = enemyCollider;
+		if (collider != null)
+		{
+			if (collider is CircleCollider2D ccd)
+			{
+				return ccd.radius;
+			}else if (collider is BoxCollider2D bcd)
+			{
+				return bcd.size.x;
+			}
+			else
+			{
+				return 0f;
+			}
+		}
+
+		return 0f;
 	}
 }
 
