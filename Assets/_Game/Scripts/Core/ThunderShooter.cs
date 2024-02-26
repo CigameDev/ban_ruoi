@@ -18,7 +18,7 @@ namespace SpaceShip.Core
 
         public override void Shot()
         {
-            Debug.Log("Thunder Shot");
+            //Debug.Log("Thunder Shot");
             StartCoroutine(ShotCoroutine());
         }
 

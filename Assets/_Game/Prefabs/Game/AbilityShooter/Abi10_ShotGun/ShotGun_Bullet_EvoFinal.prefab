@@ -5314,9 +5314,6 @@ GameObject:
   m_Component:
   - component: {fileID: 7802533200752681923}
   - component: {fileID: 6893373959711351439}
-  - component: {fileID: 5887352014225416888}
-  - component: {fileID: 7875242457209269750}
-  - component: {fileID: 5717010635825843794}
   m_Layer: 2
   m_Name: PlayerBulletBig_lv7
   m_TagString: PlayerBullet
@@ -5395,67 +5392,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &5887352014225416888
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6564264777594270247}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 70ffa5a455211cea0fb6d82dbe273e37, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _Power: 2
-  dmgMultiple: 0
-  genEnemy: {fileID: 0}
-  damage:
-    baseValue: 0
-    baseModifier: 1
-    baseMultiplier: 1
-    maxValue: 0
---- !u!61 &7875242457209269750
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6564264777594270247}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0.40222526}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 0.24, y: 0.35}
-    newSize: {x: 0.42, y: 0.89}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  serializedVersion: 2
-  m_Size: {x: 0.1971843, y: 0.53118443}
-  m_EdgeRadius: 0
---- !u!114 &5717010635825843794
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6564264777594270247}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c5ba27bd275f23b4c8d963b060f48b12, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  bullet_SO: {fileID: 11400000, guid: ac726015aa5605f4782d61909949ad26, type: 2}
-  bulletVfx: {fileID: 0}
-  bulletSize: 2
 --- !u!1 &8086005036415801961
 GameObject:
   m_ObjectHideFlags: 0
