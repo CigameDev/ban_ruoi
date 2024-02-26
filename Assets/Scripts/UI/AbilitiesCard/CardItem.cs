@@ -18,6 +18,7 @@ public class CardItem : MonoBehaviour
     [SerializeField] TMP_Text abilityName;
     [SerializeField] TMP_Text abilityDes;
     [SerializeField] CardItemFadeAway cardItemFadeAway;
+    [SerializeField] int idCardItem;
 
     [SerializeField] List<Image> listStarYellow;
     [SerializeField] Image titleNameImage;
@@ -32,8 +33,6 @@ public class CardItem : MonoBehaviour
     private Button btnSelect;
     public Button ButtonSelect=>btnSelect;
     private RectTransform rectTransform;
-
-    private IconMoveToPlane iconMoveToPlane;
 
     private ICardData _item;
     private AbilityItem _cardDataShooterAbility;
@@ -59,7 +58,6 @@ public class CardItem : MonoBehaviour
         btnSelect = GetComponentInChildren<Button>();
         rectTransform = GetComponent<RectTransform>();
 
-        iconMoveToPlane = UIManager.Instance.iconMoveToPlane;
         bgImage = GetComponent<Image>();
         if (iconAtkGroup != null)
         {
@@ -77,7 +75,6 @@ public class CardItem : MonoBehaviour
     }
     private void Start()
     {
-        iconMoveToPlane = UIManager.Instance.iconMoveToPlane;
         cardItemFadeAway = GameManager.Instance.CardItemFadeAway;
         btnSelect.onClick.AddListener(OnSelected);
 
@@ -224,10 +221,28 @@ public class CardItem : MonoBehaviour
     {
         if(cardPanel!=null)
         {
-            cardPanel.BlockButtonSelect();
+            cardPanel.ShowRerollBtn(false);
+            btnSelect.interactable = false;
+            VisualBGImage(cardPanel.BgSelect);
+            if(cardPanel.numberAbilitySelect ==0)
+            {
+                cardPanel.ShowContinueButton();
+            }    
+            else
+            {
+                cardPanel.BlockButtonSelect();
+            }
+            StopCoroutine(coroutine);
+            int numberStar = Manager.Instance.GetLevelAbility(cardPanel.listAbi[idCardItem]);
+            listStarYellow[numberStar].gameObject.SetActive(true);
+
+            cardPanel.listIconMoveToPlane[cardPanel.numberAbilitySelect].gameObject.SetActive(true);
+            cardPanel.listIconMoveToPlane[cardPanel.numberAbilitySelect].SetPosition(abilityIcon.gameObject.GetComponent<RectTransform>().position);
+            cardPanel.listIconMoveToPlane[cardPanel.numberAbilitySelect].SetSpriteIcon(_item.GetImageSprite());
+            cardPanel.numberAbilitySelect++;
         }
         UIManager.Instance.SetPlayerControll(true);
-        if (_cardDataShooterAbility != null && upgradeOptions.Count > 1)
+        if (_cardDataShooterAbility != null && upgradeOptions.Count > 1)//shooter va co nhieu hon 1 lua chon thi show ra evo
         {
             MessageDispatcher.SendMessage(EventsMessages.HIDE_CARD_PANEL);
             MMEventManager.TriggerEvent(new SelectCardNeedEvo()
@@ -246,32 +261,27 @@ public class CardItem : MonoBehaviour
             if (_item is AbilityItem)
             {
                 Manager.Instance.UpdateSelectedAbilities((AbilityItem)_item.GetSourceData());
+                Debug.Log("111111111111111");
             }
             else
             {
                 AbilityUpgrade abiUpdate = (AbilityUpgrade)_item;
                 Manager.Instance.UpgradeAbility(upgradeAbility, abiUpdate.id);
+                Debug.Log("222222222222222");
             }
         }
 
-        UIManager.Instance.ShowIconMoveToPlane(true);
-        iconMoveToPlane.SetPosition(abilityIcon.gameObject.GetComponent<RectTransform>().position);
-        iconMoveToPlane.SetSpriteIcon(_item.GetImageSprite());
+        
 
-        cardItemFadeAway.gameObject.SetActive(true);
-        cardItemFadeAway.SetData(_item);
-        cardItemFadeAway.SetPosition(rectTransform.position);
+        //cardItemFadeAway.gameObject.SetActive(true);
+        //cardItemFadeAway.SetData(_item);
+        //cardItemFadeAway.SetPosition(rectTransform.position);
         MMEventManager.TriggerEvent(new SelectCardEventData()
         {
             selectCard = _item
         });
 
-        MessageDispatcher.SendMessage(EventsMessages.HIDE_CARD_PANEL, 0.5f);
 
-
-        //cardItemFadeAway.gameObject.SetActive(true);
-        //cardItemFadeAway.SetData(_item);
-        //cardItemFadeAway.SetPosition(rectTransform.position);
     }
 
     public void VisualStarYellow(int numberStar)
@@ -292,6 +302,8 @@ public class CardItem : MonoBehaviour
     {
         titleNameImage.sprite = sprite;
     }
+
+   
 }
 
 public interface ICardData

@@ -186,7 +186,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         {
             //AttackAbility
             
-            if (shooterAbilitiesOwned.Count < 6)
+            if (shooterAbilitiesOwned.Count < 4)
             {
                 pool = shooterAbilities;
             }
@@ -199,7 +199,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         {
             //PassiveAbility
             
-            if (passiveAbilitiesOwned.Count < 6)
+            if (passiveAbilitiesOwned.Count < 4)
             {
                 pool = passiveAbilities;
             }
