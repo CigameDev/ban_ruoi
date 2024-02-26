@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using DigitalRuby.ThunderAndLightning;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -18,6 +19,8 @@ namespace SpaceShip.Core
         private LightningSplineScript _lightning;
         private bool _isRecycle = false;
         private Vector3 _lastFromPos;
+        private Vector3 offsetCenter;
+        public float ratioToCenter = 0.6f;
 
         private LightningSplineScript LightningSplineScript
         {
@@ -67,17 +70,9 @@ namespace SpaceShip.Core
             var totalSpace = points.Length - 1;
             var spaceDistance = distance / totalSpace;
 
-            points[^1].transform.position = _to.GetPosition();
-            if (_to is IArea area)
-            {
-                points[^1].transform.position += new Vector3(Random.Range(-area.GetRadius().x,area.GetRadius().x),
-                    Random.Range(-area.GetRadius().y,area.GetRadius().y),
-                    Random.Range(-area.GetRadius().z,area.GetRadius().z)
-                    );
-                // points[^1].transform.position += (Vector3)Vector2.one * Random.Range(0f, area.GetRadius());
-            }
+            points[^1].transform.position = _to.GetPosition() + offsetCenter;
 
-            var vDirection = (_to.GetPosition() - transform.position).normalized;
+            var vDirection = (points[^1].transform.position - transform.position).normalized;
             var perDirection = new Vector3(-vDirection.x, vDirection.y, 0);
             for (int i = 1; i < (points.Length - 1); i++)
             {
@@ -111,6 +106,16 @@ namespace SpaceShip.Core
             _from = from;
             _to = to;
             isShow = true;
+            offsetCenter = Vector3.zero;
+            if (_to is IArea area)
+            {
+                offsetCenter = new Vector3(ratioToCenter * 0.5f * Random.Range(-area.GetRadius().x, area.GetRadius().x),
+                    ratioToCenter * 0.5f * Random.Range(-area.GetRadius().y, area.GetRadius().y),
+                    ratioToCenter * 0.5f * Random.Range(-area.GetRadius().z, area.GetRadius().z)
+                );
+                // points[^1].transform.position += (Vector3)Vector2.one * Random.Range(0f, area.GetRadius());
+            }
+
             fxHolder.gameObject.SetActive(true);
             _from.RegisterOnStopSupply(OnFromTargetStop);
             _to.RegisterOnStopSupply(OnToTargetStop);

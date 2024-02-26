@@ -16,6 +16,12 @@ namespace SpaceShip.Core
         private List<Transform> lstTarget = new();
         private List<GameObject> lstFx = new();
 
+        protected override void OnDisable()
+        {
+            base.OnDisable();
+            StopAllCoroutines();
+        }
+
         public override void Shot()
         {
             //Debug.Log("Thunder Shot");
@@ -70,24 +76,7 @@ namespace SpaceShip.Core
                         enemyCtrl.RegisterOnEndLife(OnTargetEndLife);
 
                         var bulletDone = timeDone;
-                        Timing.CallDelayed(delayImpact,Segment.Update, () =>
-                        {
-                            UbhBullet bullet = GetBullet(base.transform.position, base.transform.rotation);
-                            if (bullet == null)
-                            {
-                                return;
-                                // break;
-                            }
-
-                        
-                            ShotBullet(bullet, _BulletSpeed, 0);
-                            if (bullet.TryGetComponent<IReceiveTarget>(out var receiveTarget))
-                            {
-                                receiveTarget.SetTargetTransform(targetShot.GetComponent<EnemyController>());
-                            }
-
-                            bullet.SetDestroyDelay(bulletDone);
-                        });
+                        StartCoroutine(SpawnBulletForImpact(targetShot,bulletDone));
                         
 
                         // AutoReleaseBulletGameObject(bullet.gameObject);
@@ -122,6 +111,25 @@ namespace SpaceShip.Core
             }
         }
 
+        private IEnumerator SpawnBulletForImpact(Transform targetShot,float bulletDone)
+        {
+            yield return new WaitForSeconds(delayImpact);
+            UbhBullet bullet = GetBullet(base.transform.position, base.transform.rotation);
+            if (bullet == null)
+            {
+                yield break;
+                // break;
+            }
+
+                        
+            ShotBullet(bullet, _BulletSpeed, 0);
+            if (bullet.TryGetComponent<IReceiveTarget>(out var receiveTarget))
+            {
+                receiveTarget.SetTargetTransform(targetShot.GetComponent<EnemyController>());
+            }
+
+            bullet.SetDestroyDelay(bulletDone);
+        }
         private void OnTargetEndLife(GameObject target)
         {
             if (target.TryGetComponent<EnemyController>(out var enemyCtrl))

@@ -68,6 +68,10 @@
 
         private void Awake()
         {
+        }
+
+        public void Start()
+        {
             // Don't reset state machine, if it has already been started.
             // When the state machine is created at runtime, this method might get called multiple times
             // or from anopther script
@@ -75,10 +79,6 @@
             {
                 Restart();
             }
-        }
-
-        public void Start()
-        {
         }
 
         private void Update()

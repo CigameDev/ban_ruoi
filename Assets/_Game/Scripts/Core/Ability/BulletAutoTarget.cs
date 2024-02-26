@@ -21,7 +21,7 @@ namespace SpaceShip.Core
         protected override void OnDisable()
         {
             Debug.DrawLine(transform.position, transform.position + Vector3.up * 1f, Color.green, 1f);
-            Debug.Log($"Sword {gameObject.GetInstanceID()} Disabled");
+            // Debug.Log($"Sword {gameObject.GetInstanceID()} Disabled");
             _supplyPosition?.UnRegisterOnStopSupply(OnTargetDeath);
             moveCtrl?.OnDisable();
             transform.DOKill();
