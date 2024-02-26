@@ -13,6 +13,8 @@ public class Scroll : MonoBehaviour
 
 	private Vector2 offset;
 
+	public Vector2 startOffset;
+
 	private void Start()
 	{
 		rend = base.gameObject.GetComponent<Renderer>();
@@ -24,11 +26,11 @@ public class Scroll : MonoBehaviour
 	{
 		if (isRightLeft)
 		{
-			offset = new Vector2(Time.time * speed, 0f);
+			offset = new Vector2(Time.time * speed + startOffset.x, 0f);
 		}
 		else
 		{
-			offset = new Vector2(0f, Time.time * speed);
+			offset = new Vector2(0f, Time.time * speed + startOffset.y);
 		}
 		rend.material.mainTextureOffset = offset;
 	}
