@@ -619,7 +619,7 @@ public void OnHit(DamageCalculator.DamageResult damageResult)
 
     public void OnHited(DamageCalculator.DamageResult damageResult)
     {
-        Debug.Log($"hit {damageResult.damageAmount}");
+        // Debug.Log($"hit {damageResult.damageAmount}");
         if (!isShield)
 		{
 			anim.SetTrigger("isDamage");

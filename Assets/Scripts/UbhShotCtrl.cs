@@ -169,7 +169,7 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
     {
         if (isTest)
         {
-            Debug.Log($"Shot Ctrl {GetInstanceID()} Perform Shot Call");
+            //Debug.Log($"Shot Ctrl {GetInstanceID()} Perform Shot Call");
         }
         if (owner == null)
         {

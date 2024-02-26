@@ -47,31 +47,35 @@ namespace SpaceShip.Core
 		        {
 			        _bullet.bulletCustomEvent -= OnEventRaise;
 		        }
-
-		        Timing.CallDelayed(delay, Segment.Update, () =>
+		        
+		        var newInstance = prefabSpawn.Spawn();
+		        if (spawnMode == SpawnMode.Local)
 		        {
-			        IESpawnGameObject();
-		        });
+			        newInstance.transform.SetParent(_bullet.transform);
+			        newInstance.transform.localPosition = Vector3.zero + offset;
+			        newInstance.transform.localRotation = Quaternion.identity;
+		        }
+		        else
+		        {
+			        newInstance.transform.position = _bullet.transform.position + offset;
+			        newInstance.transform.localRotation = Quaternion.identity;
+			        newInstance.transform.localScale = _bullet.transform.lossyScale;
+		        }
+	
+		        _bullet.OnSubBulletSpawn(newInstance);
+		        if (delay > 0)
+		        {
+			        Timing.CallDelayed(delay, Segment.Update, () =>
+			        {
+				        newInstance.gameObject.SetActive(true);
+			        });
+		        }
 	        }
 	    }
 
 	    private void IESpawnGameObject()
 	    {
-		    var newInstance = prefabSpawn.Spawn();
-		    if (spawnMode == SpawnMode.Local)
-		    {
-			    newInstance.transform.SetParent(_bullet.transform);
-			    newInstance.transform.localPosition = Vector3.zero + offset;
-			    newInstance.transform.localRotation = Quaternion.identity;
-		    }
-		    else
-		    {
-			    newInstance.transform.position = _bullet.transform.position + offset;
-			    newInstance.transform.localRotation = Quaternion.identity;
-			    newInstance.transform.localScale = _bullet.transform.lossyScale;
-		    }
-	
-		    _bullet.OnSubBulletSpawn(newInstance);
+		    
 	
 	    }
 
