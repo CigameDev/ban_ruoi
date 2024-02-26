@@ -2714,6 +2714,7 @@ MonoBehaviour:
   - rid: 2945143675910094850
   - rid: 1749719460340563968
   - rid: 2945143675910094853
+  AllowPlayWhenOwnerNotActive: 0
   KeepPlayModeChanges: 0
   PerformanceMode: 0
   ForceStopFeedbacksOnDisable: 1
@@ -3410,6 +3411,7 @@ MonoBehaviour:
   - rid: 2945143675910094851
   - rid: 2945143675910094854
   - rid: 1749719460340563969
+  AllowPlayWhenOwnerNotActive: 0
   KeepPlayModeChanges: 0
   PerformanceMode: 0
   ForceStopFeedbacksOnDisable: 1
@@ -39120,6 +39122,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63044a56fda29a64baaf7302c178104f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  idDebug: 
   eventOnAwake:
     m_PersistentCalls:
       m_Calls: []
@@ -39257,6 +39260,7 @@ MonoBehaviour:
   FeedbacksList:
   - rid: 2945143675910094848
   - rid: 2945143675910094852
+  AllowPlayWhenOwnerNotActive: 0
   KeepPlayModeChanges: 0
   PerformanceMode: 0
   ForceStopFeedbacksOnDisable: 1
@@ -42017,6 +42021,13 @@ MonoBehaviour:
   singleTarget: 0
   trail: {fileID: 0}
   trails: []
+  bulletMoveCtrl:
+    rid: -2
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!1001 &2901994331809858411
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -42177,7 +42188,7 @@ PrefabInstance:
       objectReference: {fileID: 3111897035541600781}
     - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
       propertyPath: dotDamageDelay
-      value: 0.3
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
       propertyPath: isDamageOverTime
@@ -42254,6 +42265,25 @@ MonoBehaviour:
       data:
         delayMove: 0
         timeFollow: -1
+--- !u!114 &3906111939547144674
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1497589032378854456}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2180f98c0e1a8ef448aa01225a6ee9e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  statSettings: {fileID: 0}
+  alignment:
+    unityObjectReference: {fileID: 0}
+  statModifiers:
+  - statType: 10
+    Value: 0.2
+    Type: 300
 --- !u!4 &7399314385900516870 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 166746214466486359, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}

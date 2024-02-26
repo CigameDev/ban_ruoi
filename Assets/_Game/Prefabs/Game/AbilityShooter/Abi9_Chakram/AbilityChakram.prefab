@@ -45,6 +45,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cbcccadee068505d0f38df8aa4496e02, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  findTargetShot:
+    rid: -2
   _AxisMove: 0
   _StartOnAwake: 1
   _StartOnAwakeDelay: 0
@@ -52,8 +54,10 @@ MonoBehaviour:
   _AtRandom: 0
   _ShotList:
   - _ShotObj: {fileID: 1229690296558882393}
-    _AfterDelay: 5
+    _AfterDelay: 7
     isEnable: 1
+    contributeTimeShot: 0
+    contributeTimeTotal: 0
   weight: 0
   phase: 0
   atkParternId: 0
@@ -84,7 +88,9 @@ MonoBehaviour:
       laserSweapEndAngle: 15
     hpMul: 0
     dmgMul: 0
+    disable: 0
   allowShot: 0
+  alwaysShot: 0
   isEnemy: 0
   isCalculateDamage: 0
   power: 0
@@ -93,6 +99,13 @@ MonoBehaviour:
   stateMachine: {fileID: 0}
   muzzleVfx: {fileID: 0}
   muzzleSpawnPos: {fileID: 0}
+  isTest: 0
+  gizmoDirection: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!1 &8206484241487319055
 GameObject:
   m_ObjectHideFlags: 0
@@ -137,6 +150,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 27682c5fe11c95d4b8e993e2ae6e18b9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  findTargetShot:
+    rid: -2
   _BulletPrefab: {fileID: 8086005036415801961, guid: 10f75f4754090554d922189086587a58, type: 3}
   _repeat: 0
   _BulletNum: 1
@@ -149,8 +164,11 @@ MonoBehaviour:
   _InitialPooling: 0
   _UseAutoRelease: 1
   _AutoReleaseTime: 6
-  _CallbackReceiver: {fileID: 0}
   _CallbackMethod: 
+  countShot: 0
+  damage: 0
+  multiDamage: 2
+  _CallbackReceiver: {fileID: 0}
   bossAtkPartern:
     id: 0
     parternName: 
@@ -178,22 +196,31 @@ MonoBehaviour:
       laserSweapEndAngle: 15
     hpMul: 0
     dmgMul: 0
-  countShot: 0
-  damage: 0
-  multiDamage: 2
+    disable: 0
   aimingLine: {fileID: 0}
+  bulletAlignShot: 0
+  conditionShot:
+    rid: -2
   _WayNum: 1
   _CenterAngle: 0
   _BetweenAngle: 180
   _NextLineDelay: 0.1
   _bigBulletSprite: {fileID: 0}
   _mediumBulletSprite: {fileID: 0}
+  _maxLevelBulletLG: {fileID: 0}
+  _maxLevelBulletMD: {fileID: 0}
+  _maxLevelBulletSM: {fileID: 0}
   upgradeLevel: 0
   isRightSide: 0
   isLeftSide: 0
   ignoreSettingGlobal: 1
   autoDistributeAngle: 1
   randomAngle: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!1001 &6158738359278278609
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -260,3 +287,27 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7421280828533741901, guid: ef85db4e9b333bd4a8a39bacc15005fa, type: 3}
   m_PrefabInstance: {fileID: 6158738359278278609}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &6406734996391347117 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 977686154497414268, guid: ef85db4e9b333bd4a8a39bacc15005fa, type: 3}
+  m_PrefabInstance: {fileID: 6158738359278278609}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1536787123293499152
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6406734996391347117}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2180f98c0e1a8ef448aa01225a6ee9e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  statSettings: {fileID: 0}
+  alignment:
+    unityObjectReference: {fileID: 0}
+  statModifiers:
+  - statType: 10
+    Value: 3
+    Type: 300

@@ -7,6 +7,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 240498474904472299, guid: ef85db4e9b333bd4a8a39bacc15005fa, type: 3}
+      propertyPath: damageMulti
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 977686154497414268, guid: ef85db4e9b333bd4a8a39bacc15005fa, type: 3}
       propertyPath: m_Name
       value: AbilityRocket
@@ -29,7 +33,7 @@ PrefabInstance:
       objectReference: {fileID: 7066786348709614407}
     - target: {fileID: 5723229685863565610, guid: ef85db4e9b333bd4a8a39bacc15005fa, type: 3}
       propertyPath: _ShotList.Array.data[0]._AfterDelay
-      value: 5
+      value: 3.5
       objectReference: {fileID: 0}
     - target: {fileID: 7421280828533741901, guid: ef85db4e9b333bd4a8a39bacc15005fa, type: 3}
       propertyPath: m_RootOrder
@@ -155,3 +159,27 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
+--- !u!1 &5358329765337439054 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 977686154497414268, guid: ef85db4e9b333bd4a8a39bacc15005fa, type: 3}
+  m_PrefabInstance: {fileID: 5174052030392946482}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5741405110769808477
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5358329765337439054}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2180f98c0e1a8ef448aa01225a6ee9e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  statSettings: {fileID: 0}
+  alignment:
+    unityObjectReference: {fileID: 0}
+  statModifiers:
+  - statType: 10
+    Value: 4
+    Type: 300
