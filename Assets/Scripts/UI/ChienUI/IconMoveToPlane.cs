@@ -38,8 +38,6 @@ public class IconMoveToPlane : MonoBehaviour
     {
         this.gameObject.SetActive(false);
 
-        //MessageDispatcher.SendMessage(EventsMessages.PLAY_WAVE_START, 1f);
-
         VfxManager.instance.SpawnAbilityVfx(UIManager.Instance.player.GetPlanePosition());
     }
 

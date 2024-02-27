@@ -10,6 +10,7 @@ using Game02ToolEditor;
 using I2.Loc;
 using Sirenix.Serialization;
 using System;
+using System.Reflection;
 
 public class CardPanel : PopupBase 
 {
@@ -52,17 +53,21 @@ public class CardPanel : PopupBase
     private List<SelectedAbilityItem> listSelectedAbilities = new();
 
     [SerializeField] private Sprite titleNamePassive, titleNameAttack,bgNormal,bgSupreme, bgSelect;
+
+    [SerializeField] private Sprite bgIconAttack, bgIconPassive, bgIconSelect, bgIconSupreme;
     public Sprite BgSelect => bgSelect;
 
     [SerializeField] private Button continueBtn;
 
-    [HideInInspector] public List<AbilityItem> listAbi;
+    [HideInInspector] public List<AbilityItem> threeAbi;
     private void OnEnable()
     {
         numberAbilitySelect = 0;
         continueBtn.gameObject.SetActive(false);
         MessageDispatcher.AddListener(EventsMessages.CHECK_SELECTED_ITEM_INFO, OnCheckSelectedItem);
         MessageDispatcher.AddListener(EventsMessages.HIDE_CARD_PANEL, OnHideCardPanel);
+        MessageDispatcher.AddListener(EventsMessages.SHOW_CARD_PANEL, OnShowCardPanel);
+
 
         VisualIconAtk(Manager.Instance.GetNumberAtkAbiOwned());
         VisualIconPassive(Manager.Instance.GetNumberPassiveAbiOwned());
@@ -71,6 +76,9 @@ public class CardPanel : PopupBase
 
         ShowRerollBtn(true);
     }
+
+   
+
     private void Start()
     {
         btnReRoll.onClick.AddListener(OnReRoll);
@@ -98,7 +106,6 @@ public class CardPanel : PopupBase
         closeButton.onClick.RemoveListener(OnClickCloseButton);
     }
 
-
     public void BlockButtonSelect()
     {
         for(int i=0;i < cardItems.Count;i++)
@@ -121,12 +128,13 @@ public class CardPanel : PopupBase
         yield return new WaitUntil(() => Manager.Instance.AvailableAbilities().Count == 3);
 
         //List<AbilityItem> listAbi = Manager.Instance.AvailableAbilities();
-        listAbi = Manager.Instance.AvailableAbilities();
-        threeAbilities = listAbi.Cast<ICardData>().ToList();
+        threeAbi = Manager.Instance.AvailableAbilities();
+        threeAbilities = threeAbi.Cast<ICardData>().ToList();
        
         for(int i=0;i< cardItems.Count;i++)
         {
-            if (Manager.Instance.IsAbiSupreme(listAbi[i]))
+            bool isAbiSupreme = Manager.Instance.IsAbiSupreme(threeAbi[i]);
+            if (isAbiSupreme)
             {
                 //neu la toi thuong doi bg sang toi thuong
                 cardItems[i].VisualBGImage(bgSupreme);
@@ -141,27 +149,36 @@ public class CardPanel : PopupBase
                 cardItems[i].ShowStarGroup(true);
             }    
 
-            int numberStarYellow = Manager.Instance.GetLevelAbility(listAbi[i]);
+            int numberStarYellow = Manager.Instance.GetLevelAbility(threeAbi[i]);
             cardItems[i].FlickerStar(numberStarYellow);
             cardItems[i].VisualStarYellow(numberStarYellow);
-            if (listAbi[i].abilityTag ==AbilityTags.Shooter)
+            if (threeAbi[i].abilityTag ==AbilityTags.Shooter)
             {
                 cardItems[i].UpdateBGTitleName(titleNameAttack);
                 cardItems[i].ShowIconAtkGroup(false);
+                if(isAbiSupreme)
+                {
+                    cardItems[i].UpdateBGIcon(bgIconSupreme);
+                }
+                else
+                {
+                    cardItems[i].UpdateBGIcon(bgIconAttack);
+                }
             }
-            else if (listAbi[i].abilityTag == AbilityTags.Passive)
+            else if (threeAbi[i].abilityTag == AbilityTags.Passive)
             {
                 cardItems[i].UpdateBGTitleName(titleNamePassive);
+                cardItems[i].UpdateBGIcon(bgIconPassive);
                 //Update Atk duoc ho tro o day,show ra 
                 cardItems[i].ShowIconAtkGroup(true);
-                int count = listAbi[i].passiveMatchingWithAttackIds.Length;
+                int count = threeAbi[i].passiveMatchingWithAttackIds.Length;
                 for(int j=0;j<3;j++)
                 {
                     if(j <count)
                     {
                         //hien
                         cardItems[i].ImageIconAtkList[j].gameObject.SetActive(true);
-                        int idPassive = listAbi[i].passiveMatchingWithAttackIds[j];
+                        int idPassive = threeAbi[i].passiveMatchingWithAttackIds[j];
                         Sprite sprite = Manager.Instance.GetSpriteAtkOwnedById(idPassive);
                         if(sprite != null)
                         {
@@ -200,8 +217,11 @@ public class CardPanel : PopupBase
         for (int i=0;i < numberAbilitySelect;i++)
         {
             listIconMoveToPlane[i].MoveToPlane();
-        }    
-        
+        }
+
+        UIManager.Instance.SetPlayerControll(true);
+
+
         MessageDispatcher.SendMessage(EventsMessages.HIDE_CARD_PANEL, 0.5f);
         MessageDispatcher.SendMessage(EventsMessages.PLAY_WAVE_START, 2f);
 
@@ -271,14 +291,22 @@ public class CardPanel : PopupBase
         });
     }
 
-    private void VisualIconAtk(int numberAtkOwned)
+    private void OnShowCardPanel(IMessage rMessage)
+    {
+        canvasGroup.alpha = 1f;
+    }
+    public void HideCardPanel()
+    {
+        canvasGroup.alpha = 0f;
+    }    
+    public void VisualIconAtk(int numberAtkOwned)
     {
         for(int i=0;i< 4;i++)
         {
             if(i <numberAtkOwned)
             {
                 listIconAtkOwned[i].gameObject.SetActive(true);
-                listIconAtkOwned[i].sprite = Manager.Instance.ShooterAbilitiesOwned[i].imageSprite;
+                listIconAtkOwned[i].sprite = Manager.Instance.ShooterAbiOwned[i].imageSprite;
             }
             else
             {
@@ -287,7 +315,7 @@ public class CardPanel : PopupBase
         }
     }
 
-    private void VisualIconPassive(int numberPassiveOwned)
+    public void VisualIconPassive(int numberPassiveOwned)
     {
         for(int i=0;i< 4;i++)
 
@@ -295,7 +323,7 @@ public class CardPanel : PopupBase
             if (i < numberPassiveOwned)
             {
                 listIconPassiveOwned[i].gameObject.SetActive(true);
-                listIconPassiveOwned[i].sprite = Manager.Instance.PassiveAbilitiesOwned[i].imageSprite;
+                listIconPassiveOwned[i].sprite = Manager.Instance.PassiveAbiOwned[i].imageSprite;
             }
             else
             {
