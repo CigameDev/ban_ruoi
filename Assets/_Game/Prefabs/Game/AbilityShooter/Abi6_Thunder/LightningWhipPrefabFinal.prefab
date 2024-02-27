@@ -9798,7 +9798,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Camera: {fileID: 0}
-  CameraMode: 2
+  CameraMode: 0
   UseWorldSpace: 1
   CompensateForParentTransform: 0
   QualitySetting: 0
@@ -9823,43 +9823,43 @@ MonoBehaviour:
   DestinationBlendMode: 1
   SourceBlendModeGlow: 5
   DestinationBlendModeGlow: 1
-  JitterMultiplier: 0.5
+  JitterMultiplier: 0.2
   Turbulence: 0
   TurbulenceVelocity: {x: 0, y: 0, z: 0}
   IntensityFlicker: {x: 2, y: 1}
   IntervalRange:
-    Minimum: 0.03
-    Maximum: 0.03
+    Minimum: 0.05
+    Maximum: 0.08
   CountRange:
     Minimum: 1
-    Maximum: 3
+    Maximum: 1
   CountProbabilityModifier: 1
   DelayRange:
     Minimum: 0
     Maximum: 0
   DurationRange:
-    Minimum: 0.1
-    Maximum: 0.1
+    Minimum: 0.15
+    Maximum: 0.2
   TrunkWidthRange:
     Minimum: 0.1
-    Maximum: 0.2
+    Maximum: 0.1
   LifeTime: 0
-  Generations: 5
-  ChaosFactor: 0.2
-  ChaosFactorForks: 0.095
-  Intensity: 1
-  GlowIntensity: 0.05
-  GlowWidthMultiplier: 4
-  FadePercent: 0
-  FadeInMultiplier: 0.1
+  Generations: 4
+  ChaosFactor: 0.198
+  ChaosFactorForks: 0.384
+  Intensity: 1.76
+  GlowIntensity: 0.45
+  GlowWidthMultiplier: 3.7
+  FadePercent: 0.015
+  FadeInMultiplier: 1
   FadeFullyLitMultiplier: 0.3
-  FadeOutMultiplier: 0.5
-  GrowthMultiplier: 0
-  EndWidthMultiplier: 0.25
-  Forkedness: 0.2
-  ForkLengthMultiplier: 1
-  ForkLengthVariance: 2
-  ForkEndWidthMultiplier: 0.25
+  FadeOutMultiplier: 0
+  GrowthMultiplier: 0.028
+  EndWidthMultiplier: 1.29
+  Forkedness: 0.193
+  ForkLengthMultiplier: 1.11
+  ForkLengthVariance: 0.86
+  ForkEndWidthMultiplier: 0.42
   LightParameters:
     RenderMode: 0
     LightColor: {r: 1, g: 1, b: 1, a: 1}
@@ -14884,6 +14884,7 @@ MonoBehaviour:
   fxHolder: {fileID: 162782}
   isShow: 0
   random: 0.5
+  ratioToCenter: 1
 --- !u!1 &712168391535780646
 GameObject:
   m_ObjectHideFlags: 0

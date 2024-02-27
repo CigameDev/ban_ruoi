@@ -48,8 +48,8 @@ namespace SpaceShip.Core
 
         public void Refresh()
         {
-            RefreshUpgrade();
             SetOwner(_planeController.GetOwner());
+            RefreshUpgrade();
             // _ownerDamage = _planeController.GetCurrentDamage();
             RefreshShotControllerList();
             /*foreach (var shot in _shotControllers)
