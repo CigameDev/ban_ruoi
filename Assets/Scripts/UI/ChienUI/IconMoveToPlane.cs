@@ -20,20 +20,23 @@ public class IconMoveToPlane : MonoBehaviour
     private void OnEnable()
     {
         rectTransform.localScale = new Vector3(1, 1, 1);
-        Invoke(nameof(MoveToPlane), 1.5f);
+        //Invoke(nameof(MoveToPlane), 1.5f);
     }
 
-    private void MoveToPlane()
+    private IEnumerator CoroutineMoveToPlane()
     {
+        yield return new WaitForSeconds(1.5f);
         rectTransform.DOMove(UIManager.Instance.player.GetPlanePosition(), 0.3f).OnComplete(OnCompleteMoveIcon);
         rectTransform.DOScale(0.1f, 0.3f);
+    }    
+    public void MoveToPlane()
+    {
+        StartCoroutine(CoroutineMoveToPlane());
     }
 
     private void OnCompleteMoveIcon()
     {
         this.gameObject.SetActive(false);
-
-        MessageDispatcher.SendMessage(EventsMessages.PLAY_WAVE_START, 1f);
 
         VfxManager.instance.SpawnAbilityVfx(UIManager.Instance.player.GetPlanePosition());
     }

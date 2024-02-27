@@ -10,6 +10,7 @@ using MoreMountains.Tools;
 using System;
 using System.Linq;
 using SpaceShip.SO_Data;
+using SpaceShip.UI;
 
 [RequireComponent(typeof(CanvasGroup))]
 public class CardItem : MonoBehaviour
@@ -18,9 +19,10 @@ public class CardItem : MonoBehaviour
     [SerializeField] TMP_Text abilityName;
     [SerializeField] TMP_Text abilityDes;
     [SerializeField] CardItemFadeAway cardItemFadeAway;
+    [SerializeField] int idCardItem;
 
     [SerializeField] List<Image> listStarYellow;
-    [SerializeField] Image titleNameImage;
+    [SerializeField] Image titleNameImage,bgIconImage;
     [SerializeField] GameObject imageTienHoa;
     [SerializeField] GameObject iconAtkGroup;
 
@@ -33,14 +35,13 @@ public class CardItem : MonoBehaviour
     public Button ButtonSelect=>btnSelect;
     private RectTransform rectTransform;
 
-    private IconMoveToPlane iconMoveToPlane;
-
     private ICardData _item;
     private AbilityItem _cardDataShooterAbility;
 
     private Transform canvasTransform;
 
     private CardPanel cardPanel;
+    private CardSelectEvo cardSelectEvo;
 
     private Localize localizeName;
     private Localize localizeDes;
@@ -56,10 +57,10 @@ public class CardItem : MonoBehaviour
     private void Awake()
     {
         cardPanel = GetComponentInParent<CardPanel>();
+        cardSelectEvo = GetComponentInParent<CardSelectEvo>();
         btnSelect = GetComponentInChildren<Button>();
         rectTransform = GetComponent<RectTransform>();
 
-        iconMoveToPlane = UIManager.Instance.iconMoveToPlane;
         bgImage = GetComponent<Image>();
         if (iconAtkGroup != null)
         {
@@ -77,7 +78,6 @@ public class CardItem : MonoBehaviour
     }
     private void Start()
     {
-        iconMoveToPlane = UIManager.Instance.iconMoveToPlane;
         cardItemFadeAway = GameManager.Instance.CardItemFadeAway;
         btnSelect.onClick.AddListener(OnSelected);
 
@@ -115,7 +115,7 @@ public class CardItem : MonoBehaviour
    
     public void ShowStarGroup(bool isShow)
     {
-        //card evo se khong co stargroup chang han
+        //card evo se khong co stargroup
         if(starGroup!=null)
         {
             starGroup.SetActive(isShow);
@@ -224,12 +224,45 @@ public class CardItem : MonoBehaviour
     {
         if(cardPanel!=null)
         {
-            cardPanel.BlockButtonSelect();
+            cardPanel.ShowRerollBtn(false);
+            btnSelect.interactable = false;
+            VisualBGImage(cardPanel.BgSelect);
+            if(cardPanel.numberAbilitySelect ==0)
+            {
+                cardPanel.ShowContinueButton();
+            }    
+            else
+            {
+                cardPanel.BlockButtonSelect();
+            }
+            StopCoroutine(coroutine);
+            int numberStar = Manager.Instance.GetLevelAbility(cardPanel.threeAbi[idCardItem]);
+            if(numberStar <5)
+            {
+                listStarYellow[numberStar].gameObject.SetActive(true);
+            }
+            else
+            {
+                redStar.gameObject.SetActive(true);
+            }    
+
+            cardPanel.listIconMoveToPlane[cardPanel.numberAbilitySelect].gameObject.SetActive(true);
+            cardPanel.listIconMoveToPlane[cardPanel.numberAbilitySelect].SetPosition(abilityIcon.gameObject.GetComponent<RectTransform>().position);
+            cardPanel.listIconMoveToPlane[cardPanel.numberAbilitySelect].SetSpriteIcon(_item.GetImageSprite());
+            cardPanel.numberAbilitySelect++;
+
+
         }
-        UIManager.Instance.SetPlayerControll(true);
+
         if (_cardDataShooterAbility != null && upgradeOptions.Count > 1)
         {
-            MessageDispatcher.SendMessage(EventsMessages.HIDE_CARD_PANEL);
+            //MessageDispatcher.SendMessage(EventsMessages.HIDE_CARD_PANEL);
+            //Show ra tien hoa va an cardPanel di
+            if(cardPanel == null)
+            {
+                Debug.LogError("Xem lai");
+            }    
+            cardPanel.HideCardPanel();
             MMEventManager.TriggerEvent(new SelectCardNeedEvo()
             {
                 selectCard = _cardDataShooterAbility,
@@ -237,41 +270,54 @@ public class CardItem : MonoBehaviour
             });
             return;
         }
-        else if (_cardDataShooterAbility != null && upgradeOptions.Count == 1)
+        else if (_cardDataShooterAbility != null && upgradeOptions.Count == 1)//Shooter nhung khong show ra tien hoa
         {
             Manager.Instance.UpgradeAbility(_cardDataShooterAbility, string.Empty);
         }
         else
         {
-            if (_item is AbilityItem)
+            if (_item is AbilityItem abilityItem)
             {
-                Manager.Instance.UpdateSelectedAbilities((AbilityItem)_item.GetSourceData());
+                //Manager.Instance.UpdateSelectedAbilities((AbilityItem)_item.GetSourceData());
+                Manager.Instance.UpdateSelectedAbilities((AbilityItem)abilityItem.GetSourceData());
+                if(abilityItem.abilityTag == AbilityTags.Shooter)
+                {
+                    int countAtkAbi = Manager.Instance.GetNumberAtkAbiOwned();
+                    cardPanel.VisualIconAtk(countAtkAbi);
+                    
+                }
+                else if(abilityItem.abilityTag == AbilityTags.Passive && Manager.Instance.GetLevelAbility(abilityItem)==1)//neu la passive va vua duoc them vao
+                {
+                    int countPassiveAbi = Manager.Instance.GetNumberPassiveAbiOwned();
+                    cardPanel.VisualIconPassive(countPassiveAbi);
+                }
+
             }
             else
             {
+                //Nhan vao 1 trong 3 tien hoa ,an card evo di va show card panel ra 
                 AbilityUpgrade abiUpdate = (AbilityUpgrade)_item;
                 Manager.Instance.UpgradeAbility(upgradeAbility, abiUpdate.id);
+                if(cardSelectEvo ==null)
+                {
+                    Debug.LogError("CardSelect Evo null, look again");
+                }    
+                cardSelectEvo.gameObject.SetActive(false);
+                MessageDispatcher.SendMessage(EventsMessages.SHOW_CARD_PANEL);
             }
         }
 
-        UIManager.Instance.ShowIconMoveToPlane(true);
-        iconMoveToPlane.SetPosition(abilityIcon.gameObject.GetComponent<RectTransform>().position);
-        iconMoveToPlane.SetSpriteIcon(_item.GetImageSprite());
+        
 
-        cardItemFadeAway.gameObject.SetActive(true);
-        cardItemFadeAway.SetData(_item);
-        cardItemFadeAway.SetPosition(rectTransform.position);
+        //cardItemFadeAway.gameObject.SetActive(true);
+        //cardItemFadeAway.SetData(_item);
+        //cardItemFadeAway.SetPosition(rectTransform.position);
         MMEventManager.TriggerEvent(new SelectCardEventData()
         {
             selectCard = _item
         });
 
-        MessageDispatcher.SendMessage(EventsMessages.HIDE_CARD_PANEL, 0.5f);
 
-
-        //cardItemFadeAway.gameObject.SetActive(true);
-        //cardItemFadeAway.SetData(_item);
-        //cardItemFadeAway.SetPosition(rectTransform.position);
     }
 
     public void VisualStarYellow(int numberStar)
@@ -292,6 +338,11 @@ public class CardItem : MonoBehaviour
     {
         titleNameImage.sprite = sprite;
     }
+    public void UpdateBGIcon(Sprite sprite)
+    {
+        bgIconImage.sprite = sprite;
+    }
+
 }
 
 public interface ICardData
