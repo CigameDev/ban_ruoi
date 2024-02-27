@@ -278,7 +278,6 @@ public class CardItem : MonoBehaviour
         {
             if (_item is AbilityItem abilityItem)
             {
-                //Manager.Instance.UpdateSelectedAbilities((AbilityItem)_item.GetSourceData());
                 Manager.Instance.UpdateSelectedAbilities((AbilityItem)abilityItem.GetSourceData());
                 if(abilityItem.abilityTag == AbilityTags.Shooter)
                 {
