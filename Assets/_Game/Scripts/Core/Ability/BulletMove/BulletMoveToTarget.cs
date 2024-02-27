@@ -79,7 +79,7 @@ namespace SpaceShip.Core
 
         private void MoveToTarget()
         {
-            if (!SupplyPosition.IsHasValidPosition())
+            if (!(SupplyPosition?.IsHasValidPosition() ?? false))
             {
                 bullet.Recycle();
                 return;
