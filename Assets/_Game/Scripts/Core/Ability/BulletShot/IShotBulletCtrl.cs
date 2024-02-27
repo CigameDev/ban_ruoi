@@ -34,7 +34,88 @@ namespace SpaceShip.Core
     }
 
     [System.Serializable]
-    public abstract class BaseShotTiming<T> : IShotTimingCtrl where T : BaseShotTiming<T>,new()
+    public abstract class BaseShotBulletCtrl : IShotBulletCtrl
+    {
+        protected AbilityBaseUbhShot shotCtrl;
+        /// <summary>
+        /// coroutine spawn bullet, use to set bullet position when spawn, and animate appear
+        /// </summary>
+        /// <param name="bullet"></param>
+        /// <param name="indexBullet"></param>
+        /// <returns></returns>
+        public virtual IEnumerator OnBulletSpawn(UbhBullet bullet, int indexBullet)
+        {
+            yield return null;
+        }
+
+        /// <summary>
+        /// if true OnBulletSpawn will be called with yield(affect time ShotCoroutine), false will be called with StartCoroutine(not affect time shotcoroutine)
+        /// </summary>
+        /// <returns></returns>
+        public virtual bool IsCoroutineSpawn()
+        {
+            return false;
+        }
+
+        /// <summary>
+        /// call before start shot bullet section
+        /// </summary>
+        /// <param name="abilityBaseUbhShot"></param>
+        public virtual void OnStartShot(AbilityBaseUbhShot abilityBaseUbhShot)
+        {
+            shotCtrl = abilityBaseUbhShot;
+        }
+
+
+        /// <summary>
+        /// call when finish shot section
+        /// </summary>
+        public virtual void OnFinishShot()
+        {
+        }
+        /// <summary>
+        /// call when shot enable and shot bullet ctrl already assign for shot before enable 
+        /// </summary>
+        /// <param name="abilityBaseUbhShot"></param>
+        public virtual void OnShotEnable(AbilityBaseUbhShot abilityBaseUbhShot)
+        {
+            shotCtrl = abilityBaseUbhShot;
+        }
+
+        /// <summary>
+        /// call when shot disabled and shot bullet ctrl already assign for shot before disabled 
+        /// </summary>
+        /// <param name="abilityBaseUbhShot"></param>
+        public virtual void OnShotDisabled()
+        {
+        }
+
+        /// <summary>
+        /// must implement, create new instance copy from current bullet ctrl
+        /// </summary>
+        /// <returns></returns>
+        public abstract IShotBulletCtrl Clone();
+
+        /// <summary>
+        /// call before spawn bullet, can change bullet prefab before spawn
+        /// </summary>
+        /// <param name="indexBullet"></param>
+        public virtual void OnBeforeSpawnBullet(int indexBullet)
+        {
+        }
+
+        /// <summary>
+        /// call after spawn bullet done, can add behavior, set position
+        /// </summary>
+        /// <param name="bullet"></param>
+        /// <param name="i"></param>
+        public virtual void OnGetBulletDone(UbhBullet bullet, int i)
+        {
+        }
+    }
+
+    [System.Serializable]
+    public abstract class BaseShotTiming<T> : IShotTimingCtrl where T : BaseShotTiming<T>, new()
     {
         protected AbilityBaseUbhShot shot;
         public float delayShot;
@@ -46,6 +127,7 @@ namespace SpaceShip.Core
             {
                 bullet.transform.SetParent(shot.transform);
             }
+
             yield return null;
         }
 
@@ -82,12 +164,10 @@ namespace SpaceShip.Core
 
         public virtual void OnBeforeSpawnBullet(int indexBullet)
         {
-            
         }
 
         public virtual void OnGetBulletDone(UbhBullet bullet, int i)
         {
-            
         }
 
         public virtual void ShotBullet(int i, UbhBullet bullet, float bulletSpeed, float angle)

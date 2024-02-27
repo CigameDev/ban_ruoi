@@ -36,7 +36,7 @@ public class DamageOverTimeBehaviour : MonoBehaviour, IDamageEffectBehaviour
         while (curCD < effect.duration)
         {
             healthManager.TakeDamage(dmgAmount, transform.position, source.alignmentProvider, dmgResult);
-            Debug.Log($"{dmgAmount} {curCD}");
+            // Debug.Log($"{dmgAmount} {curCD}");
             yield return new WaitForSeconds(1f);
             curCD += 1;
         }

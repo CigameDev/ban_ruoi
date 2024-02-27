@@ -9,6 +9,7 @@ namespace SpaceShip.Core
     {
         public int channel;
         [SerializeReference] public IPriorityTarget priorityTarget;
+        public bool refreshTargetWhenLost = false;
 
         public IPriorityTarget PriorityTarget
         {
@@ -119,7 +120,7 @@ namespace SpaceShip.Core
                 GetTargetTransform(out _, requestOwner);
             }
 
-            return new SupplyPositionTransform() { target = _memoryTargetTransform };
+            return new SupplyPositionTransform() { target = _memoryTargetTransform, findTarget = refreshTargetWhenLost?this:null, originRequestOwner = requestOwner };
         }
 
         public override IFindTarget Clone()
@@ -128,6 +129,7 @@ namespace SpaceShip.Core
             clone.channel = channel;
             clone.channelHandle = channelHandle;
             clone.priorityTarget = priorityTarget;
+            clone.refreshTargetWhenLost = refreshTargetWhenLost;
             return clone;
         }
 
