@@ -24,6 +24,7 @@ public static class DataPlayer
                 moveMode = 0,//cham vao may bay ,=0 khong can cham vao may bay
                 winAll = false,
                 wavePassed = 0,
+                totalGold=0,
         };
             SaveData();
         }
@@ -123,4 +124,5 @@ public class AllData
     public int moveMode;
     public bool winAll;
     public int wavePassed;
+    public int totalGold;
 }
