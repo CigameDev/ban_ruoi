@@ -25,6 +25,8 @@ public static class DataPlayer
                 winAll = false,
                 wavePassed = 0,
                 totalGold=0,
+                skillPoint =100,
+                evolutionPoint =100,
         };
             SaveData();
         }
@@ -125,4 +127,6 @@ public class AllData
     public bool winAll;
     public int wavePassed;
     public int totalGold;
+    public int skillPoint;
+    public int evolutionPoint;
 }
