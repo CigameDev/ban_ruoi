@@ -14,6 +14,8 @@ namespace SpaceShip.Core
 
         public Transform originRequestOwner;
         private bool _isHasValidTarget = true;
+        public bool refreshWhenLostTarget = false;
+        private bool isListenStopSuppy;
 
         public Vector3 GetPosition()
         {
@@ -28,8 +30,10 @@ namespace SpaceShip.Core
         public void RegisterOnStopSupply(UnityAction onStopSupply)
         {
             onStopSupplyListen.Add(onStopSupply);
-            if (onStopSupplyListen.Count > 0)
+            if (onStopSupplyListen.Count > 0 && !isListenStopSuppy)
             {
+                isListenStopSuppy = true;
+                MarkTarget();
                 if (target != null && target.TryGetComponent(out _targetSupplyPos))
                 {
                     _targetSupplyPos.RegisterOnStopSupply(OnStopSupply);
@@ -40,13 +44,35 @@ namespace SpaceShip.Core
         public void UnRegisterOnStopSupply(UnityAction onStopSupply)
         {
             onStopSupplyListen.Remove(onStopSupply);
-            if (onStopSupplyListen.Count == 0)
+            if (onStopSupplyListen.Count == 0 && isListenStopSuppy)
             {
+                isListenStopSuppy = false;
                 if (target != null && target.TryGetComponent(out _targetSupplyPos))
                 {
                     _targetSupplyPos.UnRegisterOnStopSupply(OnStopSupply);
                 }
             }
+        }
+
+        public bool RefreshSupply()
+        {
+            target = null;
+            if (findTarget != null)
+            {
+                var newTarget = (SupplyPositionTransform)findTarget.GetLockOn(originRequestOwner, true);
+                if (newTarget.IsHasValidPosition())
+                {
+                    target = newTarget.target;
+                }
+            }
+
+            if (target == null)
+            {
+                _isHasValidTarget = false;
+                return false;
+            }
+
+            return true;
         }
 
         public void RegisterOnChangeSupply(UnityAction onChangeSupply)
@@ -64,13 +90,16 @@ namespace SpaceShip.Core
 
         private void OnStopSupply()
         {
+            UnMarkTarget();
+
             target = null;
-            if (findTarget != null)
+            if (findTarget != null && refreshWhenLostTarget)
             {
                 var newTarget = (SupplyPositionTransform)findTarget.GetLockOn(originRequestOwner, true);
                 if (newTarget.IsHasValidPosition())
                 {
                     target = newTarget.target;
+                    MarkTarget();
                     foreach (var l in onChangeSupplyListen)
                     {
                         l.Invoke();
@@ -85,6 +114,28 @@ namespace SpaceShip.Core
                 for (int i = count - 1; i >= 0; i--)
                 {
                     onStopSupplyListen[i].Invoke();
+                }
+            }
+        }
+
+        private void UnMarkTarget()
+        {
+            if (target != null && findTarget is IDoMarkTarget idmt)
+            {
+                foreach (var mt in target.GetComponents<IMarkTarget>())
+                {
+                    idmt.DoUnMarkTarget(this, mt);
+                }
+            }
+        }
+
+        private void MarkTarget()
+        {
+            if (target != null && findTarget is IDoMarkTarget idmt)
+            {
+                foreach (var mt in target.GetComponents<IMarkTarget>())
+                {
+                    idmt.DoMarkTarget(this, mt);
                 }
             }
         }

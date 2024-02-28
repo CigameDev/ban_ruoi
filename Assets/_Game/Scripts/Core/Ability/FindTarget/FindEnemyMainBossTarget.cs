@@ -8,6 +8,7 @@ namespace SpaceShip.Core
     public class FindEnemyMainBossTarget : IFindTarget
     {
         private FindEnemyTarget _findEnemyTarget;
+        private bool _isFound;
 
         private FindEnemyTarget FindEnemyTarget
         {
@@ -36,21 +37,31 @@ namespace SpaceShip.Core
             return FindEnemyTarget.GetTarget();
         }
 
+        public bool GetCurrentTarget(out Vector3 target)
+        {
+            target = _memoryTarget;
+            return _isFound;
+        }
+
         public bool GetTarget(out Vector3 target,Transform requestOwner)
         {
+            _isFound = false;
             target = new Vector3(0, 100f, 0);
             if (GenEnemy.Instance.ListBossActive.Count > 0)
             {
                 target = GenEnemy.Instance.ListBossActive[Random.Range(0, GenEnemy.Instance.ListBossActive.Count)]
                     .transform.position;
+                _isFound = true;
                 return true;
             }
 
-            return FindEnemyTarget.GetTarget(out target,requestOwner);
+            _isFound = FindEnemyTarget.GetTarget(out target, requestOwner);
+            return _isFound;
         }
 
         public bool GetTargetTransform(out Transform targetTransform,Transform requestOwner, List<Transform> excludeList = null)
         {
+            _isFound = false;
             targetTransform = null;
             if (GenEnemy.Instance.ListBossActive.Count > 0)
             {
@@ -58,10 +69,13 @@ namespace SpaceShip.Core
                     .ListBossActive[Random.Range(0, GenEnemy.Instance.ListBossActive.Count)]
                     .transform;
                 _memoryTargetTransform = targetTransform;
+                _memoryTarget = _memoryTargetTransform.transform.position;
+                _isFound = true;
                 return true;
             }
 
-            return FindEnemyTarget.GetTargetTransform(out targetTransform,requestOwner);
+            _isFound = FindEnemyTarget.GetTargetTransform(out targetTransform,requestOwner);
+            return _isFound;
         }
 
         public ISupplyPosition GetLockOn(Transform requestOwner,bool reValidTarget = false)

@@ -37,6 +37,7 @@ namespace SpaceShip.Core
     public abstract class BaseShotBulletCtrl : IShotBulletCtrl
     {
         protected AbilityBaseUbhShot shotCtrl;
+
         /// <summary>
         /// coroutine spawn bullet, use to set bullet position when spawn, and animate appear
         /// </summary>
@@ -73,6 +74,7 @@ namespace SpaceShip.Core
         public virtual void OnFinishShot()
         {
         }
+
         /// <summary>
         /// call when shot enable and shot bullet ctrl already assign for shot before enable 
         /// </summary>
@@ -118,8 +120,11 @@ namespace SpaceShip.Core
     public abstract class BaseShotTiming<T> : IShotTimingCtrl where T : BaseShotTiming<T>, new()
     {
         protected AbilityBaseUbhShot shot;
+        /// <summary>
+        /// spawn but delay to shot
+        /// </summary>
         public float delayShot;
-        public bool isWorld;
+        public bool isWorld = true;
 
         public virtual IEnumerator OnBulletSpawn(UbhBullet bullet, int indexBullet)
         {

@@ -211,6 +211,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 
     private void OnDisable()
 	{
+		_markInfos.Clear();
 		OnEndLife?.Invoke();
 		OnEndLifeGO?.Invoke(gameObject);
 		if (damageEffectManager != null && damageEffectManager.enabled)
@@ -1331,7 +1332,13 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 	{
 		OnEndLife -= onStopSupply;
 	}
-	
+
+	public bool RefreshSupply()
+	{
+		return false;
+	}
+
+
 	public void RegisterOnEndLife(UnityAction<GameObject> onEndLife)
 	{
 		OnEndLifeGO += onEndLife;

@@ -8,6 +8,7 @@ namespace SpaceShip.Core
 	[System.Serializable]
 	public class SimpleSelectTarget : IFindTarget
 	{
+		private bool _isFound;
 		private Vector3 _memoryTarget;
 		public Vector3 GetTarget()
 		{
@@ -22,15 +23,23 @@ namespace SpaceShip.Core
 			return _memoryTarget;
 		}
 
+		public bool GetCurrentTarget(out Vector3 target)
+		{
+			target = _memoryTarget;
+			return _isFound;
+		}
+
 		public bool GetTarget(out Vector3 target,Transform requestOwner)
 		{
 			target = GetTarget();
+			_isFound = true;
 			return true;
 		}
 
 
 		public bool GetTargetTransform(out Transform targetTransform,Transform requestOwner, List<Transform> excludeList = null)
 		{
+			_isFound = false;
 			Debug.LogWarning("SimpleSelectTarget not support Get Target Transform");
 			targetTransform = null;
 			return false;
