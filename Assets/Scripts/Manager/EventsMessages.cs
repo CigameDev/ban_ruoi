@@ -39,5 +39,6 @@ public static class EventsMessages
 
     public static string AIMING_LINE_START_BLINK = "AIMING_LINE_START_BLINK";
     public static string HIDE_CARD_PANEL = "Hide_Card_Panel";
+    public static string SHOW_CARD_PANEL = "Show_Card_Panel";
 
 }
