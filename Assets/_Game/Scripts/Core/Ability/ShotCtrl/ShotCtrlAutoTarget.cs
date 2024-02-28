@@ -11,9 +11,18 @@ namespace SpaceShip.Core
 
         [SerializeReference] public ICondition conditionShot;
 
+        private bool _allowShot = false;
+
         protected override IEnumerator Start()
         {
             return base.Start();
+        }
+
+        public override void StartShotRoutine()
+        {
+            if(!_allowShot) return;
+            base.StartShotRoutine();
+            _allowShot = false;
         }
 
         protected override void OnEnable()
@@ -30,11 +39,13 @@ namespace SpaceShip.Core
             base.OnDisable();
         }
 
+        
 
         private void OnTargetDetected()
         {
             if (!_Shooting && (conditionShot == null || conditionShot.IsMeetCondition()))
             {
+                _allowShot = true;
                 //all shot child should use shot ctrl find target
                 foreach (var s in _ShotList)
                 {

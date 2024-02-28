@@ -79,6 +79,22 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
 
     [BoxGroup("Damage")] [Header("Only Deal Damage First Target Touch")]
     public bool singleTarget = false;
+    [BoxGroup("Damage")] 
+    public bool useFrameDamage;
+    public bool IsDamageFrameMode => useFrameDamage;
+
+    [BoxGroup("Damage")] [Header("Time Damage By Frame,0 mean not count")] [ShowIf("@IsDamageFrameMode")]
+    public int numberFrameDamage = 3;
+
+    [BoxGroup("Damage")]
+    [Header("Start Count Frame When Enable, if false manual call method on/off")]
+    [ShowIf("@IsDamageFrameMode")]
+    public bool frameDamageWhenEnable = true;
+
+    [BoxGroup("Damage")] [Header("Auto Recycle When Frame Damage Done")] [ShowIf("@IsDamageFrameMode")]
+    public bool recycleFrameDamageDone = false;
+
+    private bool _isDealDamage = true;
 
     private IBulletTarget _lockTarget;
 
@@ -110,12 +126,16 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
     public TrailRenderer[] trails;
     public event Action bulletStartMove;
 
-
     protected void OnEnable()
     {
         _lockTarget = null;
         trail = GetComponentInChildren<TrailRenderer>();
         trails = GetComponentsInChildren<TrailRenderer>();
+        _isDealDamage = !IsDamageFrameMode || (IsDamageFrameMode && frameDamageWhenEnable);
+        if (IsDamageFrameMode && frameDamageWhenEnable)
+        {
+            StartFrameDamage();
+        }
     }
 
     protected virtual void OnDisable()
@@ -132,6 +152,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
         _lockTarget = null;
         ResetState();
     }
+
 
     private void LoadOwner()
     {
@@ -230,12 +251,14 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
     {
         OnShot?.Invoke();
         bulletMoveCtrl?.OnEnable(this);
-        if (bulletMoveCtrl!=null && !bulletMoveCtrl.OnStartMove(speed, angle, accelSpeed, accelTurn, homing, homingTarget, homingAngleSpeed,
+        if (bulletMoveCtrl != null && !bulletMoveCtrl.OnStartMove(speed, angle, accelSpeed, accelTurn, homing,
+                homingTarget, homingAngleSpeed,
                 wave, waveSpeed, waveRangeSize, pauseAndResume, pauseTime, resumeTime, axisMove))
         {
             _moveCoroutine = null;
             yield break;
         }
+
         if (axisMove == UbhUtil.AXIS.X_AND_Z)
         {
             base.transform.SetEulerAnglesY(0f - angle);
@@ -362,16 +385,14 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
         return Vector2.Angle(Vector2.right, to) * num;
     }
 
-
     #endregion
 
     #region custom move
 
-    [SerializeReference]
-    public IBulletMoveCtrl bulletMoveCtrl;
-    
+    [SerializeReference] public IBulletMoveCtrl bulletMoveCtrl;
+
     #endregion
-    
+
     #region deal damage
 
     public void HitTargetBefore(IBulletTarget bulletTarget)
@@ -388,12 +409,12 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
 
     public bool IsCanHit(IBulletTarget damageCollider)
     {
-        if (singleTarget && _lockTarget != null)
+        if (singleTarget && _lockTarget != null) //single target damage mode
         {
             return false;
         }
 
-        return true;
+        return _isDealDamage; //on off deal damage
     }
 
     public void HitTarget(IBulletTarget bulletTarget)
@@ -421,6 +442,32 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
         return !isDamageOverTime;
     }
 
+    public void StartFrameDamage()
+    {
+        _isDealDamage = true;
+        StartCoroutine(IEFrameDamage());
+    }
+
+    public void EndFrameDamage()
+    {
+        _isDealDamage = false;
+        if (recycleFrameDamageDone)
+        {
+            Recycle();
+        }
+    }
+
+    private IEnumerator IEFrameDamage()
+    {
+        // yield return new WaitForFixedUpdate();//wait 1 frame for start
+        for (int i = 0; i < numberFrameDamage; i++)
+        {
+            yield return new WaitForFixedUpdate(); //wait frames
+        }
+
+        // yield return new WaitForFixedUpdate(); //wait 1 frame for calculate
+        EndFrameDamage();
+    }
 
     public void OnTriggerExit2D(Collider2D other)
     {
@@ -436,7 +483,6 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        
     }
 
     private void DealDamageTarget(IBulletTarget bulletTarget, bool isOverTime = false)
@@ -463,8 +509,9 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
                 // var enemyDmgEffect = hit.collider.GetComponent<DamageEffectManager>();
             }
         }
+
         OnAttack?.Invoke(((MonoBehaviour)bulletTarget).transform.position);
-        
+
         OnBulletHitTargetAfter?.Invoke(bulletTarget);
     }
 
@@ -664,7 +711,6 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
 
         UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(mainRecycle);
     }
-    
 
     #endregion
 
@@ -675,6 +721,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
 
     private UbhBaseShot _baseShot;
     public UbhBaseShot SourceShot => _baseShot;
+
     /// <summary>
     /// call before shot for bullet get info if need
     /// </summary>
