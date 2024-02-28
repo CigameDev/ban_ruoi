@@ -15,7 +15,7 @@ MonoBehaviour:
   id: 3
   imageSprite: {fileID: 21300000, guid: 0c3758bc5d0aa984b987497ebd3e65e5, type: 3}
   upgradeControllers:
-  - rid: 3804253240495439897
+  - rid: 6567690334329372675
   abilityName: DeathExplodeEvo1
   nameCodeI2: DeathExplodeEvo1
   description: "T\u1EA1o ra s\xE9t b\u1EAFn lan"
@@ -23,14 +23,20 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 3804253240495439897
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 6567690334329372675
       type: {class: AbilityUpgradeBulletBehavior, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         priority: 0
+        conditionUpgrade:
+          rid: -2
         bulletBehavior:
-          rid: 3804253240495439898
-    - rid: 3804253240495439898
-      type: {class: BulletBehaviorAttachSubPart, ns: SpaceShip.Core , asm: Assembly-CSharp}
+          rid: 6567690334329372676
+        filterShotCtrlAbility:
+          rid: -2
+    - rid: 6567690334329372676
+      type: {class: BulletBehaviorChangeState, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         autoDestroy: 1
-        subPartPrefab: {fileID: 1764599210692804336, guid: 5899ee13c9262b849abcbc3826bba54d, type: 3}
+        state: burn

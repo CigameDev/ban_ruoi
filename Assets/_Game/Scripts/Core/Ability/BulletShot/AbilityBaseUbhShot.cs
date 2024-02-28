@@ -36,7 +36,7 @@ namespace SpaceShip.Core
             StartCoroutine(ShotCoroutine());
         }
 
-        private IEnumerator ShotCoroutine()
+        protected IEnumerator ShotCoroutine()
         {
             if (_BulletNum <= 0 || _BulletSpeed <= 0f)
             {

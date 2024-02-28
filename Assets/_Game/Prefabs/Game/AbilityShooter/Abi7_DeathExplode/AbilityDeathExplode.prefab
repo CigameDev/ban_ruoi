@@ -1,52 +1,5 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &3014514879973827112
-GameObject:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 4312335595279746877}
-  - component: {fileID: 5849106065767565385}
-  m_Layer: 0
-  m_Name: NameContainer(EditorOnly)
-  m_TagString: EditorOnly
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &4312335595279746877
-Transform:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3014514879973827112}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 2218982367799522921}
-  m_RootOrder: 1
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &5849106065767565385
-MonoBehaviour:
-  m_ObjectHideFlags: 1
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3014514879973827112}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 190d9e9918d0aaf48a103a2bb6995059, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  nameOverride: ShotCtrlNormal
-  tooltipOverride: 
-  target: {fileID: 6335093597727709248}
 --- !u!1 &3105669588645144097
 GameObject:
   m_ObjectHideFlags: 0
@@ -56,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6092673023477368704}
-  - component: {fileID: 5011387196780899459}
+  - component: {fileID: 7359852496560291149}
   m_Layer: 0
   m_Name: Shooter
   m_TagString: 
@@ -79,7 +32,7 @@ Transform:
   m_Father: {fileID: 2218982367799522921}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &5011387196780899459
+--- !u!114 &7359852496560291149
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -88,7 +41,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 3105669588645144097}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a109caa980d66424ab97983bb174e393, type: 3}
+  m_Script: {fileID: 11500000, guid: 39b2091dfa13f834cac8660d43174aad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   findTargetShot:
@@ -96,14 +49,14 @@ MonoBehaviour:
   _BulletPrefab: {fileID: 1497589032378854456, guid: bba13ea95e815be4c9fdeaf61fbdfb7a, type: 3}
   _repeat: 0
   _BulletNum: 1
-  _BulletSpeed: 2
+  _BulletSpeed: 1
   _AccelerationSpeed: 0
   _AccelerationTurn: 0
   _UsePauseAndResume: 0
   _PauseTime: 0
   _ResumeTime: 0
   _InitialPooling: 0
-  _UseAutoRelease: 1
+  _UseAutoRelease: 0
   _AutoReleaseTime: 10
   _CallbackMethod: 
   countShot: 0
@@ -142,17 +95,17 @@ MonoBehaviour:
   bulletAlignShot: 0
   conditionShot:
     rid: -2
-  lookingTarget:
-    rid: 3804253240495439892
-  _betweenDelay: 3
-  rate: 1
+  shotBulletCtrl:
+    rid: 6567690330734854151
+  _Angle: 0
+  _BetweenDelay: 0.1
   references:
     version: 2
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 3804253240495439892
-      type: {class: FindEnemyDeath, ns: SpaceShip.Core, asm: Assembly-CSharp}
+    - rid: 6567690330734854151
+      type: {class: ShotBulletAtLockOn, ns: SpaceShip.Core, asm: Assembly-CSharp}
 --- !u!1 &8636012689047617369
 GameObject:
   m_ObjectHideFlags: 0
@@ -162,7 +115,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2218982367799522921}
-  - component: {fileID: 6335093597727709248}
+  - component: {fileID: 5283505362263617720}
   m_Layer: 0
   m_Name: ShotCtrl
   m_TagString: PointBullet
@@ -183,11 +136,10 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6092673023477368704}
-  - {fileID: 4312335595279746877}
   m_Father: {fileID: 3712536677708795548}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &6335093597727709248
+--- !u!114 &5283505362263617720
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -196,20 +148,20 @@ MonoBehaviour:
   m_GameObject: {fileID: 8636012689047617369}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cbcccadee068505d0f38df8aa4496e02, type: 3}
+  m_Script: {fileID: 11500000, guid: e5a19561e8334cc4da5d070f00723502, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   findTargetShot:
     rid: -2
   _AxisMove: 0
-  _StartOnAwake: 1
-  _StartOnAwakeDelay: 0
+  _StartOnAwake: 0
+  _StartOnAwakeDelay: 1
   _Loop: 0
   _AtRandom: 0
   _ShotList:
-  - _ShotObj: {fileID: 5011387196780899459}
-    _AfterDelay: 0.02
-    isEnable: 0
+  - _ShotObj: {fileID: 7359852496560291149}
+    _AfterDelay: 0
+    isEnable: 1
     contributeTimeShot: 0
     contributeTimeTotal: 0
   weight: 0
@@ -255,11 +207,21 @@ MonoBehaviour:
   muzzleSpawnPos: {fileID: 0}
   isTest: 0
   gizmoDirection: 0
+  findTarget:
+    rid: 6567690330734854150
+  conditionShot:
+    rid: 6567690330734854148
   references:
     version: 2
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
+    - rid: 6567690330734854148
+      type: {class: ConditionRandomRate, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        rate: 0.3
+    - rid: 6567690330734854150
+      type: {class: FindEnemyDeath, ns: SpaceShip.Core, asm: Assembly-CSharp}
 --- !u!1001 &6158738359278278609
 PrefabInstance:
   m_ObjectHideFlags: 0

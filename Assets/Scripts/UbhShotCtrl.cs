@@ -146,7 +146,7 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
     }
     
     [Button]
-    public void StartShotRoutine()
+    public virtual void StartShotRoutine()
     {
         if(_Shooting) return;
 
@@ -165,7 +165,7 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
     }
 
     public bool isTest;
-    private IEnumerator ShotCoroutine(UnityAction onDoneShot = null)
+    protected virtual IEnumerator ShotCoroutine(UnityAction onDoneShot = null)
     {
         if (isTest)
         {
@@ -237,7 +237,6 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
                 {
                     nowIndex = UnityEngine.Random.Range(0, tmpShotInfoList.Count);
                 }
-                tmpShotInfoList[nowIndex]._ShotObj.TargetLockOnInfo = null;
                 if (!tmpShotInfoList[nowIndex].isEnable && !tmpShotInfoList[nowIndex].contributeTimeShot && tmpShotInfoList[nowIndex].contributeTimeTotal)
                 {
                     timeWaitAtEnd += tmpShotInfoList[nowIndex]._AfterDelay;
@@ -261,12 +260,13 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
                     }
                     else
                     {
-                        tmpShotInfoList[nowIndex]._ShotObj.TargetLockOnInfo = supplyTarget;
+                        tmpShotInfoList[nowIndex]._ShotObj.TargetLockOnInfo = supplyTarget ?? tmpShotInfoList[nowIndex]._ShotObj.TargetLockOnInfo;
                         tmpShotInfoList[nowIndex]._ShotObj.Shot();
                         //if (isEnemy) Debug.Log($"tmpShotInfoList.Count {tmpShotInfoList.Count} {nowIndex} {allowShot}");
                     }
                 }
 
+                tmpShotInfoList[nowIndex]._ShotObj.TargetLockOnInfo = null;//clear lock on
                 if (tmpShotInfoList[nowIndex].isEnable || tmpShotInfoList[nowIndex].contributeTimeShot)
                 {
                     // if(bonusAtkSpeed < 1)

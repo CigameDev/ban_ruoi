@@ -14,11 +14,37 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: 5
   imageSprite: {fileID: 21300000, guid: 0c3758bc5d0aa984b987497ebd3e65e5, type: 3}
-  upgradeControllers: []
+  upgradeControllers:
+  - rid: 6567690334329372679
   abilityName: DeathExplodeEvo3
   nameCodeI2: DeathExplodeEvo3
   description: None
   abilitiParams: []
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 6567690334329372679
+      type: {class: AbilityUpgradeBulletBehavior, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        priority: 0
+        conditionUpgrade:
+          rid: -2
+        bulletBehavior:
+          rid: 6567690334329372680
+        filterShotCtrlAbility:
+          rid: -2
+    - rid: 6567690334329372680
+      type: {class: BulletBehaviorSizeBiggerOverTime, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        autoDestroy: 1
+        valueModified:
+          priority: 0
+          value: 1.5
+          modifiedType: 1
+        timeApply: 0.02
+        options: {x: 1, y: 1, z: 1}
+        maxValue: 1.5
+        minValue: 0
+        startValue: 1.5
