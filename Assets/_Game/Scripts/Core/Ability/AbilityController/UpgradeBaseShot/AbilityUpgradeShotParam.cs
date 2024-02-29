@@ -22,16 +22,21 @@ namespace SpaceShip.Core
             {
                 foreach (var shot in shotCtrl._ShotList)
                 {
+                    var shotObj = shot._ShotObj;
                     bool valid = true;
                     float originValue = 0f;
                     switch (shotParam)
                     {
                         case ShotParam.ThunderDuration:
-                            if (shot._ShotObj is ThunderShooter thunderShooter)
+                            if (shotObj is ThunderShooter thunderShooter)
                             {
                                 originValue = thunderShooter.duration;
                                 thunderShooter.duration = valueModified.GetValue(originValue);
                             }
+                            break;
+                        case ShotParam.BulletSpeed:
+                            originValue = shotObj._BulletSpeed;
+                            shotObj._BulletSpeed = valueModified.GetValue(originValue);
                             break;
                         default:
                             valid = false;
@@ -51,10 +56,15 @@ namespace SpaceShip.Core
         {
             for (int i = 0; i < _baseShots.Count; i++)
             {
+                var shot = _baseShots[i];
+                var originValue = _originValue[i];
                 switch (shotParam)
                 {
                     case ShotParam.ThunderDuration:
-                        ((ThunderShooter)_baseShots[i]).duration = _originValue[i];
+                        ((ThunderShooter)shot).duration = originValue;
+                        break;
+                    case ShotParam.BulletSpeed:
+                        shot._BulletSpeed = originValue;
                         break;
                     default:
                         return;
@@ -73,7 +83,8 @@ namespace SpaceShip.Core
 
         public enum ShotParam
         {
-            ThunderDuration
+            ThunderDuration,
+            BulletSpeed,
         }
     }
 	

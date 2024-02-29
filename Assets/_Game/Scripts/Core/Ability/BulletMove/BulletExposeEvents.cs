@@ -44,18 +44,26 @@ namespace SpaceShip.Core
 
         private void RegisterBulletMoveEvent()
         {
-            Bullet.bulletStartMove += OnStartMove;
             if (Bullet.bulletMoveCtrl != null)
             {
                 Bullet.bulletMoveCtrl.RegisterMoveArrived(OnMoveArrived);
+                Bullet.bulletMoveCtrl.RegisterStartMove(OnStartMove);
+            }
+            else
+            {
+                Bullet.bulletStartMove += OnStartMove;
             }
         }
         private void UnRegisterBulletMoveEvent()
         {
-            Bullet.bulletStartMove -= OnStartMove;
             if (Bullet.bulletMoveCtrl != null)
             {
                 Bullet.bulletMoveCtrl.UnRegisterMoveArrived(OnMoveArrived);
+                Bullet.bulletMoveCtrl.UnRegisterStartMove(OnStartMove);
+            }
+            else
+            {
+                Bullet.bulletStartMove -= OnStartMove;
             }
         }
         private void OnStartMove()

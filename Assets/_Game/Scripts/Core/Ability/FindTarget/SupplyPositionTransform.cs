@@ -30,7 +30,12 @@ namespace SpaceShip.Core
         public void RegisterOnStopSupply(UnityAction onStopSupply)
         {
             onStopSupplyListen.Add(onStopSupply);
-            if (onStopSupplyListen.Count > 0 && !isListenStopSuppy)
+            DoRegisterStopSupply();
+        }
+
+        private void DoRegisterStopSupply()
+        {
+            if (!isListenStopSuppy)
             {
                 isListenStopSuppy = true;
                 MarkTarget();
@@ -44,7 +49,12 @@ namespace SpaceShip.Core
         public void UnRegisterOnStopSupply(UnityAction onStopSupply)
         {
             onStopSupplyListen.Remove(onStopSupply);
-            if (onStopSupplyListen.Count == 0 && isListenStopSuppy)
+            DoUnRegisterStopSupply();
+        }
+        
+        private void DoUnRegisterStopSupply()
+        {
+            if (isListenStopSuppy)
             {
                 isListenStopSuppy = false;
                 if (target != null && target.TryGetComponent(out _targetSupplyPos))
@@ -53,7 +63,6 @@ namespace SpaceShip.Core
                 }
             }
         }
-
         public bool RefreshSupply()
         {
             target = null;
@@ -90,6 +99,7 @@ namespace SpaceShip.Core
 
         private void OnStopSupply()
         {
+            DoUnRegisterStopSupply();
             UnMarkTarget();
 
             target = null;
@@ -99,6 +109,7 @@ namespace SpaceShip.Core
                 if (newTarget.IsHasValidPosition())
                 {
                     target = newTarget.target;
+                    DoRegisterStopSupply();
                     MarkTarget();
                     foreach (var l in onChangeSupplyListen)
                     {

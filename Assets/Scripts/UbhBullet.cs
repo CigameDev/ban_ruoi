@@ -79,8 +79,8 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
 
     [BoxGroup("Damage")] [Header("Only Deal Damage First Target Touch")]
     public bool singleTarget = false;
-    [BoxGroup("Damage")] 
-    public bool useFrameDamage;
+
+    [BoxGroup("Damage")] public bool useFrameDamage;
     public bool IsDamageFrameMode => useFrameDamage;
 
     [BoxGroup("Damage")] [Header("Time Damage By Frame,0 mean not count")] [ShowIf("@IsDamageFrameMode")]
@@ -473,6 +473,11 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
     {
         foreach (var target in other.GetComponentsInChildren<IBulletTarget>())
         {
+            if (_lockTarget == target)
+            {
+                _lockTarget = null;
+            }
+
             var indexTarget = _memoryBulletTargets.IndexOf(target);
             if (indexTarget >= 0)
             {
@@ -732,6 +737,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
     }
 
     #region state machine
+
     public void TryEnterStateAim()
     {
         if (stateMachine == null) return;
@@ -749,5 +755,6 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
         if (stateMachine == null) return;
         stateMachine.Restart();
     }
+
     #endregion
 }

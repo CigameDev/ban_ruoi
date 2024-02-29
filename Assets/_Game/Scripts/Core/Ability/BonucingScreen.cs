@@ -8,48 +8,17 @@ using UnityEngine.Serialization;
 
 namespace SpaceShip.Core
 {
-    public class BonucingScreen : MonoBehaviour
+    public class BonucingScreen : BaseBouncingBehavior
     {
-        public Transform mainTransform;
-        public UnityEvent OnReflect;
-        public int maxTime = 1;
-        private int _currentTime = 0;
-        private Vector3 _originOffset;
         public Vector3 offsetCast;
 
-        private void Awake()
-        {
-            _originOffset = transform.position - MainTransform.position;
-        }
 
-        private void OnEnable()
-        {
-            _currentTime = 0;
-        }
-
-        private void OnDisable()
-        {
-            Debug.Log("BonucingScreen OnDisable");
-        }
-
-        public Transform MainTransform
-        {
-            get
-            {
-                if (mainTransform == null)
-                {
-                    mainTransform = gameObject.transform;
-                }
-
-                return mainTransform;
-            }
-        }
 
         private void OnTriggerEnter2D(Collider2D other)
         {
             if (other.TryGetComponent<ReflectEdgeController>(out _))
             {
-                if (_currentTime >= maxTime) return;
+                if (maxTime > 0 && _currentTime >= maxTime) return;
                 var position = MainTransform.position;
                 var bonucingTransform = transform;
                 Vector2 direction = bonucingTransform.up;

@@ -24,6 +24,8 @@ namespace SpaceShip.Core
         void UnRegisterMoveArrived(Action onMoveArrived);
         void RegisterMoveFinish(Action onCurrentMoveArrived);
         void UnRegisterMoveFinish(Action onCurrentMoveArrived);
+        void RegisterStartMove(Action onStartMove);
+        void UnRegisterStartMove(Action onStartMove);
     }
 
     [System.Serializable]
@@ -96,6 +98,16 @@ namespace SpaceShip.Core
         public void UnRegisterMoveFinish(Action actionFinishMove)
         {
             onFinishMove -= actionFinishMove;
+        }
+
+        public void RegisterStartMove(Action action)
+        {
+            onStartMove += action;
+        }
+
+        public void UnRegisterStartMove(Action action)
+        {
+            onStartMove -= action;
         }
     }
 

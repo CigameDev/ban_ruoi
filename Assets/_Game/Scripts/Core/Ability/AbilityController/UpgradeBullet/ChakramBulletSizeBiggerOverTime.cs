@@ -19,12 +19,12 @@ namespace SpaceShip.Core
 	
 	    [MinValue(0f)] public float startValue = 1f;
 	
-	    private ChakramBullet _chakramBullet;
+	    private BaseBouncingBehavior _chakramBullet;
 	    private float _currentSize;
 	
 	    protected override void OnActive()
 	    {
-	        _chakramBullet = _bullet as ChakramBullet;
+	        _chakramBullet = _bullet.GetComponentInChildren<BaseBouncingBehavior>();
 	        if (_chakramBullet == null)
 	        {
 	            DeActive();
@@ -33,7 +33,7 @@ namespace SpaceShip.Core
 	
 	        _currentSize = startValue;
 	        UpdateSize(_currentSize);
-	        _chakramBullet.OnReflect += OnReflect;
+	        _chakramBullet.OnReflect.AddListener(OnReflect);
 	    }
 	
 	    private void OnReflect()
@@ -42,7 +42,7 @@ namespace SpaceShip.Core
 	        if (IsValueReachLimit(_currentSize, amountIncrease, out _currentSize))
 	        {
 	            UpdateSize(_currentSize); //immediate set size and quit
-	            _chakramBullet.OnReflect -= OnReflect;
+	            _chakramBullet.OnReflect.RemoveListener(OnReflect);
 	            // _bullet.transform.localScale = Vector3.one * currentSize; 
 	        }
 	        else
@@ -81,7 +81,7 @@ namespace SpaceShip.Core
 	
 	    protected override void OnDeActive()
 	    {
-	        _chakramBullet.OnReflect -= OnReflect;
+		    _chakramBullet.OnReflect.RemoveListener(OnReflect);
 	        _bullet.transform.localScale = Vector3.one;
 	    }
 	
