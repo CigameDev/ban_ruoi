@@ -3,7 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class ShotInstant : UbhBaseShot
+public class ShotInstant : SimpleShot
 {
 
 	public float _NextLineDelay = 0.5f;

@@ -18,9 +18,9 @@ namespace SpaceShip.Core
 			var posY = 0;
 			var dimWidth = 2 * dimWidthHalf;
 			var splitWidth = dimWidth / splitNumber;
-
+			Debug.Log($"dimWidth {splitWidth} {dimWidth}");
 			_memoryTarget = new Vector3(
-				splitWidth/2 * (-1* Mathf.FloorToInt(splitNumber/2) + splitIndex),
+				splitWidth * (-1* Mathf.FloorToInt(splitNumber/2) + splitIndex),
 				posY,
 				0f
 			);
