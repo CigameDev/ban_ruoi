@@ -60,6 +60,8 @@ namespace SpaceShip.UI
             toolTipBg.onClick.AddListener(OnToolTipClick);
             listBg.onClick.AddListener(OnToolTipClick);
             closeButton.onClick.AddListener(OnClickCloseButton);
+
+
         }
 
 
@@ -169,7 +171,7 @@ namespace SpaceShip.UI
             toolTipBg.transform.parent.gameObject.SetActive(false);
             _abilitiesPanel.Close();
         }
-
+       
         private void OnHideCardPanel(IMessage msg)
         {
             canvasGroup.DOFade(0, 0.5f).OnComplete(() =>

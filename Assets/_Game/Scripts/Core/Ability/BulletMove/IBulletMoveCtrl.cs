@@ -137,7 +137,7 @@ namespace SpaceShip.Core
             }
         }
 
-        protected void OnArrived()
+        protected virtual void OnArrived()
         {
             onArrived?.Invoke();
         }

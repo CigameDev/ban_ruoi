@@ -18,6 +18,12 @@ namespace SpaceShip.Core
 		public void UnRegisterOnStopSupply(UnityAction onStopSupply);
 	}
 
+	public interface IChangeSupplyPosition : ISupplyPosition
+	{
+		public void RegisterOnChangeSupply(UnityAction onChangeSupply);
+		public void UnRegisterOnChangeSupply(UnityAction onChangeSupply);
+	}
+
 	public interface IArea
 	{
 		Vector3 GetRadius();

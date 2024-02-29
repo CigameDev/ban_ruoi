@@ -6,44 +6,137 @@ using UnityEngine;
 
 namespace SpaceShip.Core
 {
-	[System.Serializable]
-	public class BulletMoveToTarget : BaseBulletMoveCtrlTargetSupply<BulletMoveToTarget>
-	{
+    [System.Serializable]
+    public class BulletMoveToTarget : BaseBulletMoveCtrlTargetSupply<BulletMoveToTarget>
+    {
+        public Ease easeMove;
+        public float durationMove = 1f;
+        public float rotateSpeed = 30;
+        public Vector3 endMoveRotation = new Vector3(0, 0, 0);
+        public bool isLookAt = false;
+        public float delayMoveTarget = 0f;
+        private Sequence moveSequence;
+        public override bool OnStartMove(float speed, float angle, float accelSpeed, float accelTurn, bool homing,
+            Transform homingTarget,
+            float homingAngleSpeed, bool wave, float waveSpeed, float waveRangeSize, bool pauseAndResume,
+            float pauseTime,
+            float resumeTime, UbhUtil.AXIS axisMove)
+        {
+            base.OnStartMove(speed, angle, accelSpeed, accelTurn, homing, homingTarget, homingAngleSpeed, wave,
+                waveSpeed, waveRangeSize, pauseAndResume, pauseTime, resumeTime, axisMove);
+            
+            if (SupplyPosition is IChangeSupplyPosition changeSupplyPosition)
+            {
+                changeSupplyPosition.RegisterOnChangeSupply(OnChangeSupplyPosition);
+            }
 
-		public Ease easeMove;
-		public float durationMove = 1f;
-		public float rotateSpeed = 30;
-		public Vector3 endMoveRotation = new Vector3(0,0,0);
-		
-		public override bool OnStartMove(float speed, float angle, float accelSpeed, float accelTurn, bool homing, Transform homingTarget,
-			float homingAngleSpeed, bool wave, float waveSpeed, float waveRangeSize, bool pauseAndResume, float pauseTime,
-			float resumeTime, UbhUtil.AXIS axisMove)
-		{
-			
-			base.OnStartMove(speed, angle, accelSpeed, accelTurn, homing, homingTarget, homingAngleSpeed, wave, waveSpeed, waveRangeSize, pauseAndResume, pauseTime, resumeTime, axisMove);
-			// CancelOriginBulletMove();
-			bullet.transform.DORotate(endMoveRotation, durationMove).SetEase(easeMove);
-			bullet.transform.DOMove(SupplyPosition.GetPosition(), durationMove).SetEase(easeMove).OnComplete(() =>
-			{
-				OnArrived();
-			});
-			return false;
-		}
+            moveSequence = null;
+            if (delayMoveTarget > 0)
+            {
+                bullet.StartCoroutine(DelayMoveToTarget());
+            }
+            else
+            {
+                MoveToTarget();
+            }
 
-		public override IBulletMoveCtrl Clone()
-		{
-			var clone = (BulletMoveToTarget) base.Clone();
-			clone.easeMove = easeMove;
-			clone.durationMove = durationMove;
-			clone.rotateSpeed = rotateSpeed;
-			clone.endMoveRotation = endMoveRotation;
-			return clone;
-		}
+            return (delayMoveTarget > 0); //cancel default bullet move coroutine
+        }
 
-		protected override void OnTargetLost()
-		{
-			
-		}
-	}
-	
+        private void OnChangeSupplyPosition()
+        {
+            if (moveSequence != null)
+            {
+                moveSequence.Kill();
+                MoveToTarget();
+            }
+        }
+
+        private IEnumerator DelayMoveToTarget()
+        {
+            yield return new WaitForSeconds(delayMoveTarget);
+            CancelOriginBulletMove();
+            MoveToTarget();
+        }
+
+        public override void OnDisable()
+        {
+            if (SupplyPosition is IChangeSupplyPosition changeSupplyPosition)
+            {
+                changeSupplyPosition.UnRegisterOnChangeSupply(OnChangeSupplyPosition);
+            }
+            base.OnDisable();
+        }
+
+        protected override void OnArrived()
+        {
+            if (SupplyPosition is IChangeSupplyPosition changeSupplyPosition)
+            {
+                changeSupplyPosition.UnRegisterOnChangeSupply(OnChangeSupplyPosition);
+            }
+            base.OnArrived();
+        }
+
+        private void MoveToTarget()
+        {
+            if (!(SupplyPosition?.IsHasValidPosition() ?? false))
+            {
+                bullet.Recycle();
+                return;
+            }
+
+            if (durationMove > 0)
+            {
+                moveSequence = DOTween.Sequence();
+                if (isLookAt)
+                {
+                    // bullet.transform.DOLookAt(SupplyPosition.GetPosition(), durationMove,AxisConstraint.Z );
+                    // Quaternion targetRotation = Quaternion.LookRotation(SupplyPosition.GetPosition() - bullet.transform.position);
+                    // bullet.transform.DORotateQuaternion(Quaternion.Euler(0f,0f,targetRotation.eulerAngles.z), durationMove);
+                    // bullet.StartCoroutine(LookToTarget(SupplyPosition.GetPosition()));
+                    var angleT = UbhUtil.GetAngleFromTwoPosition(bullet.transform.position,
+                        SupplyPosition.GetPosition(),
+                        UbhUtil.AXIS.X_AND_Y);
+                    // bossController.gameObject.transform.SetEulerAnglesZ(angle + 180);
+                    moveSequence.Append(bullet.transform.DORotate(new Vector3(0, 0, angleT), durationMove));
+                }
+                else
+                {
+                    moveSequence.Append(bullet.transform.DORotate(endMoveRotation, durationMove).SetEase(easeMove));
+                }
+
+                moveSequence.Append(bullet.transform.DOMove(SupplyPosition.GetPosition(), durationMove).SetEase(easeMove).OnComplete(() =>
+                {
+                    OnArrived();
+                }));
+            }
+            else
+            {
+                bullet.transform.localRotation = Quaternion.Euler(endMoveRotation);
+                bullet.transform.position = SupplyPosition.GetPosition();
+                OnArrived();
+            }
+        }
+
+        // private IEnumerator LookToTarget(Vector3 aimPos)
+        // {
+        // 	
+        // }
+
+        public override IBulletMoveCtrl Clone()
+        {
+            var clone = (BulletMoveToTarget)base.Clone();
+            clone.easeMove = easeMove;
+            clone.durationMove = durationMove;
+            clone.rotateSpeed = rotateSpeed;
+            clone.isLookAt = isLookAt;
+            clone.endMoveRotation = endMoveRotation;
+            clone.delayMoveTarget = delayMoveTarget;
+            return clone;
+        }
+
+        protected override void OnTargetLost()
+        {
+        }
+    }
 }

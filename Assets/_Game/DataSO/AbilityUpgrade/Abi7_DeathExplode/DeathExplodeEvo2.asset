@@ -15,8 +15,7 @@ MonoBehaviour:
   id: 4
   imageSprite: {fileID: 21300000, guid: 0c3758bc5d0aa984b987497ebd3e65e5, type: 3}
   upgradeControllers:
-  - rid: 3804253286525829139
-  - rid: 3804253240495439895
+  - rid: 6567690334329372677
   abilityName: DeathExplodeEvo2
   nameCodeI2: DeathExplodeEvo2
   description: "G\xE2y b\u1ECFng"
@@ -24,25 +23,20 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 3804253240495439895
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 6567690334329372677
       type: {class: AbilityUpgradeBulletBehavior, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         priority: 0
+        conditionUpgrade:
+          rid: -2
         bulletBehavior:
-          rid: 3804253240495439896
-    - rid: 3804253240495439896
-      type: {class: BulletBehaviorAttachSubPart, ns: SpaceShip.Core , asm: Assembly-CSharp}
+          rid: 6567690334329372678
+        filterShotCtrlAbility:
+          rid: -2
+    - rid: 6567690334329372678
+      type: {class: BulletBehaviorChangeState, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         autoDestroy: 1
-        subPartPrefab: {fileID: 1764599210692804336, guid: c16cc02c20b48e54f801e845721b4928, type: 3}
-    - rid: 3804253286525829139
-      type: {class: AbilityUpgradeBulletBehavior, ns: SpaceShip.Core, asm: Assembly-CSharp}
-      data:
-        priority: 0
-        bulletBehavior:
-          rid: 3804253286525829140
-    - rid: 3804253286525829140
-      type: {class: BulletBehaviorChangeState, ns: SpaceShip.Core , asm: Assembly-CSharp}
-      data:
-        autoDestroy: 1
-        state: evo2
+        state: toxic

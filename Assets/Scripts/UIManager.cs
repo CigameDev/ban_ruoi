@@ -65,7 +65,6 @@ public class UIManager : MonoBehaviour
 	public GameObject hpEnemy;
 
 
-	public IconMoveToPlane iconMoveToPlane;
 	[SerializeField] GameObject clearImage;
 
 	[SerializeField] GameObject warningPanel;
@@ -417,11 +416,6 @@ public class UIManager : MonoBehaviour
 	public void ShowClearImage()
 	{
 		clearImage.SetActive(true);
-	}	
-
-	public void ShowIconMoveToPlane(bool isShow)
-	{
-		iconMoveToPlane.gameObject.SetActive(isShow);
 	}	
 
 	public void ShowWarningPanel(bool isShow)
