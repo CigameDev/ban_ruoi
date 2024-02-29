@@ -41,11 +41,15 @@ public class CardPanel : PopupBase
     [SerializeField] LocalizationParamsManager paramsI2DesToolTip;
 
     [SerializeField] List<Image> listIconAtkOwned;
+    public List<Image>ListIconAtkOwned => listIconAtkOwned;
      
     [SerializeField] List<Image> listIconPassiveOwned;
 
+    [SerializeField] List<RectTransform> listRectTfAtk;
+    [SerializeField] List<RectTransform> listRectTfPassive;
     public int numberAbilitySelect { get; set; }
     public List<IconMoveToPlane> listIconMoveToPlane;
+    public List<IconMove> listIconMove;
 
 
     private List<ICardData> threeAbilities = new();
@@ -216,6 +220,7 @@ public class CardPanel : PopupBase
     {
         for (int i=0;i < numberAbilitySelect;i++)
         {
+            listIconMoveToPlane[i].gameObject.SetActive(true);
             listIconMoveToPlane[i].MoveToPlane();
         }
 
@@ -349,5 +354,26 @@ public class CardPanel : PopupBase
     public void ShowRerollBtn(bool isShow)
     {
         btnReRoll.gameObject.SetActive(isShow);
+    }    
+
+    public Vector3 GetPosMoveToAtk(int index)
+    {
+        return listRectTfAtk[index].position;
+    }    
+    public Vector3 GetPosMoveToPassive(int index)
+    {
+        return listRectTfPassive[index].position;
+    }
+
+    public void SetIconAtk(int index,Sprite icon)
+    {
+        listIconAtkOwned[index].gameObject.SetActive(true);
+        listIconAtkOwned[index].sprite = icon;
+    }    
+
+    public void SetIconPassive(int index,Sprite icon)
+    {
+        listIconPassiveOwned[index].gameObject.SetActive(true);
+        listIconPassiveOwned[index].sprite=icon;
     }    
 }

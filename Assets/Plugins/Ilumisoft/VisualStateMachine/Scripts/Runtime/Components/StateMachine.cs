@@ -103,6 +103,7 @@
             {
                 if (node is State state)
                 {
+                    Debug.Log("reset entry state");
                     OnEnterState?.Invoke(state);
                     state.OnEnterState.Invoke();
                 }

@@ -256,6 +256,22 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
 
         return false;
     }    
+    public int GetIndexInListAtk(AbilityItem abi)
+    {
+        for(int i =0;i< shooterAbiOwned.Count;i++)
+        {
+            if (abi.id == shooterAbiOwned[i].id) return i;
+        }
+        return shooterAbiOwned.Count;//chua tung xuat hien
+    }    
+    public int GetIndexInListPassive(AbilityItem abi)
+    {
+        for(int i=0;i<passiveAbiOwned.Count;i++)
+        {
+            if (abi.id == passiveAbiOwned[i].id) return i;
+        }    
+        return passiveAbiOwned.Count;//chua tung xuat hien
+    }    
     public int GetLevelAbility(AbilityItem ability)
     {
         var abilitySelect = selectedAbilities.FirstOrDefault(x => x.id == ability.id);
