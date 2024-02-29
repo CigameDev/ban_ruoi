@@ -64,9 +64,12 @@ public class CardPanel : PopupBase
     [SerializeField] private Button continueBtn;
 
     [HideInInspector] public List<AbilityItem> threeAbi;
+
+    private bool canClickContinueButton;
     private void OnEnable()
     {
         numberAbilitySelect = 0;
+        canClickContinueButton = true;
         continueBtn.gameObject.SetActive(false);
         MessageDispatcher.AddListener(EventsMessages.CHECK_SELECTED_ITEM_INFO, OnCheckSelectedItem);
         MessageDispatcher.AddListener(EventsMessages.HIDE_CARD_PANEL, OnHideCardPanel);
@@ -218,6 +221,8 @@ public class CardPanel : PopupBase
     }
     private void OnClickContinueBtn()
     {
+        if (canClickContinueButton == false) return;
+        canClickContinueButton = false;
         for (int i=0;i < numberAbilitySelect;i++)
         {
             listIconMoveToPlane[i].gameObject.SetActive(true);
@@ -339,7 +344,7 @@ public class CardPanel : PopupBase
 
     private IEnumerator CoroutineShowContinueBtn()
     {
-        yield return new WaitForSeconds(2f);
+        yield return new WaitForSeconds(GameConst.DELAY_BUTTON_CONTINUE);
         continueBtn.gameObject.SetActive(true);
     }    
     public void ShowContinueButton()
