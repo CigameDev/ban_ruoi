@@ -8,6 +8,7 @@ public class AimingLineCenter : MonoBehaviour
     [SerializeField] private Transform parent;
     [SerializeField] private LineRenderer line;
     [SerializeField] private bool verticalIndicator;
+    [SerializeField] private bool disableTween;
     void Start()
     {
         line.SetPosition(0, parent.position);
@@ -31,13 +32,13 @@ public class AimingLineCenter : MonoBehaviour
         if (verticalIndicator) dir = parent.up;
         var startPos = -1* dir * 10f + pos;
         line.SetPosition(0, startPos);
-        //line.SetPosition(1, dir * 20f + pos);
-        DOTween.To(x => { startPos = -1*dir * x + pos; line.SetPosition(1, startPos); }, 10f, -10f, 0.6f);
-        /*.OnComplete(() =>
-    {
-        DOTween.To(x => line.SetPosition(2, (dir * x) + pos ), 0, 20f, 0.3f);
-    });*/
-
+        if(disableTween)
+        {
+            line.SetPosition(1, dir * 15f + pos);
+        } else
+        {
+            DOTween.To(x => { startPos = -1 * dir * x + pos; line.SetPosition(1, startPos); }, 10f, -10f, 0.6f);
+        }
     }
 
     public void SetRayWidth(float width)
