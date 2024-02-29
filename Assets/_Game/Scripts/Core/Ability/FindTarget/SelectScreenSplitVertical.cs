@@ -60,10 +60,13 @@ namespace SpaceShip.Core
 
 		public IFindTarget Clone()
 		{
-			return new SelectScreenSplitVertical()
+			var clone = new SelectScreenSplitVertical()
 			{
-
+			
 			};
+			clone.splitNumber = this.splitNumber;
+			clone.splitIndex = this.splitIndex;
+			return clone;
 		}
 	}
 
