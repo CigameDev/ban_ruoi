@@ -69,10 +69,13 @@ namespace SpaceShip.Core
 
 		public IFindTarget Clone()
 		{
-			return new SimpleSelectTarget()
+			var clone = new SimpleSelectTarget()
 			{
 				
 			};
+			clone.targetPlayer = targetPlayer;
+			clone.targetFullScreen = targetFullScreen;
+			return clone;
 		}
 	}
 	
