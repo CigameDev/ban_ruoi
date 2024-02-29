@@ -90,6 +90,11 @@ public abstract class UbhBaseShot : UbhMonoBehaviour, IDamager,IChangeBulletNumb
     /// </summary>
     public Action<Action> alterFinishedShot;
 
+    /// <summary>
+    /// use for custom behavior intercept shot after Aiming
+    /// </summary>
+    public UnityAction OnAttackAfterAim;
+
     #endregion
 
     /// <summary>
@@ -172,6 +177,7 @@ public abstract class UbhBaseShot : UbhMonoBehaviour, IDamager,IChangeBulletNumb
 
     public virtual void ShootAfterAim()
     {
+        OnAttackAfterAim?.Invoke();
     }
 
     public void SetShotCtrl(UbhShotCtrl shotCtrl)

@@ -683,4 +683,24 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
     {
         _baseShot = ubhBaseShot;
     }
+
+    #region state machine
+    public void TryEnterStateAim()
+    {
+        if (stateMachine == null) return;
+        stateMachine.TriggerByState("Aim");
+    }
+
+    public void TryEnterAttack()
+    {
+        if (stateMachine == null) return;
+        stateMachine.TriggerByState("Attack");
+    }
+
+    public void RestartStateMachine()
+    {
+        if (stateMachine == null) return;
+        stateMachine.Restart();
+    }
+    #endregion
 }
