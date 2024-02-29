@@ -19,6 +19,7 @@ namespace SpaceShip.Core
         public bool continueOnArrived = false;
         [ShowIf("@continueOnArrived")]
         public bool refreshOnArrived = false;
+        public bool stopRotateWhenSuccess = false;
 
         private Coroutine ieMove;
         private float _currentSpeed;
@@ -115,6 +116,8 @@ namespace SpaceShip.Core
             var targetPoint = SupplyPosition.GetPosition();
             float step = Time.fixedDeltaTime;
             continueTravel = false;
+            bool updateRorate = true;
+            bool firstLoop = true;
             while (true)
             {
                 _requiredTarget = false;
@@ -127,8 +130,15 @@ namespace SpaceShip.Core
                     }
                     targetPoint = SupplyPosition.GetPosition();
                 }
+                else
+                {
+                    if (!firstLoop && isLookAt && stopRotateWhenSuccess)
+                    {
+                        updateRorate = false;
+                    }
+                }
 
-                if (!continueTravel)
+                if (!continueTravel && updateRorate)
                 {
                     if (isLookAt)
                     {
@@ -142,8 +152,8 @@ namespace SpaceShip.Core
                             UbhUtil.AXIS.X_AND_Y);
                         var angleToTarget = Vector2.SignedAngle(Vector2.up,
                             targetPoint - bullet.transform.position);
-                        Debug.Log($"Target Motion {bullet.GetInstanceID()} {timeLockTarget} {lockTarget} {targetPoint} {continueTravel}");
-                        Debug.Log("Bonucing Move");
+                        // Debug.Log($"Target Motion {bullet.GetInstanceID()} {timeLockTarget} {lockTarget} {targetPoint} {continueTravel}");
+                        // Debug.Log("Bonucing Move");
                         Debug.DrawLine(bullet.transform.position,targetPoint,Color.cyan,1f);
                         bullet.transform.rotation = Quaternion.RotateTowards(bullet.transform.rotation,
                             Quaternion.Euler(0, 0, angleToTarget), rotateSpeed * step);
@@ -152,6 +162,10 @@ namespace SpaceShip.Core
                     {
                         bullet.transform.rotation = Quaternion.RotateTowards(bullet.transform.rotation,
                             Quaternion.Euler(endMoveRotation), rotateSpeed * step);
+                        if (stopRotateWhenSuccess && bullet.transform.rotation == Quaternion.Euler(endMoveRotation))
+                        {
+                            updateRorate = false;
+                        }
                     }
 
                 }
@@ -178,6 +192,7 @@ namespace SpaceShip.Core
                 }
 
                 lockTarget -= step;
+                firstLoop = false;
                 yield return new WaitForFixedUpdate();
             }
         }
@@ -187,8 +202,6 @@ namespace SpaceShip.Core
         // 	
         // }
 
-
-        
         
         public override IBulletMoveCtrl Clone()
         {
@@ -202,6 +215,7 @@ namespace SpaceShip.Core
             clone.timeLockTarget = timeLockTarget;
             clone.continueOnArrived = continueOnArrived;
             clone.refreshOnArrived = refreshOnArrived;
+            clone.stopRotateWhenSuccess = stopRotateWhenSuccess;
             return clone;
         }
 

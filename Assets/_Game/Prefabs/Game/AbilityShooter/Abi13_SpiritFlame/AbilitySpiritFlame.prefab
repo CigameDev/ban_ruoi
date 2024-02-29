@@ -154,7 +154,7 @@ MonoBehaviour:
     rid: 6567690352856924173
   _BulletPrefab: {fileID: 8086005036415801961, guid: 51a22a6288e8e824eaf409d7efdd80a1, type: 3}
   _repeat: 0
-  _BulletNum: 1
+  _BulletNum: 3
   _BulletSpeed: 2
   _AccelerationSpeed: 0
   _AccelerationTurn: 0
@@ -204,7 +204,7 @@ MonoBehaviour:
   shotBulletCtrl:
     rid: 6567690352856924160
   _Angle: 180
-  _BetweenDelay: 0.1
+  _BetweenDelay: 0.3
   references:
     version: 2
     RefIds:
@@ -213,6 +213,7 @@ MonoBehaviour:
     - rid: 6567690352856924160
       type: {class: ShotBulletCtrlFormation, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
+        priorityTimingCtrl: 0
         delayShot: 0
         isWorld: 1
         isAimTarget: 1
@@ -226,7 +227,7 @@ MonoBehaviour:
     - rid: 6567690352856924173
       type: {class: FindEnemyTarget, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
-        channel: 0
+        channel: 10
         priorityTarget:
           rid: 6567690352856924174
         refreshTargetWhenLost: 1
@@ -589,7 +590,7 @@ MonoBehaviour:
   conditionShot:
     rid: -2
   shotBulletCtrl:
-    rid: 6567690352856924160
+    rid: 6567690376323530752
   _Angle: 180
   _BetweenDelay: 0
   references:
@@ -597,9 +598,18 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 6567690352856924160
+    - rid: 6567690376323530752
+      type: {class: ShotBulletCtrlWrapMulti, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        priorityTimingCtrl: 0
+        playMultiTiming: 0
+        shotBulletCtrls:
+        - rid: 6567690376323530754
+        - rid: 6567690376323530755
+    - rid: 6567690376323530754
       type: {class: ShotBulletCtrlFormation, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
+        priorityTimingCtrl: 0
         delayShot: 0
         isWorld: 0
         isAimTarget: 0
@@ -610,6 +620,13 @@ MonoBehaviour:
           usePrefabRotation: 0
           lstPos: []
           lstRotation: []
+    - rid: 6567690376323530755
+      type: {class: ShotBulletCtrlDelayByIndex, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        priorityTimingCtrl: 1
+        delayShot: 1
+        isWorld: 1
+        delayByIndex: 0.1
 --- !u!1001 &6158738359278278609
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -8,8 +8,9 @@ namespace SpaceShip.Core
     [System.Serializable]
     public class ShotBulletCtrlWrapMulti : IShotTimingCtrl
     {
-        [SerializeReference]
-        public List<IShotBulletCtrl> shotBulletCtrls =new();
+        public int priorityTimingCtrl;
+        public bool playMultiTiming;
+        [SerializeReference] public List<IShotBulletCtrl> shotBulletCtrls = new();
 
         public IEnumerator OnBulletSpawn(UbhBullet bullet, int indexBullet)
         {
@@ -75,7 +76,8 @@ namespace SpaceShip.Core
         {
             return new ShotBulletCtrlWrapMulti()
             {
-                shotBulletCtrls = shotBulletCtrls.Select(x => x.Clone()).ToList()
+                shotBulletCtrls = shotBulletCtrls.Select(x => x.Clone()).ToList(),
+                priorityTimingCtrl = priorityTimingCtrl
             };
         }
 
@@ -91,19 +93,33 @@ namespace SpaceShip.Core
         {
             foreach (var c in shotBulletCtrls)
             {
-                c.OnGetBulletDone(bullet,i);
+                c.OnGetBulletDone(bullet, i);
             }
         }
 
         public void ShotBullet(int i, UbhBullet bullet, float bulletSpeed, float angle)
         {
-            foreach (var c in shotBulletCtrls)
+            if (playMultiTiming)
             {
-                if (c is IShotTimingCtrl stc)
+                foreach (var c in shotBulletCtrls)
                 {
-                    stc.ShotBullet(i,bullet, bulletSpeed, angle);
+                    if (c is IShotTimingCtrl stc)
+                    {
+                        stc.ShotBullet(i, bullet, bulletSpeed, angle);
+                    }
                 }
             }
+            else
+            {
+                ((IShotTimingCtrl)shotBulletCtrls.Where(x => x is IShotTimingCtrl)
+                        .OrderByDescending(x => ((IShotTimingCtrl)x).GetPriority()).FirstOrDefault())
+                    ?.ShotBullet(i, bullet, bulletSpeed, angle);
+            }
+        }
+
+        public int GetPriority()
+        {
+            return priorityTimingCtrl;
         }
     }
 }

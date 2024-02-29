@@ -55,7 +55,7 @@ namespace SpaceShip.Core
                 Vector2 direction = bonucingTransform.up;
 
                 RaycastHit2D[] hits =
-                    Physics2D.RaycastAll(bonucingTransform.position + transform.rotation * offsetCast, direction, 5f);
+                    Physics2D.RaycastAll(bonucingTransform.position + transform.rotation * offsetCast, direction, 1f);
 
                 foreach (var hit in hits)
                 {
@@ -83,10 +83,10 @@ namespace SpaceShip.Core
                         float newAngle = Vector2.SignedAngle(Vector2.up, newPoint - (Vector2)MainTransform.position);
 
                         MainTransform.SetEulerAnglesZ(newAngle);
-                        Debug.Log("Bonucing Change");
+                        // Debug.Log("Bonucing Change");
                         Debug.DrawLine(MainTransform.position, MainTransform.position + MainTransform.up * 2f,
                             Color.yellow, 10f);
-                        Timing.CallDelayed(0f, Segment.LateUpdate, () => { Debug.Break(); });
+                        // Timing.CallDelayed(0f, Segment.LateUpdate, () => { Debug.Break(); });
                     }
                 }
 
