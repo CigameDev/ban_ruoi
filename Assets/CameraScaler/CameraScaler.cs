@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using MoreMountains.Tools;
+using UnityEngine;
 
 namespace EmeraldPowder.CameraScaler
 {
@@ -82,6 +83,8 @@ namespace EmeraldPowder.CameraScaler
             {
                 UpdatePerspective();
             }
+            
+            MMEventManager.TriggerEvent(new CamSizeChanged());
         }
 
         private void UpdateOrtho()
@@ -214,5 +217,11 @@ namespace EmeraldPowder.CameraScaler
 
             return vFovInRads * Mathf.Rad2Deg;
         }
+    }
+
+    [System.Serializable]
+    public class CamSizeChanged
+    {
+        
     }
 }

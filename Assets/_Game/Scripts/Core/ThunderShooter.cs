@@ -178,5 +178,10 @@ namespace SpaceShip.Core
         public void UnRegisterOnStopSupply(UnityAction onStopSupply)
         {
         }
+
+        public bool RefreshSupply()
+        {
+            return false;
+        }
     }
 }

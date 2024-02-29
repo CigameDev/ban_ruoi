@@ -27,10 +27,15 @@ namespace SpaceShip.Core
             MMEventManager.RemoveListener(this);
         }
 
+        public bool GetCurrentTarget(out Vector3 target)
+        {
+            target = _foundTargetPos;
+            return _isFound;
+        }
+
         public bool GetTarget(out Vector3 target,Transform requestOwner)
         {
             target = Vector3.zero;
-            ;
             if (_isFound)
             {
                 target = _foundTargetPos;
@@ -46,6 +51,7 @@ namespace SpaceShip.Core
             if (_isFound)
             {
                 targetTransform = _foundTarget;
+                _foundTargetPos = _foundTarget.transform.position;
                 return true;
             }
 

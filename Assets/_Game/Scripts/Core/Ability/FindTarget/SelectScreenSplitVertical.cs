@@ -7,6 +7,7 @@ namespace SpaceShip.Core
 	[System.Serializable]
 	public class SelectScreenSplitVertical : IFindTarget
 	{
+		private bool _isFound;
 		public float splitNumber;
 		public int splitIndex;
 		private Vector3 _memoryTarget;
@@ -24,7 +25,14 @@ namespace SpaceShip.Core
 				posY,
 				0f
 			);
+			_isFound = true;
 			return _memoryTarget;
+		}
+
+		public bool GetCurrentTarget(out Vector3 target)
+		{
+			target = _memoryTarget;
+			return _isFound;
 		}
 
 		public bool GetTarget(out Vector3 target, Transform requestOwner)
@@ -52,7 +60,7 @@ namespace SpaceShip.Core
 
 		public IFindTarget Clone()
 		{
-			return new SimpleSelectTarget()
+			return new SelectScreenSplitVertical()
 			{
 
 			};

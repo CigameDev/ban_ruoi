@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using EasyLayoutNS;
 using MEC;
 using UnityEngine;
 using UnityEngine.Events;
@@ -196,6 +197,11 @@ namespace SpaceShip.Core
 
         public void UnRegisterOnStopSupply(UnityAction onStopSupply)
         {
+        }
+
+        public bool RefreshSupply()
+        {
+            return false;
         }
     }
 

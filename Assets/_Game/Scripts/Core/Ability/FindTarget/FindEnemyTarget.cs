@@ -5,7 +5,7 @@ using UnityEngine;
 namespace SpaceShip.Core
 {
     [System.Serializable]
-    public class FindEnemyTarget : BaseFindTarget<FindEnemyTarget>
+    public class FindEnemyTarget : BaseFindTarget<FindEnemyTarget>,IDoMarkTarget
     {
         public int channel;
         [SerializeReference] public IPriorityTarget priorityTarget;
@@ -23,6 +23,7 @@ namespace SpaceShip.Core
                 return priorityTarget;
             }
         }
+
         public ChannelHandleTarget channelHandle = ChannelHandleTarget.AvoidSame;
         private Vector3 _memoryTarget;
         private Transform _memoryTargetTransform;
@@ -55,8 +56,17 @@ namespace SpaceShip.Core
             return target;
         }
 
+
+        private bool _isFound;
+        public override bool GetCurrentTarget(out Vector3 target)
+        {
+            target = _memoryTarget;
+            return _isFound;
+        }
+
         public override bool GetTarget(out Vector3 target, Transform requestOwner)
         {
+            _isFound = false;
             target = new Vector3(0, 100f, 0);
             if (GenEnemy == null) return false;
             var listEnemies = GetPoolTarget();
@@ -64,12 +74,14 @@ namespace SpaceShip.Core
             var rand = listEnemies.Count - 1 >= 0 ? Random.Range(0, listEnemies.Count) : -1;
             if (listEnemies.Count > 0 && rand > -1) target = listEnemies[rand].transform.position;
 
+            _isFound = true;
             return true;
         }
 
         public override bool GetTargetTransform(out Transform targetTransform, Transform requestOwner,
             List<Transform> excludeList = null)
         {
+            _isFound = false;
             targetTransform = null;
             _memoryTargetTransform = targetTransform;
             if (GenEnemy == null) return false;
@@ -89,6 +101,8 @@ namespace SpaceShip.Core
 
             targetTransform = SelectTarget(listEnemies.Cast<MonoBehaviour>().ToList(), requestOwner);
             _memoryTargetTransform = targetTransform;
+            _memoryTarget = _memoryTargetTransform.transform.position;
+            _isFound = true;
             // Debug.Log($"Find Target Select Target {targetTransform.GetInstanceID()}");
             return true;
         }
@@ -99,6 +113,20 @@ namespace SpaceShip.Core
             var lst1 = GenEnemy.GetListEnemies().Where(x =>
                 !x.isDying
             );
+            if (channelHandle is ChannelHandleTarget.MustSame or ChannelHandleTarget.PrioritySame)
+            {
+                var checkExists = lst1.FirstOrDefault(x => x is IMarkTarget mt && mt.IsMarkByChannel(channel));
+                if (checkExists != null)
+                {
+                    return new List<EnemyController>() { checkExists };
+                }
+
+                if (channelHandle is ChannelHandleTarget.MustSame) //must same so return empty pool
+                {
+                    return new List<EnemyController>();
+                }
+            }
+
             var lst2 = lst1.Where(IsCanTargetByChannel);
             var enemyControllers = lst2.ToList();
             if (channelHandle == ChannelHandleTarget.NoSame || enemyControllers.Any()) return enemyControllers.ToList();
@@ -109,6 +137,7 @@ namespace SpaceShip.Core
         {
             var markTarget = targetCheck as IMarkTarget;
             if (markTarget == null || channelHandle == ChannelHandleTarget.Ignore) return true;
+
             // Debug.Log($"Check Mark By Channel {markTarget.IsMarkByChannel(channel)}");
             return !markTarget.IsMarkByChannel(channel);
         }
@@ -120,7 +149,12 @@ namespace SpaceShip.Core
                 GetTargetTransform(out _, requestOwner);
             }
 
-            return new SupplyPositionTransform() { target = _memoryTargetTransform, findTarget = refreshTargetWhenLost?this:null, originRequestOwner = requestOwner };
+            return new SupplyPositionTransform()
+            {
+                target = _memoryTargetTransform, findTarget = this,
+                refreshWhenLostTarget = refreshTargetWhenLost,
+                originRequestOwner = requestOwner
+            };
         }
 
         public override IFindTarget Clone()
@@ -135,16 +169,34 @@ namespace SpaceShip.Core
 
         protected Transform SelectTarget(List<MonoBehaviour> availableTargets, Transform requestOwner)
         {
-            return PriorityTarget.SelectTarget(availableTargets, requestOwner);
+            var target = PriorityTarget.SelectTarget(availableTargets, requestOwner);
+            return target;
         }
 
+        public void DoMarkTarget(object source,IMarkTarget target)
+        {
+            if (target != null)
+            {
+                target.MarkTarget(channel, source);
+            }
+        }
+
+        public void DoUnMarkTarget(object source,IMarkTarget target)
+        {
+            if (target != null)
+            {
+                target.UnMarkTarget(source);
+            }
+        }
     }
 
     public enum ChannelHandleTarget
     {
         Ignore,
         NoSame,
-        AvoidSame
+        AvoidSame,
+        MustSame,
+        PrioritySame
     }
 
     public enum TargetPriority

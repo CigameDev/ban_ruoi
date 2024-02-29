@@ -9,6 +9,12 @@ namespace SpaceShip.Core
 	{
 		private Vector3 _memoryTarget;
 		private Transform _memoryTargetTransform;
+		public bool GetCurrentTarget(out Vector3 target)
+		{
+			target = _memoryTarget;
+			return true;
+		}
+
 		public bool GetTarget(out Vector3 target,Transform requestOwner)
 		{
 			target = PlaneController.Instance.transform.position;
