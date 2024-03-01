@@ -57,7 +57,7 @@ MonoBehaviour:
   _AtRandom: 0
   _ShotList:
   - _ShotObj: {fileID: 3203700791640757842}
-    _AfterDelay: 2.5
+    _AfterDelay: 1.5
     isEnable: 1
     contributeTimeShot: 0
     contributeTimeTotal: 0
@@ -212,8 +212,8 @@ MonoBehaviour:
   duration: 0.37
   _BetweenDelay: 0.05
   delayImpact: 0.1
-  prefabThunderFx: {fileID: 9136110874299278526, guid: 109c0819f2bd53b438cb2273f0acdc46, type: 3}
-  prefabThunderFx2: {fileID: 9136110874299278526, guid: 697f5f9c629bca3489d4c9c072677a1d, type: 3}
+  prefabThunderFx: {fileID: 176202, guid: b77170dd4da9b0b42b26af7e673a5ef9, type: 3}
+  prefabThunderFx2: {fileID: 176202, guid: b77170dd4da9b0b42b26af7e673a5ef9, type: 3}
   particle: {fileID: 0}
   references:
     version: 2
@@ -226,6 +226,7 @@ MonoBehaviour:
         channel: 0
         priorityTarget:
           rid: 6567690176262832130
+        refreshTargetWhenLost: 0
         channelHandle: 2
     - rid: 6567690176262832130
       type: {class: SelectNearestTarget, ns: SpaceShip.Core, asm: Assembly-CSharp}
@@ -571,11 +572,11 @@ MonoBehaviour:
   bulletAlignShot: 0
   conditionShot:
     rid: -2
-  duration: 3
+  duration: 2
   _BetweenDelay: 0.3
   delayImpact: 0.1
   prefabThunderFx: {fileID: 176202, guid: 27c2dd15b79b0ed428092debcfb6523c, type: 3}
-  prefabThunderFx2: {fileID: 176202, guid: 473ca122de9fd164c8bb57ec2af777bb, type: 3}
+  prefabThunderFx2: {fileID: 176202, guid: 27c2dd15b79b0ed428092debcfb6523c, type: 3}
   particle: {fileID: 0}
   references:
     version: 2
@@ -588,6 +589,7 @@ MonoBehaviour:
         channel: 0
         priorityTarget:
           rid: 6567690176262832131
+        refreshTargetWhenLost: 0
         channelHandle: 2
     - rid: 6567690176262832131
       type: {class: SelectNearestTarget, ns: SpaceShip.Core, asm: Assembly-CSharp}

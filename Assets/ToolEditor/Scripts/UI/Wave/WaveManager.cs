@@ -305,6 +305,7 @@ namespace Game02ToolEditor.Wave {
 
         private void NextWave()
         {
+            SaveWaveData();
             SaveToMap();
             var _map = MapManager.Instance._mapData;
             var curWaveIndex = _map.waveIds.FindIndex(w => w == _waveData.id);
@@ -326,6 +327,7 @@ namespace Game02ToolEditor.Wave {
 
         private void PrevWave()
         {
+            SaveWaveData();
             SaveToMap();
             var _map = MapManager.Instance._mapData;
             var curWaveIndex = _map.waveIds.FindIndex(w => w == _waveData.id);

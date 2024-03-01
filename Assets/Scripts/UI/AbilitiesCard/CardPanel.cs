@@ -339,7 +339,7 @@ public class CardPanel : PopupBase
 
     private IEnumerator CoroutineShowContinueBtn()
     {
-        yield return new WaitForSeconds(2f);
+        yield return new WaitForSeconds(1f);
         continueBtn.gameObject.SetActive(true);
     }    
     public void ShowContinueButton()

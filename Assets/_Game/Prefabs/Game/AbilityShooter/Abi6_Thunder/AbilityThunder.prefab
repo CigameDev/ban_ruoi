@@ -176,6 +176,7 @@ MonoBehaviour:
         channel: 0
         priorityTarget:
           rid: -2
+        refreshTargetWhenLost: 0
         channelHandle: 2
 --- !u!1 &6406734996391347117 stripped
 GameObject:
@@ -199,7 +200,7 @@ MonoBehaviour:
     unityObjectReference: {fileID: 0}
   statModifiers:
   - statType: 10
-    Value: 10
+    Value: 6
     Type: 300
 --- !u!1001 &8266821579509819024
 PrefabInstance:
@@ -212,9 +213,13 @@ PrefabInstance:
       propertyPath: m_Name
       value: ThunderShotCtrl (1)
       objectReference: {fileID: 0}
-    - target: {fileID: 1345207440899874917, guid: 914b5bc34a283b941b9fdf11d1207fe3, type: 3}
-      propertyPath: duration
-      value: 2
+    - target: {fileID: 2689599379234242256, guid: 914b5bc34a283b941b9fdf11d1207fe3, type: 3}
+      propertyPath: _ShotList.Array.data[0]._AfterDelay
+      value: 4.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2689599379234242256, guid: 914b5bc34a283b941b9fdf11d1207fe3, type: 3}
+      propertyPath: _ShotList.Array.data[1]._AfterDelay
+      value: 6.5
       objectReference: {fileID: 0}
     - target: {fileID: 7814535737658626297, guid: 914b5bc34a283b941b9fdf11d1207fe3, type: 3}
       propertyPath: m_RootOrder
