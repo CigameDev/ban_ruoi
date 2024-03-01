@@ -124,7 +124,7 @@ namespace SpaceShip.Core
             return clone;
         }
 
-        protected override void OnTargetLost()
+        public override void OnTargetLost()
         {
             //should shot to position and dont care target
             _useLastTargetPos = true;

@@ -7,6 +7,7 @@ using UnityEngine.UI;
 using TMPro;
 using UnityEngine.SceneManagement;
 using UnityEngine.Networking;
+using System.Linq;
 
 namespace Game02ToolEditor.Wave {
     public class WaveManager : MonoBehaviour
@@ -307,11 +308,20 @@ namespace Game02ToolEditor.Wave {
         {
             SaveWaveData();
             SaveToMap();
-            var _map = MapManager.Instance._mapData;
-            var curWaveIndex = _map.waveIds.FindIndex(w => w == _waveData.id);
-            if(curWaveIndex + 1 < _waves.waveDatas.Count)
+            var _map = MapManager.Instance._mapData; 
+            var listWaveDatas = new List<WaveData>();
+            foreach (int id in _map.waveIds)
             {
-                var nextWave = _waves.waveDatas.Find(w => w.id == _map.waveIds[curWaveIndex + 1]);
+                var waveData = _waves.waveDatas.Find(w => w.id == id);
+                listWaveDatas.Add(waveData);
+            }
+            listWaveDatas = listWaveDatas.OrderBy(w => w.waveGroup).ToList();
+            var curWaveIndex = listWaveDatas.FindIndex(w => w.id == _waveData.id);
+            
+            if (curWaveIndex + 1 < listWaveDatas.Count)
+            {
+                var nextWave = listWaveDatas[curWaveIndex + 1];
+                Debug.Log($"curWaveIndex {curWaveIndex}");
                 MapManager.Instance.SetCurWaveData(nextWave);
                 if (nextWave.isTrap)
                 {
@@ -330,10 +340,17 @@ namespace Game02ToolEditor.Wave {
             SaveWaveData();
             SaveToMap();
             var _map = MapManager.Instance._mapData;
-            var curWaveIndex = _map.waveIds.FindIndex(w => w == _waveData.id);
+            var listWaveDatas = new List<WaveData>();
+            foreach (int id in _map.waveIds)
+            {
+                var waveData = _waves.waveDatas.Find(w => w.id == id);
+                listWaveDatas.Add(waveData);
+            }
+            listWaveDatas = listWaveDatas.OrderBy(w => w.waveGroup).ToList();
+            var curWaveIndex = listWaveDatas.FindIndex(w => w.id == _waveData.id);
             if (curWaveIndex - 1 > -1)
             {
-                var prevWave = _waves.waveDatas.Find(w => w.id == _map.waveIds[curWaveIndex - 1]);
+                var prevWave = listWaveDatas[curWaveIndex - 1];
                 MapManager.Instance.SetCurWaveData(prevWave);
                 if (prevWave.isTrap)
                 {

@@ -31,12 +31,15 @@ namespace SpaceShip.Core
     public interface IShotTimingCtrl : IShotBulletCtrl
     {
         void ShotBullet(int i, UbhBullet bullet, float bulletSpeed, float angle);
+
+        public int GetPriority();
     }
 
     [System.Serializable]
     public abstract class BaseShotBulletCtrl : IShotBulletCtrl
     {
         protected AbilityBaseUbhShot shotCtrl;
+
         /// <summary>
         /// coroutine spawn bullet, use to set bullet position when spawn, and animate appear
         /// </summary>
@@ -73,6 +76,7 @@ namespace SpaceShip.Core
         public virtual void OnFinishShot()
         {
         }
+
         /// <summary>
         /// call when shot enable and shot bullet ctrl already assign for shot before enable 
         /// </summary>
@@ -117,9 +121,13 @@ namespace SpaceShip.Core
     [System.Serializable]
     public abstract class BaseShotTiming<T> : IShotTimingCtrl where T : BaseShotTiming<T>, new()
     {
+        public int priorityTimingCtrl;
         protected AbilityBaseUbhShot shot;
+        /// <summary>
+        /// spawn but delay to shot
+        /// </summary>
         public float delayShot;
-        public bool isWorld;
+        public bool isWorld = true;
 
         public virtual IEnumerator OnBulletSpawn(UbhBullet bullet, int indexBullet)
         {
@@ -159,6 +167,7 @@ namespace SpaceShip.Core
             var clone = (BaseShotTiming<T>)new T();
             clone.delayShot = delayShot;
             clone.isWorld = isWorld;
+            clone.priorityTimingCtrl = priorityTimingCtrl;
             return clone;
         }
 
@@ -180,6 +189,11 @@ namespace SpaceShip.Core
             {
                 shot.ShotBullet(bullet, bulletSpeed, angle);
             }
+        }
+
+        public int GetPriority()
+        {
+            return priorityTimingCtrl;
         }
 
         private IEnumerator DelayShot(UbhBullet bullet, float bulletSpeed, float angle)

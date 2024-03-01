@@ -22,6 +22,8 @@ namespace SpaceShip.Core
         IBulletMoveCtrl Clone();
         void RegisterMoveArrived(Action onMoveArrived);
         void UnRegisterMoveArrived(Action onMoveArrived);
+        void RegisterMoveFinish(Action onCurrentMoveArrived);
+        void UnRegisterMoveFinish(Action onCurrentMoveArrived);
     }
 
     [System.Serializable]
@@ -29,6 +31,7 @@ namespace SpaceShip.Core
     {
         protected Action onStartMove;
         protected Action onArrived;
+        protected Action onFinishMove;
         protected UbhBullet bullet;
 
         protected bool IsNeedTargetPoint()
@@ -75,6 +78,25 @@ namespace SpaceShip.Core
         {
             onArrived -= _onMoveArrived;
         }
+
+        public virtual void OnArrived()
+        {
+            onArrived?.Invoke();
+            OnFinishMove();
+        }
+        public virtual void OnFinishMove()
+        {
+            onFinishMove?.Invoke();
+        }
+        public void RegisterMoveFinish(Action actionFinishMove)
+        {
+            onFinishMove += actionFinishMove;
+        }
+
+        public void UnRegisterMoveFinish(Action actionFinishMove)
+        {
+            onFinishMove -= actionFinishMove;
+        }
     }
 
 
@@ -87,22 +109,23 @@ namespace SpaceShip.Core
 
         protected ISupplyPosition SupplyPosition
         {
-            get
-            {
-                return _supplyPosition;
-            }
+            get { return _supplyPosition; }
         }
 
 
-        public override bool OnStartMove(float speed, float angle, float accelSpeed, float accelTurn, bool homing, Transform homingTarget,
-            float homingAngleSpeed, bool wave, float waveSpeed, float waveRangeSize, bool pauseAndResume, float pauseTime,
+        public override bool OnStartMove(float speed, float angle, float accelSpeed, float accelTurn, bool homing,
+            Transform homingTarget,
+            float homingAngleSpeed, bool wave, float waveSpeed, float waveRangeSize, bool pauseAndResume,
+            float pauseTime,
             float resumeTime, UbhUtil.AXIS axisMove)
         {
             if (findTarget != null)
             {
-                SetTarget(findTarget.GetLockOn(bullet.transform,true));
+                SetTarget(findTarget.GetLockOn(bullet.transform, true));
             }
-            return base.OnStartMove(speed, angle, accelSpeed, accelTurn, homing, homingTarget, homingAngleSpeed, wave, waveSpeed, waveRangeSize, pauseAndResume, pauseTime, resumeTime, axisMove);
+
+            return base.OnStartMove(speed, angle, accelSpeed, accelTurn, homing, homingTarget, homingAngleSpeed, wave,
+                waveSpeed, waveRangeSize, pauseAndResume, pauseTime, resumeTime, axisMove);
         }
 
         public override void OnEnable(UbhBullet _bullet)
@@ -121,6 +144,7 @@ namespace SpaceShip.Core
                 _supplyPosition.UnRegisterOnStopSupply(OnTargetLost);
                 _supplyPosition = null;
             }
+
             base.OnDisable();
         }
 
@@ -130,6 +154,7 @@ namespace SpaceShip.Core
             {
                 _supplyPosition.UnRegisterOnStopSupply(OnTargetLost);
             }
+
             _supplyPosition = target;
             if (_supplyPosition != null)
             {
@@ -140,6 +165,7 @@ namespace SpaceShip.Core
         protected virtual void OnArrived()
         {
             onArrived?.Invoke();
+            onFinishMove?.Invoke();
         }
 
         public override IBulletMoveCtrl Clone()
@@ -149,6 +175,6 @@ namespace SpaceShip.Core
             return clone;
         }
 
-        protected abstract void OnTargetLost();
+        public abstract void OnTargetLost();
     }
 }

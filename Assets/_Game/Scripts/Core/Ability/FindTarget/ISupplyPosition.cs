@@ -16,6 +16,7 @@ namespace SpaceShip.Core
 		bool IsHasValidPosition();
 		public void RegisterOnStopSupply(UnityAction onStopSupply);
 		public void UnRegisterOnStopSupply(UnityAction onStopSupply);
+		bool RefreshSupply();
 	}
 
 	public interface IChangeSupplyPosition : ISupplyPosition

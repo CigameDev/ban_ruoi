@@ -15,8 +15,12 @@ namespace SpaceShip.Core
 
         public bool IsMarkByChannel(int channel);
     }
-    
-    
+
+    public interface IDoMarkTarget
+    {
+        public void DoMarkTarget(object source,IMarkTarget target);
+        public void DoUnMarkTarget(object source,IMarkTarget target);
+    }
 
     [Serializable]
     public class TargetMarkInfo

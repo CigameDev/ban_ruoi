@@ -20,7 +20,7 @@ namespace SpaceShip.Core
 			return true;
 		}
 
-		protected override void OnTargetLost()
+		public override void OnTargetLost()
 		{
 			OnArrived();
 		}
