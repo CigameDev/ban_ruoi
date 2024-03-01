@@ -144,7 +144,11 @@ public abstract class UbhBaseShot : UbhMonoBehaviour, IDamager,IChangeBulletNumb
     protected virtual void OnEnable()
     {
         // CheckForAutoShotTarget();
+        
     }
+
+    
+    
 
     protected virtual void OnDisable()
     {
@@ -175,6 +179,14 @@ public abstract class UbhBaseShot : UbhMonoBehaviour, IDamager,IChangeBulletNumb
         Shot();
     }
 
+    public virtual void StopShot()
+    {
+        if (_Shooting)
+        {
+            FinishedShot();
+        }
+        StopAllCoroutines();
+    }
     public virtual void ShootAfterAim()
     {
         OnAttackAfterAim?.Invoke();

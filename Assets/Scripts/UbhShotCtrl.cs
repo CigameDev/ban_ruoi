@@ -12,9 +12,8 @@ using UnityEngine.Events;
 [AddComponentMenu("UniBulletHell/Controller/Shot Controller")]
 public class UbhShotCtrl : UbhMonoBehaviour, IDamager
 {
-    [SerializeReference]
-    public IFindTarget findTargetShot;
-    
+    [SerializeReference] public IFindTarget findTargetShot;
+
     [Serializable]
     public class ShotInfo
     {
@@ -24,8 +23,8 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
 
         public bool isEnable = true;
 
-        [ShowIf("@!isEnable")]
-        public bool contributeTimeShot;
+        [ShowIf("@!isEnable")] public bool contributeTimeShot;
+
         [ShowIf("@!isEnable && !contributeTimeShot")]
         public bool contributeTimeTotal;
     }
@@ -118,11 +117,14 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
     protected virtual void OnEnable()
     {
         LoadOwner();
+        Debug.Log($"Wave Shot {gameObject.name} OnEnable");
+        MessageDispatcher.AddListener(EventsMessages.WAVE_ENEMY_START, OnNewWaveStart);
+        MessageDispatcher.AddListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
     }
-
 
     protected virtual void OnDisable()
     {
+        Debug.Log($"Wave Shot {gameObject.name} OnDisable");
         foreach (var shot in _ShotList)
         {
             shot._ShotObj.OnBulletReady -= OnBulletReadyForShot;
@@ -130,13 +132,42 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
 
         _Shooting = false;
         StopShotRoutine();
+
+        MessageDispatcher.RemoveListener(EventsMessages.WAVE_ENEMY_START, OnNewWaveStart);
+        MessageDispatcher.RemoveListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
     }
+    private void OnWaveEnd(IMessage rmessage)
+    {
+        Debug.Log($"Wave Shot {gameObject.name} End");
+        StopShotRoutine();
+    }
+
+    private void OnNewWaveStart(IMessage rmessage)
+    {
+        Debug.Log($"Wave Shot {gameObject.name} Start");
+        StopShotRoutine();
+        foreach (var s in _ShotList)
+        {
+            if (s != null && s._ShotObj != null)
+            {
+                s._ShotObj.StopShot();
+            }
+        }
+
+
+        if (_StartOnAwake)
+        {
+            StartShotRoutine();
+        }
+
+    }
+
 
     private void OnBulletReadyForShot(UbhBullet bullet)
     {
         OnBulletReady?.Invoke(this, bullet);
     }
-    
+
     /// <summary>
     /// Call DoShot ignore _Shooting state
     /// </summary>
@@ -144,17 +175,14 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
     {
         StartCoroutine(ShotCoroutine());
     }
-    
+
     [Button]
     public virtual void StartShotRoutine()
     {
-        if(_Shooting) return;
+        if (_Shooting) return;
 
         _Shooting = true;
-        StartCoroutine(ShotCoroutine(() =>
-        {
-            _Shooting = false;
-        }));
+        StartCoroutine(ShotCoroutine(() => { _Shooting = false; }));
     }
 
     public void RestartShotCoroutine()
@@ -165,16 +193,19 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
     }
 
     public bool isTest;
+
     protected virtual IEnumerator ShotCoroutine(UnityAction onDoneShot = null)
     {
         if (isTest)
         {
             //Debug.Log($"Shot Ctrl {GetInstanceID()} Perform Shot Call");
         }
+
         if (owner == null)
         {
             SetOwner(UbhUtil.FindInParents<CharacterStatComponent>(gameObject));
         }
+
         if (_ShotList == null || _ShotList.Count <= 0)
         {
             UnityEngine.Debug.LogWarning("Cannot shot because ShotList is not set.");
@@ -206,7 +237,7 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
         {
             extraCd = 0.02f;
         }
-        
+
         // if (!enableShot || !enableDelay)
         if (!enableShot)
         {
@@ -226,8 +257,9 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
             {
                 Debug.Log($"Shot Ctrl {GetInstanceID()} Perform Shot");
             }
+
             float timeWaitAtEnd = 0f;
-            var supplyTarget = findTargetShot?.GetLockOn(transform,true);
+            var supplyTarget = findTargetShot?.GetLockOn(transform, true);
             List<ShotInfo> tmpShotInfoList = new List<ShotInfo>(_ShotList);
             int nowIndex = 0;
             var bonusAtkSpeed = GetOwner().GetStatValue(StatType.atkSpeed);
@@ -237,10 +269,13 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
                 {
                     nowIndex = UnityEngine.Random.Range(0, tmpShotInfoList.Count);
                 }
-                if (!tmpShotInfoList[nowIndex].isEnable && !tmpShotInfoList[nowIndex].contributeTimeShot && tmpShotInfoList[nowIndex].contributeTimeTotal)
+
+                if (!tmpShotInfoList[nowIndex].isEnable && !tmpShotInfoList[nowIndex].contributeTimeShot &&
+                    tmpShotInfoList[nowIndex].contributeTimeTotal)
                 {
                     timeWaitAtEnd += tmpShotInfoList[nowIndex]._AfterDelay;
                 }
+
                 if (tmpShotInfoList[nowIndex]._ShotObj != null && tmpShotInfoList[nowIndex].isEnable)
                 {
                     if (GetComponent<Animator>() != null)
@@ -260,13 +295,14 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
                     }
                     else
                     {
-                        tmpShotInfoList[nowIndex]._ShotObj.TargetLockOnInfo = supplyTarget ?? tmpShotInfoList[nowIndex]._ShotObj.TargetLockOnInfo;
+                        tmpShotInfoList[nowIndex]._ShotObj.TargetLockOnInfo =
+                            supplyTarget ?? tmpShotInfoList[nowIndex]._ShotObj.TargetLockOnInfo;
                         tmpShotInfoList[nowIndex]._ShotObj.Shot();
                         //if (isEnemy) Debug.Log($"tmpShotInfoList.Count {tmpShotInfoList.Count} {nowIndex} {allowShot}");
                     }
                 }
 
-                tmpShotInfoList[nowIndex]._ShotObj.TargetLockOnInfo = null;//clear lock on
+                tmpShotInfoList[nowIndex]._ShotObj.TargetLockOnInfo = null; //clear lock on
                 if (tmpShotInfoList[nowIndex].isEnable || tmpShotInfoList[nowIndex].contributeTimeShot)
                 {
                     // if(bonusAtkSpeed < 1)
@@ -290,7 +326,9 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
                     tmpShotInfoList.RemoveAt(nowIndex);
                     if (tmpShotInfoList.Count <= 0)
                     {
-                        if (timeWaitAtEnd > 0f) yield return new WaitForSeconds(timeWaitAtEnd - timeWaitAtEnd * bonusAtkSpeed); //wait for full time
+                        if (timeWaitAtEnd > 0f)
+                            yield return
+                                new WaitForSeconds(timeWaitAtEnd - timeWaitAtEnd * bonusAtkSpeed); //wait for full time
                         if (!_Loop)
                         {
                             break;
@@ -303,7 +341,9 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
                 {
                     if (tmpShotInfoList.Count - 1 <= nowIndex)
                     {
-                        if (timeWaitAtEnd > 0f) yield return new WaitForSeconds(timeWaitAtEnd - timeWaitAtEnd * bonusAtkSpeed);  //wait for full time
+                        if (timeWaitAtEnd > 0f)
+                            yield return
+                                new WaitForSeconds(timeWaitAtEnd - timeWaitAtEnd * bonusAtkSpeed); //wait for full time
                         if (!_Loop)
                         {
                             allowShot = false;

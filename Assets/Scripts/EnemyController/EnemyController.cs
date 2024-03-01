@@ -1390,13 +1390,46 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 
 	public Vector3 GetRadius()
 	{
-		var collider = enemyCollider;
+		var collider = GetCollider();
 		if (collider != null)
 		{
 			return collider.bounds.size;
 		}
 
 		return Vector3.zero;
+	}
+
+	public Collider2D GetCollider()
+	{
+		return enemyCollider;
+	}
+
+	public Transform centerBody;
+	public Transform CenterBody
+	{
+		get
+		{
+			if (centerBody == null)
+			{
+				if (skeletonAnimation != null)
+				{
+					centerBody = skeletonAnimation.transform;
+				}else if (enemyAnimator != null)
+				{
+					centerBody = enemyAnimator.transform;
+				}
+				else
+				{
+					centerBody = transform;
+				}
+			}
+
+			return centerBody;
+		}
+	}
+	public Vector3 GetCenter()
+	{
+		return CenterBody.position + transform.up * GetCollider().bounds.size.y/2f; //skeleton animation pivot at bottom center
 	}
 }
 

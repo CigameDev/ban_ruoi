@@ -7,6 +7,7 @@ public static class EventsMessages
     // Start is called before the first frame update
     public static string PLAY_WAVE_END = "PLAY_WAVE_END";
     public static string PLAY_WAVE_START = "PLAY_WAVE_START";
+    public static string WAVE_ENEMY_START = "WAVE_ENEMY_START"; //first enemy line up of wave ready
 
     public static string CHECK_SELECTED_ITEM_INFO = "CHECK_SELECTED_ITEM_INFO";
 
