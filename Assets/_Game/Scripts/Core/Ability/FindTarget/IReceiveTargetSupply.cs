@@ -8,6 +8,7 @@ namespace SpaceShip.Core
 	public interface IReceiveTargetSupply
 	{
 		void SetTarget(ISupplyPosition target);
+		void OnTargetLost();
 	}
 	
 }

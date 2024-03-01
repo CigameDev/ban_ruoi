@@ -35,7 +35,7 @@ namespace SpaceShip.Core
             return clone;
         }
 
-        protected override void OnTargetLost()
+        public override void OnTargetLost()
         {
         }
     }

@@ -273,4 +273,18 @@ namespace SpaceShip.Utils
             SkeletonGhost.enabled = state;
         }
     }
+
+    [FeedbackPath("Archer/MMF_RandomRotation")]
+    [System.Serializable]
+    public class MMF_RandomRotation : MMF_Feedback
+    {
+        [MMFInspectorGroup("Info", true, 16)] public float min;
+        public float max;
+        public Transform objectTransform;
+
+        protected override void CustomPlayFeedback(Vector3 position, float feedbacksIntensity = 1)
+        {
+            objectTransform.SetEulerAnglesZ(UnityEngine.Random.Range(min, max));
+        }
+    }
 }

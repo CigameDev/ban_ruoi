@@ -50,7 +50,7 @@ public class AimingController : MonoBehaviour
         {
             aimingLine.SetActive(true);
             LazyLoadAimingLineRenderer();
-            aimingLineRenderer.enabled = true;
+            if(aimingLineRenderer != null) aimingLineRenderer.enabled = true;
             aimingReflect.SetActive(false);
             animator = aimingLine.GetComponent<Animator>();
         }
@@ -78,5 +78,11 @@ public class AimingController : MonoBehaviour
         {
             reflectRenderer = aimingReflect.GetComponent<Renderer>();
         }
+    }
+
+    public void EnableAnim(bool enable)
+    {
+        if (animator == null) return;
+        animator.enabled = enable;
     }
 }

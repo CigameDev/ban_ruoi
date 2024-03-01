@@ -11,6 +11,7 @@ namespace SpaceShip.Core
     /// </summary>
     public interface IFindTarget
     {
+        bool GetCurrentTarget(out Vector3 target);
         bool GetTarget(out Vector3 target,Transform requestOwner);
         bool GetTargetTransform(out Transform targetTransform,Transform requestOwner, List<Transform> excludeList = null);
         ISupplyPosition GetLockOn(Transform requestOwner,bool reValidTarget = false);
@@ -29,6 +30,8 @@ namespace SpaceShip.Core
     [System.Serializable]
     public abstract class BaseFindTarget<T> : IFindTarget  where T : BaseFindTarget<T>,new ()
     {
+        public abstract bool GetCurrentTarget(out Vector3 target);
+
         public abstract bool GetTarget(out Vector3 target, Transform requestOwner);
 
         public abstract bool GetTargetTransform(out Transform targetTransform, Transform requestOwner,
