@@ -11,9 +11,11 @@ namespace SpaceShip.UI
 	{
 		[SerializeField] Image trunk, branch, leaf;
 		[SerializeField] Button leafButton;
+        [SerializeField] GameObject notiGameObject;
 
 		private TalentTreePanel talentTreePanel;
-        private TalentStatus talentStatus;
+        public TalentStatus talentStatus { get; set; }
+        
 
         public bool isSpecial { get; set; }
         public int id {  get; set; }
@@ -40,14 +42,22 @@ namespace SpaceShip.UI
             {
                 //Show ra popup learned =>kiem tra xem co du dieu kien de hoc khong 
 
-                
-                talentTreePanel.AddIdLearned(id);
-                DataPlayer.AddIdTalentLearned(id);
                 talentStatus = TalentStatus.Learned;
+                if(!isSpecial)
+                {
+                    DataPlayer.SetIDMaxLearnedNormal(id);
+                }    
+                DataPlayer.AddIdTalentLearned(id);
+                talentTreePanel.AddIdLearned(id);
+
+                for (int i=0;i<DataPlayer.alldata.listIDTalentLearned.Count;i++)
+                {
+                    Debug.Log("aaaaaaa " + DataPlayer.alldata.listIDTalentLearned[i]);
+                }    
                 talentTreePanel.VisualLearned(this);
                 if(!isSpecial)
                 {
-                    talentTreePanel.Unlock();
+                    talentTreePanel.UnlockItem();
                 }    
             }   
             else
@@ -83,6 +93,10 @@ namespace SpaceShip.UI
         public void SetTalentStatus(TalentStatus _status)
         {
             talentStatus = _status;
+        }    
+        public void ShowNoti(bool isShow)
+        {
+            notiGameObject.SetActive(isShow);
         }    
     }
 

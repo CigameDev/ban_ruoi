@@ -24,10 +24,11 @@ public static class DataPlayer
                 moveMode = 0,//cham vao may bay ,=0 khong can cham vao may bay
                 winAll = false,
                 wavePassed = 0,
-                totalGold=0,
-                skillPoint =100,
-                evolutionPoint =100,
-                idTalentUnlocked =0,
+                totalGold = 0,
+                skillPoint = 100,
+                evolutionPoint = 100,
+                idTalentUnlocked = 0,
+                maxIDLearnedNormal = -1,
                 listIDTalentLearned = new(),
         };
             SaveData();
@@ -129,6 +130,12 @@ public static class DataPlayer
         alldata.listIDTalentLearned.Add(value);
         SaveData();
     }
+    public static void SetIDMaxLearnedNormal(int value)
+    {
+        if (value < alldata.maxIDLearnedNormal) return;
+        alldata.maxIDLearnedNormal = value;
+        SaveData();
+    }
 }
 
 public class AllData
@@ -147,5 +154,7 @@ public class AllData
     public int skillPoint;
     public int evolutionPoint;
     public int idTalentUnlocked;
+    public int maxIDLearnedNormal;
     public List<int> listIDTalentLearned;
+
 }

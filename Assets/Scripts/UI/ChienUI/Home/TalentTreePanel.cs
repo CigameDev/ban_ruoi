@@ -8,16 +8,15 @@ using UnityEngine.UI;
 
 public class TalentTreePanel : ViewBase
 {
-    [SerializeField] GameObject locked_N_Skill, unlocked_N_Skill, owned_N_Skill;
-    [SerializeField] GameObject locked_S_Skill, unlocked_S_Skill, owned_S_Skill;
+    [SerializeField] GameObject normal_Skill;
+    [SerializeField] GameObject special_Skill;
     [SerializeField] Transform content;
     [SerializeField] ListTalentItemSO listTalentItemSO;
     [SerializeField] Sprite[] arrSpriteUnlocked;
     [SerializeField] Sprite[] arrSpriteLearned;
 
-
-
-    private int idUnlocked = 0;
+    private int idMaxLearnedNormal;
+    private int idUnlocked ;
     private int totalLevel;
     private ScrollRect scrollRect;
     private List<TalentTreeItem> listTalentItems = new();
@@ -31,7 +30,7 @@ public class TalentTreePanel : ViewBase
         totalLevel = listTalentItemSO.listTalentItem.Count;
         idUnlocked = DataPlayer.alldata.idTalentUnlocked;
         listLearned = DataPlayer.alldata.listIDTalentLearned;
-       
+
         for(int i=0;i< DataPlayer.alldata.listIDTalentLearned.Count;i++)
         {
             Debug.Log("haha " + DataPlayer.alldata.listIDTalentLearned[i]);
@@ -52,73 +51,50 @@ public class TalentTreePanel : ViewBase
 
     private void SpawnItem()
     {
-        for (int i = listTalentItemSO.listTalentItem.Count -1;i>=0;i--)
+        for (int i = listTalentItemSO.listTalentItem.Count - 1; i >= 0; i--)
         {
             GameObject gameObject;
             bool isSpecial = false;
             TalentStatus talentStatus = TalentStatus.Locked;
-            if (listTalentItemSO.listTalentItem[i].id > idUnlocked)
+
+            if (listTalentItemSO.listTalentItem[i].isSpecial)
             {
-                //Locked
-                if (listTalentItemSO.listTalentItem[i].isSpecial)
-                {
-                    gameObject = Instantiate(locked_S_Skill, content);
-                    isSpecial = true;
-                }    
-                else
-                {
-                    gameObject = Instantiate(locked_N_Skill, content);
-                }
-            }    
-            else if(listTalentItemSO.listTalentItem[i].id == idUnlocked)
-            {
-                //Unlocked
-                talentStatus = TalentStatus.Unlocked;
-                if (listTalentItemSO.listTalentItem[i].isSpecial)
-                {
-                    gameObject = Instantiate(unlocked_S_Skill, content);
-                    isSpecial= true;
-                }
-                else
-                {
-                    gameObject = Instantiate(unlocked_N_Skill, content);
-                }
-            }    
+                gameObject = Instantiate(special_Skill, content);
+                isSpecial = true;
+            }
             else
             {
-                
-                if (listTalentItemSO.listTalentItem[i].isSpecial)
+                gameObject = Instantiate(normal_Skill, content);
+            }
+
+            TalentTreeItem _item = gameObject.GetComponent<TalentTreeItem>();
+            listTalentItems.Insert(0, _item);
+            _item.id = i;
+            _item.isSpecial = isSpecial;
+            if (i <= idUnlocked)
+            {
+                if (listLearned.Contains(i))
                 {
-                    isSpecial = true;
-                    
-                    if(listLearned.Contains(i))
-                    {
-                        //neu nam trong list da hoc
-                        talentStatus = TalentStatus.Learned;
-                        gameObject = Instantiate(owned_S_Skill, content);
-
-                    }
-                    else
-                    {
-                        //moi chi mo khoa chu chua hoc
-                        talentStatus = TalentStatus.Unlocked;
-                        gameObject = Instantiate(unlocked_S_Skill, content);
-
-                    }
+                    talentStatus = TalentStatus.Learned;
                 }
                 else
                 {
-                    gameObject = Instantiate(owned_N_Skill, content);
+                    talentStatus = TalentStatus.Unlocked;
                 }
-            }    
 
-            TalentTreeItem _item = gameObject.GetComponent<TalentTreeItem>();
-            _item.id = i;
-            _item.isSpecial = isSpecial;
+            }    
+           
             _item.SetTalentStatus(talentStatus);
-            listTalentItems.Insert(0, _item);
-        }
-        
+            if(talentStatus == TalentStatus.Unlocked)
+            {
+                VisualUnlocked(_item);
+            }   
+            else if(talentStatus==TalentStatus.Learned)
+            {
+                VisualLearned(_item);
+            }    
+           
+        }    
     }    
 
     public void AddIdLearned(int id)
@@ -131,27 +107,46 @@ public class TalentTreePanel : ViewBase
         item.SetTrunkSprite(arrSpriteLearned[0]);
         item.SetBranchSprite(arrSpriteLearned[1]);
         item.SetLeafSprite(arrSpriteLearned[2]);
+        item.ShowNoti(false);
     }
     public void VisualUnlocked(TalentTreeItem item)
     {
-        item.SetTrunkSprite(arrSpriteUnlocked[0]);
-        item.SetBranchSprite(arrSpriteUnlocked[1]);
-        item.SetLeafSprite(arrSpriteUnlocked[2]);
+        item.SetTrunkSprite(arrSpriteLearned[0]);
+        item.SetBranchSprite(arrSpriteLearned[1]);
+        item.ShowNoti(true);
     }
 
-    public void Unlock()
+    public void UnlockItem()
     {
         if (idUnlocked >= totalLevel - 1) return;
-        for(int i = idUnlocked +1; i < totalLevel;i++)
+
+        for (int i = idUnlocked - 1; i >= 0; i--)
         {
-            VisualUnlocked(listTalentItems[i]);
-            listTalentItems[i].SetTalentStatus(TalentStatus.Unlocked);
-            if (listTalentItems[i].isSpecial ==false)
+            if (listTalentItems[i].isSpecial && listTalentItems[i].talentStatus == TalentStatus.Locked)
             {
+                VisualUnlocked(listTalentItems[i]);
+                listTalentItems[i].SetTalentStatus(TalentStatus.Unlocked);
+            }
+        }
+
+        for (int i = idUnlocked + 1;i<totalLevel;i++)
+        {
+            if (listTalentItems[i].isSpecial == false && listTalentItems[i].talentStatus == TalentStatus.Locked)
+            {
+                VisualUnlocked(listTalentItems[i]);
+                listTalentItems[i].SetTalentStatus(TalentStatus.Unlocked);
                 idUnlocked = i;
                 DataPlayer.SetIdTalentUnlocked(idUnlocked);
-                return;
+                break;
             }
-        }    
+        }
+
+        if (listTalentItems[listTalentItems.Count -1].talentStatus == TalentStatus.Learned)
+        {
+            idUnlocked = totalLevel - 1;
+            DataPlayer.SetIdTalentUnlocked(idUnlocked);
+        }
     }    
+
+    
 }
