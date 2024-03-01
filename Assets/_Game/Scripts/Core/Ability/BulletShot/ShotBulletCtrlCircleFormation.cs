@@ -19,10 +19,10 @@ namespace SpaceShip.Core
         [ShowIf("@!randomAngle")] [Range(0f, 360f)]
         public float _CenterAngle = 180f;
 
-        [Range(0f, 360f)] [ShowIf("@!evenDistribute")] [ShowIf("@!randomAngle")]
-        public float _BetweenAngle = 10f;
-
         [ShowIf("@!randomAngle")] public bool evenDistribute;
+
+        [Range(0f, 360f)] [ShowIf("@!evenDistribute && !randomAngle")]
+        public float _BetweenAngle = 10f;
 
         public override IEnumerator OnBulletSpawn(UbhBullet bullet, int indexBullet)
         {
