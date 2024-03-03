@@ -24,6 +24,11 @@ public abstract class UbhBaseShot : UbhMonoBehaviour, IDamager,IChangeBulletNumb
 
     public float _BulletSpeed = 2f;
 
+    public float BulletSpeed
+    {
+        get => _BulletSpeed;
+        set => _BulletSpeed = value;
+    }
     public float _AccelerationSpeed;
 
     public float _AccelerationTurn;

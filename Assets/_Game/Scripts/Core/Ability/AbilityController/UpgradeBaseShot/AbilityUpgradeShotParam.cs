@@ -47,6 +47,10 @@ namespace SpaceShip.Core
                     {
                         _originValue.Add(originValue);
                         _baseShots.Add(shot._ShotObj);
+                        foreach (var updateData in shot._ShotObj.GetComponentsInChildren<IUpdateData>())
+                        {
+                            updateData.UpdateData();
+                        }
                     }
                 }
             }
@@ -58,6 +62,7 @@ namespace SpaceShip.Core
             {
                 var shot = _baseShots[i];
                 var originValue = _originValue[i];
+                
                 switch (shotParam)
                 {
                     case ShotParam.ThunderDuration:
@@ -68,6 +73,11 @@ namespace SpaceShip.Core
                         break;
                     default:
                         return;
+                }
+                
+                foreach (var updateData in shot.GetComponentsInChildren<IUpdateData>())
+                {
+                    updateData.UpdateData();
                 }
             }
         }
