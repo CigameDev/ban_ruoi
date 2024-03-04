@@ -9,11 +9,12 @@ namespace SpaceShip.UI
 	
 	public class TalentTreeItem : MonoBehaviour
 	{
-		[SerializeField] Image trunk, branch, leaf;
+		[SerializeField] Image trunk, branch, leaf,icon;
 		[SerializeField] Button leafButton;
         [SerializeField] GameObject notiGameObject;
-
+        [SerializeField] PopupBase unlockedPopup, lockedPopup, learnedPopup;
 		private TalentTreePanel talentTreePanel;
+        private bool show = true;
         public TalentStatus talentStatus { get; set; }
         
 
@@ -33,39 +34,67 @@ namespace SpaceShip.UI
         private void OnClickLeafButton()
         {
             Debug.Log($"Id :{id},Special Skill :{isSpecial} ,Status :{talentStatus}");
-            
-            if(talentStatus == TalentStatus.Locked)
+            Debug.Log("Leaf button");
+            if (talentTreePanel.curPopupBase != null && talentTreePanel.curPopupBase.gameObject.activeInHierarchy)
             {
-                //Show ra popup chua du dieu kien de hoc
-            }   
+                talentTreePanel.curPopupBase.Close();
+                talentTreePanel.curPopupBase = null;
+            }
+
+            if (talentStatus == TalentStatus.Locked)
+            {
+               
+               
+                if (!lockedPopup.gameObject.activeInHierarchy)
+                {
+                    lockedPopup.Open();
+                    talentTreePanel.curPopupBase = lockedPopup;
+                }
+            }
             else if(talentStatus == TalentStatus.Unlocked)
             {
-                //Show ra popup learned =>kiem tra xem co du dieu kien de hoc khong 
 
-                talentStatus = TalentStatus.Learned;
-                if(!isSpecial)
+               
+                if (!unlockedPopup.gameObject.activeInHierarchy)
                 {
-                    DataPlayer.SetIDMaxLearnedNormal(id);
-                }    
-                DataPlayer.AddIdTalentLearned(id);
-                talentTreePanel.AddIdLearned(id);
-
-                for (int i=0;i<DataPlayer.alldata.listIDTalentLearned.Count;i++)
-                {
-                    Debug.Log("aaaaaaa " + DataPlayer.alldata.listIDTalentLearned[i]);
-                }    
-                talentTreePanel.VisualLearned(this);
-                if(!isSpecial)
-                {
-                    talentTreePanel.UnlockItem();
-                }    
-            }   
+                    unlockedPopup.Open();
+                    talentTreePanel.curPopupBase = unlockedPopup;
+                }
+            }
             else
             {
-                //Show ra popup da hoc
-            }    
-        }
+               
+                if (!learnedPopup.gameObject.activeInHierarchy)
+                {
+                    learnedPopup.Open();
+                    talentTreePanel.curPopupBase = learnedPopup;
+                }    
 
+            }
+        }
+        public void ClickLearnButton()
+        {
+            talentTreePanel.curPopupBase?.Close();
+            talentTreePanel.curPopupBase = null;
+            talentStatus = TalentStatus.Learned;
+            if (!isSpecial)
+            {
+                DataPlayer.SetIDMaxLearnedNormal(id);
+            }
+            DataPlayer.AddIdTalentLearned(id);
+            talentTreePanel.AddIdLearned(id);
+
+            for (int i = 0; i < DataPlayer.alldata.listIDTalentLearned.Count; i++)
+            {
+                Debug.Log("aaaaaaa " + DataPlayer.alldata.listIDTalentLearned[i]);
+            }
+            talentTreePanel.VisualLearned(this);
+            if (!isSpecial)
+            {
+                talentTreePanel.UnlockItem();
+            }
+
+        }    
         private void OnDestroy()
         {
             leafButton.onClick.RemoveListener(OnClickLeafButton);
@@ -89,6 +118,17 @@ namespace SpaceShip.UI
             leaf.sprite = _leaf;
         }
 
+        public void SetIconSprite(Sprite _icon = null)
+        {
+            icon.sprite = _icon;
+        }
+        public void SetMaterial(Material _material = null)
+        {
+            if(icon != null)
+            {
+                icon.material = _material;
+            }    
+        }    
 
         public void SetTalentStatus(TalentStatus _status)
         {

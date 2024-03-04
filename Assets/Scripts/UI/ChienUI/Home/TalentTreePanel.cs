@@ -3,10 +3,13 @@ using SpaceShip.SO_Data;
 using SpaceShip.UI;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class TalentTreePanel : ViewBase
+public class TalentTreePanel : ViewBase, IPointerClickHandler
 {
     [SerializeField] GameObject normal_Skill;
     [SerializeField] GameObject special_Skill;
@@ -14,23 +17,29 @@ public class TalentTreePanel : ViewBase
     [SerializeField] ListTalentItemSO listTalentItemSO;
     [SerializeField] Sprite[] arrSpriteUnlocked;
     [SerializeField] Sprite[] arrSpriteLearned;
+    [SerializeField] Material greyScaleMaterial;
+    [SerializeField] TextMeshProUGUI skillPointText, evolutionPointText;
 
-    private int idMaxLearnedNormal;
+    private int lastIDLearnedNormal;
     private int idUnlocked ;
     private int totalLevel;
     private ScrollRect scrollRect;
     private List<TalentTreeItem> listTalentItems = new();
 
 
-    public List<int> listLearned { get; set; } = new();
+    public List<int> listIDLearned { get; set; } = new();
+    [HideInInspector] public PopupBase curPopupBase;
+    [HideInInspector] int skillPoint, evolutionPoint;
 
     protected override void Awake()
     {
         scrollRect = GetComponentInChildren<ScrollRect>();
         totalLevel = listTalentItemSO.listTalentItem.Count;
         idUnlocked = DataPlayer.alldata.idTalentUnlocked;
-        listLearned = DataPlayer.alldata.listIDTalentLearned;
-
+        listIDLearned = DataPlayer.alldata.listIDTalentLearned;
+        lastIDLearnedNormal = DataPlayer.alldata.lastIDLearnedNormal;
+        skillPoint = DataPlayer.alldata.skillPoint;
+        evolutionPoint = DataPlayer.alldata.evolutionPoint;
         for(int i=0;i< DataPlayer.alldata.listIDTalentLearned.Count;i++)
         {
             Debug.Log("haha " + DataPlayer.alldata.listIDTalentLearned[i]);
@@ -39,7 +48,10 @@ public class TalentTreePanel : ViewBase
 
     private void OnEnable()
     {
-       
+        skillPoint = DataPlayer.alldata.skillPoint;
+        evolutionPoint = DataPlayer.alldata.evolutionPoint;
+        SetSkillPointText(skillPoint);
+        SetEvolutionpointText(evolutionPoint);
     }
 
     private void Start()
@@ -48,7 +60,8 @@ public class TalentTreePanel : ViewBase
 
         scrollRect.normalizedPosition = new Vector2(0.5f, idUnlocked*1.0f/10);
     }
-
+   
+   
     private void SpawnItem()
     {
         for (int i = listTalentItemSO.listTalentItem.Count - 1; i >= 0; i--)
@@ -71,17 +84,33 @@ public class TalentTreePanel : ViewBase
             listTalentItems.Insert(0, _item);
             _item.id = i;
             _item.isSpecial = isSpecial;
-            if (i <= idUnlocked)
+            if (i < idUnlocked)
             {
-                if (listLearned.Contains(i))
+                if (listIDLearned.Contains(i))
                 {
                     talentStatus = TalentStatus.Learned;
                 }
                 else
                 {
-                    talentStatus = TalentStatus.Unlocked;
+                    if(i< lastIDLearnedNormal)
+                    {
+                        talentStatus = TalentStatus.Unlocked;
+                        VisualTrunkWhite(_item);
+                    }
+                    else
+                    {
+                        talentStatus = TalentStatus.Locked;
+                    }
                 }
 
+            }    
+            else if(i == idUnlocked)
+            {
+                talentStatus = TalentStatus.Unlocked;
+            }
+            else
+            {
+                talentStatus = TalentStatus.Locked;
             }    
            
             _item.SetTalentStatus(talentStatus);
@@ -93,14 +122,24 @@ public class TalentTreePanel : ViewBase
             {
                 VisualLearned(_item);
             }    
+            else
+            {
+                VisualLocked(_item);
+            }    
            
         }    
     }    
 
     public void AddIdLearned(int id)
     {
-        if (listLearned.Contains(id)) return;
-        listLearned.Add(id);
+        if (listIDLearned.Contains(id)) return;
+        listIDLearned.Add(id);
+    }    
+
+    public void VisualTrunkWhite(TalentTreeItem item)
+    {
+        item.SetTrunkSprite(arrSpriteLearned[0]);
+        item.SetBranchSprite(arrSpriteLearned[1]);
     }    
     public void VisualLearned(TalentTreeItem item)
     {
@@ -108,23 +147,30 @@ public class TalentTreePanel : ViewBase
         item.SetBranchSprite(arrSpriteLearned[1]);
         item.SetLeafSprite(arrSpriteLearned[2]);
         item.ShowNoti(false);
+        item.SetMaterial();
+        
     }
     public void VisualUnlocked(TalentTreeItem item)
     {
-        item.SetTrunkSprite(arrSpriteLearned[0]);
-        item.SetBranchSprite(arrSpriteLearned[1]);
         item.ShowNoti(true);
+        item.SetMaterial(greyScaleMaterial);
     }
 
+    public void VisualLocked(TalentTreeItem item)
+    {
+        item.SetMaterial(greyScaleMaterial);
+
+    }
     public void UnlockItem()
     {
-        if (idUnlocked >= totalLevel - 1) return;
+        if (idUnlocked >= totalLevel) return;
 
         for (int i = idUnlocked - 1; i >= 0; i--)
         {
             if (listTalentItems[i].isSpecial && listTalentItems[i].talentStatus == TalentStatus.Locked)
             {
                 VisualUnlocked(listTalentItems[i]);
+                VisualTrunkWhite(listTalentItems[i]);
                 listTalentItems[i].SetTalentStatus(TalentStatus.Unlocked);
             }
         }
@@ -143,10 +189,28 @@ public class TalentTreePanel : ViewBase
 
         if (listTalentItems[listTalentItems.Count -1].talentStatus == TalentStatus.Learned)
         {
-            idUnlocked = totalLevel - 1;
+            idUnlocked = totalLevel ;//ngoai pham vi 
             DataPlayer.SetIdTalentUnlocked(idUnlocked);
         }
+    }
+
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        if (curPopupBase != null)
+        {
+            curPopupBase.Close();
+            curPopupBase = null;
+            Debug.Log("22222222222");
+        }
+    }
+
+    public void SetSkillPointText(int value)
+    {
+        skillPointText.text = value.ToString();
     }    
 
-    
+    public void SetEvolutionpointText(int value)
+    {
+        evolutionPointText.text = value.ToString();
+    }    
 }

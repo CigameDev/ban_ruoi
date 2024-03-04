@@ -28,7 +28,7 @@ public static class DataPlayer
                 skillPoint = 100,
                 evolutionPoint = 100,
                 idTalentUnlocked = 0,
-                maxIDLearnedNormal = -1,
+                lastIDLearnedNormal = -1,
                 listIDTalentLearned = new(),
         };
             SaveData();
@@ -132,8 +132,8 @@ public static class DataPlayer
     }
     public static void SetIDMaxLearnedNormal(int value)
     {
-        if (value < alldata.maxIDLearnedNormal) return;
-        alldata.maxIDLearnedNormal = value;
+        if (value < alldata.lastIDLearnedNormal) return;
+        alldata.lastIDLearnedNormal = value;
         SaveData();
     }
 }
@@ -154,7 +154,7 @@ public class AllData
     public int skillPoint;
     public int evolutionPoint;
     public int idTalentUnlocked;
-    public int maxIDLearnedNormal;
+    public int lastIDLearnedNormal;
     public List<int> listIDTalentLearned;
 
 }

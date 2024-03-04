@@ -35,7 +35,9 @@ public class PopupBase : MonoBehaviour
                 break;
             case EntryMode.ZOOM:
                 gameObject.SetActive(true);
+
                 popup.transform.localScale = Vector3.zero;
+
                 twOpen = popup.DOScale(Vector3.one * 1.2f, 0.1f).OnComplete(() =>
                 {
                     popup.DOScale(Vector3.one, 0.1f).OnComplete(() =>
