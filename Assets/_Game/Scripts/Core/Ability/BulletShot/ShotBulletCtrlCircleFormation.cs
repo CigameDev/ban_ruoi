@@ -8,16 +8,21 @@ namespace SpaceShip.Core
     [System.Serializable]
     public class ShotBulletCtrlCircleFormation : BaseShotTiming<ShotBulletCtrlCircleFormation>
     {
-        [Range(0f, 360f)] public float _CenterAngle = 180f;
-
-        [Range(0f, 360f)] [ShowIf("@!evenDistribute")]
-        public float _BetweenAngle = 10f;
-
         public float _NextLineDelay = 0f;
-
-        public bool evenDistribute;
         public float offset;
         public bool alignDirection;
+        public bool randomAngle;
+        [ShowIf("@randomAngle")] public float randomMinAngle = 0f;
+        [ShowIf("@randomAngle")] public float randomMaxAngle = 360f;
+
+
+        [ShowIf("@!randomAngle")] [Range(0f, 360f)]
+        public float _CenterAngle = 180f;
+
+        [ShowIf("@!randomAngle")] public bool evenDistribute;
+
+        [Range(0f, 360f)] [ShowIf("@!evenDistribute && !randomAngle")]
+        public float _BetweenAngle = 10f;
 
         public override IEnumerator OnBulletSpawn(UbhBullet bullet, int indexBullet)
         {
@@ -28,17 +33,26 @@ namespace SpaceShip.Core
 
             bullet.transform.rotation = alignDirection ? shot.transform.rotation * dir : shot.transform.rotation;
 
-            
+
             yield return new WaitForSeconds(_NextLineDelay);
         }
 
         public Quaternion GetQuaternionBullet(int indexBullet)
         {
-            var angleBetween = evenDistribute ? (360f / shot._BulletNum) : _BetweenAngle;
-            float baseAngle = (shot._BulletNum % 2 != 0) ? _CenterAngle : (_CenterAngle - angleBetween / 2f);
-            return Quaternion.Euler(0,0,
-                (indexBullet % 2 != 0) ? (baseAngle + angleBetween * Mathf.Ceil((float)indexBullet / 2f)) : (baseAngle - angleBetween * (float)indexBullet / 2f)
+            if (!randomAngle)
+            {
+                var angleBetween = evenDistribute ? (360f / shot._BulletNum) : _BetweenAngle;
+                float baseAngle = (shot._BulletNum % 2 != 0) ? _CenterAngle : (_CenterAngle - angleBetween / 2f);
+                return Quaternion.Euler(0, 0,
+                    (indexBullet % 2 != 0)
+                        ? (baseAngle + angleBetween * Mathf.Ceil((float)indexBullet / 2f))
+                        : (baseAngle - angleBetween * (float)indexBullet / 2f)
                 );
+            }
+            else
+            {
+                return Quaternion.Euler(0f, 0f, Random.Range(randomMinAngle, randomMaxAngle));
+            }
         }
 
         public override bool IsCoroutineSpawn()
@@ -61,6 +75,9 @@ namespace SpaceShip.Core
             clone.evenDistribute = evenDistribute;
             clone.offset = offset;
             clone.alignDirection = alignDirection;
+            clone.randomAngle = randomAngle;
+            clone.randomMinAngle = randomMinAngle;
+            clone.randomMaxAngle = randomMaxAngle;
             return clone;
         }
     }

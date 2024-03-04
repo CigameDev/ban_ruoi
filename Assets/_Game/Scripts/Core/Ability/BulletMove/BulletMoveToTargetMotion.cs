@@ -24,6 +24,8 @@ namespace SpaceShip.Core
         private Coroutine ieMove;
         private float _currentSpeed;
         private bool _requiredTarget;
+        [ShowIf("@continueOnArrived")]
+        public bool stopOnArrived;
 
         public override bool OnStartMove(float speed, float angle, float accelSpeed, float accelTurn, bool homing,
             Transform homingTarget,
@@ -67,6 +69,11 @@ namespace SpaceShip.Core
                     continueTravel = true;
                 }
             }
+            else if(ieMove ==  null)
+            {
+                onStartMove?.Invoke();
+                MoveToTarget();
+            }
         }
 
         private IEnumerator DelayMoveToTarget()
@@ -88,12 +95,17 @@ namespace SpaceShip.Core
 
         protected override void OnArrived()
         {
+
+            onArrived?.Invoke();
+        }
+
+        public override void OnFinishMove()
+        {
             if (SupplyPosition is IChangeSupplyPosition changeSupplyPosition)
             {
                 changeSupplyPosition.UnRegisterOnChangeSupply(OnChangeSupplyPosition);
             }
-
-            onArrived?.Invoke();
+            base.OnFinishMove();
         }
 
         private void MoveToTarget()
@@ -185,6 +197,11 @@ namespace SpaceShip.Core
                     {
                         targetPoint = SupplyPosition.GetPosition();
                     }
+                    else if (stopOnArrived)
+                    {
+                        ieMove = null;
+                        yield break;
+                    }
                     else
                     {
                         continueTravel = true;
@@ -216,6 +233,7 @@ namespace SpaceShip.Core
             clone.continueOnArrived = continueOnArrived;
             clone.refreshOnArrived = refreshOnArrived;
             clone.stopRotateWhenSuccess = stopRotateWhenSuccess;
+            clone.stopOnArrived = stopOnArrived;
             return clone;
         }
 
