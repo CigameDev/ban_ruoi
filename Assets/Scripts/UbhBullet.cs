@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Ilumisoft.VisualStateMachine;
+using MEC;
 using Sirenix.OdinInspector;
 using SpaceShip.Core;
 using UnityEngine;
@@ -126,6 +127,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
     public TrailRenderer[] trails;
     public event Action bulletStartMove;
     private bool _isEnable;
+
     protected void OnEnable()
     {
         _isEnable = true;
@@ -141,6 +143,15 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
 
     protected virtual void OnDisable()
     {
+        if (owner != null)
+        {
+            owner.UnRegisterOnEndLife(RecycleByOwnerEndLife);
+        }
+
+        Timing.CallDelayed(0f, Segment.EndOfFrame, () =>
+        {
+            UbhSingletonMonoBehavior<UbhObjectPool>.Instance.TryReparent(gameObject);
+        });
         _isEnable = false;
         StopIEDotDamage();
         RaiseCustomEvent("endLife");
@@ -155,7 +166,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
         ResetState();
     }
 
-    
+
     private void LoadOwner()
     {
         if (owner == null)

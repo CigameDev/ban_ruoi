@@ -39,7 +39,8 @@ namespace SpaceShip.Core
 
         protected IEnumerator ShotCoroutine()
         {
-            if (_BulletNum <= 0 || _BulletSpeed <= 0f)
+            // if (_BulletNum <= 0 || _BulletSpeed <= 0f)
+            if (_BulletNum <= 0)
             {
                 UnityEngine.Debug.LogWarning("Cannot shot because BulletNum or BulletSpeed is not set.");
             }

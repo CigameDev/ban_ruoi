@@ -173,6 +173,7 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
     /// </summary>
     public void DoShot()
     {
+        if(!gameObject.activeInHierarchy)return;
         StartCoroutine(ShotCoroutine());
     }
 
@@ -182,6 +183,7 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
         if (_Shooting) return;
 
         _Shooting = true;
+        if(!gameObject.activeInHierarchy)return;
         StartCoroutine(ShotCoroutine(() => { _Shooting = false; }));
     }
 

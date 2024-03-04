@@ -60,7 +60,7 @@ public class UbhObjectPool : UbhSingletonMonoBehavior<UbhObjectPool>
 		else
 		{
 			go.SetActive(value: false);
-			go.transform.SetParent(transform);
+			TryReparent(go);
 		}
 	}
 
@@ -97,6 +97,14 @@ public class UbhObjectPool : UbhSingletonMonoBehavior<UbhObjectPool>
 					ReleaseGameObject(gameObject, destroy);
 				}
 			}
+		}
+	}
+
+	public void TryReparent(GameObject go)
+	{
+		if (go.transform.parent != transform)
+		{
+			go.transform.SetParent(transform);
 		}
 	}
 }
