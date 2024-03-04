@@ -848,7 +848,6 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
     
     public void PowerUpAtkPartern(int abilityId)
     {
-        return;
         var selectedAbility = selectedAbilities.FirstOrDefault(x => x.id == abilityId);
         if (abilityId == 1 && selectedAbility != null)
         {
