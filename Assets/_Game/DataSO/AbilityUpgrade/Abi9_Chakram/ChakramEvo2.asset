@@ -15,22 +15,24 @@ MonoBehaviour:
   id: 3
   imageSprite: {fileID: 21300000, guid: 0c3758bc5d0aa984b987497ebd3e65e5, type: 3}
   upgradeControllers:
-  - rid: 5379551049294807042
+  - rid: 6567690381489864706
   abilityName: ChakramEvo2
   nameCodeI2: ChakramEvo2
-  description: "Charkram t\u1EA1o ra v\u1EC7t l\u1EEDa"
+  description: Increase Speed
   abilitiParams: []
   references:
     version: 2
     RefIds:
-    - rid: 5379551049294807042
-      type: {class: AbilityUpgradeBulletBehavior, ns: SpaceShip.Core, asm: Assembly-CSharp}
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 6567690381489864706
+      type: {class: AbilityUpgradeShotParam, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         priority: 0
-        bulletBehavior:
-          rid: 5379551049294807043
-    - rid: 5379551049294807043
-      type: {class: BulletBehaviorAttachSubPart, ns: SpaceShip.Core , asm: Assembly-CSharp}
-      data:
-        autoDestroy: 1
-        subPartPrefab: {fileID: 7462663806253160014, guid: 091740f3387545f4785514d3f1c61e40, type: 3}
+        conditionUpgrade:
+          rid: -2
+        valueModified:
+          priority: 0
+          value: 5
+          modifiedType: 1
+        shotParam: 1

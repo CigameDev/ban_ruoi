@@ -30,6 +30,11 @@ namespace SpaceShip.Core
 
 		private IEnumerator WaitTimeStay()
 		{
+			if (timeStay <= 0)
+			{
+				OnArrived();
+				yield break;
+			}
 			yield return new WaitForSeconds(timeStay);
 			OnArrived();
 		}

@@ -28,5 +28,7 @@ namespace SpaceShip.Core
 	public interface IArea
 	{
 		Vector3 GetRadius();
+		Vector3 GetCenter();
+		Collider2D GetCollider();
 	}
 }

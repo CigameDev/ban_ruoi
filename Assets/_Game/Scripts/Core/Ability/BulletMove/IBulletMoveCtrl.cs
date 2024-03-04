@@ -24,6 +24,8 @@ namespace SpaceShip.Core
         void UnRegisterMoveArrived(Action onMoveArrived);
         void RegisterMoveFinish(Action onCurrentMoveArrived);
         void UnRegisterMoveFinish(Action onCurrentMoveArrived);
+        void RegisterStartMove(Action onStartMove);
+        void UnRegisterStartMove(Action onStartMove);
     }
 
     [System.Serializable]
@@ -32,7 +34,8 @@ namespace SpaceShip.Core
         protected Action onStartMove;
         protected Action onArrived;
         protected Action onFinishMove;
-        protected UbhBullet bullet;
+        [HideInInspector]
+        public UbhBullet bullet;
 
         protected bool IsNeedTargetPoint()
         {
@@ -58,7 +61,7 @@ namespace SpaceShip.Core
             return true;
         }
 
-        protected void CancelOriginBulletMove()
+        public void CancelOriginBulletMove()
         {
             bullet.StopMove();
         }
@@ -97,6 +100,16 @@ namespace SpaceShip.Core
         {
             onFinishMove -= actionFinishMove;
         }
+
+        public void RegisterStartMove(Action action)
+        {
+            onStartMove += action;
+        }
+
+        public void UnRegisterStartMove(Action action)
+        {
+            onStartMove -= action;
+        }
     }
 
 
@@ -107,7 +120,7 @@ namespace SpaceShip.Core
         [SerializeReference] public IFindTarget findTarget;
         protected ISupplyPosition _supplyPosition;
 
-        protected ISupplyPosition SupplyPosition
+        public ISupplyPosition SupplyPosition
         {
             get { return _supplyPosition; }
         }

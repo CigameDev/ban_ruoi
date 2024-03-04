@@ -4272,12 +4272,15 @@ MonoBehaviour:
         priorityTimingCtrl: 0
         delayShot: 0
         isWorld: 1
-        _CenterAngle: 0
-        _BetweenAngle: 0
         _NextLineDelay: 0
-        evenDistribute: 1
         offset: 0
         alignDirection: 1
+        randomAngle: 0
+        randomMinAngle: 0
+        randomMaxAngle: 360
+        _CenterAngle: 0
+        evenDistribute: 1
+        _BetweenAngle: 0
 --- !u!1 &4628196461590658817
 GameObject:
   m_ObjectHideFlags: 0
@@ -48136,6 +48139,10 @@ PrefabInstance:
     - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
       propertyPath: managedReferences[6567690330734854152]
       value: Assembly-CSharp SpaceShip.Core.BulletMoveToTarget
+      objectReference: {fileID: 0}
+    - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
+      propertyPath: managedReferences[6567690330734854152].bullet
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
       propertyPath: managedReferences[6567690330734854149].easeMove
