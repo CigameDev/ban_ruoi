@@ -1,3 +1,4 @@
+using System;
 using SpaceShip.Core;
 using System.Collections;
 using System.Collections.Generic;
@@ -34,5 +35,10 @@ public class BaseWeaponEffect : MonoBehaviour, IDamager
     public CharacterStatComponent GetOwner()
     {
         return owner;
+    }
+
+    private void Update()
+    {
+        
     }
 }

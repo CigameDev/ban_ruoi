@@ -10,6 +10,8 @@ namespace SpaceShip.Core
 	public class BulletBehaviorChangeState : BaseBulletBehavior<BulletBehaviorChangeState>
 	{
 	    public string state;
+	    public string stateExit;
+	    public bool useTrigger = false;
 	    private string _prevState;
 	    private StateMachine _stateMachine;
 	
@@ -22,18 +24,26 @@ namespace SpaceShip.Core
 	
 	    protected override void OnActive()
 	    {
-	        if (!string.IsNullOrWhiteSpace(state))
-	        {
-	            _stateMachine.ForceEnterState(state);
-	        }
+		    if (useTrigger) _stateMachine.TriggerByLabel(state);
+		    else
+		    {
+			    Debug.Log($"bullet {_bullet.GetInstanceID()} change state {state}");
+			    _stateMachine.ForceEnterState(state);
+		    }
 	    }
 	
 	    protected override void OnDeActive()
 	    {
-	        if (!string.IsNullOrWhiteSpace(_prevState))
-	        {
-	            _stateMachine.ForceEnterState(_prevState);
-	        }
+		    var stateUse = string.IsNullOrWhiteSpace(stateExit)
+			    ? (useTrigger ? state : _prevState)
+			    : stateExit;
+		    if (useTrigger) _stateMachine.TriggerByLabel(stateUse);
+		    else
+		    {
+			    Debug.Log($"bullet {_bullet.GetInstanceID()} change state {stateUse}");
+			    _stateMachine.ForceEnterState(stateUse);
+		    }
+		    
 	    }
 	
 	    public override void OnDestroy()
@@ -45,6 +55,8 @@ namespace SpaceShip.Core
 	    {
 	        var clone = (BulletBehaviorChangeState)base.Clone();
 	        clone.state = state;
+	        clone.stateExit = stateExit;
+	        clone.useTrigger = useTrigger;
 	        return clone;
 	    }
 	}

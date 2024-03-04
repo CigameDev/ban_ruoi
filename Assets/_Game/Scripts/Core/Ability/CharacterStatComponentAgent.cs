@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -43,6 +44,7 @@ namespace SpaceShip.Core
                 AddStatModRuntime(mod);
             }
         }
+
         private void AddStatModRuntime(StatModifier mod)
         {
             if (!stats.ContainsKey((int)mod.statType))
@@ -52,6 +54,7 @@ namespace SpaceShip.Core
 
             stats[(int)mod.statType].AddModifier(mod);
         }
+
         public void AddStatModified(StatModifier mod)
         {
             statModifiers.Add(mod);
@@ -91,9 +94,24 @@ namespace SpaceShip.Core
             if (parent != null && parent.gameObject == this.gameObject)
             {
                 Debug.LogError("Parent CharacterStatComponentAgent should not on same game object");
+                return;
+            }
+
+            if (parent != null)
+            {
+                parent.UnRegisterOnEndLife(OnParentEndLife);
             }
 
             _parentCharacterStatComponent = parent;
+            if (parent != null)
+            {
+                parent.RegisterOnEndLife(OnParentEndLife);
+            }
+        }
+
+        private void OnParentEndLife()
+        {
+            OnEndLife?.Invoke();
         }
 
         public override void AddBuff(List<StatModifier> statModifiers)
@@ -137,6 +155,19 @@ namespace SpaceShip.Core
             }
 
             return value;
+        }
+
+
+        public Action OnEndLife;
+
+        public void RegisterOnEndLife(Action action)
+        {
+            OnEndLife += action;
+        }
+
+        public void UnRegisterOnEndLife(Action action)
+        {
+            OnEndLife -= action;
         }
     }
 }

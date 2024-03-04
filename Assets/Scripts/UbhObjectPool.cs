@@ -60,6 +60,7 @@ public class UbhObjectPool : UbhSingletonMonoBehavior<UbhObjectPool>
 		else
 		{
 			go.SetActive(value: false);
+			go.transform.SetParent(transform);
 		}
 	}
 

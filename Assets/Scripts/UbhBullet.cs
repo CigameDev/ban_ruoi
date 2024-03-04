@@ -14,7 +14,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
     [BoxGroup("Recycle")] [Header("Main Bullet for Main Recycle")]
     public UbhBullet mainBullet;
 
-    [BoxGroup("Recycle")] public bool allowRecycle = true;
+    [BoxGroup("Recycle")] [Header("Use for Sub Bullet avoid recycle")]public bool allowRecycle = true;
 
     public float dmgMultiply = 1f;
     public float power;
@@ -125,9 +125,10 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
     public TrailRenderer trail;
     public TrailRenderer[] trails;
     public event Action bulletStartMove;
-
+    private bool _isEnable;
     protected void OnEnable()
     {
+        _isEnable = true;
         _lockTarget = null;
         trail = GetComponentInChildren<TrailRenderer>();
         trails = GetComponentsInChildren<TrailRenderer>();
@@ -140,6 +141,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
 
     protected virtual void OnDisable()
     {
+        _isEnable = false;
         StopIEDotDamage();
         RaiseCustomEvent("endLife");
         bulletMoveCtrl?.OnDisable();
@@ -153,7 +155,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
         ResetState();
     }
 
-
+    
     private void LoadOwner()
     {
         if (owner == null)
@@ -173,8 +175,17 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
         return owner;
     }
 
+    private void RecycleByOwnerEndLife()
+    {
+        Debug.Log($"Owner Death Make bullet recycle {GetInstanceID()}");
+        Recycle();
+    }
     public void SetOwner(CharacterStatComponent characterStatComponent)
     {
+        if (owner != null)
+        {
+            owner.UnRegisterOnEndLife(RecycleByOwnerEndLife);
+        }
         LoadOwner();
         if (owner == characterStatComponent) return;
         if (owner != null && owner is CharacterStatComponentAgent ownerAgent && ownerAgent.gameObject == gameObject)
@@ -198,6 +209,11 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
             {
                 shot.SetOwner(GetOwner());
             }
+        }
+
+        if (owner != null)
+        {
+            owner.RegisterOnEndLife(RecycleByOwnerEndLife);
         }
     }
 
@@ -706,6 +722,13 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
     public void Recycle()
     {
         if (!allowRecycle) return;
+        if (!_isEnable || !gameObject.activeInHierarchy)
+        {
+            #if UNITY_EDITOR
+            Debug.LogWarning("Call Bullet Recycle but bullet not active");
+            #endif
+            return;
+        }
         GameObject mainRecycle = mainBullet != null ? mainBullet.gameObject : gameObject;
 
         if (ObjectPool.IsGOFreeSpawn(mainRecycle))
