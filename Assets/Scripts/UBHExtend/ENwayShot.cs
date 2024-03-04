@@ -90,13 +90,13 @@ public class ENwayShot : UbhBaseShot, ISpreadConfig
 
 					if (i == 0)
 					{
-						bulletPosition += new Vector3(0.1f, 0, 0);
-						angle = 0;
+						if(_BulletNum!=2) bulletPosition += new Vector3(0.1f, 0, 0);
+						angle = _BulletNum == 2? UbhUtil.GetShiftedAngleRight(1, baseAngle, _BetweenAngle/2f):0;
 					}
 					else if (i == 1)
 					{
-						bulletPosition += new Vector3(-0.1f, 0, 0);
-						angle = 0;
+						if (_BulletNum != 2) bulletPosition += new Vector3(-0.1f, 0, 0);
+						angle = _BulletNum == 2 ? UbhUtil.GetShiftedAngleLeft(1, baseAngle, _BetweenAngle/2f):0;
 					}
 					else
 					{
