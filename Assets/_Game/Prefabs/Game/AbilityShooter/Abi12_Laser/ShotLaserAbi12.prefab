@@ -56,12 +56,12 @@ MonoBehaviour:
   _AtRandom: 0
   _ShotList:
   - _ShotObj: {fileID: 5291360153165694697}
-    _AfterDelay: 3
+    _AfterDelay: 6
     isEnable: 1
     contributeTimeShot: 0
     contributeTimeTotal: 0
   - _ShotObj: {fileID: 1597054111542804121}
-    _AfterDelay: 3
+    _AfterDelay: 9
     isEnable: 0
     contributeTimeShot: 0
     contributeTimeTotal: 0
@@ -494,10 +494,15 @@ MonoBehaviour:
     - rid: 6567690179441852417
       type: {class: ShotBulletCtrlFormation, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
+        priorityTimingCtrl: 0
         delayShot: 0
         isWorld: 0
+        isAimTarget: 0
         formationCollection:
         - numberBullet: 010000000300000005000000
+          usePrefab: 0
+          prefab: {fileID: 0}
+          usePrefabRotation: 0
           lstPos:
           - {x: 0, y: 0.5, z: 0}
           - {x: -0.35, y: 0.35, z: 0}
@@ -506,6 +511,9 @@ MonoBehaviour:
           - {x: 0.7, y: 0.15, z: 0}
           lstRotation: []
         - numberBullet: 02000000040000000600000008000000
+          usePrefab: 0
+          prefab: {fileID: 0}
+          usePrefabRotation: 0
           lstPos:
           - {x: -0.2, y: 0.5, z: 0}
           - {x: 0.2, y: 0.5, z: 0}
@@ -671,10 +679,15 @@ MonoBehaviour:
     - rid: 6567690179441852417
       type: {class: ShotBulletCtrlFormation, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
+        priorityTimingCtrl: 0
         delayShot: 0
         isWorld: 0
+        isAimTarget: 0
         formationCollection:
         - numberBullet: 010000000300000005000000
+          usePrefab: 0
+          prefab: {fileID: 0}
+          usePrefabRotation: 0
           lstPos:
           - {x: 0, y: 0.5, z: 0}
           - {x: -0.35, y: 0.35, z: 0}
@@ -683,6 +696,9 @@ MonoBehaviour:
           - {x: 0.7, y: 0.15, z: 0}
           lstRotation: []
         - numberBullet: 02000000040000000600000008000000
+          usePrefab: 0
+          prefab: {fileID: 0}
+          usePrefabRotation: 0
           lstPos:
           - {x: -0.2, y: 0.5, z: 0}
           - {x: 0.2, y: 0.5, z: 0}
