@@ -7,7 +7,7 @@ public class GameConst
 {
     //int
     public const int ALL_LEVEL = 100;
-
+    public const float DELAY_BUTTON_CONTINUE = 1f;
     //String
     public const string GAMEPLAY = "GamePlay";
     public const string HOMESCENE = "HomeScene";

@@ -68,7 +68,6 @@ namespace SpaceShip.Core
             {
                 GetTarget();
             }
-
             return new SupplyPositionPoint() { point = _memoryTarget };
         }
 
@@ -80,5 +79,5 @@ namespace SpaceShip.Core
                 targetFullScreen = targetFullScreen
             };
         }
-    }
+	}
 }
