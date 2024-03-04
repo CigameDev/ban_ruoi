@@ -17,6 +17,7 @@ MonoBehaviour:
   upgradeControllers:
   - rid: 7325098686134616110
   - rid: 7325098686134616111
+  - rid: 2122676498668191751
   - rid: 7325098686134616124
   abilityName: Laser_Evo2
   nameCodeI2: Laser_Evo2
@@ -26,6 +27,37 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
+    - rid: 2122676498668191751
+      type: {class: AbilityUpgradeShooterAddShotBulletCtrl, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        priority: 3
+        conditionUpgrade:
+          rid: 2122676498668191752
+        shotBulletCtrl:
+          rid: 2122676498668191753
+    - rid: 2122676498668191752
+      type: {class: MultiConditionAbilityUpgrade, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        evalOperator: 0
+        conditionAbilityUpgrades:
+        - rid: 2122676498668191754
+        - rid: 2122676498668191755
+    - rid: 2122676498668191753
+      type: {class: ShotBulletCtrlSwitchBullet, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        prefabBullet: {fileID: 7804465453814468892, guid: e1fe343a479dc394f9e9322274d4c06c, type: 3}
+        shotNumber: 2
+        isReverse: 0
+    - rid: 2122676498668191754
+      type: {class: RequiredAlreadyUpgradedSO, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        abilityUpgrade: {fileID: 11400000, guid: 0e0938334b07fba4582111ecf60a0187, type: 2}
+        needExists: 1
+    - rid: 2122676498668191755
+      type: {class: RequiredAlreadyUpgradedSO, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        abilityUpgrade: {fileID: 11400000, guid: 2f6765ed2d6303b43b97815f90fd38dd, type: 2}
+        needExists: 0
     - rid: 7325098686134616110
       type: {class: AbilityUpgradeShooterAddShotBulletCtrl, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:

@@ -18,6 +18,7 @@ MonoBehaviour:
   - rid: 7325098686134616079
   - rid: 7325098686134616064
   - rid: 7325098686134616104
+  - rid: 2122676498668191746
   abilityName: Laser_Evo1
   nameCodeI2: Laser_Evo1
   description: "Tia laser g\xE2y hi\u1EC7u \u1EE9ng \u0111\xF3ng b\u0103ng"
@@ -25,6 +26,37 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
+    - rid: 2122676498668191746
+      type: {class: AbilityUpgradeShooterAddShotBulletCtrl, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        priority: 2
+        conditionUpgrade:
+          rid: 2122676498668191747
+        shotBulletCtrl:
+          rid: 2122676498668191748
+    - rid: 2122676498668191747
+      type: {class: MultiConditionAbilityUpgrade, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        evalOperator: 0
+        conditionAbilityUpgrades:
+        - rid: 2122676498668191749
+        - rid: 2122676498668191750
+    - rid: 2122676498668191748
+      type: {class: ShotBulletCtrlSwitchBullet, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        prefabBullet: {fileID: 7804465453814468892, guid: 7abe1761407e3a0479f6a412ec31dacd, type: 3}
+        shotNumber: 2
+        isReverse: 0
+    - rid: 2122676498668191749
+      type: {class: RequiredAlreadyUpgradedSO, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        abilityUpgrade: {fileID: 11400000, guid: 0e0938334b07fba4582111ecf60a0187, type: 2}
+        needExists: 1
+    - rid: 2122676498668191750
+      type: {class: RequiredAlreadyUpgradedSO, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        abilityUpgrade: {fileID: 11400000, guid: cb82c32323b52ec4eb2ae6cf099a5c93, type: 2}
+        needExists: 0
     - rid: 7325098686134616064
       type: {class: AbilityUpgradeShooterAddShotBulletCtrl, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
