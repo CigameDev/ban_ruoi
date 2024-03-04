@@ -20,9 +20,7 @@ MonoBehaviour:
   - rid: 6567690148689215491
   abilityName: RocketEvo2
   nameCodeI2: RocketEvo2
-  description: "C\xE1c t\xEAn l\u1EEDa s\u1EBD kh\xF4ng target n\u1EEFa m\xE0 s\u1EBD
-    bay th\u1EB3ng theo \u0111\u1ED9i h\xECnh ch\u1EEF V ng\u01B0\u1EE3c b\u1EAFn
-    t\u1EEB player "
+  description: "T\xEAn l\u1EEDa bay th\u1EB3ng"
   abilitiParams: []
   references:
     version: 2
@@ -47,10 +45,15 @@ MonoBehaviour:
     - rid: 6567690148689215490
       type: {class: ShotBulletCtrlFormation, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
+        priorityTimingCtrl: 0
         delayShot: 0
         isWorld: 1
+        isAimTarget: 0
         formationCollection:
         - numberBullet: 01000000030000000500000007000000
+          usePrefab: 0
+          prefab: {fileID: 0}
+          usePrefabRotation: 0
           lstPos:
           - {x: 0, y: 0.5, z: 0}
           - {x: -0.35, y: 0.35, z: 0}
@@ -61,6 +64,9 @@ MonoBehaviour:
           - {x: 1.05, y: 0, z: 0}
           lstRotation: []
         - numberBullet: 02000000040000000600000008000000
+          usePrefab: 0
+          prefab: {fileID: 0}
+          usePrefabRotation: 0
           lstPos:
           - {x: -0.2, y: 0.5, z: 0}
           - {x: 0.2, y: 0.5, z: 0}

@@ -4272,12 +4272,15 @@ MonoBehaviour:
         priorityTimingCtrl: 0
         delayShot: 0
         isWorld: 1
-        _CenterAngle: 0
-        _BetweenAngle: 0
         _NextLineDelay: 0
-        evenDistribute: 1
         offset: 0
         alignDirection: 1
+        randomAngle: 0
+        randomMinAngle: 0
+        randomMaxAngle: 360
+        _CenterAngle: 0
+        evenDistribute: 1
+        _BetweenAngle: 0
 --- !u!1 &4628196461590658817
 GameObject:
   m_ObjectHideFlags: 0
@@ -48085,9 +48088,25 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2226077784156629890, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
+      propertyPath: m_RootOrder
+      value: 11
+      objectReference: {fileID: 0}
+    - target: {fileID: 2343515417251383823, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
+      propertyPath: m_RootOrder
+      value: 13
+      objectReference: {fileID: 0}
     - target: {fileID: 2720713845587001902, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2791377425949992655, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
+      propertyPath: m_RootOrder
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 3416824274761756527, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
+      propertyPath: m_RootOrder
+      value: 14
       objectReference: {fileID: 0}
     - target: {fileID: 4259099675041274498, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
       propertyPath: m_Sprite
@@ -48110,12 +48129,20 @@ PrefabInstance:
       value: 6567690330734854152
       objectReference: {fileID: 0}
     - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
+      propertyPath: managedReferences[-2]
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
       propertyPath: managedReferences[6567690330734854149]
       value: Assembly-CSharp SpaceShip.Core.BulletMoveToTarget
       objectReference: {fileID: 0}
     - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
       propertyPath: managedReferences[6567690330734854152]
       value: Assembly-CSharp SpaceShip.Core.BulletMoveToTarget
+      objectReference: {fileID: 0}
+    - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
+      propertyPath: managedReferences[6567690330734854152].bullet
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
       propertyPath: managedReferences[6567690330734854149].easeMove
@@ -48181,9 +48208,21 @@ PrefabInstance:
       propertyPath: managedReferences[6567690330734854152].endMoveRotation.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6652254318022434274, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
+      propertyPath: m_RootOrder
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 7533805312107377077, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
+      propertyPath: m_RootOrder
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 8086005036415801961, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
       propertyPath: m_Name
       value: DeathExplodeBulletStart
+      objectReference: {fileID: 0}
+    - target: {fileID: 8784840545645988036, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
+      propertyPath: m_Mesh
+      value: 
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 6280469299061452501, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}

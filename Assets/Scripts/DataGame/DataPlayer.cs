@@ -27,6 +27,8 @@ public static class DataPlayer
                 totalGold=0,
                 skillPoint =100,
                 evolutionPoint =100,
+                idTalentUnlocked =0,
+                listIDTalentLearned = new(),
         };
             SaveData();
         }
@@ -112,6 +114,21 @@ public static class DataPlayer
         alldata.wavePassed = value;
         SaveData();
     }
+
+    public static void SetIdTalentUnlocked(int value)
+    {
+        alldata.idTalentUnlocked = value;
+        SaveData();
+    }
+    public static void AddIdTalentLearned(int value)
+    {
+        if (alldata.listIDTalentLearned.Contains(value))
+        {
+            return;
+        }
+        alldata.listIDTalentLearned.Add(value);
+        SaveData();
+    }
 }
 
 public class AllData
@@ -129,4 +146,6 @@ public class AllData
     public int totalGold;
     public int skillPoint;
     public int evolutionPoint;
+    public int idTalentUnlocked;
+    public List<int> listIDTalentLearned;
 }
