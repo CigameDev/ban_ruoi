@@ -15,7 +15,7 @@ MonoBehaviour:
   id: 4
   imageSprite: {fileID: 21300000, guid: 0c3758bc5d0aa984b987497ebd3e65e5, type: 3}
   upgradeControllers:
-  - rid: 3804253154904637448
+  - rid: 220896378504347648
   abilityName: GatlingEvoFinal
   nameCodeI2: GatlingEvoFinal
   description: "Drone laser t\u1ED1i th\u01B0\u1EE3ng"
@@ -23,8 +23,33 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 3804253154904637448
-      type: {class: AbilityUpgradeShotCtrlChangeState, ns: SpaceShip.Core, asm: Assembly-CSharp}
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 220896378504347648
+      type: {class: AbilityUpgradeAddSubController, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
-        priority: 7
-        state: final
+        priority: 0
+        conditionUpgrade:
+          rid: -2
+        subController:
+          rid: 220896378504347649
+    - rid: 220896378504347649
+      type: {class: AbilitySubCtrlApplyUpgradeShortTime, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        upgradeApply:
+          rid: 220896378504347650
+        timeApply: 5
+        delayApply: 0.5
+        cooldownApply: 5
+        toggleSpdUp: {fileID: 11400000, guid: d99a88c3a7411264a9706e207a83ba93, type: 2}
+    - rid: 220896378504347650
+      type: {class: AbilityUpgradeShotParam, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        priority: 0
+        conditionUpgrade:
+          rid: -2
+        valueModified:
+          priority: 0
+          value: 2
+          modifiedType: 1
+        shotParam: 1

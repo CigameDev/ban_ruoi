@@ -246,7 +246,7 @@ public class BossController : MonoBehaviour
 			gameObject2.GetComponent<Rigidbody2D>().AddForce(new Vector2(x2, y2));
 			gameObject2.GetComponent<Rigidbody2D>().AddTorque(4.5f);
 		}*/
-        UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseAll();
+        // UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseAll(); //should destroy only self bullet
 		
 		UIManager.Instance.ShowHPEnemy(false);
 

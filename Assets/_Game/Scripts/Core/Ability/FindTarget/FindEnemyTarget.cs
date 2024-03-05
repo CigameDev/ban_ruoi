@@ -5,7 +5,7 @@ using UnityEngine;
 namespace SpaceShip.Core
 {
     [System.Serializable]
-    public class FindEnemyTarget : BaseFindTarget<FindEnemyTarget>,IDoMarkTarget
+    public class FindEnemyTarget : BaseFindTarget<FindEnemyTarget>, IDoMarkTarget
     {
         public int channel;
         [SerializeReference] public IPriorityTarget priorityTarget;
@@ -58,6 +58,7 @@ namespace SpaceShip.Core
 
 
         private bool _isFound;
+
         public override bool GetCurrentTarget(out Vector3 target)
         {
             target = _memoryTarget;
@@ -101,10 +102,14 @@ namespace SpaceShip.Core
 
             targetTransform = SelectTarget(listEnemies.Cast<MonoBehaviour>().ToList(), requestOwner);
             _memoryTargetTransform = targetTransform;
-            _memoryTarget = _memoryTargetTransform.transform.position;
-            _isFound = true;
+            if (_memoryTargetTransform != null)
+            {
+                _memoryTarget = _memoryTargetTransform.transform.position;
+                _isFound = true;
+                return true;
+            }
             // Debug.Log($"Find Target Select Target {targetTransform.GetInstanceID()}");
-            return true;
+            return false;
         }
 
 
@@ -173,7 +178,7 @@ namespace SpaceShip.Core
             return target;
         }
 
-        public void DoMarkTarget(object source,IMarkTarget target)
+        public void DoMarkTarget(object source, IMarkTarget target)
         {
             if (target != null)
             {
@@ -181,7 +186,7 @@ namespace SpaceShip.Core
             }
         }
 
-        public void DoUnMarkTarget(object source,IMarkTarget target)
+        public void DoUnMarkTarget(object source, IMarkTarget target)
         {
             if (target != null)
             {
@@ -253,6 +258,24 @@ namespace SpaceShip.Core
         protected override Transform DoSelectTarget(List<MonoBehaviour> availableTargets, Transform requestOwner)
         {
             return availableTargets[Random.Range(0, availableTargets.Count)].transform;
+        }
+    }
+
+    [System.Serializable]
+    public class SelectForwardTarget : BasePriorityTarget
+    {
+        public float width;
+        public float range;
+
+        protected override Transform DoSelectTarget(List<MonoBehaviour> availableTargets, Transform requestOwner)
+        {
+            var rect = new Rect(requestOwner.transform.position.x - width / 2f, requestOwner.transform.position.y,
+                width, range);
+            return availableTargets
+                .Where( x=> rect.Contains(x.transform.position))
+                .OrderBy(x => Vector3.SqrMagnitude(requestOwner.transform.position - x.transform.position))
+                .FirstOrDefault()
+                ?.transform;
         }
     }
 }

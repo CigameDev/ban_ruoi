@@ -15,16 +15,30 @@ MonoBehaviour:
   id: 3
   imageSprite: {fileID: 21300000, guid: 0c3758bc5d0aa984b987497ebd3e65e5, type: 3}
   upgradeControllers:
-  - rid: 3804253154904637447
-  abilityName: GatlingEvo3
-  nameCodeI2: GatlingEvo3
-  description: "\u0110\u1EA1n c\u1EE7a drone b\u1EAFn t\u1ECFa"
+  - rid: 220896377330466822
+  abilityName: Razor
+  nameCodeI2: Razor
+  description: "T\u0103ng \u0111\u1ED9 d\xE0i c\u1EE7a ki\u1EBFm"
   abilitiParams: []
   references:
     version: 2
     RefIds:
-    - rid: 3804253154904637447
-      type: {class: AbilityUpgradeShotCtrlChangeState, ns: SpaceShip.Core, asm: Assembly-CSharp}
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 220896377330466822
+      type: {class: AbilityUpgradeBulletBehavior, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
-        priority: 7
-        state: evo3
+        priority: 0
+        conditionUpgrade:
+          rid: -2
+        bulletBehavior:
+          rid: 220896377330466823
+        filterShotCtrlAbility:
+          rid: -2
+    - rid: 220896377330466823
+      type: {class: BulletBehaviorChangeState, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        autoDestroy: 1
+        state: razor
+        stateExit: razorOff
+        useTrigger: 0
