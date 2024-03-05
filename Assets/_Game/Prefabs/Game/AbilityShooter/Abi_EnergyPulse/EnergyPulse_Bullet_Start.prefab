@@ -66,6 +66,7 @@ MonoBehaviour:
   numberFrameDamage: 3
   frameDamageWhenEnable: 1
   recycleFrameDamageDone: 0
+  damageOnExit: 0
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
@@ -127,7 +128,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2629214506334158971}
-  - component: {fileID: 6651489247318211286}
   m_Layer: 0
   m_Name: Circle
   m_TagString: PlayerBullet
@@ -153,23 +153,6 @@ Transform:
   m_Father: {fileID: 1354528663209968253}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &6651489247318211286
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 739799692125714896}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9366d01cfde460e4e860e486c3569e66, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  bulletLayer:
-    serializedVersion: 2
-    m_Bits: 5
-  bulletTag: EnemyBullet
-  isDisabled: 0
 --- !u!1 &2081466938932423261
 GameObject:
   m_ObjectHideFlags: 0
@@ -180,9 +163,9 @@ GameObject:
   m_Component:
   - component: {fileID: 3717016151589125650}
   - component: {fileID: 8099393756976486597}
-  - component: {fileID: 2008655304616034642}
   - component: {fileID: 9113052633739695611}
   - component: {fileID: 6561099480543802601}
+  - component: {fileID: 6101335216092064259}
   m_Layer: 0
   m_Name: DamageNormal
   m_TagString: PlayerBullet
@@ -221,23 +204,6 @@ CircleCollider2D:
   m_Offset: {x: 0, y: 0}
   serializedVersion: 2
   m_Radius: 0.5
---- !u!114 &2008655304616034642
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2081466938932423261}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9366d01cfde460e4e860e486c3569e66, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  bulletLayer:
-    serializedVersion: 2
-    m_Bits: 5
-  bulletTag: EnemyBullet
-  isDisabled: 0
 --- !u!114 &9113052633739695611
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -277,6 +243,7 @@ MonoBehaviour:
   numberFrameDamage: 3
   frameDamageWhenEnable: 1
   recycleFrameDamageDone: 0
+  damageOnExit: 0
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
@@ -286,6 +253,24 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
+--- !u!114 &6101335216092064259
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2081466938932423261}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9366d01cfde460e4e860e486c3569e66, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bulletLayer:
+    serializedVersion: 2
+    m_Bits: 5
+  bulletTag: EnemyBullet
+  isDisabled: 0
+  destroyOnExit: 0
 --- !u!1 &3132309965612996210
 GameObject:
   m_ObjectHideFlags: 0
@@ -419,7 +404,19 @@ MonoBehaviour:
               m_StringArgument: 
               m_BoolArgument: 0
             m_CallState: 2
-          - m_Target: {fileID: 6651489247318211286}
+          - m_Target: {fileID: 6101335216092064259}
+            m_TargetAssemblyTypeName: BulletDestroyer, Assembly-CSharp
+            m_MethodName: set_Enable
+            m_Mode: 6
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+          - m_Target: {fileID: 2246736060631456543}
             m_TargetAssemblyTypeName: BulletDestroyer, Assembly-CSharp
             m_MethodName: set_Enable
             m_Mode: 6
@@ -442,7 +439,19 @@ MonoBehaviour:
       onEnterState:
         m_PersistentCalls:
           m_Calls:
-          - m_Target: {fileID: 6651489247318211286}
+          - m_Target: {fileID: 6101335216092064259}
+            m_TargetAssemblyTypeName: BulletDestroyer, Assembly-CSharp
+            m_MethodName: set_Enable
+            m_Mode: 6
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 1
+            m_CallState: 2
+          - m_Target: {fileID: 2246736060631456543}
             m_TargetAssemblyTypeName: BulletDestroyer, Assembly-CSharp
             m_MethodName: set_Enable
             m_Mode: 6
@@ -465,7 +474,7 @@ MonoBehaviour:
       onEnterState:
         m_PersistentCalls:
           m_Calls:
-          - m_Target: {fileID: 6651489247318211286}
+          - m_Target: {fileID: 0}
             m_TargetAssemblyTypeName: BulletDestroyer, Assembly-CSharp
             m_MethodName: set_Enable
             m_Mode: 6
@@ -553,7 +562,7 @@ MonoBehaviour:
               m_StringArgument: 
               m_BoolArgument: 0
             m_CallState: 2
-      duration: 1
+      duration: 0.5
       timeMode: 0
     - id: Transition 2
       label: expand
@@ -988,6 +997,7 @@ GameObject:
   - component: {fileID: 4897478970376413804}
   - component: {fileID: 7932811908134732006}
   - component: {fileID: 2199577128319922932}
+  - component: {fileID: 2246736060631456543}
   m_Layer: 0
   m_Name: DamageBack
   m_TagString: PlayerBullet
@@ -1073,6 +1083,7 @@ MonoBehaviour:
   numberFrameDamage: 3
   frameDamageWhenEnable: 1
   recycleFrameDamageDone: 0
+  damageOnExit: 1
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
@@ -1094,6 +1105,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 16fc50aca701c804899dd5b638b61ca7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &2246736060631456543
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8604338369473082541}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9366d01cfde460e4e860e486c3569e66, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bulletLayer:
+    serializedVersion: 2
+    m_Bits: 5
+  bulletTag: EnemyBullet
+  isDisabled: 0
+  destroyOnExit: 1
 --- !u!1 &9100367866840451498
 GameObject:
   m_ObjectHideFlags: 0

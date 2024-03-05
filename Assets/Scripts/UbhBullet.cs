@@ -95,6 +95,9 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
 
     [BoxGroup("Damage")] [Header("Auto Recycle When Frame Damage Done")] [ShowIf("@IsDamageFrameMode")]
     public bool recycleFrameDamageDone = false;
+    
+    [BoxGroup("Damage")]
+    public bool damageOnExit;
 
     private bool _isDealDamage = true;
 
@@ -440,9 +443,20 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
         OnBulletHitTargetBefore?.Invoke(bulletTarget);
     }
 
-
+    private bool _offCheckDmgExit = false;
     public bool IsCanHit(IBulletTarget damageCollider)
     {
+        if (damageOnExit)
+        {
+            if (_offCheckDmgExit)
+            {
+                _offCheckDmgExit = false;
+            }
+            else
+            {
+                return false;
+            }
+        }
         if (singleTarget && _lockTarget != null) //single target damage mode
         {
             return false;
@@ -505,6 +519,14 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
 
     public void OnTriggerExit2D(Collider2D other)
     {
+        if (damageOnExit)
+        {
+            if (other.TryGetComponent<DamageCollider>(out var damageCollider) && TryGetComponent<Collider2D>(out var bulletCol))
+            {
+                _offCheckDmgExit = true;
+                damageCollider.ManualTriggerEnter(bulletCol);
+            }
+        }
         foreach (var target in other.GetComponentsInChildren<IBulletTarget>())
         {
             if (_lockTarget == target)

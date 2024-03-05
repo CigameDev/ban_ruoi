@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using SpaceShip.Core;
@@ -11,6 +12,7 @@ public class BulletDestroyer : MonoBehaviour
     public string bulletTag;
 
     public bool isDisabled;
+    public bool destroyOnExit;
     public bool Enable
     {
         get
@@ -23,6 +25,22 @@ public class BulletDestroyer : MonoBehaviour
         }
     }
     protected void OnTriggerEnter2D(Collider2D c)
+    {
+        if (!destroyOnExit)
+        {
+            CheckAndDestroy(c);
+        }
+    }
+
+    private void OnTriggerExit2D(Collider2D c)
+    {
+        if (destroyOnExit)
+        {
+            CheckAndDestroy(c);
+        }
+    }
+
+    private void CheckAndDestroy(Collider2D c)
     {
         if(isDisabled) return;
         var isBullet = (c.tag.Equals(bulletTag));
