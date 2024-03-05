@@ -13,6 +13,7 @@ namespace SpaceShip.Core
         [ListDrawerSettings(ShowIndexLabels = true)]
         public List<BulletNumberToFormationConfig> formationCollection;
 
+
         private List<Vector3> lstPos = new();
         private List<Vector3> lstRotation = new();
 
@@ -33,14 +34,22 @@ namespace SpaceShip.Core
         {
             yield return base.OnBulletSpawn(bullet, indexBullet);
 
-            if (lstPos.Count > indexBullet && indexBullet >= 0)
+            if (lstPos.Count > 0)
             {
-                bullet.transform.position = shot.transform.position + lstPos[indexBullet];
+                var indexPos = indexBullet;
+                if (indexPos >= lstPos.Count) indexPos = indexPos % lstPos.Count;
+                bullet.transform.position = shot.transform.position + lstPos[indexPos];
             }
 
-            if (lstRotation.Count > indexBullet && indexBullet >= 0)
+            if (lstRotation.Count > 0)
             {
-                bullet.transform.rotation = shot.transform.rotation * Quaternion.Euler(lstRotation[indexBullet]);
+                var indexRotate = indexBullet;
+                if (indexRotate >= lstRotation.Count) indexRotate = indexRotate % lstRotation.Count;
+                bullet.transform.rotation = shot.transform.rotation * Quaternion.Euler(lstRotation[indexRotate]);
+            }
+            else
+            {
+                bullet.transform.rotation = shot.transform.rotation;
             }
 
             if (isAimTarget && shot.findTargetShot != null)

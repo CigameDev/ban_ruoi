@@ -1,6 +1,5 @@
 using MEC;
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -18,10 +17,29 @@ public class CharacterStatComponent : MonoBehaviour
 
     protected Dictionary<string, CoroutineHandle> listBuffStacking = new();
 
+    public bool raiseEventEndLife = true;
+    public Action OnEndLife;
+
+    public void RegisterOnEndLife(Action action)
+    {
+        if (raiseEventEndLife)
+        {
+            OnEndLife -= action;
+            OnEndLife += action;
+        }
+    }
+
+    public void UnRegisterOnEndLife(Action action)
+    {
+        if (raiseEventEndLife)
+            OnEndLife -= action;
+    }
+
+
     /// <summary>
-	/// The alignment of the damager
-	/// </summary>
-	public SerializableIAlignmentProvider alignment;
+    /// The alignment of the damager
+    /// </summary>
+    public SerializableIAlignmentProvider alignment;
 
     /// <summary>
     /// Gets the alignment of the damager
@@ -46,12 +64,14 @@ public class CharacterStatComponent : MonoBehaviour
         {
             return;
         }
+
         stats.Clear();
         foreach (SingleStatData stat in statSettings.listStats)
         {
             stats[(int)stat.statType] = new CharacterStat();
             stats[(int)stat.statType].baseValue = stat.baseValue;
         }
+
         listApplyBuffs.Clear();
         listRemoveBuffs.Clear();
         foreach (ScriptableBuff buff in statSettings.listBuffs)
@@ -59,17 +79,23 @@ public class CharacterStatComponent : MonoBehaviour
             listApplyBuffs[(int)buff.applyEvent] = buff;
             listRemoveBuffs[(int)buff.endEvent] = buff;
         }
+
         alignment = statSettings.alignment;
     }
 
     protected virtual void OnEnable()
     {
-
     }
 
     protected virtual void OnDisable()
     {
-        foreach(var buffCoroutine in listBuffRunning)
+        if (raiseEventEndLife)
+        {
+            OnEndLife?.Invoke();
+        }
+
+        OnEndLife = null;
+        foreach (var buffCoroutine in listBuffRunning)
         {
             Timing.KillCoroutines(buffCoroutine.Value);
         }
@@ -95,20 +121,20 @@ public class CharacterStatComponent : MonoBehaviour
 
     public virtual void RemoveAllBuff(StatType statType = StatType.none)
     {
-        if(statType != StatType.none)
+        if (statType != StatType.none)
         {
             if (stats.ContainsKey((int)statType))
             {
                 stats[(int)statType].ClearAllModifiers();
             }
-        } else
+        }
+        else
         {
-            foreach(KeyValuePair<int, CharacterStat> stat in stats)
+            foreach (KeyValuePair<int, CharacterStat> stat in stats)
             {
                 stat.Value.ClearAllModifiers();
             }
         }
-        
     }
 
     public virtual void AddBuff(StatModifier modifier)
@@ -137,7 +163,7 @@ public class CharacterStatComponent : MonoBehaviour
                 RemoveBuff(buff.statModifiers);
             }
             AddBuff(buff.statModifiers);
-            
+
             CheckForRemove(buff);
         }
         if (listRemoveBuffs.ContainsKey((int)actionTrigger))
@@ -148,12 +174,13 @@ public class CharacterStatComponent : MonoBehaviour
 
     private void CheckForRemove(ScriptableBuff buff)
     {
-        if(buff.duration > 0)
+        if (buff.duration > 0)
         {
             if (!listBuffRunning.ContainsKey(buff.name))
             {
                 listBuffRunning[buff.name] = Timing.RunCoroutine(_RemoveBuff(buff), Segment.Update, buff.name);
-            } else
+            }
+            else
             {
                 CheckBuffStack(buff);
             }
@@ -166,7 +193,8 @@ public class CharacterStatComponent : MonoBehaviour
         {
             if (listBuffStacking.ContainsKey(buff.name)) Timing.KillCoroutines(listBuffStacking[buff.name]);
             listBuffStacking[buff.name] = Timing.RunCoroutine(_StackRun(buff));
-        } else
+        }
+        else
         {
             Timing.KillCoroutines(buff.name);
             RemoveBuff(buff.statModifiers);
@@ -177,12 +205,13 @@ public class CharacterStatComponent : MonoBehaviour
 
     private IEnumerator<float> _RemoveBuff(ScriptableBuff buff)
     {
-        var duration = buff.duration; 
-        while(duration > 0)
+        var duration = buff.duration;
+        while (duration > 0)
         {
             yield return Timing.WaitForSeconds(0.2f);
             duration--;
         }
+
         RemoveBuff(buff.statModifiers);
         listBuffRunning.Remove(buff.name);
     }
@@ -193,10 +222,13 @@ public class CharacterStatComponent : MonoBehaviour
         CheckForRemove(buff);
     }
 
-    public virtual float GetStatValue(StatType statType) {
-        if (stats.ContainsKey((int)statType)) { 
+    public virtual float GetStatValue(StatType statType)
+    {
+        if (stats.ContainsKey((int)statType))
+        {
             return stats[(int)statType].Value;
-        } else
+        }
+        else
         {
             return 0f;
         }

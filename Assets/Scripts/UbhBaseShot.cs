@@ -79,6 +79,7 @@ public abstract class UbhBaseShot : UbhMonoBehaviour, IDamager,IChangeBulletNumb
     /// callback when prepare finished shot
     /// </summary>
     public UnityAction OnFinishedShot;
+    public UnityEvent finishShotEvent;
 
     #endregion
 
@@ -217,12 +218,14 @@ public abstract class UbhBaseShot : UbhMonoBehaviour, IDamager,IChangeBulletNumb
             {
                 _Shooting = false;
                 OnFinishedShot?.Invoke();
+                finishShotEvent?.Invoke();
             });
         }
         else
         {
             _Shooting = false;
             OnFinishedShot?.Invoke();
+            finishShotEvent?.Invoke();
         }
     }
 

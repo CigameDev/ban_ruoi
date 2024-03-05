@@ -15,28 +15,23 @@ MonoBehaviour:
   id: 2
   imageSprite: {fileID: 21300000, guid: 0c3758bc5d0aa984b987497ebd3e65e5, type: 3}
   upgradeControllers:
-  - rid: 3804253154904637442
-  abilityName: GatlingEvo2
-  nameCodeI2: GatlingEvo2
-  description: "Drone khi\u1EBFn k\u1EBB \u0111\u1ECBch b\u1ECB b\u1ECFng"
+  - rid: 220896377330466820
+  abilityName: More blade
+  nameCodeI2: More blade
+  description: "+2 thanh ki\u1EBFm xoay quanh"
   abilitiParams: []
   references:
     version: 2
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 3804253154904637442
-      type: {class: AbilityUpgradeBulletBehavior, ns: SpaceShip.Core, asm: Assembly-CSharp}
+    - rid: 220896377330466820
+      type: {class: AbilityUpgradeShooterBulletNumber, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         priority: 0
         conditionUpgrade:
           rid: -2
-        bulletBehavior:
-          rid: 6567690352856924169
-        filterShotCtrlAbility:
-          rid: -2
-    - rid: 6567690352856924169
-      type: {class: BulletBehaviorChangeState, ns: SpaceShip.Core, asm: Assembly-CSharp}
-      data:
-        autoDestroy: 1
-        state: evo2
+        valueModified:
+          priority: 0
+          value: 2
+          modifiedType: 0

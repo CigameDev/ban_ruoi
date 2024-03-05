@@ -15,16 +15,31 @@ MonoBehaviour:
   id: 1
   imageSprite: {fileID: 21300000, guid: 0c3758bc5d0aa984b987497ebd3e65e5, type: 3}
   upgradeControllers:
-  - rid: 3804253149827956787
-  abilityName: GatlingEvo1
-  nameCodeI2: GatlingEvo1
-  description: "Th\xEAm 1 drone"
+  - rid: 220896377330466817
+  abilityName: Fire Trail
+  nameCodeI2: Fire Trail
+  description: "Ki\u1EBFm n\u0103ng l\u01B0\u1EE3ng ch\xE1y r\u1EF1c, g\xE2y hi\u1EC7u
+    \u1EE9ng b\u1ECFng cho c\xE1c k\u1EBB \u0111\u1ECBch n\xF3 ch\xE9m ph\u1EA3i"
   abilitiParams: []
   references:
     version: 2
     RefIds:
-    - rid: 3804253149827956787
-      type: {class: AbilityUpgradeAddShotCtrl, ns: SpaceShip.Core, asm: Assembly-CSharp}
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 220896377330466817
+      type: {class: AbilityUpgradeBulletBehavior, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
-        priority: 1
-        prefabShooter: {fileID: 726734309759194215, guid: 7d5d63cbcd16ab64d9e22cbc74328cf8, type: 3}
+        priority: 0
+        conditionUpgrade:
+          rid: -2
+        bulletBehavior:
+          rid: 220896377330466819
+        filterShotCtrlAbility:
+          rid: -2
+    - rid: 220896377330466819
+      type: {class: BulletBehaviorChangeState, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        autoDestroy: 1
+        state: burn
+        stateExit: burnOff
+        useTrigger: 0
