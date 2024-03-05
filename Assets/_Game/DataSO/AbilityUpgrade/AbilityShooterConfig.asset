@@ -22,10 +22,10 @@ MonoBehaviour:
   - idAbility: 32
     abilityShooterController:
       rid: 3804253264635232258
-  - idAbility: 33
+  - idAbility: -1
     abilityShooterController:
       rid: 3804253264635232259
-  - idAbility: 34
+  - idAbility: -1
     abilityShooterController:
       rid: 3804253264635232260
   - idAbility: 35
@@ -52,6 +52,9 @@ MonoBehaviour:
   - idAbility: 44
     abilityShooterController:
       rid: 220896378504347653
+  - idAbility: 45
+    abilityShooterController:
+      rid: 220896399378612224
   references:
     version: 2
     RefIds:
@@ -99,6 +102,27 @@ MonoBehaviour:
           - {fileID: 11400000, guid: b43b5e456ead01b4181fdaf73a42f87b, type: 2}
         - abilityUpgradeOptions:
           - {fileID: 11400000, guid: cb51170cbfed62d40afa7e8ee9e63652, type: 2}
+    - rid: 220896399378612224
+      type: {class: AbilityShooterController, ns: SpaceShip.SO_Data, asm: Assembly-CSharp}
+      data:
+        idAbility: 0
+        defaultUpgrades: []
+        prefabAbility: {fileID: 6406734996391347117, guid: cd0a6be700acfef43aa244a6d3a136e2, type: 3}
+        abilityUpgradeConfigs:
+        - abilityUpgradeOptions:
+          - {fileID: 11400000, guid: bf22ba98c1509024285747435b3c0c6d, type: 2}
+        - abilityUpgradeOptions:
+          - {fileID: 11400000, guid: fc5358deffce405429deaa0f615f0549, type: 2}
+          - {fileID: 11400000, guid: e9b93dddbe6d8e248b07672fbafb2c05, type: 2}
+          - {fileID: 11400000, guid: f1740a979ef563740b37d82edb2cf8b9, type: 2}
+        - abilityUpgradeOptions:
+          - {fileID: 11400000, guid: 6e86eacb7b6039f469266f5538a1a291, type: 2}
+        - abilityUpgradeOptions:
+          - {fileID: 11400000, guid: fc5358deffce405429deaa0f615f0549, type: 2}
+          - {fileID: 11400000, guid: e9b93dddbe6d8e248b07672fbafb2c05, type: 2}
+          - {fileID: 11400000, guid: f1740a979ef563740b37d82edb2cf8b9, type: 2}
+        - abilityUpgradeOptions:
+          - {fileID: 11400000, guid: 77661d51d8456f444906bc6b81f71c14, type: 2}
     - rid: 3804253264635232256
       type: {class: AbilityShooterController, ns: SpaceShip.SO_Data, asm: Assembly-CSharp}
       data:

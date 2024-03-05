@@ -9,7 +9,7 @@ namespace SpaceShip.Core
 	public class DealDamageAgent : MonoBehaviour,IBulletDealDamage, IDamager
 	{
 		public UbhBullet bullet;
-
+		
 		private void OnTriggerEnter2D(Collider2D other)
 		{
 		}
@@ -48,6 +48,14 @@ namespace SpaceShip.Core
 		public void SetOwner(CharacterStatComponent characterStatComponent)
 		{
 			Debug.LogError("Deal Damage agent should not set owner");
+		}
+		public void Recycle()
+		{
+			Recycle(false);
+		}
+		public void Recycle(bool force)
+		{
+			bullet?.Recycle(force);
 		}
 	}
 	

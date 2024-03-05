@@ -149,11 +149,14 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
             owner.UnRegisterOnEndLife(RecycleByOwnerEndLife);
         }
 
-        Timing.CallDelayed(0f, Segment.EndOfFrame, () =>
+        if (mainBullet == null)
         {
-            if (!gameObject.activeInHierarchy)
-                UbhSingletonMonoBehavior<UbhObjectPool>.Instance.TryReparent(gameObject);
-        });
+            Timing.CallDelayed(0f, Segment.EndOfFrame, () =>
+            {
+                if (!gameObject.activeInHierarchy)
+                    UbhSingletonMonoBehavior<UbhObjectPool>.Instance.TryReparent(gameObject);
+            });
+        }
         _isEnable = false;
         StopIEDotDamage();
         RaiseCustomEvent("endLife");
@@ -736,7 +739,11 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
 
     public void Recycle()
     {
-        if (!allowRecycle) return;
+        Recycle(false);
+    }
+    public void Recycle(bool force)
+    {
+        if (!allowRecycle && !force) return;
         if (!_isEnable || !gameObject.activeInHierarchy)
         {
 #if UNITY_EDITOR

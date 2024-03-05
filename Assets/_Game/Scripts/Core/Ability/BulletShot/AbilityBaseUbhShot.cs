@@ -60,7 +60,7 @@ namespace SpaceShip.Core
                         yield return StartCoroutine(UbhUtil.WaitForSeconds(_BetweenDelay));
                     }
                     OnBeforeShotBullet?.Invoke(i);
-                    shotBulletCtrl?.OnBeforeSpawnBullet(i);
+                    shotBulletCtrl?.OnBeforeSpawnBullet(i,this);
                     UbhBullet bullet = GetBullet(base.transform.position, base.transform.rotation);
                     if (bullet == null)
                     {
