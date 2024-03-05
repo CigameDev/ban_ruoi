@@ -8,6 +8,7 @@ using System.Linq;
 using com.ootii.Messages;
 using Newtonsoft.Json;
 using DG.Tweening;
+using MEC;
 using Spine.Unity;
 
 public class GenEnemy : MonoBehaviour
@@ -140,6 +141,7 @@ public class GenEnemy : MonoBehaviour
 	{
 		UIManager.Instance?.ShowWaveCount(waveCount +1,_listWavesInMap.Count);
 		genEnemys = base.transform.root.GetComponentsInChildren<GenEnemy>();
+		
 		/*if (PlayerPrefs.GetInt("Mode") == 0)
 		{
 			StartCoroutine(SetupEnemy());
@@ -203,7 +205,17 @@ public class GenEnemy : MonoBehaviour
 					//UIManager.Instance.ShowWarningPanel(true);
 					//VibrationManager.instance.VibrationMedium();
 					StartCoroutine(IEWarningBoss(1.5f));
-                }
+				}
+				
+				if (i == 0)
+				{
+					Timing.CallDelayed(path.delayTime+3f, Segment.Update, () =>
+					{
+						UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseAll();
+						MessageDispatcher.SendMessage(EventsMessages.WAVE_ENEMY_START);
+						Debug.Log("Wave CallSetupEnemy");
+					});
+				}
 				minionHp = 0;
 				if(!path.isMinions) StartCoroutine(SetupEnemyPreview(path));
 			}
@@ -323,6 +335,7 @@ public class GenEnemy : MonoBehaviour
 			sumEnemy += totalEnemy;
 		}
 		var enemyIndex = 0;
+		
 		while (sumEnemy > 0)
 		{
 			if (totalEnemy > 0)

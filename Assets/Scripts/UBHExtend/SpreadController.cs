@@ -23,26 +23,35 @@ public class SpreadController : AtkParternController
         base.UpdateLevel(level);
         var EnWayShot1 = bulletSlot1._ShotList[0]._ShotObj.GetComponent<ENwayShot>();
         var EnWayShot2 = bulletSlot2._ShotList[0]._ShotObj.GetComponent<ENwayShot>();
+        Debug.LogError(level);
         switch (level)
         {
             case 1:
-            default:
+                bulletSlot1._ShotList[0]._ShotObj._BulletNum = 2;
                 bulletSlot1.gameObject.SetActive(true);
                 bulletSlot2.gameObject.SetActive(false);
-                bulletSlot1._ShotList[0]._ShotObj._BulletNum = 3;
+               
                 bulletSlot1.transform.localPosition = Vector3.zero;
                 break;
             case 2:
+                bulletSlot1._ShotList[0]._ShotObj._BulletNum = 3;
+                bulletSlot1.gameObject.SetActive(true);
+                bulletSlot2.gameObject.SetActive(false);
+           
+                bulletSlot1.transform.localPosition = Vector3.zero;
+                break;
+
+            case 3:
                 bulletSlot1._ShotList[0]._ShotObj._BulletNum = 4;
                 
                 break;
-            case 3:
+            case 4:
                 EnWayShot1._BulletNum = 5;
                 EnWayShot1.isLeftSide = false;
                 bulletSlot1.transform.localPosition = Vector3.zero;
                 bulletSlot2.gameObject.SetActive(false);
                 break;
-            case 4:
+            case 5:
                 bulletSlot1._ShotList[0]._ShotObj._BulletNum = 5;
                 bulletSlot1.transform.localPosition = Vector3.zero;
                 bulletSlot2.gameObject.SetActive(false);
@@ -52,7 +61,7 @@ public class SpreadController : AtkParternController
                 }
                 break;
 
-            case 5:
+            case 6:
                 bulletSlot1._ShotList[0]._ShotObj._BulletNum = 6;
                 if (EnWayShot1 != null)
                 {
@@ -60,14 +69,14 @@ public class SpreadController : AtkParternController
                 }
                 
                 break;
-            case 6:
+            case 7:
                 bulletSlot1._ShotList[0]._ShotObj._BulletNum = 7;
                 bulletSlot1.transform.localPosition = Vector3.zero;
                 EnWayShot1.isLeftSide = false;
                 bulletSlot2.gameObject.SetActive(false);
                 break;
 
-            case 7:
+            case 8:
                 bulletSlot1._ShotList[0]._ShotObj._BulletNum = 7;
                 bulletSlot1.transform.localPosition = Vector3.zero;
                 EnWayShot1.isLeftSide = false;

@@ -24,6 +24,11 @@ public abstract class UbhBaseShot : UbhMonoBehaviour, IDamager,IChangeBulletNumb
 
     public float _BulletSpeed = 2f;
 
+    public float BulletSpeed
+    {
+        get => _BulletSpeed;
+        set => _BulletSpeed = value;
+    }
     public float _AccelerationSpeed;
 
     public float _AccelerationTurn;
@@ -74,6 +79,7 @@ public abstract class UbhBaseShot : UbhMonoBehaviour, IDamager,IChangeBulletNumb
     /// callback when prepare finished shot
     /// </summary>
     public UnityAction OnFinishedShot;
+    public UnityEvent finishShotEvent;
 
     #endregion
 
@@ -144,7 +150,11 @@ public abstract class UbhBaseShot : UbhMonoBehaviour, IDamager,IChangeBulletNumb
     protected virtual void OnEnable()
     {
         // CheckForAutoShotTarget();
+        
     }
+
+    
+    
 
     protected virtual void OnDisable()
     {
@@ -175,6 +185,14 @@ public abstract class UbhBaseShot : UbhMonoBehaviour, IDamager,IChangeBulletNumb
         Shot();
     }
 
+    public virtual void StopShot()
+    {
+        if (_Shooting)
+        {
+            FinishedShot();
+        }
+        StopAllCoroutines();
+    }
     public virtual void ShootAfterAim()
     {
         OnAttackAfterAim?.Invoke();
@@ -200,12 +218,14 @@ public abstract class UbhBaseShot : UbhMonoBehaviour, IDamager,IChangeBulletNumb
             {
                 _Shooting = false;
                 OnFinishedShot?.Invoke();
+                finishShotEvent?.Invoke();
             });
         }
         else
         {
             _Shooting = false;
             OnFinishedShot?.Invoke();
+            finishShotEvent?.Invoke();
         }
     }
 

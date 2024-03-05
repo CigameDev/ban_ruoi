@@ -54,7 +54,8 @@ public class DamageCollider : MonoBehaviour, IBulletTarget
         LazyLoad();
         LoadStatComp();
         var otherOwner = damager.GetOwner();
-        Vector3 collisionPosition = c.transform.position;
+        // Vector3 collisionPosition =  c.transform.position;
+        Vector3 collisionPosition = c.ClosestPoint(transform.position);
         var targetAlignmetnProvider = charStats.alignmentProvider;
         if (otherOwner.alignmentProvider == targetAlignmetnProvider) return;
         if (!otherOwner.alignmentProvider.CanHarm(targetAlignmetnProvider)) return;
@@ -70,7 +71,7 @@ public class DamageCollider : MonoBehaviour, IBulletTarget
 
         // ApplyEffect
         LoadReceiveEffect();
-        if (c.gameObject.TryGetComponent<BaseWeaponEffect>(out var effectApply))
+        if (c.gameObject.TryGetComponent<BaseWeaponEffect>(out var effectApply) && effectApply.enabled)
         {
             // var baseWeaponEffect = (BaseWeaponEffect)c.gameObject.GetComponent(typeof(BaseWeaponEffect));
             /*if (damageEffectManager != null && damageEffectManager.enabled)

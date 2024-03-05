@@ -475,7 +475,7 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
         SetShield();
     }
 
-    private const int maxLevel = 7;
+    private const int maxLevel = 99;
 
     public void AddUpLvItem()
     {

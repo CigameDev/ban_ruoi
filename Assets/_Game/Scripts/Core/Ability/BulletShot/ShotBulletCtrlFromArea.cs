@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -10,11 +11,13 @@ namespace SpaceShip.Core
     {
         public float ratioSceneWidthSize = 1f;
         public float ratioSceneHeightSize = 1f;
-        public Vector2 normalizeCenterPoint = new Vector2(0.5f, 0.5f);
+        [Header("Make Shot center")]
         public bool centerShot = false;
+        [ShowIf("@!centerShot")]
+        public Vector2 normalizeCenterPoint = new Vector2(0.5f, 0.5f);
 
         [Header("If Vector zero inherit shot rotation")]
-        public Vector3 bulletRotation = Vector2.up;
+        public Vector3 bulletRotation = Vector2.zero;
         
         public override IEnumerator OnBulletSpawn(UbhBullet bullet, int indexBullet)
         {
@@ -27,6 +30,7 @@ namespace SpaceShip.Core
             {
                 rotation = shot.transform.rotation.eulerAngles;
             }
+            bullet.transform.rotation = Quaternion.Euler(rotation);
 
             yield return null;
         }
