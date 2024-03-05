@@ -27,11 +27,27 @@ public class LuckyWheelSlot : MonoBehaviour
 
     public void ChangeState(string name)
     {
+        if (stateMachine.CurrentState == "Selected") return;
         stateMachine.TriggerByState(name);
     }
 
     public void ResetState()
     {
         stateMachine.Restart();
+    }
+
+    public Sprite GetIconSprite()
+    {
+        return _item.icon;
+    }
+
+    public string GetCurrentState()
+    {
+        return stateMachine.CurrentState;
+    }
+
+    public RewardItem GetRewardItem()
+    {
+        return _item;
     }
 }

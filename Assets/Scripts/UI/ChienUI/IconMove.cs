@@ -7,13 +7,16 @@ using UnityEngine.UI;
 
 public class IconMove : MonoBehaviour
 {
+    public float scaleTo = 0.5f;
+    public float scaleDuration = 0.3f;
+
     private RectTransform rectTransform;
 
-    private Image icon;
+    public Image icon;
     private void Awake()
     {
         rectTransform = GetComponent<RectTransform>();
-        icon = GetComponent<Image>();
+        if(icon == null)icon = GetComponent<Image>();
     }
     private void OnEnable()
     {
@@ -24,7 +27,7 @@ public class IconMove : MonoBehaviour
     {
         yield return new WaitForSeconds(0.25f);
         rectTransform.DOMove(pos, 0.3f).OnComplete(() => OnCompleteMoveIcon(action));
-        rectTransform.DOScale(0.5f, 0.3f);
+        rectTransform.DOScale(scaleTo, scaleDuration);
 
     }
     public void MoveTo(Vector3 pos,Action action)
@@ -48,5 +51,10 @@ public class IconMove : MonoBehaviour
     public void SetSpriteIcon(Sprite sprite)
     {
         icon.sprite = sprite;
+    }
+
+    public void UpdateScaleTo(float value)
+    {
+        scaleTo = value;
     }
 }
