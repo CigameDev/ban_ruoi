@@ -5,45 +5,61 @@ using UnityEngine;
 public class HomeCanVas : MonoBehaviour
 {
     public static HomeCanVas Instance { get; private set; }
+    [SerializeField] private HomeView homeView;
+    public HomeView HomeView => homeView;
 
-    private ShopPanel shopPanel;
-    private InventoryPanel inventoryPanel;
-    private SpecialModePanel specialModePanel;
-    private TalentTreePanel talentTreePanel;
+    [SerializeField] private MenuMapView menuMapView;
 
-    private ViewBase currentViewbase;
-    private ViewBase preViewBase;
+    [SerializeField] private ShopPanel shopPanel;
+    public ShopPanel ShopPanel => shopPanel;
 
-    [SerializeField] ViewBase shop, inventory, specialMode, talentTree;
+    [SerializeField]private InventoryPanel inventoryPanel;
+    public InventoryPanel InventoryPanel => inventoryPanel;
+
+    [SerializeField]private SpecialModePanel specialModePanel;
+    public SpecialModePanel SpecialModePanel => specialModePanel;
+
+    [SerializeField] private TalentTreePanel talentTreePanel;
+    public TalentTreePanel TalentTreePanel => talentTreePanel;
+
+    [HideInInspector] public SlidePopup curSlidePopup,preSlidePopup;
     private void Awake()
     {
         Instance = this;
-
-        //shopPanel = GetComponentInChildren<ShopPanel>();
-        //inventoryPanel = GetComponentInChildren<InventoryPanel>();
-        //specialModePanel = GetComponentInChildren<SpecialModePanel>();
-        //talentTreePanel = GetComponentInChildren<TalentTreePanel>();
-
-        //shopPanel.gameObject.SetActive(false);
-        //inventoryPanel.gameObject.SetActive(false);
-        //specialModePanel.gameObject.SetActive(false);
-        //talentTreePanel.gameObject.SetActive(false);
-
-    }
-
-    public void SetCurViewBase(ViewBase curView =null)
-    {
-        if(currentViewbase != null)
-        {
-            currentViewbase.HideNormal();
-        }    
-        if(curView != null)
-        {
-            currentViewbase = curView;
-            currentViewbase.ShowNormal();
-        }    
-        
     }
 
     
+    public void ShowMenuMapView()
+    {
+        menuMapView.Open();
+    }    
+
+    public void SelectPopupBase(SlidePopup slidePopup=null)
+    {
+        bool moveRight = false;
+
+        preSlidePopup = curSlidePopup;
+        curSlidePopup = slidePopup;
+        if(preSlidePopup == null || curSlidePopup == null)
+        {
+            moveRight = true;
+        }    
+        else
+        {
+            moveRight = curSlidePopup.id >= preSlidePopup.id;
+        }
+
+        if(preSlidePopup != null)
+        {
+            preSlidePopup.moveRight = moveRight;
+            preSlidePopup.Close();
+            preSlidePopup = null;
+        }    
+
+        if(curSlidePopup != null)
+        {
+            curSlidePopup.moveRight = moveRight;
+            curSlidePopup.Open();
+        }
+    }    
 }

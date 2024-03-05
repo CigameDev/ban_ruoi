@@ -8,6 +8,10 @@ namespace SpaceShip.Core
     {
         public bool isSpecial = false;
         public List<UpgradeCostConfig> upgradeCostConfigs;
+        public int costGold;
+        public int costPoint;//dung chung cho ca skillPoint,va evolutionPoint
+
+       
     }
 
 

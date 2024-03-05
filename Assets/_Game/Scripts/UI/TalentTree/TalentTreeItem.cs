@@ -20,6 +20,13 @@ namespace SpaceShip.UI
 
         public bool isSpecial { get; set; }
         public int id {  get; set; }
+        public int costGold { get; set; }
+        public int costPoint { get; set; }
+        public Sprite iconSprite { get; set; }
+
+        public string nameSkill { get; set; }
+
+        public string des { get; set; }
 
         private void Awake()
         {
@@ -29,6 +36,7 @@ namespace SpaceShip.UI
         private void Start()
         {
             leafButton.onClick.AddListener(OnClickLeafButton);
+            icon.sprite = iconSprite;
         }
 
         private void OnClickLeafButton()
@@ -77,10 +85,22 @@ namespace SpaceShip.UI
             talentTreePanel.curPopupBase?.Close();
             talentTreePanel.curPopupBase = null;
             talentStatus = TalentStatus.Learned;
+            HomeCanVas.Instance.HomeView.totalGold -= costGold;
+            DataPlayer.alldata.totalGold -= costGold;
+            HomeCanVas.Instance.HomeView.SetGoldText();
             if (!isSpecial)
             {
                 DataPlayer.SetIDMaxLearnedNormal(id);
+                talentTreePanel.skillPoint -= costPoint;
+                DataPlayer.alldata.skillPoint = talentTreePanel.skillPoint;
+                talentTreePanel.SetSkillPointText();
             }
+            else
+            {
+                talentTreePanel.evolutionPoint -= costPoint;
+                DataPlayer.alldata.evolutionPoint = talentTreePanel.evolutionPoint;
+                talentTreePanel.SetEvolutionpointText();
+            }    
             DataPlayer.AddIdTalentLearned(id);
             talentTreePanel.AddIdLearned(id);
 

@@ -9,32 +9,31 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class TalentTreePanel : ViewBase, IPointerClickHandler
+public class TalentTreePanel : SlidePopup, IPointerClickHandler
 {
     [SerializeField] GameObject normal_Skill;
     [SerializeField] GameObject special_Skill;
     [SerializeField] Transform content;
-    [SerializeField] ListTalentItemSO listTalentItemSO;
     [SerializeField] Sprite[] arrSpriteUnlocked;
     [SerializeField] Sprite[] arrSpriteLearned;
     [SerializeField] Material greyScaleMaterial;
     [SerializeField] TextMeshProUGUI skillPointText, evolutionPointText;
-
+    [SerializeField] TalentsSO talentsSO;
     private int lastIDLearnedNormal;
     private int idUnlocked ;
     private int totalLevel;
     private ScrollRect scrollRect;
     private List<TalentTreeItem> listTalentItems = new();
 
-
     public List<int> listIDLearned { get; set; } = new();
     [HideInInspector] public PopupBase curPopupBase;
-    [HideInInspector] int skillPoint, evolutionPoint;
+    [HideInInspector]public  int skillPoint, evolutionPoint;
 
     protected override void Awake()
     {
+        base.Awake();
         scrollRect = GetComponentInChildren<ScrollRect>();
-        totalLevel = listTalentItemSO.listTalentItem.Count;
+        totalLevel = talentsSO.talents.Count;
         idUnlocked = DataPlayer.alldata.idTalentUnlocked;
         listIDLearned = DataPlayer.alldata.listIDTalentLearned;
         lastIDLearnedNormal = DataPlayer.alldata.lastIDLearnedNormal;
@@ -44,14 +43,17 @@ public class TalentTreePanel : ViewBase, IPointerClickHandler
         {
             Debug.Log("haha " + DataPlayer.alldata.listIDTalentLearned[i]);
         }    
+
+       
     }
 
     private void OnEnable()
     {
         skillPoint = DataPlayer.alldata.skillPoint;
         evolutionPoint = DataPlayer.alldata.evolutionPoint;
-        SetSkillPointText(skillPoint);
-        SetEvolutionpointText(evolutionPoint);
+        SetSkillPointText();
+        SetEvolutionpointText();
+
     }
 
     private void Start()
@@ -64,13 +66,13 @@ public class TalentTreePanel : ViewBase, IPointerClickHandler
    
     private void SpawnItem()
     {
-        for (int i = listTalentItemSO.listTalentItem.Count - 1; i >= 0; i--)
+        for (int i = talentsSO.talents.Count - 1; i >= 0; i--)
         {
             GameObject gameObject;
             bool isSpecial = false;
             TalentStatus talentStatus = TalentStatus.Locked;
 
-            if (listTalentItemSO.listTalentItem[i].isSpecial)
+            if (talentsSO.talents[i].isSpecial)
             {
                 gameObject = Instantiate(special_Skill, content);
                 isSpecial = true;
@@ -84,6 +86,11 @@ public class TalentTreePanel : ViewBase, IPointerClickHandler
             listTalentItems.Insert(0, _item);
             _item.id = i;
             _item.isSpecial = isSpecial;
+            _item.costGold = talentsSO.talents[i].costGold;
+            _item.costPoint = talentsSO.talents[i].costPoint;
+            _item.name = talentsSO.talents[i].name;
+            _item.des = talentsSO.talents[i].Description;
+            _item.iconSprite = talentsSO.talents[i].GetIcon(0);
             if (i < idUnlocked)
             {
                 if (listIDLearned.Contains(i))
@@ -200,17 +207,18 @@ public class TalentTreePanel : ViewBase, IPointerClickHandler
         {
             curPopupBase.Close();
             curPopupBase = null;
-            Debug.Log("22222222222");
         }
     }
 
-    public void SetSkillPointText(int value)
+    public void SetSkillPointText()
     {
-        skillPointText.text = value.ToString();
+        skillPointText.text = skillPoint.ToString();
     }    
 
-    public void SetEvolutionpointText(int value)
+    public void SetEvolutionpointText()
     {
-        evolutionPointText.text = value.ToString();
+        evolutionPointText.text = evolutionPoint.ToString();
     }    
+
+    
 }

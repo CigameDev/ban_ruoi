@@ -24,9 +24,9 @@ public static class DataPlayer
                 moveMode = 0,//cham vao may bay ,=0 khong can cham vao may bay
                 winAll = false,
                 wavePassed = 0,
-                totalGold = 0,
-                skillPoint = 100,
-                evolutionPoint = 100,
+                totalGold = 2000,
+                skillPoint = 20,
+                evolutionPoint = 2,
                 idTalentUnlocked = 0,
                 lastIDLearnedNormal = -1,
                 listIDTalentLearned = new(),
@@ -150,7 +150,7 @@ public class AllData
     public int moveMode;
     public bool winAll;
     public int wavePassed;
-    public int totalGold;
+    public float totalGold;
     public int skillPoint;
     public int evolutionPoint;
     public int idTalentUnlocked;

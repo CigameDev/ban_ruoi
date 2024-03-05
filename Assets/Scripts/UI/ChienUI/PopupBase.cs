@@ -10,8 +10,8 @@ public class PopupBase : MonoBehaviour
     [SerializeField]protected EntryMode entryMode;
     [SerializeField] protected EntryMode exitMode;
     
-    Tween twOpen;
-    Tween twClose;
+    protected Tween twOpen;
+    protected Tween twClose;
 
 
     protected virtual void Awake()
@@ -31,7 +31,17 @@ public class PopupBase : MonoBehaviour
                 break;
             case EntryMode.SLIDE:
                 gameObject.SetActive(true);
-                OnCompleteShow();
+                popup.anchoredPosition = new Vector2(-1500f, 0f);
+                twOpen = popup.DOAnchorPosX(0f, 0.2f).OnComplete(() =>
+                {
+                    //popup.DOAnchorPosX(0, 0.1f).OnComplete(() =>
+                    //{
+                    //    twOpen = null;
+                    //    OnCompleteShow();
+                    //});
+                    twOpen = null;
+                    OnCompleteShow();
+                });
                 break;
             case EntryMode.ZOOM:
                 gameObject.SetActive(true);
