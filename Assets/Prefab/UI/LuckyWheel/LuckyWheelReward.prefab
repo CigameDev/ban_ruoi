@@ -2858,10 +2858,10 @@ RectTransform:
   m_Father: {fileID: 8345919105944637464}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -604}
-  m_SizeDelta: {x: -1607, y: -988}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: -610}
+  m_SizeDelta: {x: 600, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3725794839476834398
 CanvasRenderer:
@@ -2891,7 +2891,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Tap to Countinous
+  m_text: Tap to Continue
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: fa0e4c4e3bb47354a8abd76d37788625, type: 2}
   m_sharedMaterial: {fileID: -2349607704374640594, guid: fa0e4c4e3bb47354a8abd76d37788625, type: 2}
@@ -2918,7 +2918,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 31.2
+  m_fontSize: 32
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -3494,7 +3494,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.009433985, g: 0.00040049918, b: 0.00040049918, a: 0.6}
+  m_Color: {r: 0.009433985, g: 0.00040049918, b: 0.00040049918, a: 0.78431374}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -3525,6 +3525,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   entryMode: 3
   exitMode: 0
+  luckyWheelPanel: {fileID: 0}
   rewardSlots: []
   listRewardCards: []
   listIconMove:
@@ -3540,6 +3541,7 @@ MonoBehaviour:
   botRow: {fileID: 2046395064103938915}
   iconsParent: {fileID: 8156844450119748535}
   btnClose: {fileID: 8745243576800995044}
+  txtClose: {fileID: 9057462794800941715}
 --- !u!114 &8745243576800995044
 MonoBehaviour:
   m_ObjectHideFlags: 0

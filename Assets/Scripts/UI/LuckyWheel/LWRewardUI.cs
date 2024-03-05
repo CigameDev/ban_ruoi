@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -20,6 +21,7 @@ public class LWRewardUI : PopupBase
     public Transform iconsParent;
 
     public Button btnClose;
+    public TMP_Text txtClose;
 
     private void Start()
     {
@@ -34,6 +36,8 @@ public class LWRewardUI : PopupBase
 
     protected override void OnCompleteShow()
     {
+        btnClose.interactable = false;
+        txtClose.gameObject.SetActive(false);
         GetRewardItems();
     }
 
@@ -59,10 +63,13 @@ public class LWRewardUI : PopupBase
 
     private IEnumerator ShowInfo()
     {
-        yield return new WaitForSeconds(2f);
+        yield return new WaitForSeconds(1.5f);
         popupIconMove.Close();
         popupInfo.Open();
         popupInfo.UpdateUI(rewardSlots);
+        yield return new WaitForSeconds(1f);
+        btnClose.interactable = true;
+        txtClose.gameObject.SetActive(true);
     }
 
     private void SetRewardImage(LuckyWheelSlot rewardSlot, int imgIndex)
