@@ -13,13 +13,13 @@ using DG.Tweening;
 public class HomeView : MonoBehaviour
 {
     [SerializeField] TextMeshProUGUI chapterName,levelText;
+    [SerializeField] TextMeshProUGUI goldText;
     [SerializeField] Button packCardBtn, growthPackBtn, dailyPackBtn, missionPackBtn, dailyRewardBtn, bagBtn, eventBtn;
     [SerializeField] Button showMapBtn,chapterRewardBtn, idleRewardBtn, playBtn;
     [SerializeField] Transform shopTf, inventoryTf, battleTf, specialModeTf, talentTreeTf,selectedImageTf;
     [SerializeField] Image iconMapImage,fillImageLevel;
     [SerializeField] Image iconSelectedImage;
     [SerializeField] GameEvent eventCommandShowBlockInput;
-    [SerializeField] MenuMapView menuMapView;
     [SerializeField] ListSpriteMap listSpriteMap;
     [SerializeField] Localize i2NameMap;
     [SerializeField] Sprite selectedShopSprite, selectedInventorySprite, selectedBattleSprite, selectedSpecialModeSprite, selectedTalentTreeSprite;
@@ -31,6 +31,7 @@ public class HomeView : MonoBehaviour
 
     public int CurrentMap => currentMap;
     private Maps _maps;
+    [HideInInspector]public float totalGold;
 
     private void Awake()
     {
@@ -46,6 +47,8 @@ public class HomeView : MonoBehaviour
         battleBtn = battleTf.GetComponent<Button>();
         specialModeBtn = specialModeTf.GetComponent<Button>();
         talentTreeBtn = talentTreeTf.GetComponent<Button>();
+
+        totalGold = DataPlayer.alldata.totalGold;
     }
 
 
@@ -77,30 +80,40 @@ public class HomeView : MonoBehaviour
 
         MapManager.Instance.SetCurMap(curMapId);
 
+        SetGoldText();
     }
 
     private void ClickTalentTreeBtn()
     {
         iconSelectedImage.sprite = selectedTalentTreeSprite;
         selectedImageTf.DOMoveX(talentTreeTf.position.x, 0.2f);
+        //HomeCanVas.Instance.ShowTalentTree(true);
+        HomeCanVas.Instance.SelectPopupBase(HomeCanVas.Instance.TalentTreePanel);
+
     }
 
     private void ClickSpecialModeBtn()
     {
         iconSelectedImage.sprite = selectedSpecialModeSprite;
         selectedImageTf.DOMoveX(specialModeTf.position.x, 0.2f);
+        HomeCanVas.Instance.SelectPopupBase(HomeCanVas.Instance.SpecialModePanel);
+
     }
 
     private void ClickBattleBtn()
     {
         iconSelectedImage.sprite = selectedBattleSprite;
         selectedImageTf.DOMoveX(battleTf.position.x, 0.2f);
+        //HomeCanVas.Instance.ShowTalentTree(false);
+        HomeCanVas.Instance.SelectPopupBase();
+
     }
 
     private void ClickInventoryBtn()
     {
         iconSelectedImage.sprite = selectedInventorySprite;
         selectedImageTf.DOMoveX(inventoryTf.position.x, 0.2f);
+        HomeCanVas.Instance.SelectPopupBase(HomeCanVas.Instance.InventoryPanel);
 
     }
 
@@ -108,7 +121,7 @@ public class HomeView : MonoBehaviour
     {
         iconSelectedImage.sprite = selectedShopSprite;
         selectedImageTf.DOMoveX(shopTf.position.x, 0.2f);
-
+        HomeCanVas.Instance.SelectPopupBase(HomeCanVas.Instance.ShopPanel);
     }
 
     private void OnEnable()
@@ -134,7 +147,7 @@ public class HomeView : MonoBehaviour
 
     private void ClickShowMapBtn()
     {
-        menuMapView.Open();
+        HomeCanVas.Instance.ShowMenuMapView();
     }
 
     private void ClickEventBtn()
@@ -225,4 +238,8 @@ public class HomeView : MonoBehaviour
         i2NameMap.SetTerm(GameConst.MAP_NAME + mapIndex);
     }    
    
+    public void SetGoldText()
+    {
+        goldText.text = $"{totalGold}";
+    }    
 }
