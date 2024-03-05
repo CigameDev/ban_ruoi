@@ -26,7 +26,7 @@ public static class DataPlayer
                 wavePassed = 0,
                 totalGold = 2000,
                 skillPoint = 20,
-                evolutionPoint = 2,
+                evolutionPoint = 20,
                 idTalentUnlocked = 0,
                 lastIDLearnedNormal = -1,
                 listIDTalentLearned = new(),
