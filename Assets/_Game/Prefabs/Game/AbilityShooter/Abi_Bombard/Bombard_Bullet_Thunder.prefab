@@ -131,7 +131,7 @@ GameObject:
   - component: {fileID: 5589234688010974813}
   - component: {fileID: 6422056934662040105}
   m_Layer: 0
-  m_Name: GameObject
+  m_Name: ShotThunder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -166,7 +166,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   findTargetShot:
     rid: 6538901331682000903
-  _BulletPrefab: {fileID: 1497589032378854456, guid: 646c2e892eb000f4bb8b549198445552, type: 3}
+  _BulletPrefab: {fileID: 1497589032378854456, guid: 04b917e50c6ce7a4d90a2cc9c54ce67a, type: 3}
   _repeat: 0
   _BulletNum: 1
   _BulletSpeed: 2
@@ -241,16 +241,19 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
+    - rid: 220896422116196355
+      type: {class: SelectInCircleRadius, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        radius: 3
+        radiusDependOwnerScale: 1
     - rid: 6538901331682000903
       type: {class: FindEnemyTarget, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         channel: 0
         priorityTarget:
-          rid: 6538901331682000904
+          rid: 220896422116196355
         refreshTargetWhenLost: 0
         channelHandle: 2
-    - rid: 6538901331682000904
-      type: {class: SelectNearestTarget, ns: SpaceShip.Core, asm: Assembly-CSharp}
 --- !u!1 &2096479900646090829
 GameObject:
   m_ObjectHideFlags: 0
@@ -558,7 +561,7 @@ GameObject:
   - component: {fileID: 3897267564804942183}
   - component: {fileID: 4375761081729616651}
   m_Layer: 0
-  m_Name: Shot
+  m_Name: ShotCtrl
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1444,7 +1447,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8086005036415801961, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
       propertyPath: m_Name
-      value: Bombard_Bullet_Thunder 1
+      value: Bombard_Bullet_Thunder
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 6280469299061452501, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}

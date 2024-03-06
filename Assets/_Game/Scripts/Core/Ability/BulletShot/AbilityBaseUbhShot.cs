@@ -11,6 +11,9 @@ namespace SpaceShip.Core
         [Range(0f, 360f)] public float _Angle = 180f;
         public float _BetweenDelay = 0.1f;
         public UnityAction<int> OnBeforeShotBullet;
+
+        [SerializeReference]
+        public IBulletBehavior bulletBehavior;
         public IShotBulletCtrl ShotBulletCtrl
         {
             set
@@ -65,6 +68,11 @@ namespace SpaceShip.Core
                     if (bullet == null)
                     {
                         break;
+                    }
+
+                    if (bulletBehavior != null)
+                    {
+                        bullet.AddBulletBehavior(bulletBehavior.Clone());
                     }
 
                     if (shotBulletCtrl != null)

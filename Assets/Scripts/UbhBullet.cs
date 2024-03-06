@@ -199,7 +199,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
 
     private void RecycleByOwnerEndLife()
     {
-        Debug.Log($"Owner Death Make bullet recycle {GetInstanceID()}");
+        // Debug.Log($"Owner Death Make bullet recycle {GetInstanceID()}");
         Recycle();
     }
 

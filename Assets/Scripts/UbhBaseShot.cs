@@ -269,6 +269,7 @@ public abstract class UbhBaseShot : UbhMonoBehaviour, IDamager,IChangeBulletNumb
         
 
         ubhBullet.SetOwner(GetOwner());
+        ubhBullet.SetShot(this);
 
         OnBulletReady?.Invoke(ubhBullet);
 

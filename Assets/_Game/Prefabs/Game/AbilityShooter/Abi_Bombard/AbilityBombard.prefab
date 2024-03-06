@@ -316,6 +316,8 @@ MonoBehaviour:
     rid: 220896404117127173
   _Angle: 180
   _BetweenDelay: 0
+  bulletBehavior:
+    rid: -2
   references:
     version: 2
     RefIds:
@@ -387,7 +389,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   findTargetShot:
     rid: -2
-  _BulletPrefab: {fileID: 8086005036415801961, guid: 9a29fadc7d740344e8bcc5b2a759defa, type: 3}
+  _BulletPrefab: {fileID: 6750942618939667051, guid: 2a9e26f1b94fbba4c891c0c09b0f1242, type: 3}
   _repeat: 0
   _BulletNum: 3
   _BulletSpeed: 2
@@ -443,6 +445,8 @@ MonoBehaviour:
     rid: 220896404117127173
   _Angle: 180
   _BetweenDelay: 0
+  bulletBehavior:
+    rid: -2
   references:
     version: 2
     RefIds:
@@ -1003,28 +1007,3 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
---- !u!1 &6406734996391347117 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 977686154497414268, guid: ef85db4e9b333bd4a8a39bacc15005fa, type: 3}
-  m_PrefabInstance: {fileID: 6158738359278278609}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1466355083341778998
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6406734996391347117}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2180f98c0e1a8ef448aa01225a6ee9e1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  statSettings: {fileID: 0}
-  raiseEventEndLife: 1
-  alignment:
-    unityObjectReference: {fileID: 0}
-  statModifiers:
-  - statType: 10
-    Value: 5
-    Type: 300

@@ -15,13 +15,15 @@ MonoBehaviour:
   id: 4
   imageSprite: {fileID: 21300000, guid: 0c3758bc5d0aa984b987497ebd3e65e5, type: 3}
   upgradeControllers:
-  - rid: 3804253240495439886
   - rid: 3804253240495439887
   - rid: 3804253240495439889
   - rid: 220896404117127184
-  abilityName: ShotGunEvo2
-  nameCodeI2: ShotGunEvo2
-  description: "B\u1EAFn li\xEAn ti\u1EBFp 2 l\u1EA7n"
+  abilityName: BombardEvo2
+  nameCodeI2: BombardEvo2
+  description: "size \u0111\u1EA1n nh\u1ECF \u0111i 30% v\xE0 gi\u1EA3m dmg \u0111i
+    25% tuy nhi\xEAn s\u1EBD b\u1EAFn li\xEAn ti\u1EBFp 2 l\u1EA7n, l\u1EA7n tr\u01B0\u1EDBc
+    c\xE1ch l\u1EA7n sau 0.25s (\u0111\u1ED3ng th\u1EDDi gi\u1EA3m size radius ph\xE1t
+    n\u1ED5)"
   abilitiParams: []
   references:
     version: 2
@@ -34,16 +36,7 @@ MonoBehaviour:
         priority: 3
         conditionUpgrade:
           rid: -2
-        prefabBullet: {fileID: 8086005036415801961, guid: 548df11d1e2aced449495cd4f25540cc, type: 3}
-    - rid: 3804253240495439886
-      type: {class: AbilityUpgradeChangeState, ns: SpaceShip.Core, asm: Assembly-CSharp}
-      data:
-        priority: 1
-        conditionUpgrade:
-          rid: -2
-        state: evo2
-        stateExit: 
-        useTrigger: 0
+        prefabBullet: {fileID: 6750942618939667051, guid: 5ea4aad81a54feb4f8c01241fae314c6, type: 3}
     - rid: 3804253240495439887
       type: {class: AbilityUpgradeBulletBehavior, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:

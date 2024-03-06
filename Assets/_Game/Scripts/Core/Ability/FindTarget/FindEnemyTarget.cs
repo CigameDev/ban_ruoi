@@ -108,6 +108,7 @@ namespace SpaceShip.Core
                 _isFound = true;
                 return true;
             }
+
             // Debug.Log($"Find Target Select Target {targetTransform.GetInstanceID()}");
             return false;
         }
@@ -272,10 +273,24 @@ namespace SpaceShip.Core
             var rect = new Rect(requestOwner.transform.position.x - width / 2f, requestOwner.transform.position.y,
                 width, range);
             return availableTargets
-                .Where( x=> rect.Contains(x.transform.position))
+                .Where(x => rect.Contains(x.transform.position))
                 .OrderBy(x => Vector3.SqrMagnitude(requestOwner.transform.position - x.transform.position))
                 .FirstOrDefault()
                 ?.transform;
+        }
+    }
+
+    [System.Serializable]
+    public class SelectInCircleRadius : BasePriorityTarget
+    {
+        public float radius;
+        public bool radiusDependOwnerScale;
+
+        protected override Transform DoSelectTarget(List<MonoBehaviour> availableTargets, Transform requestOwner)
+        {
+            return availableTargets.FirstOrDefault(x =>
+                Vector2.Distance(requestOwner.transform.position, x.transform.position) <=
+                (radius * (radiusDependOwnerScale ? requestOwner.lossyScale.x : 1f)))?.transform;
         }
     }
 }

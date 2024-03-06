@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using com.ootii.Messages;
 using DG.Tweening;
 using MEC;
 using Sirenix.OdinInspector;
@@ -23,10 +24,43 @@ namespace SpaceShip.Core
         public List<ValueModified> valueModifieds = new();
         public List<IAbilitySubController> abilitySubControllers = new();
         public StateMachine stateMachine;
+        private bool _isActive;
+
+        public bool Active
+        {
+            get
+            {
+                return _isActive;
+            }
+            set
+            {
+                if (!_isActive)
+                {
+                    _isActive = value;
+                    Refresh();
+                }
+                else
+                {
+                    _isActive = value;
+                }
+            }
+        }
         private void Awake()
         {
             _shotControllers = GetComponentsInChildren<UbhShotCtrl>().ToList();
+            foreach (var shotCtrl in _shotControllers)
+            {
+                #if UNITY_EDITOR
+                if (shotCtrl._StartOnAwake)
+                {
+                    Debug.LogWarning("Ability's Shot Ctrl will be automatic set _StartOnAwake to false");
+                }
+                #endif
+                shotCtrl._StartOnAwake = false;
+            }
         }
+        
+        
 
         public void RefreshShotControllerList()
         {
@@ -49,6 +83,7 @@ namespace SpaceShip.Core
         public void Refresh()
         {
             SetOwner(_planeController.GetOwner());
+            if(!Active) return;
             RefreshUpgrade();
             // _ownerDamage = _planeController.GetCurrentDamage();
             RefreshShotControllerList();
@@ -100,6 +135,9 @@ namespace SpaceShip.Core
             // {
             // 	shot.OnBulletReady += OnBulletReady;
             // }
+            
+            MessageDispatcher.AddListener(EventsMessages.WAVE_ENEMY_START, OnNewWaveStart);
+            MessageDispatcher.AddListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
         }
 
         private void OnDisable()
@@ -108,7 +146,19 @@ namespace SpaceShip.Core
             // {
             // 	shot.OnBulletReady -= OnBulletReady;
             // }
+            MessageDispatcher.RemoveListener(EventsMessages.WAVE_ENEMY_START, OnNewWaveStart);
+            MessageDispatcher.RemoveListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
         }
+        private void OnWaveEnd(IMessage rmessage)
+        {
+            Active = false;
+        }
+
+        private void OnNewWaveStart(IMessage rmessage)
+        {
+            Active = true;
+        }
+
 
         private void OnBulletReady(UbhShotCtrl shotCtrl, UbhBullet ubhBullet)
         {
