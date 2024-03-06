@@ -1062,7 +1062,6 @@ GameObject:
   m_Component:
   - component: {fileID: 6157357419210561575}
   - component: {fileID: 7334082826088260431}
-  - component: {fileID: 2305893449156869010}
   m_Layer: 0
   m_Name: Shot
   m_TagString: Untagged
@@ -1101,8 +1100,8 @@ MonoBehaviour:
     rid: -2
   _BulletPrefab: {fileID: 1497589032378854456, guid: 11b822446e97a2c49b3bf279ce51b3d8, type: 3}
   _repeat: 0
-  _BulletNum: 6
-  _BulletSpeed: 7
+  _BulletNum: 10
+  _BulletSpeed: 5
   _AccelerationSpeed: 0
   _AccelerationTurn: 0
   _UsePauseAndResume: 0
@@ -1166,7 +1165,7 @@ MonoBehaviour:
   shotBulletCtrl:
     rid: 220896378504347657
   _Angle: 0
-  _BetweenDelay: 0.25
+  _BetweenDelay: 0.3
   bulletBehavior:
     rid: -2
   references:
@@ -1187,33 +1186,10 @@ MonoBehaviour:
           prefab: {fileID: 0}
           usePrefabRotation: 0
           lstPos:
-          - {x: -0.4, y: 0, z: 0}
-          - {x: 0.4, y: 0, z: 0}
-          - {x: 0, y: 0, z: 0}
-          - {x: -0.2, y: 0, z: 0}
-          - {x: 0.2, y: 0, z: 0}
+          - {x: -0.5, y: 0, z: 0}
+          - {x: 0.5, y: 0, z: 0}
           lstRotation: []
         random: 1
---- !u!114 &2305893449156869010
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6558404413935702716}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2180f98c0e1a8ef448aa01225a6ee9e1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  statSettings: {fileID: 0}
-  raiseEventEndLife: 1
-  alignment:
-    unityObjectReference: {fileID: 0}
-  statModifiers:
-  - statType: 10
-    Value: 3
-    Type: 300
 --- !u!1 &7148833754804804284
 GameObject:
   m_ObjectHideFlags: 0
@@ -1630,15 +1606,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3053724306134487674, guid: a77786de78b08c1498e463a419ae935c, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.4
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 3053724306134487674, guid: a77786de78b08c1498e463a419ae935c, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.4
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 3053724306134487674, guid: a77786de78b08c1498e463a419ae935c, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.4
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 3053724306134487674, guid: a77786de78b08c1498e463a419ae935c, type: 3}
       propertyPath: m_LocalPosition.x

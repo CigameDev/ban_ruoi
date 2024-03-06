@@ -47752,8 +47752,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c387986fb89619b9d53a1eae6af9326, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  mainBullet: {fileID: 0}
-  allowRecycle: 1
+  mainBullet: {fileID: 3667062811638195753}
+  allowRecycle: 0
   dmgMultiply: 1
   power: 100
   owner: {fileID: 0}
@@ -47767,6 +47767,8 @@ MonoBehaviour:
   numberFrameDamage: 3
   frameDamageWhenEnable: 1
   recycleFrameDamageDone: 0
+  damageOnExit: 0
+  autoRaiseAttackEvent: 0
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
@@ -47789,6 +47791,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   statSettings: {fileID: 0}
+  raiseEventEndLife: 1
   alignment:
     unityObjectReference: {fileID: 0}
   statModifiers:
@@ -48089,6 +48092,10 @@ PrefabInstance:
       value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
+      propertyPath: managedReferences[6567690337911570432].bullet
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
       propertyPath: managedReferences[6567690085756829701].channel
       value: 0
       objectReference: {fileID: 0}
@@ -48143,6 +48150,10 @@ PrefabInstance:
     - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
       propertyPath: managedReferences[6567690334329372682].findTarget
       value: 6567690334329372683
+      objectReference: {fileID: 0}
+    - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
+      propertyPath: managedReferences[6567690337911570432].accelSpeed
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
       propertyPath: managedReferences[6567690337911570432].findTarget
@@ -48201,6 +48212,10 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
+      propertyPath: managedReferences[6567690337911570432].stopOnArrived
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
       propertyPath: managedReferences[6567690337911570433].channelHandle
       value: 2
       objectReference: {fileID: 0}
@@ -48217,6 +48232,10 @@ PrefabInstance:
       value: 6567690334329372684
       objectReference: {fileID: 0}
     - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
+      propertyPath: managedReferences[6567690337911570432].timeLockTarget
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
       propertyPath: managedReferences[6567690337911570433].priorityTarget
       value: 6567690337911570434
       objectReference: {fileID: 0}
@@ -48227,6 +48246,10 @@ PrefabInstance:
     - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
       propertyPath: managedReferences[6567690337911570432].delayMoveTarget
       value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
+      propertyPath: managedReferences[6567690337911570432].refreshOnArrived
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
       propertyPath: managedReferences[6567690085756829700].endMoveRotation.x
@@ -48265,6 +48288,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
+      propertyPath: managedReferences[6567690337911570432].continueOnArrived
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
       propertyPath: managedReferences[6567690337911570432].endMoveRotation.x
       value: 0
       objectReference: {fileID: 0}
@@ -48279,6 +48306,10 @@ PrefabInstance:
     - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
       propertyPath: managedReferences[6567690334329372683].refreshTargetWhenLost
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
+      propertyPath: managedReferences[6567690337911570432].stopRotateWhenSuccess
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
       propertyPath: managedReferences[6567690337911570433].refreshTargetWhenLost
