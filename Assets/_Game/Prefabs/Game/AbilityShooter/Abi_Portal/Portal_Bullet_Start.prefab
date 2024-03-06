@@ -136,6 +136,7 @@ MonoBehaviour:
           lstPos:
           - {x: 0, y: 0, z: 0}
           lstRotation: []
+        random: 0
 --- !u!1 &280896443385445383
 GameObject:
   m_ObjectHideFlags: 0
@@ -1100,8 +1101,8 @@ MonoBehaviour:
     rid: -2
   _BulletPrefab: {fileID: 1497589032378854456, guid: 11b822446e97a2c49b3bf279ce51b3d8, type: 3}
   _repeat: 0
-  _BulletNum: 8
-  _BulletSpeed: 10
+  _BulletNum: 6
+  _BulletSpeed: 7
   _AccelerationSpeed: 0
   _AccelerationTurn: 0
   _UsePauseAndResume: 0
@@ -1165,7 +1166,7 @@ MonoBehaviour:
   shotBulletCtrl:
     rid: 220896378504347657
   _Angle: 0
-  _BetweenDelay: 0.1
+  _BetweenDelay: 0.25
   bulletBehavior:
     rid: -2
   references:
@@ -1186,9 +1187,13 @@ MonoBehaviour:
           prefab: {fileID: 0}
           usePrefabRotation: 0
           lstPos:
-          - {x: -0.25, y: 0, z: 0}
-          - {x: 0.25, y: 0, z: 0}
+          - {x: -0.4, y: 0, z: 0}
+          - {x: 0.4, y: 0, z: 0}
+          - {x: 0, y: 0, z: 0}
+          - {x: -0.2, y: 0, z: 0}
+          - {x: 0.2, y: 0, z: 0}
           lstRotation: []
+        random: 1
 --- !u!114 &2305893449156869010
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1207,7 +1212,7 @@ MonoBehaviour:
     unityObjectReference: {fileID: 0}
   statModifiers:
   - statType: 10
-    Value: 1
+    Value: 3
     Type: 300
 --- !u!1 &7148833754804804284
 GameObject:
@@ -1625,15 +1630,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3053724306134487674, guid: a77786de78b08c1498e463a419ae935c, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.3
+      value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: 3053724306134487674, guid: a77786de78b08c1498e463a419ae935c, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.3
+      value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: 3053724306134487674, guid: a77786de78b08c1498e463a419ae935c, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.3
+      value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: 3053724306134487674, guid: a77786de78b08c1498e463a419ae935c, type: 3}
       propertyPath: m_LocalPosition.x
