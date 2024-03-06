@@ -49,7 +49,7 @@ MonoBehaviour:
   _BulletPrefab: {fileID: 8086005036415801961, guid: 2e7c94e58658d9a45931347dbb00de2f, type: 3}
   _repeat: 0
   _BulletNum: 2
-  _BulletSpeed: 2
+  _BulletSpeed: 5
   _AccelerationSpeed: 0
   _AccelerationTurn: 0
   _UsePauseAndResume: 0
@@ -95,7 +95,7 @@ MonoBehaviour:
   finishShotEvent:
     m_PersistentCalls:
       m_Calls: []
-  bulletAlignShot: 0
+  bulletAlignShot: 1
   conditionShot:
     rid: -2
   shotBulletCtrl:
@@ -121,10 +121,10 @@ MonoBehaviour:
           usePrefab: 0
           prefab: {fileID: 0}
           usePrefabRotation: 0
-          lstPos:
+          lstPos: []
+          lstRotation:
           - {x: 0, y: 0, z: -45}
           - {x: 0, y: 0, z: 45}
-          lstRotation: []
         random: 0
     - rid: 220896426274848781
       type: {class: BulletBehaviorInheritShooterScale, ns: SpaceShip.Core, asm: Assembly-CSharp}
