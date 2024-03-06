@@ -6298,7 +6298,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c387986fb89619b9d53a1eae6af9326, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  mainBullet: {fileID: 0}
+  mainBullet: {fileID: 967547439031489307}
   allowRecycle: 0
   dmgMultiply: 1
   power: 0
@@ -6313,6 +6313,8 @@ MonoBehaviour:
   numberFrameDamage: 3
   frameDamageWhenEnable: 1
   recycleFrameDamageDone: 0
+  damageOnExit: 0
+  autoRaiseAttackEvent: 0
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
@@ -6335,6 +6337,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   statSettings: {fileID: 0}
+  raiseEventEndLife: 1
   alignment:
     unityObjectReference: {fileID: 0}
   statModifiers:
@@ -6480,6 +6483,8 @@ MonoBehaviour:
   numberFrameDamage: 3
   frameDamageWhenEnable: 1
   recycleFrameDamageDone: 0
+  damageOnExit: 0
+  autoRaiseAttackEvent: 0
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
@@ -6492,6 +6497,7 @@ MonoBehaviour:
     - rid: 6567690352856924161
       type: {class: BulletMoveComplex, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
+        bullet: {fileID: 0}
         findTarget:
           rid: -2
         bulletMoveCtrls:
@@ -6499,6 +6505,7 @@ MonoBehaviour:
     - rid: 6567690352856924163
       type: {class: BulletMoveToTargetMotion, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
+        bullet: {fileID: 0}
         findTarget:
           rid: -2
         speed: 10
@@ -6511,6 +6518,7 @@ MonoBehaviour:
         continueOnArrived: 1
         refreshOnArrived: 0
         stopRotateWhenSuccess: 1
+        stopOnArrived: 0
 --- !u!114 &1965345436162315260
 MonoBehaviour:
   m_ObjectHideFlags: 0
