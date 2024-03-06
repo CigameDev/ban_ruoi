@@ -107,7 +107,6 @@
             {
                 if (node is State state)
                 {
-                    Debug.Log("reset entry state");
                     OnEnterState?.Invoke(state);
                     state.OnEnterState.Invoke();
                 }
@@ -125,7 +124,6 @@
         /// <param name="stateID"></param>
         public void ForceEnterState(string stateID)
         {
-            Debug.Log($"ForceEnterState {stateID}");
             if (this.graph.TryGetNode(stateID, out Node targetNode))
             {
                 if (targetNode is State state)

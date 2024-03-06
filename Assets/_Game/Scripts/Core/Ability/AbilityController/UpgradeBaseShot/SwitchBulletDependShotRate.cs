@@ -29,8 +29,9 @@ namespace SpaceShip.Core
                 {
                     if (s2.isEnable && s2._ShotObj != null)
                     {
-                        dictCountShot.Add(s2._ShotObj,0);
-                        _shot.Add(s2._ShotObj);
+                        var shotObj = s2._ShotObj;
+                        dictCountShot.Add(shotObj,0);
+                        _shot.Add(shotObj);
                         var indexShot = _shot.Count - 1;
                         UnityAction callback = () =>
                         {
@@ -38,10 +39,10 @@ namespace SpaceShip.Core
                         };
                         _callbackShotFinished.Add(callback);
                         s2._ShotObj.OnFinishedShot += callback;
+                        //Debug.Log$"SwitchBulletDependShotRate OnActive Register {shotObj.GetInstanceID()}");
                     }
                 }
             }
-            
             MessageDispatcher.AddListener(EventsMessages.WAVE_ENEMY_START, OnNewWaveStart);
         }
 
@@ -51,6 +52,7 @@ namespace SpaceShip.Core
             for (int i = 0; i < keys.Count; i++)
             {
                 dictCountShot[keys[i]] = 0;
+                //Debug.Log$"SwitchBulletDependShotRate OnNewWaveStart Reset {keys[i].GetInstanceID()}");
             }
         }
 
@@ -65,6 +67,7 @@ namespace SpaceShip.Core
                 {
                     shot.SupplyBullet = dictOriginBullet[shot];
                 }
+                //Debug.Log$"SwitchBulletDependShotRate OnDeActive Reset {shot.GetInstanceID()}");
             }
             _shot.Clear();
             _callbackShotFinished.Clear();
@@ -76,6 +79,7 @@ namespace SpaceShip.Core
             var shot = _shot[indexShot];
             dictCountShot[shot]++;
             var curShot = dictCountShot[shot];
+            //Debug.Log$"SwitchBulletDependShotRate OnShotFinished {shot.GetInstanceID()} {curShot}");
             if (curShot == (everyNShot - 1))
             {
                 dictOriginBullet[shot] = shot.SupplyBullet;
