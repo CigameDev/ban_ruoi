@@ -99,6 +99,9 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
     [BoxGroup("Damage")]
     public bool damageOnExit;
 
+    [BoxGroup("Damage")]
+    public bool autoRaiseAttackEvent;
+
     private bool _isDealDamage = true;
 
     private IBulletTarget _lockTarget;
@@ -469,6 +472,10 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
     {
         if (bulletTarget == null) return;
         bulletLife--;
+        if (autoRaiseAttackEvent)
+        {
+            RaiseOnAttack();
+        }
         if (isDamageOverTime)
         {
             StartDotDamage(bulletTarget);

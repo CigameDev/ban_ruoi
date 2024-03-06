@@ -14,11 +14,28 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: 6
   imageSprite: {fileID: 21300000, guid: 0c3758bc5d0aa984b987497ebd3e65e5, type: 3}
-  upgradeControllers: []
+  upgradeControllers:
+  - rid: 6538901331682000896
   abilityName: BombardEvoFinal
   nameCodeI2: BombardEvoFinal
   description: "Bombard t\u1ED1i th\u01B0\u1EE3ng"
   abilitiParams: []
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 6538901331682000896
+      type: {class: AbilityUpgradeAddSubController, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        priority: 10
+        conditionUpgrade:
+          rid: -2
+        subController:
+          rid: 6538901331682000897
+    - rid: 6538901331682000897
+      type: {class: SwitchBulletDependShotRate, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        prefabBullet: {fileID: 8086005036415801961, guid: 622be39183e9e0945b0abd3ebe1ca48f, type: 3}
+        everyNShot: 3
+        modifiedShotParams: []
