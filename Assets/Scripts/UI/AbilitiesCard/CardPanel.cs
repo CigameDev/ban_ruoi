@@ -233,7 +233,7 @@ public class CardPanel : PopupBase
 
 
         MessageDispatcher.SendMessage(EventsMessages.HIDE_CARD_PANEL, 0.5f);
-        MessageDispatcher.SendMessage(EventsMessages.PLAY_WAVE_START, 2f);
+        MessageDispatcher.SendMessage(this, EventsMessages.PLAY_WAVE_START, Manager.Instance.levelUpNumb <= 0, 2f);
 
     }
     public void OnReRoll()

@@ -28,18 +28,20 @@ public class LuckyWheelPanel : PopupBase
 
     private void Start()
     {
-        
+        btnSpin.interactable = false;
         btnSpin.onClick.AddListener(Spin);
         foreach(RewardItem item in luckyWheelItem_SO.listRewardItems)
         {
             maxRewardRate += item.rewardChance;
         }
         PreSpin();
+        btnSpin.interactable = true;
     }
 
     protected override void OnCompleteShow()
     {
         PreSpin();
+        btnSpin.interactable = true;
     }
 
     private void PreSpin()
@@ -73,6 +75,7 @@ public class LuckyWheelPanel : PopupBase
     private void Spin()
     {
         //ResetSlots();
+        btnSpin.interactable = false;
         Debug.Log(rewardSlots.Count);
         var startOffset = 1;
         if (rewardNumb == 2) startOffset = 3;

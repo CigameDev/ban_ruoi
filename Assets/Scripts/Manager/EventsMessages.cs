@@ -42,4 +42,5 @@ public static class EventsMessages
     public static string HIDE_CARD_PANEL = "Hide_Card_Panel";
     public static string SHOW_CARD_PANEL = "Show_Card_Panel";
 
+    public static string LUCKY_WHEEL_CLAIM_REWARD = "LUCKY_WHEEL_CLAIM_REWARD";
 }

@@ -1,3 +1,4 @@
+using com.ootii.Messages;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -32,6 +33,7 @@ public class LWRewardUI : PopupBase
     {
         this.Close();
         luckyWheelPanel.Close();
+        MessageDispatcher.SendMessage(this, EventsMessages.PLAY_WAVE_START, false, 1.5f);
     }
 
     protected override void OnCompleteShow()

@@ -96,6 +96,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
 
     public static Manager Instance { get; private set; }
     public int currentEnemyDie { get; internal set; }
+    public int levelUpNumb;
 
     private void Awake()
     {
