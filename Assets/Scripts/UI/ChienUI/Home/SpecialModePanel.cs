@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class SpecialModePanel : ViewBase
+public class SpecialModePanel : SlidePopup
 {
     
 }

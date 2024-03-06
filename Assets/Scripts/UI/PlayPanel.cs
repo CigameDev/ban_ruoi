@@ -46,6 +46,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>
         totalWave = MapManager.Instance._mapData.waveIds.Count;
         currentWave = Manager.Instance.saveData.waveId + 1;
 
+        _goldValue = DataPlayer.alldata.totalGold;
         Debug.Log("map hien tai co " + totalWave);
     }
     private void Start()
@@ -83,6 +84,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>
         MessageDispatcher.AddListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
         MessageDispatcher.AddListener(EventsMessages.PLAY_WAVE_START, OnStartWave);
         MMEventManager.AddListener<DropCoinValue>(this);
+        txtGold.text = _goldValue.ToString();
     }
 
     private void OnDisable()
@@ -234,5 +236,6 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>
     {
         _goldValue += eventType.coinValue;
         txtGold.text = _goldValue.ToString();
+        DataPlayer.alldata.totalGold = _goldValue;
     }
 }
