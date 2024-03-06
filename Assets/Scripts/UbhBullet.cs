@@ -95,6 +95,12 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
 
     [BoxGroup("Damage")] [Header("Auto Recycle When Frame Damage Done")] [ShowIf("@IsDamageFrameMode")]
     public bool recycleFrameDamageDone = false;
+    
+    [BoxGroup("Damage")]
+    public bool damageOnExit;
+
+    [BoxGroup("Damage")]
+    public bool autoRaiseAttackEvent;
 
     private bool _isDealDamage = true;
 
@@ -149,11 +155,14 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
             owner.UnRegisterOnEndLife(RecycleByOwnerEndLife);
         }
 
-        Timing.CallDelayed(0f, Segment.EndOfFrame, () =>
+        if (mainBullet == null)
         {
-            if (!gameObject.activeInHierarchy)
-                UbhSingletonMonoBehavior<UbhObjectPool>.Instance.TryReparent(gameObject);
-        });
+            Timing.CallDelayed(0f, Segment.EndOfFrame, () =>
+            {
+                if (!gameObject.activeInHierarchy)
+                    UbhSingletonMonoBehavior<UbhObjectPool>.Instance.TryReparent(gameObject);
+            });
+        }
         _isEnable = false;
         StopIEDotDamage();
         RaiseCustomEvent("endLife");
@@ -437,9 +446,20 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
         OnBulletHitTargetBefore?.Invoke(bulletTarget);
     }
 
-
+    private bool _offCheckDmgExit = false;
     public bool IsCanHit(IBulletTarget damageCollider)
     {
+        if (damageOnExit)
+        {
+            if (_offCheckDmgExit)
+            {
+                _offCheckDmgExit = false;
+            }
+            else
+            {
+                return false;
+            }
+        }
         if (singleTarget && _lockTarget != null) //single target damage mode
         {
             return false;
@@ -452,6 +472,10 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
     {
         if (bulletTarget == null) return;
         bulletLife--;
+        if (autoRaiseAttackEvent)
+        {
+            RaiseOnAttack();
+        }
         if (isDamageOverTime)
         {
             StartDotDamage(bulletTarget);
@@ -502,6 +526,14 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
 
     public void OnTriggerExit2D(Collider2D other)
     {
+        if (damageOnExit)
+        {
+            if (other.TryGetComponent<DamageCollider>(out var damageCollider) && TryGetComponent<Collider2D>(out var bulletCol))
+            {
+                _offCheckDmgExit = true;
+                damageCollider.ManualTriggerEnter(bulletCol);
+            }
+        }
         foreach (var target in other.GetComponentsInChildren<IBulletTarget>())
         {
             if (_lockTarget == target)
@@ -736,7 +768,11 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
 
     public void Recycle()
     {
-        if (!allowRecycle) return;
+        Recycle(false);
+    }
+    public void Recycle(bool force)
+    {
+        if (!allowRecycle && !force) return;
         if (!_isEnable || !gameObject.activeInHierarchy)
         {
 #if UNITY_EDITOR

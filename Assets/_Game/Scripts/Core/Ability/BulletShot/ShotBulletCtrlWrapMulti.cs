@@ -81,11 +81,11 @@ namespace SpaceShip.Core
             };
         }
 
-        public void OnBeforeSpawnBullet(int indexBullet)
+        public void OnBeforeSpawnBullet(int indexBullet,AbilityBaseUbhShot abilityBaseUbhShot)
         {
             foreach (var c in shotBulletCtrls)
             {
-                c.OnBeforeSpawnBullet(indexBullet);
+                c.OnBeforeSpawnBullet(indexBullet,abilityBaseUbhShot);
             }
         }
 

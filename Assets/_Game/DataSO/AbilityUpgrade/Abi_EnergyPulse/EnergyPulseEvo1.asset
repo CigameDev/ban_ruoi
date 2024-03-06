@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 667ce201733776747b1c4c51189b2f04, type: 3}
+  m_Name: EnergyPulseEvo1
+  m_EditorClassIdentifier: 
+  id: 1
+  imageSprite: {fileID: 21300000, guid: 0c3758bc5d0aa984b987497ebd3e65e5, type: 3}
+  upgradeControllers:
+  - rid: 220896399378612229
+  - rid: 220896399378612234
+  abilityName: EnergyPulseEvo1
+  nameCodeI2: EnergyPulseEvo1
+  description: EnergyPulseEvo1
+  abilitiParams: []
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 220896399378612229
+      type: {class: AbilityUpgradeShooterBulletNumber, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        priority: 0
+        conditionUpgrade:
+          rid: -2
+        valueModified:
+          priority: 0
+          value: 1
+          modifiedType: 0
+    - rid: 220896399378612234
+      type: {class: AbilityUpgradeShooterAddShotBulletCtrl, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        priority: 0
+        conditionUpgrade:
+          rid: -2
+        shotBulletCtrl:
+          rid: 220896399378612235
+    - rid: 220896399378612235
+      type: {class: ShotBulletCtrlSwitchBullet, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        prefabBullet: {fileID: 5940006708856358619, guid: b56633834a315a0499a901a2b8be386d, type: 3}
+        shotNumber: 2
+        isReverse: 0

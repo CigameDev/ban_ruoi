@@ -68,6 +68,10 @@
 
         private void Awake()
         {
+            if (CurrentState == string.Empty)
+            {
+                Restart();
+            }
         }
 
         public void Start()
@@ -75,10 +79,10 @@
             // Don't reset state machine, if it has already been started.
             // When the state machine is created at runtime, this method might get called multiple times
             // or from anopther script
-            if (CurrentState == string.Empty)
-            {
-                Restart();
-            }
+            // if (CurrentState == string.Empty)
+            // {
+            //     Restart();
+            // }
         }
 
         private void Update()
@@ -121,6 +125,7 @@
         /// <param name="stateID"></param>
         public void ForceEnterState(string stateID)
         {
+            Debug.Log($"ForceEnterState {stateID}");
             if (this.graph.TryGetNode(stateID, out Node targetNode))
             {
                 if (targetNode is State state)

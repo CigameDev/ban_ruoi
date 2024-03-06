@@ -63,9 +63,10 @@ namespace SpaceShip.Core
             }
         }
 
-        public void OnBeforeSpawnBullet(int indexBullet)
+        public void OnBeforeSpawnBullet(int indexBullet, AbilityBaseUbhShot abilityBaseUbhShot)
         {
-            indexBullet = isReverse ? ((_shot._BulletNum -1 ) - indexBullet) : indexBullet;
+            if (_shot == null) _shot = abilityBaseUbhShot;
+            indexBullet = isReverse ? ((_shot._BulletNum - 1) - indexBullet) : indexBullet;
             Debug.Log($"Switch Bullet Check {indexBullet}/{shotNumber}");
             if (shotNumber == 0 || (shotNumber - 1) == indexBullet)
             {

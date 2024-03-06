@@ -2,8 +2,10 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using com.ootii.Messages;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using UnityEngine.Events;
 
 namespace SpaceShip.Core
 {
@@ -14,47 +16,95 @@ namespace SpaceShip.Core
         public GameObject prefabBullet;
         [MinValue(1)] public int everyNShot = 3;
         private int _countShot;
-        private UbhBaseShot _shot;
-        private Func<GameObject> _originSupplyBullet;
+        private List<UbhBaseShot> _shot=new List<UbhBaseShot>();
         [SerializeReference] public List<IModifiedShotParam> modifiedShotParams;
-
+        private List<UnityAction> _callbackShotFinished = new();
+        private Dictionary<UbhBaseShot, int> dictCountShot = new Dictionary<UbhBaseShot, int>();
+        private Dictionary<UbhBaseShot, Func<GameObject>> dictOriginBullet = new Dictionary<UbhBaseShot, Func<GameObject>>();
         protected override void OnActive()
         {
-            _shot = _abilityShooterRuntime._shotControllers.First()._ShotList[0]._ShotObj;
-            _shot.OnFinishedShot += OnShotFinished;
-            _originSupplyBullet = _shot.SupplyBullet;
+            foreach (var s in _abilityShooterRuntime._shotControllers)
+            {
+                foreach (var s2 in s._ShotList)
+                {
+                    if (s2.isEnable && s2._ShotObj != null)
+                    {
+                        dictCountShot.Add(s2._ShotObj,0);
+                        _shot.Add(s2._ShotObj);
+                        var indexShot = _shot.Count - 1;
+                        UnityAction callback = () =>
+                        {
+                            OnShotFinished(indexShot);
+                        };
+                        _callbackShotFinished.Add(callback);
+                        s2._ShotObj.OnFinishedShot += callback;
+                    }
+                }
+            }
+            
+            MessageDispatcher.AddListener(EventsMessages.WAVE_ENEMY_START, OnNewWaveStart);
         }
 
-        private void OnShotFinished()
+        private void OnNewWaveStart(IMessage rmessage)
         {
-            _countShot++;
-            if (_countShot == (everyNShot - 1))
+            var keys = dictCountShot.Keys.ToList();
+            for (int i = 0; i < keys.Count; i++)
             {
-                _shot.SupplyBullet = GetBullet;
-                ApplyChangeShotParams();
-            }
-
-            if (_countShot >= (everyNShot))
-            {
-                _shot.SupplyBullet = _originSupplyBullet;
-                UndoChangeShotParams();
-                _countShot = 0;
+                dictCountShot[keys[i]] = 0;
             }
         }
 
-        private void ApplyChangeShotParams()
+        protected override void OnDeActive()
+        {
+            MessageDispatcher.RemoveListener(EventsMessages.WAVE_ENEMY_START, OnNewWaveStart);
+            for (int i = _shot.Count - 1; i >= 0; i--)
+            {
+                var shot = _shot[i];
+                shot.OnFinishedShot -= _callbackShotFinished[i];
+                if (dictOriginBullet[shot] != null)
+                {
+                    shot.SupplyBullet = dictOriginBullet[shot];
+                }
+            }
+            _shot.Clear();
+            _callbackShotFinished.Clear();
+            dictCountShot.Clear();
+            dictOriginBullet.Clear();
+        }
+        private void OnShotFinished(int indexShot)
+        {
+            var shot = _shot[indexShot];
+            dictCountShot[shot]++;
+            var curShot = dictCountShot[shot];
+            if (curShot == (everyNShot - 1))
+            {
+                dictOriginBullet[shot] = shot.SupplyBullet;
+                shot.SupplyBullet = GetBullet;
+                ApplyChangeShotParams(shot);
+            }
+
+            if (curShot >= (everyNShot))
+            {
+                shot.SupplyBullet = dictOriginBullet[shot];
+                dictOriginBullet[shot] = null;
+                UndoChangeShotParams(shot);
+                dictCountShot[shot] = 0;
+            }
+        }
+
+        private void ApplyChangeShotParams(UbhBaseShot shot)
         {
             foreach (var mod in modifiedShotParams)
             {
-                mod.DoModified(_shot);
+                mod.DoModified(shot);
             }
         }
 
-        private void UndoChangeShotParams()
+        private void UndoChangeShotParams(UbhBaseShot shot)
         {
             for (int i = modifiedShotParams.Count - 1; i >= 0; i--)
             {
-                modifiedShotParams[i].UnDoModified(_shot);
+                modifiedShotParams[i].UnDoModified(shot);
             }
         }
 
@@ -63,14 +113,6 @@ namespace SpaceShip.Core
             return prefabBullet;
         }
 
-        protected override void OnDeActive()
-        {
-            if (_shot != null)
-            {
-                _shot.OnFinishedShot -= OnShotFinished;
-                _shot.SupplyBullet = _originSupplyBullet;
-            }
-        }
 
         public override IAbilitySubController Clone()
         {
