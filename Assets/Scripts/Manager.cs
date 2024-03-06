@@ -97,6 +97,13 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
     public static Manager Instance { get; private set; }
     public int currentEnemyDie { get; internal set; }
 
+    private List<int> idsCache = new();//10 15 20
+    private List<int> atksOwnedNotMax = new();//danh sach atk da so huu nhung chua full va khong co trong cache
+    private List<int> passivesOwnedNotMax = new();//danh sach passive so huu nhung chua full va khong co trong cache
+    private List<int> atksNotMax = new();
+    private List<int> passivesNotMax = new();
+    private List<int> idSpecial = new List<int> { 41,42 };
+
     private void Awake()
     {
         Instance = this;
@@ -132,6 +139,8 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
             shooterAbilities = listAbilities.FindAll(a =>a.abilityTag == AbilityTags.Shooter);
             passiveAbilities = listAbilities.FindAll(a => a.abilityTag ==AbilityTags.Passive);
             specialAtilities = listAbilities.FindAll(a=>a.abilityTag == AbilityTags.Special);//2 abiliti tang vang va tang mau
+
+            GetListIDAbi();
         }
 
         baseDamage = 1f;
@@ -160,6 +169,13 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
     {
         // Save();
     }
+    public void GetListIDAbi()
+    {
+        atksNotMax = GetListAtkNotMax();
+        atksOwnedNotMax = GetListAtkOwnedNotMax();
+        passivesNotMax = GetListPassiveNotMax();
+        passivesOwnedNotMax = GetListPassiveOwnedNotMax();
+    }    
     public int GetOwnedAbiAtkCount()
     {
         return selectedAbilities.Count(x => x.abilityTag == AbilityTags.Shooter);
@@ -170,6 +186,137 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         return passiveAbiOwned.Count;
     }    
 
+    public List<int> GetListAtkNotMax()
+    {
+        List<int> list = new List<int>();
+        for (int i = 0; i < shooterAbilities.Count; i++)
+        {
+            //neu khong full va khong co trong idsCache
+            if (CanShowAbility(shooterAbilities[i]) && !idsCache.Contains(shooterAbilities[i].id))
+            {
+                list.Add(shooterAbilities[i].id);
+            }
+        }
+        return list;
+    }    
+    public List<int> GetListPassiveNotMax()
+    {
+        List<int> list = new List<int>();
+        for(int i=0;i < passiveAbilities.Count;i++)
+        {
+            //neu khong full va khong co trong idsCache
+            if (CanShowAbility(passiveAbilities[i]) && !idsCache.Contains(passiveAbilities[i].id))
+            {
+                list.Add(passiveAbilities[i].id);
+            }    
+        }    
+        return list;
+
+    }
+    public List<int>GetListAtkOwnedNotMax()
+    {
+        List<int> list = new List<int>();
+        for (int i = 0; i < shooterAbiOwned.Count; i++)
+        {
+            //neu khong full va khong co trong idsCache
+            if (CanShowAbility(shooterAbiOwned[i]) && !idsCache.Contains(shooterAbiOwned[i].id))
+            {
+                list.Add(shooterAbiOwned[i].id);
+            }
+        }
+        return list;
+    }    
+    public List<int>GetListPassiveOwnedNotMax()
+    {
+        List<int> list = new List<int>();
+        for (int i = 0; i < passiveAbiOwned.Count; i++)
+        {
+            //neu khong full va khong co trong idsCache
+            if (CanShowAbility(passiveAbiOwned[i]) && !idsCache.Contains(passiveAbiOwned[i].id))
+            {
+                list.Add(passiveAbiOwned[i].id);
+            }
+        }
+        return list;
+    }    
+    public int RandomID()
+    {
+        int numberAtkAbiOwned = GetOwnedAbiAtkCount();
+        float numberLimitRandomAtkAbi = 1f;
+
+        numberLimitRandomAtkAbi = valueConfigRandomAbility.GetValueConfig(numberAtkAbiOwned);
+
+        double max = 1f;
+        double min = 0f;
+        double randomNumber = rand.NextDouble() * (max - min) + min;
+        List<int> pool;
+        if (randomNumber < numberLimitRandomAtkAbi)
+        {
+            //random ra attack
+            if (shooterAbiOwned.Count < 4)
+            {
+                pool = atksNotMax.ToList();
+            }
+            else
+            {
+                pool = atksOwnedNotMax.ToList();
+                if(pool.Count ==0)
+                {
+                    if (passiveAbiOwned.Count < 4)
+                    {
+                        pool = passivesNotMax.ToList();
+                    }
+                    else
+                    {
+                        pool = passivesOwnedNotMax.ToList();
+                    }
+                }    
+            }
+        }
+        else
+        {
+            //random ra passive
+            if (passiveAbiOwned.Count < 4)
+            {
+                pool = passivesNotMax.ToList();
+            }
+            else
+            {
+                pool = passivesOwnedNotMax.ToList();
+                if(pool.Count ==0)
+                {
+                    if (shooterAbiOwned.Count < 4)
+                    {
+                        pool = atksNotMax.ToList();
+                    }
+                    else
+                    {
+                        pool = atksOwnedNotMax.ToList();
+                    }    
+                }    
+            }
+        }
+        int r;
+        if(pool.Count ==0)
+        {
+            pool = idSpecial.ToList();
+            idsCache.Add(-1);
+            r = UnityEngine.Random.Range(0, pool.Count);
+        }    
+        else
+        {
+            r = UnityEngine.Random.Range(0, pool.Count);
+            idsCache.Add(pool[r]);
+        }    
+        return pool[r];
+    }    
+    public AbilityItem RandomAbilityVer3()
+    {
+        GetListIDAbi();
+        int idRandom = RandomID();
+        AbilityItem abi = listAbilities.FirstOrDefault(x => x.id == idRandom);
+        return abi;
+    }    
     public AbilityItem RandomAbilityVer2()
     {
         int numberAtkAbiOwned = GetOwnedAbiAtkCount();
@@ -228,10 +375,13 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
     private bool CanShowAbility(AbilityItem abi)
     {
         
-
         int levelAbi = GetLevelAbility(abi);
+
+        //if (levelAbi < 2) return true;
+        //return false;
+
         if (levelAbi < 5) return true;
-        else if(levelAbi > 5) return false;
+        else if (levelAbi > 5) return false;
 
         bool isSupremeAbi = IsAbiSupreme(abi);
         return isSupremeAbi;//cho xuat hien lan cuoi
@@ -256,6 +406,22 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
 
         return false;
     }    
+    public bool IsAtkInListAtk(AbilityItem abi)
+    {
+        for (int i = 0; i < shooterAbiOwned.Count; i++)
+        {
+            if (abi.id == shooterAbiOwned[i].id) return true;
+        }
+        return false;
+    }
+    public bool isPassiveInListPassive(AbilityItem abi)
+    {
+        for (int i = 0; i < passiveAbiOwned.Count; i++)
+        {
+            if (abi.id == passiveAbiOwned[i].id) return true;
+        }
+        return false;
+    }
     public int GetIndexInListAtk(AbilityItem abi)
     {
         for(int i =0;i< shooterAbiOwned.Count;i++)
@@ -378,7 +544,8 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
                 cacheAbilities.Count > 9) cacheAbilities.Clear();
             //var ability = RandomAbility();
 
-            var ability = RandomAbilityVer2();//ChienhmTest
+            //var ability = RandomAbilityVer2();//ChienhmTest
+            var ability = RandomAbilityVer3();//ChienhmTest
 
             var found = threeAbilities.Find(a => a.id == ability.id);
             // if (IsAbilityUpgrade(ability.id))
@@ -475,6 +642,9 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
     {
         threeAbilities.Clear();
         cacheAbilities.Clear();
+
+        idsCache.Clear();
+
     }
 
     public void UpdateSelectedAbilities(AbilityItem ability)

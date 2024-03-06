@@ -113,12 +113,16 @@ public class CardPanel : PopupBase
         closeButton.onClick.RemoveListener(OnClickCloseButton);
     }
 
-    public void BlockButtonSelect()
+    public void HideAllButtonSelect()
     {
         for(int i=0;i < cardItems.Count;i++)
         {
-            cardItems[i].BlockButtonSelect();
+            cardItems[i].HideBtnSelect();
         }
+    }    
+    public void HideButtonSelectIndex(int index)
+    {
+        cardItems[index].HideBtnSelect();
     }    
     public void Show()
     {

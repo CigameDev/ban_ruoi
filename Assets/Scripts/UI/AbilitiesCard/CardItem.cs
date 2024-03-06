@@ -217,7 +217,7 @@ public class CardItem : MonoBehaviour
         }
     }
 
-    public void BlockButtonSelect()
+    public void HideBtnSelect()
     {
         //btnSelect.interactable = false;
         btnSelect.gameObject.SetActive(false);
@@ -229,7 +229,9 @@ public class CardItem : MonoBehaviour
         {
             cardPanel.ShowRerollBtn(false);
             //btnSelect.interactable = false;
-            btnSelect.gameObject.SetActive(false);
+            //btnSelect.gameObject.SetActive(false);
+            HideBtnSelect();
+
             VisualBGImage(cardPanel.BgSelect);
             if(cardPanel.numberAbilitySelect ==0)
             {
@@ -237,7 +239,7 @@ public class CardItem : MonoBehaviour
             }    
             else
             {
-                cardPanel.BlockButtonSelect();
+                cardPanel.HideAllButtonSelect();
             }
             StopCoroutine(coroutine);
             int numberStar = Manager.Instance.GetLevelAbility(cardPanel.threeAbi[idCardItem]);
@@ -292,11 +294,40 @@ public class CardItem : MonoBehaviour
                 {
                     index = Manager.Instance.GetIndexInListAtk(abilityItem);
                     _position = cardPanel.GetPosMoveToAtk(index);
+
+                    int countAbiAtk = Manager.Instance.GetOwnedAbiAtkCount();
+                    if(countAbiAtk ==4)
+                    {
+                        //kiem tra 2 cai con lai ,neu la attack va khong co trong list attack thi an di 
+                        for(int i=0;i<cardPanel.threeAbi.Count;i++)
+                        {
+                            if (cardPanel.threeAbi[i].abilityTag == AbilityTags.Shooter && !Manager.Instance.IsAtkInListAtk(cardPanel.threeAbi[i]))
+                            {
+                                cardPanel.HideButtonSelectIndex(i);
+                            }    
+                        }
+                        
+                    }    
                 }
                 else if (abilityItem.abilityTag == AbilityTags.Passive)
                 {
                     index = Manager.Instance.GetIndexInListPassive(abilityItem);
                     _position = cardPanel.GetPosMoveToPassive(index);
+
+
+                    int countPassiveAtk = Manager.Instance.GetOwnedAbiPassiveCount();
+                    if(countPassiveAtk ==4 && Manager.Instance.GetLevelAbility(abilityItem)==1)//neu full 4 va vua duoc them vao(1 sao)
+                    {
+                        //kiem tra 2 cai con lai ,neu la passive va khong co trong list passive thi an di
+                        for(int i =0;i< cardPanel.threeAbi.Count;i++)
+                        {
+                            if (cardPanel.threeAbi[i].abilityTag == AbilityTags.Passive && !Manager.Instance.isPassiveInListPassive(cardPanel.threeAbi[i]))
+                            {
+                                cardPanel.HideButtonSelectIndex(i);
+                            }
+                        }
+
+                    }    
                 }
 
                 Action action = () =>
@@ -345,6 +376,7 @@ public class CardItem : MonoBehaviour
 
     }
 
+   
     public void VisualStarYellow(int numberStar)
     {
         for(int i=0;i< listStarYellow.Count;i++)

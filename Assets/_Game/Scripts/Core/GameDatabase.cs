@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using ScriptableObjectArchitecture;
 using Sirenix.OdinInspector;
 using Sirenix.Utilities;
 #if UNITY_EDITOR
@@ -15,6 +16,8 @@ namespace SpaceShip.Core
     [CreateAssetMenu]
     public class GameDatabase : GlobalConfig<GameDatabase>
     {
+        public PlayerDataVariable playerDataVariable;
+        public PlayerDataVariable dataPlayer => playerDataVariable;
         private void OnEnable()
         {
 
