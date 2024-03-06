@@ -42233,6 +42233,7 @@ GameObject:
   - component: {fileID: 5086606316159070455}
   - component: {fileID: 1306130516668889390}
   - component: {fileID: 4596187872661134388}
+  - component: {fileID: 5389865458705898455}
   m_Layer: 2
   m_Name: Explosion
   m_TagString: PlayerBullet
@@ -42286,8 +42287,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c387986fb89619b9d53a1eae6af9326, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  mainBullet: {fileID: 0}
-  allowRecycle: 1
+  mainBullet: {fileID: 3667062811638195753}
+  allowRecycle: 0
   dmgMultiply: 1
   power: 100
   owner: {fileID: 0}
@@ -42301,6 +42302,8 @@ MonoBehaviour:
   numberFrameDamage: 3
   frameDamageWhenEnable: 1
   recycleFrameDamageDone: 0
+  damageOnExit: 0
+  autoRaiseAttackEvent: 0
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
@@ -42310,6 +42313,18 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
+--- !u!114 &5389865458705898455
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9014678298760292093}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16fc50aca701c804899dd5b638b61ca7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &906466836538391544
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -42632,6 +42647,10 @@ PrefabInstance:
     - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
       propertyPath: managedReferences[6567690085756829703].angle
       value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
+      propertyPath: managedReferences[6567690085756829703].bullet
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
       propertyPath: managedReferences[6567690085756829701].channel
