@@ -286,9 +286,13 @@ public class CardItem : MonoBehaviour
             {
                 Manager.Instance.UpdateSelectedAbilities((AbilityItem)abilityItem.GetSourceData());
 
-                cardPanel.listIconMove[cardPanel.numberAbilitySelect-1].gameObject.SetActive(true);
-                cardPanel.listIconMove[cardPanel.numberAbilitySelect-1].SetPosition(abilityIcon.gameObject.GetComponent<RectTransform>().position);
-                cardPanel.listIconMove[cardPanel.numberAbilitySelect-1].SetSpriteIcon(_item.GetImageSprite());
+                if(abilityItem.abilityTag != AbilityTags.Special)
+                {
+                    cardPanel.listIconMove[cardPanel.numberAbilitySelect - 1].gameObject.SetActive(true);
+                    cardPanel.listIconMove[cardPanel.numberAbilitySelect - 1].SetPosition(abilityIcon.gameObject.GetComponent<RectTransform>().position);
+                    cardPanel.listIconMove[cardPanel.numberAbilitySelect - 1].SetSpriteIcon(_item.GetImageSprite());
+                }
+                
                 int index;
                 if (abilityItem.abilityTag == AbilityTags.Shooter)
                 {
@@ -330,24 +334,30 @@ public class CardItem : MonoBehaviour
                     }    
                 }
 
-                Action action = () =>
-                {
-                    if (abilityItem.abilityTag == AbilityTags.Shooter)
-                    {
-
-                        int index = Manager.Instance.GetIndexInListAtk(abilityItem);
-                        cardPanel.SetIconAtk(index, abilityItem.imageSprite);
-                    }
-                    else if (abilityItem.abilityTag == AbilityTags.Passive && Manager.Instance.GetLevelAbility(abilityItem) == 1)//neu la passive va vua duoc them vao
-                    {
-
-                        int index = Manager.Instance.GetIndexInListPassive(abilityItem);
-                        cardPanel.SetIconPassive(index, abilityItem.imageSprite);
-                    }
-                };
-                cardPanel.listIconMove[cardPanel.numberAbilitySelect - 1].MoveTo(_position,action);
-
                
+                if(abilityItem.abilityTag != AbilityTags.Special)
+                {
+
+                    Action action = () =>
+                    {
+                        if (abilityItem.abilityTag == AbilityTags.Shooter)
+                        {
+
+                            int index = Manager.Instance.GetIndexInListAtk(abilityItem);
+                            cardPanel.SetIconAtk(index, abilityItem.imageSprite);
+                        }
+                        else if (abilityItem.abilityTag == AbilityTags.Passive && Manager.Instance.GetLevelAbility(abilityItem) == 1)//neu la passive va vua duoc them vao
+                        {
+
+                            int index = Manager.Instance.GetIndexInListPassive(abilityItem);
+                            cardPanel.SetIconPassive(index, abilityItem.imageSprite);
+                        }
+                    };
+
+                    cardPanel.listIconMove[cardPanel.numberAbilitySelect - 1].MoveTo(_position, action);
+                }
+
+
             }
             else
             {

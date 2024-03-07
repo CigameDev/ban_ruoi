@@ -135,7 +135,7 @@ public class CardPanel : PopupBase
     
     private IEnumerator GetAbilities()
     {
-        Manager.Instance.GetAbilitiesFromPool();
+        Manager.Instance.GetAbilitiesFromPool2();
         yield return new WaitUntil(() => Manager.Instance.AvailableAbilities().Count == 3);
 
         //List<AbilityItem> listAbi = Manager.Instance.AvailableAbilities();
@@ -144,6 +144,28 @@ public class CardPanel : PopupBase
        
         for(int i=0;i< cardItems.Count;i++)
         {
+            if (threeAbi[0].abilityTag == AbilityTags.Special)
+            {
+                if (i == 2)
+                {
+                    cardItems[2].gameObject.SetActive(false);
+                    continue;
+                }
+            }
+            else
+            {
+                if(i !=0)
+                {
+                    if (threeAbi[i].abilityTag == AbilityTags.Special)
+                    {
+                        cardItems[i].gameObject.SetActive(false);
+                        continue;
+                    }
+                }
+            }
+
+            cardItems[i].gameObject.SetActive(true);
+
             bool isAbiSupreme = Manager.Instance.IsAbiSupreme(threeAbi[i]);
             if (isAbiSupreme)
             {
@@ -161,8 +183,12 @@ public class CardPanel : PopupBase
             }    
 
             int numberStarYellow = Manager.Instance.GetLevelAbility(threeAbi[i]);
-            cardItems[i].FlickerStar(numberStarYellow);
-            cardItems[i].VisualStarYellow(numberStarYellow);
+            if (threeAbi[i].abilityTag != AbilityTags.Special)
+            {
+                cardItems[i].FlickerStar(numberStarYellow);
+                cardItems[i].VisualStarYellow(numberStarYellow);
+            }
+            
             if (threeAbi[i].abilityTag ==AbilityTags.Shooter)
             {
                 cardItems[i].UpdateBGTitleName(titleNameAttack);
@@ -203,6 +229,13 @@ public class CardPanel : PopupBase
                     }    
                 }    
 
+
+            }
+            else if (threeAbi[i].abilityTag == AbilityTags.Special)
+            {
+                cardItems[i].ShowRedStar(false);
+                cardItems[i].ShowStarGroup(false);
+                cardItems[i].ShowIconAtkGroup(false);
 
             }
         }
