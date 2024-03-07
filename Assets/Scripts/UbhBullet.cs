@@ -103,6 +103,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
     [BoxGroup("Damage")] public bool autoRaiseAttackEvent;
 
     private bool _isDealDamage = true;
+    private float _cooldownDamage = 1f;
 
     private IBulletTarget _lockTarget;
 
@@ -177,6 +178,15 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
         _Shooting = false;
         _lockTarget = null;
         ResetState();
+        ClearTrackingDamage();
+    }
+
+    private void ClearTrackingDamage()
+    {
+        _memoryBulletNews.Clear();
+        _memoryRemoveTargets.Clear();
+        _memoryBulletTargets.Clear();
+        _dictMemoryBulletTargets.Clear();
     }
 
 
@@ -469,7 +479,11 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
             return false;
         }
 
-        return _isDealDamage; //on off deal damage
+        if (_memoryBulletNews.Contains(damageCollider))
+        {
+            Debug.Log($"Refuse deal damage because cooldown {_isDealDamage && !_memoryBulletNews.Contains(damageCollider)}");
+        }
+        return _isDealDamage && !_memoryBulletNews.Contains(damageCollider); //on off deal damage
     }
 
     public void HitTarget(IBulletTarget bulletTarget)
@@ -481,13 +495,34 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
             RaiseOnAttack();
         }
 
+        //memory target first impact, and keep track to cooldown deal damage
+        if (!_memoryBulletNews.Contains(bulletTarget))
+        {
+            _memoryBulletNews.Add(bulletTarget);
+            //only dealdamage if first collision
+            DealDamageTarget(bulletTarget);
+            //cooldown damage on impact
+            if (gameObject.activeInHierarchy)
+            {
+                StartCoroutine(DelayAction(_cooldownDamage, () =>
+                {
+                    //allow deal damage again
+                    _memoryBulletNews.Remove(bulletTarget);
+                }));
+            }
+        }
+
+        //if return after remove so reset tracking remove
+        if (_memoryRemoveTargets.Contains(bulletTarget))
+        {
+            _memoryRemoveTargets.Remove(bulletTarget);
+        }
+        
+        //deal damage once when impact
         if (isDamageOverTime)
         {
+            //try start coroutine dot
             StartDotDamage(bulletTarget);
-        }
-        else
-        {
-            DealDamageTarget(bulletTarget);
         }
 
         if (noLife || isDamageOverTime) bulletLife = 1;
@@ -497,9 +532,16 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
         }
     }
 
-    public bool IsDmgOnImpact()
+    private IEnumerator DelayAction(float delay,UnityAction action)
     {
-        return !isDamageOverTime;
+        yield return new WaitForSeconds(delay);
+        action?.Invoke();
+    }
+
+    public bool IsDmgOnImpact(IBulletTarget target)
+    {
+        return !_memoryBulletNews.Contains(target) //cooldown damage
+               && !_dictMemoryBulletTargets.ContainsKey(target); //in affect by damage over time
     }
 
     public void StartFrameDamage()
@@ -548,11 +590,8 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
                 _lockTarget = null;
             }
 
-            var indexTarget = _memoryBulletTargets.IndexOf(target);
-            if (indexTarget >= 0)
-            {
-                _memoryRemoveTargets.Add(indexTarget);
-            }
+            //memory target exit
+            _memoryRemoveTargets.Add(target);
         }
     }
 
@@ -591,24 +630,34 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
     }
 
     public List<IBulletTarget> _memoryBulletTargets = new();
-    private List<int> _memoryRemoveTargets = new();
+    public Dictionary<IBulletTarget, float> _dictMemoryBulletTargets = new();
+    public List<IBulletTarget> _memoryBulletNews = new();
+    private List<IBulletTarget> _memoryRemoveTargets = new();
     private Coroutine _corouDotDamage;
 
     private void StartDotDamage(IBulletTarget bulletTarget)
     {
+
+        if (!gameObject.activeInHierarchy)
+        {
+            return;
+        }
+
         if (singleTarget && _lockTarget != null && _lockTarget != bulletTarget)
         {
             // Debug.Log("Single Target Bullet Return");
             return;
         }
 
-        if (_memoryBulletTargets.IndexOf(bulletTarget) >= 0)
+        // if (_memoryBulletTargets.IndexOf(bulletTarget) >= 0)
+        if (_dictMemoryBulletTargets.Keys.Contains(bulletTarget))
         {
             return;
         }
 
         // Debug.DrawLine(transform.position, ((bulletTarget as EnemyController).transform.position), Color.green, 5f);
-        _memoryBulletTargets.Add(bulletTarget);
+        _dictMemoryBulletTargets.Add(bulletTarget,dotDamageDelay);
+        
 
         // Debug.Log(
         //     $"Debug DamageOverTime {GetInstanceID()} Add {_memoryBulletTargets?.Count ?? 0} {(bulletTarget as EnemyController)?.GetInstanceID()}");
@@ -622,12 +671,9 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
 
     private void RemoveTargetDotDamage(IBulletTarget bulletTarget)
     {
-        var indexTarget = _memoryBulletTargets.FindIndex(x => x == bulletTarget);
-        if (indexTarget >= 0)
-        {
-            bulletTarget.UnRegisterOnEndLife(OnTargetEndLife);
-            _memoryBulletTargets.RemoveAt(indexTarget);
-        }
+        bulletTarget.UnRegisterOnEndLife(OnTargetEndLife);
+        _memoryBulletTargets.Remove(bulletTarget);
+        _dictMemoryBulletTargets.Remove(bulletTarget);
     }
 
     private void OnTargetEndLife(GameObject go)
@@ -649,33 +695,45 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
 
     private IEnumerator IEDotDamage()
     {
-        var wait = new WaitForSeconds(dotDamageDelay);
-        while (_memoryBulletTargets.Count > 0)
+        var step = 0.02f;
+        var wait = new WaitForSeconds(step);
+        var memoryRemove = new List<IBulletTarget>();
+        while (_dictMemoryBulletTargets.Count > 0)
         {
-            for (int i = 0; i < _memoryBulletTargets.Count; i++)
+            
+            foreach (var k in _dictMemoryBulletTargets.Keys.ToList())
             {
-                if (_memoryBulletTargets[i] != null)
+                _dictMemoryBulletTargets[k] -= step;
+                if (_dictMemoryBulletTargets[k] <= 0f)
                 {
-                    // Debug.Log($"Deal Damage on {(_memoryBulletTargets[i] as EnemyController)?.GetInstanceID()} Dots");
-                    DealDamageTarget(_memoryBulletTargets[i], true);
-                }
-                else
-                {
-                    _memoryRemoveTargets.Add(i);
+                    //target already exit when need deal damage
+                    if (_memoryRemoveTargets.Contains(k))
+                    {
+                        // Debug.Log($"Damage Over Time {GetInstanceID()} {((MonoBehaviour)k).GetInstanceID()} Remove {_dictMemoryBulletTargets[k]}");
+                        memoryRemove.Add(k);
+                    }
+                    else
+                    {
+                        // Debug.Log($"Damage Over Time {GetInstanceID()} {((MonoBehaviour)k).GetInstanceID()} Deal Damage {_dictMemoryBulletTargets[k]}");
+                        DealDamageTarget(k, true);
+                    }
                 }
             }
 
-            _memoryRemoveTargets.Sort();
-            for (int i = _memoryRemoveTargets.Count - 1; i >= 0; i--)
+            if (memoryRemove.Count > 0)
             {
-                if (_memoryBulletTargets.Count > i)
+                for (int i = memoryRemove.Count - 1; i >= 0; i--)
                 {
-                    RemoveTargetDotDamage(_memoryBulletTargets[i]);
-                    // _memoryBulletTargets.RemoveAt(_memoryRemoveTargets[i]);
+                    if (memoryRemove.Count > i)
+                    {
+                        RemoveTargetDotDamage(memoryRemove[i]);
+                        _memoryRemoveTargets.Remove(memoryRemove[i]);
+                        // _memoryBulletTargets.RemoveAt(_memoryRemoveTargets[i]);
+                    }
                 }
+                memoryRemove.Clear();
             }
 
-            _memoryRemoveTargets.Clear();
 
             yield return wait;
         }

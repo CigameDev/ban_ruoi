@@ -19,9 +19,9 @@ namespace SpaceShip.Core
 			bullet.HitTarget(bulletTarget);
 		}
 
-		public bool IsDmgOnImpact()
+		public bool IsDmgOnImpact(IBulletTarget bulletTarget)
 		{
-			return bullet.IsDmgOnImpact();
+			return bullet.IsDmgOnImpact(bulletTarget);
 		}
 
 		public void HitTargetBefore(IBulletTarget bulletTarget)

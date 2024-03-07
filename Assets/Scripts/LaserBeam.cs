@@ -153,7 +153,7 @@ public class LaserBeam : MonoBehaviour
         _currentWarmUp += Time.deltaTime;
         if (lengthLaserCtrl)
         {
-            Debug.Log($"Laser Scale {NormalizeWarmUp}");
+            // Debug.Log($"Laser Scale {NormalizeWarmUp}");
             //expect control by y scale
             lengthLaserCtrl.localScale = new Vector3(1,NormalizeWarmUp,1);
         }
