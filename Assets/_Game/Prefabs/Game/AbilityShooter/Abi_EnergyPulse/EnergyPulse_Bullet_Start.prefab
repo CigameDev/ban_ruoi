@@ -67,6 +67,7 @@ MonoBehaviour:
   frameDamageWhenEnable: 1
   recycleFrameDamageDone: 0
   damageOnExit: 0
+  autoRaiseAttackEvent: 0
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
@@ -144,7 +145,7 @@ Transform:
   m_GameObject: {fileID: 739799692125714896}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 4.5, y: 4.5, z: 4.5}
+  m_LocalScale: {x: 7, y: 7, z: 7}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 5246140333751929050}
@@ -244,6 +245,7 @@ MonoBehaviour:
   frameDamageWhenEnable: 1
   recycleFrameDamageDone: 0
   damageOnExit: 0
+  autoRaiseAttackEvent: 0
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
@@ -562,7 +564,7 @@ MonoBehaviour:
               m_StringArgument: 
               m_BoolArgument: 0
             m_CallState: 2
-      duration: 0.5
+      duration: 0
       timeMode: 0
     - id: Transition 2
       label: expand
@@ -734,7 +736,7 @@ MonoBehaviour:
   _id: 
   _foldoutControl: 1
   _foldoutEvents: 1
-  _duration: 1.5
+  _duration: 0.5
   timeMode: 0
   wrapMode: 0
   arrivedAction: 3
@@ -903,7 +905,7 @@ MonoBehaviour:
   _id: 
   _foldoutControl: 1
   _foldoutEvents: 1
-  _duration: 1.5
+  _duration: 0.5
   timeMode: 0
   wrapMode: 2
   arrivedAction: 2
@@ -1084,6 +1086,7 @@ MonoBehaviour:
   frameDamageWhenEnable: 1
   recycleFrameDamageDone: 0
   damageOnExit: 1
+  autoRaiseAttackEvent: 0
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
@@ -1418,10 +1421,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3325571871189415332, guid: 1249e73f78e85aa469ff80cc4f3b7572, type: 3}
       propertyPath: m_ConstrainProportionsScale
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3325571871826833151, guid: 1249e73f78e85aa469ff80cc4f3b7572, type: 3}
-      propertyPath: UseGameTime
       value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []

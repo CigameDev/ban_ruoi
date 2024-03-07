@@ -54,7 +54,7 @@ MonoBehaviour:
   _AtRandom: 0
   _ShotList:
   - _ShotObj: {fileID: 411399926399840147}
-    _AfterDelay: 5
+    _AfterDelay: 7.5
     isEnable: 1
     contributeTimeShot: 0
     contributeTimeTotal: 0
@@ -198,6 +198,9 @@ MonoBehaviour:
     dmgMul: 0
     disable: 0
   aimingLine: {fileID: 0}
+  finishShotEvent:
+    m_PersistentCalls:
+      m_Calls: []
   bulletAlignShot: 0
   conditionShot:
     rid: -2
@@ -205,6 +208,8 @@ MonoBehaviour:
     rid: 6567690352856924160
   _Angle: 180
   _BetweenDelay: 0.3
+  bulletBehavior:
+    rid: -2
   references:
     version: 2
     RefIds:
@@ -224,6 +229,7 @@ MonoBehaviour:
           usePrefabRotation: 0
           lstPos: []
           lstRotation: []
+        random: 0
     - rid: 6567690352856924173
       type: {class: FindEnemyTarget, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
@@ -586,6 +592,9 @@ MonoBehaviour:
     dmgMul: 0
     disable: 0
   aimingLine: {fileID: 0}
+  finishShotEvent:
+    m_PersistentCalls:
+      m_Calls: []
   bulletAlignShot: 0
   conditionShot:
     rid: -2
@@ -593,6 +602,8 @@ MonoBehaviour:
     rid: 6567690376323530752
   _Angle: 180
   _BetweenDelay: 0
+  bulletBehavior:
+    rid: -2
   references:
     version: 2
     RefIds:
@@ -620,6 +631,7 @@ MonoBehaviour:
           usePrefabRotation: 0
           lstPos: []
           lstRotation: []
+        random: 0
     - rid: 6567690376323530755
       type: {class: ShotBulletCtrlDelayByIndex, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
@@ -726,6 +738,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   statSettings: {fileID: 0}
+  raiseEventEndLife: 1
   alignment:
     unityObjectReference: {fileID: 0}
   statModifiers:

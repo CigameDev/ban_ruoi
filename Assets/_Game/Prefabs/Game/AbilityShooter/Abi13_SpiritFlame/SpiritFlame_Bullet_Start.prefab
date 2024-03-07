@@ -158,7 +158,7 @@ TrailRenderer:
   m_SortingLayerID: 1046660755
   m_SortingLayer: 3
   m_SortingOrder: 0
-  m_Time: 3
+  m_Time: 0.35
   m_Parameters:
     serializedVersion: 3
     widthMultiplier: 1
@@ -167,7 +167,7 @@ TrailRenderer:
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: 0.19388552
+        value: 0.16744202
         inSlope: -0.45659477
         outSlope: -0.45659477
         tangentMode: 0
@@ -856,7 +856,7 @@ CircleCollider2D:
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0}
   serializedVersion: 2
-  m_Radius: 0.4
+  m_Radius: 0.25
 --- !u!114 &6840560184951783477
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1014,6 +1014,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4418577493455363530}
+  - {fileID: 397048880587475756}
   m_Father: {fileID: 2911971782575233412}
   m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1284,6 +1285,8 @@ MonoBehaviour:
   numberFrameDamage: 3
   frameDamageWhenEnable: 1
   recycleFrameDamageDone: 0
+  damageOnExit: 0
+  autoRaiseAttackEvent: 0
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
@@ -1306,6 +1309,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   statSettings: {fileID: 0}
+  raiseEventEndLife: 1
   alignment:
     unityObjectReference: {fileID: 0}
   statModifiers:
@@ -1407,6 +1411,8 @@ MonoBehaviour:
   numberFrameDamage: 3
   frameDamageWhenEnable: 1
   recycleFrameDamageDone: 0
+  damageOnExit: 0
+  autoRaiseAttackEvent: 0
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
@@ -1416,41 +1422,47 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 6567690352856924161
-      type: {class: BulletMoveComplex, ns: SpaceShip.Core, asm: Assembly-CSharp}
-      data:
-        findTarget:
-          rid: -2
-        bulletMoveCtrls:
-        - rid: 6567690352856924162
-        - rid: 6567690352856924163
-    - rid: 6567690352856924162
+    - rid: 2122676628317536271
       type: {class: BulletMoveToLocalShot, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
+        bullet: {fileID: 0}
         timeStay: 0
-    - rid: 6567690352856924163
+    - rid: 2122676628317536272
       type: {class: BulletMoveToTargetMotion, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
+        bullet: {fileID: 0}
         findTarget:
-          rid: 6567690352856924164
+          rid: 2122676628317536273
         speed: 10
-        rotateSpeed: 1080
+        rotateSpeed: 10800
         accelSpeed: 0
         endMoveRotation: {x: 0, y: 0, z: 0}
         isLookAt: 1
-        delayMoveTarget: 0
-        timeLockTarget: 0
+        delayMoveTarget: 0.3
+        timeLockTarget: 0.02
         continueOnArrived: 1
         refreshOnArrived: 0
         stopRotateWhenSuccess: 1
-    - rid: 6567690352856924164
+        stopOnArrived: 0
+    - rid: 2122676628317536273
       type: {class: FindEnemyTarget, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
-        channel: 10
+        channel: 3
         priorityTarget:
-          rid: -2
+          rid: 2122676628317536274
         refreshTargetWhenLost: 0
         channelHandle: 4
+    - rid: 2122676628317536274
+      type: {class: SelectNearestTarget, ns: SpaceShip.Core, asm: Assembly-CSharp}
+    - rid: 6567690352856924161
+      type: {class: BulletMoveComplex, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        bullet: {fileID: 0}
+        findTarget:
+          rid: -2
+        bulletMoveCtrls:
+        - rid: 2122676628317536271
+        - rid: 2122676628317536272
 --- !u!114 &6602652824191072602
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1486,7 +1498,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &4418577493455363530
 Transform:
   m_ObjectHideFlags: 0
@@ -1496,7 +1508,7 @@ Transform:
   m_GameObject: {fileID: 8951265816972286376}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.7, y: 0.7, z: 1}
+  m_LocalScale: {x: 0.5, y: 0.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6341149824853838182}
@@ -6656,6 +6668,68 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1001 &397048880587694216
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 6341149824853838182}
+    m_Modifications:
+    - target: {fileID: 154084, guid: 8eb66a0729ae99641bbd527a08cf9d9b, type: 3}
+      propertyPath: m_Name
+      value: PowerOrbBlue
+      objectReference: {fileID: 0}
+    - target: {fileID: 486308, guid: 8eb66a0729ae99641bbd527a08cf9d9b, type: 3}
+      propertyPath: m_RootOrder
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 486308, guid: 8eb66a0729ae99641bbd527a08cf9d9b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 486308, guid: 8eb66a0729ae99641bbd527a08cf9d9b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 486308, guid: 8eb66a0729ae99641bbd527a08cf9d9b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 486308, guid: 8eb66a0729ae99641bbd527a08cf9d9b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 486308, guid: 8eb66a0729ae99641bbd527a08cf9d9b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 486308, guid: 8eb66a0729ae99641bbd527a08cf9d9b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 486308, guid: 8eb66a0729ae99641bbd527a08cf9d9b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 486308, guid: 8eb66a0729ae99641bbd527a08cf9d9b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: 486308, guid: 8eb66a0729ae99641bbd527a08cf9d9b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 486308, guid: 8eb66a0729ae99641bbd527a08cf9d9b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 8eb66a0729ae99641bbd527a08cf9d9b, type: 3}
+--- !u!4 &397048880587475756 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 486308, guid: 8eb66a0729ae99641bbd527a08cf9d9b, type: 3}
+  m_PrefabInstance: {fileID: 397048880587694216}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1556874619049972881
 PrefabInstance:
   m_ObjectHideFlags: 0
