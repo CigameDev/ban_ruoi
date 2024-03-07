@@ -16,6 +16,7 @@ namespace SpaceShip.Core
         public bool isLookAt = false;
         public float delayMoveTarget = 0f;
         private Sequence moveSequence;
+
         public override bool OnStartMove(float speed, float angle, float accelSpeed, float accelTurn, bool homing,
             Transform homingTarget,
             float homingAngleSpeed, bool wave, float waveSpeed, float waveRangeSize, bool pauseAndResume,
@@ -24,7 +25,7 @@ namespace SpaceShip.Core
         {
             base.OnStartMove(speed, angle, accelSpeed, accelTurn, homing, homingTarget, homingAngleSpeed, wave,
                 waveSpeed, waveRangeSize, pauseAndResume, pauseTime, resumeTime, axisMove);
-            
+
             if (SupplyPosition is IChangeSupplyPosition changeSupplyPosition)
             {
                 changeSupplyPosition.RegisterOnChangeSupply(OnChangeSupplyPosition);
@@ -65,6 +66,7 @@ namespace SpaceShip.Core
             {
                 changeSupplyPosition.UnRegisterOnChangeSupply(OnChangeSupplyPosition);
             }
+
             base.OnDisable();
         }
 
@@ -74,6 +76,7 @@ namespace SpaceShip.Core
             {
                 changeSupplyPosition.UnRegisterOnChangeSupply(OnChangeSupplyPosition);
             }
+
             base.OnArrived();
         }
 
@@ -85,6 +88,7 @@ namespace SpaceShip.Core
                 return;
             }
 
+            bullet.transform.SetParent(null);
             if (durationMove > 0)
             {
                 moveSequence = DOTween.Sequence();
@@ -105,10 +109,13 @@ namespace SpaceShip.Core
                     moveSequence.Append(bullet.transform.DORotate(endMoveRotation, durationMove).SetEase(easeMove));
                 }
 
-                moveSequence.Append(bullet.transform.DOMove(SupplyPosition.GetPosition(), durationMove).SetEase(easeMove).OnComplete(() =>
-                {
-                    OnArrived();
-                }));
+                Debug.DrawLine(bullet.transform.position, SupplyPosition.GetPosition(), Color.red, 1f);
+                moveSequence.Append(bullet.transform.DOMove(SupplyPosition.GetPosition(), durationMove)
+                    .SetEase(easeMove).OnComplete(() =>
+                    {
+                        OnArrived();
+                        
+                    }));
             }
             else
             {
