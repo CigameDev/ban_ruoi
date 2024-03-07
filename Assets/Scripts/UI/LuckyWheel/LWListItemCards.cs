@@ -23,11 +23,11 @@ public class LWListItemCards : PopupBase
             {
                 itemCards.gameObject.SetActive(true);
                 itemCards.UpdateUI(slots[i].GetRewardItem());
+                listRewardItem.Add(slots[i].GetRewardItem());
             } else
             {
                 itemCards.gameObject.SetActive(false);
             }
-            listRewardItem.Add(slots[i].GetRewardItem());
         }
 
         MessageDispatcher.SendMessage(this, EventsMessages.LUCKY_WHEEL_CLAIM_REWARD, listRewardItem, 0f);

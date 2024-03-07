@@ -67,7 +67,7 @@ public class LuckyWheelPanel : PopupBase
                 break;
             }
         }
-
+        rewardSlots.Clear();
         GetRewardList(rewardNumb + 1);
         SetItems();
     }
@@ -76,7 +76,7 @@ public class LuckyWheelPanel : PopupBase
     {
         //ResetSlots();
         btnSpin.interactable = false;
-        Debug.Log(rewardSlots.Count);
+        Debug.Log($"{rewardNumb} {rewardSlots.Count}");
         var startOffset = 1;
         if (rewardNumb == 2) startOffset = 3;
         for (var i = rewardNumb; i > -1; i--)

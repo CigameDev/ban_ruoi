@@ -76,6 +76,7 @@ public class LWRewardUI : PopupBase
 
     private void SetRewardImage(LuckyWheelSlot rewardSlot, int imgIndex)
     {
+        Debug.Log($"imgIndex {imgIndex}");
         listIconMove[imgIndex].gameObject.SetActive(true);
         listIconMove[imgIndex].SetPosition(rewardSlot.gameObject.GetComponent<RectTransform>().position);
         listIconMove[imgIndex].SetSpriteIcon(rewardSlot.GetIconSprite());

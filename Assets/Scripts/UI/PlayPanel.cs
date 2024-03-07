@@ -16,6 +16,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
     [SerializeField] TMP_Text levelText;
     [SerializeField] CardPanel cardPanel;
     [SerializeField] TMP_Text txtFps;
+    [SerializeField] TMP_Text txtClock;
     [SerializeField] TextMeshProUGUI waveText;
     [SerializeField] Button cheatButton;
 
@@ -40,6 +41,8 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
     int currentWave;
     private float _goldValue;
     private float _curGoldValue;
+    private float waveTime;
+    private bool countTime;
 
     public List<EffectInstance> effectInstances = new();
     public CharacterStatComponent target;
@@ -60,7 +63,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         {
             StartCoroutine(LoadData());
         }
-
+        countTime = true;
         cheatButton.onClick.AddListener(OnClickCheatButton);
     }
 
@@ -86,7 +89,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         waveText.text = $"{currentWave}/{totalWave}";
         MessageDispatcher.AddListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
         MessageDispatcher.AddListener(EventsMessages.PLAY_WAVE_START, OnStartWave);
-        MessageDispatcher.AddListener(EventsMessages.LUCKY_WHEEL_CLAIM_REWARD, OnLuckyWheelClaim);
+        
         MMEventManager.AddListener<DropCoinValue>(this);
         MMEventManager.AddListener<LevelUpValue>(this);
         txtGold.text = _goldValue.ToString();
@@ -96,7 +99,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
     {
         MessageDispatcher.RemoveListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
         MessageDispatcher.RemoveListener(EventsMessages.PLAY_WAVE_START, OnStartWave);
-        MessageDispatcher.RemoveListener(EventsMessages.LUCKY_WHEEL_CLAIM_REWARD, OnLuckyWheelClaim);
+        
         MMEventManager.RemoveListener<DropCoinValue>(this);
         MMEventManager.RemoveListener<LevelUpValue>(this);
     }
@@ -122,6 +125,9 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
             frames = 0;
             txtFps.text = $"{fps} FPS";
         }
+        if (!countTime) return;
+        waveTime += Time.deltaTime;
+        txtClock.text = TimeSpan.FromSeconds(waveTime).ToString("mm\\:ss\\.fff");
     }
 
     private void WinMap()
@@ -146,6 +152,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
     }
     private void OnWaveEnd(IMessage mes)
     {
+        countTime = false;
         Debug.Log("Da vuot qua " + Manager.Instance.saveData.waveId + " Wave");
         int indexCurMap = DataPlayer.alldata.mapCurrent;
 
@@ -206,6 +213,11 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
     }
 
     private void TweenRemain(bool levelUp) {
+        if (UIManager.Instance.CheckLuckyWheelOpen())
+        {
+            Manager.Instance.levelUpNumb += 1;
+            return;
+        }
         if (levelUp)
         {
             levelText.text = $"{++level}";
@@ -244,6 +256,8 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         currentWave++;
         waveText.text = $"{currentWave}/{totalWave}";
         cardPanel.Hide();
+        waveTime = 0;
+        countTime = true;
     }
 
     public void OnMMEvent(DropCoinValue eventType)
@@ -252,42 +266,6 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         txtGold.text = _goldValue.ToString();
         GameDatabase.Instance.dataPlayer.Value.goldNumber = _goldValue;
         GameDatabase.Instance.dataPlayer.Raise();
-    }
-
-    private void OnLuckyWheelClaim(IMessage message)
-    {
-        var listRewardItems = (List<RewardItem>)message.Data;
-        foreach (RewardItem rewardItem in listRewardItems)
-        {
-            ReceiRewardItem(rewardItem);
-        }
-    }
-
-    private void ReceiRewardItem(RewardItem rewardItem) {
-        bool isStack = false;
-        var effect = rewardItem.itemConfig.item;
-        foreach (var effExists in effectInstances)
-        {
-            if (effExists.effectItem == effect)
-            {
-                isStack = effExists.effectController.DoStack(effExists);
-            }
-
-            if (isStack)
-            {
-                effExists.effectController.ApplyEffectData(target);
-                return;
-            }
-        }
-        var newEffectInstance = new EffectInstance()
-        {
-            effectController = effect.effectController.Clone(), 
-            effectItem = effect
-        };
-        var dropItemController = (EffectDropItem)newEffectInstance.effectController;
-        dropItemController.dropItemConfig = rewardItem.itemConfig;
-        effectInstances.Add(newEffectInstance);
-        effectInstances[^1].effectController.ApplyEffectData(target);
     }
 
     public void LevelUpByItem()
