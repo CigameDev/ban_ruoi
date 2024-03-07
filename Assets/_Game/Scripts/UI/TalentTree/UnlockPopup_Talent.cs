@@ -1,3 +1,4 @@
+using SpaceShip.Core;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -30,11 +31,11 @@ namespace SpaceShip.UI
 
             if (talentTreeItem.isSpecial)
             {
-                point.text = $"{DataPlayer.alldata.evolutionPoint}/{talentTreeItem.costPoint}";
+                point.text = $"{GameDatabase.Instance.dataPlayer.Value.evolutionPointNumber}/{talentTreeItem.costPoint}";
             }
             else
             {
-                point.text = $"{DataPlayer.alldata.skillPoint}/{talentTreeItem.costPoint}";
+                point.text = $"{GameDatabase.Instance.dataPlayer.Value.skillPointNumber}/{talentTreeItem.costPoint}";
             }
 
             if (EnoughPoint())
@@ -47,7 +48,7 @@ namespace SpaceShip.UI
                 point.color = redColor;
             }
 
-            gold.text = $"{DataPlayer.alldata.totalGold}/{talentTreeItem.costGold}";
+            gold.text = $"{GameDatabase.Instance.dataPlayer.Value.goldNumber}/{talentTreeItem.costGold}";
 
             if (EnoughGold())
             {
@@ -63,7 +64,10 @@ namespace SpaceShip.UI
         private void Start()
         {
             learnButton.onClick.AddListener(OnClickLearnButton);
-            skillName.text = talentTreeItem.name;
+            skillName.text = talentTreeItem.nameSkill;
+
+            des.text = $"{talentTreeItem.des}+ {talentTreeItem.amount}";
+
         }
 
         private void OnClickLearnButton()
@@ -79,16 +83,6 @@ namespace SpaceShip.UI
 
         private bool CanLearn()
         {
-            //if(DataPlayer.alldata.totalGold < talentTreeItem.costGold)return false;
-            //if(talentTreeItem.isSpecial)
-            //{
-            //    if(DataPlayer.alldata.evolutionPoint < talentTreeItem.costPoint)return false;
-            //}   
-            //else
-            //{
-            //    if (DataPlayer.alldata.skillPoint < talentTreeItem.costPoint) return false;
-            //}
-            //return true;
 
             if(EnoughGold()==false)return false;
             return EnoughPoint();
@@ -96,7 +90,7 @@ namespace SpaceShip.UI
 
         private bool EnoughGold()
         {
-            if (DataPlayer.alldata.totalGold < talentTreeItem.costGold) return false;
+            if (GameDatabase.Instance.dataPlayer.Value.goldNumber < talentTreeItem.costGold) return false;
             return true;
         }
 
@@ -104,11 +98,11 @@ namespace SpaceShip.UI
         {
             if (talentTreeItem.isSpecial)
             {
-                if (DataPlayer.alldata.evolutionPoint < talentTreeItem.costPoint) return false;
+                if (GameDatabase.Instance.dataPlayer.Value.evolutionPointNumber < talentTreeItem.costPoint) return false;
             }
             else
             {
-                if (DataPlayer.alldata.skillPoint < talentTreeItem.costPoint) return false;
+                if (GameDatabase.Instance.dataPlayer.Value.skillPointNumber < talentTreeItem.costPoint) return false;
             }
             return true;
         }    

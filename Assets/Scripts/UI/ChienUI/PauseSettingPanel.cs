@@ -140,9 +140,9 @@ public class PauseSettingPanel : ViewBase
 
     private void DefaultMain()
     {
-        ActiveMusic(DataPlayer.GetHasMusic());
-        ActiveSoundEffect(DataPlayer.GetHasSoundEffect());
-        ActiveVibration(DataPlayer.GetHasVibration());
+        ActiveMusic(DataPlayer.alldata.hasMusic);
+        ActiveSoundEffect(DataPlayer.alldata.hasSoundEffect);
+        ActiveVibration(DataPlayer.alldata.hasVibration);
         ActiveDmgOnOff(DataPlayer.alldata.hasDmgOnOff);
         ActiveAnimSpeedOnOff(DataPlayer.alldata.hasAnimSpeedOnOff);
         SetVisualMoveMode();
@@ -168,9 +168,9 @@ public class PauseSettingPanel : ViewBase
     }    
     private void ClickMusicButton()
     {
-        bool isMusic = DataPlayer.GetHasMusic();
+        bool isMusic = DataPlayer.alldata.hasMusic;
         isMusic = !isMusic;
-        DataPlayer.SetHasMusic(isMusic);
+        DataPlayer.alldata.hasMusic = isMusic;
         ActiveMusic(isMusic);
 
         MessageDispatcher.SendMessage(EventsMessages.ON_OFF_MUSIC, 0);
@@ -178,18 +178,18 @@ public class PauseSettingPanel : ViewBase
 
     private void ClickSoundEffectButton()
     {
-        bool isSoundEffect = DataPlayer.GetHasSoundEffect();
+        bool isSoundEffect = DataPlayer.alldata.hasSoundEffect;
         isSoundEffect = !isSoundEffect;
-        DataPlayer.SetHasSoundEffect(isSoundEffect);
+        DataPlayer.alldata.hasSoundEffect = isSoundEffect;
         ActiveSoundEffect(isSoundEffect);
 
     }    
 
     private void ClickVibrationButton()
     {
-        bool isVibration = DataPlayer.GetHasVibration();
+        bool isVibration = DataPlayer.alldata.hasVibration;
         isVibration = !isVibration;
-        DataPlayer.SetHasVibration(isVibration);
+        DataPlayer.alldata.hasVibration = isVibration;
         ActiveVibration(isVibration);
     }
     private void ClickDmgOnOffButton()
@@ -197,7 +197,7 @@ public class PauseSettingPanel : ViewBase
         //chi lam mat hien thi,chua co chuc nang
         bool isDmgOnOff = DataPlayer.alldata.hasDmgOnOff;
         isDmgOnOff = !isDmgOnOff;
-        DataPlayer.SetHasDmgOnOff(isDmgOnOff);
+        DataPlayer.alldata.hasDmgOnOff = isDmgOnOff;
         ActiveDmgOnOff(isDmgOnOff);
     }
     private void ClickAnimSpeedOnOffButton()
@@ -205,7 +205,7 @@ public class PauseSettingPanel : ViewBase
         //chi lam mat hien thi chua co chuc nang
         bool isAnimSpeedOnOff = DataPlayer.alldata.hasAnimSpeedOnOff;
         isAnimSpeedOnOff = !isAnimSpeedOnOff;
-        DataPlayer.SetHasAnimSpeedOnOff(isAnimSpeedOnOff);
+        DataPlayer.alldata.hasAnimSpeedOnOff=isAnimSpeedOnOff;
         ActiveAnimSpeedOnOff(isAnimSpeedOnOff);
     }
     private void ClickRemuseButton()
@@ -230,7 +230,7 @@ public class PauseSettingPanel : ViewBase
     {
         //Direct
         int moveMode = 0;
-        DataPlayer.SetMoveMode(moveMode);
+        DataPlayer.alldata.moveMode = moveMode;
         SetVisualMoveMode();
     }    
 
@@ -238,7 +238,7 @@ public class PauseSettingPanel : ViewBase
     {
         //Touch
         int moveMode = 1;
-        DataPlayer.SetMoveMode(moveMode);
+        DataPlayer.alldata.moveMode = moveMode;
         SetVisualMoveMode();
     }    
 
