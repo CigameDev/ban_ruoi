@@ -27,7 +27,7 @@ namespace SpaceShip.Core
 		    if (useTrigger) _stateMachine.TriggerByLabel(state);
 		    else
 		    {
-			    Debug.Log($"bullet {_bullet.GetInstanceID()} change state {state}");
+			    // Debug.Log($"bullet {_bullet.GetInstanceID()} change state {state}");
 			    _stateMachine.ForceEnterState(state);
 		    }
 	    }
@@ -40,7 +40,7 @@ namespace SpaceShip.Core
 		    if (useTrigger) _stateMachine.TriggerByLabel(stateUse);
 		    else
 		    {
-			    Debug.Log($"bullet {_bullet.GetInstanceID()} change state {stateUse}");
+			    // Debug.Log($"bullet {_bullet.GetInstanceID()} change state {stateUse}");
 			    _stateMachine.ForceEnterState(stateUse);
 		    }
 		    

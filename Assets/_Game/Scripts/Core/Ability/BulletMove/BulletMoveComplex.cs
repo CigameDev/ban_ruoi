@@ -84,6 +84,7 @@ namespace SpaceShip.Core
         private bool StartCurrentMove()
         {
             CurrentMoveCtrl.RegisterMoveFinish(OnCurrentMoveArrived);
+            CurrentMoveCtrl.RegisterStartMove(OnStartMove);
             return CurrentMoveCtrl.OnStartMove(
                 _memoryDataMove.speed,
                 _memoryDataMove.angle,
@@ -100,6 +101,12 @@ namespace SpaceShip.Core
                 _memoryDataMove.resumeTime,
                 _memoryDataMove.axisMove
             );
+        }
+
+        private void OnStartMove()
+        {
+            CurrentMoveCtrl.UnRegisterStartMove(OnStartMove);
+            onStartMove?.Invoke();
         }
 
         private void OnCurrentMoveArrived()
@@ -120,6 +127,8 @@ namespace SpaceShip.Core
             clone.bulletMoveCtrls = bulletMoveCtrls.Select(x => x.Clone()).ToList();
             return clone;
         }
+        
+        
     }
 
 }

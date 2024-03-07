@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using ScriptableObjectArchitecture;
 using Sirenix.OdinInspector;
 using Sirenix.Utilities;
 #if UNITY_EDITOR
@@ -15,6 +16,8 @@ namespace SpaceShip.Core
     [CreateAssetMenu]
     public class GameDatabase : GlobalConfig<GameDatabase>
     {
+        public PlayerDataVariable playerDataVariable;
+        public PlayerDataVariable dataPlayer => playerDataVariable;
         private void OnEnable()
         {
 
@@ -48,7 +51,7 @@ namespace SpaceShip.Core
                 if (scriptableObject != null)
                 {
                     // Do something with the found ScriptableObject, or simply log its name/path
-                    Debug.Log("Found MyScriptableObject: " + scriptableObject.name + " at path: " + assetPath);
+                    // Debug.Log("Found MyScriptableObject: " + scriptableObject.name + " at path: " + assetPath);
                     if(!items.Contains(scriptableObject))
                         items.Add(scriptableObject);
                 }

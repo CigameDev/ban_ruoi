@@ -11,7 +11,7 @@ public class MusicManager : MonoBehaviour
     private void Awake()
     {
         audioSource = GetComponent<AudioSource>();
-        isMusic = DataPlayer.GetHasMusic();
+        isMusic = DataPlayer.alldata.hasMusic;
     }
     private void Start()
     {

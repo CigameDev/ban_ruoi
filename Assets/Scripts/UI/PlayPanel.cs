@@ -49,7 +49,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         totalWave = MapManager.Instance._mapData.waveIds.Count;
         currentWave = Manager.Instance.saveData.waveId + 1;
 
-        _goldValue = DataPlayer.alldata.totalGold;
+        _goldValue = GameDatabase.Instance.dataPlayer.Value.goldNumber;
         Debug.Log("map hien tai co " + totalWave);
     }
     private void Start()
@@ -132,14 +132,15 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         if (mapCurrent == mapUnlocked && mapUnlocked < MapManager.Instance.NumberMap)
         {
             mapUnlocked++;
-            DataPlayer.SetMapUnlockedValue(mapUnlocked);
-            DataPlayer.SetMapCurrent(mapUnlocked);
-            DataPlayer.SetValueWavePassed(0);
+            DataPlayer.alldata.mapUnlocked = mapUnlocked;
+            //DataPlayer.SetMapCurrent(mapUnlocked);
+            DataPlayer.alldata.mapCurrent = mapUnlocked;
+            DataPlayer.alldata.wavePassed = 0;
         }
         if (mapUnlocked == MapManager.Instance.NumberMap)
         {
-            DataPlayer.SetWinAll();
-        }
+            DataPlayer.alldata.winAll = true;
+        }    
         UIManager.Instance.ShowWinPanel();
         UIManager.Instance.SetPlayerControll(false);
     }
@@ -154,9 +155,9 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
             if (Manager.Instance.saveData.waveId > wavePassed)
             {
                 wavePassed++;
-                DataPlayer.SetValueWavePassed(wavePassed);
-            }
-        }
+                DataPlayer.alldata.wavePassed = wavePassed;
+            }    
+        }    
 
         UIManager.Instance.ShowClearImage();
 
@@ -249,7 +250,8 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
     {
         _goldValue += eventType.coinValue;
         txtGold.text = _goldValue.ToString();
-        DataPlayer.alldata.totalGold = _goldValue;
+        GameDatabase.Instance.dataPlayer.Value.goldNumber = _goldValue;
+        GameDatabase.Instance.dataPlayer.Raise();
     }
 
     private void OnLuckyWheelClaim(IMessage message)

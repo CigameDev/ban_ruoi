@@ -16,6 +16,7 @@ namespace SpaceShip.Core
 
         private List<Vector3> lstPos = new();
         private List<Vector3> lstRotation = new();
+        public bool random;
 
         public override void OnShotEnable(AbilityBaseUbhShot abilityBaseUbhShot)
         {
@@ -34,18 +35,34 @@ namespace SpaceShip.Core
         {
             yield return base.OnBulletSpawn(bullet, indexBullet);
 
+            var randomPos = -1;
             if (lstPos.Count > 0)
             {
-                var indexPos = indexBullet;
-                if (indexPos >= lstPos.Count) indexPos = indexPos % lstPos.Count;
-                bullet.transform.position = shot.transform.position + lstPos[indexPos];
+                if (random)
+                {
+                    randomPos = Random.Range(0, lstPos.Count);
+                    bullet.transform.position = shot.transform.position + lstPos[randomPos];
+                }
+                else
+                {
+                    var indexPos = indexBullet;
+                    if (indexPos >= lstPos.Count) indexPos = indexPos % lstPos.Count;
+                    bullet.transform.position = shot.transform.position + lstPos[indexPos];
+                }
             }
 
             if (lstRotation.Count > 0)
             {
-                var indexRotate = indexBullet;
-                if (indexRotate >= lstRotation.Count) indexRotate = indexRotate % lstRotation.Count;
-                bullet.transform.rotation = shot.transform.rotation * Quaternion.Euler(lstRotation[indexRotate]);
+                if (randomPos >= 0 && randomPos < lstRotation.Count)
+                {
+                    bullet.transform.rotation = shot.transform.rotation * Quaternion.Euler(lstRotation[randomPos]);
+                }
+                else
+                {
+                    var indexRotate = indexBullet;
+                    if (indexRotate >= lstRotation.Count) indexRotate = indexRotate % lstRotation.Count;
+                    bullet.transform.rotation = shot.transform.rotation * Quaternion.Euler(lstRotation[indexRotate]);
+                }
             }
             else
             {
@@ -91,6 +108,7 @@ namespace SpaceShip.Core
         {
             var clone = (ShotBulletCtrlFormation)base.Clone();
             clone.formationCollection = formationCollection;
+            clone.random = random;
             return clone;
         }
     }

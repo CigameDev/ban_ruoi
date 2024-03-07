@@ -21,6 +21,7 @@ namespace SpaceShip.Core
         private List<UnityAction> _callbackShotFinished = new();
         private Dictionary<UbhBaseShot, int> dictCountShot = new Dictionary<UbhBaseShot, int>();
         private Dictionary<UbhBaseShot, Func<GameObject>> dictOriginBullet = new Dictionary<UbhBaseShot, Func<GameObject>>();
+        private Dictionary<UbhBaseShot, List<IModifiedShotParam>> dictModifiedShotParams = new();
         protected override void OnActive()
         {
             foreach (var s in _abilityShooterRuntime._shotControllers)
@@ -29,8 +30,10 @@ namespace SpaceShip.Core
                 {
                     if (s2.isEnable && s2._ShotObj != null)
                     {
-                        dictCountShot.Add(s2._ShotObj,0);
-                        _shot.Add(s2._ShotObj);
+                        var shotObj = s2._ShotObj;
+                        dictCountShot.Add(shotObj,0);
+                        dictModifiedShotParams.Add(shotObj,modifiedShotParams.Select(x=> x.Clone()).ToList());
+                        _shot.Add(shotObj);
                         var indexShot = _shot.Count - 1;
                         UnityAction callback = () =>
                         {
@@ -38,10 +41,10 @@ namespace SpaceShip.Core
                         };
                         _callbackShotFinished.Add(callback);
                         s2._ShotObj.OnFinishedShot += callback;
+                        //Debug.Log$"SwitchBulletDependShotRate OnActive Register {shotObj.GetInstanceID()}");
                     }
                 }
             }
-            
             MessageDispatcher.AddListener(EventsMessages.WAVE_ENEMY_START, OnNewWaveStart);
         }
 
@@ -51,6 +54,7 @@ namespace SpaceShip.Core
             for (int i = 0; i < keys.Count; i++)
             {
                 dictCountShot[keys[i]] = 0;
+                //Debug.Log$"SwitchBulletDependShotRate OnNewWaveStart Reset {keys[i].GetInstanceID()}");
             }
         }
 
@@ -65,17 +69,20 @@ namespace SpaceShip.Core
                 {
                     shot.SupplyBullet = dictOriginBullet[shot];
                 }
+                //Debug.Log$"SwitchBulletDependShotRate OnDeActive Reset {shot.GetInstanceID()}");
             }
             _shot.Clear();
             _callbackShotFinished.Clear();
             dictCountShot.Clear();
             dictOriginBullet.Clear();
+            dictModifiedShotParams.Clear();
         }
         private void OnShotFinished(int indexShot)
         {
             var shot = _shot[indexShot];
             dictCountShot[shot]++;
             var curShot = dictCountShot[shot];
+            //Debug.Log$"SwitchBulletDependShotRate OnShotFinished {shot.GetInstanceID()} {curShot}");
             if (curShot == (everyNShot - 1))
             {
                 dictOriginBullet[shot] = shot.SupplyBullet;
@@ -94,7 +101,7 @@ namespace SpaceShip.Core
 
         private void ApplyChangeShotParams(UbhBaseShot shot)
         {
-            foreach (var mod in modifiedShotParams)
+            foreach (var mod in dictModifiedShotParams[shot])
             {
                 mod.DoModified(shot);
             }
@@ -102,9 +109,9 @@ namespace SpaceShip.Core
 
         private void UndoChangeShotParams(UbhBaseShot shot)
         {
-            for (int i = modifiedShotParams.Count - 1; i >= 0; i--)
+            for (int i = dictModifiedShotParams[shot].Count - 1; i >= 0; i--)
             {
-                modifiedShotParams[i].UnDoModified(shot);
+                dictModifiedShotParams[shot][i].UnDoModified(shot);
             }
         }
 

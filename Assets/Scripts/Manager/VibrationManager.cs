@@ -23,7 +23,7 @@ public class VibrationManager : MonoBehaviour
 
     public void VibrationLight()
     {
-        if (DataPlayer.GetHasVibration() == false) return;
+        if (DataPlayer.alldata.hasVibration == false) return;
 
 #if UNITY_ANDROID
         Vibration.CancelAndroid();
@@ -35,7 +35,8 @@ public class VibrationManager : MonoBehaviour
 
     public void VibrationMedium()
     {
-        if (DataPlayer.GetHasVibration() == false) return;
+        if (DataPlayer.alldata.hasVibration == false) return;
+
 
 #if UNITY_ANDROID
         Vibration.CancelAndroid();

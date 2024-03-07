@@ -225,5 +225,9 @@ namespace Game02ToolEditor
             _mapData = _maps.maps.Find(m => m.waveIds.Count > 0 && m.id == id);
         }
 
+        private void OnApplicationQuit()
+        {
+            DataPlayer.SaveData();
+        }
     }
 }
