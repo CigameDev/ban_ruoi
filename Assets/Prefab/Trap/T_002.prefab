@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 5310106256741120729}
   - component: {fileID: 4882072432265726748}
   - component: {fileID: 3057780058662241189}
-  - component: {fileID: 7810822739654482595}
   - component: {fileID: 257270695784467838}
   - component: {fileID: 7735149081467119725}
   - component: {fileID: 7659484668231376512}
@@ -77,26 +76,7 @@ CircleCollider2D:
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0}
   serializedVersion: 2
-  m_Radius: 0.61
---- !u!114 &7810822739654482595
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1743060324276257079}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c3f5e799ba2653e4ca261b073b69cca9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  enemySettings: {fileID: 11400000, guid: a861295d6854e0d48a0e4bdb56c3f8be, type: 2}
-  checkCurState: 0
-  characterEvents: {fileID: 257270695784467838}
-  damageEffectManager: {fileID: 4413935416400748090}
-  characterStats: {fileID: 7735149081467119725}
-  healthManager: {fileID: 7659484668231376512}
-  speed: 0.3
+  m_Radius: 0.4
 --- !u!114 &257270695784467838
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -580,7 +560,7 @@ MonoBehaviour:
   allowRecycle: 1
   dmgMultiply: 1
   power: 0
-  owner: {fileID: 0}
+  owner: {fileID: 7735149081467119725}
   bulletLife: 1
   noLife: 0
   stateMachine: {fileID: 0}
@@ -611,6 +591,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2943881504858965464}
+  - component: {fileID: 609003455494278259}
   m_Layer: 10
   m_Name: T_002
   m_TagString: Enemy
@@ -638,6 +619,25 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &609003455494278259
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2943881504858965463}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3f5e799ba2653e4ca261b073b69cca9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  enemySettings: {fileID: 11400000, guid: a861295d6854e0d48a0e4bdb56c3f8be, type: 2}
+  checkCurState: 0
+  characterEvents: {fileID: 257270695784467838}
+  damageEffectManager: {fileID: 4413935416400748090}
+  characterStats: {fileID: 7735149081467119725}
+  healthManager: {fileID: 7659484668231376512}
+  speed: 0.3
 --- !u!1 &2943881504983586553
 GameObject:
   m_ObjectHideFlags: 0
@@ -723,7 +723,7 @@ LineRenderer:
       serializedVersion: 2
       m_Curve:
       - serializedVersion: 3
-        time: 0.025139663
+        time: 0.038124893
         value: 1
         inSlope: 0
         outSlope: 0
@@ -931,7 +931,7 @@ MonoBehaviour:
   allowRecycle: 1
   dmgMultiply: 1
   power: 0
-  owner: {fileID: 0}
+  owner: {fileID: 7735149081467119725}
   bulletLife: 1
   noLife: 0
   stateMachine: {fileID: 0}
@@ -1095,7 +1095,7 @@ MonoBehaviour:
   allowRecycle: 1
   dmgMultiply: 1
   power: 0
-  owner: {fileID: 0}
+  owner: {fileID: 7735149081467119725}
   bulletLife: 1
   noLife: 0
   stateMachine: {fileID: 0}
@@ -1259,7 +1259,7 @@ MonoBehaviour:
   allowRecycle: 1
   dmgMultiply: 1
   power: 0
-  owner: {fileID: 0}
+  owner: {fileID: 7735149081467119725}
   bulletLife: 1
   noLife: 0
   stateMachine: {fileID: 0}
