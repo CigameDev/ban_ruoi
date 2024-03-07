@@ -333,60 +333,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         AbilityItem abi = listAbilities.FirstOrDefault(x => x.id == idRandom);
         return abi;
     }    
-    //public AbilityItem RandomAbilityVer2()
-    //{
-    //    int numberAtkAbiOwned = GetOwnedAbiAtkCount();
-    //    float numberLimitRandomAtkAbi = 1f;
-      
-    //    if(valueConfigRandomAbility ==null)
-    //    {
-    //        Debug.LogError("Value Config Random Ability null");
-    //    }
-    //    numberLimitRandomAtkAbi = valueConfigRandomAbility.GetValueConfig(numberAtkAbiOwned);
-    //    //numberLimitRandomAtkAbi = 1;
-
-    //    double max = 1f;
-    //    double min = 0f;
-    //    double randomNumber = rand.NextDouble() * (max - min) + min;
-    //    List<AbilityItem> pool = new List<AbilityItem>();
-
-    //    if(randomNumber < numberLimitRandomAtkAbi)
-    //    {
-    //        //AttackAbility
-            
-    //        if (shooterAbiOwned.Count < 4)
-    //        {
-    //            pool = shooterAbilities;
-    //        }
-    //        else
-    //        {
-    //            pool = shooterAbiOwned;
-    //        }    
-    //    }  
-    //    else
-    //    {
-    //        //PassiveAbility
-            
-    //        if (passiveAbiOwned.Count < 4)
-    //        {
-    //            pool = passiveAbilities;
-    //        }
-    //        else
-    //        {
-    //            pool = passiveAbiOwned;
-    //        }    
-    //    }
-    //    randomInPool = new();
-    //    var randomItem = randomInPool.Next(0, pool.Count);
-    //    // Check required
-    //    var ability = pool[randomItem];
-
-    //    var checkRequiredIds = CheckRequiredIds(ability);
-    //    bool checkCanShow = CanShowAbility(ability);
-    //    if (!checkRequiredIds || !checkCanShow) return RandomAbilityVer2();
-
-    //    return pool[randomItem];
-    //}    
+   
    
     private bool CanShowAbility(AbilityItem abi)
     {
@@ -491,59 +438,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
                 .GroupBy(x => x.id).Select(group => group.First()).ToList();
     }
 
-    //public AbilityItem RandomAbility()
-    //{
-    //    double low = 0.4f;
-    //    double medium = 0.3f;
-    //    double high = 0.2f;
-    //    double highest = 0.1f;
-    //    double min = 0;
-    //    double max = 1f;
-
-    //    List<AbilityItem> pool = new List<AbilityItem>();
-    //    for (int i = 0; i < 1000; i++)
-    //    {
-    //        double randomNumber = rand.NextDouble() * (max - min) + min;
-    //        if (randomNumber <= low)
-    //        {
-    //            //Debug.Log("Low Pool");
-    //            pool = poolLow;
-    //            break;
-    //        }
-
-    //        else if (randomNumber <= low + medium)
-    //        {
-    //            //Debug.Log("Medium Pool");
-    //            pool = poolMedium;
-    //            break;
-    //        }
-
-    //        else if (randomNumber <= low + medium + high)
-    //        {
-    //            //Debug.Log("High Pool");
-    //            pool = poolHigh;
-    //            break;
-    //        }
-    //        else
-    //        {
-    //            //Debug.Log("Highest Pool");
-    //            pool = poolHighest;
-    //            break;
-    //        }
-    //    }
-
-    //    if (pool.Count <= 0) return RandomAbility();
-    //    if (UpgradeLevel == 2) pool = listAtkParterns; // Get list atk parterns to random at level 2
-    //    randomInPool = new();
-    //    var randomItem = randomInPool.Next(0, pool.Count);
-    //    // Check required
-    //    var ability = pool[randomItem];
-
-    //    var checkRequiredIds = CheckRequiredIds(ability);
-    //    if (!checkRequiredIds) return RandomAbility();
-
-    //    return pool[randomItem];
-    //}
+   
     public List<AbilityItem> GetAbilitiesFromPool2()
     {
         if(threeAbilities.Count  < 3 )
@@ -610,74 +505,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
             return threeAbilities;
         }
     }
-    //public List<AbilityItem> GetAbilitiesFromPool()
-    //{
-        
-    //    if (threeAbilities.Count < 3)
-    //    {
-    //        if (cacheAbilities.Count > listAbilities.Count - 3 || cacheAbilities.Count > listAtkParterns.Count - 3 ||
-    //            cacheAbilities.Count > 9) cacheAbilities.Clear();
-    //        //var ability = RandomAbility();
-
-    //        //var ability = RandomAbilityVer2();//ChienhmTest
-    //        var ability = RandomAbilityVer3();//ChienhmTest
-
-            
-    //        var found = threeAbilities.Find(a => a.id == ability.id);
-           
-    //        bool isShooterUpgrade = false;
-    //        if (ability.abilityTag == AbilityTags.Shooter)
-    //        {
-    //            var abilityCheckSelect = GetSelectedAbilities().FirstOrDefault(x => x.id == ability.id);
-    //            var abilityConfig = abilityShooterConfig.GetAbilityShooterByID(ability.id);
-    //            isShooterUpgrade = abilityCheckSelect == null || abilityCheckSelect.GetUpgradeLevel() <
-    //                abilityConfig.abilityShooterController.abilityUpgradeConfigs.Count;
-    //        }
-    //        else if(ability.abilityTag == AbilityTags.Passive)
-    //        {
-    //            //chienhm
-    //            //khong phai attack
-    //            var abilityCheckSelect = GetSelectedAbilities().FirstOrDefault(x => x.id == ability.id);
-    //            if(abilityCheckSelect != null)
-    //            {
-    //                abilityCheckSelect.GetUpgradeLevel();
-    //            }    
-    //        }
-           
-
-
-    //        var selected = selectedAbilities.FindAll(a => a.id == ability.id);
-
-    //        var checkCache = cacheAbilities.FindIndex(i => i == ability.id);
-
-    //        if (found == null && !string.IsNullOrEmpty(ability.name.ToString()) && checkCache <= -1)
-    //        {
-    //            if (selected.Count == 0 ||
-    //                (isShooterUpgrade && checkCache==-1) ||
-    //                (ability.abilityTag == AbilityTags.Passive && selected.Count > 0 && ability.limit > 0 && selected.Count < ability.limit))
-    //            {
-    //                if (isShooterUpgrade && selected.Count > 0)
-    //                {
-    //                    threeAbilities.Add(selected[0]);
-    //                }
-    //                else
-    //                {
-    //                    threeAbilities.Add(ability);
-    //                }
-
-    //                cacheAbilities.Add(ability.id);
-    //            }
-    //        }
-
-    //        //if (roll > 1000) return threeAbilities;
-    //        //roll++;
-    //        return GetAbilitiesFromPool();
-    //    }
-    //    else
-    //    {
-    //        return threeAbilities;
-    //    }
-    //}
+   
 
     private bool IsAbilityUpgrade(int abilityId)
     {
@@ -855,15 +683,6 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         return selectedAbilities;
     }
 
-    public List<AbilityItem> GetAtkAbiOwned()
-    {
-        return shooterAbiOwned;
-    }
-
-    public List<AbilityItem> GetPassiveAbiOwned()
-    {
-        return passiveAbiOwned;
-    }
 
     public int GetNumberAtkAbiOwned()
     {
