@@ -133,6 +133,8 @@ public class GenEnemy : MonoBehaviour
 
 	private void OnNewWaveStart(IMessage data)
     {
+		bool canStart = (bool)data.Data;
+		if (!canStart) return;
 		CallSetupEnemy();
     }
 

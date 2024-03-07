@@ -10,12 +10,13 @@ using System;
 using MoreMountains.Tools;
 using SpaceShip.Core;
 
-public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>
+public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventListener<LevelUpValue>
 {
     [SerializeField] Slider sliderExp;
     [SerializeField] TMP_Text levelText;
     [SerializeField] CardPanel cardPanel;
     [SerializeField] TMP_Text txtFps;
+    [SerializeField] TMP_Text txtClock;
     [SerializeField] TextMeshProUGUI waveText;
     [SerializeField] Button cheatButton;
 
@@ -40,7 +41,11 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>
     int currentWave;
     private float _goldValue;
     private float _curGoldValue;
-    
+    private float waveTime;
+    private bool countTime;
+
+    public List<EffectInstance> effectInstances = new();
+    public CharacterStatComponent target;
 
     private void Awake()
     {
@@ -58,7 +63,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>
         {
             StartCoroutine(LoadData());
         }
-
+        countTime = true;
         cheatButton.onClick.AddListener(OnClickCheatButton);
     }
 
@@ -84,7 +89,9 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>
         waveText.text = $"{currentWave}/{totalWave}";
         MessageDispatcher.AddListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
         MessageDispatcher.AddListener(EventsMessages.PLAY_WAVE_START, OnStartWave);
+        
         MMEventManager.AddListener<DropCoinValue>(this);
+        MMEventManager.AddListener<LevelUpValue>(this);
         txtGold.text = _goldValue.ToString();
     }
 
@@ -92,7 +99,9 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>
     {
         MessageDispatcher.RemoveListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
         MessageDispatcher.RemoveListener(EventsMessages.PLAY_WAVE_START, OnStartWave);
-        MMEventManager.AddListener<DropCoinValue>(this);
+        
+        MMEventManager.RemoveListener<DropCoinValue>(this);
+        MMEventManager.RemoveListener<LevelUpValue>(this);
     }
 
     private void OnDestroy()
@@ -116,14 +125,17 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>
             frames = 0;
             txtFps.text = $"{fps} FPS";
         }
+        if (!countTime) return;
+        waveTime += Time.deltaTime;
+        txtClock.text = TimeSpan.FromSeconds(waveTime).ToString("mm\\:ss\\.fff");
     }
 
     private void WinMap()
     {
         int mapUnlocked = DataPlayer.alldata.mapUnlocked;
         int mapCurrent = DataPlayer.alldata.mapCurrent;
-        
-        if(mapCurrent == mapUnlocked && mapUnlocked < MapManager.Instance.NumberMap)
+
+        if (mapCurrent == mapUnlocked && mapUnlocked < MapManager.Instance.NumberMap)
         {
             mapUnlocked++;
             DataPlayer.alldata.mapUnlocked = mapUnlocked;
@@ -131,7 +143,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>
             DataPlayer.alldata.mapCurrent = mapUnlocked;
             DataPlayer.alldata.wavePassed = 0;
         }
-        if(mapUnlocked == MapManager.Instance.NumberMap)
+        if (mapUnlocked == MapManager.Instance.NumberMap)
         {
             DataPlayer.alldata.winAll = true;
         }    
@@ -140,13 +152,14 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>
     }
     private void OnWaveEnd(IMessage mes)
     {
-        Debug.Log("Da vuot qua " + Manager.Instance.saveData.waveId +" Wave");
+        countTime = false;
+        Debug.Log("Da vuot qua " + Manager.Instance.saveData.waveId + " Wave");
         int indexCurMap = DataPlayer.alldata.mapCurrent;
-          
-        if(DataPlayer.alldata.mapCurrent == DataPlayer.alldata.mapUnlocked)
+
+        if (DataPlayer.alldata.mapCurrent == DataPlayer.alldata.mapUnlocked)
         {
             int wavePassed = DataPlayer.alldata.wavePassed;
-            if(Manager.Instance.saveData.waveId > wavePassed)
+            if (Manager.Instance.saveData.waveId > wavePassed)
             {
                 wavePassed++;
                 DataPlayer.alldata.wavePassed = wavePassed;
@@ -157,11 +170,11 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>
 
         var waveIndex = (int)mes.Data;
 
-        if(Manager.Instance.saveData.waveId == totalWave)
+        if (Manager.Instance.saveData.waveId == totalWave)
         {
             Invoke(nameof(WinMap), 1.5f);
             return;
-        }    
+        }
         //Time.timeScale = 0f;
         var mapIndex = MapManager.Instance.GetCurrentMapIndex() + 1;
         var expConfig = listExps.Find(e => e.wave == waveIndex && e.level == mapIndex);
@@ -184,7 +197,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>
                 TweenRemain(true);
             });
             //
-        } else if(expConfig != null && expConfig.expReward + remainExp < 1000)
+        } else if (expConfig != null && expConfig.expReward + remainExp < 1000)
         {
             curExp += expConfig.expReward;
             remainExp += expConfig.expReward;
@@ -200,6 +213,11 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>
     }
 
     private void TweenRemain(bool levelUp) {
+        if (UIManager.Instance.CheckLuckyWheelOpen())
+        {
+            Manager.Instance.levelUpNumb += 1;
+            return;
+        }
         if (levelUp)
         {
             levelText.text = $"{++level}";
@@ -214,7 +232,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>
         }
         else
         {
-            sliderExp.DOValue(remainExp / 1000, expIncreaseTime).OnComplete(()=>
+            sliderExp.DOValue(remainExp / 1000, expIncreaseTime).OnComplete(() =>
             {
                 if (!levelUp)
                 {
@@ -229,9 +247,17 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>
 
     private void OnStartWave(IMessage mes)
     {
+        bool canStart = (bool)mes.Data;
+        if (!canStart)
+        {
+            LevelUpByItem();
+            return;
+        } 
         currentWave++;
         waveText.text = $"{currentWave}/{totalWave}";
         cardPanel.Hide();
+        waveTime = 0;
+        countTime = true;
     }
 
     public void OnMMEvent(DropCoinValue eventType)
@@ -240,5 +266,24 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>
         txtGold.text = _goldValue.ToString();
         GameDatabase.Instance.dataPlayer.Value.goldNumber = _goldValue;
         GameDatabase.Instance.dataPlayer.Raise();
+    }
+
+    public void LevelUpByItem()
+    {
+        Manager.Instance.levelUpNumb -= 1;
+        MMEventManager.TriggerEvent(new LevelUpNumbDecreased()
+        {
+            levelUpNumb = Manager.Instance.levelUpNumb
+        });
+        levelText.text = $"{++level}";
+        sliderExp.value = 0;
+        Manager.Instance.UpdateLevel();
+        cardPanel.Show();
+        UIManager.Instance.SetPlayerControll(false);
+    }
+
+    public void OnMMEvent(LevelUpValue eventType)
+    {
+        Manager.Instance.levelUpNumb = eventType.levelUpNumb;
     }
 }

@@ -70,10 +70,12 @@ public class UIManager : MonoBehaviour
 	[SerializeField] GameObject warningPanel;
 
 	[SerializeField] GameObject cheatPanel;
-	
-    //public Admobs admob;
 
-    public static UIManager Instance
+	[SerializeField] private LuckyWheelPanel luckyWheelPanel;
+
+	//public Admobs admob;
+
+	public static UIManager Instance
 	{
 		get;
 		private set;
@@ -453,4 +455,14 @@ public class UIManager : MonoBehaviour
 
 		return player.transform.position.x >= 0;
 	}	
+
+	public void OpenLuckyWheel()
+    {
+		luckyWheelPanel.Open();
+    }
+
+	public bool CheckLuckyWheelOpen()
+    {
+		return luckyWheelPanel.gameObject.activeSelf;
+    }
 }
