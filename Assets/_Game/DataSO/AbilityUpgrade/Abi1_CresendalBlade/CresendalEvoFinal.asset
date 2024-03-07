@@ -23,10 +23,14 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
     - rid: 3804253149827956741
       type: {class: AbilityUpgradeAddSubController, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         priority: 5
+        conditionUpgrade:
+          rid: -2
         subController:
           rid: 3804253149827956742
     - rid: 3804253149827956742
@@ -41,5 +45,5 @@ MonoBehaviour:
       data:
         valueModified:
           priority: 0
-          value: 1
-          modifiedType: 2
+          value: 0.5
+          modifiedType: 1

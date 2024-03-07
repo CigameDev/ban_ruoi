@@ -125,5 +125,11 @@ namespace SpaceShip.SO_Data
         {
             _runtimeController.Refresh();
         }
+
+        public AbilityUpgrade FindUpgrade(string upgradeId)
+        {
+            return abilityUpgradeConfigs.SelectMany(x => x.abilityUpgradeOptions)
+                .FirstOrDefault(x => x.id == upgradeId);
+        }
     }
 }

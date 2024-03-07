@@ -21,6 +21,7 @@ namespace SpaceShip.Core
         private List<UnityAction> _callbackShotFinished = new();
         private Dictionary<UbhBaseShot, int> dictCountShot = new Dictionary<UbhBaseShot, int>();
         private Dictionary<UbhBaseShot, Func<GameObject>> dictOriginBullet = new Dictionary<UbhBaseShot, Func<GameObject>>();
+        private Dictionary<UbhBaseShot, List<IModifiedShotParam>> dictModifiedShotParams = new();
         protected override void OnActive()
         {
             foreach (var s in _abilityShooterRuntime._shotControllers)
@@ -31,6 +32,7 @@ namespace SpaceShip.Core
                     {
                         var shotObj = s2._ShotObj;
                         dictCountShot.Add(shotObj,0);
+                        dictModifiedShotParams.Add(shotObj,modifiedShotParams.Select(x=> x.Clone()).ToList());
                         _shot.Add(shotObj);
                         var indexShot = _shot.Count - 1;
                         UnityAction callback = () =>
@@ -73,6 +75,7 @@ namespace SpaceShip.Core
             _callbackShotFinished.Clear();
             dictCountShot.Clear();
             dictOriginBullet.Clear();
+            dictModifiedShotParams.Clear();
         }
         private void OnShotFinished(int indexShot)
         {
@@ -98,7 +101,7 @@ namespace SpaceShip.Core
 
         private void ApplyChangeShotParams(UbhBaseShot shot)
         {
-            foreach (var mod in modifiedShotParams)
+            foreach (var mod in dictModifiedShotParams[shot])
             {
                 mod.DoModified(shot);
             }
@@ -106,9 +109,9 @@ namespace SpaceShip.Core
 
         private void UndoChangeShotParams(UbhBaseShot shot)
         {
-            for (int i = modifiedShotParams.Count - 1; i >= 0; i--)
+            for (int i = dictModifiedShotParams[shot].Count - 1; i >= 0; i--)
             {
-                modifiedShotParams[i].UnDoModified(shot);
+                dictModifiedShotParams[shot][i].UnDoModified(shot);
             }
         }
 

@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 667ce201733776747b1c4c51189b2f04, type: 3}
+  m_Name: CresendalEvo1 1
+  m_EditorClassIdentifier: 
+  id: 3
+  imageSprite: {fileID: 21300000, guid: 0c3758bc5d0aa984b987497ebd3e65e5, type: 3}
+  upgradeControllers:
+  - rid: 3804253149827956737
+  - rid: 5379551073107181576
+  - rid: 745296920157880321
+  abilityName: Cresendal blade Evo 1
+  nameCodeI2: Cresendal blade Evo 1
+  description: "Ki\u1EBFm kh\xED \u0111i\u1EC7n t\u1EEB ph\xE1 \u0111\u1EA1n c\u1EE7a
+    \u0111\u1ED1i th\u1EE7"
+  abilitiParams: []
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 745296920157880321
+      type: {class: AbilityUpgradeBulletBehavior, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        priority: 1
+        conditionUpgrade:
+          rid: -2
+        bulletBehavior:
+          rid: 745296920157880322
+        filterShotCtrlAbility:
+          rid: -2
+    - rid: 745296920157880322
+      type: {class: BulletBehaviorAttachSubPart, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        autoDestroy: 0
+        subPartPrefab: {fileID: 4040483688919155773, guid: 6958498d2f834dc43b4fb21ed59a2388, type: 3}
+    - rid: 3804253149827956737
+      type: {class: AbilityUpgradeShotBulletModel, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        priority: 3
+        conditionUpgrade:
+          rid: -2
+        prefabBullet: {fileID: 8086005036415801961, guid: a63ea5f020fbfc249b320e37e91c6737, type: 3}
+    - rid: 5379551073107181576
+      type: {class: AbilityUpgradeAddSubController, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        priority: 0
+        conditionUpgrade:
+          rid: -2
+        subController:
+          rid: 5379551073107181577
+    - rid: 5379551073107181577
+      type: {class: SubControllerIncreaseLifeTimeBullet, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        valueModified:
+          priority: 2
+          value: 1
+          modifiedType: 0
