@@ -20,6 +20,7 @@ namespace SpaceShip.Core
 	
 	
 	    [MinValue(0f)] public float startValue = 1f;
+	    public bool relativeToStartScale;
 	
 	    private Coroutine _coroutineBigger;
 	
@@ -60,16 +61,29 @@ namespace SpaceShip.Core
 	
 	    private void UpdateSize(float currentSize)
 	    {
-	        _bullet.transform.localScale = new Vector3(
-	            options.x == 0 ? _bullet.transform.localScale.x : (currentSize * options.x),
-	            options.y == 0 ? _bullet.transform.localScale.y : (currentSize * options.y),
-	            options.z == 0 ? _bullet.transform.localScale.z : (currentSize * options.z)
-	        );
+		    if (relativeToStartScale)
+		    {
+			    _bullet.transform.localScale = new Vector3(
+				    options.x == 0 ? _startScale.x : (currentSize * options.x * _startScale.x),
+				    options.y == 0 ? _startScale.y : (currentSize * options.y * _startScale.y),
+				    options.z == 0 ? _startScale.z : (currentSize * options.z * _startScale.z)
+			    );
+		    }
+		    else
+		    {
+			    _bullet.transform.localScale = new Vector3(
+				    options.x == 0 ? _bullet.transform.localScale.x : (currentSize * options.x),
+				    options.y == 0 ? _bullet.transform.localScale.y : (currentSize * options.y),
+				    options.z == 0 ? _bullet.transform.localScale.z : (currentSize * options.z)
+			    );
+		    }
 	    }
-	
+
+	    private Vector3 _startScale;
 	    public IEnumerator MakeBulletBiggerOverTime()
 	    {
 	        var wait = new WaitForSeconds(timeApply);
+	        _startScale = _bullet.transform.localScale;
 	        var currentSize = startValue;
 	        var amountIncrease = valueModified.GetValue(startValue);
 	        // _bullet.transform.localScale = Vector3.one * currentSize;
@@ -117,6 +131,7 @@ namespace SpaceShip.Core
 	        clone.timeApply = timeApply;
 	        clone.valueModified = valueModified.Clone();
 	        clone.options = options;
+	        clone.relativeToStartScale = relativeToStartScale;
 	        return clone;
 	    }
 	}

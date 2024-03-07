@@ -117,14 +117,14 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
     protected virtual void OnEnable()
     {
         LoadOwner();
-        Debug.Log($"Wave Shot {gameObject.name} OnEnable");
+        // Debug.Log($"Wave Shot {gameObject.name} OnEnable");
         MessageDispatcher.AddListener(EventsMessages.WAVE_ENEMY_START, OnNewWaveStart);
         MessageDispatcher.AddListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
     }
 
     protected virtual void OnDisable()
     {
-        Debug.Log($"Wave Shot {gameObject.name} OnDisable");
+        // Debug.Log($"Wave Shot {gameObject.name} OnDisable");
         foreach (var shot in _ShotList)
         {
             shot._ShotObj.OnBulletReady -= OnBulletReadyForShot;
@@ -138,13 +138,13 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
     }
     private void OnWaveEnd(IMessage rmessage)
     {
-        Debug.Log($"Wave Shot {gameObject.name} End");
+        // Debug.Log($"Wave Shot {gameObject.name} End");
         StopShotRoutine();
     }
 
     private void OnNewWaveStart(IMessage rmessage)
     {
-        Debug.Log($"Wave Shot {gameObject.name} Start");
+        // Debug.Log($"Wave Shot {gameObject.name} Start");
         StopShotRoutine();
         foreach (var s in _ShotList)
         {
@@ -255,10 +255,7 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
         }
         else
         {
-            if (isTest)
-            {
-                Debug.Log($"Shot Ctrl {GetInstanceID()} Perform Shot");
-            }
+            
 
             float timeWaitAtEnd = 0f;
             var supplyTarget = findTargetShot?.GetLockOn(transform, true);
@@ -329,8 +326,11 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
                     if (tmpShotInfoList.Count <= 0)
                     {
                         if (timeWaitAtEnd > 0f)
+                        {
                             yield return
                                 new WaitForSeconds(timeWaitAtEnd - timeWaitAtEnd * bonusAtkSpeed); //wait for full time
+                        }
+                        timeWaitAtEnd = 0f;
                         if (!_Loop)
                         {
                             break;
@@ -344,8 +344,11 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
                     if (tmpShotInfoList.Count - 1 <= nowIndex)
                     {
                         if (timeWaitAtEnd > 0f)
+                        {
                             yield return
                                 new WaitForSeconds(timeWaitAtEnd - timeWaitAtEnd * bonusAtkSpeed); //wait for full time
+                        }
+                        timeWaitAtEnd = 0f;
                         if (!_Loop)
                         {
                             allowShot = false;

@@ -30,7 +30,9 @@ namespace SpaceShip.Core
 	    private int _countTime;
 	    public Vector3 offset;
 	    public float delay;
-	
+	    public bool useBulletRotation;
+	    [SerializeReference]
+	    public IBulletBehavior bulletBehaviorApply;
 	    public override void Init(UbhBullet bullet)
 	    {
 	        base.Init(bullet);
@@ -58,11 +60,15 @@ namespace SpaceShip.Core
 		        else
 		        {
 			        newInstance.transform.position = _bullet.transform.position + offset;
-			        newInstance.transform.localRotation = Quaternion.identity;
+			        newInstance.transform.rotation = useBulletRotation ? _bullet.transform.rotation : Quaternion.identity;
 			        newInstance.transform.localScale = _bullet.transform.lossyScale;
 		        }
 	
 		        _bullet.OnSubBulletSpawn(newInstance);
+		        if (bulletBehaviorApply != null && newInstance.TryGetComponent<UbhBullet>(out var newBullet))
+		        {
+			        newBullet.AddBulletBehavior(bulletBehaviorApply.Clone());
+		        }
 		        if (delay > 0)
 		        {
 			        Timing.CallDelayed(delay, Segment.Update, () =>
@@ -101,6 +107,8 @@ namespace SpaceShip.Core
 	        clone.spawnMode = spawnMode;
 	        clone.timeLimit = timeLimit;
 	        clone.offset = offset;
+	        clone.useBulletRotation = useBulletRotation;
+	        clone.bulletBehaviorApply = bulletBehaviorApply?.Clone();
 	        return clone;
 	    }
 	

@@ -26,6 +26,10 @@ public class DamageCollider : MonoBehaviour, IBulletTarget
 
     private IBulletDealDamage _bulletDealDamage;
 
+    public void ManualTriggerEnter(Collider2D c)
+    {
+        OnTriggerEnter2D(c);
+    }
     protected void OnTriggerEnter2D(Collider2D c)
     {
         var damager = (IDamager)c.gameObject.GetComponent<IDamager>();

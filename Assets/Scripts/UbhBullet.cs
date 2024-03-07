@@ -72,6 +72,8 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
 
     #endregion
 
+    private bool _isBulletPart; //caching check bullet it not part of other bullet prefab
+
     public StateMachine stateMachine;
 
     [BoxGroup("Damage")] public bool isDamageOverTime = false;
@@ -96,6 +98,10 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
     [BoxGroup("Damage")] [Header("Auto Recycle When Frame Damage Done")] [ShowIf("@IsDamageFrameMode")]
     public bool recycleFrameDamageDone = false;
 
+    [BoxGroup("Damage")] public bool damageOnExit;
+
+    [BoxGroup("Damage")] public bool autoRaiseAttackEvent;
+
     private bool _isDealDamage = true;
 
     private IBulletTarget _lockTarget;
@@ -118,6 +124,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
 
     private void Awake()
     {
+        _isBulletPart = transform.parent !=null && transform.parent.GetComponentInParent<UbhBullet>() != null;
         _ubhBullets = GetComponentsInChildren<UbhBullet>(true).Where(x => x != this).ToList();
         _ubhBaseShots = GetComponentsInChildren<UbhBaseShot>(true).ToList();
         _shotCtrls = GetComponentsInChildren<UbhShotCtrl>(true).ToList();
@@ -149,11 +156,15 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
             owner.UnRegisterOnEndLife(RecycleByOwnerEndLife);
         }
 
-        Timing.CallDelayed(0f, Segment.EndOfFrame, () =>
+        if (!_isBulletPart && allowRecycle) //try recycle bullet to parent pool
         {
-            if (!gameObject.activeInHierarchy)
-                UbhSingletonMonoBehavior<UbhObjectPool>.Instance.TryReparent(gameObject);
-        });
+            Timing.CallDelayed(0f, Segment.EndOfFrame, () =>
+            {
+                if (!gameObject.activeInHierarchy)
+                    UbhSingletonMonoBehavior<UbhObjectPool>.Instance.TryReparent(gameObject);
+            });
+        }
+
         _isEnable = false;
         StopIEDotDamage();
         RaiseCustomEvent("endLife");
@@ -190,7 +201,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
 
     private void RecycleByOwnerEndLife()
     {
-        Debug.Log($"Owner Death Make bullet recycle {GetInstanceID()}");
+        // Debug.Log($"Owner Death Make bullet recycle {GetInstanceID()}");
         Recycle();
     }
 
@@ -437,9 +448,22 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
         OnBulletHitTargetBefore?.Invoke(bulletTarget);
     }
 
+    private bool _offCheckDmgExit = false;
 
     public bool IsCanHit(IBulletTarget damageCollider)
     {
+        if (damageOnExit)
+        {
+            if (_offCheckDmgExit)
+            {
+                _offCheckDmgExit = false;
+            }
+            else
+            {
+                return false;
+            }
+        }
+
         if (singleTarget && _lockTarget != null) //single target damage mode
         {
             return false;
@@ -452,6 +476,11 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
     {
         if (bulletTarget == null) return;
         bulletLife--;
+        if (autoRaiseAttackEvent)
+        {
+            RaiseOnAttack();
+        }
+
         if (isDamageOverTime)
         {
             StartDotDamage(bulletTarget);
@@ -502,6 +531,16 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
 
     public void OnTriggerExit2D(Collider2D other)
     {
+        if (damageOnExit)
+        {
+            if (other.TryGetComponent<DamageCollider>(out var damageCollider) &&
+                TryGetComponent<Collider2D>(out var bulletCol))
+            {
+                _offCheckDmgExit = true;
+                damageCollider.ManualTriggerEnter(bulletCol);
+            }
+        }
+
         foreach (var target in other.GetComponentsInChildren<IBulletTarget>())
         {
             if (_lockTarget == target)
@@ -736,7 +775,12 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
 
     public void Recycle()
     {
-        if (!allowRecycle) return;
+        Recycle(false);
+    }
+
+    public void Recycle(bool force)
+    {
+        if (!allowRecycle && !force) return;
         if (!_isEnable || !gameObject.activeInHierarchy)
         {
 #if UNITY_EDITOR

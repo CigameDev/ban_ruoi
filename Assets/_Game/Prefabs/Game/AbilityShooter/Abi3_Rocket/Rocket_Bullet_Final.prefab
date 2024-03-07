@@ -2714,6 +2714,7 @@ MonoBehaviour:
   - rid: 2945143675910094850
   - rid: 1749719460340563968
   - rid: 2945143675910094853
+  AllowPlayWhenOwnerNotActive: 0
   KeepPlayModeChanges: 0
   PerformanceMode: 0
   ForceStopFeedbacksOnDisable: 1
@@ -3537,6 +3538,7 @@ MonoBehaviour:
   - rid: 2945143675910094851
   - rid: 2945143675910094854
   - rid: 1749719460340563969
+  AllowPlayWhenOwnerNotActive: 0
   KeepPlayModeChanges: 0
   PerformanceMode: 0
   ForceStopFeedbacksOnDisable: 1
@@ -39313,6 +39315,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63044a56fda29a64baaf7302c178104f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  idDebug: 
   eventOnAwake:
     m_PersistentCalls:
       m_Calls: []
@@ -39535,6 +39538,7 @@ MonoBehaviour:
   FeedbacksList:
   - rid: 2945143675910094848
   - rid: 2945143675910094852
+  AllowPlayWhenOwnerNotActive: 0
   KeepPlayModeChanges: 0
   PerformanceMode: 0
   ForceStopFeedbacksOnDisable: 1
@@ -42330,8 +42334,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c387986fb89619b9d53a1eae6af9326, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  mainBullet: {fileID: 0}
-  allowRecycle: 1
+  mainBullet: {fileID: 3667062811638195753}
+  allowRecycle: 0
   dmgMultiply: 1
   power: 100
   owner: {fileID: 0}
@@ -42341,8 +42345,21 @@ MonoBehaviour:
   isDamageOverTime: 0
   dotDamageDelay: 0.5
   singleTarget: 0
+  useFrameDamage: 0
+  numberFrameDamage: 3
+  frameDamageWhenEnable: 1
+  recycleFrameDamageDone: 0
+  damageOnExit: 0
+  autoRaiseAttackEvent: 0
   trail: {fileID: 0}
   trails: []
+  bulletMoveCtrl:
+    rid: -2
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!1001 &7277750990120629841
 PrefabInstance:
   m_ObjectHideFlags: 0

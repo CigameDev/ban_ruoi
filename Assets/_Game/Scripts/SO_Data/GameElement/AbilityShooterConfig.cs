@@ -58,7 +58,11 @@ namespace SpaceShip.SO_Data
         public void UpgradeLevel(AbilityUpgrade upgrade)
         {
             _abilityUpgrades.Add(upgrade);
-            if (upgrade?.upgradeControllers == null || upgrade.upgradeControllers.Count == 0) return;
+            if (upgrade?.upgradeControllers == null || upgrade.upgradeControllers.Count == 0)
+            {
+                Refresh(); //some condition update required check add upgrade
+                return;
+            }
             foreach (var u in upgrade.upgradeControllers)
             {
                 var newUpgradeController = u.Clone();
@@ -120,6 +124,12 @@ namespace SpaceShip.SO_Data
         public void Refresh()
         {
             _runtimeController.Refresh();
+        }
+
+        public AbilityUpgrade FindUpgrade(string upgradeId)
+        {
+            return abilityUpgradeConfigs.SelectMany(x => x.abilityUpgradeOptions)
+                .FirstOrDefault(x => x.id == upgradeId);
         }
     }
 }

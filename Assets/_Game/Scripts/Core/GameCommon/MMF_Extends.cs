@@ -18,6 +18,9 @@ namespace SpaceShip.Core
 
         public Transform parent;
         public bool isLocal;
+        public Transform refScale;
+        public Transform refRotation;
+        public UbhBullet inheritBullet;
         protected override void CustomPlayFeedback(Vector3 position, float feedbacksIntensity = 1)
         {
             if (prefab == null)
@@ -30,6 +33,19 @@ namespace SpaceShip.Core
                 parent = Owner.transform;
             }
             var spawn = prefab.Spawn(parent, position);
+            if (inheritBullet != null)
+            {
+                inheritBullet.OnSubBulletSpawn(spawn);
+            }
+            if (refScale != null)
+            {
+                spawn.transform.localScale = refScale.transform.localScale;
+            }
+
+            if (refRotation != null)
+            {
+                spawn.transform.rotation = refRotation.transform.transform.rotation;
+            }
         }
         
         

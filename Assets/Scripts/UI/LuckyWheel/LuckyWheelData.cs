@@ -16,4 +16,6 @@ public class RewardItem:BaseGameData
     public int slotLimit;
     public float rewardChance;
     public Sprite icon;
+    public int amountMin;
+    public int amountMax;
 }

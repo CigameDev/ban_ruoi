@@ -35,6 +35,7 @@ namespace SpaceShip.Core
                     default: return originValue + value;
                 }
             }
+            
     
             public ValueModified Clone()
             {
@@ -45,6 +46,7 @@ namespace SpaceShip.Core
                     modifiedType = this.modifiedType,
                 };
             }
+
         }
     
         public enum ModifiedType

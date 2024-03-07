@@ -823,7 +823,8 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         var applyAbility = abilityShooterConfig.GetAbilityShooterByID(ability.id);
         if (applyAbility != null)
         {
-            var upgrade = applyAbility.abilityShooterController.GetUpgradeLevel(level, upgradeId);
+            // var upgrade = applyAbility.abilityShooterController.GetUpgradeLevel(level, upgradeId);
+            var upgrade = applyAbility.abilityShooterController.FindUpgrade(upgradeId);
             if (upgrade != null)
             {
                 var abilitySelect = selectedAbilities.FirstOrDefault(x => x.id == ability.id);

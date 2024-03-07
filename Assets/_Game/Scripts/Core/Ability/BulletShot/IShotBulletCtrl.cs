@@ -21,7 +21,7 @@ namespace SpaceShip.Core
         void OnFinishShot();
 
         IShotBulletCtrl Clone();
-        void OnBeforeSpawnBullet(int indexBullet);
+        void OnBeforeSpawnBullet(int indexBullet,AbilityBaseUbhShot abilityBaseUbhShot);
         void OnGetBulletDone(UbhBullet bullet, int i);
     }
 
@@ -104,7 +104,7 @@ namespace SpaceShip.Core
         /// call before spawn bullet, can change bullet prefab before spawn
         /// </summary>
         /// <param name="indexBullet"></param>
-        public virtual void OnBeforeSpawnBullet(int indexBullet)
+        public virtual void OnBeforeSpawnBullet(int indexBullet,AbilityBaseUbhShot abilityBaseUbhShot)
         {
         }
 
@@ -171,7 +171,7 @@ namespace SpaceShip.Core
             return clone;
         }
 
-        public virtual void OnBeforeSpawnBullet(int indexBullet)
+        public virtual void OnBeforeSpawnBullet(int indexBullet,AbilityBaseUbhShot abilityBaseUbhShot)
         {
         }
 

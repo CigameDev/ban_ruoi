@@ -51,7 +51,7 @@ namespace SpaceShip.Core
                 if (scriptableObject != null)
                 {
                     // Do something with the found ScriptableObject, or simply log its name/path
-                    Debug.Log("Found MyScriptableObject: " + scriptableObject.name + " at path: " + assetPath);
+                    // Debug.Log("Found MyScriptableObject: " + scriptableObject.name + " at path: " + assetPath);
                     if(!items.Contains(scriptableObject))
                         items.Add(scriptableObject);
                 }

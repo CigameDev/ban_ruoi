@@ -68,6 +68,10 @@
 
         private void Awake()
         {
+            if (CurrentState == string.Empty)
+            {
+                Restart();
+            }
         }
 
         public void Start()
@@ -75,10 +79,10 @@
             // Don't reset state machine, if it has already been started.
             // When the state machine is created at runtime, this method might get called multiple times
             // or from anopther script
-            if (CurrentState == string.Empty)
-            {
-                Restart();
-            }
+            // if (CurrentState == string.Empty)
+            // {
+            //     Restart();
+            // }
         }
 
         private void Update()
@@ -103,7 +107,6 @@
             {
                 if (node is State state)
                 {
-                    Debug.Log("reset entry state");
                     OnEnterState?.Invoke(state);
                     state.OnEnterState.Invoke();
                 }

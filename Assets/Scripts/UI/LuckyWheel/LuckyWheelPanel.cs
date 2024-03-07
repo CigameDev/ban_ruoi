@@ -1,18 +1,307 @@
+using DG.Tweening;
+using Sirenix.Serialization;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class LuckyWheelPanel : PopupBase
 {
-    // Start is called before the first frame update
-    void Start()
+    [SerializeField] private LuckyWheelRewards luckyWheelItem_SO;
+    [SerializeField] private List<LuckyWheelSlot> listSlots;
+
+    [Header("UI")]
+    [SerializeField] private Button btnSpin;
+    [SerializeField] private LWRewardUI popupReward;
+
+    [Header("Parameters")]
+    [SerializeField][Range(0,1)] private float lowRewardRate;
+    [SerializeField] [Range(0, 1)] private float midRewardRate;
+    [SerializeField] [Range(0, 1)] private float highRewardRate;
+
+    private List<RewardItem> rewardItems = new List<RewardItem>();
+    private List<UsedSlot> listUsedSlot;
+    private double maxRewardRate;
+    private int rewardNumb;
+    private List<int> rewardSlots = new();
+
+    private void Start()
     {
         
+        btnSpin.onClick.AddListener(Spin);
+        foreach(RewardItem item in luckyWheelItem_SO.listRewardItems)
+        {
+            maxRewardRate += item.rewardChance;
+        }
+        PreSpin();
     }
 
-    // Update is called once per frame
-    void Update()
+    protected override void OnCompleteShow()
     {
-        
+        PreSpin();
     }
+
+    private void PreSpin()
+    {
+        System.Random rand = new();
+        double randomRate = rand.NextDouble();
+        rewardNumb = 0;
+        for (var i = 0; i < 10; i++)
+        {
+            if (randomRate <= highRewardRate)
+            {
+                rewardNumb = 4;
+                break;
+            }
+            else if (randomRate <= midRewardRate)
+            {
+                rewardNumb = 2;
+                break;
+            }
+            else
+            {
+                rewardNumb = 0;
+                break;
+            }
+        }
+
+        GetRewardList(rewardNumb + 1);
+        SetItems();
+    }
+
+    private void Spin()
+    {
+        //ResetSlots();
+        Debug.Log(rewardSlots.Count);
+        var startOffset = 1;
+        if (rewardNumb == 2) startOffset = 3;
+        for (var i = rewardNumb; i > -1; i--)
+        {
+            StartCoroutine(SpinCoroutine(i * startOffset, rewardSlots[i]));
+        }
+        StartCoroutine(FinishCoroutine());
+    }
+
+    private IEnumerator FinishCoroutine()
+    {
+        yield return new WaitUntil(() => { 
+            if(listSlots.FindIndex(slot => slot.GetCurrentState() == "Selecting") > -1)
+            {
+                return false;
+            }
+            return true;
+        });
+        yield return new WaitForSeconds(0.6f);
+        OpenRewardPopup();
+    }
+
+    private void GetRewardList(int numberOfReward)
+    {
+        rewardItems.Clear();
+        var items = (List<RewardItem>)SerializationUtility.CreateCopy(luckyWheelItem_SO.listRewardItems);
+        for (var i = 0; i < numberOfReward; i++)
+        {
+            var rewardItem = GetRewardSlotIndex(items);
+            rewardItems.Add(rewardItem);
+        }
+        //slots.Clear();
+    }
+
+    private RewardItem GetRewardSlotIndex(List<RewardItem> slots)
+    {
+        double max = maxRewardRate;
+        double min = 0f;
+        System.Random rand = new();
+        double randomRate = rand.NextDouble() * (max - min) + min;
+        RewardItem reward = new();
+        
+        for (var i = 0; i < 100; i++)
+        {
+            
+            reward = GetRewardSlotByRate(randomRate, slots);
+            if (reward.id != -1) break;
+        }
+        Debug.Log($"reward {reward.name} {randomRate} {max}");
+        return reward;
+    }
+
+    private RewardItem GetRewardSlotByRate(double randomRate, List<RewardItem> slots)
+    {
+        float rate = 0;
+        
+        foreach (RewardItem reward in luckyWheelItem_SO.listRewardItems)
+        {
+            rate += reward.rewardChance;
+            if (randomRate < rate) { 
+
+                return reward;
+            }
+        }
+        return new RewardItem() { id = -1 };
+    }
+
+    public LuckyWheelSlot GetSlot(int index)
+    {
+        if (index < listSlots.Count)
+        {
+            return listSlots[index];
+        }
+        else
+        {
+            return listSlots[index % listSlots.Count];
+        }
+    }
+
+    public void ResetSlots()
+    {
+        foreach(LuckyWheelSlot slot in listSlots)
+        {
+            slot.ResetState();
+        }
+    }
+
+    private void SetItems()
+    {
+        listUsedSlot = Enumerable.Repeat(new UsedSlot(), listSlots.Count).ToList();
+
+        //Sort by results:
+        var listRewardItemsFlat = new List<RewardItem>();
+        foreach(RewardItem reward in luckyWheelItem_SO.listRewardItems)
+        {
+            for (var k = 0; k < reward.slotLimit; k++)
+            {
+                listRewardItemsFlat.Add(reward);
+            }
+        }
+       
+        listRewardItemsFlat.OrderBy(d => rewardItems.IndexOf(d)).ToList();
+        var i = 0;
+        foreach(RewardItem reward in rewardItems)
+        {
+            var index = 0;
+            if (i == 0)
+            { // first point		
+                listUsedSlot[i] = new UsedSlot()
+                {
+                    slotIndex = UnityEngine.Random.Range(0, listSlots.Count),
+                    rewardItem = reward
+                };
+                rewardSlots.Add(listUsedSlot[i].slotIndex);
+                
+            }
+            else if (i > 0 && i <= rewardNumb)
+            {
+                var newSlotIndex = (listUsedSlot[0].slotIndex + (1 * i)) % listSlots.Count;
+                listUsedSlot[i] = new UsedSlot()
+                {
+                    slotIndex = newSlotIndex,
+                    rewardItem = reward
+                };
+                rewardSlots.Add(listUsedSlot[i].slotIndex);
+            }
+            index = listRewardItemsFlat.FindIndex(r => r.id == reward.id);
+            listRewardItemsFlat.RemoveAt(index);
+            i++;
+        }
+        foreach (RewardItem reward in listRewardItemsFlat)
+        {
+           
+            if (i == rewardNumb)
+            { // first point		
+                listUsedSlot[i] = new UsedSlot()
+                {
+                    slotIndex = UnityEngine.Random.Range(0, listSlots.Count),
+                    rewardItem = reward
+                };
+                rewardSlots.Add(listUsedSlot[i].slotIndex);
+            }
+            else
+            { // other points								
+                while (true)
+                {
+                    listUsedSlot[i] = new UsedSlot()
+                    {
+                        slotIndex = UnityEngine.Random.Range(0, listSlots.Count),
+                        rewardItem = reward
+                    };
+                    // check overlap
+                    int j = i - 1;
+                    bool overlap = false;
+
+                    while (j >= 0)
+                    {
+                        if (listUsedSlot[i].slotIndex == listUsedSlot[j].slotIndex)
+                        {
+                            overlap = true;
+                            break;
+                        }
+                        j--;
+                    }
+                    if (overlap == false)
+                        break;
+                }
+            }
+            i++;
+            
+        }
+
+        UpdateUI(listUsedSlot);
+    }
+
+    public void UpdateUI(List<UsedSlot> listUsedSlot)
+    {
+        foreach(UsedSlot usedSlot in listUsedSlot)
+        {
+            Debug.Log($"usedSlot.slotIndex {usedSlot.slotIndex}");
+            listSlots[usedSlot.slotIndex].UpdateUI(usedSlot.rewardItem);
+        }
+        for(var i = 0; i < rewardSlots.Count; i++)
+        {
+            var slot = listSlots[rewardSlots[i]];
+            //slot.ChangeState("Selecting");
+        }
+    }
+
+    private IEnumerator SpinCoroutine(int startIndex, int targetIndex)
+    {
+        var target = 32 + targetIndex - startIndex;
+        var x = 0;
+        var startSlot = listSlots[startIndex];
+        startSlot.ChangeState("Selecting");
+        var curSlot = GetSlot(startIndex + (int)x);
+        LuckyWheelSlot nextSlot = GetSlot(startIndex + (int)x + 1);
+        while (x < target)
+        {
+            yield return new WaitForSeconds(0.1f);
+            curSlot = GetSlot(startIndex + (int)x);
+            nextSlot = GetSlot(startIndex + (int)x + 1);
+            curSlot.ChangeState("Start");
+            nextSlot.ChangeState("Selecting");
+            x++;
+        }
+        nextSlot.ChangeState("Selected");
+        yield return new WaitForSeconds(0.5f);
+        nextSlot.ChangeState("Finish");
+    }
+
+    private void OpenRewardPopup()
+    {
+        popupReward.gameObject.SetActive(true);
+        var slots = new List<LuckyWheelSlot>();
+        for(var i = 0; i < rewardSlots.Count; i++)
+        {
+            var slotIndex = rewardSlots[i];
+            slots.Add(listSlots[slotIndex]);
+        }
+        popupReward.rewardSlots = slots;
+        popupReward.Open();
+    }
+}
+
+[System.Serializable]
+public class UsedSlot
+{
+    public int slotIndex;
+    public RewardItem rewardItem;
 }

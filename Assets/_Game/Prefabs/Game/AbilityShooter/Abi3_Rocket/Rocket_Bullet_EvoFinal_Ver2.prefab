@@ -3655,6 +3655,9 @@ MonoBehaviour:
         prefab: {fileID: 1790484075533382400, guid: dfbddf84092deb64da25db1fe37f5f76, type: 3}
         parent: {fileID: 0}
         isLocal: 0
+        refScale: {fileID: 0}
+        refRotation: {fileID: 0}
+        inheritBullet: {fileID: 0}
 --- !u!1 &3061076124156482869
 GameObject:
   m_ObjectHideFlags: 0
@@ -42472,8 +42475,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c387986fb89619b9d53a1eae6af9326, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  mainBullet: {fileID: 0}
-  allowRecycle: 1
+  mainBullet: {fileID: 3667062811638195753}
+  allowRecycle: 0
   dmgMultiply: 1
   power: 100
   owner: {fileID: 0}
@@ -42483,6 +42486,12 @@ MonoBehaviour:
   isDamageOverTime: 0
   dotDamageDelay: 0.5
   singleTarget: 1
+  useFrameDamage: 0
+  numberFrameDamage: 3
+  frameDamageWhenEnable: 1
+  recycleFrameDamageDone: 0
+  damageOnExit: 0
+  autoRaiseAttackEvent: 0
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
@@ -42759,7 +42768,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8086005036415801961, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
       propertyPath: m_Name
-      value: Rocket_Bullet_Evo2_Ver2
+      value: Rocket_Bullet_EvoFinal_Ver2
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 6280469299061452501, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
@@ -42804,6 +42813,17 @@ MonoBehaviour:
   fbArrived: {fileID: 7258089526156636678}
   fbOnDeath: {fileID: 0}
   fbOnAttack: {fileID: 4009013049159100467}
+--- !u!114 &3667062811638195753 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
+  m_PrefabInstance: {fileID: 7277750990120629841}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1497589032378854456}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c387986fb89619b9d53a1eae6af9326, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &7399314385900516870 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 166746214466486359, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
