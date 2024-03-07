@@ -15,7 +15,8 @@ MonoBehaviour:
   id: 5
   imageSprite: {fileID: 21300000, guid: 0c3758bc5d0aa984b987497ebd3e65e5, type: 3}
   upgradeControllers:
-  - rid: 3804253149827956736
+  - rid: 220896426274848776
+  - rid: 220896426274848777
   abilityName: Cresendal blade Evo 3
   nameCodeI2: Cresendal blade Evo 3
   description: "B\u1EAFn t\u1ECFa"
@@ -23,8 +24,33 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 3804253149827956736
-      type: {class: AbilityUpgradeAddShotCtrl, ns: SpaceShip.Core, asm: Assembly-CSharp}
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 220896426274848776
+      type: {class: AbilityUpgradeShotCtrlParam, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
-        priority: 1
-        prefabShooter: {fileID: 3963654161516230036, guid: f111bed8cc238c24f8d5fd878c98688e, type: 3}
+        priority: 3
+        conditionUpgrade:
+          rid: -2
+        valueModified:
+          priority: 0
+          value: 1.3
+          modifiedType: 1
+        targetParam: 0
+    - rid: 220896426274848777
+      type: {class: AbilityUpgradeBulletBehavior, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        priority: 3
+        conditionUpgrade:
+          rid: -2
+        bulletBehavior:
+          rid: 220896426274848778
+        filterShotCtrlAbility:
+          rid: -2
+    - rid: 220896426274848778
+      type: {class: BulletBehaviorChangeState, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        autoDestroy: 1
+        state: destroyBullet
+        stateExit: 
+        useTrigger: 0
