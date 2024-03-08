@@ -11,7 +11,13 @@ namespace SpaceShip.Data
 	[Serializable]
 	public class PlayerData
 	{
-		public SaveLevelData saveLevelData;
+		public float goldNumber = 2000;
+		public int skillPointNumber = 20;
+		public int evolutionPointNumber = 20;
+        public int idTalentUnlocked = 0;
+        public int lastIDLearnedNormal = -1;
+        public List<int> listIDTalentLearned = new();
+        public SaveLevelData saveLevelData;
 
 		internal bool IsHasLastSaved()
 		{

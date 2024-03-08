@@ -266,7 +266,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 66940185
   m_SortingLayer: 9
-  m_SortingOrder: 3
+  m_SortingOrder: 5
   m_Sprite: {fileID: 21300000, guid: 14228af012da2224baf750e43dc53a40, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -317,12 +317,23 @@ MonoBehaviour:
   isDamageOverTime: 0
   dotDamageDelay: 0.5
   singleTarget: 0
+  useFrameDamage: 0
+  numberFrameDamage: 3
+  frameDamageWhenEnable: 1
+  recycleFrameDamageDone: 0
   trail: {fileID: 0}
   trails: []
+  bulletMoveCtrl:
+    rid: -2
   _speed: 0
   _angle: 0
   startPos: {x: 0, y: 0, z: 0}
   bulletTrajectory: {fileID: 11400000, guid: 5ab38d76d9db3434aa980018ea62a5a3, type: 2}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!114 &6082987995303523993
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -336,6 +347,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   statSettings: {fileID: 11400000, guid: 43e5523363e7368458da3d6dfa2843e5, type: 2}
+  raiseEventEndLife: 1
   alignment:
     unityObjectReference: {fileID: 0}
   statModifiers:

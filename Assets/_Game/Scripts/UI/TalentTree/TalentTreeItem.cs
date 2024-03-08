@@ -1,3 +1,5 @@
+using SpaceShip.Core;
+using SpaceShip.Data;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -27,6 +29,9 @@ namespace SpaceShip.UI
         public string nameSkill { get; set; }
 
         public string des { get; set; }
+        public int amount { get; set; }
+
+        public PlayerData playerData;
 
         private void Awake()
         {
@@ -86,28 +91,31 @@ namespace SpaceShip.UI
             talentTreePanel.curPopupBase = null;
             talentStatus = TalentStatus.Learned;
             HomeCanVas.Instance.HomeView.totalGold -= costGold;
-            DataPlayer.alldata.totalGold -= costGold;
+            GameDatabase.Instance.dataPlayer.Value.goldNumber -= costGold;
+            GameDatabase.Instance.dataPlayer.Raise();
             HomeCanVas.Instance.HomeView.SetGoldText();
             if (!isSpecial)
             {
-                DataPlayer.SetIDMaxLearnedNormal(id);
+                if(id > talentTreePanel.playerDataVariable.Value.lastIDLearnedNormal)
+                {
+                    talentTreePanel.playerDataVariable.Value.lastIDLearnedNormal = id;
+                    talentTreePanel.playerDataVariable.Raise();
+                }    
                 talentTreePanel.skillPoint -= costPoint;
-                DataPlayer.alldata.skillPoint = talentTreePanel.skillPoint;
+                GameDatabase.Instance.dataPlayer.Value.skillPointNumber = talentTreePanel.skillPoint;
+                GameDatabase.Instance.dataPlayer.Raise();
                 talentTreePanel.SetSkillPointText();
             }
             else
             {
                 talentTreePanel.evolutionPoint -= costPoint;
-                DataPlayer.alldata.evolutionPoint = talentTreePanel.evolutionPoint;
+                GameDatabase.Instance.dataPlayer.Value.evolutionPointNumber = talentTreePanel.evolutionPoint;
+                GameDatabase.Instance.dataPlayer.Raise();
                 talentTreePanel.SetEvolutionpointText();
             }    
-            DataPlayer.AddIdTalentLearned(id);
             talentTreePanel.AddIdLearned(id);
 
-            for (int i = 0; i < DataPlayer.alldata.listIDTalentLearned.Count; i++)
-            {
-                Debug.Log("aaaaaaa " + DataPlayer.alldata.listIDTalentLearned[i]);
-            }
+           
             talentTreePanel.VisualLearned(this);
             if (!isSpecial)
             {

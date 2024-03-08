@@ -85,9 +85,4 @@ public class GameManager : MonoBehaviour
     {
         StartCoroutine(IEChangeTimeScaleRealtime(timeScale, timeDelay,action));
     }
-
-    private void OnApplicationQuit()
-    {
-        DataPlayer.SaveData();
-    }
 }

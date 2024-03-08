@@ -9,6 +9,7 @@ using UnityEngine.SceneManagement;
 using ScriptableObjectArchitecture;
 using I2.Loc;
 using DG.Tweening;
+using SpaceShip.Core;
 
 public class HomeView : MonoBehaviour
 {
@@ -37,7 +38,8 @@ public class HomeView : MonoBehaviour
     {
         mapUnlocked = DataPlayer.alldata.mapUnlocked;
         currentMap = mapUnlocked;
-        DataPlayer.SetMapCurrent(currentMap);
+        //DataPlayer.SetMapCurrent(currentMap);
+        DataPlayer.alldata.mapCurrent = currentMap;
         SetTermNameMap(currentMap);
         Time.timeScale = 1f;
         SetVisualLevel(20);
@@ -48,7 +50,7 @@ public class HomeView : MonoBehaviour
         specialModeBtn = specialModeTf.GetComponent<Button>();
         talentTreeBtn = talentTreeTf.GetComponent<Button>();
 
-        totalGold = DataPlayer.alldata.totalGold;
+        totalGold = GameDatabase.Instance.dataPlayer.Value.goldNumber;
     }
 
 
@@ -225,7 +227,8 @@ public class HomeView : MonoBehaviour
             return;
         }    
         this.currentMap = currentMap;
-        DataPlayer.SetMapCurrent(this.currentMap);
+        //DataPlayer.SetMapCurrent(this.currentMap);
+        DataPlayer.alldata.mapCurrent = this.currentMap;
         //iconMapImage.sprite = spriteArray[this.currentMap -1];
         iconMapImage.sprite = listSpriteMap.spritesMap[this.currentMap -1];
         int curMapId = _maps.maps[this.currentMap - 1].id;
