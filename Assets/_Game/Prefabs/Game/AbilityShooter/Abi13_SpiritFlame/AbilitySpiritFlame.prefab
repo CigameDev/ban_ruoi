@@ -54,7 +54,7 @@ MonoBehaviour:
   _AtRandom: 0
   _ShotList:
   - _ShotObj: {fileID: 411399926399840147}
-    _AfterDelay: 7.5
+    _AfterDelay: 3.75
     isEnable: 1
     contributeTimeShot: 0
     contributeTimeTotal: 0
@@ -609,6 +609,13 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
+    - rid: 2122676628317536275
+      type: {class: ShotBulletSameTime, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        priorityTimingCtrl: 0
+        delayShot: 0
+        isWorld: 1
+        delayLastBullet: 0.02
     - rid: 6567690376323530752
       type: {class: ShotBulletCtrlWrapMulti, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
@@ -616,7 +623,7 @@ MonoBehaviour:
         playMultiTiming: 0
         shotBulletCtrls:
         - rid: 6567690376323530754
-        - rid: 6567690376323530755
+        - rid: 2122676628317536275
     - rid: 6567690376323530754
       type: {class: ShotBulletCtrlFormation, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
@@ -632,13 +639,6 @@ MonoBehaviour:
           lstPos: []
           lstRotation: []
         random: 0
-    - rid: 6567690376323530755
-      type: {class: ShotBulletCtrlDelayByIndex, ns: SpaceShip.Core, asm: Assembly-CSharp}
-      data:
-        priorityTimingCtrl: 1
-        delayShot: 1
-        isWorld: 1
-        delayByIndex: 0.1
 --- !u!1001 &6158738359278278609
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -653,6 +653,10 @@ PrefabInstance:
     - target: {fileID: 977686154497414268, guid: ef85db4e9b333bd4a8a39bacc15005fa, type: 3}
       propertyPath: m_Name
       value: AbilitySpiritFlame
+      objectReference: {fileID: 0}
+    - target: {fileID: 5723229685863565610, guid: ef85db4e9b333bd4a8a39bacc15005fa, type: 3}
+      propertyPath: _ShotList.Array.data[0]._AfterDelay
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 7421280828533741901, guid: ef85db4e9b333bd4a8a39bacc15005fa, type: 3}
       propertyPath: m_RootOrder

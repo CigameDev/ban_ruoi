@@ -1426,33 +1426,34 @@ MonoBehaviour:
       type: {class: BulletMoveToLocalShot, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         bullet: {fileID: 0}
-        timeStay: 0
-    - rid: 2122676628317536272
-      type: {class: BulletMoveToTargetMotion, ns: SpaceShip.Core, asm: Assembly-CSharp}
+        timeStay: 0.02
+    - rid: 2122676628317536276
+      type: {class: BulletMoveToTarget, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         bullet: {fileID: 0}
         findTarget:
-          rid: 2122676628317536273
-        speed: 10
+          rid: 2122676628317536278
+        easeMove: 1
+        durationMove: 0.5
         rotateSpeed: 10800
-        accelSpeed: 0
         endMoveRotation: {x: 0, y: 0, z: 0}
         isLookAt: 1
-        delayMoveTarget: 0.3
-        timeLockTarget: 0.02
-        continueOnArrived: 1
-        refreshOnArrived: 0
-        stopRotateWhenSuccess: 1
-        stopOnArrived: 0
-    - rid: 2122676628317536273
+        delayMoveTarget: 0
+    - rid: 2122676628317536277
+      type: {class: BulletMoveForward, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        bullet: {fileID: 0}
+        timeMove: -1
+        speedMove: 10
+    - rid: 2122676628317536278
       type: {class: FindEnemyTarget, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
-        channel: 3
+        channel: 10
         priorityTarget:
-          rid: 2122676628317536274
+          rid: 2122676628317536279
         refreshTargetWhenLost: 0
         channelHandle: 4
-    - rid: 2122676628317536274
+    - rid: 2122676628317536279
       type: {class: SelectNearestTarget, ns: SpaceShip.Core, asm: Assembly-CSharp}
     - rid: 6567690352856924161
       type: {class: BulletMoveComplex, ns: SpaceShip.Core, asm: Assembly-CSharp}
@@ -1462,7 +1463,8 @@ MonoBehaviour:
           rid: -2
         bulletMoveCtrls:
         - rid: 2122676628317536271
-        - rid: 2122676628317536272
+        - rid: 2122676628317536276
+        - rid: 2122676628317536277
 --- !u!114 &6602652824191072602
 MonoBehaviour:
   m_ObjectHideFlags: 0
