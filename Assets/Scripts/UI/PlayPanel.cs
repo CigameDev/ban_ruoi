@@ -236,7 +236,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
             {
                 if (!levelUp)
                 {
-                    MessageDispatcher.SendMessage(EventsMessages.PLAY_WAVE_START, 0f);
+                    MessageDispatcher.SendMessage(this, EventsMessages.PLAY_WAVE_START, true, 0f);
                     return;
                 }
                 cardPanel.Show();
