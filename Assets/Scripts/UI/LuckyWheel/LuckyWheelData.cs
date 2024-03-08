@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using System;
+using SpaceShip.Core;
 
 [Serializable]
 public class LuckyWheelData
@@ -18,4 +19,5 @@ public class RewardItem:BaseGameData
     public Sprite icon;
     public int amountMin;
     public int amountMax;
+    public DropItemConfig itemConfig;
 }

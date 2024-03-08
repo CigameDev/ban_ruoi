@@ -21,7 +21,9 @@ namespace SpaceShip.UI
         }
         private void Start()
         {
-            skillName.text = talentTreeItem.name;
+            skillName.text = talentTreeItem.nameSkill;
+
+            des.text = $"{talentTreeItem.des}+ {talentTreeItem.amount}";
         }
     }
 	

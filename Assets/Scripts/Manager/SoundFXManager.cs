@@ -14,7 +14,7 @@ public class SoundFXManager : MonoBehaviour
 
     private void OnEnable()
     {
-        isSound = DataPlayer.GetHasSoundEffect();
+        isSound = DataPlayer.alldata.hasSoundEffect;
         audioSource.enabled = isSound;
     }
 

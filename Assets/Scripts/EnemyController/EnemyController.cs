@@ -458,7 +458,8 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
         {
 			genEnemy.DestroyAllMinions();
             UIManager.Instance.ShowHPEnemy(false);
-        }
+			UIManager.Instance.OpenLuckyWheel();
+		}
 
 		if(bossController != null)
         {
