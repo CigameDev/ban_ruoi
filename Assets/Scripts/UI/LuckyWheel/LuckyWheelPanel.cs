@@ -44,6 +44,14 @@ public class LuckyWheelPanel : PopupBase
         btnSpin.interactable = true;
     }
 
+    private void OnDisable()
+    {
+        foreach (LuckyWheelSlot slot in listSlots)
+        {
+            slot.ResetState();
+        }
+    }
+
     private void PreSpin()
     {
         System.Random rand = new();
