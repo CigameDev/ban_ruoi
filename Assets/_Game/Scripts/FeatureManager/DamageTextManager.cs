@@ -1,0 +1,92 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using DamageNumbersPro;
+using MoreMountains.Tools;
+using Sirenix.OdinInspector;
+using UnityEngine;
+
+namespace SpaceShip.FeatureManager
+{
+    public class DamageTextManager : MonoBehaviour, MMEventListener<DamageSpawnEvent>
+    {
+        public List<PrefabDamageConfig> configs;
+
+        private void Awake()
+        {
+            if (configs.Count == 0)
+            {
+                gameObject.SetActive(false);
+            }
+        }
+
+        private void OnEnable()
+        {
+            MMEventManager.AddListener(this);
+        }
+
+        private void OnDisable()
+        {
+            MMEventManager.RemoveListener(this);
+        }
+
+        public void SpawnDamage(DamageNumber prefab, float number, Vector3 pos)
+        {
+            DamageNumber
+                newPopup = prefab.Spawn(pos, number); //Spawn DamageNumber At Target     <-----     [REQUIRED]
+
+
+            //You can do any change you want on the DamageNumber returned by the Spawn(...) function.
+            //The following code is [OPTIONAL] just to show you some examples.
+
+
+            //Let's make the popup follow the target.
+            // newPopup.SetFollowedTarget(target);
+
+            //Let's check if the number is greater than 5.
+            /*if (isCrit)
+            {
+                //Let's increase the popup's scale.
+                newPopup.SetScale(1.5f);
+
+                //Let's change the color of the popup.
+                // newPopup.SetColor(new Color(1, 0.2f, 0.2f));
+            }
+            else
+            {
+                //The following lines reset the changes above.
+                //This would only be neccesary for pooled popups.
+                newPopup.SetScale(1);
+                // newPopup.SetColor(new Color(1, 0.7f, 0.5f));
+            }*/
+        }
+
+        public void OnMMEvent(DamageSpawnEvent eventType)
+        {
+            if (eventType.damageInfo.damageAmount == 0) return;
+            var selectConfig = configs.FirstOrDefault(x =>
+                ReferenceEquals(x.alignment, eventType.damageInfo.target.alignment.GetInterface()));
+            if (selectConfig == null)
+            {
+                selectConfig = configs[0];
+            }
+            SpawnDamage(selectConfig.SelectPrefab(eventType.damageInfo), eventType.damageInfo.damageAmount, eventType.pos);
+        }
+    }
+
+    [System.Serializable]
+    public class PrefabDamageConfig
+    {
+        public SimpleAlignment alignment;
+        [Required]
+        public DamageNumber normalDamage;
+        public DamageNumber criticalDamage;
+
+        public DamageNumber SelectPrefab(DamageCalculator.DamageResult eventTypeDamageInfo)
+        {
+            if (eventTypeDamageInfo.isCritical) return criticalDamage ? criticalDamage : normalDamage;
+            return normalDamage;
+        }
+    }
+}

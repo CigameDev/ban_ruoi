@@ -141,9 +141,9 @@ namespace CogentWhir.Participle.Examples
             GameObject go = FuncSupplyGO?.Invoke(prefab);
 #endif
             OnNewGOSpawn?.Invoke(go);
+            OnSpawnObject?.Invoke(go, (int)eventInfo.particleID);
             // go.GetComponent<IResponseToParticle>()?.SetParticleInfo(eventInfo.dispatcher, eventInfo.particleID);
             eventInfo.dispatcher.AddPositionAttachment(eventInfo.particleID, go, offset, alignToTravel && !mode2D);
-            OnSpawnObject?.Invoke(go, (int)eventInfo.particleID);
             // // Set all follower materials to be the same color as the particle.
             // Renderer[] renderers;
             // renderers = go.GetComponentsInChildren<Renderer>();
