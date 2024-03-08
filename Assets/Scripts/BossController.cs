@@ -104,7 +104,8 @@ public class BossController : MonoBehaviour
 
 	[SerializeField] private Transform boxShootSkill13_MB002;
 	public VfxWarningEliteShoot warningAttackElite;
-	[SerializeField] private GameObject sparkVfxElite;
+	[SerializeField] private List<GameObject> sparkVfxElite;
+	
 
 	private void Awake()
 	{
@@ -645,12 +646,17 @@ public class BossController : MonoBehaviour
 
 	public void ShowSparkEliteVfx(bool show = true)
 	{
-        if (sparkVfxElite == null)
+        if (sparkVfxElite == null || sparkVfxElite.Count <=0 )
         {
-            Debug.LogError("Spark Elite bi null,xem lai di");
             return;
         }
-        sparkVfxElite.SetActive(show);
+		for(int i = 0;i < sparkVfxElite.Count;i++)
+		{
+			sparkVfxElite[i].SetActive(show);
+
+        }
+        //sparkVfxElite.SetActive(show);
+
 	}	
 
 	public void TriggerAnimWarningWithName(string nameAnim,float timeScale,bool isLoop)

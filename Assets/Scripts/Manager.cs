@@ -501,6 +501,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         }
         else
         {
+            idsCache.Clear();
             return threeAbilities;
         }
     }

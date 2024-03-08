@@ -162,6 +162,7 @@ public class AbilitiParams
 
 public class SaveLevelData
 {
+    public float pickedGold;
     public float hp;
     public List<AbilityItem> listAbilities;
     public int mapId;
