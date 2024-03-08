@@ -278,7 +278,7 @@ public class CardItem : MonoBehaviour
         }
         else if (_cardDataShooterAbility != null && upgradeOptions.Count == 1)//Shooter nhung khong show ra tien hoa
         {
-            Manager.Instance.UpgradeAbility(_cardDataShooterAbility, string.Empty);
+            Manager.Instance.UpgradeAbility(_cardDataShooterAbility, upgradeOptions[0].id);
         }
         else
         {

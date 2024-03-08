@@ -90,7 +90,7 @@ public class DamageCollider : MonoBehaviour, IBulletTarget
         }
 
         
-        if (_bulletDealDamage == null || _bulletDealDamage.IsDmgOnImpact()) //allow custom deal damage
+        if (_bulletDealDamage == null || _bulletDealDamage.IsDmgOnImpact(this)) //allow custom deal damage
         {
             healthManager.TakeDamage(damageResult.damageAmount, collisionPosition, otherOwner.alignmentProvider,
                 damageResult);

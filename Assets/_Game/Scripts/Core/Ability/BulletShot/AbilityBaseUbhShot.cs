@@ -10,6 +10,7 @@ namespace SpaceShip.Core
         [SerializeReference] public IShotBulletCtrl shotBulletCtrl;
         [Range(0f, 360f)] public float _Angle = 180f;
         public float _BetweenDelay = 0.1f;
+        public float delayFinishShot = 0f;
         public UnityAction<int> OnBeforeShotBullet;
 
         [SerializeReference]
@@ -101,8 +102,8 @@ namespace SpaceShip.Core
                     AutoReleaseBulletGameObject(bullet.gameObject);
                 }
 
+                yield return new WaitForSeconds(delayFinishShot);
                 shotBulletCtrl?.OnFinishShot();
-
                 FinishedShot();
                 TriggerCallback();
             }

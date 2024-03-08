@@ -554,7 +554,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
        
         if (abilitySelect != null && IsAbilityUpgrade(ability.id))
         {
-            UpgradeAbility(abilitySelect);
+            UpgradeAbility(abilitySelect,string.Empty);
             return;
         }
 
@@ -640,7 +640,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         }
     }
 
-    public void UpgradeAbility(AbilityItem ability, string upgradeId = "")
+    public void UpgradeAbility(AbilityItem ability, string upgradeId)
     {
         int level = ability.GetUpgradeLevel();
         ApplyShooterEffect(ability, level, upgradeId);
@@ -655,7 +655,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         {
             // var upgrade = applyAbility.abilityShooterController.GetUpgradeLevel(level, upgradeId);
             var upgrade = applyAbility.abilityShooterController.FindUpgrade(upgradeId);
-            if (upgrade != null)
+            if (!string.IsNullOrWhiteSpace(upgradeId) && upgrade != null)
             {
                 var abilitySelect = selectedAbilities.FirstOrDefault(x => x.id == ability.id);
                 abilitySelect?.RecordUpgrade(upgrade.id);

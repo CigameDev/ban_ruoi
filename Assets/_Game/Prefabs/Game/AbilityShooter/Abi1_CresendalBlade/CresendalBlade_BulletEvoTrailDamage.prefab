@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 1790484076489684080}
   - component: {fileID: 924136815418034532}
   - component: {fileID: 9103945804930662072}
-  - component: {fileID: 2747926797658612291}
+  - component: {fileID: 1361185200999640863}
   m_Layer: 2
   m_Name: CresendalBlade_BulletEvoTrailDamage
   m_TagString: PlayerBullet
@@ -160,7 +160,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   mainBullet: {fileID: 0}
-  allowRecycle: 1
+  allowRecycle: 0
   dmgMultiply: 0.05
   power: 0
   owner: {fileID: 0}
@@ -169,9 +169,23 @@ MonoBehaviour:
   stateMachine: {fileID: 0}
   isDamageOverTime: 1
   dotDamageDelay: 0.5
+  singleTarget: 0
+  useFrameDamage: 0
+  numberFrameDamage: 3
+  frameDamageWhenEnable: 1
+  recycleFrameDamageDone: 0
+  damageOnExit: 0
+  autoRaiseAttackEvent: 0
   trail: {fileID: 0}
   trails: []
---- !u!114 &2747926797658612291
+  bulletMoveCtrl:
+    rid: -2
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+--- !u!114 &1361185200999640863
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -180,16 +194,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 1790484075533382524}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2180f98c0e1a8ef448aa01225a6ee9e1, type: 3}
+  m_Script: {fileID: 11500000, guid: 755095adbc06afd47b483876c461b485, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  statSettings: {fileID: 0}
-  alignment:
-    unityObjectReference: {fileID: 0}
-  statModifiers:
-  - statType: 10
-    Value: 0.05
-    Type: 300
+  bullet: {fileID: 0}
+  damageAgent: {fileID: 0}
 --- !u!1 &7235661208360796910
 GameObject:
   m_ObjectHideFlags: 0
@@ -364,4 +373,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4daff7f1e9221eb48958e63801aa9c0d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bullet: {fileID: 9103945804930662072}
+  bullet: {fileID: 0}
+  damageAgent: {fileID: 1361185200999640863}
