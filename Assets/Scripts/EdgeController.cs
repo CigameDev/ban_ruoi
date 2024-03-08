@@ -17,7 +17,10 @@ public class EdgeController : MonoBehaviour
 
 			if (collision.TryGetComponent<DealDamageAgent>(out var agent))
 			{
-				CheckBulletTeamAndWall(agent.bullet.gameObject);
+				if (agent.bullet != null)
+				{
+					CheckBulletTeamAndWall(agent.bullet.gameObject);
+				}
 				return;
 			}
 
