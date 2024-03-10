@@ -137,10 +137,8 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
     public TrailRenderer[] trails;
     public event Action bulletStartMove;
     private bool _isEnable;
-
     protected void OnEnable()
     {
-        Debug.Log($"Bullet OnTriggerEnter2D damage 13 {GetInstanceID()} : {GetInstanceID()}");
         _isEnable = true;
         _lockTarget = null;
         trail = GetComponentInChildren<TrailRenderer>();
@@ -150,24 +148,24 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
         {
             StartFrameDamage();
         }
+        Debug.Log($"Bullet OnEnable {GetInstanceID()} {transform.position}");
     }
 
     protected virtual void OnDisable()
     {
-        Debug.Log($"Bullet OnTriggerEnter2D damage 14 {GetInstanceID()} : {GetInstanceID()}");
         if (owner != null)
         {
             owner.UnRegisterOnEndLife(RecycleByOwnerEndLife);
         }
 
-        // if (!_isBulletPart && allowRecycle) //try recycle bullet to parent pool
-        // {
-        //     Timing.CallDelayed(0f, Segment.EndOfFrame, () =>
-        //     {
-        //         if (!gameObject.activeInHierarchy)
-        //             UbhSingletonMonoBehavior<UbhObjectPool>.Instance.TryReparent(gameObject);
-        //     });
-        // }
+        if (!_isBulletPart && allowRecycle) //try recycle bullet to parent pool
+        {
+            Timing.CallDelayed(0f, Segment.EndOfFrame, () =>
+            {
+                if (!gameObject.activeInHierarchy)
+                    UbhSingletonMonoBehavior<UbhObjectPool>.Instance.TryReparent(gameObject);
+            });
+        }
 
         _isEnable = false;
         StopIEDotDamage();
@@ -182,6 +180,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
         _lockTarget = null;
         ResetState();
         ClearTrackingDamage();
+        Debug.Log($"Bullet OnDisabled {GetInstanceID()}");
     }
 
     private void ClearTrackingDamage()
@@ -464,6 +463,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
 
     public bool IsCanHit(IBulletTarget damageCollider)
     {
+        if (!gameObject.activeInHierarchy) return false;
         if (damageOnExit)
         {
             if (_offCheckDmgExit)
@@ -481,15 +481,12 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
             return false;
         }
 
-        Debug.Log($"Bullet OnTriggerEnter2D damage 15 {_isDealDamage} : {_memoryBulletNews.Contains(damageCollider)}");
         return _isDealDamage && !_memoryBulletNews.Contains(damageCollider); //on off deal damage
     }
 
     public void HitTarget(IBulletTarget bulletTarget)
     {
-        Debug.Log($"Bullet OnTriggerEnter2D damage 10 {GetInstanceID()} : {GetInstanceID()}");
         if (bulletTarget == null) return;
-        Debug.Log($"Bullet OnTriggerEnter2D damage 11 {GetInstanceID()} : {GetInstanceID()}");
         bulletLife--;
         if (autoRaiseAttackEvent)
         {
@@ -523,8 +520,8 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
         if (noLife || isDamageOverTime) bulletLife = 1;
         if (bulletLife <= 0)
         {
-            Debug.Log($"Bullet OnTriggerEnter2D damage 12 {GetInstanceID()} : {GetInstanceID()}");
-            UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(gameObject);
+            Debug.Log($"Bullet Hit Target {GetInstanceID()} {transform.position}");
+            Recycle();
         }
         else
         {
@@ -604,7 +601,6 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        Debug.Log($"Bullet OnTriggerEnter2D {GetInstanceID()} : {other.gameObject.name}");
     }
 
     private void DealDamageTarget(IBulletTarget bulletTarget, bool isOverTime = false)

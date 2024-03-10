@@ -37,19 +37,16 @@ public class DamageCollider : MonoBehaviour, IBulletTarget
         {
             return;
         }
-        Debug.Log($"Bullet OnTriggerEnter2D damage 1 {GetInstanceID()} : {((MonoBehaviour)damager).GetInstanceID()}");
+
         _bulletDealDamage = null;
         // DestroyBullet
         var isBullet = (c.tag.Equals("PlayerBullet") || c.tag.Equals("EnemyBullet"));
         if (isBullet)
         {
-            Debug.Log($"Bullet OnTriggerEnter2D damage 2 {GetInstanceID()} : {((MonoBehaviour)damager).GetInstanceID()}");
             if (c.TryGetComponent<IBulletDealDamage>(out _bulletDealDamage))
             {
-                Debug.Log($"Bullet OnTriggerEnter2D damage 3 {GetInstanceID()} : {((MonoBehaviour)damager).GetInstanceID()}");
                 if (!_bulletDealDamage.IsCanHit(this))
                 {
-                    Debug.Log($"Bullet OnTriggerEnter2D damage 4 {GetInstanceID()} : {((MonoBehaviour)damager).GetInstanceID()}");
                     // Debug.Log("Single Target Damage Collider Return");
                     return;
                 }
@@ -76,7 +73,6 @@ public class DamageCollider : MonoBehaviour, IBulletTarget
             damageResult = DamageCalculator.DamageCalculation(baseWeaponEffect.weaponStats, charStats);
         }
 
-        Debug.Log($"Bullet OnTriggerEnter2D damage 5 {GetInstanceID()} : {((MonoBehaviour)damager).GetInstanceID()}");
         // ApplyEffect
         LoadReceiveEffect();
         if (c.gameObject.TryGetComponent<BaseWeaponEffect>(out var effectApply) && effectApply.enabled)
@@ -100,18 +96,14 @@ public class DamageCollider : MonoBehaviour, IBulletTarget
                 damageResult);
         }
 
-        Debug.Log($"Bullet OnTriggerEnter2D damage 6 {GetInstanceID()} : {((MonoBehaviour)damager).GetInstanceID()}");
         if (isBullet)
         {
-            Debug.Log($"Bullet OnTriggerEnter2D damage 7 {GetInstanceID()} : {((MonoBehaviour)damager).GetInstanceID()}");
             if (_bulletDealDamage != null)
             {
-                Debug.Log($"Bullet OnTriggerEnter2D damage 8 {GetInstanceID()} : {((MonoBehaviour)damager).GetInstanceID()}");
                 _bulletDealDamage?.HitTarget(this);
             }
             else
             {
-                Debug.Log($"Bullet OnTriggerEnter2D damage 9 {GetInstanceID()} : {((MonoBehaviour)damager).GetInstanceID()}");
                 UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(c.gameObject);
             }
         }
