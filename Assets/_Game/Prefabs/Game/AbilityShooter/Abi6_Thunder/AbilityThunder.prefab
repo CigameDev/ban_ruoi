@@ -25,7 +25,7 @@ PrefabInstance:
       objectReference: {fileID: 5976839525816136228}
     - target: {fileID: 5723229685863565610, guid: ef85db4e9b333bd4a8a39bacc15005fa, type: 3}
       propertyPath: _ShotList.Array.data[0]._AfterDelay
-      value: 5
+      value: 2.5
       objectReference: {fileID: 0}
     - target: {fileID: 6176333174707819521, guid: ef85db4e9b333bd4a8a39bacc15005fa, type: 3}
       propertyPath: m_RootOrder
@@ -160,6 +160,9 @@ MonoBehaviour:
     dmgMul: 0
     disable: 0
   aimingLine: {fileID: 0}
+  finishShotEvent:
+    m_PersistentCalls:
+      m_Calls: []
   bulletAlignShot: 0
   conditionShot:
     rid: -2
@@ -200,6 +203,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   statSettings: {fileID: 0}
+  raiseEventEndLife: 1
   alignment:
     unityObjectReference: {fileID: 0}
   statModifiers:
