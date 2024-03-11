@@ -58,7 +58,10 @@ public class ActionMoveToward : Action
 
         }
         isMoving.SetValue(true);
-        StartCoroutine(TriggerFinishMove());
+        if (moveDuration >= 0)
+        {
+            StartCoroutine(TriggerFinishMove());
+        }
     }
 
     // Update is called once per frame
@@ -94,5 +97,9 @@ public class ActionMoveToward : Action
         var targetPos = toPoint;
         var step = moveSpeed * Time.deltaTime;
         transform.position = Vector3.MoveTowards(transform.position, targetPos, step);
+        if (moveDuration < 0 && transform.position == targetPos)
+        {
+            finishMoved = true;
+        }
     }
 }

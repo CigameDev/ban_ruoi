@@ -148,7 +148,6 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
         {
             StartFrameDamage();
         }
-        Debug.Log($"Bullet OnEnable {GetInstanceID()} {transform.position}");
     }
 
     protected virtual void OnDisable()
@@ -180,7 +179,6 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
         _lockTarget = null;
         ResetState();
         ClearTrackingDamage();
-        Debug.Log($"Bullet OnDisabled {GetInstanceID()}");
     }
 
     private void ClearTrackingDamage()

@@ -119,6 +119,7 @@ public class LaserBeam : MonoBehaviour
 
     public void actvieLaser()
     {
+        Debug.Log("Active Laser");
         if ((bool)Eff)
         {
             Eff.SetActive(value: true);
@@ -131,6 +132,7 @@ public class LaserBeam : MonoBehaviour
             _bullet.noLife = true;
             _bullet.OnShot?.Invoke();
         }
+        
         //Invoke("deactiveLaser", rayDuration);
     }
 
@@ -150,7 +152,6 @@ public class LaserBeam : MonoBehaviour
     }
     private void Update()
     {
-        _currentWarmUp += Time.deltaTime;
         if (lengthLaserCtrl)
         {
             // Debug.Log($"Laser Scale {NormalizeWarmUp}");
@@ -160,6 +161,7 @@ public class LaserBeam : MonoBehaviour
         FireLaser();
         if (laserOn)
         {
+            _currentWarmUp += Time.deltaTime;
             float distance = maxLaserSize * NormalizeWarmUp;
             direction = default(Vector2);
             if (isEnemy)
@@ -398,6 +400,7 @@ public class LaserBeam : MonoBehaviour
 
         //turnOfLaser();
         laserGlow.gameObject.SetActive(value: false);
+        _currentWarmUp = 0f;
         SetLauncherActive(false);
         deactiveLaser();
     }

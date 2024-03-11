@@ -11,21 +11,22 @@ namespace SpaceShip.Core
         public float speed = 1f;
         public float rotateSpeed = 30;
         public float accelSpeed;
+        public float accelTurn;
         public Vector3 endMoveRotation = new Vector3(0, 0, 0);
         public bool isLookAt = false;
         public float delayMoveTarget = 0f;
+
         [Header("<0 infinite Lock, =0 lock first time, >0 amount time lock")]
         public float timeLockTarget = -1;
+
         public bool continueOnArrived = false;
-        [ShowIf("@continueOnArrived")]
-        public bool refreshOnArrived = false;
+        [ShowIf("@continueOnArrived")] public bool refreshOnArrived = false;
         public bool stopRotateWhenSuccess = false;
 
         private Coroutine ieMove;
         private float _currentSpeed;
         private bool _requiredTarget;
-        [ShowIf("@continueOnArrived")]
-        public bool stopOnArrived;
+        [ShowIf("@continueOnArrived")] public bool stopOnArrived;
 
         public override bool OnStartMove(float speed, float angle, float accelSpeed, float accelTurn, bool homing,
             Transform homingTarget,
@@ -33,6 +34,16 @@ namespace SpaceShip.Core
             float pauseTime,
             float resumeTime, UbhUtil.AXIS axisMove)
         {
+            if (this.speed < 0f)
+            {
+                this.speed = speed;
+            }
+
+            if (this.accelSpeed < 0f)
+            {
+                this.accelSpeed = accelSpeed;
+            }
+
             base.OnStartMove(speed, angle, accelSpeed, accelTurn, homing, homingTarget, homingAngleSpeed, wave,
                 waveSpeed, waveRangeSize, pauseAndResume, pauseTime, resumeTime, axisMove);
 
@@ -69,7 +80,7 @@ namespace SpaceShip.Core
                     continueTravel = true;
                 }
             }
-            else if(ieMove ==  null)
+            else if (ieMove == null)
             {
                 onStartMove?.Invoke();
                 MoveToTarget();
@@ -95,7 +106,6 @@ namespace SpaceShip.Core
 
         protected override void OnArrived()
         {
-
             onArrived?.Invoke();
         }
 
@@ -105,6 +115,7 @@ namespace SpaceShip.Core
             {
                 changeSupplyPosition.UnRegisterOnChangeSupply(OnChangeSupplyPosition);
             }
+
             base.OnFinishMove();
         }
 
@@ -120,6 +131,7 @@ namespace SpaceShip.Core
         }
 
         private bool continueTravel;
+
         private IEnumerator IEMove()
         {
             bullet.transform.SetParent(null);
@@ -130,16 +142,21 @@ namespace SpaceShip.Core
             continueTravel = false;
             bool updateRorate = true;
             bool firstLoop = true;
+            // var targetAngle = Vector2.SignedAngle(bullet.transform.up, targetPoint - bullet.transform.position);
+            //
+            // var rotSpeed = rotateSpeed * (targetAngle > 0 ? 1 : -1);
+            var rotSpeed = rotateSpeed;
             while (true)
             {
                 _requiredTarget = false;
-                if (timeLockTarget < 0f || lockTarget > 0 )
+                if (timeLockTarget < 0f || lockTarget > 0)
                 {
                     if (!SupplyPosition.IsHasValidPosition())
                     {
                         bullet.Recycle();
                         yield break;
                     }
+
                     targetPoint = SupplyPosition.GetPosition();
                 }
                 else
@@ -150,6 +167,7 @@ namespace SpaceShip.Core
                     }
                 }
 
+                rotSpeed += accelTurn * step;
                 if (!continueTravel && updateRorate)
                 {
                     if (isLookAt)
@@ -158,17 +176,39 @@ namespace SpaceShip.Core
                         // Quaternion targetRotation = Quaternion.LookRotation(SupplyPosition.GetPosition() - bullet.transform.position);
                         // bullet.transform.DORotateQuaternion(Quaternion.Euler(0f,0f,targetRotation.eulerAngles.z), durationMove);
                         // bullet.StartCoroutine(LookToTarget(SupplyPosition.GetPosition()));
-                    
-                        var angleT = UbhUtil.GetAngleFromTwoPosition(bullet.transform.position,
-                            targetPoint,
-                            UbhUtil.AXIS.X_AND_Y);
-                        var angleToTarget = Vector2.SignedAngle(Vector2.up,
-                            targetPoint - bullet.transform.position);
+
+                        
+                        Vector2 direction = targetPoint - bullet.transform.position;
+                        float targetAngle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+
+                        // Subtracting 90 because Atan2's zero is rightwards
+                        targetAngle -= 90;
+
+                        // If angle is positive, reduce 360 to make it negative (clockwise rotation)
+                        if (targetAngle > 0)
+                        {
+                            targetAngle -= 360;
+                        }
+                        Quaternion targetRotation = Quaternion.Euler(0, 0, targetAngle);
+                        bullet.transform.rotation = Quaternion.RotateTowards(bullet.transform.rotation, targetRotation, rotSpeed * Time.deltaTime);
+                        
+                        // var angleToTarget = Vector2.SignedAngle(Vector2.up,
+                        //     targetPoint - bullet.transform.position);
+                        // var curAngle = bullet.transform.rotation.eulerAngles.z;
+                        // var addZ = Mathf.Min(rotateSpeed * step,
+                        //     Mathf.Abs(Mathf.Abs(angleToTarget) - Mathf.Abs(curAngle)));
+                        // if (angleToTarget < curAngle)
+                        // {
+                        //     addZ *= -1;
+                        // }
+                        //
+                        // bullet.transform.AddEulerAnglesZ(addZ);
+
                         // Debug.Log($"Target Motion {bullet.GetInstanceID()} {timeLockTarget} {lockTarget} {targetPoint} {continueTravel}");
                         // Debug.Log("Bonucing Move");
-                        Debug.DrawLine(bullet.transform.position,targetPoint,Color.cyan,1f);
-                        bullet.transform.rotation = Quaternion.RotateTowards(bullet.transform.rotation,
-                            Quaternion.Euler(0, 0, angleToTarget), rotateSpeed * step);
+                        // Debug.DrawLine(bullet.transform.position,targetPoint,Color.cyan,1f);
+                        // bullet.transform.rotation = Quaternion.RotateTowards(bullet.transform.rotation,
+                        //     Quaternion.Euler(0, 0, angleToTarget), rotateSpeed * step);
                     }
                     else
                     {
@@ -179,7 +219,6 @@ namespace SpaceShip.Core
                             updateRorate = false;
                         }
                     }
-
                 }
 
                 _currentSpeed += accelSpeed * step;
@@ -219,7 +258,7 @@ namespace SpaceShip.Core
         // 	
         // }
 
-        
+
         public override IBulletMoveCtrl Clone()
         {
             var clone = (BulletMoveToTargetMotion)base.Clone();
@@ -234,6 +273,7 @@ namespace SpaceShip.Core
             clone.refreshOnArrived = refreshOnArrived;
             clone.stopRotateWhenSuccess = stopRotateWhenSuccess;
             clone.stopOnArrived = stopOnArrived;
+            clone.accelTurn = accelTurn;
             return clone;
         }
 

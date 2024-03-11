@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using MoreMountains.Tools;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -18,8 +19,13 @@ namespace SpaceShip.Core
         [ShowIf("shotFromBound")] public float boundThickness;
         [ShowIf("shotFromBound")] public Vector2 lookAtShot;
         public bool sizeRelativeCam;
-        [ShowIf("shotFromBound")]
-        public BoxDirection dirEnable = BoxDirection.Top | BoxDirection.Bottom |BoxDirection.Right |BoxDirection.Left;
+
+        [ShowIf("shotFromBound")] public BoxDirection dirEnable =
+            BoxDirection.Top | BoxDirection.Bottom | BoxDirection.Right | BoxDirection.Left;
+
+        public BoxDirection dirClamp;
+        public float clampOffset;
+
         public override IEnumerator OnBulletSpawn(UbhBullet bullet, int indexBullet)
         {
             yield return base.OnBulletSpawn(bullet, indexBullet);
@@ -27,12 +33,12 @@ namespace SpaceShip.Core
 
             bullet.transform.position = GetRandomPos();
 
-
             if (lookAtShot != Vector2.zero)
             {
                 var direction = shot.transform.position - bullet.transform.position;
                 direction = new Vector2(direction.x * lookAtShot.x, direction.y * lookAtShot.y);
                 var rotation = new Vector3(0f, 0f, Vector2.SignedAngle(Vector2.up, direction));
+                bullet.transform.rotation = Quaternion.Euler(rotation);
             }
 
             yield return null;
@@ -44,13 +50,16 @@ namespace SpaceShip.Core
             pos = new Vector3(pos.x * modCenter.x, pos.y * modCenter.y, pos.z * modCenter.z);
             pos += offsetToShot;
             var sizeBox = halfSizeBox;
+
+            var camSize = Camera.main.orthographicSize;
+            var dimHeightHalf = camSize;
+            var dimWidthHalf = Camera.main.aspect * dimHeightHalf;
             if (sizeRelativeCam)
             {
-                var camSize = Camera.main.orthographicSize;
-                var dimHeightHalf = camSize;
-                var dimWidthHalf = Camera.main.aspect * dimHeightHalf;
-                sizeBox = new Vector3(sizeBox.x * dimWidthHalf,sizeBox.y * dimHeightHalf,sizeBox.z);
+                sizeBox = new Vector3(sizeBox.x * dimWidthHalf, sizeBox.y * dimHeightHalf, sizeBox.z);
             }
+
+            var selectPos = Vector3.zero;
             if (shotFromBound)
             {
                 int countDir = 0;
@@ -63,37 +72,54 @@ namespace SpaceShip.Core
 
                 switch (dirSelect)
                 {
-                    case BoxDirection.Top :
-                        return new Vector2(
-                            pos.x + Random.Range(-sizeBox.x,sizeBox.x),
+                    case BoxDirection.Top:
+                        selectPos = new Vector2(
+                            pos.x + Random.Range(-sizeBox.x, sizeBox.x),
                             pos.y + sizeBox.y +
                             Random.Range(-boundThickness / 2f, boundThickness / 2f));
-                    case BoxDirection.Bottom :
-                        return new Vector2(
-                            pos.x + Random.Range(-sizeBox.x,sizeBox.x),
+                        break;
+                    case BoxDirection.Bottom:
+                        selectPos = new Vector2(
+                            pos.x + Random.Range(-sizeBox.x, sizeBox.x),
                             pos.y - sizeBox.y +
                             Random.Range(-boundThickness / 2f, boundThickness / 2f));
-                    case BoxDirection.Left :
-                        return new Vector2(
-                            pos.x  -sizeBox.x +
+                        break;
+                    case BoxDirection.Left:
+                        selectPos = new Vector2(
+                            pos.x - sizeBox.x +
                             Random.Range(-boundThickness / 2f, boundThickness / 2f),
-                            pos.y + Random.Range(-sizeBox.y,sizeBox.y));
-                    case BoxDirection.Right :
-                        return new Vector2(
+                            pos.y + Random.Range(-sizeBox.y, sizeBox.y));
+                        break;
+                    case BoxDirection.Right:
+                        selectPos = new Vector2(
                             pos.x + sizeBox.x +
                             Random.Range(-boundThickness / 2f, boundThickness / 2f),
-                            pos.y + Random.Range(-sizeBox.y,sizeBox.y));
-                    default: return Vector3.zero;
+                            pos.y + Random.Range(-sizeBox.y, sizeBox.y));
+                        break;
+                    default:
+                        selectPos = Vector3.zero;
+                        break;
                 }
             }
             else
             {
-                return pos + new Vector3(
+                selectPos = pos + new Vector3(
                     Random.Range(-sizeBox.x, sizeBox.x),
                     Random.Range(-sizeBox.y, sizeBox.y),
                     Random.Range(-sizeBox.z, sizeBox.z)
                 );
             }
+
+            if ((dirClamp & BoxDirection.Top) != 0)
+                selectPos = selectPos.MMSetY(Mathf.Min(selectPos.y, dimHeightHalf - clampOffset));
+            if ((dirClamp & BoxDirection.Bottom) != 0)
+                selectPos = selectPos.MMSetY(Mathf.Max(selectPos.y, -dimHeightHalf + clampOffset));
+            if ((dirClamp & BoxDirection.Left) != 0)
+                selectPos = selectPos.MMSetX(Mathf.Max(selectPos.x, -dimWidthHalf + clampOffset));
+            if ((dirClamp & BoxDirection.Right) != 0)
+                selectPos = selectPos.MMSetX(Mathf.Min(selectPos.x, dimWidthHalf - clampOffset));
+
+            return selectPos;
         }
 
         public override IShotBulletCtrl Clone()
@@ -107,6 +133,8 @@ namespace SpaceShip.Core
             clone.modCenter = modCenter;
             clone.sizeRelativeCam = sizeRelativeCam;
             clone.dirEnable = dirEnable;
+            clone.dirClamp = dirClamp;
+            clone.clampOffset = clampOffset;
             return clone;
         }
     }
@@ -117,6 +145,6 @@ namespace SpaceShip.Core
         Top = 1,
         Bottom = 2,
         Left = 4,
-        Right =8
+        Right = 8
     }
 }
