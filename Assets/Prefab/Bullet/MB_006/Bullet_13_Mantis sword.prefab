@@ -1325,7 +1325,7 @@ GameObject:
   - component: {fileID: 967547439031489307}
   - component: {fileID: 6602652824191072602}
   m_Layer: 2
-  m_Name: Bullet_13
+  m_Name: Bullet_13_Mantis sword
   m_TagString: EnemyBullet
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1409,25 +1409,27 @@ MonoBehaviour:
           rid: -2
         bulletMoveCtrls:
         - rid: 6567690352856924162
-        - rid: 7222866888704917517
+        - rid: 7222866957771735043
     - rid: 6567690352856924162
       type: {class: BulletMoveToLocalShot, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         bullet: {fileID: 0}
         timeStay: 0
-    - rid: 7222866888704917517
-      type: {class: BulletMoveToTarget, ns: SpaceShip.Core, asm: Assembly-CSharp}
+    - rid: 7222866957771735043
+      type: {class: BulletMoveThroughTarget, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         bullet: {fileID: 0}
         findTarget:
-          rid: 7222866888704917519
+          rid: 7222866957771735044
         easeMove: 0
-        durationMove: -1
+        durationMove: 0.5
         rotateSpeed: 30
-        endMoveRotation: {x: 0, y: 0, z: 180}
+        endMoveRotation: {x: 0, y: 0, z: 0}
         isLookAt: 1
         delayMoveTarget: 0
-    - rid: 7222866888704917519
+        continueOnArrived: 1
+        accelSpeed: 10
+    - rid: 7222866957771735044
       type: {class: FindPlayerTarget, ns: SpaceShip.Core, asm: Assembly-CSharp}
 --- !u!114 &6602652824191072602
 MonoBehaviour:
@@ -1472,14 +1474,14 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8951265816972286376}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 1, w: 0}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.7, y: 0.7, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 0.1, y: 0.1, z: 0.2}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 6341149824853838182}
   m_RootOrder: 0
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 180}
 --- !u!212 &7149702182591740439
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -1521,7 +1523,7 @@ SpriteRenderer:
   m_SortingLayerID: 1046660755
   m_SortingLayer: 3
   m_SortingOrder: 1
-  m_Sprite: {fileID: 21300000, guid: 40a2d1446ce30884399db626e851f83a, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 946bd38acaeb10b448bd9c2aeff8502a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
