@@ -30426,7 +30426,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &6126972474922661945
 Transform:
   m_ObjectHideFlags: 0
@@ -30478,6 +30478,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   parent: {fileID: 7399314385900516870}
   line: {fileID: 1296506458970704060}
+  verticalIndicator: 0
+  disableTween: 0
 --- !u!1 &6608905009359011212
 GameObject:
   m_ObjectHideFlags: 0
@@ -40701,8 +40703,16 @@ PrefabInstance:
       value: Assembly-CSharp SpaceShip.Core.SimpleSelectTarget
       objectReference: {fileID: 0}
     - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
+      propertyPath: managedReferences[7325098455527063557].bullet
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
       propertyPath: managedReferences[7325098455527063557].easeMove
       value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
+      propertyPath: managedReferences[7325098455527063557].isLookAt
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
       propertyPath: managedReferences[7325098455527063557].findTarget
@@ -40718,6 +40728,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
       propertyPath: managedReferences[7325098455527063557].durationMove
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
+      propertyPath: managedReferences[7325098455527063557].delayMoveTarget
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
@@ -40764,6 +40778,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   statSettings: {fileID: 0}
+  raiseEventEndLife: 1
   alignment:
     unityObjectReference: {fileID: 0}
   statModifiers:
