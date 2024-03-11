@@ -14,13 +14,15 @@ public class LineController : MonoBehaviour
     [SerializeField]
     private float fps = 30f;
 
+    [SerializeField] private float startWidth = 0.25f;
+    [SerializeField] private float endWidth = 0.25f;
     private float fpsCounter;
 
     private void Awake()
     {
         lineRenderer = GetComponent<LineRenderer>();
-        lineRenderer.startWidth = 0.15f;
-        lineRenderer.endWidth = 0.15f;
+        lineRenderer.startWidth = startWidth;
+        lineRenderer.endWidth = endWidth;
     }
 
     private void Update()
