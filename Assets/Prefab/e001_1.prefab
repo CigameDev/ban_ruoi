@@ -174,6 +174,7 @@ MonoBehaviour:
     stats: {fileID: 0}
     enemyType: 0
     enemyRank: 0
+  centerBody: {fileID: 0}
 --- !u!58 &1790484076489684074
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -224,6 +225,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   statSettings: {fileID: 11400000, guid: 13c5389d1d1efee42a9a6a2ec9e5d73a, type: 2}
+  raiseEventEndLife: 1
   alignment:
     unityObjectReference: {fileID: 0}
 --- !u!114 &5585774296785893104
@@ -398,6 +400,8 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
+  - {fileID: 2100000, guid: 9b241fc5926ee2042bd52546b42d7e7d, type: 2}
+  - {fileID: 2100000, guid: 9634af8a5d004254999555c0725e3e2b, type: 2}
   - {fileID: 2100000, guid: 9b241fc5926ee2042bd52546b42d7e7d, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
