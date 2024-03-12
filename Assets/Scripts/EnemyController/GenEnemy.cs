@@ -391,7 +391,16 @@ public class GenEnemy : MonoBehaviour
 					enemy._pathData = path.pathData;
 					enemy.enemyData = path.enemy;
 					enemy.UpdateHP(waveData.hpMul);
-					enemy.UpdateReduceDamage(waveData.reduceDmgMul);
+					float rdDmgChance = UnityEngine.Random.Range(0f, 1f); 
+					if(rdDmgChance<= waveData.reduceDmgMul)
+                    {
+						enemy.UpdateReduceDamage(1f);
+					}
+					else
+                    {
+						enemy.UpdateReduceDamage(0f);
+					}
+					//enemy.UpdateReduceDamage(waveData.reduceDmgMul);
 					enemy.UpdateDamage();
 					listEnemies.Add(enemy);
 					if (minionHp > 0) enemy.SetHPMax(minionHp);

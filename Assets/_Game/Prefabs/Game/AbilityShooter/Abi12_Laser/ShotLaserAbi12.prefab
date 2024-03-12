@@ -56,12 +56,12 @@ MonoBehaviour:
   _AtRandom: 0
   _ShotList:
   - _ShotObj: {fileID: 5291360153165694697}
-    _AfterDelay: 6
+    _AfterDelay: 4
     isEnable: 1
     contributeTimeShot: 0
     contributeTimeTotal: 0
   - _ShotObj: {fileID: 1597054111542804121}
-    _AfterDelay: 9
+    _AfterDelay: 6
     isEnable: 0
     contributeTimeShot: 0
     contributeTimeTotal: 0
@@ -479,6 +479,9 @@ MonoBehaviour:
     dmgMul: 0
     disable: 0
   aimingLine: {fileID: 0}
+  finishShotEvent:
+    m_PersistentCalls:
+      m_Calls: []
   bulletAlignShot: 0
   conditionShot:
     rid: -2
@@ -486,6 +489,9 @@ MonoBehaviour:
     rid: 6567690179441852417
   _Angle: 0
   _BetweenDelay: 0
+  delayFinishShot: 0
+  bulletBehavior:
+    rid: -2
   references:
     version: 2
     RefIds:
@@ -524,6 +530,7 @@ MonoBehaviour:
           - {x: -1, y: 0, z: 0}
           - {x: 1, y: 0, z: 0}
           lstRotation: []
+        random: 0
 --- !u!4 &8462494539623145088 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 418627565542902380, guid: a0fdbce59eec4a340acffb694bc59351, type: 3}
@@ -664,6 +671,9 @@ MonoBehaviour:
     dmgMul: 0
     disable: 0
   aimingLine: {fileID: 0}
+  finishShotEvent:
+    m_PersistentCalls:
+      m_Calls: []
   bulletAlignShot: 0
   conditionShot:
     rid: -2
@@ -671,6 +681,9 @@ MonoBehaviour:
     rid: 6567690179441852417
   _Angle: 0
   _BetweenDelay: 0
+  delayFinishShot: 0
+  bulletBehavior:
+    rid: -2
   references:
     version: 2
     RefIds:
@@ -709,6 +722,7 @@ MonoBehaviour:
           - {x: -1, y: 0, z: 0}
           - {x: 1, y: 0, z: 0}
           lstRotation: []
+        random: 0
 --- !u!4 &8735470390812916242 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 418627565542902380, guid: a0fdbce59eec4a340acffb694bc59351, type: 3}
