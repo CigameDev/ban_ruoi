@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: DeathCircleEvo1
   m_EditorClassIdentifier: 
   id: 3
-  imageSprite: {fileID: 21300000, guid: 0c3758bc5d0aa984b987497ebd3e65e5, type: 3}
+  imageSprite: {fileID: 21300000, guid: 9df025c77a1a69c45b7ecb74a745ca2e, type: 3}
   upgradeControllers:
   - rid: 5379551049294807042
   abilityName: DeathCircleEvo1
@@ -25,14 +25,20 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
     - rid: 5379551049294807042
       type: {class: AbilityUpgradeBulletBehavior, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         priority: 0
+        conditionUpgrade:
+          rid: -2
         bulletBehavior:
           rid: 5379551049294807043
+        filterShotCtrlAbility:
+          rid: -2
     - rid: 5379551049294807043
-      type: {class: BulletBehaviorAttachSubPart, ns: SpaceShip.Core , asm: Assembly-CSharp}
+      type: {class: BulletBehaviorAttachSubPart, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         autoDestroy: 1
         subPartPrefab: {fileID: 7462663806253160014, guid: 091740f3387545f4785514d3f1c61e40, type: 3}

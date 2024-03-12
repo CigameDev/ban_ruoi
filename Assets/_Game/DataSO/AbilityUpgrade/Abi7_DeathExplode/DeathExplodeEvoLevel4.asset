@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: DeathExplodeEvoLevel4
   m_EditorClassIdentifier: 
   id: 2
-  imageSprite: {fileID: 21300000, guid: 0c3758bc5d0aa984b987497ebd3e65e5, type: 3}
+  imageSprite: {fileID: 21300000, guid: 4d75b333738174b41b2f865879f9e466, type: 3}
   upgradeControllers:
   - rid: 3804253240495439894
   abilityName: DeathExplodeEvoLevel4
@@ -23,10 +23,14 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
     - rid: 3804253240495439894
       type: {class: AbilityUpgradeShotCtrlParam, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         priority: 0
+        conditionUpgrade:
+          rid: -2
         valueModified:
           priority: 0
           value: 0.5

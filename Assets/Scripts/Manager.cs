@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 using System;
 using System.Collections;
@@ -57,8 +57,6 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
 
     private List<AbilityItem> shooterAbilities = new();
 
-    private List<AbilityItem> specialAtilities = new();
-
     private List<AbilityItem> passiveAbilities = new();
 
     private List<AbilityItem> shooterAbiOwned = new();
@@ -99,7 +97,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
     public int levelUpNumb;
 
     private List<int> idsCache = new();//10 15 20
-    private List<int> idSpecial = new List<int> { 41,42 };
+    private List<int> idSpecial = new ();
 
     private void Awake()
     {
@@ -135,7 +133,8 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
             poolHighest = listAbilities.FindAll(a => a.piority == AbilityPiority.Highest);
             shooterAbilities = listAbilities.FindAll(a =>a.abilityTag == AbilityTags.Shooter);
             passiveAbilities = listAbilities.FindAll(a => a.abilityTag ==AbilityTags.Passive);
-            specialAtilities = listAbilities.FindAll(a=>a.abilityTag == AbilityTags.Special);//2 abiliti tang vang va tang mau
+            
+            idSpecial = listAbilities.Where(abi=>abi.abilityTag == AbilityTags.Special).Select(abi => abi.id).ToList();//id của heal va increasegold
 
         }
 
@@ -341,7 +340,6 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         
         int levelAbi = GetLevelAbility(abi);
 
-
         if (levelAbi < 5) return true;
         else if (levelAbi > 5) return false;
 
@@ -408,6 +406,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         if(abilitySelect == null) return 0;
         if(abilitySelect.abilityTag == AbilityTags.Shooter)
         {
+            Debug.Log(abilitySelect.GetUpgradeLevel() + " level");
             return abilitySelect.GetUpgradeLevel() + 1;
         }
         else
