@@ -94,6 +94,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
 
     public static Manager Instance { get; private set; }
     public int currentEnemyDie { get; internal set; }
+    public int levelUpNumb;
 
     private List<int> idsCache = new();//10 15 20
     private List<int> idSpecial = new ();
@@ -492,7 +493,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
                             threeAbilities.Add(ability);
                         }
 
-                        cacheAbilities.Add(ability.id);
+                        //cacheAbilities.Add(ability.id);
                     }
                 }
 
@@ -552,7 +553,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
        
         if (abilitySelect != null && IsAbilityUpgrade(ability.id))
         {
-            UpgradeAbility(abilitySelect);
+            UpgradeAbility(abilitySelect,string.Empty);
             return;
         }
 
@@ -638,7 +639,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         }
     }
 
-    public void UpgradeAbility(AbilityItem ability, string upgradeId = "")
+    public void UpgradeAbility(AbilityItem ability, string upgradeId)
     {
         int level = ability.GetUpgradeLevel();
         ApplyShooterEffect(ability, level, upgradeId);

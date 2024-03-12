@@ -6,43 +6,47 @@ using UnityEngine;
 namespace SpaceShip.Core
 {
 	
-	public class DealDamageAgent : MonoBehaviour,IBulletDealDamage, IDamager
+	public class DealDamageAgent : MonoBehaviour,IBulletDealDamage, IDamager,IBullet
 	{
 		public UbhBullet bullet;
-		
+		public DealDamageAgent damageAgent;
+
+
+		public IBullet ActualDamage => (IBullet)bullet ?? damageAgent;
 		private void OnTriggerEnter2D(Collider2D other)
 		{
 		}
 
 		public void HitTarget(IBulletTarget bulletTarget)
 		{
-			bullet.HitTarget(bulletTarget);
+			ActualDamage.HitTarget(bulletTarget);
 		}
 
-		public bool IsDmgOnImpact()
+		public bool IsDmgOnImpact(IBulletTarget bulletTarget)
 		{
-			return bullet.IsDmgOnImpact();
+			return ActualDamage.IsDmgOnImpact(bulletTarget);
 		}
 
 		public void HitTargetBefore(IBulletTarget bulletTarget)
 		{
-			bullet.HitTargetBefore(bulletTarget);
+			ActualDamage.HitTargetBefore(bulletTarget);
 		}
 
 		public bool IsCanHit(IBulletTarget bulletTarget)
 		{
-			return bullet.IsCanHit(bulletTarget);
+				return ActualDamage.IsCanHit(bulletTarget);
 		}
 
 		public void OnTriggerExit2D(Collider2D other)
 		{
-			bullet?.OnTriggerExit2D(other);
+			Debug.Log($"Damage Over Time OnTriggerExit2D {GetInstanceID()} {((MonoBehaviour)other.GetComponent<IBulletTarget>())?.GetInstanceID()} ");
+			ActualDamage?.OnTriggerExit2D(other);
 		}
 
     
 		public CharacterStatComponent GetOwner()
 		{
-			return bullet?.owner;
+			return ActualDamage?.GetOwner();
 		}
 
 		public void SetOwner(CharacterStatComponent characterStatComponent)
@@ -55,8 +59,19 @@ namespace SpaceShip.Core
 		}
 		public void Recycle(bool force)
 		{
-			bullet?.Recycle(force);
+			ActualDamage?.Recycle(force);
 		}
 	}
-	
+
+	public interface IBullet
+	{
+		void HitTarget(IBulletTarget bulletTarget);
+		bool IsDmgOnImpact(IBulletTarget bulletTarget);
+		void HitTargetBefore(IBulletTarget bulletTarget);
+		bool IsCanHit(IBulletTarget bulletTarget);
+		void OnTriggerExit2D(Collider2D other);
+		CharacterStatComponent GetOwner();
+
+		void Recycle(bool force);
+	}
 }

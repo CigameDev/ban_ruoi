@@ -28,18 +28,28 @@ public class LuckyWheelPanel : PopupBase
 
     private void Start()
     {
-        
+        btnSpin.interactable = false;
         btnSpin.onClick.AddListener(Spin);
         foreach(RewardItem item in luckyWheelItem_SO.listRewardItems)
         {
             maxRewardRate += item.rewardChance;
         }
         PreSpin();
+        btnSpin.interactable = true;
     }
 
     protected override void OnCompleteShow()
     {
         PreSpin();
+        btnSpin.interactable = true;
+    }
+
+    private void OnDisable()
+    {
+        foreach (LuckyWheelSlot slot in listSlots)
+        {
+            slot.ResetState();
+        }
     }
 
     private void PreSpin()
@@ -65,7 +75,7 @@ public class LuckyWheelPanel : PopupBase
                 break;
             }
         }
-
+        rewardSlots.Clear();
         GetRewardList(rewardNumb + 1);
         SetItems();
     }
@@ -73,7 +83,8 @@ public class LuckyWheelPanel : PopupBase
     private void Spin()
     {
         //ResetSlots();
-        Debug.Log(rewardSlots.Count);
+        btnSpin.interactable = false;
+        Debug.Log($"{rewardNumb} {rewardSlots.Count}");
         var startOffset = 1;
         if (rewardNumb == 2) startOffset = 3;
         for (var i = rewardNumb; i > -1; i--)

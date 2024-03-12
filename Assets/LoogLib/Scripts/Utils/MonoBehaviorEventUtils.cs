@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -12,7 +13,7 @@ public class MonoBehaviorEventUtils : MonoBehaviour
     public UnityEvent eventOnDestroy;
     public UnityEvent eventOnEnable;
     public UnityEvent eventOnDisable;
-
+    
     private void Awake()
     {
         eventOnAwake?.Invoke();   
@@ -45,6 +46,12 @@ public class MonoBehaviorEventUtils : MonoBehaviour
             Debug.Log($"MonoBehaviorEventUtils OnDisable {idDebug}");
         }
         eventOnDisable?.Invoke();   
+    }
+
+    [Button]
+    public void LogSth(string log)
+    {
+        Debug.Log("Mono Utils " + log);
     }
 
 }
