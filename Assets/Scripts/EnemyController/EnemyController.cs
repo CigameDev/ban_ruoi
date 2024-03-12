@@ -791,6 +791,13 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 		characterStats.RemoveBuff(damageReduceModifier);
 	}
 
+	public void RemoveBuffReduceDamage()
+	{
+		if(damageReduceModifier != null)
+		{
+			characterStats.RemoveBuff(damageReduceModifier);
+		}
+	}	
 	private void TweenChangeSpeedLoop(int index)
     {
 		if (listPointsLoop == null) return;
