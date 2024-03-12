@@ -130,6 +130,8 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 	private EnemyStates prevEnemyState;
 	private AttackPartern curAttackPartern;
 	private int lastPathIndex;
+
+	public bool isShielder;
 	private void Awake()
 	{
 		Vector3 vector = Camera.main.ScreenToWorldPoint(new Vector3(Screen.height, 0f, 0f));
