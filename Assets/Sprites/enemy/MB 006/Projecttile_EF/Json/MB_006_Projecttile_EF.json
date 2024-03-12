@@ -1,0 +1,1715 @@
+{
+"skeleton": {
+	"hash": "Ds3/bC0pWaU",
+	"spine": "4.1.24",
+	"x": -546.86,
+	"y": -963.84,
+	"width": 1093.72,
+	"height": 1927.68,
+	"images": "../Projecttile EF/Images/",
+	"audio": ""
+},
+"bones": [
+	{ "name": "root" },
+	{
+		"name": "BM_006",
+		"parent": "root",
+		"length": 149.2,
+		"rotation": 90,
+		"y": 167.2,
+		"scaleX": 1.2,
+		"scaleY": 1.2,
+		"color": "a20404ff"
+	},
+	{ "name": "XY_Skill_11", "parent": "root", "x": 1200 },
+	{ "name": "atk4_1", "parent": "XY_Skill_11", "length": 213.19 },
+	{ "name": "Indicator_L", "parent": "root", "x": 797.38, "y": 1.58 },
+	{ "name": "Indicator2", "parent": "Indicator_L", "length": 100.44, "rotation": -90 },
+	{ "name": "Indicator3", "parent": "Indicator_L", "length": 40, "rotation": -90, "y": 49.41, "color": "b13c3cff" },
+	{ "name": "Indicator_R", "parent": "root", "x": -848.82, "y": 1.58 },
+	{ "name": "Indicator5", "parent": "Indicator_R", "length": 100.44, "rotation": -90 },
+	{ "name": "Indicator6", "parent": "Indicator_R", "length": 40, "rotation": -90, "y": 49.41, "color": "b13c3cff" },
+	{ "name": "XY_Skill_12", "parent": "root", "x": 1200, "y": -100 },
+	{ "name": "XY_Skill_12A", "parent": "XY_Skill_12", "length": 194.95, "x": 0.14, "y": -0.15 },
+	{ "name": "XY_Skill_12B", "parent": "XY_Skill_12", "x": -50 },
+	{ "name": "XY_Skill_31", "parent": "root", "x": 1200, "y": -200 },
+	{ "name": "XY_Target", "parent": "XY_Skill_31", "y": -75, "color": "ed0000ff" },
+	{ "name": "XY_Skill_32", "parent": "XY_Skill_31", "length": 49.3, "rotation": -90, "x": -298.96 },
+	{ "name": "XY_Skill_33", "parent": "XY_Skill_31", "length": 49.3, "rotation": -90, "x": -151 },
+	{ "name": "XY_Skill_34", "parent": "XY_Skill_31", "length": 49.3, "rotation": -90, "x": -49.72 },
+	{ "name": "XY_Skill_35", "parent": "XY_Skill_31", "length": 49.3, "rotation": -90, "x": 50.81 },
+	{ "name": "XY_Skill_36", "parent": "XY_Skill_31", "length": 49.3, "rotation": -90, "x": 203.33 },
+	{ "name": "XY_Skill_37", "parent": "XY_Skill_31", "length": 49.3, "rotation": -90, "x": 351.28 }
+],
+"slots": [
+	{ "name": "Clip", "bone": "root" },
+	{ "name": "BG", "bone": "root" },
+	{ "name": "BM_006/Layer 2", "bone": "BM_006", "attachment": "BM_006/Layer 2" },
+	{ "name": "atk4_1", "bone": "atk4_1" },
+	{ "name": "Rectangle 1", "bone": "Indicator2", "color": "ef75758a" },
+	{ "name": "Rectangle 3", "bone": "Indicator5", "color": "ef75758a" },
+	{ "name": "Rectangle 2", "bone": "Indicator3", "color": "ef75758a", "blend": "additive" },
+	{ "name": "Rectangle 4", "bone": "Indicator6", "color": "ef75758a", "blend": "additive" },
+	{ "name": "BM_006/Comp 41", "bone": "XY_Skill_12A" },
+	{ "name": "BM_006/l1", "bone": "XY_Skill_12B", "blend": "additive" },
+	{ "name": "Polygon 2", "bone": "XY_Skill_32", "color": "2bfad6ff" },
+	{ "name": "Polygon 4", "bone": "XY_Skill_34", "color": "2bfad6ff" },
+	{ "name": "Polygon 6", "bone": "XY_Skill_36", "color": "2bfad6ff" },
+	{ "name": "Polygon 3", "bone": "XY_Skill_33", "color": "2bfad6ff" },
+	{ "name": "Polygon 5", "bone": "XY_Skill_35", "color": "2bfad6ff" },
+	{ "name": "Polygon 7", "bone": "XY_Skill_37", "color": "2bfad6ff" },
+	{ "name": "Ellipse 3", "bone": "XY_Target", "color": "ec7a7aff" },
+	{ "name": "Ellipse 1", "bone": "XY_Target", "color": "ffffffd0" }
+],
+"transform": [
+	{
+		"name": "XY_Target1",
+		"bones": [ "XY_Skill_32" ],
+		"target": "XY_Target",
+		"mixRotate": 0,
+		"mixX": 0,
+		"mixScaleX": 0,
+		"mixShearY": 0
+	},
+	{
+		"name": "XY_Target2",
+		"order": 1,
+		"bones": [ "XY_Skill_33" ],
+		"target": "XY_Target",
+		"mixRotate": 0,
+		"mixX": 0,
+		"mixScaleX": 0,
+		"mixShearY": 0
+	},
+	{
+		"name": "XY_Target3",
+		"order": 2,
+		"bones": [ "XY_Skill_34" ],
+		"target": "XY_Target",
+		"mixRotate": 0,
+		"mixX": 0,
+		"mixScaleX": 0,
+		"mixShearY": 0
+	},
+	{
+		"name": "XY_Target4",
+		"order": 3,
+		"bones": [ "XY_Skill_35" ],
+		"target": "XY_Target",
+		"mixRotate": 0,
+		"mixX": 0,
+		"mixScaleX": 0,
+		"mixShearY": 0
+	},
+	{
+		"name": "XY_Target5",
+		"order": 4,
+		"bones": [ "XY_Skill_36" ],
+		"target": "XY_Target",
+		"mixRotate": 0,
+		"mixX": 0,
+		"mixScaleX": 0,
+		"mixShearY": 0
+	},
+	{
+		"name": "XY_Target6",
+		"order": 5,
+		"bones": [ "XY_Skill_37" ],
+		"target": "XY_Target",
+		"mixRotate": 0,
+		"mixX": 0,
+		"mixScaleX": 0,
+		"mixShearY": 0
+	}
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"atk4_1": {
+				"atk4_0": { "x": -109.49, "y": -17.61, "width": 293, "height": 317 },
+				"atk4_1": { "x": 10.55, "y": -17.61, "width": 498, "height": 386 },
+				"atk4_2": { "x": 23.49, "y": -17.61, "width": 472, "height": 386 },
+				"atk4_3": { "x": 50.24, "y": -17.61, "width": 418, "height": 386 },
+				"atk4_4": { "x": 49.38, "y": -17.61, "width": 418, "height": 386 }
+			},
+			"BM_006/Comp 41": {
+				"BM_006/Comp 41": {
+					"type": "mesh",
+					"uvs": [ 1, 0.79235, 1, 1, 0, 1, 0, 0.78995, 0, 0, 1, 0 ],
+					"triangles": [ 3, 4, 5, 3, 5, 0, 2, 3, 0, 2, 0, 1 ],
+					"vertices": [ 50.74, -208.26, -32.32, -208.26, -32.32, 191.74, 51.7, 191.74, 367.68, 191.74, 367.68, -208.26 ],
+					"hull": 6,
+					"edges": [ 2, 4, 8, 10, 4, 6, 6, 8, 2, 0, 0, 10, 6, 0 ],
+					"width": 400,
+					"height": 400
+				},
+				"BM_006/Comp 42": {
+					"type": "mesh",
+					"uvs": [ 1, 0.79235, 1, 1, 0, 1, 0, 0.78995, 0, 0, 1, 0 ],
+					"triangles": [ 3, 4, 5, 3, 5, 0, 2, 3, 0, 2, 0, 1 ],
+					"vertices": [ 50.74, -208.26, -32.32, -208.26, -32.32, 191.74, 51.7, 191.74, 367.68, 191.74, 367.68, -208.26 ],
+					"hull": 6,
+					"edges": [ 2, 4, 8, 10, 4, 6, 6, 8, 2, 0, 0, 10, 6, 0 ],
+					"width": 400,
+					"height": 400
+				},
+				"BM_006/Comp 43": {
+					"type": "mesh",
+					"uvs": [ 1, 0.79235, 1, 1, 0, 1, 0, 0.78995, 0, 0, 1, 0 ],
+					"triangles": [ 3, 4, 5, 3, 5, 0, 2, 3, 0, 2, 0, 1 ],
+					"vertices": [ 50.74, -208.26, -32.32, -208.26, -32.32, 191.74, 51.7, 191.74, 367.68, 191.74, 367.68, -208.26 ],
+					"hull": 6,
+					"edges": [ 2, 4, 8, 10, 4, 6, 6, 8, 2, 0, 0, 10, 6, 0 ],
+					"width": 400,
+					"height": 400
+				},
+				"BM_006/Comp 44": {
+					"type": "mesh",
+					"uvs": [ 1, 0.79235, 1, 1, 0, 1, 0, 0.78995, 0, 0, 1, 0 ],
+					"triangles": [ 3, 4, 5, 3, 5, 0, 2, 3, 0, 2, 0, 1 ],
+					"vertices": [ 50.74, -208.26, -32.32, -208.26, -32.32, 191.74, 51.7, 191.74, 367.68, 191.74, 367.68, -208.26 ],
+					"hull": 6,
+					"edges": [ 2, 4, 8, 10, 4, 6, 6, 8, 2, 0, 0, 10, 6, 0 ],
+					"width": 400,
+					"height": 400
+				}
+			},
+			"BM_006/l1": {
+				"BM_006/l1": { "x": 206.14, "y": 5.44, "rotation": -90, "width": 141, "height": 571 },
+				"BM_006/l2": { "x": 206.14, "y": 5.44, "rotation": -90, "width": 141, "height": 571 },
+				"BM_006/l3": { "x": 206.14, "y": 5.44, "rotation": -90, "width": 141, "height": 571 },
+				"BM_006/l4": { "x": 206.14, "y": 5.44, "rotation": -90, "width": 141, "height": 571 }
+			},
+			"BM_006/Layer 2": {
+				"BM_006/Layer 2": {
+					"x": 284.32,
+					"y": -16.89,
+					"scaleX": 4,
+					"scaleY": 4,
+					"rotation": -90,
+					"width": 156,
+					"height": 163
+				},
+				"BM_006/Layer 3": {
+					"x": 168.9,
+					"y": 8.45,
+					"scaleX": 4,
+					"scaleY": 4,
+					"rotation": -90,
+					"width": 172,
+					"height": 216
+				},
+				"BM_006/Layer 4": {
+					"x": 59.12,
+					"y": -16.89,
+					"scaleX": 4,
+					"scaleY": 4,
+					"rotation": -90,
+					"width": 191,
+					"height": 274
+				},
+				"BM_006/Layer 5": {
+					"x": 284.32,
+					"y": -16.89,
+					"scaleX": 4,
+					"scaleY": 4,
+					"rotation": -90,
+					"width": 180,
+					"height": 163
+				},
+				"BM_006/Layer 6": {
+					"x": 157.64,
+					"y": 14.07,
+					"scaleX": 4,
+					"scaleY": 4,
+					"rotation": -90,
+					"width": 171,
+					"height": 181
+				},
+				"BM_006/Layer 7": {
+					"x": 149.2,
+					"y": 8.45,
+					"scaleX": 4,
+					"scaleY": 4,
+					"rotation": -90,
+					"width": 196,
+					"height": 217
+				},
+				"BM_006/Layer 8": {
+					"x": 253.35,
+					"y": 42.22,
+					"scaleX": 4,
+					"scaleY": 4,
+					"rotation": -90,
+					"width": 213,
+					"height": 159
+				},
+				"BM_006/Layer 9": {
+					"x": 73.19,
+					"y": 2.81,
+					"scaleX": 4,
+					"scaleY": 4,
+					"rotation": -90,
+					"width": 207,
+					"height": 208
+				},
+				"BM_006/Layer 10": {
+					"x": 210.04,
+					"y": 19.14,
+					"scaleX": 4,
+					"scaleY": 4,
+					"rotation": -90,
+					"width": 247,
+					"height": 292
+				},
+				"BM_006/Layer 11": {
+					"path": "BM_006/Layer 10",
+					"x": 944.98,
+					"y": -16.89,
+					"scaleX": 4,
+					"scaleY": 4,
+					"rotation": -90,
+					"width": 247,
+					"height": 292
+				}
+			},
+			"Clip": {
+				"Clip": {
+					"type": "clipping",
+					"end": "Clip",
+					"vertexCount": 4,
+					"vertices": [ -531.19, 965.07, -544.05, -953.8, 529.49, -966.66, 545.56, 952.22 ],
+					"color": "ce3a3aff"
+				}
+			},
+			"Ellipse 1": {
+				"Ellipse 1": { "scaleX": 0.1192, "scaleY": 0.1192, "width": 650, "height": 650 }
+			},
+			"Ellipse 3": {
+				"Ellipse 3": {
+					"type": "mesh",
+					"uvs": [ 1, 1, 0, 1, 0, 0, 1, 0 ],
+					"triangles": [ 1, 2, 3, 1, 3, 0 ],
+					"vertices": [ 41.85, -41.85, -41.85, -41.85, -41.85, 41.85, 41.85, 41.85 ],
+					"hull": 4,
+					"edges": [ 0, 2, 2, 4, 4, 6, 0, 6 ],
+					"width": 837,
+					"height": 837
+				}
+			},
+			"Polygon 2": {
+				"Polygon 2": { "x": 39.4, "scaleX": 0.1, "scaleY": 0.1, "rotation": -90, "width": 339, "height": 964 },
+				"Rectangle 1": { "scaleX": 0.1144, "rotation": 90, "width": 210, "height": 1130 },
+				"Rectangle 11": { "scaleX": 0.1144, "rotation": 90, "width": 210, "height": 1130 }
+			},
+			"Polygon 3": {
+				"Polygon 2": { "x": 39.4, "scaleX": 0.1, "scaleY": 0.1, "rotation": -90, "width": 339, "height": 964 },
+				"Rectangle 1": { "scaleX": 0.1144, "rotation": 90, "width": 210, "height": 1130 },
+				"Rectangle 11": { "scaleX": 0.1144, "rotation": 90, "width": 210, "height": 1130 }
+			},
+			"Polygon 4": {
+				"Polygon 2": { "x": 39.4, "scaleX": 0.1, "scaleY": 0.1, "rotation": -90, "width": 339, "height": 964 },
+				"Rectangle 1": { "scaleX": 0.1144, "rotation": 90, "width": 210, "height": 1130 },
+				"Rectangle 11": { "scaleX": 0.1144, "rotation": 90, "width": 210, "height": 1130 }
+			},
+			"Polygon 5": {
+				"Polygon 2": { "x": 39.4, "scaleX": 0.1, "scaleY": 0.1, "rotation": -90, "width": 339, "height": 964 },
+				"Rectangle 1": { "scaleX": 0.1144, "rotation": 90, "width": 210, "height": 1130 },
+				"Rectangle 11": { "scaleX": 0.1144, "rotation": 90, "width": 210, "height": 1130 }
+			},
+			"Polygon 6": {
+				"Polygon 2": { "x": 39.4, "scaleX": 0.1, "scaleY": 0.1, "rotation": -90, "width": 339, "height": 964 },
+				"Rectangle 1": { "scaleX": 0.1144, "rotation": 90, "width": 210, "height": 1130 },
+				"Rectangle 11": { "scaleX": 0.1144, "rotation": 90, "width": 210, "height": 1130 }
+			},
+			"Polygon 7": {
+				"Polygon 2": { "x": 39.4, "scaleX": 0.1, "scaleY": 0.1, "rotation": -90, "width": 339, "height": 964 },
+				"Rectangle 1": { "scaleX": 0.1144, "rotation": 90, "width": 210, "height": 1130 },
+				"Rectangle 11": { "scaleX": 0.1144, "rotation": 90, "width": 210, "height": 1130 }
+			},
+			"Rectangle 1": {
+				"Rectangle 1": { "rotation": 90, "width": 210, "height": 1130 },
+				"Rectangle 11": { "rotation": 90, "width": 210, "height": 1130 }
+			},
+			"Rectangle 2": {
+				"Rectangle 1": { "scaleY": 0.08, "rotation": 90, "width": 210, "height": 1130 },
+				"Rectangle 11": { "scaleY": 0.08, "rotation": 90, "width": 210, "height": 1130 }
+			},
+			"Rectangle 3": {
+				"Rectangle 1": { "rotation": 90, "width": 210, "height": 1130 },
+				"Rectangle 11": { "rotation": 90, "width": 210, "height": 1130 }
+			},
+			"Rectangle 4": {
+				"Rectangle 1": { "scaleY": 0.08, "rotation": 90, "width": 210, "height": 1130 },
+				"Rectangle 11": { "scaleY": 0.08, "rotation": 90, "width": 210, "height": 1130 }
+			}
+		}
+	}
+],
+"animations": {
+	"Skill_11_Action_Razor blade": {
+		"slots": {
+			"atk4_1": {
+				"attachment": [
+					{ "time": 1.0333, "name": "atk4_0" },
+					{ "time": 1.1, "name": "atk4_1" },
+					{ "time": 1.1667, "name": "atk4_2" },
+					{ "time": 1.2333, "name": "atk4_3" },
+					{ "time": 1.2667, "name": "atk4_4" },
+					{ "time": 1.3333 }
+				]
+			},
+			"BM_006/Layer 2": {
+				"attachment": [
+					{ "time": 1.0667, "name": "BM_006/Layer 3" },
+					{ "time": 1.3, "name": "BM_006/Layer 2" }
+				]
+			},
+			"Clip": {
+				"attachment": [
+					{ "name": "Clip" }
+				]
+			},
+			"Rectangle 1": {
+				"rgba": [
+					{ "color": "ef757511" },
+					{ "time": 0.1333, "color": "ef75758a", "curve": "stepped" },
+					{ "time": 0.8, "color": "ef75758a" },
+					{ "time": 0.9333, "color": "ef757500" }
+				],
+				"attachment": [
+					{ "name": "Rectangle 1" }
+				]
+			},
+			"Rectangle 2": {
+				"attachment": [
+					{ "time": 0.1333, "name": "Rectangle 11" },
+					{ "time": 0.4667 },
+					{ "time": 0.5333, "name": "Rectangle 11" },
+					{ "time": 0.8 }
+				]
+			}
+		},
+		"bones": {
+			"BM_006": {
+				"rotate": [
+					{ "time": 0.5333 },
+					{ "time": 1, "value": -6.87 },
+					{ "time": 1.0667, "value": 23.75 },
+					{ "time": 1.1, "value": 30.98 },
+					{ "time": 1.2333, "value": 27.34 },
+					{ "time": 1.3, "value": 15.54 },
+					{ "time": 1.3667, "value": 9.66 },
+					{ "time": 1.7 }
+				],
+				"translate": [
+					{ "time": 0.5333 },
+					{ "time": 1, "y": 11.99 },
+					{ "time": 1.0333, "x": -142.91, "y": -427.44 },
+					{ "time": 1.0667, "y": -402.4 },
+					{
+						"time": 1.1,
+						"x": 211.54,
+						"y": -599,
+						"curve": [ 1.167, 281.54, 1.279, 405.37, 1.196, -778.01, 1.255, -729.61 ]
+					},
+					{ "time": 1.3, "x": 421.54, "y": -671 },
+					{ "time": 1.7 }
+				],
+				"scale": [
+					{ "time": 0.5333 },
+					{ "time": 1, "x": 1.163 },
+					{ "time": 1.0333, "x": 1.643 },
+					{ "time": 1.0667, "x": 1.163 },
+					{ "time": 1.7 }
+				]
+			},
+			"atk4_1": {
+				"rotate": [
+					{ "time": 1.0333, "value": -85.96, "curve": "stepped" },
+					{ "time": 1.1, "value": -55.75 }
+				],
+				"translate": [
+					{ "time": 1.0333, "x": 124.42, "y": 170.93, "curve": "stepped" },
+					{ "time": 1.1, "x": 148.42, "y": 8.93 }
+				],
+				"scale": [
+					{ "time": 1.0333, "x": 3.449, "y": 4.336, "curve": "stepped" },
+					{ "time": 1.1, "x": 3.449, "y": 3.322 }
+				],
+				"shear": [
+					{ "time": 1.0333, "x": 42.21, "y": -17.51, "curve": "stepped" },
+					{ "time": 1.1, "x": 0.43, "y": -43.66 }
+				]
+			},
+			"root": {
+				"translate": [
+					{ "time": 2.6667 }
+				]
+			},
+			"XY_Skill_11": {
+				"translate": [
+					{ "time": 1.0333, "x": -1201.27, "y": -247.26 }
+				]
+			},
+			"Indicator2": {
+				"scale": [
+					{ "y": 0.018 },
+					{ "time": 0.0667, "y": 1.231 },
+					{ "time": 0.1333, "y": 0.887 },
+					{ "time": 0.2, "y": 1.18 }
+				]
+			},
+			"Indicator_L": {
+				"rotate": [
+					{ "value": 46.11 }
+				],
+				"translate": [
+					{ "x": -922.5, "y": -321.87 }
+				],
+				"scale": [
+					{ "x": 1.795, "y": 1.795 }
+				]
+			},
+			"Indicator3": {
+				"translate": [
+					{ "time": 0.1333, "y": 470.56 },
+					{ "time": 0.4667, "y": -525.16, "curve": "stepped" },
+					{ "time": 0.5333, "y": 470.56 },
+					{ "time": 0.8, "y": -525.16 }
+				],
+				"scale": [
+					{ "time": 0.1333, "x": 1.223, "y": 0.899 },
+					{ "time": 0.4667, "x": 23.222, "y": 1.008, "curve": "stepped" },
+					{ "time": 0.5333, "x": 1.223, "y": 0.899 },
+					{ "time": 0.8, "x": 23.222, "y": 1.008 }
+				]
+			}
+		}
+	},
+	"Skill_12_Thunder call": {
+		"slots": {
+			"BM_006/Comp 41": {
+				"rgba": [
+					{ "time": 1.0667, "color": "ffffffff" },
+					{ "time": 1.1333, "color": "ffffffe5" },
+					{ "time": 2.0667, "color": "ffffffff" },
+					{ "time": 2.1333, "color": "ffffffe5" },
+					{ "time": 3.0667, "color": "ffffffff" },
+					{ "time": 3.1333, "color": "ffffffe5" }
+				],
+				"attachment": [
+					{ "time": 1, "name": "BM_006/Comp 41" },
+					{ "time": 1.0667, "name": "BM_006/Comp 42" },
+					{ "time": 1.8667, "name": "BM_006/Comp 44" },
+					{ "time": 1.9333 },
+					{ "time": 2, "name": "BM_006/Comp 41" },
+					{ "time": 2.0667, "name": "BM_006/Comp 42" },
+					{ "time": 2.8667, "name": "BM_006/Comp 44" },
+					{ "time": 2.9333 },
+					{ "time": 3, "name": "BM_006/Comp 41" },
+					{ "time": 3.0667, "name": "BM_006/Comp 42" },
+					{ "time": 3.8667, "name": "BM_006/Comp 44" },
+					{ "time": 3.9333 }
+				]
+			},
+			"BM_006/l1": {
+				"attachment": [
+					{ "time": 1.0667, "name": "BM_006/l1" },
+					{ "time": 1.1333, "name": "BM_006/l2" },
+					{ "time": 1.2667, "name": "BM_006/l3" },
+					{ "time": 1.3333, "name": "BM_006/l4" },
+					{ "time": 1.4, "name": "BM_006/l2" },
+					{ "time": 1.5333, "name": "BM_006/l3" },
+					{ "time": 1.6, "name": "BM_006/l4" },
+					{ "time": 1.7333, "name": "BM_006/l2" },
+					{ "time": 1.8, "name": "BM_006/l4" },
+					{ "time": 1.8667, "name": "BM_006/l3" },
+					{ "time": 1.9333 },
+					{ "time": 2.0667, "name": "BM_006/l1" },
+					{ "time": 2.1333, "name": "BM_006/l2" },
+					{ "time": 2.2667, "name": "BM_006/l3" },
+					{ "time": 2.3333, "name": "BM_006/l4" },
+					{ "time": 2.4, "name": "BM_006/l2" },
+					{ "time": 2.5333, "name": "BM_006/l3" },
+					{ "time": 2.6, "name": "BM_006/l4" },
+					{ "time": 2.7333, "name": "BM_006/l2" },
+					{ "time": 2.8, "name": "BM_006/l4" },
+					{ "time": 2.8667, "name": "BM_006/l3" },
+					{ "time": 2.9333 },
+					{ "time": 3.0667, "name": "BM_006/l1" },
+					{ "time": 3.1333, "name": "BM_006/l2" },
+					{ "time": 3.2667, "name": "BM_006/l3" },
+					{ "time": 3.3333, "name": "BM_006/l4" },
+					{ "time": 3.4, "name": "BM_006/l2" },
+					{ "time": 3.5333, "name": "BM_006/l3" },
+					{ "time": 3.6, "name": "BM_006/l4" },
+					{ "time": 3.7333, "name": "BM_006/l2" },
+					{ "time": 3.8, "name": "BM_006/l4" },
+					{ "time": 3.8667, "name": "BM_006/l3" },
+					{ "time": 3.9333 }
+				]
+			},
+			"Clip": {
+				"attachment": [
+					{ "name": "Clip" }
+				]
+			},
+			"Rectangle 1": {
+				"rgba": [
+					{ "color": "ef757511" },
+					{ "time": 0.1333, "color": "ef75758a", "curve": "stepped" },
+					{ "time": 0.9333, "color": "ef75758a" },
+					{ "time": 1.1333, "color": "ef757500", "curve": "stepped" },
+					{ "time": 2, "color": "ef757511" },
+					{ "time": 2.1333, "color": "ef75758a", "curve": "stepped" },
+					{ "time": 2.9333, "color": "ef75758a" },
+					{ "time": 3.1333, "color": "ef757500" }
+				],
+				"attachment": [
+					{ "name": "Rectangle 1" }
+				]
+			},
+			"Rectangle 2": {
+				"rgba": [
+					{ "time": 0.4, "color": "ef75758a" },
+					{ "time": 0.6, "color": "ef757500" },
+					{ "time": 0.6667, "color": "ef75758a", "curve": "stepped" },
+					{ "time": 0.8667, "color": "ef75758a" },
+					{ "time": 1.0667, "color": "ef757500" },
+					{ "time": 2.4, "color": "ef75758a" },
+					{ "time": 2.6, "color": "ef757500" },
+					{ "time": 2.6667, "color": "ef75758a", "curve": "stepped" },
+					{ "time": 2.8667, "color": "ef75758a" },
+					{ "time": 3.0667, "color": "ef757500" }
+				],
+				"attachment": [
+					{ "time": 0.1333, "name": "Rectangle 11" },
+					{ "time": 0.6 },
+					{ "time": 0.6667, "name": "Rectangle 11" },
+					{ "time": 1.0667 },
+					{ "time": 2.1333, "name": "Rectangle 11" },
+					{ "time": 2.6 },
+					{ "time": 2.6667, "name": "Rectangle 11" },
+					{ "time": 3.0667 }
+				]
+			},
+			"Rectangle 3": {
+				"rgba": [
+					{ "time": 1, "color": "ef75752e" },
+					{ "time": 1.1333, "color": "ef75758b", "curve": "stepped" },
+					{ "time": 1.9333, "color": "ef75758b" },
+					{ "time": 2.0667, "color": "ef757500" }
+				],
+				"attachment": [
+					{ "time": 1, "name": "Rectangle 1" }
+				]
+			},
+			"Rectangle 4": {
+				"rgba": [
+					{ "time": 1.4, "color": "ef75758a" },
+					{ "time": 1.6, "color": "ef757500" },
+					{ "time": 1.6667, "color": "ef75758a", "curve": "stepped" },
+					{ "time": 1.9333, "color": "ef75758a" },
+					{ "time": 2.1333, "color": "ef757500" }
+				],
+				"attachment": [
+					{ "time": 1.1333, "name": "Rectangle 11" },
+					{ "time": 1.6 },
+					{ "time": 1.6667, "name": "Rectangle 11" },
+					{ "time": 2.1333 }
+				]
+			}
+		},
+		"bones": {
+			"Indicator2": {
+				"scale": [
+					{ "y": 0.018 },
+					{ "time": 0.0667, "y": 1.231 },
+					{ "time": 0.1333, "y": 0.887 },
+					{ "time": 0.2, "curve": "stepped" },
+					{ "time": 1.1333 },
+					{ "time": 2, "y": 0.018 },
+					{ "time": 2.0667, "y": 1.231 },
+					{ "time": 2.1333, "y": 0.887 },
+					{ "time": 2.2, "y": 1.18 }
+				]
+			},
+			"Indicator3": {
+				"translate": [
+					{},
+					{ "time": 0.1333, "y": 470.56 },
+					{ "time": 0.4667, "y": -525.16, "curve": "stepped" },
+					{ "time": 0.6667, "y": 470.56 },
+					{ "time": 0.9333, "y": -525.16, "curve": "stepped" },
+					{ "time": 1.1333, "y": -525.16, "curve": "stepped" },
+					{ "time": 2 },
+					{ "time": 2.1333, "y": 470.56 },
+					{ "time": 2.4667, "y": -525.16, "curve": "stepped" },
+					{ "time": 2.6667, "y": 470.56 },
+					{ "time": 2.9333, "y": -525.16 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.1333, "x": 1.223, "y": 0.899 },
+					{ "time": 0.4667, "x": 23.222, "y": 1.008, "curve": "stepped" },
+					{ "time": 0.6667, "x": 1.223, "y": 0.899 },
+					{ "time": 0.9333, "x": 23.222, "y": 1.008, "curve": "stepped" },
+					{ "time": 1.1333, "x": 23.222, "y": 1.008, "curve": "stepped" },
+					{ "time": 2 },
+					{ "time": 2.1333, "x": 1.223, "y": 0.899 },
+					{ "time": 2.4667, "x": 23.222, "y": 1.008, "curve": "stepped" },
+					{ "time": 2.6667, "x": 1.223, "y": 0.899 },
+					{ "time": 2.9333, "x": 23.222, "y": 1.008 }
+				]
+			},
+			"Indicator_L": {
+				"translate": [
+					{ "x": -1080.9, "curve": "stepped" },
+					{ "time": 1.1333, "x": -1080.9, "curve": "stepped" },
+					{ "time": 2, "x": -804.37 }
+				],
+				"scale": [
+					{ "x": 2, "y": 2 }
+				]
+			},
+			"XY_Skill_12": {
+				"rotate": [
+					{ "time": 1, "value": -90 }
+				],
+				"translate": [
+					{ "time": 1, "x": -1496.23, "y": 1150.47, "curve": "stepped" },
+					{ "time": 1.9333, "x": -1496.23, "y": 1150.47, "curve": "stepped" },
+					{ "time": 2, "x": -877.7, "y": 1150.47, "curve": "stepped" },
+					{ "time": 2.9333, "x": -877.7, "y": 1150.47, "curve": "stepped" },
+					{ "time": 3, "x": -1219.7, "y": 1150.47 }
+				],
+				"scale": [
+					{ "time": 1, "x": 5, "y": 5 }
+				]
+			},
+			"XY_Skill_12A": {
+				"translate": [
+					{ "time": 1, "x": -27.6 },
+					{ "time": 1.1333, "x": -96, "curve": "stepped" },
+					{ "time": 1.9333, "x": -96, "curve": "stepped" },
+					{ "time": 2, "x": -27.6 },
+					{ "time": 2.1333, "x": -96, "curve": "stepped" },
+					{ "time": 2.9333, "x": -96, "curve": "stepped" },
+					{ "time": 3, "x": -27.6 },
+					{ "time": 3.1333, "x": -96 }
+				],
+				"scale": [
+					{ "time": 1, "x": 0.73 },
+					{ "time": 1.1333, "x": 1.037, "y": 2.14, "curve": "stepped" },
+					{ "time": 1.9333, "x": 1.037, "y": 2.14, "curve": "stepped" },
+					{ "time": 2, "x": 0.73 },
+					{ "time": 2.1333, "x": 1.037, "y": 2.14, "curve": "stepped" },
+					{ "time": 2.9333, "x": 1.037, "y": 2.14, "curve": "stepped" },
+					{ "time": 3, "x": 0.73 },
+					{ "time": 3.1333, "x": 1.037, "y": 2.14 }
+				]
+			},
+			"XY_Skill_12B": {
+				"scale": [
+					{ "time": 1 },
+					{ "time": 1.0667, "x": 1.448, "y": 1.686 },
+					{ "time": 1.2667, "x": 1.448, "y": 1.709, "curve": "stepped" },
+					{ "time": 1.4, "x": 1.448, "y": -1.004, "curve": "stepped" },
+					{ "time": 1.5333, "x": 1.448, "y": 1.557, "curve": "stepped" },
+					{ "time": 1.6667, "x": 1.448, "y": -1.086, "curve": "stepped" },
+					{ "time": 1.7333, "x": 1.448, "y": 1.355 },
+					{ "time": 1.8667, "x": 1.448, "y": -0.034, "curve": "stepped" },
+					{ "time": 1.9333, "x": 1.448, "y": -0.034, "curve": "stepped" },
+					{ "time": 2 },
+					{ "time": 2.0667, "x": 1.448, "y": 1.686 },
+					{ "time": 2.2667, "x": 1.448, "y": 1.709, "curve": "stepped" },
+					{ "time": 2.4, "x": 1.448, "y": -1.004, "curve": "stepped" },
+					{ "time": 2.5333, "x": 1.448, "y": 1.557, "curve": "stepped" },
+					{ "time": 2.6667, "x": 1.448, "y": -1.086, "curve": "stepped" },
+					{ "time": 2.7333, "x": 1.448, "y": 1.355 },
+					{ "time": 2.8667, "x": 1.448, "y": -0.034, "curve": "stepped" },
+					{ "time": 2.9333, "x": 1.448, "y": -0.034, "curve": "stepped" },
+					{ "time": 3 },
+					{ "time": 3.0667, "x": 1.448, "y": 1.686 },
+					{ "time": 3.2667, "x": 1.448, "y": 1.709, "curve": "stepped" },
+					{ "time": 3.4, "x": 1.448, "y": -1.004, "curve": "stepped" },
+					{ "time": 3.5333, "x": 1.448, "y": 1.557, "curve": "stepped" },
+					{ "time": 3.6667, "x": 1.448, "y": -1.086, "curve": "stepped" },
+					{ "time": 3.7333, "x": 1.448, "y": 1.355 },
+					{ "time": 3.8667, "x": 1.448, "y": -0.034 }
+				]
+			},
+			"Indicator_R": {
+				"translate": [
+					{ "time": 1, "x": 1163.18 }
+				],
+				"scale": [
+					{ "time": 1, "x": 2, "y": 2 }
+				]
+			},
+			"Indicator5": {
+				"scale": [
+					{ "time": 1, "y": 0.011 },
+					{ "time": 1.0667, "y": 1.232 },
+					{ "time": 1.1333, "y": 0.885 },
+					{ "time": 1.2 }
+				]
+			},
+			"Indicator6": {
+				"translate": [
+					{ "time": 1.1333, "y": 492.8 },
+					{ "time": 1.4667, "y": -518.2, "curve": "stepped" },
+					{ "time": 1.6667, "y": 492.8 },
+					{ "time": 2, "y": -518.2 }
+				],
+				"scale": [
+					{ "time": 1.1333, "y": 0.889 },
+					{ "time": 1.4667, "x": 23, "y": 1.049, "curve": "stepped" },
+					{ "time": 1.6667, "y": 0.889 },
+					{ "time": 2, "x": 23, "y": 1.049 }
+				]
+			}
+		},
+		"attachments": {
+			"default": {
+				"BM_006/Comp 41": {
+					"BM_006/Comp 41": {
+						"deform": [
+							{
+								"time": 1.0667,
+								"offset": 8,
+								"vertices": [ 179.06714, 2.6E-4, 179.06714 ]
+							}
+						]
+					},
+					"BM_006/Comp 42": {
+						"deform": [
+							{ "time": 1.0667 },
+							{
+								"time": 1.1333,
+								"offset": 8,
+								"vertices": [ 395.91824, 3.7E-4, 395.91824 ],
+								"curve": "stepped"
+							},
+							{
+								"time": 1.7333,
+								"offset": 8,
+								"vertices": [ 395.91824, 3.7E-4, 395.91824 ]
+							},
+							{
+								"time": 1.8667,
+								"offset": 1,
+								"vertices": [ 146.91635, 0, 146.91635, -3.0E-5, -146.91608, -3.0E-5, -146.91608, 395.91824, -146.91595, 395.91824, 146.91644 ]
+							},
+							{ "time": 2.0667 },
+							{
+								"time": 2.1333,
+								"offset": 8,
+								"vertices": [ 395.91824, 3.7E-4, 395.91824 ],
+								"curve": "stepped"
+							},
+							{
+								"time": 2.7333,
+								"offset": 8,
+								"vertices": [ 395.91824, 3.7E-4, 395.91824 ]
+							},
+							{
+								"time": 2.8667,
+								"offset": 1,
+								"vertices": [ 146.91635, 0, 146.91635, -3.0E-5, -146.91608, -3.0E-5, -146.91608, 395.91824, -146.91595, 395.91824, 146.91644 ]
+							},
+							{ "time": 3.0667 },
+							{
+								"time": 3.1333,
+								"offset": 8,
+								"vertices": [ 395.91824, 3.7E-4, 395.91824 ],
+								"curve": "stepped"
+							},
+							{
+								"time": 3.7333,
+								"offset": 8,
+								"vertices": [ 395.91824, 3.7E-4, 395.91824 ]
+							},
+							{
+								"time": 3.8667,
+								"offset": 1,
+								"vertices": [ 146.91635, 0, 146.91635, -3.0E-5, -146.91608, -3.0E-5, -146.91608, 395.91824, -146.91595, 395.91824, 146.91644 ]
+							}
+						]
+					},
+					"BM_006/Comp 44": {
+						"deform": [
+							{
+								"time": 1.7333,
+								"offset": 8,
+								"vertices": [ 227.91064, 0, 227.91064 ]
+							}
+						]
+					}
+				}
+			}
+		}
+	},
+	"Skill_13_Mantis sword": {
+		"slots": {
+			"Ellipse 1": {
+				"rgba": [
+					{ "color": "ffffffd0" },
+					{ "time": 0.1333, "color": "f7a1a1ff" },
+					{ "time": 0.2667, "color": "f5f5f5ff" },
+					{ "time": 0.4, "color": "e46565ff" },
+					{ "time": 0.5333, "color": "f0e6e6ff" }
+				],
+				"attachment": [
+					{ "name": "Ellipse 1" }
+				]
+			},
+			"Ellipse 3": {
+				"rgba": [
+					{ "time": 0.0667, "color": "ec7a7aff" },
+					{ "time": 0.2667, "color": "ec7a7a51" },
+					{ "time": 0.3, "color": "ec7a7aff" },
+					{ "time": 0.5, "color": "ec7a7a51" },
+					{ "time": 0.5333, "color": "ec7a7aff" },
+					{ "time": 0.7333, "color": "ec7a7a51" },
+					{ "time": 1, "color": "ec7a7aff" },
+					{ "time": 1.2, "color": "ec7a7a51" },
+					{ "time": 1.2333, "color": "ec7a7aff" },
+					{ "time": 1.4333, "color": "ec7a7a51" },
+					{ "time": 1.4667, "color": "ec7a7aff" },
+					{ "time": 1.6667, "color": "ec7a7a51" },
+					{ "time": 2, "color": "ec7a7aff" },
+					{ "time": 2.2, "color": "ec7a7a51" },
+					{ "time": 2.2333, "color": "ec7a7aff" },
+					{ "time": 2.4333, "color": "ec7a7a51" },
+					{ "time": 2.4667, "color": "ec7a7aff" },
+					{ "time": 2.6667, "color": "ec7a7a51" }
+				],
+				"attachment": [
+					{ "name": "Ellipse 3" },
+					{ "time": 0.2667 },
+					{ "time": 0.3, "name": "Ellipse 3" },
+					{ "time": 0.5 },
+					{ "time": 0.5333, "name": "Ellipse 3" },
+					{ "time": 0.7333 },
+					{ "time": 1, "name": "Ellipse 3" },
+					{ "time": 1.2 },
+					{ "time": 1.2333, "name": "Ellipse 3" },
+					{ "time": 1.4333 },
+					{ "time": 1.4667, "name": "Ellipse 3" },
+					{ "time": 1.6667 },
+					{ "time": 2, "name": "Ellipse 3" },
+					{ "time": 2.2 },
+					{ "time": 2.2333, "name": "Ellipse 3" },
+					{ "time": 2.4333 },
+					{ "time": 2.4667, "name": "Ellipse 3" },
+					{ "time": 2.6667 }
+				]
+			},
+			"Polygon 2": {
+				"attachment": [
+					{ "name": "Polygon 2" }
+				]
+			},
+			"Polygon 3": {
+				"attachment": [
+					{ "name": "Polygon 2" }
+				]
+			},
+			"Polygon 4": {
+				"attachment": [
+					{ "name": "Polygon 2" }
+				]
+			},
+			"Polygon 5": {
+				"attachment": [
+					{ "name": "Polygon 2" }
+				]
+			},
+			"Polygon 6": {
+				"attachment": [
+					{ "name": "Polygon 2" }
+				]
+			},
+			"Polygon 7": {
+				"attachment": [
+					{ "name": "Polygon 2" }
+				]
+			}
+		},
+		"bones": {
+			"XY_Skill_31": {
+				"translate": [
+					{ "x": -1200, "y": 726.55 }
+				]
+			},
+			"XY_Target": {
+				"translate": [
+					{ "y": -1137 },
+					{ "time": 0.4, "x": 104.37, "y": -959.03 },
+					{ "time": 0.8, "x": 172.24, "y": -1151.77 },
+					{ "time": 1.3333, "x": 29.53, "y": -1225.58 },
+					{ "time": 2, "x": -246.47, "y": -1159.58 },
+					{ "time": 2.6667, "y": -1137 }
+				],
+				"scale": [
+					{ "x": 1.786, "y": 1.786 }
+				]
+			},
+			"XY_Skill_32": {
+				"rotate": [
+					{ "time": 0.8 },
+					{ "time": 1, "value": 12.47 },
+					{ "time": 1.3333, "value": 15.3 }
+				],
+				"translate": [
+					{ "y": 171.1 },
+					{ "time": 1, "x": 2.93, "y": 171.1 }
+				],
+				"scale": [
+					{ "time": 0.8 },
+					{ "time": 1, "x": 2.527, "y": 1.669 },
+					{ "time": 1.3333, "x": 2.913, "y": 0.784 }
+				]
+			},
+			"XY_Skill_33": {
+				"rotate": [
+					{ "time": 1 },
+					{ "time": 1.2, "value": 7.28 },
+					{ "time": 1.5333, "value": 14.45 }
+				],
+				"translate": [
+					{ "y": 82.79 }
+				],
+				"scale": [
+					{ "time": 1, "x": 1.051, "y": 1.669 },
+					{ "time": 1.2, "x": 2.831, "y": 2.046 },
+					{ "time": 1.5333, "x": 2.913, "y": 0.784 }
+				]
+			},
+			"XY_Skill_34": {
+				"rotate": [
+					{ "time": 1.2 },
+					{ "time": 1.4, "value": 3.03 },
+					{ "time": 1.7333, "value": 7.33 }
+				],
+				"scale": [
+					{ "time": 1.2 },
+					{ "time": 1.4, "x": 3.255, "y": 1.706 },
+					{ "time": 1.7333, "x": 2.913, "y": 0.784 }
+				]
+			},
+			"XY_Skill_35": {
+				"rotate": [
+					{ "time": 1.4 },
+					{ "time": 1.6, "value": -3.19 },
+					{ "time": 1.9333, "value": -10.7 }
+				],
+				"scale": [
+					{ "time": 1.4 },
+					{ "time": 1.6, "x": 2.973, "y": 1.734 },
+					{ "time": 1.9333, "x": 2.913, "y": 0.784 }
+				]
+			},
+			"XY_Skill_36": {
+				"rotate": [
+					{ "time": 1.6 },
+					{ "time": 1.8, "value": -14.44 },
+					{ "time": 2.1333, "value": -11.08 }
+				],
+				"translate": [
+					{ "y": 82.79 }
+				],
+				"scale": [
+					{ "time": 1.6 },
+					{ "time": 1.8, "x": 3.054, "y": 1.506 },
+					{ "time": 2.1333, "x": 2.913, "y": 0.784 }
+				]
+			},
+			"XY_Skill_37": {
+				"rotate": [
+					{ "time": 1.8, "value": -20.59 },
+					{ "time": 2, "value": -22.74 },
+					{ "time": 2.3333, "value": -16.04 }
+				],
+				"translate": [
+					{ "y": 165.58 }
+				],
+				"scale": [
+					{ "time": 1.8 },
+					{ "time": 2, "x": 3.991, "y": 1.998 },
+					{ "time": 2.3333, "x": 2.913, "y": 0.784 }
+				]
+			}
+		},
+		"transform": {
+			"XY_Target1": [
+				{
+					"time": 0.8,
+					"mixRotate": 0,
+					"mixX": 0,
+					"mixScaleX": 0,
+					"mixShearY": 0,
+					"curve": [ 0.978, 0, 1.156, 0, 0.81, -0.51, 1.156, 1.5, 0.81, -0.51, 1.156, 1.5, 0.978, 0, 1.156, 0, 0.978, 0, 1.156, 0, 0.978, 0, 1.156, 0 ]
+				},
+				{ "time": 1.3333, "mixRotate": 0, "mixX": 1.5, "mixScaleX": 0, "mixShearY": 0 }
+			],
+			"XY_Target2": [
+				{
+					"time": 1,
+					"mixRotate": 0,
+					"mixX": 0,
+					"mixScaleX": 0,
+					"mixShearY": 0,
+					"curve": [ 1.178, 0, 1.356, 0, 1.01, -0.51, 1.356, 1.5, 1.01, -0.51, 1.356, 1.5, 1.178, 0, 1.356, 0, 1.178, 0, 1.356, 0, 1.178, 0, 1.356, 0 ]
+				},
+				{ "time": 1.5333, "mixRotate": 0, "mixX": 1.5, "mixScaleX": 0, "mixShearY": 0 }
+			],
+			"XY_Target3": [
+				{
+					"time": 1.2,
+					"mixRotate": 0,
+					"mixX": 0,
+					"mixScaleX": 0,
+					"mixShearY": 0,
+					"curve": [ 1.378, 0, 1.556, 0, 1.21, -0.51, 1.556, 1.5, 1.21, -0.51, 1.556, 1.5, 1.378, 0, 1.556, 0, 1.378, 0, 1.556, 0, 1.378, 0, 1.556, 0 ]
+				},
+				{ "time": 1.7333, "mixRotate": 0, "mixX": 1.5, "mixScaleX": 0, "mixShearY": 0 }
+			],
+			"XY_Target4": [
+				{
+					"time": 1.4,
+					"mixRotate": 0,
+					"mixX": 0,
+					"mixScaleX": 0,
+					"mixShearY": 0,
+					"curve": [ 1.578, 0, 1.756, 0, 1.41, -0.51, 1.756, 1.5, 1.41, -0.51, 1.756, 1.5, 1.578, 0, 1.756, 0, 1.578, 0, 1.756, 0, 1.578, 0, 1.756, 0 ]
+				},
+				{ "time": 1.9333, "mixRotate": 0, "mixX": 1.5, "mixScaleX": 0, "mixShearY": 0 }
+			],
+			"XY_Target5": [
+				{
+					"time": 1.6,
+					"mixRotate": 0,
+					"mixX": 0,
+					"mixScaleX": 0,
+					"mixShearY": 0,
+					"curve": [ 1.778, 0, 1.956, 0, 1.61, -0.51, 1.956, 1.5, 1.61, -0.51, 1.956, 1.5, 1.778, 0, 1.956, 0, 1.778, 0, 1.956, 0, 1.778, 0, 1.956, 0 ]
+				},
+				{ "time": 2.1333, "mixRotate": 0, "mixX": 1.5, "mixScaleX": 0, "mixShearY": 0 }
+			],
+			"XY_Target6": [
+				{
+					"time": 1.8,
+					"mixRotate": 0,
+					"mixX": 0,
+					"mixScaleX": 0,
+					"mixShearY": 0,
+					"curve": [ 1.978, 0, 2.156, 0, 1.81, -0.51, 2.156, 1.5, 1.81, -0.51, 2.156, 1.5, 1.978, 0, 2.156, 0, 1.978, 0, 2.156, 0, 1.978, 0, 2.156, 0 ]
+				},
+				{ "time": 2.3333, "mixRotate": 0, "mixX": 1.5, "mixScaleX": 0, "mixShearY": 0 }
+			]
+		},
+		"attachments": {
+			"default": {
+				"Ellipse 3": {
+					"Ellipse 3": {
+						"deform": [
+							{
+								"time": 0.0667,
+								"vertices": [ -31.50988, 31.50983, 31.50988, 31.50983, 31.50988, -31.51001, -31.50988, -31.51001 ]
+							},
+							{
+								"time": 0.2667,
+								"vertices": [ 23.93606, -23.93558, -23.93607, -23.93558, -23.93607, 23.93637, 23.93606, 23.93637 ]
+							},
+							{
+								"time": 0.3,
+								"vertices": [ -31.50988, 31.50983, 31.50988, 31.50983, 31.50988, -31.51001, -31.50988, -31.51001 ]
+							},
+							{
+								"time": 0.5,
+								"vertices": [ 23.93606, -23.93558, -23.93607, -23.93558, -23.93607, 23.93637, 23.93606, 23.93637 ]
+							},
+							{
+								"time": 0.5333,
+								"vertices": [ -5.5253, 5.52573, 5.52531, 5.52573, 5.5253, -5.52499, -5.52531, -5.52499 ]
+							},
+							{
+								"time": 0.7333,
+								"vertices": [ 24.4384, -24.43808, -24.43836, -24.43808, -24.43839, 24.43857, 24.43838, 24.43857 ]
+							},
+							{
+								"time": 1,
+								"vertices": [ -31.50988, 31.50983, 31.50988, 31.50983, 31.50988, -31.51001, -31.50988, -31.51001 ]
+							},
+							{
+								"time": 1.2,
+								"vertices": [ 23.93606, -23.93558, -23.93607, -23.93558, -23.93607, 23.93637, 23.93606, 23.93637 ]
+							},
+							{
+								"time": 1.2333,
+								"vertices": [ -31.50988, 31.50983, 31.50988, 31.50983, 31.50988, -31.51001, -31.50988, -31.51001 ]
+							},
+							{
+								"time": 1.4333,
+								"vertices": [ 23.93606, -23.93558, -23.93607, -23.93558, -23.93607, 23.93637, 23.93606, 23.93637 ]
+							},
+							{
+								"time": 1.4667,
+								"vertices": [ -5.5253, 5.52573, 5.52531, 5.52573, 5.5253, -5.52499, -5.52531, -5.52499 ]
+							},
+							{
+								"time": 1.6667,
+								"vertices": [ 24.4384, -24.43808, -24.43836, -24.43808, -24.43839, 24.43857, 24.43838, 24.43857 ]
+							},
+							{
+								"time": 2,
+								"vertices": [ -31.50988, 31.50983, 31.50988, 31.50983, 31.50988, -31.51001, -31.50988, -31.51001 ]
+							},
+							{
+								"time": 2.2,
+								"vertices": [ 23.93606, -23.93558, -23.93607, -23.93558, -23.93607, 23.93637, 23.93606, 23.93637 ]
+							},
+							{
+								"time": 2.2333,
+								"vertices": [ -31.50988, 31.50983, 31.50988, 31.50983, 31.50988, -31.51001, -31.50988, -31.51001 ]
+							},
+							{
+								"time": 2.4333,
+								"vertices": [ 23.93606, -23.93558, -23.93607, -23.93558, -23.93607, 23.93637, 23.93606, 23.93637 ]
+							},
+							{
+								"time": 2.4667,
+								"vertices": [ -5.5253, 5.52573, 5.52531, 5.52573, 5.5253, -5.52499, -5.52531, -5.52499 ]
+							},
+							{
+								"time": 2.6667,
+								"vertices": [ 24.4384, -24.43808, -24.43836, -24.43808, -24.43839, 24.43857, 24.43838, 24.43857 ]
+							}
+						]
+					}
+				}
+			}
+		}
+	},
+	"Skill_13_Sword matrix": {
+		"slots": {
+			"BM_006/l1": {
+				"rgba": [
+					{ "time": 0.4, "color": "ffffffff" },
+					{ "time": 0.6, "color": "ffffff00" }
+				]
+			},
+			"Clip": {
+				"attachment": [
+					{ "name": "Clip" }
+				]
+			},
+			"Polygon 2": {
+				"rgba": [
+					{ "color": "f9a689ff" },
+					{ "time": 0.1, "color": "ff4403ff" },
+					{ "time": 0.1667, "color": "f9c3b185" },
+					{ "time": 0.2667, "color": "ff4608db", "curve": "stepped" },
+					{ "time": 0.4, "color": "ff4608db" },
+					{ "time": 0.6, "color": "ff460800", "curve": "stepped" },
+					{ "time": 1.6, "color": "ff460800" },
+					{ "time": 1.8, "color": "ff2419d1", "curve": "stepped" },
+					{ "time": 2.1333, "color": "ff2419d1" },
+					{ "time": 2.3333, "color": "ff241900", "curve": "stepped" },
+					{ "time": 2.6, "color": "ff241900" },
+					{ "time": 2.6333, "color": "00f7d9ff", "curve": "stepped" },
+					{ "time": 3.7333, "color": "00f7d9ff" },
+					{ "time": 3.9333, "color": "00f7d900" }
+				],
+				"attachment": [
+					{ "name": "Rectangle 11" },
+					{ "time": 0.1667, "name": "Rectangle 1" }
+				]
+			},
+			"Polygon 3": {
+				"rgba": [
+					{ "time": 0.2, "color": "f9a689ff" },
+					{ "time": 0.3, "color": "ff4403ff" },
+					{ "time": 0.3667, "color": "f9c3b185" },
+					{ "time": 0.4667, "color": "ff4608db", "curve": "stepped" },
+					{ "time": 0.6, "color": "ff4608db" },
+					{ "time": 0.8, "color": "ff460800", "curve": "stepped" },
+					{ "time": 1.6, "color": "ff460800" },
+					{ "time": 1.8, "color": "ff2419d1", "curve": "stepped" },
+					{ "time": 2.1333, "color": "ff2419d1" },
+					{ "time": 2.3333, "color": "ff241900", "curve": "stepped" },
+					{ "time": 2.6, "color": "ff241900" },
+					{ "time": 2.6333, "color": "00f7d9ff", "curve": "stepped" },
+					{ "time": 3.7333, "color": "00f7d9ff" },
+					{ "time": 3.9333, "color": "00f7d900" }
+				],
+				"attachment": [
+					{ "time": 0.2, "name": "Rectangle 11" },
+					{ "time": 0.3667, "name": "Rectangle 1" }
+				]
+			},
+			"Polygon 4": {
+				"rgba": [
+					{ "time": 0.4, "color": "f9a689ff" },
+					{ "time": 0.5, "color": "ff4403ff" },
+					{ "time": 0.5667, "color": "f9c3b185" },
+					{ "time": 0.6667, "color": "ff4608db", "curve": "stepped" },
+					{ "time": 0.8, "color": "ff4608db" },
+					{ "time": 1, "color": "ff460800", "curve": "stepped" },
+					{ "time": 1.6, "color": "ff460800" },
+					{ "time": 1.8, "color": "ff2419d1", "curve": "stepped" },
+					{ "time": 2.1333, "color": "ff2419d1" },
+					{ "time": 2.3333, "color": "ff241900", "curve": "stepped" },
+					{ "time": 2.6, "color": "ff241900" },
+					{ "time": 2.6333, "color": "00f7d9ff", "curve": "stepped" },
+					{ "time": 3.7333, "color": "00f7d9ff" },
+					{ "time": 3.9333, "color": "00f7d900" }
+				],
+				"attachment": [
+					{ "time": 0.4, "name": "Rectangle 11" },
+					{ "time": 0.5667, "name": "Rectangle 1" }
+				]
+			},
+			"Polygon 5": {
+				"rgba": [
+					{ "time": 0.6, "color": "f9a689ff" },
+					{ "time": 0.7, "color": "ff4403ff" },
+					{ "time": 0.7667, "color": "f9c3b185" },
+					{ "time": 0.8667, "color": "ff4608db", "curve": "stepped" },
+					{ "time": 1, "color": "ff4608db" },
+					{ "time": 1.2, "color": "ff460800", "curve": "stepped" },
+					{ "time": 1.6, "color": "ff460800" },
+					{ "time": 1.8, "color": "ff2419d1", "curve": "stepped" },
+					{ "time": 2.1333, "color": "ff2419d1" },
+					{ "time": 2.3333, "color": "ff241900", "curve": "stepped" },
+					{ "time": 2.6, "color": "ff241900" },
+					{ "time": 2.6333, "color": "00f7d9ff", "curve": "stepped" },
+					{ "time": 3.7333, "color": "00f7d9ff" },
+					{ "time": 3.9333, "color": "00f7d900" }
+				],
+				"attachment": [
+					{ "time": 0.6, "name": "Rectangle 11" },
+					{ "time": 0.7667, "name": "Rectangle 1" }
+				]
+			},
+			"Polygon 6": {
+				"rgba": [
+					{ "time": 0.7333, "color": "f9a689ff" },
+					{ "time": 0.8333, "color": "ff4403ff" },
+					{ "time": 0.9, "color": "f9c3b185" },
+					{ "time": 1, "color": "ff4608db", "curve": "stepped" },
+					{ "time": 1.1333, "color": "ff4608db" },
+					{ "time": 1.3333, "color": "ff460800", "curve": "stepped" },
+					{ "time": 1.6, "color": "ff460800" },
+					{ "time": 1.8, "color": "ff2419d1", "curve": "stepped" },
+					{ "time": 2.1333, "color": "ff2419d1" },
+					{ "time": 2.3333, "color": "ff241900", "curve": "stepped" },
+					{ "time": 2.6, "color": "ff241900" },
+					{ "time": 2.6333, "color": "00f7d9ff", "curve": "stepped" },
+					{ "time": 3.7333, "color": "00f7d9ff" },
+					{ "time": 3.9333, "color": "00f7d900" }
+				],
+				"attachment": [
+					{ "time": 0.7333, "name": "Rectangle 11" },
+					{ "time": 0.9, "name": "Rectangle 1" }
+				]
+			},
+			"Polygon 7": {
+				"rgba": [
+					{ "time": 0.8667, "color": "f9a689ff" },
+					{ "time": 0.9667, "color": "ff4403ff" },
+					{ "time": 1.0333, "color": "f9c3b185" },
+					{ "time": 1.1333, "color": "ff4608db", "curve": "stepped" },
+					{ "time": 1.2667, "color": "ff4608db" },
+					{ "time": 1.4667, "color": "ff460800", "curve": "stepped" },
+					{ "time": 1.6, "color": "ff460800" },
+					{ "time": 1.8, "color": "ff2419d1", "curve": "stepped" },
+					{ "time": 2.1333, "color": "ff2419d1" },
+					{ "time": 2.3333, "color": "ff241900", "curve": "stepped" },
+					{ "time": 2.6, "color": "ff241900" },
+					{ "time": 2.6333, "color": "00f7d9ff", "curve": "stepped" },
+					{ "time": 3.7333, "color": "00f7d9ff" },
+					{ "time": 3.9333, "color": "00f7d900" }
+				],
+				"attachment": [
+					{ "time": 0.8667, "name": "Rectangle 11" },
+					{ "time": 1.0333, "name": "Rectangle 1" }
+				]
+			}
+		},
+		"bones": {
+			"root": {
+				"translate": [
+					{ "time": 4 }
+				]
+			},
+			"XY_Skill_31": {
+				"translate": [
+					{ "x": -1200, "y": 200 }
+				],
+				"scale": [
+					{ "x": 1.617, "y": 2.749 }
+				]
+			},
+			"XY_Skill_36": {
+				"rotate": [
+					{ "value": -114.74 }
+				],
+				"translate": [
+					{ "x": 7.42, "y": -113.5 }
+				],
+				"scale": [
+					{ "time": 0.7333, "y": -0.2 },
+					{ "time": 0.8333, "y": -1.208 },
+					{ "time": 0.9, "y": -0.266 },
+					{ "time": 1, "y": -1.765 },
+					{ "time": 1.0667, "y": -1.447 },
+					{ "time": 1.1333, "x": 1.411, "y": -1.096 }
+				]
+			},
+			"XY_Skill_35": {
+				"rotate": [
+					{ "value": 25.64 }
+				],
+				"translate": [
+					{ "x": -133.61, "y": -124.42 }
+				],
+				"scale": [
+					{ "time": 0.6, "y": -0.2 },
+					{ "time": 0.7, "y": -1.208 },
+					{ "time": 0.7667, "y": -0.266 },
+					{ "time": 0.8667, "y": -1.765 },
+					{ "time": 0.9333, "y": -1.447 },
+					{ "time": 1, "y": -1.36 }
+				]
+			},
+			"XY_Skill_34": {
+				"rotate": [
+					{ "value": -80.86 }
+				],
+				"translate": [
+					{ "x": 308.04, "y": 41.47 }
+				],
+				"scale": [
+					{ "time": 0.4, "y": -0.2 },
+					{ "time": 0.5, "y": -1.208 },
+					{ "time": 0.5667, "y": -0.266 },
+					{ "time": 0.6667, "y": -1.765 },
+					{ "time": 0.7333, "y": -1.447 },
+					{ "time": 0.8, "x": 1.989, "y": -0.548 }
+				]
+			},
+			"XY_Skill_33": {
+				"rotate": [
+					{ "value": 49.34 }
+				],
+				"translate": [
+					{ "x": 85.36, "y": 181.17 }
+				],
+				"scale": [
+					{ "time": 0.2, "y": -0.2 },
+					{ "time": 0.3, "y": -1.208 },
+					{ "time": 0.3667, "y": -0.266 },
+					{ "time": 0.4667, "y": -1.765 },
+					{ "time": 0.5333, "y": -1.447 },
+					{ "time": 0.6, "y": -1.36 }
+				]
+			},
+			"XY_Skill_32": {
+				"rotate": [
+					{ "value": -36.74 }
+				],
+				"scale": [
+					{ "y": -0.2 },
+					{ "time": 0.1, "y": -1.208 },
+					{ "time": 0.1667, "y": -0.266 },
+					{ "time": 0.2667, "y": -1.765 },
+					{ "time": 0.3333, "y": -1.447 },
+					{ "time": 0.4, "y": -1.36 }
+				]
+			},
+			"XY_Skill_37": {
+				"rotate": [
+					{ "value": -27.35 }
+				],
+				"translate": [
+					{ "x": -215.26, "y": 109.14 }
+				],
+				"scale": [
+					{ "time": 0.8667, "y": -0.2 },
+					{ "time": 0.9667, "y": -1.208 },
+					{ "time": 1.0333, "y": -0.266 },
+					{ "time": 1.1333, "y": -1.765 },
+					{ "time": 1.2, "y": -1.447 },
+					{ "time": 1.2667, "y": -1.36 }
+				]
+			}
+		}
+	},
+	"Skill_13_Sword matrix2": {
+		"slots": {
+			"BM_006/l1": {
+				"rgba": [
+					{ "time": 0.4, "color": "ffffffff" },
+					{ "time": 0.6, "color": "ffffff00" }
+				]
+			},
+			"Clip": {
+				"attachment": [
+					{ "name": "Clip" }
+				]
+			},
+			"Polygon 2": {
+				"rgba": [
+					{ "color": "f9a689ff" },
+					{ "time": 0.1, "color": "ff4403ff" },
+					{ "time": 0.1667, "color": "f9c3b185" },
+					{ "time": 0.2667, "color": "ff4608db", "curve": "stepped" },
+					{ "time": 0.4, "color": "ff4608db" },
+					{ "time": 0.6, "color": "ff460800", "curve": "stepped" },
+					{ "time": 1.6, "color": "ff460800" },
+					{ "time": 1.8, "color": "ff2419d1", "curve": "stepped" },
+					{ "time": 2.1333, "color": "ff2419d1" },
+					{ "time": 2.3333, "color": "ff241900", "curve": "stepped" },
+					{ "time": 2.6, "color": "ff241900" },
+					{ "time": 2.6333, "color": "00f7d9ff", "curve": "stepped" },
+					{ "time": 3.7333, "color": "00f7d9ff" },
+					{ "time": 3.9333, "color": "00f7d900" }
+				],
+				"attachment": [
+					{ "name": "Rectangle 11" },
+					{ "time": 0.1667, "name": "Rectangle 1" }
+				]
+			},
+			"Polygon 3": {
+				"rgba": [
+					{ "time": 0.2, "color": "f9a689ff" },
+					{ "time": 0.3, "color": "ff4403ff" },
+					{ "time": 0.3667, "color": "f9c3b185" },
+					{ "time": 0.4667, "color": "ff4608db", "curve": "stepped" },
+					{ "time": 0.6, "color": "ff4608db" },
+					{ "time": 0.8, "color": "ff460800", "curve": "stepped" },
+					{ "time": 1.6, "color": "ff460800" },
+					{ "time": 1.8, "color": "ff2419d1", "curve": "stepped" },
+					{ "time": 2.1333, "color": "ff2419d1" },
+					{ "time": 2.3333, "color": "ff241900", "curve": "stepped" },
+					{ "time": 2.6, "color": "ff241900" },
+					{ "time": 2.6333, "color": "00f7d9ff", "curve": "stepped" },
+					{ "time": 3.7333, "color": "00f7d9ff" },
+					{ "time": 3.9333, "color": "00f7d900" }
+				],
+				"attachment": [
+					{ "time": 0.2, "name": "Rectangle 11" },
+					{ "time": 0.3667, "name": "Rectangle 1" }
+				]
+			},
+			"Polygon 4": {
+				"rgba": [
+					{ "time": 0.4, "color": "f9a689ff" },
+					{ "time": 0.5, "color": "ff4403ff" },
+					{ "time": 0.5667, "color": "f9c3b185" },
+					{ "time": 0.6667, "color": "ff4608db", "curve": "stepped" },
+					{ "time": 0.8, "color": "ff4608db" },
+					{ "time": 1, "color": "ff460800", "curve": "stepped" },
+					{ "time": 1.6, "color": "ff460800" },
+					{ "time": 1.8, "color": "ff2419d1", "curve": "stepped" },
+					{ "time": 2.1333, "color": "ff2419d1" },
+					{ "time": 2.3333, "color": "ff241900", "curve": "stepped" },
+					{ "time": 2.6, "color": "ff241900" },
+					{ "time": 2.6333, "color": "00f7d9ff", "curve": "stepped" },
+					{ "time": 3.7333, "color": "00f7d9ff" },
+					{ "time": 3.9333, "color": "00f7d900" }
+				],
+				"attachment": [
+					{ "time": 0.4, "name": "Rectangle 11" },
+					{ "time": 0.5667, "name": "Rectangle 1" }
+				]
+			},
+			"Polygon 5": {
+				"rgba": [
+					{ "time": 0.6, "color": "f9a689ff" },
+					{ "time": 0.7, "color": "ff4403ff" },
+					{ "time": 0.7667, "color": "f9c3b185" },
+					{ "time": 0.8667, "color": "ff4608db", "curve": "stepped" },
+					{ "time": 1, "color": "ff4608db" },
+					{ "time": 1.2, "color": "ff460800", "curve": "stepped" },
+					{ "time": 1.6, "color": "ff460800" },
+					{ "time": 1.8, "color": "ff2419d1", "curve": "stepped" },
+					{ "time": 2.1333, "color": "ff2419d1" },
+					{ "time": 2.3333, "color": "ff241900", "curve": "stepped" },
+					{ "time": 2.6, "color": "ff241900" },
+					{ "time": 2.6333, "color": "00f7d9ff", "curve": "stepped" },
+					{ "time": 3.7333, "color": "00f7d9ff" },
+					{ "time": 3.9333, "color": "00f7d900" }
+				],
+				"attachment": [
+					{ "time": 0.6, "name": "Rectangle 11" },
+					{ "time": 0.7667, "name": "Rectangle 1" }
+				]
+			},
+			"Polygon 6": {
+				"rgba": [
+					{ "time": 0.7333, "color": "f9a689ff" },
+					{ "time": 0.8333, "color": "ff4403ff" },
+					{ "time": 0.9, "color": "f9c3b185" },
+					{ "time": 1, "color": "ff4608db", "curve": "stepped" },
+					{ "time": 1.1333, "color": "ff4608db" },
+					{ "time": 1.3333, "color": "ff460800", "curve": "stepped" },
+					{ "time": 1.6, "color": "ff460800" },
+					{ "time": 1.8, "color": "ff2419d1", "curve": "stepped" },
+					{ "time": 2.1333, "color": "ff2419d1" },
+					{ "time": 2.3333, "color": "ff241900", "curve": "stepped" },
+					{ "time": 2.6, "color": "ff241900" },
+					{ "time": 2.6333, "color": "00f7d9ff", "curve": "stepped" },
+					{ "time": 3.7333, "color": "00f7d9ff" },
+					{ "time": 3.9333, "color": "00f7d900" }
+				],
+				"attachment": [
+					{ "time": 0.7333, "name": "Rectangle 11" },
+					{ "time": 0.9, "name": "Rectangle 1" }
+				]
+			},
+			"Polygon 7": {
+				"rgba": [
+					{ "time": 0.8667, "color": "f9a689ff" },
+					{ "time": 0.9667, "color": "ff4403ff" },
+					{ "time": 1.0333, "color": "f9c3b185" },
+					{ "time": 1.1333, "color": "ff4608db", "curve": "stepped" },
+					{ "time": 1.2667, "color": "ff4608db" },
+					{ "time": 1.4667, "color": "ff460800", "curve": "stepped" },
+					{ "time": 1.6, "color": "ff460800" },
+					{ "time": 1.8, "color": "ff2419d1", "curve": "stepped" },
+					{ "time": 2.1333, "color": "ff2419d1" },
+					{ "time": 2.3333, "color": "ff241900", "curve": "stepped" },
+					{ "time": 2.6, "color": "ff241900" },
+					{ "time": 2.6333, "color": "00f7d9ff", "curve": "stepped" },
+					{ "time": 3.7333, "color": "00f7d9ff" },
+					{ "time": 3.9333, "color": "00f7d900" }
+				],
+				"attachment": [
+					{ "time": 0.8667, "name": "Rectangle 11" },
+					{ "time": 1.0333, "name": "Rectangle 1" }
+				]
+			}
+		},
+		"bones": {
+			"root": {
+				"translate": [
+					{ "time": 4 }
+				]
+			},
+			"XY_Skill_31": {
+				"rotate": [
+					{ "value": -152.52 }
+				],
+				"translate": [
+					{ "x": -1200, "y": -10 }
+				],
+				"scale": [
+					{ "x": 1.617, "y": 2.749 }
+				]
+			},
+			"XY_Skill_36": {
+				"rotate": [
+					{ "value": -114.74 }
+				],
+				"translate": [
+					{ "x": 7.42, "y": -113.5 }
+				],
+				"scale": [
+					{ "time": 0.7333, "y": -0.2 },
+					{ "time": 0.8333, "y": -1.208 },
+					{ "time": 0.9, "y": -0.266 },
+					{ "time": 1, "y": -1.765 },
+					{ "time": 1.0667, "y": -1.447 },
+					{ "time": 1.1333, "x": 1.411, "y": -1.096 }
+				]
+			},
+			"XY_Skill_35": {
+				"rotate": [
+					{ "value": 25.64 }
+				],
+				"translate": [
+					{ "x": -133.61, "y": -124.42 }
+				],
+				"scale": [
+					{ "time": 0.6, "y": -0.2 },
+					{ "time": 0.7, "y": -1.208 },
+					{ "time": 0.7667, "y": -0.266 },
+					{ "time": 0.8667, "y": -1.765 },
+					{ "time": 0.9333, "y": -1.447 },
+					{ "time": 1, "y": -1.36 }
+				]
+			},
+			"XY_Skill_34": {
+				"rotate": [
+					{ "value": -80.86 }
+				],
+				"translate": [
+					{ "x": 308.04, "y": 41.47 }
+				],
+				"scale": [
+					{ "time": 0.4, "y": -0.2 },
+					{ "time": 0.5, "y": -1.208 },
+					{ "time": 0.5667, "y": -0.266 },
+					{ "time": 0.6667, "y": -1.765 },
+					{ "time": 0.7333, "y": -1.447 },
+					{ "time": 0.8, "x": 1.989, "y": -0.548 }
+				]
+			},
+			"XY_Skill_33": {
+				"rotate": [
+					{ "value": 49.34 }
+				],
+				"translate": [
+					{ "x": 211.42, "y": 238.56 }
+				],
+				"scale": [
+					{ "time": 0.2, "y": -0.2 },
+					{ "time": 0.3, "y": -1.208 },
+					{ "time": 0.3667, "y": -0.266 },
+					{ "time": 0.4667, "y": -1.765 },
+					{ "time": 0.5333, "y": -1.447 },
+					{ "time": 0.6, "y": -1.36 }
+				]
+			},
+			"XY_Skill_32": {
+				"rotate": [
+					{ "value": -56.89 }
+				],
+				"translate": [
+					{ "x": 182.1, "y": 93.24 }
+				],
+				"scale": [
+					{ "y": -0.2 },
+					{ "time": 0.1, "y": -1.208 },
+					{ "time": 0.1667, "y": -0.266 },
+					{ "time": 0.2667, "y": -1.765 },
+					{ "time": 0.3333, "y": -1.447 },
+					{ "time": 0.4, "x": 1.499, "y": -1.36 }
+				]
+			},
+			"XY_Skill_37": {
+				"rotate": [
+					{ "value": -27.35 }
+				],
+				"translate": [
+					{ "x": -215.26, "y": 109.14 }
+				],
+				"scale": [
+					{ "time": 0.8667, "y": -0.2 },
+					{ "time": 0.9667, "y": -1.208 },
+					{ "time": 1.0333, "y": -0.266 },
+					{ "time": 1.1333, "y": -1.765 },
+					{ "time": 1.2, "x": 1.128, "y": -1.447 },
+					{ "time": 1.2667, "x": 1.304, "y": -1.36 }
+				]
+			}
+		}
+	}
+}
+}
