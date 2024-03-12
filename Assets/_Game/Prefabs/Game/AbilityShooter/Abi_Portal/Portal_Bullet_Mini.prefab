@@ -39,7 +39,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 280896443385445383}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0fdc95d9dfe9cf54398eecb6868b0335, type: 3}
   m_Name: 
@@ -69,7 +69,7 @@ MonoBehaviour:
     - rid: 1749719488661291010
       type: {class: TweenMaterialProperty, ns: UnityExtensions.Tween, asm: Assembly-CSharp}
       data:
-        enabled: 1
+        enabled: 0
         _minNormalizedTime: 0
         _maxNormalizedTime: 1
         _holdBeforeStart: 1
@@ -95,7 +95,7 @@ MonoBehaviour:
     - rid: 1749719488661291011
       type: {class: TweenTransformScale, ns: UnityExtensions.Tween, asm: Assembly-CSharp}
       data:
-        enabled: 1
+        enabled: 0
         _minNormalizedTime: 0
         _maxNormalizedTime: 1
         _holdBeforeStart: 1
@@ -235,6 +235,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bullet: {fileID: 0}
+  damageAgent: {fileID: 0}
 --- !u!1 &3061076124156482869
 GameObject:
   m_ObjectHideFlags: 0
@@ -329,8 +330,8 @@ Transform:
   m_GameObject: {fileID: 6143221780219152649}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 0.25, y: 0.25, z: 0.25}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 8968424562561919404}
   m_RootOrder: 2
@@ -376,7 +377,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 2
-  m_Sprite: {fileID: 21300000, guid: 988a622ca8684e54e9cead84427b9600, type: 3}
+  m_Sprite: {fileID: 21300000, guid: ff1474dd891fde445815e95147f6b6e8, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -400,9 +401,9 @@ CircleCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0.001607239, y: 0.16}
+  m_Offset: {x: 0.0016072989, y: 0.43746358}
   serializedVersion: 2
-  m_Radius: 0.08446513
+  m_Radius: 0.82262343
 --- !u!114 &5150395698190681827
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -416,6 +417,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bullet: {fileID: 3667062811638195753}
+  damageAgent: {fileID: 0}
 --- !u!1 &6268977994009767818
 GameObject:
   m_ObjectHideFlags: 0

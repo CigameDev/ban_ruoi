@@ -659,6 +659,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bullet: {fileID: 0}
+  damageAgent: {fileID: 0}
 --- !u!1 &3061076124156482869
 GameObject:
   m_ObjectHideFlags: 0
@@ -1102,7 +1103,7 @@ MonoBehaviour:
   _BulletPrefab: {fileID: 1497589032378854456, guid: 11b822446e97a2c49b3bf279ce51b3d8, type: 3}
   _repeat: 0
   _BulletNum: 8
-  _BulletSpeed: 6
+  _BulletSpeed: 10
   _AccelerationSpeed: 0
   _AccelerationTurn: 0
   _UsePauseAndResume: 0
@@ -1166,7 +1167,7 @@ MonoBehaviour:
   shotBulletCtrl:
     rid: 220896378504347657
   _Angle: 0
-  _BetweenDelay: 0.1
+  _BetweenDelay: 0.15
   delayFinishShot: 0
   bulletBehavior:
     rid: -2
@@ -1189,15 +1190,15 @@ MonoBehaviour:
           usePrefabRotation: 0
           lstPos:
           - {x: -0.25, y: 0, z: 0}
-          - {x: 0.25, y: 0, z: 0}
+          - {x: 0.25, y: 0.1, z: 0}
           - {x: 0.1, y: 0, z: 0}
           - {x: 0.15, y: 0, z: 0}
-          - {x: 0.2, y: 0, z: 0}
-          - {x: 0.05, y: 0, z: 0}
+          - {x: 0.2, y: -0.1, z: 0}
+          - {x: 0.05, y: -0.04, z: 0}
           - {x: -0.05, y: 0, z: 0}
-          - {x: -0.1, y: 0, z: 0}
+          - {x: -0.1, y: -0.07, z: 0}
           - {x: -0.15, y: 0, z: 0}
-          - {x: -0.2, y: 0, z: 0}
+          - {x: -0.2, y: 0.05, z: 0}
           lstRotation: []
         random: 1
 --- !u!1 &7148833754804804284
@@ -1966,7 +1967,7 @@ MonoBehaviour:
     unityObjectReference: {fileID: 0}
   statModifiers:
   - statType: 10
-    Value: 1.5
+    Value: 4
     Type: 300
 --- !u!114 &3667062811638195753 stripped
 MonoBehaviour:
