@@ -1,4 +1,5 @@
 using System.Collections;
+using MEC;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Events;
@@ -101,6 +102,11 @@ namespace SpaceShip.Core
 
                     AutoReleaseBulletGameObject(bullet.gameObject);
                 }
+
+                // Timing.CallDelayed(0f, Segment.LateUpdate, () =>
+                // {
+                //     Debug.Break();
+                // });
 
                 yield return new WaitForSeconds(delayFinishShot);
                 shotBulletCtrl?.OnFinishShot();

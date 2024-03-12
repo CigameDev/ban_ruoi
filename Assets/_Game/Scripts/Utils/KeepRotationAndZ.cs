@@ -10,10 +10,17 @@ namespace SpaceShip.Utils
 	public class KeepRotationAndZ : MonoBehaviour
 	{
 		public Vector3 targetRotation;
-		
+		public bool isWorldRotation;
 		private void LateUpdate()
 		{
-			transform.localRotation = Quaternion.Euler(targetRotation);
+			if (isWorldRotation)
+			{
+				transform.rotation = Quaternion.Euler(targetRotation);
+			}
+			else
+			{
+				transform.localRotation = Quaternion.Euler(targetRotation);
+			}
 			transform.localPosition = transform.localPosition.MMSetZ(0);
 		}
 	}
