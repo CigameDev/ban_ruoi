@@ -652,6 +652,7 @@ public class BossController : MonoBehaviour
         }
 		for(int i = 0;i < sparkVfxElite.Count;i++)
 		{
+			if (sparkVfxElite[i] == null) return;
 			sparkVfxElite[i].SetActive(show);
 
         }
