@@ -5,6 +5,9 @@ using UnityEngine;
 
 namespace SpaceShip.Core
 {
+    /// <summary>
+    /// The BulletMoveToTargetMotion class is used for moving bullets towards a target position. It inherits from the BaseBulletMoveCtrlTargetSupply class.
+    /// </summary>
     [System.Serializable]
     public class BulletMoveToTargetMotion : BaseBulletMoveCtrlTargetSupply<BulletMoveToTargetMotion>
     {
@@ -132,6 +135,10 @@ namespace SpaceShip.Core
 
         private bool continueTravel;
 
+        /// <summary>
+        /// Moves the bullet towards a target point.
+        /// </summary>
+        /// <returns>The coroutine.</returns>
         private IEnumerator IEMove()
         {
             bullet.transform.SetParent(null);
@@ -172,10 +179,6 @@ namespace SpaceShip.Core
                 {
                     if (isLookAt)
                     {
-                        // bullet.transform.DOLookAt(SupplyPosition.GetPosition(), durationMove,AxisConstraint.Z );
-                        // Quaternion targetRotation = Quaternion.LookRotation(SupplyPosition.GetPosition() - bullet.transform.position);
-                        // bullet.transform.DORotateQuaternion(Quaternion.Euler(0f,0f,targetRotation.eulerAngles.z), durationMove);
-                        // bullet.StartCoroutine(LookToTarget(SupplyPosition.GetPosition()));
 
                         
                         Vector2 direction = targetPoint - bullet.transform.position;
@@ -192,23 +195,6 @@ namespace SpaceShip.Core
                         Quaternion targetRotation = Quaternion.Euler(0, 0, targetAngle);
                         bullet.transform.rotation = Quaternion.RotateTowards(bullet.transform.rotation, targetRotation, rotSpeed * Time.deltaTime);
                         
-                        // var angleToTarget = Vector2.SignedAngle(Vector2.up,
-                        //     targetPoint - bullet.transform.position);
-                        // var curAngle = bullet.transform.rotation.eulerAngles.z;
-                        // var addZ = Mathf.Min(rotateSpeed * step,
-                        //     Mathf.Abs(Mathf.Abs(angleToTarget) - Mathf.Abs(curAngle)));
-                        // if (angleToTarget < curAngle)
-                        // {
-                        //     addZ *= -1;
-                        // }
-                        //
-                        // bullet.transform.AddEulerAnglesZ(addZ);
-
-                        // Debug.Log($"Target Motion {bullet.GetInstanceID()} {timeLockTarget} {lockTarget} {targetPoint} {continueTravel}");
-                        // Debug.Log("Bonucing Move");
-                        // Debug.DrawLine(bullet.transform.position,targetPoint,Color.cyan,1f);
-                        // bullet.transform.rotation = Quaternion.RotateTowards(bullet.transform.rotation,
-                        //     Quaternion.Euler(0, 0, angleToTarget), rotateSpeed * step);
                     }
                     else
                     {
