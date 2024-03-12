@@ -2,6 +2,8 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using System;
+using MoreMountains.Tools;
+using SpaceShip.Core;
 
 public class HealthManager : MonoBehaviour
 {
@@ -96,6 +98,8 @@ public class HealthManager : MonoBehaviour
 		HealthChangeInfo info;
 		configuration.TakeDamage(damageValue, alignment, out info);
 		hit?.Invoke(damageResult);
+		
+		MMEventManager.TriggerEvent(DamageSpawnEvent.GetInstance(transform.position,damageResult));
 
 		if (hitVisualized != null && !damageResult.isDamageOverTime)
         {
@@ -152,5 +156,29 @@ public class HealthManager : MonoBehaviour
 	{
 		OnDeath();
 		Remove();
+	}
+}
+
+[System.Serializable]
+public class DamageSpawnEvent
+{
+	public Vector3 pos;
+	public DamageCalculator.DamageResult damageInfo;
+	private DamageSpawnEvent()
+	{
+		
+	}
+
+	private static DamageSpawnEvent _damageSpawnEvent;
+	public static DamageSpawnEvent GetInstance(Vector3 positionDmg,DamageCalculator.DamageResult dmgInfo)
+	{
+		if (_damageSpawnEvent == null)
+		{
+			_damageSpawnEvent = new DamageSpawnEvent();
+		}
+
+		_damageSpawnEvent.damageInfo = dmgInfo;
+		_damageSpawnEvent.pos = positionDmg;
+		return _damageSpawnEvent;
 	}
 }

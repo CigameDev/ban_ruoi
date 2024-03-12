@@ -78,6 +78,7 @@ Transform:
   - {fileID: 9096868829556225018}
   - {fileID: 1146521150414222131}
   - {fileID: 6017892159546439580}
+  - {fileID: 8281933745757820575}
   m_Father: {fileID: 166746214466486359}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -302,6 +303,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bullet: {fileID: 6204770364239532152}
+  damageAgent: {fileID: 0}
 --- !u!114 &2021090224934532276
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10496,6 +10498,97 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 16fc50aca701c804899dd5b638b61ca7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &8132298456767488521
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8281933745757820575}
+  - component: {fileID: 1446590886357921566}
+  - component: {fileID: 4023645060582292850}
+  m_Layer: 2
+  m_Name: BulletTrailDamageConfig
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8281933745757820575
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8132298456767488521}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2911971782575233412}
+  m_RootOrder: 3
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1446590886357921566
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8132298456767488521}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c387986fb89619b9d53a1eae6af9326, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  mainBullet: {fileID: 6204770364239532152}
+  allowRecycle: 0
+  dmgMultiply: 1
+  power: 0
+  owner: {fileID: 0}
+  bulletLife: 1
+  noLife: 1
+  stateMachine: {fileID: 0}
+  isDamageOverTime: 1
+  dotDamageDelay: 0.5
+  singleTarget: 0
+  useFrameDamage: 0
+  numberFrameDamage: 3
+  frameDamageWhenEnable: 1
+  recycleFrameDamageDone: 0
+  damageOnExit: 0
+  autoRaiseAttackEvent: 0
+  trail: {fileID: 0}
+  trails: []
+  bulletMoveCtrl:
+    rid: -2
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+--- !u!114 &4023645060582292850
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8132298456767488521}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2180f98c0e1a8ef448aa01225a6ee9e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  statSettings: {fileID: 0}
+  raiseEventEndLife: 1
+  alignment:
+    unityObjectReference: {fileID: 0}
+  statModifiers:
+  - statType: 10
+    Value: 5
+    Type: 400
 --- !u!1 &8297597054653786000
 GameObject:
   m_ObjectHideFlags: 0
@@ -15349,7 +15442,7 @@ MonoBehaviour:
   OnNewGOSpawn:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 6204770364239532152}
+      - m_Target: {fileID: 1446590886357921566}
         m_TargetAssemblyTypeName: UbhBullet, Assembly-CSharp
         m_MethodName: OnSubBulletSpawn
         m_Mode: 0

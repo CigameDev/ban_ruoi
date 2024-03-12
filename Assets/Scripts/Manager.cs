@@ -494,7 +494,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
                             threeAbilities.Add(ability);
                         }
 
-                        cacheAbilities.Add(ability.id);
+                        //cacheAbilities.Add(ability.id);
                     }
                 }
 
@@ -503,6 +503,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         }
         else
         {
+            idsCache.Clear();
             return threeAbilities;
         }
     }

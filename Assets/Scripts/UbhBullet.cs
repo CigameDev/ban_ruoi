@@ -10,7 +10,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Serialization;
 
-public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
+public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager,IBullet
 {
     [BoxGroup("Recycle")] [Header("Main Bullet for Main Recycle")]
     public UbhBullet mainBullet;
@@ -211,7 +211,6 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
 
     private void RecycleByOwnerEndLife()
     {
-        // Debug.Log($"Owner Death Make bullet recycle {GetInstanceID()}");
         Recycle();
     }
 
@@ -479,10 +478,6 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
             return false;
         }
 
-        if (_memoryBulletNews.Contains(damageCollider))
-        {
-            Debug.Log($"Refuse deal damage because cooldown {_isDealDamage && !_memoryBulletNews.Contains(damageCollider)}");
-        }
         return _isDealDamage && !_memoryBulletNews.Contains(damageCollider); //on off deal damage
     }
 
@@ -601,8 +596,6 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
 
     private void DealDamageTarget(IBulletTarget bulletTarget, bool isOverTime = false)
     {
-        // Debug.Log(
-        //     $"Deal Damage on {(bulletTarget as EnemyController)?.GetInstanceID()} Over Time: {isOverTime} Damage: {power * dmgMultiply}");
 
 
         RaiseCustomEvent("hit");
@@ -613,7 +606,6 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
             if (charStats != null)
             {
                 var damageResult = DamageCalculator.DamageCalculation(owner, charStats);
-                // Debug.Log($"Deal damage over time {damageResult.damageAmount}");
                 var healthManager = charStats.GetComponent<HealthManager>();
                 if (healthManager != null)
                 {
@@ -659,10 +651,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
         _dictMemoryBulletTargets.Add(bulletTarget,dotDamageDelay);
         
 
-        // Debug.Log(
-        //     $"Debug DamageOverTime {GetInstanceID()} Add {_memoryBulletTargets?.Count ?? 0} {(bulletTarget as EnemyController)?.GetInstanceID()}");
         bulletTarget.RegisterOnEndLife(OnTargetEndLife);
-        // Debug.Log($"OnTargetEndLife add {((DamageCollider)bulletTarget).GetInstanceID()}");
         if (_corouDotDamage == null && gameObject.activeInHierarchy)
         {
             _corouDotDamage = StartCoroutine(IEDotDamage());
@@ -679,7 +668,6 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
     private void OnTargetEndLife(GameObject go)
     {
         RemoveTargetDotDamage(go.GetComponent<IBulletTarget>());
-        // Debug.Log($"OnTargetEndLife remove {go.GetComponent<DamageCollider>().GetInstanceID()}");
     }
 
     private void StopIEDotDamage()
@@ -700,7 +688,6 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
         var memoryRemove = new List<IBulletTarget>();
         while (_dictMemoryBulletTargets.Count > 0)
         {
-            
             foreach (var k in _dictMemoryBulletTargets.Keys.ToList())
             {
                 _dictMemoryBulletTargets[k] -= step;
@@ -709,13 +696,12 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
                     //target already exit when need deal damage
                     if (_memoryRemoveTargets.Contains(k))
                     {
-                        // Debug.Log($"Damage Over Time {GetInstanceID()} {((MonoBehaviour)k).GetInstanceID()} Remove {_dictMemoryBulletTargets[k]}");
                         memoryRemove.Add(k);
                     }
                     else
                     {
-                        // Debug.Log($"Damage Over Time {GetInstanceID()} {((MonoBehaviour)k).GetInstanceID()} Deal Damage {_dictMemoryBulletTargets[k]}");
                         DealDamageTarget(k, true);
+                        _dictMemoryBulletTargets[k] = dotDamageDelay;
                     }
                 }
             }
@@ -726,8 +712,9 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
                 {
                     if (memoryRemove.Count > i)
                     {
+                        
                         RemoveTargetDotDamage(memoryRemove[i]);
-                        _memoryRemoveTargets.Remove(memoryRemove[i]);
+                        _memoryRemoveTargets.RemoveAll(x => x == null || x == memoryRemove[i]);
                         // _memoryBulletTargets.RemoveAt(_memoryRemoveTargets[i]);
                     }
                 }
@@ -758,6 +745,11 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager
         if (subSpawn.TryGetComponent<UbhShotCtrl>(out var shotCtrl))
         {
             shotCtrl.SetOwner(GetOwner());
+        }
+        
+        if (subSpawn.TryGetComponent<DealDamageAgentBulletRuntime>(out var ddAgent))
+        {
+            ddAgent.SetBullet(this);
         }
     }
 
