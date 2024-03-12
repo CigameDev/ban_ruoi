@@ -31,6 +31,7 @@ public class LWRewardUI : PopupBase
 
     private void CloseWheel()
     {
+        popupInfo.Close();
         this.Close();
         luckyWheelPanel.Close();
         MessageDispatcher.SendMessage(this, EventsMessages.PLAY_WAVE_START, false, 1.5f);
