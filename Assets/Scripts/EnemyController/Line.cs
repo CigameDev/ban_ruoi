@@ -8,8 +8,8 @@ public class Line : MonoBehaviour
     private Transform tfShielder;
     private Transform tfNormal;
 
-    private float startWidth = 0.2f;
-    private float endWidth = 0.2f;
+    private float startWidth = 0.1f;
+    private float endWidth = 0.1f;
 
 
     public bool isUpdate;

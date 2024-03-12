@@ -51,5 +51,10 @@ public class Shielder : MonoBehaviour
             }    
             listShields.Add(shield);
         }
-    }    
+    }
+
+    private void OnDisable()
+    {
+        HideLines();
+    }
 }
