@@ -518,7 +518,6 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
         if (noLife || isDamageOverTime) bulletLife = 1;
         if (bulletLife <= 0)
         {
-            Debug.Log($"Bullet Hit Target {GetInstanceID()} {transform.position}");
             Recycle();
         }
         else
