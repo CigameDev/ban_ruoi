@@ -46,6 +46,7 @@ public class LuckyWheelPanel : PopupBase
 
     private void OnDisable()
     {
+        UIManager.Instance.SetLuckyWheelOpening(false);
         foreach (LuckyWheelSlot slot in listSlots)
         {
             slot.ResetState();

@@ -101,7 +101,10 @@ MonoBehaviour:
   shotBulletCtrl:
     rid: 220896399378612225
   _Angle: 180
-  _BetweenDelay: 0.8
+  _BetweenDelay: 1
+  delayFinishShot: 0
+  bulletBehavior:
+    rid: -2
   references:
     version: 2
     RefIds:
@@ -122,6 +125,7 @@ MonoBehaviour:
           lstPos:
           - {x: 0, y: 0, z: 0}
           lstRotation: []
+        random: 0
 --- !u!1 &7729133197833994274
 GameObject:
   m_ObjectHideFlags: 0
@@ -176,7 +180,7 @@ MonoBehaviour:
   _AtRandom: 0
   _ShotList:
   - _ShotObj: {fileID: 4034887320617382706}
-    _AfterDelay: 5
+    _AfterDelay: 4.5
     isEnable: 1
     contributeTimeShot: 0
     contributeTimeTotal: 0
@@ -319,4 +323,7 @@ MonoBehaviour:
   raiseEventEndLife: 1
   alignment:
     unityObjectReference: {fileID: 0}
-  statModifiers: []
+  statModifiers:
+  - statType: 10
+    Value: 3
+    Type: 300

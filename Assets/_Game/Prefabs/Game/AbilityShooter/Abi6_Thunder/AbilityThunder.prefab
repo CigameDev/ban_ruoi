@@ -1,5 +1,70 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &1949913039592063434
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 3712536677708795548}
+    m_Modifications:
+    - target: {fileID: 387557669596404169, guid: 914b5bc34a283b941b9fdf11d1207fe3, type: 3}
+      propertyPath: m_Name
+      value: ThunderShotCtrl (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 2689599379234242256, guid: 914b5bc34a283b941b9fdf11d1207fe3, type: 3}
+      propertyPath: _ShotList.Array.data[0]._AfterDelay
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2689599379234242256, guid: 914b5bc34a283b941b9fdf11d1207fe3, type: 3}
+      propertyPath: _ShotList.Array.data[1]._AfterDelay
+      value: 2.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 7814535737658626297, guid: 914b5bc34a283b941b9fdf11d1207fe3, type: 3}
+      propertyPath: m_RootOrder
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7814535737658626297, guid: 914b5bc34a283b941b9fdf11d1207fe3, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7814535737658626297, guid: 914b5bc34a283b941b9fdf11d1207fe3, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7814535737658626297, guid: 914b5bc34a283b941b9fdf11d1207fe3, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7814535737658626297, guid: 914b5bc34a283b941b9fdf11d1207fe3, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7814535737658626297, guid: 914b5bc34a283b941b9fdf11d1207fe3, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7814535737658626297, guid: 914b5bc34a283b941b9fdf11d1207fe3, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7814535737658626297, guid: 914b5bc34a283b941b9fdf11d1207fe3, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7814535737658626297, guid: 914b5bc34a283b941b9fdf11d1207fe3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7814535737658626297, guid: 914b5bc34a283b941b9fdf11d1207fe3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7814535737658626297, guid: 914b5bc34a283b941b9fdf11d1207fe3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 914b5bc34a283b941b9fdf11d1207fe3, type: 3}
 --- !u!1001 &6158738359278278609
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -25,7 +90,7 @@ PrefabInstance:
       objectReference: {fileID: 5976839525816136228}
     - target: {fileID: 5723229685863565610, guid: ef85db4e9b333bd4a8a39bacc15005fa, type: 3}
       propertyPath: _ShotList.Array.data[0]._AfterDelay
-      value: 5
+      value: 2.5
       objectReference: {fileID: 0}
     - target: {fileID: 6176333174707819521, guid: ef85db4e9b333bd4a8a39bacc15005fa, type: 3}
       propertyPath: m_RootOrder
@@ -160,6 +225,9 @@ MonoBehaviour:
     dmgMul: 0
     disable: 0
   aimingLine: {fileID: 0}
+  finishShotEvent:
+    m_PersistentCalls:
+      m_Calls: []
   bulletAlignShot: 0
   conditionShot:
     rid: -2
@@ -200,11 +268,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   statSettings: {fileID: 0}
+  raiseEventEndLife: 1
   alignment:
     unityObjectReference: {fileID: 0}
   statModifiers:
   - statType: 10
-    Value: 8
+    Value: 2
     Type: 300
 --- !u!1001 &8266821579509819024
 PrefabInstance:
@@ -216,6 +285,14 @@ PrefabInstance:
     - target: {fileID: 387557669596404169, guid: 914b5bc34a283b941b9fdf11d1207fe3, type: 3}
       propertyPath: m_Name
       value: ThunderShotCtrl (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 2689599379234242256, guid: 914b5bc34a283b941b9fdf11d1207fe3, type: 3}
+      propertyPath: _ShotList.Array.data[0]._AfterDelay
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2689599379234242256, guid: 914b5bc34a283b941b9fdf11d1207fe3, type: 3}
+      propertyPath: _ShotList.Array.data[1]._AfterDelay
+      value: 2.25
       objectReference: {fileID: 0}
     - target: {fileID: 7814535737658626297, guid: 914b5bc34a283b941b9fdf11d1207fe3, type: 3}
       propertyPath: m_RootOrder
