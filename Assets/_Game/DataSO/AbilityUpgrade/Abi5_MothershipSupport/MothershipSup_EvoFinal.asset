@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: MothershipSup_EvoFinal
   m_EditorClassIdentifier: 
   id: 4
-  imageSprite: {fileID: 21300000, guid: 0c3758bc5d0aa984b987497ebd3e65e5, type: 3}
+  imageSprite: {fileID: 21300000, guid: 4c273263c4dfafc4b83d1e52d4582219, type: 3}
   upgradeControllers:
   - rid: 3804253173130199050
   abilityName: MothershipSup_EvoFinal
@@ -23,8 +23,12 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
     - rid: 3804253173130199050
       type: {class: AbilityUpgradeShotBulletModel, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         priority: 5
+        conditionUpgrade:
+          rid: -2
         prefabBullet: {fileID: 7804465453814468892, guid: b54187758f6a43c41b90e21ba92dd62e, type: 3}

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: GatlingEvo1
   m_EditorClassIdentifier: 
   id: 1
-  imageSprite: {fileID: 21300000, guid: 0c3758bc5d0aa984b987497ebd3e65e5, type: 3}
+  imageSprite: {fileID: 21300000, guid: 17922bd4776247a4291ee0643d69e91f, type: 3}
   upgradeControllers:
   - rid: 3804253149827956787
   abilityName: GatlingEvo1
@@ -23,8 +23,12 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
     - rid: 3804253149827956787
       type: {class: AbilityUpgradeAddShotCtrl, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         priority: 1
+        conditionUpgrade:
+          rid: -2
         prefabShooter: {fileID: 726734309759194215, guid: 7d5d63cbcd16ab64d9e22cbc74328cf8, type: 3}

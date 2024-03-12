@@ -17,6 +17,7 @@ public class ActionMoveLeftRight : Action
     private Vector2 targetPoint;
     private bool finishMoved;
     public SharedBool isMoving;
+    private bool moveRight;
 
     private Vector2 oldPos = new Vector2(-100f, -100f);
 
@@ -32,6 +33,7 @@ public class ActionMoveLeftRight : Action
     public override void OnStart()
     {
         targetPoint = new Vector2(targetX,bossController.transform.position.y);
+        moveRight = targetX > 0;
         //Move();
     }
 
@@ -51,11 +53,28 @@ public class ActionMoveLeftRight : Action
     private void TriggerFinishMove()
     {
 
-        if (Mathf.Abs(targetX - bossController.transform.position.x) < 0.1f)
+        //if (Mathf.Abs(targetX - bossController.transform.position.x) < 0.1f)
+        //{
+        //    finishMoved = true;
+        //    bossController.transform.position = targetPoint;
+        //}
+        float distance = targetX - bossController.transform.position.x;
+        if(moveRight)
         {
-            finishMoved = true;
-            bossController.transform.position = targetPoint;
-        }
+            if(bossController.transform.position.x >= targetX)
+            {
+                finishMoved = true;
+                bossController.transform.position = targetPoint;
+            }    
+        }   
+        else
+        {
+            if(bossController.transform.position.x <= targetX)
+            {
+                finishMoved = true;
+                bossController.transform.position = targetPoint;
+            }    
+        }    
     }
 
     private void Move()

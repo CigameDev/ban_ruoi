@@ -79,8 +79,14 @@ public class RunAnimationAction : Action
             return;
         }
         atkDuration.SetValue(duration);
+        Debug.Log(anim.Duration + "hahahaha 000000000");
+        Debug.Log(duration + "duration 000000000");
+
         duration = Mathf.Max(duration, anim.Duration);
-       
+        Debug.Log(anim.Duration + "hahahaha 111111111");
+        Debug.Log(duration + "duration 111111111");
+
+
         var actionTrack = animState.SetAnimation(0, animName, loop);
         actionTrack.TimeScale = timeScale;
         /*actionTrack.End += delegate (TrackEntry trackEntry) {
@@ -99,12 +105,6 @@ public class RunAnimationAction : Action
             var animNext = listAnimations.Find(a => a.Name.Contains(animNameNext));
             if(animNext != null) animState.AddAnimation(0, animNext, true, 0);
         }
-        if (!string.IsNullOrEmpty(animNameNext))
-        {
-            var animNext = listAnimations.Find(a => a.Name.Contains(animNameNext));
-            if (animNext != null) animState.AddAnimation(0, animNext, true, 0);
-        }
-
         StartCoroutine(ActionFinish(timeToStop));
     }
 

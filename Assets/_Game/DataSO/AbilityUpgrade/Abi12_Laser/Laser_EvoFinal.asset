@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Laser_EvoFinal
   m_EditorClassIdentifier: 
   id: 4
-  imageSprite: {fileID: 21300000, guid: 3d069baaa502b8d49a856e11b8fc2f3c, type: 3}
+  imageSprite: {fileID: 21300000, guid: fd1d9f11449cf8345874b8244e67992b, type: 3}
   upgradeControllers:
   - rid: 7325098686134616131
   - rid: 7325098686134616135
@@ -44,10 +44,15 @@ MonoBehaviour:
     - rid: 7325098686134616133
       type: {class: ShotBulletCtrlFormationAbiLaser, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
+        priorityTimingCtrl: 0
         delayShot: 0
         isWorld: 0
+        isAimTarget: 0
         formationCollection:
         - numberBullet: 010000000300000005000000
+          usePrefab: 0
+          prefab: {fileID: 0}
+          usePrefabRotation: 0
           lstPos:
           - {x: 0, y: 0.5, z: 0}
           - {x: -0.35, y: 0.35, z: 0}
@@ -61,6 +66,9 @@ MonoBehaviour:
           - {x: 0, y: 0, z: 30}
           - {x: 0, y: 0, z: -30}
         - numberBullet: 0200000004000000
+          usePrefab: 0
+          prefab: {fileID: 0}
+          usePrefabRotation: 0
           lstPos:
           - {x: -0.2, y: 0.5, z: 0}
           - {x: 0.2, y: 0.5, z: 0}
@@ -71,6 +79,7 @@ MonoBehaviour:
           - {x: 0, y: 0, z: -15}
           - {x: 0, y: 0, z: 30}
           - {x: 0, y: 0, z: -30}
+        random: 0
         targetPos: {x: 0, y: 0.5, z: 0}
         timeMove: 1
         timeDelay: 1
@@ -81,4 +90,5 @@ MonoBehaviour:
         conditionUpgrade:
           rid: -2
         state: final
+        stateExit: 
         useTrigger: 1
