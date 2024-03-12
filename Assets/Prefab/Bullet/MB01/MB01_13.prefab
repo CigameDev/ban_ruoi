@@ -159,14 +159,27 @@ MonoBehaviour:
   isDamageOverTime: 0
   dotDamageDelay: 0.5
   singleTarget: 0
+  useFrameDamage: 0
+  numberFrameDamage: 3
+  frameDamageWhenEnable: 1
+  recycleFrameDamageDone: 0
+  damageOnExit: 0
+  autoRaiseAttackEvent: 0
   trail: {fileID: 0}
   trails: []
+  bulletMoveCtrl:
+    rid: -2
   oppositePos: 1
   isEnemyMissle: 1
   speedPhase1: 1
   speedAfterLock: 15
-  findTargetDelay: 3
+  findTargetDelay: 10
   particle: {fileID: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!114 &1759233063224965134
 MonoBehaviour:
   m_ObjectHideFlags: 0
