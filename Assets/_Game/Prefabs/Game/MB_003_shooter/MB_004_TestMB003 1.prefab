@@ -77,7 +77,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 226566232994502020}
-  m_LocalRotation: {x: 0, y: 0, z: 0.94252497, w: 0.3341358}
+  m_LocalRotation: {x: 0, y: 0, z: 0.9903408, w: 0.13865449}
   m_LocalPosition: {x: -0.010349999, y: -0.03785, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -430,6 +430,7 @@ MonoBehaviour:
   DebugActive: 0
   FeedbacksList:
   - rid: 3804253520863428610
+  AllowPlayWhenOwnerNotActive: 0
   KeepPlayModeChanges: 0
   PerformanceMode: 0
   ForceStopFeedbacksOnDisable: 1
@@ -584,6 +585,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cbcccadee068505d0f38df8aa4496e02, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  findTargetShot:
+    rid: -2
   _AxisMove: 0
   _StartOnAwake: 0
   _StartOnAwakeDelay: 0
@@ -593,6 +596,8 @@ MonoBehaviour:
   - _ShotObj: {fileID: 5196286788323547790}
     _AfterDelay: 1.5
     isEnable: 1
+    contributeTimeShot: 0
+    contributeTimeTotal: 0
   weight: 1
   phase: 0
   atkParternId: 4
@@ -634,7 +639,13 @@ MonoBehaviour:
   stateMachine: {fileID: 0}
   muzzleVfx: {fileID: 0}
   muzzleSpawnPos: {fileID: 0}
+  isTest: 0
   gizmoDirection: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!114 &4722630443214839974
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -672,7 +683,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 587747657614414163}
-  m_LocalRotation: {x: 0, y: 0, z: 0.89227086, w: 0.45150054}
+  m_LocalRotation: {x: 0, y: 0, z: 0.8697535, w: 0.4934865}
   m_LocalPosition: {x: 0.00235, y: -0.0068, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -726,7 +737,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 621038940428845767}
-  m_LocalRotation: {x: 0, y: 0, z: 0.02757271, w: 0.99961984}
+  m_LocalRotation: {x: 0, y: 0, z: 0.112162694, w: 0.9936899}
   m_LocalPosition: {x: 1.2482499, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -803,6 +814,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cbcccadee068505d0f38df8aa4496e02, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  findTargetShot:
+    rid: -2
   _AxisMove: 0
   _StartOnAwake: 0
   _StartOnAwakeDelay: 0
@@ -812,6 +825,8 @@ MonoBehaviour:
   - _ShotObj: {fileID: 5618210980008848955}
     _AfterDelay: 0.1
     isEnable: 1
+    contributeTimeShot: 0
+    contributeTimeTotal: 0
   weight: 0
   phase: 0
   atkParternId: 4
@@ -853,7 +868,13 @@ MonoBehaviour:
   stateMachine: {fileID: 0}
   muzzleVfx: {fileID: 0}
   muzzleSpawnPos: {fileID: 0}
+  isTest: 0
   gizmoDirection: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!114 &2932374643577815243
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1031,6 +1052,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 80380d91b20a0f34f82328a8306768d1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  findTargetShot:
+    rid: -2
   _BulletPrefab: {fileID: 1790484075533382524, guid: d50e4c1d6d7c78749b880550f4358841, type: 3}
   _repeat: 0
   _BulletNum: 1
@@ -1043,8 +1066,11 @@ MonoBehaviour:
   _InitialPooling: 0
   _UseAutoRelease: 0
   _AutoReleaseTime: 10
-  _CallbackReceiver: {fileID: 0}
   _CallbackMethod: 
+  countShot: 0
+  damage: 0
+  multiDamage: 1
+  _CallbackReceiver: {fileID: 0}
   bossAtkPartern:
     id: 0
     parternName: 
@@ -1073,11 +1099,13 @@ MonoBehaviour:
     hpMul: 0
     dmgMul: 0
     disable: 0
-  countShot: 0
-  damage: 0
-  multiDamage: 1
   aimingLine: {fileID: 0}
+  finishShotEvent:
+    m_PersistentCalls:
+      m_Calls: []
   bulletAlignShot: 0
+  conditionShot:
+    rid: -2
   _Angle: 180
   _BetweenDelay: 1
   _SetTargetFromTag: 1
@@ -1085,6 +1113,11 @@ MonoBehaviour:
   _TargetTransform: {fileID: 0}
   _Aiming: 0
   memoryPos: {x: 0, y: 0, z: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!1 &894909098470530972
 GameObject:
   m_ObjectHideFlags: 0
@@ -1156,6 +1189,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63044a56fda29a64baaf7302c178104f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  idDebug: 
   eventOnAwake:
     m_PersistentCalls:
       m_Calls: []
@@ -1284,6 +1318,7 @@ MonoBehaviour:
   DebugActive: 0
   FeedbacksList:
   - rid: 3804253560132861964
+  AllowPlayWhenOwnerNotActive: 0
   KeepPlayModeChanges: 0
   PerformanceMode: 0
   ForceStopFeedbacksOnDisable: 1
@@ -1410,6 +1445,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cbcccadee068505d0f38df8aa4496e02, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  findTargetShot:
+    rid: -2
   _AxisMove: 0
   _StartOnAwake: 0
   _StartOnAwakeDelay: 0
@@ -1419,6 +1456,8 @@ MonoBehaviour:
   - _ShotObj: {fileID: 2623544509221252974}
     _AfterDelay: 1.5
     isEnable: 1
+    contributeTimeShot: 0
+    contributeTimeTotal: 0
   weight: 1
   phase: 0
   atkParternId: 3
@@ -1460,7 +1499,13 @@ MonoBehaviour:
   stateMachine: {fileID: 0}
   muzzleVfx: {fileID: 0}
   muzzleSpawnPos: {fileID: 0}
+  isTest: 0
   gizmoDirection: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!114 &393808339143835377
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1519,6 +1564,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cbcccadee068505d0f38df8aa4496e02, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  findTargetShot:
+    rid: -2
   _AxisMove: 0
   _StartOnAwake: 0
   _StartOnAwakeDelay: 2.5
@@ -1528,6 +1575,8 @@ MonoBehaviour:
   - _ShotObj: {fileID: 955891761344245923}
     _AfterDelay: 3
     isEnable: 1
+    contributeTimeShot: 0
+    contributeTimeTotal: 0
   weight: 0
   phase: 0
   atkParternId: 4
@@ -1569,7 +1618,13 @@ MonoBehaviour:
   stateMachine: {fileID: 0}
   muzzleVfx: {fileID: 0}
   muzzleSpawnPos: {fileID: 0}
+  isTest: 0
   gizmoDirection: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!1 &996034506598197870
 GameObject:
   m_ObjectHideFlags: 0
@@ -1594,9 +1649,9 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 996034506598197870}
-  m_LocalRotation: {x: 0, y: 0, z: 0.14729156, w: 0.9890931}
+  m_LocalRotation: {x: 0, y: 0, z: 0.20731413, w: 0.9782744}
   m_LocalPosition: {x: 1.32425, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.894, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3968713332609755295}
@@ -1649,7 +1704,7 @@ Transform:
   m_GameObject: {fileID: 1090951960471211171}
   m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
   m_LocalPosition: {x: 0.0057499995, y: 0.01115, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.2, y: 1.125, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1629649565430887507}
@@ -1724,6 +1779,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 108456cea23b98863f09ab2a2f708642, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  findTargetShot:
+    rid: -2
   _BulletPrefab: {fileID: 9003970158455688476, guid: 84e8ed08fb00dee43b12618a0441339d, type: 3}
   _repeat: 0
   _BulletNum: 3
@@ -1736,8 +1793,11 @@ MonoBehaviour:
   _InitialPooling: 0
   _UseAutoRelease: 0
   _AutoReleaseTime: 10
-  _CallbackReceiver: {fileID: 0}
   _CallbackMethod: 
+  countShot: 0
+  damage: 0
+  multiDamage: 1
+  _CallbackReceiver: {fileID: 0}
   bossAtkPartern:
     id: 0
     parternName: 
@@ -1766,17 +1826,24 @@ MonoBehaviour:
     hpMul: 0
     dmgMul: 0
     disable: 0
-  countShot: 0
-  damage: 0
-  multiDamage: 1
   aimingLine: {fileID: 0}
+  finishShotEvent:
+    m_PersistentCalls:
+      m_Calls: []
   bulletAlignShot: 0
+  conditionShot:
+    rid: -2
   _Angle: 0
   _BetweenDelay: 0.1
   _SetTargetFromTag: 1
   _TargetTagName: Player
   _TargetTransform: {fileID: 0}
   _Aiming: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!1 &1365918666082137775
 GameObject:
   m_ObjectHideFlags: 0
@@ -1801,9 +1868,9 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1365918666082137775}
-  m_LocalRotation: {x: 0, y: 0, z: -0.3942379, w: 0.91900843}
-  m_LocalPosition: {x: 0.90835, y: 0.83419997, z: 0}
-  m_LocalScale: {x: 1.0077308, y: 1, z: 1}
+  m_LocalRotation: {x: 0, y: 0, z: -0.1855922, w: 0.98262686}
+  m_LocalPosition: {x: 0.90835, y: 0.76934993, z: 0}
+  m_LocalScale: {x: 0.5576723, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1614114409930420116}
@@ -1854,9 +1921,9 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1544632624438437296}
-  m_LocalRotation: {x: 0, y: 0, z: -0.14046924, w: 0.99008507}
+  m_LocalRotation: {x: 0, y: 0, z: -0.18146323, w: 0.9833978}
   m_LocalPosition: {x: 1.45455, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.964, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 875771134794742691}
@@ -1908,7 +1975,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1600050901815631224}
-  m_LocalRotation: {x: 0, y: 0, z: 0.8703127, w: 0.49249953}
+  m_LocalRotation: {x: 0, y: 0, z: 0.9213551, w: 0.38872194}
   m_LocalPosition: {x: -0.015499999, y: 0.0056, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -1965,7 +2032,7 @@ Transform:
   m_GameObject: {fileID: 1619060924775836125}
   m_LocalRotation: {x: 0, y: 0, z: -0.7071068, w: 0.7071068}
   m_LocalPosition: {x: 0.0065499996, y: -0.02845, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.2, y: 1.125, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4695779498681496655}
@@ -2020,9 +2087,9 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1652119151737361934}
-  m_LocalRotation: {x: 0, y: 0, z: -0.0909802, w: 0.9958527}
+  m_LocalRotation: {x: 0, y: 0, z: -0.14616935, w: 0.9892596}
   m_LocalPosition: {x: 1.32855, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.887, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2797628936120547185}
@@ -2230,6 +2297,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63044a56fda29a64baaf7302c178104f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  idDebug: 
   eventOnAwake:
     m_PersistentCalls:
       m_Calls: []
@@ -2358,6 +2426,7 @@ MonoBehaviour:
   DebugActive: 0
   FeedbacksList:
   - rid: 3804253560132861964
+  AllowPlayWhenOwnerNotActive: 0
   KeepPlayModeChanges: 0
   PerformanceMode: 0
   ForceStopFeedbacksOnDisable: 1
@@ -2733,7 +2802,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3298844013649683444}
-  m_LocalRotation: {x: 0, y: 0, z: -0.8900935, w: 0.45577797}
+  m_LocalRotation: {x: 0, y: 0, z: -0.97761834, w: 0.21038651}
   m_LocalPosition: {x: 0.0023999999, y: -0.037049998, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -3051,6 +3120,7 @@ MonoBehaviour:
   - rid: 3804253560132861960
   - rid: 3804253582486142977
   - rid: 3804253560132861961
+  AllowPlayWhenOwnerNotActive: 0
   KeepPlayModeChanges: 0
   PerformanceMode: 0
   ForceStopFeedbacksOnDisable: 1
@@ -3410,9 +3480,9 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3606787847564454422}
-  m_LocalRotation: {x: 0, y: 0, z: 0.5430385, w: 0.8397078}
+  m_LocalRotation: {x: 0, y: 0, z: -0.06453618, w: 0.9979154}
   m_LocalPosition: {x: 0.67985, y: 1.0262, z: 0}
-  m_LocalScale: {x: 1.0164697, y: 1, z: 1}
+  m_LocalScale: {x: 0.53610796, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 316378319153128786}
@@ -3463,7 +3533,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3955863828336755426}
-  m_LocalRotation: {x: 0, y: 0, z: -0.8299149, w: 0.55789}
+  m_LocalRotation: {x: 0, y: 0, z: -0.8886573, w: 0.45857197}
   m_LocalPosition: {x: -0.0028499998, y: -0.05515, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -3538,6 +3608,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efd61b97e9f70cc4aa78a0666022d2aa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  findTargetShot:
+    rid: -2
   _BulletPrefab: {fileID: 1790484075533382555, guid: f263712118ff410bb34ecefd3ef01586, type: 3}
   _repeat: 0
   _BulletNum: 2
@@ -3550,8 +3622,11 @@ MonoBehaviour:
   _InitialPooling: 0
   _UseAutoRelease: 1
   _AutoReleaseTime: 10
-  _CallbackReceiver: {fileID: 0}
   _CallbackMethod: 
+  countShot: 0
+  damage: 0
+  multiDamage: 1
+  _CallbackReceiver: {fileID: 0}
   bossAtkPartern:
     id: 0
     parternName: 
@@ -3580,15 +3655,22 @@ MonoBehaviour:
     hpMul: 0
     dmgMul: 0
     disable: 0
-  countShot: 0
-  damage: 0
-  multiDamage: 1
   aimingLine: {fileID: 0}
+  finishShotEvent:
+    m_PersistentCalls:
+      m_Calls: []
   bulletAlignShot: 1
+  conditionShot:
+    rid: -2
   _NextLineDelay: 0.1
   widthBoxSize: {x: 1.54, y: 0.74}
   heightBoxSize: {x: 0.1, y: -0.01}
   drawGizmo: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!1 &4060994339974144061
 GameObject:
   m_ObjectHideFlags: 0
@@ -3613,9 +3695,9 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4060994339974144061}
-  m_LocalRotation: {x: 0, y: 0, z: 0.37810323, w: 0.9257635}
-  m_LocalPosition: {x: 0.79995, y: -0.9208, z: 0}
-  m_LocalScale: {x: 1.0166101, y: 1, z: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0.30353248, w: 0.9528211}
+  m_LocalPosition: {x: 0.79995, y: -0.68925, z: 0}
+  m_LocalScale: {x: 0.63420594, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 316378319153128786}
@@ -3686,6 +3768,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 80380d91b20a0f34f82328a8306768d1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  findTargetShot:
+    rid: -2
   _BulletPrefab: {fileID: 1790484075533382524, guid: d50e4c1d6d7c78749b880550f4358841, type: 3}
   _repeat: 0
   _BulletNum: 1
@@ -3698,8 +3782,11 @@ MonoBehaviour:
   _InitialPooling: 0
   _UseAutoRelease: 0
   _AutoReleaseTime: 10
-  _CallbackReceiver: {fileID: 0}
   _CallbackMethod: 
+  countShot: 0
+  damage: 0
+  multiDamage: 1
+  _CallbackReceiver: {fileID: 0}
   bossAtkPartern:
     id: 0
     parternName: 
@@ -3728,11 +3815,13 @@ MonoBehaviour:
     hpMul: 0
     dmgMul: 0
     disable: 0
-  countShot: 0
-  damage: 0
-  multiDamage: 1
   aimingLine: {fileID: 0}
+  finishShotEvent:
+    m_PersistentCalls:
+      m_Calls: []
   bulletAlignShot: 0
+  conditionShot:
+    rid: -2
   _Angle: 180
   _BetweenDelay: 1
   _SetTargetFromTag: 1
@@ -3740,6 +3829,11 @@ MonoBehaviour:
   _TargetTransform: {fileID: 0}
   _Aiming: 0
   memoryPos: {x: 0, y: 0, z: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!1 &4103485776645301942
 GameObject:
   m_ObjectHideFlags: 0
@@ -3764,7 +3858,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4103485776645301942}
-  m_LocalRotation: {x: 0, y: 0, z: 0.387596, w: 0.92182934}
+  m_LocalRotation: {x: 0, y: 0, z: 0.21925023, w: 0.97566867}
   m_LocalPosition: {x: 1.84495, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -3924,6 +4018,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cbcccadee068505d0f38df8aa4496e02, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  findTargetShot:
+    rid: -2
   _AxisMove: 0
   _StartOnAwake: 0
   _StartOnAwakeDelay: 0
@@ -3933,6 +4029,8 @@ MonoBehaviour:
   - _ShotObj: {fileID: 8368037315863288838}
     _AfterDelay: 0.1
     isEnable: 1
+    contributeTimeShot: 0
+    contributeTimeTotal: 0
   weight: 0
   phase: 0
   atkParternId: 4
@@ -3974,7 +4072,13 @@ MonoBehaviour:
   stateMachine: {fileID: 0}
   muzzleVfx: {fileID: 0}
   muzzleSpawnPos: {fileID: 0}
+  isTest: 0
   gizmoDirection: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!114 &8811479663383124296
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4133,8 +4237,8 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4657370877855626505}
-  m_LocalRotation: {x: 0, y: 0, z: 0.9491786, w: 0.31473812}
-  m_LocalPosition: {x: 2.314, y: 0.56355, z: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0.7659883, w: 0.6428545}
+  m_LocalPosition: {x: 1.8789499, y: 0.07585001, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -4254,8 +4358,8 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4798780293239047665}
-  m_LocalRotation: {x: 0, y: 0, z: 0.19705848, w: 0.98039174}
-  m_LocalPosition: {x: 0.46654996, y: -0.22834998, z: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0.22843584, w: 0.973559}
+  m_LocalPosition: {x: 0.42124996, y: -0.20509999, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -4580,6 +4684,7 @@ MonoBehaviour:
   FeedbacksList:
   - rid: 3804253560132861962
   - rid: 3804253582486142976
+  AllowPlayWhenOwnerNotActive: 0
   KeepPlayModeChanges: 0
   PerformanceMode: 0
   ForceStopFeedbacksOnDisable: 1
@@ -4820,6 +4925,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 108456cea23b98863f09ab2a2f708642, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  findTargetShot:
+    rid: -2
   _BulletPrefab: {fileID: 9003970158455688476, guid: 84e8ed08fb00dee43b12618a0441339d, type: 3}
   _repeat: 0
   _BulletNum: 3
@@ -4832,8 +4939,11 @@ MonoBehaviour:
   _InitialPooling: 0
   _UseAutoRelease: 0
   _AutoReleaseTime: 10
-  _CallbackReceiver: {fileID: 0}
   _CallbackMethod: 
+  countShot: 0
+  damage: 0
+  multiDamage: 1
+  _CallbackReceiver: {fileID: 0}
   bossAtkPartern:
     id: 0
     parternName: 
@@ -4862,17 +4972,24 @@ MonoBehaviour:
     hpMul: 0
     dmgMul: 0
     disable: 0
-  countShot: 0
-  damage: 0
-  multiDamage: 1
   aimingLine: {fileID: 0}
+  finishShotEvent:
+    m_PersistentCalls:
+      m_Calls: []
   bulletAlignShot: 0
+  conditionShot:
+    rid: -2
   _Angle: 0
   _BetweenDelay: 0.1
   _SetTargetFromTag: 1
   _TargetTagName: Player
   _TargetTransform: {fileID: 0}
   _Aiming: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!1 &4974478509563139268
 GameObject:
   m_ObjectHideFlags: 0
@@ -5024,6 +5141,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cbcccadee068505d0f38df8aa4496e02, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  findTargetShot:
+    rid: -2
   _AxisMove: 0
   _StartOnAwake: 0
   _StartOnAwakeDelay: 0
@@ -5033,6 +5152,8 @@ MonoBehaviour:
   - _ShotObj: {fileID: 2200384518201200058}
     _AfterDelay: 0
     isEnable: 1
+    contributeTimeShot: 0
+    contributeTimeTotal: 0
   weight: 0
   phase: 0
   atkParternId: 1
@@ -5074,7 +5195,13 @@ MonoBehaviour:
   stateMachine: {fileID: 0}
   muzzleVfx: {fileID: 0}
   muzzleSpawnPos: {fileID: 0}
+  isTest: 0
   gizmoDirection: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!114 &2380321956863957477
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5229,6 +5356,7 @@ MonoBehaviour:
   - rid: 5379551344339976192
   - rid: 3804253520863428610
   - rid: 3804253520863428611
+  AllowPlayWhenOwnerNotActive: 0
   KeepPlayModeChanges: 0
   PerformanceMode: 0
   ForceStopFeedbacksOnDisable: 1
@@ -5588,6 +5716,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63044a56fda29a64baaf7302c178104f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  idDebug: 
   eventOnAwake:
     m_PersistentCalls:
       m_Calls: []
@@ -5716,6 +5845,7 @@ MonoBehaviour:
   DebugActive: 0
   FeedbacksList:
   - rid: 3804253560132861964
+  AllowPlayWhenOwnerNotActive: 0
   KeepPlayModeChanges: 0
   PerformanceMode: 0
   ForceStopFeedbacksOnDisable: 1
@@ -5873,8 +6003,8 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5306683131499802566}
-  m_LocalRotation: {x: 0, y: 0, z: 0.95924, w: 0.28259268}
-  m_LocalPosition: {x: 1.7063999, y: 3.3084, z: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0.62025833, w: 0.7843976}
+  m_LocalPosition: {x: 1.9886999, y: 0.8562, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -6035,7 +6165,7 @@ Transform:
   m_GameObject: {fileID: 5459729598333235160}
   m_LocalRotation: {x: 0, y: 0, z: -0.7071068, w: 0.7071068}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.994, y: 0.994, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1498790659309147480}
@@ -6142,9 +6272,9 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5840187826050160620}
-  m_LocalRotation: {x: 0, y: 0, z: 0.09002421, w: 0.99593955}
+  m_LocalRotation: {x: 0, y: 0, z: 0.13718523, w: 0.9905454}
   m_LocalPosition: {x: 1.5499, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.966, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 883760289733523773}
@@ -6196,7 +6326,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5842053587541074824}
-  m_LocalRotation: {x: 0, y: 0, z: 0.06374852, w: 0.997966}
+  m_LocalRotation: {x: 0, y: 0, z: -0.084460475, w: 0.9964269}
   m_LocalPosition: {x: 1.2939999, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -6306,8 +6436,8 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5876340263679721499}
-  m_LocalRotation: {x: 0, y: 0, z: -0.9795753, w: 0.20107797}
-  m_LocalPosition: {x: 1.9566499, y: -3.3343499, z: 0}
+  m_LocalRotation: {x: 0, y: 0, z: -0.9515944, w: 0.30735672}
+  m_LocalPosition: {x: 1.5692999, y: -2.6605499, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -6422,7 +6552,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6050518572339761817}
-  m_LocalRotation: {x: 0, y: 0, z: -0.41643947, w: 0.9091634}
+  m_LocalRotation: {x: 0, y: 0, z: 0.14288805, w: 0.9897389}
   m_LocalPosition: {x: 1.8511, y: -0.0145000005, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -6475,9 +6605,9 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6056478604548406121}
-  m_LocalRotation: {x: 0, y: 0, z: -0.5528905, w: 0.8332539}
+  m_LocalRotation: {x: 0, y: 0, z: -0.5733241, w: 0.81932867}
   m_LocalPosition: {x: 0.91059995, y: -0.85425, z: 0}
-  m_LocalScale: {x: 0.9979516, y: 1, z: 1}
+  m_LocalScale: {x: 0.7128339, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1614114409930420116}
@@ -6582,7 +6712,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6232838278868655993}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.31855, y: 0.00475, z: 0}
+  m_LocalPosition: {x: 0.2889, y: 0.00475, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -6636,8 +6766,8 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6259846700943375923}
-  m_LocalRotation: {x: 0, y: 0, z: -0.9797678, w: 0.20013747}
-  m_LocalPosition: {x: -0.76815003, y: -0.60179996, z: 0}
+  m_LocalRotation: {x: 0, y: 0, z: -0.99561113, w: 0.09358693}
+  m_LocalPosition: {x: -1.20605, y: -0.43044996, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -6690,7 +6820,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6613971645752051797}
-  m_LocalRotation: {x: 0, y: 0, z: -0.9434543, w: 0.33150253}
+  m_LocalRotation: {x: 0, y: 0, z: -0.99681383, w: 0.079763904}
   m_LocalPosition: {x: -0.0058999998, y: -0.0168, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -6745,7 +6875,7 @@ Transform:
   m_GameObject: {fileID: 6683162841857358958}
   m_LocalRotation: {x: 0, y: 0, z: -0.9583725, w: 0.285521}
   m_LocalPosition: {x: -0.6526, y: 1.4888, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.909, y: 0.909, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6226742513676467583}
@@ -6904,9 +7034,9 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6911193916313035250}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: -0.06026459, w: 0.9981825}
   m_LocalPosition: {x: 1.0521, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.069, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 490906002116106093}
@@ -6958,7 +7088,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6912287323090624490}
-  m_LocalRotation: {x: 0, y: 0, z: -0.0979303, w: 0.9951933}
+  m_LocalRotation: {x: 0, y: 0, z: 0.01823768, w: 0.9998337}
   m_LocalPosition: {x: 2.5411, y: -0.0008, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -7012,7 +7142,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6914509514048649115}
-  m_LocalRotation: {x: 0, y: 0, z: 0.055995766, w: 0.998431}
+  m_LocalRotation: {x: 0, y: 0, z: -0.099319756, w: 0.9950556}
   m_LocalPosition: {x: 2.2877, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -7098,9 +7228,9 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7156159961139704309}
-  m_LocalRotation: {x: 0, y: 0, z: 1, w: -0.00000004371139}
+  m_LocalRotation: {x: 0, y: 0, z: 0.99963886, w: 0.02687484}
   m_LocalPosition: {x: -0.10689999, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.039, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3482107314678725687}
@@ -7209,6 +7339,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 10255240cafe6ea4d8e3c5447dfc2fee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  findTargetShot:
+    rid: -2
   _BulletPrefab: {fileID: 0}
   _repeat: 3
   _BulletNum: 10
@@ -7221,8 +7353,11 @@ MonoBehaviour:
   _InitialPooling: 0
   _UseAutoRelease: 0
   _AutoReleaseTime: 10
-  _CallbackReceiver: {fileID: 0}
   _CallbackMethod: 
+  countShot: 0
+  damage: 0
+  multiDamage: 1
+  _CallbackReceiver: {fileID: 0}
   bossAtkPartern:
     id: 0
     parternName: 
@@ -7251,11 +7386,13 @@ MonoBehaviour:
     hpMul: 0
     dmgMul: 0
     disable: 0
-  countShot: 0
-  damage: 0
-  multiDamage: 1
   aimingLine: {fileID: 8010422707402192493}
+  finishShotEvent:
+    m_PersistentCalls:
+      m_Calls: []
   bulletAlignShot: 0
+  conditionShot:
+    rid: -2
   _Angle: 180
   _BetweenDelay: 0.1
   _SetTargetFromTag: 1
@@ -7264,6 +7401,11 @@ MonoBehaviour:
   _EnemyTransform: {fileID: 0}
   _Aiming: 1
   skeletonGhost: {fileID: 4870234158545933046}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!1 &7826444659632068064
 GameObject:
   m_ObjectHideFlags: 0
@@ -7288,8 +7430,8 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7826444659632068064}
-  m_LocalRotation: {x: 0, y: 0, z: 0.9824178, w: 0.18669558}
-  m_LocalPosition: {x: -0.8398, y: 0.6224, z: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0.97999424, w: 0.1990259}
+  m_LocalPosition: {x: -1.2777, y: 0.5272, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -7587,7 +7729,7 @@ Transform:
   m_GameObject: {fileID: 8047844715678404974}
   m_LocalRotation: {x: 0, y: 0, z: 0.9503801, w: 0.3110911}
   m_LocalPosition: {x: -0.5844, y: -1.5721, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.909, y: 0.909, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3774197879024915508}
@@ -7639,8 +7781,8 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8388892148265438814}
-  m_LocalRotation: {x: 0, y: 0, z: -0.1478094, w: 0.9890159}
-  m_LocalPosition: {x: 0.38369998, y: 0.1901, z: 0}
+  m_LocalRotation: {x: 0, y: 0, z: -0.17124131, w: 0.98522913}
+  m_LocalPosition: {x: 0.3548, y: 0.1709, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -7693,9 +7835,9 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8502897651383652846}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0.014572984, w: 0.99989384}
   m_LocalPosition: {x: 0.7014, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.083, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3482107314678725687}
@@ -7789,6 +7931,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63044a56fda29a64baaf7302c178104f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  idDebug: 
   eventOnAwake:
     m_PersistentCalls:
       m_Calls: []
@@ -7917,6 +8060,7 @@ MonoBehaviour:
   DebugActive: 0
   FeedbacksList:
   - rid: 3804253560132861964
+  AllowPlayWhenOwnerNotActive: 0
   KeepPlayModeChanges: 0
   PerformanceMode: 0
   ForceStopFeedbacksOnDisable: 1
@@ -8021,8 +8165,8 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8775814122943919192}
-  m_LocalRotation: {x: 0, y: 0, z: -0.94076246, w: 0.3390663}
-  m_LocalPosition: {x: 2.3736, y: -0.7064499, z: 0}
+  m_LocalRotation: {x: 0, y: 0, z: -0.91608304, w: 0.40098867}
+  m_LocalPosition: {x: 2.0039, y: 0.34020007, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -8076,7 +8220,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8798628617400735507}
-  m_LocalRotation: {x: 0, y: 0, z: 0.96467245, w: 0.26345223}
+  m_LocalRotation: {x: 0, y: 0, z: 0.99578094, w: 0.091762334}
   m_LocalPosition: {x: -0.11145, y: -0.0324, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -8644,6 +8788,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   statSettings: {fileID: 11400000, guid: 3513249862087234484d4480b8dd20a4, type: 2}
+  raiseEventEndLife: 1
   alignment:
     unityObjectReference: {fileID: 0}
 --- !u!114 &1382022547656073207
@@ -8966,6 +9111,7 @@ MonoBehaviour:
     stats: {fileID: 0}
     enemyType: 0
     enemyRank: 0
+  centerBody: {fileID: 0}
 --- !u!114 &5406502868087575573
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9052,7 +9198,8 @@ MonoBehaviour:
   powerVfx: {fileID: 0}
   boxShootSkill13_MB002: {fileID: 0}
   warningAttackElite: {fileID: 0}
-  sparkVfxElite: {fileID: 0}
+  sparkVfxElite:
+  - {fileID: 0}
 --- !u!114 &7325696804719093831
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9068,6 +9215,7 @@ MonoBehaviour:
   healthManager: {fileID: 7911850841071851869}
   charStats: {fileID: 1040750759136106507}
   damageEffectManager: {fileID: 8848894430597184787}
+  effectReceiver: {fileID: 0}
 --- !u!114 &7911850841071851869
 MonoBehaviour:
   m_ObjectHideFlags: 0

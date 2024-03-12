@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ShotGunEvo2
   m_EditorClassIdentifier: 
   id: 4
-  imageSprite: {fileID: 21300000, guid: 0c3758bc5d0aa984b987497ebd3e65e5, type: 3}
+  imageSprite: {fileID: 21300000, guid: cbd7e7a8f52e665479acd57a8324bb42, type: 3}
   upgradeControllers:
   - rid: 3804253240495439886
   - rid: 3804253240495439887
@@ -25,19 +25,29 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
     - rid: 3804253240495439886
       type: {class: AbilityUpgradeChangeState, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         priority: 1
+        conditionUpgrade:
+          rid: -2
         state: evo2
+        stateExit: 
+        useTrigger: 0
     - rid: 3804253240495439887
       type: {class: AbilityUpgradeBulletBehavior, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         priority: 1
+        conditionUpgrade:
+          rid: -2
         bulletBehavior:
           rid: 3804253240495439888
+        filterShotCtrlAbility:
+          rid: -2
     - rid: 3804253240495439888
-      type: {class: BulletBehaviorSizeBiggerOverTime, ns: SpaceShip.Core , asm: Assembly-CSharp}
+      type: {class: BulletBehaviorSizeBiggerOverTime, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         autoDestroy: 1
         valueModified:
@@ -49,10 +59,13 @@ MonoBehaviour:
         maxValue: 1
         minValue: 0.7
         startValue: 0.7
+        relativeToStartScale: 0
     - rid: 3804253240495439889
       type: {class: AbilityUpgradeAbilityDamage, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         priority: 0
+        conditionUpgrade:
+          rid: -2
         valueModified:
           priority: 2
           value: 0.75

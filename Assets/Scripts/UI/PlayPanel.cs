@@ -52,11 +52,15 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         totalWave = MapManager.Instance._mapData.waveIds.Count;
         currentWave = Manager.Instance.saveData.waveId + 1;
 
-        _goldValue = GameDatabase.Instance.dataPlayer.Value.goldNumber;
         Debug.Log("map hien tai co " + totalWave);
     }
     private void Start()
     {
+        
+        _goldValue = Manager.Instance.saveData.pickedGold;
+        txtGold.text = _goldValue.ToString();
+
+
         var dataExp = Resources.Load<ListExpConfig>("ListExpConfig");
         listExps = dataExp.listExpConfig;
         if (GameServiceManager.Instance.isResumeGame)
@@ -86,6 +90,8 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
 
     private void OnEnable()
     {
+       // _goldValue = GameDatabase.Instance.dataPlayer.Value.saveLevelData.pickedGold;
+
         waveText.text = $"{currentWave}/{totalWave}";
         MessageDispatcher.AddListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
         MessageDispatcher.AddListener(EventsMessages.PLAY_WAVE_START, OnStartWave);
@@ -262,9 +268,11 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
 
     public void OnMMEvent(DropCoinValue eventType)
     {
-        _goldValue += eventType.coinValue;
+        float pickGold = eventType.coinValue;
+        _goldValue += pickGold;
         txtGold.text = _goldValue.ToString();
-        GameDatabase.Instance.dataPlayer.Value.goldNumber = _goldValue;
+        Manager.Instance.saveData.pickedGold = _goldValue;
+        GameDatabase.Instance.dataPlayer.Value.goldNumber += pickGold;
         GameDatabase.Instance.dataPlayer.Raise();
     }
 

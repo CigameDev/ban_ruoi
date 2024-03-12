@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: GatlingEvoFinal
   m_EditorClassIdentifier: 
   id: 4
-  imageSprite: {fileID: 21300000, guid: 0c3758bc5d0aa984b987497ebd3e65e5, type: 3}
+  imageSprite: {fileID: 21300000, guid: df43d581e619e82498f5ce1cc469e706, type: 3}
   upgradeControllers:
   - rid: 3804253154904637448
   abilityName: GatlingEvoFinal
@@ -23,8 +23,14 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
     - rid: 3804253154904637448
       type: {class: AbilityUpgradeShotCtrlChangeState, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         priority: 7
+        conditionUpgrade:
+          rid: -2
         state: final
+        stateExit: 
+        useTrigger: 0

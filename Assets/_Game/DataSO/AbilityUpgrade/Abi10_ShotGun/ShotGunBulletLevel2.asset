@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ShotGunBulletLevel2
   m_EditorClassIdentifier: 
   id: 1
-  imageSprite: {fileID: 21300000, guid: 0c3758bc5d0aa984b987497ebd3e65e5, type: 3}
+  imageSprite: {fileID: 21300000, guid: 0144d84992d93fa42b5327e4636e8dec, type: 3}
   upgradeControllers:
   - rid: 3804253149827956740
   abilityName: ShotGunBulletLevel2
@@ -23,10 +23,14 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
     - rid: 3804253149827956740
       type: {class: AbilityUpgradeAbilityDamage, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         priority: 0
+        conditionUpgrade:
+          rid: -2
         valueModified:
           priority: 5
           value: 2

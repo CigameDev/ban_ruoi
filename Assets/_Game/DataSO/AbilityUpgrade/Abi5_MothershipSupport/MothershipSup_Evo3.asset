@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: MothershipSup_Evo3
   m_EditorClassIdentifier: 
   id: 3
-  imageSprite: {fileID: 21300000, guid: 0c3758bc5d0aa984b987497ebd3e65e5, type: 3}
+  imageSprite: {fileID: 21300000, guid: 5288d254338b6f0498c4c706cf45e11a, type: 3}
   upgradeControllers:
   - rid: 3804253173130199054
   abilityName: MothershipSup_Evo3
@@ -23,14 +23,20 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
     - rid: 3804253173130199054
       type: {class: AbilityUpgradeBulletBehavior, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         priority: 3
+        conditionUpgrade:
+          rid: -2
         bulletBehavior:
           rid: 3804253173130199055
+        filterShotCtrlAbility:
+          rid: -2
     - rid: 3804253173130199055
-      type: {class: BulletBehaviorSizeBiggerOverTime, ns: SpaceShip.Core , asm: Assembly-CSharp}
+      type: {class: BulletBehaviorSizeBiggerOverTime, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         autoDestroy: 1
         valueModified:
@@ -42,3 +48,4 @@ MonoBehaviour:
         maxValue: 1.5
         minValue: 0
         startValue: 1.5
+        relativeToStartScale: 0

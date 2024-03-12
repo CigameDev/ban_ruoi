@@ -854,4 +854,21 @@ public class GenEnemy : MonoBehaviour
 	{
 		listBoss.Remove(bossController);
 	}
+
+	public List<EnemyController> RandomEnemiesNotShielder(int number)
+	{
+		List<EnemyController> listNotShielder = listEnemies.Where(enemy => !enemy.isShielder).ToList();
+		if(listNotShielder.Count <= number) return listNotShielder;
+
+		List<EnemyController> result = new();
+		while(listNotShielder.Count <= number)
+		{
+			int r  = UnityEngine.Random.Range(0, listNotShielder.Count);
+			if (!result.Contains(listNotShielder[r]))
+			{
+				result.Add(listNotShielder[r]);
+			}	
+		}	
+		return result;
+	}	
 }

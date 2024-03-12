@@ -39,7 +39,6 @@ namespace SpaceShip.Core
 
 		public void OnTriggerExit2D(Collider2D other)
 		{
-			Debug.Log($"Damage Over Time OnTriggerExit2D {GetInstanceID()} {((MonoBehaviour)other.GetComponent<IBulletTarget>())?.GetInstanceID()} ");
 			ActualDamage?.OnTriggerExit2D(other);
 		}
 

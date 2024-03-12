@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ShotGunEvoFinal
   m_EditorClassIdentifier: 
   id: 6
-  imageSprite: {fileID: 21300000, guid: 0c3758bc5d0aa984b987497ebd3e65e5, type: 3}
+  imageSprite: {fileID: 21300000, guid: b28d8f2fe334a334798c0e6ff4f61d49, type: 3}
   upgradeControllers:
   - rid: 3804253240495439884
   abilityName: ShotGunEvoFinal
@@ -23,8 +23,12 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
     - rid: 3804253240495439884
       type: {class: AbilityUpgradeShotBulletModel, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         priority: 3
+        conditionUpgrade:
+          rid: -2
         prefabBullet: {fileID: 8086005036415801961, guid: 03c02049878275444b236a21777411a2, type: 3}
