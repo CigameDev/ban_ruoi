@@ -9,11 +9,10 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Serialization;
 
-public abstract class UbhBaseShot : UbhMonoBehaviour, IDamager,IChangeBulletNumber
+public abstract class UbhBaseShot : UbhMonoBehaviour, IDamager, IChangeBulletNumber
 {
-    [SerializeReference]
-    public IFindTarget findTargetShot;
-    
+    [SerializeReference] public IFindTarget findTargetShot;
+
     #region shot parameter
 
     public GameObject _BulletPrefab;
@@ -29,6 +28,7 @@ public abstract class UbhBaseShot : UbhMonoBehaviour, IDamager,IChangeBulletNumb
         get => _BulletSpeed;
         set => _BulletSpeed = value;
     }
+
     public float _AccelerationSpeed;
 
     public float _AccelerationTurn;
@@ -79,6 +79,7 @@ public abstract class UbhBaseShot : UbhMonoBehaviour, IDamager,IChangeBulletNumb
     /// callback when prepare finished shot
     /// </summary>
     public UnityAction OnFinishedShot;
+
     public UnityEvent finishShotEvent;
 
     #endregion
@@ -150,11 +151,8 @@ public abstract class UbhBaseShot : UbhMonoBehaviour, IDamager,IChangeBulletNumb
     protected virtual void OnEnable()
     {
         // CheckForAutoShotTarget();
-        
     }
 
-    
-    
 
     protected virtual void OnDisable()
     {
@@ -191,8 +189,10 @@ public abstract class UbhBaseShot : UbhMonoBehaviour, IDamager,IChangeBulletNumb
         {
             FinishedShot();
         }
+
         StopAllCoroutines();
     }
+
     public virtual void ShootAfterAim()
     {
         OnAttackAfterAim?.Invoke();
@@ -266,7 +266,7 @@ public abstract class UbhBaseShot : UbhMonoBehaviour, IDamager,IChangeBulletNumb
         {
             ubhBullet = gameObject.AddComponent<UbhBullet>();
         }
-        
+
 
         ubhBullet.SetOwner(GetOwner());
         ubhBullet.SetShot(this);
@@ -291,16 +291,19 @@ public abstract class UbhBaseShot : UbhMonoBehaviour, IDamager,IChangeBulletNumb
             {
                 angle = Vector2.SignedAngle(Vector2.up, transform.up) + angle; //add rotate of parent
             }
+
             bullet.SetShot(this);
             if (findTargetShot != null)
             {
                 //priority use find target of base shot
-                TargetLockOnInfo = findTargetShot?.GetLockOn(transform,true);
+                TargetLockOnInfo = findTargetShot?.GetLockOn(transform, true);
             }
+
             if (TargetLockOnInfo != null && TargetLockOnInfo is SupplyPositionTransform spt)
             {
                 homingTarget = spt.target;
             }
+
             bullet.Shot(speed, angle, _AccelerationSpeed, _AccelerationTurn, homing, homingTarget, homingAngleSpeed,
                 wave, waveSpeed, waveRangeSize, _UsePauseAndResume, _PauseTime, _ResumeTime,
                 (ShotCtrl != null) ? ShotCtrl._AxisMove : UbhUtil.AXIS.X_AND_Y);
@@ -448,5 +451,11 @@ public abstract class UbhBaseShot : UbhMonoBehaviour, IDamager,IChangeBulletNumb
     public virtual int GetCurrentBulletNum()
     {
         return _BulletNum;
+    }
+
+    private void OnDrawGizmos()
+    {
+        Gizmos.color = Color.green;
+        Gizmos.DrawLine(transform.position, transform.position + transform.up);
     }
 }

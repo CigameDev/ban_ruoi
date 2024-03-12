@@ -2,15 +2,16 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using Ilumisoft.VisualStateMachine;
 using MEC;
 using Sirenix.OdinInspector;
 using SpaceShip.Core;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Serialization;
+using StateMachine = Ilumisoft.VisualStateMachine.StateMachine;
 
-public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager,IBullet
+public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
 {
     [BoxGroup("Recycle")] [Header("Main Bullet for Main Recycle")]
     public UbhBullet mainBullet;
@@ -125,7 +126,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager,IBullet
 
     private void Awake()
     {
-        _isBulletPart = transform.parent !=null && transform.parent.GetComponentInParent<UbhBullet>() != null;
+        _isBulletPart = transform.parent != null && transform.parent.GetComponentInParent<UbhBullet>() != null;
         _ubhBullets = GetComponentsInChildren<UbhBullet>(true).Where(x => x != this).ToList();
         _ubhBaseShots = GetComponentsInChildren<UbhBaseShot>(true).ToList();
         _shotCtrls = GetComponentsInChildren<UbhShotCtrl>(true).ToList();
@@ -136,7 +137,6 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager,IBullet
     public TrailRenderer[] trails;
     public event Action bulletStartMove;
     private bool _isEnable;
-
     protected void OnEnable()
     {
         _isEnable = true;
@@ -461,6 +461,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager,IBullet
 
     public bool IsCanHit(IBulletTarget damageCollider)
     {
+        if (!gameObject.activeInHierarchy) return false;
         if (damageOnExit)
         {
             if (_offCheckDmgExit)
@@ -490,6 +491,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager,IBullet
             RaiseOnAttack();
         }
 
+        bool delayRemoveForCooldown = false;
         //memory target first impact, and keep track to cooldown deal damage
         if (!_memoryBulletNews.Contains(bulletTarget))
         {
@@ -497,14 +499,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager,IBullet
             //only dealdamage if first collision
             DealDamageTarget(bulletTarget);
             //cooldown damage on impact
-            if (gameObject.activeInHierarchy)
-            {
-                StartCoroutine(DelayAction(_cooldownDamage, () =>
-                {
-                    //allow deal damage again
-                    _memoryBulletNews.Remove(bulletTarget);
-                }));
-            }
+            delayRemoveForCooldown = true;
         }
 
         //if return after remove so reset tracking remove
@@ -512,7 +507,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager,IBullet
         {
             _memoryRemoveTargets.Remove(bulletTarget);
         }
-        
+
         //deal damage once when impact
         if (isDamageOverTime)
         {
@@ -523,11 +518,22 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager,IBullet
         if (noLife || isDamageOverTime) bulletLife = 1;
         if (bulletLife <= 0)
         {
-            UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(gameObject);
+            Recycle();
+        }
+        else
+        {
+            if (delayRemoveForCooldown && gameObject.activeInHierarchy)
+            {
+                StartCoroutine(DelayAction(_cooldownDamage, () =>
+                {
+                    //allow deal damage again
+                    _memoryBulletNews.Remove(bulletTarget);
+                }));
+            }
         }
     }
 
-    private IEnumerator DelayAction(float delay,UnityAction action)
+    private IEnumerator DelayAction(float delay, UnityAction action)
     {
         yield return new WaitForSeconds(delay);
         action?.Invoke();
@@ -596,8 +602,6 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager,IBullet
 
     private void DealDamageTarget(IBulletTarget bulletTarget, bool isOverTime = false)
     {
-
-
         RaiseCustomEvent("hit");
         //normal deal damage already calculate on collider
         if (isOverTime)
@@ -629,7 +633,6 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager,IBullet
 
     private void StartDotDamage(IBulletTarget bulletTarget)
     {
-
         if (!gameObject.activeInHierarchy)
         {
             return;
@@ -648,8 +651,8 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager,IBullet
         }
 
         // Debug.DrawLine(transform.position, ((bulletTarget as EnemyController).transform.position), Color.green, 5f);
-        _dictMemoryBulletTargets.Add(bulletTarget,dotDamageDelay);
-        
+        _dictMemoryBulletTargets.Add(bulletTarget, dotDamageDelay);
+
 
         bulletTarget.RegisterOnEndLife(OnTargetEndLife);
         if (_corouDotDamage == null && gameObject.activeInHierarchy)
@@ -712,12 +715,12 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager,IBullet
                 {
                     if (memoryRemove.Count > i)
                     {
-                        
                         RemoveTargetDotDamage(memoryRemove[i]);
                         _memoryRemoveTargets.RemoveAll(x => x == null || x == memoryRemove[i]);
                         // _memoryBulletTargets.RemoveAt(_memoryRemoveTargets[i]);
                     }
                 }
+
                 memoryRemove.Clear();
             }
 
@@ -746,7 +749,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager,IBullet
         {
             shotCtrl.SetOwner(GetOwner());
         }
-        
+
         if (subSpawn.TryGetComponent<DealDamageAgentBulletRuntime>(out var ddAgent))
         {
             ddAgent.SetBullet(this);
