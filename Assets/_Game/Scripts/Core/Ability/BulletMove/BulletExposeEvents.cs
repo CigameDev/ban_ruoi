@@ -94,7 +94,7 @@ namespace SpaceShip.Core
             if (fbOnAttack != null)
             {
                 //maybe add mechanic calculate impact point
-                fbOnAttack.PlayFeedbacks(transform.position);
+                fbOnAttack.PlayFeedbacks(targetPos);
             }
         }
     }
