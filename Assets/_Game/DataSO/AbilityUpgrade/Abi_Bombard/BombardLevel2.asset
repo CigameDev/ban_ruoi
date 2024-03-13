@@ -18,16 +18,20 @@ MonoBehaviour:
   - rid: 3804253149827956740
   abilityName: ShotGunBulletLevel2
   nameCodeI2: ShotGunBulletLevel2
-  description: "T\u0103ng X2 Dmg"
+  description: "T\u0103ng 50% Dmg"
   abilitiParams: []
   references:
     version: 2
     RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
     - rid: 3804253149827956740
       type: {class: AbilityUpgradeAbilityDamage, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         priority: 0
+        conditionUpgrade:
+          rid: -2
         valueModified:
           priority: 5
-          value: 2
+          value: 1.5
           modifiedType: 1
