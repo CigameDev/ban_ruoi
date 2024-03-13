@@ -1,3 +1,4 @@
+using SpaceShip.SO_Data;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -9,8 +10,10 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] ListBGSO listBGSO;
     [SerializeField] private Transform _transformPlayer;
+
     public Transform transformPlayer=> _transformPlayer;
 
+    [HideInInspector] public int mapPlay;
     [HideInInspector] public float screenPosYMax;
     [HideInInspector] public float screenPosXMax;
     [SerializeField] CardItemFadeAway cardItemFadeAway;
@@ -37,6 +40,8 @@ public class GameManager : MonoBehaviour
   
     private void Start()
     {
+        mapPlay = DataPlayer.alldata.mapCurrent;
+        Debug.Log("mapPlay " + mapPlay);
 #if UNITY_EDITOR
         screenPosXMax = 3f;
         screenPosYMax = 5.2f;
@@ -85,4 +90,6 @@ public class GameManager : MonoBehaviour
     {
         StartCoroutine(IEChangeTimeScaleRealtime(timeScale, timeDelay,action));
     }
+
+
 }

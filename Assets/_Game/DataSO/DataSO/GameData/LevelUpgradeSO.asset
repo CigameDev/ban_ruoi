@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b86687790b5919942b1b0561ebfa18cd, type: 3}
+  m_Name: LevelUpgradeSO
+  m_EditorClassIdentifier: 
+  listLevelUpgrade:
+  - level: 1
+    expNeed: 2000
+    rewards:
+    - type: 5
+      value: 50
+    - type: 6
+      value: 1
+    - type: 0
+      value: 5
+    unlock: 
+  - level: 2
+    expNeed: 2500
+    rewards:
+    - type: 4
+      value: 5000
+    - type: 6
+      value: 2
+    - type: 7
+      value: 5
+    unlock: Inventory
+  - level: 3
+    expNeed: 3000
+    rewards:
+    - type: 5
+      value: 300
+    - type: 1
+      value: 3
+    - type: 2
+      value: 2
+    unlock: Shop
+  - level: 4
+    expNeed: 3500
+    rewards:
+    - type: 6
+      value: 3
+    - type: 0
+      value: 10
+    - type: 2
+      value: 1
+    unlock: Battlle pass| Event

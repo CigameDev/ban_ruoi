@@ -6,6 +6,8 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
+using SpaceShip.Core;
+using DG.Tweening;
 
 public class LosePanel : ViewBase
 {
@@ -24,17 +26,17 @@ public class LosePanel : ViewBase
         {
             initialized = true;
             return;
-        }    
+        }
         playerDataVariable.ClearSaveGame();
         SetLevelText();
         SetWavetext();
         SetChapterText();
         UIManager.Instance.SetPlayerControll(false);
-
     }
     private void Start()
     {
         continueButton.onClick.AddListener(ClickContinueButton);
+
     }
     private void OnDestroy()
     {
@@ -48,11 +50,24 @@ public class LosePanel : ViewBase
 
     private void SetLevelText()
     {
-        int value = UIManager.Instance.genEnemy_Left.level + 1;
-        levelText.text = $"{value}";
-        fillImageLevel.fillAmount = value * 1.0f / GameConst.ALL_LEVEL;
-    }    
+        int levelCur = GameDatabase.Instance.dataPlayer.Value.playerLevel;
 
+        levelText.text = $"{levelCur}";
+        int expCur = GameDatabase.Instance.dataPlayer.Value.expCurrent;
+        int expNeed = GameDatabase.Instance.upgradeLevelConfig.listLevelUpgrade[levelCur].expNeed;
+        fillImageLevel.fillAmount = expCur * 1f / expNeed;
+        expCur += Manager.Instance.saveData.waveId * GameDatabase.Instance.rewardConfigMap.GetExpReward(GameManager.Instance.mapPlay - 1, false);
+        fillImageLevel.DOFillAmount(expCur*1f/expNeed, 2f).SetEase(Ease.Linear).OnComplete(() =>
+        {
+            GameDatabase.Instance.dataPlayer.Value.expCurrent = expCur;
+            GameDatabase.Instance.dataPlayer.Raise();
+            continueButton.gameObject.SetActive(true);
+        });
+
+    }
+
+
+     
     private void SetWavetext()
     {
         waveText.text = $"Wave\n{Manager.Instance.saveData.waveId}";
@@ -72,4 +87,5 @@ public class LosePanel : ViewBase
         //SetWavetext();
         //SetChapterText();
     }
+   
 }

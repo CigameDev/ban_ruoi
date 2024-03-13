@@ -406,7 +406,6 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         if(abilitySelect == null) return 0;
         if(abilitySelect.abilityTag == AbilityTags.Shooter)
         {
-            Debug.Log(abilitySelect.GetUpgradeLevel() + " level");
             return abilitySelect.GetUpgradeLevel() + 1;
         }
         else
