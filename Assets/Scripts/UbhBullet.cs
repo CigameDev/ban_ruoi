@@ -102,7 +102,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
     [BoxGroup("Damage")] public bool damageOnExit;
 
     private bool _isDealDamage = true;
-    private float _cooldownDamage = 1f;
+    private float _cooldownDamage = 0.1f;
 
     private IBulletTarget _lockTarget;
 
