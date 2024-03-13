@@ -5,7 +5,7 @@ using UnityEngine;
 namespace SpaceShip.Core
 {
     [System.Serializable]
-    public class BulletMoveMissile : BaseBulletMoveCtrlTargetSupply<BulletMoveMissile>
+    public class BulletMoveMissile : BaseBulletMoveCtrlTargetSupply<BulletMoveMissile>,IMoveMemory
     {
         public float angle;
         private Vector3 curvePointOffset;
@@ -128,6 +128,12 @@ namespace SpaceShip.Core
         {
             //should shot to position and dont care target
             _useLastTargetPos = true;
+        }
+
+        public MemoryDataMove GetCurrentMemoryDataMove(MemoryDataMove memory)
+        {
+            memory.speed = speedAfterLock;
+            return memory;
         }
     }
 }
