@@ -1,5 +1,6 @@
 using DG.Tweening;
 using Game02ToolEditor;
+using System.Collections;
 using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.Events;
@@ -72,6 +73,8 @@ public class UIManager : MonoBehaviour
 	[SerializeField] GameObject cheatPanel;
 
 	[SerializeField] private LuckyWheelPanel luckyWheelPanel;
+
+	private bool isLuckyWheelOpening;
 
 	//public Admobs admob;
 
@@ -458,11 +461,23 @@ public class UIManager : MonoBehaviour
 
 	public void OpenLuckyWheel()
     {
-		luckyWheelPanel.Open();
+		StartCoroutine(CoroutineOpenLuckyWheel());
     }
 
-	public bool CheckLuckyWheelOpen()
+    private IEnumerator CoroutineOpenLuckyWheel()
     {
-		return luckyWheelPanel.gameObject.activeSelf;
+		yield return new WaitForSeconds(2f);
+		if (Manager.Instance.isEndGame) yield break;
+		luckyWheelPanel.Open();
+	}
+
+    public bool CheckLuckyWheelOpen()
+    {
+		return isLuckyWheelOpening;
+    }
+
+	public void SetLuckyWheelOpening(bool isOpen)
+    {
+		isLuckyWheelOpening = isOpen;
     }
 }
