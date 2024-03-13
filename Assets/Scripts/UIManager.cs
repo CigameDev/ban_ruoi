@@ -467,6 +467,7 @@ public class UIManager : MonoBehaviour
     private IEnumerator CoroutineOpenLuckyWheel()
     {
 		yield return new WaitForSeconds(2f);
+		if (Manager.Instance.isEndGame) yield break;
 		luckyWheelPanel.Open();
 	}
 
