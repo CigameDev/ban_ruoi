@@ -1,5 +1,6 @@
 using System.Collections;
 using MEC;
+using MoreMountains.Feedbacks;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Events;
@@ -8,6 +9,7 @@ namespace SpaceShip.Core
 {
     public abstract class AbilityBaseUbhShot : UbhBaseShot, ILinearConfig
     {
+        public UnityEvent OnShotBullet;
         [SerializeReference] public IShotBulletCtrl shotBulletCtrl;
         [Range(0f, 360f)] public float _Angle = 180f;
         public float _BetweenDelay = 0.1f;
@@ -99,6 +101,7 @@ namespace SpaceShip.Core
                     {
                         ShotBullet(bullet, _BulletSpeed, _Angle);
                     }
+                    OnShotBullet?.Invoke();
 
                     AutoReleaseBulletGameObject(bullet.gameObject);
                 }
