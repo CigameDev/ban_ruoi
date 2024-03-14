@@ -155,7 +155,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 		
 		bossController = GetComponent<BossController>();
 		SetDeadAnim();
-		isShielder = GetComponent<Shielder>() != null;
+		isShielder = GetComponentInChildren<Shielder>() != null;
 	}
 
 

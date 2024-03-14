@@ -40,9 +40,13 @@ public class Shielder : MonoBehaviour
         {
             lines[i].isUpdate = false;
             lines[i].gameObject.SetActive(false);
-            listShields[i].Recycle();
+            //listShields[i].Recycle();
             listEnemies[i].RemoveStatModifier(damageReduceModifier);
         }
+        foreach(var shield in listShields)
+        {
+            shield.Recycle();
+        }    
         listShields.Clear();
         
     }    
