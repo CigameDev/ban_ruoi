@@ -381,8 +381,8 @@ Transform:
   m_GameObject: {fileID: 2720713845587001902}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 1.25, y: 1.25, z: 1.25}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 7949321003313110217}
   m_Father: {fileID: 166746214466486359}
@@ -593,7 +593,7 @@ CircleCollider2D:
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0}
   serializedVersion: 2
-  m_Radius: 0.5
+  m_Radius: 0.86
 --- !u!114 &2461640945421084449
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -640,6 +640,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   statSettings: {fileID: 0}
+  raiseEventEndLife: 1
   alignment:
     unityObjectReference: {fileID: 0}
   statModifiers: []
@@ -670,6 +671,8 @@ MonoBehaviour:
   numberFrameDamage: 3
   frameDamageWhenEnable: 1
   recycleFrameDamageDone: 0
+  damageOnExit: 0
+  autoRaiseAttackEvent: 0
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:

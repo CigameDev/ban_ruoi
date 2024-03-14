@@ -35,6 +35,7 @@ namespace SpaceShip.Core
         {
             yield return base.OnBulletSpawn(bullet, indexBullet);
 
+            Debug.Log("ShotBulletCtrlFormation OnBulletSpawn");
             var randomPos = -1;
             if (lstPos.Count > 0)
             {

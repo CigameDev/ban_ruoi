@@ -13,6 +13,7 @@ using StateMachine = Ilumisoft.VisualStateMachine.StateMachine;
 
 public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
 {
+    public bool isTest;
     [BoxGroup("Recycle")] [Header("Main Bullet for Main Recycle")]
     public UbhBullet mainBullet;
 
@@ -109,6 +110,11 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
     public void RaiseOnAttack(Vector3 pos)
     {
         OnAttack?.Invoke(pos);
+        RaiseEventCustomOnAttack(pos);
+    }
+    
+    public void RaiseEventCustomOnAttack(Vector3 pos)
+    {
         RaiseCustomEvent("attack");
     }
 

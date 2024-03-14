@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace SpaceShip.Core
@@ -9,7 +10,11 @@ namespace SpaceShip.Core
     public class ShotBulletCtrlWrapMulti : IShotTimingCtrl
     {
         public int priorityTimingCtrl;
+        public bool IsUseMulti => (shotBulletCtrls?.Count ?? 0) > 1;
+
+        [InfoBox("Need to true to play multi bullet timing", InfoMessageType.Warning, "IsUseMulti")]
         public bool playMultiTiming;
+
         [SerializeReference] public List<IShotBulletCtrl> shotBulletCtrls = new();
 
         public IEnumerator OnBulletSpawn(UbhBullet bullet, int indexBullet)
@@ -81,11 +86,11 @@ namespace SpaceShip.Core
             };
         }
 
-        public void OnBeforeSpawnBullet(int indexBullet,AbilityBaseUbhShot abilityBaseUbhShot)
+        public void OnBeforeSpawnBullet(int indexBullet, AbilityBaseUbhShot abilityBaseUbhShot)
         {
             foreach (var c in shotBulletCtrls)
             {
-                c.OnBeforeSpawnBullet(indexBullet,abilityBaseUbhShot);
+                c.OnBeforeSpawnBullet(indexBullet, abilityBaseUbhShot);
             }
         }
 

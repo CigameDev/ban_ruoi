@@ -9,7 +9,7 @@ namespace SpaceShip.Core
     /// The BulletMoveToTargetMotion class is used for moving bullets towards a target position. It inherits from the BaseBulletMoveCtrlTargetSupply class.
     /// </summary>
     [System.Serializable]
-    public class BulletMoveToTargetMotion : BaseBulletMoveCtrlTargetSupply<BulletMoveToTargetMotion>
+    public class BulletMoveToTargetMotion : BaseBulletMoveCtrlTargetSupply<BulletMoveToTargetMotion>,IMoveMemory
     {
         public float speed = 1f;
         public float rotateSpeed = 30;
@@ -26,9 +26,11 @@ namespace SpaceShip.Core
         [ShowIf("@continueOnArrived")] public bool refreshOnArrived = false;
         public bool stopRotateWhenSuccess = false;
 
-        private Coroutine ieMove;
+        private Coroutine _ieMove;
         private float _currentSpeed;
         private bool _requiredTarget;
+        private bool _continueTravel;
+        private float _rotSpeed;
         [ShowIf("@continueOnArrived")] public bool stopOnArrived;
 
         public override bool OnStartMove(float speed, float angle, float accelSpeed, float accelTurn, bool homing,
@@ -39,7 +41,7 @@ namespace SpaceShip.Core
         {
             if (this.speed < 0f)
             {
-                this.speed = speed;
+                this.speed =  speed;
             }
 
             if (this.accelSpeed < 0f)
@@ -70,20 +72,20 @@ namespace SpaceShip.Core
 
         private void OnChangeSupplyPosition()
         {
-            if (ieMove != null && _requiredTarget)
+            if (_ieMove != null && _requiredTarget)
             {
                 if (_requiredTarget)
                 {
-                    bullet.StopCoroutine(ieMove);
-                    ieMove = null;
+                    bullet.StopCoroutine(_ieMove);
+                    _ieMove = null;
                     MoveToTarget();
                 }
                 else
                 {
-                    continueTravel = true;
+                    _continueTravel = true;
                 }
             }
-            else if (ieMove == null)
+            else if (_ieMove == null)
             {
                 onStartMove?.Invoke();
                 MoveToTarget();
@@ -130,10 +132,8 @@ namespace SpaceShip.Core
                 return;
             }
 
-            ieMove = bullet.StartCoroutine(IEMove());
+            _ieMove = bullet.StartCoroutine(IEMove());
         }
-
-        private bool continueTravel;
 
         /// <summary>
         /// Moves the bullet towards a target point.
@@ -146,13 +146,13 @@ namespace SpaceShip.Core
             var lockTarget = timeLockTarget;
             var targetPoint = SupplyPosition.GetPosition();
             float step = Time.fixedDeltaTime;
-            continueTravel = false;
+            _continueTravel = false;
             bool updateRorate = true;
             bool firstLoop = true;
             // var targetAngle = Vector2.SignedAngle(bullet.transform.up, targetPoint - bullet.transform.position);
             //
             // var rotSpeed = rotateSpeed * (targetAngle > 0 ? 1 : -1);
-            var rotSpeed = rotateSpeed;
+            _rotSpeed = rotateSpeed;
             while (true)
             {
                 _requiredTarget = false;
@@ -174,8 +174,8 @@ namespace SpaceShip.Core
                     }
                 }
 
-                rotSpeed += accelTurn * step;
-                if (!continueTravel && updateRorate)
+                _rotSpeed += accelTurn * step;
+                if (!_continueTravel && updateRorate)
                 {
                     if (isLookAt)
                     {
@@ -193,7 +193,7 @@ namespace SpaceShip.Core
                             targetAngle -= 360;
                         }
                         Quaternion targetRotation = Quaternion.Euler(0, 0, targetAngle);
-                        bullet.transform.rotation = Quaternion.RotateTowards(bullet.transform.rotation, targetRotation, rotSpeed * Time.deltaTime);
+                        bullet.transform.rotation = Quaternion.RotateTowards(bullet.transform.rotation, targetRotation, _rotSpeed * Time.deltaTime);
                         
                     }
                     else
@@ -224,12 +224,12 @@ namespace SpaceShip.Core
                     }
                     else if (stopOnArrived)
                     {
-                        ieMove = null;
+                        _ieMove = null;
                         yield break;
                     }
                     else
                     {
-                        continueTravel = true;
+                        _continueTravel = true;
                     }
                 }
 
@@ -267,13 +267,25 @@ namespace SpaceShip.Core
         {
             if (_requiredTarget)
             {
-                bullet.StopCoroutine(ieMove);
+                bullet.StopCoroutine(_ieMove);
                 bullet.Recycle();
             }
             else
             {
-                continueTravel = true;
+                _continueTravel = true;
             }
         }
+
+        public MemoryDataMove GetCurrentMemoryDataMove(MemoryDataMove memoryDataMove)
+        {
+            if (memoryDataMove != null)
+            {
+                memoryDataMove.speed = _currentSpeed;
+                memoryDataMove.accelSpeed = _rotSpeed;
+            }
+
+            return memoryDataMove;
+        }
+
     }
 }

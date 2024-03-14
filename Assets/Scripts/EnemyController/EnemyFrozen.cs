@@ -29,7 +29,7 @@ public class EnemyFrozen : EnemyState
 
         if (bhTree != null)
         {
-            //bhTree.DisableBehavior(true);
+            bhTree.DisableBehavior(true);
             var isFrozenBT = bhTree.GetVariable("isFrozen");
             if (isFrozenBT != null)
             {
@@ -68,6 +68,7 @@ public class EnemyFrozen : EnemyState
         }
         if (bhTree != null)
         {
+            bhTree.EnableBehavior();
             var isFrozenBT = bhTree.GetVariable("isFrozen");
             if(isFrozenBT != null)
             {

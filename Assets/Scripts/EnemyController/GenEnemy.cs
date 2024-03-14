@@ -225,6 +225,13 @@ public class GenEnemy : MonoBehaviour
 			}
             if (genTrap != null)
             {
+				//add extra wait for enemy fly into screen then shot ctrl start shot
+				Timing.CallDelayed(1f, Segment.Update, () =>
+				{
+					UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseAll();
+					MessageDispatcher.SendMessage(EventsMessages.WAVE_ENEMY_START);
+					Debug.Log("Wave CallSetupEnemy");
+				});
 				genTrap.gameObject.SetActive(waveData.isTrap);
                 if (waveData.isTrap)
                 {
@@ -517,17 +524,27 @@ public class GenEnemy : MonoBehaviour
 			return true;
 		});*/
 		System.Random enemyRandom = new System.Random();
+		var listEnemyAttack = new List<EnemyController>();
 
-		for (var i = 0; i < numAtk; i++)
+		for (var i = 0; i < listEnemies.Count; i++)
 		{
-			var rand = enemyRandom.Next(0, listEnemies.Count);
+		//	var rand = enemyRandom.Next(0, listEnemies.Count);
 			if (listEnemies.Count > 0)
 			{
-				var enemy = listEnemies[rand];
+				var enemy = listEnemies[i];
 				if (enemy.checkCurState == EnemyStates.Atk || enemy.checkCurState == EnemyStates.Frozen) continue;
 				if (enemy._path.enemyType != EnemyType.Swarm) continue;
-				enemy.Attack(partern);
+				listEnemyAttack.Add(enemy);
+				if(listEnemyAttack.Count>=numAtk)
+                {
+					break;
+                }
 			}
+		}
+		foreach(var enemy in listEnemyAttack)
+        {
+			yield return new WaitForSeconds(UnityEngine.Random.Range(0f, 0.15f));
+			enemy.Attack(partern);
 		}
 		StopCoroutine(StartAttack());
         StartCoroutine(StartAttack());
@@ -872,4 +889,21 @@ public class GenEnemy : MonoBehaviour
 		}	
 		return result;
 	}	
+
+	public void AddToListEnemy(EnemyController controller)
+    {
+		listEnemies.Add(controller);
+    }
+
+	public void RemoveFromListEnemies(EnemyController enemy)
+	{
+		var foundIndex = listEnemies.FindIndex(e => e.GetInstanceID() == enemy.GetInstanceID());
+
+		if (foundIndex > -1)
+		{
+			Vector2Int diePosition = new Vector2Int(listEnemies[foundIndex].pathIndex, listEnemies[foundIndex].index);
+			dieEnemyPositions.Add(diePosition);
+			listEnemies.RemoveAt(foundIndex);
+		}
+	}
 }

@@ -17,6 +17,7 @@ MonoBehaviour:
   upgradeControllers:
   - rid: 7325098686134616131
   - rid: 7325098686134616135
+  - rid: 220896586576429083
   abilityName: Laser_EvoFinal
   nameCodeI2: Laser_EvoFinal
   description: "G\u1ED9p c\xE1c tia laser l\u1EA1i th\xE0nh 1 Tia laser kh\u1ED5ng
@@ -28,6 +29,17 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
+    - rid: 220896586576429083
+      type: {class: AbilityUpgradeShooterLaserParam, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        priority: 5
+        conditionUpgrade:
+          rid: -2
+        valueModified:
+          priority: 0
+          value: 3
+          modifiedType: 2
+        laserParam: 0
     - rid: 7325098686134616131
       type: {class: AbilityUpgradeShooterSpawnBullet, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
