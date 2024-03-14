@@ -11,6 +11,7 @@ public class LuckyWheelItemLevel : MonoBehaviour, IDropItemBehaviour, MMEventLis
     public void ApplyItem(EffectDropItem dropItem, CharacterStatComponent target)
     {
         levelUpNumb = Manager.Instance.levelUpNumb;
+        Debug.Log("(int)dropItem.dropItemConfig.basisAmount" + (int)dropItem.dropItemConfig.basisAmount);
         levelUpNumb += (int)dropItem.dropItemConfig.basisAmount;
         MMEventManager.TriggerEvent(new LevelUpValue()
         {

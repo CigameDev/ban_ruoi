@@ -148,6 +148,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 79b48e861d1e9744398da01504706bf1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isTest: 0
   mainBullet: {fileID: 0}
   allowRecycle: 1
   dmgMultiply: 1
@@ -164,11 +165,10 @@ MonoBehaviour:
   frameDamageWhenEnable: 1
   recycleFrameDamageDone: 0
   damageOnExit: 0
-  autoRaiseAttackEvent: 0
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
-    rid: 7222867002013777945
+    rid: 7222867025933107214
   oppositePos: 1
   isEnemyMissle: 1
   speedPhase1: 1
@@ -178,22 +178,27 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 7222867002013777945
-      type: {class: BulletMoveThroughTarget, ns: SpaceShip.Core, asm: Assembly-CSharp}
+    - rid: 7222867025933107214
+      type: {class: BulletMoveToTargetMotion, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         bullet: {fileID: 0}
         findTarget:
-          rid: 7222867002013777946
-        easeMove: 0
-        durationMove: 1
+          rid: 7222867025933107215
+        speed: 10
         rotateSpeed: 30
+        accelSpeed: 30
+        accelTurn: 15
         endMoveRotation: {x: 0, y: 0, z: 0}
         isLookAt: 1
         delayMoveTarget: 0
+        timeLockTarget: -1
         continueOnArrived: 1
-        accelSpeed: 10
-    - rid: 7222867002013777946
+        refreshOnArrived: 0
+        stopRotateWhenSuccess: 0
+        stopOnArrived: 0
+    - rid: 7222867025933107215
       type: {class: FindPlayerTarget, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data: 
 --- !u!114 &1759233063224965134
 MonoBehaviour:
   m_ObjectHideFlags: 0

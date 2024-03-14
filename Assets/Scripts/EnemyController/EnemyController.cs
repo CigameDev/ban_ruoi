@@ -130,6 +130,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 	private EnemyStates prevEnemyState;
 	private AttackPartern curAttackPartern;
 	private int lastPathIndex;
+	private bool isAppearing;
 
 	public bool isShielder { get; private set; }
 	private void Awake()
@@ -235,7 +236,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 		damageReduceModifier = null;
 		hpModifier = null;
 		base.transform.DOKill();
-
+		isAppearing = false;
 	}
 
 	private void SetDeadAnim()
@@ -590,7 +591,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
             }
         }
 		ChangeState(moveState);
-		
+		isAppearing = true;
 		yield return new WaitUntil(() => pathIndex > 0);
 
 		if (!isChildOfBoss)
@@ -793,6 +794,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 			tween.OnComplete(DoLoopPath);
 		}
 		characterStats.RemoveBuff(damageReduceModifier);
+		isAppearing = false;
 	}
 
 	public void RemoveBuffReduceDamage()
@@ -883,6 +885,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 	private void ToPosition(List<FormationInWave> formations, int i = 0)
 	{
 		characterStats.RemoveBuff(damageReduceModifier);
+		isAppearing = false;
 		DOTween.To(() => doPathTween.timeScale, x => doPathTween.timeScale = x, 1f, 0);
 		var formation = formations[i];
 		_curFormation = i;
@@ -932,8 +935,8 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 	private void DoLoopCircle()
     {
 		var dictEnemyCells = GenEnemy.Instance.GetListEnemyCells(0);
-		var sortedDict = new SortedDictionary<string, EnemyCell>(dictEnemyCells);
-
+		var sortedDict = dictEnemyCells.OrderBy(e => int.Parse(e.Key.Split("-")[1])).ToDictionary(pair => pair.Key, pair => pair.Value);
+		 
 		var enemyPos = $"{ pathIndex }-{index}";
 		var curCell = sortedDict[enemyPos];
 		var circlePath = new List<Vector3>();
@@ -1242,6 +1245,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 
 	private void Frozen(CharacterStatComponent source, Vector3 pos)
     {
+		if (isAppearing) return;
 		if (checkCurState == EnemyStates.Frozen) return;
 		if (isBoss) return;
 		prevEnemyState = checkCurState;
