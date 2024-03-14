@@ -15,7 +15,7 @@ namespace SpaceShip.Core
         public Vector3 endMoveRotation = new Vector3(0, 0, 0);
         public bool isLookAt = false;
         public float delayMoveTarget = 0f;
-        private Sequence moveSequence;
+        private List<Tweener> _tweeners = new List<Tweener>();
 
         public override bool OnStartMove(float speed, float angle, float accelSpeed, float accelTurn, bool homing,
             Transform homingTarget,
@@ -31,7 +31,7 @@ namespace SpaceShip.Core
                 changeSupplyPosition.RegisterOnChangeSupply(OnChangeSupplyPosition);
             }
 
-            moveSequence = null;
+            ClearTween();
             if (delayMoveTarget > 0)
             {
                 bullet.StartCoroutine(DelayMoveToTarget());
@@ -46,13 +46,19 @@ namespace SpaceShip.Core
 
         private void OnChangeSupplyPosition()
         {
-            if (moveSequence != null)
+            if (_tweeners != null)
             {
-                moveSequence.Kill();
+                ClearTween();
                 MoveToTarget();
             }
         }
 
+
+        private void ClearTween()
+        {
+            _tweeners.ForEach(x=> x.Kill());
+            _tweeners.Clear();
+        }
         private IEnumerator DelayMoveToTarget()
         {
             yield return new WaitForSeconds(delayMoveTarget);
@@ -72,6 +78,7 @@ namespace SpaceShip.Core
 
         protected override void OnArrived()
         {
+            ClearTween();
             if (SupplyPosition is IChangeSupplyPosition changeSupplyPosition)
             {
                 changeSupplyPosition.UnRegisterOnChangeSupply(OnChangeSupplyPosition);
@@ -91,7 +98,7 @@ namespace SpaceShip.Core
             bullet.transform.SetParent(null);
             if (durationMove > 0)
             {
-                moveSequence = DOTween.Sequence();
+                _tweeners = new List<Tweener>();
                 if (isLookAt)
                 {
                     // bullet.transform.DOLookAt(SupplyPosition.GetPosition(), durationMove,AxisConstraint.Z );
@@ -102,15 +109,15 @@ namespace SpaceShip.Core
                         SupplyPosition.GetPosition(),
                         UbhUtil.AXIS.X_AND_Y);
                     // bossController.gameObject.transform.SetEulerAnglesZ(angle + 180);
-                    moveSequence.Append(bullet.transform.DORotate(new Vector3(0, 0, angleT), durationMove));
+                    _tweeners.Add(bullet.transform.DORotate(new Vector3(0, 0, angleT), durationMove));
                 }
                 else
                 {
-                    moveSequence.Append(bullet.transform.DORotate(endMoveRotation, durationMove).SetEase(easeMove));
+                    _tweeners.Add(bullet.transform.DORotate(endMoveRotation, durationMove).SetEase(easeMove));
                 }
 
                 Debug.DrawLine(bullet.transform.position, SupplyPosition.GetPosition(), Color.red, 1f);
-                moveSequence.Append(bullet.transform.DOMove(SupplyPosition.GetPosition(), durationMove)
+                _tweeners.Add(bullet.transform.DOMove(SupplyPosition.GetPosition(), durationMove)
                     .SetEase(easeMove).OnComplete(() =>
                     {
                         OnArrived();
