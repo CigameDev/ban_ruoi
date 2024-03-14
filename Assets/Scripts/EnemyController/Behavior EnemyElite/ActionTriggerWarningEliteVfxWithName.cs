@@ -42,7 +42,18 @@ public class ActionTriggerWarningEliteVfxWithName : Action
 
     private void SetFinish()
     {
-        isFinish = bossController.warningAttackElite.IsSuccessTrackEntry();
+        //isFinish = bossController.warningAttackElite.IsSuccessTrackEntry();
+        bool finish = true;
+
+        foreach (var warning in bossController.warningAttackElites)
+        {
+            if(warning.IsSuccessTrackEntry()==false)
+            {
+                finish = false;
+                break;
+            }    
+        }
+        isFinish = finish;
     }
 
 }
