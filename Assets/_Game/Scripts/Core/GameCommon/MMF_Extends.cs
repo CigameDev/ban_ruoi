@@ -50,4 +50,14 @@ namespace SpaceShip.Core
         
         
     }
+
+    [FeedbackPath("Debug/Debug Break")]
+    [System.Serializable]
+    public class DebugBreak : MMF_Feedback
+    {
+        protected override void CustomPlayFeedback(Vector3 position, float feedbacksIntensity = 1)
+        {
+            Debug.Break();
+        }
+    }
 }

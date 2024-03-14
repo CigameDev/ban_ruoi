@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using MoreMountains.Feedbacks;
 using SpaceShip.Core;
 using UnityEngine;
 using UnityEngine.Serialization;
@@ -13,6 +14,7 @@ public class BulletDestroyer : MonoBehaviour
 
     public bool isDisabled;
     public bool destroyOnExit;
+    public MMF_Player fbDestroyBullet;
     public bool Enable
     {
         get
@@ -48,6 +50,10 @@ public class BulletDestroyer : MonoBehaviour
         {
             if(c.gameObject.TryGetComponent<IDamager>(out IDamager damager))
             {
+                if (fbDestroyBullet)
+                {
+                    fbDestroyBullet.PlayFeedbacks(c.transform.position);
+                }
                 if (damager is UbhBullet ubhBullet)
                 {
                     ubhBullet.Recycle(true);
