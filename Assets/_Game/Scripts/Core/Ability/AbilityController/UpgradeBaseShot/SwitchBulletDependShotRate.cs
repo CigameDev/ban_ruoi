@@ -45,10 +45,14 @@ namespace SpaceShip.Core
                     }
                 }
             }
+
+            // _abilityShooterRuntime.onAbilityReady -= OnNewWaveStart;
+            // _abilityShooterRuntime.onAbilityReady += OnNewWaveStart;
             MessageDispatcher.AddListener(EventsMessages.WAVE_ENEMY_START, OnNewWaveStart);
         }
 
         private void OnNewWaveStart(IMessage rmessage)
+        // private void OnNewWaveStart()
         {
             var keys = dictCountShot.Keys.ToList();
             for (int i = 0; i < keys.Count; i++)
@@ -60,6 +64,7 @@ namespace SpaceShip.Core
 
         protected override void OnDeActive()
         {
+            // _abilityShooterRuntime.onAbilityReady -= OnNewWaveStart;
             MessageDispatcher.RemoveListener(EventsMessages.WAVE_ENEMY_START, OnNewWaveStart);
             for (int i = _shot.Count - 1; i >= 0; i--)
             {

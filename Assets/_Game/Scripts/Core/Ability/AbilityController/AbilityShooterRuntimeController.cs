@@ -75,6 +75,7 @@ namespace SpaceShip.Core
                     s.StartShotRoutine();
                 }
             }
+            onAbilityReady?.Invoke();
         }
         public void Init(GameObject owner)
         {
@@ -265,5 +266,7 @@ namespace SpaceShip.Core
                 owner = characterStatComponent;
             }
         }
+
+        public Action onAbilityReady;
     }
 }
