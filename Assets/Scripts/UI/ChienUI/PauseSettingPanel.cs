@@ -46,7 +46,6 @@ public class PauseSettingPanel : ViewBase
     }
     private void OnEnable()
     {
-        Debug.Log("Bat Pause Setting");
         DefaultMain();
         SpawnItemAbility();
         if(I2.Loc.LocalizationManager.CurrentLanguageCode == "vi")

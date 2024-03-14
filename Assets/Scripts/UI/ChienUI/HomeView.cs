@@ -14,25 +14,28 @@ using SpaceShip.Core;
 public class HomeView : MonoBehaviour
 {
     [SerializeField] TextMeshProUGUI chapterName,levelText;
-    [SerializeField] TextMeshProUGUI goldText;
+    [SerializeField] TextMeshProUGUI goldText, gemText, energyText;
     [SerializeField] Button packCardBtn, growthPackBtn, dailyPackBtn, missionPackBtn, dailyRewardBtn, bagBtn, eventBtn;
     [SerializeField] Button showMapBtn,chapterRewardBtn, idleRewardBtn, playBtn;
     [SerializeField] Transform shopTf, inventoryTf, battleTf, specialModeTf, talentTreeTf,selectedImageTf;
     [SerializeField] Image iconMapImage,fillImageLevel;
-    [SerializeField] Image iconSelectedImage;
     [SerializeField] GameEvent eventCommandShowBlockInput;
     [SerializeField] ListSpriteMap listSpriteMap;
     [SerializeField] Localize i2NameMap;
-    [SerializeField] Sprite selectedShopSprite, selectedInventorySprite, selectedBattleSprite, selectedSpecialModeSprite, selectedTalentTreeSprite;
     public GameObjectVariable homeUIAddress;
 
     private Button shopBtn, inventoryBtn, battleBtn, specialModeBtn, talentTreeBtn;
     private int currentMap;//map hien tai
     private int mapUnlocked;//map da unlock
+    private int playerLevel;
+    private int expCur;
+    private int expNeed;
 
     public int CurrentMap => currentMap;
     private Maps _maps;
-    [HideInInspector]public float totalGold;
+    [HideInInspector] public float goldAmount;
+    [HideInInspector] public int gemAmount;
+    [HideInInspector] public int energyAmount;
 
     private void Awake()
     {
@@ -42,7 +45,6 @@ public class HomeView : MonoBehaviour
         DataPlayer.alldata.mapCurrent = currentMap;
         SetTermNameMap(currentMap);
         Time.timeScale = 1f;
-        SetVisualLevel(20);
 
         shopBtn = shopTf.GetComponent<Button>();
         inventoryBtn = inventoryTf.GetComponent<Button>();
@@ -50,7 +52,14 @@ public class HomeView : MonoBehaviour
         specialModeBtn = specialModeTf.GetComponent<Button>();
         talentTreeBtn = talentTreeTf.GetComponent<Button>();
 
-        totalGold = GameDatabase.Instance.dataPlayer.Value.goldNumber;
+        goldAmount = GameDatabase.Instance.dataPlayer.Value.goldNumber;
+        gemAmount = GameDatabase.Instance.dataPlayer.Value.gem;
+        energyAmount = GameDatabase.Instance.dataPlayer.Value.energyPoint;
+        playerLevel = GameDatabase.Instance.dataPlayer.Value.playerLevel;
+        expCur = GameDatabase.Instance.playerDataVariable.Value.expCurrent;
+        expNeed = GameDatabase.Instance.upgradeLevelConfig.listLevelUpgrade[playerLevel].expNeed;
+
+
     }
 
 
@@ -83,11 +92,24 @@ public class HomeView : MonoBehaviour
         MapManager.Instance.SetCurMap(curMapId);
 
         SetGoldText();
+        SetGemText();
+        SetEnergyText();
+        SetVisualLevel(playerLevel);
+
+        if(expCur >=expNeed)
+        {
+            expCur -= expNeed;
+            playerLevel++;
+            GameDatabase.Instance.dataPlayer.Value.playerLevel = playerLevel;
+            GameDatabase.Instance.dataPlayer.Value.expCurrent = expCur;
+            GameDatabase.Instance.dataPlayer.Raise();
+            SetVisualLevel(playerLevel );
+        }    
+
     }
 
     private void ClickTalentTreeBtn()
     {
-        iconSelectedImage.sprite = selectedTalentTreeSprite;
         selectedImageTf.DOMoveX(talentTreeTf.position.x, 0.2f);
         //HomeCanVas.Instance.ShowTalentTree(true);
         HomeCanVas.Instance.SelectPopupBase(HomeCanVas.Instance.TalentTreePanel);
@@ -96,7 +118,6 @@ public class HomeView : MonoBehaviour
 
     private void ClickSpecialModeBtn()
     {
-        iconSelectedImage.sprite = selectedSpecialModeSprite;
         selectedImageTf.DOMoveX(specialModeTf.position.x, 0.2f);
         HomeCanVas.Instance.SelectPopupBase(HomeCanVas.Instance.SpecialModePanel);
 
@@ -104,7 +125,6 @@ public class HomeView : MonoBehaviour
 
     private void ClickBattleBtn()
     {
-        iconSelectedImage.sprite = selectedBattleSprite;
         selectedImageTf.DOMoveX(battleTf.position.x, 0.2f);
         //HomeCanVas.Instance.ShowTalentTree(false);
         HomeCanVas.Instance.SelectPopupBase();
@@ -113,7 +133,6 @@ public class HomeView : MonoBehaviour
 
     private void ClickInventoryBtn()
     {
-        iconSelectedImage.sprite = selectedInventorySprite;
         selectedImageTf.DOMoveX(inventoryTf.position.x, 0.2f);
         HomeCanVas.Instance.SelectPopupBase(HomeCanVas.Instance.InventoryPanel);
 
@@ -121,7 +140,6 @@ public class HomeView : MonoBehaviour
 
     private void ClickShopBtn()
     {
-        iconSelectedImage.sprite = selectedShopSprite;
         selectedImageTf.DOMoveX(shopTf.position.x, 0.2f);
         HomeCanVas.Instance.SelectPopupBase(HomeCanVas.Instance.ShopPanel);
     }
@@ -135,7 +153,10 @@ public class HomeView : MonoBehaviour
     {
         string text = I2.Loc.LocalizationManager.GetTranslation(GameConst.HOME_LEVEL);
         levelText.text = $"{text} {level}";
-        fillImageLevel.fillAmount = 1.0f * level / GameConst.ALL_LEVEL;
+
+        int expCur = GameDatabase.Instance.dataPlayer.Value.expCurrent;
+        int expNeed = GameDatabase.Instance.upgradeLevelConfig.listLevelUpgrade[level].expNeed;
+        fillImageLevel.fillAmount = 1.0f*expCur/expNeed;
     }    
     private void ClickIdleRewardBtn()
     {
@@ -243,6 +264,14 @@ public class HomeView : MonoBehaviour
    
     public void SetGoldText()
     {
-        goldText.text = $"{totalGold}";
+        goldText.text = $"{goldAmount}";
+    }    
+    public void SetGemText()
+    {
+        gemText.text = $"{gemAmount}";
+    }    
+    public void SetEnergyText()
+    {
+        energyText.text = $"{energyAmount}";
     }    
 }

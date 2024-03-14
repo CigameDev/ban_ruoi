@@ -27,15 +27,15 @@ public class LineController : MonoBehaviour
 
     private void Update()
     {
-        fpsCounter += Time.deltaTime;
-        if(fpsCounter >= 1f/fps)
-        {
-            animationSteps++;
-            if(animationSteps == textures.Length) animationSteps = 0;
+        //fpsCounter += Time.deltaTime;
+        //if(fpsCounter >= 1f/fps)
+        //{
+        //    animationSteps++;
+        //    if(animationSteps == textures.Length) animationSteps = 0;
 
-            lineRenderer.material.SetTexture("_MainTex", textures[animationSteps]);
+        //    lineRenderer.material.SetTexture("_MainTex", textures[animationSteps]);
 
-            fpsCounter = 0f;
-        }    
+        //    fpsCounter = 0f;
+        //}    
     }
 }

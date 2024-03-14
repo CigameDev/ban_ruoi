@@ -6,6 +6,7 @@ using EazyEngine.Core;
 using ScriptableObjectArchitecture;
 using Sirenix.OdinInspector;
 using Sirenix.Utilities;
+using SpaceShip.SO_Data;
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
@@ -19,6 +20,12 @@ namespace SpaceShip.Core
     {
         public PlayerDataVariable playerDataVariable;
         public PlayerDataVariable dataPlayer => playerDataVariable;
+
+        [SerializeField] private LevelUpgradeSO levelUpgradeSO;
+        public LevelUpgradeSO upgradeLevelConfig => levelUpgradeSO;
+
+        [SerializeField] private DataRewardConfigMap dataRewardConfigMap;
+        public DataRewardConfigMap rewardConfigMap => dataRewardConfigMap;
         private void OnEnable()
         {
 

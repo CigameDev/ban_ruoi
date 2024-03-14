@@ -391,6 +391,8 @@ MonoBehaviour:
     stats: {fileID: 0}
     enemyType: 0
     enemyRank: 0
+  isShielder: 0
+  centerBody: {fileID: 0}
 --- !u!58 &6027847350399877345
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -510,8 +512,10 @@ MonoBehaviour:
   isEliteEnemy: 1
   powerVfx: {fileID: 0}
   boxShootSkill13_MB002: {fileID: 0}
-  warningAttackElite: {fileID: 8274806839623169838}
-  sparkVfxElite: {fileID: 0}
+  warningAttackElites:
+  - {fileID: 8274806839623169838}
+  sparkVfxElite:
+  - {fileID: 0}
 --- !u!50 &-946947417415682010
 Rigidbody2D:
   serializedVersion: 4
@@ -589,6 +593,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   statSettings: {fileID: 11400000, guid: 1523a2830b0678d4a8158216f80d8969, type: 2}
+  raiseEventEndLife: 1
   alignment:
     unityObjectReference: {fileID: 0}
 --- !u!114 &-7972602919676285280
@@ -828,7 +833,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8352602679635339411, guid: d05b79a988162f54e912a364bee5e2fc, type: 3}
       propertyPath: m_Materials.Array.size
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8352602679635339421, guid: d05b79a988162f54e912a364bee5e2fc, type: 3}
       propertyPath: m_RootOrder

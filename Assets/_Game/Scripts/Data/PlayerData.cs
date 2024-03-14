@@ -16,6 +16,11 @@ namespace SpaceShip.Data
 		public int evolutionPointNumber = 20;
         public int idTalentUnlocked = 0;
         public int lastIDLearnedNormal = -1;
+		public int playerLevel = 0;
+		public int expCurrent = 0;
+		public int gem = 0;
+		public int energyPoint = 0;
+
         public List<int> listIDTalentLearned = new();
         public SaveLevelData saveLevelData;
 
