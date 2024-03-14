@@ -32,7 +32,15 @@ public class GameManager : MonoBehaviour
         }    
         cam = Camera.main;
         int indexMap = DataPlayer.alldata.mapCurrent;
-        Instantiate(listBGSO.listBackGround[indexMap -1],Vector3.zero,Quaternion.identity);
+        int amountBG = listBGSO.listBackGround.Count;
+        if(indexMap <= amountBG)
+        {
+            Instantiate(listBGSO.listBackGround[indexMap - 1], Vector3.zero, Quaternion.identity);
+        }
+        else
+        {
+            Instantiate(listBGSO.listBackGround[amountBG -1], Vector3.zero, Quaternion.identity);
+        }
         //Instantiate(listBGSO.listBackGround[0],Vector3.zero,Quaternion.identity);
 
     }
@@ -41,7 +49,7 @@ public class GameManager : MonoBehaviour
     private void Start()
     {
         mapPlay = DataPlayer.alldata.mapCurrent;
-        Debug.Log("mapPlay " + mapPlay);
+
 #if UNITY_EDITOR
         screenPosXMax = 3f;
         screenPosYMax = 5.2f;

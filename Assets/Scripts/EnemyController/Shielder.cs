@@ -2,16 +2,36 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.Rendering.UI;
 
 public class Shielder : MonoBehaviour
 {
-    private List<Line> lines;
+    [SerializeField]private List<Line> lines;
     private List<GameObject> listShields = new();
     private List<EnemyController>listEnemies = new();
+    public StatModifier damageReduceModifier;
+
     [SerializeField] private int linkedEnemyCount =1;
+    [SerializeField] private GameObject linePrefab;
+
     private void Awake()
     {
-        lines = GetComponentsInChildren<Line>().ToList();
+        if(lines.Count ==0)
+        {
+            lines = GetComponentsInChildren<Line>().ToList();
+        }
+    }
+    private void Start()
+    {
+        if(lines.Count < linkedEnemyCount)
+        {
+            int miss = linkedEnemyCount - lines.Count;
+            for(int i =0;i< miss; i++)
+            {
+                var gLine = Instantiate(linePrefab, this.transform);
+                lines.Add(gLine.GetComponent<Line>());
+            }
+        }    
     }
 
     public void HideLines()
@@ -21,9 +41,10 @@ public class Shielder : MonoBehaviour
             lines[i].isUpdate = false;
             lines[i].gameObject.SetActive(false);
             listShields[i].Recycle();
-            listEnemies[i].RemoveBuffReduceDamage();
+            listEnemies[i].RemoveStatModifier(damageReduceModifier);
         }
         listShields.Clear();
+        
     }    
 
     public void ShowLines()
@@ -34,7 +55,9 @@ public class Shielder : MonoBehaviour
             lines[i].gameObject.SetActive(true);
             Transform tfEnemy = listEnemies[i].transform;
             lines[i].SetTfEnemy(tfEnemy);
-            listEnemies[i].UpdateReduceDamage(1f);
+
+            listEnemies[i].BuffStatModifier(damageReduceModifier);
+
             GameObject shield= VfxManager.instance.SpawnShield(tfEnemy, tfEnemy.position);
             EnemyRank enemyRank = listEnemies[i].enemyData.enemyRank;
             if(enemyRank == EnemyRank.Normal)

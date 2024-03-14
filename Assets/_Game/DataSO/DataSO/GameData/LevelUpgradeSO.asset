@@ -15,7 +15,9 @@ MonoBehaviour:
   listLevelUpgrade:
   - level: 1
     expNeed: 2000
-    rewardis: []
+    rewardis:
+    - rid: 4078866302230331393
+    - rid: 4078866302230331394
     rewards:
     - type: 5
       value: 50
@@ -59,4 +61,14 @@ MonoBehaviour:
     unlock: Battlle pass| Event
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 4078866302230331393
+      type: {class: GoldReward, ns: SpaceShip.SO_Data, asm: Assembly-CSharp}
+      data:
+        advancedOptions: 0
+        amount: 100
+    - rid: 4078866302230331394
+      type: {class: GoldReward, ns: SpaceShip.SO_Data, asm: Assembly-CSharp}
+      data:
+        advancedOptions: 0
+        amount: 0

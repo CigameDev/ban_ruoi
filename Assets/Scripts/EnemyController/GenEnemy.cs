@@ -10,6 +10,7 @@ using Newtonsoft.Json;
 using DG.Tweening;
 using MEC;
 using Spine.Unity;
+using BehaviorDesigner.Runtime.Tasks.Unity.UnityGameObject;
 
 public class GenEnemy : MonoBehaviour
 {
