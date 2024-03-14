@@ -524,17 +524,27 @@ public class GenEnemy : MonoBehaviour
 			return true;
 		});*/
 		System.Random enemyRandom = new System.Random();
+		var listEnemyAttack = new List<EnemyController>();
 
-		for (var i = 0; i < numAtk; i++)
+		for (var i = 0; i < listEnemies.Count; i++)
 		{
-			var rand = enemyRandom.Next(0, listEnemies.Count);
+		//	var rand = enemyRandom.Next(0, listEnemies.Count);
 			if (listEnemies.Count > 0)
 			{
-				var enemy = listEnemies[rand];
+				var enemy = listEnemies[i];
 				if (enemy.checkCurState == EnemyStates.Atk || enemy.checkCurState == EnemyStates.Frozen) continue;
 				if (enemy._path.enemyType != EnemyType.Swarm) continue;
-				enemy.Attack(partern);
+				listEnemyAttack.Add(enemy);
+				if(listEnemyAttack.Count>=numAtk)
+                {
+					break;
+                }
 			}
+		}
+		foreach(var enemy in listEnemyAttack)
+        {
+			yield return new WaitForSeconds(UnityEngine.Random.Range(0f, 0.15f));
+			enemy.Attack(partern);
 		}
 		StopCoroutine(StartAttack());
         StartCoroutine(StartAttack());
