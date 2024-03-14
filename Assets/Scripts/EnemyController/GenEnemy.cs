@@ -402,7 +402,7 @@ public class GenEnemy : MonoBehaviour
 					float rdDmgChance = UnityEngine.Random.Range(0f, 1f); 
 					if(rdDmgChance<= waveData.reduceDmgMul)
                     {
-						enemy.UpdateReduceDamage(1f);
+						enemy.UpdateReduceDamage(0.8f);
 					}
 					else
                     {

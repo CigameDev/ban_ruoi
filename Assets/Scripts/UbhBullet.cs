@@ -131,6 +131,10 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
     private void Awake()
     {
         _isBulletPart = transform.parent != null && transform.parent.GetComponentInParent<UbhBullet>() != null;
+        if (_isBulletPart && !allowRecycle)
+        {
+            mainBullet = null;//not recycle main bullet should null
+        }
         _ubhBullets = GetComponentsInChildren<UbhBullet>(true).Where(x => x != this).ToList();
         _ubhBaseShots = GetComponentsInChildren<UbhBaseShot>(true).ToList();
         _shotCtrls = GetComponentsInChildren<UbhShotCtrl>(true).ToList();
@@ -906,4 +910,9 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
     }
 
     #endregion
+
+    public bool IsCanRecycle()
+    {
+        return !_isBulletPart && allowRecycle;
+    }
 }
