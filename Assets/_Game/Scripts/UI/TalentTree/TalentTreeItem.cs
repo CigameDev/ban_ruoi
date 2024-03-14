@@ -90,7 +90,7 @@ namespace SpaceShip.UI
             talentTreePanel.curPopupBase?.Close();
             talentTreePanel.curPopupBase = null;
             talentStatus = TalentStatus.Learned;
-            HomeCanVas.Instance.HomeView.totalGold -= costGold;
+            HomeCanVas.Instance.HomeView.goldAmount -= costGold;
             GameDatabase.Instance.dataPlayer.Value.goldNumber -= costGold;
             GameDatabase.Instance.dataPlayer.Raise();
             HomeCanVas.Instance.HomeView.SetGoldText();

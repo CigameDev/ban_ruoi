@@ -5,15 +5,15 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class TrapBase : BaseEnemy, ICharacter, IDamager
+public class TrapBase : EnemyController, ICharacter, IDamager
 {
-    public CharacterEvents characterEvents;
+    /*public CharacterEvents characterEvents;
 
     public DamageEffectManager damageEffectManager;
 
     public CharacterStatComponent characterStats;
 
-    public HealthManager healthManager;
+    public HealthManager healthManager;*/
 
     [SerializeField] protected float speed;
     private float localScale;
@@ -23,7 +23,7 @@ public class TrapBase : BaseEnemy, ICharacter, IDamager
 
     private StatModifier damageModifier;
     private StatModifier hpModifier;
-    private bool canMove = true;
+    //private bool canMove = true;
 
     protected void Awake()
     {
@@ -61,7 +61,7 @@ public class TrapBase : BaseEnemy, ICharacter, IDamager
         base.transform.DOKill();
     }
 
-    public void UpdateHP(float HpMul)
+    public new void UpdateHP(float HpMul)
     {
         if (HpMul <= 0) HpMul = 1;
         if (characterStats.stats.Count <= 0) characterStats.CharacterStatInit();
@@ -94,33 +94,34 @@ public class TrapBase : BaseEnemy, ICharacter, IDamager
             Move();
         }
     }
-    private void Move()
+    private new void Move()
     {
         transform.Translate(Vector2.down * speed * Time.deltaTime);
     }
 
     protected void RecycleTrap(HealthManager health)
     {
+        GenEnemy.Instance.RemoveFromListEnemies(this);
         characterEvents.ActionDied();
         base.gameObject.Recycle();
         GenTrapEnemy.Instance.CheckEndWaveTrap();
     }
 
-    public void HitedEnemy(DamageCalculator.DamageResult damageResult)
+    public new void HitedEnemy(DamageCalculator.DamageResult damageResult)
     {
     }
 
-    public void HitVisualized(Vector3 position)
+    public new void HitVisualized(Vector3 position)
     {
         characterEvents.ActionHitVisualized(position);
     }
 
-    public CharacterStatComponent GetCharacterStats()
+    public new CharacterStatComponent GetCharacterStats()
     {
         return characterStats;
     }
 
-    public HealthManager GetHealthManager()
+    public new HealthManager GetHealthManager()
     {
         return healthManager;
     }
@@ -129,17 +130,16 @@ public class TrapBase : BaseEnemy, ICharacter, IDamager
     {
         if (c.CompareTag("OutZone"))
         {
-            base.gameObject.Recycle();
-            GenTrapEnemy.Instance.CheckEndWaveTrap();
+            RecycleTrap(healthManager);
         }
     }
 
-    public CharacterStatComponent GetOwner()
+    public new CharacterStatComponent GetOwner()
     {
         return characterStats;
     }
 
-    public void SetOwner(CharacterStatComponent characterStatComponent)
+    public new void SetOwner(CharacterStatComponent characterStatComponent)
     {
         characterStats = characterStatComponent;
         // Debug.LogError("Trap should not has owner");

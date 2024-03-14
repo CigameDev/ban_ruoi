@@ -4,15 +4,40 @@ using UnityEngine;
 
 public class Line : MonoBehaviour
 {
-    // Start is called before the first frame update
-    void Start()
+    private LineRenderer lineRenderer;
+    private Transform tfShielder;
+    private Transform tfNormal;
+
+    private float startWidth = 0.1f;
+    private float endWidth = 0.1f;
+
+
+    public bool isUpdate;
+
+    private void Awake()
     {
-        
+        lineRenderer = GetComponent<LineRenderer>();
+        lineRenderer.startWidth = startWidth;
+        lineRenderer.endWidth = endWidth;
+        tfShielder = transform.parent;
     }
 
-    // Update is called once per frame
-    void Update()
+    public void SetLine()
     {
-        
+        lineRenderer.positionCount = 2;
+        lineRenderer.SetPosition(0,tfShielder.position);
+        lineRenderer.SetPosition(1,tfNormal.position);
     }
+
+    private void Update()
+    {
+        if (!isUpdate) return;
+        SetLine();
+    }
+
+    public void SetTfEnemy(Transform tf)
+    {
+        tfNormal = tf;
+        isUpdate = true;
+    }    
 }

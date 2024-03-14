@@ -10,6 +10,7 @@ using Newtonsoft.Json;
 using DG.Tweening;
 using MEC;
 using Spine.Unity;
+using BehaviorDesigner.Runtime.Tasks.Unity.UnityGameObject;
 
 public class GenEnemy : MonoBehaviour
 {
@@ -224,6 +225,13 @@ public class GenEnemy : MonoBehaviour
 			}
             if (genTrap != null)
             {
+				//add extra wait for enemy fly into screen then shot ctrl start shot
+				Timing.CallDelayed(1f, Segment.Update, () =>
+				{
+					UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseAll();
+					MessageDispatcher.SendMessage(EventsMessages.WAVE_ENEMY_START);
+					Debug.Log("Wave CallSetupEnemy");
+				});
 				genTrap.gameObject.SetActive(waveData.isTrap);
                 if (waveData.isTrap)
                 {
@@ -857,11 +865,11 @@ public class GenEnemy : MonoBehaviour
 
 	public List<EnemyController> RandomEnemiesNotShielder(int number)
 	{
-		List<EnemyController> listNotShielder = listEnemies.Where(enemy => !enemy.isShielder).ToList();
+		List<EnemyController> listNotShielder = listEnemies.Where(enemy => enemy.isShielder == false).ToList();
 		if(listNotShielder.Count <= number) return listNotShielder;
 
 		List<EnemyController> result = new();
-		while(listNotShielder.Count <= number)
+		while(result.Count < number)
 		{
 			int r  = UnityEngine.Random.Range(0, listNotShielder.Count);
 			if (!result.Contains(listNotShielder[r]))
@@ -871,4 +879,21 @@ public class GenEnemy : MonoBehaviour
 		}	
 		return result;
 	}	
+
+	public void AddToListEnemy(EnemyController controller)
+    {
+		listEnemies.Add(controller);
+    }
+
+	public void RemoveFromListEnemies(EnemyController enemy)
+	{
+		var foundIndex = listEnemies.FindIndex(e => e.GetInstanceID() == enemy.GetInstanceID());
+
+		if (foundIndex > -1)
+		{
+			Vector2Int diePosition = new Vector2Int(listEnemies[foundIndex].pathIndex, listEnemies[foundIndex].index);
+			dieEnemyPositions.Add(diePosition);
+			listEnemies.RemoveAt(foundIndex);
+		}
+	}
 }

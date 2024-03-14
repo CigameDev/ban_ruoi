@@ -240,7 +240,8 @@ public class UIManager : MonoBehaviour
         //admob.ShowAds();
         //Advertisements.Instance.ShowInterstitial((UnityAction)delegate
         //{
-        Time.timeScale = 0f;
+
+        //Time.timeScale = 0f;
 			//btnShowVideo.interactable = !Manager.isShowVideo;
 			playPanel.SetActive(value: false);
 			losePanel.ShowPopup();

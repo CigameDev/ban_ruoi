@@ -103,7 +103,7 @@ public class BossController : MonoBehaviour
 	private Vector3 meshOriginalPos = Vector3.zero;
 
 	[SerializeField] private Transform boxShootSkill13_MB002;
-	public VfxWarningEliteShoot warningAttackElite;
+	public VfxWarningEliteShoot[] warningAttackElites;
 	[SerializeField] private List<GameObject> sparkVfxElite;
 	
 
@@ -636,13 +636,16 @@ public class BossController : MonoBehaviour
 
 	public void ShowWarningAttakElite(bool isShow)
 	{
-		if (warningAttackElite == null)
+		if (warningAttackElites == null)
 		{
 			Debug.LogError("Warning Elite bi null,xem lai di");
 			return;
 		}	
-		warningAttackElite.gameObject.SetActive(isShow);
-	}
+		for(int i=0;i<warningAttackElites.Length;i++)
+		{
+			warningAttackElites[i].gameObject.SetActive(isShow);
+        }
+    }
 
 	public void ShowSparkEliteVfx(bool show = true)
 	{
@@ -662,7 +665,11 @@ public class BossController : MonoBehaviour
 
 	public void TriggerAnimWarningWithName(string nameAnim,float timeScale,bool isLoop)
 	{
-		warningAttackElite.SetAnimation(nameAnim, timeScale,isLoop);
-	}	
+		for(int i=0;i< warningAttackElites.Length;i++)
+		{
+			warningAttackElites[i].SetAnimation(nameAnim, timeScale, isLoop);
+
+        }
+    }	
 
 }

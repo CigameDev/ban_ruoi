@@ -107,6 +107,7 @@ MonoBehaviour:
   weaponEffectManager: {fileID: 8604269975885941646}
   recoverRate: 0
   saveData:
+    pickedGold: 0
     hp: 0
     listAbilities: []
     mapId: 0
@@ -121,6 +122,7 @@ MonoBehaviour:
   crossingImpackEnemyVfx: {fileID: 2638662645565131029, guid: 19e7f44f47fa2f840b4ebd14dfb14dc7, type: 3}
   curentImpackEnemyVfx: {fileID: 3701893440794589600, guid: ce05b2691ca6c1a41900456e50ac5de6, type: 3}
   commonConfigSO: {fileID: 11400000, guid: d4360ac1e770a464491e0c39abe338c2, type: 2}
+  levelUpNumb: 0
   abilityShooterConfig: {fileID: 11400000, guid: 9929df0e30ce57a49ad210c463825519, type: 2}
   cardPanelEvo: {fileID: 0}
 --- !u!114 &8048374799655505916
@@ -163,10 +165,10 @@ MonoBehaviour:
   goEffPlayer: {fileID: 0}
   btnShowVideo: {fileID: 0}
   hpEnemy: {fileID: 0}
-  iconMoveToPlane: {fileID: 0}
   clearImage: {fileID: 0}
   warningPanel: {fileID: 0}
   cheatPanel: {fileID: 0}
+  luckyWheelPanel: {fileID: 0}
 --- !u!114 &8048374799655505918
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -313,10 +315,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e87bd6226aa6ea446a800dbe32e8e29b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  listBGSO: {fileID: 0}
+  listBGSO: {fileID: 11400000, guid: 186a13127e7364242adb9ded8793f2f0, type: 2}
   _transformPlayer: {fileID: 0}
+  _coefficientRewardSO: {fileID: 11400000, guid: 7e20ae0c00206834b940eb635ee8d9de, type: 2}
   screenPosYMax: 0
   screenPosXMax: 0
+  cardItemFadeAway: {fileID: 0}
 --- !u!1 &8604269975603807486
 GameObject:
   m_ObjectHideFlags: 0
@@ -361,7 +365,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7efa8548ac4c0bd4db7ac7c6b72c7c4f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  abilityVfx: {fileID: 3123023371659478568, guid: 8d96b0c9b0a86e540bd6c90f7151f61e, type: 3}
+  abilityVfx: {fileID: 8634294504077895327, guid: 01a78a889db5c914cb1c984687dd3bab, type: 3}
   explosionVfx: {fileID: 1790484075533382400, guid: b6bd495f968a4dbb8d2e242a9e8dc091, type: 3}
   explosionBulletPlayerVfx: {fileID: 1790484075533382527, guid: 554a715d58c948a687bde159e738e1a9, type: 3}
   spineMB2Psywave: {fileID: 5060366600218262843, guid: 1c3d100f2f141c04396d619985d7874d, type: 3}
@@ -369,6 +373,7 @@ MonoBehaviour:
   vfxCorrosive: {fileID: 133150, guid: 521db9054ec053344a1df81d9732e048, type: 3}
   vfxRadiant: {fileID: 130332, guid: b8995fa74a64caa44858b8eca27b9290, type: 3}
   vfxFrozen: {fileID: 166328, guid: de898b963d03c93419c79610e5f14898, type: 3}
+  shield: {fileID: 6535269542706303358, guid: a0acf0d60278eef439ba252261ff873e, type: 3}
   objectPool: {fileID: 0}
 --- !u!1 &8604269975885941645
 GameObject:
