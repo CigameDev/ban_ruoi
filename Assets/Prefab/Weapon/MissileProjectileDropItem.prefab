@@ -162,10 +162,16 @@ MonoBehaviour:
   isDamageOverTime: 0
   dotDamageDelay: 0.5
   singleTarget: 0
+  useFrameDamage: 0
+  numberFrameDamage: 3
+  frameDamageWhenEnable: 1
+  recycleFrameDamageDone: 0
+  damageOnExit: 0
+  autoRaiseAttackEvent: 0
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
-    rid: -2
+    rid: 7222867002013777942
   oppositePos: 1
   isEnemyMissle: 0
   speedPhase1: 0
@@ -177,6 +183,20 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
+    - rid: 7222867002013777942
+      type: {class: BulletMoveFollowTarget, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        bullet: {fileID: 0}
+        findTarget:
+          rid: 7222867002013777943
+    - rid: 7222867002013777943
+      type: {class: FindEnemyTarget, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        channel: 0
+        priorityTarget:
+          rid: -2
+        refreshTargetWhenLost: 0
+        channelHandle: 2
 --- !u!114 &-8469934767122118372
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -207,6 +227,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   statSettings: {fileID: 11400000, guid: e35409ed552af5249ab255b282037cce, type: 2}
+  raiseEventEndLife: 1
   alignment:
     unityObjectReference: {fileID: 0}
 --- !u!1 &5116526646653940868

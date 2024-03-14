@@ -178,7 +178,9 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
 
     private void OnEnable()
     {
-		if (healthManager != null)
+        RemoveEvents();
+
+        if (healthManager != null)
 		{
 			healthManager.hit += OnHited;
 			healthManager.died += OnDie;
@@ -195,18 +197,23 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
 		if(!Manager.Instance.isEndGame)
 		{
 			return;
-		}	
-		if (healthManager != null)
-		{
-			healthManager.hit -= OnHited;
-			healthManager.died -= OnDie;
-            healthManager.configuration.healthChanged -= PlaneHpChange;
 		}
-
-		RemoveAllEffect();
-		MessageDispatcher.RemoveListener(EventsMessages.ON_ENEMY_DIE, OnEnemyDie);
-		actionPlaneDie = null;
+        RemoveEvents();
+        RemoveAllEffect();
+		
 	}
+
+    private void RemoveEvents()
+    {
+        MessageDispatcher.RemoveListener(EventsMessages.ON_ENEMY_DIE, OnEnemyDie);
+        if (healthManager != null)
+        {
+            healthManager.hit -= OnHited;
+            healthManager.died -= OnDie;
+            healthManager.configuration.healthChanged -= PlaneHpChange;
+        }
+        actionPlaneDie = null;
+    }
 
     private void Update()
     {
@@ -871,6 +878,7 @@ public void OnHit(DamageCalculator.DamageResult damageResult)
     {
 		if (healthManager.configuration.isAtMaxHealth) return;
 		var recoverRate = Manager.Instance.recoverRate;
+        if (recoverRate <= 0) return;
 		var recoverHP = recoverRate * healthManager.configuration.maxHealth;
 		healthManager.configuration.IncreaseHealth(recoverHP);
     }
