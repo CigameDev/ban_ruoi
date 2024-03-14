@@ -472,7 +472,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 			bossController.ShowSparkEliteVfx(false);
 			bossController.DisableAimingLine();
         }
-
+		characterStats.RemoveAllBuff();
         genEnemy?.UpdateListEnemies(this);
         //ResetAllEffect();
 		return;
