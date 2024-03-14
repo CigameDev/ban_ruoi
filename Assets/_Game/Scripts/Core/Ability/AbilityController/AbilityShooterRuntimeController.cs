@@ -68,6 +68,7 @@ namespace SpaceShip.Core
             foreach (var s in _shotControllers)
             {
                 s.SetOwner(GetOwner());
+                s._StartOnAwake = Active;
                 if (Active)
                 {
                     s.StopShotRoutine();

@@ -307,6 +307,7 @@ GameObject:
   - component: {fileID: 437175959044360680}
   - component: {fileID: 1716137524298197478}
   - component: {fileID: 7986268009061337355}
+  - component: {fileID: 2799005884064167987}
   m_Layer: 2
   m_Name: PlayerBulletBig_lv7
   m_TagString: PlayerBullet
@@ -574,6 +575,46 @@ MonoBehaviour:
         ResetEvents:
           m_PersistentCalls:
             m_Calls: []
+--- !u!114 &2799005884064167987
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3394293078609696655}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63044a56fda29a64baaf7302c178104f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  idDebug: 
+  eventOnAwake:
+    m_PersistentCalls:
+      m_Calls: []
+  eventOnStart:
+    m_PersistentCalls:
+      m_Calls: []
+  eventOnDestroy:
+    m_PersistentCalls:
+      m_Calls: []
+  eventOnEnable:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 787086013454257787}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  eventOnDisable:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &3415658553119357073
 GameObject:
   m_ObjectHideFlags: 0
@@ -798,6 +839,18 @@ MonoBehaviour:
                 m_StringArgument: 
                 m_BoolArgument: 1
               m_CallState: 2
+            - m_Target: {fileID: 787086013454257787}
+              m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+              m_MethodName: SetActive
+              m_Mode: 6
+              m_Arguments:
+                m_ObjectArgument: {fileID: 0}
+                m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+                m_IntArgument: 0
+                m_FloatArgument: 0
+                m_StringArgument: 
+                m_BoolArgument: 1
+              m_CallState: 2
         StopEvents:
           m_PersistentCalls:
             m_Calls: []
@@ -870,6 +923,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bullet: {fileID: 967547439031489307}
+  damageAgent: {fileID: 0}
 --- !u!114 &1556782859198920064
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1270,6 +1324,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c387986fb89619b9d53a1eae6af9326, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isTest: 0
   mainBullet: {fileID: 967547439031489307}
   allowRecycle: 0
   dmgMultiply: 1
@@ -1286,7 +1341,6 @@ MonoBehaviour:
   frameDamageWhenEnable: 1
   recycleFrameDamageDone: 0
   damageOnExit: 0
-  autoRaiseAttackEvent: 0
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
@@ -1396,6 +1450,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c387986fb89619b9d53a1eae6af9326, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isTest: 0
   mainBullet: {fileID: 0}
   allowRecycle: 1
   dmgMultiply: 1
@@ -1412,7 +1467,6 @@ MonoBehaviour:
   frameDamageWhenEnable: 1
   recycleFrameDamageDone: 0
   damageOnExit: 0
-  autoRaiseAttackEvent: 0
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
@@ -1422,6 +1476,8 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
+    - rid: 220896605622763542
+      type: {class: SelectRandomTarget, ns: SpaceShip.Core, asm: Assembly-CSharp}
     - rid: 2122676628317536271
       type: {class: BulletMoveToLocalShot, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
@@ -1438,29 +1494,29 @@ MonoBehaviour:
         rotateSpeed: 10800
         endMoveRotation: {x: 0, y: 0, z: 0}
         isLookAt: 1
-        delayMoveTarget: 0
+        delayMoveTarget: 0.02
     - rid: 2122676628317536277
       type: {class: BulletMoveForward, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         bullet: {fileID: 0}
         timeMove: -1
         speedMove: 10
+        accelSpd: 0
     - rid: 2122676628317536278
       type: {class: FindEnemyTarget, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         channel: 10
         priorityTarget:
-          rid: 2122676628317536279
+          rid: 220896605622763542
         refreshTargetWhenLost: 0
         channelHandle: 4
-    - rid: 2122676628317536279
-      type: {class: SelectNearestTarget, ns: SpaceShip.Core, asm: Assembly-CSharp}
     - rid: 6567690352856924161
       type: {class: BulletMoveComplex, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         bullet: {fileID: 0}
         findTarget:
           rid: -2
+        raiseEventEachMove: 0
         bulletMoveCtrls:
         - rid: 2122676628317536271
         - rid: 2122676628317536276

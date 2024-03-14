@@ -56,7 +56,7 @@ MonoBehaviour:
   _PauseTime: 0
   _ResumeTime: 0
   _InitialPooling: 0
-  _UseAutoRelease: 0
+  _UseAutoRelease: 1
   _AutoReleaseTime: 10
   _CallbackMethod: 
   countShot: 0
@@ -98,9 +98,11 @@ MonoBehaviour:
   bulletAlignShot: 0
   conditionShot:
     rid: -2
+  OnShotBullet:
+    m_PersistentCalls:
+      m_Calls: []
   shotBulletCtrl:
     rid: -2
-  _Angle: 0
   _BetweenDelay: 0.1
   delayFinishShot: 0
   bulletBehavior:

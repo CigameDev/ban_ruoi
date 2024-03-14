@@ -9,6 +9,7 @@ namespace SpaceShip.Core
     [System.Serializable]
     public class BulletMoveComplex : BaseBulletMoveCtrlTargetSupply<BulletMoveComplex>
     {
+        public bool raiseEventEachMove;
         [SerializeReference] public List<IBulletMoveCtrl> bulletMoveCtrls = new();
 
         private int _currentMoveIndex;
@@ -83,6 +84,7 @@ namespace SpaceShip.Core
 
         private bool StartCurrentMove()
         {
+            if (_currentMoveIndex >= bulletMoveCtrls.Count) return false;
             CurrentMoveCtrl.RegisterMoveFinish(OnCurrentMoveArrived);
             CurrentMoveCtrl.RegisterStartMove(OnStartMove);
             return CurrentMoveCtrl.OnStartMove(
@@ -106,17 +108,24 @@ namespace SpaceShip.Core
         private void OnStartMove()
         {
             CurrentMoveCtrl.UnRegisterStartMove(OnStartMove);
-            onStartMove?.Invoke();
+            if (raiseEventEachMove || _currentMoveIndex == 0)
+            {
+                onStartMove?.Invoke();
+            }
         }
 
         private void OnCurrentMoveArrived()
         {
             CurrentMoveCtrl.UnRegisterMoveFinish(OnCurrentMoveArrived);
+            if (CurrentMoveCtrl is IMoveMemory mm)
+            {
+                _memoryDataMove = mm.GetCurrentMemoryDataMove(_memoryDataMove);
+            }
             _currentMoveIndex++;
-            if (bulletMoveCtrls.Count <= _currentMoveIndex)
+            
+            if (raiseEventEachMove || bulletMoveCtrls.Count <= _currentMoveIndex)
             {
                 OnArrived();
-                return;
             }
             StartCurrentMove();
         }
@@ -125,10 +134,16 @@ namespace SpaceShip.Core
         {
             var clone = (BulletMoveComplex)base.Clone();
             clone.bulletMoveCtrls = bulletMoveCtrls.Select(x => x.Clone()).ToList();
+            clone.raiseEventEachMove = raiseEventEachMove;
             return clone;
         }
         
         
+    }
+
+    public interface IMoveMemory
+    {
+        MemoryDataMove GetCurrentMemoryDataMove(MemoryDataMove memory);
     }
 
 }

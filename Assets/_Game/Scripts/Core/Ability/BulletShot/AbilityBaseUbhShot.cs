@@ -11,13 +11,12 @@ namespace SpaceShip.Core
     {
         public UnityEvent OnShotBullet;
         [SerializeReference] public IShotBulletCtrl shotBulletCtrl;
-        [Range(0f, 360f)] public float _Angle = 180f;
         public float _BetweenDelay = 0.1f;
         public float delayFinishShot = 0f;
         public UnityAction<int> OnBeforeShotBullet;
 
-        [SerializeReference]
-        public IBulletBehavior bulletBehavior;
+        [SerializeReference] public IBulletBehavior bulletBehavior;
+
         public IShotBulletCtrl ShotBulletCtrl
         {
             set
@@ -66,9 +65,13 @@ namespace SpaceShip.Core
                     {
                         yield return StartCoroutine(UbhUtil.WaitForSeconds(_BetweenDelay));
                     }
+
                     OnBeforeShotBullet?.Invoke(i);
-                    shotBulletCtrl?.OnBeforeSpawnBullet(i,this);
+                    shotBulletCtrl?.OnBeforeSpawnBullet(i, this);
                     UbhBullet bullet = GetBullet(base.transform.position, base.transform.rotation);
+
+                    if (bullet.isTest)
+                    Debug.Log($"Bullet {bullet.GetInstanceID()} GetBullet");
                     if (bullet == null)
                     {
                         break;
@@ -81,7 +84,7 @@ namespace SpaceShip.Core
 
                     if (shotBulletCtrl != null)
                     {
-                        shotBulletCtrl.OnGetBulletDone(bullet,i);
+                        shotBulletCtrl.OnGetBulletDone(bullet, i);
                         // shotBulletCtrl.OnBulletSpawn(bullet,i);
                         if (shotBulletCtrl.IsCoroutineSpawn())
                         {
@@ -93,14 +96,20 @@ namespace SpaceShip.Core
                         }
                     }
 
+
+                    if (bullet.isTest)
+                    Debug.Log($"Bullet {bullet.GetInstanceID()} Spawn");
                     if (shotBulletCtrl is IShotTimingCtrl stc)
                     {
-                        stc.ShotBullet(i, bullet, _BulletSpeed, _Angle);
+                        stc.ShotBullet(i, bullet, _BulletSpeed, Vector2.SignedAngle(bullet.transform.up, transform.up));
                     }
                     else
                     {
-                        ShotBullet(bullet, _BulletSpeed, _Angle);
+                        ShotBullet(bullet, _BulletSpeed, Vector2.SignedAngle(bullet.transform.up, transform.up));
                     }
+
+                    if (bullet.isTest)
+                        Debug.Log($"Bullet {bullet.GetInstanceID()} Shot");
                     OnShotBullet?.Invoke();
 
                     AutoReleaseBulletGameObject(bullet.gameObject);
@@ -116,6 +125,15 @@ namespace SpaceShip.Core
                 FinishedShot();
                 TriggerCallback();
             }
+        }
+
+        public override void ShotBullet(UbhBullet bullet, float speed, float angle, bool homing = false,
+            Transform homingTarget = null,
+            float homingAngleSpeed = 0, bool wave = false, float waveSpeed = 0, float waveRangeSize = 0)
+        {
+            angle = Vector2.SignedAngle(bullet.transform.up, transform.up); //update angle 
+            base.ShotBullet(bullet, speed, angle, homing, homingTarget, homingAngleSpeed, wave, waveSpeed,
+                waveRangeSize);
         }
 
         public void UpdateBetweenDelay(float value)

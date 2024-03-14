@@ -54,7 +54,7 @@ MonoBehaviour:
   _AtRandom: 0
   _ShotList:
   - _ShotObj: {fileID: 411399926399840147}
-    _AfterDelay: 4
+    _AfterDelay: 3.75
     isEnable: 1
     contributeTimeShot: 0
     contributeTimeTotal: 0
@@ -204,9 +204,11 @@ MonoBehaviour:
   bulletAlignShot: 0
   conditionShot:
     rid: -2
+  OnShotBullet:
+    m_PersistentCalls:
+      m_Calls: []
   shotBulletCtrl:
     rid: 6567690352856924160
-  _Angle: 180
   _BetweenDelay: 0.3
   delayFinishShot: 0
   bulletBehavior:
@@ -449,7 +451,7 @@ MonoBehaviour:
   _AtRandom: 0
   _ShotList:
   - _ShotObj: {fileID: 9217339192916747347}
-    _AfterDelay: 4
+    _AfterDelay: 5
     isEnable: 1
     contributeTimeShot: 0
     contributeTimeTotal: 0
@@ -599,10 +601,12 @@ MonoBehaviour:
   bulletAlignShot: 0
   conditionShot:
     rid: -2
+  OnShotBullet:
+    m_PersistentCalls:
+      m_Calls: []
   shotBulletCtrl:
     rid: 6567690376323530752
-  _Angle: 180
-  _BetweenDelay: 0
+  _BetweenDelay: 0.5
   delayFinishShot: 0
   bulletBehavior:
     rid: -2
@@ -614,10 +618,10 @@ MonoBehaviour:
     - rid: 2122676628317536275
       type: {class: ShotBulletSameTime, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
-        priorityTimingCtrl: 0
+        priorityTimingCtrl: 1
         delayShot: 0
         isWorld: 1
-        delayLastBullet: 0.02
+        delayLastBullet: 0
     - rid: 6567690376323530752
       type: {class: ShotBulletCtrlWrapMulti, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:

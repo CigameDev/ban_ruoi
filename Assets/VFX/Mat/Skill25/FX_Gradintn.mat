@@ -22,8 +22,7 @@ Texture2D:
   m_MipCount: 1
   m_IsReadable: 1
   m_IsPreProcessed: 0
-  m_IgnoreMipmapLimit: 0
-  m_MipmapLimitGroupName: 
+  m_IgnoreMasterTextureLimit: 0
   m_StreamingMipmaps: 0
   m_StreamingMipmapsPriority: 0
   m_VTOnly: 0
@@ -57,12 +56,8 @@ Material:
   m_PrefabAsset: {fileID: 0}
   m_Name: FX_Gradintn
   m_Shader: {fileID: 4800000, guid: 6eb86e4931b506a408fd1477edec61ea, type: 3}
-  m_Parent: {fileID: 0}
-  m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
   - COLORRAMPGRAD_ON
-  - COLORRAMP_ON
-  - GLOW_ON
   - SHAPE2DISTORT_ON
   - SHAPE2_ON
   - SHAPEADD_ON
@@ -70,10 +65,9 @@ Material:
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
-  m_CustomRenderQueue: -1
+  m_CustomRenderQueue: 3000
   stringTagMap: {}
   disabledShaderPasses: []
-  m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
@@ -122,7 +116,7 @@ Material:
         m_Scale: {x: 1, y: 0}
         m_Offset: {x: 0, y: 0}
     - _MainTex:
-        m_Texture: {fileID: 2800000, guid: bb11fc453cab11642a0e9f1d3de77e72, type: 3}
+        m_Texture: {fileID: 2800000, guid: f0038da7c47dba448b105eb36bde6b47, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MainTex1:
@@ -150,9 +144,9 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Shape2Tex:
-        m_Texture: {fileID: 2800000, guid: bb11fc453cab11642a0e9f1d3de77e72, type: 3}
+        m_Texture: {fileID: 2800000, guid: f0038da7c47dba448b105eb36bde6b47, type: 3}
         m_Scale: {x: 1.15, y: 1}
-        m_Offset: {x: 0.08, y: 0.2}
+        m_Offset: {x: 0, y: 0.2}
     - _Shape3DistortTex:
         m_Texture: {fileID: 2800000, guid: fcb027caad6963b4a80539bbce0d10e9, type: 3}
         m_Scale: {x: 1, y: 1}
@@ -223,7 +217,7 @@ Material:
     - _ColorRampBlend: 1
     - _ColorRampLuminosity: 0
     - _CullingOption: 0
-    - _DebugShape: 1
+    - _DebugShape: 2
     - _DepthGlow: 1
     - _DepthGlowDist: 0.5
     - _DepthGlowGlobal: 1
@@ -237,7 +231,7 @@ Material:
     - _DistortionScrollXSpeed: 0
     - _DistortionScrollYSpeed: 0
     - _DstMode: 10
-    - _EditorDrawers: 62
+    - _EditorDrawers: 6
     - _Emission: 1
     - _FadeAmount: -0.1
     - _FadeBurnGlow: 5
@@ -288,12 +282,12 @@ Material:
     - _ShakeUvX: 5
     - _ShakeUvY: 4
     - _Shape1MaskPow: 1
-    - _Shape2AlphaWeight: 0.5
+    - _Shape2AlphaWeight: 0.16
     - _Shape2Brightness: 0
-    - _Shape2ColorWeight: 0.5
+    - _Shape2ColorWeight: 0.16
     - _Shape2Contrast: 1
     - _Shape2DistortAmount: 2
-    - _Shape2DistortXSpeed: 1
+    - _Shape2DistortXSpeed: 0
     - _Shape2DistortYSpeed: 3
     - _Shape2RotationOffset: 0
     - _Shape2RotationSpeed: 0
@@ -349,7 +343,7 @@ Material:
     - _WaveX: 0
     - _WaveY: 0.5
     - _ZTestMode: 4
-    - _ZWrite: 0
+    - _ZWrite: 1
     m_Colors:
     - _BackFaceTint: {r: 0.5, g: 0.5, b: 0.5, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
@@ -363,7 +357,7 @@ Material:
     - _FadeBurnColor: {r: 1, g: 1, b: 0, a: 1}
     - _FlowTiling: {r: 1, g: 1, b: 0, a: 0}
     - _FrontFaceTint: {r: 1, g: 1, b: 1, a: 1}
-    - _GlowColor: {r: 1, g: 0.6076493, b: 0, a: 1}
+    - _GlowColor: {r: 1, g: 1, b: 1, a: 1}
     - _LightColor: {r: 1, g: 1, b: 1, a: 1}
     - _MainTexTiling: {r: 1, g: 1, b: 0, a: 0}
     - _MaskTiling: {r: 1, g: 1, b: 0, a: 0}
