@@ -85,7 +85,6 @@ public class LuckyWheelPanel : PopupBase
     {
         //ResetSlots();
         btnSpin.interactable = false;
-        Debug.Log($"{rewardNumb} {rewardSlots.Count}");
         var startOffset = 1;
         if (rewardNumb == 2) startOffset = 3;
         for (var i = rewardNumb; i > -1; i--)
@@ -134,7 +133,6 @@ public class LuckyWheelPanel : PopupBase
             reward = GetRewardSlotByRate(randomRate, slots);
             if (reward.id != -1) break;
         }
-        Debug.Log($"reward {reward.name} {randomRate} {max}");
         return reward;
     }
 
@@ -265,7 +263,6 @@ public class LuckyWheelPanel : PopupBase
     {
         foreach(UsedSlot usedSlot in listUsedSlot)
         {
-            Debug.Log($"usedSlot.slotIndex {usedSlot.slotIndex}");
             listSlots[usedSlot.slotIndex].UpdateUI(usedSlot.rewardItem);
         }
         for(var i = 0; i < rewardSlots.Count; i++)

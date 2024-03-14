@@ -177,6 +177,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
 
         if (Manager.Instance.saveData.waveId == totalWave)
         {
+            Manager.Instance.isEndGame = true;
             Invoke(nameof(WinMap), 1.5f);
             return;
         }
