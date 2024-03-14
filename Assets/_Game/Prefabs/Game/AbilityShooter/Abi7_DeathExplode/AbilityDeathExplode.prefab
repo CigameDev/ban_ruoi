@@ -92,6 +92,9 @@ MonoBehaviour:
     dmgMul: 0
     disable: 0
   aimingLine: {fileID: 0}
+  finishShotEvent:
+    m_PersistentCalls:
+      m_Calls: []
   bulletAlignShot: 0
   conditionShot:
     rid: -2
@@ -99,6 +102,9 @@ MonoBehaviour:
     rid: 6567690330734854151
   _Angle: 0
   _BetweenDelay: 0.1
+  delayFinishShot: 0
+  bulletBehavior:
+    rid: -2
   references:
     version: 2
     RefIds:
@@ -219,7 +225,7 @@ MonoBehaviour:
     - rid: 6567690330734854148
       type: {class: ConditionRandomRate, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
-        rate: 0.3
+        rate: 0.25
     - rid: 6567690330734854150
       type: {class: FindEnemyDeath, ns: SpaceShip.Core, asm: Assembly-CSharp}
 --- !u!1001 &6158738359278278609
@@ -378,6 +384,9 @@ MonoBehaviour:
     dmgMul: 0
     disable: 0
   aimingLine: {fileID: 0}
+  finishShotEvent:
+    m_PersistentCalls:
+      m_Calls: []
   bulletAlignShot: 0
   conditionShot:
     rid: -2
@@ -392,3 +401,28 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
+--- !u!1 &6406734996391347117 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 977686154497414268, guid: ef85db4e9b333bd4a8a39bacc15005fa, type: 3}
+  m_PrefabInstance: {fileID: 6158738359278278609}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &3593824069402761582
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6406734996391347117}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2180f98c0e1a8ef448aa01225a6ee9e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  statSettings: {fileID: 0}
+  raiseEventEndLife: 1
+  alignment:
+    unityObjectReference: {fileID: 0}
+  statModifiers:
+  - statType: 10
+    Value: 3
+    Type: 300
