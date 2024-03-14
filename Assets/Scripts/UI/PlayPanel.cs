@@ -145,7 +145,6 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         {
             mapUnlocked++;
             DataPlayer.alldata.mapUnlocked = mapUnlocked;
-            //DataPlayer.SetMapCurrent(mapUnlocked);
             DataPlayer.alldata.mapCurrent = mapUnlocked;
             DataPlayer.alldata.wavePassed = 0;
         }
@@ -178,6 +177,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
 
         if (Manager.Instance.saveData.waveId == totalWave)
         {
+            Manager.Instance.isEndGame = true;
             Invoke(nameof(WinMap), 1.5f);
             return;
         }

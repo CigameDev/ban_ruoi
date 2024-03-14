@@ -5,7 +5,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
-public class DamageCollider : MonoBehaviour, IBulletTarget
+public class DamageCollider : MonoBehaviour, IBulletTarget,IArea
 {
     public HealthManager healthManager;
 
@@ -186,4 +186,38 @@ public class DamageCollider : MonoBehaviour, IBulletTarget
     {
         _onEndLife -= action;
     }
+
+    #region region implement IArea
+
+    public Vector3 GetRadius()
+    {
+        return GetCollider().bounds.size;
+    }
+
+    public Vector3 GetCenter()
+    {
+        return transform.position;
+    }
+
+    private Collider2D _planeCollider;
+
+    public Collider2D PlaneCollider
+    {
+        get
+        {
+            if (_planeCollider == null)
+            {
+                 _planeCollider = GetComponentInChildren<Collider2D>();
+            }
+
+            return _planeCollider;
+        }
+    }
+    public Collider2D GetCollider()
+    {
+        return PlaneCollider;
+    }
+    
+    #endregion
+    
 }

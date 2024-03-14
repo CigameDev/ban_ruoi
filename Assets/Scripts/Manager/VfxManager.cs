@@ -15,7 +15,7 @@ public class VfxManager : MonoBehaviour
     [SerializeField] private GameObject vfxCorrosive;
     [SerializeField] private GameObject vfxRadiant;
     [SerializeField] private GameObject vfxFrozen;
-
+    [SerializeField] private GameObject shield;
     [SerializeField] Transform objectPool;
 
     private void Awake()
@@ -75,4 +75,9 @@ public class VfxManager : MonoBehaviour
     {
         if(vfx != null) vfx.Recycle();
     }
+
+    public GameObject SpawnShield(Transform transform,Vector3 vector3)
+    {
+        return shield.Spawn(transform, vector3);
+    }    
 }

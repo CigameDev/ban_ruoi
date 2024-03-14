@@ -2,9 +2,11 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using EazyEngine.Core;
 using ScriptableObjectArchitecture;
 using Sirenix.OdinInspector;
 using Sirenix.Utilities;
+using SpaceShip.SO_Data;
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
@@ -14,10 +16,16 @@ using UnityEngine.Serialization;
 namespace SpaceShip.Core
 {
     [CreateAssetMenu]
-    public class GameDatabase : GlobalConfig<GameDatabase>
+    public class GameDatabase : GlobalConfigSerialized<GameDatabase>
     {
         public PlayerDataVariable playerDataVariable;
         public PlayerDataVariable dataPlayer => playerDataVariable;
+
+        [SerializeField] private LevelUpgradeSO levelUpgradeSO;
+        public LevelUpgradeSO upgradeLevelConfig => levelUpgradeSO;
+
+        [SerializeField] private DataRewardConfigMap dataRewardConfigMap;
+        public DataRewardConfigMap rewardConfigMap => dataRewardConfigMap;
         private void OnEnable()
         {
 

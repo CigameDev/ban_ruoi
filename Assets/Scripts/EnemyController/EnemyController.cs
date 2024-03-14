@@ -131,7 +131,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 	private AttackPartern curAttackPartern;
 	private int lastPathIndex;
 
-	public bool isShielder;
+	public bool isShielder { get; private set; }
 	private void Awake()
 	{
 		Vector3 vector = Camera.main.ScreenToWorldPoint(new Vector3(Screen.height, 0f, 0f));
@@ -155,6 +155,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 		
 		bossController = GetComponent<BossController>();
 		SetDeadAnim();
+		isShielder = GetComponentInChildren<Shielder>() != null;
 	}
 
 
@@ -794,6 +795,13 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 		characterStats.RemoveBuff(damageReduceModifier);
 	}
 
+	public void RemoveBuffReduceDamage()
+	{
+		if(damageReduceModifier != null)
+		{
+			characterStats.RemoveBuff(damageReduceModifier);
+		}
+	}	
 	private void TweenChangeSpeedLoop(int index)
     {
 		if (listPointsLoop == null) return;
@@ -1169,6 +1177,21 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 		characterStats.AddBuff(damageReduceModifier);
     }
 
+	
+	public void BuffStatModifier(StatModifier stat)
+	{
+		if(stat!=null)
+		{
+            characterStats.AddBuff(stat);
+        }
+    }
+    public void RemoveStatModifier(StatModifier stat)
+	{
+		if(stat !=null)
+		{
+			characterStats.RemoveBuff(stat);
+		}	
+	}	
 	public void UpdateDamage()
     {
 		if(bossController != null)

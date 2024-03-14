@@ -10,6 +10,7 @@ using Newtonsoft.Json;
 using DG.Tweening;
 using MEC;
 using Spine.Unity;
+using BehaviorDesigner.Runtime.Tasks.Unity.UnityGameObject;
 
 public class GenEnemy : MonoBehaviour
 {
@@ -867,11 +868,11 @@ public class GenEnemy : MonoBehaviour
 
 	public List<EnemyController> RandomEnemiesNotShielder(int number)
 	{
-		List<EnemyController> listNotShielder = listEnemies.Where(enemy => !enemy.isShielder).ToList();
+		List<EnemyController> listNotShielder = listEnemies.Where(enemy => enemy.isShielder == false).ToList();
 		if(listNotShielder.Count <= number) return listNotShielder;
 
 		List<EnemyController> result = new();
-		while(listNotShielder.Count <= number)
+		while(result.Count < number)
 		{
 			int r  = UnityEngine.Random.Range(0, listNotShielder.Count);
 			if (!result.Contains(listNotShielder[r]))

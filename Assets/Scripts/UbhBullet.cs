@@ -101,16 +101,14 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
 
     [BoxGroup("Damage")] public bool damageOnExit;
 
-    [BoxGroup("Damage")] public bool autoRaiseAttackEvent;
-
     private bool _isDealDamage = true;
-    private float _cooldownDamage = 1f;
+    private float _cooldownDamage = 0.1f;
 
     private IBulletTarget _lockTarget;
 
-    public void RaiseOnAttack()
+    public void RaiseOnAttack(Vector3 pos)
     {
-        OnAttack?.Invoke(transform.position);
+        OnAttack?.Invoke(pos);
         RaiseCustomEvent("attack");
     }
 
@@ -486,10 +484,6 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
     {
         if (bulletTarget == null) return;
         bulletLife--;
-        if (autoRaiseAttackEvent)
-        {
-            RaiseOnAttack();
-        }
 
         bool delayRemoveForCooldown = false;
         //memory target first impact, and keep track to cooldown deal damage
@@ -599,7 +593,6 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
     private void OnTriggerEnter2D(Collider2D other)
     {
     }
-
     private void DealDamageTarget(IBulletTarget bulletTarget, bool isOverTime = false)
     {
         RaiseCustomEvent("hit");
@@ -620,7 +613,21 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
             }
         }
 
-        OnAttack?.Invoke(((MonoBehaviour)bulletTarget).transform.position);
+        
+        var mono = bulletTarget as MonoBehaviour;
+        if (mono != null)
+        {
+            if (mono is IArea area)
+            {
+                // Debug.DrawLine(transform.position,area.GetCollider().ClosestPoint(transform.position),Color.red,1f);
+                // Debug.Log($"Play Fx at {area.GetCollider().ClosestPoint(transform.position)}");
+                RaiseOnAttack(area.GetCollider().ClosestPoint(transform.position));
+            }
+            else
+            {
+                RaiseOnAttack(mono.transform.position);
+            }
+        }
 
         OnBulletHitTargetAfter?.Invoke(bulletTarget);
     }
