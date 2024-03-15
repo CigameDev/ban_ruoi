@@ -136,6 +136,22 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
         MessageDispatcher.RemoveListener(EventsMessages.WAVE_ENEMY_START, OnNewWaveStart);
         MessageDispatcher.RemoveListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
     }
+
+    protected virtual void OnDestroy()
+    {
+        // Debug.Log($"Wave Shot {gameObject.name} OnDisable");
+        foreach (var shot in _ShotList)
+        {
+            shot._ShotObj.OnBulletReady -= OnBulletReadyForShot;
+        }
+
+        _Shooting = false;
+        StopShotRoutine();
+
+        MessageDispatcher.RemoveListener(EventsMessages.WAVE_ENEMY_START, OnNewWaveStart);
+        MessageDispatcher.RemoveListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
+    }
+
     private void OnWaveEnd(IMessage rmessage)
     {
         // Debug.Log($"Wave Shot {gameObject.name} End");
