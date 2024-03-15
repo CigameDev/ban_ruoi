@@ -65,6 +65,8 @@ public class GameServiceManager : MonoBehaviour
 
     public int EditorWaveResolutionIndex = 6;
 
+    public bool isPlaying;
+
     private void Awake()
     {
         if (Instance != null)

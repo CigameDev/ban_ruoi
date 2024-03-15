@@ -314,11 +314,11 @@ MonoBehaviour:
     abilityUpgradeConfigs: []
     acquired: 0
   - id: 21
-    name: Crit master
+    name: Crit rate
     sprite: 
     imageSprite: {fileID: 21300000, guid: 5f0c988e8d46a454b98109de68f4947e, type: 3}
-    description: "T\u0103ng crit rate th\xEAm 10% v\xE0 crit damage th\xEAm 30%"
-    passiveMatchingWithAttackIds: 25000000260000002e000000
+    description: "T\u0103ng crit rate th\xEAm 5% "
+    passiveMatchingWithAttackIds: 2e000000
     requiredId: 
     limit: 3
     unlockAt: 0
@@ -332,6 +332,25 @@ MonoBehaviour:
     - statType: 60
       Value: 5
       Type: 100
+    upgrade: 
+    abilityUpgradeConfigs: []
+    acquired: 0
+  - id: 22
+    name: Crit Damage
+    sprite: 
+    imageSprite: {fileID: 21300000, guid: a5fa1e42a9e4efa4eb9c5e87aadde0f5, type: 3}
+    description: "T\u0103ng crit damage th\xEAm 30%"
+    passiveMatchingWithAttackIds: 26000000
+    requiredId: 
+    limit: 3
+    unlockAt: 0
+    piority: 1
+    tag: 
+    abilityTag: 16
+    nameCodeI2: AP_Crit_master
+    atkPartern: 0
+    abilitiParams: []
+    statModifiers:
     - statType: 70
       Value: 0.3
       Type: 100
@@ -343,7 +362,7 @@ MonoBehaviour:
     sprite: 
     imageSprite: {fileID: 21300000, guid: d3f2eb64b6acbbb4e8bad2f4b121d45c, type: 3}
     description: + 20% max HP
-    passiveMatchingWithAttackIds: 1e0000002b00000028000000
+    passiveMatchingWithAttackIds: 1e0000002b000000
     requiredId: 
     limit: 0
     unlockAt: 0
@@ -354,9 +373,31 @@ MonoBehaviour:
     atkPartern: 0
     abilitiParams: []
     statModifiers:
-    - statType: 29
+    - statType: 30
       Value: 0.2
-      Type: 200
+      Type: 100
+    upgrade: 
+    abilityUpgradeConfigs: []
+    acquired: 0
+  - id: 24
+    name: Armor
+    sprite: 
+    imageSprite: {fileID: 21300000, guid: 867137347807ad94fa6571befeb2d592, type: 3}
+    description: "Gi\u1EA3m dmg nh\u1EADn v\xE0o theo %"
+    passiveMatchingWithAttackIds: 2500000028000000
+    requiredId: 
+    limit: 3
+    unlockAt: 0
+    piority: 1
+    tag: 
+    abilityTag: 16
+    nameCodeI2: AP_Armor
+    atkPartern: 0
+    abilitiParams: []
+    statModifiers:
+    - statType: 20
+      Value: 0.05
+      Type: 100
     upgrade: 
     abilityUpgradeConfigs: []
     acquired: 0
