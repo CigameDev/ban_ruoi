@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using com.ootii.Messages;
@@ -7,6 +8,7 @@ using MEC;
 using Sirenix.OdinInspector;
 using SpaceShip.SO_Data;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.Serialization;
 using Object = UnityEngine.Object;
 using StateMachine = Ilumisoft.VisualStateMachine.StateMachine;
@@ -73,9 +75,18 @@ namespace SpaceShip.Core
                 if (Active)
                 {
                     s.StartShotRoutine();
+                    // StartCoroutine(DoDelayAction(s._StartOnAwakeDelay, () =>
+                    // {
+                    // }));
                 }
             }
             onAbilityReady?.Invoke();
+        }
+
+        private IEnumerator DoDelayAction(float delay,UnityAction action)
+        {
+            yield return new WaitForSeconds(delay);
+            action?.Invoke();
         }
         public void Init(GameObject owner)
         {
@@ -87,6 +98,7 @@ namespace SpaceShip.Core
 
         public void Refresh()
         {
+            StopAllCoroutines();
             SetOwner(_planeController.GetOwner());
             if (Active)
             {
@@ -150,6 +162,13 @@ namespace SpaceShip.Core
             MessageDispatcher.RemoveListener(EventsMessages.WAVE_ENEMY_START, OnNewWaveStart);
             MessageDispatcher.RemoveListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
         }
+
+        private void OnDestroy()
+        {
+            MessageDispatcher.RemoveListener(EventsMessages.WAVE_ENEMY_START, OnNewWaveStart);
+            MessageDispatcher.RemoveListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
+        }
+
         private void OnWaveEnd(IMessage rmessage)
         {
             Active = false;

@@ -21,7 +21,7 @@ namespace SpaceShip.Core
 	
 	    private BaseBouncingBehavior _chakramBullet;
 	    private float _currentSize;
-	
+	    private bool _isActive = false;
 	    protected override void OnActive()
 	    {
 	        _chakramBullet = _bullet.GetComponentInChildren<BaseBouncingBehavior>();
@@ -30,6 +30,8 @@ namespace SpaceShip.Core
 	            DeActive();
 	            return;
 	        }
+
+	        _isActive = true;
 	
 	        _currentSize = startValue;
 	        UpdateSize(_currentSize);
@@ -81,6 +83,8 @@ namespace SpaceShip.Core
 	
 	    protected override void OnDeActive()
 	    {
+		    if(!_isActive) return;
+		    _isActive = false;
 		    _chakramBullet.OnReflect.RemoveListener(OnReflect);
 	        _bullet.transform.localScale = Vector3.one;
 	    }

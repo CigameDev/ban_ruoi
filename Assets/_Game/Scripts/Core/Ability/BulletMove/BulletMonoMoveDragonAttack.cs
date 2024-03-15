@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using DG.Tweening;
+using MEC;
 using MoreMountains.Feedbacks;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -45,11 +46,13 @@ namespace SpaceShip.Core
 
         private float _bulletSpeed;
 
+        private Coroutine _ieWait;
+
         private void OnEnable()
         {
             var cam = Camera.main;
             var height = cam.orthographicSize * 2f;
-            var width = _rect.height * cam.aspect;
+            var width = height * cam.aspect;
 
             _rect = new Rect(-width / 2f, -height / 2f, width, height);
         }
@@ -114,17 +117,18 @@ namespace SpaceShip.Core
             {
                 MoveToTarget();
             }
-            else
+            else if(_ieWait == null)
             {
-                Bullet.Recycle();
+                _ieWait = StartCoroutine(WaitForTarget());
             }
         }
 
         private void MoveToTarget()
         {
-            if (!SupplyPosition.IsHasValidPosition())
+            if (!SupplyPosition.IsHasValidPosition() && _ieWait== null)
             {
-                Bullet.Recycle();
+                // Bullet.Recycle();
+                _ieWait = StartCoroutine(WaitForTarget());
                 return;
             }
 
@@ -139,8 +143,29 @@ namespace SpaceShip.Core
                 StopCoroutine(ieAttack);
                 ieAttack = null;
             }
+            if (_ieWait != null)
+            {
+                StopCoroutine(_ieWait);
+                _ieWait = null;
+            }
 
             ieMove = StartCoroutine(IEMove());
+        }
+
+        private IEnumerator WaitForTarget()
+        {
+            var step = Time.fixedDeltaTime;
+            while (true)
+            {
+                yield return new WaitForSeconds(step);
+                SupplyPosition.RefreshSupply();
+                if (SupplyPosition.IsHasValidPosition())
+                {
+                    MoveToTarget();
+                    _ieWait = null;
+                    yield break;
+                }
+            }
         }
 
         private IArea _targetArea;
@@ -156,8 +181,16 @@ namespace SpaceShip.Core
             }
 
             Vector3 prevTargetPoint = transform.position;
+
             while (!CheckInRangeAttack())
             {
+                if (!SupplyPosition.IsHasValidPosition())
+                {
+                    // Bullet.Recycle();
+                    _ieWait = StartCoroutine(WaitForTarget());
+                    yield break;
+                }
+
                 var targetPoint = SupplyPosition.GetPosition();
                 if (SupplyPosition is SupplyPositionTransform spt)
                 {
@@ -172,16 +205,17 @@ namespace SpaceShip.Core
                 targetPoint =
                     targetPoint +
                     (transform.position - targetPoint).normalized * offsetMoveToTarget; //move to near target
+                // Debug.DrawLine(transform.position, targetPoint, Color.red, 1f);
                 if (IsValidPointToMove(targetPoint) &&
-                    Vector2.Distance(prevTargetPoint, targetPoint) >= 0.5f) //optimize reduce change move too much
+                    Vector2.Distance(prevTargetPoint, targetPoint) >= 0.5f 
+                    // &&(!_sequenceMove?.IsActive() ?? true)
+                    ) //optimize reduce change move too much
                 {
                     // if (mmStartMove != null) mmStartMove.PlayFeedbacks();
 
                     // var dir = targetPoint - Bullet.transform.position;
                     // var angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
                     // var rot = Quaternion.AngleAxis(angle, Vector3.forward);
-                    Debug.DrawLine(transform.position, targetPoint,
-                        Color.blue, 1f);
                     var angleToTarget = Vector2.SignedAngle(Vector2.up,
                         targetPoint - Bullet.transform.position);
                     timeMoveToTarget = Vector2.Distance(targetPoint, transform.position) / _bulletSpeed;
@@ -211,9 +245,9 @@ namespace SpaceShip.Core
                                 ieMove = null;
                             }
                         });
+                    prevTargetPoint = targetPoint;
                 }
 
-                prevTargetPoint = targetPoint;
                 yield return new WaitForSeconds(0.1f);
             }
 
@@ -229,13 +263,20 @@ namespace SpaceShip.Core
 
         private void StartAttack()
         {
-            if (ieAttack != null) return;
-            ieAttack = StartCoroutine(DoAttack());
+            if (SupplyPosition.IsHasValidPosition())
+            {
+                if (ieAttack != null) return;
+                ieAttack = StartCoroutine(DoAttack());
+            }
+            else
+            {
+                StartCoroutine(WaitForTarget());
+            }
         }
 
         private bool CheckInRangeAttack()
         {
-            if(!SupplyPosition.IsHasValidPosition()) return false;
+            if (!SupplyPosition.IsHasValidPosition()) return false;
             var target = SupplyPosition.GetPosition();
             if (_targetArea != null && _targetArea.GetCollider() != null)
             {
@@ -280,17 +321,17 @@ namespace SpaceShip.Core
                 var closestPoint = _targetArea.GetCollider().ClosestPoint(curPos);
                 var centerTarget = (Vector2)_targetArea.GetCenter();
                 targetPos = centerTarget + (centerTarget - closestPoint);
-                Debug.DrawLine(closestPoint, targetPos, Color.cyan, 1f);
-                Debug.DrawLine(centerTarget, centerTarget + Vector2.up * 10f, Color.cyan, 1f);
+                // Debug.DrawLine(closestPoint, targetPos, Color.cyan, 1f);
+                // Debug.DrawLine(centerTarget, centerTarget + Vector2.up * 10f, Color.cyan, 1f);
             }
 
             var forwardPoint = targetPos +
                                (Vector2)(Quaternion.Euler(0, 0, Random.Range(-70f, 70f)) *
                                          (targetPos - curPos).normalized * Random.Range(radiusMin, radiusMax));
-            Debug.DrawLine(curPos, curPos + (targetPos - curPos).normalized * 3f,
-                Color.red, 1f);
-            Debug.DrawLine(curPos, curPos + (forwardPoint - curPos).normalized * 3f,
-                Color.green, 1f);
+            // Debug.DrawLine(curPos, curPos + (targetPos - curPos).normalized * 3f,
+            //     Color.red, 1f);
+            // Debug.DrawLine(curPos, curPos + (forwardPoint - curPos).normalized * 3f,
+            //     Color.green, 1f);
 
             var angleToTarget = Vector2.SignedAngle(Vector2.up,
                 forwardPoint - curPos);
@@ -298,21 +339,29 @@ namespace SpaceShip.Core
             TransAttack.DORotate(new Vector3(0f, 0f, angleToTarget), attackRate);
             yield return new WaitForSeconds(attackRate / 2f);
 
-            damagePart.transform.position = SupplyPosition.GetPosition();
-            if (_targetArea != null)
+            if (SupplyPosition.IsHasValidPosition())
             {
-                damagePart.transform.position = _targetArea.GetCenter();
-            }
+                damagePart.transform.position = SupplyPosition.GetPosition();
+                if (_targetArea != null)
+                {
+                    damagePart.transform.position = _targetArea.GetCenter();
+                }
 
-            damagePart.SetActive(true);
-            if (mmAttack != null)
-            {
-                mmAttack.PlayFeedbacks();
-            }
+                damagePart.SetActive(true);
+                if (mmAttack != null)
+                {
+                    mmAttack.PlayFeedbacks();
+                }
 
-            yield return new WaitForFixedUpdate();
-            damagePart.SetActive(false);
-            yield return new WaitForSeconds(attackRate / 2f);
+                // Timing.CallDelayed(0f, Segment.LateUpdate, () =>
+                // {
+                //     Debug.Break();
+                // });
+
+                yield return new WaitForFixedUpdate();
+                damagePart.SetActive(false);
+                yield return new WaitForSeconds(attackRate / 2f);
+            }
         }
     }
 }
