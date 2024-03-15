@@ -1179,7 +1179,11 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 		if(damageReduceModifier == null)
         {
 			damageReduceModifier = new StatModifier(reduceDmg, StatModType.Flat, StatType.damageReduce, this);
+		} else
+        {
+			characterStats.RemoveBuff(damageReduceModifier);
 		}
+		damageReduceModifier.Value = reduceDmg;
 		characterStats.AddBuff(damageReduceModifier);
     }
 
