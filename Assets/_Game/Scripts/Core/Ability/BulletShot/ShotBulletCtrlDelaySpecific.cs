@@ -11,6 +11,11 @@ namespace SpaceShip.Core
 		public List<float> delayInfo;
 		public int bulletInGroup = 1;
 
+		public override void OnStopShot()
+		{
+			
+		}
+
 		public override void ShotBullet(int i, UbhBullet bullet, float bulletSpeed, float angle)
 		{
 			bullet.StartCoroutine(DoDelayShot(GetDelayIndex(Mathf.FloorToInt(i/bulletInGroup)), i, bullet, bulletSpeed, angle));

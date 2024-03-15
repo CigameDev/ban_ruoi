@@ -46,14 +46,16 @@ namespace SpaceShip.Core
                 }
             }
 
-            // _abilityShooterRuntime.onAbilityReady -= OnNewWaveStart;
-            // _abilityShooterRuntime.onAbilityReady += OnNewWaveStart;
-            MessageDispatcher.AddListener(EventsMessages.WAVE_ENEMY_START, OnNewWaveStart);
+            _abilityShooterRuntime.onAbilityReady -= OnNewWaveStart;
+            _abilityShooterRuntime.onAbilityReady += OnNewWaveStart;
+            // MessageDispatcher.AddListener(EventsMessages.WAVE_ENEMY_START, OnNewWaveStart);
+            OnNewWaveStart();
         }
 
-        private void OnNewWaveStart(IMessage rmessage)
-        // private void OnNewWaveStart()
+        // private void OnNewWaveStart(IMessage rmessage)
+        private void OnNewWaveStart()
         {
+            Debug.Log($"Bombard Restart");
             var keys = dictCountShot.Keys.ToList();
             for (int i = 0; i < keys.Count; i++)
             {
@@ -64,8 +66,8 @@ namespace SpaceShip.Core
 
         protected override void OnDeActive()
         {
-            // _abilityShooterRuntime.onAbilityReady -= OnNewWaveStart;
-            MessageDispatcher.RemoveListener(EventsMessages.WAVE_ENEMY_START, OnNewWaveStart);
+            _abilityShooterRuntime.onAbilityReady -= OnNewWaveStart;
+            // MessageDispatcher.RemoveListener(EventsMessages.WAVE_ENEMY_START, OnNewWaveStart);
             for (int i = _shot.Count - 1; i >= 0; i--)
             {
                 var shot = _shot[i];

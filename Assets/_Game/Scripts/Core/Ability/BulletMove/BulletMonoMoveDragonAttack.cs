@@ -12,24 +12,23 @@ namespace SpaceShip.Core
     public class BulletMonoMoveDragonAttack : MonoBehaviour, IMonoHandleBulletMove
     {
         public float delayMoveTarget = 0f;
-        [Header("Time Perform Single Attack")]
-        public float attackRate = 0.5f;
+        [Header("Time Perform Single Attack")] public float attackRate = 0.5f;
+
         [Header("Distance Stop Before Reach Target")]
         public float offsetMoveToTarget = 0.5f;
+
         [Header("Minimum Distance start perform attack")]
         public float distanceToAttack = 1f;
+
         [Header("Random distance calculate point when perform attack")]
         public float radiusMin;
+
         public float radiusMax;
-        [FoldoutGroup("Reference")]
-        public Transform modelHolder;
-        [FoldoutGroup("Reference")]
-        public MMF_Player mmAttack;
-        [FoldoutGroup("Reference")]
-        public MMF_Player mmStartMove;
-        [FoldoutGroup("Reference")]
-        public GameObject damagePart;
-        
+        [FoldoutGroup("Reference")] public Transform modelHolder;
+        [FoldoutGroup("Reference")] public MMF_Player mmAttack;
+        [FoldoutGroup("Reference")] public MMF_Player mmStartMove;
+        [FoldoutGroup("Reference")] public GameObject damagePart;
+
         private float timeMoveToTarget = 1f;
 
         private Coroutine ieMove;
@@ -50,7 +49,7 @@ namespace SpaceShip.Core
         {
             var cam = Camera.main;
             var height = cam.orthographicSize * 2f;
-            var width = _rect.height*cam.aspect;
+            var width = _rect.height * cam.aspect;
 
             _rect = new Rect(-width / 2f, -height / 2f, width, height);
         }
@@ -105,15 +104,15 @@ namespace SpaceShip.Core
 
         private void OnChangeSupplyPosition()
         {
-            Debug.Log("Dragon Change Target");
+            if (ieAttack != null)
+            {
+                StopCoroutine(ieAttack);
+                ieAttack = null;
+            }
+
             if (SupplyPosition.IsHasValidPosition())
             {
-                if (ieAttack != null)
-                {
-                    StopCoroutine(ieAttack);
-                    ieAttack = null;
-                    MoveToTarget();
-                }
+                MoveToTarget();
             }
             else
             {
@@ -140,6 +139,7 @@ namespace SpaceShip.Core
                 StopCoroutine(ieAttack);
                 ieAttack = null;
             }
+
             ieMove = StartCoroutine(IEMove());
         }
 
@@ -148,6 +148,7 @@ namespace SpaceShip.Core
         private IEnumerator IEMove()
         {
             Bullet.transform.SetParent(null);
+            _targetArea = null;
             if (_bulletSpeed <= 0)
             {
                 Bullet.Recycle();
@@ -171,9 +172,9 @@ namespace SpaceShip.Core
                 targetPoint =
                     targetPoint +
                     (transform.position - targetPoint).normalized * offsetMoveToTarget; //move to near target
-                if (IsValidPointToMove(targetPoint) && Vector2.Distance(prevTargetPoint, targetPoint) >= 0.5f)//optimize reduce change move too much
+                if (IsValidPointToMove(targetPoint) &&
+                    Vector2.Distance(prevTargetPoint, targetPoint) >= 0.5f) //optimize reduce change move too much
                 {
-                    
                     // if (mmStartMove != null) mmStartMove.PlayFeedbacks();
 
                     // var dir = targetPoint - Bullet.transform.position;
@@ -188,6 +189,7 @@ namespace SpaceShip.Core
                     {
                         _sequenceMove.Kill();
                     }
+
                     TransAttack.DOKill();
 
                     _sequenceMove = DOTween.Sequence();
@@ -219,7 +221,7 @@ namespace SpaceShip.Core
         }
 
         private Rect _rect;
-        
+
         private bool IsValidPointToMove(Vector3 targetPoint)
         {
             return _rect.Contains(targetPoint);
@@ -227,11 +229,13 @@ namespace SpaceShip.Core
 
         private void StartAttack()
         {
-            if(ieAttack!=null) return;
+            if (ieAttack != null) return;
             ieAttack = StartCoroutine(DoAttack());
         }
+
         private bool CheckInRangeAttack()
         {
+            if(!SupplyPosition.IsHasValidPosition()) return false;
             var target = SupplyPosition.GetPosition();
             if (_targetArea != null && _targetArea.GetCollider() != null)
             {

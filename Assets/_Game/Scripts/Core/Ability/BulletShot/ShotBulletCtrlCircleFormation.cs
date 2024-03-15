@@ -80,5 +80,10 @@ namespace SpaceShip.Core
             clone.randomMaxAngle = randomMaxAngle;
             return clone;
         }
+
+        public override void OnStopShot()
+        {
+            
+        }
     }
 }

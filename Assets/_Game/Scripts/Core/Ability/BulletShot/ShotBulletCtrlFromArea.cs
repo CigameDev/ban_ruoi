@@ -66,5 +66,10 @@ namespace SpaceShip.Core
             clone.bulletRotation = bulletRotation;
             return clone;
         }
+
+        public override void OnStopShot()
+        {
+            
+        }
     }
 }

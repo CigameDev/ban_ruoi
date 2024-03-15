@@ -134,6 +134,7 @@ namespace SpaceShip.Core
         {
             if (findTarget != null)
             {
+                // Debug.Log("Target Find");
                 SetTarget(findTarget.GetLockOn(bullet.transform, true));
             }
 
