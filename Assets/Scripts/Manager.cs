@@ -108,6 +108,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
     private void Start()
     {
         Load();
+        GameServiceManager.Instance.isPlaying = true;
         StartCoroutine("LoadData");
 		StartCoroutine(LoadTalent());
         StartCoroutine("ApplySettings");
@@ -158,11 +159,13 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
     {
         MMEventManager.RemoveListener<SelectCardEventData>(this);
         MMEventManager.RemoveListener<SelectCardNeedEvo>(this);
+        GameServiceManager.Instance.isPlaying = false;
     }
 
     private void OnDestroy()
     {
         // Save();
+        GameServiceManager.Instance.isPlaying = false;
     }
     public int GetOwnedAbiAtkCount()
     {

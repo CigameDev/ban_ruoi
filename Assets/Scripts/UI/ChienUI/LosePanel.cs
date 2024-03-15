@@ -45,6 +45,7 @@ public class LosePanel : ViewBase
     }
     private void ClickContinueButton()
     {
+        GameServiceManager.Instance.isPlaying = false;
         Time.timeScale = 1f;
         SceneManager.LoadScene(GameConst.HOMESCENE);
     }
