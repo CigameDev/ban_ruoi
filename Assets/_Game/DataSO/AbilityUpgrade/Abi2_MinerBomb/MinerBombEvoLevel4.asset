@@ -15,23 +15,35 @@ MonoBehaviour:
   id: 1
   imageSprite: {fileID: 21300000, guid: 089a35145ba59bf4691b3fc9cc775e6f, type: 3}
   upgradeControllers:
-  - rid: 3804253149827956747
+  - rid: 2122676808307441687
+  - rid: 2122676808307441683
   abilityName: Miner bomb Evo Level 4
   nameCodeI2: Miner bomb Evo Level 4
-  description: "T\u0103ng 50% dmg"
+  description: +1 Bomb
   abilitiParams: []
   references:
     version: 2
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 3804253149827956747
-      type: {class: AbilityUpgradeAbilityDamage, ns: SpaceShip.Core, asm: Assembly-CSharp}
+    - rid: 2122676808307441683
+      type: {class: AbilityUpgradeShooterBulletNumber, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         priority: 0
         conditionUpgrade:
           rid: -2
         valueModified:
-          priority: 5
-          value: 2
+          priority: 0
+          value: 1
+          modifiedType: 0
+    - rid: 2122676808307441687
+      type: {class: AbilityUpgradeShotCtrlParam, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        priority: 3
+        conditionUpgrade:
+          rid: -2
+        valueModified:
+          priority: 0
+          value: 1.2
           modifiedType: 1
+        targetParam: 0

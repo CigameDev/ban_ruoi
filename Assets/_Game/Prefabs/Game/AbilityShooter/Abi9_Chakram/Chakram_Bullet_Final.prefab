@@ -142,6 +142,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bullet: {fileID: 4946102750612508611}
+  damageAgent: {fileID: 0}
 --- !u!1 &2112746261775171742
 GameObject:
   m_ObjectHideFlags: 0
@@ -870,6 +871,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8152974518520698836}
   - component: {fileID: 7588012651075076515}
+  - component: {fileID: 2559912794030286614}
   m_Layer: 2
   m_Name: DelayRecycle
   m_TagString: Untagged
@@ -910,7 +912,7 @@ MonoBehaviour:
   Direction: 0
   AutoChangeDirectionOnEnd: 0
   AutoPlayOnStart: 0
-  AutoPlayOnEnable: 1
+  AutoPlayOnEnable: 0
   ForceTimescaleMode: 0
   ForcedTimescaleMode: 1
   DurationMultiplier: 1
@@ -1081,6 +1083,58 @@ MonoBehaviour:
         ResetEvents:
           m_PersistentCalls:
             m_Calls: []
+--- !u!114 &2559912794030286614
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7461119839117955183}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63044a56fda29a64baaf7302c178104f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  idDebug: 
+  eventOnAwake:
+    m_PersistentCalls:
+      m_Calls: []
+  eventOnStart:
+    m_PersistentCalls:
+      m_Calls: []
+  eventOnDestroy:
+    m_PersistentCalls:
+      m_Calls: []
+  eventOnEnable:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 7588012651075076515}
+        m_TargetAssemblyTypeName: MoreMountains.Feedbacks.MMF_Player, MoreMountains.Feedbacks
+        m_MethodName: ResetFeedbacks
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 7588012651075076515}
+        m_TargetAssemblyTypeName: MoreMountains.Feedbacks.MMF_Player, MoreMountains.Feedbacks
+        m_MethodName: PlayFeedbacks
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  eventOnDisable:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &7674674624024019443
 GameObject:
   m_ObjectHideFlags: 0
@@ -1342,6 +1396,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c387986fb89619b9d53a1eae6af9326, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isTest: 0
   mainBullet: {fileID: 0}
   allowRecycle: 1
   dmgMultiply: 1
@@ -1357,6 +1412,7 @@ MonoBehaviour:
   numberFrameDamage: 3
   frameDamageWhenEnable: 1
   recycleFrameDamageDone: 0
+  damageOnExit: 0
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
@@ -1413,14 +1469,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   delayMoveTarget: 0
   attackRate: 0.3
-  mmAttack: {fileID: 4512594059666382298}
-  mmStartMove: {fileID: 2756894176916599149}
-  damagePart: {fileID: 1434636462189998356}
   offsetMoveToTarget: 0.5
   distanceToAttack: 1
   radiusMin: 0.3
   radiusMax: 0.5
   modelHolder: {fileID: 2911971782575233412}
+  mmAttack: {fileID: 4512594059666382298}
+  mmStartMove: {fileID: 2756894176916599149}
+  damagePart: {fileID: 1434636462189998356}
 --- !u!114 &6963475739639352418
 MonoBehaviour:
   m_ObjectHideFlags: 0
