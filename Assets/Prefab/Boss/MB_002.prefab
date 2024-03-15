@@ -53,6 +53,8 @@ PlayableDirector:
     value: {fileID: 7685880075818878582}
   - key: {fileID: -3126887321036090020, guid: b5965a36960d0e242aaa00687df10d68, type: 2}
     value: {fileID: 8102019615050951898}
+  - key: {fileID: -762446350714813252, guid: b5965a36960d0e242aaa00687df10d68, type: 2}
+    value: {fileID: 5148492191542078420}
   m_ExposedReferences:
     m_References: []
 --- !u!1 &614760603202354265
@@ -207,8 +209,9 @@ MonoBehaviour:
   isEliteEnemy: 0
   powerVfx: {fileID: 0}
   boxShootSkill13_MB002: {fileID: 5696160396350754528}
-  warningAttackElite: {fileID: 0}
-  sparkVfxElite: {fileID: 0}
+  warningAttackElites: []
+  sparkVfxElite:
+  - {fileID: 0}
 --- !u!114 &6782165374491889331
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -332,6 +335,7 @@ MonoBehaviour:
     stats: {fileID: 0}
     enemyType: 0
     enemyRank: 0
+  centerBody: {fileID: 0}
 --- !u!60 &5879251405836083410
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -605,6 +609,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   statSettings: {fileID: 11400000, guid: ac07ff2701a23794e9300a9f14783b9b, type: 2}
+  raiseEventEndLife: 1
   alignment:
     unityObjectReference: {fileID: 0}
 --- !u!114 &3628883803800050711
@@ -1613,12 +1618,17 @@ PrefabInstance:
     m_RemovedComponents:
     - {fileID: 484287326860590999, guid: 1c3d100f2f141c04396d619985d7874d, type: 3}
   m_SourcePrefab: {fileID: 100100000, guid: 1c3d100f2f141c04396d619985d7874d, type: 3}
+--- !u!1 &5148492191542078420 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5060366600218262843, guid: 1c3d100f2f141c04396d619985d7874d, type: 3}
+  m_PrefabInstance: {fileID: 92630291612325615}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &7685880075818878582 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7773404235148923033, guid: 1c3d100f2f141c04396d619985d7874d, type: 3}
   m_PrefabInstance: {fileID: 92630291612325615}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 5148492191542078420}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d247ba06193faa74d9335f5481b2b56c, type: 3}
