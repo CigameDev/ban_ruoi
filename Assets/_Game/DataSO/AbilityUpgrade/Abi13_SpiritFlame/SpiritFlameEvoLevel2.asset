@@ -15,6 +15,7 @@ MonoBehaviour:
   id: 1
   imageSprite: {fileID: 21300000, guid: 0c3758bc5d0aa984b987497ebd3e65e5, type: 3}
   upgradeControllers:
+  - rid: 2122676808307441700
   - rid: 3804253264635232269
   abilityName: EvoLevel2
   nameCodeI2: EvoLevel2
@@ -25,6 +26,17 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
+    - rid: 2122676808307441700
+      type: {class: AbilityUpgradeShotCtrlParam, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        priority: 3
+        conditionUpgrade:
+          rid: -2
+        valueModified:
+          priority: 0
+          value: 1.2
+          modifiedType: 1
+        targetParam: 0
     - rid: 3804253264635232269
       type: {class: AbilityUpgradeShooterBulletNumber, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
