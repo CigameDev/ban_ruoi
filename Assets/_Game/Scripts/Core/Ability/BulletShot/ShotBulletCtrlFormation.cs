@@ -112,6 +112,11 @@ namespace SpaceShip.Core
             clone.random = random;
             return clone;
         }
+
+        public override void OnStopShot()
+        {
+            
+        }
     }
 
     [System.Serializable]

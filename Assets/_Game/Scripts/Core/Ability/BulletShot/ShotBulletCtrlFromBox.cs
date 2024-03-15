@@ -137,6 +137,11 @@ namespace SpaceShip.Core
             clone.clampOffset = clampOffset;
             return clone;
         }
+
+        public override void OnStopShot()
+        {
+            
+        }
     }
 
     [System.Flags]

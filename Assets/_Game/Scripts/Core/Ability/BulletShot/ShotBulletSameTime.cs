@@ -10,6 +10,11 @@ namespace SpaceShip.Core
         public float delayLastBullet;
         private List<MemoryBulletShotData> _memoryBulletShotDatas = new List<MemoryBulletShotData>();
         private int totalBullet;
+        public override void OnStopShot()
+        {
+            //coroutin on baseshot should already cancel
+        }
+
         public override void ShotBullet(int i, UbhBullet bullet, float bulletSpeed, float angle)
         {
             if (i == 0)
