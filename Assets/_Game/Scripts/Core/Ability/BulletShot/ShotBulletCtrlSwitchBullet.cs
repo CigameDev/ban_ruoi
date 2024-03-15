@@ -55,11 +55,21 @@ namespace SpaceShip.Core
 
         public void OnGetBulletDone(UbhBullet bullet, int i)
         {
+            Restore();
+        }
+
+        public void OnStopShot()
+        {
+            Restore();
+        }
+
+        private void Restore()
+        {
             if (_waitRestore)
             {
                 _waitRestore = false;
                 _shot._BulletPrefab = _originBullet;
-                Debug.Log($"Switch Bullet {_originBullet.gameObject.name} Restore");
+                // Debug.Log($"Switch Bullet {_originBullet.gameObject.name} Restore");
             }
         }
 
@@ -67,13 +77,11 @@ namespace SpaceShip.Core
         {
             if (_shot == null) _shot = abilityBaseUbhShot;
             indexBullet = isReverse ? ((_shot._BulletNum - 1) - indexBullet) : indexBullet;
-            Debug.Log($"Switch Bullet Check {indexBullet}/{shotNumber}");
             if (shotNumber == 0 || (shotNumber - 1) == indexBullet)
             {
                 _originBullet = _shot._BulletPrefab;
                 _shot._BulletPrefab = prefabBullet;
                 _waitRestore = true;
-                Debug.Log($"Switch Bullet {prefabBullet.gameObject.name}");
             }
         }
     }

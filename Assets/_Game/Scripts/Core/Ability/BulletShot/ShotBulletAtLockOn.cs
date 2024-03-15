@@ -16,6 +16,11 @@ namespace SpaceShip.Core
 			}
 		}
 
+		public override void OnStopShot()
+		{
+			
+		}
+
 		public override IShotBulletCtrl Clone()
 		{
 			return new ShotBulletAtLockOn();

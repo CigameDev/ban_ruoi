@@ -21,8 +21,9 @@ namespace SpaceShip.Core
         void OnFinishShot();
 
         IShotBulletCtrl Clone();
-        void OnBeforeSpawnBullet(int indexBullet,AbilityBaseUbhShot abilityBaseUbhShot);
+        void OnBeforeSpawnBullet(int indexBullet, AbilityBaseUbhShot abilityBaseUbhShot);
         void OnGetBulletDone(UbhBullet bullet, int i);
+        void OnStopShot();
     }
 
     /// <summary>
@@ -104,7 +105,7 @@ namespace SpaceShip.Core
         /// call before spawn bullet, can change bullet prefab before spawn
         /// </summary>
         /// <param name="indexBullet"></param>
-        public virtual void OnBeforeSpawnBullet(int indexBullet,AbilityBaseUbhShot abilityBaseUbhShot)
+        public virtual void OnBeforeSpawnBullet(int indexBullet, AbilityBaseUbhShot abilityBaseUbhShot)
         {
         }
 
@@ -116,6 +117,8 @@ namespace SpaceShip.Core
         public virtual void OnGetBulletDone(UbhBullet bullet, int i)
         {
         }
+
+        public abstract void OnStopShot();
     }
 
     [System.Serializable]
@@ -123,10 +126,12 @@ namespace SpaceShip.Core
     {
         public int priorityTimingCtrl;
         protected AbilityBaseUbhShot shot;
+
         /// <summary>
         /// spawn but delay to shot
         /// </summary>
         public float delayShot;
+
         public bool isWorld = true;
 
         public virtual IEnumerator OnBulletSpawn(UbhBullet bullet, int indexBullet)
@@ -171,7 +176,7 @@ namespace SpaceShip.Core
             return clone;
         }
 
-        public virtual void OnBeforeSpawnBullet(int indexBullet,AbilityBaseUbhShot abilityBaseUbhShot)
+        public virtual void OnBeforeSpawnBullet(int indexBullet, AbilityBaseUbhShot abilityBaseUbhShot)
         {
         }
 
@@ -179,8 +184,14 @@ namespace SpaceShip.Core
         {
         }
 
+        public abstract void OnStopShot();
+
         public virtual void ShotBullet(int i, UbhBullet bullet, float bulletSpeed, float angle)
         {
+            if (!bullet.gameObject.activeInHierarchy)
+            {
+                return;
+            }
             if (delayShot > 0)
             {
                 shot.StartCoroutine(DelayShot(bullet, bulletSpeed, angle));
@@ -199,6 +210,10 @@ namespace SpaceShip.Core
         private IEnumerator DelayShot(UbhBullet bullet, float bulletSpeed, float angle)
         {
             yield return new WaitForSeconds(delayShot);
+            if (!bullet.gameObject.activeInHierarchy)
+            {
+                yield break;
+            }
 
             if (!isWorld)
             {

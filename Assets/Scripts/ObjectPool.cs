@@ -302,7 +302,14 @@ public sealed class ObjectPool : MonoBehaviour
         }
         else
         {
-            UnityEngine.Object.Destroy(obj);
+            if (obj.TryGetComponent<UbhBullet>(out var bullet))
+            {
+                UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(obj);
+            }
+            else
+            {
+                UnityEngine.Object.Destroy(obj);
+            }
         }
     }
 
