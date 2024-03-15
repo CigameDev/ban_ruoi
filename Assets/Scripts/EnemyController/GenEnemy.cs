@@ -225,16 +225,17 @@ public class GenEnemy : MonoBehaviour
 			}
             if (genTrap != null)
             {
-				//add extra wait for enemy fly into screen then shot ctrl start shot
-				Timing.CallDelayed(1f, Segment.Update, () =>
-				{
-					UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseAll();
-					MessageDispatcher.SendMessage(EventsMessages.WAVE_ENEMY_START);
-					Debug.Log("Wave CallSetupEnemy");
-				});
+				
 				genTrap.gameObject.SetActive(waveData.isTrap);
                 if (waveData.isTrap)
                 {
+					//add extra wait for enemy fly into screen then shot ctrl start shot
+					Timing.CallDelayed(1f, Segment.Update, () =>
+					{
+						UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseAll();
+						MessageDispatcher.SendMessage(EventsMessages.WAVE_ENEMY_START);
+						Debug.Log("Wave CallSetupEnemy");
+					});
 					genTrap.SetTrapData(waveData.listTraps, level, waveData.hpMul, waveData.dmgMul);
 					level++;
                 }
@@ -402,7 +403,7 @@ public class GenEnemy : MonoBehaviour
 					float rdDmgChance = UnityEngine.Random.Range(0f, 1f); 
 					if(rdDmgChance<= waveData.reduceDmgMul)
                     {
-						enemy.UpdateReduceDamage(1f);
+						enemy.UpdateReduceDamage(0.8f);
 					}
 					else
                     {

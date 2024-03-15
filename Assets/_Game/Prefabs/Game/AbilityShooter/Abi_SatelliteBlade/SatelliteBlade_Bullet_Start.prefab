@@ -48,6 +48,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c387986fb89619b9d53a1eae6af9326, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isTest: 0
   mainBullet: {fileID: 0}
   allowRecycle: 1
   dmgMultiply: 1
@@ -64,7 +65,6 @@ MonoBehaviour:
   frameDamageWhenEnable: 1
   recycleFrameDamageDone: 0
   damageOnExit: 0
-  autoRaiseAttackEvent: 0
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
@@ -252,6 +252,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bullet: {fileID: 6138954524704377882}
+  damageAgent: {fileID: 0}
 --- !u!114 &8019106682570367656
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -650,6 +651,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bullet: {fileID: 6138954524704377882}
+  damageAgent: {fileID: 0}
 --- !u!114 &8982968723527303856
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -694,7 +696,7 @@ MonoBehaviour:
   _id: 
   _foldoutControl: 1
   _foldoutEvents: 0
-  _duration: 2
+  _duration: 1.5
   timeMode: 1
   wrapMode: 1
   arrivedAction: 0

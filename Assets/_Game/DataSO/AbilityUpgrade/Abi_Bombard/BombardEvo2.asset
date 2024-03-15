@@ -18,6 +18,7 @@ MonoBehaviour:
   - rid: 3804253240495439887
   - rid: 3804253240495439889
   - rid: 220896404117127184
+  - rid: 220896605622763549
   abilityName: BombardEvo2
   nameCodeI2: BombardEvo2
   description: "size \u0111\u1EA1n nh\u1ECF \u0111i 30% v\xE0 gi\u1EA3m dmg \u0111i
@@ -37,6 +38,15 @@ MonoBehaviour:
         conditionUpgrade:
           rid: -2
         prefabBullet: {fileID: 6750942618939667051, guid: 5ea4aad81a54feb4f8c01241fae314c6, type: 3}
+    - rid: 220896605622763549
+      type: {class: AbilityUpgradeChangeState, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        priority: 0
+        conditionUpgrade:
+          rid: -2
+        state: evo2
+        stateExit: 
+        useTrigger: 0
     - rid: 3804253240495439887
       type: {class: AbilityUpgradeBulletBehavior, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:

@@ -14,6 +14,14 @@ public class EdgeController : MonoBehaviour
 			{
 				return;
 			}
+			
+			if (collision.TryGetComponent<UbhBullet>(out var bullet))
+			{
+				if (!bullet.IsCanRecycle())
+				{
+					return;
+				}
+			}
 
 			if (collision.TryGetComponent<DealDamageAgent>(out var agent))
 			{
