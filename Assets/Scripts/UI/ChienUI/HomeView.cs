@@ -57,7 +57,7 @@ public class HomeView : MonoBehaviour
         energyAmount = GameDatabase.Instance.dataPlayer.Value.energyPoint;
         playerLevel = GameDatabase.Instance.dataPlayer.Value.playerLevel;
         expCur = GameDatabase.Instance.playerDataVariable.Value.expCurrent;
-        expNeed = GameDatabase.Instance.upgradeLevelConfig.listLevelUpgrade[playerLevel].expNeed;
+        expNeed =  (playerLevel < GameDatabase.Instance.upgradeLevelConfig.listLevelUpgrade.Count) ?GameDatabase.Instance.upgradeLevelConfig.listLevelUpgrade[playerLevel].expNeed: GameDatabase.Instance.upgradeLevelConfig.listLevelUpgrade[^1].expNeed;
 
 
     }
@@ -155,7 +155,7 @@ public class HomeView : MonoBehaviour
         levelText.text = $"{text} {level}";
 
         int expCur = GameDatabase.Instance.dataPlayer.Value.expCurrent;
-        int expNeed = GameDatabase.Instance.upgradeLevelConfig.listLevelUpgrade[level].expNeed;
+        int expNeed = (level < GameDatabase.Instance.upgradeLevelConfig.listLevelUpgrade.Count) ? GameDatabase.Instance.upgradeLevelConfig.listLevelUpgrade[level].expNeed : GameDatabase.Instance.upgradeLevelConfig.listLevelUpgrade[^1].expNeed;
         fillImageLevel.fillAmount = 1.0f*expCur/expNeed;
     }    
     private void ClickIdleRewardBtn()
