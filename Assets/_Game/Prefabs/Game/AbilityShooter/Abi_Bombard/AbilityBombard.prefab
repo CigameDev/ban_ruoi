@@ -312,9 +312,11 @@ MonoBehaviour:
   bulletAlignShot: 0
   conditionShot:
     rid: -2
+  OnShotBullet:
+    m_PersistentCalls:
+      m_Calls: []
   shotBulletCtrl:
     rid: 220896404117127173
-  _Angle: 180
   _BetweenDelay: 0
   delayFinishShot: 0
   bulletBehavior:
@@ -394,7 +396,7 @@ MonoBehaviour:
   _BulletPrefab: {fileID: 6750942618939667051, guid: 2a9e26f1b94fbba4c891c0c09b0f1242, type: 3}
   _repeat: 0
   _BulletNum: 3
-  _BulletSpeed: 4
+  _BulletSpeed: 5
   _AccelerationSpeed: 0
   _AccelerationTurn: 0
   _UsePauseAndResume: 0
@@ -443,9 +445,11 @@ MonoBehaviour:
   bulletAlignShot: 0
   conditionShot:
     rid: -2
+  OnShotBullet:
+    m_PersistentCalls:
+      m_Calls: []
   shotBulletCtrl:
     rid: 220896404117127173
-  _Angle: 180
   _BetweenDelay: 0
   delayFinishShot: 0
   bulletBehavior:
@@ -771,12 +775,12 @@ MonoBehaviour:
   _AtRandom: 0
   _ShotList:
   - _ShotObj: {fileID: 1104574968945488027}
-    _AfterDelay: 0.25
+    _AfterDelay: 0.35
     isEnable: 1
     contributeTimeShot: 0
     contributeTimeTotal: 0
   - _ShotObj: {fileID: 9186009240736901387}
-    _AfterDelay: 6.5
+    _AfterDelay: 5
     isEnable: 0
     contributeTimeShot: 0
     contributeTimeTotal: 1
@@ -1034,5 +1038,5 @@ MonoBehaviour:
     unityObjectReference: {fileID: 0}
   statModifiers:
   - statType: 10
-    Value: 4
+    Value: 2
     Type: 300

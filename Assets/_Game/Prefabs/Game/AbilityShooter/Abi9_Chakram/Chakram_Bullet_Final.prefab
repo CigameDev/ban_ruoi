@@ -168,7 +168,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2112746261775171742}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.001, y: -0.195, z: 0}
+  m_LocalPosition: {x: 0.04, y: -0.78, z: 0}
   m_LocalScale: {x: 0.83333325, y: 0.83333325, z: 0.83333325}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -217,7 +217,7 @@ TrailRenderer:
   m_SortingLayerID: 1046660755
   m_SortingLayer: 3
   m_SortingOrder: 0
-  m_Time: 1
+  m_Time: 0.3
   m_Parameters:
     serializedVersion: 3
     widthMultiplier: 0.5
@@ -225,8 +225,8 @@ TrailRenderer:
       serializedVersion: 2
       m_Curve:
       - serializedVersion: 3
-        time: 0
-        value: 0.19388552
+        time: 0.003502627
+        value: 0.4570458
         inSlope: -0.45659477
         outSlope: -0.45659477
         tangentMode: 0
@@ -247,7 +247,7 @@ TrailRenderer:
       m_RotationOrder: 4
     colorGradient:
       serializedVersion: 2
-      key0: {r: 1, g: 1, b: 1, a: 1}
+      key0: {r: 0.24313727, g: 0.85098046, b: 0.9725491, a: 1}
       key1: {r: 0.21698111, g: 0.017399432, b: 0.1469809, a: 0}
       key2: {r: 0, g: 0.13207549, b: 0.10134582, a: 0}
       key3: {r: 0, g: 0, b: 0, a: 0}
@@ -1211,7 +1211,7 @@ MonoBehaviour:
           TimescaleMode: 0
           ExcludeFromHoldingPauses: 0
           ContributeToTotalDuration: 1
-          InitialDelay: 10
+          InitialDelay: 7
           CooldownDuration: 0
           InterruptsOnStop: 1
           NumberOfRepeats: 0
@@ -1562,6 +1562,7 @@ GameObject:
   - component: {fileID: 3484946059878104734}
   - component: {fileID: 3327820036503933972}
   - component: {fileID: 6963475739639352418}
+  - component: {fileID: 5175561480652991465}
   m_Layer: 2
   m_Name: Chakram_Bullet_Final
   m_TagString: PlayerBullet
@@ -1674,7 +1675,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   delayMoveTarget: 0
-  attackRate: 0.3
+  attackRate: 0.5
   offsetMoveToTarget: 0.5
   distanceToAttack: 1
   radiusMin: 0.3
@@ -1683,6 +1684,7 @@ MonoBehaviour:
   mmAttack: {fileID: 4512594059666382298}
   mmStartMove: {fileID: 2756894176916599149}
   damagePart: {fileID: 1434636462189998356}
+  speedMul: 0.5
 --- !u!114 &6963475739639352418
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1872,6 +1874,26 @@ MonoBehaviour:
         ResetEvents:
           m_PersistentCalls:
             m_Calls: []
+--- !u!114 &5175561480652991465
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8086005036415801961}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2180f98c0e1a8ef448aa01225a6ee9e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  statSettings: {fileID: 0}
+  raiseEventEndLife: 1
+  alignment:
+    unityObjectReference: {fileID: 0}
+  statModifiers:
+  - statType: 10
+    Value: 0.25
+    Type: 300
 --- !u!1 &9182983995568260522
 GameObject:
   m_ObjectHideFlags: 0
@@ -1898,8 +1920,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 9182983995568260522}
   m_LocalRotation: {x: 0, y: 0, z: 0.35836798, w: 0.93358046}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
+  m_LocalPosition: {x: 0.012, y: 0.243, z: 0}
+  m_LocalScale: {x: 0.3, y: 0.3, z: 0.3}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 2911971782575233412}
@@ -1946,7 +1968,7 @@ SpriteRenderer:
   m_SortingLayerID: -889001435
   m_SortingLayer: 5
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: c0ca2c7c33f92784d88e29957f3f6ff0, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 6ff65223f08eabc4aae504f1fffe0656, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
