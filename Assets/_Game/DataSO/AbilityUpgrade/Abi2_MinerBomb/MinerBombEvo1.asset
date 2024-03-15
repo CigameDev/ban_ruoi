@@ -15,16 +15,39 @@ MonoBehaviour:
   id: 3
   imageSprite: {fileID: 21300000, guid: 97ea8257a3226694699aa0b92ee45b08, type: 3}
   upgradeControllers:
+  - rid: 2122676808307441685
   - rid: 6567690080523124737
+  - rid: 2122676808307441684
   abilityName: Spread
   nameCodeI2: Spread
-  description: "+2 m\xECn"
+  description: +3 bomb
   abilitiParams: []
   references:
     version: 2
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
+    - rid: 2122676808307441684
+      type: {class: AbilityUpgradeAbilityDamage, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        priority: 2
+        conditionUpgrade:
+          rid: -2
+        valueModified:
+          priority: 2
+          value: 0.65
+          modifiedType: 4
+    - rid: 2122676808307441685
+      type: {class: AbilityUpgradeShotCtrlParam, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        priority: 3
+        conditionUpgrade:
+          rid: -2
+        valueModified:
+          priority: 0
+          value: 1.6
+          modifiedType: 1
+        targetParam: 0
     - rid: 6567690080523124737
       type: {class: AbilityUpgradeShooterBulletNumber, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
@@ -33,5 +56,5 @@ MonoBehaviour:
           rid: -2
         valueModified:
           priority: 0
-          value: 2
+          value: 3
           modifiedType: 0

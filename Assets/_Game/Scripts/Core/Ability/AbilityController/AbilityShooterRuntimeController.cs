@@ -37,12 +37,12 @@ namespace SpaceShip.Core
                 if (!_isActive)
                 {
                     _isActive = value;
-                    Refresh();
                 }
                 else
                 {
                     _isActive = value;
                 }
+                Refresh();
             }
         }
         private void Awake()
@@ -69,9 +69,9 @@ namespace SpaceShip.Core
             {
                 s.SetOwner(GetOwner());
                 s._StartOnAwake = Active;
+                s.StopShotRoutine();
                 if (Active)
                 {
-                    s.StopShotRoutine();
                     s.StartShotRoutine();
                 }
             }
@@ -88,17 +88,13 @@ namespace SpaceShip.Core
         public void Refresh()
         {
             SetOwner(_planeController.GetOwner());
-            if(!Active) return;
-            RefreshUpgrade();
+            if (Active)
+            {
+                RefreshUpgrade();
+            }
             // _ownerDamage = _planeController.GetCurrentDamage();
             RefreshShotControllerList();
-            /*foreach (var shot in _shotControllers)
-            {
-                // shot.isCalculateDamage = true;
-                // shot.Power = (_ownerDamage + GetFinalDamage()) * damageMulti;
-                // shot.Power = GetFinalDamage(_ownerDamage * damageMulti + abiExtraRawDamage);
-                shot.SetOwner(GetOwner());
-            }*/
+            if (Active) onAbilityReady?.Invoke();
         }
 
         public void RegisterShotCtrl(UbhShotCtrl shotCtrl)

@@ -102,6 +102,14 @@ namespace SpaceShip.Core
             }
         }
 
+        public void OnStopShot()
+        {
+            for (int i = shotBulletCtrls.Count - 1; i >= 0; i--)
+            {
+                shotBulletCtrls[i].OnStopShot();
+            }
+        }
+
         public void ShotBullet(int i, UbhBullet bullet, float bulletSpeed, float angle)
         {
             if (playMultiTiming)

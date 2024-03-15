@@ -47,6 +47,9 @@ namespace SpaceShip.Core
 
         public override void OnDisable()
         {
+            CurrentMoveCtrl?.UnRegisterStartMove(OnStartMove);
+            CurrentMoveCtrl?.UnRegisterMoveArrived(OnCurrentMoveArrived);
+            CurrentMoveCtrl?.UnRegisterMoveFinish(OnFinishMove);
             foreach (var m in bulletMoveCtrls)
             {
                 m.OnDisable();
@@ -61,6 +64,7 @@ namespace SpaceShip.Core
             float pauseTime,
             float resumeTime, UbhUtil.AXIS axisMove)
         {
+            
             _currentMoveIndex = 0;
             _memoryDataMove = new MemoryDataMove()
             {

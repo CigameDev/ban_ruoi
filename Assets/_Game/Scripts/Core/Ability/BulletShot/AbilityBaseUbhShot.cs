@@ -136,6 +136,12 @@ namespace SpaceShip.Core
                 waveRangeSize);
         }
 
+        public override void StopShot()
+        {
+            shotBulletCtrl?.OnStopShot();
+            base.StopShot();
+        }
+
         public void UpdateBetweenDelay(float value)
         {
             _BetweenDelay = value;

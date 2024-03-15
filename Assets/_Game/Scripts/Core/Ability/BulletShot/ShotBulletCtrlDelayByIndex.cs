@@ -11,6 +11,11 @@ namespace SpaceShip.Core
         public float delayByIndex;
 
 
+        public override void OnStopShot()
+        {
+            
+        }
+
         public override void ShotBullet(int i, UbhBullet bullet, float bulletSpeed, float angle)
         {
             bullet.StartCoroutine(DoDelayShot(delayByIndex * i, i, bullet, bulletSpeed, angle));
