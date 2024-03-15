@@ -102,6 +102,7 @@ public class CardPanel : PopupBase
     {
         MessageDispatcher.RemoveListener(EventsMessages.CHECK_SELECTED_ITEM_INFO, OnCheckSelectedItem);
         MessageDispatcher.RemoveListener(EventsMessages.HIDE_CARD_PANEL, OnHideCardPanel);
+        MessageDispatcher.RemoveListener(EventsMessages.SHOW_CARD_PANEL, OnShowCardPanel);
     }
 
     private void OnDestroy()
@@ -335,16 +336,19 @@ public class CardPanel : PopupBase
         {
             this.gameObject.SetActive(false);
             canvasGroup.alpha = 1f;
+            canvasGroup.interactable = true;
         });
     }
 
     private void OnShowCardPanel(IMessage rMessage)
     {
         canvasGroup.alpha = 1f;
+        canvasGroup.interactable = true;
     }
     public void HideCardPanel()
     {
         canvasGroup.alpha = 0f;
+        canvasGroup.interactable = false;
     }    
     public void VisualIconAtk(int numberAtkOwned)
     {
