@@ -134,10 +134,10 @@ public class CharacterStat
 			modifiers += mod.Value;
 		}
 		modifiers = modifiers == 0 ? 1f : modifiers;
-		var multipliers = 0f;
+		var multipliers = 1f;
 		foreach (var mul in listPercentMul)
         {
-			multipliers += mul.Value;
+			multipliers *= mul.Value;
 		}
 		multipliers = multipliers == 0 ? 1f : multipliers;
 		var finalValue = flatValue * modifiers * multipliers;

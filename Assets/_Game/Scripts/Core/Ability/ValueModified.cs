@@ -20,7 +20,9 @@ namespace SpaceShip.Core
                     case ModifiedType.FlatAdd: return new StatModifier(value,StatModType.Flat,statType,source);
                     case ModifiedType.Multi: return new StatModifier(value,StatModType.PercentMult,statType,source);
                     case ModifiedType.Fixed: return new StatModifier(value,StatModType.Fixed,statType,source);
-                    default: return new StatModifier(value,StatModType.Flat,statType,source);
+                case ModifiedType.PercentMulti: return new StatModifier(value, StatModType.PercentMult, statType, source);
+                case ModifiedType.PercentAdd: return new StatModifier(value, StatModType.PercentAdd, statType, source);
+                default: return new StatModifier(value,StatModType.Flat,statType,source);
                 }
             }
             
@@ -31,7 +33,9 @@ namespace SpaceShip.Core
                 {
                     case ModifiedType.FlatAdd: return originValue + value;
                     case ModifiedType.Multi: return originValue * value;
-                    case ModifiedType.Fixed: return value;
+                case ModifiedType.PercentMulti: return originValue * value;
+                case ModifiedType.Fixed: return value;
+                    case ModifiedType.PercentAdd: return originValue +  (originValue * value);
                     default: return originValue + value;
                 }
             }
@@ -48,11 +52,13 @@ namespace SpaceShip.Core
             }
 
         }
-    
-        public enum ModifiedType
-        {
-            FlatAdd,
-            Multi,
-            Fixed
-        }
+
+    public enum ModifiedType
+    {
+        FlatAdd,
+        PercentMulti,
+        Fixed,
+        PercentAdd,
+        Multi
+    }
 }
