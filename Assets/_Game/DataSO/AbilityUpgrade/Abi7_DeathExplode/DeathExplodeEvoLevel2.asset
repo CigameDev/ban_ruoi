@@ -15,23 +15,24 @@ MonoBehaviour:
   id: 1
   imageSprite: {fileID: 21300000, guid: 4d75b333738174b41b2f865879f9e466, type: 3}
   upgradeControllers:
-  - rid: 3804253149827956747
+  - rid: 2122676808307441694
   abilityName: DeathExplodeEvoLevel2
   nameCodeI2: DeathExplodeEvoLevel2
-  description: "T\u0103ng X2 Dmg"
+  description: "T\u0103ng t\u1EC9 l\u1EC7 l\xEAn 50%"
   abilitiParams: []
   references:
     version: 2
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 3804253149827956747
-      type: {class: AbilityUpgradeAbilityDamage, ns: SpaceShip.Core, asm: Assembly-CSharp}
+    - rid: 2122676808307441694
+      type: {class: AbilityUpgradeShotCtrlParam, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         priority: 0
         conditionUpgrade:
           rid: -2
         valueModified:
-          priority: 5
-          value: 2
-          modifiedType: 1
+          priority: 0
+          value: 0.5
+          modifiedType: 2
+        targetParam: 1
