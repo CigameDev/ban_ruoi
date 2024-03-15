@@ -1,3 +1,5 @@
+using SpaceShip.Core;
+using SpaceShip.Data;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -14,7 +16,7 @@ public class SoundFXManager : MonoBehaviour
 
     private void OnEnable()
     {
-        isSound = DataPlayer.alldata.hasSoundEffect;
+        isSound = DataManager.Instance.settting.hasSoundEffect;
         audioSource.enabled = isSound;
     }
 

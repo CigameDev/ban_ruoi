@@ -99,7 +99,7 @@ public class HealthManager : MonoBehaviour
 		configuration.TakeDamage(damageValue, alignment, out info);
 		hit?.Invoke(damageResult);
 		
-		MMEventManager.TriggerEvent(DamageSpawnEvent.GetInstance(transform.position,damageResult));
+		MMEventManager.TriggerEvent(DamageSpawnEvent.GetInstance(damagePoint,damageResult));
 
 		if (hitVisualized != null && !damageResult.isDamageOverTime)
         {

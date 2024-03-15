@@ -211,7 +211,7 @@ public class LuckyWheelPanel : PopupBase
                 rewardSlots.Add(listUsedSlot[i].slotIndex);
             }
             index = listRewardItemsFlat.FindIndex(r => r.id == reward.id);
-            listRewardItemsFlat.RemoveAt(index);
+            if(index > -1 && index < listRewardItemsFlat.Count) listRewardItemsFlat.RemoveAt(index);
             i++;
         }
         foreach (RewardItem reward in listRewardItemsFlat)

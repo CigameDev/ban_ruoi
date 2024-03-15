@@ -32,7 +32,8 @@ namespace SpaceShip.Core
         private bool _continueTravel;
         private float _rotSpeed;
         [ShowIf("@continueOnArrived")] public bool stopOnArrived;
-
+        private float _remainTimeToMove;
+            
         public override bool OnStartMove(float speed, float angle, float accelSpeed, float accelTurn, bool homing,
             Transform homingTarget,
             float homingAngleSpeed, bool wave, float waveSpeed, float waveRangeSize, bool pauseAndResume,
@@ -57,6 +58,7 @@ namespace SpaceShip.Core
                 changeSupplyPosition.RegisterOnChangeSupply(OnChangeSupplyPosition);
             }
 
+            _remainTimeToMove = delayMoveTarget;
             if (delayMoveTarget > 0)
             {
                 bullet.StartCoroutine(DelayMoveToTarget());
@@ -87,16 +89,31 @@ namespace SpaceShip.Core
             }
             else if (_ieMove == null)
             {
-                onStartMove?.Invoke();
-                MoveToTarget();
+                if (_remainTimeToMove > 0)
+                {
+                    bullet.StartCoroutine(DelayMoveToTarget());
+                }
+                else
+                {
+                    MoveToTarget();
+                }
             }
         }
 
         private IEnumerator DelayMoveToTarget()
         {
-            yield return new WaitForSeconds(delayMoveTarget);
-            CancelOriginBulletMove();
-            MoveToTarget();
+            var step = Time.fixedDeltaTime;
+            while (true)
+            {
+                if (_remainTimeToMove <= 0)
+                {
+                    CancelOriginBulletMove();
+                    MoveToTarget();
+                    break;
+                }
+                yield return new WaitForSeconds(step);
+                _remainTimeToMove -= step;
+            }
         }
 
         public override void OnDisable()
@@ -126,10 +143,18 @@ namespace SpaceShip.Core
 
         private void MoveToTarget()
         {
+            _requiredTarget = true;
             if (!SupplyPosition.IsHasValidPosition())
             {
-                bullet.Recycle();
-                return;
+                if (!SupplyPosition.IsHasValidPosition())
+                {
+                    SetTarget(findTarget.GetLockOn(bullet.transform, true));
+                    if (!SupplyPosition.IsHasValidPosition())
+                    {
+                        bullet.Recycle();
+                        return;
+                    }
+                }
             }
 
             _ieMove = bullet.StartCoroutine(IEMove());
@@ -158,6 +183,7 @@ namespace SpaceShip.Core
                 _requiredTarget = false;
                 if (timeLockTarget < 0f || lockTarget > 0)
                 {
+                    // Debug.Log($"Target Find Not Found {bullet.GetInstanceID()}");
                     if (!SupplyPosition.IsHasValidPosition())
                     {
                         bullet.Recycle();

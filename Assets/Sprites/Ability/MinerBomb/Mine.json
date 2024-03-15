@@ -1,0 +1,264 @@
+{
+"skeleton": {
+	"hash": "0bgUwn2HfSw",
+	"spine": "4.1.24",
+	"x": -255.15,
+	"y": -255.87,
+	"width": 510.3,
+	"height": 511.74,
+	"images": "./images/",
+	"audio": "D:/Thuatnt/G_02/Ability/Mine/images"
+},
+"bones": [
+	{ "name": "root" },
+	{ "name": "Mine_21", "parent": "root", "length": 172.52 },
+	{ "name": "Mine_31", "parent": "root", "length": 143.01, "rotation": 45 },
+	{ "name": "Mine_33", "parent": "root", "length": 143.01, "rotation": 1.67 },
+	{ "name": "Mine_34", "parent": "Mine_33", "length": 143.01, "rotation": 3.94 },
+	{ "name": "bone", "parent": "root", "length": 42.25, "rotation": -90 }
+],
+"slots": [
+	{ "name": "ef_Ellipse5", "bone": "Mine_34" },
+	{ "name": "Mini_31", "bone": "Mine_31", "attachment": "Mini_31" },
+	{ "name": "Mini_32", "bone": "Mine_33", "attachment": "Mini_31" },
+	{ "name": "Mine_21", "bone": "Mine_21", "attachment": "Mine_21" },
+	{ "name": "Mine_11", "bone": "root", "attachment": "Mine_11" },
+	{ "name": "Mine_12", "bone": "bone", "blend": "screen" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"ef_Ellipse5": {
+				"ef_Ellipse5": { "scaleX": 1.1899, "scaleY": 1.1899, "width": 256, "height": 256 }
+			},
+			"Mine_11": {
+				"Mine_11": { "width": 344, "height": 379 }
+			},
+			"Mine_12": {
+				"Mine_11": {
+					"type": "mesh",
+					"uvs": [ 0.38402, 0.50175, 0.3913, 0.46846, 0.41881, 0.43197, 0.46325, 0.40748, 0.51033, 0.40123, 0.56935, 0.4162, 0.5939, 0.43346, 0.61766, 0.46796, 0.62479, 0.50319, 0.62162, 0.54344, 0.60182, 0.57579, 0.56777, 0.60527, 0.53213, 0.61821, 0.4846, 0.61893, 0.44659, 0.60886, 0.41332, 0.58298, 0.38877, 0.54991 ],
+					"triangles": [ 6, 7, 5, 15, 16, 0, 8, 5, 7, 9, 10, 8, 2, 0, 1, 0, 3, 15, 2, 3, 0, 15, 3, 4, 4, 8, 11, 5, 8, 4, 10, 11, 8, 15, 4, 12, 15, 13, 14, 4, 11, 12, 12, 13, 15 ],
+					"vertices": [ 0.66, -39.9, -11.95, -37.39, -25.78, -27.93, -35.07, -12.64, -37.43, 3.56, -31.76, 23.86, -25.22, 32.3, -12.14, 40.48, 1.21, 42.93, 16.47, 41.84, 28.73, 35.03, 39.9, 23.31, 44.8, 11.05, 45.07, -5.3, 41.26, -18.37, 31.45, -29.82, 18.92, -38.26 ],
+					"hull": 17,
+					"edges": [ 8, 6, 6, 4, 4, 2, 2, 0, 0, 32, 32, 30, 30, 28, 28, 26, 26, 24, 24, 22, 22, 20, 20, 18, 18, 16, 16, 14, 14, 12, 12, 10, 10, 8 ],
+					"width": 344,
+					"height": 379
+				}
+			},
+			"Mine_21": {
+				"Mine_21": { "width": 344, "height": 379 }
+			},
+			"Mini_31": {
+				"Mini_31": { "rotation": -45, "width": 344, "height": 379 }
+			},
+			"Mini_32": {
+				"Mini_31": { "rotation": -45, "width": 344, "height": 379 }
+			}
+		}
+	}
+],
+"animations": {
+	"Base": {
+		"slots": {
+			"Mine_21": {
+				"attachment": [
+					{}
+				]
+			},
+			"Mini_31": {
+				"attachment": [
+					{}
+				]
+			},
+			"Mini_32": {
+				"attachment": [
+					{}
+				]
+			}
+		}
+	},
+	"Base_Pre": {
+		"slots": {
+			"Mine_12": {
+				"rgba": [
+					{ "color": "ffffff00" },
+					{ "time": 0.0667, "color": "fffffff2" },
+					{ "time": 0.1333, "color": "ffffff26" },
+					{ "time": 0.2, "color": "fffffff2" },
+					{ "time": 0.2667, "color": "ffffff17" }
+				],
+				"attachment": [
+					{ "name": "Mine_11" }
+				]
+			},
+			"Mine_21": {
+				"attachment": [
+					{}
+				]
+			},
+			"Mini_31": {
+				"attachment": [
+					{}
+				]
+			},
+			"Mini_32": {
+				"attachment": [
+					{}
+				]
+			}
+		},
+		"bones": {
+			"bone": {
+				"rotate": [
+					{},
+					{ "time": 0.0667, "value": -324.53 },
+					{ "time": 0.2, "value": -667.9 },
+					{ "time": 0.2667, "value": -809.5 }
+				],
+				"scale": [
+					{ "x": 1.343, "y": 1.343 }
+				]
+			}
+		}
+	},
+	"Supreme": {
+		"slots": {
+			"ef_Ellipse5": {
+				"rgba": [
+					{ "color": "ffffff9a" }
+				],
+				"attachment": [
+					{ "name": "ef_Ellipse5" }
+				]
+			},
+			"Mine_21": {
+				"rgba": [
+					{ "color": "2ad41bff" }
+				]
+			}
+		},
+		"bones": {
+			"Mine_21": {
+				"rotate": [
+					{},
+					{ "time": 0.2667, "value": 969.35 }
+				]
+			},
+			"Mine_31": {
+				"rotate": [
+					{},
+					{ "time": 0.2667, "value": -478.41 }
+				],
+				"scale": [
+					{ "x": 0.899, "y": 0.899 },
+					{ "time": 0.0667, "x": 0.96, "y": 0.96 },
+					{ "time": 0.2, "x": 0.837, "y": 0.837 },
+					{ "time": 0.2667, "x": 0.899, "y": 0.899 }
+				]
+			},
+			"Mine_34": {
+				"rotate": [
+					{ "value": 352.69 },
+					{ "time": 0.2667, "value": -4.8 }
+				],
+				"scale": [
+					{ "x": 0.99, "y": 1.046 }
+				]
+			},
+			"Mine_33": {
+				"rotate": [
+					{},
+					{ "time": 0.2667, "value": -478.41 }
+				],
+				"scale": [
+					{ "x": 0.96, "y": 0.96 },
+					{ "time": 0.1333, "x": 0.837, "y": 0.837 },
+					{ "time": 0.2667, "x": 0.96, "y": 0.96 }
+				]
+			}
+		}
+	},
+	"Supreme_Pre": {
+		"slots": {
+			"ef_Ellipse5": {
+				"rgba": [
+					{ "color": "ffffff9a" }
+				],
+				"attachment": [
+					{ "name": "ef_Ellipse5" }
+				]
+			},
+			"Mine_12": {
+				"rgba": [
+					{ "color": "ffffff00" },
+					{ "time": 0.0667, "color": "fffffff2" },
+					{ "time": 0.1333, "color": "ffffff26" },
+					{ "time": 0.2, "color": "fffffff2" },
+					{ "time": 0.2667, "color": "ffffff17" }
+				],
+				"attachment": [
+					{ "name": "Mine_11" }
+				]
+			},
+			"Mine_21": {
+				"rgba": [
+					{ "color": "2ad41bff" }
+				]
+			}
+		},
+		"bones": {
+			"Mine_21": {
+				"rotate": [
+					{},
+					{ "time": 0.2667, "value": 969.35 }
+				]
+			},
+			"Mine_31": {
+				"rotate": [
+					{},
+					{ "time": 0.2667, "value": -478.41 }
+				],
+				"scale": [
+					{ "x": 0.899, "y": 0.899 },
+					{ "time": 0.0667, "x": 0.96, "y": 0.96 },
+					{ "time": 0.2, "x": 0.837, "y": 0.837 },
+					{ "time": 0.2667, "x": 0.899, "y": 0.899 }
+				]
+			},
+			"Mine_34": {
+				"rotate": [
+					{ "value": 352.69 },
+					{ "time": 0.2667, "value": -4.8 }
+				],
+				"scale": [
+					{ "x": 0.99, "y": 1.046 }
+				]
+			},
+			"Mine_33": {
+				"rotate": [
+					{},
+					{ "time": 0.2667, "value": -478.41 }
+				],
+				"scale": [
+					{ "x": 0.96, "y": 0.96 },
+					{ "time": 0.1333, "x": 0.837, "y": 0.837 },
+					{ "time": 0.2667, "x": 0.96, "y": 0.96 }
+				]
+			},
+			"bone": {
+				"rotate": [
+					{},
+					{ "time": 0.0667, "value": -324.53 },
+					{ "time": 0.2, "value": -667.9 },
+					{ "time": 0.2667, "value": -809.5 }
+				],
+				"scale": [
+					{ "x": 1.343, "y": 1.343 }
+				]
+			}
+		}
+	}
+}
+}

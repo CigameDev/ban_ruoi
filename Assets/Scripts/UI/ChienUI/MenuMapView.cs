@@ -8,6 +8,8 @@ using TMPro;
 using UnityEngine.EventSystems;
 using I2.Loc;
 using Game02ToolEditor;
+using SpaceShip.Core;
+using SpaceShip.Data;
 
 public class MenuMapView : PopupBase
 {
@@ -44,7 +46,7 @@ public class MenuMapView : PopupBase
     List<MapData> listMapData = new List<MapData>();
     Coroutine centeredCoroutine;
     Coroutine selectedCoroutine;
-
+    int mapUnlocked;
     protected override void Awake()
     {
         base.Awake();
@@ -63,18 +65,18 @@ public class MenuMapView : PopupBase
        
 
 
-        if (homeView.CurrentMap < DataPlayer.alldata.mapUnlocked)
+        if (homeView.CurrentMap < DataManager.Instance.map.mapUnlocked)
         {
             paramWavePassed.SetParameterValue(GameConst.WAVE_PASSED, listMapData[homeView.CurrentMap - 1].waveIds.Count.ToString());
         }
-        else if (homeView.CurrentMap == DataPlayer.alldata.mapUnlocked)
+        else if (homeView.CurrentMap == DataManager.Instance.map.mapUnlocked)
         {
-            paramWavePassed.SetParameterValue(GameConst.WAVE_PASSED, DataPlayer.alldata.wavePassed.ToString());
+            paramWavePassed.SetParameterValue(GameConst.WAVE_PASSED, DataManager.Instance.map.wavePassed.ToString());
         }
 
         paramWavePassed.SetParameterValue(GameConst.NUMBER_WAVE, listMapData[homeView.CurrentMap -1].waveIds.Count.ToString());
 
-        if(homeView.CurrentMap < DataPlayer.alldata.mapUnlocked || DataPlayer.alldata.winAll)
+        if(homeView.CurrentMap < DataManager.Instance.map.mapUnlocked || DataManager.Instance.map.winAll)
         {
             //Map hien tai nho map da unlocked
             rewardReceivedTf.gameObject.SetActive(true);
@@ -139,14 +141,14 @@ public class MenuMapView : PopupBase
         SetNameMap(arg0 + 1);
         localizeDes.SetTerm(GameConst.MAP_DES + (arg0+1));
 
-        if(arg0 +1 < DataPlayer.alldata.mapUnlocked)
+        if(arg0 +1 < DataManager.Instance.map.mapUnlocked)
         {
             paramWavePassed.SetParameterValue(GameConst.WAVE_PASSED, listMapData[arg0].waveIds.Count.ToString());
 
         }
-        else if(arg0 +1 ==  DataPlayer.alldata.mapUnlocked)
+        else if(arg0 +1 == DataManager.Instance.map.mapUnlocked)
         {
-            paramWavePassed.SetParameterValue(GameConst.WAVE_PASSED, DataPlayer.alldata.wavePassed.ToString());
+            paramWavePassed.SetParameterValue(GameConst.WAVE_PASSED, DataManager.Instance.map.wavePassed.ToString());
         }
         paramWavePassed.SetParameterValue(GameConst.NUMBER_WAVE, listMapData[arg0].waveIds.Count.ToString());
 
@@ -169,11 +171,11 @@ public class MenuMapView : PopupBase
     private IEnumerator IECentered(int mapTarget)
     {
         yield return new WaitForSeconds(0.5f);
-        if (mapTarget + 1 < DataPlayer.alldata.mapUnlocked || DataPlayer.alldata.winAll)
+        if (mapTarget + 1 < DataManager.Instance.map.mapUnlocked || DataManager.Instance.map.winAll)
         {
             ShowPassed();
         }
-        else if (mapTarget + 1 == DataPlayer.alldata.mapUnlocked)
+        else if (mapTarget + 1 == DataManager.Instance.map.mapUnlocked)
         {
             ShowUnlocked();
         }
@@ -193,12 +195,12 @@ public class MenuMapView : PopupBase
         yield return new WaitForSeconds(0.6f);
         if(!isCentered)
         {
-            if( mapTarget +1 < DataPlayer.alldata.mapUnlocked || DataPlayer.alldata.winAll)
+            if( mapTarget +1 < DataManager.Instance.map.mapUnlocked || DataManager.Instance.map.winAll)
             {
                 ShowPassed();
 
             }
-            else if(mapTarget +1 == DataPlayer.alldata.mapUnlocked)
+            else if(mapTarget +1 == DataManager.Instance.map.mapUnlocked)
             {
                 ShowUnlocked();
 

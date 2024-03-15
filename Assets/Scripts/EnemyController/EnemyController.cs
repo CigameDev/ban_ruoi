@@ -1176,7 +1176,14 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 
 	public void UpdateReduceDamage(float reduceDmg)
     {
-		damageReduceModifier = new StatModifier(reduceDmg, StatModType.Flat, StatType.damageReduce, this);
+		if(damageReduceModifier == null)
+        {
+			damageReduceModifier = new StatModifier(reduceDmg, StatModType.Flat, StatType.damageReduce, this);
+		} else
+        {
+			characterStats.RemoveBuff(damageReduceModifier);
+		}
+		damageReduceModifier.Value = reduceDmg;
 		characterStats.AddBuff(damageReduceModifier);
     }
 

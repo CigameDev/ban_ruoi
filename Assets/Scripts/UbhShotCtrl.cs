@@ -118,8 +118,8 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
     {
         LoadOwner();
         // Debug.Log($"Wave Shot {gameObject.name} OnEnable");
-        MessageDispatcher.AddListener(EventsMessages.WAVE_ENEMY_START, OnNewWaveStart);
-        MessageDispatcher.AddListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
+        // MessageDispatcher.AddListener(EventsMessages.WAVE_ENEMY_START, OnNewWaveStart);
+        // MessageDispatcher.AddListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
     }
 
     protected virtual void OnDisable()
@@ -133,9 +133,25 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
         _Shooting = false;
         StopShotRoutine();
 
+        // MessageDispatcher.RemoveListener(EventsMessages.WAVE_ENEMY_START, OnNewWaveStart);
+        // MessageDispatcher.RemoveListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
+    }
+
+    protected virtual void OnDestroy()
+    {
+        // Debug.Log($"Wave Shot {gameObject.name} OnDisable");
+        foreach (var shot in _ShotList)
+        {
+            shot._ShotObj.OnBulletReady -= OnBulletReadyForShot;
+        }
+
+        _Shooting = false;
+        StopShotRoutine();
+
         MessageDispatcher.RemoveListener(EventsMessages.WAVE_ENEMY_START, OnNewWaveStart);
         MessageDispatcher.RemoveListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
     }
+
     private void OnWaveEnd(IMessage rmessage)
     {
         // Debug.Log($"Wave Shot {gameObject.name} End");
@@ -180,6 +196,10 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
     [Button]
     public virtual void StartShotRoutine()
     {
+        if (isTest)
+        {
+            Debug.Log($"Bombard {gameObject.name} StartShotRoutine");
+        }
         if (_Shooting) return;
 
         _Shooting = true;
