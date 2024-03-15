@@ -437,6 +437,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bullet: {fileID: 6204770364239532152}
+  damageAgent: {fileID: 0}
 --- !u!1 &7235551835124929388
 GameObject:
   m_ObjectHideFlags: 0
@@ -500,6 +501,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bullet: {fileID: 6204770364239532152}
+  damageAgent: {fileID: 0}
 --- !u!1 &7296560899911067280
 GameObject:
   m_ObjectHideFlags: 0
@@ -579,6 +581,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c387986fb89619b9d53a1eae6af9326, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isTest: 0
   mainBullet: {fileID: 0}
   allowRecycle: 1
   dmgMultiply: 1
@@ -595,7 +598,6 @@ MonoBehaviour:
   frameDamageWhenEnable: 1
   recycleFrameDamageDone: 0
   damageOnExit: 0
-  autoRaiseAttackEvent: 0
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
@@ -707,6 +709,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bullet: {fileID: 6204770364239532152}
+  damageAgent: {fileID: 0}
 --- !u!1 &8377433485415407841
 GameObject:
   m_ObjectHideFlags: 0
@@ -924,6 +927,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 10876020, guid: 7c1b627e705f998448adac9689c44505, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7c1b627e705f998448adac9689c44505, type: 3}
 --- !u!4 &57333911897845869 stripped
@@ -1078,6 +1085,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4842074055798502, guid: d7c4f1a918ad21244a3ebdacbf454af5, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 108086559583997342, guid: d7c4f1a918ad21244a3ebdacbf454af5, type: 3}
+      propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
