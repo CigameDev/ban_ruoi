@@ -1,4 +1,6 @@
 using com.ootii.Messages;
+using SpaceShip.Core;
+using SpaceShip.Data;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -11,7 +13,7 @@ public class MusicManager : MonoBehaviour
     private void Awake()
     {
         audioSource = GetComponent<AudioSource>();
-        isMusic = DataPlayer.alldata.hasMusic;
+        isMusic = DataManager.Instance.settting.hasMusic;
     }
     private void Start()
     {

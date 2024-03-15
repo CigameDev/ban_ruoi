@@ -1,5 +1,6 @@
 ﻿using ScriptableObjectArchitecture;
 using SpaceShip.Core;
+using SpaceShip.Data;
 using SpaceShip.SO_Data;
 using SpaceShip.UI;
 using System.Collections;
@@ -30,7 +31,6 @@ public class TalentTreePanel : SlidePopup, IPointerClickHandler
     [HideInInspector] public PopupBase curPopupBase;
     [HideInInspector]public  int skillPoint, evolutionPoint;
 
-    public PlayerDataVariable playerDataVariable;
     protected override void Awake()
     {
         base.Awake();
@@ -42,8 +42,8 @@ public class TalentTreePanel : SlidePopup, IPointerClickHandler
 
     private void OnEnable()
     {
-        skillPoint = GameDatabase.Instance.dataPlayer.Value.skillPointNumber;
-        evolutionPoint = GameDatabase.Instance.dataPlayer.Value.evolutionPointNumber;
+        skillPoint = DataManager.Instance.currency.skillPointNumber;
+        evolutionPoint = DataManager.Instance.currency.evolutionPointNumber;
         SetSkillPointText();
         SetEvolutionpointText();
     }
@@ -59,9 +59,9 @@ public class TalentTreePanel : SlidePopup, IPointerClickHandler
 
     private void GetData()
     {
-        idUnlocked = playerDataVariable.Value.idTalentUnlocked;
-        listIDLearned = playerDataVariable.Value.listIDTalentLearned;
-        lastIDLearnedNormal = playerDataVariable.Value.lastIDLearnedNormal;
+        idUnlocked = DataManager.Instance.talentTree.idTalentUnlocked;
+        listIDLearned = DataManager.Instance.talentTree.listIDTalentLearned;
+        lastIDLearnedNormal = DataManager.Instance.talentTree.lastIDLearnedNormal;
     }    
     private void SpawnItem()
     {
@@ -140,8 +140,8 @@ public class TalentTreePanel : SlidePopup, IPointerClickHandler
     public void AddIdLearned(int id)
     {
         if (listIDLearned.Contains(id)) return;
-        playerDataVariable.Value.listIDTalentLearned.Add(id);
-        playerDataVariable.Raise();
+        DataManager.Instance.talentTree.listIDTalentLearned.Add(id);
+        DataManager.Instance.SaveData();
     }    
 
     public void VisualTrunkWhite(TalentTreeItem item)
@@ -190,8 +190,11 @@ public class TalentTreePanel : SlidePopup, IPointerClickHandler
                 VisualUnlocked(listTalentItems[i]);
                 listTalentItems[i].SetTalentStatus(TalentStatus.Unlocked);
                 idUnlocked = i;
-                playerDataVariable.Value.idTalentUnlocked = idUnlocked;
-                playerDataVariable.Raise();
+                //playerDataVariable.Value.idTalentUnlocked = idUnlocked;
+                //playerDataVariable.Raise();
+
+                DataManager.Instance.talentTree.idTalentUnlocked = idUnlocked;
+                DataManager.Instance.SaveData();
                 break;
             }
         }
@@ -199,8 +202,11 @@ public class TalentTreePanel : SlidePopup, IPointerClickHandler
         if (listTalentItems[listTalentItems.Count -1].talentStatus == TalentStatus.Learned)
         {
             idUnlocked = totalLevel ;//ngoai pham vi 
-            playerDataVariable.Value.idTalentUnlocked = idUnlocked;
-            playerDataVariable.Raise();
+            //playerDataVariable.Value.idTalentUnlocked = idUnlocked;
+            //playerDataVariable.Raise();
+
+            DataManager.Instance.talentTree.idTalentUnlocked = idUnlocked;
+            DataManager.Instance.SaveData();
         }
     }
 
