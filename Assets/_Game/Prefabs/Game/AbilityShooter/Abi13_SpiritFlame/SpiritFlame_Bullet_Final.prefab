@@ -486,6 +486,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bullet: {fileID: 967547439031489307}
+  damageAgent: {fileID: 0}
 --- !u!114 &6903742939730203411
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6298,6 +6299,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c387986fb89619b9d53a1eae6af9326, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isTest: 0
   mainBullet: {fileID: 967547439031489307}
   allowRecycle: 0
   dmgMultiply: 1
@@ -6314,7 +6316,6 @@ MonoBehaviour:
   frameDamageWhenEnable: 1
   recycleFrameDamageDone: 0
   damageOnExit: 0
-  autoRaiseAttackEvent: 0
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
@@ -6468,6 +6469,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c387986fb89619b9d53a1eae6af9326, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isTest: 0
   mainBullet: {fileID: 0}
   allowRecycle: 1
   dmgMultiply: 1
@@ -6484,7 +6486,6 @@ MonoBehaviour:
   frameDamageWhenEnable: 1
   recycleFrameDamageDone: 0
   damageOnExit: 0
-  autoRaiseAttackEvent: 0
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
@@ -6500,6 +6501,7 @@ MonoBehaviour:
         bullet: {fileID: 0}
         findTarget:
           rid: -2
+        raiseEventEachMove: 0
         bulletMoveCtrls:
         - rid: 6567690352856924163
     - rid: 6567690352856924163
@@ -6511,6 +6513,7 @@ MonoBehaviour:
         speed: 10
         rotateSpeed: 10800
         accelSpeed: 0
+        accelTurn: 0
         endMoveRotation: {x: 0, y: 0, z: 0}
         isLookAt: 1
         delayMoveTarget: 0.3
@@ -6849,6 +6852,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 10876020, guid: 7c1b627e705f998448adac9689c44505, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7c1b627e705f998448adac9689c44505, type: 3}
 --- !u!4 &1556874619050081949 stripped
@@ -6917,6 +6924,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 436748, guid: 7c1b627e705f998448adac9689c44505, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 10876020, guid: 7c1b627e705f998448adac9689c44505, type: 3}
+      propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 19942686, guid: 7c1b627e705f998448adac9689c44505, type: 3}
@@ -7229,6 +7240,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4189380590775560, guid: 295390d54f54d694798ac311d41342a7, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 108932404457224752, guid: 295390d54f54d694798ac311d41342a7, type: 3}
+      propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 198643260398909208, guid: 295390d54f54d694798ac311d41342a7, type: 3}

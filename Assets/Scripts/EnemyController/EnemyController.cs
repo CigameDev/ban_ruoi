@@ -1446,6 +1446,10 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 
 	public Collider2D GetCollider()
 	{
+		if (enemyCollider == null)
+		{
+			enemyCollider = GetComponentInChildren<Collider2D>();
+		}
 		return enemyCollider;
 	}
 
