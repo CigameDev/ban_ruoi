@@ -1,4 +1,5 @@
 using SpaceShip.Core;
+using SpaceShip.Data;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -31,11 +32,11 @@ namespace SpaceShip.UI
 
             if (talentTreeItem.isSpecial)
             {
-                point.text = $"{GameDatabase.Instance.dataPlayer.Value.evolutionPointNumber}/{talentTreeItem.costPoint}";
+                point.text = $"{DataManager.Instance.currency.evolutionPointNumber}/{talentTreeItem.costPoint}";
             }
             else
             {
-                point.text = $"{GameDatabase.Instance.dataPlayer.Value.skillPointNumber}/{talentTreeItem.costPoint}";
+                point.text = $"{DataManager.Instance.currency.skillPointNumber}/{talentTreeItem.costPoint}";
             }
 
             if (EnoughPoint())
@@ -48,7 +49,7 @@ namespace SpaceShip.UI
                 point.color = redColor;
             }
 
-            gold.text = $"{GameDatabase.Instance.dataPlayer.Value.goldNumber}/{talentTreeItem.costGold}";
+            gold.text = $"{DataManager.Instance.currency.goldNumber}/{talentTreeItem.costGold}";
 
             if (EnoughGold())
             {
@@ -90,7 +91,7 @@ namespace SpaceShip.UI
 
         private bool EnoughGold()
         {
-            if (GameDatabase.Instance.dataPlayer.Value.goldNumber < talentTreeItem.costGold) return false;
+            if (DataManager.Instance.currency.goldNumber < talentTreeItem.costGold) return false;
             return true;
         }
 
@@ -98,11 +99,11 @@ namespace SpaceShip.UI
         {
             if (talentTreeItem.isSpecial)
             {
-                if (GameDatabase.Instance.dataPlayer.Value.evolutionPointNumber < talentTreeItem.costPoint) return false;
+                if (DataManager.Instance.currency.evolutionPointNumber < talentTreeItem.costPoint) return false;
             }
             else
             {
-                if (GameDatabase.Instance.dataPlayer.Value.skillPointNumber < talentTreeItem.costPoint) return false;
+                if (DataManager.Instance.currency.skillPointNumber < talentTreeItem.costPoint) return false;
             }
             return true;
         }    

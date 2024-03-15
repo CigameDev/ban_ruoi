@@ -10,6 +10,7 @@ using ScriptableObjectArchitecture;
 using I2.Loc;
 using DG.Tweening;
 using SpaceShip.Core;
+using SpaceShip.Data;
 
 public class HomeView : MonoBehaviour
 {
@@ -39,10 +40,9 @@ public class HomeView : MonoBehaviour
 
     private void Awake()
     {
-        mapUnlocked = DataPlayer.alldata.mapUnlocked;
+        mapUnlocked = DataManager.Instance.map.mapUnlocked;
         currentMap = mapUnlocked;
-        //DataPlayer.SetMapCurrent(currentMap);
-        DataPlayer.alldata.mapCurrent = currentMap;
+        DataManager.Instance.map.mapCurrent = currentMap;
         SetTermNameMap(currentMap);
         Time.timeScale = 1f;
 
@@ -52,12 +52,20 @@ public class HomeView : MonoBehaviour
         specialModeBtn = specialModeTf.GetComponent<Button>();
         talentTreeBtn = talentTreeTf.GetComponent<Button>();
 
-        goldAmount = GameDatabase.Instance.dataPlayer.Value.goldNumber;
-        gemAmount = GameDatabase.Instance.dataPlayer.Value.gem;
-        energyAmount = GameDatabase.Instance.dataPlayer.Value.energyPoint;
-        playerLevel = GameDatabase.Instance.dataPlayer.Value.playerLevel;
-        expCur = GameDatabase.Instance.playerDataVariable.Value.expCurrent;
-        expNeed = GameDatabase.Instance.upgradeLevelConfig.listLevelUpgrade[playerLevel].expNeed;
+        goldAmount = DataManager.Instance.currency.goldNumber;
+        gemAmount = DataManager.Instance.currency.gem;
+        energyAmount = DataManager.Instance.currency.energyPoint ;
+        playerLevel = DataManager.Instance.currency.playerLevel;
+        expCur = DataManager.Instance.currency.expCurrent;
+
+        if(playerLevel < GameDatabase.Instance.upgradeLevelConfig.listLevelUpgrade.Count)
+        {
+            expNeed = GameDatabase.Instance.upgradeLevelConfig.listLevelUpgrade[playerLevel].expNeed;
+        }
+        else
+        {
+            expNeed = 5000;
+        }
 
 
     }
@@ -100,8 +108,8 @@ public class HomeView : MonoBehaviour
         {
             expCur -= expNeed;
             playerLevel++;
-            GameDatabase.Instance.dataPlayer.Value.playerLevel = playerLevel;
-            GameDatabase.Instance.dataPlayer.Value.expCurrent = expCur;
+            DataManager.Instance.currency.playerLevel = playerLevel;
+            DataManager.Instance.currency.expCurrent = expCur;
             GameDatabase.Instance.dataPlayer.Raise();
             SetVisualLevel(playerLevel );
         }    
@@ -154,8 +162,16 @@ public class HomeView : MonoBehaviour
         string text = I2.Loc.LocalizationManager.GetTranslation(GameConst.HOME_LEVEL);
         levelText.text = $"{text} {level}";
 
-        int expCur = GameDatabase.Instance.dataPlayer.Value.expCurrent;
-        int expNeed = GameDatabase.Instance.upgradeLevelConfig.listLevelUpgrade[level].expNeed;
+        int expCur = DataManager.Instance.currency.expCurrent;
+        int expNeed;
+        if (playerLevel < GameDatabase.Instance.upgradeLevelConfig.listLevelUpgrade.Count)
+        {
+            expNeed = GameDatabase.Instance.upgradeLevelConfig.listLevelUpgrade[playerLevel].expNeed;
+        }
+        else
+        {
+            expNeed = 5000;
+        }
         fillImageLevel.fillAmount = 1.0f*expCur/expNeed;
     }    
     private void ClickIdleRewardBtn()
@@ -248,8 +264,10 @@ public class HomeView : MonoBehaviour
             return;
         }    
         this.currentMap = currentMap;
-        //DataPlayer.SetMapCurrent(this.currentMap);
-        DataPlayer.alldata.mapCurrent = this.currentMap;
+        //GameDatabase.Instance.dataPlayer.Value.mapCurrent = this.currentMap;
+        //GameDatabase.Instance.dataPlayer.Raise();
+        DataManager.Instance.map.mapCurrent = this.currentMap;
+
         //iconMapImage.sprite = spriteArray[this.currentMap -1];
         iconMapImage.sprite = listSpriteMap.spritesMap[this.currentMap -1];
         int curMapId = _maps.maps[this.currentMap - 1].id;

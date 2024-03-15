@@ -1,3 +1,5 @@
+using SpaceShip.Core;
+using SpaceShip.Data;
 using SpaceShip.SO_Data;
 using System;
 using System.Collections;
@@ -20,6 +22,7 @@ public class GameManager : MonoBehaviour
     public CardItemFadeAway CardItemFadeAway => cardItemFadeAway;
     private Camera cam;
 
+    [SerializeField] private int idBg;
     private void Awake()
     {
         if(Instance == null)
@@ -31,24 +34,26 @@ public class GameManager : MonoBehaviour
             Destroy(gameObject);
         }    
         cam = Camera.main;
-        int indexMap = DataPlayer.alldata.mapCurrent;
+
+        //mapPlay = GameDatabase.Instance.dataPlayer.Value.mapCurrent;
+        mapPlay = DataManager.Instance.map.mapCurrent;
         int amountBG = listBGSO.listBackGround.Count;
-        if(indexMap <= amountBG)
+
+        if (mapPlay <= amountBG)
         {
-            Instantiate(listBGSO.listBackGround[indexMap - 1], Vector3.zero, Quaternion.identity);
+            Instantiate(listBGSO.listBackGround[mapPlay - 1], Vector3.zero, Quaternion.identity);
         }
         else
         {
-            Instantiate(listBGSO.listBackGround[amountBG -1], Vector3.zero, Quaternion.identity);
+            Instantiate(listBGSO.listBackGround[amountBG - 1], Vector3.zero, Quaternion.identity);
         }
-        //Instantiate(listBGSO.listBackGround[0],Vector3.zero,Quaternion.identity);
+        //Instantiate(listBGSO.listBackGround[2],Vector3.zero,Quaternion.identity);
 
     }
 
   
     private void Start()
     {
-        mapPlay = DataPlayer.alldata.mapCurrent;
 
 #if UNITY_EDITOR
         screenPosXMax = 3f;

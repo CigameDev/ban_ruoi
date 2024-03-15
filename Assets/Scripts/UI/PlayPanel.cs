@@ -9,6 +9,7 @@ using DG.Tweening;
 using System;
 using MoreMountains.Tools;
 using SpaceShip.Core;
+using SpaceShip.Data;
 
 public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventListener<LevelUpValue>
 {
@@ -138,19 +139,20 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
 
     private void WinMap()
     {
-        int mapUnlocked = DataPlayer.alldata.mapUnlocked;
-        int mapCurrent = DataPlayer.alldata.mapCurrent;
+        int mapUnlocked = DataManager.Instance.map.mapUnlocked;
+        int mapCurrent = DataManager.Instance.map.mapCurrent;
 
         if (mapCurrent == mapUnlocked && mapUnlocked < MapManager.Instance.NumberMap)
         {
             mapUnlocked++;
-            DataPlayer.alldata.mapUnlocked = mapUnlocked;
-            DataPlayer.alldata.mapCurrent = mapUnlocked;
-            DataPlayer.alldata.wavePassed = 0;
+            DataManager.Instance.map.mapUnlocked = mapUnlocked;
+            DataManager.Instance.map.wavePassed = 0;
+            DataManager.Instance.SaveData();
         }
         if (mapUnlocked == MapManager.Instance.NumberMap)
         {
-            DataPlayer.alldata.winAll = true;
+            DataManager.Instance.map.winAll = true;
+            DataManager.Instance.SaveData();
         }    
         UIManager.Instance.ShowWinPanel();
         UIManager.Instance.SetPlayerControll(false);
@@ -159,15 +161,16 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
     {
         countTime = false;
         Debug.Log("Da vuot qua " + Manager.Instance.saveData.waveId + " Wave");
-        int indexCurMap = DataPlayer.alldata.mapCurrent;
+        int indexCurMap = DataManager.Instance.map.mapCurrent;
 
-        if (DataPlayer.alldata.mapCurrent == DataPlayer.alldata.mapUnlocked)
+        if (indexCurMap == DataManager.Instance.map.mapUnlocked)
         {
-            int wavePassed = DataPlayer.alldata.wavePassed;
+            int wavePassed = DataManager.Instance.map.wavePassed;
             if (Manager.Instance.saveData.waveId > wavePassed)
             {
                 wavePassed++;
-                DataPlayer.alldata.wavePassed = wavePassed;
+                DataManager.Instance.map.wavePassed = wavePassed;
+                DataManager.Instance.SaveData();
             }    
         }    
 
@@ -266,14 +269,15 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         countTime = true;
     }
 
+   
     public void OnMMEvent(DropCoinValue eventType)
     {
         float pickGold = eventType.coinValue;
         _goldValue += pickGold;
         txtGold.text = _goldValue.ToString();
         Manager.Instance.saveData.pickedGold = _goldValue;
-        GameDatabase.Instance.dataPlayer.Value.goldNumber += pickGold;
-        GameDatabase.Instance.dataPlayer.Raise();
+        DataManager.Instance.currency.goldNumber += pickGold;
+        DataManager.Instance.SaveData();
     }
 
     public void LevelUpByItem()
