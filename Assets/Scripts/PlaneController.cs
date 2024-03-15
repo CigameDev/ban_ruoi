@@ -12,6 +12,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
+using SpaceShip.Data;
 
 public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
 {
@@ -273,8 +274,7 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
         }
         if (!Manager.Instance.isEndGame)
         {
-            //switch (PlayerPrefs.GetInt("Move"))
-            switch (DataPlayer.alldata.moveMode) //Chien
+            switch (DataManager.Instance.settting.moveMode) //Chien
             {
                 case 0:
                     MoveOnModeDirect();

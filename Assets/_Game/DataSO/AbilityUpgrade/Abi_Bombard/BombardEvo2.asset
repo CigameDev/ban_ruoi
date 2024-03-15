@@ -13,18 +13,16 @@ MonoBehaviour:
   m_Name: BombardEvo2
   m_EditorClassIdentifier: 
   id: 4
-  imageSprite: {fileID: 21300000, guid: 0c3758bc5d0aa984b987497ebd3e65e5, type: 3}
+  imageSprite: {fileID: 21300000, guid: cbd7e7a8f52e665479acd57a8324bb42, type: 3}
   upgradeControllers:
+  - rid: 2122676808307441708
   - rid: 3804253240495439887
   - rid: 3804253240495439889
   - rid: 220896404117127184
   - rid: 220896605622763549
-  abilityName: BombardEvo2
-  nameCodeI2: BombardEvo2
-  description: "size \u0111\u1EA1n nh\u1ECF \u0111i 30% v\xE0 gi\u1EA3m dmg \u0111i
-    25% tuy nhi\xEAn s\u1EBD b\u1EAFn li\xEAn ti\u1EBFp 2 l\u1EA7n, l\u1EA7n tr\u01B0\u1EDBc
-    c\xE1ch l\u1EA7n sau 0.25s (\u0111\u1ED3ng th\u1EDDi gi\u1EA3m size radius ph\xE1t
-    n\u1ED5)"
+  abilityName: "Li\xEAn k\xEDch"
+  nameCodeI2: "Li\xEAn k\xEDch"
+  description: "B\u1EAFn li\xEAn ti\u1EBFp"
   abilitiParams: []
   references:
     version: 2
@@ -47,6 +45,17 @@ MonoBehaviour:
         state: evo2
         stateExit: 
         useTrigger: 0
+    - rid: 2122676808307441708
+      type: {class: AbilityUpgradeShotCtrlParam, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        priority: 3
+        conditionUpgrade:
+          rid: -2
+        valueModified:
+          priority: 0
+          value: 1.2
+          modifiedType: 1
+        targetParam: 0
     - rid: 3804253240495439887
       type: {class: AbilityUpgradeBulletBehavior, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:

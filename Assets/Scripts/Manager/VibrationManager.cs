@@ -1,3 +1,5 @@
+using SpaceShip.Core;
+using SpaceShip.Data;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -5,6 +7,8 @@ using UnityEngine;
 public class VibrationManager : MonoBehaviour
 {
     public static VibrationManager instance;
+
+    private bool isVibration;
 
     private void Awake()
     {
@@ -18,12 +22,13 @@ public class VibrationManager : MonoBehaviour
     }
     private void Start()
     {
+        isVibration = DataManager.Instance.settting.hasVibration;
         Vibration.Init();
     }
 
     public void VibrationLight()
     {
-        if (DataPlayer.alldata.hasVibration == false) return;
+        if (isVibration ==false) return;
 
 #if UNITY_ANDROID
         Vibration.CancelAndroid();
@@ -35,7 +40,7 @@ public class VibrationManager : MonoBehaviour
 
     public void VibrationMedium()
     {
-        if (DataPlayer.alldata.hasVibration == false) return;
+        if (isVibration == false) return;
 
 
 #if UNITY_ANDROID

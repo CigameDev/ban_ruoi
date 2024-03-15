@@ -45,6 +45,8 @@ namespace SpaceShip.Core
         public Transform TransAttack => Bullet.transform;
 
         private float _bulletSpeed;
+        [SerializeField]
+        private float speedMul;
 
         private Coroutine _ieWait;
 
@@ -79,7 +81,7 @@ namespace SpaceShip.Core
             bool pauseAndResume, float pauseTime, float resumeTime, UbhUtil.AXIS axisMove)
         {
             _bulletMoveMonoHandle = bulletMoveMonoHandle;
-            _bulletSpeed = speed;
+            _bulletSpeed = speed * speedMul;
             if (SupplyPosition is IChangeSupplyPosition changeSupplyPosition)
             {
                 changeSupplyPosition.RegisterOnChangeSupply(OnChangeSupplyPosition);
@@ -332,6 +334,8 @@ namespace SpaceShip.Core
             //     Color.red, 1f);
             // Debug.DrawLine(curPos, curPos + (forwardPoint - curPos).normalized * 3f,
             //     Color.green, 1f);
+
+            attackRate = (forwardPoint - (Vector2)transform.position).magnitude / _bulletSpeed;
 
             var angleToTarget = Vector2.SignedAngle(Vector2.up,
                 forwardPoint - curPos);

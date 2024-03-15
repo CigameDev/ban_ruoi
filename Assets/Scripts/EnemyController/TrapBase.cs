@@ -25,6 +25,8 @@ public class TrapBase : EnemyController, ICharacter, IDamager
     private StatModifier hpModifier;
     //private bool canMove = true;
 
+    public TrailRenderer trailRenderer;
+
     protected void Awake()
     {
         localScale = this.transform.localScale.x;
@@ -42,6 +44,10 @@ public class TrapBase : EnemyController, ICharacter, IDamager
         //speed += UnityEngine.Random.Range(-0.3f, 0.3f);
         scale = localScale * (1 + UnityEngine.Random.Range(-0.2f, 0.1f));
         this.gameObject.transform.localScale = Vector3.one * scale;
+        if(trailRenderer != null)
+        {
+            trailRenderer.startWidth = scale*0.5f;
+        }
         canMove = true;
     }
 
@@ -59,6 +65,7 @@ public class TrapBase : EnemyController, ICharacter, IDamager
         damageModifier = null;
         hpModifier = null;
         base.transform.DOKill();
+        if (trailRenderer != null) trailRenderer.Clear();
     }
 
     public new void UpdateHP(float HpMul)

@@ -13,18 +13,30 @@ MonoBehaviour:
   m_Name: SpiritFlameEvoLevel4
   m_EditorClassIdentifier: 
   id: 2
-  imageSprite: {fileID: 21300000, guid: 0c3758bc5d0aa984b987497ebd3e65e5, type: 3}
+  imageSprite: {fileID: 21300000, guid: 301223ec72870fd4bbf1f0ff54eae06e, type: 3}
   upgradeControllers:
+  - rid: 2122676808307441701
   - rid: 3804253264635232267
-  abilityName: EvoLevel4
-  nameCodeI2: EvoLevel4
-  description: "G\u1EA5p \u0111\xF4i s\xE1t th\u01B0\u01A1ng spirit flame"
+  abilityName: "C\u1EA7u n\u0103ng l\u01B0\u1EE3ng"
+  nameCodeI2: "C\u1EA7u n\u0103ng l\u01B0\u1EE3ng"
+  description: "T\u0103ng s\xE1t th\u01B0\u01A1ng"
   abilitiParams: []
   references:
     version: 2
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
+    - rid: 2122676808307441701
+      type: {class: AbilityUpgradeShotCtrlParam, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        priority: 3
+        conditionUpgrade:
+          rid: -2
+        valueModified:
+          priority: 0
+          value: 1.2
+          modifiedType: 1
+        targetParam: 0
     - rid: 3804253264635232267
       type: {class: AbilityUpgradeAbilityDamage, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
@@ -33,5 +45,5 @@ MonoBehaviour:
           rid: -2
         valueModified:
           priority: 0
-          value: 2
+          value: 1.5
           modifiedType: 1

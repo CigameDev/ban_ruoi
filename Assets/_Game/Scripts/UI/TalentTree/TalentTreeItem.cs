@@ -91,26 +91,23 @@ namespace SpaceShip.UI
             talentTreePanel.curPopupBase = null;
             talentStatus = TalentStatus.Learned;
             HomeCanVas.Instance.HomeView.goldAmount -= costGold;
-            GameDatabase.Instance.dataPlayer.Value.goldNumber -= costGold;
-            GameDatabase.Instance.dataPlayer.Raise();
+            DataManager.Instance.currency.goldNumber -= costGold;
             HomeCanVas.Instance.HomeView.SetGoldText();
             if (!isSpecial)
             {
-                if(id > talentTreePanel.playerDataVariable.Value.lastIDLearnedNormal)
+                if(id > DataManager.Instance.talentTree.lastIDLearnedNormal)
                 {
-                    talentTreePanel.playerDataVariable.Value.lastIDLearnedNormal = id;
-                    talentTreePanel.playerDataVariable.Raise();
+                    DataManager.Instance.talentTree.lastIDLearnedNormal = id;
                 }    
                 talentTreePanel.skillPoint -= costPoint;
-                GameDatabase.Instance.dataPlayer.Value.skillPointNumber = talentTreePanel.skillPoint;
-                GameDatabase.Instance.dataPlayer.Raise();
+                DataManager.Instance.currency.skillPointNumber = talentTreePanel.skillPoint;
+
                 talentTreePanel.SetSkillPointText();
             }
             else
             {
                 talentTreePanel.evolutionPoint -= costPoint;
-                GameDatabase.Instance.dataPlayer.Value.evolutionPointNumber = talentTreePanel.evolutionPoint;
-                GameDatabase.Instance.dataPlayer.Raise();
+                DataManager.Instance.currency.evolutionPointNumber = talentTreePanel.evolutionPoint;
                 talentTreePanel.SetEvolutionpointText();
             }    
             talentTreePanel.AddIdLearned(id);
@@ -121,8 +118,9 @@ namespace SpaceShip.UI
             {
                 talentTreePanel.UnlockItem();
             }
+            DataManager.Instance.SaveData();
 
-        }    
+        }
         private void OnDestroy()
         {
             leafButton.onClick.RemoveListener(OnClickLeafButton);
