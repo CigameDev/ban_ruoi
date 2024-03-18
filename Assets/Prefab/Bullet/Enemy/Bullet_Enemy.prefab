@@ -29,7 +29,7 @@ Transform:
   m_GameObject: {fileID: 5386113759389572051}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -1.26, y: 0.7, z: 0}
-  m_LocalScale: {x: 0.5, y: -0.5, z: 0.5}
+  m_LocalScale: {x: 1, y: -1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 8999944698659442868}
@@ -124,6 +124,11 @@ MonoBehaviour:
   _Power: 1
   dmgMultiple: 0
   genEnemy: {fileID: 0}
+  damage:
+    baseValue: 0
+    baseModifier: 1
+    baseMultiplier: 1
+    maxValue: 0
 --- !u!58 &5386113759272131807
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -137,9 +142,9 @@ CircleCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0.000000059604645, y: 0}
   serializedVersion: 2
-  m_Radius: 0.1
+  m_Radius: 0.14130288
 --- !u!1 &5931125360719865279
 GameObject:
   m_ObjectHideFlags: 0
