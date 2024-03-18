@@ -225,6 +225,7 @@ public class PauseSettingPanel : ViewBase
 
     private void ClickHomeButton()
     {
+        GameServiceManager.Instance.isPlaying = false;
         Time.timeScale = 1f;
 
 #if UNITY_EDITOR

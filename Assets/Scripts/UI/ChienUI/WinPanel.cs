@@ -40,6 +40,7 @@ public class WinPanel : ViewBase
     }
     private void ClickContinueButton()
     {
+        GameServiceManager.Instance.isPlaying = false;
         SceneManager.LoadScene(GameConst.HOMESCENE);
     }
 

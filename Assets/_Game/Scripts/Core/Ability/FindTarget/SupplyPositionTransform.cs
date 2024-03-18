@@ -65,19 +65,20 @@ namespace SpaceShip.Core
         }
         public bool RefreshSupply()
         {
+            _isHasValidTarget = false;
             target = null;
             if (findTarget != null)
             {
                 var newTarget = (SupplyPositionTransform)findTarget.GetLockOn(originRequestOwner, true);
                 if (newTarget.IsHasValidPosition())
                 {
+                    _isHasValidTarget = true;
                     target = newTarget.target;
                 }
             }
 
             if (target == null)
             {
-                _isHasValidTarget = false;
                 return false;
             }
 

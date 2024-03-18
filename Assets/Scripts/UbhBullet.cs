@@ -165,7 +165,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
             owner.UnRegisterOnEndLife(RecycleByOwnerEndLife);
         }
 
-        if (!_isBulletPart && allowRecycle) //try recycle bullet to parent pool
+        if (!_isBulletPart && allowRecycle && GameServiceManager.Instance.isPlaying) //try recycle bullet to parent pool
         {
             Timing.CallDelayed(0f, Segment.EndOfFrame, () =>
             {
