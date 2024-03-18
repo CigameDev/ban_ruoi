@@ -209,9 +209,13 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
 
     public void RestartShotCoroutine()
     {
+        bool isShoot = _Shooting;
         _Shooting = false;
         StopAllCoroutines();
-        StartCoroutine(ShotCoroutine());
+        if (isShoot)
+        {
+            StartCoroutine(ShotCoroutine());
+        }
     }
 
     public bool isTest;
