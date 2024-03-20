@@ -1,3 +1,5 @@
+using com.ootii.Messages;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -15,23 +17,40 @@ public class Scroll : MonoBehaviour
 
 	public Vector2 startOffset;
 
-	private void Start()
+	private float speedCoefficient = 20f;
+
+    private void Start()
 	{
 		rend = base.gameObject.GetComponent<Renderer>();
 		int index = UnityEngine.Random.Range(0, 4);
 		rend.material = LstMaterials[index];
-	}
 
-	private void Update()
+        MessageDispatcher.AddListener(EventsMessages.CHANGE_SPEED_BG, OnChangeSpeed);
+
+    }
+
+    private void OnChangeSpeed(IMessage rMessage)
+    {
+		speedCoefficient = (float)(rMessage.Data);
+    }
+
+    private void Update()
 	{
+		float lastSpeed = speedCoefficient*speed;
 		if (isRightLeft)
 		{
-			offset = new Vector2(Time.time * speed + startOffset.x, 0f);
+			offset = new Vector2(Time.time * lastSpeed  + startOffset.x, 0f);
 		}
 		else
 		{
-			offset = new Vector2(0f, Time.time * speed + startOffset.y);
+			offset = new Vector2(0f, Time.time * lastSpeed  + startOffset.y);
 		}
 		rend.material.mainTextureOffset = offset;
 	}
+
+    private void OnDestroy()
+    {
+        MessageDispatcher.RemoveListener(EventsMessages.CHANGE_SPEED_BG, OnChangeSpeed);
+
+    }
 }

@@ -1,3 +1,4 @@
+using com.ootii.Messages;
 using DG.Tweening;
 using Game02ToolEditor;
 using System.Collections;
@@ -43,19 +44,9 @@ public class UIManager : MonoBehaviour
 
 	public GameObject bgLevel;
 
-	public Scroll scrollBg;
-
 	private bool check = true;
 
 	public Transform trnPlayer;
-
-	public Transform trnTitle;
-
-	public Transform trnBtnClassic;
-
-	public Transform trnBtnFreeStyle;
-
-	public Transform trnBtnOther;
 
 	private Vector3 posPlayer;
 
@@ -73,6 +64,8 @@ public class UIManager : MonoBehaviour
 	[SerializeField] GameObject cheatPanel;
 
 	[SerializeField] private LuckyWheelPanel luckyWheelPanel;
+
+	[SerializeField] Transform fakePlayer;
 
 	private bool isLuckyWheelOpening;
 
@@ -103,49 +96,62 @@ public class UIManager : MonoBehaviour
 		OnStartGame();
     }
 
-	public void SetScrollBG(float speed = 0.036f)
-	{
-		scrollBg.speed = speed;
-	}
 
 	private void DefaultMain()
 	{
 		mainPanel.SetActive(value: false);
 		goEffPlayer.SetActive(value: false);
-		trnTitle.localPosition += new Vector3(0f, -500f);
-		trnBtnOther.localPosition += new Vector3(0f, 800f);
-		trnBtnClassic.localPosition += new Vector3(800f, 0f);
-		trnBtnFreeStyle.localPosition += new Vector3(-800f, 0f);
-		trnPlayer.localPosition += new Vector3(0f, -1500f);
-	}
+		trnPlayer.localPosition += new Vector3(0f, -1500f);	}
 
 	private void EffectChangeScene()
 	{
-		goEffPlayer.SetActive(value: true);
-		Transform target = trnTitle;
-		Vector3 localPosition = trnTitle.localPosition;
-		target.DOLocalMoveY(localPosition.y + 500f, 0.3f);
-		Transform target2 = trnBtnOther;
-		Vector3 localPosition2 = trnBtnOther.localPosition;
-		target2.DOLocalMoveY(localPosition2.y - 800f, 0.3f);
-		Transform target3 = trnBtnClassic;
-		Vector3 localPosition3 = trnBtnClassic.localPosition;
-		target3.DOLocalMoveX(localPosition3.x - 800f, 0.3f);
-		Transform target4 = trnBtnFreeStyle;
-		Vector3 localPosition4 = trnBtnFreeStyle.localPosition;
-		target4.DOLocalMoveX(localPosition4.x + 800f, 0.3f);
-		Transform target5 = trnPlayer;
-		Vector3 localPosition5 = trnPlayer.localPosition;
+        //goEffPlayer.SetActive(value: true);
+        //Transform target = trnTitle;
+        //Vector3 localPosition = trnTitle.localPosition;
+        //target.DOLocalMoveY(localPosition.y + 500f, 0.3f);
+        //Transform target2 = trnBtnOther;
+        //Vector3 localPosition2 = trnBtnOther.localPosition;
+        //target2.DOLocalMoveY(localPosition2.y - 800f, 0.3f);
+        //Transform target3 = trnBtnClassic;
+        //Vector3 localPosition3 = trnBtnClassic.localPosition;
+        //target3.DOLocalMoveX(localPosition3.x - 800f, 0.3f);
+        //Transform target4 = trnBtnFreeStyle;
+        //Vector3 localPosition4 = trnBtnFreeStyle.localPosition;
+        //target4.DOLocalMoveX(localPosition4.x + 800f, 0.3f);
+        //Transform target5 = trnPlayer;
+        //Vector3 localPosition5 = trnPlayer.localPosition;
 
-        target5.DOLocalMoveY(localPosition5.y + 1500f, 3f).SetEase(Ease.InOutExpo).OnComplete(delegate
-		{
-			Start1();
-			SetScrollBG();
-			DefaultMain();
-		});
-	}
+        //target5.DOLocalMoveY(localPosition5.y + 1500f, 3f).SetEase(Ease.InOutExpo).OnComplete(delegate
+        //{
+        //	Start1();
+        //	//SetScrollBG();
+        //	DefaultMain();
+        //});
 
-	private void Start1()
+
+        Vector2 targetPos = player.transform.position;
+        Sequence sequence = DOTween.Sequence();
+
+        sequence.AppendInterval(0.5f);
+
+        sequence.Append(fakePlayer.DOMoveY(1f, 1f).SetEase(Ease.InOutExpo));
+        sequence.Join(fakePlayer.DOScale(1.5f, 1f).SetEase(Ease.InOutExpo));
+
+        sequence.Append(fakePlayer.DOMoveY(targetPos.y, 2f).SetEase(Ease.InOutExpo));
+        sequence.Join(fakePlayer.DOScale(1f, 2f).SetEase(Ease.InOutExpo));
+
+        sequence.AppendCallback(() =>
+        {
+            MessageDispatcher.SendMessage(this, EventsMessages.CHANGE_SPEED_BG, 1f, 0f);
+            Start1();
+            DefaultMain();
+            fakePlayer.gameObject.SetActive(false);
+        });
+
+        sequence.Play();
+    }
+
+    private void Start1()
 	{
 
         Application.targetFrameRate = 999;
@@ -176,12 +182,10 @@ public class UIManager : MonoBehaviour
 		Manager.isShowVideo = false;
 		if (check)
 		{
-			SetScrollBG(1f);
 			EffectChangeScene();
 		}
 		else
 		{
-			SetScrollBG();
 			Start1();
 			check = true;
 		}

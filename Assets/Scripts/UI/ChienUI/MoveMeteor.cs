@@ -1,3 +1,4 @@
+using com.ootii.Messages;
 using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
@@ -10,6 +11,7 @@ public class MoveMeteor : MonoBehaviour
     private float posX;
     [SerializeField]
     private bool isRight;
+    private float speedCoefficient = 20f;
 
     private void Awake()
     {
@@ -25,12 +27,22 @@ public class MoveMeteor : MonoBehaviour
             posX = Random.Range(-3.5f, -2f);
         }
         transform.position = new Vector3(posX, transform.position.y, 0f);
-
     }
+    private void Start()
+    {
+        MessageDispatcher.AddListener(EventsMessages.CHANGE_SPEED_BG, OnChangeSpeed);
+    }
+
+    private void OnChangeSpeed(IMessage rMessage)
+    {
+        speedCoefficient = (float)(rMessage.Data);
+    }
+
     private void Update()
     {
         if(transform.position.y <= -8f)Reset();
-        transform.position += Vector3.down * moveSpeed *Time.deltaTime;
+        float lastSpeed = speedCoefficient * moveSpeed;
+        transform.position += Vector3.down * lastSpeed *Time.deltaTime;
 
     }
     private void Reset()
@@ -45,5 +57,11 @@ public class MoveMeteor : MonoBehaviour
             posX = Random.Range(-3.5f, -2.5f);
         }
         transform.position = new Vector3(posX, 8f, 0f);
+    }
+
+    private void OnDestroy()
+    {
+        MessageDispatcher.RemoveListener(EventsMessages.CHANGE_SPEED_BG, OnChangeSpeed);
+
     }
 }
