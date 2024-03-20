@@ -64,7 +64,6 @@ namespace SpaceShip.Core
             float pauseTime,
             float resumeTime, UbhUtil.AXIS axisMove)
         {
-            
             _currentMoveIndex = 0;
             _memoryDataMove = new MemoryDataMove()
             {
@@ -120,17 +119,26 @@ namespace SpaceShip.Core
 
         private void OnCurrentMoveArrived()
         {
-            CurrentMoveCtrl.UnRegisterMoveFinish(OnCurrentMoveArrived);
-            if (CurrentMoveCtrl is IMoveMemory mm)
+            if (CurrentMoveCtrl != null)
             {
-                _memoryDataMove = mm.GetCurrentMemoryDataMove(_memoryDataMove);
+                CurrentMoveCtrl.UnRegisterMoveFinish(OnCurrentMoveArrived);
+                if (CurrentMoveCtrl is IMoveMemory mm)
+                {
+                    _memoryDataMove = mm.GetCurrentMemoryDataMove(_memoryDataMove);
+                }
             }
+
             _currentMoveIndex++;
-            
-            if (raiseEventEachMove || bulletMoveCtrls.Count <= _currentMoveIndex)
+            bool isFinishMove = bulletMoveCtrls.Count <= _currentMoveIndex;
+            if (raiseEventEachMove || isFinishMove)
             {
                 OnArrived();
+                if (isFinishMove)
+                {
+                    return;
+                }
             }
+
             StartCurrentMove();
         }
 
@@ -141,13 +149,10 @@ namespace SpaceShip.Core
             clone.raiseEventEachMove = raiseEventEachMove;
             return clone;
         }
-        
-        
     }
 
     public interface IMoveMemory
     {
         MemoryDataMove GetCurrentMemoryDataMove(MemoryDataMove memory);
     }
-
 }

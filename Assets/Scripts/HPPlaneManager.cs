@@ -7,14 +7,23 @@ using UnityEngine;
 public class HPPlaneManager : MonoBehaviour
 {
     private PlaneController planeController;
-
+    private Coroutine coroutine;
     [SerializeField] GameObject gameObjectHP;
     [SerializeField] GameObject gameObjectHPWeak;
 
-
-    private void OnEnable()
+    private void Awake()
     {
         OnStart();
+
+    }
+    private void OnEnable()
+    {
+        if(coroutine != null)
+        {
+            StopCoroutine(coroutine);
+            coroutine = null;
+        }
+        coroutine = StartCoroutine(IEHide());
     }
 
     private void OnStart()
@@ -42,5 +51,15 @@ public class HPPlaneManager : MonoBehaviour
             ShowHPStrong(false);
             gameObjectHPWeak.transform.DOScaleX(percentHP, 0.1f).SetEase(Ease.OutQuad);
         }
+    }    
+
+    private IEnumerator IEHide()
+    {
+        yield return new WaitForSeconds(1.5f);
+        gameObject.SetActive(false);
+    }    
+    public void Show()
+    {
+        this.gameObject.SetActive(true);
     }    
 }

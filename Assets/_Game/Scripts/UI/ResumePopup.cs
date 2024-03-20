@@ -20,9 +20,13 @@ namespace SpaceShip.UI
 
         public UIElement uIElement;
 
+        private DataSaveMap dataMap;
+        private HomeView homeView;
         // Start is called before the first frame update
         void Start()
         {
+            dataMap = DataManager.Instance.map;
+            homeView = GetComponentInParent<HomeView>();
             if (playerDataVariable.Value.IsHasLastSaved())
             {
                 Show();
@@ -37,12 +41,15 @@ namespace SpaceShip.UI
 
         public void OnSelectContinue()
         {
+
             //restore sprite reference
             foreach (var ability in playerDataVariable.Value.saveLevelData.listAbilities)
             {
                 ability.imageSprite = listAbilities.listAbilities.FirstOrDefault(x => x.id == ability.id)?.imageSprite;
             }
-            MapManager.Instance.SetCurMap(playerDataVariable.Value.saveLevelData.mapId);
+            //MapManager.Instance.SetCurMap(playerDataVariable.Value.saveLevelData.mapId);
+            homeView.SetMapPlay(dataMap.mapCurrent);
+
             GameServiceManager.Instance.isResumeGame = true;
             
             eventCommandPlayGame?.Raise();
@@ -50,6 +57,7 @@ namespace SpaceShip.UI
 
         public void OnCancelContinue()
         {
+            dataMap.mapCurrent = dataMap.mapUnlocked;
             playerDataVariable.ClearSaveGame();
             uIElement.close();
         }
