@@ -462,7 +462,9 @@ public class GenEnemy : MonoBehaviour
 			StopCoroutine(StartAttack());
 			StopCoroutine(StartCallReinforcement());
 			StopCoroutine(IdleSlowMoving());
-			MessageDispatcher.SendMessage(this, EventsMessages.PLAY_WAVE_END, level, 1f);
+			MessageDispatcher.SendMessage(this, EventsMessages.SHOW_EXP_SLIDER, true, 0f);
+
+            MessageDispatcher.SendMessage(this, EventsMessages.PLAY_WAVE_END, level, 1f);
 		}
 	}
 

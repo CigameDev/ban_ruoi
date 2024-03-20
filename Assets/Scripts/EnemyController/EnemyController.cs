@@ -46,8 +46,6 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 
 	public GameObject coin;
 
-	public GameObject explosion;
-
 	public GameObject explosionBulletPlayer;
 
 	public GameObject shooter;
@@ -476,12 +474,12 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
         }
 		characterStats.RemoveAllBuff();
         genEnemy?.UpdateListEnemies(this);
+
         //ResetAllEffect();
-		return;
+        return;
 		countCoin = -1;
 		if (healthManager.configuration.currentHealth <= 0f)
 		{
-			explosion.Spawn(objectPool, base.transform.position);
 			switch (UnityEngine.Random.Range(0, 100))
 			{
 				case 0:

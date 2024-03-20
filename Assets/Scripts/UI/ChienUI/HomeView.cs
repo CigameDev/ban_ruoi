@@ -32,18 +32,32 @@ public class HomeView : MonoBehaviour
     private int expCur;
     private int expNeed;
 
+    private DataCurrency currency;
+    private DataSaveMap dataSaveMap;
     public int CurrentMap => currentMap;
     private Maps _maps;
     [HideInInspector] public float goldAmount;
     [HideInInspector] public int gemAmount;
     [HideInInspector] public int energyAmount;
 
+
     private void Awake()
     {
-        mapUnlocked = DataManager.Instance.map.mapUnlocked;
-        currentMap = mapUnlocked;
-        DataManager.Instance.map.mapCurrent = currentMap;
-        SetTermNameMap(currentMap);
+
+        currency = DataManager.Instance.currency;
+        dataSaveMap = DataManager.Instance.map;    
+
+        mapUnlocked = dataSaveMap.mapUnlocked;
+        currentMap = dataSaveMap.mapCurrent;
+        if(!DataManager.Instance.IsHasLastSaved())
+        {
+            currentMap = mapUnlocked;
+            dataSaveMap.mapCurrent = currentMap;
+            DataManager.Instance.SaveData();
+        }    
+
+        //SetTermNameMap(currentMap);
+        SetTermNameMap(mapUnlocked);
         Time.timeScale = 1f;
 
         shopBtn = shopTf.GetComponent<Button>();
@@ -52,11 +66,12 @@ public class HomeView : MonoBehaviour
         specialModeBtn = specialModeTf.GetComponent<Button>();
         talentTreeBtn = talentTreeTf.GetComponent<Button>();
 
-        goldAmount = DataManager.Instance.currency.goldNumber;
-        gemAmount = DataManager.Instance.currency.gem;
-        energyAmount = DataManager.Instance.currency.energyPoint ;
-        playerLevel = DataManager.Instance.currency.playerLevel;
-        expCur = DataManager.Instance.currency.expCurrent;
+
+        goldAmount = currency.goldNumber;
+        gemAmount = currency.gem;
+        energyAmount = currency.energyPoint;
+        playerLevel = currency.playerLevel;
+        expCur = currency.expCurrent;
 
         if(playerLevel < GameDatabase.Instance.upgradeLevelConfig.listLevelUpgrade.Count)
         {
@@ -92,12 +107,10 @@ public class HomeView : MonoBehaviour
         talentTreeBtn.onClick.AddListener(ClickTalentTreeBtn);
 
         _maps = MapManager.Instance.GetMaps();
-        SetCurrentMap(currentMap);
+        iconMapImage.sprite = listSpriteMap.spritesMap[this.mapUnlocked - 1];
 
 
-        int curMapId = _maps.maps[currentMap -1].id;
-
-        MapManager.Instance.SetCurMap(curMapId);
+        SetMapPlay(mapUnlocked);
 
         SetGoldText();
         SetGemText();
@@ -108,9 +121,10 @@ public class HomeView : MonoBehaviour
         {
             expCur -= expNeed;
             playerLevel++;
-            DataManager.Instance.currency.playerLevel = playerLevel;
-            DataManager.Instance.currency.expCurrent = expCur;
-            GameDatabase.Instance.dataPlayer.Raise();
+
+            currency.playerLevel = playerLevel;
+            currency.expCurrent = expCur;
+            DataManager.Instance.SaveData();
             SetVisualLevel(playerLevel );
         }    
 
@@ -162,7 +176,7 @@ public class HomeView : MonoBehaviour
         string text = I2.Loc.LocalizationManager.GetTranslation(GameConst.HOME_LEVEL);
         levelText.text = $"{text} {level}";
 
-        int expCur = DataManager.Instance.currency.expCurrent;
+        int expCur = currency.expCurrent;
         int expNeed;
         if (playerLevel < GameDatabase.Instance.upgradeLevelConfig.listLevelUpgrade.Count)
         {
@@ -226,6 +240,7 @@ public class HomeView : MonoBehaviour
 
     private void ClickPlayButton()
     {
+        DataManager.Instance.SaveData();
         PlayGame();
     }
     public void PlayGame()
@@ -264,11 +279,8 @@ public class HomeView : MonoBehaviour
             return;
         }    
         this.currentMap = currentMap;
-        //GameDatabase.Instance.dataPlayer.Value.mapCurrent = this.currentMap;
-        //GameDatabase.Instance.dataPlayer.Raise();
-        DataManager.Instance.map.mapCurrent = this.currentMap;
+        dataSaveMap.mapCurrent = this.currentMap;
 
-        //iconMapImage.sprite = spriteArray[this.currentMap -1];
         iconMapImage.sprite = listSpriteMap.spritesMap[this.currentMap -1];
         int curMapId = _maps.maps[this.currentMap - 1].id;
 
@@ -292,4 +304,11 @@ public class HomeView : MonoBehaviour
     {
         energyText.text = $"{energyAmount}";
     }    
+
+   public void SetMapPlay(int index)
+   {
+        int curMapId = _maps.maps[index - 1].id;
+
+        MapManager.Instance.SetCurMap(curMapId);
+    }
 }

@@ -269,8 +269,10 @@ public class CardPanel : PopupBase
 
         UIManager.Instance.SetPlayerControll(true);
 
+        MessageDispatcher.SendMessage(this, EventsMessages.SHOW_EXP_SLIDER, false, 0.5f);
 
         MessageDispatcher.SendMessage(EventsMessages.HIDE_CARD_PANEL, 0.5f);
+
         MessageDispatcher.SendMessage(this, EventsMessages.PLAY_WAVE_START, Manager.Instance.levelUpNumb <= 0, 2f);
 
     }

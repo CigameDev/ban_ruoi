@@ -47,47 +47,49 @@ public class MenuMapView : PopupBase
     Coroutine centeredCoroutine;
     Coroutine selectedCoroutine;
     int mapUnlocked;
+    DataSaveMap dataSaveMap;
     protected override void Awake()
     {
         base.Awake();
         simpleScrollSnap = GetComponentInChildren<SimpleScrollSnap>();
         listMapData = MapManager.Instance.GetMaps().maps;
+        dataSaveMap = DataManager.Instance.map;
 
         SpawnIconMap();
     }
     private void OnEnable()
     {
         simpleScrollSnap.StartingPanel = homeView.CurrentMap - 1;
-        simpleScrollSnap.GoToPanel(homeView.CurrentMap -1);
-        
+        simpleScrollSnap.GoToPanel(homeView.CurrentMap - 1);
+
         localizeDes.SetTerm(GameConst.MAP_DES + homeView.CurrentMap);
         SetNameMap(homeView.CurrentMap);
-       
 
 
-        if (homeView.CurrentMap < DataManager.Instance.map.mapUnlocked)
+        if (homeView.CurrentMap < dataSaveMap.mapUnlocked)
         {
             paramWavePassed.SetParameterValue(GameConst.WAVE_PASSED, listMapData[homeView.CurrentMap - 1].waveIds.Count.ToString());
         }
-        else if (homeView.CurrentMap == DataManager.Instance.map.mapUnlocked)
+        else if (homeView.CurrentMap == dataSaveMap.mapUnlocked)
         {
-            paramWavePassed.SetParameterValue(GameConst.WAVE_PASSED, DataManager.Instance.map.wavePassed.ToString());
+            paramWavePassed.SetParameterValue(GameConst.WAVE_PASSED, dataSaveMap.wavePassed.ToString());
         }
 
-        paramWavePassed.SetParameterValue(GameConst.NUMBER_WAVE, listMapData[homeView.CurrentMap -1].waveIds.Count.ToString());
+        paramWavePassed.SetParameterValue(GameConst.NUMBER_WAVE, listMapData[homeView.CurrentMap - 1].waveIds.Count.ToString());
 
-        if(homeView.CurrentMap < DataManager.Instance.map.mapUnlocked || DataManager.Instance.map.winAll)
+        if (homeView.CurrentMap < dataSaveMap.mapUnlocked || dataSaveMap.winAll)
         {
             //Map hien tai nho map da unlocked
             rewardReceivedTf.gameObject.SetActive(true);
             abilityUnlockTf.gameObject.SetActive(false);
-        }   
+        }
         else
         {
             //Map hien tai bang voi map da unlocked
             rewardReceivedTf.gameObject.SetActive(false);
             abilityUnlockTf.gameObject.SetActive(true);
-        }    
+        }
+
     }
 
     private void SetNameMap(int indexMap)
@@ -141,14 +143,14 @@ public class MenuMapView : PopupBase
         SetNameMap(arg0 + 1);
         localizeDes.SetTerm(GameConst.MAP_DES + (arg0+1));
 
-        if(arg0 +1 < DataManager.Instance.map.mapUnlocked)
+        if(arg0 +1 < dataSaveMap.mapUnlocked)
         {
             paramWavePassed.SetParameterValue(GameConst.WAVE_PASSED, listMapData[arg0].waveIds.Count.ToString());
 
         }
-        else if(arg0 +1 == DataManager.Instance.map.mapUnlocked)
+        else if(arg0 +1 == dataSaveMap.mapUnlocked)
         {
-            paramWavePassed.SetParameterValue(GameConst.WAVE_PASSED, DataManager.Instance.map.wavePassed.ToString());
+            paramWavePassed.SetParameterValue(GameConst.WAVE_PASSED, dataSaveMap.wavePassed.ToString());
         }
         paramWavePassed.SetParameterValue(GameConst.NUMBER_WAVE, listMapData[arg0].waveIds.Count.ToString());
 
@@ -160,22 +162,25 @@ public class MenuMapView : PopupBase
     {
         homeView.SetCurrentMap(idPanelCentered +1);
         homeView.SetTermNameMap(idPanelCentered +1);
+        Debug.Log("map se choi " + dataSaveMap.mapCurrent);
+
         Close();
     }
 
     private void OnClickBackBtn()
     {
+        Debug.Log("map se choi " + dataSaveMap.mapCurrent);
         Close();
     }
 
     private IEnumerator IECentered(int mapTarget)
     {
         yield return new WaitForSeconds(0.5f);
-        if (mapTarget + 1 < DataManager.Instance.map.mapUnlocked || DataManager.Instance.map.winAll)
+        if (mapTarget + 1 < dataSaveMap.mapUnlocked || dataSaveMap.winAll)
         {
             ShowPassed();
         }
-        else if (mapTarget + 1 == DataManager.Instance.map.mapUnlocked)
+        else if (mapTarget + 1 == dataSaveMap.mapUnlocked)
         {
             ShowUnlocked();
         }
@@ -195,12 +200,12 @@ public class MenuMapView : PopupBase
         yield return new WaitForSeconds(0.6f);
         if(!isCentered)
         {
-            if( mapTarget +1 < DataManager.Instance.map.mapUnlocked || DataManager.Instance.map.winAll)
+            if( mapTarget +1 < dataSaveMap.mapUnlocked || dataSaveMap.winAll)
             {
                 ShowPassed();
 
             }
-            else if(mapTarget +1 == DataManager.Instance.map.mapUnlocked)
+            else if(mapTarget +1 == dataSaveMap.mapUnlocked)
             {
                 ShowUnlocked();
 

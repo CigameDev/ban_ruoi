@@ -241,7 +241,10 @@ public class CardItem : MonoBehaviour
             {
                 cardPanel.HideAllButtonSelect();
             }
-            StopCoroutine(coroutine);
+            if(coroutine!= null)
+            {
+                StopCoroutine(coroutine);
+            }
             int numberStar = Manager.Instance.GetLevelAbility(cardPanel.threeAbi[idCardItem]);
             if(numberStar <5)
             {
