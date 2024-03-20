@@ -7,9 +7,6 @@ public class VfxManager : MonoBehaviour
     public static VfxManager instance;
 
     [SerializeField] private GameObject abilityVfx;
-    [SerializeField] private GameObject enemy_Explosion;
-    [SerializeField] private GameObject elite_Explosion;
-    [SerializeField] private GameObject champion_Explosion;
     [SerializeField] private GameObject explosionBulletPlayerVfx;
     [SerializeField] private GameObject spineMB2Psywave;//Spine song nao
 
@@ -40,19 +37,6 @@ public class VfxManager : MonoBehaviour
         abilityVfx.Spawn(objectPool, spawnPos);
     }    
 
-    public void SpawnEnemyExplosion(Vector2 position)
-    {
-        enemy_Explosion.Spawn(objectPool, position);
-    }
-
-    public void SpawnEliteExplosion(Vector2 position)
-    {
-        elite_Explosion.Spawn(objectPool, position);
-    }
-    public void SpawnChampionExplosion(Vector2 position)
-    {
-        champion_Explosion.Spawn(objectPool, position);
-    }
 
     public void SpawnExplosionBulletPlayer(Vector2 position)
     {

@@ -46,8 +46,6 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 
 	public GameObject coin;
 
-	public GameObject explosion;
-
 	public GameObject explosionBulletPlayer;
 
 	public GameObject shooter;
@@ -477,29 +475,11 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 		characterStats.RemoveAllBuff();
         genEnemy?.UpdateListEnemies(this);
 
-		if(enemyData.enemyRank == EnemyRank.Normal)
-		{
-            Debug.Log("Quai thuong chet");
-            VfxManager.instance.SpawnEnemyExplosion(base.transform.position);
-
-        }
-        else if(enemyData.enemyRank == EnemyRank.Elite)
-		{
-			Debug.Log("Elite chet");
-            VfxManager.instance.SpawnEliteExplosion(base.transform.position);
-        }
-		else if(enemyData.enemyRank == EnemyRank.Champion)
-		{
-            VfxManager.instance.SpawnChampionExplosion(base.transform.position);
-
-        }
         //ResetAllEffect();
         return;
 		countCoin = -1;
 		if (healthManager.configuration.currentHealth <= 0f)
 		{
-			//explosion.Spawn(objectPool, base.transform.position);
-			VfxManager.instance.SpawnEnemyExplosion(base.transform.position);
 			switch (UnityEngine.Random.Range(0, 100))
 			{
 				case 0:
