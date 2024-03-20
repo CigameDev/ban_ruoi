@@ -248,7 +248,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         double max = 1f;
         double min = 0f;
         double randomNumber = rand.NextDouble() * (max - min) + min;
-        List<int> pool;
+        List<int> pool = new();
         if (randomNumber < numberLimitRandomAtkAbi)
         {
             //random ra attack
@@ -309,17 +309,10 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
             {
                 idsCache.Add(-1);
                 return idSpecial[1];
-                //if (idsCache[0] == -1)
-                //{
-                //    return idSpecial[1];
-                //}
-                //else
-                //{
-                //    return idSpecial[0];
-                //}
             }
             else
             {
+                idsCache.Add(-1);
                 return idSpecial[1];
             }
         }
