@@ -308,14 +308,15 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
             else if (countIDCaChe == 1)//neu bo nho dem co 1 phan tu va chinh la -1 => phan tu truoc do la special => tiep tuc lay ra cai special con lai,tiep tuc add -1 vao de danh dau
             {
                 idsCache.Add(-1);
-                if (idsCache[0] == -1)
-                {
-                    return idSpecial[1];
-                }
-                else
-                {
-                    return idSpecial[0];
-                }
+                return idSpecial[1];
+                //if (idsCache[0] == -1)
+                //{
+                //    return idSpecial[1];
+                //}
+                //else
+                //{
+                //    return idSpecial[0];
+                //}
             }
             else
             {

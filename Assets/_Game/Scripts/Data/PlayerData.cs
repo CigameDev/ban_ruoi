@@ -13,7 +13,7 @@ namespace SpaceShip.Data
 	{
 
 		public DataSetting dataSetting;
-		public DataMap dataMap;
+		public DataSaveMap dataMap;
 		public DataTalentTree dataTalent;
 		public DataCurrency dataCurrency;
 
