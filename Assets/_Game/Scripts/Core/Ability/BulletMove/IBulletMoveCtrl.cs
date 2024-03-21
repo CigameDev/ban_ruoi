@@ -26,12 +26,15 @@ namespace SpaceShip.Core
         void UnRegisterMoveFinish(Action onCurrentMoveArrived);
         void RegisterStartMove(Action onStartMove);
         void UnRegisterStartMove(Action onStartMove);
+        void RegisterMoveBegin(Action onMoveBegin);
+        void UnRegisterMoveBegin(Action onMoveBegin);
     }
 
     [System.Serializable]
     public abstract class BaseBulletMoveCtrl<T> : IBulletMoveCtrl where T : BaseBulletMoveCtrl<T>, new()
     {
         protected Action onStartMove;
+        protected Action onMoveBegin;
         protected Action onArrived;
         protected Action onFinishMove;
         [HideInInspector]
@@ -49,6 +52,10 @@ namespace SpaceShip.Core
 
         public virtual void OnDisable()
         {
+            onStartMove = null;
+            onMoveBegin = null;
+            onArrived = null;
+            onFinishMove = null;
         }
 
         public virtual bool OnStartMove(float speed, float angle, float accelSpeed, float accelTurn, bool homing,
@@ -57,8 +64,14 @@ namespace SpaceShip.Core
             float pauseTime,
             float resumeTime, UbhUtil.AXIS axisMove)
         {
-            onStartMove?.Invoke();
+            StartMove();
             return true;
+        }
+
+        protected virtual void StartMove()
+        {
+            onStartMove?.Invoke();
+            onMoveBegin?.Invoke();
         }
 
         public void CancelOriginBulletMove()
@@ -109,6 +122,16 @@ namespace SpaceShip.Core
         public void UnRegisterStartMove(Action action)
         {
             onStartMove -= action;
+        }
+
+        public void RegisterMoveBegin(Action action)
+        {
+            onMoveBegin += action;
+        }
+
+        public void UnRegisterMoveBegin(Action action)
+        {
+            onMoveBegin -= action;
         }
     }
 

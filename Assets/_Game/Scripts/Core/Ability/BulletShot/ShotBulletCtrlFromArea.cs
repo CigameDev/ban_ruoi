@@ -1,43 +1,48 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Serialization;
+using Random = UnityEngine.Random;
 
 namespace SpaceShip.Core
 {
     [System.Serializable]
-    public class ShotBulletCtrlFromArea : BaseShotTiming<ShotBulletCtrlFromBox>
+    public class ShotBulletCtrlFromArea : BaseShotTiming<ShotBulletCtrlFromBox>, ICtrlBulletSpawnPos
     {
         public float ratioSceneWidthSize = 1f;
         public float ratioSceneHeightSize = 1f;
-        [Header("Make Shot center")]
-        public bool centerShot = false;
-        [ShowIf("@!centerShot")]
-        public Vector2 normalizeCenterPoint = new Vector2(0.5f, 0.5f);
+        [Header("Make Shot center")] public bool centerShot = false;
+        [ShowIf("@!centerShot")] public Vector2 normalizeCenterPoint = new Vector2(0.5f, 0.5f);
 
-        [Header("If Vector zero inherit shot rotation")]
+        [Header("If Vector zero inherit shot rotation, reference direction in 2d")]
         public Vector3 bulletRotation = Vector2.zero;
-        
+
+
+        public UbhBullet GetBullet(int indexBullet, Func<UbhBullet> defaultSupplyBullet)
+        {
+            var pos = GetRandomPos();
+
+            var rotation = Quaternion.Euler(0f,0f,Vector2.SignedAngle(Vector2.up,bulletRotation));
+            if (bulletRotation == Vector3.zero)
+            {
+                rotation = shot.transform.rotation;
+            }
+
+            var rot = rotation;
+            return shot.GetBullet(pos, rot);
+        }
+
         public override IEnumerator OnBulletSpawn(UbhBullet bullet, int indexBullet)
         {
             yield return base.OnBulletSpawn(bullet, indexBullet);
-
-            bullet.transform.position = GetRandomPos();
-
-            var rotation = bulletRotation;
-            if (rotation == Vector3.zero)
-            {
-                rotation = shot.transform.rotation.eulerAngles;
-            }
-            bullet.transform.rotation = Quaternion.Euler(rotation);
 
             yield return null;
         }
 
         private Vector3 GetRandomPos()
         {
-            
             var camSize = Camera.main.orthographicSize;
             var dimHeightHalf = camSize;
             var dimWidthHalf = Camera.main.aspect * dimHeightHalf;
@@ -48,12 +53,10 @@ namespace SpaceShip.Core
                     normalizeCenterPoint.y * 2 * dimHeightHalf));
 
             spawnPoint = spawnPoint + new Vector2(
-                Random.Range(-ratioSceneWidthSize * dimWidthHalf,ratioSceneWidthSize * dimWidthHalf),
-                Random.Range(-ratioSceneHeightSize * dimHeightHalf,ratioSceneHeightSize * dimHeightHalf)
+                Random.Range(-ratioSceneWidthSize * dimWidthHalf, ratioSceneWidthSize * dimWidthHalf),
+                Random.Range(-ratioSceneHeightSize * dimHeightHalf, ratioSceneHeightSize * dimHeightHalf)
             );
             return spawnPoint;
-
-            
         }
 
         public override IShotBulletCtrl Clone()
@@ -69,7 +72,7 @@ namespace SpaceShip.Core
 
         public override void OnStopShot()
         {
-            
         }
+
     }
 }

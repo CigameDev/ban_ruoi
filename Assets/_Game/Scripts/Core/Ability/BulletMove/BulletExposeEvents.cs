@@ -22,6 +22,7 @@ namespace SpaceShip.Core
 
         public UnityEvent eventOnShot;
         public MMF_Player fbStartTravel;
+        public MMF_Player fbMoveBegin;
         public MMF_Player fbArrived;
         public MMF_Player fbOnDeath;
         public MMF_Player fbOnAttack;
@@ -48,18 +49,22 @@ namespace SpaceShip.Core
             {
                 Bullet.bulletMoveCtrl.RegisterMoveArrived(OnMoveArrived);
                 Bullet.bulletMoveCtrl.RegisterStartMove(OnStartMove);
+                Bullet.bulletMoveCtrl.RegisterMoveBegin(OnMoveBegin);
             }
             else
             {
                 Bullet.bulletStartMove += OnStartMove;
             }
         }
+
+
         private void UnRegisterBulletMoveEvent()
         {
             if (Bullet.bulletMoveCtrl != null)
             {
                 Bullet.bulletMoveCtrl.UnRegisterMoveArrived(OnMoveArrived);
                 Bullet.bulletMoveCtrl.UnRegisterStartMove(OnStartMove);
+                Bullet.bulletMoveCtrl.UnRegisterMoveBegin(OnMoveBegin);
             }
             else
             {
@@ -69,6 +74,11 @@ namespace SpaceShip.Core
         private void OnStartMove()
         {
             if (fbStartTravel != null) fbStartTravel.PlayFeedbacks();
+        }
+        
+        private void OnMoveBegin()
+        {
+            if (fbMoveBegin != null) fbMoveBegin.PlayFeedbacks();
         }
 
         private void OnMoveArrived()

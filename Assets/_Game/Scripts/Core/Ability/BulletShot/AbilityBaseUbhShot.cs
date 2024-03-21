@@ -68,10 +68,17 @@ namespace SpaceShip.Core
 
                     OnBeforeShotBullet?.Invoke(i);
                     shotBulletCtrl?.OnBeforeSpawnBullet(i, this);
-                    UbhBullet bullet = GetBullet(base.transform.position, base.transform.rotation);
+                    UbhBullet bullet = null;
+                    if (shotBulletCtrl is ICtrlBulletSpawnPos ctrlBulletSpawnPos)
+                    {
+                        bullet = ctrlBulletSpawnPos.GetBullet(i,
+                            () => { return GetBullet(base.transform.position, base.transform.rotation); });
+                    }
+                    else
+                    {
+                        bullet = GetBullet(base.transform.position, base.transform.rotation);
+                    }
 
-                    if (bullet.isTest)
-                    Debug.Log($"Bullet {bullet.GetInstanceID()} GetBullet");
                     if (bullet == null)
                     {
                         break;
@@ -98,7 +105,7 @@ namespace SpaceShip.Core
 
 
                     if (bullet.isTest)
-                    Debug.Log($"Bullet {bullet.GetInstanceID()} Spawn");
+                        Debug.Log($"Bullet {bullet.GetInstanceID()} Spawn");
                     if (shotBulletCtrl is IShotTimingCtrl stc)
                     {
                         stc.ShotBullet(i, bullet, _BulletSpeed, Vector2.SignedAngle(bullet.transform.up, transform.up));

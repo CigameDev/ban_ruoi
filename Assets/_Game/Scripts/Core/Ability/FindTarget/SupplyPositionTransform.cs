@@ -16,9 +16,17 @@ namespace SpaceShip.Core
         private bool _isHasValidTarget = true;
         public bool refreshWhenLostTarget = false;
         private bool isListenStopSuppy;
+        private IArea _area;
+        private bool _cacheArea;
 
         public Vector3 GetPosition()
         {
+            if (!_cacheArea)
+            {
+                _area = target.GetComponent<IArea>();
+                _cacheArea = true;
+            }
+            if (_area != null) return _area.GetCenter();
             return target.position;
         }
 
@@ -100,6 +108,8 @@ namespace SpaceShip.Core
 
         private void OnStopSupply()
         {
+            _area = null;
+            _cacheArea = false;
             DoUnRegisterStopSupply();
             UnMarkTarget();
 

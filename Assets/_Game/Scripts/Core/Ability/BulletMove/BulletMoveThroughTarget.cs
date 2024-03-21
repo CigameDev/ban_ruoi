@@ -49,6 +49,11 @@ namespace SpaceShip.Core
             return (delayMoveTarget > 0); //cancel default bullet move coroutine
         }
 
+        protected override void StartMove()
+        {
+            onStartMove?.Invoke();
+        }
+
         private void OnChangeSupplyPosition()
         {
             if (moveSequence != null)
@@ -94,6 +99,7 @@ namespace SpaceShip.Core
             }
 
             bullet.transform.SetParent(null);
+            onMoveBegin?.Invoke();
             if (durationMove > 0)
             {
                 moveSequence = DOTween.Sequence();

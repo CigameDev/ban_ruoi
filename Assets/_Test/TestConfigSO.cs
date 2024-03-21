@@ -21,7 +21,7 @@ namespace _Test
     [CreateAssetMenu]
     public class TestConfigSO : ScriptableObject
     {
-
+        public List<AbilitySetupStarter> abilitySetupStarters;
         [BoxGroup("Abilities")] [ValueDropdown(nameof(GetDropDownAbilities))]
         public string abilityToAdd;
 
@@ -37,8 +37,6 @@ namespace _Test
         }
 
         [BoxGroup("Abilities")] public string upgradeString;
-
-        [BoxGroup("Abilities")] [ReadOnly] public List<string> abilityAdded;
 
         [BoxGroup("Abilities")]
         [Button]
@@ -68,20 +66,17 @@ namespace _Test
 
             RefreshPlaneAbility();
         }
-
+        
+        [BoxGroup("Abilities")]
         [Button]
-        private void RefreshPlaneAbility()
+        public void AddAbilityToStarter()
         {
-            if (Plane == null)
+            abilitySetupStarters.RemoveAll(x => x.abilityToAdd == abilityToAdd);
+            abilitySetupStarters.Add(new AbilitySetupStarter()
             {
-                abilityAdded.Clear();
-                return;
-            }
-
-            abilityAdded = Plane.abilityShooterControllers.Select(x =>
-                    x.prefabAbility.name + "Upgrade : " +
-                    String.Join(',', x.AbilityUpgrades.Select(x => x.name).ToList()))
-                .ToList();
+                abilityToAdd = abilityToAdd,
+                upgradeString = upgradeString
+            });
         }
 
         [BoxGroup("Abilities")]
@@ -101,7 +96,27 @@ namespace _Test
             RefreshPlaneAbility();
         }
 
+        [BoxGroup("Abilities")] [ReadOnly] public List<string> abilityAdded;
+
+        [Button]
+        [BoxGroup("Abilities")]
+        private void RefreshPlaneAbility()
+        {
+            if (Plane == null)
+            {
+                abilityAdded.Clear();
+                return;
+            }
+
+            abilityAdded = Plane.abilityShooterControllers.Select(x =>
+                    x.prefabAbility.name + "Upgrade : " +
+                    String.Join(',', x.AbilityUpgrades.Select(x => x.name).ToList()))
+                .ToList();
+        }
+
+
         [FoldoutGroup("Dev")] public bool devConfig;
+
         [FoldoutGroup("Dev")] [ShowIf("@devConfig")]
         public GameObjectVariable planeAddress;
 
@@ -177,18 +192,38 @@ namespace _Test
         }
 
 
-
         private void OnValidate()
         {
             if (Plane == null) return;
         }
 
+
         private void UpdateConfig()
         {
             OnValidate();
-        }
+            if (abilitySetupStarters.Count>0)
+            {
+                var memoryAbiField = abilityToAdd;
+                var memoryUpgradeField = upgradeString;
+                foreach (var a in abilitySetupStarters)
+                {
+                    abilityToAdd = a.abilityToAdd;
+                    upgradeString = a.upgradeString;
+                    ApplyAbility();
+                }
 
+                abilityToAdd = memoryAbiField;
+                upgradeString = memoryUpgradeField;
+            }
+        }
     }
 
+    [System.Serializable]
+    public class AbilitySetupStarter
+    {
+        public string abilityToAdd;
+
+        public string upgradeString;
+    }
 }
 #endif

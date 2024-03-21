@@ -72,6 +72,11 @@ namespace SpaceShip.Core
             // return false; //cancel default bullet move coroutine
         }
 
+        protected override void StartMove()
+        {
+            onStartMove?.Invoke();
+        }
+
         private void OnChangeSupplyPosition()
         {
             if (_ieMove != null && _requiredTarget)
@@ -156,6 +161,7 @@ namespace SpaceShip.Core
                     }
                 }
             }
+            onMoveBegin?.Invoke();
 
             _ieMove = bullet.StartCoroutine(IEMove());
         }

@@ -107,6 +107,11 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
 
     private IBulletTarget _lockTarget;
 
+
+    public void RaiseOnAttack()
+    {
+        RaiseOnAttack(transform.position);
+    }
     public void RaiseOnAttack(Vector3 pos)
     {
         OnAttack?.Invoke(pos);
