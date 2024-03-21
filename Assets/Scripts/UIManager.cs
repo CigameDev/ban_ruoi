@@ -46,16 +46,9 @@ public class UIManager : MonoBehaviour
 
 	private bool check = true;
 
-	public Transform trnPlayer;
-
-	private Vector3 posPlayer;
-
-	public GameObject goEffPlayer;
-
 	public Button btnShowVideo;
 
 	public GameObject hpEnemy;
-
 
 	[SerializeField] GameObject clearImage;
 
@@ -64,8 +57,6 @@ public class UIManager : MonoBehaviour
 	[SerializeField] GameObject cheatPanel;
 
 	[SerializeField] private LuckyWheelPanel luckyWheelPanel;
-
-	[SerializeField] Transform fakePlayer;
 
 	private bool isLuckyWheelOpening;
 
@@ -94,66 +85,57 @@ public class UIManager : MonoBehaviour
 		//admob.RequestInterstitial();
 
 		OnStartGame();
-    }
+	}
 
-
-	private void DefaultMain()
+	public void EffectWinMap()
 	{
-		mainPanel.SetActive(value: false);
-		goEffPlayer.SetActive(value: false);
-		trnPlayer.localPosition += new Vector3(0f, -1500f);	}
-
-	private void EffectChangeScene()
-	{
-        //goEffPlayer.SetActive(value: true);
-        //Transform target = trnTitle;
-        //Vector3 localPosition = trnTitle.localPosition;
-        //target.DOLocalMoveY(localPosition.y + 500f, 0.3f);
-        //Transform target2 = trnBtnOther;
-        //Vector3 localPosition2 = trnBtnOther.localPosition;
-        //target2.DOLocalMoveY(localPosition2.y - 800f, 0.3f);
-        //Transform target3 = trnBtnClassic;
-        //Vector3 localPosition3 = trnBtnClassic.localPosition;
-        //target3.DOLocalMoveX(localPosition3.x - 800f, 0.3f);
-        //Transform target4 = trnBtnFreeStyle;
-        //Vector3 localPosition4 = trnBtnFreeStyle.localPosition;
-        //target4.DOLocalMoveX(localPosition4.x + 800f, 0.3f);
-        //Transform target5 = trnPlayer;
-        //Vector3 localPosition5 = trnPlayer.localPosition;
-
-        //target5.DOLocalMoveY(localPosition5.y + 1500f, 3f).SetEase(Ease.InOutExpo).OnComplete(delegate
-        //{
-        //	Start1();
-        //	//SetScrollBG();
-        //	DefaultMain();
-        //});
-
-
-        Vector2 targetPos = player.transform.position;
+        MessageDispatcher.SendMessage(this, EventsMessages.CHANGE_SPEED_BG, GameConst.MAX_SPEED_BG, 0f);
+        Transform tfPlayer = player.transform;
+		float yTarget = tfPlayer.position.y -2f;
+        player.SetControllPlayer(false);
         Sequence sequence = DOTween.Sequence();
+        sequence.AppendInterval(1f);
+		sequence.Append(tfPlayer.DOMoveY(yTarget, 1f).SetEase(Ease.InOutExpo));
+        sequence.AppendInterval(0.5f);
+        sequence.Append(tfPlayer.DOMoveY(8f, 0.5f).SetEase(Ease.InOutQuad));
+        sequence.Join(tfPlayer.DOScale(1.2f, 0.5f));
+        sequence.AppendInterval(0.5f);
 
+
+        sequence.AppendCallback(() =>
+        {
+            ShowWinPanel();
+            MessageDispatcher.SendMessage(this, EventsMessages.CHANGE_SPEED_BG, 1f, 0.2f);
+        });
+        sequence.Play();
+
+    }
+    private void EffectChangeScene()
+	{
+		Transform tfPlayer = player.transform;
+		player.SetControllPlayer(false);
+
+        Sequence sequence = DOTween.Sequence();
         sequence.AppendInterval(1f);
 
-        sequence.Append(fakePlayer.DOMoveY(1f, 1f).SetEase(Ease.InOutExpo));
-        sequence.Join(fakePlayer.DOScale(2f, 1f).SetEase(Ease.InOutExpo));
+        sequence.Append(tfPlayer.DOMoveY(1f, 1f).SetEase(Ease.InOutExpo));
+        sequence.Join(tfPlayer.DOScale(2f, 1f));
 
-        sequence.Append(fakePlayer.DOMoveY(targetPos.y, 2f).SetEase(Ease.InOutExpo));
-        sequence.Join(fakePlayer.DOScale(1f, 2f).SetEase(Ease.InOutExpo));
+        sequence.Append(tfPlayer.DOMoveY(-3.27f, 2f).SetEase(Ease.InOutExpo));
+        sequence.Join(tfPlayer.DOScale(1f, 2f));
 
         sequence.AppendInterval(0.5f);
 
         sequence.AppendCallback(() =>
         {
             MessageDispatcher.SendMessage(this, EventsMessages.CHANGE_SPEED_BG, 1f, 0f);
-            Start1();
-            DefaultMain();
-            fakePlayer.gameObject.SetActive(false);
+			StartFight();
+            player.SetControllPlayer(true);
         });
 
         sequence.Play();
     }
-
-    private void Start1()
+    private void StartFight()
 	{
 
         Application.targetFrameRate = 999;
@@ -162,9 +144,10 @@ public class UIManager : MonoBehaviour
 		Time.timeScale = 1f;
 		genEnemy_Left.level = 0;
 		player.coin = 0;
-		genEnemy_Left.gameObject.SetActive(value: true);
 		player.OnStart();
-		if (PlayerPrefs.GetInt("Mode") == 0)
+        genEnemy_Left.gameObject.SetActive(value: true);
+
+        if (PlayerPrefs.GetInt("Mode") == 0)
 		{
 			bgLevel.SetActive(value: false);
 		}
@@ -174,12 +157,18 @@ public class UIManager : MonoBehaviour
 		}
 		playPanel.SetActive(value: true);
 		Manager.Instance.isEndGame = false;
-		mainPanel.SetActive(value: false);
+		//mainPanel.SetActive(value: false);
 		//optionPanel.SetActive(value: false);
 		if (GameServiceManager.Instance.isResumeGame) Invoke(nameof(ApplyResumeData), 1f);
 	}
+ 
+	private IEnumerator DelayEnableGenEnemy()
+	{
+		yield return new WaitForSeconds(1f);
+        genEnemy_Left.gameObject.SetActive(value: true);
+    }
 
-	public void OnStartGame()
+    public void OnStartGame()
 	{
 		Manager.isShowVideo = false;
 		if (check)
@@ -188,7 +177,7 @@ public class UIManager : MonoBehaviour
 		}
 		else
 		{
-			Start1();
+			StartFight();
 			check = true;
 		}
 	}
@@ -198,7 +187,7 @@ public class UIManager : MonoBehaviour
 		Manager.Instance.ApplyAbilities();
 	}
 
-
+	
 	//dang dung o inspector ,cho vao trong sau
 	public void OnPauseGame()
 	{
@@ -416,7 +405,7 @@ public class UIManager : MonoBehaviour
     }
     public void SetPlayerControll(bool enable)
     {
-		player.SetEnableControll(enable);
+		player.SetControllPlayer(enable);
     }
 
 	public void ShowHPEnemy(bool isShow)

@@ -584,7 +584,6 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
             }
         }
     }
-
     public void SetShield()
     {
         if (isShield)
@@ -804,7 +803,7 @@ public void OnHit(DamageCalculator.DamageResult damageResult)
         //UIManager.Instance.DeactiveCountDownMagnet();
     }
 
-    public void SetEnableControll(bool enable = true)
+    public void SetControllPlayer(bool enable = true)
     {
         canController = enable;
         SetShoot(enable);
