@@ -1,5 +1,6 @@
 using com.ootii.Messages;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -17,7 +18,7 @@ public class Scroll : MonoBehaviour
 
 	public Vector2 startOffset;
 
-	private float speedCoefficient = 20f;
+	private float speedCoefficient = 30f;
 
     private void Start()
 	{

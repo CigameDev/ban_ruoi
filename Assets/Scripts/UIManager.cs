@@ -132,13 +132,15 @@ public class UIManager : MonoBehaviour
         Vector2 targetPos = player.transform.position;
         Sequence sequence = DOTween.Sequence();
 
-        sequence.AppendInterval(0.5f);
+        sequence.AppendInterval(1f);
 
         sequence.Append(fakePlayer.DOMoveY(1f, 1f).SetEase(Ease.InOutExpo));
-        sequence.Join(fakePlayer.DOScale(1.5f, 1f).SetEase(Ease.InOutExpo));
+        sequence.Join(fakePlayer.DOScale(2f, 1f).SetEase(Ease.InOutExpo));
 
         sequence.Append(fakePlayer.DOMoveY(targetPos.y, 2f).SetEase(Ease.InOutExpo));
         sequence.Join(fakePlayer.DOScale(1f, 2f).SetEase(Ease.InOutExpo));
+
+        sequence.AppendInterval(0.5f);
 
         sequence.AppendCallback(() =>
         {

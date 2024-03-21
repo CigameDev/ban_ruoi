@@ -11,7 +11,7 @@ public class MoveMeteor : MonoBehaviour
     private float posX;
     [SerializeField]
     private bool isRight;
-    private float speedCoefficient = 20f;
+    private float speedCoefficient = 30f;
 
     private void Awake()
     {
