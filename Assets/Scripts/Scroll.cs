@@ -19,7 +19,7 @@ public class Scroll : MonoBehaviour
 
 	public Vector2 startOffset;
 
-	private float dashSpeed = GameConst.MAX_SPEED_BG;
+	private float dashSpeed = 1f;
 
     private void Start()
 	{

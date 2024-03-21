@@ -1,6 +1,7 @@
 using com.ootii.Messages;
 using DG.Tweening;
 using Game02ToolEditor;
+using SpaceShip.Data;
 using System.Collections;
 using System.Runtime.CompilerServices;
 using UnityEngine;
@@ -131,6 +132,16 @@ public class UIManager : MonoBehaviour
             MessageDispatcher.SendMessage(this, EventsMessages.CHANGE_SPEED_BG, 1f, 0f);
 			StartFight();
             player.SetControllPlayer(true);
+			//neu true thi thoi,neu false thi show ability ra
+			//if(DataManager.Instance.IsHasLastSaved())
+			//{
+   //             player.SetControllPlayer(true);
+			//	StartFight();
+   //         }
+   //         else
+			//{
+			//	//Show ability,chon xong ability moi stat fight
+			//}	
         });
 
         sequence.Play();
@@ -162,11 +173,7 @@ public class UIManager : MonoBehaviour
 		if (GameServiceManager.Instance.isResumeGame) Invoke(nameof(ApplyResumeData), 1f);
 	}
  
-	private IEnumerator DelayEnableGenEnemy()
-	{
-		yield return new WaitForSeconds(1f);
-        genEnemy_Left.gameObject.SetActive(value: true);
-    }
+	
 
     public void OnStartGame()
 	{
