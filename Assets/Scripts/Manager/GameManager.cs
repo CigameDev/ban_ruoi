@@ -35,7 +35,6 @@ public class GameManager : MonoBehaviour
         }    
         cam = Camera.main;
 
-        //mapPlay = GameDatabase.Instance.dataPlayer.Value.mapCurrent;
         mapPlay = DataManager.Instance.map.mapCurrent;
         int amountBG = listBGSO.listBackGround.Count;
 

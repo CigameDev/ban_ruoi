@@ -20,6 +20,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
     [SerializeField] TMP_Text txtClock;
     [SerializeField] TextMeshProUGUI waveText;
     [SerializeField] Button cheatButton;
+    [SerializeField] GameObject sliderGroup;
 
     [Header("Gold UI")]
     public TMP_Text txtGold;
@@ -96,17 +97,27 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         waveText.text = $"{currentWave}/{totalWave}";
         MessageDispatcher.AddListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
         MessageDispatcher.AddListener(EventsMessages.PLAY_WAVE_START, OnStartWave);
-        
+        MessageDispatcher.AddListener(EventsMessages.SHOW_EXP_SLIDER, OnShowExpSlider);
+
         MMEventManager.AddListener<DropCoinValue>(this);
         MMEventManager.AddListener<LevelUpValue>(this);
         txtGold.text = _goldValue.ToString();
+
+
+    }
+
+    private void OnShowExpSlider(IMessage rMessage)
+    {
+        bool isShow = (bool)rMessage.Data;
+        sliderGroup.SetActive(isShow);
     }
 
     private void OnDisable()
     {
         MessageDispatcher.RemoveListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
         MessageDispatcher.RemoveListener(EventsMessages.PLAY_WAVE_START, OnStartWave);
-        
+        MessageDispatcher.RemoveListener(EventsMessages.SHOW_EXP_SLIDER, OnShowExpSlider);
+
         MMEventManager.RemoveListener<DropCoinValue>(this);
         MMEventManager.RemoveListener<LevelUpValue>(this);
     }
@@ -246,6 +257,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
                 if (!levelUp)
                 {
                     MessageDispatcher.SendMessage(this, EventsMessages.PLAY_WAVE_START, true, 0f);
+                    MessageDispatcher.SendMessage(this, EventsMessages.SHOW_EXP_SLIDER, false, 1f);
                     return;
                 }
                 cardPanel.Show();

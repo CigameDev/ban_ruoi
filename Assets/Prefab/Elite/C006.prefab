@@ -4706,7 +4706,7 @@ ParticleSystemRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1046660755
-  m_SortingLayer: 3
+  m_SortingLayer: -3
   m_SortingOrder: 0
   m_RenderMode: 0
   m_MeshDistribution: 0
@@ -14636,6 +14636,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c387986fb89619b9d53a1eae6af9326, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isTest: 0
   mainBullet: {fileID: 0}
   allowRecycle: 1
   dmgMultiply: 1
@@ -14647,8 +14648,20 @@ MonoBehaviour:
   isDamageOverTime: 0
   dotDamageDelay: 0.5
   singleTarget: 0
+  useFrameDamage: 0
+  numberFrameDamage: 3
+  frameDamageWhenEnable: 1
+  recycleFrameDamageDone: 0
+  damageOnExit: 0
   trail: {fileID: 0}
   trails: []
+  bulletMoveCtrl:
+    rid: -2
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!1 &2169053302932306782
 GameObject:
   m_ObjectHideFlags: 0
@@ -14712,18 +14725,6 @@ MeshRenderer:
   m_RendererPriority: 0
   m_Materials:
   - {fileID: 2100000, guid: 95b2333556b5f7244ada609444ab702b, type: 2}
-  - {fileID: 2100000, guid: ab648f0a0a66b1345b2018badc71f317, type: 2}
-  - {fileID: 2100000, guid: 95b2333556b5f7244ada609444ab702b, type: 2}
-  - {fileID: 2100000, guid: ab648f0a0a66b1345b2018badc71f317, type: 2}
-  - {fileID: 2100000, guid: 95b2333556b5f7244ada609444ab702b, type: 2}
-  - {fileID: 2100000, guid: ab648f0a0a66b1345b2018badc71f317, type: 2}
-  - {fileID: 2100000, guid: 95b2333556b5f7244ada609444ab702b, type: 2}
-  - {fileID: 2100000, guid: ab648f0a0a66b1345b2018badc71f317, type: 2}
-  - {fileID: 2100000, guid: 95b2333556b5f7244ada609444ab702b, type: 2}
-  - {fileID: 2100000, guid: ab648f0a0a66b1345b2018badc71f317, type: 2}
-  - {fileID: 2100000, guid: 95b2333556b5f7244ada609444ab702b, type: 2}
-  - {fileID: 2100000, guid: ab648f0a0a66b1345b2018badc71f317, type: 2}
-  - {fileID: 2100000, guid: 95b2333556b5f7244ada609444ab702b, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -14742,7 +14743,7 @@ MeshRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 510796049
-  m_SortingLayer: 4
+  m_SortingLayer: -1
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!114 &3671003999322118861
@@ -29397,7 +29398,7 @@ ParticleSystemRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1046660755
-  m_SortingLayer: 3
+  m_SortingLayer: -3
   m_SortingOrder: 0
   m_RenderMode: 1
   m_MeshDistribution: 0
@@ -34317,7 +34318,7 @@ MeshRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 510796049
-  m_SortingLayer: 4
+  m_SortingLayer: -1
   m_SortingOrder: 1
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &6027847350185243394
@@ -34330,7 +34331,7 @@ MeshFilter:
   m_Mesh: {fileID: 0}
 --- !u!95 &6027847350185243517
 Animator:
-  serializedVersion: 4
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -34347,7 +34348,8 @@ Animator:
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &6027847350185243516
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -34529,7 +34531,6 @@ MonoBehaviour:
   index: 0
   countCoin: 1
   coin: {fileID: 1790484075533382412, guid: 89e80b64ce0143748765648bc3e54048, type: 3}
-  explosion: {fileID: 1790484075533382453, guid: 499094764a0c4e77a25070445f18ecbc, type: 3}
   explosionBulletPlayer: {fileID: 1790484075533382527, guid: 554a715d58c948a687bde159e738e1a9, type: 3}
   shooter: {fileID: 1790484075533382548, guid: 2750ed87f32c4d742a6f7d02b9e518b8, type: 3}
   listPath: []
@@ -34632,6 +34633,7 @@ MonoBehaviour:
     stats: {fileID: 0}
     enemyType: 0
     enemyRank: 0
+  centerBody: {fileID: 0}
 --- !u!58 &6027847350399877345
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -34685,8 +34687,9 @@ MonoBehaviour:
   isEliteEnemy: 1
   powerVfx: {fileID: 0}
   boxShootSkill13_MB002: {fileID: 0}
-  warningAttackElite: {fileID: 0}
-  sparkVfxElite: {fileID: 0}
+  warningAttackElites: []
+  sparkVfxElite:
+  - {fileID: 0}
 --- !u!50 &-946947417415682010
 Rigidbody2D:
   serializedVersion: 4
@@ -34821,6 +34824,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   statSettings: {fileID: 11400000, guid: 87dc4113a4b976347891863370481a76, type: 2}
+  raiseEventEndLife: 1
   alignment:
     unityObjectReference: {fileID: 0}
 --- !u!114 &6307150134828376361
@@ -34882,6 +34886,7 @@ MonoBehaviour:
   healthManager: {fileID: 5402194162373872839}
   charStats: {fileID: 2112418542625661887}
   damageEffectManager: {fileID: 6565801105251571586}
+  effectReceiver: {fileID: 0}
 --- !u!114 &3121418560585840340
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -34897,7 +34902,7 @@ MonoBehaviour:
   enemyTransform: {fileID: 6027847350399877350}
   characterEvents: {fileID: 5954021798098308094}
   damageEffectManager: {fileID: 6565801105251571586}
-  enemyVfxSO: {fileID: 11400000, guid: c1384a6d7d937044ca08923ad2c3f740, type: 2}
+  enemyVfxSO: {fileID: 11400000, guid: 5e2733f48badcab44adb17b4007aeba2, type: 2}
   objectPool: {fileID: 0}
 --- !u!1 &6369395537556020548
 GameObject:
@@ -44667,7 +44672,7 @@ ParticleSystemRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1046660755
-  m_SortingLayer: 3
+  m_SortingLayer: -3
   m_SortingOrder: 0
   m_RenderMode: 0
   m_MeshDistribution: 0

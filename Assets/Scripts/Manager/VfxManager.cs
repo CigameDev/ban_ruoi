@@ -7,9 +7,9 @@ public class VfxManager : MonoBehaviour
     public static VfxManager instance;
 
     [SerializeField] private GameObject abilityVfx;
-    [SerializeField] private GameObject explosionVfx;
     [SerializeField] private GameObject explosionBulletPlayerVfx;
     [SerializeField] private GameObject spineMB2Psywave;//Spine song nao
+    [SerializeField] private GameObject powerupVfx;
 
     [SerializeField] private GameObject vfxCrit;
     [SerializeField] private GameObject vfxCorrosive;
@@ -17,6 +17,8 @@ public class VfxManager : MonoBehaviour
     [SerializeField] private GameObject vfxFrozen;
     [SerializeField] private GameObject shield;
     [SerializeField] Transform objectPool;
+
+
 
     private void Awake()
     {
@@ -36,10 +38,6 @@ public class VfxManager : MonoBehaviour
         abilityVfx.Spawn(objectPool, spawnPos);
     }    
 
-    public void SpawnExplosionVfx(Vector2 position)
-    {
-        explosionVfx.Spawn(objectPool, position);
-    }
 
     public void SpawnExplosionBulletPlayer(Vector2 position)
     {
@@ -79,5 +77,15 @@ public class VfxManager : MonoBehaviour
     public GameObject SpawnShield(Transform transform,Vector3 vector3)
     {
         return shield.Spawn(transform, vector3);
+    }    
+
+    public void SpawnPowerUpVfx(Vector3 position)
+    {
+        if(powerupVfx ==null)
+        {
+            Debug.LogError("PowerUpVfx null ");
+            return;
+        }    
+        powerupVfx.Spawn(objectPool, position);
     }    
 }

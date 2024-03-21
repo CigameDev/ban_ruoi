@@ -10,10 +10,10 @@ namespace SpaceShip.Data
 	{
 		public static DataManager Instance {  get; private set; }
 
-		public DataSetting settting;
-		public DataMap map;
-		public DataCurrency currency;
-		public DataTalentTree talentTree;
+		public DataSetting settting { get; set; }
+		public DataSaveMap map { get; set; }
+		public DataCurrency currency {  get; set; }
+		public DataTalentTree talentTree {  get; set; }
 
 		[SerializeField] private PlayerDataVariable data;
 
@@ -53,7 +53,7 @@ namespace SpaceShip.Data
 			map = data.Value.dataMap;
 			if(map == null)
 			{
-				map= new DataMap();
+				map= new DataSaveMap();
 				data.Value.dataMap = map;
 			}
 		}	
@@ -89,6 +89,10 @@ namespace SpaceShip.Data
 			SaveData();
         }
 
+		public bool IsHasLastSaved()
+		{
+			return data.Value.IsHasLastSaved();
+		}	
     }
 
     [System.Serializable]
@@ -103,7 +107,7 @@ namespace SpaceShip.Data
     }
 
     [System.Serializable]
-    public class DataMap
+    public class DataSaveMap
 	{
         public int wavePassed = 0;
         public int mapCurrent = 1;

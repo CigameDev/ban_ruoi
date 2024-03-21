@@ -110,7 +110,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         Load();
         GameServiceManager.Instance.isPlaying = true;
         StartCoroutine("LoadData");
-		StartCoroutine(LoadTalent());
+        StartCoroutine(LoadTalent());
         StartCoroutine("ApplySettings");
         Input.multiTouchEnabled = false;
         AudioListener.volume = PlayerPrefs.GetFloat("Audio");
@@ -248,7 +248,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         double max = 1f;
         double min = 0f;
         double randomNumber = rand.NextDouble() * (max - min) + min;
-        List<int> pool;
+        List<int> pool = new();
         if (randomNumber < numberLimitRandomAtkAbi)
         {
             //random ra attack
@@ -308,17 +308,11 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
             else if (countIDCaChe == 1)//neu bo nho dem co 1 phan tu va chinh la -1 => phan tu truoc do la special => tiep tuc lay ra cai special con lai,tiep tuc add -1 vao de danh dau
             {
                 idsCache.Add(-1);
-                if (idsCache[0] == -1)
-                {
-                    return idSpecial[1];
-                }
-                else
-                {
-                    return idSpecial[0];
-                }
+                return idSpecial[1];
             }
             else
             {
+                idsCache.Add(-1);
                 return idSpecial[1];
             }
         }
@@ -845,17 +839,17 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
 
 	private IEnumerator LoadTalent()
 	{
-		yield return new WaitUntil(() => PlaneController.Instance != null);
-		foreach (var slot in playerDataVariable.Value.inventory.GetItems<TalentItem>())
-		{
-			var item = slot.GetItem();
-			foreach (var useItem in item.useItemControllers)
-			{
-				var useCtrl = useItem.Clone();
-				useCtrl.Init(useItem.GetFindOwner()?.GetOwner(),slot.GetItem(),slot);
-			}
-		}
-	}
+        yield return new WaitUntil(() => PlaneController.Instance != null);
+        foreach (var slot in playerDataVariable.Value.inventory.GetItems<TalentItem>())
+        {
+            var item = slot.GetItem();
+            foreach (var useItem in item.useItemControllers)
+            {
+                var useCtrl = useItem.Clone();
+                useCtrl.Init(useItem.GetFindOwner()?.GetOwner(), slot.GetItem(), slot);
+            }
+        }
+    }
 
     private void Save()
     {
