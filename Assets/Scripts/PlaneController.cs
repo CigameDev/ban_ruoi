@@ -150,7 +150,7 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
 
     private void Start()
     {
-        StartCoroutine("ApplySettings");
+        StartCoroutine(ApplySettings());
 		UpdatePlayZone();
         genEnemy = GameObject.FindGameObjectWithTag("GenEnemy");
         //UpdateAtkPartern(PlaneAttackPartern.Twist);
@@ -472,7 +472,7 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
 
     public void AddHP()
     {
-        hPPlaneManager.Show();
+        //hPPlaneManager.Show();
         preHP = HPmax;
         hPPlaneManager.SetValueHealthBar(1f);
     }
@@ -584,7 +584,6 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
             }
         }
     }
-
     public void SetShield()
     {
         if (isShield)
@@ -632,7 +631,7 @@ public void OnHit(DamageCalculator.DamageResult damageResult)
 		{
 			anim.SetTrigger("isDamage");
 			base.gameObject.GetComponent<ShakeCamera>().Shake(0.1f, 0.1f);
-            hPPlaneManager.Show();
+            //hPPlaneManager.Show();
 			hPPlaneManager.SetValueHealthBar(healthManager.configuration.currentHealth / healthManager.configuration.maxHealth);
 
 			Manager.Instance.saveData.hp = healthManager.configuration.currentHealth;
@@ -699,7 +698,7 @@ public void OnHit(DamageCalculator.DamageResult damageResult)
                 laser.SetActive(value: false);
             }
             bulletSpread.SetActive(value: false);
-            hPPlaneManager.Show();
+            //hPPlaneManager.Show();
             hPPlaneManager.SetValueHealthBar(1f);
 			Manager.Instance.saveData.hp = healthManager.configuration.currentHealth;
         }
@@ -707,23 +706,13 @@ public void OnHit(DamageCalculator.DamageResult damageResult)
 
     public void OnStart()
     {
-        base.gameObject.SetActive(value: true);
-        base.transform.position = pointBornPlayer.position;
+        hPPlaneManager.Show();
         GameServiceManager.Instance.StartCoroutine(CorouStart());
     }
 
     private IEnumerator CorouStart()
     {
-		yield return new WaitUntil(()=> _isLoadSettingsDone);
-
-        /*if (PlayerPrefs.GetInt("Mode") == 0)
-        {
-            HPmax = 10f;
-        }
-        else
-        {
-            HPmax = 1f;
-        }*/
+        yield return new WaitUntil(() => _isLoadSettingsDone);
         preHP = HPmax;
         lv = 1;
         isAim = false;
@@ -747,7 +736,7 @@ public void OnHit(DamageCalculator.DamageResult damageResult)
 		{
 			Manager.Instance.saveData.hp = healthManager.configuration.currentHealth;
 		}
-        hPPlaneManager.Show();
+        //hPPlaneManager.Show();
 		hPPlaneManager.SetValueHealthBar(healthManager.configuration.currentHealth / healthManager.configuration.maxHealth);
     }
 
@@ -804,7 +793,7 @@ public void OnHit(DamageCalculator.DamageResult damageResult)
         //UIManager.Instance.DeactiveCountDownMagnet();
     }
 
-    public void SetEnableControll(bool enable = true)
+    public void SetControllPlayer(bool enable = true)
     {
         canController = enable;
         SetShoot(enable);
@@ -894,7 +883,7 @@ public void OnHit(DamageCalculator.DamageResult damageResult)
     private void PlaneHpChange(HealthChangeInfo obj)
     {
         if (obj.oldHealth > obj.newHealth) return; // recover only
-        hPPlaneManager.Show();
+        //hPPlaneManager.Show();
         hPPlaneManager.SetValueHealthBar(healthManager.configuration.currentHealth / healthManager.configuration.maxHealth);
         Manager.Instance.saveData.hp = healthManager.configuration.currentHealth;
     }
@@ -919,7 +908,6 @@ public void OnHit(DamageCalculator.DamageResult damageResult)
                 ubhShotCtrl._ShotList[0]._AfterDelay = atkParternSettings.fireRateNormal;
             }
         }
-
         _isLoadSettingsDone = true;
     }
 

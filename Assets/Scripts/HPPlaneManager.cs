@@ -18,12 +18,12 @@ public class HPPlaneManager : MonoBehaviour
     }
     private void OnEnable()
     {
-        if(coroutine != null)
-        {
-            StopCoroutine(coroutine);
-            coroutine = null;
-        }
-        coroutine = StartCoroutine(IEHide());
+        //if(coroutine != null)
+        //{
+        //    StopCoroutine(coroutine);
+        //    coroutine = null;
+        //}
+        //coroutine = StartCoroutine(IEHide());
     }
 
     private void OnStart()
