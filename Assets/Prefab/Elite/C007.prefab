@@ -580,7 +580,7 @@ MeshRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 510796049
-  m_SortingLayer: 4
+  m_SortingLayer: -1
   m_SortingOrder: 1
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &6027847350185243394
@@ -593,7 +593,7 @@ MeshFilter:
   m_Mesh: {fileID: 0}
 --- !u!95 &6027847350185243517
 Animator:
-  serializedVersion: 4
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -610,7 +610,8 @@ Animator:
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &6027847350185243516
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -747,7 +748,6 @@ MonoBehaviour:
   index: 0
   countCoin: 1
   coin: {fileID: 1790484075533382412, guid: 89e80b64ce0143748765648bc3e54048, type: 3}
-  explosion: {fileID: 1790484075533382453, guid: 499094764a0c4e77a25070445f18ecbc, type: 3}
   explosionBulletPlayer: {fileID: 1790484075533382527, guid: 554a715d58c948a687bde159e738e1a9, type: 3}
   shooter: {fileID: 1790484075533382548, guid: 2750ed87f32c4d742a6f7d02b9e518b8, type: 3}
   listPath: []
@@ -850,7 +850,6 @@ MonoBehaviour:
     stats: {fileID: 0}
     enemyType: 0
     enemyRank: 0
-  isShielder: 1
   centerBody: {fileID: 0}
 --- !u!58 &6027847350399877345
 CircleCollider2D:
@@ -970,7 +969,7 @@ MonoBehaviour:
   isEliteEnemy: 1
   powerVfx: {fileID: 0}
   boxShootSkill13_MB002: {fileID: 0}
-  warningAttackElite: {fileID: 0}
+  warningAttackElites: []
   sparkVfxElite: []
 --- !u!50 &-1670214700027689784
 Rigidbody2D:
@@ -1067,7 +1066,7 @@ MonoBehaviour:
   enemyTransform: {fileID: 6027847350399877350}
   characterEvents: {fileID: 6627373737129162447}
   damageEffectManager: {fileID: -6212243652836088115}
-  enemyVfxSO: {fileID: 11400000, guid: d7b75615ef9850049a470f457e26ae6d, type: 2}
+  enemyVfxSO: {fileID: 11400000, guid: 5e2733f48badcab44adb17b4007aeba2, type: 2}
   objectPool: {fileID: 0}
 --- !u!114 &-6778785664047269303
 MonoBehaviour:
@@ -1152,7 +1151,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20266dde23c23fd4bb8ae8120273f944, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  lines: []
+  damageReduceModifier:
+    statType: 0
+    Value: 0
+    Type: 0
   linkedEnemyCount: 1
+  linePrefab: {fileID: 0}
 --- !u!114 &9178340217726785083
 MonoBehaviour:
   m_ObjectHideFlags: 0
