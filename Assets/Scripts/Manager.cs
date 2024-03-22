@@ -110,7 +110,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         Load();
         GameServiceManager.Instance.isPlaying = true;
         StartCoroutine("LoadData");
-		StartCoroutine(LoadTalent());
+        StartCoroutine(LoadTalent());
         StartCoroutine("ApplySettings");
         Input.multiTouchEnabled = false;
         AudioListener.volume = PlayerPrefs.GetFloat("Audio");
@@ -839,17 +839,17 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
 
 	private IEnumerator LoadTalent()
 	{
-		yield return new WaitUntil(() => PlaneController.Instance != null);
-		foreach (var slot in playerDataVariable.Value.inventory.GetItems<TalentItem>())
-		{
-			var item = slot.GetItem();
-			foreach (var useItem in item.useItemControllers)
-			{
-				var useCtrl = useItem.Clone();
-				useCtrl.Init(useItem.GetFindOwner()?.GetOwner(),slot.GetItem(),slot);
-			}
-		}
-	}
+        yield return new WaitUntil(() => PlaneController.Instance != null);
+        foreach (var slot in playerDataVariable.Value.inventory.GetItems<TalentItem>())
+        {
+            var item = slot.GetItem();
+            foreach (var useItem in item.useItemControllers)
+            {
+                var useCtrl = useItem.Clone();
+                useCtrl.Init(useItem.GetFindOwner()?.GetOwner(), slot.GetItem(), slot);
+            }
+        }
+    }
 
     private void Save()
     {

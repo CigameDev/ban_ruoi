@@ -882,7 +882,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 	
 	private void ToPosition(List<FormationInWave> formations, int i = 0)
 	{
-		characterStats.RemoveBuff(damageReduceModifier);
+		
 		isAppearing = false;
 		DOTween.To(() => doPathTween.timeScale, x => doPathTween.timeScale = x, 1f, 0);
 		var formation = formations[i];
@@ -1145,6 +1145,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 	private void EnemyIdle()
     {
 		ChangeState(idleState);
+		StartCoroutine(DelayRemoveReduceDamage());
 		localPosOrigin = transform.localPosition;
 		base.transform.DOLocalRotate(new Vector3(0, 0, 0), 0);
 		if (tree != null)
@@ -1153,6 +1154,14 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 			canMove.SetValue(true);
 	    }
 	}
+	IEnumerator DelayRemoveReduceDamage()
+    {
+		yield return new WaitForSeconds(1f);
+		if(damageReduceModifier!=null)
+        {
+			characterStats.RemoveBuff(damageReduceModifier);
+		}
+    }
 
 	private IEnumerator IEAfterDestroy(float time)
 	{
@@ -1476,7 +1485,9 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 	}
 	public Vector3 GetCenter()
 	{
-		return CenterBody.position + transform.up * GetCollider().bounds.size.y/2f; //skeleton animation pivot at bottom center
+		return CenterBody.position + transform.up * 
+			(isBoss?
+			GetCollider().bounds.size.y/2f : 0f); //if boss, center should 1/2 height from bottom, skeleton animation pivot at bottom center
 	}
 }
 

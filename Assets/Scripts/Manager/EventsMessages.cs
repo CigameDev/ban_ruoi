@@ -44,4 +44,5 @@ public static class EventsMessages
 
     public static string LUCKY_WHEEL_CLAIM_REWARD = "LUCKY_WHEEL_CLAIM_REWARD";
     public static string SHOW_EXP_SLIDER = "Show_Exp_Slider";
+    public static string CHANGE_SPEED_BG = "Change_Speed_BG";
 }

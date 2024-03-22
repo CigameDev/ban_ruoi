@@ -231,6 +231,21 @@ public sealed class ObjectPool : MonoBehaviour
         return Spawn(prefab.gameObject, null, Vector3.zero, Quaternion.identity).GetComponent<T>();
     }
 
+    public static bool IsObjectInPool(GameObject prefab)
+    {
+        return instance.pooledObjects.ContainsKey(prefab);
+    }
+
+    public static bool PoolObjectIfNotInPool(GameObject prefab,int poolSize = 5)
+    {
+        if (!IsObjectInPool(prefab))
+        {
+            CreatePool(prefab, poolSize);
+            return true;
+        }
+
+        return false;
+    }
     public static GameObject Spawn(GameObject prefab, Transform parent, Vector3 position, Quaternion rotation)
     {
         if (instance.pooledObjects.TryGetValue(prefab, out List<GameObject> value))

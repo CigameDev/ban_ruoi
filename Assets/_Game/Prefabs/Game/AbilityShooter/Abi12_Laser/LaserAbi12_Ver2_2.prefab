@@ -121,6 +121,7 @@ MonoBehaviour:
   DebugActive: 0
   FeedbacksList:
   - rid: 6567690178924118016
+  - rid: 220896784166158484
   AllowPlayWhenOwnerNotActive: 0
   KeepPlayModeChanges: 0
   PerformanceMode: 0
@@ -129,6 +130,78 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
+    - rid: 220896784166158484
+      type: {class: MMF_DebugLog, ns: MoreMountains.Feedbacks, asm: MoreMountains.Feedbacks.MMTools}
+      data:
+        Active: 1
+        UniqueID: 632774301
+        Label: Log
+        ChannelMode: 0
+        Channel: 0
+        MMChannelDefinition: {fileID: 0}
+        Chance: 100
+        DisplayColor: {r: 0, g: 0, b: 0, a: 1}
+        Timing:
+          TimescaleMode: 0
+          ExcludeFromHoldingPauses: 0
+          ContributeToTotalDuration: 1
+          InitialDelay: 0
+          CooldownDuration: 0
+          InterruptsOnStop: 1
+          NumberOfRepeats: 0
+          RepeatForever: 0
+          DelayBetweenRepeats: 1
+          MMFeedbacksDirectionCondition: 0
+          PlayDirection: 0
+          ConstantIntensity: 0
+          UseIntensityInterval: 0
+          IntensityIntervalMin: 0
+          IntensityIntervalMax: 0
+          Sequence: {fileID: 0}
+          TrackID: 0
+          Quantized: 0
+          TargetBPM: 120
+        AutomatedTargetAcquisition:
+          Mode: 0
+          ChildIndex: 0
+        RandomizeOutput: 0
+        RandomMultiplier: {x: 0.8, y: 1}
+        RandomizeDuration: 0
+        RandomDurationMultiplier: {x: 0.5, y: 2}
+        UseRange: 0
+        RangeDistance: 5
+        UseRangeFalloff: 0
+        RangeFalloff:
+          serializedVersion: 2
+          m_Curve:
+          - serializedVersion: 3
+            time: 0
+            value: 1
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          - serializedVersion: 3
+            time: 1
+            value: 0
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        RemapRangeFalloff: {x: 0, y: 1}
+        Owner: {fileID: 4327678903482176625}
+        DebugActive: 0
+        DebugLogMode: 0
+        DebugMessage: laser start
+        DebugColor: {r: 0, g: 1, b: 1, a: 1}
+        DisplayFrameCount: 1
     - rid: 6567690178924118016
       type: {class: MMF_Events, ns: MoreMountains.Feedbacks, asm: MoreMountains.Feedbacks}
       data:
@@ -448,6 +521,7 @@ MonoBehaviour:
   DebugActive: 0
   FeedbacksList:
   - rid: 6567690178924118016
+  - rid: 220896784166158485
   AllowPlayWhenOwnerNotActive: 0
   KeepPlayModeChanges: 0
   PerformanceMode: 0
@@ -456,6 +530,78 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
+    - rid: 220896784166158485
+      type: {class: MMF_DebugLog, ns: MoreMountains.Feedbacks, asm: MoreMountains.Feedbacks.MMTools}
+      data:
+        Active: 1
+        UniqueID: 1674159420
+        Label: Log
+        ChannelMode: 0
+        Channel: 0
+        MMChannelDefinition: {fileID: 0}
+        Chance: 100
+        DisplayColor: {r: 0, g: 0, b: 0, a: 1}
+        Timing:
+          TimescaleMode: 0
+          ExcludeFromHoldingPauses: 0
+          ContributeToTotalDuration: 1
+          InitialDelay: 0
+          CooldownDuration: 0
+          InterruptsOnStop: 1
+          NumberOfRepeats: 0
+          RepeatForever: 0
+          DelayBetweenRepeats: 1
+          MMFeedbacksDirectionCondition: 0
+          PlayDirection: 0
+          ConstantIntensity: 0
+          UseIntensityInterval: 0
+          IntensityIntervalMin: 0
+          IntensityIntervalMax: 0
+          Sequence: {fileID: 0}
+          TrackID: 0
+          Quantized: 0
+          TargetBPM: 120
+        AutomatedTargetAcquisition:
+          Mode: 0
+          ChildIndex: 0
+        RandomizeOutput: 0
+        RandomMultiplier: {x: 0.8, y: 1}
+        RandomizeDuration: 0
+        RandomDurationMultiplier: {x: 0.5, y: 2}
+        UseRange: 0
+        RangeDistance: 5
+        UseRangeFalloff: 0
+        RangeFalloff:
+          serializedVersion: 2
+          m_Curve:
+          - serializedVersion: 3
+            time: 0
+            value: 1
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          - serializedVersion: 3
+            time: 1
+            value: 0
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        RemapRangeFalloff: {x: 0, y: 1}
+        Owner: {fileID: 4074031956474952626}
+        DebugActive: 0
+        DebugLogMode: 0
+        DebugMessage: laser arrived
+        DebugColor: {r: 0, g: 1, b: 1, a: 1}
+        DisplayFrameCount: 1
     - rid: 6567690178924118016
       type: {class: MMF_Events, ns: MoreMountains.Feedbacks, asm: MoreMountains.Feedbacks}
       data:
@@ -697,7 +843,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -1361175411
-  m_SortingLayer: 10
+  m_SortingLayer: 6
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: db6ab3793c964d84abe6cefb9d3cdfdb, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -827,7 +973,7 @@ MeshRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -1361175411
-  m_SortingLayer: 10
+  m_SortingLayer: 6
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!114 &1943236273461966347
@@ -1605,7 +1751,7 @@ LineRenderer:
   m_Loop: 0
 --- !u!95 &7804465428615090807
 Animator:
-  serializedVersion: 4
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -1622,7 +1768,8 @@ Animator:
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &600296179382730168
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1635,6 +1782,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c387986fb89619b9d53a1eae6af9326, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isTest: 1
   mainBullet: {fileID: 0}
   allowRecycle: 1
   dmgMultiply: 1
@@ -1646,6 +1794,11 @@ MonoBehaviour:
   isDamageOverTime: 0
   dotDamageDelay: 0.5
   singleTarget: 0
+  useFrameDamage: 0
+  numberFrameDamage: 3
+  frameDamageWhenEnable: 1
+  recycleFrameDamageDone: 0
+  damageOnExit: 0
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
@@ -1656,6 +1809,7 @@ MonoBehaviour:
     - rid: 6567690179441852416
       type: {class: BulletMoveToLocalShot, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
+        bullet: {fileID: 0}
         timeStay: 0.3
 --- !u!114 &748253279968966394
 MonoBehaviour:
@@ -1673,6 +1827,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   fbStartTravel: {fileID: 4327678903482176625}
+  fbMoveBegin: {fileID: 0}
   fbArrived: {fileID: 4074031956474952626}
   fbOnDeath: {fileID: 0}
   fbOnAttack: {fileID: 0}
@@ -4482,6 +4637,7 @@ GameObject:
   - component: {fileID: 4067601230817514157}
   - component: {fileID: 7968182872780335300}
   - component: {fileID: 4807020664082619175}
+  - component: {fileID: 5320626238362672051}
   m_Layer: 0
   m_Name: Damage
   m_TagString: PlayerBullet
@@ -4543,6 +4699,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bullet: {fileID: 600296179382730168}
+  damageAgent: {fileID: 0}
+--- !u!114 &5320626238362672051
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8130573605173326535}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16fc50aca701c804899dd5b638b61ca7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &8251091804719131040
 GameObject:
   m_ObjectHideFlags: 0

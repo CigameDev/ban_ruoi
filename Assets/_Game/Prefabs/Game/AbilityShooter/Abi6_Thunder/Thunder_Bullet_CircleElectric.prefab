@@ -3433,6 +3433,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bullet: {fileID: 0}
+  damageAgent: {fileID: 0}
 --- !u!1 &2171521748975691494
 GameObject:
   m_ObjectHideFlags: 0
@@ -3717,6 +3718,9 @@ MonoBehaviour:
         prefab: {fileID: 1790484075533382400, guid: dfbddf84092deb64da25db1fe37f5f76, type: 3}
         parent: {fileID: 0}
         isLocal: 0
+        refScale: {fileID: 0}
+        refRotation: {fileID: 0}
+        inheritBullet: {fileID: 0}
 --- !u!1 &3061076124156482869
 GameObject:
   m_ObjectHideFlags: 0
@@ -6674,7 +6678,7 @@ ParticleSystemRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -1361175411
-  m_SortingLayer: 10
+  m_SortingLayer: 6
   m_SortingOrder: 0
   m_RenderMode: 0
   m_MeshDistribution: 0
@@ -31410,7 +31414,7 @@ ParticleSystemRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -1361175411
-  m_SortingLayer: 10
+  m_SortingLayer: 6
   m_SortingOrder: 0
   m_RenderMode: 0
   m_MeshDistribution: 0
@@ -31746,6 +31750,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c387986fb89619b9d53a1eae6af9326, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isTest: 0
   mainBullet: {fileID: 2569755391617159727}
   allowRecycle: 1
   dmgMultiply: 1
@@ -31757,6 +31762,11 @@ MonoBehaviour:
   isDamageOverTime: 1
   dotDamageDelay: 0.5
   singleTarget: 0
+  useFrameDamage: 0
+  numberFrameDamage: 3
+  frameDamageWhenEnable: 1
+  recycleFrameDamageDone: 0
+  damageOnExit: 0
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
@@ -57303,6 +57313,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c387986fb89619b9d53a1eae6af9326, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isTest: 0
   mainBullet: {fileID: 0}
   allowRecycle: 1
   dmgMultiply: 1
@@ -57314,6 +57325,11 @@ MonoBehaviour:
   isDamageOverTime: 0
   dotDamageDelay: 0.5
   singleTarget: 1
+  useFrameDamage: 0
+  numberFrameDamage: 3
+  frameDamageWhenEnable: 1
+  recycleFrameDamageDone: 0
+  damageOnExit: 0
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
@@ -57910,6 +57926,27 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 8086005036415801961, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
   m_PrefabInstance: {fileID: 7277750990120629841}
   m_PrefabAsset: {fileID: 0}
+--- !u!50 &5298949466130113941
+Rigidbody2D:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1497589032378854456}
+  m_BodyType: 1
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDrag: 0
+  m_AngularDrag: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0
 --- !u!114 &1655801787489198137
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -57941,6 +57978,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c387986fb89619b9d53a1eae6af9326, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isTest: 0
   mainBullet: {fileID: 0}
   allowRecycle: 1
   dmgMultiply: 1
@@ -57952,6 +57990,11 @@ MonoBehaviour:
   isDamageOverTime: 0
   dotDamageDelay: 0.5
   singleTarget: 0
+  useFrameDamage: 0
+  numberFrameDamage: 3
+  frameDamageWhenEnable: 1
+  recycleFrameDamageDone: 0
+  damageOnExit: 0
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
@@ -57962,31 +58005,11 @@ MonoBehaviour:
     - rid: 7325098640491675648
       type: {class: BulletMoveFollowTarget, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
+        bullet: {fileID: 0}
         findTarget:
           rid: 7325098640491675649
     - rid: 7325098640491675649
       type: {class: FindPlayerTarget, ns: SpaceShip.Core, asm: Assembly-CSharp}
---- !u!50 &5298949466130113941
-Rigidbody2D:
-  serializedVersion: 4
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1497589032378854456}
-  m_BodyType: 1
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 1
-  m_LinearDrag: 0
-  m_AngularDrag: 0.05
-  m_GravityScale: 1
-  m_Material: {fileID: 0}
-  m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 0
-  m_Constraints: 0
 --- !u!4 &7399314385900516870 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 166746214466486359, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}

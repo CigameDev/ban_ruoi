@@ -14,10 +14,15 @@ using UnityEngine;
 
 namespace  EazyEngine.Core
 {
-    public class GlobalConfigSerialized<T> : SerializedScriptableObject where T : GlobalConfigSerialized<T>
+  public abstract class BaseGlobalConfig : ScriptableObject
+  {
+    
+  }
+
+    public class GlobalConfig<T> : BaseGlobalConfig,ISerializationCallbackReceiver where T : GlobalConfig<T>
     {
       
-    private static T instance;
+    public static T instance;
 #if UNITY_EDITOR
       private static GlobalConfigAttribute configAttribute;
     static  string AssetPathWithAssetsPrefix(GlobalConfigAttribute configAtr)
@@ -39,13 +44,13 @@ namespace  EazyEngine.Core
     {
       get
       {
-        if (GlobalConfigSerialized<T>.configAttribute == null)
+        if (GlobalConfig<T>.configAttribute == null)
         {
-          GlobalConfigSerialized<T>.configAttribute = typeof (T).GetCustomAttribute<GlobalConfigAttribute>();
-          if (GlobalConfigSerialized<T>.configAttribute == null)
-            GlobalConfigSerialized<T>.configAttribute = new GlobalConfigAttribute(TypeExtensions.GetNiceName(typeof (T)));
+          GlobalConfig<T>.configAttribute = typeof (T).GetCustomAttribute<GlobalConfigAttribute>();
+          if (GlobalConfig<T>.configAttribute == null)
+            GlobalConfig<T>.configAttribute = new GlobalConfigAttribute(TypeExtensions.GetNiceName(typeof (T)));
         }
-        return GlobalConfigSerialized<T>.configAttribute;
+        return GlobalConfig<T>.configAttribute;
       }
     }
 
@@ -56,15 +61,11 @@ namespace  EazyEngine.Core
     {
       get
       {
-        return (UnityEngine.Object) GlobalConfigSerialized<T>.instance != (UnityEngine.Object) null;
+        return (UnityEngine.Object) GlobalConfig<T>.instance != (UnityEngine.Object) null;
       }
     }
 #endif
-      protected override void OnAfterDeserialize()
-      {
-        base.OnAfterDeserialize();
-        GlobalConfigSerialized<T>.instance = (T)this;
-      }
+  
 
       /// <summary>Gets the singleton instance.</summary>
     public static T Instance
@@ -72,83 +73,84 @@ namespace  EazyEngine.Core
       get
       {
         #if UNITY_EDITOR
-        if ((UnityEngine.Object) GlobalConfigSerialized<T>.instance == (UnityEngine.Object) null)
+        if ((UnityEngine.Object) GlobalConfig<T>.instance == (UnityEngine.Object) null)
         {
-          GlobalConfigSerialized<T>.LoadInstanceIfAssetExists();
-          T instance = GlobalConfigSerialized<T>.instance;
-          string str = Application.dataPath + "/" + GlobalConfigSerialized<T>.ConfigAttribute.AssetPath + TypeExtensions.GetNiceName(typeof (T)) + ".asset";
+          GlobalConfig<T>.LoadInstanceIfAssetExists();
+          T instance = GlobalConfig<T>.instance;
+          string str = Application.dataPath + "/" + GlobalConfig<T>.ConfigAttribute.AssetPath + TypeExtensions.GetNiceName(typeof (T)) + ".asset";
+          Debug.Log(str);
           if ((UnityEngine.Object) instance == (UnityEngine.Object) null && EditorPrefs.HasKey("PREVENT_SIRENIX_FILE_GENERATION"))
           {
-            Debug.LogWarning((object) (GlobalConfigSerialized<T>.ConfigAttribute.AssetPath + TypeExtensions.GetNiceName(typeof (T)) + ".asset was prevented from being generated because the PREVENT_SIRENIX_FILE_GENERATION key was defined in Unity's EditorPrefs."));
-            GlobalConfigSerialized<T>.instance = ScriptableObject.CreateInstance<T>();
-            return GlobalConfigSerialized<T>.instance;
+            Debug.LogWarning((object) (GlobalConfig<T>.ConfigAttribute.AssetPath + TypeExtensions.GetNiceName(typeof (T)) + ".asset was prevented from being generated because the PREVENT_SIRENIX_FILE_GENERATION key was defined in Unity's EditorPrefs."));
+            GlobalConfig<T>.instance = ScriptableObject.CreateInstance<T>();
+            return GlobalConfig<T>.instance;
           }
           if ((UnityEngine.Object) instance == (UnityEngine.Object) null && File.Exists(str) && EditorSettings.serializationMode == SerializationMode.ForceText)
           {
             if (AssetScriptGuidUtility.TryUpdateAssetScriptGuid(str, typeof (T)))
             {
               Debug.Log((object) "Could not load config asset at first, but successfully detected forced text asset serialization, and corrected the config asset m_Script guid.");
-              GlobalConfigSerialized<T>.LoadInstanceIfAssetExists();
-              instance = GlobalConfigSerialized<T>.instance;
+              GlobalConfig<T>.LoadInstanceIfAssetExists();
+              instance = GlobalConfig<T>.instance;
             }
             else
               Debug.LogWarning((object) "Could not load config asset, and failed to auto-correct config asset m_Script guid.");
           }
           if ((UnityEngine.Object) instance == (UnityEngine.Object) null)
           {
-            instance = ScriptableObject.CreateInstance<T>();
-            if (!Directory.Exists(AssetPathWithAssetsPrefix(GlobalConfigSerialized<T>.ConfigAttribute)))
-            {
-              Directory.CreateDirectory(
-                new DirectoryInfo(AssetPathWithAssetsPrefix(GlobalConfigSerialized<T>.ConfigAttribute))
-                  .FullName);
-              AssetDatabase.Refresh();
-            }
-
-            string niceName = TypeExtensions.GetNiceName(typeof (T));
-            string path = !GlobalConfigSerialized<T>.ConfigAttribute.AssetPath.StartsWith("Assets/") ? "Assets/" + GlobalConfigSerialized<T>.ConfigAttribute.AssetPath + niceName + ".asset" : GlobalConfigSerialized<T>.ConfigAttribute.AssetPath + niceName + ".asset";
-            if (File.Exists(str))
-            {
-              Debug.LogWarning((object) ("Could not load config asset of type " + niceName + " from project path '" + path + "', but an asset file already exists at the path, so could not create a new asset either. The config asset for '" + niceName + "' has been lost, probably due to an invalid m_Script guid. Set forced text serialization in Edit -> Project Settings -> Editor -> Asset Serialization -> Mode and trigger a script reload to allow Odin to auto-correct this."));
-            }
-            else
-            {
-              AssetDatabase.CreateAsset((UnityEngine.Object) instance, path);
-              AssetDatabase.SaveAssets();
-              GlobalConfigSerialized<T>.instance = instance;
-              instance.OnConfigAutoCreated();
-              EditorUtility.SetDirty((UnityEngine.Object) instance);
-              AssetDatabase.SaveAssets();
-              AssetDatabase.Refresh();
-            }
+            // instance = ScriptableObject.CreateInstance<T>();
+            // if (!Directory.Exists(AssetPathWithAssetsPrefix(GlobalConfig<T>.ConfigAttribute)))
+            // {
+            //   Directory.CreateDirectory(
+            //     new DirectoryInfo(AssetPathWithAssetsPrefix(GlobalConfig<T>.ConfigAttribute))
+            //       .FullName);
+            //   AssetDatabase.Refresh();
+            // }
+            //
+            // string niceName = TypeExtensions.GetNiceName(typeof (T));
+            // string path = !GlobalConfig<T>.ConfigAttribute.AssetPath.StartsWith("Assets/") ? "Assets/" + GlobalConfig<T>.ConfigAttribute.AssetPath + niceName + ".asset" : GlobalConfig<T>.ConfigAttribute.AssetPath + niceName + ".asset";
+            // if (File.Exists(str))
+            // {
+            //   Debug.LogWarning((object) ("Could not load config asset of type " + niceName + " from project path '" + path + "', but an asset file already exists at the path, so could not create a new asset either. The config asset for '" + niceName + "' has been lost, probably due to an invalid m_Script guid. Set forced text serialization in Edit -> Project Settings -> Editor -> Asset Serialization -> Mode and trigger a script reload to allow Odin to auto-correct this."));
+            // }
+            // else
+            // {
+            //   AssetDatabase.CreateAsset((UnityEngine.Object) instance, path);
+            //   AssetDatabase.SaveAssets();
+            //   GlobalConfig<T>.instance = instance;
+            //   instance.OnConfigAutoCreated();
+            //   EditorUtility.SetDirty((UnityEngine.Object) instance);
+            //   AssetDatabase.SaveAssets();
+            //   AssetDatabase.Refresh();
+            //}
           }
-          GlobalConfigSerialized<T>.instance = instance;
+          GlobalConfig<T>.instance = instance;
         }
         #endif
-        return GlobalConfigSerialized<T>.instance;
+        return GlobalConfig<T>.instance;
       }
     }
 #if UNITY_EDITOR
     /// <summary>Tries to load the singleton instance.</summary>
     public static void LoadInstanceIfAssetExists()
     {
-      if (GlobalConfigSerialized<T>.ConfigAttribute.IsInResourcesFolder)
+      if (GlobalConfig<T>.ConfigAttribute.IsInResourcesFolder)
       {
-        GlobalConfigSerialized<T>.instance = Resources.Load<T>(GlobalConfigSerialized<T>.ConfigAttribute.ResourcesPath + TypeExtensions.GetNiceName(typeof (T)));
+        GlobalConfig<T>.instance = Resources.Load<T>(GlobalConfig<T>.ConfigAttribute.ResourcesPath + TypeExtensions.GetNiceName(typeof (T)));
       }
       else
       {
         string niceName = TypeExtensions.GetNiceName(typeof (T));
-        GlobalConfigSerialized<T>.instance = AssetDatabase.LoadAssetAtPath<T>(GlobalConfigSerialized<T>.ConfigAttribute.AssetPath + niceName + ".asset");
-        if ((UnityEngine.Object) GlobalConfigSerialized<T>.instance == (UnityEngine.Object) null)
-          GlobalConfigSerialized<T>.instance = AssetDatabase.LoadAssetAtPath<T>("Assets/" + GlobalConfigSerialized<T>.ConfigAttribute.AssetPath + niceName + ".asset");
+        GlobalConfig<T>.instance = AssetDatabase.LoadAssetAtPath<T>(GlobalConfig<T>.ConfigAttribute.AssetPath + niceName + ".asset");
+        if ((UnityEngine.Object) GlobalConfig<T>.instance == (UnityEngine.Object) null)
+          GlobalConfig<T>.instance = AssetDatabase.LoadAssetAtPath<T>("Assets/" + GlobalConfig<T>.ConfigAttribute.AssetPath + niceName + ".asset");
       }
-      if (!((UnityEngine.Object) GlobalConfigSerialized<T>.instance == (UnityEngine.Object) null))
+      if (!((UnityEngine.Object) GlobalConfig<T>.instance == (UnityEngine.Object) null))
         return;
       string[] assets = AssetDatabase.FindAssets("t:" + typeof (T).Name);
       if (assets.Length == 0)
         return;
-      GlobalConfigSerialized<T>.instance = AssetDatabase.LoadAssetAtPath<T>(AssetDatabase.GUIDToAssetPath(assets[0]));
+      GlobalConfig<T>.instance = AssetDatabase.LoadAssetAtPath<T>(AssetDatabase.GUIDToAssetPath(assets[0]));
     }
 
     /// <summary>
@@ -187,6 +189,14 @@ namespace  EazyEngine.Core
     {
     }
 
+    public void OnBeforeSerialize()
+    {
+    }
+
+      public virtual void OnAfterDeserialize()
+      {
+         GlobalConfig<T>.instance = (T)this;
+      }
     }
 
 }

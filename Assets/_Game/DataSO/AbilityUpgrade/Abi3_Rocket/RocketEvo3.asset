@@ -34,7 +34,7 @@ MonoBehaviour:
           rid: -2
         valueModified:
           priority: 0
-          value: 0.5
+          value: 2.5
           modifiedType: 1
     - rid: 6567690148689215493
       type: {class: AbilityUpgradeBulletBehavior, ns: SpaceShip.Core, asm: Assembly-CSharp}
@@ -52,10 +52,14 @@ MonoBehaviour:
         autoDestroy: 1
         prefabSpawn: {fileID: 3902885581787297225, guid: 4de2015aac4d8c04b89c0a8a839970f3, type: 3}
         spawnMode: 1
-        eventSubscribeName: endLife
+        eventSubscribeName: attack
         timeLimit: -1
         offset: {x: 0, y: 0, z: 0}
         delay: 0
         useBulletRotation: 0
         bulletBehaviorApply:
           rid: -2
+        autoPool: 1
+        poolSize: 5
+        autoDestroyAfterSpawn: 1
+        destroyDelay: 0.5

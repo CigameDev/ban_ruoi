@@ -1,6 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
+using MEC;
 using MoreMountains.Feedbacks;
+using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace SpaceShip.Core
@@ -21,11 +23,22 @@ namespace SpaceShip.Core
         public Transform refScale;
         public Transform refRotation;
         public UbhBullet inheritBullet;
+        public bool autoPool = false;
+        public int poolSize = 5;
+        public bool autoDestroy;
+        [ShowIf("@autoDestroy")]
+        [MinValue(0f)]
+        public float destroyDelay = 0.5f;
         protected override void CustomPlayFeedback(Vector3 position, float feedbacksIntensity = 1)
         {
             if (prefab == null)
             {
                 return;
+            }
+
+            if (autoPool)
+            {
+                ObjectPool.PoolObjectIfNotInPool(prefab,poolSize);
             }
 
             if (isLocal && parent == null)
@@ -45,6 +58,17 @@ namespace SpaceShip.Core
             if (refRotation != null)
             {
                 spawn.transform.rotation = refRotation.transform.transform.rotation;
+            }
+
+            if (autoDestroy)
+            {
+                MEC.Timing.CallDelayed(destroyDelay, Segment.Update, () =>
+                {
+                    if (spawn.activeInHierarchy)
+                    {
+                        spawn.Recycle();
+                    }
+                });
             }
         }
         

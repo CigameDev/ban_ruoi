@@ -13,11 +13,13 @@ namespace SpaceShip.Core
 		private IBulletMoveCtrl _originMoveCtrl;
 		protected override void OnActive()
 		{
-			_bullet.bulletMoveCtrl = bulletMoveCtrl.Clone();
+			_originMoveCtrl = _bullet.bulletMoveCtrl;
+			_bullet.ChangeBulletMoveCtrl(bulletMoveCtrl.Clone());
 		}
 
 		protected override void OnDeActive()
 		{
+			_bullet.bulletMoveCtrl = _originMoveCtrl;
 		}
 
 		public override IBulletBehavior Clone()

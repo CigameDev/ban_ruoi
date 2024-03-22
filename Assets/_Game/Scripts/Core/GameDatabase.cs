@@ -1,22 +1,19 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using EazyEngine.Core;
 using ScriptableObjectArchitecture;
-using Sirenix.OdinInspector;
-using Sirenix.Utilities;
 using SpaceShip.SO_Data;
 #if UNITY_EDITOR
+using Sirenix.OdinInspector;
 using UnityEditor;
 #endif
 using UnityEngine;
-using UnityEngine.Serialization;
 
 namespace SpaceShip.Core
 {
     [CreateAssetMenu]
-    public class GameDatabase : GlobalConfigSerialized<GameDatabase>
+    public class GameDatabase : GlobalConfig<GameDatabase>
     {
         public PlayerDataVariable playerDataVariable;
         public PlayerDataVariable dataPlayer => playerDataVariable;
