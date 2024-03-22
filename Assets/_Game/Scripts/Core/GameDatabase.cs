@@ -26,6 +26,9 @@ namespace SpaceShip.Core
 
         [SerializeField] private DataRewardConfigMap dataRewardConfigMap;
         public DataRewardConfigMap rewardConfigMap => dataRewardConfigMap;
+
+        public GameStateVariable gameStateVariable;
+
         private void OnEnable()
         {
 
