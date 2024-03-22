@@ -44,6 +44,11 @@ namespace SpaceShip.Core
             return (delayMoveTarget > 0); //cancel default bullet move coroutine
         }
 
+        protected override void StartMove()
+        {
+            onStartMove?.Invoke();
+        }
+
         private void OnChangeSupplyPosition()
         {
             if (_tweeners != null)
@@ -96,6 +101,7 @@ namespace SpaceShip.Core
             }
 
             bullet.transform.SetParent(null);
+            onMoveBegin?.Invoke();
             if (durationMove > 0)
             {
                 _tweeners = new List<Tweener>();

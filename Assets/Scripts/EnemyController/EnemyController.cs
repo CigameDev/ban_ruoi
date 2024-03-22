@@ -1476,7 +1476,9 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 	}
 	public Vector3 GetCenter()
 	{
-		return CenterBody.position + transform.up * GetCollider().bounds.size.y/2f; //skeleton animation pivot at bottom center
+		return CenterBody.position + transform.up * 
+			(isBoss?
+			GetCollider().bounds.size.y/2f : 0f); //if boss, center should 1/2 height from bottom, skeleton animation pivot at bottom center
 	}
 }
 

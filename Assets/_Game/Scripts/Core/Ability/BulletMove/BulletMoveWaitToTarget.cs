@@ -14,10 +14,17 @@ namespace SpaceShip.Core
 			float homingAngleSpeed, bool wave, float waveSpeed, float waveRangeSize, bool pauseAndResume, float pauseTime,
 			float resumeTime, UbhUtil.AXIS axisMove)
 		{
-			bullet.StartCoroutine(WaitForArrived());
 			
+			bullet.StartCoroutine(WaitForArrived());
 			base.OnStartMove(speed, angle, accelSpeed, accelTurn, homing, homingTarget, homingAngleSpeed, wave, waveSpeed, waveRangeSize, pauseAndResume, pauseTime, resumeTime, axisMove);
+			
 			return true;
+		}
+
+
+		protected override void StartMove()
+		{
+			onStartMove?.Invoke();
 		}
 
 		public override void OnTargetLost()

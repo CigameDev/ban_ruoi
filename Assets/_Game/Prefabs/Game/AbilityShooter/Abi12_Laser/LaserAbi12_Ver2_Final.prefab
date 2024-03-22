@@ -699,7 +699,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -1361175411
-  m_SortingLayer: 10
+  m_SortingLayer: 6
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: db6ab3793c964d84abe6cefb9d3cdfdb, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -829,7 +829,7 @@ MeshRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -1361175411
-  m_SortingLayer: 10
+  m_SortingLayer: 6
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!114 &1943236273461966347
@@ -982,6 +982,7 @@ GameObject:
   - component: {fileID: 7139571317355137810}
   - component: {fileID: 7734875590876057693}
   - component: {fileID: 4108387645495455014}
+  - component: {fileID: 6471058010790710027}
   m_Layer: 0
   m_Name: Damage (2)
   m_TagString: PlayerBullet
@@ -1042,6 +1043,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c387986fb89619b9d53a1eae6af9326, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isTest: 0
   mainBullet: {fileID: 600296179382730168}
   allowRecycle: 0
   dmgMultiply: 1
@@ -1053,6 +1055,11 @@ MonoBehaviour:
   isDamageOverTime: 1
   dotDamageDelay: 0.2
   singleTarget: 0
+  useFrameDamage: 0
+  numberFrameDamage: 3
+  frameDamageWhenEnable: 1
+  recycleFrameDamageDone: 0
+  damageOnExit: 0
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
@@ -1075,6 +1082,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   statSettings: {fileID: 0}
+  raiseEventEndLife: 1
   alignment:
     unityObjectReference: {fileID: 0}
   statModifiers:
@@ -1082,6 +1090,18 @@ MonoBehaviour:
     Value: 0.2
     Type: 300
 --- !u!114 &4108387645495455014
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2653049605873765954}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16fc50aca701c804899dd5b638b61ca7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &6471058010790710027
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1211,6 +1231,7 @@ GameObject:
   - component: {fileID: 8758520572250402840}
   - component: {fileID: 4442199589116479690}
   - component: {fileID: 1125269221912468734}
+  - component: {fileID: 8734252312275984589}
   m_Layer: 0
   m_Name: Damage (1)
   m_TagString: PlayerBullet
@@ -1272,6 +1293,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bullet: {fileID: 600296179382730168}
+  damageAgent: {fileID: 0}
 --- !u!114 &1125269221912468734
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1289,6 +1311,18 @@ MonoBehaviour:
   _Power: 0
   owner: {fileID: 0}
   weaponStats: {fileID: 0}
+--- !u!114 &8734252312275984589
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5906941630099626972}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16fc50aca701c804899dd5b638b61ca7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &6686088199791666963
 GameObject:
   m_ObjectHideFlags: 0
@@ -1821,7 +1855,7 @@ LineRenderer:
   m_Loop: 0
 --- !u!95 &7804465428615090807
 Animator:
-  serializedVersion: 4
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -1838,7 +1872,8 @@ Animator:
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &600296179382730168
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1851,6 +1886,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c387986fb89619b9d53a1eae6af9326, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isTest: 0
   mainBullet: {fileID: 0}
   allowRecycle: 1
   dmgMultiply: 1
@@ -1862,6 +1898,11 @@ MonoBehaviour:
   isDamageOverTime: 0
   dotDamageDelay: 0.5
   singleTarget: 0
+  useFrameDamage: 0
+  numberFrameDamage: 3
+  frameDamageWhenEnable: 1
+  recycleFrameDamageDone: 0
+  damageOnExit: 0
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
@@ -1872,6 +1913,7 @@ MonoBehaviour:
     - rid: 6567690179441852416
       type: {class: BulletMoveToLocalShot, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
+        bullet: {fileID: 0}
         timeStay: 2
 --- !u!114 &748253279968966394
 MonoBehaviour:
@@ -1889,6 +1931,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   fbStartTravel: {fileID: 4327678903482176625}
+  fbMoveBegin: {fileID: 0}
   fbArrived: {fileID: 4074031956474952626}
   fbOnDeath: {fileID: 0}
   fbOnAttack: {fileID: 0}
@@ -4699,6 +4742,7 @@ GameObject:
   - component: {fileID: 7968182872780335300}
   - component: {fileID: 4807020664082619175}
   - component: {fileID: 4395453537638065847}
+  - component: {fileID: 7147540083286457017}
   m_Layer: 0
   m_Name: Damage
   m_TagString: PlayerBullet
@@ -4760,6 +4804,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bullet: {fileID: 600296179382730168}
+  damageAgent: {fileID: 0}
 --- !u!114 &4395453537638065847
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4777,6 +4822,18 @@ MonoBehaviour:
   _Power: 0
   owner: {fileID: 0}
   weaponStats: {fileID: 0}
+--- !u!114 &7147540083286457017
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8130573605173326535}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16fc50aca701c804899dd5b638b61ca7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &8251091804719131040
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -34,6 +35,11 @@ namespace SpaceShip.Core
         void ShotBullet(int i, UbhBullet bullet, float bulletSpeed, float angle);
 
         public int GetPriority();
+    }
+
+    public interface ICtrlBulletSpawnPos
+    {
+        UbhBullet GetBullet(int indexBullet,Func<UbhBullet> defaultSupplyBullet);
     }
 
     [System.Serializable]

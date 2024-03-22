@@ -48,7 +48,7 @@ namespace SpaceShip.UI
                 ability.imageSprite = listAbilities.listAbilities.FirstOrDefault(x => x.id == ability.id)?.imageSprite;
             }
             //MapManager.Instance.SetCurMap(playerDataVariable.Value.saveLevelData.mapId);
-            homeView.SetMapPlay(dataMap.mapCurrent);
+            homeView?.SetMapPlay(dataMap.mapCurrent);
 
             GameServiceManager.Instance.isResumeGame = true;
             

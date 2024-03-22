@@ -557,29 +557,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 761100eaec567474b9cd52aaefbf53ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  settting:
-    hasMusic: 1
-    hasSoundEffect: 1
-    hasVibration: 1
-    hasAnimSpeedOnOff: 1
-    moveMode: 0
-  map:
-    wavePassed: 0
-    mapCurrent: 1
-    mapUnlocked: 1
-    winAll: 0
-  currency:
-    goldNumber: 2000
-    skillPointNumber: 20
-    evolutionPointNumber: 20
-    playerLevel: 0
-    expCurrent: 0
-    gem: 0
-    energyPoint: 0
-  talentTree:
-    idTalentUnlocked: 0
-    lastIDLearnedNormal: -1
-    listIDTalentLearned: 
   data: {fileID: 11400000, guid: a982298f18ce90142be6b1f3fcd8aafc, type: 2}
 --- !u!4 &466365638
 Transform:
@@ -2764,6 +2741,80 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1654011254}
   m_CullTransparentMesh: 1
+--- !u!1001 &1661492636
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2055831442415405073, guid: 53a3bdd58b9ee504d93f1528c993c0f5, type: 3}
+      propertyPath: m_RootOrder
+      value: 11
+      objectReference: {fileID: 0}
+    - target: {fileID: 2055831442415405073, guid: 53a3bdd58b9ee504d93f1528c993c0f5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -3.3910167
+      objectReference: {fileID: 0}
+    - target: {fileID: 2055831442415405073, guid: 53a3bdd58b9ee504d93f1528c993c0f5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -20.996035
+      objectReference: {fileID: 0}
+    - target: {fileID: 2055831442415405073, guid: 53a3bdd58b9ee504d93f1528c993c0f5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -4.256158
+      objectReference: {fileID: 0}
+    - target: {fileID: 2055831442415405073, guid: 53a3bdd58b9ee504d93f1528c993c0f5, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2055831442415405073, guid: 53a3bdd58b9ee504d93f1528c993c0f5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2055831442415405073, guid: 53a3bdd58b9ee504d93f1528c993c0f5, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2055831442415405073, guid: 53a3bdd58b9ee504d93f1528c993c0f5, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2055831442415405073, guid: 53a3bdd58b9ee504d93f1528c993c0f5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2055831442415405073, guid: 53a3bdd58b9ee504d93f1528c993c0f5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2055831442415405073, guid: 53a3bdd58b9ee504d93f1528c993c0f5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4101930415410367999, guid: 53a3bdd58b9ee504d93f1528c993c0f5, type: 3}
+      propertyPath: m_Name
+      value: SoundManager
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 53a3bdd58b9ee504d93f1528c993c0f5, type: 3}
+--- !u!1 &1661492637 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4101930415410367999, guid: 53a3bdd58b9ee504d93f1528c993c0f5, type: 3}
+  m_PrefabInstance: {fileID: 1661492636}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1661492638
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1661492637}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c6dc6bc8e4bb2834e80531c648886d13, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1662603150
 GameObject:
   m_ObjectHideFlags: 0

@@ -40,13 +40,16 @@ namespace SpaceShip.SO_Data
 
         [HideInInspector] public int idAbility;
         private GameObject _owner;
+        private GameObject _abilityGO;
         private AbilityShooterRuntimeController _runtimeController;
+        public AbilityShooterRuntimeController RuntimeController => _runtimeController;
         private List<IAbilityUpgradeController> _abilityUpgradeControllers = new();
         [SerializeReference] [ListDrawerSettings(ShowIndexLabels = true)]
         public List<IAbilityUpgradeController> defaultUpgrades;
 
         private List<AbilityUpgrade> _abilityUpgrades = new ();
         public List<AbilityUpgrade> AbilityUpgrades => _abilityUpgrades;
+
         #endregion
 
         public GameObject prefabAbility;
@@ -54,6 +57,7 @@ namespace SpaceShip.SO_Data
 
         [ListDrawerSettings(ShowIndexLabels = true,ListElementLabelName = "@Label")]
         public List<AbilityUpgradeConfig> abilityUpgradeConfigs;
+
 
         public void UpgradeLevel(AbilityUpgrade upgrade)
         {
@@ -75,8 +79,8 @@ namespace SpaceShip.SO_Data
         public void Init(GameObject owner)
         {
             this._owner = owner;
-            var newPrefab = Object.Instantiate(prefabAbility, this._owner.transform);
-            _runtimeController = newPrefab.GetComponent<AbilityShooterRuntimeController>();
+            _abilityGO = Object.Instantiate(prefabAbility, this._owner.transform);
+            _runtimeController = _abilityGO.GetComponent<AbilityShooterRuntimeController>();
             _runtimeController.AbilityShooterController = this;
             _runtimeController.Init(_owner);
             foreach (var u in defaultUpgrades)
@@ -85,6 +89,14 @@ namespace SpaceShip.SO_Data
                 _abilityUpgradeControllers.Add(newUpgradeController);
                 newUpgradeController.Init(_runtimeController);
                 _runtimeController.Add(newUpgradeController);
+            }
+        }
+        
+        public void Destroy()
+        {
+            if (_abilityGO != null)
+            {
+                Object.Destroy(_abilityGO);
             }
         }
 
