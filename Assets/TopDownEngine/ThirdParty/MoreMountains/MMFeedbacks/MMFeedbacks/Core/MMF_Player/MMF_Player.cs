@@ -15,7 +15,8 @@ namespace MoreMountains.Feedbacks
         
 		[SerializeReference]
 		public List<MMF_Feedback> FeedbacksList;
-        
+
+		private MMFeedback _feedback;
 		public override float TotalDuration
 		{
 			get
@@ -48,6 +49,7 @@ namespace MoreMountains.Feedbacks
 		/// </summary>
 		protected override void Awake()
 		{
+			_feedback = GetComponent<MMFeedback>();
 			// if our MMFeedbacks is in AutoPlayOnEnable mode, we add a little helper to it that will re-enable it if needed if the parent game object gets turned off and on again
 			if (AutoPlayOnEnable)
 			{
@@ -184,6 +186,7 @@ namespace MoreMountains.Feedbacks
 		public override void PlayFeedbacks()
 		{
 			PlayFeedbacksInternal(this.transform.position, FeedbacksIntensity);
+			if(_feedback!=null)_feedback.Play(this.transform.position,FeedbacksIntensity);
 		}
         
 		/// <summary>
@@ -742,6 +745,7 @@ namespace MoreMountains.Feedbacks
 		/// </summary>
 		public override void ResetFeedbacks()
 		{
+			if(_feedback!=null)_feedback.ResetFeedback();
 			int count = FeedbacksList.Count;
 			for (int i = 0; i < count; i++)
 			{

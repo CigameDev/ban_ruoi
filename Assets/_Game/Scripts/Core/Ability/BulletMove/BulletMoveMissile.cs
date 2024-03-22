@@ -5,7 +5,7 @@ using UnityEngine;
 namespace SpaceShip.Core
 {
     [System.Serializable]
-    public class BulletMoveMissile : BaseBulletMoveCtrlTargetSupply<BulletMoveMissile>,IMoveMemory
+    public class BulletMoveMissile : BaseBulletMoveCtrlTargetSupply<BulletMoveMissile>, IMoveMemory
     {
         public float angle;
         private Vector3 curvePointOffset;
@@ -32,6 +32,7 @@ namespace SpaceShip.Core
             return false;
         }
 
+
         private Vector3 TargetPos
         {
             get
@@ -40,9 +41,11 @@ namespace SpaceShip.Core
                 {
                     return _lastTargetPos;
                 }
+
                 if (SupplyPosition.IsHasValidPosition())
                 {
                     _lastTargetPos = SupplyPosition.GetPosition();
+                    // Debug.DrawLine(bullet.transform.position,_lastTargetPos,Color.green,1f);
                     return _lastTargetPos;
                 }
 
@@ -75,6 +78,7 @@ namespace SpaceShip.Core
 
             var curvePoint = targetCtrl.position + curvePointOffset;
             var curPos = targetCtrl.position;
+            Vector3 startingPosition = curvePoint;
             while (true)
             {
                 if (selfFrameCnt < 1f)
@@ -98,7 +102,10 @@ namespace SpaceShip.Core
 
                 yield return 0;
                 selfTimeCount += UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime;
-                if (Vector2.Distance(targetCtrl.position, TargetPos) < 0.1f)
+                // if (Vector2.Distance(targetCtrl.position, TargetPos) < 0.1f)
+                if (selfFrameCnt >= 1)
+                // if (Vector2.Distance(startingPosition, targetCtrl.position) >
+                //     Vector2.Distance(startingPosition, TargetPos))
                 {
                     OnArrived();
                     yield break;

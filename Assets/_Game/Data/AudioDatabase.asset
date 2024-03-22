@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac52ff9d0168c184bb514ecc4f14467c, type: 3}
+  m_Name: AudioDatabase
+  m_EditorClassIdentifier: 
+  findField: lose
+  seatchResult:
+    groupName: lose
+    volume: 1
+    clips: []
+  groups:
+  - groupName: BeepLong2
+    volume: 1
+    clips:
+    - elements:
+      - clip: {fileID: 8300000, guid: 7fdfe8bf6f6061c49ba87c3363b5f5b9, type: 3}
+        volume: 1
+        delay: 0
+        isLoop: 0
+      weight: 1
+  - groupName: BeepLong1
+    volume: 1
+    clips:
+    - elements:
+      - clip: {fileID: 8300000, guid: 995dd144cd94b2f4badbd49d935da73f, type: 3}
+        volume: 1
+        delay: 0
+        isLoop: 0
+      weight: 1
+  - groupName: bg_music1
+    volume: 1
+    clips:
+    - elements:
+      - clip: {fileID: 8300000, guid: 9bee6563f7eb29740beb7c0e075f2acd, type: 3}
+        volume: 1
+        delay: 0
+        isLoop: 0
+      weight: 1
+  musics: []
+  filePath: /_Game/Scripts/Audio/AudioConstant.cs
+  clipAdd:
+  - {fileID: 8300000, guid: 7fdfe8bf6f6061c49ba87c3363b5f5b9, type: 3}
+  - {fileID: 8300000, guid: 995dd144cd94b2f4badbd49d935da73f, type: 3}
+  - {fileID: 8300000, guid: 9bee6563f7eb29740beb7c0e075f2acd, type: 3}

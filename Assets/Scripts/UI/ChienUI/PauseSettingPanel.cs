@@ -79,7 +79,7 @@ public class PauseSettingPanel : ViewBase
         }
         if (PlaneController.Instance != null)
         {
-            PlaneController.Instance.SetEnableControll(false);
+            PlaneController.Instance.SetControllPlayer(false);
 
         }
     }
@@ -220,7 +220,7 @@ public class PauseSettingPanel : ViewBase
     {
         //UIManager.Instance.OnResumeGame();
         HidePopup();
-        PlaneController.Instance.SetEnableControll(true);
+        PlaneController.Instance.SetControllPlayer(true);
     }    
 
     private void ClickHomeButton()

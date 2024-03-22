@@ -90,6 +90,7 @@ namespace SpaceShip.Core
             if (_currentMoveIndex >= bulletMoveCtrls.Count) return false;
             CurrentMoveCtrl.RegisterMoveFinish(OnCurrentMoveArrived);
             CurrentMoveCtrl.RegisterStartMove(OnStartMove);
+            CurrentMoveCtrl.RegisterMoveBegin(OnMoveBegin);
             return CurrentMoveCtrl.OnStartMove(
                 _memoryDataMove.speed,
                 _memoryDataMove.angle,
@@ -106,6 +107,15 @@ namespace SpaceShip.Core
                 _memoryDataMove.resumeTime,
                 _memoryDataMove.axisMove
             );
+        }
+
+        private void OnMoveBegin()
+        {
+            CurrentMoveCtrl.RegisterStartMove(OnMoveBegin);
+            if (raiseEventEachMove || _currentMoveIndex == 0)
+            {
+                onMoveBegin?.Invoke();
+            }
         }
 
         private void OnStartMove()
@@ -149,6 +159,7 @@ namespace SpaceShip.Core
             clone.raiseEventEachMove = raiseEventEachMove;
             return clone;
         }
+
     }
 
     public interface IMoveMemory

@@ -1,4 +1,5 @@
 using com.ootii.Messages;
+using DG.Tweening;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -18,7 +19,7 @@ public class Scroll : MonoBehaviour
 
 	public Vector2 startOffset;
 
-	private float speedCoefficient = 30f;
+	private float dashSpeed = 1f;
 
     private void Start()
 	{
@@ -27,24 +28,29 @@ public class Scroll : MonoBehaviour
 		rend.material = LstMaterials[index];
 
         MessageDispatcher.AddListener(EventsMessages.CHANGE_SPEED_BG, OnChangeSpeed);
+        DOTween.To(x => { dashSpeed = x; }, 1f, GameConst.MAX_SPEED_BG, 3f);
+		offset += startOffset;
 
     }
 
     private void OnChangeSpeed(IMessage rMessage)
     {
-		speedCoefficient = (float)(rMessage.Data);
+        float curSpeed = dashSpeed;
+        float targetSpeed = (float)(rMessage.Data);
+        DOTween.To(x => { dashSpeed = x; }, curSpeed, targetSpeed, 2f);
+
     }
 
     private void Update()
 	{
-		float lastSpeed = speedCoefficient*speed;
+		float lastSpeed = dashSpeed*speed;
 		if (isRightLeft)
 		{
-			offset = new Vector2(Time.time * lastSpeed  + startOffset.x, 0f);
+			offset += new Vector2(Time.deltaTime * lastSpeed , 0f);
 		}
 		else
 		{
-			offset = new Vector2(0f, Time.time * lastSpeed  + startOffset.y);
+			offset += new Vector2(0f, Time.deltaTime * lastSpeed );
 		}
 		rend.material.mainTextureOffset = offset;
 	}
