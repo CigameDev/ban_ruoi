@@ -1,5 +1,6 @@
 using com.ootii.Messages;
 using Game02ToolEditor;
+using SpaceShip.Core;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -97,6 +98,7 @@ public class GenTrapEnemy : MonoBehaviour
             MessageDispatcher.SendMessage(this, EventsMessages.SHOW_EXP_SLIDER, true, 0f);
 
             MessageDispatcher.SendMessage(this, EventsMessages.PLAY_WAVE_END, level, 1f);
+            GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.WaveEnd);
         }    
     }
 

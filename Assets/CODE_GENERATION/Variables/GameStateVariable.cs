@@ -5,18 +5,19 @@ using UnityEngine.Events;
 namespace ScriptableObjectArchitecture
 {
 	[System.Serializable]
-	public class GameStateEvent : UnityEvent<GameState> { }
+	public class GameStateEvent : UnityEvent<GameStateModel> { }
 
 	[CreateAssetMenu(
 	    fileName = "GameStateVariable.asset",
 	    menuName = SOArchitecture_Utility.VARIABLE_SUBMENU + "Game02/GameState",
 	    order = 120)]
-	public class GameStateVariable : BaseVariable<GameState, GameStateEvent>
+	public class GameStateVariable : BaseVariable<GameStateModel, GameStateEvent>
 	{
-		
 		public void OnChangeState(GameState state)
 		{
-			Value = state;
+			Value.prevState = Value.curState;
+			Value.curState = state;
+			Raise();
 		}
 	}
 }
