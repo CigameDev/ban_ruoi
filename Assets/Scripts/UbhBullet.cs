@@ -106,7 +106,13 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
     private float _cooldownDamage = 0.1f;
 
     private IBulletTarget _lockTarget;
+    
 
+
+    public void RaiseOnAttack()
+    {
+        RaiseOnAttack(transform.position);
+    }
     public void RaiseOnAttack(Vector3 pos)
     {
         OnAttack?.Invoke(pos);
@@ -139,6 +145,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
         _ubhBaseShots = GetComponentsInChildren<UbhBaseShot>(true).ToList();
         _shotCtrls = GetComponentsInChildren<UbhShotCtrl>(true).ToList();
         _originBulletLife = bulletLife;
+        _originBulletMoveCtrl = bulletMoveCtrl;
     }
 
     public TrailRenderer trail;
@@ -147,6 +154,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
     private bool _isEnable;
     protected void OnEnable()
     {
+        bulletMoveCtrl = _originBulletMoveCtrl;
         _isEnable = true;
         _lockTarget = null;
         trail = GetComponentInChildren<TrailRenderer>();
@@ -160,6 +168,10 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
 
     protected virtual void OnDisable()
     {
+        if (isTest)
+        {
+            Debug.Log($"Bullet Disabled {GetInstanceID()}");
+        }
         if (owner != null)
         {
             owner.UnRegisterOnEndLife(RecycleByOwnerEndLife);
@@ -449,6 +461,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
     #region custom move
 
     [SerializeReference] public IBulletMoveCtrl bulletMoveCtrl;
+    private IBulletMoveCtrl _originBulletMoveCtrl;
 
     #endregion
 
@@ -914,5 +927,16 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
     public bool IsCanRecycle()
     {
         return !_isBulletPart && allowRecycle;
+    }
+
+
+    public void ChangeBulletMoveCtrl(IBulletMoveCtrl newBulletMoveCtrl)
+    {
+        if (bulletMoveCtrl != null)
+        {
+            bulletMoveCtrl.OnDisable();
+        }
+
+        bulletMoveCtrl = newBulletMoveCtrl;
     }
 }

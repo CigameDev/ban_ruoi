@@ -279,8 +279,8 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
         }
         else
         {
-            
 
+            float time = Time.time;
             float timeWaitAtEnd = 0f;
             var supplyTarget = findTargetShot?.GetLockOn(transform, true);
             List<ShotInfo> tmpShotInfoList = new List<ShotInfo>(_ShotList);
@@ -321,6 +321,10 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
                         tmpShotInfoList[nowIndex]._ShotObj.TargetLockOnInfo =
                             supplyTarget ?? tmpShotInfoList[nowIndex]._ShotObj.TargetLockOnInfo;
                         tmpShotInfoList[nowIndex]._ShotObj.Shot();
+                        if (isTest)
+                        {
+                            Debug.Log($"Shot at {nowIndex} : {Time.time - time}");
+                        }
                         //if (isEnemy) Debug.Log($"tmpShotInfoList.Count {tmpShotInfoList.Count} {nowIndex} {allowShot}");
                     }
                 }

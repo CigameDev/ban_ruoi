@@ -960,9 +960,17 @@ public void OnHit(DamageCalculator.DamageResult damageResult)
             abilityShooterControllers.Add(newController);
             newController.Init(gameObject);
         }
-
     }
 
+    public void RemoveAbility(AbilityShooterInitConfig applyAbility)
+    {
+        var existsAbility = abilityShooterControllers.FirstOrDefault(x => x.idAbility == applyAbility.idAbility);
+        if (existsAbility != null )
+        {
+            abilityShooterControllers.Remove(existsAbility);
+            existsAbility.Destroy();
+        } 
+    }
     #endregion
 
     public float GetCurrentDamage()

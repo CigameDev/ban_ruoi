@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -7,7 +8,7 @@ using UnityEngine;
 namespace SpaceShip.Core
 {
     [System.Serializable]
-    public class ShotBulletCtrlWrapMulti : IShotTimingCtrl
+    public class ShotBulletCtrlWrapMulti : IShotTimingCtrl,ICtrlBulletSpawnPos
     {
         public int priorityTimingCtrl;
         public bool IsUseMulti => (shotBulletCtrls?.Count ?? 0) > 1;
@@ -45,8 +46,10 @@ namespace SpaceShip.Core
             return false;
         }
 
+        protected AbilityBaseUbhShot _shot;
         public void OnStartShot(AbilityBaseUbhShot abilityBaseUbhShot)
         {
+            _shot = abilityBaseUbhShot;
             foreach (var c in shotBulletCtrls)
             {
                 c.OnStartShot(abilityBaseUbhShot);
@@ -55,6 +58,7 @@ namespace SpaceShip.Core
 
         public void OnShotEnable(AbilityBaseUbhShot abilityBaseUbhShot)
         {
+            _shot = abilityBaseUbhShot;
             foreach (var c in shotBulletCtrls)
             {
                 c.OnShotEnable(abilityBaseUbhShot);
@@ -88,6 +92,7 @@ namespace SpaceShip.Core
 
         public void OnBeforeSpawnBullet(int indexBullet, AbilityBaseUbhShot abilityBaseUbhShot)
         {
+            _shot = abilityBaseUbhShot;
             foreach (var c in shotBulletCtrls)
             {
                 c.OnBeforeSpawnBullet(indexBullet, abilityBaseUbhShot);
@@ -133,6 +138,19 @@ namespace SpaceShip.Core
         public int GetPriority()
         {
             return priorityTimingCtrl;
+        }
+
+        public UbhBullet GetBullet(int indexBullet, Func<UbhBullet> defaultSupplyBullet)
+        {
+            foreach (var c in shotBulletCtrls)
+            {
+                if (c is ICtrlBulletSpawnPos cbs)
+                {
+                    return cbs.GetBullet(indexBullet,defaultSupplyBullet);
+                }
+            }
+
+            return defaultSupplyBullet.Invoke();
         }
     }
 }

@@ -17,7 +17,7 @@ MonoBehaviour:
   upgradeControllers:
   - rid: 7325098686134616131
   - rid: 7325098686134616135
-  - rid: 220896586576429083
+  - rid: 220896784166158423
   abilityName: Laser
   nameCodeI2: Laser
   description: "C\u1EA7u v\u1ED3ng t\u1ED1i th\u01B0\u1EE3ng"
@@ -27,17 +27,19 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 220896586576429083
-      type: {class: AbilityUpgradeShooterLaserParam, ns: SpaceShip.Core, asm: Assembly-CSharp}
+    - rid: 220896784166158423
+      type: {class: AbilityUpgradeShooterBulletMoveCtrl, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
-        priority: 5
+        priority: 9
         conditionUpgrade:
           rid: -2
-        valueModified:
-          priority: 0
-          value: 3
-          modifiedType: 2
-        laserParam: 0
+        bulletMoveCtrl:
+          rid: 220896784166158424
+    - rid: 220896784166158424
+      type: {class: BulletMoveStayPosition, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        bullet: {fileID: 0}
+        timeStay: 4.6875
     - rid: 7325098686134616131
       type: {class: AbilityUpgradeShooterSpawnBullet, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
