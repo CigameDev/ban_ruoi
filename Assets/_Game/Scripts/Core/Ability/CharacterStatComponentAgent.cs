@@ -27,6 +27,7 @@ namespace SpaceShip.Core
         // }
         private void Awake()
         {
+            raiseEventEndLife = false;//component agent depend on characterStat
             var iDamager = GetComponent<IDamager>();
             if (iDamager == null)
             {

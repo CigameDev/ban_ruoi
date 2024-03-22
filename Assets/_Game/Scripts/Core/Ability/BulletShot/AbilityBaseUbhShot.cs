@@ -118,8 +118,6 @@ namespace SpaceShip.Core
                         ShotBullet(bullet, _BulletSpeed, Vector2.SignedAngle(bullet.transform.up, transform.up));
                     }
 
-                    if (bullet.isTest)
-                        Debug.Log($"Bullet {bullet.GetInstanceID()} Shot");
                     OnShotBullet?.Invoke();
 
                     AutoReleaseBulletGameObject(bullet.gameObject);

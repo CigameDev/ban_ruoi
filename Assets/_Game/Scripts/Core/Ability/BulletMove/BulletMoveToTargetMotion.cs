@@ -151,9 +151,9 @@ namespace SpaceShip.Core
             _requiredTarget = true;
             if (!SupplyPosition.IsHasValidPosition())
             {
-                if (!SupplyPosition.IsHasValidPosition())
+                if (!SupplyPosition.IsHasValidPosition() && FindTarget!=null)
                 {
-                    SetTarget(findTarget.GetLockOn(bullet.transform, true));
+                    SetTarget(FindTarget.GetLockOn(bullet.transform, true));
                     if (!SupplyPosition.IsHasValidPosition())
                     {
                         bullet.Recycle();
@@ -173,6 +173,11 @@ namespace SpaceShip.Core
         private IEnumerator IEMove()
         {
             bullet.transform.SetParent(null);
+            if (!SupplyPosition.IsHasValidPosition())
+            {
+                bullet.Recycle();
+                yield break;
+            }
             _currentSpeed = speed;
             var lockTarget = timeLockTarget;
             var targetPoint = SupplyPosition.GetPosition();
