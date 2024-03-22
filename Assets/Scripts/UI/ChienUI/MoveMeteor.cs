@@ -1,4 +1,5 @@
 using com.ootii.Messages;
+using DG.Tweening;
 using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
@@ -11,7 +12,7 @@ public class MoveMeteor : MonoBehaviour
     private float posX;
     [SerializeField]
     private bool isRight;
-    private float speedCoefficient = 30f;
+    private float dashSpeed = 1f;
 
     private void Awake()
     {
@@ -31,17 +32,20 @@ public class MoveMeteor : MonoBehaviour
     private void Start()
     {
         MessageDispatcher.AddListener(EventsMessages.CHANGE_SPEED_BG, OnChangeSpeed);
+        DOTween.To(x => { dashSpeed = x; }, 1f, GameConst.MAX_SPEED_BG, 3f);
     }
 
     private void OnChangeSpeed(IMessage rMessage)
     {
-        speedCoefficient = (float)(rMessage.Data);
+        float curSpeed = dashSpeed;
+        float targetSpeed = (float)(rMessage.Data);
+        DOTween.To(x => { dashSpeed = x; }, curSpeed, targetSpeed, 2f);
     }
 
     private void Update()
     {
         if(transform.position.y <= -8f)Reset();
-        float lastSpeed = speedCoefficient * moveSpeed;
+        float lastSpeed = dashSpeed * moveSpeed;
         transform.position += Vector3.down * lastSpeed *Time.deltaTime;
 
     }

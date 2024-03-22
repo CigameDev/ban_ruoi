@@ -165,7 +165,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
             DataManager.Instance.map.winAll = true;
             DataManager.Instance.SaveData();
         }    
-        UIManager.Instance.ShowWinPanel();
+        //UIManager.Instance.ShowWinPanel();
         UIManager.Instance.SetPlayerControll(false);
     }
     private void OnWaveEnd(IMessage mes)
@@ -192,7 +192,10 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         if (Manager.Instance.saveData.waveId == totalWave)
         {
             Manager.Instance.isEndGame = true;
-            Invoke(nameof(WinMap), 1.5f);
+            //Dien may bay bay nhanh
+            UIManager.Instance.EffectWinMap();
+            //Invoke(nameof(WinMap), 3f);
+            WinMap();
             return;
         }
         //Time.timeScale = 0f;
