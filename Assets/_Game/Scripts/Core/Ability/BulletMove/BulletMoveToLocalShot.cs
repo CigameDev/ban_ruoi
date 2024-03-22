@@ -21,9 +21,10 @@ namespace SpaceShip.Core
 			float homingAngleSpeed, bool wave, float waveSpeed, float waveRangeSize, bool pauseAndResume, float pauseTime,
 			float resumeTime, UbhUtil.AXIS axisMove)
 		{
-			base.OnStartMove(speed, angle, accelSpeed, accelTurn, homing, homingTarget, homingAngleSpeed, wave, waveSpeed, waveRangeSize, pauseAndResume, pauseTime, resumeTime, axisMove);
-			
+			// base.OnStartMove(speed, angle, accelSpeed, accelTurn, homing, homingTarget, homingAngleSpeed, wave, waveSpeed, waveRangeSize, pauseAndResume, pauseTime, resumeTime, axisMove);
+			onStartMove?.Invoke();
 			bullet.transform.SetParent(bullet.SourceShot.transform);
+			onMoveBegin?.Invoke();
 			bullet.StartCoroutine(WaitTimeStay());
 			return false;
 		}

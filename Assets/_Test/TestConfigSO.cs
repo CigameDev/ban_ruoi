@@ -62,7 +62,11 @@ namespace _Test
             }
 
             var abiCtrl = Plane.abilityShooterControllers.FirstOrDefault(x => x.idAbility == abiConfig.idAbility);
-            abiCtrl.RuntimeController.Active = true;
+
+            if (Manager.IsPlaying)
+            {
+                abiCtrl.RuntimeController.Active = true;
+            }
 
             RefreshPlaneAbility();
         }

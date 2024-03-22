@@ -1,3 +1,4 @@
+#if UNITY_EDITOR
 using System.Collections;
 using System.Collections.Generic;
 using MoreMountains.Feedbacks;
@@ -12,3 +13,4 @@ namespace SpaceShip.Utils
 	public class CustomMMF_PlayerEditor : OdinEditor { }
 	
 }
+#endif
