@@ -1,3 +1,4 @@
+using DG.Tweening;
 using Game02ToolEditor;
 using System.Collections;
 using System.Collections.Generic;
@@ -20,7 +21,7 @@ public class LoadingManager : MonoBehaviour
     private void Start()
     {
         fillLoadingImage.fillAmount = 0;
-        StartCoroutine(LoadMap());
+        //StartCoroutine(LoadMap());
         StartCoroutine(Loading());
         StartCoroutine(LoadingText());
     }
@@ -28,15 +29,44 @@ public class LoadingManager : MonoBehaviour
     private IEnumerator Loading()
     {
         float timeCount = 0f;
-        float timeLoading = 2f;
-        while (timeCount < timeLoading)
+        float timeLoading = 20f;
+       
+
+        yield return new WaitUntil(() => { return MapManager.Instance.GetMaps() != null && GameServiceManager.Instance.SetupMap(); });
+
+        bool isSetupMap = false;
+        Maps maps = null;
+        while(true)
         {
+            if(!isSetupMap)
+            {
+                isSetupMap = GameServiceManager.Instance.SetupMap();
+            }
+            if(maps == null)
+            {
+                maps = MapManager.Instance.GetMaps();
+            }
+            if(isSetupMap && maps != null)
+            {
+                break;
+            }
             timeCount += Time.deltaTime;
+            fillLoadingImage.fillAmount = timeCount/timeLoading;
             yield return null;
-            fillLoadingImage.fillAmount = timeCount /timeLoading;
+        }    
+
+        if(timeCount < timeLoading)
+        {
+            fillLoadingImage.DOFillAmount(1f, 3f).SetEase(Ease.InOutBack).OnComplete(() =>
+            {
+                SceneManager.LoadScene("HomeScene");
+            });
+        }    
+        else
+        {
+            yield return new WaitForSeconds(1f);
+            SceneManager.LoadScene("HomeScene");
         }
-        yield return new WaitForSeconds(0.5f);
-        SceneManager.LoadScene("HomeScene");
     }
 
     private IEnumerator LoadMap()

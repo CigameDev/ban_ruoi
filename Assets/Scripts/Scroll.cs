@@ -29,6 +29,7 @@ public class Scroll : MonoBehaviour
 
         MessageDispatcher.AddListener(EventsMessages.CHANGE_SPEED_BG, OnChangeSpeed);
         DOTween.To(x => { dashSpeed = x; }, 1f, GameConst.MAX_SPEED_BG, 3f);
+		offset += startOffset;
 
     }
 
@@ -37,6 +38,7 @@ public class Scroll : MonoBehaviour
         float curSpeed = dashSpeed;
         float targetSpeed = (float)(rMessage.Data);
         DOTween.To(x => { dashSpeed = x; }, curSpeed, targetSpeed, 2f);
+
     }
 
     private void Update()
@@ -44,11 +46,11 @@ public class Scroll : MonoBehaviour
 		float lastSpeed = dashSpeed*speed;
 		if (isRightLeft)
 		{
-			offset += new Vector2(Time.deltaTime * lastSpeed  + startOffset.x, 0f);
+			offset += new Vector2(Time.deltaTime * lastSpeed , 0f);
 		}
 		else
 		{
-			offset += new Vector2(0f, Time.deltaTime * lastSpeed  + startOffset.y);
+			offset += new Vector2(0f, Time.deltaTime * lastSpeed );
 		}
 		rend.material.mainTextureOffset = offset;
 	}

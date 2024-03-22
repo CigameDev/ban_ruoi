@@ -111,17 +111,30 @@ public class GenEnemy : MonoBehaviour
 
 	private void OnEnable()
 	{
-		StartCoroutine(SetupMapData());
-		MessageDispatcher.AddListener(EventsMessages.PLAY_WAVE_START, OnNewWaveStart);
+		//StartCoroutine(IESetupMapData());
+		//var mapSetup = GameServiceManager.Instance.SetupMap();
+		SetUpMapData();
+
+        MessageDispatcher.AddListener(EventsMessages.PLAY_WAVE_START, OnNewWaveStart);
 		MessageDispatcher.AddListener(EventsMessages.CALL_MINIONS, OnCallMinions);
 	}
 
-	IEnumerator SetupMapData()
+	IEnumerator IESetupMapData()
     {
+		float x = Time.time;
 		var mapSetup = GameServiceManager.Instance.SetupMap();
-		yield return new WaitUntil(() => mapSetup);
+		Debug.Log(mapSetup + "map setup");
+		//yield return new WaitUntil(() => mapSetup);
+		//Debug.Log(mapSetup + "map setup");
+		//Debug.Log(Time.time - x + "Khoang thoi gian bi cham");
+		yield return null;
 		Invoke(nameof(CallSetupEnemy), 1f);
 	}
+	public void SetUpMapData()
+	{
+        var mapSetup = GameServiceManager.Instance.SetupMap();
+        Invoke(nameof(CallSetupEnemy), 1f);
+    }
 
     private void OnDisable()
     {
@@ -138,8 +151,8 @@ public class GenEnemy : MonoBehaviour
 		if (!canStart) return;
 		CallSetupEnemy();
     }
-
-
+	
+	
 	public void CallSetupEnemy()
 	{
 		UIManager.Instance?.ShowWaveCount(waveCount +1,_listWavesInMap.Count);

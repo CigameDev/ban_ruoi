@@ -96,9 +96,11 @@ public class UIManager : MonoBehaviour
         player.SetControllPlayer(false);
         Sequence sequence = DOTween.Sequence();
         sequence.AppendInterval(1f);
-		sequence.Append(tfPlayer.DOMoveY(yTarget, 1f).SetEase(Ease.InOutExpo));
-        sequence.AppendInterval(0.5f);
-        sequence.Append(tfPlayer.DOMoveY(8f, 0.5f).SetEase(Ease.InOutQuad));
+		//sequence.Append(tfPlayer.DOMoveY(yTarget, 1f).SetEase(Ease.OutQuart));
+		//sequence.Append(tfPlayer.DOMove(player.pointBornPlayer.position, 1f).SetEase(Ease.OutQuart));
+		sequence.Append(tfPlayer.DOMove(new Vector2(0,yTarget), 1f).SetEase(Ease.OutQuart));
+        sequence.AppendInterval(0.2f);
+        sequence.Append(tfPlayer.DOMoveY(9f, 0.5f).SetEase(Ease.InOutQuad));
         sequence.Join(tfPlayer.DOScale(1.2f, 0.5f));
         sequence.AppendInterval(0.5f);
 
@@ -117,31 +119,29 @@ public class UIManager : MonoBehaviour
 		player.SetControllPlayer(false);
 
         Sequence sequence = DOTween.Sequence();
-        sequence.AppendInterval(1f);
+        sequence.AppendInterval(1.5f);
 
         sequence.Append(tfPlayer.DOMoveY(1f, 1f).SetEase(Ease.InOutExpo));
         sequence.Join(tfPlayer.DOScale(2f, 1f));
 
-        sequence.Append(tfPlayer.DOMoveY(-3.27f, 2f).SetEase(Ease.InOutExpo));
+        sequence.Append(tfPlayer.DOMoveY(player.pointBornPlayer.position.y, 2f).SetEase(Ease.InOutExpo));
         sequence.Join(tfPlayer.DOScale(1f, 2f));
 
-        sequence.AppendInterval(0.5f);
+        sequence.AppendInterval(1f);
 
         sequence.AppendCallback(() =>
         {
             MessageDispatcher.SendMessage(this, EventsMessages.CHANGE_SPEED_BG, 1f, 0f);
-			StartFight();
-            player.SetControllPlayer(true);
-			//neu true thi thoi,neu false thi show ability ra
-			//if(DataManager.Instance.IsHasLastSaved())
-			//{
-   //             player.SetControllPlayer(true);
-			//	StartFight();
-   //         }
-   //         else
-			//{
-			//	//Show ability,chon xong ability moi stat fight
-			//}	
+
+			//StartFight();
+			if (DataManager.Instance.IsHasLastSaved())
+			{
+				StartFight();
+			}
+			else  
+			{
+				StartFight();
+            }
         });
 
         sequence.Play();
@@ -156,8 +156,7 @@ public class UIManager : MonoBehaviour
 		genEnemy_Left.level = 0;
 		player.coin = 0;
 		player.OnStart();
-        genEnemy_Left.gameObject.SetActive(value: true);
-
+		genEnemy_Left.gameObject.SetActive(value: true);
         if (PlayerPrefs.GetInt("Mode") == 0)
 		{
 			bgLevel.SetActive(value: false);
