@@ -41,9 +41,25 @@ namespace SpaceShip.Core
             Bullet.OnShot -= OnBulletShot;
             Bullet.OnEndLife -= OnBulletEndLife;
             Bullet.OnAttack -= OnAttack;
+            Bullet.bulletStartMove -= BulletBeforeMove;
         }
 
         private void RegisterBulletMoveEvent()
+        {
+            Bullet.bulletStartMove += BulletBeforeMove;
+            // if (Bullet.bulletMoveCtrl != null)
+            // {
+            //     Bullet.bulletMoveCtrl.RegisterMoveArrived(OnMoveArrived);
+            //     Bullet.bulletMoveCtrl.RegisterStartMove(OnStartMove);
+            //     Bullet.bulletMoveCtrl.RegisterMoveBegin(OnMoveBegin);
+            // }
+            // else
+            // {
+            //     Bullet.bulletStartMove += OnStartMove;
+            // }
+        }
+
+        private void BulletBeforeMove()
         {
             if (Bullet.bulletMoveCtrl != null)
             {
@@ -53,7 +69,7 @@ namespace SpaceShip.Core
             }
             else
             {
-                Bullet.bulletStartMove += OnStartMove;
+                OnStartMove();
             }
         }
 
@@ -66,10 +82,10 @@ namespace SpaceShip.Core
                 Bullet.bulletMoveCtrl.UnRegisterStartMove(OnStartMove);
                 Bullet.bulletMoveCtrl.UnRegisterMoveBegin(OnMoveBegin);
             }
-            else
-            {
-                Bullet.bulletStartMove -= OnStartMove;
-            }
+            // else
+            // {
+            //     Bullet.bulletStartMove -= OnStartMove;
+            // }
         }
         private void OnStartMove()
         {

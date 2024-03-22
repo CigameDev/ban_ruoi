@@ -14,6 +14,8 @@ namespace SpaceShip.Core
         public float _BetweenDelay = 0.1f;
         public float delayFinishShot = 0f;
         public UnityAction<int> OnBeforeShotBullet;
+        [SerializeReference]
+        public IBulletMoveCtrl bulletMoveCtrl;
 
         [SerializeReference] public IBulletBehavior bulletBehavior;
 
@@ -103,9 +105,10 @@ namespace SpaceShip.Core
                         }
                     }
 
-
-                    if (bullet.isTest)
-                        Debug.Log($"Bullet {bullet.GetInstanceID()} Spawn");
+                    if (bulletMoveCtrl != null)
+                    {
+                        bullet.ChangeBulletMoveCtrl(bulletMoveCtrl.Clone());
+                    }
                     if (shotBulletCtrl is IShotTimingCtrl stc)
                     {
                         stc.ShotBullet(i, bullet, _BulletSpeed, Vector2.SignedAngle(bullet.transform.up, transform.up));
@@ -157,6 +160,11 @@ namespace SpaceShip.Core
         public float GetBetweenDelay()
         {
             return _BetweenDelay;
+        }
+
+        public void ChangeBulletMoveCtrl(IBulletMoveCtrl newBulletMoveCtrl)
+        {
+            bulletMoveCtrl = newBulletMoveCtrl;
         }
     }
 }
