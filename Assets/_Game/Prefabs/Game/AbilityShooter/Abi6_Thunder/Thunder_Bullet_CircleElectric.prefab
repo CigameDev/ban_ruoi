@@ -3721,6 +3721,10 @@ MonoBehaviour:
         refScale: {fileID: 0}
         refRotation: {fileID: 0}
         inheritBullet: {fileID: 0}
+        autoPool: 0
+        poolSize: 5
+        autoDestroy: 0
+        destroyDelay: 0.5
 --- !u!1 &3061076124156482869
 GameObject:
   m_ObjectHideFlags: 0
@@ -6678,7 +6682,7 @@ ParticleSystemRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -1361175411
-  m_SortingLayer: 6
+  m_SortingLayer: 7
   m_SortingOrder: 0
   m_RenderMode: 0
   m_MeshDistribution: 0
@@ -31414,7 +31418,7 @@ ParticleSystemRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -1361175411
-  m_SortingLayer: 6
+  m_SortingLayer: 7
   m_SortingOrder: 0
   m_RenderMode: 0
   m_MeshDistribution: 0
@@ -39611,7 +39615,7 @@ MeshRenderer:
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!95 &8449940982647488088
 Animator:
-  serializedVersion: 4
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -39628,7 +39632,8 @@ Animator:
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &1679247151171924864
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -57963,6 +57968,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   fbStartTravel: {fileID: 8433777363480770441}
+  fbMoveBegin: {fileID: 0}
   fbArrived: {fileID: 7258089526156636678}
   fbOnDeath: {fileID: 0}
   fbOnAttack: {fileID: 4009013049159100467}
@@ -58010,6 +58016,7 @@ MonoBehaviour:
           rid: 7325098640491675649
     - rid: 7325098640491675649
       type: {class: FindPlayerTarget, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data: 
 --- !u!4 &7399314385900516870 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 166746214466486359, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
