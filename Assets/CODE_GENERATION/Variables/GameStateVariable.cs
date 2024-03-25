@@ -19,5 +19,19 @@ namespace ScriptableObjectArchitecture
 			Value.curState = state;
 			Raise();
 		}
+
+		public GameState GetPrevState() {
+			return Value.prevState;
+		}
+
+		public GameState GetCurrentState()
+        {
+			return Value.curState;
+        }
+
+		public void ReturnPrevState()
+        {
+			Value.curState = Value.prevState;
+        }
 	}
 }

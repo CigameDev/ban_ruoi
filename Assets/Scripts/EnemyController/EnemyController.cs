@@ -123,8 +123,8 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 	public EnemyData enemyData;
 
 	private StatModifier damageReduceModifier;
-	private StatModifier damageModifier;
-	private StatModifier hpModifier;
+	protected StatModifier damageModifier;
+	protected StatModifier hpModifier;
 	private EnemyStates prevEnemyState;
 	private AttackPartern curAttackPartern;
 	private int lastPathIndex;
