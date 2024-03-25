@@ -126,8 +126,8 @@ public class HomeView : MonoBehaviour
             currency.expCurrent = expCur;
             DataManager.Instance.SaveData();
             SetVisualLevel(playerLevel );
-        }    
-
+        }
+        GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.Home);
     }
 
     private void ClickTalentTreeBtn()

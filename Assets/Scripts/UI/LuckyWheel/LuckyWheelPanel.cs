@@ -230,6 +230,7 @@ public class LuckyWheelPanel : PopupBase
             { // other points								
                 while (true)
                 {
+                    if (i >= listUsedSlot.Count) break;
                     listUsedSlot[i] = new UsedSlot()
                     {
                         slotIndex = UnityEngine.Random.Range(0, listSlots.Count),
