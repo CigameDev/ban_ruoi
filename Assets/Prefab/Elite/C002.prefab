@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 1782866042517366382}
   - component: {fileID: 3246613313046642452}
   - component: {fileID: 4728859260015683392}
+  - component: {fileID: 7817816078657763413}
   m_Layer: 0
   m_Name: GameObject
   m_TagString: Untagged
@@ -70,6 +71,18 @@ MonoBehaviour:
   defaultMaterial: {fileID: 2100000, guid: cb26304a15954064888294ef9368cccc, type: 2}
   hitMaterialOne: {fileID: 2100000, guid: 1878ffbe31f43824996958950b576aaa, type: 2}
   hitMaterialTwo: {fileID: 2100000, guid: 461ed306a3b0cc548a37e540f995dddf, type: 2}
+--- !u!114 &7817816078657763413
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1058686369037507501}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 82704730d989e954cbbcfe20a06f0f6f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &6027847350185243518
 GameObject:
   m_ObjectHideFlags: 0
@@ -147,7 +160,7 @@ MeshRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 510796049
-  m_SortingLayer: -1
+  m_SortingLayer: 2
   m_SortingOrder: 10
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &6027847350185243394
@@ -463,6 +476,7 @@ MonoBehaviour:
     stats: {fileID: 0}
     enemyType: 0
     enemyRank: 0
+  transformShake: {fileID: 1782866042517366382}
   centerBody: {fileID: 0}
 --- !u!58 &6027847350399877345
 CircleCollider2D:
@@ -996,7 +1010,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8352602679635339411, guid: d05b79a988162f54e912a364bee5e2fc, type: 3}
       propertyPath: m_Materials.Array.size
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8352602679635339421, guid: d05b79a988162f54e912a364bee5e2fc, type: 3}
       propertyPath: m_RootOrder

@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 551815157496210874}
   - component: {fileID: 3298059237056351125}
   - component: {fileID: 7130149346966872023}
+  - component: {fileID: 4158321375902262497}
   m_Layer: 10
   m_Name: GameObject
   m_TagString: Untagged
@@ -70,6 +71,18 @@ MonoBehaviour:
   defaultMaterial: {fileID: 2100000, guid: 0399106213ef7aa42a0d17a7c6300bcb, type: 2}
   hitMaterialOne: {fileID: 2100000, guid: c3045ceac0ce4e84080177b6edd3dfd3, type: 2}
   hitMaterialTwo: {fileID: 2100000, guid: c0005a2fd0b019b4e98f047bd43cb429, type: 2}
+--- !u!114 &4158321375902262497
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 17118177668241694}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 82704730d989e954cbbcfe20a06f0f6f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &2020015252610691657
 GameObject:
   m_ObjectHideFlags: 0
@@ -423,7 +436,6 @@ MonoBehaviour:
   index: 0
   countCoin: 1
   coin: {fileID: 1790484075533382412, guid: 89e80b64ce0143748765648bc3e54048, type: 3}
-  explosion: {fileID: 1790484075533382400, guid: b6bd495f968a4dbb8d2e242a9e8dc091, type: 3}
   explosionBulletPlayer: {fileID: 1790484075533382527, guid: 554a715d58c948a687bde159e738e1a9, type: 3}
   shooter: {fileID: 1790484075533382548, guid: 2750ed87f32c4d742a6f7d02b9e518b8, type: 3}
   listPath: []
@@ -526,7 +538,7 @@ MonoBehaviour:
     stats: {fileID: 0}
     enemyType: 0
     enemyRank: 0
-  isShielder: 0
+  transformShake: {fileID: 551815157496210874}
   centerBody: {fileID: 0}
 --- !u!58 &3364640146664480100
 CircleCollider2D:
@@ -889,7 +901,7 @@ MeshRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 510796049
-  m_SortingLayer: 4
+  m_SortingLayer: 2
   m_SortingOrder: 1
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1337423484996318267
@@ -902,7 +914,7 @@ MeshFilter:
   m_Mesh: {fileID: 0}
 --- !u!95 &1005808920480500432
 Animator:
-  serializedVersion: 4
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -919,7 +931,8 @@ Animator:
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &678584505737856412
 MonoBehaviour:
   m_ObjectHideFlags: 0

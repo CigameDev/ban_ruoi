@@ -75,7 +75,7 @@ MeshRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 510796049
-  m_SortingLayer: 4
+  m_SortingLayer: 2
   m_SortingOrder: 1
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &6027847350185243394
@@ -88,7 +88,7 @@ MeshFilter:
   m_Mesh: {fileID: 0}
 --- !u!95 &6027847350185243517
 Animator:
-  serializedVersion: 4
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -105,7 +105,8 @@ Animator:
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &6027847350185243516
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -288,7 +289,6 @@ MonoBehaviour:
   index: 0
   countCoin: 1
   coin: {fileID: 1790484075533382412, guid: 89e80b64ce0143748765648bc3e54048, type: 3}
-  explosion: {fileID: 1790484075533382453, guid: 499094764a0c4e77a25070445f18ecbc, type: 3}
   explosionBulletPlayer: {fileID: 1790484075533382527, guid: 554a715d58c948a687bde159e738e1a9, type: 3}
   shooter: {fileID: 1790484075533382548, guid: 2750ed87f32c4d742a6f7d02b9e518b8, type: 3}
   listPath: []
@@ -391,7 +391,7 @@ MonoBehaviour:
     stats: {fileID: 0}
     enemyType: 0
     enemyRank: 0
-  isShielder: 0
+  transformShake: {fileID: 3964446317883114998}
   centerBody: {fileID: 0}
 --- !u!58 &6027847350399877345
 CircleCollider2D:
@@ -695,6 +695,7 @@ GameObject:
   - component: {fileID: 3964446317883114998}
   - component: {fileID: 3436066278471175995}
   - component: {fileID: 2166805645703700234}
+  - component: {fileID: 935500602419841693}
   m_Layer: 0
   m_Name: GameObject
   m_TagString: Untagged
@@ -754,6 +755,18 @@ MonoBehaviour:
   defaultMaterial: {fileID: 2100000, guid: d9654c9a55723d54685964e250f1cb62, type: 2}
   hitMaterialOne: {fileID: 2100000, guid: 86105bb86e0d6fe4c82b85f80e6a7d1e, type: 2}
   hitMaterialTwo: {fileID: 2100000, guid: 125aeff823739b14faa4bde0daa8dc47, type: 2}
+--- !u!114 &935500602419841693
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8591679529084170522}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 82704730d989e954cbbcfe20a06f0f6f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &3632611110575891542
 PrefabInstance:
   m_ObjectHideFlags: 0

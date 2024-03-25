@@ -130,7 +130,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 	private int lastPathIndex;
 	private bool isAppearing;
 
-	private Transform skeTransform;
+	private Transform transformShake;
 
 	public bool isShielder { get; private set; }
 	private void Awake()
@@ -157,14 +157,8 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 		bossController = GetComponent<BossController>();
 		SetDeadAnim();
 		isShielder = GetComponentInChildren<Shielder>() != null;
-		if(skeletonAnimation != null)
-		{
-			skeTransform = skeletonAnimation.transform.parent.transform;
-		}
-		else
-		{
-			skeTransform = GetComponentInChildren<SkeletonMecanim>().transform.parent.transform;
-		}	
+
+		transformShake = GetComponentInChildren<ShakeTransform>().transform;
     }
 
 
@@ -400,39 +394,49 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 		}
 		if(enemyData.enemyRank == EnemyRank.Normal)
 		{
-			if(skeTransform != null && isShake)
+			if(transformShake != null && isShake)
 			{
+				//transformShake.DOShakePosition(0.1f,1f,10,90f,false);
 				isShake = false;
-				//skeTransform.DOKill();
-				skeTransform.DOShakePosition(0.1f,1f,10,90f,false);
-				//skeTransform.DOShakeScale(0.1f,1f,10,90f);
+				float targetY = transformShake.localPosition.y + GameConst.BACK_DISTANCE_ENEMY;
+				transformShake.DOLocalMoveY(targetY, GameConst.TIME_SHAKE_ENEMY).SetEase(Ease.OutSine).SetLoops(2, LoopType.Yoyo).OnComplete(() =>
+				{
+					isShake = true;
+				});
 			}	
 			Debug.Log("Normal dinh dan");	
 		}	
-		else if(enemyData.enemyRank == EnemyRank.Elite || enemyData.enemyRank == EnemyRank.Champion)
+		else if(enemyData.enemyRank == EnemyRank.Elite )
 		{
-			Debug.Log("Elite dinh dan");
-            //skeTransform.DOKill();
-            skeTransform.DOShakePosition(0.3f, 1f, 10, 90f, false);
-        }	
+            if (transformShake != null && isShake)
+			{
+                isShake = false;
+                float targetY = transformShake.localPosition.y + GameConst.BACK_DISTANCE_ELITE;
+                transformShake.DOLocalMoveY(targetY, GameConst.TIME_SHAKE_ELITE).SetEase(Ease.OutSine).SetLoops(2, LoopType.Yoyo).OnComplete(() =>
+                {
+                    isShake = true;
+                });
+            }
+
+        }
+        else if(enemyData.enemyRank == EnemyRank.Champion)
+		{
+            if (transformShake != null && isShake)
+            {
+                isShake = false;
+                float targetY = transformShake.localPosition.y + GameConst.BACK_DISTANCE_CHAMPION;
+                transformShake.DOLocalMoveY(targetY, GameConst.TIME_SHAKE_CHAMPION).SetEase(Ease.OutSine).SetLoops(2, LoopType.Yoyo).OnComplete(() =>
+                {
+                    isShake = true;
+                });
+            }
+        }
 		else if(enemyData.enemyRank == EnemyRank.MiniBoss || enemyData.enemyRank == EnemyRank.Boss)
 		{
-			Debug.Log("Boss dinh dan");
 		}	
 
 	}
-    private void Update()
-    {
-        if(isShake == false)
-		{
-			coolDown -= Time.deltaTime;
-			if(coolDown <= 0f)
-			{
-				coolDown = 0.3f;
-				isShake = true;
-			}	
-		}	
-    }
+   
     public void HitVisualized(Vector3 position)
     {
 		characterEvents.ActionHitVisualized(position);
