@@ -12,6 +12,8 @@ namespace SpaceShip.Core
     {
         public GameObject[] points;
         public GameObject fxHolder;
+        public ISupplyPosition StartPoint => _from;
+        public ISupplyPosition EndPoint => _to;
         protected ISupplyPosition _from;
         protected ISupplyPosition _to;
         public bool isShow = false;
@@ -117,8 +119,8 @@ namespace SpaceShip.Core
             }
 
             fxHolder.gameObject.SetActive(true);
-            _from.RegisterOnStopSupply(OnFromTargetStop);
-            _to.RegisterOnStopSupply(OnToTargetStop);
+            // _from.RegisterOnStopSupply(OnFromTargetStop);
+            // _to.RegisterOnStopSupply(OnToTargetStop);
         }
 
         protected virtual void Clear()
