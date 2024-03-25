@@ -451,7 +451,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 		
 		Manager.Instance.currentEnemyDie++;
 		
-		if(Manager.Instance.currentEnemyDie==10)
+		/*if(Manager.Instance.currentEnemyDie==10)
         {
 			SpawnItem();
 		}			
@@ -460,13 +460,13 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 			SpawnItem();
 		}
 		else
-		{
+		{*/
 			/*if (Random.Range(0f, 1f) < Manager.Instance.gamePlayConfig.rateDrop)
 			{
 				
 			}*/
 			SpawnItem();
-		}
+		//}
 	
 		isDying = true;
 		enemyCollider.enabled = false;

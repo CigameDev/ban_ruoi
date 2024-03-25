@@ -5,6 +5,7 @@ using System.Linq;
 using Sirenix.OdinInspector;
 using SpaceShip.SO_Data;
 using SpaceShip.Core;
+using ScriptableObjectArchitecture;
 
 public enum AbilityPiority
 {
@@ -300,4 +301,14 @@ public class DropItemConfig
     public float basisAmount;
     public int numberEnemyFirstDrop;
     public int numberEnemyMustDrop;
+    public int numberEnemyReDrop;
+    public ReDropCounterVariable redropCounter;
+}
+
+[Serializable]
+
+public class ReDropCounter
+{
+    public bool allowCount;
+    public int count;
 }
