@@ -31,7 +31,19 @@ namespace ScriptableObjectArchitecture
 
 		public void ReturnPrevState()
         {
+			var curState = Value.curState;
 			Value.curState = Value.prevState;
+			Value.prevState = curState;
+        }
+
+		public void SetPause(bool isPause)
+        {
+			Value.isPause = isPause;
+        }
+
+		public bool CheckIsPause()
+        {
+			return Value.isPause;
         }
 	}
 }

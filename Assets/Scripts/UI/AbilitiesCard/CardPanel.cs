@@ -345,6 +345,7 @@ public class CardPanel : PopupBase
 
     private void OnShowCardPanel(IMessage rMessage)
     {
+        GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.SelectingAbility);
         canvasGroup.alpha = 1f;
         canvasGroup.interactable = true;
     }

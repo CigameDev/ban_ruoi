@@ -12,6 +12,7 @@ public class GameStateModel
 {
     public GameState prevState;
     public GameState curState;
+    public bool isPause;
 }
 public enum GameState
 {
@@ -19,11 +20,13 @@ public enum GameState
     PrePlay = 5,
     StartPlay = 10,
     StopPlay = 20,
-    Pause = 30,
+    GameWin = 21,
+    GameLose = 22,
     PreWave = 35,
     WaveStart = 40,
     WaveEnd = 45,
     StartLuckyWheel = 50,
     SelectingAbility = 60,
+    EndSelectAbility = 65,
     Mothership = 70
 }

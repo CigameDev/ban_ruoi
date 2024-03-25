@@ -1,5 +1,6 @@
 using DG.Tweening;
 using Sirenix.Serialization;
+using SpaceShip.Core;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -42,6 +43,7 @@ public class LuckyWheelPanel : PopupBase
     {
         PreSpin();
         btnSpin.interactable = true;
+        GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.StartLuckyWheel);
     }
 
     private void OnDisable()
