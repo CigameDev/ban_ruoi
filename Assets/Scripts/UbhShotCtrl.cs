@@ -413,6 +413,13 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
     public void StopShotRoutine()
     {
         StopAllCoroutines();
+        foreach (var s in _ShotList)
+        {
+            if (s.isEnable && s._ShotObj != null)
+            {
+                s._ShotObj.StopShot();
+            }
+        }
         _Shooting = false;
     }
 

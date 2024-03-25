@@ -88,7 +88,7 @@ namespace SpaceShip.Core
         {
             if (_to == null || ReferenceEquals(_to, null))
             {
-                LightningSplineScript.StopAllCoroutines();
+                LightningSplineScript?.StopAllCoroutines();
                 Recycle();
                 return false;
             }
@@ -137,7 +137,7 @@ namespace SpaceShip.Core
                 _from = null;
             }
 
-            LightningSplineScript.StopAllCoroutines();
+            LightningSplineScript?.StopAllCoroutines();
             isShow = false;
             Recycle();
         }

@@ -204,7 +204,7 @@ public abstract class UbhBaseShot : UbhMonoBehaviour, IDamager, IChangeBulletNum
     }
 
 
-    public void FinishedShot()
+    public virtual void FinishedShot()
     {
         /*if (_CallbackReceiver != null && !string.IsNullOrEmpty(_CallbackMethod) && _repeat <= 1)
         {
