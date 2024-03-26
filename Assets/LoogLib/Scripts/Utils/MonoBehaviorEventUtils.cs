@@ -32,19 +32,19 @@ public class MonoBehaviorEventUtils : MonoBehaviour
 
     private void OnEnable()
     {
-        if (!string.IsNullOrWhiteSpace(idDebug))
-        {
-            Debug.Log($"MonoBehaviorEventUtils OnEnable {idDebug}");
-        }
+        // if (!string.IsNullOrWhiteSpace(idDebug))
+        // {
+        //     Debug.Log($"MonoBehaviorEventUtils OnEnable {idDebug}");
+        // }
         eventOnEnable?.Invoke();   
     }
 
     private void OnDisable()
     {
-        if (!string.IsNullOrWhiteSpace(idDebug))
-        {
-            Debug.Log($"MonoBehaviorEventUtils OnDisable {idDebug}");
-        }
+        // if (!string.IsNullOrWhiteSpace(idDebug))
+        // {
+        //     Debug.Log($"MonoBehaviorEventUtils OnDisable {idDebug}");
+        // }
         eventOnDisable?.Invoke();   
     }
 

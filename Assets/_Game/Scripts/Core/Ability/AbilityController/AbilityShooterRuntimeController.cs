@@ -62,7 +62,7 @@ namespace SpaceShip.Core
         public void RefreshShotControllerList()
         {
             _shotControllers = GetComponentsInChildren<UbhShotCtrl>().ToList();
-            Debug.Log($"Ability Refresh Controller {_shotControllers.Count}");
+            // Debug.Log($"Ability Refresh Controller {_shotControllers.Count}");
             foreach (var s in _shotControllers)
             {
                 s.SetOwner(GetOwner());
@@ -79,6 +79,13 @@ namespace SpaceShip.Core
             onAbilityReady?.Invoke();
         }
 
+        private void StopAllCurrentShotCtrl()
+        {
+            foreach (var s in _shotControllers)
+            {
+                s.StopShotRoutine();
+            }
+        }
         private IEnumerator DoDelayAction(float delay,UnityAction action)
         {
             yield return new WaitForSeconds(delay);
@@ -151,6 +158,22 @@ namespace SpaceShip.Core
             
             MessageDispatcher.AddListener(EventsMessages.WAVE_ENEMY_START, OnNewWaveStart);
             MessageDispatcher.AddListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
+            GameDatabase.Instance.gameStateVariable.AddListener(OnGameStateChanged);
+        }
+
+        private void OnGameStateChanged()
+        {
+            switch (GameDatabase.Instance.gameStateVariable.Value.curState)
+            {
+                case GameState.WaveEnd:
+                    StopAllCurrentShotCtrl();
+                    //wait end frame for all bullet done recycle
+                    Timing.CallDelayed(0f, Segment.EndOfFrame, () =>
+                    {
+                        Active = false;
+                    });
+                    break;
+            }
         }
 
         private void OnDisable()
@@ -159,14 +182,15 @@ namespace SpaceShip.Core
             // {
             // 	shot.OnBulletReady -= OnBulletReady;
             // }
-            MessageDispatcher.RemoveListener(EventsMessages.WAVE_ENEMY_START, OnNewWaveStart);
-            MessageDispatcher.RemoveListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
+            // MessageDispatcher.RemoveListener(EventsMessages.WAVE_ENEMY_START, OnNewWaveStart);
+            // MessageDispatcher.RemoveListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
+            GameDatabase.Instance.gameStateVariable.RemoveListener(OnGameStateChanged);
         }
 
         private void OnDestroy()
         {
-            MessageDispatcher.RemoveListener(EventsMessages.WAVE_ENEMY_START, OnNewWaveStart);
-            MessageDispatcher.RemoveListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
+            // MessageDispatcher.RemoveListener(EventsMessages.WAVE_ENEMY_START, OnNewWaveStart);
+            // MessageDispatcher.RemoveListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
         }
 
         private void OnWaveEnd(IMessage rmessage)

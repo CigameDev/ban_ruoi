@@ -175,10 +175,6 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
     [Button]
     public virtual void StartShotRoutine()
     {
-        if (isTest)
-        {
-            Debug.Log($"Bombard {gameObject.name} StartShotRoutine");
-        }
         if (_Shooting) return;
 
         _Shooting = true;
@@ -300,10 +296,6 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
                         tmpShotInfoList[nowIndex]._ShotObj.TargetLockOnInfo =
                             supplyTarget ?? tmpShotInfoList[nowIndex]._ShotObj.TargetLockOnInfo;
                         tmpShotInfoList[nowIndex]._ShotObj.Shot();
-                        if (isTest)
-                        {
-                            Debug.Log($"Shot at {nowIndex} : {Time.time - time}");
-                        }
                         //if (isEnemy) Debug.Log($"tmpShotInfoList.Count {tmpShotInfoList.Count} {nowIndex} {allowShot}");
                     }
                 }

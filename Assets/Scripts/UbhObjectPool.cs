@@ -60,7 +60,7 @@ public class UbhObjectPool : UbhSingletonMonoBehavior<UbhObjectPool>
 		}
 		else
 		{
-			if (go.activeSelf)
+			if (go.gameObject.activeInHierarchy || go.activeSelf)
 			{
 				go.SetActive(value: false);
 			}
@@ -96,10 +96,14 @@ public class UbhObjectPool : UbhSingletonMonoBehavior<UbhObjectPool>
 			for (int j = 0; j < list.Count; j++)
 			{
 				GameObject gameObject = list[j];
-				if (gameObject != null && gameObject.activeInHierarchy)
+				if (gameObject != null && (gameObject.activeInHierarchy || gameObject.activeSelf))
 				{
 					ReleaseGameObject(gameObject, destroy);
 				}
+				// else if(gameObject !=null)
+				// {
+				// 	Debug.Log($"Cannot Release All {gameObject.name} {gameObject.activeSelf}");
+				// }
 			}
 		}
 	}

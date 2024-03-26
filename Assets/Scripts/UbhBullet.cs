@@ -157,10 +157,6 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
     private bool _isEnable;
     protected void OnEnable()
     {
-        if (isTest)
-        {
-            Debug.Log($"BulletTest OnEnable {GetInstanceID()}");
-        }
         bulletMoveCtrl = _originBulletMoveCtrl;
         _isEnable = true;
         _lockTarget = null;
@@ -175,10 +171,6 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
 
     protected virtual void OnDisable()
     {
-        if (isTest)
-        {
-            Debug.Log($"BulletTest Disabled {GetInstanceID()}");
-        }
         if (owner != null)
         {
             owner.UnRegisterOnEndLife(RecycleByOwnerEndLife);

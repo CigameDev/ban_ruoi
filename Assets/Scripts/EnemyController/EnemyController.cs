@@ -404,7 +404,6 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 					isShake = true;
 				});
 			}	
-			Debug.Log("Normal dinh dan");	
 		}	
 		else if(enemyData.enemyRank == EnemyRank.Elite )
 		{

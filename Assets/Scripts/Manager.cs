@@ -157,11 +157,13 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         GameDatabase.Instance.gameStateVariable.AddListener(OnGameStateChanged);
     }
 
-    private void OnGameStateChanged(GameStateModel gameState)
+    private void OnGameStateChanged()
     {
-        switch (gameState.curState)
+        var gameState = GameDatabase.Instance.gameStateVariable.Value.curState;
+        switch (gameState)
         {
             case GameState.WaveEnd:
+                Debug.Log("Wave Clear All");
                 UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseAll();
                 break;
         }
