@@ -1,4 +1,5 @@
 using com.ootii.Messages;
+using SpaceShip.Core;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -35,6 +36,7 @@ public class LWRewardUI : PopupBase
         this.Close();
         luckyWheelPanel.Close();
         MessageDispatcher.SendMessage(this, EventsMessages.PLAY_WAVE_START, false, 1.5f);
+        GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.WaveStart);
     }
 
     protected override void OnCompleteShow()

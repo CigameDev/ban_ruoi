@@ -11,6 +11,7 @@ using DG.Tweening;
 using MEC;
 using Spine.Unity;
 using BehaviorDesigner.Runtime.Tasks.Unity.UnityGameObject;
+using SpaceShip.Core;
 
 public class GenEnemy : MonoBehaviour
 {
@@ -114,8 +115,8 @@ public class GenEnemy : MonoBehaviour
 		//StartCoroutine(IESetupMapData());
 		//var mapSetup = GameServiceManager.Instance.SetupMap();
 		SetUpMapData();
-
-        MessageDispatcher.AddListener(EventsMessages.PLAY_WAVE_START, OnNewWaveStart);
+		
+		MessageDispatcher.AddListener(EventsMessages.PLAY_WAVE_START, OnNewWaveStart);
 		MessageDispatcher.AddListener(EventsMessages.CALL_MINIONS, OnCallMinions);
 	}
 
@@ -478,6 +479,7 @@ public class GenEnemy : MonoBehaviour
 			MessageDispatcher.SendMessage(this, EventsMessages.SHOW_EXP_SLIDER, true, 0f);
 
             MessageDispatcher.SendMessage(this, EventsMessages.PLAY_WAVE_END, level, 1f);
+			GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.WaveEnd);
 		}
 	}
 

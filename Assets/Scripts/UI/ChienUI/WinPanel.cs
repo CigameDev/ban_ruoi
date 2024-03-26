@@ -74,6 +74,6 @@ public class WinPanel : ViewBase
     {
         //SetLevelText();
         //playerDataVariable.ClearSaveGame();
-
+        GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.GameWin);
     }
 }

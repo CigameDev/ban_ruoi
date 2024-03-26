@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 using Newtonsoft.Json;
+using UnityEngine.UI;
 
 namespace Game02ToolEditor.Wave
 {
@@ -12,6 +13,7 @@ namespace Game02ToolEditor.Wave
         [SerializeField] private TMP_Dropdown formationDropdown;
         [SerializeField] private TMP_Dropdown groupDropdown;
         [SerializeField] private WaveGridToolEditor gridToolEditor;
+        [SerializeField] private Button btnDelete;
 
         public int itemIndex;
         private List<FormationData> _formations;
@@ -22,6 +24,7 @@ namespace Game02ToolEditor.Wave
             groupDropdown.onValueChanged.AddListener(OnSelectGroup);
             formationDropdown.onValueChanged.AddListener(OnSetPath);
             //EventDispatcher.AddListener(EventMessages.UPDATE_ENEMY_GRID, OnUpdateEnemyGrid);
+            btnDelete.onClick.AddListener(OnDeleteFormation);
         }
 
         private void OnSetPath(int i)
@@ -105,6 +108,11 @@ namespace Game02ToolEditor.Wave
             {
                 formationDropdown.options.Add(new TMP_Dropdown.OptionData() { text = $"{p.name}" });
             }
+        }
+
+        private void OnDeleteFormation()
+        {
+            panelUI.DeleteFormationsInWave(formationInWave);
         }
     }
 }
