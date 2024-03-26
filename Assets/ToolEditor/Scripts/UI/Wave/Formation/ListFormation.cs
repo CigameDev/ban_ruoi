@@ -150,6 +150,20 @@ namespace Game02ToolEditor.Wave
             EventDispatcher.TriggerEvent(EventMessages.UPDATE_FORMATION_IN_WAVE, _formationsInWave);
         }
 
+        public void DeleteFormationsInWave(FormationInWave formationInwave)
+        {
+            var index = _formationsInWave.FindIndex(f => f.index == formationInwave.index);
+            if (index > -1)
+            {
+                
+                itemsdict.Remove(formationInwave.index);
+                _formationsInWave.RemoveAt(index);
+                scrollSnap.Remove(index);
+                EventDispatcher.TriggerEvent(EventMessages.UPDATE_FORMATION_IN_WAVE, _formationsInWave);
+            }
+            
+        }
+
         public void OnScrollCentered(int centeredPanel, int selectedPanel)
         {
             pageNumber.text = $"{centeredPanel + 1}/{totalPage}";

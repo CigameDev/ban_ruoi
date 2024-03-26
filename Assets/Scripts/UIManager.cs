@@ -1,6 +1,7 @@
 using com.ootii.Messages;
 using DG.Tweening;
 using Game02ToolEditor;
+using SpaceShip.Core;
 using SpaceShip.Data;
 using System.Collections;
 using System.Runtime.CompilerServices;
@@ -172,12 +173,14 @@ public class UIManager : MonoBehaviour
 		//mainPanel.SetActive(value: false);
 		//optionPanel.SetActive(value: false);
 		if (GameServiceManager.Instance.isResumeGame) Invoke(nameof(ApplyResumeData), 1f);
+		GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.StartPlay);
 	}
  
 	
 
     public void OnStartGame()
 	{
+		GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.PrePlay);
 		Manager.isShowVideo = false;
 		if (check)
 		{

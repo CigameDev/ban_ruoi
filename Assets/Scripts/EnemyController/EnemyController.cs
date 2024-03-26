@@ -123,12 +123,14 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 	public EnemyData enemyData;
 
 	private StatModifier damageReduceModifier;
-	private StatModifier damageModifier;
-	private StatModifier hpModifier;
+	protected StatModifier damageModifier;
+	protected StatModifier hpModifier;
 	private EnemyStates prevEnemyState;
 	private AttackPartern curAttackPartern;
 	private int lastPathIndex;
 	private bool isAppearing;
+
+	private Transform transformShake;
 
 	public bool isShielder { get; private set; }
 	private void Awake()
@@ -155,7 +157,12 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 		bossController = GetComponent<BossController>();
 		SetDeadAnim();
 		isShielder = GetComponentInChildren<Shielder>() != null;
-	}
+
+		if(enemyData.enemyRank == EnemyRank.Normal || enemyData.enemyRank == EnemyRank.Elite || enemyData.enemyRank == EnemyRank.Champion)
+		{
+			transformShake = GetComponentInChildren<ShakeTransform>().transform;
+		}	
+    }
 
 
     private void OnEnable()
@@ -255,9 +262,9 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 		StartCoroutine(Move());
 	}
 
-    
+
 	// private Vector3 _triggerEnterPos;
-    // private void OnTriggerEnter2D(Collider2D c)
+	// private void OnTriggerEnter2D(Collider2D c)
 	// {
 	// 	_triggerEnterPos = c.transform.position;
 
@@ -272,9 +279,9 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 	// 			}	
 	// 			else
 	// 			{
-    //                 explosionBulletPlayer.Spawn(objectPool, transform.position);
-    //             }
-    //             shakeTimer = 1f;*/
+	//                 explosionBulletPlayer.Spawn(objectPool, transform.position);
+	//             }
+	//             shakeTimer = 1f;*/
 	// 			//BulletController component = c.GetComponent<BulletController>();
 	// 			// if (c.TryGetComponent<UbhBullet>(out var ubhBullet))
 	// 			if (c.TryGetComponent<IBulletDealDamage>(out var ubhBullet))
@@ -318,10 +325,10 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 	// 		//TakeEffect(c.GetComponent<MissileEffect>().weaponEffect);
 	// 	}
 	// }
-    
 
 
-    // public void HitEnemy(float _power)
+
+	// public void HitEnemy(float _power)
 	// {
 	// 	// if (power == 0)
 	// 	// {
@@ -330,7 +337,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 	// 	//if (_Hp <= 0) return;
 	// 	if (dmgMultiplier > 0) _power += _power * dmgMultiplier;
 	// 	if(reduceDamage > 0)
-    //     {
+	//     {
 	// 		_power *= 1 - reduceDamage;
 	// 	}
 
@@ -356,7 +363,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 	// 		MessageDispatcher.SendMessage(this, EventsMessages.CHANGE_PRE_HB_BOSS, (_Hp + _power) / maxHp, 0.1f);
 	// 		MessageDispatcher.SendMessage(this,EventsMessages.CHANGE_CUR_HB_BOSS,_Hp/maxHp, 0);
 	// 		//bossController.CheckBossHP(_Hp);
-    //     }
+	//     }
 	// 	else if(isElite)
 	// 	{
 	// 		if(hpElite != null)
@@ -364,9 +371,10 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 	// 			hpElite.SetValueHealthBar(_Hp / maxHp);
 	// 		}
 	// 	}	
-    // }
+	// }
 
-
+	private float coolDown = 0.3f;
+	private bool isShake = true;
     public void HitedEnemy(DamageCalculator.DamageResult damageResult)
 	{
 		// Debug.Log($"damageResult {damageResult.damageAmount}");
@@ -387,9 +395,51 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 		{
 			VfxManager.instance.SpawnVFXCrit(transform.position);
 		}
-	}
+		if(enemyData.enemyRank == EnemyRank.Normal)
+		{
+			if(transformShake != null && isShake)
+			{
+				isShake = false;
+				float targetY = transformShake.localPosition.y + GameConst.BACK_DISTANCE_ENEMY;
+				transformShake.DOLocalMoveY(targetY, GameConst.TIME_SHAKE_ENEMY).SetEase(Ease.OutSine).SetLoops(2, LoopType.Yoyo).OnComplete(() =>
+				{
+					isShake = true;
+				});
+			}	
+			Debug.Log("Normal dinh dan");	
+		}	
+		else if(enemyData.enemyRank == EnemyRank.Elite )
+		{
+            if (transformShake != null && isShake)
+			{
+                isShake = false;
+                float targetY = transformShake.localPosition.y + GameConst.BACK_DISTANCE_ELITE;
+                transformShake.DOLocalMoveY(targetY, GameConst.TIME_SHAKE_ELITE).SetEase(Ease.OutSine).SetLoops(2, LoopType.Yoyo).OnComplete(() =>
+                {
+                    isShake = true;
+                });
+            }
 
-	public void HitVisualized(Vector3 position)
+        }
+        else if(enemyData.enemyRank == EnemyRank.Champion)
+		{
+            if (transformShake != null && isShake)
+            {
+                isShake = false;
+                float targetY = transformShake.localPosition.y + GameConst.BACK_DISTANCE_CHAMPION;
+                transformShake.DOLocalMoveY(targetY, GameConst.TIME_SHAKE_CHAMPION).SetEase(Ease.OutSine).SetLoops(2, LoopType.Yoyo).OnComplete(() =>
+                {
+                    isShake = true;
+                });
+            }
+        }
+		else if(enemyData.enemyRank == EnemyRank.MiniBoss || enemyData.enemyRank == EnemyRank.Boss)
+		{
+		}	
+
+	}
+   
+    public void HitVisualized(Vector3 position)
     {
 		characterEvents.ActionHitVisualized(position);
 	}
@@ -403,7 +453,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 		
 		Manager.Instance.currentEnemyDie++;
 		
-		if(Manager.Instance.currentEnemyDie==10)
+		/*if(Manager.Instance.currentEnemyDie==10)
         {
 			SpawnItem();
 		}			
@@ -412,13 +462,13 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 			SpawnItem();
 		}
 		else
-		{
+		{*/
 			/*if (Random.Range(0f, 1f) < Manager.Instance.gamePlayConfig.rateDrop)
 			{
 				
 			}*/
 			SpawnItem();
-		}
+		//}
 	
 		isDying = true;
 		enemyCollider.enabled = false;

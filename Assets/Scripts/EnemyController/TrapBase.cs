@@ -20,9 +20,6 @@ public class TrapBase : EnemyController, ICharacter, IDamager
     private float scale;
 
     protected float shakeTimer = -1;
-
-    private StatModifier damageModifier;
-    private StatModifier hpModifier;
     //private bool canMove = true;
 
     public TrailRenderer trailRenderer;

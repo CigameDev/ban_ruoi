@@ -131,6 +131,8 @@ public class PauseSettingPanel : ViewBase
         englishButton.onClick.RemoveListener(ClickEnglishButton);
 
         vietnameseButton.onClick.RemoveListener(ClickVietnameseButton);
+
+        GameDatabase.Instance.gameStateVariable.SetPause(false);
     }
     private void ClickVietnameseButton()
     {
@@ -303,17 +305,19 @@ public class PauseSettingPanel : ViewBase
     {
         //Time.timeScale = 0f;
         //PlaneController.Instance.SetEnableControll(false);
-
+        GameDatabase.Instance.gameStateVariable.SetPause(true);
     }
 
     public override void OnCompleteHide()
     {
         //UIManager.Instance.OnResumeGame();
+        GameDatabase.Instance.gameStateVariable.SetPause(false);
     }
 
     private void OnDisable()
     {
         UIManager.Instance.OnResumeGame();
+        GameDatabase.Instance.gameStateVariable.SetPause(false);
     }
 
 }

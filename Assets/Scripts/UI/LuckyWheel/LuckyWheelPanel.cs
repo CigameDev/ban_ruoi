@@ -1,5 +1,6 @@
 using DG.Tweening;
 using Sirenix.Serialization;
+using SpaceShip.Core;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -42,6 +43,7 @@ public class LuckyWheelPanel : PopupBase
     {
         PreSpin();
         btnSpin.interactable = true;
+        GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.StartLuckyWheel);
     }
 
     private void OnDisable()
@@ -230,6 +232,7 @@ public class LuckyWheelPanel : PopupBase
             { // other points								
                 while (true)
                 {
+                    if (i >= listUsedSlot.Count) break;
                     listUsedSlot[i] = new UsedSlot()
                     {
                         slotIndex = UnityEngine.Random.Range(0, listSlots.Count),
