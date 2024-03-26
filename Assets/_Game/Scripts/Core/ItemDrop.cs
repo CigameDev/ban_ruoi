@@ -113,6 +113,10 @@ namespace SpaceShip.Core
         {
             if (c.CompareTag("OutZone"))
             {
+                if(dropItemConfig.redropCounter != null)
+                {
+                    dropItemConfig.redropCounter.SetAllowCount(true);
+                }
                 base.gameObject.Recycle();
             }
         }

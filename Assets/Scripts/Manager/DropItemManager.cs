@@ -12,6 +12,8 @@ public class DropItemManager : MonoBehaviour
     private System.Random rand = new();
     public static DropItemManager Instance { get; private set; }
 
+    //public Dictionary<string, >
+
     public GameObject itemDropPrefab;
 
     private void Awake()
@@ -53,6 +55,15 @@ public class DropItemManager : MonoBehaviour
             {
                 SpawnObj(dropItembyLevel, dropItemObj.item, position);
             }
+            if(dropItembyLevel.redropCounter != null)
+            {
+                dropItembyLevel.redropCounter.UpdateCounter();
+                if(dropItembyLevel.redropCounter.GetAllowCounter() && dropItembyLevel.redropCounter.GetCounter() % dropItembyLevel.numberEnemyReDrop == 0)
+                {
+                    SpawnObj(dropItembyLevel, dropItemObj.item, position);
+                    dropItembyLevel.redropCounter.ResetCounter();
+                }
+            }
         }
     }
 
@@ -69,7 +80,7 @@ public class DropItemManager : MonoBehaviour
                 itemDrop.UpdateItemData(item);
                 itemDrop.UpdateIcon(icon);
                 itemDrop.dropItemConfig = itemConfig;
-                if (itemNumb > 1) itemDrop.UpdatePosition();
+                itemDrop.UpdatePosition();
             }
         }
     }

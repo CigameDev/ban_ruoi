@@ -9,6 +9,15 @@ public class GameConst
     public const int ALL_LEVEL = 100;
     public const float DELAY_BUTTON_CONTINUE = 1f;
     public const float MAX_SPEED_BG = 35f;
+
+    public const float TIME_SHAKE_ENEMY = 0.1f;
+    public const float TIME_SHAKE_ELITE = 0.15f;
+    public const float TIME_SHAKE_CHAMPION = 0.2f;
+
+    public const float BACK_DISTANCE_ENEMY = 0.1f;
+    public const float BACK_DISTANCE_ELITE = 0.2f;
+    public const float BACK_DISTANCE_CHAMPION = 0.3f;
+
     //String
     public const string GAMEPLAY = "GamePlay";
     public const string HOMESCENE = "HomeScene";

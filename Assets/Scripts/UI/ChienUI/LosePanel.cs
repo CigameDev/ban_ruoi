@@ -97,6 +97,7 @@ public class LosePanel : ViewBase
         //SetLevelText();
         //SetWavetext();
         //SetChapterText();
+        GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.GameLose);
     }
    
 }
