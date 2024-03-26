@@ -23,10 +23,33 @@ namespace SpaceShip.Core
 		{
 			// base.OnStartMove(speed, angle, accelSpeed, accelTurn, homing, homingTarget, homingAngleSpeed, wave, waveSpeed, waveRangeSize, pauseAndResume, pauseTime, resumeTime, axisMove);
 			onStartMove?.Invoke();
+			bullet.SourceShot.OnEndLife += OnShotEndLife;
 			bullet.transform.SetParent(bullet.SourceShot.transform);
 			onMoveBegin?.Invoke();
 			bullet.StartCoroutine(WaitTimeStay());
 			return false;
+		}
+
+		private void OnShotEndLife()
+		{
+			bullet.SourceShot.OnEndLife -= OnShotEndLife;
+			// bullet.transform.SetParent(null);
+			bullet.Recycle();
+		}
+
+		public override void OnDisable()
+		{
+			bullet.SourceShot.OnEndLife -= OnShotEndLife;
+			// bullet.transform.SetParent(null);
+			bullet.Recycle();
+			base.OnDisable();
+		}
+
+		public override void OnArrived()
+		{
+			bullet.SourceShot.OnEndLife -= OnShotEndLife;
+			bullet.transform.SetParent(null);
+			base.OnArrived();
 		}
 
 		private IEnumerator WaitTimeStay()

@@ -29,7 +29,6 @@ namespace SpaceShip.Core
 
         public override void Shot()
         {
-            //Debug.Log("Thunder Shot");
             StartCoroutine(ShotCoroutine());
         }
 
@@ -127,8 +126,8 @@ namespace SpaceShip.Core
                 StopCoroutine(_ieWaitTarget);
                 _ieWaitTarget = null;
             }
-            
-            ReCalculateAtIndex(0,false);
+
+            ReCalculateTarget(0,-1, false);
             lstTarget.Clear();
             thunderFxCtrls.Clear();
             bullets.Clear();
@@ -141,9 +140,11 @@ namespace SpaceShip.Core
             {
                 MarkTransformAsTarget(targetShot);
 
-                var fx = i == 0
-                    ? prefabThunderFx.Spawn()
-                    : (prefabThunderFx2 != null ? prefabThunderFx2.Spawn() : prefabThunderFx.Spawn());
+                var fxPrefab = (i == 0
+                    ? prefabThunderFx
+                    : (prefabThunderFx2 != null ? prefabThunderFx2 : prefabThunderFx));
+                ObjectPool.PoolObjectIfNotInPool(fxPrefab);
+                var fx = fxPrefab.Spawn();
                 var ctrl = fx.GetComponent<ThunderFxCtrl>();
                 thunderFxCtrls.Add(ctrl);
                 // fx.transform.SetParent(transform);
@@ -167,6 +168,7 @@ namespace SpaceShip.Core
 
             return false;
         }
+
         private void MarkTransformAsTarget(Transform targetShot)
         {
             var enemyCtrl = targetShot.GetComponent<EnemyController>();
@@ -189,8 +191,6 @@ namespace SpaceShip.Core
                 // break;
             }
 
-            
-
 
             ShotBullet(bullet, _BulletSpeed, 0);
             if (bullet.TryGetComponent<IReceiveTarget>(out var receiveTarget))
@@ -206,13 +206,13 @@ namespace SpaceShip.Core
         private void OnTargetEndLife(GameObject target)
         {
             var index = lstTarget.IndexOf(target.transform);
-            ReCalculateTarget(index, -1);
+            ReCalculateTarget(index, -1,true);
             // ReCalculateAtIndex(index);
         }
 
         private void ReCalculateAtIndex(int index, bool continueAttack = true)
         {
-            if(lstTarget.Count <= index) return;
+            if (lstTarget.Count <= index || index < 0) return;
             var target = lstTarget[index];
             if (target.TryGetComponent<EnemyController>(out var enemyCtrl))
             {
@@ -267,17 +267,28 @@ namespace SpaceShip.Core
             }
         }
 
-        private void ReCalculateTarget(int indexFrom, int count)
+        private void ReCalculateTarget(int indexFrom, int count,bool continueAttack)
         {
             var total = count < 0 ? lstTarget.Count : Mathf.Min(indexFrom + count, lstTarget.Count);
-            for (int i = indexFrom; i < total; i++)
+            if (continueAttack)
             {
-                ReCalculateAtIndex(i);
+                for (int i = indexFrom; i < total; i++)
+                {
+                    ReCalculateAtIndex(i,continueAttack);
+                }
+            }
+            else
+            {
+                for (int i = total - 1; i >= indexFrom; i--)
+                {
+                    ReCalculateAtIndex(i,continueAttack);
+                }
             }
         }
 
 
         private Coroutine _ieWaitTarget;
+
         private void CheckCanWaitNewTarget()
         {
             _waitNewTarget = lstTarget.Count < _BulletNum;
@@ -289,11 +300,11 @@ namespace SpaceShip.Core
                 }
             }
         }
-        
+
         private IEnumerator WaitForTarget()
         {
             var count = GenEnemy.Instance.GetListEnemies().Count;
-            yield return new WaitUntil(()=> GenEnemy.Instance.GetListEnemies().Count > count);
+            yield return new WaitUntil(() => GenEnemy.Instance.GetListEnemies().Count > count);
             _ieWaitTarget = null;
             if (ShotThunderBranch())
             {

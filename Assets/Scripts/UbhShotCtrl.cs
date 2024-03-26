@@ -94,18 +94,9 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
         // owner = null;
     }
 
-    protected virtual IEnumerator Start()
+    protected virtual void Start()
     {
-        if (_StartOnAwake)
-        {
-            if (0f < _StartOnAwakeDelay)
-            {
-                yield return StartCoroutine(UbhUtil.WaitForSeconds(_StartOnAwakeDelay));
-            }
-
-            StartShotRoutine();
-        }
-
+        
         if (atkParternId < 0)
         {
             allowShot = true;
@@ -117,7 +108,21 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
     protected virtual void OnEnable()
     {
         LoadOwner();
+        StartCoroutine(StartOnAwakeShot());
         // Debug.Log($"Wave Shot {gameObject.name} OnEnable");
+    }
+
+    private IEnumerator StartOnAwakeShot()
+    {
+        if (_StartOnAwake)
+        {
+            if (0f < _StartOnAwakeDelay)
+            {
+                yield return StartCoroutine(UbhUtil.WaitForSeconds(_StartOnAwakeDelay));
+            }
+
+            StartShotRoutine();
+        }
     }
 
     protected virtual void OnDisable()

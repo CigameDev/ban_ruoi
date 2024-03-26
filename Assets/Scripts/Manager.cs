@@ -91,7 +91,6 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
     public GameObject curentImpackEnemyVfx; //default
 	public CommonConfigSO commonConfigSO;
 
-
     public static Manager Instance { get; private set; }
     public int currentEnemyDie { get; internal set; }
     public int levelUpNumb;
@@ -155,6 +154,17 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         MMEventManager.AddListener<SelectCardNeedEvo>(this);
         MessageDispatcher.RemoveListener(EventsMessages.WAVE_ENEMY_START, OnNewWaveStart);
         MessageDispatcher.RemoveListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
+        GameDatabase.Instance.gameStateVariable.AddListener(OnGameStateChanged);
+    }
+
+    private void OnGameStateChanged(GameStateModel gameState)
+    {
+        switch (gameState.curState)
+        {
+            case GameState.WaveEnd:
+                UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseAll();
+                break;
+        }
     }
 
     private void OnDisable()
@@ -164,6 +174,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         GameServiceManager.Instance.isPlaying = false;
         MessageDispatcher.RemoveListener(EventsMessages.WAVE_ENEMY_START, OnNewWaveStart);
         MessageDispatcher.RemoveListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
+        GameDatabase.Instance.gameStateVariable.RemoveListener(OnGameStateChanged);
     }
 
     private void OnDestroy()

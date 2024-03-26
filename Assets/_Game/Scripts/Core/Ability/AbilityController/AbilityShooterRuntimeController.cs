@@ -62,7 +62,7 @@ namespace SpaceShip.Core
         public void RefreshShotControllerList()
         {
             _shotControllers = GetComponentsInChildren<UbhShotCtrl>().ToList();
-            
+            Debug.Log($"Ability Refresh Controller {_shotControllers.Count}");
             foreach (var s in _shotControllers)
             {
                 s.SetOwner(GetOwner());
@@ -171,7 +171,10 @@ namespace SpaceShip.Core
 
         private void OnWaveEnd(IMessage rmessage)
         {
-            Active = false;
+            Timing.CallDelayed(0f, Segment.EndOfFrame, () =>
+            {
+                Active = false;
+            });
         }
 
         private void OnNewWaveStart(IMessage rmessage)

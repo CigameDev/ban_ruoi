@@ -15,6 +15,7 @@ public class BulletDestroyer : MonoBehaviour
     public bool isDisabled;
     public bool destroyOnExit;
     public MMF_Player fbDestroyBullet;
+    public int bulletDamage = 9999; //should destroy all bullet, except is no life and damage over time
     public bool Enable
     {
         get
@@ -50,16 +51,25 @@ public class BulletDestroyer : MonoBehaviour
         {
             if(c.gameObject.TryGetComponent<IDamager>(out IDamager damager))
             {
-                if (fbDestroyBullet)
-                {
-                    fbDestroyBullet.PlayFeedbacks(c.transform.position);
-                }
+                UbhBullet bullet = null;
                 if (damager is UbhBullet ubhBullet)
                 {
-                    ubhBullet.Recycle(true);
+                    bullet = ubhBullet;
                 }else if (damager is DealDamageAgent dda)
                 {
-                    dda.Recycle(true);
+                    bullet = dda.bullet;
+                }
+
+                if (bullet != null && bullet.IsCanDestroyByEffect())
+                {
+                    var pos = bullet.transform.position;
+                    if (bullet.IsCanDestroyByEffect() && bullet.DeductLife(bulletDamage))
+                    {
+                        if (fbDestroyBullet)
+                        {
+                            fbDestroyBullet.PlayFeedbacks(pos);
+                        }
+                    }
                 }
             }
         } 

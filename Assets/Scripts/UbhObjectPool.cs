@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using MEC;
 using UnityEngine;
 
 public class UbhObjectPool : UbhSingletonMonoBehavior<UbhObjectPool>
@@ -59,7 +60,10 @@ public class UbhObjectPool : UbhSingletonMonoBehavior<UbhObjectPool>
 		}
 		else
 		{
-			go.SetActive(value: false);
+			if (go.activeSelf)
+			{
+				go.SetActive(value: false);
+			}
 			TryReparent(go);
 		}
 	}
@@ -102,9 +106,12 @@ public class UbhObjectPool : UbhSingletonMonoBehavior<UbhObjectPool>
 
 	public void TryReparent(GameObject go)
 	{
-		if (go.transform.parent != transform)
+		if (go.transform.parent != transform && GameServiceManager.Instance.isPlaying)
 		{
-			go.transform.SetParent(transform);
+			Timing.CallDelayed(0f, Segment.EndOfFrame, () =>
+			{
+				go.transform.SetParent(transform);
+			});
 		}
 	}
 }
