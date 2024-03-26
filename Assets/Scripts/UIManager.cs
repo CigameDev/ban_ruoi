@@ -115,19 +115,21 @@ public class UIManager : MonoBehaviour
     }
     private void EffectChangeScene()
 	{
+		var timeFlyUp = 1f;
+		var timeFlyDown = 1.5f;
 		Transform tfPlayer = player.transform;
 		player.SetControllPlayer(false);
 
         Sequence sequence = DOTween.Sequence();
-        sequence.AppendInterval(1.5f);
+        sequence.AppendInterval(0.75f);
+		
+        sequence.Append(tfPlayer.DOMoveY(1f, timeFlyUp).SetEase(Ease.InOutExpo));
+        sequence.Join(tfPlayer.DOScale(2f, timeFlyUp));
+		
+        sequence.Append(tfPlayer.DOMoveY(player.pointBornPlayer.position.y, timeFlyDown).SetEase(Ease.InOutExpo));
+        sequence.Join(tfPlayer.DOScale(1f, timeFlyDown));
 
-        sequence.Append(tfPlayer.DOMoveY(1f, 1f).SetEase(Ease.InOutExpo));
-        sequence.Join(tfPlayer.DOScale(2f, 1f));
-
-        sequence.Append(tfPlayer.DOMoveY(player.pointBornPlayer.position.y, 2f).SetEase(Ease.InOutExpo));
-        sequence.Join(tfPlayer.DOScale(1f, 2f));
-
-        sequence.AppendInterval(1f);
+        sequence.AppendInterval(0.5f);
 
         sequence.AppendCallback(() =>
         {

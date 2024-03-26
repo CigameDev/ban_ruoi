@@ -1156,7 +1156,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 	}
 	IEnumerator DelayRemoveReduceDamage()
     {
-		yield return new WaitForSeconds(1f);
+		yield return new WaitForSeconds(1.5f);
 		if(damageReduceModifier!=null)
         {
 			characterStats.RemoveBuff(damageReduceModifier);
