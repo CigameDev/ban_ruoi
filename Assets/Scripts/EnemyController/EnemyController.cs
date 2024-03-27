@@ -157,8 +157,8 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 		bossController = GetComponent<BossController>();
 		SetDeadAnim();
 		isShielder = GetComponentInChildren<Shielder>() != null;
-
-		transformShake = GetComponentInChildren<ShakeTransform>().transform;
+		var shakeComponent = GetComponentInChildren<ShakeTransform>();
+		if(shakeComponent != null) transformShake = shakeComponent.transform;
     }
 
 
