@@ -158,12 +158,22 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 		SetDeadAnim();
 		isShielder = GetComponentInChildren<Shielder>() != null;
 
-		if(enemyData.enemyRank == EnemyRank.Normal || enemyData.enemyRank == EnemyRank.Elite || enemyData.enemyRank == EnemyRank.Champion)
-		{
-			var shakeComponent = GetComponentInChildren<ShakeTransform>();
-			if(shakeComponent != null) transformShake = shakeComponent.transform;
-		}	
+		GetShakeTransform();
     }
+
+	private void GetShakeTransform()
+	{
+        if (enemyData.enemyRank == EnemyRank.Normal || enemyData.enemyRank == EnemyRank.Elite || enemyData.enemyRank == EnemyRank.Champion)
+        {
+            ShakeTransform shakeTransform = GetComponentInChildren<ShakeTransform>();
+            if (shakeTransform == null)
+            {
+                Debug.LogError(gameObject.name + " bi thieu ShakeTransform ");
+				return;
+            }
+            transformShake = shakeTransform.transform;
+        }
+    }	
 
 
     private void OnEnable()
@@ -374,72 +384,70 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 	// 	}	
 	// }
 
-	private float coolDown = 0.3f;
 	private bool isShake = true;
     public void HitedEnemy(DamageCalculator.DamageResult damageResult)
-	{
-		// Debug.Log($"damageResult {damageResult.damageAmount}");
-		characterEvents.ActionHit();
-		if (isBoss)
-		{
-			MessageDispatcher.SendMessage(this, EventsMessages.CHANGE_PRE_HB_BOSS, (healthManager.configuration.currentHealth + damageResult.damageAmount) / healthManager.configuration.maxHealth, 0.1f);
-			MessageDispatcher.SendMessage(this, EventsMessages.CHANGE_CUR_HB_BOSS, healthManager.configuration.currentHealth / healthManager.configuration.maxHealth, 0);
-		}
-		else if (isElite)
-		{
-			if (hpElite != null)
-			{
-				hpElite.SetValueHealthBar(healthManager.configuration.currentHealth / healthManager.configuration.maxHealth);
-			}
-		}
-		if (damageResult.isCritical)
-		{
-			VfxManager.instance.SpawnVFXCrit(transform.position);
-		}
-		if(enemyData.enemyRank == EnemyRank.Normal)
-		{
-			if(transformShake != null && isShake)
-			{
-				isShake = false;
-				float targetY = transformShake.localPosition.y + GameConst.BACK_DISTANCE_ENEMY;
-				transformShake.DOLocalMoveY(targetY, GameConst.TIME_SHAKE_ENEMY).SetEase(Ease.OutSine).SetLoops(2, LoopType.Yoyo).OnComplete(() =>
-				{
-					isShake = true;
-				});
-			}	
-			Debug.Log("Normal dinh dan");	
-		}	
-		else if(enemyData.enemyRank == EnemyRank.Elite )
-		{
-            if (transformShake != null && isShake)
-			{
-                isShake = false;
-                float targetY = transformShake.localPosition.y + GameConst.BACK_DISTANCE_ELITE;
-                transformShake.DOLocalMoveY(targetY, GameConst.TIME_SHAKE_ELITE).SetEase(Ease.OutSine).SetLoops(2, LoopType.Yoyo).OnComplete(() =>
-                {
-                    isShake = true;
-                });
-            }
+    {
+        // Debug.Log($"damageResult {damageResult.damageAmount}");
+        characterEvents.ActionHit();
 
+        OnChangeHealthBarEnemy(damageResult);
+
+        if (damageResult.isCritical)
+        {
+            VfxManager.instance.SpawnVFXCrit(transform.position);
         }
-        else if(enemyData.enemyRank == EnemyRank.Champion)
-		{
-            if (transformShake != null && isShake)
+
+        ShakeEnemy();
+    }
+
+    private void OnChangeHealthBarEnemy(DamageCalculator.DamageResult damageResult)
+    {
+		if (enemyData.enemyRank == EnemyRank.Normal) return;
+
+        if (enemyData.enemyRank == EnemyRank.MiniBoss || enemyData.enemyRank == EnemyRank.Boss)
+        {
+            MessageDispatcher.SendMessage(this, EventsMessages.CHANGE_PRE_HB_BOSS, (healthManager.configuration.currentHealth + damageResult.damageAmount) / healthManager.configuration.maxHealth, 0.1f);
+            MessageDispatcher.SendMessage(this, EventsMessages.CHANGE_CUR_HB_BOSS, healthManager.configuration.currentHealth / healthManager.configuration.maxHealth, 0);
+        }
+        else if (enemyData.enemyRank == EnemyRank.Elite || enemyData.enemyRank == EnemyRank.Champion)
+        {
+            if (hpElite != null)
             {
-                isShake = false;
-                float targetY = transformShake.localPosition.y + GameConst.BACK_DISTANCE_CHAMPION;
-                transformShake.DOLocalMoveY(targetY, GameConst.TIME_SHAKE_CHAMPION).SetEase(Ease.OutSine).SetLoops(2, LoopType.Yoyo).OnComplete(() =>
-                {
-                    isShake = true;
-                });
+                hpElite.SetValueHealthBar(healthManager.configuration.currentHealth / healthManager.configuration.maxHealth);
             }
         }
-		else if(enemyData.enemyRank == EnemyRank.MiniBoss || enemyData.enemyRank == EnemyRank.Boss)
-		{
-		}	
+    }
 
-	}
-   
+    private void ShakeEnemy()
+	{
+		if (!isShake || transformShake == null || enemyData.enemyRank == EnemyRank.MiniBoss || enemyData.enemyRank == EnemyRank.Boss ) return;
+
+        isShake = false;
+		float targetY = transformShake.localPosition.y;
+		float shakeDuration = 0.1f;
+
+        if (enemyData.enemyRank == EnemyRank.Normal)
+        {
+            targetY += GameConst.BACK_DISTANCE_ENEMY;
+			shakeDuration = GameConst.TIME_SHAKE_ENEMY;
+        }
+        else if (enemyData.enemyRank == EnemyRank.Elite)
+        {
+            targetY += GameConst.BACK_DISTANCE_ELITE;
+            shakeDuration = GameConst.TIME_SHAKE_ELITE;
+        }
+        else if (enemyData.enemyRank == EnemyRank.Champion)
+        {
+            targetY += GameConst.BACK_DISTANCE_CHAMPION;
+            shakeDuration = GameConst.TIME_SHAKE_CHAMPION;
+        }
+
+        transformShake.DOLocalMoveY(targetY, shakeDuration).SetEase(Ease.OutSine).SetLoops(2, LoopType.Yoyo).OnComplete(() =>
+        {
+            isShake = true;
+        });
+    }	
+
     public void HitVisualized(Vector3 position)
     {
 		characterEvents.ActionHitVisualized(position);
@@ -933,7 +941,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 	
 	private void ToPosition(List<FormationInWave> formations, int i = 0)
 	{
-		
+		characterStats.RemoveBuff(damageReduceModifier);
 		isAppearing = false;
 		DOTween.To(() => doPathTween.timeScale, x => doPathTween.timeScale = x, 1f, 0);
 		var formation = formations[i];
@@ -1196,7 +1204,6 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 	private void EnemyIdle()
     {
 		ChangeState(idleState);
-		StartCoroutine(DelayRemoveReduceDamage());
 		localPosOrigin = transform.localPosition;
 		base.transform.DOLocalRotate(new Vector3(0, 0, 0), 0);
 		if (tree != null)
@@ -1205,14 +1212,6 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 			canMove.SetValue(true);
 	    }
 	}
-	IEnumerator DelayRemoveReduceDamage()
-    {
-		yield return new WaitForSeconds(1.5f);
-		if(damageReduceModifier!=null)
-        {
-			characterStats.RemoveBuff(damageReduceModifier);
-		}
-    }
 
 	private IEnumerator IEAfterDestroy(float time)
 	{

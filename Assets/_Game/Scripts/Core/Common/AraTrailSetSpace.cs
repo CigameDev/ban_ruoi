@@ -31,17 +31,25 @@ namespace SpaceShip.Core
 			UpdateCustomSpace();
 		}
 
-		private void UpdateCustomSpace()
+		public void UpdateCustomSpace()
 		{
+			if(!enabled) return;
 			var find = startTransLooking;
 			
 			for (int i = 0; i < level; i++)
 			{
-				find = find.parent;
+				if (find != null)
+				{
+					find = find.parent;
+				}
 			}
 
-			AraTrail.customSpace = find.transform;
+			if (find != null)
+			{
+				AraTrail.customSpace = find.transform;
+			}
 		}
+		
 	}
 	
 }

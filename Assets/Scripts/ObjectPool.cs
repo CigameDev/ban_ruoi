@@ -246,6 +246,7 @@ public sealed class ObjectPool : MonoBehaviour
 
         return false;
     }
+
     public static GameObject Spawn(GameObject prefab, Transform parent, Vector3 position, Quaternion rotation)
     {
         if (instance.pooledObjects.TryGetValue(prefab, out List<GameObject> value))

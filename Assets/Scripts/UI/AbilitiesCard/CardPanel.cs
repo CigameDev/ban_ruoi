@@ -12,6 +12,7 @@ using Sirenix.Serialization;
 using System;
 using System.Reflection;
 using SpaceShip.Core;
+using SpaceShip.Data;
 
 public class CardPanel : PopupBase 
 {
@@ -274,8 +275,34 @@ public class CardPanel : PopupBase
 
         MessageDispatcher.SendMessage(EventsMessages.HIDE_CARD_PANEL, 0.5f);
 
-        MessageDispatcher.SendMessage(this, EventsMessages.PLAY_WAVE_START, Manager.Instance.levelUpNumb <= 0, 2f);
-        GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.WaveStart);
+        bool levelUp = Manager.Instance.levelUpNumb <= 0f;
+        if(levelUp)
+        {
+            int curWave = Manager.Instance.saveData.waveId ;//nhan continue thi no da cong 1 roi 
+            Debug.Log("Wavevvvvvvvvvvvvvvvv " + curWave);
+            bool isMotherShip = GameManager.Instance.IsWaveMotherShip(curWave);
+            if(isMotherShip)
+            {
+                //show ra wave mother ship
+                MessageDispatcher.SendMessage( EventsMessages.PLAY_WAVE_MOTHRERSHIP,1f);
+                GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.Mothership);
+
+            }
+            else
+            {
+                MessageDispatcher.SendMessage(this, EventsMessages.PLAY_WAVE_START, true, 2f);
+                GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.WaveStart);
+            }
+        }
+        else
+        {
+            MessageDispatcher.SendMessage(this, EventsMessages.PLAY_WAVE_START, false, 2f);
+            GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.WaveStart);
+
+            //continue show selectcard
+        }
+        //MessageDispatcher.SendMessage(this, EventsMessages.PLAY_WAVE_START, Manager.Instance.levelUpNumb <= 0, 2f);
+        //GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.WaveStart);
     }
     public void OnReRoll()
     {

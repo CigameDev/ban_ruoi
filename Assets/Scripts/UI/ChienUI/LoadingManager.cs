@@ -56,7 +56,7 @@ public class LoadingManager : MonoBehaviour
 
         if(timeCount < timeLoading)
         {
-            fillLoadingImage.DOFillAmount(1f, 3f).SetEase(Ease.InOutBack).OnComplete(() =>
+            fillLoadingImage.DOFillAmount(1f, 5f).SetEase(Ease.InExpo).OnComplete(() =>
             {
                 SceneManager.LoadScene("HomeScene");
             });

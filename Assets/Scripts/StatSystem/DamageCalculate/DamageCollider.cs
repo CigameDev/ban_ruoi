@@ -61,7 +61,7 @@ public class DamageCollider : MonoBehaviour, IBulletTarget,IArea
         // Vector3 collisionPosition =  c.transform.position;
         Vector3 collisionPosition = c.ClosestPoint(transform.position);
         var targetAlignmetnProvider = charStats.alignmentProvider;
-        if (otherOwner.alignmentProvider == targetAlignmetnProvider) return;
+        if (otherOwner==null || otherOwner.alignmentProvider == targetAlignmetnProvider) return;
         if (!otherOwner.alignmentProvider.CanHarm(targetAlignmetnProvider)) return;
 
 

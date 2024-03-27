@@ -62,7 +62,11 @@ namespace _Test
             }
 
             var abiCtrl = Plane.abilityShooterControllers.FirstOrDefault(x => x.idAbility == abiConfig.idAbility);
-            abiCtrl.RuntimeController.Active = true;
+
+            if (Manager.IsPlaying)
+            {
+                abiCtrl.RuntimeController.Active = true;
+            }
 
             RefreshPlaneAbility();
         }
@@ -75,7 +79,8 @@ namespace _Test
             abilitySetupStarters.Add(new AbilitySetupStarter()
             {
                 abilityToAdd = abilityToAdd,
-                upgradeString = upgradeString
+                upgradeString = upgradeString,
+                use = true
             });
         }
 
@@ -207,6 +212,7 @@ namespace _Test
                 var memoryUpgradeField = upgradeString;
                 foreach (var a in abilitySetupStarters)
                 {
+                    if(!a.use)continue;
                     abilityToAdd = a.abilityToAdd;
                     upgradeString = a.upgradeString;
                     ApplyAbility();
@@ -224,6 +230,7 @@ namespace _Test
         public string abilityToAdd;
 
         public string upgradeString;
+        public bool use;
     }
 }
 #endif

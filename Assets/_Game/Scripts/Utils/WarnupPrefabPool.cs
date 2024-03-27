@@ -16,6 +16,11 @@ namespace SpaceShip.Utils
 			
 		}
 
+		private void OnDisable()
+		{
+			Debug.Log("Thunder Disabled");
+		}
+
 		private void OnEnable()
 		{
 			Warmup();

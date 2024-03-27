@@ -27,6 +27,7 @@ namespace SpaceShip.Core
         public List<IAbilitySubController> abilitySubControllers = new();
         public StateMachine stateMachine;
         private bool _isActive;
+        private bool _upgradingApply;
 
         public bool Active
         {
@@ -36,14 +37,7 @@ namespace SpaceShip.Core
             }
             set
             {
-                if (!_isActive)
-                {
-                    _isActive = value;
-                }
-                else
-                {
-                    _isActive = value;
-                }
+                _isActive = value;
                 Refresh();
             }
         }
@@ -59,6 +53,7 @@ namespace SpaceShip.Core
                 }
                 #endif
                 shotCtrl._StartOnAwake = false;
+                shotCtrl.StopShotRoutine();
             }
         }
         
@@ -67,12 +62,13 @@ namespace SpaceShip.Core
         public void RefreshShotControllerList()
         {
             _shotControllers = GetComponentsInChildren<UbhShotCtrl>().ToList();
+            // Debug.Log($"Ability Refresh Controller {_shotControllers.Count}");
             foreach (var s in _shotControllers)
             {
                 s.SetOwner(GetOwner());
-                s._StartOnAwake = Active;
+                // s._StartOnAwake = Active;
                 s.StopShotRoutine();
-                if (Active)
+                if (!_upgradingApply && Active)
                 {
                     s.StartShotRoutine();
                     // StartCoroutine(DoDelayAction(s._StartOnAwakeDelay, () =>
@@ -83,6 +79,13 @@ namespace SpaceShip.Core
             onAbilityReady?.Invoke();
         }
 
+        private void StopAllCurrentShotCtrl()
+        {
+            foreach (var s in _shotControllers)
+            {
+                s.StopShotRoutine();
+            }
+        }
         private IEnumerator DoDelayAction(float delay,UnityAction action)
         {
             yield return new WaitForSeconds(delay);
@@ -100,7 +103,11 @@ namespace SpaceShip.Core
         {
             StopAllCoroutines();
             SetOwner(_planeController.GetOwner());
-            if (Active)
+            if (!Active)
+            {
+                DownGradeCurrentUpgrades();
+            }
+            else
             {
                 RefreshUpgrade();
             }
@@ -151,6 +158,22 @@ namespace SpaceShip.Core
             
             MessageDispatcher.AddListener(EventsMessages.WAVE_ENEMY_START, OnNewWaveStart);
             MessageDispatcher.AddListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
+            GameDatabase.Instance.gameStateVariable.AddListener(OnGameStateChanged);
+        }
+
+        private void OnGameStateChanged()
+        {
+            switch (GameDatabase.Instance.gameStateVariable.Value.curState)
+            {
+                case GameState.WaveEnd:
+                    StopAllCurrentShotCtrl();
+                    //wait end frame for all bullet done recycle
+                    Timing.CallDelayed(0f, Segment.EndOfFrame, () =>
+                    {
+                        Active = false;
+                    });
+                    break;
+            }
         }
 
         private void OnDisable()
@@ -159,19 +182,23 @@ namespace SpaceShip.Core
             // {
             // 	shot.OnBulletReady -= OnBulletReady;
             // }
-            MessageDispatcher.RemoveListener(EventsMessages.WAVE_ENEMY_START, OnNewWaveStart);
-            MessageDispatcher.RemoveListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
+            // MessageDispatcher.RemoveListener(EventsMessages.WAVE_ENEMY_START, OnNewWaveStart);
+            // MessageDispatcher.RemoveListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
+            GameDatabase.Instance.gameStateVariable.RemoveListener(OnGameStateChanged);
         }
 
         private void OnDestroy()
         {
-            MessageDispatcher.RemoveListener(EventsMessages.WAVE_ENEMY_START, OnNewWaveStart);
-            MessageDispatcher.RemoveListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
+            // MessageDispatcher.RemoveListener(EventsMessages.WAVE_ENEMY_START, OnNewWaveStart);
+            // MessageDispatcher.RemoveListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
         }
 
         private void OnWaveEnd(IMessage rmessage)
         {
-            Active = false;
+            Timing.CallDelayed(0f, Segment.EndOfFrame, () =>
+            {
+                Active = false;
+            });
         }
 
         private void OnNewWaveStart(IMessage rmessage)
@@ -208,19 +235,44 @@ namespace SpaceShip.Core
             Refresh();
         }
 
+        private List<IAbilityUpgradeController> _upgradeControllers;
+        private bool _isUpgrade;
         private void RefreshUpgrade()
         {
-            var sortUpgrade = _abilityUpgradeControllers.OrderBy(x => x.GetPriority()).ToList();
-            for (int i = sortUpgrade.Count - 1; i >= 0; i--)
+            _upgradeControllers = _abilityUpgradeControllers.OrderBy(x => x.GetPriority()).ToList();
+            DownGradeCurrentUpgrades();
+            UpgradeCurrentUpgrades();
+        }
+
+        private void DownGradeCurrentUpgrades()
+        {
+            if (_isUpgrade)
             {
-                sortUpgrade[i].DownGrade();
+                _upgradingApply = true;
+                for (int i = _upgradeControllers.Count - 1; i >= 0; i--)
+                {
+                    _upgradeControllers[i].DownGrade();
+                }
+                _isUpgrade = false;
+                _upgradingApply = false;
             }
 
-            for (int i = 0; i < sortUpgrade.Count; i++)
+        }
+
+        private void UpgradeCurrentUpgrades()
+        {
+            if (!_isUpgrade)
             {
-                sortUpgrade[i].Upgrade();
+                _upgradingApply = true;
+                for (int i = 0; i < _upgradeControllers.Count; i++)
+                {
+                    _upgradeControllers[i].Upgrade();
+                }
+                _isUpgrade = true;
+                _upgradingApply = false;
             }
         }
+
 
         public void AddAbilitySubController(IAbilitySubController subController)
         {
