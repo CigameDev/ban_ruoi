@@ -14,7 +14,7 @@ using StateMachine = Ilumisoft.VisualStateMachine.StateMachine;
 public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
 {
     public bool isTest;
-    [BoxGroup("Recycle")] [Header("Main Bullet for Main Recycle")]
+    [BoxGroup("Recycle")] [Header("Main Bullet for Main Recycle,require if Sub Bullet Part need trigger destroy bullet effect")]
     public UbhBullet mainBullet;
 
     [BoxGroup("Recycle")] [Header("Use for Sub Bullet avoid recycle")]
@@ -102,6 +102,9 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
 
     [BoxGroup("Damage")] public bool damageOnExit;
 
+    [Header("Can be destroy by effect")][BoxGroup("Damage")]
+    public bool cannotBeDestroy;
+
     private bool _isDealDamage = true;
     private float _cooldownDamage = 0.1f;
 
@@ -168,10 +171,6 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
 
     protected virtual void OnDisable()
     {
-        if (isTest)
-        {
-            Debug.Log($"Bullet Disabled {GetInstanceID()}");
-        }
         if (owner != null)
         {
             owner.UnRegisterOnEndLife(RecycleByOwnerEndLife);
@@ -179,11 +178,13 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
 
         if (!_isBulletPart && allowRecycle && GameServiceManager.Instance.isPlaying) //try recycle bullet to parent pool
         {
-            Timing.CallDelayed(0f, Segment.EndOfFrame, () =>
-            {
-                if (!gameObject.activeInHierarchy)
-                    UbhSingletonMonoBehavior<UbhObjectPool>.Instance.TryReparent(gameObject);
-            });
+            UbhSingletonMonoBehavior<UbhObjectPool>.Instance.TryReparent(gameObject);
+            // Timing.CallDelayed(0f, Segment.EndOfFrame, () =>
+            // {
+            //     if (!gameObject.activeInHierarchy)
+            //     {
+            //     }
+            // });
         }
 
         _isEnable = false;
@@ -506,7 +507,6 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
     public void HitTarget(IBulletTarget bulletTarget)
     {
         if (bulletTarget == null) return;
-        bulletLife--;
 
         bool delayRemoveForCooldown = false;
         //memory target first impact, and keep track to cooldown deal damage
@@ -532,12 +532,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
             StartDotDamage(bulletTarget);
         }
 
-        if (noLife || isDamageOverTime) bulletLife = 1;
-        if (bulletLife <= 0)
-        {
-            Recycle();
-        }
-        else
+        if (!DeductLife(1))
         {
             if (delayRemoveForCooldown && gameObject.activeInHierarchy)
             {
@@ -548,6 +543,31 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
                 }));
             }
         }
+        
+    }
+    public bool IsCanDestroyByEffect()
+    {
+        if (mainBullet != null)
+        {
+            return mainBullet.IsCanDestroyByEffect();
+        }
+        return !cannotBeDestroy && !noLife && !isDamageOverTime && !_isBulletPart;
+    }
+    public bool DeductLife(int amount)
+    {
+        if (mainBullet != null)
+        {
+            return mainBullet.DeductLife(amount);
+        }
+        bulletLife -= amount;
+        if (noLife || isDamageOverTime) bulletLife = 1;
+        if (bulletLife <= 0)
+        {
+            Recycle();
+            return true; //true end life
+        }
+
+        return false;
     }
 
     private IEnumerator DelayAction(float delay, UnityAction action)
@@ -864,13 +884,13 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
     public void Recycle(bool force)
     {
         if (!allowRecycle && !force) return;
-        if (!_isEnable || !gameObject.activeInHierarchy)
-        {
-#if UNITY_EDITOR
-            Debug.LogWarning("Call Bullet Recycle but bullet not active");
-#endif
-            return;
-        }
+//         if (!_isEnable || !gameObject.activeInHierarchy)
+//         {
+// #if UNITY_EDITOR
+//             Debug.LogWarning("Call Bullet Recycle but bullet not active");
+// #endif
+//             return;
+//         }
 
         GameObject mainRecycle = mainBullet != null ? mainBullet.gameObject : gameObject;
 
@@ -939,4 +959,5 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
 
         bulletMoveCtrl = newBulletMoveCtrl;
     }
+
 }

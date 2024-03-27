@@ -141,6 +141,18 @@ namespace SpaceShip.Core
         where T : BaseBulletMoveCtrlTargetSupply<T>, new()
     {
         [SerializeReference] public IFindTarget findTarget;
+        public bool useShotFindTarget;
+        public IFindTarget FindTarget
+        {
+            get
+            {
+                if (useShotFindTarget)
+                {
+                    return bullet.SourceShot.findTargetShot;
+                }
+                return findTarget;
+            }
+        }
         protected ISupplyPosition _supplyPosition;
 
         public ISupplyPosition SupplyPosition
@@ -209,6 +221,7 @@ namespace SpaceShip.Core
         {
             var clone = (BaseBulletMoveCtrlTargetSupply<T>)base.Clone();
             clone.findTarget = findTarget?.Clone();
+            clone.useShotFindTarget = useShotFindTarget;
             return clone;
         }
 

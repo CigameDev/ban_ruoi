@@ -91,7 +91,6 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
     public GameObject curentImpackEnemyVfx; //default
 	public CommonConfigSO commonConfigSO;
 
-
     public static Manager Instance { get; private set; }
     public int currentEnemyDie { get; internal set; }
     public int levelUpNumb;
@@ -153,6 +152,21 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
     {
         MMEventManager.AddListener<SelectCardEventData>(this);
         MMEventManager.AddListener<SelectCardNeedEvo>(this);
+        MessageDispatcher.RemoveListener(EventsMessages.WAVE_ENEMY_START, OnNewWaveStart);
+        MessageDispatcher.RemoveListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
+        GameDatabase.Instance.gameStateVariable.AddListener(OnGameStateChanged);
+    }
+
+    private void OnGameStateChanged()
+    {
+        var gameState = GameDatabase.Instance.gameStateVariable.Value.curState;
+        switch (gameState)
+        {
+            case GameState.WaveEnd:
+                Debug.Log("Wave Clear All");
+                UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseAll();
+                break;
+        }
     }
 
     private void OnDisable()
@@ -160,6 +174,9 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         MMEventManager.RemoveListener<SelectCardEventData>(this);
         MMEventManager.RemoveListener<SelectCardNeedEvo>(this);
         GameServiceManager.Instance.isPlaying = false;
+        MessageDispatcher.RemoveListener(EventsMessages.WAVE_ENEMY_START, OnNewWaveStart);
+        MessageDispatcher.RemoveListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
+        GameDatabase.Instance.gameStateVariable.RemoveListener(OnGameStateChanged);
     }
 
     private void OnDestroy()
@@ -167,6 +184,19 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         // Save();
         GameServiceManager.Instance.isPlaying = false;
     }
+
+    public static bool inGameBattle;
+    public static bool IsPlaying => inGameBattle && GameServiceManager.Instance.isPlaying;
+    private void OnWaveEnd(IMessage rmessage)
+    {
+        inGameBattle = false;
+    }
+
+    private void OnNewWaveStart(IMessage rmessage)
+    {
+        inGameBattle = true;
+    }
+
     public int GetOwnedAbiAtkCount()
     {
         return selectedAbilities.Count(x => x.abilityTag == AbilityTags.Shooter);

@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 6744356570417044121}
   - component: {fileID: 5899683565790183639}
   m_Layer: 0
-  m_Name: GameObject
+  m_Name: PortalShooterThunder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -745,7 +745,7 @@ MonoBehaviour:
   findTargetShot:
     rid: -2
   _AxisMove: 0
-  _StartOnAwake: 0
+  _StartOnAwake: 1
   _StartOnAwakeDelay: 1
   _Loop: 0
   _AtRandom: 0
@@ -885,7 +885,7 @@ MonoBehaviour:
   findTargetShot:
     rid: -2
   _AxisMove: 0
-  _StartOnAwake: 0
+  _StartOnAwake: 1
   _StartOnAwakeDelay: 1
   _Loop: 0
   _AtRandom: 0
@@ -1878,6 +1878,10 @@ PrefabInstance:
       objectReference: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
     - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
       propertyPath: power
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
+      propertyPath: isTest
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}

@@ -13,14 +13,14 @@ namespace SpaceShip.Core
 
         private bool _allowShot = false;
 
-        protected override IEnumerator Start()
+        protected override void Start()
         {
-            return base.Start();
+            base.Start();
         }
 
         public override void StartShotRoutine()
         {
-            if(!_allowShot) return;
+            if (!_allowShot) return;
             base.StartShotRoutine();
             _allowShot = false;
         }
@@ -39,7 +39,6 @@ namespace SpaceShip.Core
             base.OnDisable();
         }
 
-        
 
         private void OnTargetDetected()
         {

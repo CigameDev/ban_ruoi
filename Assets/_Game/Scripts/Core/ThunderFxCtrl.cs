@@ -12,6 +12,8 @@ namespace SpaceShip.Core
     {
         public GameObject[] points;
         public GameObject fxHolder;
+        public ISupplyPosition StartPoint => _from;
+        public ISupplyPosition EndPoint => _to;
         protected ISupplyPosition _from;
         protected ISupplyPosition _to;
         public bool isShow = false;
@@ -21,6 +23,7 @@ namespace SpaceShip.Core
         private Vector3 _lastFromPos;
         private Vector3 offsetCenter;
         public float ratioToCenter = 0.6f;
+        private IChangeActive _changeActive;
 
         private LightningSplineScript LightningSplineScript
         {
@@ -33,6 +36,11 @@ namespace SpaceShip.Core
 
                 return _lightning;
             }
+        }
+
+        private void Awake()
+        {
+            _changeActive = GetComponentInChildren<IChangeActive>(true);
         }
 
         private void OnEnable()
@@ -86,7 +94,7 @@ namespace SpaceShip.Core
         {
             if (_to == null || ReferenceEquals(_to, null))
             {
-                LightningSplineScript.StopAllCoroutines();
+                LightningSplineScript?.StopAllCoroutines();
                 Recycle();
                 return false;
             }
@@ -116,9 +124,11 @@ namespace SpaceShip.Core
                 // points[^1].transform.position += (Vector3)Vector2.one * Random.Range(0f, area.GetRadius());
             }
 
+            UpdateThunderPoints();
+            _changeActive?.MakeActive();
             fxHolder.gameObject.SetActive(true);
-            _from.RegisterOnStopSupply(OnFromTargetStop);
-            _to.RegisterOnStopSupply(OnToTargetStop);
+            // _from.RegisterOnStopSupply(OnFromTargetStop);
+            // _to.RegisterOnStopSupply(OnToTargetStop);
         }
 
         protected virtual void Clear()
@@ -135,7 +145,7 @@ namespace SpaceShip.Core
                 _from = null;
             }
 
-            LightningSplineScript.StopAllCoroutines();
+            LightningSplineScript?.StopAllCoroutines();
             isShow = false;
             Recycle();
         }
@@ -168,5 +178,10 @@ namespace SpaceShip.Core
                 gameObject.Recycle();
             }
         }
+    }
+
+    public interface IChangeActive
+    {
+        public void MakeActive();
     }
 }

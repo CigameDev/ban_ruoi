@@ -97,7 +97,7 @@ namespace SpaceShip.Core
         {
             if (_receiveEffect.excludeEffects.Contains(effect))
             {
-                Debug.Log($"excluded {_receiveEffect.excludeEffects.Contains(effect)} {effect}");
+                // Debug.Log($"excluded {_receiveEffect.excludeEffects.Contains(effect)} {effect}");
                 return;
             }
             if (damageEffectBehaviour != null)

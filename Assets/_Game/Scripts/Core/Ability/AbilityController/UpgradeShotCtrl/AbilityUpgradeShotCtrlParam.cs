@@ -80,14 +80,14 @@ namespace SpaceShip.Core
                             default:
                                 break;
                         }
+                        _baseShots.RemoveAt(indexShot);
+                        _originValue.RemoveAt(indexShot);
                     }
                     else
                     {
                         Debug.LogError("Should found shot");
                     }
 
-                    _baseShots.RemoveAt(indexShot);
-                    _originValue.RemoveAt(indexShot);
                 }
             }
         }
