@@ -284,9 +284,7 @@ public class CardPanel : PopupBase
             if(isMotherShip)
             {
                 //show ra wave mother ship
-                MessageDispatcher.SendMessage( EventsMessages.PLAY_WAVE_MOTHRERSHIP,1f);
                 GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.Mothership);
-
             }
             else
             {

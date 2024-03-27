@@ -274,7 +274,8 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
                     bool isMotherShip = GameManager.Instance.IsWaveMotherShip(currentWave);
                     if(isMotherShip)
                     {
-                        MessageDispatcher.SendMessage(EventsMessages.PLAY_WAVE_MOTHRERSHIP, 1f);
+                        GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.Mothership);
+                        Debug.Log("MotherShip 11111111111");
                     }
                     else
                     {

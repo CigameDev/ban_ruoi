@@ -165,7 +165,46 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
             case GameState.WaveEnd:
                 Debug.Log("Wave Clear All");
                 UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseAll();
+
                 break;
+
+            case GameState.WaveStart:
+                Debug.Log("bat dau wave");
+                UIManager.Instance.SetPlayerControll(true);
+
+                break;
+
+            case GameState.PrePlay:
+                Debug.Log("prePlay");
+                UIManager.Instance.SetPlayerControll(false);
+
+                break;
+
+            case GameState.StartPlay:
+                //active gun player
+                Debug.Log("Start Play");
+                UIManager.Instance.SetPlayerControll(true);
+
+                break;
+
+            case GameState.Mothership:
+                UIManager.Instance.SetPlayerControll(false);
+                MessageDispatcher.SendMessage(EventsMessages.PLAY_WAVE_MOTHRERSHIP, 1f);
+
+                Debug.Log("Chuyen sang mother ship");
+
+                break;
+            case GameState.SelectingAbility:
+                Debug.Log("man chon ability ");
+
+                break;
+            case GameState.GameWin:
+                //Not TakeDamage
+                break;
+            case GameState.GameLose:
+                //Enemy Not TakeDamage
+                break;
+
         }
     }
 
