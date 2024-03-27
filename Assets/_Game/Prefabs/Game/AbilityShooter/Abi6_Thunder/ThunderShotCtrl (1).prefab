@@ -57,7 +57,7 @@ MonoBehaviour:
   _AtRandom: 0
   _ShotList:
   - _ShotObj: {fileID: 3203700791640757842}
-    _AfterDelay: 11
+    _AfterDelay: 2
     isEnable: 1
     contributeTimeShot: 0
     contributeTimeTotal: 0
@@ -162,7 +162,7 @@ MonoBehaviour:
     rid: 6567690155552669698
   _BulletPrefab: {fileID: 1497589032378854456, guid: 0f6f8b46fafb06c459e7461d2e5646cb, type: 3}
   _repeat: 0
-  _BulletNum: 3
+  _BulletNum: 1
   _BulletSpeed: 2
   _AccelerationSpeed: 0
   _AccelerationTurn: 0
@@ -170,7 +170,7 @@ MonoBehaviour:
   _PauseTime: 0
   _ResumeTime: 0
   _InitialPooling: 0
-  _UseAutoRelease: 0
+  _UseAutoRelease: 1
   _AutoReleaseTime: 10
   _CallbackMethod: 
   countShot: 0
@@ -212,14 +212,11 @@ MonoBehaviour:
   bulletAlignShot: 0
   conditionShot:
     rid: -2
-  duration: 10
+  duration: 0.36
   _BetweenDelay: 0.05
   delayImpact: 0.1
-  refreshOnTargetDeath: 0
-  thunderFxCtrls: []
-  bullets: []
-  prefabThunderFx: {fileID: 176202, guid: 8fc927eca5038bb48bb431b0df5d2327, type: 3}
-  prefabThunderFx2: {fileID: 2177802755009896562, guid: 620ff6028ecdd0244a60ad6338b6617c, type: 3}
+  prefabThunderFx: {fileID: 176202, guid: b77170dd4da9b0b42b26af7e673a5ef9, type: 3}
+  prefabThunderFx2: {fileID: 176202, guid: b77170dd4da9b0b42b26af7e673a5ef9, type: 3}
   particle: {fileID: 0}
   references:
     version: 2
@@ -236,7 +233,6 @@ MonoBehaviour:
         channelHandle: 2
     - rid: 6567690176262832130
       type: {class: SelectNearestTarget, ns: SpaceShip.Core, asm: Assembly-CSharp}
-      data: 
 --- !u!1 &6587661394283283640
 GameObject:
   m_ObjectHideFlags: 1
@@ -585,9 +581,6 @@ MonoBehaviour:
   duration: 0.36
   _BetweenDelay: 0.3
   delayImpact: 0.1
-  refreshOnTargetDeath: 0
-  thunderFxCtrls: []
-  bullets: []
   prefabThunderFx: {fileID: 176202, guid: 27c2dd15b79b0ed428092debcfb6523c, type: 3}
   prefabThunderFx2: {fileID: 176202, guid: 27c2dd15b79b0ed428092debcfb6523c, type: 3}
   particle: {fileID: 0}
@@ -606,4 +599,3 @@ MonoBehaviour:
         channelHandle: 2
     - rid: 6567690176262832131
       type: {class: SelectNearestTarget, ns: SpaceShip.Core, asm: Assembly-CSharp}
-      data: 

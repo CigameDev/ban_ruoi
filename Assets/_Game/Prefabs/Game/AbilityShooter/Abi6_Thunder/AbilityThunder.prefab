@@ -11,10 +11,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: ThunderShotCtrl (2)
       objectReference: {fileID: 0}
-    - target: {fileID: 387557669596404169, guid: 914b5bc34a283b941b9fdf11d1207fe3, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 7814535737658626297, guid: 914b5bc34a283b941b9fdf11d1207fe3, type: 3}
       propertyPath: m_RootOrder
       value: 2
@@ -230,9 +226,6 @@ MonoBehaviour:
   duration: 3
   _BetweenDelay: 0.3
   delayImpact: 0.1
-  refreshOnTargetDeath: 0
-  thunderFxCtrls: []
-  bullets: []
   prefabThunderFx: {fileID: 176202, guid: b77170dd4da9b0b42b26af7e673a5ef9, type: 3}
   prefabThunderFx2: {fileID: 0}
   particle: {fileID: 0}
@@ -272,8 +265,8 @@ MonoBehaviour:
     unityObjectReference: {fileID: 0}
   statModifiers:
   - statType: 10
-    Value: 0.01
-    Type: 400
+    Value: 4
+    Type: 300
 --- !u!1001 &8266821579509819024
 PrefabInstance:
   m_ObjectHideFlags: 0
