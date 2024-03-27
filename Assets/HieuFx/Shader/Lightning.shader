@@ -85,17 +85,21 @@ Shader "HieuFx/Lightning"
                 //Maintex, secondtex
                 fixed4 mainTex1 = tex2D(_MainTex1, uv_mainTex);
                 fixed4 mainTex2 = tex2D(_MainTex2, uv_mainTex);
-                fixed4 second_tex1 = tex2D(_SecondTex, float2 (uv_secondTex.x, uv_secondTex.y + 0.15));
-                fixed4 second_tex2 = tex2D(_SecondTex, float2 (uv_secondTex.x, uv_secondTex.y + 0.85));
-                fixed mask = tex2D(_Mask, i.uv_mask).r;
+                fixed4 second_tex1 = tex2D(_SecondTex, float2 (uv_secondTex.x, uv_secondTex.y + 0.2));
+                fixed4 second_tex2 = tex2D(_SecondTex, float2 (uv_secondTex.x, uv_secondTex.y + 0.8));
+                fixed4 mask = tex2D(_Mask, i.uv_mask);
             
 
 
                 float4 col = lerp(mainTex1, mainTex2, sin_time);
-                float4 second_col = lerp(second_tex1.r, second_tex1.g, sin_time);
+                float4 second_col   = lerp(second_tex1.r, second_tex1.g, sin_time);
                 float4 second_col_2 = lerp(second_tex2.g, second_tex2.r, sin_time);
+                float4 second_col_3 = lerp(second_tex1.b, second_tex1.a, sin_time);
+                float4 second_col_4 = lerp(second_tex2.a, second_tex2.b, sin_time);
 
-                float4 second_all = (second_col + second_col_2) * _ColorSecond;
+
+
+                float4 second_all = (second_col + second_col_2 + second_col_3 + second_col_4) * _ColorSecond * mask.g;
 
 
 
@@ -103,7 +107,7 @@ Shader "HieuFx/Lightning"
 
                 col += second_all;
 
-                col *= mask;
+                col *= mask.r;
 
                 return col;
             }
