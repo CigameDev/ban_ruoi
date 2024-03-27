@@ -158,7 +158,10 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 		SetDeadAnim();
 		isShielder = GetComponentInChildren<Shielder>() != null;
 
-		transformShake = GetComponentInChildren<ShakeTransform>().transform;
+		if(enemyData.enemyRank == EnemyRank.Normal || enemyData.enemyRank == EnemyRank.Elite || enemyData.enemyRank == EnemyRank.Champion)
+		{
+			transformShake = GetComponentInChildren<ShakeTransform>().transform;
+		}	
     }
 
 
@@ -396,7 +399,6 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 		{
 			if(transformShake != null && isShake)
 			{
-				//transformShake.DOShakePosition(0.1f,1f,10,90f,false);
 				isShake = false;
 				float targetY = transformShake.localPosition.y + GameConst.BACK_DISTANCE_ENEMY;
 				transformShake.DOLocalMoveY(targetY, GameConst.TIME_SHAKE_ENEMY).SetEase(Ease.OutSine).SetLoops(2, LoopType.Yoyo).OnComplete(() =>
@@ -929,7 +931,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 	
 	private void ToPosition(List<FormationInWave> formations, int i = 0)
 	{
-		characterStats.RemoveBuff(damageReduceModifier);
+		
 		isAppearing = false;
 		DOTween.To(() => doPathTween.timeScale, x => doPathTween.timeScale = x, 1f, 0);
 		var formation = formations[i];
@@ -1192,6 +1194,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 	private void EnemyIdle()
     {
 		ChangeState(idleState);
+		StartCoroutine(DelayRemoveReduceDamage());
 		localPosOrigin = transform.localPosition;
 		base.transform.DOLocalRotate(new Vector3(0, 0, 0), 0);
 		if (tree != null)
@@ -1200,6 +1203,14 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 			canMove.SetValue(true);
 	    }
 	}
+	IEnumerator DelayRemoveReduceDamage()
+    {
+		yield return new WaitForSeconds(1.5f);
+		if(damageReduceModifier!=null)
+        {
+			characterStats.RemoveBuff(damageReduceModifier);
+		}
+    }
 
 	private IEnumerator IEAfterDestroy(float time)
 	{

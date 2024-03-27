@@ -15,11 +15,12 @@ MonoBehaviour:
   id: 5
   imageSprite: {fileID: 21300000, guid: 7cc90f71e700e7241af68ce069786df6, type: 3}
   upgradeControllers:
+  - rid: 2122677035392040978
   - rid: 6567690195874349076
   - rid: 7325098686134616138
   - rid: 2122676498668191745
   abilityName: "\u0110inh ba"
-  nameCodeI2: "\u0110inh ba"
+  nameCodeI2: LaserEvo3
   description: "Laser b\u1EAFn t\u1ECFa ra 3 h\u01B0\u1EDBng"
   abilitiParams: []
   references:
@@ -37,6 +38,17 @@ MonoBehaviour:
           priority: 0
           value: 1
           modifiedType: 0
+    - rid: 2122677035392040978
+      type: {class: AbilityUpgradeShotCtrlParam, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        priority: 99
+        conditionUpgrade:
+          rid: -2
+        valueModified:
+          priority: 2
+          value: 1.25
+          modifiedType: 1
+        targetParam: 0
     - rid: 6567690195874349076
       type: {class: AbilityUpgradeShooterSpawnBullet, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
@@ -65,24 +77,24 @@ MonoBehaviour:
           - {x: 0.7, y: 0.15, z: 0}
           lstRotation:
           - {x: 0, y: 0, z: 0}
-          - {x: 0, y: 0, z: 6}
-          - {x: 0, y: 0, z: -6}
-          - {x: 0, y: 0, z: 30}
-          - {x: 0, y: 0, z: -30}
+          - {x: 0, y: 0, z: 10}
+          - {x: 0, y: 0, z: -10}
+          - {x: 0, y: 0, z: 20}
+          - {x: 0, y: 0, z: -20}
         - numberBullet: 0200000004000000
           usePrefab: 0
           prefab: {fileID: 0}
           usePrefabRotation: 0
           lstPos:
-          - {x: -0.2, y: 0.5, z: 0}
-          - {x: 0.2, y: 0.5, z: 0}
-          - {x: -0.5, y: 0.35, z: 0}
-          - {x: 0.5, y: 0.35, z: 0}
+          - {x: -0.3, y: 0.5, z: 0}
+          - {x: 0.3, y: 0.5, z: 0}
+          - {x: -0.6, y: 0.35, z: 0}
+          - {x: 0.6, y: 0.35, z: 0}
           lstRotation:
-          - {x: 0, y: 0, z: 6}
-          - {x: 0, y: 0, z: -6}
-          - {x: 0, y: 0, z: 30}
-          - {x: 0, y: 0, z: -30}
+          - {x: 0, y: 0, z: 10}
+          - {x: 0, y: 0, z: -10}
+          - {x: 0, y: 0, z: 20}
+          - {x: 0, y: 0, z: -20}
         random: 0
     - rid: 7325098686134616138
       type: {class: AbilityUpgradeShotCtrlChangeState, ns: SpaceShip.Core, asm: Assembly-CSharp}

@@ -143,6 +143,11 @@ public class CardItem : MonoBehaviour
             imageTienHoa.SetActive(false);
         }
         _item = item;
+
+        string keyNameCode = GameConst.ABILITY_NAME + _item.GetNameCodeI2();
+        string nameAbility = I2.Loc.LocalizationManager.GetTranslation(keyNameCode);
+        abilityName.text = nameAbility;
+        Debug.Log("NameCodeI2 " + keyNameCode);
         _cardDataShooterAbility = null;
         upgradeOptions = null;
         ButtonSelect.interactable = true;
@@ -184,32 +189,25 @@ public class CardItem : MonoBehaviour
             }
         }
 
-        if (localizeName == null)
-        {
-            abilityName.text = _item.GetName();
-            //lay theo ScripableObject
-        }
-        else
-        {
-            //lay theo I2
-            localizeName.SetTerm(_item.GetNameCodeI2() + "_NAME");
-        }
 
-        if (localizeDes == null)
-        {
-            abilityDes.text = _item.GetDescription();
-        }
-        else
-        {
-            localizeDes.SetTerm(_item.GetNameCodeI2() + "_DES");
+        string desAbility = I2.Loc.LocalizationManager.GetTranslation(GameConst.ABILITY_DES + _item.GetNameCodeI2());
+        abilityDes.text = desAbility;
 
-            if (paramsI2Des == null) Debug.LogError("ParamI2Des = null");
+        //if (localizeDes == null)
+        //{
+        //    abilityDes.text = _item.GetDescription();
+        //}
+        //else
+        //{
+        //    localizeDes.SetTerm(_item.GetNameCodeI2() + "_DES");
 
-            foreach (AbilitiParams abilitiParam in _item.GetAbilityParam())
-            {
-                paramsI2Des.SetParameterValue(abilitiParam.key.ToString(), abilitiParam.valueAbilitiParams.ToString());
-            }
-        }
+        //    if (paramsI2Des == null) Debug.LogError("ParamI2Des = null");
+
+        //    foreach (AbilitiParams abilitiParam in _item.GetAbilityParam())
+        //    {
+        //        paramsI2Des.SetParameterValue(abilitiParam.key.ToString(), abilitiParam.valueAbilitiParams.ToString());
+        //    }
+        //}
 
         if (_item.GetImageSprite() != null)
         {

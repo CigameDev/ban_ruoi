@@ -10,13 +10,13 @@ public class GameConst
     public const float DELAY_BUTTON_CONTINUE = 1f;
     public const float MAX_SPEED_BG = 35f;
 
-    public const float TIME_SHAKE_ENEMY = 0.1f;
-    public const float TIME_SHAKE_ELITE = 0.15f;
-    public const float TIME_SHAKE_CHAMPION = 0.2f;
+    public const float TIME_SHAKE_ENEMY = 0.05f;
+    public const float TIME_SHAKE_ELITE = 0.05f;
+    public const float TIME_SHAKE_CHAMPION = 0.05f;
 
-    public const float BACK_DISTANCE_ENEMY = 0.1f;
-    public const float BACK_DISTANCE_ELITE = 0.2f;
-    public const float BACK_DISTANCE_CHAMPION = 0.3f;
+    public const float BACK_DISTANCE_ENEMY = 0.05f;
+    public const float BACK_DISTANCE_ELITE = 0.05f;
+    public const float BACK_DISTANCE_CHAMPION = 0.05f;
 
     //String
     public const string GAMEPLAY = "GamePlay";
@@ -27,6 +27,8 @@ public class GameConst
     public const string MAP_NAME = "MapName/Map_Name_";
     public const string MAP_DES = "MapDes/Map_Des_";
     public const string HOME_LEVEL = "HomeUI/Home_Level";
+    public const string ABILITY_DES = "AbilityDes/";
+    public const string ABILITY_NAME = "AbilityName/";
 
 
 }
