@@ -21,7 +21,6 @@ public class LoadingManager : MonoBehaviour
     private void Start()
     {
         fillLoadingImage.fillAmount = 0;
-        //StartCoroutine(LoadMap());
         StartCoroutine(Loading());
         StartCoroutine(LoadingText());
     }
@@ -69,19 +68,23 @@ public class LoadingManager : MonoBehaviour
         }
     }
 
-    private IEnumerator LoadMap()
-    {
-        yield return new WaitUntil(() => { return MapManager.Instance.GetMaps() != null; });
-        var _maps = MapManager.Instance.GetMaps();
-    }    
 
     private IEnumerator LoadingText()
     {
         int count = 0;
+        string text = I2.Loc.LocalizationManager.GetTranslation("UI/LOADING");
+        Debug.Log("Text " + text);
+        string tempText = text;
         while (true)
         {
-            loadingText.text = textString[count++];
-            if (count == 4) count = 0;
+            loadingText.text = tempText;
+            tempText = tempText + ".";
+            count++;
+            if (count == 4)
+            {
+                count = 0;
+                tempText = text;
+            }    
             yield return new WaitForSeconds(0.5f);
         }
     }    

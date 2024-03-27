@@ -157,8 +157,12 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 		bossController = GetComponent<BossController>();
 		SetDeadAnim();
 		isShielder = GetComponentInChildren<Shielder>() != null;
-		var shakeComponent = GetComponentInChildren<ShakeTransform>();
-		if(shakeComponent != null) transformShake = shakeComponent.transform;
+
+		if(enemyData.enemyRank == EnemyRank.Normal || enemyData.enemyRank == EnemyRank.Elite || enemyData.enemyRank == EnemyRank.Champion)
+		{
+			var shakeComponent = GetComponentInChildren<ShakeTransform>();
+			if(shakeComponent != null) transformShake = shakeComponent.transform;
+		}	
     }
 
 
@@ -396,7 +400,6 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 		{
 			if(transformShake != null && isShake)
 			{
-				//transformShake.DOShakePosition(0.1f,1f,10,90f,false);
 				isShake = false;
 				float targetY = transformShake.localPosition.y + GameConst.BACK_DISTANCE_ENEMY;
 				transformShake.DOLocalMoveY(targetY, GameConst.TIME_SHAKE_ENEMY).SetEase(Ease.OutSine).SetLoops(2, LoopType.Yoyo).OnComplete(() =>

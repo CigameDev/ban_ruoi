@@ -19,6 +19,7 @@ namespace SpaceShip.SO_Data
 		public List<IAbilityUpgradeController> upgradeControllers;
 
 		public string abilityName;
+		
 		public string nameCodeI2;
 		public string description;
 		public List<AbilitiParams> abilitiParams= new ();
