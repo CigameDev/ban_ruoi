@@ -10,6 +10,7 @@ using System;
 using MoreMountains.Tools;
 using SpaceShip.Core;
 using SpaceShip.Data;
+using System.Data.Common;
 
 public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventListener<LevelUpValue>
 {
@@ -170,14 +171,17 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
     }
     private void OnWaveEnd(IMessage mes)
     {
+
         countTime = false;
-        Debug.Log("Da vuot qua " + Manager.Instance.saveData.waveId + " Wave");
+        Debug.Log("Da vuot qua " + Manager.Instance.saveData.waveId + " Wave" + currentWave);
+        int indexCurWave = Manager.Instance.saveData.waveId;
         int indexCurMap = DataManager.Instance.map.mapCurrent;
 
         if (indexCurMap == DataManager.Instance.map.mapUnlocked)
         {
             int wavePassed = DataManager.Instance.map.wavePassed;
-            if (Manager.Instance.saveData.waveId > wavePassed)
+            //if (Manager.Instance.saveData.waveId > wavePassed)
+            if (indexCurWave > wavePassed)
             {
                 wavePassed++;
                 DataManager.Instance.map.wavePassed = wavePassed;
@@ -189,7 +193,8 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
 
         var waveIndex = (int)mes.Data;
 
-        if (Manager.Instance.saveData.waveId == totalWave)
+        //if (Manager.Instance.saveData.waveId == totalWave)
+        if (indexCurWave == totalWave)
         {
             Manager.Instance.isEndGame = true;
             //Dien may bay bay nhanh
@@ -225,6 +230,10 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
             curExp += expConfig.expReward;
             remainExp += expConfig.expReward;
             TweenRemain(false);
+            //if(DataManager.Instance.map.wavePassed == 5)
+            //{
+            //    GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.Mothership);
+            //}
         } else
         {
             UIManager.Instance.OnGameOver();
@@ -239,6 +248,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         if (UIManager.Instance.CheckLuckyWheelOpen())
         {
             Manager.Instance.levelUpNumb += 1;
+
             return;
         }
         if (levelUp)
@@ -246,6 +256,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
             levelText.text = $"{++level}";
             sliderExp.value = 0;
             Manager.Instance.UpdateLevel();
+
         }
 
         if (remainExp == 0)
@@ -259,8 +270,17 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
             {
                 if (!levelUp)
                 {
-                    GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.WaveStart);
-                    MessageDispatcher.SendMessage(this, EventsMessages.PLAY_WAVE_START, true, 0f);
+                    //Check xem start wave hay 
+                    bool isMotherShip = GameManager.Instance.IsWaveMotherShip(currentWave);
+                    if(isMotherShip)
+                    {
+                        MessageDispatcher.SendMessage(EventsMessages.PLAY_WAVE_MOTHRERSHIP, 1f);
+                    }
+                    else
+                    {
+                        MessageDispatcher.SendMessage(this, EventsMessages.PLAY_WAVE_START, true, 0f);
+                        GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.WaveStart);
+                    }    
                     MessageDispatcher.SendMessage(this, EventsMessages.SHOW_EXP_SLIDER, false, 1f);
                     return;
                 }

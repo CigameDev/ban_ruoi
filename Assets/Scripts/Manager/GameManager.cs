@@ -23,6 +23,9 @@ public class GameManager : MonoBehaviour
     private Camera cam;
 
     [SerializeField] private int idBg;
+
+    [HideInInspector]public List<int> listIndexWaveMotherShip = new List<int>() { 3,5,8,12};
+
     private void Awake()
     {
         if(Instance == null)
@@ -47,7 +50,6 @@ public class GameManager : MonoBehaviour
             Instantiate(listBGSO.listBackGround[amountBG - 1], Vector3.zero, Quaternion.identity);
         }
         //Instantiate(listBGSO.listBackGround[2],Vector3.zero,Quaternion.identity);
-
     }
 
   
@@ -103,5 +105,15 @@ public class GameManager : MonoBehaviour
         StartCoroutine(IEChangeTimeScaleRealtime(timeScale, timeDelay,action));
     }
 
+    private void Update()
+    {
+        //GameState state = GameDatabase.instance.gameStateVariable.GetCurrentState();
+        //Debug.Log("State cur = " + state);
+    }
+
+    public bool IsWaveMotherShip(int index)
+    {
+        return listIndexWaveMotherShip.Contains(index);
+    }    
 
 }

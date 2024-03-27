@@ -147,7 +147,7 @@ public class CardItem : MonoBehaviour
         string keyNameCode = GameConst.ABILITY_NAME + _item.GetNameCodeI2();
         string nameAbility = I2.Loc.LocalizationManager.GetTranslation(keyNameCode);
         abilityName.text = nameAbility;
-        Debug.Log("NameCodeI2 " + keyNameCode);
+
         _cardDataShooterAbility = null;
         upgradeOptions = null;
         ButtonSelect.interactable = true;
