@@ -75,6 +75,8 @@ public abstract class UbhBaseShot : UbhMonoBehaviour, IDamager, IChangeBulletNum
     /// </summary>
     public UnityAction<UbhBullet> OnBulletReady;
 
+    public UnityAction OnEndLife;
+
     /// <summary>
     /// callback when prepare finished shot
     /// </summary>
@@ -157,6 +159,7 @@ public abstract class UbhBaseShot : UbhMonoBehaviour, IDamager, IChangeBulletNum
     protected virtual void OnDisable()
     {
         _Shooting = false;
+        OnEndLife?.Invoke();
         // RemoveAutoShotTarget();
     }
 
@@ -204,7 +207,7 @@ public abstract class UbhBaseShot : UbhMonoBehaviour, IDamager, IChangeBulletNum
     }
 
 
-    public void FinishedShot()
+    public virtual void FinishedShot()
     {
         /*if (_CallbackReceiver != null && !string.IsNullOrEmpty(_CallbackMethod) && _repeat <= 1)
         {

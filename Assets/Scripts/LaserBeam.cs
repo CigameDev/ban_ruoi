@@ -119,7 +119,6 @@ public class LaserBeam : MonoBehaviour
 
     public void actvieLaser()
     {
-        Debug.Log("Active Laser");
         if ((bool)Eff)
         {
             Eff.SetActive(value: true);
@@ -300,7 +299,6 @@ public class LaserBeam : MonoBehaviour
             }
             if (_laserBeam != null)
             {
-                Debug.Log($"_laserBeam.gameObject {_laserBeam.gameObject.activeSelf}");
                 _laserBeam.gameObject.SetActive(false);
             }
             turnOfLaser();

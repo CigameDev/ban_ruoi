@@ -125,7 +125,7 @@ public class HitboxComponent : MonoBehaviour
                 }    
             }
         }
-        Debug.Log(SlotArr[0].Count+"  "+ SlotArr[1].Count + "  "+SlotArr[2].Count + "  "+SlotArr[3].Count);
+        // Debug.Log(SlotArr[0].Count+"  "+ SlotArr[1].Count + "  "+SlotArr[2].Count + "  "+SlotArr[3].Count);
 
         if (slots == null || slots.Count <= 0)
         {

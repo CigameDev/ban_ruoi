@@ -1,6 +1,8 @@
+using EmeraldPowder.CameraScaler;
+using MoreMountains.Tools;
 using UnityEngine;
 
-public class CreateEdge : MonoBehaviour
+public class CreateEdge : MonoBehaviour, MMEventListener<CamSizeChanged>
 {
     public float colDepth = 4f;
 
@@ -35,6 +37,34 @@ public class CreateEdge : MonoBehaviour
     private void Awake()
     {
         CamResponsive();
+        CreateEdgeWall();
+    }
+
+    private void OnEnable()
+    {
+        MMEventManager.AddListener(this);
+    }
+
+    private void OnDisable()
+    {
+        MMEventManager.RemoveListener(this);
+    }
+
+    private void CamResponsive()
+    {
+    }
+
+    public void OnMMEvent(CamSizeChanged eventType)
+    {
+        CreateEdgeWall();
+    }
+
+    private void CreateEdgeWall()
+    {
+        if (topCollider != null) Destroy(topCollider.gameObject);
+        if (bottomCollider != null) Destroy(bottomCollider.gameObject);
+        if (rightCollider != null) Destroy(rightCollider.gameObject);
+        if (leftCollider != null) Destroy(leftCollider.gameObject);
         // topCollider = new GameObject().transform;
         // bottomCollider = new GameObject().transform;
         // rightCollider = new GameObject().transform;
@@ -132,9 +162,5 @@ public class CreateEdge : MonoBehaviour
         bottomCollider.GetComponent<BoxCollider2D>().isTrigger = true;
         rightCollider.GetComponent<BoxCollider2D>().isTrigger = true;
         leftCollider.GetComponent<BoxCollider2D>().isTrigger = true;
-    }
-
-    private void CamResponsive()
-    {
     }
 }

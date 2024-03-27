@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 6744356570417044121}
   - component: {fileID: 5899683565790183639}
   m_Layer: 0
-  m_Name: GameObject
+  m_Name: PortalShooterThunder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -117,6 +117,8 @@ MonoBehaviour:
     rid: 220896378504347657
   _BetweenDelay: 0.3
   delayFinishShot: 4.5
+  bulletMoveCtrl:
+    rid: -2
   bulletBehavior:
     rid: -2
   references:
@@ -743,7 +745,7 @@ MonoBehaviour:
   findTargetShot:
     rid: -2
   _AxisMove: 0
-  _StartOnAwake: 0
+  _StartOnAwake: 1
   _StartOnAwakeDelay: 1
   _Loop: 0
   _AtRandom: 0
@@ -883,7 +885,7 @@ MonoBehaviour:
   findTargetShot:
     rid: -2
   _AxisMove: 0
-  _StartOnAwake: 0
+  _StartOnAwake: 1
   _StartOnAwakeDelay: 1
   _Loop: 0
   _AtRandom: 0
@@ -1173,6 +1175,8 @@ MonoBehaviour:
     rid: 220896378504347657
   _BetweenDelay: 0.125
   delayFinishShot: 0
+  bulletMoveCtrl:
+    rid: -2
   bulletBehavior:
     rid: -2
   references:
@@ -1877,6 +1881,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
+      propertyPath: isTest
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
       propertyPath: bulletLife
       value: 1
       objectReference: {fileID: 0}
@@ -2052,6 +2060,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   fbStartTravel: {fileID: 8433777363480770441}
+  fbMoveBegin: {fileID: 0}
   fbArrived: {fileID: 0}
   fbOnDeath: {fileID: 0}
   fbOnAttack: {fileID: 0}
@@ -2073,7 +2082,7 @@ MonoBehaviour:
     unityObjectReference: {fileID: 0}
   statModifiers:
   - statType: 10
-    Value: 2
+    Value: 3
     Type: 300
 --- !u!114 &3667062811638195753 stripped
 MonoBehaviour:

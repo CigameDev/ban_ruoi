@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 2361720576102884218}
   - component: {fileID: 7339252814602424779}
   m_Layer: 15
-  m_Name: GameObject
+  m_Name: ShooterAbilityPortal
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -105,6 +105,8 @@ MonoBehaviour:
     rid: 220896378504347654
   _BetweenDelay: 0.1
   delayFinishShot: 0
+  bulletMoveCtrl:
+    rid: -2
   bulletBehavior:
     rid: -2
   references:
@@ -134,7 +136,7 @@ GameObject:
   - component: {fileID: 5419794788655937497}
   - component: {fileID: 6324694928085102077}
   m_Layer: 15
-  m_Name: GameObject
+  m_Name: ShotCtrlAbilityPortal
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -171,7 +173,7 @@ MonoBehaviour:
   findTargetShot:
     rid: -2
   _AxisMove: 0
-  _StartOnAwake: 1
+  _StartOnAwake: 0
   _StartOnAwakeDelay: 1
   _Loop: 1
   _AtRandom: 0
@@ -222,7 +224,7 @@ MonoBehaviour:
   stateMachine: {fileID: 0}
   muzzleVfx: {fileID: 0}
   muzzleSpawnPos: {fileID: 0}
-  isTest: 0
+  isTest: 1
   gizmoDirection: 0
   references:
     version: 2

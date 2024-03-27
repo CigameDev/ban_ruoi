@@ -360,8 +360,12 @@ MonoBehaviour:
         parent: {fileID: 0}
         isLocal: 0
         refScale: {fileID: 1374906839317046165}
-        refRotation: {fileID: 1374906839317046165}
+        refRotation: {fileID: 0}
         inheritBullet: {fileID: 2029342175100825817}
+        autoPool: 0
+        poolSize: 5
+        autoDestroy: 0
+        destroyDelay: 0.5
 --- !u!1 &5921997897593887784
 GameObject:
   m_ObjectHideFlags: 0
@@ -504,6 +508,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c387986fb89619b9d53a1eae6af9326, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isTest: 0
   mainBullet: {fileID: 0}
   allowRecycle: 1
   dmgMultiply: 1
@@ -520,7 +525,6 @@ MonoBehaviour:
   frameDamageWhenEnable: 1
   recycleFrameDamageDone: 0
   damageOnExit: 0
-  autoRaiseAttackEvent: 0
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
@@ -546,6 +550,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   fbStartTravel: {fileID: 0}
+  fbMoveBegin: {fileID: 0}
   fbArrived: {fileID: 0}
   fbOnDeath: {fileID: 0}
   fbOnAttack: {fileID: 8628323492014325723}

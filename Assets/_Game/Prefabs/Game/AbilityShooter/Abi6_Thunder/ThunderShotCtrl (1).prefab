@@ -215,8 +215,11 @@ MonoBehaviour:
   duration: 0.36
   _BetweenDelay: 0.05
   delayImpact: 0.1
-  prefabThunderFx: {fileID: 176202, guid: b77170dd4da9b0b42b26af7e673a5ef9, type: 3}
-  prefabThunderFx2: {fileID: 176202, guid: b77170dd4da9b0b42b26af7e673a5ef9, type: 3}
+  refreshOnTargetDeath: 0
+  thunderFxCtrls: []
+  bullets: []
+  prefabThunderFx: {fileID: 176202, guid: 8fc927eca5038bb48bb431b0df5d2327, type: 3}
+  prefabThunderFx2: {fileID: 2177802755009896562, guid: 620ff6028ecdd0244a60ad6338b6617c, type: 3}
   particle: {fileID: 0}
   references:
     version: 2
@@ -233,6 +236,7 @@ MonoBehaviour:
         channelHandle: 2
     - rid: 6567690176262832130
       type: {class: SelectNearestTarget, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data: 
 --- !u!1 &6587661394283283640
 GameObject:
   m_ObjectHideFlags: 1
@@ -581,6 +585,9 @@ MonoBehaviour:
   duration: 0.36
   _BetweenDelay: 0.3
   delayImpact: 0.1
+  refreshOnTargetDeath: 0
+  thunderFxCtrls: []
+  bullets: []
   prefabThunderFx: {fileID: 176202, guid: 27c2dd15b79b0ed428092debcfb6523c, type: 3}
   prefabThunderFx2: {fileID: 176202, guid: 27c2dd15b79b0ed428092debcfb6523c, type: 3}
   particle: {fileID: 0}
@@ -599,3 +606,4 @@ MonoBehaviour:
         channelHandle: 2
     - rid: 6567690176262832131
       type: {class: SelectNearestTarget, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data: 

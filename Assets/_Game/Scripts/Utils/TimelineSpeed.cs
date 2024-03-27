@@ -22,7 +22,14 @@ namespace SpaceShip.Utils
         {
             if (useUpdate && pd != null)
             {
-                pd.playableGraph.GetRootPlayable(0).SetSpeed(newSpeed);
+                if (pd.playableGraph.IsValid())
+                {
+                    pd.playableGraph.GetRootPlayable(0).SetSpeed(newSpeed);
+                }
+                else
+                {
+                    Debug.Log("Not Valid Playable Graph");
+                }
             }
         }
     }
