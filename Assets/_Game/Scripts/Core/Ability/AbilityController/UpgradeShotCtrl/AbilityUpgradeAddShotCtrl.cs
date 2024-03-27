@@ -16,8 +16,27 @@ namespace SpaceShip.Core
 		public override void Init(AbilityShooterRuntimeController abilityShooterRuntimeController)
 		{
 			base.Init(abilityShooterRuntimeController);
+			bool originPrefabState = prefabShooter.activeSelf;
+			if (originPrefabState)
+			{
+				//turn off prefab to instance not trigger on enable 
+				prefabShooter.SetActive(false);
+			}
 			_newShooter = Object.Instantiate(prefabShooter, _abilityRuntimeCtrl.transform);
 			_ubhShotCtrls = _newShooter.GetComponents<UbhShotCtrl>().ToList();
+			foreach (var s in _ubhShotCtrls)
+			{
+				if (s._StartOnAwake)
+				{
+					s._StartOnAwake = false;
+					Debug.LogWarning("Ability Add ShotCtrl should not start on awake");
+				}
+			}
+
+			if (originPrefabState)
+			{
+				prefabShooter.SetActive(true);
+			}
 			_newShooter.gameObject.SetActive(false);
 		}
 

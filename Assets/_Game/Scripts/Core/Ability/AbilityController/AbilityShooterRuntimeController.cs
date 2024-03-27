@@ -157,7 +157,7 @@ namespace SpaceShip.Core
             // }
             
             MessageDispatcher.AddListener(EventsMessages.WAVE_ENEMY_START, OnNewWaveStart);
-            MessageDispatcher.AddListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
+            // MessageDispatcher.AddListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
             GameDatabase.Instance.gameStateVariable.AddListener(OnGameStateChanged);
         }
 
@@ -182,7 +182,7 @@ namespace SpaceShip.Core
             // {
             // 	shot.OnBulletReady -= OnBulletReady;
             // }
-            // MessageDispatcher.RemoveListener(EventsMessages.WAVE_ENEMY_START, OnNewWaveStart);
+            MessageDispatcher.RemoveListener(EventsMessages.WAVE_ENEMY_START, OnNewWaveStart);
             // MessageDispatcher.RemoveListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
             GameDatabase.Instance.gameStateVariable.RemoveListener(OnGameStateChanged);
         }
