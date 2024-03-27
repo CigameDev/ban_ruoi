@@ -22,6 +22,7 @@ namespace _Test
     public class TestConfigSO : ScriptableObject
     {
         public List<AbilitySetupStarter> abilitySetupStarters;
+        public bool startNotHit;
         [BoxGroup("Abilities")] [ValueDropdown(nameof(GetDropDownAbilities))]
         public string abilityToAdd;
 
@@ -221,6 +222,7 @@ namespace _Test
                 abilityToAdd = memoryAbiField;
                 upgradeString = memoryUpgradeField;
             }
+            Plane.GetComponent<ImmortalManager>()?.SetImmortal(startNotHit);
         }
     }
 
