@@ -101,6 +101,7 @@ MonoBehaviour:
   isDisabled: 1
   destroyOnExit: 0
   fbDestroyBullet: {fileID: 2135643065011893100}
+  bulletDamage: 9999
 --- !u!1 &6514019455574735230
 GameObject:
   m_ObjectHideFlags: 0
@@ -552,6 +553,7 @@ GameObject:
   m_Component:
   - component: {fileID: 166746214466486359}
   - component: {fileID: 6204770364239532152}
+  - component: {fileID: 5877235061188013387}
   m_Layer: 2
   m_Name: CresendalBlade_Bullet_Start
   m_TagString: PlayerBullet
@@ -606,6 +608,7 @@ MonoBehaviour:
   frameDamageWhenEnable: 1
   recycleFrameDamageDone: 0
   damageOnExit: 0
+  cannotBeDestroy: 0
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
@@ -615,6 +618,27 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
+--- !u!50 &5877235061188013387
+Rigidbody2D:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8086005036415801961}
+  m_BodyType: 1
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDrag: 0
+  m_AngularDrag: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 1
+  m_Constraints: 0
 --- !u!1001 &418833614932524423
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -624,7 +648,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4433995172242297481, guid: 5c9df9a59076a2340873fe06236925bd, type: 3}
       propertyPath: m_SortingLayer
-      value: 4
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 4433995172242297481, guid: 5c9df9a59076a2340873fe06236925bd, type: 3}
       propertyPath: m_SortingLayerID
