@@ -274,6 +274,7 @@ MonoBehaviour:
   frameDamageWhenEnable: 1
   recycleFrameDamageDone: 0
   damageOnExit: 0
+  cannotBeDestroy: 0
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
@@ -286,6 +287,7 @@ MonoBehaviour:
       data:
         bullet: {fileID: 0}
         timeStay: 0
+        leaveOnArrived: 0
 --- !u!50 &9076126254322141038
 Rigidbody2D:
   serializedVersion: 4
@@ -323,6 +325,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   fbStartTravel: {fileID: 7551055936514142108}
+  fbMoveBegin: {fileID: 0}
   fbArrived: {fileID: 0}
   fbOnDeath: {fileID: 0}
   fbOnAttack: {fileID: 0}
@@ -452,6 +455,7 @@ MonoBehaviour:
   frameDamageWhenEnable: 1
   recycleFrameDamageDone: 0
   damageOnExit: 0
+  cannotBeDestroy: 0
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
@@ -480,6 +484,7 @@ MonoBehaviour:
   isDisabled: 1
   destroyOnExit: 0
   fbDestroyBullet: {fileID: 7725569523446855710}
+  bulletDamage: 9999
 --- !u!1 &3132309965612996210
 GameObject:
   m_ObjectHideFlags: 0
@@ -1307,6 +1312,7 @@ MonoBehaviour:
   frameDamageWhenEnable: 1
   recycleFrameDamageDone: 0
   damageOnExit: 1
+  cannotBeDestroy: 0
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
@@ -1347,6 +1353,7 @@ MonoBehaviour:
   isDisabled: 1
   destroyOnExit: 1
   fbDestroyBullet: {fileID: 7725569523446855710}
+  bulletDamage: 9999
 --- !u!1 &9100367866840451498
 GameObject:
   m_ObjectHideFlags: 0
@@ -1666,7 +1673,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 19948540, guid: fe394d041df1a0547990f49cf653249f, type: 3}
       propertyPath: m_SortingLayer
-      value: 5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 19948540, guid: fe394d041df1a0547990f49cf653249f, type: 3}
       propertyPath: m_SortingOrder
@@ -1682,7 +1689,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 19980880, guid: fe394d041df1a0547990f49cf653249f, type: 3}
       propertyPath: m_SortingLayer
-      value: 5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 19980880, guid: fe394d041df1a0547990f49cf653249f, type: 3}
       propertyPath: m_SortingOrder
