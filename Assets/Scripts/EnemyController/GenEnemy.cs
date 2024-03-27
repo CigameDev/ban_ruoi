@@ -603,7 +603,8 @@ public class GenEnemy : MonoBehaviour
 
 	private IEnumerator StartCallReinforcement()
 	{
-		yield return new WaitForSeconds(waveData.reinfocementTime + waveData.paths[0].returnTime);
+		Debug.Log("StartCallReinforcement");
+		//yield return new WaitForSeconds(waveData.reinfocementTime + waveData.paths[0].returnTime);
 		while (_reinforcement > 0)
 		{
 			yield return new WaitForSeconds(waveData.reinfocementTime);
@@ -622,9 +623,9 @@ public class GenEnemy : MonoBehaviour
 				var path = paths.Find(p => p.index == pathIndex);
 				if (path.enemyType != EnemyType.Swarm)
                 {
-					StopCoroutine(StartCallReinforcement());
-					StartCoroutine(StartCallReinforcement());
-					yield break;
+					//StopCoroutine(StartCallReinforcement());
+					//StartCoroutine(StartCallReinforcement());
+					break;
                 }
 				GameObject prefab;
 
@@ -674,6 +675,7 @@ public class GenEnemy : MonoBehaviour
 				if (i == _reinforcement) break;
 			}
 			_reinforcement -= emptyCols.Count;
+			if (_reinforcement <= 0) yield break;
 		}
 	}
 
