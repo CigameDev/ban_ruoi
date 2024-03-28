@@ -5,6 +5,7 @@ using UnityEngine;
 
 namespace SpaceShip.Core
 {
+    [DisallowMultipleComponent]
     public class CharacterStatComponentAgent : CharacterStatComponent
     {
         private CharacterStatComponent _parentCharacterStatComponent;
@@ -88,7 +89,7 @@ namespace SpaceShip.Core
         {
             if (parent == this)
             {
-                Debug.LogError("Parent CharacterStatComponentAgent should not is self");
+                // Debug.LogWarning("Parent CharacterStatComponentAgent should not is self");
                 return;
             }
 

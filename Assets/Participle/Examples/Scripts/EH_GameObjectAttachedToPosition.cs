@@ -33,7 +33,11 @@ namespace CogentWhir.Participle.Examples
             {
                 if (funcSupplyGO == null)
                 {
-                    funcSupplyGO = (go) => { return go.Spawn(); };
+                    funcSupplyGO = (go) =>
+                    {
+                        ObjectPool.PoolObjectIfNotInPool(go);
+                        return go.Spawn();
+                    };
                 }
 
                 return funcSupplyGO;

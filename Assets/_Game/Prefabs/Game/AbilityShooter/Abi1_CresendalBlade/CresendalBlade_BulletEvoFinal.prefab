@@ -309,6 +309,7 @@ MonoBehaviour:
   isDisabled: 1
   destroyOnExit: 0
   fbDestroyBullet: {fileID: 4371080342704272598}
+  bulletDamage: 9999
 --- !u!50 &7795324904213133395
 Rigidbody2D:
   serializedVersion: 4
@@ -10526,6 +10527,7 @@ MonoBehaviour:
   frameDamageWhenEnable: 1
   recycleFrameDamageDone: 0
   damageOnExit: 0
+  cannotBeDestroy: 0
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
@@ -10806,6 +10808,7 @@ GameObject:
   - component: {fileID: 166746214466486359}
   - component: {fileID: 6204770364239532152}
   - component: {fileID: 766554559698619747}
+  - component: {fileID: 6969507519660670332}
   m_Layer: 2
   m_Name: CresendalBlade_BulletEvoFinal
   m_TagString: PlayerBullet
@@ -10859,6 +10862,7 @@ MonoBehaviour:
   frameDamageWhenEnable: 1
   recycleFrameDamageDone: 0
   damageOnExit: 0
+  cannotBeDestroy: 0
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
@@ -10880,6 +10884,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 16fc50aca701c804899dd5b638b61ca7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!50 &6969507519660670332
+Rigidbody2D:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8086005036415801961}
+  m_BodyType: 1
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDrag: 0
+  m_AngularDrag: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 1
+  m_Constraints: 0
 --- !u!1 &8132298456767488521
 GameObject:
   m_ObjectHideFlags: 0
@@ -10942,6 +10967,7 @@ MonoBehaviour:
   frameDamageWhenEnable: 1
   recycleFrameDamageDone: 0
   damageOnExit: 0
+  cannotBeDestroy: 0
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
@@ -16008,7 +16034,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 64854c5145cf20647a14a672374baf9c, type: 2}
     - target: {fileID: 4433995172242297481, guid: 5c9df9a59076a2340873fe06236925bd, type: 3}
       propertyPath: m_SortingLayer
-      value: 8
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 4433995172242297481, guid: 5c9df9a59076a2340873fe06236925bd, type: 3}
       propertyPath: m_SortingLayerID
@@ -16186,7 +16212,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 19948540, guid: fe394d041df1a0547990f49cf653249f, type: 3}
       propertyPath: m_SortingLayer
-      value: 5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 19948540, guid: fe394d041df1a0547990f49cf653249f, type: 3}
       propertyPath: m_SortingOrder
@@ -16202,7 +16228,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 19980880, guid: fe394d041df1a0547990f49cf653249f, type: 3}
       propertyPath: m_SortingLayer
-      value: 5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 19980880, guid: fe394d041df1a0547990f49cf653249f, type: 3}
       propertyPath: m_SortingOrder
