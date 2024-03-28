@@ -1,4 +1,5 @@
 using com.ootii.Messages;
+using MoreMountains.Tools;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -36,6 +37,13 @@ public class MotherShipItem : MonoBehaviour
     {
         motherShipPanel.Hide();
         MessageDispatcher.SendMessage(EventsMessages.MOTHERSHIP_MOVEOUT,0.5f);
+
+        MMEventManager.TriggerEvent(new SelectCardEventData()
+        {
+            selectCard = _item
+        });
+         
+
     }
 
     public void UpdateUI(ICardData item)

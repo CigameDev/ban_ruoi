@@ -84,6 +84,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
 
     public PlayerDataVariable playerDataVariable;
 
+
     [SerializeField] private ValueConfigRandomAbility valueConfigRandomAbility;  
     [SerializeField] private GameObject spreadImpackEnemyVfx;
     [SerializeField] private GameObject twistImpackEnemyVfx;

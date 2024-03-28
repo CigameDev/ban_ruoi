@@ -1,5 +1,6 @@
 ﻿using com.ootii.Messages;
 using DG.Tweening;
+using MoreMountains.Tools;
 using Spine;
 using Spine.Unity;
 using System;
@@ -100,6 +101,8 @@ namespace SpaceShip.Core
 
         private void PlaneMoveToLandingPoint()
         {
+            MMEventManager.TriggerEvent(new CommandAbilityAction() { active = false });//tat effect ability
+
             Vector3 offset = new Vector3(0, -0.69f, 0f); //hard code :((
             playerTransform.parent = aircraftTransform;
             Quaternion rotation = aircraftTransform.localRotation;// (0,-0.69f,0) => (0.69f,0,0)
