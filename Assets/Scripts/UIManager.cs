@@ -17,6 +17,7 @@ public class UIManager : MonoBehaviour
 	[SerializeField] WarningWave warningWave;
 	[SerializeField] WinPanel winPanel;
 	[SerializeField] LosePanel losePanel;
+
 	public WaveCount waveCount;
 	public GameObject mainPanel;
 
