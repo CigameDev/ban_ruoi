@@ -106,7 +106,9 @@ public class UbhObjectPool : UbhSingletonMonoBehavior<UbhObjectPool>
 				// }
 			}
 		}
-	}
+
+		ObjectPool.ReleaseAll();
+    }
 
 	public void TryReparent(GameObject go)
 	{

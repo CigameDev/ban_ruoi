@@ -38,6 +38,7 @@ Shader "HieuFx/Lightning"
             {
                 float4 vertex : POSITION;
                 float4 uv : TEXCOORD0;
+                float4 color : COLOR;
             };
 
             struct v2f
@@ -45,6 +46,8 @@ Shader "HieuFx/Lightning"
                 float4 uv : TEXCOORD0;
                 float4 vertex : SV_POSITION;
                 float2 uv_mask : TEXCOORD1;
+                float4 color : COLOR;
+
             };
 
             sampler2D _MainTex1, _MainTex2,  _SecondTex, _Mask;
@@ -64,6 +67,7 @@ Shader "HieuFx/Lightning"
                 o.uv.xy = TRANSFORM_TEX(v.uv.xy, _MainTex1);
                 o.uv.zw = TRANSFORM_TEX(v.uv.xy, _SecondTex);
                 o.uv_mask = TRANSFORM_TEX(v.uv.xy, _Mask);
+                o.color = v.color;
 
                 return o;
             }
@@ -94,12 +98,14 @@ Shader "HieuFx/Lightning"
                 float4 col = lerp(mainTex1, mainTex2, sin_time);
                 float4 second_col   = lerp(second_tex1.r, second_tex1.g, sin_time);
                 float4 second_col_2 = lerp(second_tex2.g, second_tex2.r, sin_time);
-                float4 second_col_3 = lerp(second_tex1.b, second_tex1.a, sin_time);
-                float4 second_col_4 = lerp(second_tex2.a, second_tex2.b, sin_time);
+                // float4 second_col_3 = lerp(second_tex1.b, second_tex1.a, sin_time);
+                // float4 second_col_4 = lerp(second_tex2.a, second_tex2.b, sin_time);
 
 
 
-                float4 second_all = (second_col + second_col_2 + second_col_3 + second_col_4) * _ColorSecond * mask.g;
+                // float4 second_all = (second_col + second_col_2 + second_col_3 + second_col_4) * _ColorSecond * mask.g;
+                float4 second_all = (second_col + second_col_2) * _ColorSecond * mask.g;
+
 
 
 
@@ -109,7 +115,7 @@ Shader "HieuFx/Lightning"
 
                 col *= mask.r;
 
-                return col;
+                return col * i.color;
             }
             ENDCG
         }
