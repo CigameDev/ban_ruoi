@@ -35,10 +35,10 @@ namespace ScriptableObjectArchitecture
         }
         public void Raise(T value)
         {
-            //if (RaiseGlobalEvent)
-            //{
-            //    EzEventManager.TriggerEvent(value);
-            //}
+            if (RaiseGlobalEvent)   
+            {
+                EzEventManager.TriggerEvent(value);
+            }
             AddStackTrace(value);
 
             for (int i = _typedListeners.Count - 1; i >= 0; i--)

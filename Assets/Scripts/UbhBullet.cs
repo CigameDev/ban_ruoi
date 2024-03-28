@@ -105,6 +105,9 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
     [Header("Can be destroy by effect")][BoxGroup("Damage")]
     public bool cannotBeDestroy;
 
+    // [Header("Custom deal damage or not")][BoxGroup("Damage")]
+    // public IAreaDamageCtrl areaDamageCtrl;
+
     private bool _isDealDamage = true;
     private float _cooldownDamage = 0.1f;
 
@@ -960,4 +963,9 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
         bulletMoveCtrl = newBulletMoveCtrl;
     }
 
+    
+    public interface IAreaDamageCtrl
+    {
+        
+    }
 }
