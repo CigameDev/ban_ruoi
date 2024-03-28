@@ -26,7 +26,6 @@ public class MotherShipPanel : PopupBase
     {
         Open();
         GetAbilities();
-        //Manager.Instance.ReRoll();
     }
     public void Hide()
     {
