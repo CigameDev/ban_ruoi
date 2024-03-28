@@ -229,7 +229,6 @@ public class GenEnemy : MonoBehaviour
 					//add extra wait for enemy fly into screen then shot ctrl start shot
 					Timing.CallDelayed(path.delayTime +1f, Segment.Update, () => 
 					{
-						UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseAll();
 						MessageDispatcher.SendMessage(EventsMessages.WAVE_ENEMY_START);
 						Debug.Log("Wave CallSetupEnemy");
 					});
@@ -246,7 +245,6 @@ public class GenEnemy : MonoBehaviour
 					//add extra wait for enemy fly into screen then shot ctrl start shot
 					Timing.CallDelayed(1f, Segment.Update, () =>
 					{
-						UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseAll();
 						MessageDispatcher.SendMessage(EventsMessages.WAVE_ENEMY_START);
 						Debug.Log("Wave CallSetupEnemy");
 					});

@@ -363,6 +363,8 @@ public class CardItem : MonoBehaviour
         //cardItemFadeAway.gameObject.SetActive(true);
         //cardItemFadeAway.SetData(_item);
         //cardItemFadeAway.SetPosition(rectTransform.position);
+        
+        UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseAll();
         MMEventManager.TriggerEvent(new SelectCardEventData()
         {
             selectCard = _item

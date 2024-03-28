@@ -252,7 +252,20 @@ public sealed class ObjectPool : MonoBehaviour
         var keys = instance.spawnedObjects.Keys.ToList();
         foreach (var k in keys)
         {
-            k.Recycle();
+            if (k != null)
+            {
+                k.Recycle();
+            }
+        }
+        instance.spawnedObjects.Clear();
+    }
+    
+    public static void CheckAll()
+    {
+        var keys = instance.spawnedObjects.Keys.ToList();
+        foreach (var k in keys)
+        {
+            Debug.Log($"Pool Check {k.gameObject.name}");
         }
     }
 
@@ -277,11 +290,14 @@ public sealed class ObjectPool : MonoBehaviour
                     transform.rotation = rotation;
                     gameObject.SetActive(value: true);
                     instance.spawnedObjects.Add(gameObject, prefab);
+                    
+                    Debug.Log($"Pool Check Spawn {gameObject.name}");
                     return gameObject;
                 }
             }
 
             gameObject = UnityEngine.Object.Instantiate(prefab, position, rotation, parent);
+            Debug.Log($"Pool Check Spawn2 {gameObject.name}");
             instance.spawnedObjects.Add(gameObject, prefab);
             return gameObject;
         }
