@@ -52,7 +52,7 @@ namespace SpaceShip.Core
 		{
 			var totalDistance = CalculateTotalDistance(posArray);
 			var matchConfig = SelectConfigBasedOnDistance(distanceAndTilingConfigs, totalDistance);
-			SetLineRendererTiling(line, matchConfig.tiling);
+			SetLineRendererTiling(line, matchConfig.GetTilingActual(totalDistance));
 		}
 
 		public DistanceAndTilingConfig SelectConfigBasedOnDistance(List<DistanceAndTilingConfig> configs, float distance)
@@ -105,5 +105,10 @@ namespace SpaceShip.Core
 	{
 		public float maxDistance;
 		public Vector2 tiling;
+
+		public Vector2 GetTilingActual(float actualDistance)
+		{
+			return new Vector2(tiling.x * actualDistance / maxDistance, tiling.y);
+		}
 	}
 }

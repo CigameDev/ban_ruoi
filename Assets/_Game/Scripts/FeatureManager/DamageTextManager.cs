@@ -12,6 +12,7 @@ namespace SpaceShip.FeatureManager
     public class DamageTextManager : MonoBehaviour, MMEventListener<DamageSpawnEvent>
     {
         public List<PrefabDamageConfig> configs;
+        public bool showZeroDmg;
 
         private void Awake()
         {
@@ -64,7 +65,7 @@ namespace SpaceShip.FeatureManager
 
         public void OnMMEvent(DamageSpawnEvent eventType)
         {
-            if (eventType.damageInfo.damageAmount == 0) return;
+            if (!showZeroDmg  && eventType.damageInfo.damageAmount == 0) return;
             var selectConfig = configs.FirstOrDefault(x =>
                 ReferenceEquals(x.alignment, eventType.damageInfo.target.alignment.GetInterface()));
             if (selectConfig == null)
