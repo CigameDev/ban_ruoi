@@ -13,6 +13,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
 using SpaceShip.Data;
+using static GUIAnimFREE;
 
 public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
 {
@@ -139,7 +140,11 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
 	private Action actionPlaneDie;
 
     [SerializeField] private GameObject exhaust;
-	public static PlaneController Instance
+    [SpineAnimation] public string idle;
+    [SpineAnimation] public string upgrade;
+
+
+    public static PlaneController Instance
 	{
 		get;
 		private set;
@@ -562,28 +567,16 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
             atkParternController.SetShoot(canShoot);
             return;
         }
-        GameObject[] lvPlayers = LvPlayers;
-        foreach (GameObject gameObject in lvPlayers)
+        UbhShotCtrl[] componentsInChildren = GetComponentsInChildren<UbhShotCtrl>();
+        UbhShotCtrl[] array = componentsInChildren;
+        foreach (UbhShotCtrl ubhShotCtrl in array)
         {
-            if (gameObject.name.Contains(string.Empty + lv))
+            if (canShoot)
             {
-                gameObject.SetActive(value: true);
-                UbhShotCtrl[] componentsInChildren = gameObject.GetComponentsInChildren<UbhShotCtrl>();
-                UbhShotCtrl[] array = componentsInChildren;
-                foreach (UbhShotCtrl ubhShotCtrl in array)
-                {
-                    if (canShoot)
-                    {
-                        ubhShotCtrl.StartShotRoutine();
-                    }
-                    else ubhShotCtrl.StopShotRoutine();
+                ubhShotCtrl.StartShotRoutine();
+            }
+            else ubhShotCtrl.StopShotRoutine();
 
-                }
-            }
-            else
-            {
-                gameObject.SetActive(value: false);
-            }
         }
     }
     public void SetShield()
@@ -994,6 +987,13 @@ public void OnHit(DamageCalculator.DamageResult damageResult)
     {
         return characterStats;
     }
+
+    public void SetAnimUpgrade()
+    {
+        animState.ClearTrack(0);
+        var trackEntry = animState.SetAnimation(0, upgrade, false);
+        trackEntry = animState.AddAnimation(0, idle, true, 0);
+    }    
 }
 
 [System.Serializable]

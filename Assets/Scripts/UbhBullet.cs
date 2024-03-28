@@ -415,7 +415,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
                 base.transform.position += base.transform.forward.normalized *
                                            (speed * UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime);
             }
-            else if (base.gameObject.tag.Equals("PlayerBullet") && PlaneController.Instance.isAim)
+            else if (PlaneController.Instance != null && base.gameObject.tag.Equals("PlayerBullet") && PlaneController.Instance.isAim)
             {
                 GameObject gameObject = GameObject.FindGameObjectWithTag("Enemy");
                 if (gameObject != null)
