@@ -193,22 +193,6 @@ public class CardItem : MonoBehaviour
         string desAbility = I2.Loc.LocalizationManager.GetTranslation(GameConst.ABILITY_DES + _item.GetNameCodeI2());
         abilityDes.text = desAbility;
 
-        //if (localizeDes == null)
-        //{
-        //    abilityDes.text = _item.GetDescription();
-        //}
-        //else
-        //{
-        //    localizeDes.SetTerm(_item.GetNameCodeI2() + "_DES");
-
-        //    if (paramsI2Des == null) Debug.LogError("ParamI2Des = null");
-
-        //    foreach (AbilitiParams abilitiParam in _item.GetAbilityParam())
-        //    {
-        //        paramsI2Des.SetParameterValue(abilitiParam.key.ToString(), abilitiParam.valueAbilitiParams.ToString());
-        //    }
-        //}
-
         if (_item.GetImageSprite() != null)
         {
             abilityIcon.sprite = _item.GetImageSprite();

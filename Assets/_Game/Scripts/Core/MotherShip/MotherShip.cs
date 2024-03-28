@@ -14,10 +14,12 @@ namespace SpaceShip.Core
 	{
         private SkeletonAnimation skeAnim;
         private Spine.AnimationState skeState;
-        private Transform player;
+        private Transform playerTransform;
+        private PlaneController plane;
         private Vector3 landingPoint;
         private Bone boneCraft;
         private Vector3 startPosition;
+        private Renderer ren;
         [SpineBone] public string bone;
         [SpineAnimation] public string moveIn;
         [SpineAnimation] public string moveOut;
@@ -29,14 +31,18 @@ namespace SpaceShip.Core
             MessageDispatcher.AddListener(EventsMessages.PLAY_WAVE_MOTHRERSHIP, OnWaveMotherShip);
             skeAnim = GetComponentInChildren<SkeletonAnimation>();
             skeState = skeAnim.AnimationState;
+            ren = skeAnim.GetComponent<Renderer>();
 
             boneCraft = skeAnim.skeleton.FindBone(bone);
            
             landingPoint = aircraftTransform.position;
 
-            player = UIManager.Instance.player.transform;
+            playerTransform = UIManager.Instance.player.transform;
+
+            plane = playerTransform.GetComponent<PlaneController>();
 
             startPosition = transform.position;
+
         }
 
         private void OnWaveMotherShip(IMessage rMessage)
@@ -51,6 +57,8 @@ namespace SpaceShip.Core
 
         private void MoveIn()
         {
+            ren.sortingOrder = 1;
+            Invoke(nameof(ReduceOrderInlayer), 5f);
             skeState.ClearTrack(0);
             var trackEntry = skeState.SetAnimation(0, moveIn, false);
             trackEntry.Complete += MoveIn_Complete;
@@ -63,7 +71,7 @@ namespace SpaceShip.Core
 
         private void MoveOut()
         {
-            player.parent = null;
+            playerTransform.parent = null;
             skeState.ClearTrack(0);
             var trackEntry = skeState.SetAnimation(0, upgradePlane, false);
             trackEntry = skeState.AddAnimation(0,moveOut, false,0);
@@ -73,22 +81,32 @@ namespace SpaceShip.Core
 
         private void MoveOut_Complete(TrackEntry trackEntry)
         {
-            player.DOScale(1f, 1f);
+            playerTransform.DOScale(1f, 1f);
             transform.position = startPosition;
             MessageDispatcher.SendMessage(this, EventsMessages.PLAY_WAVE_START, true, 2f);
             GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.WaveStart);
+            plane.ShowExhaust(true);
+            plane.ShowHealthbar(true);
         }
 
         private void PlaneMoveToLandingPoint()
         {
-            //player.DOMove(landingPoint, 2f).SetEase(Ease.InOutSine).OnComplete(() =>
-            player.DOMove(aircraftTransform.position, 2f).SetEase(Ease.InOutSine).OnComplete(() =>
+            Vector3 offset = new Vector3(0, -0.69f, 0f); //hard code :((
+            playerTransform.parent = aircraftTransform;
+            Quaternion rotation = aircraftTransform.localRotation;// (0,-0.69f,0) => (0.69f,0,0)
+            Vector3 target = rotation * offset;
+
+            playerTransform.DOLocalMove(target, 2f).SetEase(Ease.InOutSine).OnComplete(() =>
             {
-                player.parent = aircraftTransform;
-                player.localPosition = Vector3.zero;
-                //player.localPosition = new Vector3(0f,0.69f,0f);
                 Invoke(nameof(MoveIn), 0.5f);
+                plane.ShowExhaust(false);
+                plane.ShowHealthbar(false);
             });
+        }    
+
+        private void ReduceOrderInlayer()
+        {
+            ren.sortingOrder = -1;
         }    
     }
 	
