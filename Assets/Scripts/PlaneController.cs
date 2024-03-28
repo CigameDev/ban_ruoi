@@ -137,6 +137,8 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
 	public HPPlaneManager hPPlaneManager;
 
 	private Action actionPlaneDie;
+
+    [SerializeField] private GameObject exhaust;
 	public static PlaneController Instance
 	{
 		get;
@@ -886,6 +888,16 @@ public void OnHit(DamageCalculator.DamageResult damageResult)
         //hPPlaneManager.Show();
         hPPlaneManager.SetValueHealthBar(healthManager.configuration.currentHealth / healthManager.configuration.maxHealth);
         Manager.Instance.saveData.hp = healthManager.configuration.currentHealth;
+    }
+
+    public void ShowHealthbar(bool isShow)
+    {
+        hPPlaneManager.gameObject.SetActive(isShow);
+    }    
+
+    public void ShowExhaust(bool isShow)
+    {
+        exhaust.SetActive(isShow);
     }
 
     private IEnumerator ApplySettings()
