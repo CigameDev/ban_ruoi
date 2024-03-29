@@ -84,6 +84,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
 
     public PlayerDataVariable playerDataVariable;
 
+
     [SerializeField] private ValueConfigRandomAbility valueConfigRandomAbility;  
     [SerializeField] private GameObject spreadImpackEnemyVfx;
     [SerializeField] private GameObject twistImpackEnemyVfx;
@@ -177,13 +178,15 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
             case GameState.PrePlay:
                 Debug.Log("prePlay");
                 UIManager.Instance.SetPlayerControll(false);
-
+                PlaneController.Instance.SetShoot(false);
                 break;
 
             case GameState.StartPlay:
                 //active gun player
                 Debug.Log("Start Play");
                 UIManager.Instance.SetPlayerControll(true);
+                PlaneController.Instance.SetShoot(true);
+
 
                 break;
 
@@ -571,7 +574,21 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
             return threeAbilities;
         }
     }
-   
+
+    private List<int> idMotherShip = new List<int>() { 20,21,22,23,24};
+    public List<AbilityItem> GetAbilitiesMotherShip()
+    {
+        List<AbilityItem> abilities = new();
+
+        AbilityItem abi1 = listAbilities.FirstOrDefault(x => x.id == 19);
+        abilities.Add(abi1);
+
+        int idRandom = idMotherShip[UnityEngine.Random.Range(0, idMotherShip.Count)];
+        AbilityItem abi2 = listAbilities.FirstOrDefault(x => x.id == idRandom);
+        abilities.Add(abi2);
+
+        return abilities;
+    }
 
     private bool IsAbilityUpgrade(int abilityId)
     {

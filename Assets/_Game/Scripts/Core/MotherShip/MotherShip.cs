@@ -1,5 +1,6 @@
 ﻿using com.ootii.Messages;
 using DG.Tweening;
+using MoreMountains.Tools;
 using Spine;
 using Spine.Unity;
 using System;
@@ -29,6 +30,7 @@ namespace SpaceShip.Core
         private void Start()
         {
             MessageDispatcher.AddListener(EventsMessages.PLAY_WAVE_MOTHRERSHIP, OnWaveMotherShip);
+            MessageDispatcher.AddListener(EventsMessages.MOTHERSHIP_MOVEOUT, OnMoveOut);
             skeAnim = GetComponentInChildren<SkeletonAnimation>();
             skeState = skeAnim.AnimationState;
             ren = skeAnim.GetComponent<Renderer>();
@@ -45,6 +47,11 @@ namespace SpaceShip.Core
 
         }
 
+        private void OnMoveOut(IMessage rMessage)
+        {
+            MoveOut();
+        }
+
         private void OnWaveMotherShip(IMessage rMessage)
         {
             PlaneMoveToLandingPoint();
@@ -53,6 +60,7 @@ namespace SpaceShip.Core
         private void OnDestroy()
         {
             MessageDispatcher.RemoveListener(EventsMessages.PLAY_WAVE_MOTHRERSHIP, OnWaveMotherShip);
+            MessageDispatcher.RemoveListener(EventsMessages.MOTHERSHIP_MOVEOUT, OnMoveOut);
         }
 
         private void MoveIn()
@@ -66,7 +74,7 @@ namespace SpaceShip.Core
 
         private void MoveIn_Complete(TrackEntry trackEntry)
         {
-            MoveOut();
+            UIManager.Instance.ShowMotherShipPanel();
         }
 
         private void MoveOut()
@@ -75,6 +83,7 @@ namespace SpaceShip.Core
             skeState.ClearTrack(0);
             var trackEntry = skeState.SetAnimation(0, upgradePlane, false);
             trackEntry = skeState.AddAnimation(0,moveOut, false,0);
+            plane.SetAnimUpgrade();
 
             trackEntry.Complete += MoveOut_Complete;
         }
@@ -87,10 +96,13 @@ namespace SpaceShip.Core
             GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.WaveStart);
             plane.ShowExhaust(true);
             plane.ShowHealthbar(true);
+            plane.SetShoot(true);
         }
 
         private void PlaneMoveToLandingPoint()
         {
+            MMEventManager.TriggerEvent(new CommandAbilityAction() { active = false });//tat effect ability
+
             Vector3 offset = new Vector3(0, -0.69f, 0f); //hard code :((
             playerTransform.parent = aircraftTransform;
             Quaternion rotation = aircraftTransform.localRotation;// (0,-0.69f,0) => (0.69f,0,0)
@@ -101,6 +113,7 @@ namespace SpaceShip.Core
                 Invoke(nameof(MoveIn), 0.5f);
                 plane.ShowExhaust(false);
                 plane.ShowHealthbar(false);
+                plane.SetShoot(false);
             });
         }    
 

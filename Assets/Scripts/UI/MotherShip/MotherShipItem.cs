@@ -1,3 +1,5 @@
+using com.ootii.Messages;
+using MoreMountains.Tools;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -34,5 +36,30 @@ public class MotherShipItem : MonoBehaviour
     private void OnSelected()
     {
         motherShipPanel.Hide();
+        MessageDispatcher.SendMessage(EventsMessages.MOTHERSHIP_MOVEOUT,0.5f);
+
+        MMEventManager.TriggerEvent(new SelectCardEventData()
+        {
+            selectCard = _item
+        });
+         
+
+    }
+
+    public void UpdateUI(ICardData item)
+    {
+        _item = item;
+
+        string keyNameCode = GameConst.ABILITY_NAME + _item.GetNameCodeI2();
+        string nameAbility = I2.Loc.LocalizationManager.GetTranslation(keyNameCode);
+        abilityName.text = nameAbility;
+
+        string desAbility = I2.Loc.LocalizationManager.GetTranslation(GameConst.ABILITY_DES + _item.GetNameCodeI2());
+        abilityDes.text = desAbility;
+
+        if (_item.GetImageSprite() != null)
+        {
+            abilityIcon.sprite = _item.GetImageSprite();
+        }
     }
 }

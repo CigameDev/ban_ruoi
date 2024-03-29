@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class MotherShipPanel : PopupBase
@@ -11,6 +12,10 @@ public class MotherShipPanel : PopupBase
 
     private List<ICardData> twoAbilities = new();
 
+    private void OnEnable()
+    {
+        Show();
+    }
 
     private void Start()
     {
@@ -20,34 +25,26 @@ public class MotherShipPanel : PopupBase
     public void Show()
     {
         Open();
-        Manager.Instance.ReRoll();
-        StartCoroutine(GetAbilities());
+        GetAbilities();
     }
     public void Hide()
     {
         Manager.Instance.ClearAbilitiesList();
         gameObject.SetActive(false);
     }
-    private IEnumerator GetAbilities()
+
+    private void GetAbilities()
     {
-        Manager.Instance.GetAbilitiesFromPool2();
-        yield return new WaitUntil(() => Manager.Instance.AvailableAbilities().Count == 2);
-
-        twoAbi = Manager.Instance.AvailableAbilities();
-        //twoAbilities = twoAbi.Cast<ICardData>().ToList();
-
-        for (int i = 0; i < motherShipItems.Count; i++)
-        {
-            motherShipItems[i].gameObject.SetActive(true);
-        }
+        twoAbi = Manager.Instance.GetAbilitiesMotherShip();
+        twoAbilities = twoAbi.Cast<ICardData>().ToList();
         UpdateUI();
-    }
+    }    
 
     public void UpdateUI()
     {
         for (var i = 0; i < motherShipItems.Count; i++)
         {
-            //motherShipItems[i].UpdateUI(threeAbilities[i]);
+            motherShipItems[i].UpdateUI(twoAbilities[i]);
 
         }
     }

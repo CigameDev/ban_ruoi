@@ -105,6 +105,9 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
     [Header("Can be destroy by effect")][BoxGroup("Damage")]
     public bool cannotBeDestroy;
 
+    // [Header("Custom deal damage or not")][BoxGroup("Damage")]
+    // public IAreaDamageCtrl areaDamageCtrl;
+
     private bool _isDealDamage = true;
     private float _cooldownDamage = 0.1f;
 
@@ -412,7 +415,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
                 base.transform.position += base.transform.forward.normalized *
                                            (speed * UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime);
             }
-            else if (base.gameObject.tag.Equals("PlayerBullet") && PlaneController.Instance.isAim)
+            else if (PlaneController.Instance != null && base.gameObject.tag.Equals("PlayerBullet") && PlaneController.Instance.isAim)
             {
                 GameObject gameObject = GameObject.FindGameObjectWithTag("Enemy");
                 if (gameObject != null)
@@ -960,4 +963,9 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
         bulletMoveCtrl = newBulletMoveCtrl;
     }
 
+    
+    public interface IAreaDamageCtrl
+    {
+        
+    }
 }
