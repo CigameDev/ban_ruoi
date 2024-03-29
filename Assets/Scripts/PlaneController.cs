@@ -143,7 +143,6 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
     [SpineAnimation] public string idle;
     [SpineAnimation] public string upgrade;
 
-
     public static PlaneController Instance
 	{
 		get;

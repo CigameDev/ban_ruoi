@@ -362,8 +362,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
                 }
                 else
                 {
-                    pool = listAtkOwnNotFull;
-                    if (pool.Count == 0)
+                    if (listAtkOwnNotFull.Count == 0)
                     {
                         if (numberPassiveAbiOwned < 4)
                         {
@@ -374,6 +373,10 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
                             pool = listPassOwnNotFull;
                         }
                     }
+                    else
+                    {
+                        pool = listAtkOwnNotFull;
+                    }    
                 }
             }    
             else
@@ -384,8 +387,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
                 }
                 else
                 {
-                    pool = listPassOwnNotFull;
-                    if (pool.Count == 0)
+                    if (listPassOwnNotFull.Count == 0)
                     {
                         if (shooterAbiOwned.Count < 4)
                         {
@@ -395,6 +397,10 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
                         {
                             pool = listAtkOwnNotFull;
                         }
+                    }
+                    else
+                    {
+                        pool = listPassOwnNotFull;
                     }
                 }
             }    
@@ -754,7 +760,6 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         {
             AbilityItem abi2 = motherShipAbiRepeat[0];
             abilities.Add(abi2);
-            //motherShipAbi_Limit.RemoveAt(0);
         }   
         else
         {
