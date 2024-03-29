@@ -14,16 +14,27 @@ namespace SpaceShip.Core
 	    public bool useTrigger = false;
 	    private string _prevState;
 	    private StateMachine _stateMachine;
+	    private bool CanActive => _stateMachine != null;
 	
 	    public override void Init(UbhBullet bullet)
 	    {
 	        base.Init(bullet);
 	        _stateMachine = bullet.stateMachine;
-	        _prevState = _stateMachine.CurrentState;
+	        if (_stateMachine != null)
+	        {
+		        _prevState = _stateMachine.CurrentState;
+	        }
+	        else
+	        {
+		        #if UNITY_EDITOR
+		        Debug.LogWarning("BulletBehaviorChangeState Required Bullet has state machine");
+		        #endif
+	        }
 	    }
 	
 	    protected override void OnActive()
 	    {
+		    if(!CanActive) return;
 		    if (useTrigger) _stateMachine.TriggerByLabel(state);
 		    else
 		    {
@@ -34,6 +45,7 @@ namespace SpaceShip.Core
 	
 	    protected override void OnDeActive()
 	    {
+		    if(!CanActive) return;
 		    var stateUse = string.IsNullOrWhiteSpace(stateExit)
 			    ? (useTrigger ? state : _prevState)
 			    : stateExit;
