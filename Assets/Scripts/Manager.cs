@@ -66,6 +66,11 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
 
     public List<AbilityItem> PassiveAbiOwned => passiveAbiOwned;
 
+    private List<AbilityItem> motherShipAbi = new();
+
+    private List<AbilityItem> motherShipAbiRepeat = new();
+    
+
     private System.Random rand = new();
 
     private System.Random randomInPool = new();
@@ -137,6 +142,9 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
             
             idSpecial = listAbilities.Where(abi=>abi.abilityTag == AbilityTags.Special).Select(abi => abi.id).ToList();//id của heal va increasegold
 
+            motherShipAbi = listAbilities.FindAll(a => a.tag == "MotherShip");
+            GetMotherShipAbiRepeat();
+
         }
 
         baseDamage = 1f;
@@ -149,6 +157,24 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         UpdatePassiveAbiOwned();
     }
 
+    private void GetMotherShipAbiRepeat()
+    {
+        for(int i =1;i< motherShipAbi.Count;i++)//bo qua phan tu dau tien
+        {
+            for(int j =0;j < motherShipAbi[i].limit;j++)
+            {
+                motherShipAbiRepeat.Add(motherShipAbi[i]);
+            }    
+        }
+        motherShipAbiRepeat.Shuffle();//tron len
+    }
+     public void RemoveFirstAbiOfMotherShipAbiRepeat()
+    {
+        if(motherShipAbiRepeat.Count >0)
+        {
+            motherShipAbiRepeat.RemoveAt(0);
+        }    
+    }    
     private void OnEnable()
     {
         MMEventManager.AddListener<SelectCardEventData>(this);
@@ -260,6 +286,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
                 list.Add(shooterAbilities[i].id);
             }
         }
+        list.Shuffle();
         return list;
     }    
     public List<int> GetListPassiveNotMax()//List ID passive chua full va khong co trong idsCache
@@ -272,7 +299,8 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
             {
                 list.Add(passiveAbilities[i].id);
             }    
-        }    
+        }
+        list.Shuffle();
         return list;
 
     }
@@ -287,6 +315,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
                 list.Add(shooterAbiOwned[i].id);
             }
         }
+        list.Shuffle();
         return list;
     }    
     public List<int>GetListPassiveOwnedNotMax()//List ID passive da so huu nhung chua full va khong co trong idsCache
@@ -298,6 +327,145 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
             if (CanShowAbility(passiveAbiOwned[i]) && !idsCache.Contains(passiveAbiOwned[i].id))
             {
                 list.Add(passiveAbiOwned[i].id);
+            }
+        }
+        list.Shuffle();
+        return list;
+    }    
+
+    private List<int>RandomThreeIDAbi()
+    {
+        List<int> listAtkOwnNotFull = GetListAtkOwnedNotMax();
+        List<int> listAtkNotFull = GetListAtkNotMax();
+        List<int> listPassOwnNotFull = GetListPassiveOwnedNotMax();
+        List<int> listPassNotFull = GetListPassiveNotMax();
+
+        List<int>ids = new List<int>();
+
+        int numberAtkAbiOwned = GetOwnedAbiAtkCount();
+        int numberPassiveAbiOwned = passiveAbiOwned.Count;
+        float numberLimitRandomAtkAbi = 1f;
+
+        numberLimitRandomAtkAbi = valueConfigRandomAbility.GetValueConfig(numberAtkAbiOwned);
+        double max = 1f;
+        double min = 0f;
+
+        for (int i =0;i < 3;i++)
+        {
+            List<int> pool = new();
+            double randomNumber = rand.NextDouble() * (max - min) + min;
+            if (randomNumber < numberLimitRandomAtkAbi)
+            {
+                if (numberAtkAbiOwned < 4)
+                {
+                    pool = listAtkNotFull;
+                }
+                else
+                {
+                    pool = listAtkOwnNotFull;
+                    if (pool.Count == 0)
+                    {
+                        if (numberPassiveAbiOwned < 4)
+                        {
+                            pool = listPassNotFull;
+                        }
+                        else
+                        {
+                            pool = listPassOwnNotFull;
+                        }
+                    }
+                }
+            }    
+            else
+            {
+                if (numberPassiveAbiOwned < 4)
+                {
+                    pool = listPassNotFull;
+                }
+                else
+                {
+                    pool = listPassOwnNotFull;
+                    if (pool.Count == 0)
+                    {
+                        if (shooterAbiOwned.Count < 4)
+                        {
+                            pool = listAtkNotFull;
+                        }
+                        else
+                        {
+                            pool = listAtkOwnNotFull;
+                        }
+                    }
+                }
+            }    
+            if(pool.Count == 0)
+            {
+                if(i ==0)
+                {
+                    ids.Add(idSpecial[0]);
+                }
+                else
+                {
+                    ids.Add(idSpecial[1]);
+                }
+            }    
+            else
+            {
+                ids.Add(pool.First());
+                pool.RemoveAt(0);
+            }    
+        }
+
+        return ids;
+    }    
+    public List<AbilityItem> GetThreeAbilities()
+    {
+        List<int> ids = RandomThreeIDAbi();
+        List<AbilityItem > list = new List<AbilityItem>();
+        for(int i =0;i< ids.Count;i++)
+        {
+            AbilityItem abi = listAbilities.FirstOrDefault(x => x.id == ids[i]);
+            //list.Add(abi);
+
+            if (abi.abilityTag == AbilityTags.Special)
+            {
+                list.Add(abi);
+            }
+            else
+            {
+                bool isShooterUpgrade = false;
+                if (abi.abilityTag == AbilityTags.Shooter)
+                {
+                    var abilityCheckSelect = GetSelectedAbilities().FirstOrDefault(x => x.id == abi.id);
+                    var abilityConfig = abilityShooterConfig.GetAbilityShooterByID(abi.id);
+                    isShooterUpgrade = abilityCheckSelect == null || abilityCheckSelect.GetUpgradeLevel() <
+                        abilityConfig.abilityShooterController.abilityUpgradeConfigs.Count;
+                }
+                else if (abi.abilityTag == AbilityTags.Passive)
+                {
+                    var abilityCheckSelect = GetSelectedAbilities().FirstOrDefault(x => x.id == abi.id);
+                    if (abilityCheckSelect != null)
+                    {
+                        abilityCheckSelect.GetUpgradeLevel();
+                    }
+                }
+
+                //list.Add(abi);
+
+                var selected = selectedAbilities.FindAll(a => a.id == abi.id);
+
+                if (selected.Count == 0 || isShooterUpgrade || (abi.abilityTag == AbilityTags.Passive && selected.Count > 0 && abi.limit > 0 && selected.Count < abi.limit))
+                {
+                    if (isShooterUpgrade && selected.Count > 0)
+                    {
+                        list.Add(selected[0]);
+                    }
+                    else
+                    {
+                        list.Add(abi);
+                    }
+                }
+
             }
         }
         return list;
@@ -575,17 +743,24 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         }
     }
 
-    private List<int> idMotherShip = new List<int>() { 20,21,22,23,24};
     public List<AbilityItem> GetAbilitiesMotherShip()
     {
         List<AbilityItem> abilities = new();
 
-        AbilityItem abi1 = listAbilities.FirstOrDefault(x => x.id == 19);
+        AbilityItem abi1 = motherShipAbi[0];
         abilities.Add(abi1);
 
-        int idRandom = idMotherShip[UnityEngine.Random.Range(0, idMotherShip.Count)];
-        AbilityItem abi2 = listAbilities.FirstOrDefault(x => x.id == idRandom);
-        abilities.Add(abi2);
+        if(motherShipAbiRepeat.Count != 0)
+        {
+            AbilityItem abi2 = motherShipAbiRepeat[0];
+            abilities.Add(abi2);
+            //motherShipAbi_Limit.RemoveAt(0);
+        }   
+        else
+        {
+            abilities.Add(abi1);
+        }
+
 
         return abilities;
     }

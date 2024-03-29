@@ -12,7 +12,7 @@ public class MotherShipItem : MonoBehaviour
     [SerializeField] Image abilityIcon;
     [SerializeField] TMP_Text abilityName;
     [SerializeField] TMP_Text abilityDes;
-    [SerializeField] int idCardItem;
+    [SerializeField] int idCard;
 
 
     private ICardData _item;
@@ -36,6 +36,10 @@ public class MotherShipItem : MonoBehaviour
     private void OnSelected()
     {
         motherShipPanel.Hide();
+        if(idCard ==1)
+        {
+            Manager.Instance.RemoveFirstAbiOfMotherShipAbiRepeat();
+        }    
         MessageDispatcher.SendMessage(EventsMessages.MOTHERSHIP_MOVEOUT,0.5f);
 
         MMEventManager.TriggerEvent(new SelectCardEventData()
