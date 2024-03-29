@@ -291,13 +291,11 @@ public sealed class ObjectPool : MonoBehaviour
                     gameObject.SetActive(value: true);
                     instance.spawnedObjects.Add(gameObject, prefab);
                     
-                    Debug.Log($"Pool Check Spawn {gameObject.name}");
                     return gameObject;
                 }
             }
 
             gameObject = UnityEngine.Object.Instantiate(prefab, position, rotation, parent);
-            Debug.Log($"Pool Check Spawn2 {gameObject.name}");
             instance.spawnedObjects.Add(gameObject, prefab);
             return gameObject;
         }

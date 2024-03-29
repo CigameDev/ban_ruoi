@@ -26,7 +26,6 @@ public class MotherShipPanel : PopupBase
     {
         Open();
         GetAbilities();
-        //Manager.Instance.ReRoll();
     }
     public void Hide()
     {
@@ -45,6 +44,12 @@ public class MotherShipPanel : PopupBase
     {
         for (var i = 0; i < motherShipItems.Count; i++)
         {
+            if(i ==1 && twoAbi[0].id == twoAbi[1].id)
+            {
+                motherShipItems[i].gameObject.SetActive(false) ;
+                continue;
+            }
+            motherShipItems[i].gameObject.SetActive(true);
             motherShipItems[i].UpdateUI(twoAbilities[i]);
 
         }
