@@ -573,7 +573,10 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
         {
             if (canShoot)
             {
-                ubhShotCtrl.StartShotRoutine();
+                if (ubhShotCtrl._StartOnAwake) //ability not auto shot
+                {
+                    ubhShotCtrl.StartShotRoutine();
+                }
             }
             else ubhShotCtrl.StopShotRoutine();
 

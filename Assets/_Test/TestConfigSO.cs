@@ -66,7 +66,7 @@ namespace _Test
 
             if (Manager.IsPlaying)
             {
-                abiCtrl.RuntimeController.Active = true;
+                // abiCtrl.RuntimeController.Active = true;
             }
 
             RefreshPlaneAbility();
