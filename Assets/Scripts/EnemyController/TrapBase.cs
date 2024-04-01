@@ -23,10 +23,15 @@ public class TrapBase : EnemyController, ICharacter, IDamager
     //private bool canMove = true;
 
     public TrailRenderer trailRenderer;
+    float originalTrailWidth = 1f;
 
     protected void Awake()
     {
         localScale = this.transform.localScale.x;
+        if(trailRenderer!=null)
+        {
+            originalTrailWidth = trailRenderer.startWidth;
+        }
     }
 
     protected void OnEnable()
@@ -43,7 +48,7 @@ public class TrapBase : EnemyController, ICharacter, IDamager
         this.gameObject.transform.localScale = Vector3.one * scale;
         if(trailRenderer != null)
         {
-            trailRenderer.startWidth = scale*0.5f;
+            trailRenderer.startWidth =  originalTrailWidth*  scale;
         }
         canMove = true;
     }

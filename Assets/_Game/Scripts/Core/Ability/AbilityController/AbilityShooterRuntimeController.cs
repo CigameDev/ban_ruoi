@@ -103,6 +103,7 @@ namespace SpaceShip.Core
         public void Refresh()
         {
             StopAllCoroutines();
+            GetComponent<CharacterStatComponentAgent>()?.RaiseEndLife();
             SetOwner(_planeController.GetOwner());
             if (!Active)
             {

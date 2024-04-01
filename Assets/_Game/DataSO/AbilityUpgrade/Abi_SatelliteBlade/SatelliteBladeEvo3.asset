@@ -32,13 +32,20 @@ MonoBehaviour:
         conditionUpgrade:
           rid: -2
         bulletBehavior:
-          rid: 220896377330466823
+          rid: 6538901915654160385
         filterShotCtrlAbility:
           rid: -2
-    - rid: 220896377330466823
-      type: {class: BulletBehaviorChangeState, ns: SpaceShip.Core, asm: Assembly-CSharp}
+    - rid: 6538901915654160385
+      type: {class: BulletBehaviorSizeBiggerOverTime, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         autoDestroy: 1
-        state: razor
-        stateExit: razorOff
-        useTrigger: 0
+        valueModified:
+          priority: 0
+          value: 2
+          modifiedType: 4
+        timeApply: 1
+        options: {x: 1, y: 1, z: 1}
+        maxValue: 2
+        minValue: 1
+        startValue: 2
+        relativeToStartScale: 0
