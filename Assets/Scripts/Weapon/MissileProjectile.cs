@@ -83,6 +83,7 @@ public class MissileProjectile : UbhBullet, IDamager
 				} else if(homingTarget == null || !homingTarget.gameObject.activeSelf)
                 {
 					base.transform.SetEulerAnglesZ(0);
+					if(!isEnemyMissle)homingTarget = FindTargetTransform();
 				}
 				findTargetCountdown -= UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime;
 
@@ -162,4 +163,20 @@ public class MissileProjectile : UbhBullet, IDamager
 		var settings = GameServiceManager.Instance.weaponSettings;
 		curvePointOffset = settings.missleCurveOffset;
     }
+
+	private Transform FindTargetTransform()
+	{
+		Transform target = null;
+		GameObject genObj = GameObject.FindGameObjectWithTag("GenEnemy");
+		if (genObj == null) return target;
+		var genEnemy = genObj.GetComponent<GenEnemy>();
+		if (genEnemy != null)
+		{
+			var listEnemies = genEnemy.GetListEnemies();
+
+			var rand = listEnemies.Count - 1 >= 0 ? enemyRandom.Next(0, listEnemies.Count) : -1;
+			if (listEnemies.Count > 0 && rand > -1) target = listEnemies[rand].transform;
+		}
+		return target;
+	}
 }
