@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace SpaceShip.Core
 {
-    public class ShotCtrlAutoTarget : UbhShotCtrl
+    public class ShotCtrlAutoTarget : AbilityShotCtrl
     {
         [SerializeReference] public IFindTargetSelfActive findTarget;
 

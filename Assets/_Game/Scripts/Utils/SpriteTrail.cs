@@ -1,4 +1,6 @@
+using System;
 using DG.Tweening;
+using Sirenix.OdinInspector;
 using UnityEngine;
 
 
@@ -23,6 +25,7 @@ namespace SpaceShip.Utils
 		public Material ghostMaterial;
 		public Color32 color = new Color32(0xFF, 0xFF, 0xFF, 0x00); // default for additive.
 
+		public Transform customSpace;
 
 		[Header("Sorting")]
 		public bool sortWithDistanceOnly;
@@ -58,8 +61,9 @@ namespace SpaceShip.Utils
 				for (int i = 0; i < maximumGhosts; i++) {
 					GameObject go = new GameObject(gameObject.name + " Ghost", typeof(SpriteRenderer));
 					pool[i] = go.GetComponent<SpriteRenderer>();
+					go.transform.parent = transform;
 					go.SetActive(false);
-					go.hideFlags = GhostHideFlags;
+					// go.hideFlags = GhostHideFlags;
 				}
 
 
@@ -68,7 +72,7 @@ namespace SpaceShip.Utils
 
 
 
-		void Update () {
+		void FixedUpdate () {
 			if (!GhostingEnabled || poolIndex >= pool.Length)
 				return;
 
@@ -87,7 +91,14 @@ namespace SpaceShip.Utils
 				goTransform.localScale = Vector3.one;
 				DOTween.Kill(spriteRendered);
 				spriteRendered.DOFade(0, fadeDuration).SetId(spriteRendered);
-				goTransform.parent = null;
+				if (customSpace!=null)
+				{
+					goTransform.parent = customSpace;
+				}
+				else
+				{
+					goTransform.parent = null;
+				}
 				go.gameObject.SetActive(true);
 				poolIndex++;
 
@@ -95,6 +106,28 @@ namespace SpaceShip.Utils
 					poolIndex = 0;
 
 				nextSpawnTime = Time.time + spawnInterval;
+			}
+		}
+
+		[Button]
+		public void Revalidate()
+		{
+			if (pool.Length < maximumGhosts)
+			{
+				var originState = GhostingEnabled;
+				GhostingEnabled = false;
+				DestroyPool();
+				Initialize(true);
+
+				GhostingEnabled = originState;
+			}
+		}
+
+		private void OnDisable()
+		{
+			foreach (var go in pool)
+			{
+				go.transform.parent = transform;
 			}
 		}
 
@@ -110,7 +143,16 @@ namespace SpaceShip.Utils
 			Destroy(cacheMaterial);
 		}
 
-
+		private void DestroyPool()
+		{
+			if (pool != null)
+			{
+				for (int i = 0; i < pool.Length; i++)
+					if (pool[i] != null)
+						Destroy(pool[i].gameObject);
+			}
+			Destroy(cacheMaterial);
+		}
     } 
 }
 

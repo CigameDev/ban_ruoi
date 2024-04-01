@@ -71,7 +71,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -1361175411
-  m_SortingLayer: 10
+  m_SortingLayer: 7
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: db6ab3793c964d84abe6cefb9d3cdfdb, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -588,6 +588,7 @@ MonoBehaviour:
   warmupTime: 0
   lengthLaserCtrl: {fileID: 0}
   hasAimingPhase: 0
+  effectItem: {fileID: 0}
   OnStopLaser:
     m_PersistentCalls:
       m_Calls: []
@@ -702,7 +703,7 @@ LineRenderer:
   m_Loop: 0
 --- !u!95 &7804465428615090807
 Animator:
-  serializedVersion: 4
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -719,7 +720,8 @@ Animator:
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &3914019445046512138
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -732,6 +734,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c387986fb89619b9d53a1eae6af9326, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isTest: 0
   mainBullet: {fileID: 0}
   allowRecycle: 1
   dmgMultiply: 1
@@ -743,6 +746,12 @@ MonoBehaviour:
   isDamageOverTime: 0
   dotDamageDelay: 0.5
   singleTarget: 0
+  useFrameDamage: 0
+  numberFrameDamage: 3
+  frameDamageWhenEnable: 1
+  recycleFrameDamageDone: 0
+  damageOnExit: 0
+  cannotBeDestroy: 0
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
@@ -753,7 +762,9 @@ MonoBehaviour:
     - rid: 6567690179441852416
       type: {class: BulletMoveToLocalShot, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
+        bullet: {fileID: 0}
         timeStay: 2
+        leaveOnArrived: 0
 --- !u!114 &8174416090433988616
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -770,6 +781,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   fbStartTravel: {fileID: 6573488889621762457}
+  fbMoveBegin: {fileID: 0}
   fbArrived: {fileID: 5830878467958602119}
   fbOnDeath: {fileID: 0}
   fbOnAttack: {fileID: 0}

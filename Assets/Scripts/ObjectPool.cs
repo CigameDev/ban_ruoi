@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using DG.Tweening;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -184,7 +185,6 @@ public sealed class ObjectPool : MonoBehaviour
                 var localI = i;
                 seq.AppendCallback(() =>
                 {
-                    Debug.Log($"Warmup 2 {localI}");
                     bool activeSelf = prefab.activeSelf;
                     prefab.SetActive(value: false);
                     Transform transform = instance.transform;
@@ -247,6 +247,28 @@ public sealed class ObjectPool : MonoBehaviour
         return false;
     }
 
+    public static void ReleaseAll()
+    {
+        var keys = instance.spawnedObjects.Keys.ToList();
+        foreach (var k in keys)
+        {
+            if (k != null)
+            {
+                k.Recycle();
+            }
+        }
+        instance.spawnedObjects.Clear();
+    }
+    
+    public static void CheckAll()
+    {
+        var keys = instance.spawnedObjects.Keys.ToList();
+        foreach (var k in keys)
+        {
+            Debug.Log($"Pool Check {k.gameObject.name}");
+        }
+    }
+
     public static GameObject Spawn(GameObject prefab, Transform parent, Vector3 position, Quaternion rotation)
     {
         if (instance.pooledObjects.TryGetValue(prefab, out List<GameObject> value))
@@ -268,6 +290,7 @@ public sealed class ObjectPool : MonoBehaviour
                     transform.rotation = rotation;
                     gameObject.SetActive(value: true);
                     instance.spawnedObjects.Add(gameObject, prefab);
+                    
                     return gameObject;
                 }
             }

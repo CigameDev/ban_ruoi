@@ -229,7 +229,6 @@ public class GenEnemy : MonoBehaviour
 					//add extra wait for enemy fly into screen then shot ctrl start shot
 					Timing.CallDelayed(path.delayTime +1f, Segment.Update, () => 
 					{
-						UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseAll();
 						MessageDispatcher.SendMessage(EventsMessages.WAVE_ENEMY_START);
 						Debug.Log("Wave CallSetupEnemy");
 					});
@@ -246,7 +245,6 @@ public class GenEnemy : MonoBehaviour
 					//add extra wait for enemy fly into screen then shot ctrl start shot
 					Timing.CallDelayed(1f, Segment.Update, () =>
 					{
-						UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseAll();
 						MessageDispatcher.SendMessage(EventsMessages.WAVE_ENEMY_START);
 						Debug.Log("Wave CallSetupEnemy");
 					});
@@ -660,7 +658,7 @@ public class GenEnemy : MonoBehaviour
 					enemy._path = path;
 					enemy._pathData = path.pathData;
 					enemy.UpdateHP(waveData.hpMul);
-					enemy.UpdateReduceDamage(waveData.reduceDmgMul);
+					enemy.UpdateReduceDamage(0.9f);
 					enemy.isReinforcement = true;
 					enemy.enemyData = path.enemy;
 					if(enemy.TryGetComponent(out EnemyEliteApplyConfig eliteConfig))

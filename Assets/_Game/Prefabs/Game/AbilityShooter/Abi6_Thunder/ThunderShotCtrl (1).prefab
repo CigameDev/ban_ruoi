@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7814535737658626297}
-  - component: {fileID: 2689599379234242256}
+  - component: {fileID: 9208446024539533026}
   m_Layer: 0
   m_Name: ThunderShotCtrl (1)
   m_TagString: PointBullet
@@ -36,7 +36,7 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2689599379234242256
+--- !u!114 &9208446024539533026
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -45,13 +45,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 387557669596404169}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cbcccadee068505d0f38df8aa4496e02, type: 3}
+  m_Script: {fileID: 11500000, guid: e76256e6908e5ba43b7f43d99de8c6dc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   findTargetShot:
     rid: -2
+  statSpeedDepend: 36
   _AxisMove: 0
-  _StartOnAwake: 1
+  _StartOnAwake: 0
   _StartOnAwakeDelay: 0
   _Loop: 1
   _AtRandom: 0
@@ -218,7 +219,7 @@ MonoBehaviour:
   refreshOnTargetDeath: 0
   thunderFxCtrls: []
   bullets: []
-  prefabThunderFx: {fileID: 176202, guid: 8fc927eca5038bb48bb431b0df5d2327, type: 3}
+  prefabThunderFx: {fileID: 2177802755009896562, guid: 620ff6028ecdd0244a60ad6338b6617c, type: 3}
   prefabThunderFx2: {fileID: 2177802755009896562, guid: 620ff6028ecdd0244a60ad6338b6617c, type: 3}
   particle: {fileID: 0}
   references:
@@ -283,7 +284,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   nameOverride: ShotCtrlNormal
   tooltipOverride: 
-  target: {fileID: 2689599379234242256}
+  target: {fileID: 9208446024539533026}
 --- !u!1 &7564668280371054915
 GameObject:
   m_ObjectHideFlags: 0
@@ -335,7 +336,7 @@ MonoBehaviour:
       onEnterState:
         m_PersistentCalls:
           m_Calls:
-          - m_Target: {fileID: 2689599379234242256}
+          - m_Target: {fileID: 9208446024539533026}
             m_TargetAssemblyTypeName: UbhShotCtrl, Assembly-CSharp
             m_MethodName: SetShotDisabled
             m_Mode: 2
@@ -359,7 +360,7 @@ MonoBehaviour:
               m_StringArgument: 
               m_BoolArgument: 0
             m_CallState: 2
-          - m_Target: {fileID: 2689599379234242256}
+          - m_Target: {fileID: 9208446024539533026}
             m_TargetAssemblyTypeName: UbhShotCtrl, Assembly-CSharp
             m_MethodName: SetShotEnable
             m_Mode: 2
@@ -383,7 +384,7 @@ MonoBehaviour:
               m_StringArgument: 
               m_BoolArgument: 1
             m_CallState: 2
-          - m_Target: {fileID: 2689599379234242256}
+          - m_Target: {fileID: 9208446024539533026}
             m_TargetAssemblyTypeName: UbhShotCtrl, Assembly-CSharp
             m_MethodName: RestartShotCoroutine
             m_Mode: 1
@@ -406,7 +407,7 @@ MonoBehaviour:
       onEnterState:
         m_PersistentCalls:
           m_Calls:
-          - m_Target: {fileID: 2689599379234242256}
+          - m_Target: {fileID: 9208446024539533026}
             m_TargetAssemblyTypeName: UbhShotCtrl, Assembly-CSharp
             m_MethodName: SetShotEnable
             m_Mode: 2
@@ -430,7 +431,7 @@ MonoBehaviour:
               m_StringArgument: 
               m_BoolArgument: 1
             m_CallState: 2
-          - m_Target: {fileID: 2689599379234242256}
+          - m_Target: {fileID: 9208446024539533026}
             m_TargetAssemblyTypeName: UbhShotCtrl, Assembly-CSharp
             m_MethodName: SetShotDisabled
             m_Mode: 2
@@ -454,7 +455,7 @@ MonoBehaviour:
               m_StringArgument: 
               m_BoolArgument: 0
             m_CallState: 2
-          - m_Target: {fileID: 2689599379234242256}
+          - m_Target: {fileID: 9208446024539533026}
             m_TargetAssemblyTypeName: UbhShotCtrl, Assembly-CSharp
             m_MethodName: RestartShotCoroutine
             m_Mode: 1
@@ -582,7 +583,7 @@ MonoBehaviour:
   bulletAlignShot: 0
   conditionShot:
     rid: -2
-  duration: 0.36
+  duration: 3
   _BetweenDelay: 0.3
   delayImpact: 0.1
   refreshOnTargetDeath: 0

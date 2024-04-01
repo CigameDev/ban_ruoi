@@ -22,6 +22,7 @@ namespace _Test
     public class TestConfigSO : ScriptableObject
     {
         public List<AbilitySetupStarter> abilitySetupStarters;
+        public bool startNotHit;
         [BoxGroup("Abilities")] [ValueDropdown(nameof(GetDropDownAbilities))]
         public string abilityToAdd;
 
@@ -65,7 +66,7 @@ namespace _Test
 
             if (Manager.IsPlaying)
             {
-                abiCtrl.RuntimeController.Active = true;
+                // abiCtrl.RuntimeController.Active = true;
             }
 
             RefreshPlaneAbility();
@@ -221,6 +222,7 @@ namespace _Test
                 abilityToAdd = memoryAbiField;
                 upgradeString = memoryUpgradeField;
             }
+            Plane.GetComponent<ImmortalManager>()?.SetImmortal(startNotHit);
         }
     }
 

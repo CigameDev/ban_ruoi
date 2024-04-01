@@ -17,6 +17,8 @@ public class UIManager : MonoBehaviour
 	[SerializeField] WarningWave warningWave;
 	[SerializeField] WinPanel winPanel;
 	[SerializeField] LosePanel losePanel;
+	[SerializeField] MotherShipPanel motherShipPanel;
+
 	public WaveCount waveCount;
 	public GameObject mainPanel;
 
@@ -473,7 +475,7 @@ public class UIManager : MonoBehaviour
 
     private IEnumerator CoroutineOpenLuckyWheel()
     {
-		yield return new WaitForSeconds(2f);
+		yield return new WaitForSeconds(3.5f);
 		if (Manager.Instance.isEndGame) yield break;
 		luckyWheelPanel.Open();
 	}
@@ -487,4 +489,9 @@ public class UIManager : MonoBehaviour
     {
 		isLuckyWheelOpening = isOpen;
     }
+
+	public void ShowMotherShipPanel()
+	{
+		motherShipPanel.Show();
+	}	
 }

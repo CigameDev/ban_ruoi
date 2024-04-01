@@ -1,5 +1,8 @@
 ﻿using com.ootii.Messages;
 using DG.Tweening;
+using MoreMountains.Tools;
+using Spine;
+using Spine.Unity;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -10,43 +13,116 @@ namespace SpaceShip.Core
 	
 	public class MotherShip : MonoBehaviour
 	{
-        [SerializeField] private Transform landingPoint;
-        public Transform LandingPoint => landingPoint;
+        private SkeletonAnimation skeAnim;
+        private Spine.AnimationState skeState;
+        private Transform playerTransform;
+        private PlaneController plane;
+        private Vector3 landingPoint;
+        private Bone boneCraft;
+        private Vector3 startPosition;
+        private Renderer ren;
+        [SpineBone] public string bone;
+        [SpineAnimation] public string moveIn;
+        [SpineAnimation] public string moveOut;
+        [SpineAnimation] public string upgradePlane;
+        
+        [SerializeField] Transform aircraftTransform;
         private void Start()
         {
             MessageDispatcher.AddListener(EventsMessages.PLAY_WAVE_MOTHRERSHIP, OnWaveMotherShip);
+            MessageDispatcher.AddListener(EventsMessages.MOTHERSHIP_MOVEOUT, OnMoveOut);
+            skeAnim = GetComponentInChildren<SkeletonAnimation>();
+            skeState = skeAnim.AnimationState;
+            ren = skeAnim.GetComponent<Renderer>();
+
+            boneCraft = skeAnim.skeleton.FindBone(bone);
+           
+            landingPoint = aircraftTransform.position;
+
+            playerTransform = UIManager.Instance.player.transform;
+
+            plane = playerTransform.GetComponent<PlaneController>();
+
+            startPosition = transform.position;
+
+        }
+
+        private void OnMoveOut(IMessage rMessage)
+        {
+            MoveOut();
         }
 
         private void OnWaveMotherShip(IMessage rMessage)
         {
-            MoveIn();
+            PlaneMoveToLandingPoint();
         }
 
         private void OnDestroy()
         {
             MessageDispatcher.RemoveListener(EventsMessages.PLAY_WAVE_MOTHRERSHIP, OnWaveMotherShip);
+            MessageDispatcher.RemoveListener(EventsMessages.MOTHERSHIP_MOVEOUT, OnMoveOut);
         }
 
         private void MoveIn()
         {
-            transform.DOMove(Vector2.zero, 1f).SetEase(Ease.InSine).OnComplete(() =>
-            {
-                //gửi sự kiện player bay vào vị trí landingPoint
-                //MoveOut();//test thoi ,sai logic
-                Invoke(nameof(MoveOut), 3f);
-            });
-        }    
+            ren.sortingOrder = 1;
+            Invoke(nameof(ReduceOrderInlayer), 5f);
+            skeState.ClearTrack(0);
+            var trackEntry = skeState.SetAnimation(0, moveIn, false);
+            trackEntry.Complete += MoveIn_Complete;
+        }
+
+        private void MoveIn_Complete(TrackEntry trackEntry)
+        {
+            UIManager.Instance.ShowMotherShipPanel();
+        }
 
         private void MoveOut()
         {
-            transform.DOMove(new Vector2(0, 10f), 1f).SetEase(Ease.InSine).OnComplete(() =>
-            {
-                transform.position = new Vector2(0f, -10f);
-                //gửi sự kiện bắt đầu wave mới
-                MessageDispatcher.SendMessage(this, EventsMessages.PLAY_WAVE_START, true, 2f);
-                GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.WaveStart);
+            playerTransform.parent = null;
+            skeState.ClearTrack(0);
+            var trackEntry = skeState.SetAnimation(0, upgradePlane, false);
+            trackEntry = skeState.AddAnimation(0,moveOut, false,0);
+            plane.SetAnimUpgrade();
 
+            trackEntry.Complete += MoveOut_Complete;
+        }
+
+        private void MoveOut_Complete(TrackEntry trackEntry)
+        {
+            playerTransform.DOScale(1f, 1f);
+            transform.position = startPosition;
+            MessageDispatcher.SendMessage(this, EventsMessages.PLAY_WAVE_START, true, 2f);
+            GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.WaveStart);
+            plane.ShowExhaust(true);
+            plane.ShowHealthbar(true);
+            plane.SetShoot(true);
+        }
+
+        private void PlaneMoveToLandingPoint()
+        {
+
+            MMEventManager.TriggerEvent(new CommandAbilityAction() { active = false });//tat effect ability
+            UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseAll();
+
+
+            Vector3 offset = new Vector3(0, -0.69f, 0f); //hard code :((
+            playerTransform.parent = aircraftTransform;
+            Quaternion rotation = aircraftTransform.localRotation;// (0,-0.69f,0) => (0.69f,0,0)
+            Vector3 target = rotation * offset;
+
+            playerTransform.DOLocalMove(target, 2f).SetEase(Ease.InOutSine).OnComplete(() =>
+            {
+                Invoke(nameof(MoveIn), 0.5f);
+                plane.ShowExhaust(false);
+                plane.ShowHealthbar(false);
+                plane.SetShoot(false);
             });
+        }    
+
+        private void ReduceOrderInlayer()
+        {
+            ren.sortingOrder = -1;
         }    
     }
 	

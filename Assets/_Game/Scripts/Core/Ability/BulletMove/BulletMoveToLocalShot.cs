@@ -28,6 +28,7 @@ namespace SpaceShip.Core
 			onStartMove?.Invoke();
 			bullet.SourceShot.OnEndLife += OnShotEndLife;
 			bullet.transform.SetParent(bullet.SourceShot.transform);
+			// bullet.transform.localScale = Vector3.one;
 			onMoveBegin?.Invoke();
 			bullet.StartCoroutine(WaitTimeStay());
 			return false;

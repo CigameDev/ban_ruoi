@@ -4868,7 +4868,7 @@ ParticleSystemRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1046660755
-  m_SortingLayer: 3
+  m_SortingLayer: -2
   m_SortingOrder: 0
   m_RenderMode: 0
   m_MeshDistribution: 0
@@ -14594,6 +14594,8 @@ MonoBehaviour:
   isCustomScale: 1
   referenceScaneTransform: {fileID: 101399707256771961}
   ratioScale: 1
+  targetPs: {fileID: 0}
+  channelDispatcher: 0
 --- !u!114 &6887469477105433839
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14627,6 +14629,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  rate: 1
+  trackingQuantity: 0
+  totalQuantity: 0
   parSystem: {fileID: 0}
 --- !u!199 &4986521106098013409
 ParticleSystemRenderer:
@@ -14668,7 +14673,7 @@ ParticleSystemRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 510796049
-  m_SortingLayer: 4
+  m_SortingLayer: 2
   m_SortingOrder: 0
   m_RenderMode: 0
   m_MeshDistribution: 0
@@ -14712,6 +14717,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63044a56fda29a64baaf7302c178104f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  idDebug: 
   eventOnAwake:
     m_PersistentCalls:
       m_Calls: []
@@ -29201,7 +29207,7 @@ ParticleSystemRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1046660755
-  m_SortingLayer: 3
+  m_SortingLayer: -2
   m_SortingOrder: 0
   m_RenderMode: 0
   m_MeshDistribution: 0
@@ -29291,6 +29297,8 @@ MonoBehaviour:
   isCustomScale: 0
   referenceScaneTransform: {fileID: 0}
   ratioScale: 1
+  targetPs: {fileID: 0}
+  channelDispatcher: 0
 --- !u!114 &2552976312589046646
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -29312,6 +29320,9 @@ MonoBehaviour:
   OnNewGOSpawn:
     m_PersistentCalls:
       m_Calls: []
+  rate: 1
+  trackingQuantity: 0
+  totalQuantity: 0
   parSystem: {fileID: 0}
 --- !u!1 &7114348713768911946
 GameObject:
@@ -34136,7 +34147,7 @@ ParticleSystemRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1046660755
-  m_SortingLayer: 3
+  m_SortingLayer: -2
   m_SortingOrder: 0
   m_RenderMode: 1
   m_MeshDistribution: 0
@@ -34216,6 +34227,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c387986fb89619b9d53a1eae6af9326, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isTest: 0
   mainBullet: {fileID: 0}
   allowRecycle: 1
   dmgMultiply: 1
@@ -34226,8 +34238,22 @@ MonoBehaviour:
   stateMachine: {fileID: 0}
   isDamageOverTime: 0
   dotDamageDelay: 0.5
+  singleTarget: 0
+  useFrameDamage: 0
+  numberFrameDamage: 3
+  frameDamageWhenEnable: 1
+  recycleFrameDamageDone: 0
+  damageOnExit: 0
+  cannotBeDestroy: 0
   trail: {fileID: 0}
   trails: []
+  bulletMoveCtrl:
+    rid: -2
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!1 &7738516881084435033
 GameObject:
   m_ObjectHideFlags: 0
@@ -48925,7 +48951,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 19946916, guid: c2d62f2fde0759941be25d8231ae1997, type: 3}
       propertyPath: m_SortingLayer
-      value: 2
+      value: -3
       objectReference: {fileID: 0}
     - target: {fileID: 19946916, guid: c2d62f2fde0759941be25d8231ae1997, type: 3}
       propertyPath: m_SortingOrder
@@ -48937,7 +48963,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 19950544, guid: c2d62f2fde0759941be25d8231ae1997, type: 3}
       propertyPath: m_SortingLayer
-      value: 2
+      value: -3
       objectReference: {fileID: 0}
     - target: {fileID: 19950544, guid: c2d62f2fde0759941be25d8231ae1997, type: 3}
       propertyPath: m_SortingOrder
@@ -48949,7 +48975,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 19958482, guid: c2d62f2fde0759941be25d8231ae1997, type: 3}
       propertyPath: m_SortingLayer
-      value: 2
+      value: -3
       objectReference: {fileID: 0}
     - target: {fileID: 19958482, guid: c2d62f2fde0759941be25d8231ae1997, type: 3}
       propertyPath: m_SortingOrder

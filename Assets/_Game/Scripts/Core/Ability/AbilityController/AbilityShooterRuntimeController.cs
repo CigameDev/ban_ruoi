@@ -5,6 +5,7 @@ using System.Linq;
 using com.ootii.Messages;
 using DG.Tweening;
 using MEC;
+using MoreMountains.Tools;
 using Sirenix.OdinInspector;
 using SpaceShip.SO_Data;
 using UnityEngine;
@@ -15,7 +16,7 @@ using StateMachine = Ilumisoft.VisualStateMachine.StateMachine;
 
 namespace SpaceShip.Core
 {
-    public class AbilityShooterRuntimeController : MonoBehaviour,IDamager
+    public class AbilityShooterRuntimeController : MonoBehaviour, IDamager, MMEventListener<SelectCardEventData>,MMEventListener<CommandAbilityAction>
     {
         private GameObject _owner;
         private PlaneController _planeController;
@@ -31,33 +32,30 @@ namespace SpaceShip.Core
 
         public bool Active
         {
-            get
-            {
-                return _isActive;
-            }
+            get { return _isActive; }
             set
             {
                 _isActive = value;
                 Refresh();
             }
         }
+
         private void Awake()
         {
             _shotControllers = GetComponentsInChildren<UbhShotCtrl>().ToList();
             foreach (var shotCtrl in _shotControllers)
             {
-                #if UNITY_EDITOR
+#if UNITY_EDITOR
                 if (shotCtrl._StartOnAwake)
                 {
                     Debug.LogWarning("Ability's Shot Ctrl will be automatic set _StartOnAwake to false");
                 }
-                #endif
+#endif
                 shotCtrl._StartOnAwake = false;
                 shotCtrl.StopShotRoutine();
             }
         }
-        
-        
+
 
         public void RefreshShotControllerList()
         {
@@ -76,6 +74,7 @@ namespace SpaceShip.Core
                     // }));
                 }
             }
+
             onAbilityReady?.Invoke();
         }
 
@@ -86,11 +85,13 @@ namespace SpaceShip.Core
                 s.StopShotRoutine();
             }
         }
-        private IEnumerator DoDelayAction(float delay,UnityAction action)
+
+        private IEnumerator DoDelayAction(float delay, UnityAction action)
         {
             yield return new WaitForSeconds(delay);
             action?.Invoke();
         }
+
         public void Init(GameObject owner)
         {
             _owner = owner;
@@ -102,6 +103,7 @@ namespace SpaceShip.Core
         public void Refresh()
         {
             StopAllCoroutines();
+            GetComponent<CharacterStatComponentAgent>()?.RaiseEndLife();
             SetOwner(_planeController.GetOwner());
             if (!Active)
             {
@@ -111,6 +113,7 @@ namespace SpaceShip.Core
             {
                 RefreshUpgrade();
             }
+
             // _ownerDamage = _planeController.GetCurrentDamage();
             RefreshShotControllerList();
             if (Active) onAbilityReady?.Invoke();
@@ -155,10 +158,12 @@ namespace SpaceShip.Core
             // {
             // 	shot.OnBulletReady += OnBulletReady;
             // }
-            
+
             MessageDispatcher.AddListener(EventsMessages.WAVE_ENEMY_START, OnNewWaveStart);
-            MessageDispatcher.AddListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
-            GameDatabase.Instance.gameStateVariable.AddListener(OnGameStateChanged);
+            MMEventManager.AddListener<SelectCardEventData>(this);
+            MMEventManager.AddListener<CommandAbilityAction>(this);
+            // MessageDispatcher.AddListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
+            // GameDatabase.Instance.gameStateVariable.AddListener(OnGameStateChanged);
         }
 
         private void OnGameStateChanged()
@@ -168,10 +173,7 @@ namespace SpaceShip.Core
                 case GameState.WaveEnd:
                     StopAllCurrentShotCtrl();
                     //wait end frame for all bullet done recycle
-                    Timing.CallDelayed(0f, Segment.EndOfFrame, () =>
-                    {
-                        Active = false;
-                    });
+                    Timing.CallDelayed(0f, Segment.EndOfFrame, () => { Active = false; });
                     break;
             }
         }
@@ -182,9 +184,11 @@ namespace SpaceShip.Core
             // {
             // 	shot.OnBulletReady -= OnBulletReady;
             // }
-            // MessageDispatcher.RemoveListener(EventsMessages.WAVE_ENEMY_START, OnNewWaveStart);
+            MMEventManager.RemoveListener<SelectCardEventData>(this);
+            MMEventManager.RemoveListener<CommandAbilityAction>(this);
+            MessageDispatcher.RemoveListener(EventsMessages.WAVE_ENEMY_START, OnNewWaveStart);
             // MessageDispatcher.RemoveListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
-            GameDatabase.Instance.gameStateVariable.RemoveListener(OnGameStateChanged);
+            // GameDatabase.Instance.gameStateVariable.RemoveListener(OnGameStateChanged);
         }
 
         private void OnDestroy()
@@ -195,15 +199,15 @@ namespace SpaceShip.Core
 
         private void OnWaveEnd(IMessage rmessage)
         {
-            Timing.CallDelayed(0f, Segment.EndOfFrame, () =>
-            {
-                Active = false;
-            });
+            Timing.CallDelayed(0f, Segment.EndOfFrame, () => { Active = false; });
         }
 
         private void OnNewWaveStart(IMessage rmessage)
         {
-            Active = true;
+            if (!Active)
+            {
+                Active = true;
+            }
         }
 
 
@@ -221,10 +225,7 @@ namespace SpaceShip.Core
 
         public List<IAbilityUpgradeController> AbilityUpgradeControllers
         {
-            get
-            {
-                return _abilityUpgradeControllers;
-            }
+            get { return _abilityUpgradeControllers; }
         }
 
         public AbilityShooterController AbilityShooterController { get; set; }
@@ -237,6 +238,7 @@ namespace SpaceShip.Core
 
         private List<IAbilityUpgradeController> _upgradeControllers;
         private bool _isUpgrade;
+
         private void RefreshUpgrade()
         {
             _upgradeControllers = _abilityUpgradeControllers.OrderBy(x => x.GetPriority()).ToList();
@@ -253,10 +255,10 @@ namespace SpaceShip.Core
                 {
                     _upgradeControllers[i].DownGrade();
                 }
+
                 _isUpgrade = false;
                 _upgradingApply = false;
             }
-
         }
 
         private void UpgradeCurrentUpgrades()
@@ -268,6 +270,7 @@ namespace SpaceShip.Core
                 {
                     _upgradeControllers[i].Upgrade();
                 }
+
                 _isUpgrade = true;
                 _upgradingApply = false;
             }
@@ -301,8 +304,8 @@ namespace SpaceShip.Core
 
 
         public CharacterStatComponent owner;
-        
-        
+
+
         private void LoadOwner()
         {
             if (owner == null)
@@ -315,7 +318,7 @@ namespace SpaceShip.Core
                 // }
             }
         }
-    
+
         public CharacterStatComponent GetOwner()
         {
             LoadOwner();
@@ -335,5 +338,24 @@ namespace SpaceShip.Core
         }
 
         public Action onAbilityReady;
+
+        public void OnMMEvent(SelectCardEventData eventType)
+        {
+            Timing.CallDelayed(0f, Segment.EndOfFrame, () => { Active = false; });
+        }
+
+        public void OnMMEvent(CommandAbilityAction eventType)
+        {
+            if (Active != eventType.active)
+            {
+                Active = eventType.active;
+            }
+        }
+    }
+
+    [System.Serializable]
+    public class CommandAbilityAction
+    {
+        public bool active;
     }
 }

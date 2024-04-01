@@ -24,7 +24,7 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] private int idBg;
 
-    [HideInInspector]public List<int> listIndexWaveMotherShip = new List<int>() { 3,5,8,12};
+    private List<int> listIndexWaveMotherShip = new List<int>() { 5,15,25};
 
     private void Awake()
     {

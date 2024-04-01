@@ -1,109 +1,220 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace SpaceShip.Core
 {
-	
-	public class LineRenderUpdatePoints : MonoBehaviour,IChangeActive
-	{
-		public Transform[] points;
-		public LineRenderer line;
-		private Vector3[] posArray;
-		public List<DistanceAndTilingConfig> distanceAndTilingConfigs;
-		private bool _active;
+    public class LineRenderUpdatePoints : MonoBehaviour, IChangeActive
+    {
+        public Transform[] points;
+        public LineRenderer line;
+        private Vector3[] posArray;
+        public List<DistanceAndTilingConfig> distanceAndTilingConfigs;
+        public float randomMin;
+        public float randomMax;
+        private bool _active;
+        private DistanceAndTilingConfig _matchConfig;
+        private float _totalDistance;
+        public float timeUpdatePoint;
+        private float _accumTimeUpdate;
+        private bool Active
+        {
+            get { return _active; }
+            set
+            {
+                line.gameObject.SetActive(value);
+                _active = value;
+            }
+        }
 
-		private bool Active
-		{
-			get
-			{
-				return _active;
-			}
-			set
-			{
-				line.gameObject.SetActive(value);
-				_active = value;
-			}
-		}
-		private void Awake()
-		{
-			posArray = new Vector3[points.Length];
-			line.positionCount = posArray.Length;
-			UpdatePointToLine();
-		}
+        private void Awake()
+        {
+            posArray = new Vector3[100];
+            // line.positionCount = posArray.Length;
+            // UpdatePointToLine();
+        }
 
-		private void OnDisable()
-		{
-			_active = false;
-		}
+        private void OnDisable()
+        {
+            _active = false;
+        }
 
-		private void OnEnable()
-		{
-		}
+        private void OnEnable()
+        {
+        }
 
-		private void Update()
-		{
-			UpdatePointToLine();
-			CheckAdjustTiling();
-		}
+        private void Update()
+        {
+            _totalDistance = Vector2.Distance(points[0].position, points[^1].position);
+            _matchConfig = SelectConfigBasedOnDistance(distanceAndTilingConfigs, _totalDistance);
+            // MakeThunderSimulator();
+            _accumTimeUpdate += Time.deltaTime;
+            if (IsNeedUpdate())
+            {
+                _accumTimeUpdate = 0;
+                _lastPosStart = points[0].transform.position;
+                _lastPosEnd = points[^1].transform.position;
+                MakeThunderSimulator2();
+                CheckAdjustTiling();
+            }
+            // UpdatePointToLine();
+        }
 
-		private void CheckAdjustTiling()
-		{
-			var totalDistance = CalculateTotalDistance(posArray);
-			var matchConfig = SelectConfigBasedOnDistance(distanceAndTilingConfigs, totalDistance);
-			SetLineRendererTiling(line, matchConfig.tiling);
-		}
+        private Vector3 _lastPosStart;
+        private Vector3 _lastPosEnd;
+        private bool IsNeedUpdate()
+        {
+            return _accumTimeUpdate >= timeUpdatePoint 
+                   || Vector3.SqrMagnitude(points[0].transform.position-_lastPosStart)>Mathf.Pow(0.3f,2)
+                   || Vector3.SqrMagnitude(points[^1].transform.position-_lastPosEnd)>Mathf.Pow(0.3f,2)
+                   ;
+        }
 
-		public DistanceAndTilingConfig SelectConfigBasedOnDistance(List<DistanceAndTilingConfig> configs, float distance)
-		{
-			foreach (var config in configs)
-			{
-				if (distance <= config.maxDistance)
-				{
-					return config;
-				}
-			}
-			// If none of the configs matches, return the config with the highest maxDistance:
-			return configs[configs.Count - 1];
-		}
-		
-		void SetLineRendererTiling(LineRenderer lineRenderer, Vector2 tiling)
-		{
-			MaterialPropertyBlock block = new MaterialPropertyBlock();
-			lineRenderer.GetPropertyBlock(block);
-			block.SetVector("_MainTex1_ST", new Vector4(tiling.x, tiling.y, 0, 0));
-			lineRenderer.SetPropertyBlock(block);
-		}
-		public float CalculateTotalDistance(Vector3[] vecArray)
-		{
-			float totalDistance = 0;
-			for (int i = 0; i < vecArray.Length - 1; i++)
-			{
-				totalDistance += Vector3.Distance(vecArray[i], vecArray[i + 1]);
-			}
-			return totalDistance;
-		}
-		private void UpdatePointToLine()
-		{
-			for (int i = 0; i < posArray.Length; i++)
-			{
-				posArray[i] = points[i].position;
-			}
-			line.SetPositions(posArray);
-		}
+        private void CheckAdjustTiling()
+        {
+            SetLineRendererTiling(line, _matchConfig.GetTilingActual(_totalDistance));
+        }
 
-		public void MakeActive()
-		{
-			Active = true;
-		}
-	}
+        public DistanceAndTilingConfig SelectConfigBasedOnDistance(List<DistanceAndTilingConfig> configs,
+            float distance)
+        {
+            foreach (var config in configs)
+            {
+                if (distance <= config.maxDistance)
+                {
+                    return config;
+                }
+            }
+
+            // If none of the configs matches, return the config with the highest maxDistance:
+            return configs[configs.Count - 1];
+        }
+
+        void SetLineRendererTiling(LineRenderer lineRenderer, Vector2 tiling)
+        {
+            MaterialPropertyBlock block = new MaterialPropertyBlock();
+            lineRenderer.GetPropertyBlock(block);
+            block.SetVector("_MainTex1_ST", new Vector4(tiling.x, tiling.y, 0, 0));
+            lineRenderer.SetPropertyBlock(block);
+        }
+
+        public float CalculateTotalDistance(Vector3[] vecArray)
+        {
+            float totalDistance = 0;
+            totalDistance += Vector3.Distance(vecArray[0], vecArray[^1]);
+            return totalDistance;
+        }
+
+        private void UpdatePointToLine()
+        {
+            var i = 0;
+            posArray[i++] = points[0].transform.position;
+            for (; i < posArray.Length; i++)
+            {
+                if (points[i].gameObject.activeSelf)
+                {
+                    posArray[i] = points[i].position;
+                }
+                else
+                {
+                    break;
+                }
+            }
+
+            if (i < points.Length)
+            {
+                posArray[i] = points[^1].transform.position;
+            }
+
+            line.positionCount = i + 1;
+            line.SetPositions(posArray.Take(i + 1).ToArray());
+        }
+
+        public void MakeActive()
+        {
+            Active = true;
+        }
+
+        private void MakeThunderSimulator2()
+        {
+            if (points == null || points.Length < 2) return;
+
+            var totalExtraPoint = _matchConfig.GetPointExtra(_totalDistance);
 
 
-	[System.Serializable]
-	public class DistanceAndTilingConfig
-	{
-		public float maxDistance;
-		public Vector2 tiling;
-	}
+            var vDirection = (points[^1].transform.position - points[0].transform.position).normalized;
+            var perDirection = new Vector3(-vDirection.x, vDirection.y, 0);
+            posArray[0] = points[0].position;
+            var i = 1;
+            if (totalExtraPoint > 0)
+            {
+                var spaceDistance = _totalDistance / (1 + totalExtraPoint);
+                for (; i < (1 + totalExtraPoint); i++)
+                {
+                    posArray[i] = (posArray[0] + vDirection * (spaceDistance * i))
+                                  + (perDirection * Random.Range(randomMin, randomMax))
+                        ;
+                    // points[i].gameObject.SetActive(true);
+                }
+            }
+
+            posArray[i] = points[^1].position;
+            line.positionCount = i + 1;
+            for (int j = 0; j < (i + 1); j++)
+            {
+                line.SetPosition(j,posArray[j]);
+            }
+        }
+
+        private void MakeThunderSimulator()
+        {
+            if (points == null || points.Length < 2) return;
+
+            var totalExtraPoint = _matchConfig.GetPointExtra(_totalDistance);
+
+
+            var vDirection = (points[^1].transform.position - points[0].transform.position).normalized;
+            var perDirection = new Vector3(-vDirection.x, vDirection.y, 0);
+            var i = 1;
+            if (totalExtraPoint > 0)
+            {
+                var firstPoint = points[0].position;
+                var spaceDistance = _totalDistance / (1 + totalExtraPoint);
+                for (; i < (1 + totalExtraPoint); i++)
+                {
+                    points[i].transform.position = (firstPoint + vDirection * (spaceDistance * i))
+                                                   + (perDirection * Random.Range(randomMin, randomMax))
+                        ;
+                    points[i].gameObject.SetActive(true);
+                }
+            }
+
+            for (; i < (points.Length - 1); i++)
+            {
+                points[i].gameObject.SetActive(false);
+            }
+        }
+    }
+
+
+    [System.Serializable]
+    public class DistanceAndTilingConfig
+    {
+        public float maxDistance;
+        public Vector2 tiling;
+        public int numberExtraPoint;
+
+        public Vector2 GetTilingActual(float actualDistance)
+        {
+            return new Vector2(Random.Range(0,0.15f)+tiling.x * actualDistance / maxDistance, tiling.y);
+        }
+
+        public int GetPointExtra(float actualDistance)
+        {
+            return (int)(numberExtraPoint * actualDistance / maxDistance);
+        }
+    }
 }

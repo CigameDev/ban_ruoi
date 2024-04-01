@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4651857385815703782}
-  - component: {fileID: 8012770195406776127}
+  - component: {fileID: 6501162839595372254}
   m_Layer: 15
   m_Name: ShotCtrl
   m_TagString: Untagged
@@ -33,7 +33,7 @@ Transform:
   m_Father: {fileID: 6687367401669837935}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &8012770195406776127
+--- !u!114 &6501162839595372254
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -42,11 +42,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 218401790861588595}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cbcccadee068505d0f38df8aa4496e02, type: 3}
+  m_Script: {fileID: 11500000, guid: e76256e6908e5ba43b7f43d99de8c6dc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   findTargetShot:
     rid: -2
+  statSpeedDepend: 36
   _AxisMove: 0
   _StartOnAwake: 0
   _StartOnAwakeDelay: 1
@@ -306,7 +307,7 @@ MonoBehaviour:
         PlayEvents:
           m_PersistentCalls:
             m_Calls:
-            - m_Target: {fileID: 8012770195406776127}
+            - m_Target: {fileID: 6501162839595372254}
               m_TargetAssemblyTypeName: UbhShotCtrl, Assembly-CSharp
               m_MethodName: StartShotRoutine
               m_Mode: 1
@@ -437,10 +438,15 @@ MonoBehaviour:
   bulletAlignShot: 1
   conditionShot:
     rid: -2
+  OnShotBullet:
+    m_PersistentCalls:
+      m_Calls: []
   shotBulletCtrl:
     rid: 6538901331682000906
-  _Angle: 180
   _BetweenDelay: 0.3
+  delayFinishShot: 0
+  bulletMoveCtrl:
+    rid: -2
   bulletBehavior:
     rid: -2
   references:
@@ -463,6 +469,70 @@ MonoBehaviour:
           lstPos:
           - {x: 0, y: 0, z: 0}
           lstRotation: []
+        random: 0
+--- !u!1 &6284762513506749456
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 985400875874763487}
+  - component: {fileID: 5165944675671894501}
+  - component: {fileID: 125757236485432408}
+  m_Layer: 2
+  m_Name: Damage (1)
+  m_TagString: PlayerBullet
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &985400875874763487
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6284762513506749456}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1325710410360109251}
+  m_RootOrder: 3
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!58 &5165944675671894501
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6284762513506749456}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  serializedVersion: 2
+  m_Radius: 0.8
+--- !u!114 &125757236485432408
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6284762513506749456}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4daff7f1e9221eb48958e63801aa9c0d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bullet: {fileID: 8480265972616103805}
+  damageAgent: {fileID: 0}
 --- !u!1 &6369484718374471590
 GameObject:
   m_ObjectHideFlags: 0
@@ -695,12 +765,20 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2285647580267559788, guid: 7bee659c6f9725f47bc6bea715b1a5bb, type: 3}
+      propertyPath: m_RootOrder
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3902885581787297225, guid: 7bee659c6f9725f47bc6bea715b1a5bb, type: 3}
       propertyPath: m_Name
       value: BombardExplosion_EvoFinal
       objectReference: {fileID: 0}
     - target: {fileID: 4191325062495970513, guid: 7bee659c6f9725f47bc6bea715b1a5bb, type: 3}
       propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4467563794766092636, guid: 7bee659c6f9725f47bc6bea715b1a5bb, type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5463354975939883054, guid: 7bee659c6f9725f47bc6bea715b1a5bb, type: 3}
@@ -754,11 +832,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 394680452604071042, guid: 7bee659c6f9725f47bc6bea715b1a5bb, type: 3}
   m_PrefabInstance: {fileID: 1666315781598393409}
   m_PrefabAsset: {fileID: 0}
---- !u!58 &4323275927997000125 stripped
-CircleCollider2D:
-  m_CorrespondingSourceObject: {fileID: 3233775654060072444, guid: 7bee659c6f9725f47bc6bea715b1a5bb, type: 3}
-  m_PrefabInstance: {fileID: 1666315781598393409}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &6687367401669837935 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5463354975939883054, guid: 7bee659c6f9725f47bc6bea715b1a5bb, type: 3}
@@ -794,7 +867,7 @@ MonoBehaviour:
   _onForwardArrived:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 4323275927997000125}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: UnityEngine.Behaviour, UnityEngine
         m_MethodName: set_enabled
         m_Mode: 6
@@ -867,7 +940,7 @@ MonoBehaviour:
   eventOnEnable:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 4323275927997000125}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: UnityEngine.Behaviour, UnityEngine
         m_MethodName: set_enabled
         m_Mode: 6
@@ -906,7 +979,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3325571871189415332, guid: 1249e73f78e85aa469ff80cc4f3b7572, type: 3}
       propertyPath: m_RootOrder
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 3325571871189415332, guid: 1249e73f78e85aa469ff80cc4f3b7572, type: 3}
       propertyPath: m_LocalScale.x

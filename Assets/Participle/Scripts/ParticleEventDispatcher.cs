@@ -1266,17 +1266,16 @@ namespace CogentWhir.Participle
                 attachment.go.transform.position =
                     ParticleHelper.ParticlePositionToWorldSpace(partSystem, particleInfo[particleID].particle.position)
                         + attachment.offset;
-
-                if (isCustomScale)
-                {
-                    var scaleRef = referenceScaneTransform.transform.lossyScale;
-                    attachment.go.transform.localScale = scaleRef * ratioScale ;
-                }
-                else
-                {
-                    attachment.go.transform.localScale = Vector3.one * particleInfo[particleID].particle.GetCurrentSize(partSystem);
-                }
-
+                UpdateSize(attachment,particleID);
+                // if (isCustomScale)
+                // {
+                //     var scaleRef = referenceScaneTransform.transform.lossyScale;
+                //     attachment.go.transform.localScale = scaleRef * ratioScale ;
+                // }
+                // else
+                // {
+                //     attachment.go.transform.localScale = Vector3.one * particleInfo[particleID].particle.GetCurrentSize(partSystem);
+                // }
 
                 if (attachment.alignToTravel)
                 {
@@ -1286,6 +1285,19 @@ namespace CogentWhir.Participle
                                                                                     attachment.go.transform.up);
                 }
 
+            }
+        }
+
+        private void UpdateSize(GOAttachment attachment,uint _particleID)
+        {
+            if (isCustomScale)
+            {
+                var scaleRef = referenceScaneTransform.transform.lossyScale;
+                attachment.go.transform.localScale = scaleRef * (ratioScale * particleInfo[_particleID].particle.GetCurrentSize(partSystem));
+            }
+            else
+            {
+                attachment.go.transform.localScale = Vector3.one * particleInfo[_particleID].particle.GetCurrentSize(partSystem);
             }
         }
 
@@ -4319,11 +4331,13 @@ namespace CogentWhir.Participle
         // was called.
         private List<int> triggerUidQueue;
 
+        public ParticleSystem targetPs;
+        public int channelDispatcher;
         private void Awake()
         {
 
             // Get refs to the particle system components.
-            partSystem = this.GetComponent<ParticleSystem>();
+            partSystem = targetPs != null ? targetPs : this.GetComponent<ParticleSystem>();
 
             if (partSystem == null)
             {
@@ -4448,10 +4462,10 @@ namespace CogentWhir.Participle
 
                     // Assign a unique ID to a particle without an ID.
                     // A particle without an ID signifies this particle has just been born.
-                    if (customParticleData[i].x < 1.0f)
+                    if (GetIDByChannel(i) < 1.0f)
                     {
-
-                        customParticleData[i] = new Vector4(nextParticleID, 0, 0, 0);
+                        SetIDByChannel(i,nextParticleID);
+                        // customParticleData[i] = new Vector4(nextParticleID, 0, 0, 0);
                         ProcessNewParticle(i);
                         nextParticleID++;
 
@@ -4504,6 +4518,35 @@ namespace CogentWhir.Participle
 
         }
 
+        private float GetIDByChannel(int particleIndex)
+        {
+            switch (channelDispatcher)
+            {
+                case 0: return customParticleData[particleIndex].x;
+                case 1: return customParticleData[particleIndex].y;
+                case 2: return customParticleData[particleIndex].z;
+                case 3: return customParticleData[particleIndex].w;
+                default: return customParticleData[particleIndex].x;
+            }
+        }
+        
+        private void SetIDByChannel(int particleIndex,float particleID)
+        {
+            switch (channelDispatcher)
+            {
+                case 0:  customParticleData[particleIndex]= new Vector4(particleID,0f,0f,0f);
+                    break;
+                case 1: customParticleData[particleIndex]= new Vector4(0f,particleID,0f,0f);
+                    break;
+                case 2: customParticleData[particleIndex]= new Vector4(0f,0f,particleID,0f);
+                    break;
+                case 3: customParticleData[particleIndex]= new Vector4(0f,0f,0f,particleID);
+                    break;
+                default: customParticleData[particleIndex]= new Vector4(0f,0f,0f,0f);
+                    break;
+            }
+        }
+
         // Perform init for a particle that was just born.
         private void ProcessNewParticle(int pSysIndex)
         {
@@ -4543,6 +4586,7 @@ namespace CogentWhir.Participle
                 nextParticleID = largestKey + 1;
             }
             particleInfo.Add(nextParticleID, workInfoItem);
+            Debug.Log($"ParticleEvent {GetInstanceID()} Process New  {nextParticleID}");
 
             // Is event dispatch happening for this particle?
             if (workInfoItem.dispatchEvents)
@@ -4568,7 +4612,8 @@ namespace CogentWhir.Participle
 
             // Update the particle info dictionary to note that the current
             // particle is still alive and record its current data.
-            particleID = (uint)customParticleData[pSysIndex].x;
+            particleID = (uint)GetIDByChannel(pSysIndex);
+                // (uint)customParticleData[pSysIndex].x;
             workInfoItem = particleInfo[particleID];
             workInfoItem.keep = true;
             workInfoItem.particle = workParticle;
@@ -4627,6 +4672,7 @@ namespace CogentWhir.Participle
                             attachment.go.transform.localRotation = Quaternion.LookRotation(GetTotalVelocity(particleID).normalized,
                                                                                             attachment.go.transform.up);
                         }
+                        UpdateSize(attachment,particleID);
                     }
 
                     workInfoItem.attachments[i] = attachment;
@@ -5458,7 +5504,8 @@ namespace CogentWhir.Participle
 
             // Remove any keyed client data.
             workInfoItem.clientDataDict.Clear();
-
+            
+            Debug.Log($"ParticleEvent {GetInstanceID()} Process Remove  {nextParticleID}");
             // Remove from the particle dictionary. RIP.
             particleInfo.Remove(particleID);
             numParticlesLiving--;
@@ -5732,6 +5779,17 @@ namespace CogentWhir.Participle
             return totalVelocity;
         }
 
+        
+        private float GetParticleSize(uint particleID)
+        {
+            float size;
+#if UNITY_2017_3_OR_NEWER
+            // totalVelocity, which is the sum of the physics + animated velocities, is only
+            // available as a public property starting in 2017.3.
+            size = particleInfo[particleID].particle.GetCurrentSize(partSystem);
+#endif
+            return size;
+        }
         private Vector3 GetFollowerPosition(Vector3 followedPosition, Vector3 followedVelocity, float distance)
         {
             return (-Vector3.Normalize(followedVelocity) * distance + followedPosition);

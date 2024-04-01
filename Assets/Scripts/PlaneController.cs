@@ -13,6 +13,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
 using SpaceShip.Data;
+using static GUIAnimFREE;
 
 public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
 {
@@ -137,7 +138,13 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
 	public HPPlaneManager hPPlaneManager;
 
 	private Action actionPlaneDie;
-	public static PlaneController Instance
+
+    [SerializeField] private GameObject exhaust;
+    [SpineAnimation] public string idle;
+    [SpineAnimation] public string upgrade;
+
+
+    public static PlaneController Instance
 	{
 		get;
 		private set;
@@ -560,28 +567,19 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
             atkParternController.SetShoot(canShoot);
             return;
         }
-        GameObject[] lvPlayers = LvPlayers;
-        foreach (GameObject gameObject in lvPlayers)
+        UbhShotCtrl[] componentsInChildren = GetComponentsInChildren<UbhShotCtrl>();
+        UbhShotCtrl[] array = componentsInChildren;
+        foreach (UbhShotCtrl ubhShotCtrl in array)
         {
-            if (gameObject.name.Contains(string.Empty + lv))
+            if (canShoot)
             {
-                gameObject.SetActive(value: true);
-                UbhShotCtrl[] componentsInChildren = gameObject.GetComponentsInChildren<UbhShotCtrl>();
-                UbhShotCtrl[] array = componentsInChildren;
-                foreach (UbhShotCtrl ubhShotCtrl in array)
+                if (ubhShotCtrl._StartOnAwake) //ability not auto shot
                 {
-                    if (canShoot)
-                    {
-                        ubhShotCtrl.StartShotRoutine();
-                    }
-                    else ubhShotCtrl.StopShotRoutine();
-
+                    ubhShotCtrl.StartShotRoutine();
                 }
             }
-            else
-            {
-                gameObject.SetActive(value: false);
-            }
+            else ubhShotCtrl.StopShotRoutine();
+
         }
     }
     public void SetShield()
@@ -888,6 +886,16 @@ public void OnHit(DamageCalculator.DamageResult damageResult)
         Manager.Instance.saveData.hp = healthManager.configuration.currentHealth;
     }
 
+    public void ShowHealthbar(bool isShow)
+    {
+        hPPlaneManager.gameObject.SetActive(isShow);
+    }    
+
+    public void ShowExhaust(bool isShow)
+    {
+        exhaust.SetActive(isShow);
+    }
+
     private IEnumerator ApplySettings()
     {
         yield return new WaitUntil(() => GameServiceManager.Instance.planeSettings != null);
@@ -982,6 +990,13 @@ public void OnHit(DamageCalculator.DamageResult damageResult)
     {
         return characterStats;
     }
+
+    public void SetAnimUpgrade()
+    {
+        animState.ClearTrack(0);
+        var trackEntry = animState.SetAnimation(0, upgrade, false);
+        trackEntry = animState.AddAnimation(0, idle, true, 0);
+    }    
 }
 
 [System.Serializable]

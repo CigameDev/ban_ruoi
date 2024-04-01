@@ -133,9 +133,113 @@ public class CardPanel : PopupBase
         Open();
         Manager.Instance.ReRoll();
         StartCoroutine(GetAbilities());
+        //GetThreeAbilities();
     }
 
-    
+    private void GetThreeAbilities()
+    {
+        threeAbi = Manager.Instance.GetThreeAbilities();
+        threeAbilities = threeAbi.Cast<ICardData>().ToList();
+
+        for (int i = 0; i < cardItems.Count; i++)
+        {
+            if (threeAbi[0].abilityTag == AbilityTags.Special)
+            {
+                if (i == 2)
+                {
+                    cardItems[2].gameObject.SetActive(false);
+                    continue;
+                }
+            }
+            else
+            {
+                if (i != 0)
+                {
+                    if (threeAbi[i].abilityTag == AbilityTags.Special)
+                    {
+                        cardItems[i].gameObject.SetActive(false);
+                        continue;
+                    }
+                }
+            }
+
+            cardItems[i].gameObject.SetActive(true);
+
+            bool isAbiSupreme = Manager.Instance.IsAbiSupreme(threeAbi[i]);
+            if (isAbiSupreme)
+            {
+                //neu la toi thuong doi bg sang toi thuong
+                cardItems[i].VisualBGImage(bgSupreme);
+                cardItems[i].ShowRedStar(true);
+                cardItems[i].ShowStarGroup(false);
+            }
+            else
+            {
+                //bg binh thuong
+                cardItems[i].VisualBGImage(bgNormal);
+                cardItems[i].ShowRedStar(false);
+                cardItems[i].ShowStarGroup(true);
+            }
+
+            int numberStarYellow = Manager.Instance.GetLevelAbility(threeAbi[i]);
+            if (threeAbi[i].abilityTag != AbilityTags.Special)
+            {
+                cardItems[i].FlickerStar(numberStarYellow);
+                cardItems[i].VisualStarYellow(numberStarYellow);
+            }
+
+            if (threeAbi[i].abilityTag == AbilityTags.Shooter)
+            {
+                cardItems[i].UpdateBGTitleName(titleNameAttack);
+                cardItems[i].ShowIconAtkGroup(false);
+                if (isAbiSupreme)
+                {
+                    cardItems[i].UpdateBGIcon(bgIconSupreme);
+                }
+                else
+                {
+                    cardItems[i].UpdateBGIcon(bgIconAttack);
+                }
+            }
+            else if (threeAbi[i].abilityTag == AbilityTags.Passive)
+            {
+                cardItems[i].UpdateBGTitleName(titleNamePassive);
+                cardItems[i].UpdateBGIcon(bgIconPassive);
+                //Update Atk duoc ho tro o day,show ra 
+                cardItems[i].ShowIconAtkGroup(true);
+                int count = threeAbi[i].passiveMatchingWithAttackIds.Length;
+                for (int j = 0; j < 3; j++)
+                {
+                    if (j < count)
+                    {
+                        //hien
+                        cardItems[i].ImageIconAtkList[j].gameObject.SetActive(true);
+                        int idPassive = threeAbi[i].passiveMatchingWithAttackIds[j];
+                        Sprite sprite = Manager.Instance.GetSpriteAtkOwnedById(idPassive);
+                        if (sprite != null)
+                        {
+                            cardItems[i].ImageIconAtkList[j].sprite = sprite;
+                        }
+                    }
+                    else
+                    {
+                        //an 
+                        cardItems[i].ImageIconAtkList[j].gameObject.SetActive(false);
+                    }
+                }
+
+
+            }
+            else if (threeAbi[i].abilityTag == AbilityTags.Special)
+            {
+                cardItems[i].ShowRedStar(false);
+                cardItems[i].ShowStarGroup(false);
+                cardItems[i].ShowIconAtkGroup(false);
+
+            }
+        }
+        UpdateUI();
+    }    
     private IEnumerator GetAbilities()
     {
         Manager.Instance.GetAbilitiesFromPool2();
@@ -284,9 +388,7 @@ public class CardPanel : PopupBase
             if(isMotherShip)
             {
                 //show ra wave mother ship
-                MessageDispatcher.SendMessage( EventsMessages.PLAY_WAVE_MOTHRERSHIP,1f);
                 GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.Mothership);
-
             }
             else
             {
@@ -308,6 +410,9 @@ public class CardPanel : PopupBase
     {
         Manager.Instance.ReRoll();
         StartCoroutine(GetAbilities());
+        //GetThreeAbilities();
+
+
     }
 
     public void OnShowListAbilities()

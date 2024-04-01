@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using BehaviorDesigner.Runtime.Tasks.Unity.Math;
 using SpaceShip.SO_Data;
 using UnityEngine;
 
@@ -100,6 +101,44 @@ namespace SpaceShip.Core
                 { idUpgradeRequired = idUpgradeRequired, onlyNeedExists = onlyNeedExists };
         }
     }
+    
+    [System.Serializable]
+    public class RequiredUpgradeLevel : IConditionAbilityUpgrade
+    {
+        public int levelRequired;
+        public CompareOperation compareOperation;
+
+        public bool IsCanUpgrade(AbilityShooterRuntimeController abilityShooterRuntimeController)
+        {
+            var currentLevel = abilityShooterRuntimeController.AbilityShooterController.AbilityUpgrades.Count;
+            switch (compareOperation)
+            {
+                case CompareOperation.LessThan:
+                    return currentLevel < levelRequired;
+                case CompareOperation.LessThanOrEqual:
+                    return currentLevel <= levelRequired;
+                case CompareOperation.Equal:
+                    return currentLevel == levelRequired;
+                case CompareOperation.GreaterThanOrEqual:
+                    return currentLevel >= levelRequired;
+                case CompareOperation.GreaterThan:
+                    return currentLevel > levelRequired;
+                default:
+                    return false;
+            }
+
+            return false;
+        }
+
+        public IConditionAbilityUpgrade Clone()
+        {
+            return new RequiredUpgradeLevel()
+            {
+                levelRequired = levelRequired,
+                compareOperation = compareOperation
+            };
+        }
+    }
 
     [System.Serializable]
     public class MarkAbilityUpgradeID : AbilityUpgradeController<MarkAbilityUpgradeID>
@@ -123,5 +162,14 @@ namespace SpaceShip.Core
             clone.upgradeID = upgradeID;
             return clone;
         }
+    }
+
+    public enum CompareOperation
+    {
+        LessThan,
+        LessThanOrEqual,
+        Equal,
+        GreaterThanOrEqual,
+        GreaterThan 
     }
 }

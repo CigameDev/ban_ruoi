@@ -89,6 +89,7 @@ public class UbhObjectPool : UbhSingletonMonoBehavior<UbhObjectPool>
 
 	public void ReleaseAll(bool destroy = false)
     {
+	    // ObjectPool.CheckAll();
 		for (int i = 0; i < _PooledKeyList.Count; i++)
 		{
 			int key = _PooledKeyList[i];
@@ -106,7 +107,9 @@ public class UbhObjectPool : UbhSingletonMonoBehavior<UbhObjectPool>
 				// }
 			}
 		}
-	}
+
+		ObjectPool.ReleaseAll();
+    }
 
 	public void TryReparent(GameObject go)
 	{

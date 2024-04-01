@@ -15,12 +15,12 @@ MonoBehaviour:
   id: 4
   imageSprite: {fileID: 21300000, guid: edb267a6cfa4e3445b1d0a9490ba32b7, type: 3}
   upgradeControllers:
+  - rid: 2122677130293936131
   - rid: 220896399378612240
-  - rid: 220896605622763545
   abilityName: "S\xF3ng h\u1EE7y di\u1EC7t"
   nameCodeI2: Energy pulseEvo2
   description: "T\u1EEB tr\u01B0\u1EDDng ph\xE1 h\u1EE7y \u0111\u1EA1n c\u1EE7a k\u1EBB
-    \u0111\u1ECBch"
+    \u0111\u1ECBch nh\u01B0ng t\u0103ng cooldown"
   abilitiParams: []
   references:
     version: 2
@@ -43,21 +43,15 @@ MonoBehaviour:
         autoDestroy: 1
         state: removeBulletOn
         stateExit: removeBulletOff
-        useTrigger: 0
-    - rid: 220896605622763545
-      type: {class: AbilityUpgradeBulletBehavior, ns: SpaceShip.Core, asm: Assembly-CSharp}
+        useTrigger: 1
+    - rid: 2122677130293936131
+      type: {class: AbilityUpgradeShotCtrlParam, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
-        priority: 0
+        priority: 99
         conditionUpgrade:
           rid: -2
-        bulletBehavior:
-          rid: 220896605622763546
-        filterShotCtrlAbility:
-          rid: -2
-    - rid: 220896605622763546
-      type: {class: BulletBehaviorChangeState, ns: SpaceShip.Core, asm: Assembly-CSharp}
-      data:
-        autoDestroy: 1
-        state: default
-        stateExit: default
-        useTrigger: 0
+        valueModified:
+          priority: 2
+          value: 2
+          modifiedType: 1
+        targetParam: 0
