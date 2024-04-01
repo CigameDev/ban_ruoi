@@ -506,7 +506,7 @@ MonoBehaviour:
     upgrade: 
     abilityUpgradeConfigs: []
     abilityEffect:
-      rid: -2
+      rid: 1161227240219869336
     acquired: 0
   - id: 27
     name: Increase EXP gain
@@ -528,7 +528,7 @@ MonoBehaviour:
     upgrade: 
     abilityUpgradeConfigs: []
     abilityEffect:
-      rid: -2
+      rid: 1161227240219869338
     acquired: 0
   - id: 30
     name: "Ki\u1EBFm kh\xED"
@@ -973,4 +973,16 @@ MonoBehaviour:
       type: {class: , ns: , asm: }
     - rid: 1161227240219869218
       type: {class: ShieldEffect, ns: , asm: Assembly-CSharp}
-      data: 
+      data:
+        timeCoolDown: 6
+        percentReduce: 0.1
+    - rid: 1161227240219869336
+      type: {class: IncreasegoldgainEffect, ns: , asm: Assembly-CSharp}
+      data:
+        rateIncreaseFirst: 0.5
+        rateIncreaseSubsequent: 0.1
+    - rid: 1161227240219869338
+      type: {class: IncreaseEXPgainEffect, ns: , asm: Assembly-CSharp}
+      data:
+        rateIncreaseFirst: 0.5
+        rateIncreaseSubsequent: 0.1

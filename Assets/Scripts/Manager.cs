@@ -112,6 +112,8 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
     public bool firstAbiIncreaseEXPgain { get; set; } = true;
     public float rateGold { get;set; } = 1f;
     public bool firstAbiIncreaseGoldgain { get; set; } = true;
+    public float rateShield {  get; set; } = 1f;
+    public bool firstAbiShield {  get; set; } = true;
     #endregion
 
     private void Awake()

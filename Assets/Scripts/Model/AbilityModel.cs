@@ -7,6 +7,7 @@ using SpaceShip.SO_Data;
 using SpaceShip.Core;
 using ScriptableObjectArchitecture;
 using com.ootii.Messages;
+using JetBrains.Annotations;
 
 public enum AbilityPiority
 {
@@ -332,13 +333,20 @@ public interface IAbilityEffect
 [System.Serializable]
 public class ShieldEffect : IAbilityEffect
 {
-    private float total;
-    public float amountPlus;
+    public float timeCoolDown = 6f;
+    public float percentReduce = 0.1f;
 
     public void ActiveEffect(Manager manager)
     {
-        //implement 
-        Debug.Log("Shield Effect");
+        if(manager.firstAbiShield)
+        {
+            manager.firstAbiShield = false;
+            //cho abilityShield hoat dong
+        }   
+        else
+        {
+            manager.rateShield -= percentReduce;
+        }    
     }
 }
 
@@ -359,8 +367,6 @@ public class IncreaseEXPgainEffect : IAbilityEffect
         {
             manager.rateExp += rateIncreaseSubsequent;
         }
-        //gui di su kien
-        Debug.Log(manager.rateExp);
     }
 }
 
