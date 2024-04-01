@@ -46,6 +46,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
     private float _curGoldValue;
     private float waveTime;
     private bool countTime;
+    private float expRate = 1f;
 
     public List<EffectInstance> effectInstances = new();
     public CharacterStatComponent target;
@@ -214,21 +215,21 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         //}
 
         //Debug.Log($"update exp {waveIndex} {remainExp} {expConfig.wave} {expConfig.expReward}");
-        if (expConfig != null && expConfig.expReward + remainExp >= 1000)
+        if (expConfig != null && expConfig.expReward * Manager.Instance.rateExp + remainExp >= 1000)
         {
             lastWaveIndex = waveIndex;
-            curExp += expConfig.expReward;
-            remainExp = (expConfig.expReward + remainExp) % 1000;
-            var time = (int)Math.Floor((expConfig.expReward + remainExp) / 1000);
+            curExp += expConfig.expReward * Manager.Instance.rateExp;
+            remainExp = (expConfig.expReward * Manager.Instance.rateExp + remainExp) % 1000;
+            var time = (int)Math.Floor((expConfig.expReward * Manager.Instance.rateExp + remainExp) / 1000);
             sliderExp.DOValue(1, expIncreaseTime).SetLoops(time - 1 > -1 ? time - 1 : 0).OnComplete(() => {
 
                 TweenRemain(true);
             });
             //
-        } else if (expConfig != null && expConfig.expReward + remainExp < 1000)
+        } else if (expConfig != null && expConfig.expReward  * Manager.Instance.rateExp + remainExp < 1000)
         {
-            curExp += expConfig.expReward;
-            remainExp += expConfig.expReward;
+            curExp += expConfig.expReward * Manager.Instance.rateExp;
+            remainExp += expConfig.expReward * Manager.Instance.rateExp;
             TweenRemain(false);
             //if(DataManager.Instance.map.wavePassed == 5)
             //{
@@ -309,7 +310,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
    
     public void OnMMEvent(DropCoinValue eventType)
     {
-        float pickGold = eventType.coinValue;
+        float pickGold = Mathf.Floor(eventType.coinValue * Manager.Instance.rateGold);
         _goldValue += pickGold;
         txtGold.text = _goldValue.ToString();
         Manager.Instance.saveData.pickedGold = _goldValue;

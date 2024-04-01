@@ -13,7 +13,6 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
 using SpaceShip.Data;
-using static GUIAnimFREE;
 
 public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
 {
@@ -613,7 +612,7 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
         }*/
     }
 
-public void OnHit(DamageCalculator.DamageResult damageResult)
+    public void OnHit(DamageCalculator.DamageResult damageResult)
     {
 		Debug.Log("hit");
     }
@@ -702,6 +701,7 @@ public void OnHit(DamageCalculator.DamageResult damageResult)
     {
         hPPlaneManager.Show();
         GameServiceManager.Instance.StartCoroutine(CorouStart());
+
     }
 
     private IEnumerator CorouStart()

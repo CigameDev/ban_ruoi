@@ -156,8 +156,8 @@ public class UIManager : MonoBehaviour
 
         Application.targetFrameRate = 999;
 		//MapManager.Instance.SetDefaultMap();
-		
-		Time.timeScale = 1f;
+
+        Time.timeScale = 1f;
 		genEnemy_Left.level = 0;
 		player.coin = 0;
 		player.OnStart();

@@ -41,6 +41,8 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
 
     [HideInInspector] public float recoverRate = 0f;
 
+    #region List Ability
+
     private List<AbilityItem> listAbilities;
 
     private List<AbilityItem> threeAbilities = new();
@@ -70,12 +72,13 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
 
     private List<AbilityItem> motherShipAbiRepeat = new();
     
+    private List<AbilityItem> listAtkParterns = new();
+    #endregion
 
     private System.Random rand = new();
 
     private System.Random randomInPool = new();
 
-    private List<AbilityItem> listAtkParterns = new();
 
     private List<int> cacheAbilities = new();
 
@@ -103,6 +106,13 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
 
     private List<int> idsCache = new();//10 15 20
     private List<int> idSpecial = new ();
+
+    #region Ability Modifiers
+    public float rateExp { get; set; } = 1f;
+    public bool firstAbiIncreaseEXPgain { get; set; } = true;
+    public float rateGold { get;set; } = 1f;
+    public bool firstAbiIncreaseGoldgain { get; set; } = true;
+    #endregion
 
     private void Awake()
     {
@@ -810,7 +820,11 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
 
     public void UpdateSelectedAbilities(AbilityItem ability)
     {
-
+        Debug.Log("UpdateSelectedAbilities");
+        if(ability.abilityEffect!= null)
+        {
+            ability.abilityEffect.ActiveEffect(this);
+        }
         var abilitySelect = selectedAbilities.FirstOrDefault(x => x.id == ability.id);
        
         if (abilitySelect != null && IsAbilityUpgrade(ability.id))
