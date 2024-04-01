@@ -17,7 +17,7 @@ MonoBehaviour:
     name: Level up
     description: Increase 1 level
     slotLimit: 5
-    rewardChance: 0.15
+    rewardChance: 0.8
     icon: {fileID: 21300000, guid: 71ae84fe2bb4ec74cbf7a84ee1289f4a, type: 3}
     amountMin: 1
     amountMax: 1
@@ -29,11 +29,13 @@ MonoBehaviour:
       basisAmount: 1
       numberEnemyFirstDrop: 0
       numberEnemyMustDrop: 0
+      numberEnemyReDrop: 0
+      redropCounter: {fileID: 0}
   - id: 1
     name: Level up 2
     description: Increase 2 level
     slotLimit: 3
-    rewardChance: 0.9
+    rewardChance: 0.15
     icon: {fileID: 21300000, guid: 949c7feb60d4a39449ff7760264b7804, type: 3}
     amountMin: 1
     amountMax: 1
@@ -45,6 +47,8 @@ MonoBehaviour:
       basisAmount: 2
       numberEnemyFirstDrop: 0
       numberEnemyMustDrop: 0
+      numberEnemyReDrop: 0
+      redropCounter: {fileID: 0}
   - id: 2
     name: Level up 3
     description: Increase 3 level
@@ -61,6 +65,8 @@ MonoBehaviour:
       basisAmount: 3
       numberEnemyFirstDrop: 0
       numberEnemyMustDrop: 0
+      numberEnemyReDrop: 0
+      redropCounter: {fileID: 0}
   - id: 3
     name: Gold
     description: 'Gain {0} gold '
@@ -77,11 +83,13 @@ MonoBehaviour:
       basisAmount: 1000
       numberEnemyFirstDrop: 0
       numberEnemyMustDrop: 0
+      numberEnemyReDrop: 0
+      redropCounter: {fileID: 0}
   - id: 4
     name: Fist ful of Gem
     description: 'Gain {0} Gem '
     slotLimit: 1
-    rewardChance: 0.05
+    rewardChance: 0
     icon: {fileID: 21300000, guid: 82f66849825f1d646904b94088841aa1, type: 3}
     amountMin: 50
     amountMax: 500
@@ -93,11 +101,13 @@ MonoBehaviour:
       basisAmount: 50
       numberEnemyFirstDrop: 0
       numberEnemyMustDrop: 0
+      numberEnemyReDrop: 0
+      redropCounter: {fileID: 0}
   - id: 5
     name: Pouch of gem
     description: 'Gain {0} Gem '
     slotLimit: 1
-    rewardChance: 0.02
+    rewardChance: 0
     icon: {fileID: 21300000, guid: 57d03b8d2f339344dbdc3772bbfab465, type: 3}
     amountMin: 500
     amountMax: 5000
@@ -109,11 +119,13 @@ MonoBehaviour:
       basisAmount: 500
       numberEnemyFirstDrop: 0
       numberEnemyMustDrop: 0
+      numberEnemyReDrop: 0
+      redropCounter: {fileID: 0}
   - id: 6
     name: Rare equipment
     description: Name of equipment
     slotLimit: 1
-    rewardChance: 0.02
+    rewardChance: 0
     icon: {fileID: 21300000, guid: 41407095413b36b448705fbc874f0207, type: 3}
     amountMin: 1
     amountMax: 1
@@ -125,11 +137,13 @@ MonoBehaviour:
       basisAmount: 1
       numberEnemyFirstDrop: 0
       numberEnemyMustDrop: 0
+      numberEnemyReDrop: 0
+      redropCounter: {fileID: 0}
   - id: 7
     name: Epic equipment
     description: Name of equipment
     slotLimit: 1
-    rewardChance: 0.01
+    rewardChance: 0
     icon: {fileID: 21300000, guid: 1998de43106ed6242aadc88b7f2dcc54, type: 3}
     amountMin: 1
     amountMax: 1
@@ -141,3 +155,5 @@ MonoBehaviour:
       basisAmount: 1
       numberEnemyFirstDrop: 0
       numberEnemyMustDrop: 0
+      numberEnemyReDrop: 0
+      redropCounter: {fileID: 0}

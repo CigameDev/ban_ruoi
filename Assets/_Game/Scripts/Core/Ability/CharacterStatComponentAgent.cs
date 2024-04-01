@@ -171,5 +171,10 @@ namespace SpaceShip.Core
         {
             OnEndLife -= action;
         }
+
+        public void RaiseEndLife()
+        {
+            OnEndLife?.Invoke();
+        }
     }
 }

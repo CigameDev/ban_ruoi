@@ -24,6 +24,7 @@ namespace SpaceShip.Core
         private Vector3 offsetCenter;
         public float ratioToCenter = 0.6f;
         private IChangeActive _changeActive;
+        private IArea _areaTarget;
 
         private LightningSplineScript LightningSplineScript
         {
@@ -78,7 +79,7 @@ namespace SpaceShip.Core
             var totalSpace = points.Length - 1;
             var spaceDistance = distance / totalSpace;
 
-            points[^1].transform.position = _to.GetPosition() + offsetCenter;
+            points[^1].transform.position = GetTargetPoint();
 
             var vDirection = (points[^1].transform.position - transform.position).normalized;
             var perDirection = new Vector3(-vDirection.x, vDirection.y, 0);
@@ -115,12 +116,11 @@ namespace SpaceShip.Core
             _to = to;
             isShow = true;
             offsetCenter = Vector3.zero;
+            _areaTarget = null;
             if (_to is IArea area)
             {
-                offsetCenter = new Vector3(ratioToCenter * 0.5f * Random.Range(-area.GetRadius().x, area.GetRadius().x),
-                    ratioToCenter * 0.5f * Random.Range(-area.GetRadius().y, area.GetRadius().y),
-                    ratioToCenter * 0.5f * Random.Range(-area.GetRadius().z, area.GetRadius().z)
-                );
+                _areaTarget = area;
+
                 // points[^1].transform.position += (Vector3)Vector2.one * Random.Range(0f, area.GetRadius());
             }
 
@@ -129,6 +129,20 @@ namespace SpaceShip.Core
             fxHolder.gameObject.SetActive(true);
             // _from.RegisterOnStopSupply(OnFromTargetStop);
             // _to.RegisterOnStopSupply(OnToTargetStop);
+        }
+
+        private Vector3 GetTargetPoint()
+        {
+            if (_areaTarget != null)
+            {
+                offsetCenter = new Vector3(ratioToCenter * 0.5f * Random.Range(-_areaTarget.GetRadius().x, _areaTarget.GetRadius().x),
+                    ratioToCenter * 0.5f * Random.Range(-_areaTarget.GetRadius().y, _areaTarget.GetRadius().y),
+                    ratioToCenter * 0.5f * Random.Range(-_areaTarget.GetRadius().z, _areaTarget.GetRadius().z)
+                );
+                return _to.GetPosition() + offsetCenter;
+            }
+
+            return _to.GetPosition();
         }
 
         protected virtual void Clear()
