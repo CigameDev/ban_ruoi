@@ -15,6 +15,7 @@ MonoBehaviour:
   id: 5
   imageSprite: {fileID: 21300000, guid: 5288d254338b6f0498c4c706cf45e11a, type: 3}
   upgradeControllers:
+  - rid: 2122677130293936132
   - rid: 220896377330466822
   abilityName: "Tr\u1EDF l\u1EA1i"
   nameCodeI2: Energy pulseEvo3
@@ -43,3 +44,14 @@ MonoBehaviour:
         state: back
         stateExit: backOff
         useTrigger: 1
+    - rid: 2122677130293936132
+      type: {class: AbilityUpgradeShotCtrlParam, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        priority: 99
+        conditionUpgrade:
+          rid: -2
+        valueModified:
+          priority: 2
+          value: 1.2
+          modifiedType: 1
+        targetParam: 0

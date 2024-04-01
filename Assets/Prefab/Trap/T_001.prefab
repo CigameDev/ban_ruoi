@@ -4912,7 +4912,7 @@ Transform:
   - {fileID: 4547932594621594110}
   - {fileID: 4540240448783040436}
   m_Father: {fileID: 8061654843756609085}
-  m_RootOrder: 2
+  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!198 &4453272481063821918
 ParticleSystem:
@@ -19367,10 +19367,10 @@ Transform:
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: -1, z: 1}
-  m_ConstrainProportionsScale: 1
+  m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 5162237443473310174}
-  m_RootOrder: 0
+  m_Father: {fileID: 8061654843756609085}
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!96 &1340884933356220772
 TrailRenderer:
@@ -19414,16 +19414,16 @@ TrailRenderer:
   m_SortingLayerID: 510796049
   m_SortingLayer: 2
   m_SortingOrder: -1
-  m_Time: 0.7
+  m_Time: 2.1
   m_Parameters:
     serializedVersion: 3
-    widthMultiplier: 1
+    widthMultiplier: 1.5
     widthCurve:
       serializedVersion: 2
       m_Curve:
       - serializedVersion: 3
         time: 0
-        value: 0.6794281
+        value: 1
         inSlope: 0
         outSlope: 0
         tangentMode: 0
@@ -19432,7 +19432,7 @@ TrailRenderer:
         outWeight: 0.33333334
       - serializedVersion: 3
         time: 1
-        value: 0
+        value: 0.24675801
         inSlope: -1.9607588
         outSlope: -1.9607588
         tangentMode: 0
@@ -19477,7 +19477,7 @@ TrailRenderer:
     textureMode: 0
     shadowBias: 0.5
     generateLightingData: 0
-  m_MinVertexDistance: 0.1
+  m_MinVertexDistance: 0
   m_Autodestruct: 0
   m_Emitting: 1
 --- !u!1 &5159053459043733650
@@ -19506,12 +19506,11 @@ Transform:
   m_GameObject: {fileID: 5159053459043733650}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
+  m_LocalScale: {x: 1, y: 1, z: 0.5}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 4972715537410878327}
+  m_Children: []
   m_Father: {fileID: 8061654843756609085}
-  m_RootOrder: 1
+  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &1018140700687968636
 SpriteRenderer:
@@ -19604,6 +19603,7 @@ Transform:
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 1349495403061564338}
+  - {fileID: 4972715537410878327}
   - {fileID: 5162237443473310174}
   - {fileID: 4548011715364846704}
   m_Father: {fileID: 0}
@@ -19866,7 +19866,7 @@ MonoBehaviour:
   enemyTransform: {fileID: 8061654843756609085}
   characterEvents: {fileID: -3056281998206852396}
   damageEffectManager: {fileID: 847631634710349106}
-  enemyVfxSO: {fileID: 11400000, guid: c1384a6d7d937044ca08923ad2c3f740, type: 2}
+  enemyVfxSO: {fileID: 11400000, guid: 5e2733f48badcab44adb17b4007aeba2, type: 2}
   objectPool: {fileID: 0}
 --- !u!114 &1920311214378237706
 MonoBehaviour:

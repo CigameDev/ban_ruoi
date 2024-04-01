@@ -658,7 +658,7 @@ public class GenEnemy : MonoBehaviour
 					enemy._path = path;
 					enemy._pathData = path.pathData;
 					enemy.UpdateHP(waveData.hpMul);
-					enemy.UpdateReduceDamage(waveData.reduceDmgMul);
+					enemy.UpdateReduceDamage(0.9f);
 					enemy.isReinforcement = true;
 					enemy.enemyData = path.enemy;
 					if(enemy.TryGetComponent(out EnemyEliteApplyConfig eliteConfig))

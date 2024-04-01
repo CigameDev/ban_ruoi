@@ -941,7 +941,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 	
 	private void ToPosition(List<FormationInWave> formations, int i = 0)
 	{
-		characterStats.RemoveBuff(damageReduceModifier);
+		
 		isAppearing = false;
 		DOTween.To(() => doPathTween.timeScale, x => doPathTween.timeScale = x, 1f, 0);
 		var formation = formations[i];
@@ -1203,6 +1203,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 
 	private void EnemyIdle()
     {
+		StartCoroutine(DelayRemoveReduceDamage(1f));
 		ChangeState(idleState);
 		localPosOrigin = transform.localPosition;
 		base.transform.DOLocalRotate(new Vector3(0, 0, 0), 0);
@@ -1213,7 +1214,13 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 	    }
 	}
 
-	private IEnumerator IEAfterDestroy(float time)
+    private IEnumerator DelayRemoveReduceDamage(float waitTime)
+    {
+		yield return new WaitForSeconds(waitTime);
+		if(damageReduceModifier != null) characterStats.RemoveBuff(damageReduceModifier);
+	}
+
+    private IEnumerator IEAfterDestroy(float time)
 	{
 		yield return new WaitForSeconds(time);
 		isDying = false; 
