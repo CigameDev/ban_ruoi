@@ -101,7 +101,10 @@ namespace SpaceShip.Core
 
         private void PlaneMoveToLandingPoint()
         {
+
             MMEventManager.TriggerEvent(new CommandAbilityAction() { active = false });//tat effect ability
+            UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseAll();
+
 
             Vector3 offset = new Vector3(0, -0.69f, 0f); //hard code :((
             playerTransform.parent = aircraftTransform;
