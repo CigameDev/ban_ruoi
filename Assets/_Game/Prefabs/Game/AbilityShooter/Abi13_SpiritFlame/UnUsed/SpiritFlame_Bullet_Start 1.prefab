@@ -71,7 +71,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1046660755
-  m_SortingLayer: 3
+  m_SortingLayer: -2
   m_SortingOrder: 3
   m_Sprite: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -156,7 +156,7 @@ TrailRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1046660755
-  m_SortingLayer: 3
+  m_SortingLayer: -2
   m_SortingOrder: 0
   m_Time: 0.35
   m_Parameters:
@@ -372,7 +372,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1046660755
-  m_SortingLayer: 3
+  m_SortingLayer: -2
   m_SortingOrder: 1
   m_Sprite: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -870,6 +870,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bullet: {fileID: 967547439031489307}
+  damageAgent: {fileID: 0}
 --- !u!114 &1556782859198920064
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1020,7 +1021,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!95 &1424822114509673404
 Animator:
-  serializedVersion: 4
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -1037,7 +1038,8 @@ Animator:
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &6927266833752369924
 GameObject:
   m_ObjectHideFlags: 0
@@ -1193,7 +1195,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1046660755
-  m_SortingLayer: 3
+  m_SortingLayer: -2
   m_SortingOrder: 5
   m_Sprite: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -1270,6 +1272,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c387986fb89619b9d53a1eae6af9326, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isTest: 0
   mainBullet: {fileID: 967547439031489307}
   allowRecycle: 0
   dmgMultiply: 1
@@ -1286,7 +1289,7 @@ MonoBehaviour:
   frameDamageWhenEnable: 1
   recycleFrameDamageDone: 0
   damageOnExit: 0
-  autoRaiseAttackEvent: 0
+  cannotBeDestroy: 0
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
@@ -1396,6 +1399,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c387986fb89619b9d53a1eae6af9326, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isTest: 0
   mainBullet: {fileID: 0}
   allowRecycle: 1
   dmgMultiply: 1
@@ -1412,7 +1416,7 @@ MonoBehaviour:
   frameDamageWhenEnable: 1
   recycleFrameDamageDone: 0
   damageOnExit: 0
-  autoRaiseAttackEvent: 0
+  cannotBeDestroy: 0
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
@@ -1428,9 +1432,11 @@ MonoBehaviour:
         bullet: {fileID: 0}
         findTarget:
           rid: 2122676628317536262
+        useShotFindTarget: 0
         speed: 10
         rotateSpeed: 10800
         accelSpeed: 0
+        accelTurn: 0
         endMoveRotation: {x: 0, y: 0, z: 0}
         isLookAt: 1
         delayMoveTarget: 0.3
@@ -1449,12 +1455,15 @@ MonoBehaviour:
         channelHandle: 4
     - rid: 2122676628317536263
       type: {class: SelectNearestTarget, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data: 
     - rid: 6567690352856924161
       type: {class: BulletMoveComplex, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         bullet: {fileID: 0}
         findTarget:
           rid: -2
+        useShotFindTarget: 0
+        raiseEventEachMove: 0
         bulletMoveCtrls:
         - rid: 6567690352856924162
         - rid: 2122676628317536261
@@ -1463,6 +1472,7 @@ MonoBehaviour:
       data:
         bullet: {fileID: 0}
         timeStay: 0
+        leaveOnArrived: 0
 --- !u!114 &6602652824191072602
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1479,6 +1489,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   fbStartTravel: {fileID: 8294778047682145252}
+  fbMoveBegin: {fileID: 0}
   fbArrived: {fileID: 0}
   fbOnDeath: {fileID: 0}
   fbOnAttack: {fileID: 0}
@@ -1553,7 +1564,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1046660755
-  m_SortingLayer: 3
+  m_SortingLayer: -2
   m_SortingOrder: 1
   m_Sprite: {fileID: 21300000, guid: 317e8963cd97e204489ded1a0217d2b8, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -6413,7 +6424,7 @@ ParticleSystemRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1046660755
-  m_SortingLayer: 3
+  m_SortingLayer: -2
   m_SortingOrder: 4
   m_RenderMode: 0
   m_MeshDistribution: 0
@@ -6655,7 +6666,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -889001435
-  m_SortingLayer: 5
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}

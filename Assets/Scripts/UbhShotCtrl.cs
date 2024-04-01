@@ -14,6 +14,9 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
 {
     [SerializeReference] public IFindTarget findTargetShot;
 
+    [Header("Stat Affect Time Repeat Shot")]
+    public StatType statSpeedDepend = StatType.atkSpeed;
+
     [Serializable]
     public class ShotInfo
     {
@@ -260,7 +263,7 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
             var supplyTarget = findTargetShot?.GetLockOn(transform, true);
             List<ShotInfo> tmpShotInfoList = new List<ShotInfo>(_ShotList);
             int nowIndex = 0;
-            var bonusAtkSpeed = GetOwner().GetStatValue(StatType.atkSpeed);
+            var bonusAtkSpeed = GetOwner().GetStatValue(statSpeedDepend);
             while (true)
             {
                 if (_AtRandom)

@@ -46,6 +46,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c387986fb89619b9d53a1eae6af9326, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isTest: 0
   mainBullet: {fileID: 0}
   allowRecycle: 1
   dmgMultiply: 1
@@ -62,7 +63,7 @@ MonoBehaviour:
   frameDamageWhenEnable: 1
   recycleFrameDamageDone: 0
   damageOnExit: 0
-  autoRaiseAttackEvent: 0
+  cannotBeDestroy: 0
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
@@ -81,7 +82,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3037171489406819}
-  - component: {fileID: 2301378338737208945}
+  - component: {fileID: 2241544926117428927}
   m_Layer: 2
   m_Name: GameObject
   m_TagString: Untagged
@@ -105,7 +106,7 @@ Transform:
   m_Father: {fileID: 5463354975939883054}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2301378338737208945
+--- !u!114 &2241544926117428927
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -114,11 +115,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 5659012600339030746}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cbcccadee068505d0f38df8aa4496e02, type: 3}
+  m_Script: {fileID: 11500000, guid: e76256e6908e5ba43b7f43d99de8c6dc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   findTargetShot:
     rid: -2
+  statSpeedDepend: 36
   _AxisMove: 0
   _StartOnAwake: 0
   _StartOnAwakeDelay: 1
@@ -379,7 +381,7 @@ MonoBehaviour:
         PlayEvents:
           m_PersistentCalls:
             m_Calls:
-            - m_Target: {fileID: 2301378338737208945}
+            - m_Target: {fileID: 2241544926117428927}
               m_TargetAssemblyTypeName: UbhShotCtrl, Assembly-CSharp
               m_MethodName: DoShot
               m_Mode: 1
@@ -590,10 +592,15 @@ MonoBehaviour:
   bulletAlignShot: 1
   conditionShot:
     rid: -2
+  OnShotBullet:
+    m_PersistentCalls:
+      m_Calls: []
   shotBulletCtrl:
     rid: 220896404117127176
-  _Angle: 180
   _BetweenDelay: 0
+  delayFinishShot: 0
+  bulletMoveCtrl:
+    rid: -2
   bulletBehavior:
     rid: 220896426274848768
   references:
@@ -619,7 +626,9 @@ MonoBehaviour:
           - {x: 0, y: 0, z: 0}
           - {x: 0, y: 0, z: -30}
           - {x: 0, y: 0, z: 30}
+        random: 0
     - rid: 220896426274848768
       type: {class: BulletBehaviorInheritShooterScale, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         autoDestroy: 1
+        ratio: 1

@@ -2726,7 +2726,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3930696572243104067}
-  - component: {fileID: 9215720090542813179}
+  - component: {fileID: 5759987351965592796}
   - component: {fileID: 4529720134457323350}
   m_Layer: 0
   m_Name: FinalShotRocket
@@ -2751,7 +2751,7 @@ Transform:
   m_Father: {fileID: 6007195737989552890}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &9215720090542813179
+--- !u!114 &5759987351965592796
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2760,11 +2760,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 1558463559655243058}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cbcccadee068505d0f38df8aa4496e02, type: 3}
+  m_Script: {fileID: 11500000, guid: e76256e6908e5ba43b7f43d99de8c6dc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   findTargetShot:
     rid: -2
+  statSpeedDepend: 36
   _AxisMove: 0
   _StartOnAwake: 0
   _StartOnAwakeDelay: 1
@@ -2849,7 +2850,7 @@ MonoBehaviour:
   eventOnEnable:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 9215720090542813179}
+      - m_Target: {fileID: 5759987351965592796}
         m_TargetAssemblyTypeName: UbhShotCtrl, Assembly-CSharp
         m_MethodName: DoShot
         m_Mode: 1

@@ -105,6 +105,8 @@ MonoBehaviour:
     rid: 6567690330734854151
   _BetweenDelay: 0.1
   delayFinishShot: 0
+  bulletMoveCtrl:
+    rid: -2
   bulletBehavior:
     rid: -2
   references:
@@ -162,6 +164,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   findTargetShot:
     rid: -2
+  statSpeedDepend: 35
   _AxisMove: 0
   _StartOnAwake: 0
   _StartOnAwakeDelay: 1
@@ -397,6 +400,9 @@ MonoBehaviour:
   duration: 3
   _BetweenDelay: 0.3
   delayImpact: 0.1
+  refreshOnTargetDeath: 0
+  thunderFxCtrls: []
+  bullets: []
   prefabThunderFx: {fileID: 176202, guid: b77170dd4da9b0b42b26af7e673a5ef9, type: 3}
   prefabThunderFx2: {fileID: 0}
   particle: {fileID: 0}

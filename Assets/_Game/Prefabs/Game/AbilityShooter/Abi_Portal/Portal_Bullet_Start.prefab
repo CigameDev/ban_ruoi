@@ -200,7 +200,7 @@ MonoBehaviour:
   _onForwardArrived:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 4375761081729616651}
+      - m_Target: {fileID: 2629973344768033095}
         m_TargetAssemblyTypeName: UbhShotCtrl, Assembly-CSharp
         m_MethodName: StartShotRoutine
         m_Mode: 1
@@ -212,7 +212,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 6629648303778264382}
+      - m_Target: {fileID: 5918242594583245463}
         m_TargetAssemblyTypeName: UbhShotCtrl, Assembly-CSharp
         m_MethodName: StartShotRoutine
         m_Mode: 1
@@ -678,7 +678,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 542789809521165956}
-  - component: {fileID: 6629648303778264382}
+  - component: {fileID: 5918242594583245463}
   m_Layer: 0
   m_Name: ShotThunder
   m_TagString: Untagged
@@ -703,7 +703,7 @@ Transform:
   m_Father: {fileID: 7399314385900516870}
   m_RootOrder: 6
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &6629648303778264382
+--- !u!114 &5918242594583245463
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -712,13 +712,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 4644483347452807311}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cbcccadee068505d0f38df8aa4496e02, type: 3}
+  m_Script: {fileID: 11500000, guid: e76256e6908e5ba43b7f43d99de8c6dc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   findTargetShot:
     rid: -2
+  statSpeedDepend: 36
   _AxisMove: 0
-  _StartOnAwake: 1
+  _StartOnAwake: 0
   _StartOnAwakeDelay: 1
   _Loop: 0
   _AtRandom: 0
@@ -820,7 +821,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3897267564804942183}
-  - component: {fileID: 4375761081729616651}
+  - component: {fileID: 2629973344768033095}
   m_Layer: 0
   m_Name: ShotCtrl
   m_TagString: Untagged
@@ -844,7 +845,7 @@ Transform:
   m_Father: {fileID: 7399314385900516870}
   m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &4375761081729616651
+--- !u!114 &2629973344768033095
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -853,13 +854,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 6214438718000251160}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cbcccadee068505d0f38df8aa4496e02, type: 3}
+  m_Script: {fileID: 11500000, guid: e76256e6908e5ba43b7f43d99de8c6dc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   findTargetShot:
     rid: -2
+  statSpeedDepend: 36
   _AxisMove: 0
-  _StartOnAwake: 1
+  _StartOnAwake: 0
   _StartOnAwakeDelay: 1
   _Loop: 0
   _AtRandom: 0

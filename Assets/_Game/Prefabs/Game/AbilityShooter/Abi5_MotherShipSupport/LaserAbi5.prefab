@@ -71,7 +71,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -1361175411
-  m_SortingLayer: 10
+  m_SortingLayer: 7
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: db6ab3793c964d84abe6cefb9d3cdfdb, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -124,7 +124,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!95 &2578041815033717611
 Animator:
-  serializedVersion: 4
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -141,7 +141,8 @@ Animator:
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &7243410511759749284
 GameObject:
   m_ObjectHideFlags: 0
@@ -371,13 +372,24 @@ MonoBehaviour:
   rayDuration: 1
   laserGlow: {fileID: 7804465453797692040}
   launcher: {fileID: 7243410511759749284}
+  laserOn: 0
   power: 0.5
   Eff: {fileID: 0}
   weaponEffect: 0
   owner: {fileID: 0}
   hideLineRenderer: 1
+  isEnemy: 0
+  isPlayer: 0
   laserWidthSize: 0.25
   cooldownHit: 0.5
+  _laserBeam: {fileID: 0}
+  warmupTime: 0
+  lengthLaserCtrl: {fileID: 0}
+  hasAimingPhase: 0
+  effectItem: {fileID: 0}
+  OnStopLaser:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!120 &7804465428229214824
 LineRenderer:
   m_ObjectHideFlags: 0
@@ -489,7 +501,7 @@ LineRenderer:
   m_Loop: 0
 --- !u!95 &7804465428615090807
 Animator:
-  serializedVersion: 4
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -506,7 +518,8 @@ Animator:
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &4176381561979898951
 MonoBehaviour:
   m_ObjectHideFlags: 0
