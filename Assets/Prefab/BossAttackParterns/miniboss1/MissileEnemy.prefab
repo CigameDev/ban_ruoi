@@ -107,6 +107,11 @@ MonoBehaviour:
   _Power: 1
   dmgMultiple: 0
   genEnemy: {fileID: 0}
+  damage:
+    baseValue: 0
+    baseModifier: 1
+    baseMultiplier: 1
+    maxValue: 0
 --- !u!61 &1790484076540015750
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -145,13 +150,39 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 79b48e861d1e9744398da01504706bf1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isTest: 0
+  mainBullet: {fileID: 0}
+  allowRecycle: 1
   dmgMultiply: 1
   power: 0
+  owner: {fileID: 0}
+  bulletLife: 1
+  noLife: 0
+  stateMachine: {fileID: 0}
+  isDamageOverTime: 0
+  dotDamageDelay: 0.5
+  singleTarget: 0
+  useFrameDamage: 0
+  numberFrameDamage: 3
+  frameDamageWhenEnable: 1
+  recycleFrameDamageDone: 0
+  damageOnExit: 0
+  cannotBeDestroy: 0
+  trail: {fileID: 0}
+  trails: []
+  bulletMoveCtrl:
+    rid: -2
   oppositePos: 1
   isEnemyMissle: 1
   speedPhase1: 1
-  speedAfterLock: 15
+  speedAfterLock: 1
+  findTargetDelay: 0
   particle: {fileID: 8951401124674295132}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!114 &-8469934767122118372
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -164,30 +195,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3cc1e430ef3d91d479db65bf9b127290, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  weaponType: 2
   weaponEffect: 0
-  weaponSideEffect: 0
-  enemyLayer:
-    serializedVersion: 2
-    m_Bits: 0
-  ability:
-    id: 0
-    name: 
-    sprite: 
-    imageSprite: {fileID: 0}
-    description: 
-    requiredId: 
-    limit: 0
-    unlockAt: 0
-    piority: 0
-    tag: 
-    abilityTag: 0
-    nameCodeI2: 
-    atkPartern: 0
-    abilitiParams: []
-  objectPool: {fileID: 0}
-  dmgMultiply: 0
+  effectItem: {fileID: 0}
   _Power: 1
+  owner: {fileID: 0}
+  weaponStats: {fileID: 0}
 --- !u!1 &5116526646653940868
 GameObject:
   m_ObjectHideFlags: 0
