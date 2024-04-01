@@ -20,7 +20,7 @@ public class PlaneStatComponent : MonoBehaviour, MMEventListener<SelectCardEvent
         var selectCard = eventType.selectCard;
         if (selectCard is AbilityItem abilityItem)
         {
-            if(abilityItem.statModifiers.Count > 0)
+            if (abilityItem.statModifiers.Count > 0)
             {
                 //charStatComp.AddBuff(abilityItem.statModifiers);
             }
