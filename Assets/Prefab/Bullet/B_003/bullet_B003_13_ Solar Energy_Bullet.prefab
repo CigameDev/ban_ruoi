@@ -412,6 +412,18 @@ MonoBehaviour:
                 m_StringArgument: 
                 m_BoolArgument: 1
               m_CallState: 2
+            - m_Target: {fileID: 8456742707288871497}
+              m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+              m_MethodName: SetActive
+              m_Mode: 6
+              m_Arguments:
+                m_ObjectArgument: {fileID: 0}
+                m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+                m_IntArgument: 0
+                m_FloatArgument: 0
+                m_StringArgument: 
+                m_BoolArgument: 1
+              m_CallState: 2
         StopEvents:
           m_PersistentCalls:
             m_Calls: []
@@ -680,15 +692,16 @@ MonoBehaviour:
   fbStartTravel: {fileID: 6561548572307260546}
   fbArrived: {fileID: 5385301861237801229}
   fbAttack: {fileID: 7290092364692740777}
-  customMove: 1
+  customMove: 0
   moveCtrl:
-    rid: 3804253582486142990
+    rid: 3910335067898249231
   references:
     version: 2
     RefIds:
-    - rid: 3804253582486142990
-      type: {class: NoMove, ns: SpaceShip.Core, asm: Assembly-CSharp}
-      data: 
+    - rid: 3910335067898249231
+      type: {class: SimpleMove, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        durationMove: 1
 --- !u!114 &3537888022424093690
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -722,25 +735,12 @@ MonoBehaviour:
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
-    rid: 3910335067898249224
+    rid: -2
   references:
     version: 2
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 3910335067898249224
-      type: {class: BulletMoveToTarget, ns: SpaceShip.Core, asm: Assembly-CSharp}
-      data:
-        bullet: {fileID: 0}
-        findTarget:
-          rid: -2
-        useShotFindTarget: 1
-        easeMove: 0
-        durationMove: 1
-        rotateSpeed: 30
-        endMoveRotation: {x: 0, y: 0, z: 0}
-        isLookAt: 0
-        delayMoveTarget: 0
 --- !u!114 &7362661269889947937
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -801,6 +801,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   findTargetShot:
     rid: 7222867324320088088
+  statSpeedDepend: 35
   _AxisMove: 0
   _StartOnAwake: 1
   _StartOnAwakeDelay: 0
@@ -1200,9 +1201,9 @@ MonoBehaviour:
   FeedbacksList:
   - rid: 2945143675910094849
   - rid: 2945143675910094850
-  - rid: 7222867341156548627
   - rid: 7222867341156548628
   - rid: 7222867368627666948
+  - rid: 7222867341156548627
   AllowPlayWhenOwnerNotActive: 0
   KeepPlayModeChanges: 0
   PerformanceMode: 0
@@ -1564,7 +1565,7 @@ MonoBehaviour:
           TimescaleMode: 0
           ExcludeFromHoldingPauses: 0
           ContributeToTotalDuration: 1
-          InitialDelay: 0
+          InitialDelay: 1
           CooldownDuration: 0
           InterruptsOnStop: 1
           NumberOfRepeats: 0
@@ -1624,6 +1625,18 @@ MonoBehaviour:
               m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
               m_MethodName: SetActive
               m_Mode: 6
+              m_Arguments:
+                m_ObjectArgument: {fileID: 0}
+                m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+                m_IntArgument: 0
+                m_FloatArgument: 0
+                m_StringArgument: 
+                m_BoolArgument: 0
+              m_CallState: 2
+            - m_Target: {fileID: 5305337354158473356}
+              m_TargetAssemblyTypeName: LinkBullet, Assembly-CSharp
+              m_MethodName: SetAiming
+              m_Mode: 1
               m_Arguments:
                 m_ObjectArgument: {fileID: 0}
                 m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -1760,7 +1773,7 @@ MonoBehaviour:
           TimescaleMode: 0
           ExcludeFromHoldingPauses: 0
           ContributeToTotalDuration: 1
-          InitialDelay: 0.3
+          InitialDelay: 1.5
           CooldownDuration: 0
           InterruptsOnStop: 1
           NumberOfRepeats: 0
@@ -7295,6 +7308,30 @@ MonoBehaviour:
             - m_Target: {fileID: 7142102892076741161}
               m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
               m_MethodName: SetActive
+              m_Mode: 6
+              m_Arguments:
+                m_ObjectArgument: {fileID: 0}
+                m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+                m_IntArgument: 0
+                m_FloatArgument: 0
+                m_StringArgument: 
+                m_BoolArgument: 0
+              m_CallState: 2
+            - m_Target: {fileID: 8456742707288871497}
+              m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+              m_MethodName: SetActive
+              m_Mode: 6
+              m_Arguments:
+                m_ObjectArgument: {fileID: 0}
+                m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+                m_IntArgument: 0
+                m_FloatArgument: 0
+                m_StringArgument: 
+                m_BoolArgument: 0
+              m_CallState: 2
+            - m_Target: {fileID: 5305337354158473356}
+              m_TargetAssemblyTypeName: LinkBullet, Assembly-CSharp
+              m_MethodName: SetEnableRay
               m_Mode: 6
               m_Arguments:
                 m_ObjectArgument: {fileID: 0}

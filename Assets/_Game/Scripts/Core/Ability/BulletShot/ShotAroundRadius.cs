@@ -62,8 +62,19 @@ namespace SpaceShip.Core
                     var camSize = Camera.main.orthographicSize;
                     var dimHeightHalf = camSize;
                     var dimWidthHalf = Camera.main.aspect * dimHeightHalf;
-
+                    
                     var spawnPoint = (Vector3)_TargetTransform.transform.position;
+                    var sourceSpawnPoint = Vector3.zero;
+                    if (_TargetTransform.TryGetComponent(out UbhBullet ubhBullet)) {
+                        Debug.Log($"ubhBullet {ubhBullet}");
+                        var sourceShot = (UbhLinearLockOnShotRadius)ubhBullet.SourceShot;
+                        sourceSpawnPoint = ubhBullet.SourceShot.transform.position;
+                        var targetCtrl = sourceShot.memoryPos;
+                        if (targetCtrl != null) {
+                            Debug.Log($"target {targetCtrl}");
+                            spawnPoint = targetCtrl;
+                        }
+                    }
                     var minX = -ratioSceneWidthSize * dimWidthHalf;
                     var maxX = ratioSceneWidthSize * dimWidthHalf;
                     var minY = -ratioSceneHeightSize * dimHeightHalf + _radius;

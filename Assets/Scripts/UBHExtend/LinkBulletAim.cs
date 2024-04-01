@@ -15,4 +15,9 @@ public class LinkBulletAim : MonoBehaviour
         var startPos = firstPos;
         DOTween.To(x => { startPos = dir * x + firstPos; line.SetPosition(1, startPos); }, 0, Vector3.Distance(firstPos, secondPos), 0.3f);
     }
+
+    public void ResetRay()
+    {
+        line.positionCount = 0;
+    }
 }

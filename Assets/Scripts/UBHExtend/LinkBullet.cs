@@ -41,6 +41,7 @@ public class LinkBullet : MonoBehaviour
     {
         SetRotate(false);
         SetEnableRay(false);
+        linkBulletAim.ResetRay();
         RecyclePoint();
     }
 
@@ -75,6 +76,7 @@ public class LinkBullet : MonoBehaviour
         {
             SetRotate(false);
             SetEnableRay(false);
+            linkBulletAim.ResetRay();
             RecyclePoint();
         }
     }
@@ -83,15 +85,23 @@ public class LinkBullet : MonoBehaviour
     {
         firstPoint.Recycle();
         secondPoint.Recycle();
-        Debug.Log($"secondPoint Recycle");
+        Debug.Log("secondPoint Recycle");
     }
 
     public void SetSecondPoint(UbhBullet point)
     {
         secondPoint = point;
-        centerPoint = (firstPoint.transform.position + secondPoint.transform.position) / 2f;
+        
+        //
+        
+    }
+
+    public void SetAiming()
+    {
+        Debug.Log($"SetAiming {firstPoint.transform.position}");
         linkBulletAim.CastRay(firstPoint.transform.position, secondPoint.transform.position);
         var distance = Vector3.Distance(firstPoint.transform.position, secondPoint.transform.position);
+        centerPoint = (firstPoint.transform.position + secondPoint.transform.position) / 2f;
         colliderResize.SetColliderWidth(0.5f, distance);
         colliderResize.SetColliderOffsetY(distance / 2);
     }
