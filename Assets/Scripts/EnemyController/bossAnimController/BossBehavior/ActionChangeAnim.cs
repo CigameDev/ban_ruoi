@@ -53,6 +53,7 @@ public class ActionChangeAnim : Action
 
     public override void OnStart()
     {
+        CheckSkeletonChange();
         animState = SkeletonAnimation.AnimationState;
 
         if (string.IsNullOrEmpty(animName))
@@ -108,5 +109,13 @@ public class ActionChangeAnim : Action
             return TaskStatus.Success;
         }
         return TaskStatus.Running;
+    }
+
+    private void CheckSkeletonChange()
+    {
+        if(skeletonAnimation != BossController.GetComponent<EnemyController>()?.skeletonAnimation)
+        {
+            skeletonAnimation = BossController.GetComponent<EnemyController>()?.skeletonAnimation;
+        }
     }
 }
