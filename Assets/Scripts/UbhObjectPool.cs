@@ -117,7 +117,10 @@ public class UbhObjectPool : UbhSingletonMonoBehavior<UbhObjectPool>
 		{
 			Timing.CallDelayed(0f, Segment.EndOfFrame, () =>
 			{
-				go.transform.SetParent(transform);
+				if (!go.gameObject.activeSelf) //only reparent if not active
+				{
+					go.transform.SetParent(transform);
+				}
 			});
 		}
 	}

@@ -571,12 +571,10 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
         UbhShotCtrl[] array = componentsInChildren;
         foreach (UbhShotCtrl ubhShotCtrl in array)
         {
+            if(ubhShotCtrl is AbilityShotCtrl) continue; //ability dont care set shoot
             if (canShoot)
             {
-                if (ubhShotCtrl._StartOnAwake) //ability not auto shot
-                {
-                    ubhShotCtrl.StartShotRoutine();
-                }
+                ubhShotCtrl.StartShotRoutine();
             }
             else ubhShotCtrl.StopShotRoutine();
 
