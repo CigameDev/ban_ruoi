@@ -13,7 +13,6 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
 using SpaceShip.Data;
-using static GUIAnimFREE;
 
 public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
 {
@@ -142,7 +141,6 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
     [SerializeField] private GameObject exhaust;
     [SpineAnimation] public string idle;
     [SpineAnimation] public string upgrade;
-
 
     public static PlaneController Instance
 	{
@@ -571,6 +569,7 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
         UbhShotCtrl[] array = componentsInChildren;
         foreach (UbhShotCtrl ubhShotCtrl in array)
         {
+            if(ubhShotCtrl is AbilityShotCtrl) continue; //ability dont care set shoot
             if (canShoot)
             {
                 ubhShotCtrl.StartShotRoutine();
@@ -614,7 +613,7 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
         }*/
     }
 
-public void OnHit(DamageCalculator.DamageResult damageResult)
+    public void OnHit(DamageCalculator.DamageResult damageResult)
     {
 		Debug.Log("hit");
     }
@@ -703,6 +702,7 @@ public void OnHit(DamageCalculator.DamageResult damageResult)
     {
         hPPlaneManager.Show();
         GameServiceManager.Instance.StartCoroutine(CorouStart());
+
     }
 
     private IEnumerator CorouStart()

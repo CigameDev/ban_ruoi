@@ -4778,7 +4778,7 @@ ParticleSystemRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -889001435
-  m_SortingLayer: 5
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_RenderMode: 0
   m_MeshDistribution: 0
@@ -9591,7 +9591,7 @@ ParticleSystemRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -1361175411
-  m_SortingLayer: 10
+  m_SortingLayer: 7
   m_SortingOrder: 0
   m_RenderMode: 4
   m_MeshDistribution: 0
@@ -10468,6 +10468,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bullet: {fileID: 3667062811638195753}
+  damageAgent: {fileID: 0}
 --- !u!1 &2631539224170560459
 GameObject:
   m_ObjectHideFlags: 0
@@ -15246,7 +15247,7 @@ ParticleSystemRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -1361175411
-  m_SortingLayer: 10
+  m_SortingLayer: 7
   m_SortingOrder: 0
   m_RenderMode: 0
   m_MeshDistribution: 0
@@ -20126,7 +20127,7 @@ ParticleSystemRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -889001435
-  m_SortingLayer: 5
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_RenderMode: 1
   m_MeshDistribution: 0
@@ -25491,7 +25492,7 @@ ParticleSystemRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -1361175411
-  m_SortingLayer: 10
+  m_SortingLayer: 7
   m_SortingOrder: 1
   m_RenderMode: 1
   m_MeshDistribution: 0
@@ -30303,7 +30304,7 @@ ParticleSystemRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -889001435
-  m_SortingLayer: 5
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_RenderMode: 1
   m_MeshDistribution: 0
@@ -30372,7 +30373,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!95 &7370796674703304439
 Animator:
-  serializedVersion: 4
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -30389,7 +30390,8 @@ Animator:
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &4269918510470339798
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30404,6 +30406,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   parent: {fileID: 7399314385900516870}
   line: {fileID: 1296506458970704060}
+  verticalIndicator: 0
+  disableTween: 0
 --- !u!1 &6608905009359011212
 GameObject:
   m_ObjectHideFlags: 0
@@ -35182,7 +35186,7 @@ ParticleSystemRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -1361175411
-  m_SortingLayer: 10
+  m_SortingLayer: 7
   m_SortingOrder: 0
   m_RenderMode: 0
   m_MeshDistribution: 0
@@ -40020,7 +40024,7 @@ ParticleSystemRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -1361175411
-  m_SortingLayer: 10
+  m_SortingLayer: 7
   m_SortingOrder: 0
   m_RenderMode: 0
   m_MeshDistribution: 0
@@ -40504,7 +40508,7 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
 --- !u!95 &6940406606306899053
 Animator:
-  serializedVersion: 4
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -40521,7 +40525,8 @@ Animator:
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!4 &3499310461445775186 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6036466930416769742, guid: 999506de686bdf84284c2b8fb4df6fc9, type: 3}
@@ -40591,6 +40596,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
+      propertyPath: noLife
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
       propertyPath: bulletLife
       value: 9999
       objectReference: {fileID: 0}
@@ -40601,6 +40610,10 @@ PrefabInstance:
     - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
       propertyPath: bulletMoveCtrl
       value: 7325098455527063557
+      objectReference: {fileID: 0}
+    - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
+      propertyPath: cannotBeDestroy
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
       propertyPath: isDamageOverTime
@@ -40623,8 +40636,16 @@ PrefabInstance:
       value: Assembly-CSharp SpaceShip.Core.SimpleSelectTarget
       objectReference: {fileID: 0}
     - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
+      propertyPath: managedReferences[7325098455527063557].bullet
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
       propertyPath: managedReferences[7325098455527063557].easeMove
       value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
+      propertyPath: managedReferences[7325098455527063557].isLookAt
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
       propertyPath: managedReferences[7325098455527063557].findTarget
@@ -40639,6 +40660,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
+      propertyPath: managedReferences[7325098455527063557].delayMoveTarget
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
       propertyPath: managedReferences[7325098455527063557].endMoveRotation.x
       value: 0
       objectReference: {fileID: 0}
@@ -40649,6 +40674,10 @@ PrefabInstance:
     - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
       propertyPath: managedReferences[7325098455527063557].endMoveRotation.z
       value: 35
+      objectReference: {fileID: 0}
+    - target: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
+      propertyPath: managedReferences[7325098455527063557].useShotFindTarget
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8086005036415801961, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
       propertyPath: m_Name
@@ -40675,6 +40704,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   statSettings: {fileID: 0}
+  raiseEventEndLife: 1
   alignment:
     unityObjectReference: {fileID: 0}
   statModifiers:
@@ -40697,6 +40727,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   fbStartTravel: {fileID: 8433777363480770441}
+  fbMoveBegin: {fileID: 0}
   fbArrived: {fileID: 7258089526156636678}
   fbOnDeath: {fileID: 0}
   fbOnAttack: {fileID: 0}

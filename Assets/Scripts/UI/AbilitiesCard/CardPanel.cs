@@ -363,9 +363,10 @@ public class CardPanel : PopupBase
 
         }
     }
-    private void OnClickContinueBtn()
+    public void OnClickContinueBtn()
     {
         if (canClickContinueButton == false) return;
+        continueBtn.gameObject.SetActive(false);
         canClickContinueButton = false;
         for (int i=0;i < numberAbilitySelect;i++)
         {

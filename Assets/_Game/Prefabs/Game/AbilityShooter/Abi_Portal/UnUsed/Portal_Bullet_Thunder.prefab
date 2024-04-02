@@ -233,6 +233,9 @@ MonoBehaviour:
   duration: 0.37
   _BetweenDelay: 0.05
   delayImpact: 0.1
+  refreshOnTargetDeath: 0
+  thunderFxCtrls: []
+  bullets: []
   prefabThunderFx: {fileID: 176202, guid: 12321b8229b937d4a8ab1717aa2c7607, type: 3}
   prefabThunderFx2: {fileID: 0}
   particle: {fileID: 0}
@@ -369,6 +372,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bullet: {fileID: 0}
+  damageAgent: {fileID: 0}
 --- !u!1 &3061076124156482869
 GameObject:
   m_ObjectHideFlags: 0
@@ -550,6 +554,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bullet: {fileID: 3667062811638195753}
+  damageAgent: {fileID: 0}
 --- !u!1 &6174329647958049635
 GameObject:
   m_ObjectHideFlags: 0
@@ -673,11 +678,15 @@ MonoBehaviour:
   bulletAlignShot: 1
   conditionShot:
     rid: -2
+  OnShotBullet:
+    m_PersistentCalls:
+      m_Calls: []
   shotBulletCtrl:
     rid: -2
-  _Angle: 180
   _BetweenDelay: 0.1
   delayFinishShot: 5
+  bulletMoveCtrl:
+    rid: -2
   bulletBehavior:
     rid: -2
   references:
@@ -722,7 +731,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3897267564804942183}
-  - component: {fileID: 4375761081729616651}
+  - component: {fileID: 2673120970284936257}
   m_Layer: 0
   m_Name: Shot
   m_TagString: Untagged
@@ -747,7 +756,7 @@ Transform:
   m_Father: {fileID: 7399314385900516870}
   m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &4375761081729616651
+--- !u!114 &2673120970284936257
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -756,11 +765,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 6214438718000251160}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cbcccadee068505d0f38df8aa4496e02, type: 3}
+  m_Script: {fileID: 11500000, guid: e76256e6908e5ba43b7f43d99de8c6dc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   findTargetShot:
     rid: -2
+  statSpeedDepend: 36
   _AxisMove: 0
   _StartOnAwake: 0
   _StartOnAwakeDelay: 1
@@ -1094,7 +1104,7 @@ MeshRenderer:
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!95 &8449940982647488088
 Animator:
-  serializedVersion: 4
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -1111,7 +1121,8 @@ Animator:
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &1679247151171924864
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1385,7 +1396,7 @@ MonoBehaviour:
         PlayEvents:
           m_PersistentCalls:
             m_Calls:
-            - m_Target: {fileID: 4375761081729616651}
+            - m_Target: {fileID: 2673120970284936257}
               m_TargetAssemblyTypeName: UbhShotCtrl, Assembly-CSharp
               m_MethodName: DoShot
               m_Mode: 1
@@ -1637,6 +1648,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   fbStartTravel: {fileID: 8433777363480770441}
+  fbMoveBegin: {fileID: 0}
   fbArrived: {fileID: 0}
   fbOnDeath: {fileID: 0}
   fbOnAttack: {fileID: 0}

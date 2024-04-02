@@ -370,7 +370,10 @@ public class CardItem : MonoBehaviour
             selectCard = _item
         });
 
-
+        if(cardPanel != null && cardPanel.numberAbilitySelect==2)
+        {
+            cardPanel.OnClickContinueBtn();
+        }    
     }
 
    

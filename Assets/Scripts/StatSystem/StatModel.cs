@@ -30,6 +30,7 @@ public enum StatType
     hp = 29,
     maxHp = 30,
     atkSpeed = 35,
+    cooldownSkill = 36,
     moveSpeed = 40,
     dodge = 50,
     criticalRate = 60,

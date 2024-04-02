@@ -6,6 +6,8 @@ using Sirenix.OdinInspector;
 using SpaceShip.SO_Data;
 using SpaceShip.Core;
 using ScriptableObjectArchitecture;
+using com.ootii.Messages;
+using JetBrains.Annotations;
 
 public enum AbilityPiority
 {
@@ -47,6 +49,7 @@ public class AbilityItem : BaseGameData, ICardData
     [BoxGroup("Config")] public AbilityPiority piority;
     [BoxGroup("Config")] public string tag;
     [BoxGroup("Config")] public AbilityTags abilityTag;
+    [BoxGroup("Config")] public AbilityType abilityType;
     [BoxGroup("Config")] public string nameCodeI2;
     [BoxGroup("Config")] public PlaneAttackPartern atkPartern;
 
@@ -56,6 +59,8 @@ public class AbilityItem : BaseGameData, ICardData
     public string upgrade = "";
 
     public List<AbilityUpgradeConfig> abilityUpgradeConfigs;
+    [SerializeReference]
+    public IAbilityEffect abilityEffect;
     public bool acquired;
 
     public int GetUpgradeLevel()
@@ -217,7 +222,14 @@ public enum AbilityTags
     Shooter,
     Passive
 }
-
+public enum AbilityType
+{
+    None,
+    Attack,
+    Passive,
+    Special,
+    MotherShip
+}
 public enum PlaneAttackPartern
 {
     undefined,
@@ -311,4 +323,68 @@ public class ReDropCounter
 {
     public bool allowCount;
     public int count;
+}
+
+public interface IAbilityEffect
+{
+    public void ActiveEffect(Manager manager);
+}
+
+[System.Serializable]
+public class ShieldEffect : IAbilityEffect
+{
+    public float timeCoolDown = 6f;
+    public float percentReduce = 0.1f;
+
+    public void ActiveEffect(Manager manager)
+    {
+        if(manager.firstAbiShield)
+        {
+            manager.firstAbiShield = false;
+            //cho abilityShield hoat dong
+        }   
+        else
+        {
+            manager.rateShield -= percentReduce;
+        }    
+    }
+}
+
+
+[System.Serializable]
+public class IncreaseEXPgainEffect : IAbilityEffect
+{
+    public float rateIncreaseFirst = 0.5f;
+    public float rateIncreaseSubsequent = 0.1f;
+    public void ActiveEffect(Manager manager)
+    {
+        if(manager.firstAbiIncreaseEXPgain)
+        {
+            manager.firstAbiIncreaseEXPgain = false;
+            manager.rateExp += rateIncreaseFirst;
+        }    
+        else
+        {
+            manager.rateExp += rateIncreaseSubsequent;
+        }
+    }
+}
+
+[System.Serializable]
+public class IncreasegoldgainEffect : IAbilityEffect
+{
+    public float rateIncreaseFirst = 0.5f;
+    public float rateIncreaseSubsequent = 0.1f;
+    public void ActiveEffect(Manager manager)
+    {
+        if(manager.firstAbiIncreaseGoldgain)
+        {
+            manager.firstAbiIncreaseGoldgain = false;
+            manager.rateGold += rateIncreaseFirst;   
+        }
+        else
+        {
+            manager.rateGold += rateIncreaseSubsequent;
+        }
+    }
 }
