@@ -14,6 +14,7 @@ public class ActionChangePhase : Action
 
     public PhaseName startPhase;
     public float timeScale = 1;
+    public bool skipAnim;
     public SharedBool canMove;
     public SharedInt phaseId;
     public SharedBool phaseChanging;
@@ -28,6 +29,13 @@ public class ActionChangePhase : Action
     public override void OnStart()
     {
         phaseChanging.SetValue(true);
+        var nextPhaseId = (int)phaseId.GetValue() + 1;
+        phaseId.SetValue(nextPhaseId);
+        if(skipAnim)
+        {
+            isAnimFinish = true;
+            return;
+        }
         animState = skeletonAnimation.AnimationState;
         var animName = "Level_Up";
         var listAnimations = skeletonAnimation.skeleton.Data.Animations;
@@ -40,8 +48,7 @@ public class ActionChangePhase : Action
         }
         var actionTrack = animState.SetAnimation(0, animName, false);
         actionTrack.TimeScale = timeScale;
-        startPhase += 1;
-        phaseId.SetValue((int)phaseId.GetValue() + 1);
+        
         Debug.Log($"Idle_{(int)phaseId.GetValue()}1");
         animState.AddAnimation(0, $"Idle_{(int)phaseId.GetValue()}1", true, 0);
         actionTrack.End += delegate (TrackEntry trackEntry) {
