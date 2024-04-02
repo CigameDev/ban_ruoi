@@ -29,7 +29,6 @@ public class MotherShipPanel : PopupBase
     }
     public void Hide()
     {
-        Manager.Instance.ClearAbilitiesList();
         gameObject.SetActive(false);
     }
 

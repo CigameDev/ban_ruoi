@@ -8,5 +8,6 @@ public class DropItemPowerUp : MonoBehaviour, IDropItemBehaviour
     public void ApplyItem(EffectDropItem dropItem, CharacterStatComponent target)
     {
         Manager.Instance.PowerUpAtkPartern(dropItem.abilityId);
+        Debug.Log($"dropItem.dropItemConfig.item.name {dropItem.dropItemConfig.item.Name}");
     }
 }

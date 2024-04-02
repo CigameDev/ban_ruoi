@@ -22,6 +22,7 @@ public class ActionMoveToward : Action
     public int moveToCol = -1;
     public int moveToRow = -1;
     public bool ToGridCenter;
+    public float stopOffset;
 
     [Header("To Player Pos")]
     public bool toPlayerLastPos;
@@ -97,7 +98,7 @@ public class ActionMoveToward : Action
         var targetPos = toPoint;
         var step = moveSpeed * Time.deltaTime;
         transform.position = Vector3.MoveTowards(transform.position, targetPos, step);
-        if (moveDuration < 0 && transform.position == targetPos)
+        if (moveDuration < 0 && Vector3.Distance(transform.position, targetPos) <= stopOffset)
         {
             finishMoved = true;
         }

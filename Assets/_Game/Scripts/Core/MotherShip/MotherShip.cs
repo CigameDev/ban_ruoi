@@ -66,7 +66,7 @@ namespace SpaceShip.Core
         private void MoveIn()
         {
             ren.sortingOrder = 1;
-            Invoke(nameof(ReduceOrderInlayer), 5f);
+            Invoke(nameof(ReduceOrderInlayer), 3f);
             skeState.ClearTrack(0);
             var trackEntry = skeState.SetAnimation(0, moveIn, false);
             trackEntry.Complete += MoveIn_Complete;
