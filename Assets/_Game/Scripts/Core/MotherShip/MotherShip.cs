@@ -111,8 +111,12 @@ namespace SpaceShip.Core
             plane.ChangeExhaust(2,2f);
             plane.ShowHealthbar(true);
 
-            DataPlayer.alldata.firstTimeMotherSip = false;
-            DataPlayer.SaveData();
+            if(DataPlayer.alldata.firstTimeMotherSip)
+            {
+                DataPlayer.alldata.firstTimeMotherSip = false;
+                DataPlayer.SaveData();
+            }    
+            
         }
 
         private void PlaneMoveToLandingPoint()

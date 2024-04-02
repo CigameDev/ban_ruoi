@@ -1066,8 +1066,6 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
         shield.SetActive(false);
     }
 
-    private float timeCooldownShield = 6f;
-   
     private Coroutine shieldCoroutine;
 
     private IEnumerator IEShield()
