@@ -231,8 +231,6 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
 
     private void Update()
     {
-        WorkingShield();
-
         if (isCountDown)
         {
             //UIManager.Instance.ActiveCountDownItem(1f - (Time.time - startTime) / timeItemActive);
@@ -997,47 +995,66 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
         return characterStats;
     }
 
+    private float timeScaleMotherShip = 1f;
     public void SetAnimUpgrade()
     {
+        if(DataPlayer.alldata.firstTimeMotherSip)
+        {
+            timeScaleMotherShip = 1f;
+        }  
+        else
+        {
+            timeScaleMotherShip = GameConst.TIMESCALE_MOTHERSHIP_FAST;
+        }    
         animState.ClearTrack(0);
         var trackEntry = animState.SetAnimation(0, upgrade, false);
+        trackEntry.TimeScale = timeScaleMotherShip;    
         trackEntry = animState.AddAnimation(0, idle, true, 0);
+        trackEntry.TimeScale = 1f;
     }    
 
     private void EnableShield()
     {
-        immortalManager.notHit = true;
+        immortalManager.shield = true;
         shield.SetActive(true);
     }    
     private void DisableShield()
     {
-        immortalManager.notHit = false;
+        immortalManager.shield = false;
         shield.SetActive(false);
     }
 
-    private float timeCooldownShield = 0f;
-    private float timeActiveShield = 3f;
-    private void WorkingShield()
-    {
-        if (Manager.Instance.firstAbiShield == true) return;//chua tung kich hoat shield
-        timeCooldownShield += Time.deltaTime;
-        if(timeCooldownShield >=5f)
-        {
-            timeActiveShield = 0f;
-
-        }    
-
-    }    
+    private float timeCooldownShield = 6f;
+   
+    private Coroutine shieldCoroutine;
 
     private IEnumerator IEShield()
     {
-        EnableShield();
-        yield return new WaitForSeconds(3f);
-        DisableShield();
-        yield return new WaitForSeconds(5f);
+        yield return new WaitForSeconds(1f);
 
+        while (true)
+        {
+            EnableShield();
+            yield return new WaitForSeconds(Manager.Instance.timeActiveShield);
+            DisableShield();
+            yield return new WaitForSeconds(Manager.Instance.timeCooldownShield);
+        }
     }    
 
+    public void StopShield()
+    {
+        if(shieldCoroutine != null)
+        {
+            StopCoroutine(shieldCoroutine);
+            shieldCoroutine = null;
+        }    
+    }    
+    public void StartShield()
+    {
+        if (Manager.Instance.firstAbiShield == true) return;
+        StopShield();
+        shieldCoroutine = StartCoroutine(IEShield());
+    }    
 }
 
 [System.Serializable]

@@ -333,6 +333,7 @@ public interface IAbilityEffect
 [System.Serializable]
 public class ShieldEffect : IAbilityEffect
 {
+    public float timeActive = 5f;
     public float timeCoolDown = 6f;
     public float percentReduce = 0.1f;
 
@@ -346,7 +347,9 @@ public class ShieldEffect : IAbilityEffect
         else
         {
             manager.rateShield -= percentReduce;
-        }    
+        }
+        Manager.Instance.timeCooldownShield = timeCoolDown * Manager.Instance.rateShield;
+        Manager.Instance.timeActiveShield = timeActive;
     }
 }
 
