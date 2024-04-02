@@ -12,6 +12,7 @@ public class IconMoveToPlane : MonoBehaviour
     private RectTransform rectTransform;
 
     [SerializeField] Image icon;
+    [SerializeField] int id;
 
     private void Awake()
     {
@@ -38,7 +39,11 @@ public class IconMoveToPlane : MonoBehaviour
     {
         this.gameObject.SetActive(false);
 
-        VfxManager.instance.SpawnAbilityVfx(UIManager.Instance.player.GetPlanePosition());
+        if(id ==0)
+        {
+            //VfxManager.instance.SpawnPowerUpVfx(UIManager.Instance.player.GetPlanePosition());
+            VfxManager.instance.SpawnPowerUpVfxTf(UIManager.Instance.player.transform);
+        }
     }
 
     public void SetPosition(Vector3 pos)

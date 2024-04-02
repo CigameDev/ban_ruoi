@@ -113,16 +113,18 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
 
     public float outputDamage;
 
-    [Header("Anim")] public SkeletonAnimation animController;
 
 
 
 	[Header("Character Stats")]
 	public CharacterStatComponent characterStats;
 
-	public HealthManager healthManager;
+    #region Component
+    public HealthManager healthManager;
+    public ImmortalManager immortalManager;
+	public HPPlaneManager hPPlaneManager;
+    #endregion
 
-    private Spine.AnimationState animState;
 
     private float height;
 
@@ -135,13 +137,19 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
     private float crashDamage;
 	private bool _isLoadSettingsDone;
 	
-	public HPPlaneManager hPPlaneManager;
 
 	private Action actionPlaneDie;
 
     [SerializeField] private GameObject exhaust;
+
+    #region Anim
     [SpineAnimation] public string idle;
     [SpineAnimation] public string upgrade;
+    [Header("Anim")] public SkeletonAnimation animController;
+    private Spine.AnimationState animState;
+    #endregion
+
+
 
     public static PlaneController Instance
 	{
@@ -171,7 +179,7 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
 		healthManager.Init(characterStats);
 
     }
-
+   
     public void UpdatePlayZone()
     {
 		Vector3 vector = Camera.main.ScreenToWorldPoint(new Vector3(Screen.height, 0f, 0f));
@@ -643,7 +651,6 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
 
     public void OnHited(DamageCalculator.DamageResult damageResult)
     {
-        // Debug.Log($"hit {damageResult.damageAmount}");
         if (!isShield)
 		{
 			anim.SetTrigger("isDamage");
@@ -1031,14 +1038,65 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
         return characterStats;
     }
 
+    private float timeScaleMotherShip = 1f;
     public void SetAnimUpgrade()
     {
+        if(DataPlayer.alldata.firstTimeMotherSip)
+        {
+            timeScaleMotherShip = 1f;
+        }  
+        else
+        {
+            timeScaleMotherShip = GameConst.TIMESCALE_MOTHERSHIP_FAST;
+        }    
         animState.ClearTrack(0);
         var trackEntry = animState.SetAnimation(0, upgrade, false);
+        trackEntry.TimeScale = timeScaleMotherShip;    
         trackEntry = animState.AddAnimation(0, idle, true, 0);
+    }    
+
+    private void EnableShield()
+    {
+        immortalManager.shield = true;
+        shield.SetActive(true);
+    }    
+    private void DisableShield()
+    {
+        immortalManager.shield = false;
+        shield.SetActive(false);
     }
 
-    
+    private float timeCooldownShield = 6f;
+   
+    private Coroutine shieldCoroutine;
+
+    private IEnumerator IEShield()
+    {
+        yield return new WaitForSeconds(1f);
+
+        while (true)
+        {
+            EnableShield();
+            yield return new WaitForSeconds(Manager.Instance.timeActiveShield);
+            DisableShield();
+            yield return new WaitForSeconds(Manager.Instance.timeCooldownShield);
+        }
+    }    
+
+    public void StopShield()
+    {
+        if(shieldCoroutine != null)
+        {
+            StopCoroutine(shieldCoroutine);
+            shieldCoroutine = null;
+        }    
+    }    
+    public void StartShield()
+    {
+        if (Manager.Instance.firstAbiShield == true) return;
+        StopShield();
+        shieldCoroutine = StartCoroutine(IEShield());
+    }    
 }
 
 [System.Serializable]

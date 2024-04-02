@@ -79,11 +79,11 @@ public class HealthManager : MonoBehaviour
 	{
 		if(immortalManager != null)
 		{
-			if(immortalManager.notHit)
+			if(immortalManager.notHit || immortalManager.shield)
 			{
 				return;
 			}	
-			else
+			else if(immortalManager.notHit == false)
 			{
 				immortalManager.TriggerCountDownNotHit();
 				if(flickerManager != null)

@@ -27,6 +27,8 @@ namespace SpaceShip.Core
         [SpineAnimation] public string upgradePlane;
         
         [SerializeField] Transform aircraftTransform;
+
+        private float _timeScale =1f;
         private void Start()
         {
             MessageDispatcher.AddListener(EventsMessages.PLAY_WAVE_MOTHRERSHIP, OnWaveMotherShip);
@@ -45,6 +47,14 @@ namespace SpaceShip.Core
 
             startPosition = transform.position;
 
+            if(DataPlayer.alldata.firstTimeMotherSip == true)
+            {
+                _timeScale = 1f;
+            }    
+            else
+            {
+                _timeScale = GameConst.TIMESCALE_MOTHERSHIP_FAST;
+            }    
         }
 
         private void OnMoveOut(IMessage rMessage)
@@ -66,9 +76,10 @@ namespace SpaceShip.Core
         private void MoveIn()
         {
             ren.sortingOrder = 1;
-            Invoke(nameof(ReduceOrderInlayer), 3f);
+            Invoke(nameof(ReduceOrderInlayer), 3f/_timeScale);
             skeState.ClearTrack(0);
             var trackEntry = skeState.SetAnimation(0, moveIn, false);
+            trackEntry.TimeScale = _timeScale;
             trackEntry.Complete += MoveIn_Complete;
         }
 
@@ -82,7 +93,9 @@ namespace SpaceShip.Core
             playerTransform.parent = null;
             skeState.ClearTrack(0);
             var trackEntry = skeState.SetAnimation(0, upgradePlane, false);
+            trackEntry.TimeScale = _timeScale;
             trackEntry = skeState.AddAnimation(0,moveOut, false,0);
+            trackEntry.TimeScale = _timeScale;
             plane.SetAnimUpgrade();
 
             trackEntry.Complete += MoveOut_Complete;
@@ -97,7 +110,9 @@ namespace SpaceShip.Core
             plane.ShowExhaust(true);
             plane.ChangeExhaust(2,2f);
             plane.ShowHealthbar(true);
-            // plane.SetShoot(true);
+
+            DataPlayer.alldata.firstTimeMotherSip = false;
+            DataPlayer.SaveData();
         }
 
         private void PlaneMoveToLandingPoint()
@@ -110,7 +125,9 @@ namespace SpaceShip.Core
             Vector3 target = rotation * offset;
 
             plane.ChangeExhaust(0.3f,2f);
-            playerTransform.DOLocalMove(target, 2f).SetEase(Ease.InOutSine).OnComplete(() =>
+
+            playerTransform.DOLocalMove(target, 2f/_timeScale).SetEase(Ease.InOutSine).OnComplete(() =>
+
             {
                 Invoke(nameof(MoveIn), 0.5f);
                 plane.ShowExhaust(false);

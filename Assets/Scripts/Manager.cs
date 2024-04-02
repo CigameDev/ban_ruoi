@@ -113,7 +113,10 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
     public float rateGold { get;set; } = 1f;
     public bool firstAbiIncreaseGoldgain { get; set; } = true;
     public float rateShield {  get; set; } = 1f;
+    public float timeActiveShield { get; set; } = 5f;
+    public float timeCooldownShield { get; set; } = 6f;
     public bool firstAbiShield {  get; set; } = true;
+
     #endregion
 
     private void Awake()
@@ -210,6 +213,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
             case GameState.WaveStart:
                 Debug.Log("bat dau wave");
                 UIManager.Instance.SetPlayerControll(true);
+                PlaneController.Instance.StartShield();
 
                 break;
 
@@ -225,6 +229,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
                 Debug.Log("Start Play");
                 UIManager.Instance.SetPlayerControll(true);
                 PlaneController.Instance.SetShoot(true);
+                PlaneController.Instance.StartShield();
 
 
                 break;
@@ -233,7 +238,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
                 //animate mother ship support
                 UIManager.Instance.SetPlayerControll(false);
                 MessageDispatcher.SendMessage(EventsMessages.PLAY_WAVE_MOTHRERSHIP, 1f);
-
+                PlaneController.Instance.StopShield();
                 Debug.Log("Chuyen sang mother ship");
 
                 break;

@@ -46,8 +46,6 @@ public class MotherShipItem : MonoBehaviour
         {
             selectCard = _item
         });
-         
-
     }
 
     public void UpdateUI(ICardData item)

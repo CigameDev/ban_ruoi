@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public class VfxManager : MonoBehaviour
 {
@@ -37,7 +38,6 @@ public class VfxManager : MonoBehaviour
         var spawnPos = position + new Vector2(0f, -0.05f);
         abilityVfx.Spawn(objectPool, spawnPos);
     }    
-
 
     public void SpawnExplosionBulletPlayer(Vector2 position)
     {
@@ -88,4 +88,15 @@ public class VfxManager : MonoBehaviour
         }    
         powerupVfx.Spawn(objectPool, position);
     }    
+
+    public void SpawnPowerUpVfxTf(Transform tf)
+    {
+        if (powerupVfx == null)
+        {
+            Debug.LogError("PowerUpVfx null ");
+            return;
+        }
+        var vfx = powerupVfx.Spawn(tf);
+        vfx.transform.localPosition = Vector3.zero;
+    }
 }
