@@ -2,6 +2,9 @@ using Sirenix.OdinInspector;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using MoreMountains.Feedbacks;
+using MoreMountains.Tools;
+using UnityEditor;
 using UnityEngine;
 
 namespace SpaceShip.Core
@@ -24,6 +27,7 @@ namespace SpaceShip.Core
         public void ApplyEffectBehaviour(CharacterStatComponent source, CharacterStatComponent target);
 
         public void ApplyEffectData(CharacterStatComponent target);
+        void OnDisabled();
     }
  
     public abstract class EffectController<T> : IEffectController where T : IEffectController,new()
@@ -47,6 +51,11 @@ namespace SpaceShip.Core
 
         public virtual void ApplyEffectBehaviour(CharacterStatComponent source, CharacterStatComponent target) { }
         public virtual void ApplyEffectData(CharacterStatComponent target) { }
+
+        public virtual void OnDisabled()
+        {
+            
+        }
     }
 
     [System.Serializable]
@@ -193,4 +202,59 @@ namespace SpaceShip.Core
 #endif
     }
 
+    [System.Serializable]
+    public class EffectHpRecover : EffectController<EffectHpRecover>
+    {
+        public float startAmount = 5f;
+        public float increaseAmount = 0.5f;
+        [SerializeReference]
+        public MMF_Feedback feedback;
+        private int level;
+        private GameObject effectFeedback;
+
+        private MMF_Player _fbEffect;
+        public override void InitEffect(ReceiveEffect receiveEffect, EffectItem effectItem)
+        {
+            base.InitEffect(receiveEffect, effectItem);
+            level = 1;
+            GameObject newGO = new GameObject(GetType().Name);
+            newGO.transform.parent = receiveEffect.transform;
+            newGO.transform.localPosition = Vector3.zero;
+            newGO.transform.localRotation=Quaternion.identity;
+            _fbEffect = newGO.AddComponent<MMF_Player>();
+            _fbEffect.FeedbacksList.Add(feedback);
+            GameDatabase.Instance.gameStateVariable.AddListener(OnGameStateChanged);
+        }
+
+        public override void OnDisabled()
+        {
+            GameDatabase.Instance.gameStateVariable.RemoveListener(OnGameStateChanged);
+            base.OnDisabled();
+        }
+
+        private void OnGameStateChanged()
+        {
+            if (GameDatabase.Instance.gameStateVariable.GetCurrentState() == GameState.WaveEnd)
+            {
+                var hpManager = PlaneController.Instance.GetComponent<HealthManager>();
+                hpManager.ChangeHp(hpManager.MaxHp * (startAmount + level * increaseAmount )/100f);
+                _fbEffect.PlayFeedbacks();
+            }
+        }
+
+        public override bool DoStack(EffectInstance effectInstance)
+        {
+            level++;
+            return true;
+        }
+
+        public override IEffectController Clone()
+        {
+            var clone = (EffectHpRecover)base.Clone();
+            clone.startAmount = startAmount;
+            clone.increaseAmount = increaseAmount;
+            clone.feedback = (MMF_Feedback)Sirenix.Serialization.SerializationUtility.CreateCopy(feedback) ;
+            return clone;
+        }
+    }
 }

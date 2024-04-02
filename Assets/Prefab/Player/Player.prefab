@@ -682,6 +682,7 @@ GameObject:
   - component: {fileID: 4199826283037681492}
   - component: {fileID: 4110465516317062921}
   - component: {fileID: 6816012791694830606}
+  - component: {fileID: 7544641247426766990}
   m_Layer: 15
   m_Name: Player
   m_TagString: Player
@@ -768,7 +769,6 @@ MonoBehaviour:
   crossingPartern: {fileID: 5981099520472131998, guid: e09b0f63465e29b47846b7143e405f50, type: 3}
   atkParternController: {fileID: 0}
   outputDamage: 0
-  animController: {fileID: 1582851202689393922}
   characterStats: {fileID: 949829614435294211}
   healthManager: {fileID: 949829614435294212}
   immortalManager: {fileID: 4021210678067736415}
@@ -776,6 +776,7 @@ MonoBehaviour:
   exhaust: {fileID: 949829679111462356}
   idle: idle
   upgrade: Upgrader_All
+  animController: {fileID: 1582851202689393922}
   basicShootHolder: {fileID: 1508225839574340112}
   abilityShooterControllers: []
   abilitiesHolder: {fileID: 426211210833936465}
@@ -932,6 +933,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   countDownNotHit: 1
   notHit: 0
+  shield: 0
 --- !u!114 &4199826283037681492
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -977,6 +979,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   gameObjectAddress: {fileID: 11400000, guid: 6313137d609329948b04c663d48af1fb, type: 2}
+--- !u!114 &7544641247426766990
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 949829679111462360}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d0ec2b312d49e1408aaaa188b926994, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  excludeEffects: 
+  effectInstances: []
+  target: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &949829679111462361
 GameObject:
   m_ObjectHideFlags: 0
