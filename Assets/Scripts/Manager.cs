@@ -219,6 +219,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
 
             case GameState.PrePlay:
                 Debug.Log("prePlay");
+                //animate plane intro
                 UIManager.Instance.SetPlayerControll(false);
                 PlaneController.Instance.SetShoot(false);
                 break;
@@ -234,6 +235,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
                 break;
 
             case GameState.Mothership:
+                //animate mother ship support
                 UIManager.Instance.SetPlayerControll(false);
                 MessageDispatcher.SendMessage(EventsMessages.PLAY_WAVE_MOTHRERSHIP, 1f);
                 PlaneController.Instance.StopShield();

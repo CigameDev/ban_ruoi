@@ -39,7 +39,7 @@ namespace SpaceShip.SO_Data
         #region runtime field
 
         [HideInInspector] public int idAbility;
-        private GameObject _owner;
+        private IAbilityOwner _owner;
         private GameObject _abilityGO;
         private AbilityShooterRuntimeController _runtimeController;
         public AbilityShooterRuntimeController RuntimeController => _runtimeController;
@@ -76,13 +76,13 @@ namespace SpaceShip.SO_Data
             }
         }
 
-        public void Init(GameObject owner)
+        public void Init(IAbilityOwner owner)
         {
             this._owner = owner;
-            _abilityGO = Object.Instantiate(prefabAbility, this._owner.transform);
+            _abilityGO = Object.Instantiate(prefabAbility, this._owner.GetTransformHolder());
             _runtimeController = _abilityGO.GetComponent<AbilityShooterRuntimeController>();
             _runtimeController.AbilityShooterController = this;
-            _runtimeController.Init(_owner);
+            _runtimeController.Init(owner);
             foreach (var u in defaultUpgrades)
             {
                 var newUpgradeController = u.Clone();
@@ -143,5 +143,11 @@ namespace SpaceShip.SO_Data
             return abilityUpgradeConfigs.SelectMany(x => x.abilityUpgradeOptions)
                 .FirstOrDefault(x => x.id == upgradeId);
         }
+    }
+
+    public interface IAbilityOwner
+    {
+        Transform GetTransformHolder();
+        CharacterStatComponent GetCharacterStats();
     }
 }

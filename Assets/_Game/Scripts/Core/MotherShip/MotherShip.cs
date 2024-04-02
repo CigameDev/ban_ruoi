@@ -108,8 +108,8 @@ namespace SpaceShip.Core
             MessageDispatcher.SendMessage(this, EventsMessages.PLAY_WAVE_START, true, 2f);
             GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.WaveStart);
             plane.ShowExhaust(true);
+            plane.ChangeExhaust(2,2f);
             plane.ShowHealthbar(true);
-            plane.SetShoot(true);
 
             DataPlayer.alldata.firstTimeMotherSip = false;
             DataPlayer.SaveData();
@@ -118,21 +118,21 @@ namespace SpaceShip.Core
         private void PlaneMoveToLandingPoint()
         {
 
-            MMEventManager.TriggerEvent(new CommandAbilityAction() { active = false });//tat effect ability
-            UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseAll();
-
 
             Vector3 offset = new Vector3(0, -0.69f, 0f); //hard code :((
             playerTransform.parent = aircraftTransform;
             Quaternion rotation = aircraftTransform.localRotation;// (0,-0.69f,0) => (0.69f,0,0)
             Vector3 target = rotation * offset;
 
+            plane.ChangeExhaust(0.3f,2f);
+
             playerTransform.DOLocalMove(target, 2f/_timeScale).SetEase(Ease.InOutSine).OnComplete(() =>
+
             {
                 Invoke(nameof(MoveIn), 0.5f);
                 plane.ShowExhaust(false);
                 plane.ShowHealthbar(false);
-                plane.SetShoot(false);
+                // plane.SetShoot(false);
             });
         }    
 
