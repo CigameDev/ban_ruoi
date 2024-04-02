@@ -38,7 +38,6 @@ public class VfxManager : MonoBehaviour
         abilityVfx.Spawn(objectPool, spawnPos);
     }    
 
-
     public void SpawnExplosionBulletPlayer(Vector2 position)
     {
         explosionBulletPlayerVfx.Spawn(objectPool, position);

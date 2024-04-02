@@ -112,16 +112,18 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
 
     public float outputDamage;
 
-    [Header("Anim")] public SkeletonAnimation animController;
 
 
 
 	[Header("Character Stats")]
 	public CharacterStatComponent characterStats;
 
-	public HealthManager healthManager;
+    #region Component
+    public HealthManager healthManager;
+    public ImmortalManager immortalManager;
+	public HPPlaneManager hPPlaneManager;
+    #endregion
 
-    private Spine.AnimationState animState;
 
     private float height;
 
@@ -134,13 +136,19 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
     private float crashDamage;
 	private bool _isLoadSettingsDone;
 	
-	public HPPlaneManager hPPlaneManager;
 
 	private Action actionPlaneDie;
 
     [SerializeField] private GameObject exhaust;
+
+    #region Anim
     [SpineAnimation] public string idle;
     [SpineAnimation] public string upgrade;
+    [Header("Anim")] public SkeletonAnimation animController;
+    private Spine.AnimationState animState;
+    #endregion
+
+
 
     public static PlaneController Instance
 	{
@@ -169,7 +177,7 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
 		healthManager.Init(characterStats);
 
     }
-
+   
     public void UpdatePlayZone()
     {
 		Vector3 vector = Camera.main.ScreenToWorldPoint(new Vector3(Screen.height, 0f, 0f));
@@ -223,6 +231,8 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
 
     private void Update()
     {
+        WorkingShield();
+
         if (isCountDown)
         {
             //UIManager.Instance.ActiveCountDownItem(1f - (Time.time - startTime) / timeItemActive);
@@ -622,7 +632,6 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
 
     public void OnHited(DamageCalculator.DamageResult damageResult)
     {
-        // Debug.Log($"hit {damageResult.damageAmount}");
         if (!isShield)
 		{
 			anim.SetTrigger("isDamage");
@@ -996,6 +1005,41 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
         var trackEntry = animState.SetAnimation(0, upgrade, false);
         trackEntry = animState.AddAnimation(0, idle, true, 0);
     }    
+
+    private void EnableShield()
+    {
+        immortalManager.notHit = true;
+        shield.SetActive(true);
+    }    
+    private void DisableShield()
+    {
+        immortalManager.notHit = false;
+        shield.SetActive(false);
+    }
+
+    private float timeCooldownShield = 0f;
+    private float timeActiveShield = 3f;
+    private void WorkingShield()
+    {
+        if (Manager.Instance.firstAbiShield == true) return;//chua tung kich hoat shield
+        timeCooldownShield += Time.deltaTime;
+        if(timeCooldownShield >=5f)
+        {
+            timeActiveShield = 0f;
+
+        }    
+
+    }    
+
+    private IEnumerator IEShield()
+    {
+        EnableShield();
+        yield return new WaitForSeconds(3f);
+        DisableShield();
+        yield return new WaitForSeconds(5f);
+
+    }    
+
 }
 
 [System.Serializable]
