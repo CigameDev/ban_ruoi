@@ -303,6 +303,7 @@ namespace MEC
 
         void OnDisable()
         {
+            KillCoroutines();
             if (_instanceID < ActiveInstances.Length)
                 ActiveInstances[_instanceID] = null;
         }
