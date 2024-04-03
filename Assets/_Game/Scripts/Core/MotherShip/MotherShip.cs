@@ -15,6 +15,7 @@ namespace SpaceShip.Core
 	{
         private SkeletonAnimation skeAnim;
         private Spine.AnimationState skeState;
+        private BoneFollower boneFollower;
         private Transform playerTransform;
         private PlaneController plane;
         private Vector3 landingPoint;
@@ -44,6 +45,7 @@ namespace SpaceShip.Core
             playerTransform = UIManager.Instance.player.transform;
 
             plane = playerTransform.GetComponent<PlaneController>();
+            boneFollower = playerTransform.GetComponent<BoneFollower>();
 
             startPosition = transform.position;
 
@@ -90,7 +92,7 @@ namespace SpaceShip.Core
 
         private void MoveOut()
         {
-            playerTransform.parent = null;
+            boneFollower.enabled = false;
             skeState.ClearTrack(0);
             var trackEntry = skeState.SetAnimation(0, upgradePlane, false);
             trackEntry.TimeScale = _timeScale;
@@ -103,7 +105,6 @@ namespace SpaceShip.Core
 
         private void MoveOut_Complete(TrackEntry trackEntry)
         {
-            playerTransform.DOScale(1f, 1f);
             transform.position = startPosition;
             MessageDispatcher.SendMessage(this, EventsMessages.PLAY_WAVE_START, true, 2f);
             GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.WaveStart);
@@ -122,20 +123,15 @@ namespace SpaceShip.Core
         private void PlaneMoveToLandingPoint()
         {
 
+            plane.ChangeExhaust(0.3f, 2f);
 
-            Vector3 offset = new Vector3(0, -0.69f, 0f); //hard code :((
-            playerTransform.parent = aircraftTransform;
-            Quaternion rotation = aircraftTransform.localRotation;// (0,-0.69f,0) => (0.69f,0,0)
-            Vector3 target = rotation * offset;
-
-            plane.ChangeExhaust(0.3f,2f);
-
-            playerTransform.DOLocalMove(target, 2f/_timeScale).SetEase(Ease.InOutSine).OnComplete(() =>
+            playerTransform.DOMove(aircraftTransform.position, 2f / _timeScale).SetEase(Ease.InOutSine).OnComplete(() =>
 
             {
                 Invoke(nameof(MoveIn), 0.5f);
                 plane.ShowExhaust(false);
                 plane.ShowHealthbar(false);
+                boneFollower.enabled = true;
                 // plane.SetShoot(false);
             });
         }    

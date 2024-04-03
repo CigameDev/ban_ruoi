@@ -221,14 +221,14 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
                 Debug.Log("prePlay");
                 //animate plane intro
                 UIManager.Instance.SetPlayerControll(false);
-                PlaneController.Instance.SetShoot(false);
+                //PlaneController.Instance.SetShoot(false);
                 break;
 
             case GameState.StartPlay:
                 //active gun player
                 Debug.Log("Start Play");
                 UIManager.Instance.SetPlayerControll(true);
-                PlaneController.Instance.SetShoot(true);
+                //PlaneController.Instance.SetShoot(true);
                 PlaneController.Instance.StartShield();
 
 
@@ -247,6 +247,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
 
                 break;
             case GameState.GameWin:
+
                 //Not TakeDamage
                 break;
             case GameState.GameLose:
