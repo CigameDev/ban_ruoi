@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor.Hardware;
 using UnityEngine;
 
 namespace SpaceShip.Core
@@ -28,7 +29,6 @@ namespace SpaceShip.Core
         // }
         private void Awake()
         {
-            raiseEventEndLife = false;//component agent depend on characterStat
             var iDamager = GetComponent<IDamager>();
             if (iDamager == null)
             {
@@ -160,17 +160,6 @@ namespace SpaceShip.Core
         }
 
 
-        public Action OnEndLife;
-
-        public void RegisterOnEndLife(Action action)
-        {
-            OnEndLife += action;
-        }
-
-        public void UnRegisterOnEndLife(Action action)
-        {
-            OnEndLife -= action;
-        }
 
         public void RaiseEndLife()
         {

@@ -15,7 +15,7 @@ namespace Game02ToolEditor
         private Maps _maps = null;
         public MapData _mapData { get; private set; }
         public WaveData _waveData { get; private set; }
-        private string file = "map.txt";
+        private string file = "map.json";
 
         public IDataManager dataManager;
 

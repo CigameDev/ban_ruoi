@@ -12,6 +12,31 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 796e9e74eb7ed514ea002c1bae74d8ac, type: 3}
   m_Name: ListAbilities
   m_EditorClassIdentifier: 
+  find: 
+  resultMessage: 
+  editData:
+    id: 0
+    name: 
+    sprite: 
+    imageSprite: {fileID: 0}
+    description: 
+    passiveMatchingWithAttackIds: 
+    requiredId: 
+    limit: 0
+    unlockAt: 0
+    piority: 0
+    tag: 
+    abilityTag: 0
+    abilityType: 0
+    nameCodeI2: 
+    atkPartern: 0
+    abilitiParams: []
+    statModifiers: []
+    upgrade: 
+    abilityUpgradeConfigs: []
+    abilityEffect:
+      rid: 1161227240219869336
+    acquired: 0
   listAbilities:
   - id: 1
     name: Spread Pattern
@@ -33,7 +58,7 @@ MonoBehaviour:
     upgrade: 
     abilityUpgradeConfigs: []
     abilityEffect:
-      rid: -2
+      rid: 1161227240219869338
     acquired: 0
   - id: 2
     name: Focus Pattern
@@ -484,14 +509,14 @@ MonoBehaviour:
     upgrade: 
     abilityUpgradeConfigs: []
     abilityEffect:
-      rid: 1161227240219869218
+      rid: 1161227261837574202
     acquired: 0
   - id: 26
     name: Increase gold gain
     sprite: 
     imageSprite: {fileID: 21300000, guid: 8448ca4bb4921094f82b03a2e181c942, type: 3}
     description: 
-    passiveMatchingWithAttackIds: 
+    passiveMatchingWithAttackIds: 26000000
     requiredId: 
     limit: 0
     unlockAt: 0
@@ -506,14 +531,14 @@ MonoBehaviour:
     upgrade: 
     abilityUpgradeConfigs: []
     abilityEffect:
-      rid: 1161227240219869336
+      rid: 1161227283608895498
     acquired: 0
   - id: 27
     name: Increase EXP gain
     sprite: 
     imageSprite: {fileID: 21300000, guid: 7afe2bbee33f24c409363e8daa97fd77, type: 3}
     description: 
-    passiveMatchingWithAttackIds: 
+    passiveMatchingWithAttackIds: 2b000000
     requiredId: 
     limit: 0
     unlockAt: 0
@@ -528,7 +553,7 @@ MonoBehaviour:
     upgrade: 
     abilityUpgradeConfigs: []
     abilityEffect:
-      rid: 1161227240219869338
+      rid: 1161227283608895499
     acquired: 0
   - id: 30
     name: "Ki\u1EBFm kh\xED"
@@ -969,20 +994,19 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: -2
-      type: {class: , ns: , asm: }
-    - rid: 1161227240219869218
+    - rid: 1161227261837574202
       type: {class: ShieldEffect, ns: , asm: Assembly-CSharp}
       data:
+        timeActive: 5
         timeCoolDown: 6
         percentReduce: 0.1
-    - rid: 1161227240219869336
-      type: {class: IncreasegoldgainEffect, ns: , asm: Assembly-CSharp}
+    - rid: 1161227283608895498
+      type: {class: IncreaseGoldGainEffect, ns: , asm: Assembly-CSharp}
       data:
         rateIncreaseFirst: 0.5
         rateIncreaseSubsequent: 0.1
-    - rid: 1161227240219869338
-      type: {class: IncreaseEXPgainEffect, ns: , asm: Assembly-CSharp}
+    - rid: 1161227283608895499
+      type: {class: IncreaseEXPGainEffect, ns: , asm: Assembly-CSharp}
       data:
         rateIncreaseFirst: 0.5
         rateIncreaseSubsequent: 0.1

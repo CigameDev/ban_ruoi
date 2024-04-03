@@ -22,7 +22,8 @@ namespace Game02ToolEditor
         public void Save<T>(T data)
         {
             string json = JsonUtility.ToJson(data);
-            WriteToFile(file, json);
+            File.WriteAllText(file, json);
+            //WriteToFile(file, json);
         }
 
         public T Load<T>(T model)
@@ -32,8 +33,9 @@ namespace Game02ToolEditor
 #if UNITY_EDITOR
             AssetDatabase.Refresh();
 #endif
-            var filePath = file.Replace(".txt", "");
+            var filePath = file.Replace(".json", "");
             TextAsset jsonFile = Resources.Load<TextAsset>(filePath);
+            Debug.Log(jsonFile);
             JsonUtility.FromJsonOverwrite(jsonFile.text, model);
             return model;
         }

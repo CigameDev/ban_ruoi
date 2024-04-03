@@ -21,7 +21,7 @@ namespace Game02ToolEditor
 
         public Dictionary<string, List<PathData>> pathGroups { get; private set; }
 
-        private string file = "path.txt";
+        private string file = "path.json";
 
         public PathData _path;
 
