@@ -10,7 +10,7 @@ namespace SpaceShip.SO_Data
 	public abstract class DataSO<T> : ScriptableObject
 	{
 		public T data;
-		public string file = "wave.txt";
+		public string file = "wave.json";
 		
 		
 		[Button]

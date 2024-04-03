@@ -18,8 +18,8 @@ namespace SpaceShip.Core
 {
     public class AbilityShooterRuntimeController : MonoBehaviour, IDamager, MMEventListener<SelectCardEventData>,MMEventListener<CommandAbilityAction>
     {
-        private GameObject _owner;
-        private PlaneController _planeController;
+        private IAbilityOwner _owner;
+        private CharacterStatComponent _characterStatsOwner;
         [Unity.Collections.ReadOnly] public List<UbhShotCtrl> _shotControllers;
         public float damageMulti = 1f;
         public float abiExtraRawDamage;
@@ -92,10 +92,10 @@ namespace SpaceShip.Core
             action?.Invoke();
         }
 
-        public void Init(GameObject owner)
+        public void Init(IAbilityOwner owner)
         {
             _owner = owner;
-            _planeController = owner.GetComponent<PlaneController>();
+            _characterStatsOwner = owner.GetCharacterStats();
             // SetOwner(_planeController.GetOwner());
             Refresh();
         }
@@ -104,7 +104,7 @@ namespace SpaceShip.Core
         {
             StopAllCoroutines();
             GetComponent<CharacterStatComponentAgent>()?.RaiseEndLife();
-            SetOwner(_planeController.GetOwner());
+            SetOwner(_characterStatsOwner);
             if (!Active)
             {
                 DownGradeCurrentUpgrades();

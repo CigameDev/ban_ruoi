@@ -5,8 +5,31 @@ using UnityEngine;
 namespace SpaceShip.Core
 {
 	
-	public class LogicUtils
+	public static class LogicUtils
 	{
+
+		public static void SetParentKeepScale(this Transform transform, Transform parent)
+		{
+			Vector3 currentGlobalScale = transform.lossyScale;
+
+			transform.SetParent(parent);
+
+			if(parent == null)
+			{
+				transform.localScale = currentGlobalScale;
+			}
+			else
+			{
+				var targetScale = transform.lossyScale;
+				var localScale = transform.localScale;
+				localScale = new Vector3(
+					localScale.x * targetScale.x,
+					localScale.y * targetScale.y,
+					localScale.z * targetScale.z
+				);
+				transform.localScale = localScale;
+			}
+		}
 		public static Vector2 FindRandomPosInsideCircleClampScreenSize(
 			Vector2 centerPos,
 			float radius,

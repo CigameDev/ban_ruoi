@@ -15,6 +15,7 @@ namespace SpaceShip.Core
 	{
         private SkeletonAnimation skeAnim;
         private Spine.AnimationState skeState;
+        private BoneFollower boneFollower;
         private Transform playerTransform;
         private PlaneController plane;
         private Vector3 landingPoint;
@@ -27,6 +28,8 @@ namespace SpaceShip.Core
         [SpineAnimation] public string upgradePlane;
         
         [SerializeField] Transform aircraftTransform;
+
+        private float _timeScale =1f;
         private void Start()
         {
             MessageDispatcher.AddListener(EventsMessages.PLAY_WAVE_MOTHRERSHIP, OnWaveMotherShip);
@@ -42,9 +45,18 @@ namespace SpaceShip.Core
             playerTransform = UIManager.Instance.player.transform;
 
             plane = playerTransform.GetComponent<PlaneController>();
+            boneFollower = playerTransform.GetComponent<BoneFollower>();
 
             startPosition = transform.position;
 
+            if(DataPlayer.alldata.firstTimeMotherSip == true)
+            {
+                _timeScale = 1f;
+            }    
+            else
+            {
+                _timeScale = GameConst.TIMESCALE_MOTHERSHIP_FAST;
+            }    
         }
 
         private void OnMoveOut(IMessage rMessage)
@@ -66,9 +78,10 @@ namespace SpaceShip.Core
         private void MoveIn()
         {
             ren.sortingOrder = 1;
-            Invoke(nameof(ReduceOrderInlayer), 3f);
+            Invoke(nameof(ReduceOrderInlayer), 3f/_timeScale);
             skeState.ClearTrack(0);
             var trackEntry = skeState.SetAnimation(0, moveIn, false);
+            trackEntry.TimeScale = _timeScale;
             trackEntry.Complete += MoveIn_Complete;
         }
 
@@ -79,10 +92,15 @@ namespace SpaceShip.Core
 
         private void MoveOut()
         {
-            playerTransform.parent = null;
+            if(boneFollower!= null)
+            {
+                boneFollower.enabled = false;
+            }
             skeState.ClearTrack(0);
             var trackEntry = skeState.SetAnimation(0, upgradePlane, false);
+            trackEntry.TimeScale = _timeScale;
             trackEntry = skeState.AddAnimation(0,moveOut, false,0);
+            trackEntry.TimeScale = _timeScale;
             plane.SetAnimUpgrade();
 
             trackEntry.Complete += MoveOut_Complete;
@@ -90,33 +108,37 @@ namespace SpaceShip.Core
 
         private void MoveOut_Complete(TrackEntry trackEntry)
         {
-            playerTransform.DOScale(1f, 1f);
             transform.position = startPosition;
             MessageDispatcher.SendMessage(this, EventsMessages.PLAY_WAVE_START, true, 2f);
             GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.WaveStart);
             plane.ShowExhaust(true);
+            plane.ChangeExhaust(2,2f);
             plane.ShowHealthbar(true);
-            plane.SetShoot(true);
+
+            if(DataPlayer.alldata.firstTimeMotherSip)
+            {
+                DataPlayer.alldata.firstTimeMotherSip = false;
+                DataPlayer.SaveData();
+            }    
+            
         }
 
         private void PlaneMoveToLandingPoint()
         {
 
-            MMEventManager.TriggerEvent(new CommandAbilityAction() { active = false });//tat effect ability
-            UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseAll();
+            plane.ChangeExhaust(0.3f, 2f);
 
+            playerTransform.DOMove(aircraftTransform.position, 2f / _timeScale).SetEase(Ease.InOutSine).OnComplete(() =>
 
-            Vector3 offset = new Vector3(0, -0.69f, 0f); //hard code :((
-            playerTransform.parent = aircraftTransform;
-            Quaternion rotation = aircraftTransform.localRotation;// (0,-0.69f,0) => (0.69f,0,0)
-            Vector3 target = rotation * offset;
-
-            playerTransform.DOLocalMove(target, 2f).SetEase(Ease.InOutSine).OnComplete(() =>
             {
                 Invoke(nameof(MoveIn), 0.5f);
                 plane.ShowExhaust(false);
                 plane.ShowHealthbar(false);
-                plane.SetShoot(false);
+                if(boneFollower != null)
+                {
+                    boneFollower.enabled = true;
+                }
+                // plane.SetShoot(false);
             });
         }    
 
