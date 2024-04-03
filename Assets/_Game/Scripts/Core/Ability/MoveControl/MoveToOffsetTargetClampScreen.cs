@@ -21,10 +21,6 @@ namespace SpaceShip.Core
             _monoBehaviour = monoBehaviour;
             _originParent = gameObject.transform.parent;
             _targetCtrl = gameObject;
-            if (isDebug)
-            {
-                Debug.Break();
-            }
 
             _coroutineKeepPos = monoBehaviour.StartCoroutine(KeepPosition(target, gameObject));
         }

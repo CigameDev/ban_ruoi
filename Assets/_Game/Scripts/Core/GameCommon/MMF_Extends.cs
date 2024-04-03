@@ -11,10 +11,14 @@ namespace SpaceShip.Core
     {
     }
 
+    public abstract class GameAction : MMF_Feedback
+    {
+        
+    }
 
     [FeedbackPath("Archer/Spawn From Pool")]
     [System.Serializable]
-    public class SpawnGameObject : MMF_Feedback
+    public class SpawnGameObject : GameAction
     {
         [MMFInspectorGroup("Info", true, 16)] public GameObject prefab;
 
@@ -77,7 +81,7 @@ namespace SpaceShip.Core
 
     [FeedbackPath("Debug/Debug Break")]
     [System.Serializable]
-    public class DebugBreak : MMF_Feedback
+    public class DebugBreak : GameAction
     {
         protected override void CustomPlayFeedback(Vector3 position, float feedbacksIntensity = 1)
         {

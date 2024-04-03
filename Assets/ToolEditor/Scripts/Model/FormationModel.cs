@@ -19,7 +19,7 @@ namespace Game02ToolEditor
         public string formation;
         public string name;
         public string imagePath;
-        public Sprite thumbnail;
+        //public Sprite thumbnail;
         public Vector2 spacing;
         public int enemyCount;
         public string groupName;

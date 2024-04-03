@@ -32,6 +32,11 @@ namespace SpaceShip.Core
             owner.AddUseItemController(this);
         }
 
+        public override bool IsSame(IBaseUseItemController controller)
+        {
+            return controller != null && controller is TalentBuffStatsEffectController;
+        }
+
         public override void OnStart()
         {
             base.OnStart();

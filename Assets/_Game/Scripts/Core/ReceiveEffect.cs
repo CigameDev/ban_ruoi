@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -12,6 +13,11 @@ namespace SpaceShip.Core
 
         public void ApplyEffect(EffectItem effect, CharacterStatComponent source)
         {
+            if (source == null)
+            {
+                source = GetComponent<CharacterStatComponent>();
+            }
+
             LoadTargetComp();
             if (effect.singleton)
             {
@@ -44,10 +50,19 @@ namespace SpaceShip.Core
             effectInstances[^1].effectController.InitEffect(this, effect);
             effectInstances[^1].effectController.ApplyEffectBehaviour(source, target);
         }
-        
-        public void LoadTargetComp() {
+
+        public void LoadTargetComp()
+        {
             if (target != null) return;
             target = GetComponent<CharacterStatComponent>();
+        }
+
+        private void OnDisable()
+        {
+            for (int i = effectInstances.Count - 1; i >= 0; i--)
+            {
+                effectInstances[i].effectController.OnDisabled();
+            }
         }
     }
 

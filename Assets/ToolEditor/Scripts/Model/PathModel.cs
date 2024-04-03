@@ -21,7 +21,7 @@ namespace Game02ToolEditor
         public float loopSpeed;
         public string name;
         public string imagePath;
-        public Sprite thumbnail;
+        //public Sprite thumbnail;
         public float totalTime;
         public float totalLoopTime;
         public string groupName;
@@ -35,7 +35,7 @@ namespace Game02ToolEditor
             newPathData.loopSpeed = loopSpeed;
             newPathData.name = name;
             newPathData.imagePath = imagePath;
-            newPathData.thumbnail = thumbnail;
+            //newPathData.thumbnail = thumbnail;
             newPathData.totalTime = totalTime;
             newPathData.totalLoopTime = totalLoopTime;
             newPathData.groupName = groupName;
