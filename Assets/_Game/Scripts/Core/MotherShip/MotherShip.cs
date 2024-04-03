@@ -92,7 +92,10 @@ namespace SpaceShip.Core
 
         private void MoveOut()
         {
-            boneFollower.enabled = false;
+            if(boneFollower!= null)
+            {
+                boneFollower.enabled = false;
+            }
             skeState.ClearTrack(0);
             var trackEntry = skeState.SetAnimation(0, upgradePlane, false);
             trackEntry.TimeScale = _timeScale;
@@ -131,7 +134,10 @@ namespace SpaceShip.Core
                 Invoke(nameof(MoveIn), 0.5f);
                 plane.ShowExhaust(false);
                 plane.ShowHealthbar(false);
-                boneFollower.enabled = true;
+                if(boneFollower != null)
+                {
+                    boneFollower.enabled = true;
+                }
                 // plane.SetShoot(false);
             });
         }    
