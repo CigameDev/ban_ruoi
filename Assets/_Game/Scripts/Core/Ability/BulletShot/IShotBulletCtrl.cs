@@ -144,7 +144,7 @@ namespace SpaceShip.Core
         {
             if (!isWorld)
             {
-                bullet.transform.SetParent(shot.transform);
+                bullet.transform.SetParentKeepScale(shot.transform);
             }
 
             yield return null;

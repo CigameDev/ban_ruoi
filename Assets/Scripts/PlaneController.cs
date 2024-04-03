@@ -6,15 +6,16 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using MoreMountains.Tools;
+using Sirenix.OdinInspector;
 using SpaceShip.Core;
 using SpaceShip.SO_Data;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
 using SpaceShip.Data;
+using SpaceShip.Utils;
 
-public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
+public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwner
 {
     public bool isShield;
 
@@ -112,16 +113,18 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
 
     public float outputDamage;
 
-    [Header("Anim")] public SkeletonAnimation animController;
 
 
 
 	[Header("Character Stats")]
 	public CharacterStatComponent characterStats;
 
-	public HealthManager healthManager;
+    #region Component
+    public HealthManager healthManager;
+    public ImmortalManager immortalManager;
+	public HPPlaneManager hPPlaneManager;
+    #endregion
 
-    private Spine.AnimationState animState;
 
     private float height;
 
@@ -134,13 +137,20 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
     private float crashDamage;
 	private bool _isLoadSettingsDone;
 	
-	public HPPlaneManager hPPlaneManager;
 
 	private Action actionPlaneDie;
 
     [SerializeField] private GameObject exhaust;
+    [SerializeField] private Transform visual;
+
+    #region Anim
     [SpineAnimation] public string idle;
     [SpineAnimation] public string upgrade;
+    [Header("Anim")] public SkeletonAnimation animController;
+    private Spine.AnimationState animState;
+    #endregion
+
+
 
     public static PlaneController Instance
 	{
@@ -150,6 +160,7 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
 
     private void Awake()
     {
+        basicShootHolder.gameObject.SetActive(false);
         Instance = this;
     }
 
@@ -169,7 +180,7 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
 		healthManager.Init(characterStats);
 
     }
-
+   
     public void UpdatePlayZone()
     {
 		Vector3 vector = Camera.main.ScreenToWorldPoint(new Vector3(Screen.height, 0f, 0f));
@@ -223,7 +234,7 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
 
     private void Update()
     {
-        if (isCountDown)
+        /*if (isCountDown)
         {
             //UIManager.Instance.ActiveCountDownItem(1f - (Time.time - startTime) / timeItemActive);
             if (Time.time - startTime >= timeItemActive)
@@ -276,7 +287,7 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
                 isMagnetCountDown = false;
                 ResetMagnet();
             }
-        }
+        }*/
         if (!Manager.Instance.isEndGame)
         {
             switch (DataManager.Instance.settting.moveMode) //Chien
@@ -499,7 +510,7 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
         }
         //SetShoot();
         if (atkParternController != null) atkParternController.UpdateLevel(lv);
-        else SetShoot();
+        else SetShootMainOrAttackPattern();
     }
 
     public void AddCoin(int money)
@@ -559,25 +570,44 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
 
     public void SetShoot(bool canShoot = true)
     {
+        Debug.Log($"Set Shoot {canShoot}");
+        characterStats.ForceRaiseEndLife(); //raise event for all current bullet of player destroy
+        SetShootMainOrAttackPattern(canShoot);
+        SetShootAbilities(canShoot);
+    }
+
+    public void SetShootAbilities(bool canShoot = true)
+    {
+        foreach (var abi in abilityShooterControllers)
+        {
+            abi.RuntimeController.Active = canShoot;
+        }
+    }
+
+    [Required]
+    public Transform basicShootHolder;
+
+    //basic shoot or attack pattern
+    public void SetShootMainOrAttackPattern(bool canShoot = true)
+    {
+        if (!basicShootHolder.gameObject.activeSelf && canShoot)
+        {
+            basicShootHolder.gameObject.SetActive(true);
+        }
         if (atkParternController != null)
         {
             atkParternController.SetShoot(false);
             atkParternController.SetShoot(canShoot);
             return;
         }
-        UbhShotCtrl[] componentsInChildren = GetComponentsInChildren<UbhShotCtrl>();
-        UbhShotCtrl[] array = componentsInChildren;
-        foreach (UbhShotCtrl ubhShotCtrl in array)
+
+        foreach (var s in basicShootHolder.GetComponentsInChildren<UbhShotCtrl>())
         {
             if (canShoot)
             {
-                if (ubhShotCtrl._StartOnAwake) //ability not auto shot
-                {
-                    ubhShotCtrl.StartShotRoutine();
-                }
+                s.StartShotRoutine();
             }
-            else ubhShotCtrl.StopShotRoutine();
-
+            else s.StopShotRoutine();
         }
     }
     public void SetShield()
@@ -622,7 +652,6 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
 
     public void OnHited(DamageCalculator.DamageResult damageResult)
     {
-        // Debug.Log($"hit {damageResult.damageAmount}");
         if (!isShield)
 		{
 			anim.SetTrigger("isDamage");
@@ -803,7 +832,7 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
 
     public void UpdateAtkPartern(PlaneAttackPartern partern = PlaneAttackPartern.undefined)
     {
-        SetShoot(false);
+        SetShootMainOrAttackPattern(false);
         planeATKPartern = partern;
         GameObject applyPartern;
         switch (planeATKPartern)
@@ -895,6 +924,12 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
         exhaust.SetActive(isShow);
     }
 
+    public void ChangeExhaust(float targetValue,float time)
+    {
+        GetComponentInChildren<ParticleController>().SetDurationAnimate(time);
+        GetComponentInChildren<ParticleController>().ChangeStartSpeed(targetValue);
+    }
+
     private IEnumerator ApplySettings()
     {
         yield return new WaitUntil(() => GameServiceManager.Instance.planeSettings != null);
@@ -951,8 +986,12 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
 
     #region ability shooter
 
+    [BoxGroup("Abilities")]
+    [ReadOnly]
     public List<AbilityShooterController> abilityShooterControllers = new();
-
+    [BoxGroup("Abilities")]
+    [SerializeField] private Transform abilitiesHolder;
+    public Transform AbilitiesHolder=> abilitiesHolder ? abilitiesHolder : transform;
     public void ApplyAbility(AbilityShooterInitConfig applyAbility, AbilityUpgrade upgrade)
     {
         var existsAbility = abilityShooterControllers.FirstOrDefault(x => x.idAbility == applyAbility.idAbility);
@@ -965,7 +1004,7 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
             var newController = applyAbility.abilityShooterController.Clone();
             newController.idAbility = applyAbility.idAbility;
             abilityShooterControllers.Add(newController);
-            newController.Init(gameObject);
+            newController.Init(this);
         }
     }
 
@@ -977,6 +1016,16 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
             abilityShooterControllers.Remove(existsAbility);
             existsAbility.Destroy();
         } 
+    }
+    
+    public Transform GetTransformHolder()
+    {
+        return AbilitiesHolder;
+    }
+
+    public CharacterStatComponent GetCharacterStats()
+    {
+        return GetOwner();
     }
     #endregion
 
@@ -990,11 +1039,68 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect
         return characterStats;
     }
 
+    private float timeScaleMotherShip = 1f;
     public void SetAnimUpgrade()
     {
+        if(DataPlayer.alldata.firstTimeMotherSip)
+        {
+            timeScaleMotherShip = 1f;
+        }  
+        else
+        {
+            timeScaleMotherShip = GameConst.TIMESCALE_MOTHERSHIP_FAST;
+        }    
         animState.ClearTrack(0);
         var trackEntry = animState.SetAnimation(0, upgrade, false);
+        trackEntry.TimeScale = timeScaleMotherShip;    
         trackEntry = animState.AddAnimation(0, idle, true, 0);
+    }    
+
+    private void EnableShield()
+    {
+        immortalManager.shield = true;
+        shield.SetActive(true);
+    }    
+    private void DisableShield()
+    {
+        immortalManager.shield = false;
+        shield.SetActive(false);
+    }
+
+    private Coroutine shieldCoroutine;
+
+    private IEnumerator IEShield()
+    {
+        yield return new WaitForSeconds(1f);
+
+        while (true)
+        {
+            EnableShield();
+            yield return new WaitForSeconds(Manager.Instance.timeActiveShield);
+            DisableShield();
+            yield return new WaitForSeconds(Manager.Instance.timeCooldownShield);
+        }
+    }    
+
+    public void StopShield()
+    {
+        shield.SetActive(false);
+
+        if (shieldCoroutine != null)
+        {
+            StopCoroutine(shieldCoroutine);
+            shieldCoroutine = null;
+        }    
+    }    
+    public void StartShield()
+    {
+        if (Manager.Instance.firstAbiShield == true) return;
+        StopShield();
+        shieldCoroutine = StartCoroutine(IEShield());
+    }    
+    public Transform GetVisualTransform()
+    {
+        return visual;
     }    
 }
 

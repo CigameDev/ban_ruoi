@@ -15,6 +15,12 @@ namespace SpaceShip.Core
             //coroutin on baseshot should already cancel
         }
 
+        public override IEnumerator OnBulletSpawn(UbhBullet bullet, int indexBullet)
+        {
+            //cancel set parent world when spawn
+            yield return null;
+        }
+
         public override void ShotBullet(int i, UbhBullet bullet, float bulletSpeed, float angle)
         {
             if (i == 0)

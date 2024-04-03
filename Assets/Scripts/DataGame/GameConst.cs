@@ -18,6 +18,8 @@ public class GameConst
     public const float BACK_DISTANCE_ELITE = 0.05f;
     public const float BACK_DISTANCE_CHAMPION = 0.05f;
 
+    public const float TIMESCALE_MOTHERSHIP_FAST = 2f;
+
     //String
     public const string GAMEPLAY = "GamePlay";
     public const string HOMESCENE = "HomeScene";

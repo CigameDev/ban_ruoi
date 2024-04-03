@@ -97,6 +97,8 @@ public class UIManager : MonoBehaviour
         Transform tfPlayer = player.transform;
 		float yTarget = tfPlayer.position.y -2f;
         player.SetControllPlayer(false);
+        Transform visualTfPlayer = player.GetVisualTransform();
+
         Sequence sequence = DOTween.Sequence();
         sequence.AppendInterval(1f);
 		//sequence.Append(tfPlayer.DOMoveY(yTarget, 1f).SetEase(Ease.OutQuart));
@@ -104,7 +106,8 @@ public class UIManager : MonoBehaviour
 		sequence.Append(tfPlayer.DOMove(new Vector2(0,yTarget), 1f).SetEase(Ease.OutQuart));
         sequence.AppendInterval(0.2f);
         sequence.Append(tfPlayer.DOMoveY(9f, 0.5f).SetEase(Ease.InOutQuad));
-        sequence.Join(tfPlayer.DOScale(1.2f, 0.5f));
+        sequence.Join(visualTfPlayer.DOScale(1.2f, 0.5f));
+        //sequence.Join(tfPlayer.DOScale(1.2f, 0.5f));
         sequence.AppendInterval(0.5f);
 
 
@@ -122,15 +125,18 @@ public class UIManager : MonoBehaviour
 		var timeFlyDown = 1.5f;
 		Transform tfPlayer = player.transform;
 		player.SetControllPlayer(false);
+		Transform visualTfPlayer = player.GetVisualTransform();
 
         Sequence sequence = DOTween.Sequence();
         sequence.AppendInterval(0.75f);
 		
         sequence.Append(tfPlayer.DOMoveY(1f, timeFlyUp).SetEase(Ease.InOutExpo));
-        sequence.Join(tfPlayer.DOScale(2f, timeFlyUp));
+        sequence.Join(visualTfPlayer.DOScale(2f, timeFlyUp));
+        //sequence.Join(tfPlayer.DOScale(2f, timeFlyUp));
 		
         sequence.Append(tfPlayer.DOMoveY(player.pointBornPlayer.position.y, timeFlyDown).SetEase(Ease.InOutExpo));
-        sequence.Join(tfPlayer.DOScale(1f, timeFlyDown));
+        sequence.Join(visualTfPlayer.DOScale(1f, timeFlyDown));
+        //sequence.Join(tfPlayer.DOScale(1f, timeFlyDown));
 
         sequence.AppendInterval(0.5f);
 

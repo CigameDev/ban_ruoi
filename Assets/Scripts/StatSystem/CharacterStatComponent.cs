@@ -1,6 +1,7 @@
 using MEC;
 using System;
 using System.Collections.Generic;
+using Sirenix.OdinInspector;
 using UnityEngine;
 
 public class CharacterStatComponent : MonoBehaviour
@@ -20,7 +21,7 @@ public class CharacterStatComponent : MonoBehaviour
     public bool raiseEventEndLife = true;
     public Action OnEndLife;
 
-    public void RegisterOnEndLife(Action action)
+    public virtual void RegisterOnEndLife(Action action)
     {
         if (raiseEventEndLife)
         {
@@ -29,7 +30,7 @@ public class CharacterStatComponent : MonoBehaviour
         }
     }
 
-    public void UnRegisterOnEndLife(Action action)
+    public virtual void UnRegisterOnEndLife(Action action)
     {
         if (raiseEventEndLife)
             OnEndLife -= action;
@@ -232,5 +233,11 @@ public class CharacterStatComponent : MonoBehaviour
         {
             return 0f;
         }
+    }
+
+    [Button]
+    public void ForceRaiseEndLife()
+    {
+        OnEndLife?.Invoke();
     }
 }
