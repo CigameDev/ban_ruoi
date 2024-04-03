@@ -48,7 +48,7 @@ namespace Game02ToolEditor.Wave {
 
         public Waves _waves { get; private set; }
         private WaveData _waveData;
-        private string file = "wave.txt";
+        private string file = "wave.json";
         public IDataManager dataManager;
         public IDataManager dataManagerJson;
         void Awake()
