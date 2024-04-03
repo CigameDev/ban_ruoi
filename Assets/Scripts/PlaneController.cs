@@ -141,6 +141,7 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
 	private Action actionPlaneDie;
 
     [SerializeField] private GameObject exhaust;
+    [SerializeField] private Transform visual;
 
     #region Anim
     [SpineAnimation] public string idle;
@@ -1076,8 +1077,6 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
         shield.SetActive(false);
     }
 
-    private float timeCooldownShield = 6f;
-   
     private Coroutine shieldCoroutine;
 
     private IEnumerator IEShield()
@@ -1095,7 +1094,9 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
 
     public void StopShield()
     {
-        if(shieldCoroutine != null)
+        shield.SetActive(false);
+
+        if (shieldCoroutine != null)
         {
             StopCoroutine(shieldCoroutine);
             shieldCoroutine = null;
@@ -1106,6 +1107,10 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
         if (Manager.Instance.firstAbiShield == true) return;
         StopShield();
         shieldCoroutine = StartCoroutine(IEShield());
+    }    
+    public Transform GetVisualTransform()
+    {
+        return visual;
     }    
 }
 

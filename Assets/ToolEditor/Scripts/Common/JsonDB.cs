@@ -1,3 +1,4 @@
+﻿using Newtonsoft.Json;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -5,6 +6,9 @@ using System.IO;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Networking;
+using Newtonsoft.Json.Serialization;
+using System.Reflection;
+
 
 namespace Game02ToolEditor
 {
@@ -21,8 +25,14 @@ namespace Game02ToolEditor
 
         public void Save<T>(T data)
         {
-            string json = JsonUtility.ToJson(data);
-            WriteToFile(file, json);
+            JsonSerializerSettings settings = new JsonSerializerSettings();
+            settings.ReferenceLoopHandling = ReferenceLoopHandling.Ignore;
+            settings.NullValueHandling = NullValueHandling.Ignore;
+            settings.ContractResolver = new CustomContractResolver();
+            string jsonData = JsonConvert.SerializeObject(data, Formatting.Indented, settings);
+            Debug.Log(jsonData);
+            //File.WriteAllText(file, jsonData);
+            WriteToFile(file, jsonData);
         }
 
         public T Load<T>(T model)
@@ -32,8 +42,9 @@ namespace Game02ToolEditor
 #if UNITY_EDITOR
             AssetDatabase.Refresh();
 #endif
-            var filePath = file.Replace(".txt", "");
+            var filePath = file.Replace(".json", "");
             TextAsset jsonFile = Resources.Load<TextAsset>(filePath);
+            
             JsonUtility.FromJsonOverwrite(jsonFile.text, model);
             return model;
         }
@@ -72,6 +83,26 @@ namespace Game02ToolEditor
         {
             //return Application.persistentDataPath + "/" + fileName;
             return Application.dataPath + "/Resources/" + fileName;
+        }
+    }
+
+    public class CustomContractResolver : DefaultContractResolver
+    {
+        protected override JsonProperty CreateProperty(MemberInfo member, MemberSerialization memberSerialization)
+        {
+            JsonProperty property = base.CreateProperty(member, memberSerialization);
+
+            if (property.PropertyType == typeof(Sprite))
+            {
+                property.ShouldSerialize = _ => false;
+            }
+
+            if (property.PropertyType == typeof(GameObject))
+            {
+                property.ShouldSerialize = _ => false;
+            }
+
+            return property;
         }
     }
 }
