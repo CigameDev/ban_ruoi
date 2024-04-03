@@ -1084,7 +1084,9 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
 
     public void StopShield()
     {
-        if(shieldCoroutine != null)
+        shield.SetActive(false);
+
+        if (shieldCoroutine != null)
         {
             StopCoroutine(shieldCoroutine);
             shieldCoroutine = null;
