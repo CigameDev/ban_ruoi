@@ -131,7 +131,7 @@ namespace SpaceShip.Core
                 rigidBody = gameObject.AddComponent<Rigidbody2D>();
             }
             rigidBody.AddForce(new Vector2(x3, y3));
-            rigidBody.AddTorque(torque);
+            //rigidBody.AddTorque(torque);
             rigidBody.gravityScale = 0.1f;
             speed = 0;
         }

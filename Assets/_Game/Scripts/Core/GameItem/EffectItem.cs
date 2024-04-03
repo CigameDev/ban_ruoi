@@ -204,6 +204,7 @@ namespace SpaceShip.Core
     }
     public enum ItemDropType
     {
+        None =0,
         Gold,
         MiniHP,
         MinorHP,
