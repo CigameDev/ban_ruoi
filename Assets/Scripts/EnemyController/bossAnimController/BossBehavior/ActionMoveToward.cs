@@ -26,9 +26,13 @@ public class ActionMoveToward : Action
 
     [Header("To Player Pos")]
     public bool toPlayerLastPos;
-
+    public bool toPlayerLastPosY;
     public float modifiedY;
     public string playerTagName = "Player";
+
+    [Header("To World Pos")]
+    public bool enableToWorldPos;
+    public Vector3 toWorldPos;
 
     private bool finishMoved;
     public SharedBool isMoving;
@@ -58,6 +62,11 @@ public class ActionMoveToward : Action
             toPoint = GetTargetPosition();
 
         }
+        if (enableToWorldPos)
+        {
+            toPoint = toWorldPos;
+        }
+
         isMoving.SetValue(true);
         if (moveDuration >= 0)
         {
@@ -82,6 +91,7 @@ public class ActionMoveToward : Action
         var targetTransform = UbhUtil.GetTransformFromTagName(playerTagName);
         var moveToY = transform.position.y;
         if (modifiedY != 0) moveToY = modifiedY;
+        if(toPlayerLastPosY) moveToY = targetTransform.position.y;
         var targetPos = new Vector3(targetTransform.position.x, moveToY, 0);
         return targetPos;
     }
