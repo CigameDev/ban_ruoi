@@ -1,8 +1,10 @@
 using com.ootii.Messages;
+using Spine.Unity;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering.UI;
 
 namespace SpaceShip.Core
 {
@@ -26,7 +28,16 @@ namespace SpaceShip.Core
 
         private bool isEndWave;
 
-        // Start is called before the first frame update
+        private SkeletonAnimation skeAnim;
+        [SpineSkin] public string goldSkin;
+        [SpineSkin] public string hpSkin;
+        [SpineSkin] public string missleSkin;
+        [SpineSkin] public string powerUpSkin;
+
+        private void Awake()
+        {
+            skeAnim = GetComponentInChildren<SkeletonAnimation>();
+        }
         void Start()
         {
         }
@@ -83,6 +94,22 @@ namespace SpaceShip.Core
         public void UpdateItemData(EffectItem _item)
         {
             item = _item;
+            if(item.dropType == ItemDropType.Gold)
+            {
+                SetSkin(goldSkin);
+            }    
+            else if(item.dropType == ItemDropType.MiniHP || item.dropType == ItemDropType.MinorHP)
+            {
+                SetSkin(hpSkin);
+            }
+            else if(item.dropType == ItemDropType.Missile)
+            {
+                SetSkin(missleSkin);
+            }
+            else if(item.dropType == ItemDropType.PowerUp)
+            {
+                SetSkin(powerUpSkin);
+            }
         }
 
         public void UpdateIcon(Sprite _icon)
@@ -120,6 +147,13 @@ namespace SpaceShip.Core
                 base.gameObject.Recycle();
             }
         }
+
+        private void SetSkin(string  skinName)
+        {
+            skeAnim.skeleton.SetSkin(skinName);
+            skeAnim.skeleton.SetSlotsToSetupPose();
+            skeAnim.state.Apply(skeAnim.skeleton);
+        }    
     }
 
 }

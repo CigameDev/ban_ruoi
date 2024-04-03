@@ -22,6 +22,8 @@ public class DropItemMissile : MonoBehaviour, IDropItemBehaviour
         planeController = PlaneController.Instance;
         weaponStats = target;
         DealDamage();
+        Debug.Log($"dropItem.dropItemConfig.item.name {dropItem.dropItemConfig.item.Name}");
+
     }
 
     public void DealDamage()

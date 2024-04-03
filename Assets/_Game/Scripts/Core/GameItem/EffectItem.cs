@@ -13,6 +13,7 @@ namespace SpaceShip.Core
         public bool isStackable;
         [SerializeReference]
         public IEffectController effectController;
+        public ItemDropType dropType;
     }
 
     public interface IEffectController
@@ -192,5 +193,12 @@ namespace SpaceShip.Core
         }
 #endif
     }
-
+    public enum ItemDropType
+    {
+        Gold,
+        MiniHP,
+        MinorHP,
+        Missile,
+        PowerUp
+    }
 }
