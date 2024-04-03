@@ -970,9 +970,19 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
 
     private List<IBaseUseItemController> effectControllers = new();
 	public void AddUseItemController(IBaseUseItemController controller)
-	{
-		effectControllers.Add(controller);
-		controller.OnStart();
+    {
+        var exists = effectControllers.FirstOrDefault(x => x.IsSame(controller));
+        if (exists!=null && exists is IEffectStack effectStack)
+        {
+            effectStack.DoStack(controller as IEffectStack);
+            return;
+        }
+
+        if (!exists?.isSingleton() ?? true)
+        {
+            effectControllers.Add(controller);
+            controller.OnStart();
+        }
 	}
 
 	private void RemoveAllEffect()

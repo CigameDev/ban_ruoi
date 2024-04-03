@@ -12,31 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 796e9e74eb7ed514ea002c1bae74d8ac, type: 3}
   m_Name: ListAbilities
   m_EditorClassIdentifier: 
-  find: 
-  resultMessage: 
-  editData:
-    id: 0
-    name: 
-    sprite: 
-    imageSprite: {fileID: 0}
-    description: 
-    passiveMatchingWithAttackIds: 
-    requiredId: 
-    limit: 0
-    unlockAt: 0
-    piority: 0
-    tag: 
-    abilityTag: 0
-    abilityType: 0
-    nameCodeI2: 
-    atkPartern: 0
-    abilitiParams: []
-    statModifiers: []
-    upgrade: 
-    abilityUpgradeConfigs: []
-    abilityEffect:
-      rid: 1161227240219869336
-    acquired: 0
   listAbilities:
   - id: 1
     name: Spread Pattern
@@ -58,7 +33,7 @@ MonoBehaviour:
     upgrade: 
     abilityUpgradeConfigs: []
     abilityEffect:
-      rid: 1161227240219869338
+      rid: -2
     acquired: 0
   - id: 2
     name: Focus Pattern
@@ -555,6 +530,28 @@ MonoBehaviour:
     abilityEffect:
       rid: 1161227283608895499
     acquired: 0
+  - id: 28
+    name: Heal
+    sprite: 
+    imageSprite: {fileID: 21300000, guid: 511bf426adb1dad4b9a22b53b21cb642, type: 3}
+    description: 
+    passiveMatchingWithAttackIds: 2b000000
+    requiredId: 
+    limit: 0
+    unlockAt: 0
+    piority: 0
+    tag: 
+    abilityTag: 16
+    abilityType: 2
+    nameCodeI2: Heal
+    atkPartern: 0
+    abilitiParams: []
+    statModifiers: []
+    upgrade: 
+    abilityUpgradeConfigs: []
+    abilityEffect:
+      rid: 4395027326800494594
+    acquired: 0
   - id: 30
     name: "Ki\u1EBFm kh\xED"
     sprite: 
@@ -994,6 +991,8 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
     - rid: 1161227261837574202
       type: {class: ShieldEffect, ns: , asm: Assembly-CSharp}
       data:
@@ -1010,3 +1009,7 @@ MonoBehaviour:
       data:
         rateIncreaseFirst: 0.5
         rateIncreaseSubsequent: 0.1
+    - rid: 4395027326800494594
+      type: {class: AddEffectToPlayer, ns: , asm: Assembly-CSharp}
+      data:
+        effectItem: {fileID: 11400000, guid: 00603245ad77fb74e8d88e1fc09a05f3, type: 2}

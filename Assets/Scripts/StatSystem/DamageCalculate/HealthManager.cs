@@ -69,6 +69,16 @@ public class HealthManager : MonoBehaviour
 		configuration.SetMaxHealth(maxHp);
 	}
 
+	public float MaxHp => configuration.maxHealth;
+
+	public void ChangeHp(float amountChange)
+	{
+		var newHealth = Mathf.Min(configuration.currentHealth + amountChange, MaxHp);
+		if (newHealth != configuration.currentHealth)
+		{
+			configuration.SetHealth(newHealth);
+		}
+	}
 	/// <summary>
 	/// Takes the damage and also provides a position for the damage being dealt
 	/// </summary>
