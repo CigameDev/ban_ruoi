@@ -204,14 +204,16 @@ public class CardItem : MonoBehaviour
         //btnSelect.interactable = false;
         btnSelect.gameObject.SetActive(false);
     }    
+    public bool IsEnableBtnSelect()
+    {
+        return btnSelect.gameObject.activeInHierarchy;
+    }    
     private Vector3 _position = Vector3.zero;
     private void OnSelected()
     {
         if(cardPanel!=null)
         {
             cardPanel.ShowRerollBtn(false);
-            //btnSelect.interactable = false;
-            //btnSelect.gameObject.SetActive(false);
             HideBtnSelect();
 
             VisualBGImage(cardPanel.BgSelect);
@@ -243,12 +245,14 @@ public class CardItem : MonoBehaviour
             cardPanel.listIconMoveToPlane[cardPanel.numberAbilitySelect].gameObject.SetActive(false);
 
             cardPanel.numberAbilitySelect++;
+            
         }
 
-        if (_cardDataShooterAbility != null && upgradeOptions.Count > 1)
+        if (_cardDataShooterAbility != null && upgradeOptions.Count > 1)//Show ra tien hoa(card evo)
         {
-            //MessageDispatcher.SendMessage(EventsMessages.HIDE_CARD_PANEL);
             //Show ra tien hoa va an cardPanel di
+
+            //MessageDispatcher.SendMessage(EventsMessages.HIDE_CARD_PANEL);
             if(cardPanel == null)
             {
                 Debug.LogError("Look again");
@@ -261,7 +265,7 @@ public class CardItem : MonoBehaviour
             });
             return;
         }
-        else if (_cardDataShooterAbility != null && upgradeOptions.Count == 1)//Shooter nhung khong show ra tien hoa
+        else if (_cardDataShooterAbility != null && upgradeOptions.Count == 1)//Attack nhung khong show ra tien hoa
         {
             Manager.Instance.UpgradeAbility(_cardDataShooterAbility, upgradeOptions[0].id);
         }
@@ -269,6 +273,8 @@ public class CardItem : MonoBehaviour
         {
             if (_item is AbilityItem abilityItem)
             {
+                //nhan vao lan dau hoac passive
+
                 Manager.Instance.UpdateSelectedAbilities((AbilityItem)abilityItem.GetSourceData());
 
                 if(abilityItem.abilityTag != AbilityTags.Special)
@@ -295,11 +301,15 @@ public class CardItem : MonoBehaviour
                                 cardPanel.HideButtonSelectIndex(i);
                             }    
                         }
-                        
-                    }    
+                    }
+                    if (cardPanel.IsDisableAllBtnSelect())
+                    {
+                        cardPanel.OnClickContinueBtn();
+                    }
                 }
                 else if (abilityItem.abilityTag == AbilityTags.Passive)
                 {
+
                     index = Manager.Instance.GetIndexInListPassive(abilityItem);
                     _position = cardPanel.GetPosMoveToPassive(index);
 
@@ -315,7 +325,10 @@ public class CardItem : MonoBehaviour
                                 cardPanel.HideButtonSelectIndex(i);
                             }
                         }
-
+                        if (cardPanel.IsDisableAllBtnSelect())
+                        {
+                            cardPanel.OnClickContinueBtn();
+                        }
                     }    
                 }
 
@@ -346,6 +359,8 @@ public class CardItem : MonoBehaviour
             }
             else
             {
+                Debug.Log("Chon 1 trong 3 tien hoa");
+
                 //Nhan vao 1 trong 3 tien hoa ,an card evo di va show card panel ra 
                 AbilityUpgrade abiUpdate = (AbilityUpgrade)_item;
                 Manager.Instance.UpgradeAbility(upgradeAbility, abiUpdate.id);

@@ -123,6 +123,14 @@ public class CardPanel : PopupBase
             cardItems[i].HideBtnSelect();
         }
     }    
+    public bool IsDisableAllBtnSelect()
+    {
+        for (int i = 0; i < cardItems.Count; i++)
+        {
+            if (cardItems[i].IsEnableBtnSelect()) return false;
+        }
+        return true;
+    }    
     public void HideButtonSelectIndex(int index)
     {
         cardItems[index].HideBtnSelect();
@@ -481,6 +489,10 @@ public class CardPanel : PopupBase
         GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.SelectingAbility);
         canvasGroup.alpha = 1f;
         canvasGroup.interactable = true;
+        if(numberAbilitySelect ==2)
+        {
+            OnClickContinueBtn();
+        }    
     }
     public void HideCardPanel()
     {
