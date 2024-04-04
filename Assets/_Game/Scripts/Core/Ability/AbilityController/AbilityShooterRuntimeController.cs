@@ -16,7 +16,8 @@ using StateMachine = Ilumisoft.VisualStateMachine.StateMachine;
 
 namespace SpaceShip.Core
 {
-    public class AbilityShooterRuntimeController : MonoBehaviour, IDamager, MMEventListener<SelectCardEventData>,MMEventListener<CommandAbilityAction>
+    public class AbilityShooterRuntimeController : MonoBehaviour, IDamager, MMEventListener<SelectCardEventData>,
+        MMEventListener<CommandAbilityAction>
     {
         private IAbilityOwner _owner;
         private CharacterStatComponent _characterStatsOwner;
@@ -29,6 +30,7 @@ namespace SpaceShip.Core
         public StateMachine stateMachine;
         private bool _isActive;
         private bool _upgradingApply;
+        private IUpdateData[] _cacheUpdateData;
 
         public bool Active
         {
@@ -112,6 +114,14 @@ namespace SpaceShip.Core
             else
             {
                 RefreshUpgrade();
+            }
+
+            if (_cacheUpdateData != null)
+            {
+                foreach (var updateData in _cacheUpdateData)
+                {
+                    updateData.UpdateData();
+                }
             }
 
             // _ownerDamage = _planeController.GetCurrentDamage();
@@ -350,6 +360,11 @@ namespace SpaceShip.Core
             {
                 Active = eventType.active;
             }
+        }
+
+        public void RefreshUpdateDataList()
+        {
+            _cacheUpdateData = GetComponentsInChildren<IUpdateData>(true);
         }
     }
 

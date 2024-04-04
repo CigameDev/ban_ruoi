@@ -400,4 +400,11 @@ public class AddEffectToPlayer : IAbilityEffect
     {
         PlaneController.Instance.GetComponent<ReceiveEffect>().ApplyEffect(effectItem,null);
     }
+
+    [Button]
+    private void TestActive()
+    {
+        ActiveEffect(Manager.Instance);
+    }
+    
 }
