@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2f891a79bd2241848b313fc0bc3566af, type: 3}
   m_Name: DropItemMiniHP
   m_EditorClassIdentifier: 
-  ID: 
+  ID: drop_item_minihp
   Names:
   - state: Default
-    value: Mini HP
+    value: MiniHP
   Descriptions:
   - state: Default
     value: Restore some HP
@@ -30,6 +30,8 @@ MonoBehaviour:
   isStackable: 0
   effectController:
     rid: 745296716395971118
+  dropType: 2
+  namecodeI2: 
   references:
     version: 2
     RefIds:
@@ -44,3 +46,14 @@ MonoBehaviour:
           Value: 0.1
           Type: 100
         dropItemPrefab: {fileID: 4683508347535273934, guid: ca4aba18340303a479ecfb7d572a2827, type: 3}
+        dropItemConfig:
+          item: {fileID: 0}
+          rate: 0
+          amountMin: 0
+          amountMax: 0
+          basisAmount: 0
+          numberEnemyFirstDrop: 0
+          numberEnemyMustDrop: 0
+          numberEnemyReDrop: 0
+          redropCounter: {fileID: 0}
+        abilityId: 0
