@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using MEC;
 using MoreMountains.Feedbacks;
 using Sirenix.OdinInspector;
@@ -14,10 +15,10 @@ namespace SpaceShip.Core
         public float _BetweenDelay = 0.1f;
         public float delayFinishShot = 0f;
         public UnityAction<int> OnBeforeShotBullet;
-        [SerializeReference]
-        public IBulletMoveCtrl bulletMoveCtrl;
+        [SerializeReference] public IBulletMoveCtrl bulletMoveCtrl;
 
         [SerializeReference] public IBulletBehavior bulletBehavior;
+        [SerializeReference] public List<IBulletBehavior> lstBulletBehavior = new();
 
         public IShotBulletCtrl ShotBulletCtrl
         {
@@ -91,6 +92,14 @@ namespace SpaceShip.Core
                         bullet.AddBulletBehavior(bulletBehavior.Clone());
                     }
 
+                    if (lstBulletBehavior != null && lstBulletBehavior.Count > 0)
+                    {
+                        foreach (var b in lstBulletBehavior)
+                        {
+                            bullet.AddBulletBehavior(b.Clone());
+                        }
+                    }
+
                     if (shotBulletCtrl != null)
                     {
                         shotBulletCtrl.OnGetBulletDone(bullet, i);
@@ -109,6 +118,7 @@ namespace SpaceShip.Core
                     {
                         bullet.ChangeBulletMoveCtrl(bulletMoveCtrl.Clone());
                     }
+
                     if (shotBulletCtrl is IShotTimingCtrl stc)
                     {
                         stc.ShotBullet(i, bullet, _BulletSpeed, Vector2.SignedAngle(bullet.transform.up, transform.up));

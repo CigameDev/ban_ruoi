@@ -16,8 +16,10 @@ MonoBehaviour:
   imageSprite: {fileID: 21300000, guid: fd1d9f11449cf8345874b8244e67992b, type: 3}
   upgradeControllers:
   - rid: 7325098686134616131
-  - rid: 7325098686134616135
   - rid: 220896784166158423
+  - rid: 7325098686134616135
+  - rid: 4395027351315677206
+  - rid: 4395027351315677241
   abilityName: Laser
   nameCodeI2: LaserEvoFinal
   description: "C\u1EA7u v\u1ED3ng t\u1ED1i th\u01B0\u1EE3ng"
@@ -39,8 +41,34 @@ MonoBehaviour:
       type: {class: BulletMoveStayPosition, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         bullet: {fileID: 0}
-        timeStay: 4.6875
+        timeStay: 0.25
         timeStayVar: {fileID: 11400000, guid: a079501ec15d4b940b6c2852047bae74, type: 2}
+    - rid: 4395027351315677206
+      type: {class: AbilityUpgradeChangeFloatVar, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        priority: 0
+        conditionUpgrade:
+          rid: 4395027351315677208
+        floatVariable: {fileID: 11400000, guid: a079501ec15d4b940b6c2852047bae74, type: 2}
+        value: 0.25
+    - rid: 4395027351315677208
+      type: {class: RequiredAlreadyUpgradedSO, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        abilityUpgrade: {fileID: 11400000, guid: 7d0a19a64ca58d042b4e86e810ccbbbb, type: 2}
+        needExists: 1
+    - rid: 4395027351315677241
+      type: {class: AbilityUpgradeChangeFloatVar, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        priority: 0
+        conditionUpgrade:
+          rid: 4395027351315677242
+        floatVariable: {fileID: 11400000, guid: 879441de101319242a3a3af08c7f3e18, type: 2}
+        value: 0.75
+    - rid: 4395027351315677242
+      type: {class: RequiredAlreadyUpgradedSO, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        abilityUpgrade: {fileID: 11400000, guid: 7d0a19a64ca58d042b4e86e810ccbbbb, type: 2}
+        needExists: 1
     - rid: 7325098686134616131
       type: {class: AbilityUpgradeShooterSpawnBullet, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
@@ -94,8 +122,8 @@ MonoBehaviour:
           - {x: 0, y: 0, z: -30}
         random: 0
         targetPos: {x: 0, y: 0.5, z: 0}
-        timeMove: 1
-        timeDelay: 1
+        timeMove: 0.25
+        timeDelay: 0
     - rid: 7325098686134616135
       type: {class: AbilityUpgradeShotCtrlChangeState, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
