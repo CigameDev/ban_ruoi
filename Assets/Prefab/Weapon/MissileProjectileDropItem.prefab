@@ -168,13 +168,14 @@ MonoBehaviour:
   frameDamageWhenEnable: 1
   recycleFrameDamageDone: 0
   damageOnExit: 0
+  cannotBeDestroy: 0
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
     rid: 7222867002013777942
   oppositePos: 1
   isEnemyMissle: 0
-  speedPhase1: 0
+  speedPhase1: 10
   speedAfterLock: 10
   findTargetDelay: 0
   particle: {fileID: 0}
@@ -189,6 +190,7 @@ MonoBehaviour:
         bullet: {fileID: 0}
         findTarget:
           rid: 7222867002013777943
+        useShotFindTarget: 0
     - rid: 7222867002013777943
       type: {class: FindEnemyTarget, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:

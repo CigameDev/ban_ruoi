@@ -95,10 +95,10 @@ GameObject:
   - component: {fileID: 2777634125642705184}
   - component: {fileID: 2777634146312236986}
   - component: {fileID: 2777634126213131981}
-  - component: {fileID: 2777634148895928301}
   - component: {fileID: 4378276644051533597}
   - component: {fileID: 6898148360066982853}
   - component: {fileID: 368820869979057015}
+  - component: {fileID: 3315675505940691694}
   m_Layer: 2
   m_Name: bullet_B003_13_small
   m_TagString: EnemyBullet
@@ -191,26 +191,6 @@ CircleCollider2D:
   m_Offset: {x: 0.001607239, y: -0.006428927}
   serializedVersion: 2
   m_Radius: 0.08446513
---- !u!114 &2777634148895928301
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2777634125558819082}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 70ffa5a455211cea0fb6d82dbe273e37, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _Power: 1
-  dmgMultiple: 0
-  genEnemy: {fileID: 0}
-  damage:
-    baseValue: 0
-    baseModifier: 1
-    baseMultiplier: 1
-    maxValue: 0
 --- !u!114 &4378276644051533597
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -282,6 +262,48 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 16fc50aca701c804899dd5b638b61ca7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &3315675505940691694
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2777634125558819082}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dbb147aa0060f054ab33d62727bff07b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _Power: 0
+  dmgMultiple: 0
+  genEnemy: {fileID: 0}
+  damage:
+    baseValue: 0
+    baseModifier: 1
+    baseMultiplier: 1
+    maxValue: 0
+  eventOnArrived:
+    m_PersistentCalls:
+      m_Calls: []
+  eventOnAttack:
+    m_PersistentCalls:
+      m_Calls: []
+  eventOnShot:
+    m_PersistentCalls:
+      m_Calls: []
+  fbStartTravel: {fileID: 0}
+  fbArrived: {fileID: 0}
+  fbAttack: {fileID: 0}
+  customMove: 0
+  moveCtrl:
+    rid: 3910335067898249231
+  references:
+    version: 2
+    RefIds:
+    - rid: 3910335067898249231
+      type: {class: SimpleMove, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        durationMove: 1
 --- !u!1 &6638724998529301825
 GameObject:
   m_ObjectHideFlags: 0
