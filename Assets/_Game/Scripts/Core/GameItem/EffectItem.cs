@@ -17,6 +17,7 @@ namespace SpaceShip.Core
         public bool autoStop;
         [ShowIf("autoStop")] public float durationExists;
         [SerializeReference] public IEffectController effectController;
+        public ItemDropType dropType;
     }
 
     public interface IEffectController
@@ -216,6 +217,15 @@ namespace SpaceShip.Core
                 .Select(x => new ValueDropdownItem(x, UnityEditor.AssetDatabase.LoadAssetAtPath<ScriptableObject>(x)));
         }
 #endif
+    }
+    public enum ItemDropType
+    {
+        None =0,
+        Gold,
+        MiniHP,
+        MinorHP,
+        Missile,
+        PowerUp
     }
 
     [System.Serializable]

@@ -6,6 +6,7 @@ using ScriptableObjectArchitecture;
 using SpaceShip.Core;
 using SpaceShip.Data;
 using SpaceShip.UI;
+using Spine.Unity;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -18,7 +19,19 @@ public class WinPanel : ViewBase
     [SerializeField] Image fillImageLevel;
     [SerializeField] PlayerDataVariable playerDataVariable;
 
+    [SpineAnimation] public string appear;
+    [SpineAnimation] public string idle;
+    private SkeletonGraphic skeAnim;
+    private Spine.AnimationState skeState;
     private bool initialized = false;
+
+    protected override void Awake()
+    {
+        base.Awake();
+        skeAnim = GetComponentInChildren<SkeletonGraphic>();
+        skeState = skeAnim.AnimationState;
+
+    }
     private void OnEnable()
     {
         if(!initialized)
@@ -28,6 +41,7 @@ public class WinPanel : ViewBase
         }
         playerDataVariable.ClearSaveGame();
         SetLevelText();
+        PlayAnim();
 
     }
     private void Start()
@@ -76,4 +90,11 @@ public class WinPanel : ViewBase
         //playerDataVariable.ClearSaveGame();
         GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.GameWin);
     }
+
+    public void PlayAnim()
+    {
+        skeState.ClearTrack(0);
+        var trackEntry = skeState.SetAnimation(0, appear, false);
+        trackEntry = skeState.AddAnimation(0, idle, true, 0f);
+    }    
 }

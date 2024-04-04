@@ -1,4 +1,5 @@
 using com.ootii.Messages;
+using DamageNumbersPro;
 using DG.Tweening;
 using Game02ToolEditor;
 using SpaceShip.Core;
@@ -61,8 +62,10 @@ public class UIManager : MonoBehaviour
 	[SerializeField] GameObject cheatPanel;
 
 	[SerializeField] private LuckyWheelPanel luckyWheelPanel;
+    [SerializeField] private DamageNumber dropItemText;
 
-	private bool isLuckyWheelOpening;
+
+    private bool isLuckyWheelOpening;
 
 	//public Admobs admob;
 
@@ -499,5 +502,12 @@ public class UIManager : MonoBehaviour
 	public void ShowMotherShipPanel()
 	{
 		motherShipPanel.Show();
+	}	
+	public void SpawnDropItemText(string text)
+	{
+		if(dropItemText != null)
+		{
+			dropItemText.Spawn(player.transform.position, text);
+		}	
 	}	
 }

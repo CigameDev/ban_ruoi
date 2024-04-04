@@ -11,6 +11,8 @@ public class VfxManager : MonoBehaviour
     [SerializeField] private GameObject explosionBulletPlayerVfx;
     [SerializeField] private GameObject spineMB2Psywave;//Spine song nao
     [SerializeField] private GameObject powerupVfx;
+    [SerializeField] private GameObject weldingVfx;
+    [SerializeField] private GameObject fixedVfx;
 
     [SerializeField] private GameObject vfxCrit;
     [SerializeField] private GameObject vfxCorrosive;
@@ -99,4 +101,23 @@ public class VfxManager : MonoBehaviour
         var vfx = powerupVfx.Spawn(tf);
         vfx.transform.localPosition = Vector3.zero;
     }
+
+    public void SpawnWeldingVfx(Vector3 pos)
+    {
+        if(weldingVfx == null)
+        {
+            Debug.LogError("WeldingVfx null ");
+            return ;
+        }    
+        weldingVfx.Spawn(objectPool,pos);
+    }    
+    public void SpawnFixedVfx(Vector3 pos)
+    {
+        if(fixedVfx == null)
+        {
+            Debug.LogError("FixedVfx null ");
+            return;
+        }    
+        fixedVfx.Spawn(objectPool,pos);
+    }    
 }
