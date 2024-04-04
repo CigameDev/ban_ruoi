@@ -6,6 +6,7 @@ using ScriptableObjectArchitecture;
 using SpaceShip.Core;
 using SpaceShip.Data;
 using SpaceShip.UI;
+using Spine;
 using Spine.Unity;
 using TMPro;
 using UnityEngine;
@@ -18,6 +19,7 @@ public class WinPanel : ViewBase
     [SerializeField] TextMeshProUGUI levelText;
     [SerializeField] Image fillImageLevel;
     [SerializeField] PlayerDataVariable playerDataVariable;
+    [SerializeField] GameObject levelContainer;
 
     [SpineAnimation] public string appear;
     [SpineAnimation] public string idle;
@@ -40,8 +42,8 @@ public class WinPanel : ViewBase
             return;
         }
         playerDataVariable.ClearSaveGame();
-        SetLevelText();
-        PlayAnim();
+        //SetLevelText();
+        PlayAnimAppear();
 
     }
     private void Start()
@@ -60,6 +62,8 @@ public class WinPanel : ViewBase
 
     private void SetLevelText()
     {
+        levelContainer.SetActive(true);
+
         int levelCur = DataManager.Instance.currency.playerLevel;
 
 
@@ -91,10 +95,21 @@ public class WinPanel : ViewBase
         GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.GameWin);
     }
 
-    public void PlayAnim()
+    public void PlayAnimIdle()
+    {
+        skeState.ClearTrack(0);
+        var trackEntry = skeState.SetAnimation(0, idle, true);
+    }    
+    private void PlayAnimAppear()
     {
         skeState.ClearTrack(0);
         var trackEntry = skeState.SetAnimation(0, appear, false);
-        trackEntry = skeState.AddAnimation(0, idle, true, 0f);
-    }    
+        trackEntry.Complete += Appear_Complete;
+    }
+
+    private void Appear_Complete(TrackEntry trackEntry)
+    {
+        PlayAnimIdle();
+        SetLevelText();
+    }
 }
