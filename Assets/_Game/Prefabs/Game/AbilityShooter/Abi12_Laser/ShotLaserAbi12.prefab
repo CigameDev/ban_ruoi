@@ -10,6 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 3256210402172668098}
   - component: {fileID: 1687089237814644981}
+  - component: {fileID: 8611215548783585250}
+  - component: {fileID: 6416203167936606347}
   m_Layer: 0
   m_Name: ShotLaserAbi12
   m_TagString: Untagged
@@ -114,6 +116,58 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
+--- !u!114 &8611215548783585250
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 703333476414106933}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c1091bf7e9fce04fbb9cd011bed03b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  actionBeforeUpdate:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1687089237814644981}
+        m_TargetAssemblyTypeName: SpaceShip.Core.AbilityShotCtrl, Assembly-CSharp
+        m_MethodName: SetIndexShotQuery
+        m_Mode: 3
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  bindingElement:
+  - valueFloat:
+      _parameterTypes: []
+      _target: {fileID: 1687089237814644981}
+      _component: UpdateFloatVar
+      _name: Value
+    owner:
+      _parameterTypes: []
+      _target: {fileID: 1687089237814644981}
+      _component: AbilityShotCtrl
+      _name: GetTimeShot
+    factor: 1
+--- !u!114 &6416203167936606347
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 703333476414106933}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11ca2669ca872a64e979e699f08bfe14, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  floatVariable: {fileID: 11400000, guid: a079501ec15d4b940b6c2852047bae74, type: 2}
 --- !u!1 &8379212158229743865
 GameObject:
   m_ObjectHideFlags: 0

@@ -14,14 +14,15 @@ namespace SpaceShip.Core
     {
         public bool singleton;
         public bool isStackable;
-        [SerializeReference]
-        public IEffectController effectController;
+        public bool autoStop;
+        [ShowIf("autoStop")] public float durationExists;
+        [SerializeReference] public IEffectController effectController;
         public ItemDropType dropType;
     }
 
     public interface IEffectController
     {
-        public void InitEffect(ReceiveEffect receiveEffect,EffectItem effectItem);
+        public void InitEffect(ReceiveEffect receiveEffect, EffectItem effectItem);
         public bool DoStack(EffectInstance effectInstance);
         public IEffectController Clone();
 
@@ -29,13 +30,15 @@ namespace SpaceShip.Core
 
         public void ApplyEffectData(CharacterStatComponent target);
         void OnDisabled();
+        void StopBehavior();
     }
- 
-    public abstract class EffectController<T> : IEffectController where T : IEffectController,new()
+
+    public abstract class EffectController<T> : IEffectController where T : IEffectController, new()
     {
         protected EffectItem _effectItem;
         protected ReceiveEffect _receiveEffect;
-        public virtual void InitEffect(ReceiveEffect receiveEffect,EffectItem effectItem)
+
+        public virtual void InitEffect(ReceiveEffect receiveEffect, EffectItem effectItem)
         {
             _effectItem = effectItem;
             _receiveEffect = receiveEffect;
@@ -50,12 +53,20 @@ namespace SpaceShip.Core
             return clone;
         }
 
-        public virtual void ApplyEffectBehaviour(CharacterStatComponent source, CharacterStatComponent target) { }
-        public virtual void ApplyEffectData(CharacterStatComponent target) { }
+        public virtual void ApplyEffectBehaviour(CharacterStatComponent source, CharacterStatComponent target)
+        {
+        }
+
+        public virtual void ApplyEffectData(CharacterStatComponent target)
+        {
+        }
 
         public virtual void OnDisabled()
         {
-            
+        }
+
+        public virtual void StopBehavior()
+        {
         }
     }
 
@@ -63,13 +74,13 @@ namespace SpaceShip.Core
     public class EffectModifyPlaneStats : EffectController<EffectModifyPlaneStats>
     {
         public StatType targetStats;
+
         public override bool DoStack(EffectInstance effectInstance)
         {
             return false;
         }
+
         public List<StatModifier> listStatModifiers;
-
-
     }
 
     [System.Serializable]
@@ -89,6 +100,7 @@ namespace SpaceShip.Core
             {
                 return true;
             }
+
             return false;
         }
 
@@ -110,15 +122,16 @@ namespace SpaceShip.Core
                 // Debug.Log($"excluded {_receiveEffect.excludeEffects.Contains(effect)} {effect}");
                 return;
             }
+
             if (damageEffectBehaviour != null)
             {
-                damageEffectBehaviour.ResetCD(this,source, target);
+                damageEffectBehaviour.ResetCD(this, source, target);
             }
             else
             {
                 var obj = damageOverTimePrefab.Spawn(target.transform, target.transform.position);
                 damageEffectBehaviour = obj.GetComponent<IDamageEffectBehaviour>();
-                damageEffectBehaviour.ResetCD(this,source, target);
+                damageEffectBehaviour.ResetCD(this, source, target);
             }
         }
     }
@@ -145,8 +158,8 @@ namespace SpaceShip.Core
         public GameObject dropItemPrefab;
         public IDropItemBehaviour dropItemBehaviour;
         public DropItemConfig dropItemConfig;
-        [ValueDropdown("GetAllAbilities")]
-        public int abilityId;
+        [ValueDropdown("GetAllAbilities")] public int abilityId;
+
         public override bool DoStack(EffectInstance effectInstance)
         {
             var eff = (EffectDropItem)effectInstance.effectController;
@@ -154,6 +167,7 @@ namespace SpaceShip.Core
             {
                 return true;
             }
+
             return false;
         }
 
@@ -169,13 +183,14 @@ namespace SpaceShip.Core
             return clone;
         }
 
-        public override void ApplyEffectData( CharacterStatComponent target)
+        public override void ApplyEffectData(CharacterStatComponent target)
         {
             if (_receiveEffect.excludeEffects.Contains(effect))
             {
                 Debug.Log($"excluded {_receiveEffect.excludeEffects.Contains(effect)} {effect}");
                 return;
             }
+
             if (dropItemBehaviour != null)
             {
                 dropItemBehaviour.ApplyItem(this, target);
@@ -191,7 +206,8 @@ namespace SpaceShip.Core
 #if UNITY_EDITOR
         private static IEnumerable GetAllAbilities()
         {
-            var lstAbilityies = UnityEditor.AssetDatabase.LoadAssetAtPath<ListAbilities>("Assets/Resources/ListAbilities.asset");
+            var lstAbilityies =
+                UnityEditor.AssetDatabase.LoadAssetAtPath<ListAbilities>("Assets/Resources/ListAbilities.asset");
             return lstAbilityies.listAbilities.Where(x => x.id >= 0).Select(x => new ValueDropdownItem(
                 $"{x.id} - {x.name}"
                 , x.id
@@ -217,22 +233,26 @@ namespace SpaceShip.Core
     {
         public float startAmount = 5f;
         public float increaseAmount = 0.5f;
-        [SerializeReference]
-        public MMF_Feedback feedback;
+        [SerializeReference] public MMF_Feedback feedback;
         private int level;
         private GameObject effectFeedback;
 
         private MMF_Player _fbEffect;
+
         public override void InitEffect(ReceiveEffect receiveEffect, EffectItem effectItem)
         {
             base.InitEffect(receiveEffect, effectItem);
             level = 1;
-            GameObject newGO = new GameObject(GetType().Name);
-            newGO.transform.parent = receiveEffect.transform;
-            newGO.transform.localPosition = Vector3.zero;
-            newGO.transform.localRotation=Quaternion.identity;
-            _fbEffect = newGO.AddComponent<MMF_Player>();
-            _fbEffect.FeedbacksList.Add(feedback);
+            if (feedback != null)
+            {
+                GameObject newGO = new GameObject(GetType().Name);
+                newGO.transform.parent = receiveEffect.transform;
+                newGO.transform.localPosition = Vector3.zero;
+                newGO.transform.localRotation = Quaternion.identity;
+                _fbEffect = newGO.AddComponent<MMF_Player>();
+                _fbEffect.FeedbacksList.Add(feedback);
+            }
+
             GameDatabase.Instance.gameStateVariable.AddListener(OnGameStateChanged);
         }
 
@@ -244,11 +264,12 @@ namespace SpaceShip.Core
 
         private void OnGameStateChanged()
         {
-            if (GameDatabase.Instance.gameStateVariable.GetCurrentState() == GameState.WaveEnd)
+            if (GameDatabase.Instance.gameStateVariable.GetCurrentState() == GameState.WaveStart)
             {
                 var hpManager = PlaneController.Instance.GetComponent<HealthManager>();
-                hpManager.ChangeHp(hpManager.MaxHp * (startAmount + level * increaseAmount )/100f);
-                _fbEffect.PlayFeedbacks();
+                hpManager.ChangeHp(hpManager.MaxHp * (startAmount + level * increaseAmount) / 100f);
+                if (_fbEffect != null)
+                    _fbEffect.PlayFeedbacks();
             }
         }
 
@@ -263,7 +284,184 @@ namespace SpaceShip.Core
             var clone = (EffectHpRecover)base.Clone();
             clone.startAmount = startAmount;
             clone.increaseAmount = increaseAmount;
-            clone.feedback = (MMF_Feedback)Sirenix.Serialization.SerializationUtility.CreateCopy(feedback) ;
+            clone.feedback = (MMF_Feedback)Sirenix.Serialization.SerializationUtility.CreateCopy(feedback);
+            return clone;
+        }
+    }
+    
+    [System.Serializable]
+    public class EffectHeal : EffectController<EffectHeal>
+    {
+        public float percentMaxHp = 5f;
+        [SerializeReference] public MMF_Feedback feedback;
+        private GameObject effectFeedback;
+
+        private MMF_Player _fbEffect;
+
+        public override void InitEffect(ReceiveEffect receiveEffect, EffectItem effectItem)
+        {
+            base.InitEffect(receiveEffect, effectItem);
+            if (feedback != null)
+            {
+                GameObject newGO = new GameObject(GetType().Name);
+                newGO.transform.parent = receiveEffect.transform;
+                newGO.transform.localPosition = Vector3.zero;
+                newGO.transform.localRotation = Quaternion.identity;
+                _fbEffect = newGO.AddComponent<MMF_Player>();
+                _fbEffect.FeedbacksList.Add(feedback);
+            }
+
+        }
+
+        public override void OnDisabled()
+        {
+            base.OnDisabled();
+        }
+
+
+        public override void ApplyEffectBehaviour(CharacterStatComponent source, CharacterStatComponent target)
+        {
+            base.ApplyEffectBehaviour(source, target);
+            var hpManager = target.gameObject.GetComponent<HealthManager>();
+            if (hpManager != null)
+            {
+                hpManager.ChangeHp(hpManager.MaxHp * (percentMaxHp) / 100f);
+            }
+        }
+
+        public override bool DoStack(EffectInstance effectInstance)
+        {
+            return false;
+        }
+
+        public override IEffectController Clone()
+        {
+            var clone = (EffectHeal)base.Clone();
+            clone.percentMaxHp = percentMaxHp;
+            clone.feedback = (MMF_Feedback)Sirenix.Serialization.SerializationUtility.CreateCopy(feedback);
+            return clone;
+        }
+    }
+    
+    [System.Serializable]
+    public class EffectAddStats : EffectController<EffectAddStats>
+    {
+        public List<StatModifier> statModifier;
+        public float duration;
+        [SerializeReference] public MMF_Feedback feedback;
+        private GameObject effectFeedback;
+
+        private MMF_Player _fbEffect;
+
+        public override void InitEffect(ReceiveEffect receiveEffect, EffectItem effectItem)
+        {
+            base.InitEffect(receiveEffect, effectItem);
+            if (feedback != null)
+            {
+                GameObject newGO = new GameObject(GetType().Name);
+                newGO.transform.parent = receiveEffect.transform;
+                newGO.transform.localPosition = Vector3.zero;
+                newGO.transform.localRotation = Quaternion.identity;
+                _fbEffect = newGO.AddComponent<MMF_Player>();
+                _fbEffect.FeedbacksList.Add(feedback);
+            }
+        }
+
+        public override void OnDisabled()
+        {
+            base.OnDisabled();
+        }
+
+
+        public override void ApplyEffectBehaviour(CharacterStatComponent source, CharacterStatComponent target)
+        {
+            base.ApplyEffectBehaviour(source, target);
+            List<StatModifier> statsApply = statModifier.Select(x => x.Clone()).ToList();
+            target.AddBuff(statsApply);
+            if (duration > 0)
+            {
+                target.StartCoroutine(CorouRemoveBuff(duration,target, statsApply));
+            }
+
+            if (_fbEffect != null)
+            {
+                _fbEffect.PlayFeedbacks();
+            }
+        }
+
+        private IEnumerator CorouRemoveBuff(float f, CharacterStatComponent target, List<StatModifier> statsApply)
+        {
+            yield return new WaitForSeconds(f);
+            target.RemoveBuff(statsApply);
+        }
+
+
+        public override bool DoStack(EffectInstance effectInstance)
+        {
+            return false;
+        }
+
+        public override IEffectController Clone()
+        {
+            var clone = (EffectAddStats)base.Clone();
+            clone.statModifier = statModifier.Select(x=> x.Clone()).ToList();
+            clone.duration = duration;
+            clone.feedback = (MMF_Feedback)Sirenix.Serialization.SerializationUtility.CreateCopy(feedback);
+            return clone;
+        }
+    }
+    
+     [System.Serializable]
+    public class EffectUpgradeBasicBullet : EffectController<EffectUpgradeBasicBullet>
+    {
+        public int abilityID;
+        
+        [SerializeReference] public MMF_Feedback feedback;
+        private GameObject effectFeedback;
+
+        private MMF_Player _fbEffect;
+
+        public override void InitEffect(ReceiveEffect receiveEffect, EffectItem effectItem)
+        {
+            base.InitEffect(receiveEffect, effectItem);
+            if (feedback != null)
+            {
+                GameObject newGO = new GameObject(GetType().Name);
+                newGO.transform.parent = receiveEffect.transform;
+                newGO.transform.localPosition = Vector3.zero;
+                newGO.transform.localRotation = Quaternion.identity;
+                _fbEffect = newGO.AddComponent<MMF_Player>();
+                _fbEffect.FeedbacksList.Add(feedback);
+            }
+        }
+
+        public override void OnDisabled()
+        {
+            base.OnDisabled();
+        }
+
+
+        public override void ApplyEffectBehaviour(CharacterStatComponent source, CharacterStatComponent target)
+        {
+            base.ApplyEffectBehaviour(source, target);
+            Manager.Instance.PowerUpAtkPartern(abilityID);
+            if (_fbEffect != null)
+            {
+                _fbEffect.PlayFeedbacks();
+            }
+        }
+
+
+        public override bool DoStack(EffectInstance effectInstance)
+        {
+            return false;
+        }
+
+        public override IEffectController Clone()
+        {
+            var clone = (EffectUpgradeBasicBullet)base.Clone();
+            clone.abilityID = abilityID;
+            clone.feedback = (MMF_Feedback)Sirenix.Serialization.SerializationUtility.CreateCopy(feedback);
             return clone;
         }
     }
