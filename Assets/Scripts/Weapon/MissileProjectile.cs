@@ -87,7 +87,7 @@ public class MissileProjectile : UbhBullet, IDamager
 				}
 				findTargetCountdown -= UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime;
 
-				base.transform.position += base.transform.up.normalized * speedAfterLock * UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime;
+				base.transform.position += base.transform.up * speedAfterLock * UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime;
             }
             /*if (particle != null)
 			{

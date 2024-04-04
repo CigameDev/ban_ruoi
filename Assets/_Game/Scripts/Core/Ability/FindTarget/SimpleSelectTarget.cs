@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Sirenix.OdinInspector;
 
 namespace SpaceShip.Core
 {
@@ -10,6 +11,9 @@ namespace SpaceShip.Core
         private bool _isFound;
         public bool targetPlayer;
         public bool targetFullScreen;
+        public bool targetSelf;
+        [ShowIf("@targetSelf")] public Transform parentTransform;
+
         private Vector3 _memoryTarget;
 
         public Vector3 GetTarget()
@@ -36,6 +40,11 @@ namespace SpaceShip.Core
                 randomY,
                 0f
             );
+
+            if(targetSelf)
+            {
+                _memoryTarget = parentTransform.position;
+            }
             return _memoryTarget;
         }
 
