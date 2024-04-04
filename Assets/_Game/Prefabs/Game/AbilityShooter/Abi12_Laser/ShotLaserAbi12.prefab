@@ -10,8 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 3256210402172668098}
   - component: {fileID: 1687089237814644981}
-  - component: {fileID: 8611215548783585250}
-  - component: {fileID: 6416203167936606347}
+  - component: {fileID: 5908947806527902806}
+  - component: {fileID: 9198720705482634129}
   m_Layer: 0
   m_Name: ShotLaserAbi12
   m_TagString: Untagged
@@ -59,15 +59,15 @@ MonoBehaviour:
   _AtRandom: 0
   _ShotList:
   - _ShotObj: {fileID: 5291360153165694697}
-    _AfterDelay: 4
+    _AfterDelay: 1
     isEnable: 1
     contributeTimeShot: 0
     contributeTimeTotal: 0
   - _ShotObj: {fileID: 1597054111542804121}
-    _AfterDelay: 6
+    _AfterDelay: 9
     isEnable: 0
     contributeTimeShot: 0
-    contributeTimeTotal: 0
+    contributeTimeTotal: 1
   weight: 0
   phase: 0
   atkParternId: 0
@@ -116,7 +116,7 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
---- !u!114 &8611215548783585250
+--- !u!114 &5908947806527902806
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -146,16 +146,23 @@ MonoBehaviour:
   bindingElement:
   - valueFloat:
       _parameterTypes: []
-      _target: {fileID: 1687089237814644981}
-      _component: UpdateFloatVar
-      _name: Value
+      _target: {fileID: 703333476414106933}
+      _component: AbilityShotCtrl
+      _name: TimeShot
     owner:
       _parameterTypes: []
-      _target: {fileID: 1687089237814644981}
-      _component: AbilityShotCtrl
-      _name: GetTimeShot
+      _target: {fileID: 9198720705482634129}
+      _component: UpdateFloatVar
+      _name: Value
     factor: 1
---- !u!114 &6416203167936606347
+  operation:
+    rid: -2
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+--- !u!114 &9198720705482634129
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -167,7 +174,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 11ca2669ca872a64e979e699f08bfe14, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  OnValueChanged:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 5908947806527902806}
+        m_TargetAssemblyTypeName: SpaceShip.Core.BindingStatProperty, Assembly-CSharp
+        m_MethodName: UpdateData
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   floatVariable: {fileID: 11400000, guid: a079501ec15d4b940b6c2852047bae74, type: 2}
+  raiseEventOnEnable: 1
 --- !u!1 &8379212158229743865
 GameObject:
   m_ObjectHideFlags: 0
@@ -339,7 +362,19 @@ MonoBehaviour:
       targetID: spread
       onEnterTransition:
         m_PersistentCalls:
-          m_Calls: []
+          m_Calls:
+          - m_Target: {fileID: 1687089237814644981}
+            m_TargetAssemblyTypeName: UbhShotCtrl, Assembly-CSharp
+            m_MethodName: SetShotDisabled
+            m_Mode: 2
+            m_Arguments:
+              m_ObjectArgument: {fileID: 1597054111542804121}
+              m_ObjectArgumentAssemblyTypeName: UbhBaseShot, Assembly-CSharp
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
       onExitTransition:
         m_PersistentCalls:
           m_Calls: []
@@ -382,6 +417,18 @@ MonoBehaviour:
             m_Mode: 2
             m_Arguments:
               m_ObjectArgument: {fileID: 5291360153165694697}
+              m_ObjectArgumentAssemblyTypeName: UbhBaseShot, Assembly-CSharp
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+          - m_Target: {fileID: 1687089237814644981}
+            m_TargetAssemblyTypeName: UbhShotCtrl, Assembly-CSharp
+            m_MethodName: SetShotDisabled
+            m_Mode: 2
+            m_Arguments:
+              m_ObjectArgument: {fileID: 1597054111542804121}
               m_ObjectArgumentAssemblyTypeName: UbhBaseShot, Assembly-CSharp
               m_IntArgument: 0
               m_FloatArgument: 0
@@ -551,6 +598,7 @@ MonoBehaviour:
     rid: -2
   bulletBehavior:
     rid: -2
+  lstBulletBehavior: []
   references:
     version: 2
     RefIds:
@@ -747,6 +795,7 @@ MonoBehaviour:
     rid: -2
   bulletBehavior:
     rid: -2
+  lstBulletBehavior: []
   references:
     version: 2
     RefIds:

@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using ScriptableObjectArchitecture;
+using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace SpaceShip.Core
@@ -8,6 +9,7 @@ namespace SpaceShip.Core
     [System.Serializable]
     public class BulletMoveStayPosition : BaseBulletMoveCtrl<BulletMoveStayPosition>
     {
+        [ShowIf("@timeStayVar == null")]
         public float timeStay;
         public FloatVariable timeStayVar;
         public override bool OnStartMove(float speed, float angle, float accelSpeed, float accelTurn, bool homing, Transform homingTarget,
