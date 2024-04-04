@@ -507,7 +507,7 @@ public class UIManager : MonoBehaviour
 	{
 		if(dropItemText != null)
 		{
-			dropItemText.Spawn(player.transform.position, text);
+			dropItemText.Spawn(player.transform.position +Vector3.up *1.5f, text);
 		}	
 	}	
 }

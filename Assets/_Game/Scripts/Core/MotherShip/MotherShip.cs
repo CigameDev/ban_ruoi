@@ -182,7 +182,7 @@ namespace SpaceShip.Core
         private void SpawnWeldingVfx()
         {
             float x = UnityEngine.Random.Range(-0.3f, 0.3f);
-            float y = UnityEngine.Random.Range(-0.3f, 0.3f);
+            float y = UnityEngine.Random.Range(0f, 0.3f);
             Vector3 pos = playerTransform.position + new Vector3(x,y,0);
             VfxManager.instance.SpawnWeldingVfx(pos);
         }    
