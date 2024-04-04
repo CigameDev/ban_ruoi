@@ -83,6 +83,7 @@ namespace SpaceShip.SO_Data
             _runtimeController = _abilityGO.GetComponent<AbilityShooterRuntimeController>();
             _runtimeController.AbilityShooterController = this;
             _runtimeController.Init(owner);
+            _runtimeController.RefreshUpdateDataList();
             foreach (var u in defaultUpgrades)
             {
                 var newUpgradeController = u.Clone();

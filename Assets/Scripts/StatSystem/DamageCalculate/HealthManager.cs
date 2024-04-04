@@ -2,7 +2,10 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using System;
+using DamageNumbersPro;
+using MoreMountains.Feedbacks;
 using MoreMountains.Tools;
+using Sirenix.OdinInspector;
 using SpaceShip.Core;
 
 public class HealthManager : MonoBehaviour
@@ -14,9 +17,11 @@ public class HealthManager : MonoBehaviour
 	{
 		get { return canTakeDamage; }
 		set { canTakeDamage = value; }
-	} 
-		
+	}
 
+	public MMF_Player fbRecover;
+	public DamageNumber healthRecoverText;
+	public Transform textRecoverPos;
 	/// <summary>
 	/// The Damageable object
 	/// </summary>
@@ -56,12 +61,35 @@ public class HealthManager : MonoBehaviour
 		get { return transform.position; }
 	}
 
+	private CharacterStatComponent _characterStats;
 	public void Init(CharacterStatComponent characterStats)
-    {
+	{
+		_characterStats = characterStats;
 		configuration.alignment = characterStats.alignment;
 		SetMaxHp(characterStats.GetStatValue(StatType.maxHp));
 		configuration.Init();
 		configuration.died += OnConfigurationDied;
+		_characterStats.OnStatChanged += OnStatsChanged;
+	}
+
+	private void OnDisable()
+	{
+		if (_characterStats != null)
+		{
+			_characterStats.OnStatChanged -= OnStatsChanged;
+		}
+	}
+
+	private void OnStatsChanged(StatType statType)
+	{
+		if (statType == StatType.maxHp)
+		{
+			var oldMaxHp = configuration.maxHealth;
+			var newMaxHp = (int)_characterStats.GetStatValue(StatType.maxHp);
+			// SetMaxHp(newMaxHp);
+			configuration.maxHealth = (int)newMaxHp;
+			ChangeHp(newMaxHp - oldMaxHp);
+		}
 	}
 
 	public void SetMaxHp(float maxHp)
@@ -71,11 +99,28 @@ public class HealthManager : MonoBehaviour
 
 	public float MaxHp => configuration.maxHealth;
 
+	[Button]
 	public void ChangeHp(float amountChange)
 	{
 		var newHealth = Mathf.Min(configuration.currentHealth + amountChange, MaxHp);
 		if (newHealth != configuration.currentHealth)
 		{
+			if (newHealth > configuration.currentHealth)
+			{
+				if(fbRecover!=null)
+				{
+					fbRecover.PlayFeedbacks();
+				}
+
+				if (healthRecoverText != null)
+				{
+					healthRecoverText.Spawn(
+						textRecoverPos != null ? textRecoverPos.position : transform.position
+						, $"+{(int)(newHealth - configuration.currentHealth)}"
+						, textRecoverPos != null ? textRecoverPos : transform);
+					
+				}
+			}
 			configuration.SetHealth(newHealth);
 		}
 	}
