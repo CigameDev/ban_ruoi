@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using DamageNumbersPro;
 using MEC;
 using MoreMountains.Feedbacks;
 using Sirenix.OdinInspector;
@@ -11,9 +12,49 @@ namespace SpaceShip.Core
     {
     }
 
+    [System.Serializable]
     public abstract class GameAction : MMF_Feedback
     {
+        public void PlayFeedback(Vector3 position, float feedbacksIntensity = 1)
+        {
+            CustomPlayFeedback(position,feedbacksIntensity);
+        }
+    }
+
+    [FeedbackPath("Archer/Multi Feedback")]
+    [System.Serializable]
+    public class WrapMultiGameAction : GameAction
+    {
+        [SerializeReference]
+        public List<MMF_Feedback> gameActions;
+        protected override void CustomPlayFeedback(Vector3 position, float feedbacksIntensity = 1)
+        {
+            foreach (var a in gameActions)
+            {
+                // a.PlayFeedback(position,feedbacksIntensity);
+            }
+        }
         
+    }
+
+    [FeedbackPath("Archer/Spawn Text")]
+    [System.Serializable]
+    public class SpawnTextFx : GameAction
+    {
+        public GameObject textDisplayPrefab;
+        public string textDisplay;
+
+        private DamageNumber DmgPrefab
+        {
+            get
+            {
+                return textDisplayPrefab.GetComponent<DamageNumber>();
+            }
+        }
+        protected override void CustomPlayFeedback(Vector3 position, float feedbacksIntensity = 1)
+        {
+            DmgPrefab.Spawn(Owner.transform.position, textDisplay);
+        }
     }
 
     [FeedbackPath("Archer/Spawn From Pool")]
