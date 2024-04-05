@@ -21,7 +21,6 @@ public class UIManager : MonoBehaviour
 	[SerializeField] MotherShipPanel motherShipPanel;
 
 	public WaveCount waveCount;
-	public GameObject mainPanel;
 
 	public PlaneController player;
 
@@ -221,7 +220,6 @@ public class UIManager : MonoBehaviour
 			player.GetComponent<ShakeCamera>().Shake(0.1f, -1f);
 			playPanel.SetActive(value: false);
 			pauseSettingPanel.ShowPopup();
-			mainPanel.SetActive(value: false);
 		//});
 	}
 
@@ -272,7 +270,6 @@ public class UIManager : MonoBehaviour
 		DestroyGameObject();
 		genEnemy_Left.gameObject.SetActive(value: false);
 		player.gameObject.SetActive(value: false);
-		mainPanel.SetActive(value: false);
 	}
 
 	public void OnCompleteLevel()
@@ -375,10 +372,8 @@ public class UIManager : MonoBehaviour
 		genEnemy_Left.gameObject.SetActive(value: false);
 		completeLevel.GetComponent<Animator>().SetBool("levelAnim", value: false);
 		MonoBehaviour.print("=> 11");
-		mainPanel.SetActive(value: true);
 		playPanel.SetActive(value: false);
 		Time.timeScale = 1f;
-		MonoBehaviour.print("HOME!!!" + mainPanel.activeInHierarchy);
 		SceneManager.LoadScene("TitleScene");
 	}
 
