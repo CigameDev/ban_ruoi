@@ -59,9 +59,9 @@ public class MenuMapView : PopupBase
     }
     private void OnEnable()
     {
-        simpleScrollSnap.StartingPanel = homeView.CurrentMap - 1;
-        simpleScrollSnap.GoToPanel(homeView.CurrentMap - 1);
         idPanelCentered = homeView.CurrentMap - 1;
+        simpleScrollSnap.StartingPanel = idPanelCentered;
+        simpleScrollSnap.GoToPanel(idPanelCentered);
         localizeDes.SetTerm(GameConst.MAP_DES + homeView.CurrentMap);
         SetNameMap(homeView.CurrentMap);
 
