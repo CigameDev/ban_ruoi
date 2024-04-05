@@ -61,7 +61,7 @@ public class MenuMapView : PopupBase
     {
         simpleScrollSnap.StartingPanel = homeView.CurrentMap - 1;
         simpleScrollSnap.GoToPanel(homeView.CurrentMap - 1);
-
+        idPanelCentered = homeView.CurrentMap - 1;
         localizeDes.SetTerm(GameConst.MAP_DES + homeView.CurrentMap);
         SetNameMap(homeView.CurrentMap);
 
@@ -140,6 +140,7 @@ public class MenuMapView : PopupBase
     {
         isCentered = true;
         idPanelCentered = arg0;
+        Debug.Log(idPanelCentered + "Centered");
         SetNameMap(arg0 + 1);
         localizeDes.SetTerm(GameConst.MAP_DES + (arg0+1));
 
@@ -162,6 +163,7 @@ public class MenuMapView : PopupBase
     {
         homeView.SetCurrentMap(idPanelCentered +1);
         homeView.SetTermNameMap(idPanelCentered +1);
+        Debug.Log(idPanelCentered + 1);
         Debug.Log("map se choi " + dataSaveMap.mapCurrent);
 
         Close();
