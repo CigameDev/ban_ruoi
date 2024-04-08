@@ -103,15 +103,17 @@ public class HealthManager : MonoBehaviour
 	public void ChangeHp(float amountChange)
 	{
 		var newHealth = Mathf.Min(configuration.currentHealth + amountChange, MaxHp);
+		if (amountChange > 0)
+		{
+			if(fbRecover!=null)
+			{
+				fbRecover.PlayFeedbacks();
+			}
+		}
 		if (newHealth != configuration.currentHealth)
 		{
 			if (newHealth > configuration.currentHealth)
 			{
-				if(fbRecover!=null)
-				{
-					fbRecover.PlayFeedbacks();
-				}
-
 				if (healthRecoverText != null)
 				{
 					healthRecoverText.Spawn(
