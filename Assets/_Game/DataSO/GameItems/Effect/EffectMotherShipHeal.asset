@@ -30,18 +30,18 @@ MonoBehaviour:
   isStackable: 0
   autoStop: 1
   durationExists: 0
+  dropType: 0
   effectController:
     rid: 4395027326800494616
-  dropType: 0
   references:
     version: 2
     RefIds:
     - rid: 4395027326800494616
       type: {class: EffectHeal, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
-        percentMaxHp: 50
         feedback:
           rid: 4395027366878904324
+        percentMaxHp: 50
     - rid: 4395027366878904324
       type: {class: SpawnTextFx, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
@@ -111,4 +111,4 @@ MonoBehaviour:
         Owner: {fileID: 0}
         DebugActive: 0
         textDisplayPrefab: {fileID: 1259023133563206873, guid: bbf719797a5a66742aeb1aed00c66be6, type: 3}
-        textDisplay: Recovery
+        textDisplay: mother_ship_recovery

@@ -11,6 +11,7 @@ using MoreMountains.Tools;
 using SpaceShip.Core;
 using SpaceShip.Data;
 using System.Data.Common;
+using ScriptableObjectArchitecture;
 
 public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventListener<LevelUpValue>
 {
@@ -22,6 +23,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
     [SerializeField] TextMeshProUGUI waveText;
     [SerializeField] Button cheatButton;
     [SerializeField] GameObject sliderGroup;
+    public GameEvent eventPlaneLevelUp;
 
     [Header("Gold UI")]
     public TMP_Text txtGold;
@@ -222,7 +224,6 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
             remainExp = (expConfig.expReward * Manager.Instance.rateExp + remainExp) % 1000;
             var time = (int)Math.Floor((expConfig.expReward * Manager.Instance.rateExp + remainExp) / 1000);
             sliderExp.DOValue(1, expIncreaseTime).SetLoops(time - 1 > -1 ? time - 1 : 0).OnComplete(() => {
-
                 TweenRemain(true);
             });
             //
@@ -254,6 +255,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         }
         if (levelUp)
         {
+            eventPlaneLevelUp?.Raise();
             levelText.text = $"{++level}";
             sliderExp.value = 0;
             Manager.Instance.UpdateLevel();
@@ -276,7 +278,6 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
                     if(isMotherShip)
                     {
                         GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.Mothership);
-                        Debug.Log("MotherShip 11111111111");
                     }
                     else
                     {

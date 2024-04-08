@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using DamageNumbersPro;
@@ -26,14 +27,17 @@ namespace SpaceShip.Core
     public class WrapMultiGameAction : GameAction
     {
         [SerializeReference]
-        public List<MMF_Feedback> gameActions;
+        public List<GameAction> gameActions;
+
         protected override void CustomPlayFeedback(Vector3 position, float feedbacksIntensity = 1)
         {
             foreach (var a in gameActions)
             {
-                // a.PlayFeedback(position,feedbacksIntensity);
+                a.Owner = this.Owner;
+                a.PlayFeedback(position,feedbacksIntensity);
             }
         }
+        
         
     }
 
@@ -43,17 +47,29 @@ namespace SpaceShip.Core
     {
         public GameObject textDisplayPrefab;
         public string textDisplay;
+        [NonSerialized] private DamageNumber _damageNumber;
 
         private DamageNumber DmgPrefab
         {
             get
             {
-                return textDisplayPrefab.GetComponent<DamageNumber>();
+                if (_damageNumber == null)
+                {
+                    _damageNumber = textDisplayPrefab != null ? textDisplayPrefab.GetComponent<DamageNumber>() : null;
+                }
+                return _damageNumber;
             }
         }
         protected override void CustomPlayFeedback(Vector3 position, float feedbacksIntensity = 1)
         {
-            DmgPrefab.Spawn(Owner.transform.position, textDisplay);
+            if (DmgPrefab == null)
+            {
+#if UNITY_EDITOR
+                Debug.LogWarning("MMF Player Custom Feedback SpawnTextFx but textDisplayPrefab field null or not found DamageNumber Component.");
+#endif
+                return;
+            }
+            DmgPrefab.Spawn(Owner.transform.position,  I2.Loc.LocalizationManager.GetTranslation(textDisplay));
         }
     }
 
@@ -78,6 +94,9 @@ namespace SpaceShip.Core
         {
             if (prefab == null)
             {
+                #if UNITY_EDITOR
+                Debug.LogWarning("MMF Player Custom Feedback Spawn GameObject but prefab field null.");
+                #endif
                 return;
             }
 

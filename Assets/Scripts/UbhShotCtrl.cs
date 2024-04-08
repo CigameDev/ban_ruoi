@@ -508,7 +508,6 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
 
     public void SetOwner(CharacterStatComponent characterStatComponent)
     {
-        Debug.Log($"Set Owner {gameObject.name} {characterStatComponent.gameObject.name}");
         if (owner == characterStatComponent) return;
         if (owner != null && owner is CharacterStatComponentAgent ownerAgent && ownerAgent.gameObject == gameObject)
         {
@@ -538,7 +537,6 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
     {
         if (statChanged == statSpeedDepend)
         {
-            Debug.Log($"Stat Speed Changed {gameObject.name}");
             StopShotRoutine();
             StartShotRoutine();
         }
