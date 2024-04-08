@@ -1052,7 +1052,7 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
     private float timeScaleMotherShip = 1f;
     public void SetAnimUpgrade()
     {
-        if(DataPlayer.alldata.firstTimeMotherSip)
+        if(DataPlayer.alldata.firstTimeMotherShip)
         {
             timeScaleMotherShip = 1f;
         }  
@@ -1076,6 +1076,12 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
         immortalManager.shield = false;
         shield.SetActive(false);
     }
+
+    public void TakeNoDamageEndWave(bool value)
+    {
+        immortalManager.endWave = value;
+    }    
+
 
     private Coroutine shieldCoroutine;
 

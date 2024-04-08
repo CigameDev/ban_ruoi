@@ -18,7 +18,7 @@ public static class DataPlayer
                 mapCurrent = 1,
                 hasDmgOnOff = true,
                 wavePassed = 0,
-                firstTimeMotherSip = true,
+                firstTimeMotherShip = true,
         };
             SaveData();
         }
@@ -40,5 +40,5 @@ public class AllData
     public int mapCurrent;
     public bool hasDmgOnOff;
     public int wavePassed;
-    public bool firstTimeMotherSip;
+    public bool firstTimeMotherShip;
 }

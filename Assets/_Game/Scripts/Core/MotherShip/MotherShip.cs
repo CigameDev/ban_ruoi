@@ -50,7 +50,7 @@ namespace SpaceShip.Core
 
             startPosition = transform.position;
 
-            if(DataPlayer.alldata.firstTimeMotherSip == true)
+            if(DataPlayer.alldata.firstTimeMotherShip == true)
             {
                 _timeScale = 1f;
             }    
@@ -62,7 +62,6 @@ namespace SpaceShip.Core
 
         private void OnUpgrade(IMessage rMessage)
         {
-            //MoveOut();
             Upgrade();
         }
 
@@ -131,10 +130,11 @@ namespace SpaceShip.Core
             plane.ChangeExhaust(2,2f);
             plane.ShowHealthbar(true);
 
-            if(DataPlayer.alldata.firstTimeMotherSip)
+            if(DataPlayer.alldata.firstTimeMotherShip)
             {
-                DataPlayer.alldata.firstTimeMotherSip = false;
+                DataPlayer.alldata.firstTimeMotherShip = false;
                 DataPlayer.SaveData();
+                _timeScale = GameConst.TIMESCALE_MOTHERSHIP_FAST;
             }    
             
         }
