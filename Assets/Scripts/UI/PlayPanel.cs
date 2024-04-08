@@ -75,6 +75,14 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         }
         countTime = true;
         cheatButton.onClick.AddListener(OnClickCheatButton);
+
+        MessageDispatcher.AddListener(EventsMessages.SHOW_CARD_PANEL, OnShowCardPanel);
+
+    }
+
+    private void OnShowCardPanel(IMessage rMessage)
+    {
+        cardPanel.Show();
     }
 
     private void OnClickCheatButton()
@@ -109,7 +117,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
 
 
     }
-
+    
     private void OnShowExpSlider(IMessage rMessage)
     {
         bool isShow = (bool)rMessage.Data;
@@ -129,6 +137,8 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
     private void OnDestroy()
     {
         cheatButton.onClick.RemoveListener(OnClickCheatButton);
+        MessageDispatcher.AddListener(EventsMessages.SHOW_CARD_PANEL, OnShowCardPanel);
+
     }
 
     void Update()
@@ -264,7 +274,9 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
 
         if (remainExp == 0)
         {
-            cardPanel.Show();
+            //VfxManager.instance.SpawnPowerUpVfx(PlaneController.Instance.GetPlanePosition());
+            //cardPanel.Show();
+            MessageDispatcher.SendMessage(EventsMessages.SHOW_CARD_PANEL,1f);
             UIManager.Instance.SetPlayerControll(false);
         }
         else
@@ -287,7 +299,9 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
                     MessageDispatcher.SendMessage(this, EventsMessages.SHOW_EXP_SLIDER, false, 1f);
                     return;
                 }
-                cardPanel.Show();
+                //VfxManager.instance.SpawnPowerUpVfx(PlaneController.Instance.GetPlanePosition());
+                //cardPanel.Show();
+                MessageDispatcher.SendMessage(EventsMessages.SHOW_CARD_PANEL,1f);
                 UIManager.Instance.SetPlayerControll(false);
             });
         }

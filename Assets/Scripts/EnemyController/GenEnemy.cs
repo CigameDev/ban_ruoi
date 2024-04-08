@@ -344,10 +344,11 @@ public class GenEnemy : MonoBehaviour
 
 	private IEnumerator SetupEnemyPreview(PathInWave path)
 	{
-		if(CanShowWarningWave(path))
-		{
-			UIManager.Instance.ShowWarningWave();
-		}	
+		//if(CanShowWarningWave(path))
+		//{
+		//	UIManager.Instance.ShowWarningWave();
+		//}	
+		ShowWarningWave(path);
 		
 		yield return new WaitForSeconds(path.delayTime > 0? path.delayTime: 1f);
 		int sumEnemy = 0;
@@ -877,10 +878,38 @@ public class GenEnemy : MonoBehaviour
 	{
         for (int i = 0; i < path.spawnPoints.Count; i++)
         {
+			Debug.Log(i + "   " + path.spawnPoints.ElementAt(i).Value);
+        }
+        for (int i = 0; i < path.spawnPoints.Count; i++)
+        {
             if (path.spawnPoints.ElementAt(i).Value.y < 1f) return true;
         }
+		Debug.Log("Khong warning");
         return false;
 	}	
+	public void ShowWarningWave(PathInWave path)
+	{
+		Vector3 point = path.spawnPoints.ElementAt(0).Value;
+        for (int i = 0; i < path.spawnPoints.Count; i++)
+        {
+            if (path.spawnPoints.ElementAt(i).Value.y < point.y)
+			{
+				point = path.spawnPoints.ElementAt(i).Value;
+            }	
+        }
+		if(point.y < 5f)
+		{
+			if(point.x < -2f)
+			{
+				VfxManager.instance.SpawnWarningWaveLeft(point);
+			}	
+			else if(point.x > 2f)
+			{
+                VfxManager.instance.SpawnWarningWaveRight(point);
+
+            }
+        }	
+    }	
 	public void RegisterBossController(BossController bossController)
 	{
 		listBoss.Add(bossController);

@@ -9,7 +9,7 @@ public class DropItemPowerUp : MonoBehaviour, IDropItemBehaviour
     {
         Manager.Instance.PowerUpAtkPartern(dropItem.abilityId);
 
-        VfxManager.instance.SpawnPowerUpVfx(PlaneController.Instance.transform.position);
+        VfxManager.instance.SpawnReceiAbiVfx(PlaneController.Instance.transform.position);
         string des = I2.Loc.LocalizationManager.GetTranslation("DropItem/PowerUp");
         UIManager.Instance.SpawnDropItemText(des);
     }
