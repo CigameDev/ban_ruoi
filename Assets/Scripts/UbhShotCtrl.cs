@@ -17,6 +17,8 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
     [Header("Stat Affect Time Repeat Shot")]
     public StatType statSpeedDepend = StatType.atkSpeed;
 
+    public bool statAffectAtEnd = false;
+
     [Serializable]
     public class ShotInfo
     {
@@ -92,7 +94,7 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
     [SerializeField] GameObject muzzleVfx;
     [SerializeField] Transform muzzleSpawnPos;
 
-    private void Awake()
+    protected virtual void Awake()
     {
         // owner = null;
     }
@@ -265,14 +267,17 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
             int nowIndex = 0;
             var bonusAtkSpeed = GetOwner().GetStatValue(statSpeedDepend);
             var fullCooldown = CalculateFullCooldown() ;
-            fullCooldown = fullCooldown - fullCooldown * bonusAtkSpeed; 
             var timePerformShot = CalculateTimeFullShot();
-            bool applyCooldownAtEnd = fullCooldown > timePerformShot && !_AtRandom;
-            if (applyCooldownAtEnd)
+            
+            timeWaitAtEnd = fullCooldown - timePerformShot; 
+            
+            fullCooldown = fullCooldown - fullCooldown * bonusAtkSpeed; 
+            bool applyCooldownAtEnd = statAffectAtEnd && fullCooldown > timePerformShot && !_AtRandom;
+            if (applyCooldownAtEnd) //recalculate timeWaitAtEnd with affect stats
             {
                 timeWaitAtEnd = fullCooldown - timePerformShot;
             }
-            if (!applyCooldownAtEnd)
+            if (!applyCooldownAtEnd && statAffectAtEnd)
             {
                 Debug.Log($"Cant Apply Cooldown At End {gameObject.name}");
             }
@@ -485,16 +490,13 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
         if (owner == null)
         {
             owner = UbhUtil.FindInParents<CharacterStatComponent>(gameObject);
+            OnNewOwner();
             // var statsCompAgent = GetComponent<CharacterStatComponentAgent>();
             // if (statsCompAgent)
             // {
             //     statsCompAgent.SetParent(owner);
             //     owner = statsCompAgent;
             // }
-            if (owner != null)
-            {
-                UpdateOwnerSubShot();
-            }
         }
     }
 
@@ -506,6 +508,7 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
 
     public void SetOwner(CharacterStatComponent characterStatComponent)
     {
+        Debug.Log($"Set Owner {gameObject.name} {characterStatComponent.gameObject.name}");
         if (owner == characterStatComponent) return;
         if (owner != null && owner is CharacterStatComponentAgent ownerAgent && ownerAgent.gameObject == gameObject)
         {
@@ -513,8 +516,31 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
         }
         else
         {
+            if (owner != null)
+            {
+                owner.OnStatChanged -= OnStatChanged;
+            }
             owner = characterStatComponent;
-            UpdateOwnerSubShot();
+            OnNewOwner();
+        }
+    }
+
+    private void OnNewOwner()
+    {
+        if (owner != null)
+        {
+            owner.OnStatChanged += OnStatChanged;
+        }
+        UpdateOwnerSubShot();
+    }
+
+    private void OnStatChanged(StatType statChanged)
+    {
+        if (statChanged == statSpeedDepend)
+        {
+            Debug.Log($"Stat Speed Changed {gameObject.name}");
+            StopShotRoutine();
+            StartShotRoutine();
         }
     }
 
