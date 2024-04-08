@@ -132,7 +132,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
     {
         Load();
         GameServiceManager.Instance.isPlaying = true;
-        StartCoroutine("LoadData");
+        StartCoroutine(LoadData());
         StartCoroutine(LoadTalent());
         StartCoroutine("ApplySettings");
         Input.multiTouchEnabled = false;
@@ -264,6 +264,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
     {
         MMEventManager.RemoveListener<SelectCardEventData>(this);
         MMEventManager.RemoveListener<SelectCardNeedEvo>(this);
+        MMEventManager.TriggerEvent(new GameManagerDisabledEvent());
         GameServiceManager.Instance.isPlaying = false;
         MessageDispatcher.RemoveListener(EventsMessages.WAVE_ENEMY_START, OnNewWaveStart);
         MessageDispatcher.RemoveListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
@@ -768,6 +769,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         else
         {
             idsCache.Clear();
+            MMEventManager.TriggerEvent(new ShowAbilityOptionsEvent(){selectedAbilities =  threeAbilities});
             return threeAbilities;
         }
     }
@@ -1119,6 +1121,11 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         }
 
         saveData = data;
+        MMEventManager.TriggerEvent(new StartPlayEvent()
+        {
+            isResume = GameServiceManager.Instance.isResumeGame,
+            playData = saveData
+        });
         // saveData = dataManagerJson.Load(data);
     }
 
@@ -1236,3 +1243,24 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
 			return PlaneController.Instance;
 		}
 	}
+
+    [System.Serializable]
+    public class ShowAbilityOptionsEvent
+    {
+        public List<AbilityItem> selectedAbilities;
+    }
+
+    [System.Serializable]
+    public class StartPlayEvent
+    {
+        public bool isResume;
+        public SaveLevelData playData;
+    }
+
+    [System.Serializable]
+    public class GameManagerDisabledEvent
+    {
+        
+    }
+    
+    public class SelectedAbilities
