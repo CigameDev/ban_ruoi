@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -8,13 +9,17 @@ public class SpreadController : AtkParternController
 
     [SerializeField] private UbhShotCtrl bulletSlot2;
 
-    // Start is called before the first frame update
-    void Start()
+    private void Awake()
     {
         var settings = GameServiceManager.Instance.atkParternSettings;
         
         bulletSlot1._ShotList[0]._AfterDelay = settings.fireRateSpread;
         bulletSlot2._ShotList[0]._AfterDelay = settings.fireRateSpread;
+    }
+
+    // Start is called before the first frame update
+    void Start()
+    {
     }
 
     // Update is called once per frame

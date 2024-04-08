@@ -1,5 +1,7 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
+using DamageNumbersPro;
 using MEC;
 using MoreMountains.Feedbacks;
 using Sirenix.OdinInspector;
@@ -11,9 +13,65 @@ namespace SpaceShip.Core
     {
     }
 
+    [System.Serializable]
     public abstract class GameAction : MMF_Feedback
     {
+        public void PlayFeedback(Vector3 position, float feedbacksIntensity = 1)
+        {
+            CustomPlayFeedback(position,feedbacksIntensity);
+        }
+    }
+
+    [FeedbackPath("Archer/Multi Feedback")]
+    [System.Serializable]
+    public class WrapMultiGameAction : GameAction
+    {
+        [SerializeReference]
+        public List<GameAction> gameActions;
+
+        protected override void CustomPlayFeedback(Vector3 position, float feedbacksIntensity = 1)
+        {
+            foreach (var a in gameActions)
+            {
+                a.Owner = this.Owner;
+                a.PlayFeedback(position,feedbacksIntensity);
+            }
+        }
         
+        
+    }
+
+    [FeedbackPath("Archer/Spawn Text")]
+    [System.Serializable]
+    public class SpawnTextFx : GameAction
+    {
+        [MMFInspectorGroup("Info", true, 16)]
+        public GameObject textDisplayPrefab;
+        public string textDisplay;
+        [NonSerialized] private DamageNumber _damageNumber;
+
+        private DamageNumber DmgPrefab
+        {
+            get
+            {
+                if (_damageNumber == null)
+                {
+                    _damageNumber = textDisplayPrefab != null ? textDisplayPrefab.GetComponent<DamageNumber>() : null;
+                }
+                return _damageNumber;
+            }
+        }
+        protected override void CustomPlayFeedback(Vector3 position, float feedbacksIntensity = 1)
+        {
+            if (DmgPrefab == null)
+            {
+#if UNITY_EDITOR
+                Debug.LogWarning("MMF Player Custom Feedback SpawnTextFx but textDisplayPrefab field null or not found DamageNumber Component.");
+#endif
+                return;
+            }
+            DmgPrefab.Spawn(Owner.transform.position,  I2.Loc.LocalizationManager.GetTranslation(textDisplay));
+        }
     }
 
     [FeedbackPath("Archer/Spawn From Pool")]
@@ -37,6 +95,9 @@ namespace SpaceShip.Core
         {
             if (prefab == null)
             {
+                #if UNITY_EDITOR
+                Debug.LogWarning("MMF Player Custom Feedback Spawn GameObject but prefab field null.");
+                #endif
                 return;
             }
 

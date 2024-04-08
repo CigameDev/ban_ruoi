@@ -8,6 +8,7 @@ namespace SpaceShip.Core
 	public class AbilityShotCtrl : UbhShotCtrl
 	{
 		private int _indexShotQuery;
+		
 
 		public float TimeShot
 		{
@@ -34,6 +35,12 @@ namespace SpaceShip.Core
 		{
 			if (_ShotList.Count <= _indexShotQuery) return;
 			_ShotList[_indexShotQuery]._AfterDelay = newTime;
+		}
+
+		protected override void Awake()
+		{
+			base.Awake();
+			statAffectAtEnd = true;//default ability
 		}
 	}
 	
