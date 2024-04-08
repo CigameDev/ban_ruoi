@@ -272,7 +272,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
 
         if (remainExp == 0)
         {
-            VfxManager.instance.SpawnPowerUpVfx(PlaneController.Instance.GetPlanePosition());
+            //VfxManager.instance.SpawnPowerUpVfx(PlaneController.Instance.GetPlanePosition());
             //cardPanel.Show();
             MessageDispatcher.SendMessage(EventsMessages.SHOW_CARD_PANEL,1f);
             UIManager.Instance.SetPlayerControll(false);
@@ -298,7 +298,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
                     MessageDispatcher.SendMessage(this, EventsMessages.SHOW_EXP_SLIDER, false, 1f);
                     return;
                 }
-                VfxManager.instance.SpawnPowerUpVfx(PlaneController.Instance.GetPlanePosition());
+                //VfxManager.instance.SpawnPowerUpVfx(PlaneController.Instance.GetPlanePosition());
                 //cardPanel.Show();
                 MessageDispatcher.SendMessage(EventsMessages.SHOW_CARD_PANEL,1f);
                 UIManager.Instance.SetPlayerControll(false);

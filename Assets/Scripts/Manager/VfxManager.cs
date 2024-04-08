@@ -15,6 +15,9 @@ public class VfxManager : MonoBehaviour
     [SerializeField] private GameObject weldingVfx;
     [SerializeField] private GameObject fixedVfx;
 
+    [SerializeField] private GameObject warningWave_Left;
+    [SerializeField] private GameObject warningWave_Right;
+
     [SerializeField] private GameObject vfxCrit;
     [SerializeField] private GameObject vfxCorrosive;
     [SerializeField] private GameObject vfxRadiant;
@@ -130,5 +133,24 @@ public class VfxManager : MonoBehaviour
             return;
         }
         powerUpVfx.Spawn(objectPool, pos);
+    }    
+
+    public void SpawnWarningWaveLeft(Vector3 pos)
+    {
+        if (warningWave_Left == null)
+        {
+            Debug.LogError("warningWave_Left null ");
+            return;
+        }
+        warningWave_Left.Spawn(objectPool, pos);
+    }    
+    public void SpawnWarningWaveRight(Vector3 pos)
+    {
+        if (warningWave_Right == null)
+        {
+            Debug.LogError("warningWave_Right null ");
+            return;
+        }
+        warningWave_Right.Spawn(objectPool, pos);
     }    
 }
