@@ -45,6 +45,7 @@ namespace SpaceShip.Core
     [System.Serializable]
     public class SpawnTextFx : GameAction
     {
+        [MMFInspectorGroup("Info", true, 16)]
         public GameObject textDisplayPrefab;
         public string textDisplay;
         [NonSerialized] private DamageNumber _damageNumber;
