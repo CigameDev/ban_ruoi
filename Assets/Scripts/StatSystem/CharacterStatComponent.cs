@@ -249,4 +249,9 @@ public class CharacterStatComponent : MonoBehaviour
     {
         OnEndLife?.Invoke();
     }
+
+    public virtual CharacterStatComponent GetRoot()
+    {
+        return this;
+    }
 }

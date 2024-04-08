@@ -660,6 +660,10 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
 			hPPlaneManager.SetValueHealthBar(healthManager.configuration.currentHealth / healthManager.configuration.maxHealth);
 
 			Manager.Instance.saveData.hp = healthManager.configuration.currentHealth;
+            MMEventManager.TriggerEvent(new PlayerDamagedEvent()
+            {
+                enemy = damageResult.caster.GetRoot().GetComponent<EnemyController>()?.enemyData.name
+            });
 		}
 		if (VibrationManager.instance != null) VibrationManager.instance.VibrationLight();
 	}
@@ -1118,4 +1122,10 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
 public struct LootItem
 {
     public GameObject item;
+}
+
+[System.Serializable]
+public class PlayerDamagedEvent
+{
+    public string enemy;
 }

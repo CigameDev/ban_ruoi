@@ -382,6 +382,7 @@ public class CardItem : MonoBehaviour
             //Nhan vao 1 trong 3 tien hoa ,an card evo di va show card panel ra 
             AbilityUpgrade abiUpdate = (AbilityUpgrade)_item;
             Manager.Instance.UpgradeAbility(upgradeAbility, abiUpdate.id);
+            
             if (cardSelectEvo == null)
             {
                 Debug.LogError("CardSelect Evo null, check again");
@@ -445,4 +446,10 @@ public struct SelectCardNeedEvo
 {
     public ICardData selectCard;
     public List<AbilityUpgrade> upgrades;
+}
+
+[Serializable]
+public class AbilitySupremeShowEvent
+{
+    public int abilityId;
 }

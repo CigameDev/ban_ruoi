@@ -172,5 +172,10 @@ namespace SpaceShip.Core
         {
             OnEndLife?.Invoke();
         }
+
+        public override CharacterStatComponent GetRoot()
+        {
+            return _parentCharacterStatComponent?.GetRoot() ?? this;
+        }
     }
 }
