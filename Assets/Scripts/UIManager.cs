@@ -15,7 +15,6 @@ public class UIManager : MonoBehaviour
 {
 
 	[SerializeField] PauseSettingPanel pauseSettingPanel;
-	[SerializeField] WarningWave warningWave;
 	[SerializeField] WinPanel winPanel;
 	[SerializeField] LosePanel losePanel;
 	[SerializeField] MotherShipPanel motherShipPanel;
@@ -445,11 +444,6 @@ public class UIManager : MonoBehaviour
 	{
 		losePanel.ShowPopup();
 	}
-
-	public void ShowWarningWave()
-	{
-		warningWave.gameObject.SetActive(true);
-	}	
 
 	public void ShowWaveCount(int waveCurrent,int totalWave)
 	{
