@@ -49,7 +49,6 @@ public class GameManager : MonoBehaviour
         {
             Instantiate(listBGSO.listBackGround[amountBG - 1], Vector3.zero, Quaternion.identity);
         }
-        //Instantiate(listBGSO.listBackGround[2],Vector3.zero,Quaternion.identity);
     }
 
   

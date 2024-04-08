@@ -23,7 +23,7 @@ public class DropItemMissile : MonoBehaviour, IDropItemBehaviour
         weaponStats = target;
         DealDamage();
 
-        VfxManager.instance.SpawnPowerUpVfx(PlaneController.Instance.transform.position);
+        VfxManager.instance.SpawnReceiAbiVfx(PlaneController.Instance.transform.position);
         string des = I2.Loc.LocalizationManager.GetTranslation("DropItem/Missile");
         UIManager.Instance.SpawnDropItemText(des);
     }

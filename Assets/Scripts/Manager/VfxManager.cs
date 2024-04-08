@@ -10,7 +10,8 @@ public class VfxManager : MonoBehaviour
     [SerializeField] private GameObject abilityVfx;
     [SerializeField] private GameObject explosionBulletPlayerVfx;
     [SerializeField] private GameObject spineMB2Psywave;//Spine song nao
-    [SerializeField] private GameObject powerupVfx;
+    [SerializeField] private GameObject receiAbiVfx;
+    [SerializeField] private GameObject powerUpVfx;
     [SerializeField] private GameObject weldingVfx;
     [SerializeField] private GameObject fixedVfx;
 
@@ -81,24 +82,24 @@ public class VfxManager : MonoBehaviour
         return shield.Spawn(transform, vector3);
     }    
 
-    public void SpawnPowerUpVfx(Vector3 position)
+    public void SpawnReceiAbiVfx(Vector3 position)
     {
-        if(powerupVfx ==null)
+        if(receiAbiVfx ==null)
         {
             Debug.LogError("PowerUpVfx null ");
             return;
         }    
-        powerupVfx.Spawn(objectPool, position);
+        receiAbiVfx.Spawn(objectPool, position);
     }    
 
-    public void SpawnPowerUpVfxTf(Transform tf)
+    public void SpawnReceiAbiVfxTf(Transform tf)
     {
-        if (powerupVfx == null)
+        if (receiAbiVfx == null)
         {
             Debug.LogError("PowerUpVfx null ");
             return;
         }
-        var vfx = powerupVfx.Spawn(tf);
+        var vfx = receiAbiVfx.Spawn(tf);
         vfx.transform.localPosition = Vector3.zero;
     }
 
@@ -119,5 +120,15 @@ public class VfxManager : MonoBehaviour
             return;
         }    
         fixedVfx.Spawn(objectPool,pos);
+    }    
+
+    public void SpawnPowerUpVfx(Vector3 pos)
+    {
+        if (powerUpVfx == null)
+        {
+            Debug.LogError("powerUpVfx null ");
+            return;
+        }
+        powerUpVfx.Spawn(objectPool, pos);
     }    
 }
