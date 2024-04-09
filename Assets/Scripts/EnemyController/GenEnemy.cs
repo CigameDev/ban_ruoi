@@ -344,12 +344,30 @@ public class GenEnemy : MonoBehaviour
 
 	private IEnumerator SetupEnemyPreview(PathInWave path)
 	{
-		ShowWarningWave(path);
+		Vector3 pointWarning = LowestPositionsSpawnEnemy(path);
+		float delay = path.delayTime > 0 ? path.delayTime : 1f;
+		if(pointWarning.y <= GameConst.Y_MAX_SHOW_WARNINGWAVE)
+		{
+			if(delay -1 > 0)
+			{
+                yield return new WaitForSeconds(delay -1f);
+                ShowWarningWave(pointWarning);
+                yield return new WaitForSeconds(1f);
+
+            }
+            else
+			{
+                ShowWarningWave(pointWarning);
+                yield return new WaitForSeconds(delay);
+            }
+        }
+        else
+		{
+            yield return new WaitForSeconds(delay);
+        }
 		
-		yield return new WaitForSeconds(path.delayTime > 0? path.delayTime: 1f);
 		int sumEnemy = 0;
 		var totalEnemy = path.totalEnemy;
-		//Debug.Log($"{waveData.id} path totalEnemy {path.totalEnemy} {waveCount} path.index-{path.index}");
 		GenEnemy[] array = genEnemys;
 		foreach (GenEnemy genEnemy in array)
 		{
@@ -870,31 +888,34 @@ public class GenEnemy : MonoBehaviour
     {
 		return waveData.reduceDmgMul;
 	}
-	
-	public void ShowWarningWave(PathInWave path)
+	private Vector3 LowestPositionsSpawnEnemy(PathInWave path)
 	{
-		Vector3 point = path.spawnPoints.ElementAt(0).Value;
+        Vector3 point = path.spawnPoints.ElementAt(0).Value;
         for (int i = 0; i < path.spawnPoints.Count; i++)
         {
             if (path.spawnPoints.ElementAt(i).Value.y < point.y)
-			{
-				point = path.spawnPoints.ElementAt(i).Value;
-            }	
+            {
+                point = path.spawnPoints.ElementAt(i).Value;
+            }
         }
-		if(point.y < GameConst.Y_MAX_SHOW_WARNINGWAVE)
+		return point;
+    }	
+    private void ShowWarningWave(Vector3 point)
+	{
+		if (point.y <= GameConst.Y_MAX_SHOW_WARNINGWAVE)
 		{
-			if(point.x < -2f)
+			if (point.x < -2f)
 			{
 				VfxManager.instance.SpawnWarningWaveLeft(point);
-			}	
-			else if(point.x > 2f)
-			{
-                VfxManager.instance.SpawnWarningWaveRight(point);
 
-            }
-        }	
-    }	
-	public void RegisterBossController(BossController bossController)
+			}
+			else if (point.x > 2f)
+			{
+				VfxManager.instance.SpawnWarningWaveRight(point);
+			}
+		}
+	}
+    public void RegisterBossController(BossController bossController)
 	{
 		listBoss.Add(bossController);
 	}

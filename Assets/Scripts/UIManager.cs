@@ -18,6 +18,7 @@ public class UIManager : MonoBehaviour
 	[SerializeField] WinPanel winPanel;
 	[SerializeField] LosePanel losePanel;
 	[SerializeField] MotherShipPanel motherShipPanel;
+	[SerializeField] RevivePanel revivePanel;
 
 	public WaveCount waveCount;
 
@@ -457,6 +458,11 @@ public class UIManager : MonoBehaviour
 		winPanel.ShowPopup();
 	}	
 
+	public void ShowRevivePanel()
+	{
+		revivePanel.ShowPopup();
+	}	
+	
 	public bool IsPlaneRightScreen()
 	{
 		if(player == null)

@@ -48,6 +48,12 @@ public class LosePanel : ViewBase
         SetChapterText();
         PlayAnimAppear();
         UIManager.Instance.SetPlayerControll(false);
+
+        if (DataPlayer.alldata.canRevive == false)
+        {
+            DataPlayer.alldata.canRevive = true;
+            DataPlayer.SaveData();
+        }
     }
     private void Start()
     {
