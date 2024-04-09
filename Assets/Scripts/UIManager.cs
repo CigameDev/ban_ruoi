@@ -1,4 +1,4 @@
-using com.ootii.Messages;
+﻿using com.ootii.Messages;
 using DamageNumbersPro;
 using DG.Tweening;
 using Game02ToolEditor;
@@ -16,7 +16,6 @@ public class UIManager : MonoBehaviour
 {
 
 	[SerializeField] PauseSettingPanel pauseSettingPanel;
-	[SerializeField] WarningWave warningWave;
 	[SerializeField] WinPanel winPanel;
 	[SerializeField] LosePanel losePanel;
 	[SerializeField] MotherShipPanel motherShipPanel;
@@ -424,7 +423,8 @@ public class UIManager : MonoBehaviour
     }
     public void SetPlayerControll(bool enable)
     {
-		player.SetControllPlayer(enable);
+		player.SetControllPlayer(enable);//điều khiển được thì nhận damage (true,false)
+		player.TakeNoDamageEndWave(!enable);
     }
 
 	public void ShowHPEnemy(bool isShow)
@@ -447,11 +447,6 @@ public class UIManager : MonoBehaviour
 	{
 		losePanel.ShowPopup();
 	}
-
-	public void ShowWarningWave()
-	{
-		warningWave.gameObject.SetActive(true);
-	}	
 
 	public void ShowWaveCount(int waveCurrent,int totalWave)
 	{

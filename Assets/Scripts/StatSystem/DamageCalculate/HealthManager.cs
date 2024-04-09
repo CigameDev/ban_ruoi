@@ -136,7 +136,7 @@ public class HealthManager : MonoBehaviour
 	{
 		if(immortalManager != null)
 		{
-			if(immortalManager.notHit || immortalManager.shield)
+			if(immortalManager.notHit || immortalManager.shield || immortalManager.endWave)
 			{
 				return;
 			}	

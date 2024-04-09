@@ -158,7 +158,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
             shooterAbilities = listAbilities.FindAll(a =>a.abilityTag == AbilityTags.Shooter);
             passiveAbilities = listAbilities.FindAll(a => a.abilityTag ==AbilityTags.Passive);
             
-            idSpecial = listAbilities.Where(abi=>abi.abilityTag == AbilityTags.Special).Select(abi => abi.id).ToList();//id của heal va increasegold
+            idSpecial = listAbilities.Where(abi=>abi.abilityTag == AbilityTags.Special).Select(abi => abi.id).ToList();//id c?a heal va increasegold
 
             motherShipAbi = listAbilities.FindAll(a => a.tag == "MotherShip");
             GetMotherShipAbiRepeat();
@@ -215,8 +215,9 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
                     wave = saveData.waveId,
                     time = Time.time - _waveTimePlay
                 });
-                Debug.Log("Wave Clear All");
+                Debug.Log("Wave Clear All/WaveEnd");
                 // UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseAll();
+                UIManager.Instance.SetPlayerControll(false);
 
                 break;
 
@@ -237,14 +238,12 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
                 Debug.Log("prePlay");
                 //animate plane intro
                 UIManager.Instance.SetPlayerControll(false);
-                //PlaneController.Instance.SetShoot(false);
                 break;
 
             case GameState.StartPlay:
                 //active gun player
                 Debug.Log("Start Play");
                 UIManager.Instance.SetPlayerControll(true);
-                //PlaneController.Instance.SetShoot(true);
                 PlaneController.Instance.StartShield();
 
 

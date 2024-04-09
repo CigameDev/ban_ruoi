@@ -8,7 +8,8 @@ public class ImmortalManager : MonoBehaviour
     public float CountDownNotHit =>countDownNotHit;
 
     public bool notHit = false;
-    public bool shield = false;
+    public bool shield { get; set; } = false;
+    public bool endWave { get; set; } = false;
 
     private IEnumerator IECountDownNotHit()
     {
