@@ -35,6 +35,14 @@ namespace SdkService.Components.Tracking
 #endif
         }
 
+        public void LogEvent(string eventName,Dictionary<string,string> parameters)
+        {
+            foreach (var p in providers)
+            {
+                p.Value.LogEvent(eventName,parameters);
+            }
+        }
+
         #region Firebase Tracking Events
 
 #if HAS_FIREBASE_SDK

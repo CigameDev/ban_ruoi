@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using MoreMountains.Tools;
-using Sirenix.Utilities.Editor;
+using SdkService.Components.Tracking;
 using SpaceShip.UI;
 using UnityEngine;
 
@@ -136,6 +136,7 @@ namespace SpaceShip.Tracking
 
         private IEnumerator IELogEvent(string eventName, Dictionary<string, string> dictParam = null)
         {
+            TrackingService.Instance.LogEvent(eventName,dictParam ?? new Dictionary<string, string>());
             yield return null;
         }
 
