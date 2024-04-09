@@ -452,4 +452,5 @@ public struct SelectCardNeedEvo
 public class AbilitySupremeShowEvent
 {
     public int abilityId;
+    public AbilityItem abiData;
 }

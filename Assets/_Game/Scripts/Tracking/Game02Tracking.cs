@@ -24,7 +24,39 @@ namespace SpaceShip.Tracking
         , MMEventListener<ResultWinEvent>
         , MMEventListener<ResultLoseEvent>
         , MMEventListener<WaveClearEvent>
+        , MMEventListener<LoadResumeDoneEvent>
     {
+        public struct EVENT_NAME
+        {
+            public const string RESUME_SELECT = "RESUME_SELECT";
+            public const string RESUME_SHOW = "RESUME_SHOW";
+            public const string ABILITY_SHOW = "ABILITY_SHOW";
+            public const string ABILITY_SELECT = "ABILITY_SELECT";
+            public const string ABILITY_SUPREME_SELECT = "ABILITY_SUPREME_SELECT";
+            public const string ABILITY_EVO_SELECT = "ABILITY_EVO_SELECT";
+            public const string ABILITY_SUPREME_SHOW = "ABILITY_SUPREME_SHOW";
+            public const string WAVE_START = "WAVE_START";
+            public const string HP_LOST = "LOST_HP";
+            public const string GAME_WIN = "GAME_WIN";
+            public const string GAME_LOSE = "GAME_LOSE";
+            public const string WAVE_COMPLETED = "WAVE_COMPLETED";
+        }
+
+        public struct EVENT_PARAM
+        {
+            public const string STAGE = "stage";
+            public const string WAVE = "wave";
+            public const string HP_RATE = "hpRate";
+            public const string TIME = "time";
+            public const string SKILL_SET = "skillSet";
+            public const string ENEMY = "enemy";
+            public const string ABILITY_ID = "abilityId";
+            public const string ABILITY_NAME = "abilityName";
+            public const string ABILITY_LEVEL = "abiLevel";
+            public const string UPGRADE_ID = "upgradeId";
+            public const string RESUME_CONTINUE = "continue";
+        }
+
         private void OnEnable()
         {
             MMEventManager.AddListener<ResumePopupShowEvent>(this);
@@ -40,6 +72,7 @@ namespace SpaceShip.Tracking
             MMEventManager.AddListener<ResultWinEvent>(this);
             MMEventManager.AddListener<ResultLoseEvent>(this);
             MMEventManager.AddListener<WaveClearEvent>(this);
+            MMEventManager.AddListener<LoadResumeDoneEvent>(this);
         }
 
         private void OnDisable()
@@ -57,6 +90,7 @@ namespace SpaceShip.Tracking
             MMEventManager.RemoveListener<ResultWinEvent>(this);
             MMEventManager.RemoveListener<ResultLoseEvent>(this);
             MMEventManager.RemoveListener<WaveClearEvent>(this);
+            MMEventManager.RemoveListener<LoadResumeDoneEvent>(this);
         }
 
         private void LogEvent(string eventName, Dictionary<string, string> dictParam = null)
@@ -70,20 +104,31 @@ namespace SpaceShip.Tracking
                 string parameters = string.Join(", ", dictParam.Select(x => x.Key + ": " + x.Value));
                 Debug.Log($"Event name: {eventName}, Parameters: {parameters}");
             }
+
+            StartCoroutine(IELogEvent(eventName, dictParam));
+        }
+
+        private IEnumerator IELogEvent(string eventName, Dictionary<string, string> dictParam = null)
+        {
+            yield return null;
         }
 
         public void OnMMEvent(ResumePopupShowEvent eventType)
         {
-            LogEvent("RESUME_SHOW");
+            LogEvent(EVENT_NAME.RESUME_SHOW);
         }
+
 
         public void OnMMEvent(ResumePopupSelectEvent eventType)
         {
-            LogEvent("RESUME_SELECT", new Dictionary<string, string>()
+            LogEvent(EVENT_NAME.RESUME_SELECT, new Dictionary<string, string>()
             {
-                { "continue", eventType.isContinue ? "True" : "False" }
+                { EVENT_PARAM.RESUME_CONTINUE, eventType.isContinue ? "True" : "False" }
             });
         }
+
+        private string PREF_KEY_ABI_SHOWED = "Abi_Show";
+        private string PREF_KEY_ABI_SELECTED = "Abi_Select";
 
         public void OnMMEvent(ShowAbilityOptionsEvent eventType)
         {
@@ -92,11 +137,14 @@ namespace SpaceShip.Tracking
                 if (abilityShow.IndexOf(abi.id) < 0)
                 {
                     //first show    
-                    LogEvent("ABILITY_SHOW", new Dictionary<string, string>()
+                    LogEvent(EVENT_NAME.ABILITY_SHOW, new Dictionary<string, string>()
                     {
-                        { "abilityId", abi.id.ToString() }
+                        { EVENT_PARAM.ABILITY_ID, abi.id.ToString() },
+                        { EVENT_PARAM.ABILITY_NAME, abi.GetNameCodeI2() },
                     });
                     abilityShow.Add(abi.id);
+                    PlayerPrefs.SetString(PREF_KEY_ABI_SHOWED, String.Join(",", abilityShow.Select(x => x)));
+                    PlayerPrefs.Save();
                 }
             }
         }
@@ -106,11 +154,42 @@ namespace SpaceShip.Tracking
 
         private bool _isPlaying = false;
         private bool _isFirstLevelUp = false;
+        private bool _resumingData = false;
 
         public void OnMMEvent(StartPlayEvent eventType)
         {
             abilityShow = new List<int>();
             abilitySelect = new List<int>();
+            if (eventType.isResume)
+            {
+                _resumingData = true;
+                var _lastShowed = PlayerPrefs.GetString(PREF_KEY_ABI_SHOWED, "");
+
+                foreach (var abiId in _lastShowed.Split(","))
+                {
+                    if (Int16.TryParse(abiId, out var abiIdInt))
+                    {
+                        abilityShow.Add(abiIdInt);
+                    }
+                }
+
+                var _lastSelected = PlayerPrefs.GetString(PREF_KEY_ABI_SELECTED, "");
+
+                foreach (var abiId in _lastSelected.Split(","))
+                {
+                    if (Int16.TryParse(abiId, out var abiIdInt))
+                    {
+                        abilitySelect.Add(abiIdInt);
+                    }
+                }
+            }
+            else
+            {
+                PlayerPrefs.SetString(PREF_KEY_ABI_SHOWED, String.Empty);
+                PlayerPrefs.SetString(PREF_KEY_ABI_SELECTED, String.Empty);
+                PlayerPrefs.Save();
+            }
+
             _isPlaying = true;
             _isFirstLevelUp = false;
         }
@@ -120,35 +199,48 @@ namespace SpaceShip.Tracking
             _isPlaying = false;
         }
 
+        private bool IsStartLogGamePlay()
+        {
+            return !_resumingData;
+        }
+
         public void OnMMEvent(SelectedAbilitiesEvent eventType)
         {
+            if (!IsStartLogGamePlay()) return;
             if (!abilitySelect.Contains(eventType.abilityId))
             {
                 abilitySelect.Add(eventType.abilityId);
                 //first time select
-                LogEvent("ABILITY_SELECT", new Dictionary<string, string>()
+                LogEvent(EVENT_NAME.ABILITY_SELECT, new Dictionary<string, string>()
                 {
-                    { "abilityId", eventType.abilityId.ToString() }
+                    { EVENT_PARAM.ABILITY_ID, eventType.abilityId.ToString() },
+                    { EVENT_PARAM.ABILITY_NAME, eventType.abiData.GetNameCodeI2() },
                 });
+
+                PlayerPrefs.SetString(PREF_KEY_ABI_SELECTED, String.Join(",", abilitySelect.Select(x => x)));
+                PlayerPrefs.Save();
             }
         }
 
         public void OnMMEvent(SelectAbilityEvoEvent eventType)
         {
+            if (!IsStartLogGamePlay()) return;
             if (eventType.IsSupreme)
             {
-                LogEvent("ABILITY_SUPREME_SELECT", new Dictionary<string, string>()
+                LogEvent(EVENT_NAME.ABILITY_SUPREME_SELECT, new Dictionary<string, string>()
                 {
-                    { "abilityId", eventType.abilityId.ToString() }
+                    { EVENT_PARAM.ABILITY_ID, eventType.abilityId.ToString() },
+                    { EVENT_PARAM.ABILITY_NAME, eventType.abiData.GetNameCodeI2() },
                 });
             }
             else if (eventType.IsEvoOption)
             {
-                LogEvent("ABILITY_EVO_SELECT", new Dictionary<string, string>()
+                LogEvent(EVENT_NAME.ABILITY_EVO_SELECT, new Dictionary<string, string>()
                 {
-                    { "abilityId", eventType.abilityId.ToString() },
-                    { "upgradeId", eventType.upgradeId },
-                    { "abiLevel", eventType.level.ToString() },
+                    { EVENT_PARAM.ABILITY_ID, eventType.abilityId.ToString() },
+                    { EVENT_PARAM.UPGRADE_ID, eventType.upgradeId },
+                    { EVENT_PARAM.ABILITY_LEVEL, eventType.level.ToString() },
+                    { EVENT_PARAM.ABILITY_NAME, eventType.abiData.GetNameCodeI2() },
                 });
             }
             else
@@ -158,19 +250,21 @@ namespace SpaceShip.Tracking
 
         public void OnMMEvent(AbilitySupremeShowEvent eventType)
         {
-            LogEvent("ABILITY_SUPREME_SHOW", new Dictionary<string, string>()
+            if (!IsStartLogGamePlay()) return;
+            LogEvent(EVENT_NAME.ABILITY_SUPREME_SHOW, new Dictionary<string, string>()
             {
-                { "abilityId", eventType.abilityId.ToString() }
+                { EVENT_PARAM.ABILITY_ID, eventType.abilityId.ToString() },
+                { EVENT_PARAM.ABILITY_NAME, eventType.abiData.GetNameCodeI2() },
             });
         }
 
         public void OnMMEvent(StartWave eventType)
         {
-            LogEvent("START_WAVE", new Dictionary<string, string>()
+            LogEvent(EVENT_NAME.WAVE_START, new Dictionary<string, string>()
             {
-                { "stage", eventType.stage.ToString() },
-                { "wave", eventType.wave.ToString() },
-                { "hpRate", GetCurrentHpRate().ToString() },
+                { EVENT_PARAM.STAGE, eventType.stage.ToString() },
+                { EVENT_PARAM.WAVE, eventType.wave.ToString() },
+                { EVENT_PARAM.HP_RATE, GetCurrentHpRate().ToString() },
             });
         }
 
@@ -202,41 +296,41 @@ namespace SpaceShip.Tracking
 
         public void OnMMEvent(PlayerDamagedEvent eventType)
         {
-            LogEvent("LOST_HP", new Dictionary<string, string>()
+            LogEvent(EVENT_NAME.HP_LOST, new Dictionary<string, string>()
             {
-                { "stage", GetCurrentStage() },
-                { "wave", GetCurrentWave() },
-                { "enemy", eventType.enemy },
+                { EVENT_PARAM.STAGE, GetCurrentStage() },
+                { EVENT_PARAM.WAVE, GetCurrentWave() },
+                { EVENT_PARAM.ENEMY, eventType.enemy },
             });
         }
 
         private string GetCurrentWave()
         {
-            return Manager.Instance?.saveData?.mapId.ToString() ?? "";
+            return Manager.Instance?.saveData?.waveId.ToString() ?? "";
         }
 
         private string GetCurrentStage()
         {
-            return Manager.Instance?.saveData?.waveId.ToString() ?? "";
+            return Manager.Instance?.saveData?.mapId.ToString() ?? "";
         }
 
         public void OnMMEvent(ResultWinEvent eventType)
         {
-            LogEvent("GAME_WIN", new Dictionary<string, string>()
+            LogEvent(EVENT_NAME.GAME_WIN, new Dictionary<string, string>()
             {
-                { "stage", eventType.stage.ToString() },
-                { "skillSet", GetCurrentSkillSet() },
-                { "hpRate", GetCurrentHpRate().ToString() },
+                { EVENT_PARAM.STAGE, eventType.stage.ToString() },
+                { EVENT_PARAM.SKILL_SET, GetCurrentSkillSet() },
+                { EVENT_PARAM.HP_RATE, GetCurrentHpRate().ToString() },
             });
         }
 
         public void OnMMEvent(ResultLoseEvent eventType)
         {
-            LogEvent("GAME_LOSE", new Dictionary<string, string>()
+            LogEvent(EVENT_NAME.GAME_LOSE, new Dictionary<string, string>()
             {
-                { "stage", GetCurrentStage() },
-                { "wave", GetCurrentWave() },
-                { "skillSet", GetCurrentSkillSet() },
+                { EVENT_PARAM.STAGE, GetCurrentStage() },
+                { EVENT_PARAM.WAVE, GetCurrentWave() },
+                { EVENT_PARAM.SKILL_SET, GetCurrentSkillSet() },
             });
         }
 
@@ -249,7 +343,7 @@ namespace SpaceShip.Tracking
             {
                 if (abi.abilityTag == AbilityTags.Shooter)
                 {
-                    abilityCount.Add(abi.id, abi.GetUpgradeLevel().ToString());
+                    abilityCount.Add(abi.id, abi.upgrade);
                 }
                 else
                 {
@@ -278,12 +372,12 @@ namespace SpaceShip.Tracking
 
         public void OnMMEvent(WaveClearEvent eventType)
         {
-            LogEvent("WAVE_COMPLETED", new Dictionary<string, string>()
+            LogEvent(EVENT_NAME.WAVE_COMPLETED, new Dictionary<string, string>()
             {
-                { "stage", eventType.stage.ToString() },
-                { "wave", eventType.wave.ToString() },
-                { "hpRate", GetCurrentHpRate().ToString() },
-                { "seconds", GetTimeForLog(eventType.time) },
+                { EVENT_PARAM.STAGE, eventType.stage.ToString() },
+                { EVENT_PARAM.WAVE, eventType.wave.ToString() },
+                { EVENT_PARAM.HP_RATE, GetCurrentHpRate().ToString() },
+                { EVENT_PARAM.TIME, GetTimeForLog(eventType.time) },
             });
         }
 
@@ -312,6 +406,11 @@ namespace SpaceShip.Tracking
             }
 
             return string.Empty;
+        }
+
+        public void OnMMEvent(LoadResumeDoneEvent eventType)
+        {
+            _resumingData = false;
         }
     }
 }

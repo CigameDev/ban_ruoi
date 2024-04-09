@@ -263,10 +263,6 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
 
                 break;
             case GameState.GameWin:
-
-                MMEventManager.TriggerEvent(new ResultWinEvent(){
-                    
-                });
                 //Not TakeDamage
                 break;
             case GameState.GameLose:
@@ -859,7 +855,8 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         var abilitySelect = selectedAbilities.FirstOrDefault(x => x.id == ability.id);
         MMEventManager.TriggerEvent(new SelectedAbilitiesEvent()
         {
-            abilityId = ability.id
+            abilityId = ability.id,
+            abiData = ability
         });
        
         if (abilitySelect != null && IsAbilityUpgrade(ability.id))
@@ -977,7 +974,8 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
                         abilityId = abilitySelect.id,
                         upgradeId = upgradeId,
                         level = abilitySelect.GetUpgradeLevel(),
-                        maxLevel = applyAbility.abilityShooterController.GetMaxUpgradeLevel()
+                        maxLevel = applyAbility.abilityShooterController.GetMaxUpgradeLevel(),
+                        abiData = abilitySelect
                     });
                 }
             }
@@ -1298,6 +1296,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
     public class SelectedAbilitiesEvent
     {
         public int abilityId;
+        public AbilityItem abiData;
     }
     
     [System.Serializable]
@@ -1307,6 +1306,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         public string upgradeId;
         public int level;
         public int maxLevel;
+        public AbilityItem abiData;
         public bool IsSupreme => level == maxLevel;
         public bool IsEvoOption => level == 2 || level == 4;
     }

@@ -6,6 +6,7 @@ using SpaceShip.Core;
 using SpaceShip.Data;
 using System.Collections;
 using System.Runtime.CompilerServices;
+using MoreMountains.Tools;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.SceneManagement;
@@ -206,6 +207,7 @@ public class UIManager : MonoBehaviour
 	public void ApplyResumeData()
     {
 		Manager.Instance.ApplyAbilities();
+		MMEventManager.TriggerEvent(new LoadResumeDoneEvent());
 	}
 
 	
@@ -505,4 +507,10 @@ public class UIManager : MonoBehaviour
 			dropItemText.Spawn(player.transform.position +Vector3.up *1.5f, text);
 		}	
 	}	
+}
+
+[System.Serializable]
+public class LoadResumeDoneEvent
+{
+	
 }

@@ -173,12 +173,6 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
         animState = animController.AnimationState;
 
         //hPPlaneManager = GetComponentInChildren<HPPlaneManager>();
-        
-		healthManager.hit += OnHited;
-		healthManager.died += OnDie;
-        healthManager.configuration.healthChanged += PlaneHpChange;
-		healthManager.Init(characterStats);
-
     }
    
     public void UpdatePlayZone()
@@ -217,7 +211,6 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
 		}
         RemoveEvents();
         RemoveAllEffect();
-		
 	}
 
     private void RemoveEvents()

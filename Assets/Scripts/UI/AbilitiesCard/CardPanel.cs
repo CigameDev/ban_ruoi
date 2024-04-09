@@ -287,7 +287,8 @@ public class CardPanel : PopupBase
             {
                 MMEventManager.TriggerEvent(new AbilitySupremeShowEvent()
                 {
-                    abilityId = threeAbi[i].id
+                    abilityId = threeAbi[i].id,
+                    abiData = threeAbi[i]
                 });
                 //neu la toi thuong doi bg sang toi thuong
                 cardItems[i].VisualBGImage(bgSupreme);
@@ -407,13 +408,11 @@ public class CardPanel : PopupBase
             else
             {
                 MessageDispatcher.SendMessage(this, EventsMessages.PLAY_WAVE_START, true, 2f);
-                GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.WaveStart);
             }
         }
         else
         {
             MessageDispatcher.SendMessage(this, EventsMessages.PLAY_WAVE_START, false, 2f);
-            GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.WaveStart);
 
             //continue show selectcard
         }
