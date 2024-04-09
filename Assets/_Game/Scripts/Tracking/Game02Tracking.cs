@@ -40,6 +40,7 @@ namespace SpaceShip.Tracking
             public const string GAME_WIN = "GAME_WIN";
             public const string GAME_LOSE = "GAME_LOSE";
             public const string WAVE_COMPLETED = "WAVE_COMPLETED";
+            public const string PRESS_HOME_BTN = "PRESS_HOME_BTN";
         }
 
         public struct EVENT_PARAM
@@ -55,6 +56,31 @@ namespace SpaceShip.Tracking
             public const string ABILITY_LEVEL = "abiLevel";
             public const string UPGRADE_ID = "upgradeId";
             public const string RESUME_CONTINUE = "continue";
+            public const string NAME = "name";
+        }
+        
+        public struct EVENT_PARAM_VALUE
+        {
+            public const string BTN_BATTLE_PASS = "battlePass";
+            public const string BTN_EQUIPMENT = "equipment";
+            public const string BTN_SHOP = "shop";
+            public const string BTN_TALENT_TREE = "talentTree";
+            public const string BTN_IDLE_REWARD = "idleReward";
+            public const string BTN_CHAPTER_REWARD = "chapterReward";
+            public const string BTN_DAILY_MISSION = "mission";
+            public const string BTN_GROWTH_FUND = "growthFund";
+            public const string BTN_MONTHLY_CARD = "monthlyCard";
+            public const string BTN_DAILY_REWARD = "dailyReward";
+            public const string BTN_SPECIAL_MODE = "specialMode";
+            public const string BTN_DAILY_PACK = "dailyPack";
+            public const string BTN_BAG = "bag";
+            public const string BTN_EVENT = "event";
+        }
+
+        public static Game02Tracking Instance;
+        private void Awake()
+        {
+            Instance = this;
         }
 
         private void OnEnable()
@@ -93,7 +119,7 @@ namespace SpaceShip.Tracking
             MMEventManager.RemoveListener<LoadResumeDoneEvent>(this);
         }
 
-        private void LogEvent(string eventName, Dictionary<string, string> dictParam = null)
+        public void LogEvent(string eventName, Dictionary<string, string> dictParam = null)
         {
             if (dictParam == null)
             {

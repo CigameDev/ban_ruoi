@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using SpaceShip.Tracking;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
@@ -28,6 +29,22 @@ namespace TheraBytes.BetterUi
             foreach (var info in betterTransitions)
             {
                 info.SetState(state.ToString(), instant);
+            }
+        }
+
+        private TrackingHelper _trackingHelper;
+        protected override void Awake()
+        {
+            base.Awake();
+            _trackingHelper = GetComponent<TrackingHelper>();
+        }
+
+        public override void OnPointerClick(PointerEventData eventData)
+        {
+            base.OnPointerClick(eventData);
+            if (_trackingHelper != null)
+            {
+                _trackingHelper.SendTracking();
             }
         }
     }
