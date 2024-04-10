@@ -30,6 +30,7 @@ namespace SpaceShip.Core
                 {
                     if (lstIndexShotApply.Count > 0 && !lstIndexShotApply.Contains(countShot - 1))
                     {
+                        countShot++;
                         continue;
                     }
 
@@ -75,6 +76,10 @@ namespace SpaceShip.Core
                         case ShotCtrlParam.AutoRelease:
                             originValue = shot._ShotObj._AutoReleaseTime;
                             shot._ShotObj._AutoReleaseTime = valueModified.GetValue(originValue);
+                            break;
+                        case ShotCtrlParam.IsEnable:
+                            originValue = shot.isEnable?1f:0f;
+                            shot.isEnable = valueModified.GetValue(originValue) != 0 ? true:false;
                             break;
                         default:
                             isModify = false;
@@ -153,7 +158,8 @@ namespace SpaceShip.Core
         {
             DelayShot,
             ConditionRate,
-            AutoRelease //should not use
+            AutoRelease, //should not use
+            IsEnable
         }
     }
 }

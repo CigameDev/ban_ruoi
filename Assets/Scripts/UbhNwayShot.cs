@@ -6,6 +6,8 @@ public class UbhNwayShot : UbhBaseShot
 {
 	public int _WayNum = 5;
 
+	public bool OddIgnore;
+
 	[Range(0f, 360f)]
 	public float _CenterAngle = 180f;
 
@@ -54,6 +56,7 @@ public class UbhNwayShot : UbhBaseShot
 					break;
 				}
 				float baseAngle = (_WayNum % 2 != 0) ? _CenterAngle : (_CenterAngle - _BetweenAngle / 2f);
+				if (OddIgnore) baseAngle = _CenterAngle;
 				ShotBullet(angle: UbhUtil.GetShiftedAngle(wayIndex, baseAngle, _BetweenAngle), bullet: bullet, speed: _BulletSpeed);
 				AutoReleaseBulletGameObject(bullet.gameObject);
 				wayIndex++;
