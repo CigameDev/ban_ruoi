@@ -206,12 +206,14 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
         ClearTrackingDamage();
     }
 
+    public UnityAction OnMemoryBulletChanged;
     private void ClearTrackingDamage()
     {
         _memoryBulletNews.Clear();
         _memoryRemoveTargets.Clear();
         _memoryBulletTargets.Clear();
-        _dictMemoryBulletTargets.Clear();
+        dictMemoryBulletTargets.Clear();
+        OnMemoryBulletChanged?.Invoke();
     }
 
 
@@ -583,7 +585,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
     public bool IsDmgOnImpact(IBulletTarget target)
     {
         return !_memoryBulletNews.Contains(target) //cooldown damage
-               && !_dictMemoryBulletTargets.ContainsKey(target); //in affect by damage over time
+               && !dictMemoryBulletTargets.ContainsKey(target); //in affect by damage over time
     }
 
     public void StartFrameDamage()
@@ -680,7 +682,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
     }
 
     public List<IBulletTarget> _memoryBulletTargets = new();
-    public Dictionary<IBulletTarget, float> _dictMemoryBulletTargets = new();
+    public Dictionary<IBulletTarget, float> dictMemoryBulletTargets = new();
     public List<IBulletTarget> _memoryBulletNews = new();
     private List<IBulletTarget> _memoryRemoveTargets = new();
     private Coroutine _corouDotDamage;
@@ -699,13 +701,14 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
         }
 
         // if (_memoryBulletTargets.IndexOf(bulletTarget) >= 0)
-        if (_dictMemoryBulletTargets.Keys.Contains(bulletTarget))
+        if (dictMemoryBulletTargets.Keys.Contains(bulletTarget))
         {
             return;
         }
 
         // Debug.DrawLine(transform.position, ((bulletTarget as EnemyController).transform.position), Color.green, 5f);
-        _dictMemoryBulletTargets.Add(bulletTarget, dotDamageDelay);
+        dictMemoryBulletTargets.Add(bulletTarget, dotDamageDelay);
+        OnMemoryBulletChanged?.Invoke();
 
 
         bulletTarget.RegisterOnEndLife(OnTargetEndLife);
@@ -719,7 +722,8 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
     {
         bulletTarget.UnRegisterOnEndLife(OnTargetEndLife);
         _memoryBulletTargets.Remove(bulletTarget);
-        _dictMemoryBulletTargets.Remove(bulletTarget);
+        dictMemoryBulletTargets.Remove(bulletTarget);
+        OnMemoryBulletChanged?.Invoke();
     }
 
     private void OnTargetEndLife(GameObject go)
@@ -732,6 +736,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
         if (_corouDotDamage != null)
         {
             _memoryBulletTargets.Clear();
+            OnMemoryBulletChanged?.Invoke();
             _memoryRemoveTargets.Clear();
             StopCoroutine(_corouDotDamage);
             _corouDotDamage = null;
@@ -743,12 +748,12 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
         var step = 0.02f;
         var wait = new WaitForSeconds(step);
         var memoryRemove = new List<IBulletTarget>();
-        while (_dictMemoryBulletTargets.Count > 0)
+        while (dictMemoryBulletTargets.Count > 0)
         {
-            foreach (var k in _dictMemoryBulletTargets.Keys.ToList())
+            foreach (var k in dictMemoryBulletTargets.Keys.ToList())
             {
-                _dictMemoryBulletTargets[k] -= step;
-                if (_dictMemoryBulletTargets[k] <= 0f)
+                dictMemoryBulletTargets[k] -= step;
+                if (dictMemoryBulletTargets[k] <= 0f)
                 {
                     //target already exit when need deal damage
                     if (_memoryRemoveTargets.Contains(k))
@@ -758,7 +763,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
                     else
                     {
                         DealDamageTarget(k, true);
-                        _dictMemoryBulletTargets[k] = dotDamageDelay;
+                        dictMemoryBulletTargets[k] = dotDamageDelay;
                     }
                 }
             }
