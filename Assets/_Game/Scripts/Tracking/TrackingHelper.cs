@@ -4,12 +4,15 @@ using System.Collections.Generic;
 using System.Reflection;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace SpaceShip.Tracking
 {
 	
 	public class TrackingHelper : MonoBehaviour
 	{
+		public float cooldown = 1f;
+		private float _lastTimeSend;
 		[ValueDropdown("GetDropdownValues")]
 		public string eventName;
 		private IEnumerable<string> GetDropdownValues()
@@ -37,10 +40,31 @@ namespace SpaceShip.Tracking
 			}
 		}
 
+		private void OnEnable()
+		{
+			if (TryGetComponent<Button>(out var btn))
+			{
+				btn.onClick.AddListener(SendTracking);
+			}
+		}
+
+		private void OnDisable()
+		{
+			if (TryGetComponent<Button>(out var btn))
+			{
+				btn.onClick.RemoveListener(SendTracking);
+			}
+		}
+
 		[Button]
 		public void SendTracking()
 		{
+			if (_lastTimeSend != 0 && Time.realtimeSinceStartup - _lastTimeSend < cooldown)
+			{
+				return;
+			}
 			if(Game02Tracking.Instance==null) return;
+			_lastTimeSend = Time.realtimeSinceStartup;
 			Game02Tracking.Instance.LogEvent(eventName,dictParams);
 		}
 	}

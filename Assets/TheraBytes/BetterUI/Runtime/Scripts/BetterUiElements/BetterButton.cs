@@ -32,20 +32,5 @@ namespace TheraBytes.BetterUi
             }
         }
 
-        private TrackingHelper _trackingHelper;
-        protected override void Awake()
-        {
-            base.Awake();
-            _trackingHelper = GetComponent<TrackingHelper>();
-        }
-
-        public override void OnPointerClick(PointerEventData eventData)
-        {
-            base.OnPointerClick(eventData);
-            if (_trackingHelper != null)
-            {
-                _trackingHelper.SendTracking();
-            }
-        }
     }
 }

@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using MoreMountains.Tools;
 using SdkService.Components.Tracking;
+using SpaceShip.Data;
 using SpaceShip.UI;
 using UnityEngine;
 
@@ -45,7 +46,8 @@ namespace SpaceShip.Tracking
 
         public struct EVENT_PARAM
         {
-            public const string STAGE = "stage";
+            public const string MAP = "map";
+            public const string MAP_ID = "mapId";
             public const string WAVE = "wave";
             public const string HP_RATE = "hpRate";
             public const string TIME = "time";
@@ -289,9 +291,10 @@ namespace SpaceShip.Tracking
         {
             LogEvent(EVENT_NAME.WAVE_START, new Dictionary<string, string>()
             {
-                { EVENT_PARAM.STAGE, eventType.stage.ToString() },
+                { EVENT_PARAM.MAP, GetCurrentMap() },
                 { EVENT_PARAM.WAVE, eventType.wave.ToString() },
                 { EVENT_PARAM.HP_RATE, GetCurrentHpRate().ToString() },
+                { EVENT_PARAM.MAP_ID, GetCurrentMapID() },
             });
         }
 
@@ -314,6 +317,9 @@ namespace SpaceShip.Tracking
             else if (rate <= 0.8f)
             {
                 return 4;
+            }else if (Math.Abs(rate - 1f) < Mathf.Epsilon)
+            {
+                return 6;
             }
             else
             {
@@ -325,9 +331,10 @@ namespace SpaceShip.Tracking
         {
             LogEvent(EVENT_NAME.HP_LOST, new Dictionary<string, string>()
             {
-                { EVENT_PARAM.STAGE, GetCurrentStage() },
+                { EVENT_PARAM.MAP, GetCurrentMap() },
                 { EVENT_PARAM.WAVE, GetCurrentWave() },
                 { EVENT_PARAM.ENEMY, eventType.enemy },
+                { EVENT_PARAM.MAP_ID, GetCurrentMapID() },
             });
         }
 
@@ -336,18 +343,35 @@ namespace SpaceShip.Tracking
             return Manager.Instance?.saveData?.waveId.ToString() ?? "";
         }
 
-        private string GetCurrentStage()
+        private string GetCurrentMapID()
         {
             return Manager.Instance?.saveData?.mapId.ToString() ?? "";
         }
+        
+        private string GetCurrentMap()
+        {
+            if (DataManager.Instance != null)
+            {
+                if (DataManager.Instance.map != null)
+                {
+                    return DataManager.Instance.map.mapCurrent.ToString();
+                }
+
+                return "-1";
+            }
+
+            return "Dev";
+        }
+
 
         public void OnMMEvent(ResultWinEvent eventType)
         {
             LogEvent(EVENT_NAME.GAME_WIN, new Dictionary<string, string>()
             {
-                { EVENT_PARAM.STAGE, eventType.stage.ToString() },
+                { EVENT_PARAM.MAP, GetCurrentMap() },
                 { EVENT_PARAM.SKILL_SET, GetCurrentSkillSet() },
                 { EVENT_PARAM.HP_RATE, GetCurrentHpRate().ToString() },
+                { EVENT_PARAM.MAP_ID, GetCurrentMapID() },
             });
         }
 
@@ -355,9 +379,10 @@ namespace SpaceShip.Tracking
         {
             LogEvent(EVENT_NAME.GAME_LOSE, new Dictionary<string, string>()
             {
-                { EVENT_PARAM.STAGE, GetCurrentStage() },
+                { EVENT_PARAM.MAP, GetCurrentMap() },
                 { EVENT_PARAM.WAVE, GetCurrentWave() },
                 { EVENT_PARAM.SKILL_SET, GetCurrentSkillSet() },
+                { EVENT_PARAM.MAP_ID, GetCurrentMapID() },
             });
         }
 
@@ -401,10 +426,11 @@ namespace SpaceShip.Tracking
         {
             LogEvent(EVENT_NAME.WAVE_COMPLETED, new Dictionary<string, string>()
             {
-                { EVENT_PARAM.STAGE, eventType.stage.ToString() },
+                { EVENT_PARAM.MAP, GetCurrentMap() },
                 { EVENT_PARAM.WAVE, eventType.wave.ToString() },
                 { EVENT_PARAM.HP_RATE, GetCurrentHpRate().ToString() },
                 { EVENT_PARAM.TIME, GetTimeForLog(eventType.time) },
+                { EVENT_PARAM.MAP_ID, GetCurrentMapID() },
             });
         }
 

@@ -172,6 +172,7 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
         //UpdateAtkPartern(PlaneAttackPartern.Twist);
         animState = animController.AnimationState;
 
+        healthManager.Init(characterStats);
         //hPPlaneManager = GetComponentInChildren<HPPlaneManager>();
     }
    
@@ -196,12 +197,12 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
 			healthManager.hit += OnHited;
 			healthManager.died += OnDie;
             healthManager.configuration.healthChanged += PlaneHpChange;
-            healthManager.Init(characterStats);
 			
 		}
 		MessageDispatcher.AddListener(EventsMessages.ON_ENEMY_DIE, OnEnemyDie);
 		actionPlaneDie += ActionPlaneDie;
     }
+
 
     private void OnDisable()
 	{
@@ -563,7 +564,6 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
 
     public void SetShoot(bool canShoot = true)
     {
-        Debug.Log($"Set Shoot {canShoot}");
         characterStats.ForceRaiseEndLife(); //raise event for all current bullet of player destroy
         SetShootMainOrAttackPattern(canShoot);
         SetShootAbilities(canShoot);
