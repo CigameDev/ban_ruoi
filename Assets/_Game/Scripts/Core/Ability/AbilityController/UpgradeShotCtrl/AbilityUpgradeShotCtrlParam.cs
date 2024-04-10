@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace SpaceShip.Core
@@ -11,6 +12,12 @@ namespace SpaceShip.Core
         public ShotCtrlParam targetParam = ShotCtrlParam.DelayShot;
         private List<UbhBaseShot> _baseShots = new();
         private List<float> _originValue;
+        public bool IsSelectShotCtrlDelayParam => targetParam == ShotCtrlParam.DelayShot;
+
+        [ShowIf("@IsSelectShotCtrlDelayParam")]
+        public bool applyShotCtrlDelayAllShot;
+
+        public List<int> lstIndexShotApply = new List<int>();
 
         protected override void DoUpgrade()
         {
@@ -18,15 +25,44 @@ namespace SpaceShip.Core
             _originValue = new List<float>();
             foreach (var shotCtrl in _abilityRuntimeCtrl._shotControllers)
             {
+                int countShot = 1;
                 foreach (var shot in shotCtrl._ShotList)
                 {
+                    if (lstIndexShotApply.Count > 0 && !lstIndexShotApply.Contains(countShot - 1))
+                    {
+                        continue;
+                    }
+
                     float originValue = 0f;
                     bool isModify = true;
                     switch (targetParam)
                     {
                         case ShotCtrlParam.DelayShot:
-                            originValue = shot._AfterDelay;
-                            shot._AfterDelay = valueModified.GetValue(originValue);
+                            if (applyShotCtrlDelayAllShot)
+                            {
+                                originValue = shot._AfterDelay;
+                                shot._AfterDelay = valueModified.GetValue(originValue);
+                            }
+                            else
+                            {
+                                originValue = shot._AfterDelay;
+                                if (countShot == shotCtrl._ShotList.Count)
+                                {
+                                    var fullCd = shotCtrl.CalculateFullCooldown();
+                                    shot._AfterDelay += valueModified.GetValue(fullCd) - fullCd; //apply change to last
+#if UNITY_EDITOR
+                                    if (shot._AfterDelay <= 0)
+                                    {
+                                        Debug.LogError("After Changed After Delay time less or equal zero");
+                                    }
+#endif
+                                }
+                                else
+                                {
+                                    //nothing changed
+                                }
+                            }
+
                             break;
                         case ShotCtrlParam.ConditionRate:
                             if (shot._ShotObj is ConditionShooter conditionShooter)
@@ -34,6 +70,7 @@ namespace SpaceShip.Core
                                 originValue = conditionShooter.rate;
                                 conditionShooter.rate = valueModified.GetValue(originValue);
                             }
+
                             break;
                         case ShotCtrlParam.AutoRelease:
                             originValue = shot._ShotObj._AutoReleaseTime;
@@ -44,6 +81,7 @@ namespace SpaceShip.Core
                             break;
                     }
 
+                    countShot++;
                     if (isModify)
                     {
                         _originValue.Add(originValue);
@@ -57,8 +95,14 @@ namespace SpaceShip.Core
         {
             foreach (var shotCtrl in _abilityRuntimeCtrl._shotControllers)
             {
+                int countShot = 1;
                 foreach (var shot in shotCtrl._ShotList)
                 {
+                    if (lstIndexShotApply.Count > 0 && !lstIndexShotApply.Contains(countShot - 1))
+                    {
+                        continue;
+                    }
+
                     var indexShot = _baseShots.FindIndex(x => x == shot._ShotObj);
                     if (indexShot > -1)
                     {
@@ -80,6 +124,7 @@ namespace SpaceShip.Core
                             default:
                                 break;
                         }
+
                         _baseShots.RemoveAt(indexShot);
                         _originValue.RemoveAt(indexShot);
                     }
@@ -88,6 +133,7 @@ namespace SpaceShip.Core
                         Debug.LogError("Should found shot");
                     }
 
+                    countShot++;
                 }
             }
         }
@@ -98,6 +144,8 @@ namespace SpaceShip.Core
             var clone = (AbilityUpgradeShotCtrlParam)base.Clone();
             clone.valueModified = this.valueModified.Clone();
             clone.targetParam = this.targetParam;
+            clone.applyShotCtrlDelayAllShot = this.applyShotCtrlDelayAllShot;
+            clone.lstIndexShotApply = this.lstIndexShotApply;
             return clone;
         }
 
@@ -108,6 +156,4 @@ namespace SpaceShip.Core
             AutoRelease //should not use
         }
     }
-
-
 }

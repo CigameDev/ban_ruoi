@@ -11,7 +11,7 @@ namespace SpaceShip.Core
     {
         public Transform[] points;
         public LineRenderer line;
-        private Vector3[] posArray;
+        private Vector3[] posArray = new Vector3[100];
         public List<DistanceAndTilingConfig> distanceAndTilingConfigs;
         public float randomMin;
         public float randomMax;
@@ -20,6 +20,7 @@ namespace SpaceShip.Core
         private float _totalDistance;
         public float timeUpdatePoint;
         private float _accumTimeUpdate;
+
         private bool Active
         {
             get { return _active; }
@@ -32,7 +33,6 @@ namespace SpaceShip.Core
 
         private void Awake()
         {
-            posArray = new Vector3[100];
             // line.positionCount = posArray.Length;
             // UpdatePointToLine();
         }
@@ -47,6 +47,14 @@ namespace SpaceShip.Core
         }
 
         private void Update()
+        {
+            if (Active)
+            {
+                UpdateShowLine();
+            }
+        }
+
+        private void UpdateShowLine()
         {
             _totalDistance = Vector2.Distance(points[0].position, points[^1].position);
             _matchConfig = SelectConfigBasedOnDistance(distanceAndTilingConfigs, _totalDistance);
@@ -65,12 +73,13 @@ namespace SpaceShip.Core
 
         private Vector3 _lastPosStart;
         private Vector3 _lastPosEnd;
+
         private bool IsNeedUpdate()
         {
-            return _accumTimeUpdate >= timeUpdatePoint 
-                   || Vector3.SqrMagnitude(points[0].transform.position-_lastPosStart)>Mathf.Pow(0.3f,2)
-                   || Vector3.SqrMagnitude(points[^1].transform.position-_lastPosEnd)>Mathf.Pow(0.3f,2)
-                   ;
+            return _accumTimeUpdate >= timeUpdatePoint
+                   || Vector3.SqrMagnitude(points[0].transform.position - _lastPosStart) > Mathf.Pow(0.3f, 2)
+                   || Vector3.SqrMagnitude(points[^1].transform.position - _lastPosEnd) > Mathf.Pow(0.3f, 2)
+                ;
         }
 
         private void CheckAdjustTiling()
@@ -136,6 +145,8 @@ namespace SpaceShip.Core
         public void MakeActive()
         {
             Active = true;
+            _accumTimeUpdate = timeUpdatePoint;
+            UpdateShowLine();
         }
 
         private void MakeThunderSimulator2()
@@ -165,7 +176,7 @@ namespace SpaceShip.Core
             line.positionCount = i + 1;
             for (int j = 0; j < (i + 1); j++)
             {
-                line.SetPosition(j,posArray[j]);
+                line.SetPosition(j, posArray[j]);
             }
         }
 
@@ -209,7 +220,7 @@ namespace SpaceShip.Core
 
         public Vector2 GetTilingActual(float actualDistance)
         {
-            return new Vector2(Random.Range(0,0.15f)+tiling.x * actualDistance / maxDistance, tiling.y);
+            return new Vector2(Random.Range(0, 0.15f) + tiling.x * actualDistance / maxDistance, tiling.y);
         }
 
         public int GetPointExtra(float actualDistance)

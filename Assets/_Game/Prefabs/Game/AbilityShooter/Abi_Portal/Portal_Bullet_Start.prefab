@@ -121,6 +121,7 @@ MonoBehaviour:
     rid: -2
   bulletBehavior:
     rid: -2
+  lstBulletBehavior: []
   references:
     version: 2
     RefIds:
@@ -191,7 +192,7 @@ MonoBehaviour:
   _id: 
   _foldoutControl: 1
   _foldoutEvents: 1
-  _duration: 0.5
+  _duration: 0.25
   timeMode: 1
   wrapMode: 0
   arrivedAction: 3
@@ -253,11 +254,29 @@ MonoBehaviour:
         _holdBeforeStart: 1
         _holdAfterEnd: 1
         _interpolator:
-          type: 0
+          type: -1
           strength: 0.5
           customCurve:
             serializedVersion: 2
-            m_Curve: []
+            m_Curve:
+            - serializedVersion: 3
+              time: 0
+              value: 0
+              inSlope: 137.82312
+              outSlope: 137.82312
+              tangentMode: 0
+              weightedMode: 2
+              inWeight: 0
+              outWeight: 0.005167959
+            - serializedVersion: 3
+              time: 1
+              value: 1
+              inSlope: 0
+              outSlope: 0
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
             m_PreInfinity: 2
             m_PostInfinity: 2
             m_RotationOrder: 4
@@ -802,7 +821,7 @@ Transform:
   m_GameObject: {fileID: 5363714532238930405}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.25, y: 1.25, z: 1.25}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 2215393987380878707}
@@ -1168,6 +1187,7 @@ MonoBehaviour:
     rid: -2
   bulletBehavior:
     rid: -2
+  lstBulletBehavior: []
   references:
     version: 2
     RefIds:
@@ -2213,6 +2233,27 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 8086005036415801961, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}
   m_PrefabInstance: {fileID: 7277750990120629841}
   m_PrefabAsset: {fileID: 0}
+--- !u!50 &1279132782711662477
+Rigidbody2D:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1497589032378854456}
+  m_BodyType: 1
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDrag: 0
+  m_AngularDrag: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0
 --- !u!114 &1655801787489198137
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2253,27 +2294,6 @@ MonoBehaviour:
   - statType: 10
     Value: 3
     Type: 300
---- !u!50 &1279132782711662477
-Rigidbody2D:
-  serializedVersion: 4
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1497589032378854456}
-  m_BodyType: 1
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 1
-  m_LinearDrag: 0
-  m_AngularDrag: 0.05
-  m_GravityScale: 1
-  m_Material: {fileID: 0}
-  m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 0
-  m_Constraints: 0
 --- !u!114 &3667062811638195753 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6204770364239532152, guid: efb989016c3f6424fbbf5abf481d040e, type: 3}

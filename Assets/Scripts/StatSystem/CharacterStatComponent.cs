@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class CharacterStatComponent : MonoBehaviour
 {
@@ -17,6 +18,8 @@ public class CharacterStatComponent : MonoBehaviour
     protected Dictionary<string, CoroutineHandle> listBuffRunning = new();
 
     protected Dictionary<string, CoroutineHandle> listBuffStacking = new();
+
+    public UnityAction<StatType> OnStatChanged;
 
     public bool raiseEventEndLife = true;
     public Action OnEndLife;
@@ -108,6 +111,7 @@ public class CharacterStatComponent : MonoBehaviour
         {
             StatModifier mod = statModifiers[i];
             if (stats.ContainsKey((int)mod.statType)) stats[(int)mod.statType].AddModifier(mod);
+            OnStatChanged?.Invoke(mod.statType);
         }
     }
 
@@ -117,6 +121,7 @@ public class CharacterStatComponent : MonoBehaviour
         {
             StatModifier mod = statModifiers[i];
             if (stats.ContainsKey((int)mod.statType)) stats[(int)mod.statType].RemoveModifier(mod);
+            OnStatChanged?.Invoke(mod.statType);
         }
     }
 
@@ -127,6 +132,7 @@ public class CharacterStatComponent : MonoBehaviour
             if (stats.ContainsKey((int)statType))
             {
                 stats[(int)statType].ClearAllModifiers();
+                OnStatChanged?.Invoke(statType);
             }
         }
         else
@@ -134,6 +140,7 @@ public class CharacterStatComponent : MonoBehaviour
             foreach (KeyValuePair<int, CharacterStat> stat in stats)
             {
                 stat.Value.ClearAllModifiers();
+                OnStatChanged?.Invoke(statType);
             }
         }
     }
@@ -143,6 +150,7 @@ public class CharacterStatComponent : MonoBehaviour
         if (stats.ContainsKey((int)modifier.statType))
         {
             stats[(int)modifier.statType].AddModifier(modifier);
+            OnStatChanged?.Invoke(modifier.statType);
         }
     }
 
@@ -151,6 +159,7 @@ public class CharacterStatComponent : MonoBehaviour
         if (stats.ContainsKey((int)modifier.statType))
         {
             stats[(int)modifier.statType].RemoveModifier(modifier);
+            OnStatChanged?.Invoke(modifier.statType);
         }
     }
 

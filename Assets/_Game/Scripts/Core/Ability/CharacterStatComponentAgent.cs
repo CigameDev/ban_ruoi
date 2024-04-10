@@ -102,13 +102,20 @@ namespace SpaceShip.Core
             if (parent != null)
             {
                 parent.UnRegisterOnEndLife(OnParentEndLife);
+                parent.OnStatChanged -= OnParentStatChanged;
             }
 
             _parentCharacterStatComponent = parent;
             if (parent != null)
             {
                 parent.RegisterOnEndLife(OnParentEndLife);
+                parent.OnStatChanged += OnParentStatChanged;
             }
+        }
+
+        private void OnParentStatChanged(StatType stat)
+        {
+            OnStatChanged?.Invoke(stat);
         }
 
         private void OnParentEndLife()

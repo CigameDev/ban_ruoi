@@ -83,6 +83,18 @@ namespace _Test
                 upgradeString = upgradeString,
                 use = true
             });
+            var addAbi = abilitySetupStarters[^1];
+            var data =  abilityShooterConfig.abilityShooterInitConfigs.FirstOrDefault(x => x.abilityShooterController.prefabAbility.name == abilityToAdd);
+            if (data != null)
+            {
+                
+                var upgrades = upgradeString.Split(",").Where(x=> !string.IsNullOrWhiteSpace(x.Trim())).ToList();
+                addAbi.abilityUpgrades = data.abilityShooterController.abilityUpgradeConfigs.SelectMany(x=> x.abilityUpgradeOptions).GroupBy(x => x.id)
+                    .Select(g=> g.First())
+                    .Where(x => upgrades.Contains(x.id))
+                    .OrderBy(x => upgrades.IndexOf(x.id))
+                    .ToList();
+            }
         }
 
         [BoxGroup("Abilities")]
@@ -233,6 +245,9 @@ namespace _Test
 
         public string upgradeString;
         public bool use;
+
+        [InlineEditor] [ListDrawerSettings(ShowFoldout = true)]
+        public List<AbilityUpgrade> abilityUpgrades;
     }
 }
 #endif

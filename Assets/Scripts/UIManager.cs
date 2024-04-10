@@ -1,4 +1,5 @@
-using com.ootii.Messages;
+﻿using com.ootii.Messages;
+using DamageNumbersPro;
 using DG.Tweening;
 using Game02ToolEditor;
 using SpaceShip.Core;
@@ -14,13 +15,12 @@ public class UIManager : MonoBehaviour
 {
 
 	[SerializeField] PauseSettingPanel pauseSettingPanel;
-	[SerializeField] WarningWave warningWave;
 	[SerializeField] WinPanel winPanel;
 	[SerializeField] LosePanel losePanel;
 	[SerializeField] MotherShipPanel motherShipPanel;
+	[SerializeField] RevivePanel revivePanel;
 
 	public WaveCount waveCount;
-	public GameObject mainPanel;
 
 	public PlaneController player;
 
@@ -61,8 +61,10 @@ public class UIManager : MonoBehaviour
 	[SerializeField] GameObject cheatPanel;
 
 	[SerializeField] private LuckyWheelPanel luckyWheelPanel;
+    [SerializeField] private DamageNumber dropItemText;
 
-	private bool isLuckyWheelOpening;
+
+    private bool isLuckyWheelOpening;
 
 	//public Admobs admob;
 
@@ -218,7 +220,6 @@ public class UIManager : MonoBehaviour
 			player.GetComponent<ShakeCamera>().Shake(0.1f, -1f);
 			playPanel.SetActive(value: false);
 			pauseSettingPanel.ShowPopup();
-			mainPanel.SetActive(value: false);
 		//});
 	}
 
@@ -269,7 +270,6 @@ public class UIManager : MonoBehaviour
 		DestroyGameObject();
 		genEnemy_Left.gameObject.SetActive(value: false);
 		player.gameObject.SetActive(value: false);
-		mainPanel.SetActive(value: false);
 	}
 
 	public void OnCompleteLevel()
@@ -372,10 +372,8 @@ public class UIManager : MonoBehaviour
 		genEnemy_Left.gameObject.SetActive(value: false);
 		completeLevel.GetComponent<Animator>().SetBool("levelAnim", value: false);
 		MonoBehaviour.print("=> 11");
-		mainPanel.SetActive(value: true);
 		playPanel.SetActive(value: false);
 		Time.timeScale = 1f;
-		MonoBehaviour.print("HOME!!!" + mainPanel.activeInHierarchy);
 		SceneManager.LoadScene("TitleScene");
 	}
 
@@ -424,7 +422,8 @@ public class UIManager : MonoBehaviour
     }
     public void SetPlayerControll(bool enable)
     {
-		player.SetControllPlayer(enable);
+		player.SetControllPlayer(enable);//điều khiển được thì nhận damage (true,false)
+		player.TakeNoDamageEndWave(!enable);
     }
 
 	public void ShowHPEnemy(bool isShow)
@@ -448,11 +447,6 @@ public class UIManager : MonoBehaviour
 		losePanel.ShowPopup();
 	}
 
-	public void ShowWarningWave()
-	{
-		warningWave.gameObject.SetActive(true);
-	}	
-
 	public void ShowWaveCount(int waveCurrent,int totalWave)
 	{
 		waveCount.ShowPopup();
@@ -464,6 +458,11 @@ public class UIManager : MonoBehaviour
 		winPanel.ShowPopup();
 	}	
 
+	public void ShowRevivePanel()
+	{
+		revivePanel.ShowPopup();
+	}	
+	
 	public bool IsPlaneRightScreen()
 	{
 		if(player == null)
@@ -499,5 +498,12 @@ public class UIManager : MonoBehaviour
 	public void ShowMotherShipPanel()
 	{
 		motherShipPanel.Show();
+	}	
+	public void SpawnDropItemText(string text)
+	{
+		if(dropItemText != null)
+		{
+			dropItemText.Spawn(player.transform.position +Vector3.up *1.5f, text);
+		}	
 	}	
 }

@@ -19,6 +19,8 @@ public class GameConst
     public const float BACK_DISTANCE_CHAMPION = 0.05f;
 
     public const float TIMESCALE_MOTHERSHIP_FAST = 2f;
+    public const float Y_MAX_SHOW_WARNINGWAVE = 2f;
+    public const float WAIT_TIME_SHOW_CARDPANEL = 0.5f;
 
     //String
     public const string GAMEPLAY = "GamePlay";

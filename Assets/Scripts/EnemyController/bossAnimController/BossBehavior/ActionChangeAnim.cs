@@ -63,7 +63,8 @@ public class ActionChangeAnim : Action
             return;
         }
         var curAnimName = string.Format(animName, phaseId);
-        var listAnimations = SkeletonAnimation.skeleton.Data.Animations;
+        var listAnimations = SkeletonAnimation.skeleton?.Data.Animations;
+        if (listAnimations == null) return;
         var anim = listAnimations.Find(a => a.Name.Contains(curAnimName));
 
         if (anim == null)

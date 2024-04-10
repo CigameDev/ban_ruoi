@@ -59,7 +59,7 @@ public class AbilityItem : BaseGameData, ICardData
     public string upgrade = "";
 
     public List<AbilityUpgradeConfig> abilityUpgradeConfigs;
-    [SerializeReference]
+    [SerializeReference][ES3NonSerializable]
     public IAbilityEffect abilityEffect;
     public bool acquired;
 
@@ -390,4 +390,21 @@ public class IncreaseGoldGainEffect : IAbilityEffect
             manager.rateGold += rateIncreaseSubsequent;
         }
     }
+}
+
+[System.Serializable]
+public class AddEffectToPlayer : IAbilityEffect
+{
+    public EffectItem effectItem;
+    public void ActiveEffect(Manager manager)
+    {
+        PlaneController.Instance.GetComponent<ReceiveEffect>().ApplyEffect(effectItem,null);
+    }
+
+    [Button]
+    private void TestActive()
+    {
+        ActiveEffect(Manager.Instance);
+    }
+    
 }

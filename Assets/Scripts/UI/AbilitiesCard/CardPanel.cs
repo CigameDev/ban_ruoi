@@ -123,6 +123,14 @@ public class CardPanel : PopupBase
             cardItems[i].HideBtnSelect();
         }
     }    
+    public bool IsDisableAllBtnSelect()
+    {
+        for (int i = 0; i < cardItems.Count; i++)
+        {
+            if (cardItems[i].IsEnableBtnSelect()) return false;
+        }
+        return true;
+    }    
     public void HideButtonSelectIndex(int index)
     {
         cardItems[index].HideBtnSelect();
@@ -135,7 +143,7 @@ public class CardPanel : PopupBase
         StartCoroutine(GetAbilities());
         //GetThreeAbilities();
     }
-
+   
     private void GetThreeAbilities()
     {
         threeAbi = Manager.Instance.GetThreeAbilities();
@@ -481,6 +489,14 @@ public class CardPanel : PopupBase
         GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.SelectingAbility);
         canvasGroup.alpha = 1f;
         canvasGroup.interactable = true;
+        if(numberAbilitySelect ==1 && Manager.Instance.IsSkipSecondABi)
+        {
+            OnClickContinueBtn();
+        }    
+        else if(numberAbilitySelect == 2 && !Manager.Instance.IsSkipSecondABi)
+        {
+            OnClickContinueBtn();
+        }
     }
     public void HideCardPanel()
     {

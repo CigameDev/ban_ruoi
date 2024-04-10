@@ -24,11 +24,18 @@ namespace SpaceShip.Core
 		IBaseUseItemController Clone();
 
 		void Init(IOwnerEffect owner, BaseItem mainItem, SlotInventory slot);
+		bool IsSame(IBaseUseItemController controller);
 	}
 
 
 	public interface IFindEffectOwner
 	{
 		public IOwnerEffect GetOwner();
+	}
+
+	public interface IEffectStack
+	{
+		bool IsCanStack();
+		void DoStack(IEffectStack controller);
 	}
 }

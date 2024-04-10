@@ -45,7 +45,12 @@ namespace SpaceShip.UI
             //restore sprite reference
             foreach (var ability in playerDataVariable.Value.saveLevelData.listAbilities)
             {
-                ability.imageSprite = listAbilities.listAbilities.FirstOrDefault(x => x.id == ability.id)?.imageSprite;
+                var templateAbi = listAbilities.listAbilities.FirstOrDefault(x => x.id == ability.id);
+                if (templateAbi != null)
+                {
+                    ability.imageSprite = templateAbi.imageSprite;
+                    ability.abilityEffect = templateAbi.abilityEffect;
+                }
             }
             //MapManager.Instance.SetCurMap(playerDataVariable.Value.saveLevelData.mapId);
             homeView?.SetMapPlay(dataMap.mapCurrent);
@@ -60,6 +65,12 @@ namespace SpaceShip.UI
             dataMap.mapCurrent = dataMap.mapUnlocked;
             playerDataVariable.ClearSaveGame();
             uIElement.close();
+
+            if(DataPlayer.alldata.canRevive == false)
+            {
+                DataPlayer.alldata.canRevive = true;
+                DataPlayer.SaveData();
+            }    
         }
 
         private void OnEnable()

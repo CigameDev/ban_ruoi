@@ -1,6 +1,8 @@
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.Events;
 
 namespace SpaceShip.Core
 {
@@ -12,13 +14,25 @@ namespace SpaceShip.Core
 
         public void ApplyEffect(EffectItem effect, CharacterStatComponent source)
         {
-            LoadTargetComp();
-            if (effect.singleton)
+            if (source == null)
             {
-                if (effectInstances.FirstOrDefault(x => x.effectItem == effect) != null)
-                {
-                    return;
-                }
+                source = GetComponent<CharacterStatComponent>();
+            }
+
+            LoadTargetComp();
+            var findExists = effectInstances.FirstOrDefault(x => x.effectItem == effect);
+            if (effect.singleton && findExists != null && findExists.active)
+            {
+                return;
+            }
+
+
+            if (findExists != null && !findExists.active)
+            {
+                findExists.effectController.ApplyEffectBehaviour(source, target);
+                findExists.active = true;
+                CheckForAutoStop(findExists);
+                return;
             }
 
             bool isStack = false;
@@ -31,7 +45,6 @@ namespace SpaceShip.Core
 
                 if (isStack)
                 {
-                    effExists.effectController.ApplyEffectBehaviour(source, target);
                     return;
                 }
             }
@@ -41,13 +54,52 @@ namespace SpaceShip.Core
                 effectController = effect.effectController.Clone(),
                 effectItem = effect
             });
-            effectInstances[^1].effectController.InitEffect(this, effect);
-            effectInstances[^1].effectController.ApplyEffectBehaviour(source, target);
+            var effIns = effectInstances[^1];
+            effIns.effectController.InitEffect(this, effect);
+            effIns.active = true;
+            effIns.effectController.ApplyEffectBehaviour(source, target);
+            CheckForAutoStop(effIns);
         }
-        
-        public void LoadTargetComp() {
+
+        private void CheckForAutoStop(EffectInstance effIns)
+        {
+            if (effIns.effectItem.autoStop)
+            {
+                if (effIns.effectItem.durationExists <= 0)
+                {
+                    effIns.effectController.StopBehavior();
+                    effIns.active = false;
+                }
+                else
+                {
+                    StartCoroutine(DoDelayAction(effIns.effectItem.durationExists, () =>
+                    {
+                        effIns.effectController.StopBehavior();
+                        effIns.active = false;
+                    }));
+                }
+            }
+        }
+
+
+        private IEnumerator DoDelayAction(float delay, UnityAction action)
+        {
+            yield return new WaitForSeconds(delay);
+            action?.Invoke();
+        }
+
+        public void LoadTargetComp()
+        {
             if (target != null) return;
             target = GetComponent<CharacterStatComponent>();
+        }
+
+        private void OnDisable()
+        {
+            for (int i = effectInstances.Count - 1; i >= 0; i--)
+            {
+                effectInstances[i].effectController.OnDisabled();
+            }
         }
     }
 
@@ -56,5 +108,6 @@ namespace SpaceShip.Core
     {
         [SerializeReference] public IEffectController effectController;
         public EffectItem effectItem;
+        public bool active;
     }
 }

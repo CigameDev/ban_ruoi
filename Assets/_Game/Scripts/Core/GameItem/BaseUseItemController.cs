@@ -128,6 +128,9 @@ namespace SpaceShip.Core
             CurrentTime = Duration;
             IsActive = true;
         }
+
+        public abstract bool IsSame(IBaseUseItemController controller);
+
     }
 	
     public interface IOwnerEffect

@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2f891a79bd2241848b313fc0bc3566af, type: 3}
   m_Name: DropItemMissile
   m_EditorClassIdentifier: 
-  ID: 
+  ID: drop_item_missile
   Names:
   - state: Default
-    value: Minor HP
+    value: Missile
   Descriptions:
   - state: Default
     value: Restore alot HP
@@ -30,6 +30,8 @@ MonoBehaviour:
   isStackable: 0
   effectController:
     rid: 745296716395971115
+  dropType: 4
+  namecodeI2: 
   references:
     version: 2
     RefIds:
@@ -41,3 +43,14 @@ MonoBehaviour:
         duration: 0
         statModifiers: []
         dropItemPrefab: {fileID: 5163629503613548609, guid: b82e3dbe53b865146bbeefa1d8ad7676, type: 3}
+        dropItemConfig:
+          item: {fileID: 0}
+          rate: 0
+          amountMin: 0
+          amountMax: 0
+          basisAmount: 0
+          numberEnemyFirstDrop: 0
+          numberEnemyMustDrop: 0
+          numberEnemyReDrop: 0
+          redropCounter: {fileID: 0}
+        abilityId: 0

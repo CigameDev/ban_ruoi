@@ -119,6 +119,9 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
 
     #endregion
 
+    [SerializeField] private bool isSkipSecondAbi = true;
+    public bool IsSkipSecondABi => isSkipSecondAbi;
+
     private void Awake()
     {
         Instance = this;
@@ -205,8 +208,9 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         switch (gameState)
         {
             case GameState.WaveEnd:
-                Debug.Log("Wave Clear All");
+                Debug.Log("Wave Clear All/WaveEnd");
                 // UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseAll();
+                UIManager.Instance.SetPlayerControll(false);
 
                 break;
 
@@ -221,14 +225,12 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
                 Debug.Log("prePlay");
                 //animate plane intro
                 UIManager.Instance.SetPlayerControll(false);
-                //PlaneController.Instance.SetShoot(false);
                 break;
 
             case GameState.StartPlay:
                 //active gun player
                 Debug.Log("Start Play");
                 UIManager.Instance.SetPlayerControll(true);
-                //PlaneController.Instance.SetShoot(true);
                 PlaneController.Instance.StartShield();
 
 

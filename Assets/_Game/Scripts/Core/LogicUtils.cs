@@ -10,24 +10,30 @@ namespace SpaceShip.Core
 
 		public static void SetParentKeepScale(this Transform transform, Transform parent)
 		{
-			Vector3 currentGlobalScale = transform.lossyScale;
+			// Vector3 currentGlobalScale = transform.lossyScale;
+			var originScale = transform.localScale;
 
 			transform.SetParent(parent);
 
 			if(parent == null)
 			{
-				transform.localScale = currentGlobalScale;
+				transform.localScale = originScale;
 			}
 			else
 			{
-				var targetScale = transform.lossyScale;
-				var localScale = transform.localScale;
-				localScale = new Vector3(
-					localScale.x * targetScale.x,
-					localScale.y * targetScale.y,
-					localScale.z * targetScale.z
-				);
-				transform.localScale = localScale;
+				// var targetScale = transform.lossyScale;
+				// var localScale = transform.localScale;
+				// // localScale = new Vector3(
+				// // 	localScale.x * targetScale.x,
+				// // 	localScale.y * targetScale.y,
+				// // 	localScale.z * targetScale.z
+				// // );
+				// localScale = new Vector3(
+				// 	localScale.x * targetScale.x,
+				// 	localScale.y * targetScale.y,
+				// 	localScale.z * targetScale.z
+				// );
+				transform.localScale = originScale;
 			}
 		}
 		public static Vector2 FindRandomPosInsideCircleClampScreenSize(

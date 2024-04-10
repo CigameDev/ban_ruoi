@@ -257,7 +257,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 
 	private void SetDeadAnim()
     {
-		if (skeletonAnimation != null)
+		if (skeletonAnimation != null && skeletonAnimation.Skeleton != null)
         {
             deadAnim = "Dead";
 
