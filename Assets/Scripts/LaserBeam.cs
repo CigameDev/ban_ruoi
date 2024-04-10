@@ -193,7 +193,7 @@ public class LaserBeam : MonoBehaviour
             // RaycastHit2D[] hits = Physics2D.RaycastAll(rayBeginPos.position, direction, distance, enemyHitLayer);
             RaycastHit2D[] hits = Physics2D.CircleCastAll(rayBeginPos.position, (laserWidthSize/2f) * transform.lossyScale.x,
                 direction, distance, enemyHitLayer);
-            if (meltParticle == null)
+            if (meltParticle == null && laserMeltEmitter!=null) 
             {
                 meltParticle =
                     UnityEngine.Object.Instantiate(laserMeltEmitter, rayBeginPos.position, Quaternion.identity);
