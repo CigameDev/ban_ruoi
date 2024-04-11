@@ -70,6 +70,9 @@ public class GenEnemy : MonoBehaviour
 	private int _reinforcement = 0;
 
 	private float minionHp;
+
+	private int allowCallReinforcement;
+
 	public static GenEnemy Instance
 	{
 		get;
@@ -467,8 +470,8 @@ public class GenEnemy : MonoBehaviour
 
 		if (_reinforcement > 0)
 		{
-			StopCoroutine(StartCallReinforcement());
-			StartCoroutine(StartCallReinforcement());
+			StopCoroutine(StartCallReinforcement(path.index));
+			StartCoroutine(StartCallReinforcement(path.index));
 		}
 		if (path.isMinions) yield break;
         yield return new WaitUntil(() => {
@@ -488,7 +491,7 @@ public class GenEnemy : MonoBehaviour
 			listEnemies.Clear();
 			dieEnemyPositions.Clear();
 			StopCoroutine(StartAttack());
-			StopCoroutine(StartCallReinforcement());
+			StopCoroutine(StartCallReinforcement(path.index));
 			StopCoroutine(IdleSlowMoving());
 			MessageDispatcher.SendMessage(this, EventsMessages.SHOW_EXP_SLIDER, true, 0f);
 	        
@@ -614,14 +617,16 @@ public class GenEnemy : MonoBehaviour
 		return listEnemies;
     }
 
-	private IEnumerator StartCallReinforcement()
+	private IEnumerator StartCallReinforcement(int pIndex)
 	{
-		Debug.Log("StartCallReinforcement");
+		allowCallReinforcement = pIndex;
+		//Debug.Log("StartCallReinforcement");
 		//yield return new WaitForSeconds(waveData.reinfocementTime + waveData.paths[0].returnTime);
-		while (_reinforcement > 0)
+		while (_reinforcement > 0 && allowCallReinforcement == pIndex)
 		{
+			//Debug.Log($"callReinforcement {pIndex}");
 			yield return new WaitForSeconds(waveData.reinfocementTime);
-			if (_reinforcement <= 0) yield break;
+			if (_reinforcement <= 0 || allowCallReinforcement != pIndex) yield break;
 			var paths = waveData.paths;
 			var grid = listEnemyGrid[currentGridIndex];
 			var emptyCols = grid.GetEmptyCols();
@@ -694,7 +699,7 @@ public class GenEnemy : MonoBehaviour
 				}
 				yield return 0;
 			}
-			
+			yield return 0;
 			//_reinforcement -= emptyCols.Count;
 			//if (_reinforcement <= 0) yield break;
 		}
