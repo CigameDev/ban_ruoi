@@ -105,8 +105,8 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
     [Header("Can be destroy by effect")][BoxGroup("Damage")]
     public bool cannotBeDestroy;
 
-    // [Header("Custom deal damage or not")][BoxGroup("Damage")]
-    // public IAreaDamageCtrl areaDamageCtrl;
+    [Header("Custom deal damage or not")][BoxGroup("Damage")]
+    public IBulletDamageCtrl damageCtrl;
 
     private bool _isDealDamage = true;
     private float _cooldownDamage = 0.1f;
@@ -161,6 +161,10 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
     protected void OnEnable()
     {
         bulletMoveCtrl = _originBulletMoveCtrl;
+        if (damageCtrl != null)
+        {
+            damageCtrl.OnActive(this);
+        }
         _isEnable = true;
         _lockTarget = null;
         trail = GetComponentInChildren<TrailRenderer>();
@@ -178,6 +182,10 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
         {
             owner.UnRegisterOnEndLife(RecycleByOwnerEndLife);
             owner = null;
+        }
+        if (damageCtrl != null)
+        {
+            damageCtrl.OnDeActive();
         }
 
         if (!_isBulletPart && allowRecycle && GameServiceManager.Instance.isPlaying) //try recycle bullet to parent pool
@@ -490,6 +498,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
     public bool IsCanHit(IBulletTarget damageCollider)
     {
         if (!gameObject.activeInHierarchy) return false;
+        if (damageCtrl != null && !damageCtrl.IsCanHit(damageCollider)) return false;
         if (damageOnExit)
         {
             if (_offCheckDmgExit)
@@ -585,7 +594,9 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
     public bool IsDmgOnImpact(IBulletTarget target)
     {
         return !_memoryBulletNews.Contains(target) //cooldown damage
-               && !dictMemoryBulletTargets.ContainsKey(target); //in affect by damage over time
+               && !dictMemoryBulletTargets.ContainsKey(target)
+               && (damageCtrl == null || damageCtrl.IsDmgOnImpact(target))
+               ; //in affect by damage over time
     }
 
     public void StartFrameDamage()
@@ -969,9 +980,4 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
         bulletMoveCtrl = newBulletMoveCtrl;
     }
 
-    
-    public interface IAreaDamageCtrl
-    {
-        
-    }
 }

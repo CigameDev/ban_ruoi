@@ -21,22 +21,18 @@ public class CharacterStatComponent : MonoBehaviour
 
     public UnityAction<StatType> OnStatChanged;
 
-    public bool raiseEventEndLife = true;
+    public bool raiseEventEndLife;
     public Action OnEndLife;
 
     public virtual void RegisterOnEndLife(Action action)
     {
-        if (raiseEventEndLife)
-        {
-            OnEndLife -= action;
-            OnEndLife += action;
-        }
+        OnEndLife -= action;
+        OnEndLife += action;
     }
 
     public virtual void UnRegisterOnEndLife(Action action)
     {
-        if (raiseEventEndLife)
-            OnEndLife -= action;
+        OnEndLife -= action;
     }
 
 

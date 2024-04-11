@@ -19,6 +19,7 @@ namespace SpaceShip.Core
 
         [SerializeReference] public IBulletBehavior bulletBehavior;
         [SerializeReference] public List<IBulletBehavior> lstBulletBehavior = new();
+        public MMF_Player fbShotBullet;
 
         public IShotBulletCtrl ShotBulletCtrl
         {
@@ -114,6 +115,7 @@ namespace SpaceShip.Core
                         }
                     }
 
+
                     if (bulletMoveCtrl != null)
                     {
                         bullet.ChangeBulletMoveCtrl(bulletMoveCtrl.Clone());
@@ -150,6 +152,12 @@ namespace SpaceShip.Core
             float homingAngleSpeed = 0, bool wave = false, float waveSpeed = 0, float waveRangeSize = 0)
         {
             angle = Vector2.SignedAngle(bullet.transform.up, transform.up); //update angle 
+
+            if (fbShotBullet != null)
+            {
+                fbShotBullet.PlayFeedbacks(bullet.transform.position);
+            }
+
             base.ShotBullet(bullet, speed, angle, homing, homingTarget, homingAngleSpeed, wave, waveSpeed,
                 waveRangeSize);
         }
