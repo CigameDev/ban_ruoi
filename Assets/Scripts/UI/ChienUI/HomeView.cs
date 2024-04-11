@@ -18,14 +18,17 @@ public class HomeView : MonoBehaviour
     [SerializeField] TextMeshProUGUI goldText, gemText, energyText;
     [SerializeField] Button packCardBtn, growthPackBtn, dailyPackBtn, missionPackBtn, dailyRewardBtn, bagBtn, eventBtn;
     [SerializeField] Button showMapBtn,chapterRewardBtn, idleRewardBtn, playBtn;
-    [SerializeField] Transform shopTf, inventoryTf, battleTf, specialModeTf, talentTreeTf,selectedImageTf;
+    [SerializeField] Transform shopTf, inventoryTf, battleTf, specialModeTf, talentTreeTf;
     [SerializeField] Image iconMapImage,fillImageLevel;
     [SerializeField] GameEvent eventCommandShowBlockInput;
     [SerializeField] ListSpriteMap listSpriteMap;
     [SerializeField] Localize i2NameMap;
     public GameObjectVariable homeUIAddress;
 
-    private Button shopBtn, inventoryBtn, battleBtn, specialModeBtn, talentTreeBtn;
+    [SerializeField] Sprite selectSprite, defaultSprite;
+    [SerializeField] Button shopBtn, inventoryBtn, battleBtn, specialModeBtn, talentTreeBtn;
+    private Image shopImage, inventoryImage, battleImage, specialModeImage, talentTreeImage,curImage;
+
     private int currentMap;//map hien tai
     private int mapUnlocked;//map da unlock
     private int playerLevel;
@@ -56,15 +59,14 @@ public class HomeView : MonoBehaviour
             DataManager.Instance.SaveData();
         }    
 
-        //SetTermNameMap(currentMap);
         SetTermNameMap(mapUnlocked);
         Time.timeScale = 1f;
 
-        shopBtn = shopTf.GetComponent<Button>();
-        inventoryBtn = inventoryTf.GetComponent<Button>();
-        battleBtn = battleTf.GetComponent<Button>();
-        specialModeBtn = specialModeTf.GetComponent<Button>();
-        talentTreeBtn = talentTreeTf.GetComponent<Button>();
+        shopImage = shopBtn.gameObject.GetComponent<Image>();
+        inventoryImage = inventoryBtn.gameObject.GetComponent<Image>();
+        battleImage = battleBtn.gameObject.GetComponent<Image>();
+        specialModeImage = specialModeBtn.gameObject.GetComponent<Image>();
+        talentTreeImage = talentTreeBtn.gameObject.GetComponent<Image>();
 
 
         goldAmount = currency.goldNumber;
@@ -88,6 +90,8 @@ public class HomeView : MonoBehaviour
 
     private void Start()
     {
+        curImage = battleImage;
+
         packCardBtn.onClick.AddListener(ClickPackCardBtn);
         growthPackBtn.onClick.AddListener(ClickGrowthCardBtn);
         dailyPackBtn.onClick.AddListener(ClickDailyCardBtn);
@@ -132,37 +136,65 @@ public class HomeView : MonoBehaviour
 
     private void ClickTalentTreeBtn()
     {
-        selectedImageTf.DOMoveX(talentTreeTf.position.x, 0.2f);
-        //HomeCanVas.Instance.ShowTalentTree(true);
+        if (curImage == talentTreeImage) return;
+        curImage.sprite = defaultSprite;
+        curImage.SetNativeSize();
+        talentTreeImage.sprite = selectSprite;
+        talentTreeImage.SetNativeSize();
+        curImage = talentTreeImage;
+
         HomeCanVas.Instance.SelectPopupBase(HomeCanVas.Instance.TalentTreePanel);
 
     }
 
     private void ClickSpecialModeBtn()
     {
-        selectedImageTf.DOMoveX(specialModeTf.position.x, 0.2f);
+        if(curImage == specialModeImage) return;
+        curImage.sprite = defaultSprite;
+        curImage.SetNativeSize();
+        specialModeImage.sprite = selectSprite;
+        specialModeImage.SetNativeSize();
+        curImage = specialModeImage;
+
         HomeCanVas.Instance.SelectPopupBase(HomeCanVas.Instance.SpecialModePanel);
 
     }
 
     private void ClickBattleBtn()
     {
-        selectedImageTf.DOMoveX(battleTf.position.x, 0.2f);
-        //HomeCanVas.Instance.ShowTalentTree(false);
+        if(curImage == battleImage) return;
+        curImage.sprite = defaultSprite;
+        curImage.SetNativeSize();
+        battleImage.sprite = selectSprite;
+        battleImage.SetNativeSize();
+        curImage = battleImage;
+
         HomeCanVas.Instance.SelectPopupBase();
 
     }
 
     private void ClickInventoryBtn()
     {
-        selectedImageTf.DOMoveX(inventoryTf.position.x, 0.2f);
+        if(curImage == inventoryImage) return;
+        curImage.sprite = defaultSprite;
+        curImage.SetNativeSize();
+        inventoryImage.sprite = selectSprite;
+        inventoryImage.SetNativeSize();
+        curImage = inventoryImage;
+
         HomeCanVas.Instance.SelectPopupBase(HomeCanVas.Instance.InventoryPanel);
 
     }
 
     private void ClickShopBtn()
     {
-        selectedImageTf.DOMoveX(shopTf.position.x, 0.2f);
+        if(curImage == shopImage) return;
+        curImage.sprite = defaultSprite;
+        curImage.SetNativeSize();
+        shopImage.sprite = selectSprite;
+        shopImage.SetNativeSize();
+        curImage = shopImage;
+
         HomeCanVas.Instance.SelectPopupBase(HomeCanVas.Instance.ShopPanel);
     }
 
