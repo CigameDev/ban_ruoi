@@ -1,0 +1,68 @@
+using SdkService.Components.Log;
+using System;
+
+namespace SdkService.Components.Ads
+{
+    public class AdsService : SingletonMonoDontDestroy<AdsService>
+    {
+        private IAdsProvider adsProvider;
+
+        public void Init()
+        {
+#if HAS_APPLOVIN_SDK
+            adsProvider = new ApplovinAds();
+#elif HAS_IRONSOURCE
+            adsProvider = new IronSourceAds();
+#endif
+            if (adsProvider != null)
+            {
+                adsProvider.InitAds();
+            }
+        }    
+
+        public void ShowBanner()
+        {
+            if (adsProvider == null)
+            {
+                Logger.LogWarning(GetType().Name, "No Ads service has installed!");
+                return;
+            }
+
+            adsProvider.ShowBanner();
+        }
+
+        public void HideBanner()
+        {
+            if (adsProvider == null)
+            {
+                Logger.LogWarning(GetType().Name, "No Ads service has installed!");
+                return;
+            }
+
+            adsProvider.HideBanner();
+        }
+
+        public void ShowInterstitial(string location, Action interCallback)
+        {
+            if (adsProvider == null)
+            {
+                Logger.LogWarning(GetType().Name, "No Ads service has installed!");
+                return;
+            }
+
+            adsProvider.ShowInterstitial(location, interCallback);
+        }
+
+        public void ShowRewardVideo(string location, string buttonName, Action rewardedCallback,
+            Action closeCallback = null, Action loadFailCallback = null)
+        {
+            if (adsProvider == null)
+            {
+                Logger.LogWarning(GetType().Name, "No Ads service has installed!");
+                return;
+            }
+
+            adsProvider.ShowRewardVideo(location, buttonName, rewardedCallback, closeCallback, loadFailCallback);
+        }
+    }
+}

@@ -2,6 +2,7 @@
 using System.Collections;
 using EazyEngine.Core;
 using ScriptableObjectArchitecture;
+using SdkService.Components.Tracking;
 using UnityEngine;
 
 #if UNITY_IOS
@@ -49,6 +50,7 @@ public class MySDKManager : PersistentSingleton<MySDKManager>
         if (firebaseManager)
             yield return firebaseManager.FirebaseInit();
         yield return new WaitForSeconds(1);
+        TrackingService.Instance.Init();
         // blockLoading.Value--;
     }
 
