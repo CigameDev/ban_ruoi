@@ -69,7 +69,6 @@ public class RevivePanel : ViewBase
         {
             Debug.Log("Khong du gem");
         }    
-       
     }
 
     private void ClickAdsBtn()
@@ -78,10 +77,9 @@ public class RevivePanel : ViewBase
     }
      private void ReceiReward()
      {
+        DataPlayer.alldata.canRevive = false;
         PlaneController.Instance.gameObject.SetActive(true);
         PlaneController.Instance.OnRevive();
-
-        DataPlayer.alldata.canRevive = false;
         DataPlayer.SaveData();
 
         HidePopup();

@@ -17,8 +17,6 @@ using SpaceShip.Utils;
 
 public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwner
 {
-    public bool isShield;
-
     public bool isAim;
 
     public float HPmax;
@@ -62,8 +60,6 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
     public Transform objectPool;
 
     public Transform pointBornPlayer;
-
-    public GameObject shield;
 
     public PlaneAttackPartern planeATKPartern;
 
@@ -487,11 +483,6 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
         hPPlaneManager.SetValueHealthBar(1f);
     }
 
-    public void AddShield()
-    {
-        isShield = true;
-        SetShield();
-    }
 
     private const int maxLevel = 99;
 
@@ -603,17 +594,17 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
             else s.StopShotRoutine();
         }
     }
-    public void SetShield()
-    {
-        if (isShield)
-        {
-            shield.SetActive(value: true);
-        }
-        else
-        {
-            shield.SetActive(value: false);
-        }
-    }
+    //public void SetShield()
+    //{
+    //    if (isShield)
+    //    {
+    //        shield.SetActive(value: true);
+    //    }
+    //    else
+    //    {
+    //        shield.SetActive(value: false);
+    //    }
+    //}
 
     public void OnHit(float power)
     {
@@ -645,19 +636,26 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
 
     public void OnHited(DamageCalculator.DamageResult damageResult)
     {
-        if (!isShield)
-		{
-			anim.SetTrigger("isDamage");
-			base.gameObject.GetComponent<ShakeCamera>().Shake(0.1f, 0.1f);
-            //hPPlaneManager.Show();
-			hPPlaneManager.SetValueHealthBar(healthManager.configuration.currentHealth / healthManager.configuration.maxHealth);
+  //      if (!isShield)
+		//{
+		//	anim.SetTrigger("isDamage");
+		//	base.gameObject.GetComponent<ShakeCamera>().Shake(0.1f, 0.1f);
+  //          //hPPlaneManager.Show();
+		//	hPPlaneManager.SetValueHealthBar(healthManager.configuration.currentHealth / healthManager.configuration.maxHealth);
 
-			Manager.Instance.saveData.hp = healthManager.configuration.currentHealth;
-            MMEventManager.TriggerEvent(new PlayerDamagedEvent()
-            {
-                enemy = damageResult.caster.GetRoot().GetComponent<EnemyController>()?.enemyData.name
-            });
-		}
+		//	Manager.Instance.saveData.hp = healthManager.configuration.currentHealth;
+		//}
+
+        anim.SetTrigger("isDamage");
+        base.gameObject.GetComponent<ShakeCamera>().Shake(0.1f, 0.1f);
+        hPPlaneManager.SetValueHealthBar(healthManager.configuration.currentHealth / healthManager.configuration.maxHealth);
+
+        Manager.Instance.saveData.hp = healthManager.configuration.currentHealth;
+        MMEventManager.TriggerEvent(new PlayerDamagedEvent()
+        {
+            enemy = damageResult.caster.GetRoot().GetComponent<EnemyController>()?.enemyData.name
+        });
+		
 		if (VibrationManager.instance != null) VibrationManager.instance.VibrationLight();
 	}
     private UnityAction<GameObject> OnEndLifeGO;
@@ -696,10 +694,9 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
         }    
     }
     
-    private IEnumerator IERevive()
+    public void OnRevive()
     {
         Manager.Instance.isEndGame = false;
-        Time.timeScale = 0.5f;
         base.gameObject.SetActive(value: true);
         base.transform.position = pointBornPlayer.position;
         healthManager.configuration.Init();
@@ -714,14 +711,7 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
         bulletSpread.SetActive(value: false);
         hPPlaneManager.SetValueHealthBar(1f);
         Manager.Instance.saveData.hp = healthManager.configuration.currentHealth;
-        EnableShield();
-        yield return new WaitForSeconds(2f);
-        Time.timeScale = 1f;
-        DisableShield();
-    }    
-    public void OnRevive()
-    {
-        StartCoroutine(IERevive());
+
     }    
     public void HoiSinh(bool param)
 	{
@@ -744,9 +734,7 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
 			healthManager.configuration.Init();
             isAim = false;
             canController = true;
-            isShield = false;
             SetShoot();
-            SetShield();
             //boomItem.SetActive(value: false);
             //UIManager.Instance.OnContinueGame();
 
@@ -777,9 +765,8 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
         lv = 1;
         isAim = false;
         canController = true;
-        isShield = false;
         SetShoot();
-        SetShield();
+
         //boomItem.SetActive(value: false);
         if (laser.activeSelf)
         {
@@ -800,20 +787,7 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
 		hPPlaneManager.SetValueHealthBar(healthManager.configuration.currentHealth / healthManager.configuration.maxHealth);
     }
 
-    public void Reset()
-    {
-        //UIManager.Instance.DeactiveCountDownItem();
-        isShield = false;
-        isAim = false;
-        bulletSpread.SetActive(value: false);
-        if (laser.activeSelf)
-        {
-            laser.GetComponent<LaserBeam>().Reset();
-            laser.SetActive(value: false);
-        }
-        SetShoot();
-        SetShield();
-    }
+   
 
     public void ResetAim()
     {
@@ -840,13 +814,7 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
         SetShoot();
     }
 
-    public void ResetShield()
-    {
-        //UIManager.Instance.DeactiveCountDownShield();
-        isShield = false;
-        SetShoot();
-        SetShield();
-    }
+  
 
     public void ResetMagnet()
     {
@@ -1100,69 +1068,17 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
         trackEntry = animState.AddAnimation(0, idle, true, 0);
     }    
 
-    private void EnableShield()
-    {
-        immortalManager.shield = true;
-        shield.SetActive(true);
-    }    
-    private void DisableShield()
-    {
-        immortalManager.shield = false;
-        shield.SetActive(false);
-    }
-
     public void TakeNoDamageEndWave(bool value)
     {
         immortalManager.endWave = value;
     }    
 
 
-    private Coroutine shieldCoroutine;
-
-    private IEnumerator IEShield()
-    {
-        yield return new WaitForSeconds(1f);
-
-        while (true)
-        {
-            EnableShield();
-            yield return new WaitForSeconds(Manager.Instance.timeActiveShield);
-            DisableShield();
-            yield return new WaitForSeconds(Manager.Instance.timeCooldownShield);
-        }
-    }    
-
-    public void StopShield()
-    {
-        shield.SetActive(false);
-
-        if (shieldCoroutine != null)
-        {
-            StopCoroutine(shieldCoroutine);
-            shieldCoroutine = null;
-        }    
-    }    
-    public void StartShield()
-    {
-        if (Manager.Instance.firstAbiShield == true) return;
-        StopShield();
-        shieldCoroutine = StartCoroutine(IEShield());
-    }    
     public Transform GetVisualTransform()
     {
         return visual;
     }    
 
-    public void PlaneStartWave()
-    {
-        float r = UnityEngine.Random.Range(0.5f, 3f);
-        Invoke(nameof(StartShield), r);
-        //StartShield();
-    }    
-    public void PlaneEndWave()
-    {
-        StopShield();
-    }    
 }
 
 [System.Serializable]

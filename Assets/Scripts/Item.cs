@@ -44,7 +44,6 @@ public class Item : MonoBehaviour
 				PlaneController.Instance.AddHP();
 				break;
 			case 2:
-				PlaneController.Instance.AddShield();
 				PlaneController.Instance.isShieldCountDown = true;
 				PlaneController.Instance.ShieldstartTime = Time.time;
 				UIManager.Instance.ActiveCountDownShield(1f);

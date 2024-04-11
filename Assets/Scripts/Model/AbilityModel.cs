@@ -339,11 +339,12 @@ public class ShieldEffect : IAbilityEffect
 
     public void ActiveEffect(Manager manager)
     {
-        if(manager.firstAbiShield)
+        if(!manager.planeHasShield)
         {
-            manager.firstAbiShield = false;
+            manager.planeHasShield = true;
             //cho abilityShield hoat dong
-        }   
+            MessageDispatcher.SendMessage(EventsMessages.ACTIVATE_SHIELD);
+        }
         else
         {
             manager.rateShield -= percentReduce;
