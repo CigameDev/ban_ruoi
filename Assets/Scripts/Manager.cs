@@ -210,7 +210,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
             case GameState.WaveEnd:
                 Debug.Log("Wave Clear All/WaveEnd");
                 // UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseAll();
-                UIManager.Instance.SetPlayerControll(false);
+               // UIManager.Instance.SetPlayerControll(false);
 
                 break;
 
