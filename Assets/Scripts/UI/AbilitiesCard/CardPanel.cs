@@ -11,6 +11,7 @@ using I2.Loc;
 using Sirenix.Serialization;
 using System;
 using System.Reflection;
+using MoreMountains.Tools;
 using SpaceShip.Core;
 using SpaceShip.Data;
 
@@ -284,6 +285,11 @@ public class CardPanel : PopupBase
             bool isAbiSupreme = Manager.Instance.IsAbiSupreme(threeAbi[i]);
             if (isAbiSupreme)
             {
+                MMEventManager.TriggerEvent(new AbilitySupremeShowEvent()
+                {
+                    abilityId = threeAbi[i].id,
+                    abiData = threeAbi[i]
+                });
                 //neu la toi thuong doi bg sang toi thuong
                 cardItems[i].VisualBGImage(bgSupreme);
                 cardItems[i].ShowRedStar(true);
@@ -402,13 +408,11 @@ public class CardPanel : PopupBase
             else
             {
                 MessageDispatcher.SendMessage(this, EventsMessages.PLAY_WAVE_START, true, 2f);
-                GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.WaveStart);
             }
         }
         else
         {
             MessageDispatcher.SendMessage(this, EventsMessages.PLAY_WAVE_START, false, 2f);
-            GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.WaveStart);
 
             //continue show selectcard
         }

@@ -40,6 +40,7 @@ public class TrapBase : EnemyController, ICharacter, IDamager
         {
             healthManager.hit += HitedEnemy;
             healthManager.died += RecycleTrap;
+            healthManager.died += OnTrapDestroy;
             healthManager.hitVisualized += HitVisualized;
         }
         
@@ -59,6 +60,7 @@ public class TrapBase : EnemyController, ICharacter, IDamager
         {
             healthManager.hit -= HitedEnemy;
             healthManager.died -= RecycleTrap;
+            healthManager.died -= OnTrapDestroy;
             healthManager.hitVisualized -= HitVisualized;
         }
         
@@ -114,6 +116,12 @@ public class TrapBase : EnemyController, ICharacter, IDamager
         characterEvents.ActionDied();
         base.gameObject.Recycle();
         GenTrapEnemy.Instance.CheckEndWaveTrap();
+    }
+
+    private void OnTrapDestroy(HealthManager health)
+    {
+        Manager.Instance.currentEnemyDie++;
+        SpawnItem();
     }
 
     public new void HitedEnemy(DamageCalculator.DamageResult damageResult)

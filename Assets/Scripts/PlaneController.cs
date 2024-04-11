@@ -14,7 +14,6 @@ using UnityEngine.Events;
 using UnityEngine.EventSystems;
 using SpaceShip.Data;
 using SpaceShip.Utils;
-using UnityEngine.InputSystem.LowLevel;
 
 public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwner
 {
@@ -169,13 +168,8 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
         //UpdateAtkPartern(PlaneAttackPartern.Twist);
         animState = animController.AnimationState;
 
+        healthManager.Init(characterStats);
         //hPPlaneManager = GetComponentInChildren<HPPlaneManager>();
-        
-		healthManager.hit += OnHited;
-		healthManager.died += OnDie;
-        healthManager.configuration.healthChanged += PlaneHpChange;
-		healthManager.Init(characterStats);
-
     }
    
     public void UpdatePlayZone()
@@ -199,11 +193,12 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
 			healthManager.hit += OnHited;
 			healthManager.died += OnDie;
             healthManager.configuration.healthChanged += PlaneHpChange;
-            healthManager.Init(characterStats);
+			
 		}
 		MessageDispatcher.AddListener(EventsMessages.ON_ENEMY_DIE, OnEnemyDie);
 		actionPlaneDie += ActionPlaneDie;
     }
+
 
     private void OnDisable()
 	{
@@ -213,8 +208,7 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
 		}
         RemoveEvents();
         RemoveAllEffect();
-
-    }
+	}
 
     private void RemoveEvents()
     {
@@ -561,7 +555,6 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
 
     public void SetShoot(bool canShoot = true)
     {
-        Debug.Log($"Set Shoot {canShoot}");
         characterStats.ForceRaiseEndLife(); //raise event for all current bullet of player destroy
         SetShootMainOrAttackPattern(canShoot);
         SetShootAbilities(canShoot);
@@ -658,7 +651,12 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
         hPPlaneManager.SetValueHealthBar(healthManager.configuration.currentHealth / healthManager.configuration.maxHealth);
 
         Manager.Instance.saveData.hp = healthManager.configuration.currentHealth;
-        if (VibrationManager.instance != null) VibrationManager.instance.VibrationLight();
+        MMEventManager.TriggerEvent(new PlayerDamagedEvent()
+        {
+            enemy = damageResult.caster.GetRoot().GetComponent<EnemyController>()?.enemyData.name
+        });
+		
+		if (VibrationManager.instance != null) VibrationManager.instance.VibrationLight();
 	}
     private UnityAction<GameObject> OnEndLifeGO;
     public void RegisterOnEndLife(UnityAction<GameObject> action)
@@ -1087,4 +1085,10 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
 public struct LootItem
 {
     public GameObject item;
+}
+
+[System.Serializable]
+public class PlayerDamagedEvent
+{
+    public string enemy;
 }

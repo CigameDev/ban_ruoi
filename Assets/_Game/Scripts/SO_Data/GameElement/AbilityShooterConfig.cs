@@ -144,6 +144,11 @@ namespace SpaceShip.SO_Data
             return abilityUpgradeConfigs.SelectMany(x => x.abilityUpgradeOptions)
                 .FirstOrDefault(x => x.id == upgradeId);
         }
+
+        public int GetMaxUpgradeLevel()
+        {
+            return abilityUpgradeConfigs.Count;
+        }
     }
 
     public interface IAbilityOwner

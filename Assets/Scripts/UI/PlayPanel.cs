@@ -284,7 +284,6 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
                     else
                     {
                         MessageDispatcher.SendMessage(this, EventsMessages.PLAY_WAVE_START, true, 0f);
-                        GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.WaveStart);
                     }    
                     MessageDispatcher.SendMessage(this, EventsMessages.SHOW_EXP_SLIDER, false, 1f);
                     return;
