@@ -28,6 +28,21 @@ namespace SpaceShip.Core
         // }
         private void Awake()
         {
+            RegisterOwnerAgent();
+            foreach (var mod in statModifiers)
+            {
+                AddStatModRuntime(mod);
+            }
+        }
+
+        protected override void OnEnable()
+        {
+            base.OnEnable();
+            RegisterOwnerAgent();
+        }
+
+        private void RegisterOwnerAgent()
+        {
             var iDamager = GetComponent<IDamager>();
             if (iDamager == null)
             {
@@ -39,11 +54,6 @@ namespace SpaceShip.Core
 
             SetParent(originOwner);
             iDamager.SetOwner(this);
-
-            foreach (var mod in statModifiers)
-            {
-                AddStatModRuntime(mod);
-            }
         }
 
         private void AddStatModRuntime(StatModifier mod)
