@@ -636,16 +636,6 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
 
     public void OnHited(DamageCalculator.DamageResult damageResult)
     {
-  //      if (!isShield)
-		//{
-		//	anim.SetTrigger("isDamage");
-		//	base.gameObject.GetComponent<ShakeCamera>().Shake(0.1f, 0.1f);
-  //          //hPPlaneManager.Show();
-		//	hPPlaneManager.SetValueHealthBar(healthManager.configuration.currentHealth / healthManager.configuration.maxHealth);
-
-		//	Manager.Instance.saveData.hp = healthManager.configuration.currentHealth;
-		//}
-
         anim.SetTrigger("isDamage");
         base.gameObject.GetComponent<ShakeCamera>().Shake(0.1f, 0.1f);
         hPPlaneManager.SetValueHealthBar(healthManager.configuration.currentHealth / healthManager.configuration.maxHealth);
