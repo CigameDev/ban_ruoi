@@ -124,6 +124,7 @@ public class LaserBeam : MonoBehaviour
         }
     }
 
+    private MonoBehaviour lastTarget;
 
     private void OnBulletTargetChanged()
     {
@@ -137,6 +138,7 @@ public class LaserBeam : MonoBehaviour
         IBulletTarget closestTarget = null;
         foreach (var t in _bullet.dictMemoryBulletTargets)
         {
+            if(_bullet._memoryRemoveTargets.Contains(t.Key)) continue;
             var targetPos = ((MonoBehaviour)t.Key).transform.position;
             var vToTarget = targetPos - transform.position;
             float scalarProjection = Vector3.Dot(vToTarget, transform.up) / maxLaserSize;
@@ -148,9 +150,18 @@ public class LaserBeam : MonoBehaviour
             }
         }
 
+        if (closestTarget != null)
+        {
+            if (lastTarget != null && lastTarget != (MonoBehaviour)closestTarget)
+            {
+                Debug.Log("Closest Target Change Target");
+            }
+            lastTarget = (MonoBehaviour)closestTarget;
+        }
         Debug.Log(
             $"Closest Target is {_bullet.dictMemoryBulletTargets.Count} {(closestTarget == null ? "None" : ((MonoBehaviour)closestTarget).GetInstanceID())}");
-        Debug.DrawLine(transform.position,((MonoBehaviour)closestTarget).transform.position,Color.red,1f);
+        // Debug.DrawLine(transform.position,((MonoBehaviour)closestTarget).transform.position,Color.red,1f);
+       
         _blockNormalize = shortest;
     }
 
