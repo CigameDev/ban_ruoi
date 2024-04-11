@@ -109,6 +109,7 @@ MonoBehaviour:
     rid: -2
   bulletBehavior:
     rid: 220896426274848781
+  lstBulletBehavior: []
   references:
     version: 2
     RefIds:
@@ -141,9 +142,10 @@ MonoBehaviour:
           usePrefabRotation: 0
           lstPos: []
           lstRotation:
-          - {x: 0, y: 0, z: -45}
-          - {x: 0, y: 0, z: 45}
+          - {x: 0, y: 0, z: -30}
+          - {x: 0, y: 0, z: 30}
         random: 0
+        coroutineSpawn: 0
     - rid: 220896605622763530
       type: {class: ShotBulletCtrlDelaySpecific, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
@@ -202,6 +204,7 @@ MonoBehaviour:
   findTargetShot:
     rid: -2
   statSpeedDepend: 36
+  statAffectAtEnd: 0
   _AxisMove: 0
   _StartOnAwake: 0
   _StartOnAwakeDelay: 0
