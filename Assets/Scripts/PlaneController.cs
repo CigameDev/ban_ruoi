@@ -672,6 +672,7 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
     }
     public void OnDie(HealthManager health)
     {
+        if (Manager.Instance.isEndGame == true) return;
 		Die();
 		Manager.Instance.isEndGame = true;
 	}
@@ -685,9 +686,43 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
 	private void ActionPlaneDie()
 	{
         base.gameObject.SetActive(value: false);
-		UIManager.Instance.OnGameOver();
+        if(DataPlayer.alldata.canRevive)
+        {
+            UIManager.Instance.ShowRevivePanel();
+        }    
+        else
+        {
+            UIManager.Instance.OnGameOver();
+        }    
     }
-
+    
+    private IEnumerator IERevive()
+    {
+        Manager.Instance.isEndGame = false;
+        Time.timeScale = 0.5f;
+        base.gameObject.SetActive(value: true);
+        base.transform.position = pointBornPlayer.position;
+        healthManager.configuration.Init();
+        isAim = false;
+        canController = true;
+        SetShoot();
+        if (laser.activeSelf)
+        {
+            laser.GetComponent<LaserBeam>().Reset();
+            laser.SetActive(value: false);
+        }
+        bulletSpread.SetActive(value: false);
+        hPPlaneManager.SetValueHealthBar(1f);
+        Manager.Instance.saveData.hp = healthManager.configuration.currentHealth;
+        EnableShield();
+        yield return new WaitForSeconds(2f);
+        Time.timeScale = 1f;
+        DisableShield();
+    }    
+    public void OnRevive()
+    {
+        StartCoroutine(IERevive());
+    }    
     public void HoiSinh(bool param)
 	{
 		if (param)
@@ -714,11 +749,13 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
             SetShield();
             //boomItem.SetActive(value: false);
             //UIManager.Instance.OnContinueGame();
+
             if (laser.activeSelf)
             {
                 laser.GetComponent<LaserBeam>().Reset();
                 laser.SetActive(value: false);
             }
+
             bulletSpread.SetActive(value: false);
             //hPPlaneManager.Show();
             hPPlaneManager.SetValueHealthBar(1f);
@@ -1114,6 +1151,17 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
     public Transform GetVisualTransform()
     {
         return visual;
+    }    
+
+    public void PlaneStartWave()
+    {
+        float r = UnityEngine.Random.Range(0.5f, 3f);
+        Invoke(nameof(StartShield), r);
+        //StartShield();
+    }    
+    public void PlaneEndWave()
+    {
+        StopShield();
     }    
 }
 

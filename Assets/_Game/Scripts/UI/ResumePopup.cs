@@ -71,6 +71,12 @@ namespace SpaceShip.UI
             dataMap.mapCurrent = dataMap.mapUnlocked;
             playerDataVariable.ClearSaveGame();
             uIElement.close();
+
+            if(DataPlayer.alldata.canRevive == false)
+            {
+                DataPlayer.alldata.canRevive = true;
+                DataPlayer.SaveData();
+            }    
         }
 
         private void OnEnable()

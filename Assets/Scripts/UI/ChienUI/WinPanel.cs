@@ -52,6 +52,11 @@ public class WinPanel : ViewBase
         playerDataVariable.ClearSaveGame();
         //SetLevelText();
         PlayAnimAppear();
+        if(DataPlayer.alldata.canRevive ==  false)
+        {
+            DataPlayer.alldata.canRevive = true;
+            DataPlayer.SaveData();
+        }    
 
     }
     private void Start()

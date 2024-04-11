@@ -123,6 +123,7 @@ public class LaserBeam : MonoBehaviour
 
     private void OnBulletTargetChanged()
     {
+        return;
         if (_bullet.dictMemoryBulletTargets.Count == 0)
         {
             _blockNormalize = -1;
