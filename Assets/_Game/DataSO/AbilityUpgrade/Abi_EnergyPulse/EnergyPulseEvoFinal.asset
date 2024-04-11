@@ -17,6 +17,7 @@ MonoBehaviour:
   upgradeControllers:
   - rid: 2122677130293936133
   - rid: 220896404117127168
+  - rid: 4395027459426222127
   abilityName: "T\u1EEB tr\u01B0\u1EDDng"
   nameCodeI2: Energy pulseEvoFinal
   description: "T\u1EEB tr\u01B0\u1EDDng v\u0129nh c\u1EEDu"
@@ -61,3 +62,12 @@ MonoBehaviour:
           value: 1.1
           modifiedType: 1
         targetParam: 0
+        applyShotCtrlDelayAllShot: 0
+        lstIndexShotApply: 
+    - rid: 4395027459426222127
+      type: {class: AbilityUpgradeShotBulletModel, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        priority: 0
+        conditionUpgrade:
+          rid: -2
+        prefabBullet: {fileID: 7340570794058253471, guid: 48e130fc4723da04a867b8d3e30b3e50, type: 3}

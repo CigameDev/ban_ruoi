@@ -156,6 +156,7 @@ public class GenEnemy : MonoBehaviour
 	
 	public void CallSetupEnemy()
 	{
+		GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.WaveStart);
 		UIManager.Instance?.ShowWaveCount(waveCount +1,_listWavesInMap.Count);
 		genEnemys = base.transform.root.GetComponentsInChildren<GenEnemy>();
 		
@@ -479,9 +480,9 @@ public class GenEnemy : MonoBehaviour
 		if (allowCall > waveData.paths.Count || path.isBoss) allowCall = 1;
 		if (allowCall == 1)
         {
+	        GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.WaveEnd); //wave end should raise when level has not changed yet
 			level++;
-			waveCount++;
-			Manager.Instance.saveData.waveId = waveCount;
+			UpdateWaveCount();
 			//CallSetupEnemy();
 			ClearListPath();
 			listEnemies.Clear();
@@ -492,7 +493,6 @@ public class GenEnemy : MonoBehaviour
 			MessageDispatcher.SendMessage(this, EventsMessages.SHOW_EXP_SLIDER, true, 0f);
 	        
             MessageDispatcher.SendMessage(this, EventsMessages.PLAY_WAVE_END, level, 1f);
-			GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.WaveEnd);
 		}
 	}
 

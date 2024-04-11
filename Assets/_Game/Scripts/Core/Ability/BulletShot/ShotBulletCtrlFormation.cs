@@ -17,6 +17,7 @@ namespace SpaceShip.Core
         private List<Vector3> lstPos = new();
         private List<Vector3> lstRotation = new();
         public bool random;
+        public bool coroutineSpawn = false;
 
         public override void OnShotEnable(AbilityBaseUbhShot abilityBaseUbhShot)
         {
@@ -83,7 +84,7 @@ namespace SpaceShip.Core
 
         public override bool IsCoroutineSpawn()
         {
-            return false;
+            return coroutineSpawn;
         }
 
         public override void OnStartShot(AbilityBaseUbhShot abilityBaseUbhShot)
@@ -109,6 +110,7 @@ namespace SpaceShip.Core
             var clone = (ShotBulletCtrlFormation)base.Clone();
             clone.formationCollection = formationCollection;
             clone.random = random;
+            clone.coroutineSpawn = coroutineSpawn;
             return clone;
         }
 

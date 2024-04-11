@@ -194,7 +194,7 @@ namespace SpaceShip.Utils
         public float timeScale = 1f;
         public SkeletonAnimation skeletonAnimation;
         public Transform lookUpTransform;
-
+        public bool forceCleanStart;
         public SkeletonAnimation SkeletonAnimation
         {
             get
@@ -211,8 +211,21 @@ namespace SpaceShip.Utils
         protected override void CustomPlayFeedback(Vector3 position, float feedbacksIntensity = 1)
         {
             var animState = SkeletonAnimation.AnimationState;
+            if (forceCleanStart)
+            {
+                animState.SetEmptyAnimations(0);
+            }
             var actionTrack = animState.SetAnimation(0, animName, isLoop);
             actionTrack.TimeScale = timeScale;
+
+            if (forceCleanStart)
+            {
+                actionTrack.TrackTime = 0;
+                actionTrack.MixDuration = 0;
+                // SkeletonAnimation.Skeleton.SetSlotsToSetupPose();
+                SkeletonAnimation.Update(0f);
+                SkeletonAnimation.LateUpdate();
+            }
         }
     }
     

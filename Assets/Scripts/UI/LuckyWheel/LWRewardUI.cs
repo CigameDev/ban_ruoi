@@ -36,7 +36,6 @@ public class LWRewardUI : PopupBase
         this.Close();
         luckyWheelPanel.Close();
         MessageDispatcher.SendMessage(this, EventsMessages.PLAY_WAVE_START, false, 1.5f);
-        GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.WaveStart);
     }
 
     protected override void OnCompleteShow()
