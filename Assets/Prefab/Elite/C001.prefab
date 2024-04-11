@@ -152,7 +152,6 @@ MonoBehaviour:
       loopSpeed: 0
       name: 
       imagePath: 
-      thumbnail: {fileID: 0}
       totalTime: 0
       totalLoopTime: 0
       groupName: 
@@ -186,7 +185,6 @@ MonoBehaviour:
     loopSpeed: 0
     name: 
     imagePath: 
-    thumbnail: {fileID: 0}
     totalTime: 0
     totalLoopTime: 0
     groupName: 
@@ -248,7 +246,7 @@ CircleCollider2D:
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0}
   serializedVersion: 2
-  m_Radius: 0.55
+  m_Radius: 0.52
 --- !u!114 &2289776774239844869
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -454,8 +452,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 17077f0ceff1a1d489298bca73fa5186, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  shieldPlayer: {fileID: 0}
   immortalManager: {fileID: 0}
   flickerManager: {fileID: 0}
+  fbRecover: {fileID: 0}
+  healthRecoverText: {fileID: 0}
+  textRecoverPos: {fileID: 0}
   configuration:
     maxHealth: 0
     startingHealth: 0
@@ -560,6 +562,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   findTargetShot:
     rid: -2
+  statSpeedDepend: 35
+  statAffectAtEnd: 0
   _AxisMove: 0
   _StartOnAwake: 0
   _StartOnAwakeDelay: 0
@@ -687,9 +691,9 @@ MonoBehaviour:
   hitColorTwo: {r: 1, g: 0.3764, b: 0, a: 1}
   hitDuration: 4
   coolDownDuration: 5
-  defaultMaterial: {fileID: 2100000, guid: 6ef7fbae7ce2d644d8117b26b25db841, type: 2}
-  hitMaterialOne: {fileID: 2100000, guid: ded7828329dcf714c969437026fdb939, type: 2}
-  hitMaterialTwo: {fileID: 2100000, guid: 057407c21baa59a4696b332681c1cee2, type: 2}
+  defaultMaterial: {fileID: 2100000, guid: 0220de2adebbb0640aacd8536c5df9f4, type: 2}
+  hitMaterialOne: {fileID: 2100000, guid: d70a32ca50e62df47bc19c5432f93933, type: 2}
+  hitMaterialTwo: {fileID: 2100000, guid: 4d2a91a87b953d141b6a1901c2310fc5, type: 2}
 --- !u!114 &9123699687317447457
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -846,7 +850,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8949447068905337305}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: -1, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -873,13 +877,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 6ef7fbae7ce2d644d8117b26b25db841, type: 2}
-  - {fileID: 2100000, guid: a63d4f5e047f5a9459dbbf846bbb32d6, type: 2}
-  - {fileID: 2100000, guid: 6ef7fbae7ce2d644d8117b26b25db841, type: 2}
-  - {fileID: 2100000, guid: a63d4f5e047f5a9459dbbf846bbb32d6, type: 2}
-  - {fileID: 2100000, guid: 6ef7fbae7ce2d644d8117b26b25db841, type: 2}
-  - {fileID: 2100000, guid: a63d4f5e047f5a9459dbbf846bbb32d6, type: 2}
-  - {fileID: 2100000, guid: 6ef7fbae7ce2d644d8117b26b25db841, type: 2}
+  - {fileID: 2100000, guid: 0220de2adebbb0640aacd8536c5df9f4, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -955,7 +953,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d247ba06193faa74d9335f5481b2b56c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  skeletonDataAsset: {fileID: 11400000, guid: 11c9bb46ab6e5e14a9521b09c77d8cff, type: 2}
+  skeletonDataAsset: {fileID: 11400000, guid: 31e0c66e98f3320478155c708ef651e1, type: 2}
   initialSkinName: 
   fixPrefabOverrideViaMeshFilter: 2
   initialFlipX: 0
@@ -1000,7 +998,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3232673984932293035, guid: 31b63499ee4a0c647ab0102331826fc6, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.25
+      value: 1.1
       objectReference: {fileID: 0}
     - target: {fileID: 3232673984932293035, guid: 31b63499ee4a0c647ab0102331826fc6, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1241,7 +1239,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8954434769496907334, guid: ad25011952fc45148ba2acc64dd0b0e8, type: 3}
       propertyPath: m_Materials.Array.size
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8954434769496907334, guid: ad25011952fc45148ba2acc64dd0b0e8, type: 3}
       propertyPath: m_Materials.Array.data[0]

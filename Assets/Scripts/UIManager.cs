@@ -425,7 +425,7 @@ public class UIManager : MonoBehaviour
     public void SetPlayerControll(bool enable)
     {
 		player.SetControllPlayer(enable);//điều khiển được thì nhận damage (true,false)
-		player.TakeNoDamageEndWave(!enable);
+		//player.TakeNoDamageEndWave(!enable);
     }
 
 	public void ShowHPEnemy(bool isShow)

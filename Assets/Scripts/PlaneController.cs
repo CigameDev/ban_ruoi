@@ -1058,7 +1058,7 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
         trackEntry = animState.AddAnimation(0, idle, true, 0);
     }    
 
-    public void TakeNoDamageEndWave(bool value)
+    public void NotHitEndWave(bool value)
     {
         immortalManager.endWave = value;
     }    

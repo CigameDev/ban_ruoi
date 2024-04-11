@@ -217,7 +217,8 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
                 });
                 Debug.Log("Wave Clear All/WaveEnd");
                 // UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseAll();
-                UIManager.Instance.SetPlayerControll(false);
+                //UIManager.Instance.SetPlayerControll(false);
+                PlaneController.Instance.NotHitEndWave(true);
 
                 break;
 
@@ -230,6 +231,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
                     wave = saveData.waveId
                 });
                 UIManager.Instance.SetPlayerControll(true);
+                PlaneController.Instance.NotHitEndWave(false);
                 //PlaneController.Instance.StartShield();
 
                 break;
