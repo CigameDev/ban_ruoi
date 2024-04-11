@@ -10,6 +10,7 @@ using SpaceShip.Core;
 
 public class HealthManager : MonoBehaviour
 {
+	public ShieldPlayer shieldPlayer;
 	public ImmortalManager immortalManager;
 	public FlickerManager flickerManager;
 	private bool canTakeDamage = true;
@@ -134,23 +135,27 @@ public class HealthManager : MonoBehaviour
 	/// <param name="alignment">Alignment value</param>
 	public virtual void TakeDamage(float damageValue, Vector3 damagePoint, IAlignmentProvider alignment, DamageCalculator.DamageResult damageResult)
 	{
-		if(immortalManager != null)
+
+		if (shieldPlayer != null && shieldPlayer.shield == true) return;
+
+		if (immortalManager != null)
 		{
-			if(immortalManager.notHit || immortalManager.shield || immortalManager.endWave)
+			if (immortalManager.notHit || immortalManager.endWave)
 			{
 				return;
-			}	
-			else if(immortalManager.notHit == false)
+			}
+			else if (immortalManager.notHit == false)
 			{
 				immortalManager.TriggerCountDownNotHit();
-				if(flickerManager != null)
+				if (flickerManager != null)
 				{
 					float timeFlicker = immortalManager.CountDownNotHit;
 					flickerManager.TriggerFlicker(timeFlicker);
-				}	
-			}	
+				}
+			}
 		}
 
+		
 
 		HealthChangeInfo info;
 		configuration.TakeDamage(damageValue, alignment, out info);
