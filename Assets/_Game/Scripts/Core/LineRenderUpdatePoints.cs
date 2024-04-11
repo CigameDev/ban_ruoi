@@ -149,6 +149,8 @@ namespace SpaceShip.Core
             UpdateShowLine();
         }
 
+        public float rateChangedSide = 0.3f;
+
         private void MakeThunderSimulator2()
         {
             if (points == null || points.Length < 2) return;
@@ -163,10 +165,16 @@ namespace SpaceShip.Core
             if (totalExtraPoint > 0)
             {
                 var spaceDistance = _totalDistance / (1 + totalExtraPoint);
+                var side = Random.Range(0, 2) == 0 ? 1 : -1;
                 for (; i < (1 + totalExtraPoint); i++)
                 {
+                    if (Random.Range(0f, 1f) <= rateChangedSide)
+                    {
+                        side *= -1;
+                    }
+
                     posArray[i] = (posArray[0] + vDirection * (spaceDistance * i))
-                                  + (perDirection * Random.Range(randomMin, randomMax))
+                                  + (side * perDirection * Random.Range(randomMin, randomMax))
                         ;
                     // points[i].gameObject.SetActive(true);
                 }

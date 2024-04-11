@@ -10,14 +10,10 @@ Shader "HieuFx/Lightning"
         [Space(10)]
         [HDR]_ColorSecond ("Color Second", color) = (1, 1, 1, 1)
         _SecondTex ("SecondTex", 2D) = "white" {}
+        _SecondTexDistance ("Distance", Range(0, 0.5)) = 0
         _Frequency ("Frequency", Range(0, 1)) = 0
         [Space(10)]
         _Mask ("Mask", 2D) = "white"{}
-
-
-
-
-
     }
     SubShader
     {
@@ -53,7 +49,7 @@ Shader "HieuFx/Lightning"
             sampler2D _MainTex1, _MainTex2,  _SecondTex, _Mask;
             float4 _MainTex1_ST, _SecondTex_ST, _Mask_ST;
             float4 _MainOffset, _Color, _ColorSecond;
-            float _Frequency;
+            float _Frequency, _SecondTexDistance;
 
             float2 Unity_Remap_float2(float2 In, float2 InMinMax, float2 OutMinMax)
             {
@@ -89,8 +85,8 @@ Shader "HieuFx/Lightning"
                 //Maintex, secondtex
                 fixed4 mainTex1 = tex2D(_MainTex1, uv_mainTex);
                 fixed4 mainTex2 = tex2D(_MainTex2, uv_mainTex);
-                fixed4 second_tex1 = tex2D(_SecondTex, float2 (uv_secondTex.x, uv_secondTex.y + 0.2));
-                fixed4 second_tex2 = tex2D(_SecondTex, float2 (uv_secondTex.x, uv_secondTex.y + 0.8));
+                fixed4 second_tex1 = tex2D(_SecondTex, float2 (uv_secondTex.x, uv_secondTex.y + _SecondTexDistance));
+                fixed4 second_tex2 = tex2D(_SecondTex, float2 (uv_secondTex.x, uv_secondTex.y + 1 - _SecondTexDistance));
                 fixed4 mask = tex2D(_Mask, i.uv_mask);
             
 

@@ -19,6 +19,7 @@ public static class DataPlayer
                 hasDmgOnOff = true,
                 wavePassed = 0,
                 firstTimeMotherShip = true,
+                canRevive = true,
         };
             SaveData();
         }
@@ -41,4 +42,5 @@ public class AllData
     public bool hasDmgOnOff;
     public int wavePassed;
     public bool firstTimeMotherShip;
+    public bool canRevive;
 }

@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using UnityEditor.Hardware;
 using UnityEngine;
 
 namespace SpaceShip.Core
@@ -29,6 +28,21 @@ namespace SpaceShip.Core
         // }
         private void Awake()
         {
+            RegisterOwnerAgent();
+            foreach (var mod in statModifiers)
+            {
+                AddStatModRuntime(mod);
+            }
+        }
+
+        protected override void OnEnable()
+        {
+            base.OnEnable();
+            RegisterOwnerAgent();
+        }
+
+        private void RegisterOwnerAgent()
+        {
             var iDamager = GetComponent<IDamager>();
             if (iDamager == null)
             {
@@ -40,11 +54,6 @@ namespace SpaceShip.Core
 
             SetParent(originOwner);
             iDamager.SetOwner(this);
-
-            foreach (var mod in statModifiers)
-            {
-                AddStatModRuntime(mod);
-            }
         }
 
         private void AddStatModRuntime(StatModifier mod)
@@ -171,6 +180,11 @@ namespace SpaceShip.Core
         public void RaiseEndLife()
         {
             OnEndLife?.Invoke();
+        }
+
+        public override CharacterStatComponent GetRoot()
+        {
+            return _parentCharacterStatComponent?.GetRoot() ?? this;
         }
     }
 }

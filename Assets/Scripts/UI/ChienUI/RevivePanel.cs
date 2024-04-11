@@ -1,4 +1,6 @@
 using com.ootii.Messages;
+using SpaceShip.Data;
+using Spine.Unity;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -7,24 +9,46 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class RevivePanel : MonoBehaviour
+public class RevivePanel : ViewBase
 {
     [SerializeField] private Button adsBtn;
-    [SerializeField] private Button reviveBtn;
+    [SerializeField] private Button gemBtn;
     [SerializeField] private Button skipBtn;
     [SerializeField] TextMeshProUGUI timeCount;
+    [SerializeField] TextMeshProUGUI gemText;
 
+
+    private int gemValue = 100;
+    private bool initialized = false;
+    private DataCurrency currency;
+
+    protected override void Awake()
+    {
+        base.Awake();
+        currency = DataManager.Instance.currency;
+    }
+    private void OnEnable()
+    {
+        if (!initialized)
+        {
+            initialized = true;
+            return;
+        }
+        StartCoroutine(IECoolDown());
+        gemValue = currency.gem;
+        gemText.text = gemValue.ToString();
+    }
     private void Start()
     {
         adsBtn.onClick.AddListener(ClickAdsBtn);
-        reviveBtn.onClick.AddListener(ClickReviveBtn);
+        gemBtn.onClick.AddListener(ClickGemBtn);
         skipBtn.onClick.AddListener(ClickSkipBtn);
     }
 
     private void OnDestroy()
     {
         adsBtn.onClick.RemoveListener(ClickAdsBtn);
-        reviveBtn.onClick.RemoveListener(ClickReviveBtn);
+        gemBtn.onClick.RemoveListener(ClickGemBtn);
         skipBtn.onClick.RemoveListener(ClickSkipBtn);
     }
     private void ClickSkipBtn()
@@ -33,21 +57,56 @@ public class RevivePanel : MonoBehaviour
         UIManager.Instance.ShowGameOverPanel();
     }
 
-    private void ClickReviveBtn()
+    private void ClickGemBtn()
     {
-        // tru 30 coin ,hoi sinh
-        UIManager.Instance.RestartBtnPausePanel();
-        MessageDispatcher.SendMessage(this, EventsMessages.CHANGE_PRE_HB_BOSS, 1f, 0f);
-        MessageDispatcher.SendMessage(this, EventsMessages.CHANGE_CUR_HB_BOSS, 1f, 0f);
-        this.gameObject.SetActive(false);
+        if(gemValue >= 30)
+        {
+            gemValue -= 30;
+            gemText.text = gemValue.ToString();
+            ReceiReward();
+        }    
+        else
+        {
+            Debug.Log("Khong du gem");
+        }    
+       
     }
 
     private void ClickAdsBtn()
     {
-        //xem ads sau do hoi sinh
-        UIManager.Instance.RestartBtnPausePanel();
-        MessageDispatcher.SendMessage(this, EventsMessages.CHANGE_PRE_HB_BOSS, 1f, 0f);
-        MessageDispatcher.SendMessage(this, EventsMessages.CHANGE_CUR_HB_BOSS, 1f, 0f);
-        this.gameObject.SetActive(false);
+        ReceiReward();
     }
+     private void ReceiReward()
+     {
+        PlaneController.Instance.gameObject.SetActive(true);
+        PlaneController.Instance.OnRevive();
+
+        DataPlayer.alldata.canRevive = false;
+        DataPlayer.SaveData();
+
+        HidePopup();
+     }    
+
+    private IEnumerator IECoolDown()
+    {
+        int count = 10;
+        skipBtn.gameObject.SetActive(false);
+        timeCount.text = count.ToString();
+
+        while (count>7)
+        {
+            yield return new WaitForSeconds(1f);
+            count--;
+            timeCount.text = count.ToString();
+        }
+        skipBtn.gameObject.SetActive(true);
+
+        while (count > 0)
+        {
+            yield return new WaitForSeconds(1f);
+            count--;
+            timeCount.text = count.ToString();
+        }
+        ClickSkipBtn();
+    }    
 }

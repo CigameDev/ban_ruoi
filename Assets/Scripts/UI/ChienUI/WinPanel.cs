@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using DG.Tweening;
+using MoreMountains.Tools;
 using ScriptableObjectArchitecture;
 using SpaceShip.Core;
 using SpaceShip.Data;
@@ -26,6 +27,7 @@ public class WinPanel : ViewBase
     private SkeletonGraphic skeAnim;
     private Spine.AnimationState skeState;
     private bool initialized = false;
+    private SaveLevelData _saveData;
 
     protected override void Awake()
     {
@@ -41,9 +43,20 @@ public class WinPanel : ViewBase
             initialized = true;
             return;
         }
+        
+        _saveData = Manager.Instance.saveData;
+        MMEventManager.TriggerEvent(new ResultWinEvent(){
+            stage = _saveData.mapId,
+            wave = _saveData.waveId
+        });
         playerDataVariable.ClearSaveGame();
         //SetLevelText();
         PlayAnimAppear();
+        if(DataPlayer.alldata.canRevive ==  false)
+        {
+            DataPlayer.alldata.canRevive = true;
+            DataPlayer.SaveData();
+        }    
 
     }
     private void Start()

@@ -20,6 +20,6 @@ namespace SpaceShip.Utils
 	        result = AssetDatabase.AssetPathToGUID(assetPath);
 	    }
 	}
-	#endif
 	
 }
+#endif

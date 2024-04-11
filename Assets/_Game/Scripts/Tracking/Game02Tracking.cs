@@ -1,0 +1,469 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using MoreMountains.Tools;
+using SdkService.Components.Tracking;
+using SpaceShip.Data;
+using SpaceShip.UI;
+using UnityEngine;
+
+namespace SpaceShip.Tracking
+{
+    public class Game02Tracking : MonoBehaviour
+        , MMEventListener<ResumePopupShowEvent>
+        , MMEventListener<ResumePopupSelectEvent>
+        , MMEventListener<ShowAbilityOptionsEvent>
+        , MMEventListener<StartPlayEvent>
+        , MMEventListener<GameManagerDisabledEvent>
+        , MMEventListener<SelectedAbilitiesEvent>
+        , MMEventListener<SelectAbilityEvoEvent>
+        , MMEventListener<AbilitySupremeShowEvent>
+        , MMEventListener<StartWave>
+        , MMEventListener<PlayerDamagedEvent>
+        , MMEventListener<ResultWinEvent>
+        , MMEventListener<ResultLoseEvent>
+        , MMEventListener<WaveClearEvent>
+        , MMEventListener<LoadResumeDoneEvent>
+    {
+        public struct EVENT_NAME
+        {
+            public const string RESUME_SELECT = "RESUME_SELECT";
+            public const string RESUME_SHOW = "RESUME_SHOW";
+            public const string ABILITY_SHOW = "ABILITY_SHOW";
+            public const string ABILITY_SELECT = "ABILITY_SELECT";
+            public const string ABILITY_SUPREME_SELECT = "ABILITY_SUPREME_SELECT";
+            public const string ABILITY_EVO_SELECT = "ABILITY_EVO_SELECT";
+            public const string ABILITY_SUPREME_SHOW = "ABILITY_SUPREME_SHOW";
+            public const string WAVE_START = "WAVE_START";
+            public const string HP_LOST = "LOST_HP";
+            public const string GAME_WIN = "GAME_WIN";
+            public const string GAME_LOSE = "GAME_LOSE";
+            public const string WAVE_COMPLETED = "WAVE_COMPLETED";
+            public const string PRESS_HOME_BTN = "PRESS_HOME_BTN";
+        }
+
+        public struct EVENT_PARAM
+        {
+            public const string MAP = "map";
+            public const string MAP_ID = "mapId";
+            public const string WAVE = "wave";
+            public const string HP_RATE = "hpRate";
+            public const string TIME = "time";
+            public const string SKILL_SET = "skillSet";
+            public const string ENEMY = "enemy";
+            public const string ABILITY_ID = "abilityId";
+            public const string ABILITY_NAME = "abilityName";
+            public const string ABILITY_LEVEL = "abiLevel";
+            public const string UPGRADE_ID = "upgradeId";
+            public const string RESUME_CONTINUE = "continue";
+            public const string NAME = "name";
+        }
+        
+        public struct EVENT_PARAM_VALUE
+        {
+            public const string BTN_BATTLE_PASS = "battlePass";
+            public const string BTN_EQUIPMENT = "equipment";
+            public const string BTN_SHOP = "shop";
+            public const string BTN_TALENT_TREE = "talentTree";
+            public const string BTN_IDLE_REWARD = "idleReward";
+            public const string BTN_CHAPTER_REWARD = "chapterReward";
+            public const string BTN_DAILY_MISSION = "mission";
+            public const string BTN_GROWTH_FUND = "growthFund";
+            public const string BTN_MONTHLY_CARD = "monthlyCard";
+            public const string BTN_DAILY_REWARD = "dailyReward";
+            public const string BTN_SPECIAL_MODE = "specialMode";
+            public const string BTN_DAILY_PACK = "dailyPack";
+            public const string BTN_BAG = "bag";
+            public const string BTN_EVENT = "event";
+        }
+
+        public static Game02Tracking Instance;
+        private void Awake()
+        {
+            Instance = this;
+        }
+
+        private void OnEnable()
+        {
+            MMEventManager.AddListener<ResumePopupShowEvent>(this);
+            MMEventManager.AddListener<ResumePopupSelectEvent>(this);
+            MMEventManager.AddListener<ShowAbilityOptionsEvent>(this);
+            MMEventManager.AddListener<StartPlayEvent>(this);
+            MMEventManager.AddListener<GameManagerDisabledEvent>(this);
+            MMEventManager.AddListener<SelectedAbilitiesEvent>(this);
+            MMEventManager.AddListener<SelectAbilityEvoEvent>(this);
+            MMEventManager.AddListener<AbilitySupremeShowEvent>(this);
+            MMEventManager.AddListener<StartWave>(this);
+            MMEventManager.AddListener<PlayerDamagedEvent>(this);
+            MMEventManager.AddListener<ResultWinEvent>(this);
+            MMEventManager.AddListener<ResultLoseEvent>(this);
+            MMEventManager.AddListener<WaveClearEvent>(this);
+            MMEventManager.AddListener<LoadResumeDoneEvent>(this);
+        }
+
+        private void OnDisable()
+        {
+            MMEventManager.RemoveListener<ResumePopupShowEvent>(this);
+            MMEventManager.RemoveListener<ResumePopupSelectEvent>(this);
+            MMEventManager.RemoveListener<ShowAbilityOptionsEvent>(this);
+            MMEventManager.RemoveListener<StartPlayEvent>(this);
+            MMEventManager.RemoveListener<GameManagerDisabledEvent>(this);
+            MMEventManager.RemoveListener<SelectedAbilitiesEvent>(this);
+            MMEventManager.RemoveListener<SelectAbilityEvoEvent>(this);
+            MMEventManager.RemoveListener<AbilitySupremeShowEvent>(this);
+            MMEventManager.RemoveListener<StartWave>(this);
+            MMEventManager.RemoveListener<PlayerDamagedEvent>(this);
+            MMEventManager.RemoveListener<ResultWinEvent>(this);
+            MMEventManager.RemoveListener<ResultLoseEvent>(this);
+            MMEventManager.RemoveListener<WaveClearEvent>(this);
+            MMEventManager.RemoveListener<LoadResumeDoneEvent>(this);
+        }
+
+        public void LogEvent(string eventName, Dictionary<string, string> dictParam = null)
+        {
+            if (dictParam == null)
+            {
+                Debug.Log($"Event name: {eventName}, Parameters: none");
+            }
+            else
+            {
+                string parameters = string.Join(", ", dictParam.Select(x => x.Key + ": " + x.Value));
+                Debug.Log($"Event name: {eventName}, Parameters: {parameters}");
+            }
+
+            StartCoroutine(IELogEvent(eventName, dictParam));
+        }
+
+        private IEnumerator IELogEvent(string eventName, Dictionary<string, string> dictParam = null)
+        {
+            TrackingService.Instance.LogEvent(eventName,dictParam ?? new Dictionary<string, string>());
+            yield return null;
+        }
+
+        public void OnMMEvent(ResumePopupShowEvent eventType)
+        {
+            LogEvent(EVENT_NAME.RESUME_SHOW);
+        }
+
+
+        public void OnMMEvent(ResumePopupSelectEvent eventType)
+        {
+            LogEvent(EVENT_NAME.RESUME_SELECT, new Dictionary<string, string>()
+            {
+                { EVENT_PARAM.RESUME_CONTINUE, eventType.isContinue ? "True" : "False" }
+            });
+        }
+
+        private string PREF_KEY_ABI_SHOWED = "Abi_Show";
+        private string PREF_KEY_ABI_SELECTED = "Abi_Select";
+
+        public void OnMMEvent(ShowAbilityOptionsEvent eventType)
+        {
+            foreach (var abi in eventType.selectedAbilities)
+            {
+                if (abilityShow.IndexOf(abi.id) < 0)
+                {
+                    //first show    
+                    LogEvent(EVENT_NAME.ABILITY_SHOW, new Dictionary<string, string>()
+                    {
+                        { EVENT_PARAM.ABILITY_ID, abi.id.ToString() },
+                        { EVENT_PARAM.ABILITY_NAME, abi.GetNameCodeI2() },
+                    });
+                    abilityShow.Add(abi.id);
+                    PlayerPrefs.SetString(PREF_KEY_ABI_SHOWED, String.Join(",", abilityShow.Select(x => x)));
+                    PlayerPrefs.Save();
+                }
+            }
+        }
+
+        public List<int> abilityShow;
+        public List<int> abilitySelect;
+
+        private bool _isPlaying = false;
+        private bool _isFirstLevelUp = false;
+        private bool _resumingData = false;
+
+        public void OnMMEvent(StartPlayEvent eventType)
+        {
+            abilityShow = new List<int>();
+            abilitySelect = new List<int>();
+            if (eventType.isResume)
+            {
+                _resumingData = true;
+                var _lastShowed = PlayerPrefs.GetString(PREF_KEY_ABI_SHOWED, "");
+
+                foreach (var abiId in _lastShowed.Split(","))
+                {
+                    if (Int16.TryParse(abiId, out var abiIdInt))
+                    {
+                        abilityShow.Add(abiIdInt);
+                    }
+                }
+
+                var _lastSelected = PlayerPrefs.GetString(PREF_KEY_ABI_SELECTED, "");
+
+                foreach (var abiId in _lastSelected.Split(","))
+                {
+                    if (Int16.TryParse(abiId, out var abiIdInt))
+                    {
+                        abilitySelect.Add(abiIdInt);
+                    }
+                }
+            }
+            else
+            {
+                PlayerPrefs.SetString(PREF_KEY_ABI_SHOWED, String.Empty);
+                PlayerPrefs.SetString(PREF_KEY_ABI_SELECTED, String.Empty);
+                PlayerPrefs.Save();
+            }
+
+            _isPlaying = true;
+            _isFirstLevelUp = false;
+        }
+
+        public void OnMMEvent(GameManagerDisabledEvent eventType)
+        {
+            _isPlaying = false;
+        }
+
+        private bool IsStartLogGamePlay()
+        {
+            return !_resumingData;
+        }
+
+        public void OnMMEvent(SelectedAbilitiesEvent eventType)
+        {
+            if (!IsStartLogGamePlay()) return;
+            if (!abilitySelect.Contains(eventType.abilityId))
+            {
+                abilitySelect.Add(eventType.abilityId);
+                //first time select
+                LogEvent(EVENT_NAME.ABILITY_SELECT, new Dictionary<string, string>()
+                {
+                    { EVENT_PARAM.ABILITY_ID, eventType.abilityId.ToString() },
+                    { EVENT_PARAM.ABILITY_NAME, eventType.abiData.GetNameCodeI2() },
+                });
+
+                PlayerPrefs.SetString(PREF_KEY_ABI_SELECTED, String.Join(",", abilitySelect.Select(x => x)));
+                PlayerPrefs.Save();
+            }
+        }
+
+        public void OnMMEvent(SelectAbilityEvoEvent eventType)
+        {
+            if (!IsStartLogGamePlay()) return;
+            if (eventType.IsSupreme)
+            {
+                LogEvent(EVENT_NAME.ABILITY_SUPREME_SELECT, new Dictionary<string, string>()
+                {
+                    { EVENT_PARAM.ABILITY_ID, eventType.abilityId.ToString() },
+                    { EVENT_PARAM.ABILITY_NAME, eventType.abiData.GetNameCodeI2() },
+                });
+            }
+            else if (eventType.IsEvoOption)
+            {
+                LogEvent(EVENT_NAME.ABILITY_EVO_SELECT, new Dictionary<string, string>()
+                {
+                    { EVENT_PARAM.ABILITY_ID, eventType.abilityId.ToString() },
+                    { EVENT_PARAM.UPGRADE_ID, eventType.upgradeId },
+                    { EVENT_PARAM.ABILITY_LEVEL, eventType.level.ToString() },
+                    { EVENT_PARAM.ABILITY_NAME, eventType.abiData.GetNameCodeI2() },
+                });
+            }
+            else
+            {
+            }
+        }
+
+        public void OnMMEvent(AbilitySupremeShowEvent eventType)
+        {
+            if (!IsStartLogGamePlay()) return;
+            LogEvent(EVENT_NAME.ABILITY_SUPREME_SHOW, new Dictionary<string, string>()
+            {
+                { EVENT_PARAM.ABILITY_ID, eventType.abilityId.ToString() },
+                { EVENT_PARAM.ABILITY_NAME, eventType.abiData.GetNameCodeI2() },
+            });
+        }
+
+        public void OnMMEvent(StartWave eventType)
+        {
+            LogEvent(EVENT_NAME.WAVE_START, new Dictionary<string, string>()
+            {
+                { EVENT_PARAM.MAP, GetCurrentMap() },
+                { EVENT_PARAM.WAVE, eventType.wave.ToString() },
+                { EVENT_PARAM.HP_RATE, GetCurrentHpRate().ToString() },
+                { EVENT_PARAM.MAP_ID, GetCurrentMapID() },
+            });
+        }
+
+        private int GetCurrentHpRate()
+        {
+            var healthPlane = PlaneController.Instance.GetComponent<HealthManager>();
+            var rate = healthPlane.configuration.currentHealth * 1f / healthPlane.configuration.maxHealth;
+            if (rate <= 0.1f)
+            {
+                return 1;
+            }
+            else if (rate <= 0.3f)
+            {
+                return 2;
+            }
+            else if (rate <= 0.5f)
+            {
+                return 3;
+            }
+            else if (rate <= 0.8f)
+            {
+                return 4;
+            }else if (Math.Abs(rate - 1f) < Mathf.Epsilon)
+            {
+                return 6;
+            }
+            else
+            {
+                return 5;
+            }
+        }
+
+        public void OnMMEvent(PlayerDamagedEvent eventType)
+        {
+            LogEvent(EVENT_NAME.HP_LOST, new Dictionary<string, string>()
+            {
+                { EVENT_PARAM.MAP, GetCurrentMap() },
+                { EVENT_PARAM.WAVE, GetCurrentWave() },
+                { EVENT_PARAM.ENEMY, eventType.enemy },
+                { EVENT_PARAM.MAP_ID, GetCurrentMapID() },
+            });
+        }
+
+        private string GetCurrentWave()
+        {
+            return Manager.Instance?.saveData?.waveId.ToString() ?? "";
+        }
+
+        private string GetCurrentMapID()
+        {
+            return Manager.Instance?.saveData?.mapId.ToString() ?? "";
+        }
+        
+        private string GetCurrentMap()
+        {
+            if (DataManager.Instance != null)
+            {
+                if (DataManager.Instance.map != null)
+                {
+                    return DataManager.Instance.map.mapCurrent.ToString();
+                }
+
+                return "-1";
+            }
+
+            return "Dev";
+        }
+
+
+        public void OnMMEvent(ResultWinEvent eventType)
+        {
+            LogEvent(EVENT_NAME.GAME_WIN, new Dictionary<string, string>()
+            {
+                { EVENT_PARAM.MAP, GetCurrentMap() },
+                { EVENT_PARAM.SKILL_SET, GetCurrentSkillSet() },
+                { EVENT_PARAM.HP_RATE, GetCurrentHpRate().ToString() },
+                { EVENT_PARAM.MAP_ID, GetCurrentMapID() },
+            });
+        }
+
+        public void OnMMEvent(ResultLoseEvent eventType)
+        {
+            LogEvent(EVENT_NAME.GAME_LOSE, new Dictionary<string, string>()
+            {
+                { EVENT_PARAM.MAP, GetCurrentMap() },
+                { EVENT_PARAM.WAVE, GetCurrentWave() },
+                { EVENT_PARAM.SKILL_SET, GetCurrentSkillSet() },
+                { EVENT_PARAM.MAP_ID, GetCurrentMapID() },
+            });
+        }
+
+        private string GetCurrentSkillSet()
+        {
+            var selectedAbilities = Manager.Instance.GetSelectedAbilities();
+            StringBuilder stringBuilder = new StringBuilder();
+            Dictionary<int, string> abilityCount = new Dictionary<int, string>();
+            foreach (var abi in selectedAbilities)
+            {
+                if (abi.abilityTag == AbilityTags.Shooter)
+                {
+                    abilityCount.Add(abi.id, abi.upgrade);
+                }
+                else
+                {
+                    if (abilityCount.ContainsKey(abi.id))
+                    {
+                        int curCount = Convert.ToInt32(abilityCount[abi.id]);
+                        abilityCount[abi.id] = (++curCount).ToString();
+                    }
+                    else
+                    {
+                        abilityCount.Add(abi.id, "0");
+                    }
+                }
+            }
+
+            foreach (var abiId in abilityCount)
+            {
+                stringBuilder.Append(abiId.Key);
+                stringBuilder.Append(":");
+                stringBuilder.Append(abiId.Value);
+                stringBuilder.Append(";");
+            }
+
+            return stringBuilder.ToString();
+        }
+
+        public void OnMMEvent(WaveClearEvent eventType)
+        {
+            LogEvent(EVENT_NAME.WAVE_COMPLETED, new Dictionary<string, string>()
+            {
+                { EVENT_PARAM.MAP, GetCurrentMap() },
+                { EVENT_PARAM.WAVE, eventType.wave.ToString() },
+                { EVENT_PARAM.HP_RATE, GetCurrentHpRate().ToString() },
+                { EVENT_PARAM.TIME, GetTimeForLog(eventType.time) },
+                { EVENT_PARAM.MAP_ID, GetCurrentMapID() },
+            });
+        }
+
+        private string GetTimeForLog(float time)
+        {
+            if (time < 0)
+            {
+                Debug.LogError("Log Time negative");
+                return string.Empty;
+            }
+            else if (time <= 20f)
+            {
+                return "1";
+            }
+            else if (time <= 40f)
+            {
+                return "2";
+            }
+            else if (time <= 60f)
+            {
+                return "3";
+            }
+            else
+            {
+                return "4";
+            }
+
+            return string.Empty;
+        }
+
+        public void OnMMEvent(LoadResumeDoneEvent eventType)
+        {
+            _resumingData = false;
+        }
+    }
+}

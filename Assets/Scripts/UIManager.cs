@@ -6,6 +6,7 @@ using SpaceShip.Core;
 using SpaceShip.Data;
 using System.Collections;
 using System.Runtime.CompilerServices;
+using MoreMountains.Tools;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.SceneManagement;
@@ -18,6 +19,7 @@ public class UIManager : MonoBehaviour
 	[SerializeField] WinPanel winPanel;
 	[SerializeField] LosePanel losePanel;
 	[SerializeField] MotherShipPanel motherShipPanel;
+	[SerializeField] RevivePanel revivePanel;
 
 	public WaveCount waveCount;
 
@@ -205,6 +207,7 @@ public class UIManager : MonoBehaviour
 	public void ApplyResumeData()
     {
 		Manager.Instance.ApplyAbilities();
+		MMEventManager.TriggerEvent(new LoadResumeDoneEvent());
 	}
 
 	
@@ -457,6 +460,11 @@ public class UIManager : MonoBehaviour
 		winPanel.ShowPopup();
 	}	
 
+	public void ShowRevivePanel()
+	{
+		revivePanel.ShowPopup();
+	}	
+	
 	public bool IsPlaneRightScreen()
 	{
 		if(player == null)
@@ -500,4 +508,10 @@ public class UIManager : MonoBehaviour
 			dropItemText.Spawn(player.transform.position +Vector3.up *1.5f, text);
 		}	
 	}	
+}
+
+[System.Serializable]
+public class LoadResumeDoneEvent
+{
+	
 }

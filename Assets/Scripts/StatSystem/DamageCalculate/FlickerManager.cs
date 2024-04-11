@@ -16,7 +16,10 @@ public class FlickerManager : MonoBehaviour
     {
         ske = GetComponentInChildren<SkeletonAnimation>();
     }
-
+    private void OnEnable()
+    {
+        DoChangeMaterial(defaultMaterial);
+    }
     private void Start()
     {
         GetSlot();

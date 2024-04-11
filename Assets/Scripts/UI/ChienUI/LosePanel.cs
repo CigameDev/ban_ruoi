@@ -8,6 +8,8 @@ using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using SpaceShip.Core;
 using DG.Tweening;
+using Game02ToolEditor;
+using MoreMountains.Tools;
 using SpaceShip.Data;
 using Spine.Unity;
 using Spine;
@@ -27,6 +29,7 @@ public class LosePanel : ViewBase
     private SkeletonGraphic skeAnim;
     private Spine.AnimationState skeState;
     private bool initialized = false;
+    private SaveLevelData _saveData;
 
     protected override void Awake()
     {
@@ -42,12 +45,24 @@ public class LosePanel : ViewBase
             initialized = true;
             return;
         }
+
+        _saveData = Manager.Instance.saveData;
+        MMEventManager.TriggerEvent(new ResultLoseEvent(){
+            stage = _saveData.mapId,
+            wave = _saveData.waveId
+        });
         playerDataVariable.ClearSaveGame();
         //SetLevelText();
         SetWavetext();
         SetChapterText();
         PlayAnimAppear();
         UIManager.Instance.SetPlayerControll(false);
+
+        if (DataPlayer.alldata.canRevive == false)
+        {
+            DataPlayer.alldata.canRevive = true;
+            DataPlayer.SaveData();
+        }
     }
     private void Start()
     {

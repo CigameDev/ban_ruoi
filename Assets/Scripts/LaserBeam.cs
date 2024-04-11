@@ -81,12 +81,18 @@ public class LaserBeam : MonoBehaviour
 
     public float warmupTime = 0f;
     private float _currentWarmUp = 0f;
-    public float NormalizeWarmUp =>   Mathf.Min(1, warmupTime <= 0 ? 1 : _currentWarmUp / warmupTime);
+    public float NormalizeWarmUp => _blockNormalize <0 ?   Mathf.Min(1, warmupTime <= 0 ? 1 : _currentWarmUp / warmupTime) : _blockNormalize;
+    private float _blockNormalize = -1;
     public Transform lengthLaserCtrl;
 
     public bool hasAimingPhase;
 
     public EffectItem effectItem;
+
+    private void Awake()
+    {
+        UpdateOwner();
+    }
 
     private void Start()
     {
@@ -101,11 +107,43 @@ public class LaserBeam : MonoBehaviour
 
 
     public void UpdateOwner()
-    { 
-        _bullet = GetComponent<UbhBullet>();
-        isEnemy = base.transform.parent.tag.Equals("Enemy");
-        isPlayer = base.transform.parent.tag.Equals("Player");
+    {
+        if (_bullet == null)
+        {
+            _bullet = GetComponent<UbhBullet>();
+        }
+
+        if (transform.parent!=null)
+        {
+            isEnemy = base.transform.parent.tag.Equals("Enemy");
+            isPlayer = base.transform.parent.tag.Equals("Player");
+        }
     }
+    
+
+    private void OnBulletTargetChanged()
+    {
+        return;
+        if (_bullet.dictMemoryBulletTargets.Count == 0)
+        {
+            _blockNormalize = -1;
+            return;
+        }
+
+        float shortest = 1f;
+        foreach (var t in _bullet.dictMemoryBulletTargets)
+        {
+            var targetPos = ((MonoBehaviour)t.Key).transform.position;
+            var vToTarget = targetPos - transform.position;
+            float scalarProjection = Vector3.Dot(vToTarget, transform.up) / maxLaserSize ;
+            if (scalarProjection < shortest)
+            {
+                shortest = scalarProjection;
+            }
+        }
+        _blockNormalize = shortest;
+    }
+
 
     private void OnEnable()
     {
@@ -114,6 +152,11 @@ public class LaserBeam : MonoBehaviour
         {
             //expect control by y scale
             lengthLaserCtrl.localScale = new Vector3(1,NormalizeWarmUp,1);
+        }
+        
+        if (_bullet != null)
+        {
+            _bullet.OnMemoryBulletChanged += OnBulletTargetChanged;
         }
     }
 
@@ -193,7 +236,7 @@ public class LaserBeam : MonoBehaviour
             // RaycastHit2D[] hits = Physics2D.RaycastAll(rayBeginPos.position, direction, distance, enemyHitLayer);
             RaycastHit2D[] hits = Physics2D.CircleCastAll(rayBeginPos.position, (laserWidthSize/2f) * transform.lossyScale.x,
                 direction, distance, enemyHitLayer);
-            if (meltParticle == null)
+            if (meltParticle == null && laserMeltEmitter!=null) 
             {
                 meltParticle =
                     UnityEngine.Object.Instantiate(laserMeltEmitter, rayBeginPos.position, Quaternion.identity);
@@ -406,6 +449,11 @@ public class LaserBeam : MonoBehaviour
     private void OnDisable()
     {
         memoryHitTarget.Clear();
+        if (_bullet != null)
+        {
+            Debug.Log("laser beam unregister");
+            _bullet.OnMemoryBulletChanged -= OnBulletTargetChanged;
+        }
     }
 
     public void SetWeaponEffect(WeaponEffect effect)
