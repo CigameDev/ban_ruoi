@@ -13,6 +13,7 @@ namespace SpaceShip.Core
         public bool isEnemyMissle = false;
         public float speedPhase1;
         public float speedAfterLock;
+        [Range(-1f, 0f)]
         private bool _useLastTargetPos = false;
         private Vector3 _lastTargetPos;
 
@@ -28,7 +29,7 @@ namespace SpaceShip.Core
             // CancelOriginBulletMove();
             var settings = GameServiceManager.Instance.weaponSettings;
             curvePointOffset = settings.missleCurveOffset;
-            bullet.StartCoroutine(MoveCoroutine(UbhUtil.AXIS.X_AND_Y, bullet.transform));
+            bullet.StartCoroutine(MoveCoroutine(UbhUtil.AXIS.X_AND_Y, bullet.transform, angle));
             return false;
         }
 
@@ -53,7 +54,7 @@ namespace SpaceShip.Core
             }
         }
 
-        public IEnumerator MoveCoroutine(UbhUtil.AXIS axisMove, Transform targetCtrl)
+        public IEnumerator MoveCoroutine(UbhUtil.AXIS axisMove, Transform targetCtrl, float angle)
         {
             var settings = GameServiceManager.Instance.weaponSettings;
             if (axisMove == UbhUtil.AXIS.X_AND_Z)
@@ -67,21 +68,24 @@ namespace SpaceShip.Core
 
             float selfTimeCount = 0f;
             float selfFrameCnt = 0f;
-            if (TargetPos.x < 0)
+            /*if (TargetPos.x < 0)
             {
                 curvePointOffset = new Vector3(curvePointOffset.x * oppositePos, curvePointOffset.y, 0);
             }
             else if (TargetPos.x >= 0 && oppositePos != -1)
             {
                 curvePointOffset = new Vector3(curvePointOffset.x * oppositePos * -1, curvePointOffset.y, 0);
-            }
-
+            }*/
+            /*oppositePos = bullet.SourceShot.
+            curvePointOffset = new Vector3(curvePointOffset.x * oppositePos, curvePointOffset.y, 0);*/
+            
+            curvePointOffset = new Vector3(curvePointOffset.x * targetCtrl.up.x, curvePointOffset.y, 0);
             var curvePoint = targetCtrl.position + curvePointOffset;
             var curPos = targetCtrl.position;
             Vector3 startingPosition = curvePoint;
             while (true)
             {
-                if (selfFrameCnt < 1f)
+                if (selfFrameCnt < 1f && selfFrameCnt >= 0f)
                 {
                     var curveSpeed = settings.missleSpeed;
                     if (isEnemyMissle && speedPhase1 > 0) curveSpeed = speedPhase1;
@@ -96,8 +100,7 @@ namespace SpaceShip.Core
                 }
                 else
                 {
-                    targetCtrl.position += targetCtrl.up.normalized *
-                                           (speedAfterLock * UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime);
+                    targetCtrl.position += targetCtrl.up.normalized * (speedAfterLock * UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime);
                 }
 
                 yield return 0;

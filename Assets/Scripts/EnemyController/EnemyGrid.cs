@@ -127,9 +127,9 @@ public class EnemyGrid : MonoBehaviour
         }
     }
 
-    public Dictionary<string, EnemyCell> GetEmptyCols()
+    public Dictionary<int, Dictionary<string, EnemyCell>> GetEmptyCols()
     {
-        Dictionary<string, EnemyCell> cells = new();
+        Dictionary <int, Dictionary<string, EnemyCell>> cells = new();
         for (var i = 0; i < maxCol; i++)
         {
             if (cols.ContainsKey(i))
@@ -143,8 +143,11 @@ public class EnemyGrid : MonoBehaviour
                         break;
                     }
                 }
-                if (empty) cells = cols[i];
+                if (empty) {
+                    cells.Add(i, cols[i]);
+                }
             }
+            Debug.Log($"GetEmptyCols {i} {cells.Count}");
         }
         return cells;
     }

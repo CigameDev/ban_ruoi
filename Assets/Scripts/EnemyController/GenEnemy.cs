@@ -621,74 +621,82 @@ public class GenEnemy : MonoBehaviour
 		while (_reinforcement > 0)
 		{
 			yield return new WaitForSeconds(waveData.reinfocementTime);
-
+			if (_reinforcement <= 0) yield break;
 			var paths = waveData.paths;
 			var grid = listEnemyGrid[currentGridIndex];
 			var emptyCols = grid.GetEmptyCols();
 			if (emptyCols.Count <= 0) continue;
-			var i = 0;
 			
-			foreach (KeyValuePair<string, EnemyCell> emptyPos in emptyCols)
+            foreach (KeyValuePair<int, Dictionary<string, EnemyCell>> cols in emptyCols)
             {
-				var keyArr = emptyPos.Key.Split("-");
-				var pathIndex = int.Parse(keyArr[0]);
-				var enemyIndex = int.Parse(keyArr[1]);
-				var path = paths.Find(p => p.index == pathIndex);
-				if (path.enemyType != EnemyType.Swarm)
-                {
-					//StopCoroutine(StartCallReinforcement());
-					//StartCoroutine(StartCallReinforcement());
-					break;
-                }
-				GameObject prefab;
-
-				prefab = enemy[0];
-				if (!string.IsNullOrEmpty(path.enemyName) && path.enemyName.Contains("&"))
+				var i = 0;
+				foreach (KeyValuePair<string, EnemyCell> emptyPos in cols.Value)
 				{
-					var enemyPrefab = GetEnemyPrefab(path.enemyName, path.isBoss);
-					if (enemyPrefab != null) prefab = enemyPrefab;
-				}
-				pathData = path.pathData;
-				var offset = WaveManager.Instance.GetPreviewPanelOffset();
-				/*for (int j = 0; j < pathData.points.Count; j++)
-				{
-					listPath.Add(pathData.points[j].position + offset);
-				}*/
-				var enemyPos = $"{ path.index }-{enemyIndex}";
-				MessageDispatcher.SendMessage(this, EventsMessages.ON_CALL_REINFORCEMENT, enemyPos, 0f);
-				var spawnPoint = GetReinforcementSpawnPoint(emptyPos.Value, i);
-				var enemyCell = emptyPos.Value;
-				
-				if (pathData.points != null && pathData.points.Count > 0)
-				{
-					var enemyObj = prefab.Spawn(base.transform, spawnPoint + offset);
-					if (enemyCell != null && enemyCell.enemyColor != EnemyColor.none)
+					var keyArr = emptyPos.Key.Split("-");
+					var pathIndex = int.Parse(keyArr[0]);
+					var enemyIndex = int.Parse(keyArr[1]);
+					var path = paths.Find(p => p.index == pathIndex);
+					if (path.enemyType != EnemyType.Swarm)
 					{
-						SetEnemyColor(enemyObj, enemyCell.enemyColor);
+						//StopCoroutine(StartCallReinforcement());
+						//StartCoroutine(StartCallReinforcement());
+						break;
 					}
-					var enemy = enemyObj.GetComponent<EnemyController>();
-					enemy._waveData = waveData;
-					enemy.index = enemyIndex;
-					enemy.pathIndex = pathIndex;
-					enemy._path = path;
-					enemy._pathData = path.pathData;
-					enemy.UpdateHP(waveData.hpMul);
-					enemy.UpdateReduceDamage(0.9f);
-					enemy.isReinforcement = true;
-					enemy.enemyData = path.enemy;
-					if(enemy.TryGetComponent(out EnemyEliteApplyConfig eliteConfig))
-                    {
-						eliteConfig.UpdateData(path.enemyName);
+					GameObject prefab;
+
+					prefab = enemy[0];
+					if (!string.IsNullOrEmpty(path.enemyName) && path.enemyName.Contains("&"))
+					{
+						var enemyPrefab = GetEnemyPrefab(path.enemyName, path.isBoss);
+						if (enemyPrefab != null) prefab = enemyPrefab;
 					}
-					listEnemies.Add(enemy);
+					pathData = path.pathData;
+					var offset = WaveManager.Instance.GetPreviewPanelOffset();
+					/*for (int j = 0; j < pathData.points.Count; j++)
+					{
+						listPath.Add(pathData.points[j].position + offset);
+					}*/
+					var enemyPos = $"{ path.index }-{enemyIndex}";
+					MessageDispatcher.SendMessage(this, EventsMessages.ON_CALL_REINFORCEMENT, enemyPos, 0f);
+					var spawnPoint = GetReinforcementSpawnPoint(emptyPos.Value, i);
+					var enemyCell = emptyPos.Value;
+
+					if (pathData.points != null && pathData.points.Count > 0)
+					{
+						var enemyObj = prefab.Spawn(base.transform, spawnPoint + offset);
+						if (enemyCell != null && enemyCell.enemyColor != EnemyColor.none)
+						{
+							SetEnemyColor(enemyObj, enemyCell.enemyColor);
+						}
+						var enemy = enemyObj.GetComponent<EnemyController>();
+						enemy._waveData = waveData;
+						enemy.index = enemyIndex;
+						enemy.pathIndex = pathIndex;
+						enemy._path = path;
+						enemy._pathData = path.pathData;
+						enemy.UpdateHP(waveData.hpMul);
+						enemy.UpdateReduceDamage(0.9f);
+						enemy.isReinforcement = true;
+						enemy.enemyData = path.enemy;
+						if (enemy.TryGetComponent(out EnemyEliteApplyConfig eliteConfig))
+						{
+							eliteConfig.UpdateData(path.enemyName);
+						}
+						listEnemies.Add(enemy);
+					}
+
+					i++;
+					_reinforcement -= 1;
+					Debug.Log($"_reinforcement {_reinforcement}");
+					if (_reinforcement <= 0) yield break;
+					yield return 0;
+					//if (i == _reinforcement) break;
 				}
-				
-				i++;
 				yield return 0;
-				if (i == _reinforcement) break;
 			}
-			_reinforcement -= emptyCols.Count;
-			if (_reinforcement <= 0) yield break;
+			
+			//_reinforcement -= emptyCols.Count;
+			//if (_reinforcement <= 0) yield break;
 		}
 	}
 
