@@ -58,7 +58,7 @@ public class LaserBeam : MonoBehaviour
 
     public WeaponEffect weaponEffect;
 
-	public CharacterStatComponent owner;
+    public CharacterStatComponent owner;
     private float dmgMultiply;
 
     private Vector2 direction;
@@ -81,7 +81,11 @@ public class LaserBeam : MonoBehaviour
 
     public float warmupTime = 0f;
     private float _currentWarmUp = 0f;
-    public float NormalizeWarmUp => _blockNormalize <0 ?   Mathf.Min(1, warmupTime <= 0 ? 1 : _currentWarmUp / warmupTime) : _blockNormalize;
+
+    public float NormalizeWarmUp => _blockNormalize < 0
+        ? Mathf.Min(1, warmupTime <= 0 ? 1 : _currentWarmUp / warmupTime)
+        : _blockNormalize;
+
     private float _blockNormalize = -1;
     public Transform lengthLaserCtrl;
 
@@ -113,17 +117,16 @@ public class LaserBeam : MonoBehaviour
             _bullet = GetComponent<UbhBullet>();
         }
 
-        if (transform.parent!=null)
+        if (transform.parent != null)
         {
             isEnemy = base.transform.parent.tag.Equals("Enemy");
             isPlayer = base.transform.parent.tag.Equals("Player");
         }
     }
-    
+
 
     private void OnBulletTargetChanged()
     {
-        return;
         if (_bullet.dictMemoryBulletTargets.Count == 0)
         {
             _blockNormalize = -1;
@@ -131,16 +134,23 @@ public class LaserBeam : MonoBehaviour
         }
 
         float shortest = 1f;
+        IBulletTarget closestTarget = null;
         foreach (var t in _bullet.dictMemoryBulletTargets)
         {
             var targetPos = ((MonoBehaviour)t.Key).transform.position;
             var vToTarget = targetPos - transform.position;
-            float scalarProjection = Vector3.Dot(vToTarget, transform.up) / maxLaserSize ;
+            float scalarProjection = Vector3.Dot(vToTarget, transform.up) / maxLaserSize;
+             Debug.Log($"Closest Target check {((MonoBehaviour)t.Key).GetInstanceID()}");
             if (scalarProjection < shortest)
             {
+                closestTarget = t.Key;
                 shortest = scalarProjection;
             }
         }
+
+        Debug.Log(
+            $"Closest Target is {_bullet.dictMemoryBulletTargets.Count} {(closestTarget == null ? "None" : ((MonoBehaviour)closestTarget).GetInstanceID())}");
+        Debug.DrawLine(transform.position,((MonoBehaviour)closestTarget).transform.position,Color.red,1f);
         _blockNormalize = shortest;
     }
 
@@ -151,9 +161,9 @@ public class LaserBeam : MonoBehaviour
         if (lengthLaserCtrl)
         {
             //expect control by y scale
-            lengthLaserCtrl.localScale = new Vector3(1,NormalizeWarmUp,1);
+            lengthLaserCtrl.localScale = new Vector3(1, NormalizeWarmUp, 1);
         }
-        
+
         if (_bullet != null)
         {
             _bullet.OnMemoryBulletChanged += OnBulletTargetChanged;
@@ -174,7 +184,7 @@ public class LaserBeam : MonoBehaviour
             _bullet.noLife = true;
             _bullet.OnShot?.Invoke();
         }
-        
+
         //Invoke("deactiveLaser", rayDuration);
     }
 
@@ -184,7 +194,6 @@ public class LaserBeam : MonoBehaviour
         if (isEnemy)
         {
             theAnimator?.SetBool("startLaser", value: false);
-            
         }
 
         if ((bool)Eff)
@@ -192,14 +201,16 @@ public class LaserBeam : MonoBehaviour
             Eff.SetActive(value: false);
         }
     }
+
     private void Update()
     {
         if (lengthLaserCtrl)
         {
             // Debug.Log($"Laser Scale {NormalizeWarmUp}");
             //expect control by y scale
-            lengthLaserCtrl.localScale = new Vector3(1,NormalizeWarmUp,1);
+            lengthLaserCtrl.localScale = new Vector3(1, NormalizeWarmUp, 1);
         }
+
         FireLaser();
         if (laserOn)
         {
@@ -231,22 +242,24 @@ public class LaserBeam : MonoBehaviour
                 lineRenderer.SetPosition(0, transform.position);
                 lineRenderer.SetPosition(1, transform.position + transform.up * 15f);
             }
-            
-            
+
+
             // RaycastHit2D[] hits = Physics2D.RaycastAll(rayBeginPos.position, direction, distance, enemyHitLayer);
-            RaycastHit2D[] hits = Physics2D.CircleCastAll(rayBeginPos.position, (laserWidthSize/2f) * transform.lossyScale.x,
+            RaycastHit2D[] hits = Physics2D.CircleCastAll(rayBeginPos.position,
+                (laserWidthSize / 2f) * transform.lossyScale.x,
                 direction, distance, enemyHitLayer);
-            if (meltParticle == null && laserMeltEmitter!=null) 
+            if (meltParticle == null && laserMeltEmitter != null)
             {
                 meltParticle =
                     UnityEngine.Object.Instantiate(laserMeltEmitter, rayBeginPos.position, Quaternion.identity);
                 meltParticle.transform.parent = base.transform;
             }
 
-            if(_laserBeam != null)
+            if (_laserBeam != null)
             {
                 _laserBeam.gameObject.SetActive(true);
             }
+
             for (var i = 0; i < hits.Length; i++)
             {
                 var hit = hits[i];
@@ -277,33 +290,38 @@ public class LaserBeam : MonoBehaviour
                             hitParticle.transform.position = hit.point;
                         }
 
-                        if (hit.collider.tag.Equals("Player") && _bullet!=null)
+                        if (hit.collider.tag.Equals("Player") && _bullet != null)
                         {
                             // PlaneController.Instance.OnHit(power);
-       //                      if (hitDuration >= 0.1)
-							// {
-							// 	hitDuration = 0;
-								var damageResult = DamageCalculator.DamageCalculation(owner, hit.collider.gameObject.GetComponent<CharacterStatComponent>());
-								var healthManager = hit.collider.GetComponent<HealthManager>();
-								if (healthManager != null)
-								{
-									healthManager.TakeDamage(damageResult.damageAmount, transform.position, owner.alignmentProvider, damageResult);
-								}
-								// listHit.Add(PlaneController.Instance.gameObject.GetInstanceID());
-							// }
+                            //                      if (hitDuration >= 0.1)
+                            // {
+                            // 	hitDuration = 0;
+                            var damageResult = DamageCalculator.DamageCalculation(owner,
+                                hit.collider.gameObject.GetComponent<CharacterStatComponent>());
+                            var healthManager = hit.collider.GetComponent<HealthManager>();
+                            if (healthManager != null)
+                            {
+                                healthManager.TakeDamage(damageResult.damageAmount, transform.position,
+                                    owner.alignmentProvider, damageResult);
+                            }
+                            // listHit.Add(PlaneController.Instance.gameObject.GetInstanceID());
+                            // }
                         }
-                        else if (hit.collider.tag.Equals("Enemy") && _bullet!=null)
+                        else if (hit.collider.tag.Equals("Enemy") && _bullet != null)
                         {
                             // _bullet.HitTarget(hit.collider.GetComponent<EnemyController>());
-                            var damageResult = DamageCalculator.DamageCalculation(owner, hit.collider.gameObject.GetComponent<CharacterStatComponent>());
-							var healthManager = hit.collider.GetComponent<HealthManager>();
-							if (healthManager != null)
-							{
-								healthManager.TakeDamage(damageResult.damageAmount, transform.position, owner.alignmentProvider, damageResult);
-							}
-							var enemyDmgEffect = hit.collider.GetComponent<DamageEffectManager>();
-							if(enemyDmgEffect != null) enemyDmgEffect.TakeEffect(weaponEffect, owner, hit.point);
-							// listHit.Add(hit.collider.gameObject.GetInstanceID());
+                            var damageResult = DamageCalculator.DamageCalculation(owner,
+                                hit.collider.gameObject.GetComponent<CharacterStatComponent>());
+                            var healthManager = hit.collider.GetComponent<HealthManager>();
+                            if (healthManager != null)
+                            {
+                                healthManager.TakeDamage(damageResult.damageAmount, transform.position,
+                                    owner.alignmentProvider, damageResult);
+                            }
+
+                            var enemyDmgEffect = hit.collider.GetComponent<DamageEffectManager>();
+                            if (enemyDmgEffect != null) enemyDmgEffect.TakeEffect(weaponEffect, owner, hit.point);
+                            // listHit.Add(hit.collider.gameObject.GetInstanceID());
                         }
                     }
                 }
@@ -321,10 +339,12 @@ public class LaserBeam : MonoBehaviour
                         lineRenderer.SetPosition(0, rayBeginPos.position);
                         lineRenderer.SetPosition(1, v);
                     }
+
                     if (_laserBeam != null)
                     {
                         _laserBeam.gameObject.SetActive(false);
                     }
+
                     laserNotColGlow();
                 }
             }
@@ -340,17 +360,17 @@ public class LaserBeam : MonoBehaviour
             {
                 UnityEngine.Object.Destroy(meltParticle);
             }
+
             if (_laserBeam != null)
             {
                 _laserBeam.gameObject.SetActive(false);
             }
+
             turnOfLaser();
             laserGlow.gameObject.SetActive(value: false);
         }
     }
-    
 
-    
 
     private void laserNotColGlow()
     {
@@ -426,6 +446,7 @@ public class LaserBeam : MonoBehaviour
     }
 
     public UnityEvent OnStopLaser;
+
     public void Reset()
     {
         if (hitParticle != null)
@@ -437,6 +458,7 @@ public class LaserBeam : MonoBehaviour
         {
             UnityEngine.Object.Destroy(meltParticle);
         }
+
         OnStopLaser?.Invoke();
 
         //turnOfLaser();
@@ -490,12 +512,12 @@ public class LaserBeam : MonoBehaviour
         // var hitId = collider.gameObject.GetInstanceID();
         // var foundIndex = listHit.FindIndex(h => h == hitId);
         // return foundIndex == -1;
-        
+
         var hitId = collider.gameObject.GetInstanceID();
         float prevTime = Time.time;
         if (!memoryHitTarget.Keys.Contains(hitId))
         {
-            memoryHitTarget.Add(hitId,Time.time);
+            memoryHitTarget.Add(hitId, Time.time);
             return true;
         }
         else
@@ -512,10 +534,10 @@ public class LaserBeam : MonoBehaviour
     }
 
     private Dictionary<int, float> memoryHitTarget = new Dictionary<int, float>();
-    
+
     public void SetOwner(CharacterStatComponent characterStatComponent)
     {
-        if(owner == characterStatComponent) return;
+        if (owner == characterStatComponent) return;
         if (owner != null && owner is CharacterStatComponentAgent ownerAgent)
         {
             ownerAgent.SetParent(characterStatComponent);
@@ -528,17 +550,17 @@ public class LaserBeam : MonoBehaviour
 
     private void OnDrawGizmosSelected()
     {
-        Gizmos.color=Color.red;
+        Gizmos.color = Color.red;
         var center = transform.position;
-        var centerLeft = transform.position + -transform.right * laserWidthSize/2f;
-        var centerRight = transform.position + transform.right * laserWidthSize/2f;
+        var centerLeft = transform.position + -transform.right * laserWidthSize / 2f;
+        var centerRight = transform.position + transform.right * laserWidthSize / 2f;
         var laserSize = (Application.isPlaying ? NormalizeWarmUp : 1) * maxLaserSize;
         var farLeft = centerLeft + transform.up * laserSize;
         var farRight = centerRight + transform.up * laserSize;
-        
-        Gizmos.DrawLine(centerLeft,centerRight);
-        Gizmos.DrawLine(centerLeft,farLeft);
-        Gizmos.DrawLine(centerRight,farRight);  
-        Gizmos.DrawLine(farLeft,farRight);
+
+        Gizmos.DrawLine(centerLeft, centerRight);
+        Gizmos.DrawLine(centerLeft, farLeft);
+        Gizmos.DrawLine(centerRight, farRight);
+        Gizmos.DrawLine(farLeft, farRight);
     }
 }

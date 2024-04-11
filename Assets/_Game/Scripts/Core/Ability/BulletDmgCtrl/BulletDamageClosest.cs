@@ -4,27 +4,31 @@ using UnityEngine;
 
 namespace SpaceShip.Core
 {
-	
-	public class BulletDamageClosest : IBulletDamageCtrl
+	[System.Serializable]
+	public class BulletDamageClosest : BaseBulletDamageCtrl<BulletDamageClosest>
 	{
-		public bool IsDmgOnImpact(IBulletTarget target)
+		public Transform anchorTrans;
+		
+		public override bool IsDmgOnImpact(IBulletTarget target)
 		{
-			throw new System.NotImplementedException();
-		}
+			IBulletTarget closestTarget = null;
+			float distance = 9999;
+			foreach (var t in _bullet._memoryBulletTargets)
+			{
+				var checkDistance = ((MonoBehaviour)t).transform.position - anchorTrans.position;
+				if (distance > checkDistance.magnitude)
+				{
+					closestTarget = t;
+					distance = checkDistance.magnitude;
+				}
+			}
 
-		public bool IsCanHit(IBulletTarget damageCollider)
-		{
-			throw new System.NotImplementedException();
-		}
+			if (closestTarget == target)
+			{
+				return true;
+			}
 
-		public void OnActive(UbhBullet ubhBullet)
-		{
-			throw new System.NotImplementedException();
-		}
-
-		public void OnDeActive()
-		{
-			throw new System.NotImplementedException();
+			return false;
 		}
 	}
 	

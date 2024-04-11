@@ -12,25 +12,25 @@ namespace SpaceShip.Core
 		void OnActive(UbhBullet ubhBullet);
 		void OnDeActive();
 	}
-	public abstract class BaseBulletDamageCtrl<T> : IBulletDamageCtrl where T : BaseBulletMoveCtrl<T>, new()
+	public abstract class BaseBulletDamageCtrl<T> : IBulletDamageCtrl where T : BaseBulletDamageCtrl<T>, new()
 	{
 		protected UbhBullet _bullet;
-		public bool IsDmgOnImpact(IBulletTarget target)
+		public virtual bool IsDmgOnImpact(IBulletTarget target)
 		{
 			return true;
 		}
 
-		public bool IsCanHit(IBulletTarget damageCollider)
+		public virtual bool IsCanHit(IBulletTarget damageCollider)
 		{
 			return true;
 		}
 
-		public void OnActive(UbhBullet ubhBullet)
+		public virtual void OnActive(UbhBullet ubhBullet)
 		{
 			_bullet = ubhBullet;
 		}
 
-		public void OnDeActive()
+		public virtual void OnDeActive()
 		{
 			
 		}

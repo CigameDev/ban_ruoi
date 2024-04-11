@@ -73,24 +73,7 @@ namespace SpaceShip.Core
         }
         public bool RefreshSupply()
         {
-            _isHasValidTarget = false;
-            target = null;
-            if (findTarget != null)
-            {
-                var newTarget = (SupplyPositionTransform)findTarget.GetLockOn(originRequestOwner, true);
-                if (newTarget.IsHasValidPosition())
-                {
-                    _isHasValidTarget = true;
-                    target = newTarget.target;
-                }
-            }
-
-            if (target == null)
-            {
-                return false;
-            }
-
-            return true;
+            return DoRefreshSupply(true);
         }
 
         public void RegisterOnChangeSupply(UnityAction onChangeSupply)
@@ -108,18 +91,25 @@ namespace SpaceShip.Core
 
         private void OnStopSupply()
         {
+            DoRefreshSupply(false);
+        }
+
+        private bool DoRefreshSupply(bool force)
+        {
             _area = null;
             _cacheArea = false;
             DoUnRegisterStopSupply();
             UnMarkTarget();
 
             target = null;
-            if (findTarget != null && refreshWhenLostTarget)
+            _isHasValidTarget = false;
+            if (findTarget != null && (force || refreshWhenLostTarget))
             {
                 var newTarget = (SupplyPositionTransform)findTarget.GetLockOn(originRequestOwner, true);
                 if (newTarget.IsHasValidPosition())
                 {
                     target = newTarget.target;
+                    _isHasValidTarget = true;
                     DoRegisterStopSupply();
                     MarkTarget();
                     foreach (var l in onChangeSupplyListen)
@@ -137,7 +127,9 @@ namespace SpaceShip.Core
                 {
                     onStopSupplyListen[i].Invoke();
                 }
+                return false;
             }
+            return true;
         }
 
         private void UnMarkTarget()
