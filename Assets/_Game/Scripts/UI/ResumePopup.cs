@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using EazyEngine.UI;
 using Game02ToolEditor;
+using MoreMountains.Tools;
 using ScriptableObjectArchitecture;
 using Sirenix.OdinInspector;
 using SpaceShip.Data;
@@ -36,16 +37,25 @@ namespace SpaceShip.UI
         [Button]
         public void Show()
         {
+            MMEventManager.TriggerEvent(new ResumePopupShowEvent());
             uIElement.show();
         }
 
         public void OnSelectContinue()
         {
-
+            MMEventManager.TriggerEvent(new ResumePopupSelectEvent()
+            {
+                isContinue = true
+            });
             //restore sprite reference
             foreach (var ability in playerDataVariable.Value.saveLevelData.listAbilities)
             {
-                ability.imageSprite = listAbilities.listAbilities.FirstOrDefault(x => x.id == ability.id)?.imageSprite;
+                var templateAbi = listAbilities.listAbilities.FirstOrDefault(x => x.id == ability.id);
+                if (templateAbi != null)
+                {
+                    ability.imageSprite = templateAbi.imageSprite;
+                    ability.abilityEffect = templateAbi.abilityEffect;
+                }
             }
             //MapManager.Instance.SetCurMap(playerDataVariable.Value.saveLevelData.mapId);
             homeView?.SetMapPlay(dataMap.mapCurrent);
@@ -57,9 +67,16 @@ namespace SpaceShip.UI
 
         public void OnCancelContinue()
         {
+            MMEventManager.TriggerEvent(new ResumePopupSelectEvent());
             dataMap.mapCurrent = dataMap.mapUnlocked;
             playerDataVariable.ClearSaveGame();
             uIElement.close();
+
+            if(DataPlayer.alldata.canRevive == false)
+            {
+                DataPlayer.alldata.canRevive = true;
+                DataPlayer.SaveData();
+            }    
         }
 
         private void OnEnable()
@@ -70,5 +87,16 @@ namespace SpaceShip.UI
         {
             
         }
+    }
+
+    [System.Serializable]
+    public class ResumePopupShowEvent
+    {
+    }
+
+    [System.Serializable]
+    public class ResumePopupSelectEvent
+    {
+        public bool isContinue;
     }
 }

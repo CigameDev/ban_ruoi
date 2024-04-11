@@ -30,10 +30,11 @@ namespace SpaceShip.Core
         [SerializeField] Transform aircraftTransform;
 
         private float _timeScale =1f;
+        private Coroutine coroutineSpawnWelding;
         private void Start()
         {
             MessageDispatcher.AddListener(EventsMessages.PLAY_WAVE_MOTHRERSHIP, OnWaveMotherShip);
-            MessageDispatcher.AddListener(EventsMessages.MOTHERSHIP_MOVEOUT, OnMoveOut);
+            MessageDispatcher.AddListener(EventsMessages.MOTHERSHIP_MOVEOUT, OnUpgrade);
             skeAnim = GetComponentInChildren<SkeletonAnimation>();
             skeState = skeAnim.AnimationState;
             ren = skeAnim.GetComponent<Renderer>();
@@ -49,7 +50,7 @@ namespace SpaceShip.Core
 
             startPosition = transform.position;
 
-            if(DataPlayer.alldata.firstTimeMotherSip == true)
+            if(DataPlayer.alldata.firstTimeMotherShip == true)
             {
                 _timeScale = 1f;
             }    
@@ -59,9 +60,9 @@ namespace SpaceShip.Core
             }    
         }
 
-        private void OnMoveOut(IMessage rMessage)
+        private void OnUpgrade(IMessage rMessage)
         {
-            MoveOut();
+            Upgrade();
         }
 
         private void OnWaveMotherShip(IMessage rMessage)
@@ -72,7 +73,7 @@ namespace SpaceShip.Core
         private void OnDestroy()
         {
             MessageDispatcher.RemoveListener(EventsMessages.PLAY_WAVE_MOTHRERSHIP, OnWaveMotherShip);
-            MessageDispatcher.RemoveListener(EventsMessages.MOTHERSHIP_MOVEOUT, OnMoveOut);
+            MessageDispatcher.RemoveListener(EventsMessages.MOTHERSHIP_MOVEOUT, OnUpgrade);
         }
 
         private void MoveIn()
@@ -84,25 +85,39 @@ namespace SpaceShip.Core
             trackEntry.TimeScale = _timeScale;
             trackEntry.Complete += MoveIn_Complete;
         }
-
         private void MoveIn_Complete(TrackEntry trackEntry)
         {
             UIManager.Instance.ShowMotherShipPanel();
         }
-
-        private void MoveOut()
+        private GameObject weldingVfx;
+        private void Upgrade()
         {
-            if(boneFollower!= null)
+            if (boneFollower != null)
             {
                 boneFollower.enabled = false;
             }
             skeState.ClearTrack(0);
+            //weldingVfx = VfxManager.instance.SpawnWeldingVfx(playerTransform.position);
+            coroutineSpawnWelding = StartCoroutine(IESpawnWeldingVfx());
             var trackEntry = skeState.SetAnimation(0, upgradePlane, false);
             trackEntry.TimeScale = _timeScale;
-            trackEntry = skeState.AddAnimation(0,moveOut, false,0);
-            trackEntry.TimeScale = _timeScale;
             plane.SetAnimUpgrade();
+            trackEntry.Complete += Upgrade_Complete;
+        }
 
+        private void Upgrade_Complete(TrackEntry trackEntry)
+        {
+            MoveOut();
+            //weldingVfx.Recycle();
+            StopCoroutine();
+            VfxManager.instance.SpawnFixedVfx(playerTransform.position);
+        }
+
+        private void MoveOut()
+        {
+            skeState.ClearTrack(0);
+            var trackEntry = skeState.SetAnimation(0, moveOut, false);
+            trackEntry.TimeScale = _timeScale;
             trackEntry.Complete += MoveOut_Complete;
         }
 
@@ -110,15 +125,15 @@ namespace SpaceShip.Core
         {
             transform.position = startPosition;
             MessageDispatcher.SendMessage(this, EventsMessages.PLAY_WAVE_START, true, 2f);
-            GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.WaveStart);
             plane.ShowExhaust(true);
             plane.ChangeExhaust(2,2f);
             plane.ShowHealthbar(true);
 
-            if(DataPlayer.alldata.firstTimeMotherSip)
+            if(DataPlayer.alldata.firstTimeMotherShip)
             {
-                DataPlayer.alldata.firstTimeMotherSip = false;
+                DataPlayer.alldata.firstTimeMotherShip = false;
                 DataPlayer.SaveData();
+                _timeScale = GameConst.TIMESCALE_MOTHERSHIP_FAST;
             }    
             
         }
@@ -145,6 +160,30 @@ namespace SpaceShip.Core
         private void ReduceOrderInlayer()
         {
             ren.sortingOrder = -1;
+        }    
+
+        private IEnumerator IESpawnWeldingVfx()
+        {
+            while(true)
+            {
+                SpawnWeldingVfx();
+                yield return new WaitForSeconds(0.15f);
+            }
+        }    
+        private void StopCoroutine()
+        {
+            if(coroutineSpawnWelding != null)
+            {
+                StopCoroutine(coroutineSpawnWelding);
+                coroutineSpawnWelding = null;
+            }    
+        }    
+        private void SpawnWeldingVfx()
+        {
+            float x = UnityEngine.Random.Range(-0.3f, 0.3f);
+            float y = UnityEngine.Random.Range(0f, 0.3f);
+            Vector3 pos = playerTransform.position + new Vector3(x,y,0);
+            VfxManager.instance.SpawnWeldingVfx(pos);
         }    
     }
 	

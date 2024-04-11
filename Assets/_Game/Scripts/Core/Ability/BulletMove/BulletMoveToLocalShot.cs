@@ -1,6 +1,8 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using ScriptableObjectArchitecture;
+using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace SpaceShip.Core
@@ -8,14 +10,17 @@ namespace SpaceShip.Core
 	[System.Serializable]
 	public class BulletMoveToLocalShot : BaseBulletMoveCtrl<BulletMoveToLocalShot>
 	{
+		[ShowIf("@timeStayVar == null")]
 		public float timeStay;
 		public bool leaveOnArrived;
 		private bool _isMoved;
+		public FloatVariable timeStayVar;
 		public override IBulletMoveCtrl Clone()
 		{
 			var clone = (BulletMoveToLocalShot)base.Clone();
 			clone.timeStay = timeStay;
 			clone.leaveOnArrived = leaveOnArrived;
+			clone.timeStayVar = timeStayVar;
 			return clone;
 		}
 
@@ -29,7 +34,8 @@ namespace SpaceShip.Core
 			bullet.SourceShot.OnEndLife += OnShotEndLife;
 			bullet.transform.SetParentKeepScale(bullet.SourceShot.transform);
 			onMoveBegin?.Invoke();
-			bullet.StartCoroutine(WaitTimeStay());
+			var timeStayActual = timeStayVar != null ? timeStayVar.Value : timeStay;
+			bullet.StartCoroutine(WaitTimeStay(timeStayActual));
 			return false;
 		}
 
@@ -60,14 +66,14 @@ namespace SpaceShip.Core
 			base.OnArrived();
 		}
 
-		private IEnumerator WaitTimeStay()
+		private IEnumerator WaitTimeStay(float timeStayActual)
 		{
-			if (timeStay <= 0)
+			if (timeStayActual <= 0)
 			{
 				OnArrived();
 				yield break;
 			}
-			yield return new WaitForSeconds(timeStay);
+			yield return new WaitForSeconds(timeStayActual);
 			OnArrived();
 		}
 

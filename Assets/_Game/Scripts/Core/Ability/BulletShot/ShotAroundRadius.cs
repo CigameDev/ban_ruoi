@@ -97,7 +97,7 @@ namespace SpaceShip.Core
                         rotation = transform.rotation.eulerAngles;
                     }
 
-                    UbhBullet bullet = GetBullet(spawnPoint, Quaternion.Euler(rotation));
+                    UbhBullet bullet = GetBullet(sourceSpawnPoint, Quaternion.Euler(rotation));
                     if(linkBullet != null)
                     {
                         linkBullet.SetSecondPoint(bullet);
@@ -117,12 +117,13 @@ namespace SpaceShip.Core
                         break;
                     }
 
-                    // _Angle = GetZangleFromTwoPosition(spawnPoint, _TargetTransform.position);
-                    ShotBullet(bullet, _BulletSpeed, rotation.z);
+                    var _Angle = GetZangleFromTwoPosition(sourceSpawnPoint, spawnPoint);
                     if (bullet.TryGetComponent<IReceiveTarget>(out var receiveTarget))
                     {
                         receiveTarget.SetTarget(spawnPoint);
                     }
+                    ShotBullet(bullet, _BulletSpeed, _Angle);
+                    
                     AutoReleaseBulletGameObject(bullet.gameObject);
                 }
 
@@ -134,6 +135,25 @@ namespace SpaceShip.Core
 
                 TriggerCallback();
             }
+        }
+
+        private float GetZangleFromTwoPosition(Vector3 fromTrans, Vector3 toTrans)
+        {
+            if (fromTrans == null || toTrans == null)
+            {
+                return 0f;
+            }
+
+            Vector3 position = toTrans;
+            float x = position.x;
+            Vector3 position2 = fromTrans;
+            float y = x - position2.x;
+            Vector3 position3 = toTrans;
+            float y2 = position3.y;
+            Vector3 position4 = fromTrans;
+            float x2 = y2 - position4.y;
+            float angle = Mathf.Atan2(y, x2) * 57.29578f;
+            return 0f - UbhUtil.Get360Angle(angle);
         }
     }
 	

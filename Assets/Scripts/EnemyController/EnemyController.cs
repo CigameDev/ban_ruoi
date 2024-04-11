@@ -257,7 +257,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 
 	private void SetDeadAnim()
     {
-		if (skeletonAnimation != null)
+		if (skeletonAnimation != null && skeletonAnimation.Skeleton != null)
         {
             deadAnim = "Dead";
 
@@ -631,7 +631,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 		base.gameObject.Recycle();
 	}
 
-	private void SpawnItem()
+	protected void SpawnItem()
 	{
 		//Manager.Instance.gamePlayConfig.prefabItem.Spawn(null,transform.position);	
 		DropItemManager.Instance.SpawnItem(enemyData, transform.position);

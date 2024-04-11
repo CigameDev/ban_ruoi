@@ -2,10 +2,13 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using DG.Tweening;
+using MoreMountains.Tools;
 using ScriptableObjectArchitecture;
 using SpaceShip.Core;
 using SpaceShip.Data;
 using SpaceShip.UI;
+using Spine;
+using Spine.Unity;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -17,8 +20,22 @@ public class WinPanel : ViewBase
     [SerializeField] TextMeshProUGUI levelText;
     [SerializeField] Image fillImageLevel;
     [SerializeField] PlayerDataVariable playerDataVariable;
+    [SerializeField] GameObject levelContainer;
 
+    [SpineAnimation] public string appear;
+    [SpineAnimation] public string idle;
+    private SkeletonGraphic skeAnim;
+    private Spine.AnimationState skeState;
     private bool initialized = false;
+    private SaveLevelData _saveData;
+
+    protected override void Awake()
+    {
+        base.Awake();
+        skeAnim = GetComponentInChildren<SkeletonGraphic>();
+        skeState = skeAnim.AnimationState;
+
+    }
     private void OnEnable()
     {
         if(!initialized)
@@ -26,8 +43,20 @@ public class WinPanel : ViewBase
             initialized = true;
             return;
         }
+        
+        _saveData = Manager.Instance.saveData;
+        MMEventManager.TriggerEvent(new ResultWinEvent(){
+            stage = _saveData.mapId,
+            wave = _saveData.waveId
+        });
         playerDataVariable.ClearSaveGame();
-        SetLevelText();
+        //SetLevelText();
+        PlayAnimAppear();
+        if(DataPlayer.alldata.canRevive ==  false)
+        {
+            DataPlayer.alldata.canRevive = true;
+            DataPlayer.SaveData();
+        }    
 
     }
     private void Start()
@@ -46,6 +75,8 @@ public class WinPanel : ViewBase
 
     private void SetLevelText()
     {
+        levelContainer.SetActive(true);
+
         int levelCur = DataManager.Instance.currency.playerLevel;
 
 
@@ -75,5 +106,23 @@ public class WinPanel : ViewBase
         //SetLevelText();
         //playerDataVariable.ClearSaveGame();
         GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.GameWin);
+    }
+
+    public void PlayAnimIdle()
+    {
+        skeState.ClearTrack(0);
+        var trackEntry = skeState.SetAnimation(0, idle, true);
+    }    
+    private void PlayAnimAppear()
+    {
+        skeState.ClearTrack(0);
+        var trackEntry = skeState.SetAnimation(0, appear, false);
+        trackEntry.Complete += Appear_Complete;
+    }
+
+    private void Appear_Complete(TrackEntry trackEntry)
+    {
+        PlayAnimIdle();
+        SetLevelText();
     }
 }

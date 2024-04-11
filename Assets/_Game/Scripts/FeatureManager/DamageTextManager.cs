@@ -37,7 +37,6 @@ namespace SpaceShip.FeatureManager
             DamageNumber
                 newPopup = prefab.Spawn(pos, number); //Spawn DamageNumber At Target     <-----     [REQUIRED]
 
-
             //You can do any change you want on the DamageNumber returned by the Spawn(...) function.
             //The following code is [OPTIONAL] just to show you some examples.
 

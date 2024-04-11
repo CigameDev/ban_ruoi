@@ -291,6 +291,7 @@ namespace SpaceShip.Core
 
         private void CheckCanWaitNewTarget()
         {
+            if(!_Shooting || !gameObject.activeInHierarchy) return;
             _waitNewTarget = lstTarget.Count < _BulletNum;
             if (_waitNewTarget)
             {

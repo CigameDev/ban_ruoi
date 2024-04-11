@@ -11,6 +11,7 @@ using MoreMountains.Tools;
 using SpaceShip.Core;
 using SpaceShip.Data;
 using System.Data.Common;
+using ScriptableObjectArchitecture;
 
 public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventListener<LevelUpValue>
 {
@@ -22,6 +23,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
     [SerializeField] TextMeshProUGUI waveText;
     [SerializeField] Button cheatButton;
     [SerializeField] GameObject sliderGroup;
+    public GameEvent eventPlaneLevelUp;
 
     [Header("Gold UI")]
     public TMP_Text txtGold;
@@ -73,6 +75,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         }
         countTime = true;
         cheatButton.onClick.AddListener(OnClickCheatButton);
+
     }
 
     private void OnClickCheatButton()
@@ -107,7 +110,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
 
 
     }
-
+    
     private void OnShowExpSlider(IMessage rMessage)
     {
         bool isShow = (bool)rMessage.Data;
@@ -222,7 +225,6 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
             remainExp = (expConfig.expReward * Manager.Instance.rateExp + remainExp) % 1000;
             var time = (int)Math.Floor((expConfig.expReward * Manager.Instance.rateExp + remainExp) / 1000);
             sliderExp.DOValue(1, expIncreaseTime).SetLoops(time - 1 > -1 ? time - 1 : 0).OnComplete(() => {
-
                 TweenRemain(true);
             });
             //
@@ -254,6 +256,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         }
         if (levelUp)
         {
+            eventPlaneLevelUp?.Raise();
             levelText.text = $"{++level}";
             sliderExp.value = 0;
             Manager.Instance.UpdateLevel();
@@ -262,7 +265,8 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
 
         if (remainExp == 0)
         {
-            cardPanel.Show();
+            //VfxManager.instance.SpawnPowerUpVfx(PlaneController.Instance.GetPlanePosition());
+            StartCoroutine(WaitShowCardPanel());
             UIManager.Instance.SetPlayerControll(false);
         }
         else
@@ -276,22 +280,25 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
                     if(isMotherShip)
                     {
                         GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.Mothership);
-                        Debug.Log("MotherShip 11111111111");
                     }
                     else
                     {
                         MessageDispatcher.SendMessage(this, EventsMessages.PLAY_WAVE_START, true, 0f);
-                        GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.WaveStart);
                     }    
                     MessageDispatcher.SendMessage(this, EventsMessages.SHOW_EXP_SLIDER, false, 1f);
                     return;
                 }
-                cardPanel.Show();
+                //VfxManager.instance.SpawnPowerUpVfx(PlaneController.Instance.GetPlanePosition());
+                StartCoroutine(WaitShowCardPanel());
                 UIManager.Instance.SetPlayerControll(false);
             });
         }
     }
-
+    private IEnumerator WaitShowCardPanel()
+    {
+        yield return new WaitForSeconds(GameConst.WAIT_TIME_SHOW_CARDPANEL);
+        cardPanel.Show();
+    }    
     private void OnStartWave(IMessage mes)
     {
         bool canStart = (bool)mes.Data;

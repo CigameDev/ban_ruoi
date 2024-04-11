@@ -93,12 +93,12 @@ public class GenTrapEnemy : MonoBehaviour
         {
             countTrapDestroy = 0;
             this.gameObject.SetActive(false);
+            GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.WaveEnd); //wave end should raise when level has not changed yet
             level++;
             GenEnemy.Instance.UpdateWaveCount();
             MessageDispatcher.SendMessage(this, EventsMessages.SHOW_EXP_SLIDER, true, 0f);
 
             MessageDispatcher.SendMessage(this, EventsMessages.PLAY_WAVE_END, level, 1f);
-            GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.WaveEnd);
         }    
     }
 
@@ -121,6 +121,7 @@ public class GenTrapEnemy : MonoBehaviour
                 float maxHp = trapData.hp;
                 trapComp.UpdateHP(waveHpMul);
                 trapComp.UpdatePower(waveDamageMul);
+                trapComp.enemyData = trapData;
                 GenEnemy.Instance.AddToListEnemy(trapComp);
             }
         }

@@ -43,9 +43,6 @@ public class CardItem : MonoBehaviour
     private CardPanel cardPanel;
     private CardSelectEvo cardSelectEvo;
 
-    private Localize localizeName;
-    private Localize localizeDes;
-    private LocalizationParamsManager paramsI2Des;
     public AbilityShooterConfig abilityShooterConfig;
     public List<AbilityUpgrade> upgradeOptions;
     public SelectCardNeedEvo dataOptions;
@@ -66,16 +63,10 @@ public class CardItem : MonoBehaviour
         {
             imageIconAtkList = iconAtkGroup.GetComponentsInChildren<Image>().ToList();
         }
-
-        // localizeName = abilityName.transform.GetComponent<Localize>();
-        // localizeDes = abilityDes.transform.GetComponent<Localize>();
-        paramsI2Des = GetComponentInChildren<LocalizationParamsManager>();
     }
     private void OnEnable()
     {
-        //btnSelect.interactable = true;
         btnSelect.gameObject.SetActive(true);
-        
     }
     private void Start()
     {
@@ -204,55 +195,58 @@ public class CardItem : MonoBehaviour
         //btnSelect.interactable = false;
         btnSelect.gameObject.SetActive(false);
     }    
-    private Vector3 _position = Vector3.zero;
-    private void OnSelected()
+    public bool IsEnableBtnSelect()
     {
-        if(cardPanel!=null)
-        {
-            cardPanel.ShowRerollBtn(false);
-            //btnSelect.interactable = false;
-            //btnSelect.gameObject.SetActive(false);
-            HideBtnSelect();
+        return btnSelect.gameObject.activeInHierarchy;
+    }    
+    private Vector3 _position = Vector3.zero;
+    private void ReceiveReward()
+    {
+        if (cardPanel == null) return;//neu co quang cao ,xem quang cao xong nhan thuong ben duoi
+        cardPanel.ShowRerollBtn(false);
+        HideBtnSelect();
 
-            VisualBGImage(cardPanel.BgSelect);
-            if(cardPanel.numberAbilitySelect ==0)
+        VisualBGImage(cardPanel.BgSelect);
+        if (Manager.Instance.IsSkipSecondABi)
+        {
+            cardPanel.HideAllButtonSelect();
+        }
+        else
+        {
+            if (cardPanel.numberAbilitySelect == 0)
             {
                 cardPanel.ShowContinueButton();
-            }    
+            }
             else
             {
                 cardPanel.HideAllButtonSelect();
             }
-            if(coroutine!= null)
-            {
-                StopCoroutine(coroutine);
-            }
-            int numberStar = Manager.Instance.GetLevelAbility(cardPanel.threeAbi[idCardItem]);
-            if(numberStar <5)
-            {
-                listStarYellow[numberStar].gameObject.SetActive(true);
-            }
-            else
-            {
-                redStar.gameObject.SetActive(true);
-            }    
-
-            cardPanel.listIconMoveToPlane[cardPanel.numberAbilitySelect].gameObject.SetActive(true);
-            cardPanel.listIconMoveToPlane[cardPanel.numberAbilitySelect].SetPosition(abilityIcon.gameObject.GetComponent<RectTransform>().position);
-            cardPanel.listIconMoveToPlane[cardPanel.numberAbilitySelect].SetSpriteIcon(_item.GetImageSprite());
-            cardPanel.listIconMoveToPlane[cardPanel.numberAbilitySelect].gameObject.SetActive(false);
-
-            cardPanel.numberAbilitySelect++;
         }
 
-        if (_cardDataShooterAbility != null && upgradeOptions.Count > 1)
+        if (coroutine != null)
         {
-            //MessageDispatcher.SendMessage(EventsMessages.HIDE_CARD_PANEL);
+            StopCoroutine(coroutine);
+        }
+        int numberStar = Manager.Instance.GetLevelAbility(cardPanel.threeAbi[idCardItem]);
+        if (numberStar < 5)
+        {
+            listStarYellow[numberStar].gameObject.SetActive(true);
+        }
+        else
+        {
+            redStar.gameObject.SetActive(true);
+        }
+
+        cardPanel.listIconMoveToPlane[cardPanel.numberAbilitySelect].gameObject.SetActive(true);
+        cardPanel.listIconMoveToPlane[cardPanel.numberAbilitySelect].SetPosition(abilityIcon.gameObject.GetComponent<RectTransform>().position);
+        cardPanel.listIconMoveToPlane[cardPanel.numberAbilitySelect].SetSpriteIcon(_item.GetImageSprite());
+        cardPanel.listIconMoveToPlane[cardPanel.numberAbilitySelect].gameObject.SetActive(false);
+
+        cardPanel.numberAbilitySelect++;
+
+        if (_cardDataShooterAbility != null && upgradeOptions.Count > 1)//Show ra tien hoa(card evo)
+        {
             //Show ra tien hoa va an cardPanel di
-            if(cardPanel == null)
-            {
-                Debug.LogError("Look again");
-            }    
             cardPanel.HideCardPanel();
             MMEventManager.TriggerEvent(new SelectCardNeedEvo()
             {
@@ -261,7 +255,7 @@ public class CardItem : MonoBehaviour
             });
             return;
         }
-        else if (_cardDataShooterAbility != null && upgradeOptions.Count == 1)//Shooter nhung khong show ra tien hoa
+        else if (_cardDataShooterAbility != null && upgradeOptions.Count == 1)//Attack nhung khong show ra tien hoa
         {
             Manager.Instance.UpgradeAbility(_cardDataShooterAbility, upgradeOptions[0].id);
         }
@@ -269,15 +263,17 @@ public class CardItem : MonoBehaviour
         {
             if (_item is AbilityItem abilityItem)
             {
+                //nhan vao lan dau hoac passive
+
                 Manager.Instance.UpdateSelectedAbilities((AbilityItem)abilityItem.GetSourceData());
 
-                if(abilityItem.abilityTag != AbilityTags.Special)
+                if (abilityItem.abilityTag != AbilityTags.Special)
                 {
-                    cardPanel.listIconMove[cardPanel.numberAbilitySelect - 1].gameObject.SetActive(true);
-                    cardPanel.listIconMove[cardPanel.numberAbilitySelect - 1].SetPosition(abilityIcon.gameObject.GetComponent<RectTransform>().position);
-                    cardPanel.listIconMove[cardPanel.numberAbilitySelect - 1].SetSpriteIcon(_item.GetImageSprite());
+                    cardPanel.listIconMove[cardPanel.numberAbilitySelect -1].gameObject.SetActive(true);
+                    cardPanel.listIconMove[cardPanel.numberAbilitySelect -1].SetPosition(abilityIcon.gameObject.GetComponent<RectTransform>().position);
+                    cardPanel.listIconMove[cardPanel.numberAbilitySelect -1].SetSpriteIcon(_item.GetImageSprite());
                 }
-                
+
                 int index;
                 if (abilityItem.abilityTag == AbilityTags.Shooter)
                 {
@@ -285,42 +281,49 @@ public class CardItem : MonoBehaviour
                     _position = cardPanel.GetPosMoveToAtk(index);
 
                     int countAbiAtk = Manager.Instance.GetOwnedAbiAtkCount();
-                    if(countAbiAtk ==4)
+                    if (countAbiAtk == 4)
                     {
                         //kiem tra 2 cai con lai ,neu la attack va khong co trong list attack thi an di 
-                        for(int i=0;i<cardPanel.threeAbi.Count;i++)
+                        for (int i = 0; i < cardPanel.threeAbi.Count; i++)
                         {
                             if (cardPanel.threeAbi[i].abilityTag == AbilityTags.Shooter && !Manager.Instance.IsAtkInListAtk(cardPanel.threeAbi[i]))
                             {
                                 cardPanel.HideButtonSelectIndex(i);
-                            }    
+                            }
                         }
-                        
-                    }    
+                    }
+                    if (cardPanel.IsDisableAllBtnSelect())
+                    {
+                        cardPanel.OnClickContinueBtn();
+                    }
                 }
                 else if (abilityItem.abilityTag == AbilityTags.Passive)
                 {
+
                     index = Manager.Instance.GetIndexInListPassive(abilityItem);
                     _position = cardPanel.GetPosMoveToPassive(index);
 
 
                     int countPassiveAtk = Manager.Instance.GetOwnedAbiPassiveCount();
-                    if(countPassiveAtk ==4 && Manager.Instance.GetLevelAbility(abilityItem)==1)//neu full 4 va vua duoc them vao(1 sao)
+                    if (countPassiveAtk == 4 && Manager.Instance.GetLevelAbility(abilityItem) == 1)//neu full 4 va vua duoc them vao(1 sao)
                     {
                         //kiem tra 2 cai con lai ,neu la passive va khong co trong list passive thi an di
-                        for(int i =0;i< cardPanel.threeAbi.Count;i++)
+                        for (int i = 0; i < cardPanel.threeAbi.Count; i++)
                         {
                             if (cardPanel.threeAbi[i].abilityTag == AbilityTags.Passive && !Manager.Instance.isPassiveInListPassive(cardPanel.threeAbi[i]))
                             {
                                 cardPanel.HideButtonSelectIndex(i);
                             }
                         }
-
-                    }    
+                        if (cardPanel.IsDisableAllBtnSelect())
+                        {
+                            cardPanel.OnClickContinueBtn();
+                        }
+                    }
                 }
 
-               
-                if(abilityItem.abilityTag != AbilityTags.Special)
+
+                if (abilityItem.abilityTag != AbilityTags.Special)
                 {
 
                     Action action = () =>
@@ -341,39 +344,58 @@ public class CardItem : MonoBehaviour
 
                     cardPanel.listIconMove[cardPanel.numberAbilitySelect - 1].MoveTo(_position, action);
                 }
-
-
             }
-            else
-            {
-                //Nhan vao 1 trong 3 tien hoa ,an card evo di va show card panel ra 
-                AbilityUpgrade abiUpdate = (AbilityUpgrade)_item;
-                Manager.Instance.UpgradeAbility(upgradeAbility, abiUpdate.id);
-                if(cardSelectEvo ==null)
-                {
-                    Debug.LogError("CardSelect Evo null, look again");
-                }    
-                cardSelectEvo.gameObject.SetActive(false);
-                MessageDispatcher.SendMessage(EventsMessages.SHOW_CARD_PANEL);
-            }
+
         }
-
-        
-
-        //cardItemFadeAway.gameObject.SetActive(true);
-        //cardItemFadeAway.SetData(_item);
-        //cardItemFadeAway.SetPosition(rectTransform.position);
-        
         UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseAll();
         MMEventManager.TriggerEvent(new SelectCardEventData()
         {
             selectCard = _item
         });
 
-        if(cardPanel != null && cardPanel.numberAbilitySelect==2)
+        if (cardPanel.numberAbilitySelect == 1 && Manager.Instance.IsSkipSecondABi)
         {
             cardPanel.OnClickContinueBtn();
-        }    
+        }
+        else if (cardPanel.numberAbilitySelect == 2 && !Manager.Instance.IsSkipSecondABi)
+        {
+            cardPanel.OnClickContinueBtn();
+        }
+    }
+
+    private void OnSelected()
+    {
+        if(cardPanel!=null)
+        {
+            if(cardPanel.numberAbilitySelect ==0)
+            {
+                ReceiveReward();
+            }    
+            else
+            {
+                //xem quang cao xong moi nhan reward
+                ReceiveReward();
+            }
+        }
+        else//card Evo
+        {
+            //Nhan vao 1 trong 3 tien hoa ,an card evo di va show card panel ra 
+            AbilityUpgrade abiUpdate = (AbilityUpgrade)_item;
+            Manager.Instance.UpgradeAbility(upgradeAbility, abiUpdate.id);
+            
+            if (cardSelectEvo == null)
+            {
+                Debug.LogError("CardSelect Evo null, check again");
+            }
+            cardSelectEvo.gameObject.SetActive(false);
+            MessageDispatcher.SendMessage(EventsMessages.SHOW_CARD_PANEL);
+
+            UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseAll();
+            MMEventManager.TriggerEvent(new SelectCardEventData()
+            {
+                selectCard = _item
+            });
+        }
     }
 
    
@@ -424,4 +446,11 @@ public struct SelectCardNeedEvo
 {
     public ICardData selectCard;
     public List<AbilityUpgrade> upgrades;
+}
+
+[Serializable]
+public class AbilitySupremeShowEvent
+{
+    public int abilityId;
+    public AbilityItem abiData;
 }

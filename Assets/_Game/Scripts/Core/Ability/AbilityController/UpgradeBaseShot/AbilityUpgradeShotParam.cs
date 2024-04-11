@@ -47,10 +47,10 @@ namespace SpaceShip.Core
                     {
                         _originValue.Add(originValue);
                         _baseShots.Add(shot._ShotObj);
-                        foreach (var updateData in shot._ShotObj.GetComponentsInChildren<IUpdateData>())
-                        {
-                            updateData.UpdateData();
-                        }
+                        // foreach (var updateData in shot._ShotObj.GetComponentsInChildren<IUpdateData>())
+                        // {
+                        //     updateData.UpdateData();
+                        // }
                     }
                 }
             }
@@ -75,10 +75,10 @@ namespace SpaceShip.Core
                         return;
                 }
                 
-                foreach (var updateData in shot.GetComponentsInChildren<IUpdateData>())
-                {
-                    updateData.UpdateData();
-                }
+                // foreach (var updateData in shot.GetComponentsInChildren<IUpdateData>())
+                // {
+                //     updateData.UpdateData();
+                // }
             }
         }
 

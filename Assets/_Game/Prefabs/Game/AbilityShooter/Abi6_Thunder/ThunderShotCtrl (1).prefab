@@ -51,6 +51,7 @@ MonoBehaviour:
   findTargetShot:
     rid: -2
   statSpeedDepend: 36
+  statAffectAtEnd: 0
   _AxisMove: 0
   _StartOnAwake: 0
   _StartOnAwakeDelay: 0
@@ -63,7 +64,7 @@ MonoBehaviour:
     contributeTimeShot: 0
     contributeTimeTotal: 0
   - _ShotObj: {fileID: 1345207440899874917}
-    _AfterDelay: 6
+    _AfterDelay: 99999
     isEnable: 0
     contributeTimeShot: 0
     contributeTimeTotal: 0
@@ -159,7 +160,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 976508f4cec94854093f3db2ffff2450, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  isTest: 0
   findTargetShot:
     rid: 6567690155552669698
   _BulletPrefab: {fileID: 1497589032378854456, guid: 0f6f8b46fafb06c459e7461d2e5646cb, type: 3}
@@ -530,12 +530,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 976508f4cec94854093f3db2ffff2450, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  isTest: 0
   findTargetShot:
     rid: 6567690155552669699
   _BulletPrefab: {fileID: 1497589032378854456, guid: 68130efa5ea20f04d89a00fffeea9229, type: 3}
   _repeat: 0
-  _BulletNum: 1
+  _BulletNum: 3
   _BulletSpeed: 2
   _AccelerationSpeed: 0
   _AccelerationTurn: 0
@@ -585,14 +584,14 @@ MonoBehaviour:
   bulletAlignShot: 0
   conditionShot:
     rid: -2
-  duration: 3
+  duration: 99999
   _BetweenDelay: 0.3
   delayImpact: 0.1
   refreshOnTargetDeath: 0
   thunderFxCtrls: []
   bullets: []
-  prefabThunderFx: {fileID: 176202, guid: 27c2dd15b79b0ed428092debcfb6523c, type: 3}
-  prefabThunderFx2: {fileID: 176202, guid: 27c2dd15b79b0ed428092debcfb6523c, type: 3}
+  prefabThunderFx: {fileID: 2177802755009896562, guid: eeadc8d607705024e98daf3bde732f0f, type: 3}
+  prefabThunderFx2: {fileID: 2177802755009896562, guid: eeadc8d607705024e98daf3bde732f0f, type: 3}
   particle: {fileID: 0}
   references:
     version: 2

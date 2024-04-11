@@ -10,7 +10,13 @@ public class VfxManager : MonoBehaviour
     [SerializeField] private GameObject abilityVfx;
     [SerializeField] private GameObject explosionBulletPlayerVfx;
     [SerializeField] private GameObject spineMB2Psywave;//Spine song nao
-    [SerializeField] private GameObject powerupVfx;
+    [SerializeField] private GameObject receiAbiVfx;
+    [SerializeField] private GameObject powerUpVfx;
+    [SerializeField] private GameObject weldingVfx;
+    [SerializeField] private GameObject fixedVfx;
+
+    [SerializeField] private GameObject warningWave_Left;
+    [SerializeField] private GameObject warningWave_Right;
 
     [SerializeField] private GameObject vfxCrit;
     [SerializeField] private GameObject vfxCorrosive;
@@ -79,24 +85,72 @@ public class VfxManager : MonoBehaviour
         return shield.Spawn(transform, vector3);
     }    
 
-    public void SpawnPowerUpVfx(Vector3 position)
+    public void SpawnReceiAbiVfx(Vector3 position)
     {
-        if(powerupVfx ==null)
+        if(receiAbiVfx ==null)
         {
             Debug.LogError("PowerUpVfx null ");
             return;
         }    
-        powerupVfx.Spawn(objectPool, position);
+        receiAbiVfx.Spawn(objectPool, position);
     }    
 
-    public void SpawnPowerUpVfxTf(Transform tf)
+    public void SpawnReceiAbiVfxTf(Transform tf)
     {
-        if (powerupVfx == null)
+        if (receiAbiVfx == null)
         {
             Debug.LogError("PowerUpVfx null ");
             return;
         }
-        var vfx = powerupVfx.Spawn(tf);
+        var vfx = receiAbiVfx.Spawn(tf);
         vfx.transform.localPosition = Vector3.zero;
     }
+
+    public void SpawnWeldingVfx(Vector3 pos)
+    {
+        if(weldingVfx == null)
+        {
+            Debug.LogError("WeldingVfx null ");
+            return ;
+        }    
+        weldingVfx.Spawn(objectPool,pos);
+    }    
+    public void SpawnFixedVfx(Vector3 pos)
+    {
+        if(fixedVfx == null)
+        {
+            Debug.LogError("FixedVfx null ");
+            return;
+        }    
+        fixedVfx.Spawn(objectPool,pos);
+    }    
+
+    public void SpawnPowerUpVfx(Vector3 pos)
+    {
+        if (powerUpVfx == null)
+        {
+            Debug.LogError("powerUpVfx null ");
+            return;
+        }
+        powerUpVfx.Spawn(objectPool, pos);
+    }    
+
+    public void SpawnWarningWaveLeft(Vector3 pos)
+    {
+        if (warningWave_Left == null)
+        {
+            Debug.LogError("warningWave_Left null ");
+            return;
+        }
+        warningWave_Left.Spawn(objectPool, pos);
+    }    
+    public void SpawnWarningWaveRight(Vector3 pos)
+    {
+        if (warningWave_Right == null)
+        {
+            Debug.LogError("warningWave_Right null ");
+            return;
+        }
+        warningWave_Right.Spawn(objectPool, pos);
+    }    
 }

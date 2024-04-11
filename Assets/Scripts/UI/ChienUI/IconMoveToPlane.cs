@@ -42,7 +42,7 @@ public class IconMoveToPlane : MonoBehaviour
         if(id ==0)
         {
             //VfxManager.instance.SpawnPowerUpVfx(UIManager.Instance.player.GetPlanePosition());
-            VfxManager.instance.SpawnPowerUpVfxTf(UIManager.Instance.player.transform);
+            VfxManager.instance.SpawnReceiAbiVfxTf(UIManager.Instance.player.transform);
         }
     }
 

@@ -119,6 +119,9 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
 
     #endregion
 
+    [SerializeField] private bool isSkipSecondAbi = true;
+    public bool IsSkipSecondABi => isSkipSecondAbi;
+
     private void Awake()
     {
         Instance = this;
@@ -129,7 +132,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
     {
         Load();
         GameServiceManager.Instance.isPlaying = true;
-        StartCoroutine("LoadData");
+        StartCoroutine(LoadData());
         StartCoroutine(LoadTalent());
         StartCoroutine("ApplySettings");
         Input.multiTouchEnabled = false;
@@ -155,7 +158,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
             shooterAbilities = listAbilities.FindAll(a =>a.abilityTag == AbilityTags.Shooter);
             passiveAbilities = listAbilities.FindAll(a => a.abilityTag ==AbilityTags.Passive);
             
-            idSpecial = listAbilities.Where(abi=>abi.abilityTag == AbilityTags.Special).Select(abi => abi.id).ToList();//id của heal va increasegold
+            idSpecial = listAbilities.Where(abi=>abi.abilityTag == AbilityTags.Special).Select(abi => abi.id).ToList();//id c?a heal va increasegold
 
             motherShipAbi = listAbilities.FindAll(a => a.tag == "MotherShip");
             GetMotherShipAbiRepeat();
@@ -199,19 +202,33 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         GameDatabase.Instance.gameStateVariable.AddListener(OnGameStateChanged);
     }
 
+    private float _waveTimePlay;
     private void OnGameStateChanged()
     {
         var gameState = GameDatabase.Instance.gameStateVariable.Value.curState;
         switch (gameState)
         {
             case GameState.WaveEnd:
-                Debug.Log("Wave Clear All");
+                MMEventManager.TriggerEvent(new WaveClearEvent()
+                {
+                    stage = saveData.mapId,
+                    wave = saveData.waveId,
+                    time = Time.time - _waveTimePlay
+                });
+                Debug.Log("Wave Clear All/WaveEnd");
                 // UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseAll();
+                UIManager.Instance.SetPlayerControll(false);
 
                 break;
 
             case GameState.WaveStart:
+                _waveTimePlay = Time.time;
                 Debug.Log("bat dau wave");
+                MMEventManager.TriggerEvent(new StartWave()
+                {
+                    stage = saveData.mapId,
+                    wave = saveData.waveId
+                });
                 UIManager.Instance.SetPlayerControll(true);
                 PlaneController.Instance.StartShield();
 
@@ -221,14 +238,12 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
                 Debug.Log("prePlay");
                 //animate plane intro
                 UIManager.Instance.SetPlayerControll(false);
-                //PlaneController.Instance.SetShoot(false);
                 break;
 
             case GameState.StartPlay:
                 //active gun player
                 Debug.Log("Start Play");
                 UIManager.Instance.SetPlayerControll(true);
-                //PlaneController.Instance.SetShoot(true);
                 PlaneController.Instance.StartShield();
 
 
@@ -247,7 +262,6 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
 
                 break;
             case GameState.GameWin:
-
                 //Not TakeDamage
                 break;
             case GameState.GameLose:
@@ -261,6 +275,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
     {
         MMEventManager.RemoveListener<SelectCardEventData>(this);
         MMEventManager.RemoveListener<SelectCardNeedEvo>(this);
+        MMEventManager.TriggerEvent(new GameManagerDisabledEvent());
         GameServiceManager.Instance.isPlaying = false;
         MessageDispatcher.RemoveListener(EventsMessages.WAVE_ENEMY_START, OnNewWaveStart);
         MessageDispatcher.RemoveListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
@@ -765,6 +780,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         else
         {
             idsCache.Clear();
+            MMEventManager.TriggerEvent(new ShowAbilityOptionsEvent(){selectedAbilities =  threeAbilities});
             return threeAbilities;
         }
     }
@@ -790,7 +806,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         return abilities;
     }
 
-    private bool IsAbilityUpgrade(int abilityId)
+    public bool IsAbilityUpgrade(int abilityId)
     {
         var ability = GetSelectedAbilities().FirstOrDefault(x => x.id == abilityId);
         var abilityConfig = abilityShooterConfig.GetAbilityShooterByID(abilityId);
@@ -836,9 +852,15 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
             ability.abilityEffect.ActiveEffect(this);
         }
         var abilitySelect = selectedAbilities.FirstOrDefault(x => x.id == ability.id);
+        MMEventManager.TriggerEvent(new SelectedAbilitiesEvent()
+        {
+            abilityId = ability.id,
+            abiData = ability
+        });
        
         if (abilitySelect != null && IsAbilityUpgrade(ability.id))
         {
+            //auto upgrade by level, for single choice
             UpgradeAbility(abilitySelect,string.Empty);
             return;
         }
@@ -943,7 +965,18 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
             if (!string.IsNullOrWhiteSpace(upgradeId) && upgrade != null)
             {
                 var abilitySelect = selectedAbilities.FirstOrDefault(x => x.id == ability.id);
-                abilitySelect?.RecordUpgrade(upgrade.id);
+                if (abilitySelect != null)
+                {
+                    abilitySelect.RecordUpgrade(upgrade.id);
+                    MMEventManager.TriggerEvent(new SelectAbilityEvoEvent()
+                    {
+                        abilityId = abilitySelect.id,
+                        upgradeId = upgradeId,
+                        level = abilitySelect.GetUpgradeLevel(),
+                        maxLevel = applyAbility.abilityShooterController.GetMaxUpgradeLevel(),
+                        abiData = abilitySelect
+                    });
+                }
             }
 
             PlaneController.Instance.ApplyAbility(applyAbility, upgrade);
@@ -1116,6 +1149,11 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         }
 
         saveData = data;
+        MMEventManager.TriggerEvent(new StartPlayEvent()
+        {
+            isResume = GameServiceManager.Instance.isResumeGame,
+            playData = saveData
+        });
         // saveData = dataManagerJson.Load(data);
     }
 
@@ -1233,3 +1271,69 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
 			return PlaneController.Instance;
 		}
 	}
+
+    [System.Serializable]
+    public class ShowAbilityOptionsEvent
+    {
+        public List<AbilityItem> selectedAbilities;
+    }
+
+    [System.Serializable]
+    public class StartPlayEvent
+    {
+        public bool isResume;
+        public SaveLevelData playData;
+    }
+
+    [System.Serializable]
+    public class GameManagerDisabledEvent
+    {
+        
+    }
+
+    [System.Serializable]
+    public class SelectedAbilitiesEvent
+    {
+        public int abilityId;
+        public AbilityItem abiData;
+    }
+    
+    [System.Serializable]
+    public class SelectAbilityEvoEvent
+    {
+        public int abilityId;
+        public string upgradeId;
+        public int level;
+        public int maxLevel;
+        public AbilityItem abiData;
+        public bool IsSupreme => level == maxLevel;
+        public bool IsEvoOption => level == 2 || level == 4;
+    }
+
+    [System.Serializable]
+    public class StartWave
+    {
+        public int stage;
+        public int wave;
+    }
+
+    [System.Serializable]
+    public class ResultLoseEvent
+    {
+        public int stage;
+        public int wave;
+    }
+    [System.Serializable]
+    public class ResultWinEvent
+    {
+        public int stage;
+        public int wave;
+    }
+
+    [System.Serializable]
+    public class WaveClearEvent
+    {
+        public int stage;
+        public int wave;
+        public float time;
+    }

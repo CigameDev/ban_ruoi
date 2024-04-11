@@ -8,7 +8,11 @@ using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using SpaceShip.Core;
 using DG.Tweening;
+using Game02ToolEditor;
+using MoreMountains.Tools;
 using SpaceShip.Data;
+using Spine.Unity;
+using Spine;
 
 public class LosePanel : ViewBase
 {
@@ -17,10 +21,23 @@ public class LosePanel : ViewBase
     [SerializeField] TextMeshProUGUI chapterText;
     [SerializeField] TextMeshProUGUI levelText;
     [SerializeField] Image fillImageLevel;
+    [SerializeField] GameObject levelContainer;
     
     [SerializeField] PlayerDataVariable playerDataVariable;
-
+    [SpineAnimation] public string appear;
+    [SpineAnimation] public string idle;
+    private SkeletonGraphic skeAnim;
+    private Spine.AnimationState skeState;
     private bool initialized = false;
+    private SaveLevelData _saveData;
+
+    protected override void Awake()
+    {
+        base.Awake();
+        skeAnim = GetComponentInChildren<SkeletonGraphic>();
+        skeState = skeAnim.AnimationState;
+
+    }
     private void OnEnable()
     {
         if(!initialized)
@@ -28,11 +45,24 @@ public class LosePanel : ViewBase
             initialized = true;
             return;
         }
+
+        _saveData = Manager.Instance.saveData;
+        MMEventManager.TriggerEvent(new ResultLoseEvent(){
+            stage = _saveData.mapId,
+            wave = _saveData.waveId
+        });
         playerDataVariable.ClearSaveGame();
-        SetLevelText();
+        //SetLevelText();
         SetWavetext();
         SetChapterText();
+        PlayAnimAppear();
         UIManager.Instance.SetPlayerControll(false);
+
+        if (DataPlayer.alldata.canRevive == false)
+        {
+            DataPlayer.alldata.canRevive = true;
+            DataPlayer.SaveData();
+        }
     }
     private void Start()
     {
@@ -52,6 +82,8 @@ public class LosePanel : ViewBase
 
     private void SetLevelText()
     {
+        levelContainer.SetActive(true);
+
         int levelCur = DataManager.Instance.currency.playerLevel;
 
         levelText.text = $"{levelCur}";
@@ -99,5 +131,23 @@ public class LosePanel : ViewBase
         //SetChapterText();
         GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.GameLose);
     }
-   
+
+    public void PlayAnimIdle()
+    {
+        skeState.ClearTrack(0);
+        var trackEntry = skeState.SetAnimation(0, idle, true);
+    }
+    private void PlayAnimAppear()
+    {
+        skeState.ClearTrack(0);
+        var trackEntry = skeState.SetAnimation(0, appear, false);
+        trackEntry.Complete += Appear_Complete;
+    }
+
+    private void Appear_Complete(TrackEntry trackEntry)
+    {
+        PlayAnimIdle();
+        SetLevelText();
+    }
+
 }
