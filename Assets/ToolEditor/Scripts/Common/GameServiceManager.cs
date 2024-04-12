@@ -267,6 +267,15 @@ public class GameServiceManager : MonoBehaviour
                         cell.enemyColor = (EnemyColor)System.Enum.Parse(typeof(EnemyColor), enemyStringArr[1]);
                         cell.enemyPos = enemyStringArr[0];
                     }
+                    if (enemyStringArr.Length > 2 && !string.IsNullOrEmpty(enemyStringArr[2]))
+                    {
+                        cell.enemyType = (EnemyType)System.Enum.Parse(typeof(EnemyType), enemyStringArr[2]);
+                    }
+
+                    if (enemyStringArr.Length > 3 && !string.IsNullOrEmpty(enemyStringArr[3]))
+                    {
+                        cell.enemyRank = (EnemyRank)System.Enum.Parse(typeof(EnemyRank), enemyStringArr[3]);
+                    }
                     listSelectedEnemies.Add(cell);
                 }
             }

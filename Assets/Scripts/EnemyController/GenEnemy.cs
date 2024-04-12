@@ -621,7 +621,7 @@ public class GenEnemy : MonoBehaviour
 	{
 		allowCallReinforcement = pIndex;
 		//Debug.Log("StartCallReinforcement");
-		//yield return new WaitForSeconds(waveData.reinfocementTime + waveData.paths[0].returnTime);
+		yield return new WaitForSeconds(waveData.reinfocementTime + waveData.paths[0].returnTime + waveData.paths[0].delayTime);
 		while (_reinforcement > 0 && allowCallReinforcement == pIndex)
 		{
 			//Debug.Log($"callReinforcement {pIndex}");
@@ -645,7 +645,7 @@ public class GenEnemy : MonoBehaviour
 					{
 						//StopCoroutine(StartCallReinforcement());
 						//StartCoroutine(StartCallReinforcement());
-						break;
+						continue;
 					}
 					GameObject prefab;
 
@@ -730,6 +730,7 @@ public class GenEnemy : MonoBehaviour
 			grid.SetupCell(enemyCellData);
 		}
 		grid.UpdateListFormation();
+		grid.UpdateEnemyCells(formation.enemyGridCells);
 	}
 
 	public void SetDefaultEnemyGrid(int col, int row, EnemyGrid grid)
