@@ -82,6 +82,7 @@ public class LaserBeam : MonoBehaviour
     public float warmupTime = 0f;
     private float _currentWarmUp = 0f;
 
+    public bool canBeBlock;
     public float NormalizeWarmUp => _blockNormalize < 0
         ? Mathf.Min(1, warmupTime <= 0 ? 1 : _currentWarmUp / warmupTime)
         : _blockNormalize;
@@ -93,10 +94,6 @@ public class LaserBeam : MonoBehaviour
 
     public EffectItem effectItem;
 
-    private void Awake()
-    {
-        UpdateOwner();
-    }
 
     private void Start()
     {
@@ -124,6 +121,7 @@ public class LaserBeam : MonoBehaviour
         }
     }
 
+    /*
     private MonoBehaviour lastTarget;
 
     private void OnBulletTargetChanged()
@@ -163,7 +161,7 @@ public class LaserBeam : MonoBehaviour
         // Debug.DrawLine(transform.position,((MonoBehaviour)closestTarget).transform.position,Color.red,1f);
        
         _blockNormalize = shortest;
-    }
+    }*/
 
 
     private void OnEnable()
@@ -175,10 +173,6 @@ public class LaserBeam : MonoBehaviour
             lengthLaserCtrl.localScale = new Vector3(1, NormalizeWarmUp, 1);
         }
 
-        if (_bullet != null)
-        {
-            _bullet.OnMemoryBulletChanged += OnBulletTargetChanged;
-        }
     }
 
     public void actvieLaser()
@@ -482,11 +476,6 @@ public class LaserBeam : MonoBehaviour
     private void OnDisable()
     {
         memoryHitTarget.Clear();
-        if (_bullet != null)
-        {
-            Debug.Log("laser beam unregister");
-            _bullet.OnMemoryBulletChanged -= OnBulletTargetChanged;
-        }
     }
 
     public void SetWeaponEffect(WeaponEffect effect)

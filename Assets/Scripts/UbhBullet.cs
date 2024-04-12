@@ -523,11 +523,16 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
             return false;
         }
 
-       
-        _memoryRemoveTargets.Remove(damageCollider);
-        OnMemoryBulletChanged?.Invoke();
+
+        ForgetMemoryRemoveTarget(damageCollider);
 
         return _isDealDamage && !_memoryBulletNews.Contains(damageCollider); //on off deal damage
+    }
+
+    private void ForgetMemoryRemoveTarget(IBulletTarget target)
+    {
+        _memoryRemoveTargets.RemoveAll(x => x == null || x == target);
+        OnMemoryBulletChanged?.Invoke();
     }
 
     public void HitTarget(IBulletTarget bulletTarget)
@@ -545,11 +550,15 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
             delayRemoveForCooldown = true;
         }
 
+        if(isTest)
+            Debug.Log($"Closest Target check hit {((MonoBehaviour)bulletTarget).GetInstanceID()}");
         //if return after remove so reset tracking remove
-        if (_memoryRemoveTargets.Contains(bulletTarget))
+        ForgetMemoryRemoveTarget(bulletTarget);
+
+        foreach (var m in _memoryRemoveTargets)
         {
-            _memoryRemoveTargets.Remove(bulletTarget);
-            OnMemoryBulletChanged?.Invoke();
+            if(isTest)
+                Debug.Log($"Closest Target check hit remove {((MonoBehaviour)m).GetInstanceID()}");
         }
 
         //deal damage once when impact
@@ -657,10 +666,13 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
                 _lockTarget = null;
             }
 
-            //memory target exit
-            _memoryRemoveTargets.Add(target);
-            if(isTest)
-                Debug.Log($"Closest Target memory remove {((MonoBehaviour)target).GetInstanceID()}");
+            if (!_memoryRemoveTargets.Contains(target))
+            {
+                //memory target exit
+                _memoryRemoveTargets.Add(target);
+                if(isTest)
+                    Debug.Log($"Closest Target memory remove {((MonoBehaviour)target).GetInstanceID()}");
+            }
         }
         OnMemoryBulletChanged?.Invoke();
     }
@@ -679,6 +691,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
             {
                 var damageResult = DamageCalculator.DamageCalculation(owner, charStats);
                 var healthManager = charStats.GetComponent<HealthManager>();
+                Debug.Log($"damage deal is dot {damageResult.damageAmount}");
                 if (healthManager != null)
                 {
                     healthManager.TakeDamage(damageResult.damageAmount,collider2DDot!=null? collider2DDot.ClosestPoint(charStats.transform.position) : charStats.transform.position, owner.alignmentProvider,
@@ -808,7 +821,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
                     if (memoryRemove.Count > i)
                     {
                         RemoveTargetDotDamage(memoryRemove[i]);
-                        _memoryRemoveTargets.RemoveAll(x => x == null || x == memoryRemove[i]);
+                        ForgetMemoryRemoveTarget(memoryRemove[i]);
                         // _memoryBulletTargets.RemoveAt(_memoryRemoveTargets[i]);
                     }
                 }
