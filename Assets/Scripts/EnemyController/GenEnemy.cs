@@ -562,10 +562,10 @@ public class GenEnemy : MonoBehaviour
 
 		for (var i = 0; i < listEnemies.Count; i++)
 		{
-		//	var rand = enemyRandom.Next(0, listEnemies.Count);
+			var rand = enemyRandom.Next(0, listEnemies.Count);
 			if (listEnemies.Count > 0)
 			{
-				var enemy = listEnemies[i];
+				var enemy = listEnemies[rand];
 				if (enemy.checkCurState == EnemyStates.Atk || enemy.checkCurState == EnemyStates.Frozen) continue;
 				if (enemy._path.enemyType != EnemyType.Swarm) continue;
 				listEnemyAttack.Add(enemy);
