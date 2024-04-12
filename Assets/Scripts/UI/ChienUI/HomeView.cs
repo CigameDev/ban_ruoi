@@ -11,6 +11,7 @@ using I2.Loc;
 using DG.Tweening;
 using SpaceShip.Core;
 using SpaceShip.Data;
+using Doozy.Runtime.Reactor.Easings;
 
 public class HomeView : MonoBehaviour
 {
@@ -27,8 +28,13 @@ public class HomeView : MonoBehaviour
 
     [SerializeField] Sprite selectSprite, defaultSprite;
     [SerializeField] Button shopBtn, inventoryBtn, battleBtn, specialModeBtn, talentTreeBtn;
+    [SerializeField] float _time = 0.3f;
+    [SerializeField] DG.Tweening.Ease ease;
     private Image shopImage, inventoryImage, battleImage, specialModeImage, talentTreeImage,curImage;
-
+    private EffectButton shopEffect, inventoryEffect, battleEffect, specialModeEffect, talentTreeEffect, curEffect;
+    private Vector2 smallSize = new Vector2();
+    private Vector2 largeSize = new Vector2();
+    
     private int currentMap;//map hien tai
     private int mapUnlocked;//map da unlock
     private int playerLevel;
@@ -68,6 +74,12 @@ public class HomeView : MonoBehaviour
         specialModeImage = specialModeBtn.gameObject.GetComponent<Image>();
         talentTreeImage = talentTreeBtn.gameObject.GetComponent<Image>();
 
+        shopEffect = shopBtn.gameObject.GetComponentInChildren<EffectButton>();
+        inventoryEffect = inventoryBtn.gameObject.GetComponentInChildren<EffectButton>();
+        battleEffect = battleBtn.gameObject.GetComponentInChildren<EffectButton>();
+        specialModeEffect = specialModeBtn.gameObject.GetComponentInChildren<EffectButton>();
+        talentTreeEffect = talentTreeBtn.gameObject.GetComponentInChildren<EffectButton>();
+
 
         goldAmount = currency.goldNumber;
         gemAmount = currency.gem;
@@ -91,6 +103,9 @@ public class HomeView : MonoBehaviour
     private void Start()
     {
         curImage = battleImage;
+        curEffect = battleEffect;
+        smallSize = shopImage.rectTransform.sizeDelta;
+        largeSize = curImage.rectTransform.sizeDelta;
 
         packCardBtn.onClick.AddListener(ClickPackCardBtn);
         growthPackBtn.onClick.AddListener(ClickGrowthCardBtn);
@@ -138,10 +153,15 @@ public class HomeView : MonoBehaviour
     {
         if (curImage == talentTreeImage) return;
         curImage.sprite = defaultSprite;
-        curImage.SetNativeSize();
+        curImage.rectTransform.DOSizeDelta(smallSize, _time).SetEase(ease);
+
         talentTreeImage.sprite = selectSprite;
-        talentTreeImage.SetNativeSize();
+        talentTreeImage.rectTransform.DOSizeDelta(largeSize, _time).SetEase(ease);
         curImage = talentTreeImage;
+
+        curEffect.ZoomOutIcon();
+        talentTreeEffect.ZoomInIcon();
+        curEffect = talentTreeEffect;
 
         HomeCanVas.Instance.SelectPopupBase(HomeCanVas.Instance.TalentTreePanel);
 
@@ -151,10 +171,15 @@ public class HomeView : MonoBehaviour
     {
         if(curImage == specialModeImage) return;
         curImage.sprite = defaultSprite;
-        curImage.SetNativeSize();
+        curImage.rectTransform.DOSizeDelta(smallSize, _time).SetEase(ease);
+
         specialModeImage.sprite = selectSprite;
-        specialModeImage.SetNativeSize();
+        specialModeImage.rectTransform.DOSizeDelta(largeSize, _time).SetEase(ease);
+
         curImage = specialModeImage;
+        curEffect.ZoomOutIcon();
+        specialModeEffect.ZoomInIcon();
+        curEffect = specialModeEffect;
 
         HomeCanVas.Instance.SelectPopupBase(HomeCanVas.Instance.SpecialModePanel);
 
@@ -164,10 +189,15 @@ public class HomeView : MonoBehaviour
     {
         if(curImage == battleImage) return;
         curImage.sprite = defaultSprite;
-        curImage.SetNativeSize();
+        curImage.rectTransform.DOSizeDelta(smallSize, _time).SetEase(ease);
+
         battleImage.sprite = selectSprite;
-        battleImage.SetNativeSize();
+        battleImage.rectTransform.DOSizeDelta(largeSize, _time).SetEase(ease);
+
         curImage = battleImage;
+        curEffect.ZoomOutIcon();
+        battleEffect.ZoomInIcon();
+        curEffect = battleEffect;
 
         HomeCanVas.Instance.SelectPopupBase();
 
@@ -177,10 +207,15 @@ public class HomeView : MonoBehaviour
     {
         if(curImage == inventoryImage) return;
         curImage.sprite = defaultSprite;
-        curImage.SetNativeSize();
+        curImage.rectTransform.DOSizeDelta(smallSize, _time).SetEase(ease);
+
         inventoryImage.sprite = selectSprite;
-        inventoryImage.SetNativeSize();
+        inventoryImage.rectTransform.DOSizeDelta(largeSize, _time).SetEase(ease);
+
         curImage = inventoryImage;
+        curEffect.ZoomOutIcon();
+        inventoryEffect.ZoomInIcon();
+        curEffect = inventoryEffect;
 
         HomeCanVas.Instance.SelectPopupBase(HomeCanVas.Instance.InventoryPanel);
 
@@ -190,10 +225,15 @@ public class HomeView : MonoBehaviour
     {
         if(curImage == shopImage) return;
         curImage.sprite = defaultSprite;
-        curImage.SetNativeSize();
+        curImage.rectTransform.DOSizeDelta(smallSize, _time).SetEase(ease);
+
         shopImage.sprite = selectSprite;
-        shopImage.SetNativeSize();
+        shopImage.rectTransform.DOSizeDelta(largeSize, _time).SetEase(ease);
+
         curImage = shopImage;
+        curEffect.ZoomOutIcon();
+        shopEffect.ZoomInIcon();
+        curEffect = shopEffect;
 
         HomeCanVas.Instance.SelectPopupBase(HomeCanVas.Instance.ShopPanel);
     }

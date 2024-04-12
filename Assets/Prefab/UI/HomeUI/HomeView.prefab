@@ -1954,7 +1954,7 @@ GameObject:
   - component: {fileID: 4317799299309071067}
   - component: {fileID: 4317799299309071064}
   - component: {fileID: 4317799299309071065}
-  - component: {fileID: 4317799299309071066}
+  - component: {fileID: 6847299847225801267}
   - component: {fileID: 5205332685284156048}
   m_Layer: 5
   m_Name: StartBtn
@@ -2023,7 +2023,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &4317799299309071066
+--- !u!114 &6847299847225801267
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2032,7 +2032,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 4317799299309071068}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 266537010df2f7d42a0c51583f328c0e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
@@ -2067,6 +2067,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+  betterTransitions: []
 --- !u!114 &5205332685284156048
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2228,7 +2229,7 @@ GameObject:
   - component: {fileID: 4317799299345348227}
   - component: {fileID: 4317799299345348224}
   - component: {fileID: 4317799299345348225}
-  - component: {fileID: 4317799299345348226}
+  - component: {fileID: 378354038095995130}
   - component: {fileID: 4317799299345348239}
   m_Layer: 5
   m_Name: ShowMapBtn
@@ -2295,7 +2296,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &4317799299345348226
+--- !u!114 &378354038095995130
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2304,7 +2305,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 4317799299345348228}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 266537010df2f7d42a0c51583f328c0e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
@@ -2339,6 +2340,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+  betterTransitions: []
 --- !u!114 &4317799299345348239
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2366,7 +2368,7 @@ GameObject:
   - component: {fileID: 4317799299347055614}
   - component: {fileID: 4317799299347055611}
   - component: {fileID: 4317799299347055612}
-  - component: {fileID: 4317799299347055613}
+  - component: {fileID: 5826951857465781014}
   - component: {fileID: 4317799299347055610}
   m_Layer: 5
   m_Name: ChapterRewardBtn
@@ -2435,7 +2437,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &4317799299347055613
+--- !u!114 &5826951857465781014
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2444,7 +2446,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 4317799299347055615}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 266537010df2f7d42a0c51583f328c0e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
@@ -2479,6 +2481,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+  betterTransitions: []
 --- !u!114 &4317799299347055610
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2604,22 +2607,30 @@ MonoBehaviour:
   dailyRewardBtn: {fileID: 7675836325757077473}
   bagBtn: {fileID: 3757238749963200438}
   eventBtn: {fileID: 1931337887291588585}
-  showMapBtn: {fileID: 4317799299345348226}
-  chapterRewardBtn: {fileID: 4317799299347055613}
-  idleRewardBtn: {fileID: 4317799300308817225}
-  playBtn: {fileID: 4317799299309071066}
+  showMapBtn: {fileID: 378354038095995130}
+  chapterRewardBtn: {fileID: 5826951857465781014}
+  idleRewardBtn: {fileID: 1221059730125569995}
+  playBtn: {fileID: 6847299847225801267}
   shopTf: {fileID: 0}
   inventoryTf: {fileID: 0}
   battleTf: {fileID: 0}
   specialModeTf: {fileID: 0}
   talentTreeTf: {fileID: 0}
-  selectedImageTf: {fileID: 0}
   iconMapImage: {fileID: 4317799299345348225}
   fillImageLevel: {fileID: 3833039182947668274}
   eventCommandShowBlockInput: {fileID: 11400000, guid: e608723b4c063f34c9b54e84931edd71, type: 2}
   listSpriteMap: {fileID: 11400000, guid: ef68e79c7cc351e40acd2fa93c0e92fd, type: 2}
   i2NameMap: {fileID: 4317799301062800396}
   homeUIAddress: {fileID: 11400000, guid: a9aaa4a76580bf04bb699e81feaf1bbe, type: 2}
+  selectSprite: {fileID: 0}
+  defaultSprite: {fileID: 0}
+  shopBtn: {fileID: 0}
+  inventoryBtn: {fileID: 0}
+  battleBtn: {fileID: 0}
+  specialModeBtn: {fileID: 0}
+  talentTreeBtn: {fileID: 0}
+  _time: 0.3
+  ease: 0
   goldAmount: 0
   gemAmount: 0
   energyAmount: 0
@@ -4888,7 +4899,7 @@ GameObject:
   - component: {fileID: 4317799300308817226}
   - component: {fileID: 4317799300308817239}
   - component: {fileID: 4317799300308817224}
-  - component: {fileID: 4317799300308817225}
+  - component: {fileID: 1221059730125569995}
   - component: {fileID: 4317799300308817238}
   m_Layer: 5
   m_Name: IdleRewardBtn
@@ -4957,7 +4968,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &4317799300308817225
+--- !u!114 &1221059730125569995
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -4966,7 +4977,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 4317799300308817227}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 266537010df2f7d42a0c51583f328c0e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
@@ -5001,6 +5012,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+  betterTransitions: []
 --- !u!114 &4317799300308817238
 MonoBehaviour:
   m_ObjectHideFlags: 0
