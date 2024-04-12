@@ -1084,7 +1084,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 		StartCharge?.Invoke();
 		//if (speedMultiplier > 0) chargeTime *= (1 / speedMultiplier);
 		// logic reduce dmg luc charge
-		UpdateReduceDamage(0.5f);
+		UpdateReduceDamage(0.7f);
 		var tweenCharge = base.transform.DOMove(new Vector3(transform.position.x, transform.position.y - Camera.main.orthographicSize*1.5f, 0), chargeTime).SetEase(Ease.InCubic);
 		tweenCharge.OnComplete(()=>OnChargeComplete(partern));
     }
@@ -1121,10 +1121,12 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 		//if (speedMultiplier > 0) returnTime *= (1 / speedMultiplier);
 		var targetPos = PlaneController.Instance != null && PlaneController.Instance.gameObject.activeInHierarchy ? PlaneController.Instance.transform.position : new Vector3(0, -3.5f, 0);
 		var randomCrashPosX = new System.Random();
-		var tweenCrash = base.transform.DOMove(targetPos, chargeTime).SetEase(Ease.InQuint).SetSpeedBased(true);
-		UpdateReduceDamage(0.6f);
+		var tweenCrash = base.transform.DOMove(targetPos, chargeTime).SetEase(Ease.InCubic).SetSpeedBased(true);
+		StartCharge?.Invoke();
+		UpdateReduceDamage(0.7f);
 		tweenCrash.OnComplete(() => { 
 			isAttaking = false;
+			EndCharge?.Invoke();
 			Vector3 returnPos = Vector3.zero;
 			if (_pathData.isLoop)
 			{
