@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Serialization;
 
 public class CharacterStatComponent : MonoBehaviour
 {
@@ -21,22 +22,18 @@ public class CharacterStatComponent : MonoBehaviour
 
     public UnityAction<StatType> OnStatChanged;
 
-    public bool raiseEventEndLife = true;
+    public bool raiseEndLife;
     public Action OnEndLife;
 
     public virtual void RegisterOnEndLife(Action action)
     {
-        if (raiseEventEndLife)
-        {
-            OnEndLife -= action;
-            OnEndLife += action;
-        }
+        OnEndLife -= action;
+        OnEndLife += action;
     }
 
     public virtual void UnRegisterOnEndLife(Action action)
     {
-        if (raiseEventEndLife)
-            OnEndLife -= action;
+        OnEndLife -= action;
     }
 
 
@@ -93,7 +90,7 @@ public class CharacterStatComponent : MonoBehaviour
 
     protected virtual void OnDisable()
     {
-        if (raiseEventEndLife)
+        if (raiseEndLife)
         {
             OnEndLife?.Invoke();
         }
