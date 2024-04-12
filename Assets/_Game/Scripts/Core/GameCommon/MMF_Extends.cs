@@ -110,7 +110,11 @@ namespace SpaceShip.Core
             {
                 parent = Owner.transform;
             }
-            var spawn = prefab.Spawn(parent, position);
+            var spawn = prefab.Spawn(position);
+            if (parent != null)
+            {
+                spawn.transform.SetParentKeepScale(parent);
+            }
             if (inheritBullet != null)
             {
                 inheritBullet.OnSubBulletSpawn(spawn);
@@ -129,10 +133,7 @@ namespace SpaceShip.Core
             {
                 MEC.Timing.CallDelayed(destroyDelay, Segment.Update, () =>
                 {
-                    if (spawn.activeInHierarchy)
-                    {
-                        spawn.Recycle();
-                    }
+                    spawn.Recycle();
                 });
             }
         }

@@ -269,7 +269,7 @@ namespace SpaceShip.Core
 
         private void OnGameStateChanged()
         {
-            if (GameDatabase.Instance.gameStateVariable.GetCurrentState() == GameState.WaveStart)
+            if (GameDatabase.Instance.gameStateVariable.GetCurrentState() == GameState.WaveEnd)
             {
                 var hpManager = PlaneController.Instance.GetComponent<HealthManager>();
                 hpManager.ChangeHp(hpManager.MaxHp * (startAmount + level * increaseAmount) / 100f);

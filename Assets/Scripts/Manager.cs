@@ -217,7 +217,8 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
                 });
                 Debug.Log("Wave Clear All/WaveEnd");
                 // UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseAll();
-                UIManager.Instance.SetPlayerControll(false);
+                //UIManager.Instance.SetPlayerControll(false);
+                PlaneController.Instance.NotHitEndWave(true);
 
                 break;
 
@@ -230,6 +231,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
                     wave = saveData.waveId
                 });
                 UIManager.Instance.SetPlayerControll(true);
+                PlaneController.Instance.NotHitEndWave(false);
                 //PlaneController.Instance.StartShield();
 
                 break;
@@ -237,6 +239,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
             case GameState.PrePlay:
                 Debug.Log("prePlay");
                 //animate plane intro
+                UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseAll();
                 UIManager.Instance.SetPlayerControll(false);
                 break;
 
@@ -246,11 +249,11 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
                 UIManager.Instance.SetPlayerControll(true);
                 //PlaneController.Instance.StartShield();
 
-
                 break;
 
             case GameState.Mothership:
                 //animate mother ship support
+                UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseAll();
                 UIManager.Instance.SetPlayerControll(false);
                 MessageDispatcher.SendMessage(EventsMessages.PLAY_WAVE_MOTHRERSHIP, 1f);
                 MessageDispatcher.SendMessage(EventsMessages.UN_ACTIVATE_SHIELD);//an shield di
