@@ -621,7 +621,7 @@ public class GenEnemy : MonoBehaviour
 	{
 		allowCallReinforcement = pIndex;
 		//Debug.Log("StartCallReinforcement");
-		yield return new WaitForSeconds(waveData.reinfocementTime + waveData.paths[0].returnTime + waveData.paths[0].delayTime);
+		//yield return new WaitForSeconds(waveData.reinfocementTime + waveData.paths[0].returnTime + waveData.paths[0].delayTime);
 		while (_reinforcement > 0 && allowCallReinforcement == pIndex)
 		{
 			//Debug.Log($"callReinforcement {pIndex}");
