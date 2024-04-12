@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using com.ootii.Messages;
 using DG.Tweening;
+using InfinityCode.UltimateEditorEnhancer.EditorMenus.Actions;
 using MEC;
 using MoreMountains.Tools;
 using Sirenix.OdinInspector;
@@ -37,6 +38,12 @@ namespace SpaceShip.Core
             get { return _isActive; }
             set
             {
+                if (_isActive == value) return;
+                if (value && _isActive != true)
+                {
+                    GetComponent<CharacterStatComponentAgent>()?.RaiseEndLife();
+                }
+
                 _isActive = value;
                 Refresh();
             }
@@ -44,6 +51,11 @@ namespace SpaceShip.Core
 
         private void Awake()
         {
+            var charStatsAgent = GetComponent<CharacterStatComponentAgent>();
+            if (charStatsAgent == null)
+            {
+                gameObject.AddComponent<CharacterStatComponentAgent>();
+            }
             _shotControllers = GetComponentsInChildren<UbhShotCtrl>().ToList();
             foreach (var shotCtrl in _shotControllers)
             {
@@ -105,7 +117,6 @@ namespace SpaceShip.Core
         public void Refresh()
         {
             StopAllCoroutines();
-            GetComponent<CharacterStatComponentAgent>()?.RaiseEndLife();
             SetOwner(_characterStatsOwner);
             if (!Active)
             {

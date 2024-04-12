@@ -194,7 +194,9 @@ MonoBehaviour:
       type: {class: AbilityShooterController, ns: SpaceShip.SO_Data, asm: Assembly-CSharp}
       data:
         idAbility: 0
-        defaultUpgrades: []
+        defaultUpgrades:
+        - rid: 4395027503911272462
+        - rid: 4395027503911272468
         prefabAbility: {fileID: 5358329765337439054, guid: 0c449e4a13c8a1e4f97060f5b760f635, type: 3}
         abilityUpgradeConfigs:
         - abilityUpgradeOptions:
@@ -388,6 +390,94 @@ MonoBehaviour:
           - {fileID: 11400000, guid: 7d0a19a64ca58d042b4e86e810ccbbbb, type: 2}
         - abilityUpgradeOptions:
           - {fileID: 11400000, guid: ece9123798119474bb4377525c71ec74, type: 2}
+    - rid: 4395027503911272462
+      type: {class: AbilityUpgradeBulletBehavior, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        priority: 6
+        conditionUpgrade:
+          rid: 4395027503911272465
+        bulletBehavior:
+          rid: 4395027503911272464
+        filterShotCtrlAbility:
+          rid: -2
+    - rid: 4395027503911272464
+      type: {class: BulletBehaviorSpawnGameObjectEvent, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        autoDestroy: 1
+        prefabSpawn: {fileID: 1790484075533382400, guid: dfbddf84092deb64da25db1fe37f5f76, type: 3}
+        spawnMode: 1
+        eventSubscribeName: attack
+        timeLimit: -1
+        offset: {x: 0, y: 0, z: 0}
+        delay: 0
+        useBulletRotation: 0
+        bulletBehaviorApply:
+          rid: -2
+        autoPool: 1
+        poolSize: 5
+        autoDestroyAfterSpawn: 1
+        destroyDelay: 0.5
+    - rid: 4395027503911272465
+      type: {class: MultiConditionAbilityUpgrade, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        evalOperator: 0
+        conditionAbilityUpgrades:
+        - rid: 4395027503911272466
+        - rid: 4395027503911272467
+    - rid: 4395027503911272466
+      type: {class: RequiredAlreadyUpgradedSO, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        abilityUpgrade: {fileID: 11400000, guid: 59c2e63040a3f604c8637f2693b6c540, type: 2}
+        needExists: 0
+    - rid: 4395027503911272467
+      type: {class: RequiredAlreadyUpgradedSO, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        abilityUpgrade: {fileID: 11400000, guid: 2ae2936453e522341a84be84ff892909, type: 2}
+        needExists: 0
+    - rid: 4395027503911272468
+      type: {class: AbilityUpgradeBulletBehavior, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        priority: 6
+        conditionUpgrade:
+          rid: 4395027503911272469
+        bulletBehavior:
+          rid: 4395027503911272470
+        filterShotCtrlAbility:
+          rid: -2
+    - rid: 4395027503911272469
+      type: {class: MultiConditionAbilityUpgrade, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        evalOperator: 0
+        conditionAbilityUpgrades:
+        - rid: 4395027503911272471
+        - rid: 4395027503911272472
+    - rid: 4395027503911272470
+      type: {class: BulletBehaviorSpawnGameObjectEvent, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        autoDestroy: 1
+        prefabSpawn: {fileID: 6274917177220783089, guid: cd2ea6f55a1559f4694f07efbe18939c, type: 3}
+        spawnMode: 1
+        eventSubscribeName: attack
+        timeLimit: -1
+        offset: {x: 0, y: 0, z: 0}
+        delay: 0
+        useBulletRotation: 0
+        bulletBehaviorApply:
+          rid: -2
+        autoPool: 1
+        poolSize: 5
+        autoDestroyAfterSpawn: 1
+        destroyDelay: 0.5
+    - rid: 4395027503911272471
+      type: {class: RequiredAlreadyUpgradedSO, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        abilityUpgrade: {fileID: 11400000, guid: 59c2e63040a3f604c8637f2693b6c540, type: 2}
+        needExists: 1
+    - rid: 4395027503911272472
+      type: {class: RequiredAlreadyUpgradedSO, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        abilityUpgrade: {fileID: 11400000, guid: 2ae2936453e522341a84be84ff892909, type: 2}
+        needExists: 0
     - rid: 6567690240133955584
       type: {class: BulletBehaviorSpawnGameObjectEvent, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
@@ -401,6 +491,10 @@ MonoBehaviour:
         useBulletRotation: 0
         bulletBehaviorApply:
           rid: -2
+        autoPool: 0
+        poolSize: 5
+        autoDestroyAfterSpawn: 0
+        destroyDelay: 0.5
     - rid: 6567690352480485377
       type: {class: AbilityShooterController, ns: SpaceShip.SO_Data, asm: Assembly-CSharp}
       data:
