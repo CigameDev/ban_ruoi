@@ -555,7 +555,7 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
 
     public void SetShoot(bool canShoot = true)
     {
-        characterStats.ForceRaiseEndLife(); //raise event for all current bullet of player destroy
+        // characterStats.ForceRaiseEndLife(); //raise event for all current bullet of player destroy
         SetShootMainOrAttackPattern(canShoot);
         SetShootAbilities(canShoot);
     }
