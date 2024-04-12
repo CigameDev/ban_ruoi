@@ -115,7 +115,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
     public float rateShield {  get; set; } = 1f;
     public float timeActiveShield { get; set; } = 5f;
     public float timeCooldownShield { get; set; } = 6f;
-    public bool firstAbiShield {  get; set; } = true;
+    public bool planeHasShield {  get; set; } = false;
 
     #endregion
 
@@ -217,7 +217,8 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
                 });
                 Debug.Log("Wave Clear All/WaveEnd");
                 // UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseAll();
-                UIManager.Instance.SetPlayerControll(false);
+                //UIManager.Instance.SetPlayerControll(false);
+                PlaneController.Instance.NotHitEndWave(true);
 
                 break;
 
@@ -230,7 +231,8 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
                     wave = saveData.waveId
                 });
                 UIManager.Instance.SetPlayerControll(true);
-                PlaneController.Instance.StartShield();
+                PlaneController.Instance.NotHitEndWave(false);
+                //PlaneController.Instance.StartShield();
 
                 break;
 
@@ -245,7 +247,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
                 //active gun player
                 Debug.Log("Start Play");
                 UIManager.Instance.SetPlayerControll(true);
-                PlaneController.Instance.StartShield();
+                //PlaneController.Instance.StartShield();
 
                 break;
 
@@ -254,7 +256,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
                 UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseAll();
                 UIManager.Instance.SetPlayerControll(false);
                 MessageDispatcher.SendMessage(EventsMessages.PLAY_WAVE_MOTHRERSHIP, 1f);
-                PlaneController.Instance.StopShield();
+                MessageDispatcher.SendMessage(EventsMessages.UN_ACTIVATE_SHIELD);//an shield di
                 Debug.Log("Chuyen sang mother ship");
 
                 break;

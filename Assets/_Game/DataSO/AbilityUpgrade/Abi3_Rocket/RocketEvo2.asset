@@ -17,6 +17,8 @@ MonoBehaviour:
   upgradeControllers:
   - rid: 3804253149827956774
   - rid: 2122676808307441667
+  - rid: 3910335267755524106
+  - rid: 3910335267755524097
   - rid: 6567690148689215489
   - rid: 6567690148689215491
   abilityName: "\u0110\u1ED9ng c\u01A1 \u0111\u1EA9y"
@@ -40,6 +42,8 @@ MonoBehaviour:
           value: 0.75
           modifiedType: 1
         targetParam: 0
+        applyShotCtrlDelayAllShot: 0
+        lstIndexShotApply: 
     - rid: 3804253149827956774
       type: {class: AbilityUpgradeShotBulletModel, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
@@ -47,10 +51,36 @@ MonoBehaviour:
         conditionUpgrade:
           rid: -2
         prefabBullet: {fileID: 1497589032378854456, guid: 24ed086a50aa87142996e4cd0c21bc36, type: 3}
+    - rid: 3910335267755524097
+      type: {class: AbilityUpgradeShotCtrlParam, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        priority: 3
+        conditionUpgrade:
+          rid: -2
+        valueModified:
+          priority: 0
+          value: 0
+          modifiedType: 2
+        targetParam: 3
+        applyShotCtrlDelayAllShot: 0
+        lstIndexShotApply: 00000000
+    - rid: 3910335267755524106
+      type: {class: AbilityUpgradeShotCtrlParam, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        priority: 3
+        conditionUpgrade:
+          rid: -2
+        valueModified:
+          priority: 1
+          value: 1
+          modifiedType: 2
+        targetParam: 3
+        applyShotCtrlDelayAllShot: 0
+        lstIndexShotApply: 01000000
     - rid: 6567690148689215489
       type: {class: AbilityUpgradeShooterSpawnBullet, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
-        priority: 0
+        priority: 5
         conditionUpgrade:
           rid: -2
         shotBulletCtrl:
@@ -94,7 +124,7 @@ MonoBehaviour:
     - rid: 6567690148689215491
       type: {class: AbilityUpgradeShooterBetweenDelay, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
-        priority: 0
+        priority: -4
         conditionUpgrade:
           rid: -2
         valueModified:

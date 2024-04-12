@@ -12,9 +12,9 @@ GameObject:
   - component: {fileID: 1790484079073375505}
   - component: {fileID: 1790484077429208392}
   - component: {fileID: 1790484076540015750}
-  - component: {fileID: 7514158122467162436}
   - component: {fileID: -8469934767122118372}
   - component: {fileID: 2915434788457356616}
+  - component: {fileID: 8689512381493289001}
   m_Layer: 2
   m_Name: MissileProjectileDropItem
   m_TagString: PlayerBullet
@@ -139,66 +139,6 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 0.1971843, y: 0.53118443}
   m_EdgeRadius: 0
---- !u!114 &7514158122467162436
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1790484075533382490}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 79b48e861d1e9744398da01504706bf1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  isTest: 0
-  mainBullet: {fileID: 0}
-  allowRecycle: 1
-  dmgMultiply: 1
-  power: 0
-  owner: {fileID: 0}
-  bulletLife: 1
-  noLife: 0
-  stateMachine: {fileID: 0}
-  isDamageOverTime: 0
-  dotDamageDelay: 0.5
-  singleTarget: 0
-  useFrameDamage: 0
-  numberFrameDamage: 3
-  frameDamageWhenEnable: 1
-  recycleFrameDamageDone: 0
-  damageOnExit: 0
-  cannotBeDestroy: 0
-  trail: {fileID: 0}
-  trails: []
-  bulletMoveCtrl:
-    rid: 7222867002013777942
-  oppositePos: 1
-  isEnemyMissle: 0
-  speedPhase1: 10
-  speedAfterLock: 10
-  findTargetDelay: 0
-  particle: {fileID: 0}
-  references:
-    version: 2
-    RefIds:
-    - rid: -2
-      type: {class: , ns: , asm: }
-    - rid: 7222867002013777942
-      type: {class: BulletMoveFollowTarget, ns: SpaceShip.Core, asm: Assembly-CSharp}
-      data:
-        bullet: {fileID: 0}
-        findTarget:
-          rid: 7222867002013777943
-        useShotFindTarget: 0
-    - rid: 7222867002013777943
-      type: {class: FindEnemyTarget, ns: SpaceShip.Core, asm: Assembly-CSharp}
-      data:
-        channel: 0
-        priorityTarget:
-          rid: -2
-        refreshTargetWhenLost: 0
-        channelHandle: 2
 --- !u!114 &-8469934767122118372
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -232,6 +172,87 @@ MonoBehaviour:
   raiseEventEndLife: 1
   alignment:
     unityObjectReference: {fileID: 0}
+--- !u!114 &8689512381493289001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1790484075533382490}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c387986fb89619b9d53a1eae6af9326, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isTest: 0
+  mainBullet: {fileID: 0}
+  allowRecycle: 1
+  dmgMultiply: 1
+  power: 0
+  owner: {fileID: 0}
+  bulletLife: 1
+  noLife: 0
+  stateMachine: {fileID: 0}
+  isDamageOverTime: 0
+  dotDamageDelay: 0.5
+  singleTarget: 0
+  useFrameDamage: 0
+  numberFrameDamage: 3
+  frameDamageWhenEnable: 1
+  recycleFrameDamageDone: 0
+  damageOnExit: 0
+  cannotBeDestroy: 0
+  trail: {fileID: 0}
+  trails: []
+  bulletMoveCtrl:
+    rid: 3910335244686852109
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 3910335244686852109
+      type: {class: BulletMoveComplex, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        bullet: {fileID: 0}
+        findTarget:
+          rid: -2
+        useShotFindTarget: 0
+        raiseEventEachMove: 0
+        bulletMoveCtrls:
+        - rid: 3910335244686852110
+        - rid: 3910335244686852113
+    - rid: 3910335244686852110
+      type: {class: BulletMoveMissile, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        bullet: {fileID: 0}
+        findTarget:
+          rid: 3910335244686852111
+        useShotFindTarget: 0
+        angle: 10
+        oppositePos: 1
+        isEnemyMissle: 0
+        speedPhase1: 5
+        speedAfterLock: 0
+        initFrameCount: -0.5
+    - rid: 3910335244686852111
+      type: {class: FindEnemyTarget, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        channel: 0
+        priorityTarget:
+          rid: 3910335244686852112
+        refreshTargetWhenLost: 0
+        channelHandle: 2
+    - rid: 3910335244686852112
+      type: {class: SelectRandomTarget, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data: 
+    - rid: 3910335244686852113
+      type: {class: BulletMoveForward, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        bullet: {fileID: 0}
+        timeMove: 1
+        speedMove: 5
+        accelSpd: 1
 --- !u!1 &5116526646653940868
 GameObject:
   m_ObjectHideFlags: 0

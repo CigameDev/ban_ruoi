@@ -122,8 +122,8 @@ namespace SpaceShip.Core
 
         public void UpdatePosition()
         {
-            float x3 = UnityEngine.Random.Range(-20 , 20);
-            float y3 = UnityEngine.Random.Range(20, 50);
+            float x3 = UnityEngine.Random.Range(-5 , 5);
+            float y3 = UnityEngine.Random.Range(20, 60);
             float torque = UnityEngine.Random.Range(-4.5f, 4.5f);
             var rigidBody = gameObject.GetComponent<Rigidbody2D>();
             if(rigidBody == null)
