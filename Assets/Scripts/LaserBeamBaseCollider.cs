@@ -2,10 +2,13 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Numerics;
 using SpaceShip.Core;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Serialization;
+using Vector2 = UnityEngine.Vector2;
+using Vector3 = UnityEngine.Vector3;
 
 public class LaserBeamBaseCollider : MonoBehaviour, IBulletDamageCtrl
 {
@@ -43,14 +46,18 @@ public class LaserBeamBaseCollider : MonoBehaviour, IBulletDamageCtrl
     private float _currentWarmUp = 0f;
 
 
-    public float NormalizeWarmUp => _blockNormalize < 0
-        ? Mathf.Min(1, warmupTime <= 0 ? 1 : _currentWarmUp / warmupTime)
+    public float NormalizeDisplayLaser => _blockNormalize < 0
+        ? NormalizeWarmUp
         : _blockNormalize;
+
+    public float NormalizeWarmUp => Mathf.Min(1, warmupTime <= 0 ? 1 : _currentWarmUp / warmupTime);
 
     private float _blockNormalize = -1;
     public Transform lengthLaserCtrl;
 
     private Vector3 RayBeginPos => transform.position;
+
+    public bool IsCanBeBlock => blockBy.value != -1;
 
     private void Start()
     {
@@ -58,10 +65,6 @@ public class LaserBeamBaseCollider : MonoBehaviour, IBulletDamageCtrl
 
     private void Awake()
     {
-        if (blockBy.value != -1)
-        {
-            GetComponent<UbhBullet>().damageCtrl = this;
-        }
     }
 
 
@@ -86,7 +89,7 @@ public class LaserBeamBaseCollider : MonoBehaviour, IBulletDamageCtrl
         if (lengthLaserCtrl)
         {
             //expect control by y scale
-            lengthLaserCtrl.localScale = new Vector3(1, NormalizeWarmUp, 1);
+            lengthLaserCtrl.localScale = new Vector3(1, NormalizeDisplayLaser, 1);
         }
     }
 
@@ -117,7 +120,7 @@ public class LaserBeamBaseCollider : MonoBehaviour, IBulletDamageCtrl
             {
                 // Debug.Log($"Laser Scale {NormalizeWarmUp}");
                 //expect control by y scale
-                lengthLaserCtrl.localScale = new Vector3(1, NormalizeWarmUp, 1);
+                lengthLaserCtrl.localScale = new Vector3(1, NormalizeDisplayLaser, 1);
             }
 
             _currentWarmUp += Time.deltaTime;
@@ -141,16 +144,18 @@ public class LaserBeamBaseCollider : MonoBehaviour, IBulletDamageCtrl
         }
     }
 
-    private void CheckForBlock()
+    private void CheckForBlock(bool draw = false)
     {
         if (blockBy.value != -1) //default value
         {
             float distance = maxLaserSize * NormalizeWarmUp;
 
             // RaycastHit2D[] hits = Physics2D.RaycastAll(rayBeginPos.position, direction, distance, enemyHitLayer);
-            RaycastHit2D[] hits = Physics2D.CircleCastAll(RayBeginPos,
-                (laserWidthSize / 2f) * transform.lossyScale.x,
-                Direction, distance, blockBy);
+            
+            // RaycastHit2D[] hits = Physics2D.CircleCastAll(RayBeginPos,
+            //     (laserWidthSize / 2f) * transform.lossyScale.x,
+            //     Direction, distance, blockBy);
+            var hits = Physics2D.OverlapBoxAll((Vector2)RayBeginPos+Direction*distance/2f, new Vector2(laserWidthSize, distance),0, blockBy);
             // if (meltParticle == null && laserMeltEmitter != null)
             // {
             //     meltParticle =
@@ -161,29 +166,36 @@ public class LaserBeamBaseCollider : MonoBehaviour, IBulletDamageCtrl
             if (hits.Length > 0)
             {
                 // Assume the first result is the closest hit initially
-                var hitBulletTargets = hits.Select(x => x.collider.gameObject.GetComponent<IBulletTarget>())
+                var hitBulletTargets = hits.Select(x => x.gameObject.GetComponent<IBulletTarget>())
                     .Where(x => x != null);
 
 
-                IBulletTarget closestHit = null;
+
+                IBulletTarget closestTarget = null;
+                Vector3 closestHit = Vector3.zero;
                 float closestDistance = Mathf.Pow(maxLaserSize, 2f);
 
                 foreach (var h in hitBulletTargets)
                 {
-                    float hitDistance = (((MonoBehaviour)h).transform.position - (Vector3)RayBeginPos).sqrMagnitude;
+                    var area = h as IArea;
+                    var closestPoint = area.GetCollider().ClosestPoint(transform.position);
+                    // float hitDistance = (((MonoBehaviour)h).transform.position - (Vector3)RayBeginPos).sqrMagnitude;
+                    float hitDistance = (closestPoint - (Vector2)RayBeginPos).sqrMagnitude;
 
                     if (hitDistance < closestDistance)
                     {
                         // This result is closer, so update closestHit and closestDistance
-                        closestHit = h;
+                        closestTarget = h;
+                        closestHit = closestPoint;
                         closestDistance = hitDistance;
                     }
                 }
 
-                _target = closestHit;
-                if (closestHit != null)
+                _target = closestTarget;
+                if (closestTarget != null)
                 {
-                    var vToTarget = ((MonoBehaviour)closestHit).transform.position - transform.position;
+                    // var vToTarget = ((MonoBehaviour)closestTarget).transform.position - transform.position;
+                    var vToTarget = closestHit - transform.position;
                     _blockNormalize = Vector3.Dot(vToTarget, Direction) / maxLaserSize;
                 }
                 else
@@ -241,12 +253,6 @@ public class LaserBeamBaseCollider : MonoBehaviour, IBulletDamageCtrl
     }
 
 
-    private bool CheckCanHit(Collider2D collider)
-    {
-        return false;
-    }
-
-
     public void SetOwner(CharacterStatComponent characterStatComponent)
     {
         if (owner == characterStatComponent) return;
@@ -289,11 +295,8 @@ public class LaserBeamBaseCollider : MonoBehaviour, IBulletDamageCtrl
 
     public bool IsCanHit(IBulletTarget damageCollider)
     {
-        
-        Debug.DrawLine(RayBeginPos,(Vector2)RayBeginPos + Direction * maxLaserSize,Color.green,1f);
-        Debug.DrawLine(RayBeginPos,
-            RayBeginPos + transform.right * ((laserWidthSize / 2f) * transform.lossyScale.x), Color.green, 1f);
-        CheckForBlock();
+        if (!IsCanBeBlock) return true;
+        CheckForBlock(true);
         return damageCollider == _target;
     }
 

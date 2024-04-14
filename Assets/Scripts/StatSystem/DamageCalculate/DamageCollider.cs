@@ -60,9 +60,9 @@ public class DamageCollider : MonoBehaviour, IBulletTarget,IArea
         var otherOwner = damager.GetOwner();
         // Vector3 collisionPosition =  c.transform.position;
         Vector3 collisionPosition = c.ClosestPoint(transform.position);
-        Debug.DrawLine(transform.position,(Vector2)transform.position+Vector2.right,Color.red,1f);
-        Debug.DrawLine(transform.position,collisionPosition,Color.green,1f);
-        Debug.DrawLine(collisionPosition,(Vector2)collisionPosition+Vector2.left,Color.red,1f);
+        // Debug.DrawLine(transform.position,(Vector2)transform.position+Vector2.right,Color.red,1f);
+        // Debug.DrawLine(transform.position,collisionPosition,Color.green,1f);
+        // Debug.DrawLine(collisionPosition,(Vector2)collisionPosition+Vector2.left,Color.red,1f);
         var targetAlignmetnProvider = charStats.alignmentProvider;
         if (otherOwner==null || otherOwner.alignmentProvider == targetAlignmetnProvider) return;
         if (!otherOwner.alignmentProvider.CanHarm(targetAlignmetnProvider)) return;
