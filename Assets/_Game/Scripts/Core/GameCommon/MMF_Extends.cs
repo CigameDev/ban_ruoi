@@ -150,4 +150,18 @@ namespace SpaceShip.Core
             Debug.Break();
         }
     }
+    
+    [FeedbackPath("Debug/Debug Draw Line")]
+    [System.Serializable]
+    public class DebugDrawLine : GameAction
+    {
+        [MMFInspectorGroup("Info", true, 16)] 
+        public Vector3 direction;
+        public Color color;
+        public float duration = 1f;
+        protected override void CustomPlayFeedback(Vector3 position, float feedbacksIntensity = 1)
+        {
+            Debug.DrawLine(position,position + direction,color,1f);
+        }
+    }
 }

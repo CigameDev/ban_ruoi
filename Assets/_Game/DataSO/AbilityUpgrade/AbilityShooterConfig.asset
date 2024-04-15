@@ -374,7 +374,8 @@ MonoBehaviour:
       type: {class: AbilityShooterController, ns: SpaceShip.SO_Data, asm: Assembly-CSharp}
       data:
         idAbility: 0
-        defaultUpgrades: []
+        defaultUpgrades:
+        - rid: 4395027595627331737
         prefabAbility: {fileID: 6406734996391347117, guid: 1c89c40cda153304a8a60d3699cefa50, type: 3}
         abilityUpgradeConfigs:
         - abilityUpgradeOptions:
@@ -505,6 +506,32 @@ MonoBehaviour:
           lstRotation: []
         random: 0
         coroutineSpawn: 0
+    - rid: 4395027595627331737
+      type: {class: AbilityUpgradeShotCtrlParam, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        priority: 30
+        conditionUpgrade:
+          rid: -2
+        valueModified:
+          priority: 0
+          value: 1
+          modifiedType: 2
+        targetParam: 0
+        applyShotCtrlDelayAllShot: 0
+        lstIndexShotApply: 
+    - rid: 4395027595627331770
+      type: {class: AbilityUpgradeShotCtrlParam, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        priority: 30
+        conditionUpgrade:
+          rid: -2
+        valueModified:
+          priority: 0
+          value: 3
+          modifiedType: 2
+        targetParam: 0
+        applyShotCtrlDelayAllShot: 0
+        lstIndexShotApply: 
     - rid: 6567690240133955584
       type: {class: BulletBehaviorSpawnGameObjectEvent, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
@@ -526,7 +553,8 @@ MonoBehaviour:
       type: {class: AbilityShooterController, ns: SpaceShip.SO_Data, asm: Assembly-CSharp}
       data:
         idAbility: 0
-        defaultUpgrades: []
+        defaultUpgrades:
+        - rid: 4395027595627331770
         prefabAbility: {fileID: 6406734996391347117, guid: eb8aaa9ee8e292145aed7d8c027033fa, type: 3}
         abilityUpgradeConfigs:
         - abilityUpgradeOptions:
