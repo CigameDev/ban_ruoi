@@ -125,6 +125,9 @@ namespace SpaceShip.Core
         {
             transform.position = startPosition;
             MessageDispatcher.SendMessage(this, EventsMessages.PLAY_WAVE_START, true, 2f);
+            MessageDispatcher.SendMessage(EventsMessages.ACTIVATE_SHIELD);
+
+            GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.WaveStart);
             plane.ShowExhaust(true);
             plane.ChangeExhaust(2,2f);
             plane.ShowHealthbar(true);

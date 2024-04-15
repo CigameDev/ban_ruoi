@@ -10,6 +10,8 @@ public static class EventsMessages
     public static string WAVE_ENEMY_START = "WAVE_ENEMY_START"; //first enemy line up of wave ready
     public static string PLAY_WAVE_MOTHRERSHIP = "PLAY_WAVE_MOTHERSHIP";
     public static string MOTHERSHIP_MOVEOUT = "MotherShip_MoveOut";
+    public static string ACTIVATE_SHIELD = "Activate_Shield";
+    public static string UN_ACTIVATE_SHIELD = "UnActivate_Shield";
 
     public static string CHECK_SELECTED_ITEM_INFO = "CHECK_SELECTED_ITEM_INFO";
 
