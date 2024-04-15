@@ -15,7 +15,7 @@ MonoBehaviour:
   id: 5
   imageSprite: {fileID: 21300000, guid: cef07b7cf5eff1845b5760f9caf7637a, type: 3}
   upgradeControllers:
-  - rid: 3804253154904637447
+  - rid: 4395027593885908994
   abilityName: "C\u1ED5ng kh\xF4ng gian"
   nameCodeI2: PortalEvo3
   description: None
@@ -25,12 +25,16 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 3804253154904637447
-      type: {class: AbilityUpgradeShotCtrlChangeState, ns: SpaceShip.Core, asm: Assembly-CSharp}
+    - rid: 4395027593885908994
+      type: {class: AbilityUpgradeShotCtrlParam, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
-        priority: 7
+        priority: 0
         conditionUpgrade:
           rid: -2
-        state: evo3
-        stateExit: 
-        useTrigger: 0
+        valueModified:
+          priority: 4
+          value: 0.8
+          modifiedType: 1
+        targetParam: 0
+        applyShotCtrlDelayAllShot: 0
+        lstIndexShotApply: 
