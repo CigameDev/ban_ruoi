@@ -695,7 +695,6 @@ public class GenEnemy : MonoBehaviour
 
 					i++;
 					_reinforcement -= 1;
-					Debug.Log($"_reinforcement {_reinforcement}");
 					if (_reinforcement <= 0) yield break;
 					yield return 0;
 					//if (i == _reinforcement) break;
