@@ -48,7 +48,7 @@ public class EnemyVFXController : MonoBehaviour
         characterEvents.actionDied += DisableVFX;
         characterEvents.actionDied += OnDied;
         characterEvents.actionHitVisualized += OnHitVisualized;
-        explosionBulletPlayer = Manager.Instance.curentImpackEnemyVfx;
+        explosionBulletPlayer = Manager.Instance?.curentImpackEnemyVfx;
     }
 
     private void OnDisable()
