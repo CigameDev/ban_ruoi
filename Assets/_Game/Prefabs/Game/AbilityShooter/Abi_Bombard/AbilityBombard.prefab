@@ -99,6 +99,7 @@ MonoBehaviour:
   conditionShot:
     rid: -2
   _WayNum: 3
+  OddIgnore: 0
   _CenterAngle: 0
   _BetweenAngle: 10
   _NextLineDelay: 0.1
@@ -206,6 +207,7 @@ MonoBehaviour:
   conditionShot:
     rid: -2
   _WayNum: 3
+  OddIgnore: 0
   _CenterAngle: 0
   _BetweenAngle: 10
   _NextLineDelay: 0.1
@@ -323,6 +325,8 @@ MonoBehaviour:
     rid: -2
   bulletBehavior:
     rid: -2
+  lstBulletBehavior: []
+  fbShotBullet: {fileID: 0}
   references:
     version: 2
     RefIds:
@@ -349,6 +353,7 @@ MonoBehaviour:
           - {x: 0, y: 0, z: -35}
           - {x: 0, y: 0, z: 35}
         random: 0
+        coroutineSpawn: 0
 --- !u!1 &1761208776772253298
 GameObject:
   m_ObjectHideFlags: 0
@@ -458,6 +463,8 @@ MonoBehaviour:
     rid: -2
   bulletBehavior:
     rid: -2
+  lstBulletBehavior: []
+  fbShotBullet: {fileID: 0}
   references:
     version: 2
     RefIds:
@@ -484,6 +491,7 @@ MonoBehaviour:
           - {x: 0, y: 0, z: -35}
           - {x: 0, y: 0, z: 35}
         random: 0
+        coroutineSpawn: 0
 --- !u!1 &5375587139286313397
 GameObject:
   m_ObjectHideFlags: 0
@@ -661,6 +669,7 @@ MonoBehaviour:
   findTargetShot:
     rid: -2
   statSpeedDepend: 36
+  statAffectAtEnd: 0
   _AxisMove: 0
   _StartOnAwake: 0
   _StartOnAwakeDelay: 0
@@ -774,6 +783,7 @@ MonoBehaviour:
   findTargetShot:
     rid: -2
   statSpeedDepend: 36
+  statAffectAtEnd: 0
   _AxisMove: 0
   _StartOnAwake: 0
   _StartOnAwakeDelay: 1
@@ -1013,6 +1023,7 @@ MonoBehaviour:
   conditionShot:
     rid: -2
   _WayNum: 3
+  OddIgnore: 0
   _CenterAngle: 0
   _BetweenAngle: 15
   _NextLineDelay: 0.1
@@ -1039,10 +1050,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   statSettings: {fileID: 0}
-  raiseEventEndLife: 1
+  raiseEndLife: 0
   alignment:
     unityObjectReference: {fileID: 0}
   statModifiers:
   - statType: 10
-    Value: 5
-    Type: 300
+    Value: 0
+    Type: 400
