@@ -315,8 +315,8 @@ namespace Game02ToolEditor.Wave {
                 var waveData = _waves.waveDatas.Find(w => w.id == id);
                 listWaveDatas.Add(waveData);
             }
-            listWaveDatas = listWaveDatas.OrderBy(w => w.waveGroup).ToList();
-            var curWaveIndex = listWaveDatas.FindIndex(w => w.id == _waveData.id);
+            listWaveDatas = listWaveDatas.OrderBy(w => w != null ? w.waveGroup : 0 ).ToList();
+            var curWaveIndex = listWaveDatas.FindIndex(w => w != null && w.id == _waveData.id);
             
             if (curWaveIndex + 1 < listWaveDatas.Count)
             {
@@ -346,8 +346,8 @@ namespace Game02ToolEditor.Wave {
                 var waveData = _waves.waveDatas.Find(w => w.id == id);
                 listWaveDatas.Add(waveData);
             }
-            listWaveDatas = listWaveDatas.OrderBy(w => w.waveGroup).ToList();
-            var curWaveIndex = listWaveDatas.FindIndex(w => w.id == _waveData.id);
+            listWaveDatas = listWaveDatas.OrderBy(w => w != null ? w.waveGroup : 0).ToList();
+            var curWaveIndex = listWaveDatas.FindIndex(w => w != null && w.id == _waveData.id);
             if (curWaveIndex - 1 > -1)
             {
                 var prevWave = listWaveDatas[curWaveIndex - 1];
