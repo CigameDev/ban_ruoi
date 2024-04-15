@@ -109,9 +109,9 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
     [SerializeReference]
     public IBulletDamageCtrl damageCtrl;
 
-    [Header("DOT calculate hit impact")] [BoxGroup("Damage")]
-    [ShowIf("@isDamageOverTime")]
-    public Collider2D collider2DDot;
+    [FormerlySerializedAs("collider2DDot")]
+    [Header("Collider Require for some damage calculate")] [BoxGroup("Damage")]
+    public Collider2D colliderDamage;
 
     private bool _isDealDamage = true;
     private float _cooldownDamage = 0.1f;
@@ -158,7 +158,6 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
         _shotCtrls = GetComponentsInChildren<UbhShotCtrl>(true).ToList();
         _originBulletLife = bulletLife;
         _originBulletMoveCtrl = bulletMoveCtrl;
-        damageCtrl = GetComponent<IBulletDamageCtrl>();
     }
 
     public TrailRenderer trail;
@@ -684,7 +683,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
                 var healthManager = charStats.GetComponent<HealthManager>();
                 if (healthManager != null)
                 {
-                    healthManager.TakeDamage(damageResult.damageAmount,collider2DDot!=null? collider2DDot.ClosestPoint(charStats.transform.position) : charStats.transform.position, owner.alignmentProvider,
+                    healthManager.TakeDamage(damageResult.damageAmount,colliderDamage!=null? colliderDamage.ClosestPoint(charStats.transform.position) : charStats.transform.position, owner.alignmentProvider,
                         damageResult);
                 }
                 // var enemyDmgEffect = hit.collider.GetComponent<DamageEffectManager>();

@@ -178,8 +178,8 @@ MonoBehaviour:
   damageOnExit: 0
   cannotBeDestroy: 0
   damageCtrl:
-    rid: -2
-  collider2DDot: {fileID: 0}
+    rid: 2513411367461191693
+  colliderDamage: {fileID: 4115712151009187701}
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
@@ -189,6 +189,10 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
+    - rid: 2513411367461191693
+      type: {class: BulletDamageCircle, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        radiusThickness: 0.5
 --- !u!114 &3469702539629691146
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -275,7 +279,7 @@ MonoBehaviour:
   cannotBeDestroy: 1
   damageCtrl:
     rid: -2
-  collider2DDot: {fileID: 0}
+  colliderDamage: {fileID: 0}
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
