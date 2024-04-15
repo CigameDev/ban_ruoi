@@ -19,7 +19,6 @@ public class HomeView : MonoBehaviour
     [SerializeField] TextMeshProUGUI goldText, gemText, energyText;
     [SerializeField] Button packCardBtn, growthPackBtn, dailyPackBtn, missionPackBtn, dailyRewardBtn, bagBtn, eventBtn;
     [SerializeField] Button showMapBtn,chapterRewardBtn, idleRewardBtn, playBtn;
-    [SerializeField] Transform shopTf, inventoryTf, battleTf, specialModeTf, talentTreeTf;
     [SerializeField] Image iconMapImage,fillImageLevel;
     [SerializeField] GameEvent eventCommandShowBlockInput;
     [SerializeField] ListSpriteMap listSpriteMap;

@@ -76,6 +76,23 @@ public class EnemyGrid : MonoBehaviour
         cols.Clear();
     }
 
+    public void UpdateEnemyCells(List<EnemyGridCell> enemyGridCells) {
+        Debug.Log($"enemyGridCells {enemyGridCells.Count}");
+        for (var i = 0; i < enemyGridCells.Count; i++)
+        {
+            var enemyGridCell = enemyGridCells[i];
+            foreach (KeyValuePair<string, EnemyCell> enemyCell in enemyCells)
+            {
+                if(enemyGridCell.enemyPos == enemyCell.Key)
+                {
+                    enemyCell.Value.SetDead(enemyGridCell.enemyType != EnemyType.Swarm);
+                    Debug.Log($"enemyGridCell.enemyType != EnemyType.Swarm {enemyGridCells.Count} {enemyGridCell.enemyType != EnemyType.Swarm} {enemyGridCell.enemyType}");
+                    break;
+                } 
+            }
+        }
+    }
+
     public void SetupCell(EnemyGridCell cellData)
     {
         enemyCells[cellData.enemyPos] = listCells.Find(c => c.col == cellData.col && c.row == cellData.row);
@@ -140,14 +157,16 @@ public class EnemyGrid : MonoBehaviour
                     if (!cell.Value.isDead)
                     {
                         empty = false;
+                        //Debug.Log($"GetEmptyCols notempty {i} {cell.Value.col} {cell.Value.row}");
                         break;
                     }
                 }
                 if (empty) {
                     cells.Add(i, cols[i]);
+                    //Debug.Log($"GetEmptyCols empty {i}");
                 }
             }
-            Debug.Log($"GetEmptyCols {i} {cells.Count}");
+            
         }
         return cells;
     }

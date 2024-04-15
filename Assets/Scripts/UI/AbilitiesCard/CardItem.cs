@@ -16,6 +16,7 @@ using SpaceShip.UI;
 public class CardItem : MonoBehaviour
 {
     [SerializeField] Image abilityIcon;
+    [SerializeField] Image bgImage;
     [SerializeField] TMP_Text abilityName;
     [SerializeField] TMP_Text abilityDes;
     [SerializeField] CardItemFadeAway cardItemFadeAway;
@@ -25,11 +26,13 @@ public class CardItem : MonoBehaviour
     [SerializeField] Image titleNameImage,bgIconImage;
     [SerializeField] GameObject imageTienHoa;
     [SerializeField] GameObject iconAtkGroup;
+    [SerializeField] GameObject selectImage;
+    [SerializeField] GameObject haloSupreme;
 
     [SerializeField] GameObject starGroup, redStar;
-    private List<Image> imageIconAtkList;
-    public List<Image> ImageIconAtkList=>imageIconAtkList;
-    private Image bgImage;
+    [SerializeField] GameObject adsImage;
+    public List<Image> imageIconAtkList;
+    public List<GameObject> parentIconAtkList;
 
     private Button btnSelect;
     public Button ButtonSelect=>btnSelect;
@@ -56,17 +59,13 @@ public class CardItem : MonoBehaviour
         cardPanel = GetComponentInParent<CardPanel>();
         cardSelectEvo = GetComponentInParent<CardSelectEvo>();
         btnSelect = GetComponentInChildren<Button>();
-        rectTransform = GetComponent<RectTransform>();
-
-        bgImage = GetComponent<Image>();
-        if (iconAtkGroup != null)
-        {
-            imageIconAtkList = iconAtkGroup.GetComponentsInChildren<Image>().ToList();
-        }
     }
     private void OnEnable()
     {
         btnSelect.gameObject.SetActive(true);
+        ShowImageSelect(false);
+        ShowAdsImage(false);
+
     }
     private void Start()
     {
@@ -123,6 +122,7 @@ public class CardItem : MonoBehaviour
     }    
     public void ShowIconAtkGroup(bool isShow)
     {
+        if (iconAtkGroup == null) return;
         iconAtkGroup.SetActive(isShow);
     }    
    
@@ -137,7 +137,10 @@ public class CardItem : MonoBehaviour
 
         string keyNameCode = GameConst.ABILITY_NAME + _item.GetNameCodeI2();
         string nameAbility = I2.Loc.LocalizationManager.GetTranslation(keyNameCode);
-        abilityName.text = nameAbility;
+        if (abilityName != null)
+        {
+            abilityName.text = nameAbility;
+        }
 
         _cardDataShooterAbility = null;
         upgradeOptions = null;
@@ -206,7 +209,7 @@ public class CardItem : MonoBehaviour
         cardPanel.ShowRerollBtn(false);
         HideBtnSelect();
 
-        VisualBGImage(cardPanel.BgSelect);
+        selectImage.SetActive(true);
         if (Manager.Instance.IsSkipSecondABi)
         {
             cardPanel.HideAllButtonSelect();
@@ -216,11 +219,13 @@ public class CardItem : MonoBehaviour
             if (cardPanel.numberAbilitySelect == 0)
             {
                 cardPanel.ShowContinueButton();
+                cardPanel.ShowAdsImage();
             }
             else
             {
                 cardPanel.HideAllButtonSelect();
             }
+            ShowAdsImage(false);
         }
 
         if (coroutine != null)
@@ -421,6 +426,21 @@ public class CardItem : MonoBehaviour
     {
         bgIconImage.sprite = sprite;
     }
+    public void ShowAdsImage(bool isShow)
+    {
+        if (adsImage == null) return;
+        adsImage.SetActive(isShow);
+    }    
+    public void ShowImageSelect(bool isShow)
+    {
+        if (selectImage == null) return;
+        selectImage.SetActive(isShow);
+    }    
+    public void ShowHaloSupreme(bool isShow)
+    {
+        if(haloSupreme == null) return;
+        haloSupreme.SetActive(isShow);
+    }    
 
 }
 
