@@ -43,7 +43,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
 
     #region List Ability
 
-    private List<AbilityItem> listAbilities;
+    public List<AbilityItem> listAbilities;
 
     private List<AbilityItem> threeAbilities = new();
 
@@ -850,9 +850,11 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
     public void UpdateSelectedAbilities(AbilityItem ability)
     {
         Debug.Log("UpdateSelectedAbilities");
+        bool recordUprade = true;//record upgrade for restore after resume
         if(ability.abilityEffect!= null)
         {
             ability.abilityEffect.ActiveEffect(this);
+            recordUprade = ability.abilityEffect.IsRecordAbilitySelect();
         }
         var abilitySelect = selectedAbilities.FirstOrDefault(x => x.id == ability.id);
         MMEventManager.TriggerEvent(new SelectedAbilitiesEvent()
@@ -868,11 +870,17 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
             return;
         }
 
-        selectedAbilities.Add((AbilityItem)SerializationUtility.CreateCopy(ability));
+        if (recordUprade)
+        {
+            selectedAbilities.Add((AbilityItem)SerializationUtility.CreateCopy(ability));
+        }
         UpdateAtkAbiOwned();
         UpdatePassiveAbiOwned();
+        if (recordUprade)
+        {
+            ability = selectedAbilities[^1];
+        }
 
-        ability = selectedAbilities[^1];
         if (ability.atkPartern != PlaneAttackPartern.undefined)
         {
             PlaneController.Instance.UpdateAtkPartern(ability.atkPartern);
