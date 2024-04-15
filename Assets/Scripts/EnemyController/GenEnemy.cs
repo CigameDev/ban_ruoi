@@ -96,11 +96,14 @@ public class GenEnemy : MonoBehaviour
     {
 		StartCoroutine(WaitWaveLoaded());
 		listEnemyGrid.Add(enemyGrid);
+        if (Manager.Instance != null)
+        {
+			waveCount = Manager.Instance.saveData.waveId;
 
-        waveCount = Manager.Instance.saveData.waveId;
-
-		Debug.Log(MapManager.Instance._mapData.waveIds.Count + "So wave");
-		Debug.Log(waveCount + "wave");
+			Debug.Log(MapManager.Instance._mapData.waveIds.Count + "So wave");
+			Debug.Log(waveCount + "wave");
+		}
+        
     }
 
 
@@ -915,6 +918,7 @@ public class GenEnemy : MonoBehaviour
     }	
     private void ShowWarningWave(Vector3 point)
 	{
+		if (VfxManager.instance == null) return;
 		if (point.y <= GameConst.Y_MAX_SHOW_WARNINGWAVE)
 		{
 			if (point.x < -2f)

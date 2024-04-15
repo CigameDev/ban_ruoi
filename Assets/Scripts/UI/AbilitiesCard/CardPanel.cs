@@ -59,10 +59,9 @@ public class CardPanel : PopupBase
 
     private List<SelectedAbilityItem> listSelectedAbilities = new();
 
-    [SerializeField] private Sprite titleNamePassive, titleNameAttack,bgNormal,bgSupreme, bgSelect;
+    [SerializeField] private Sprite titleNamePassive, titleNameAttack, titleNameSupreme,bgNormal,bgSupreme;
 
-    [SerializeField] private Sprite bgIconAttack, bgIconPassive, bgIconSelect, bgIconSupreme;
-    public Sprite BgSelect => bgSelect;
+    [SerializeField] private Sprite bgIconAttack, bgIconPassive, bgIconSupreme;
 
     [SerializeField] private Button continueBtn;
 
@@ -221,19 +220,21 @@ public class CardPanel : PopupBase
                 {
                     if (j < count)
                     {
-                        //hien
-                        cardItems[i].ImageIconAtkList[j].gameObject.SetActive(true);
+                        //Show
+                        //cardItems[i].imageIconAtkList[j].gameObject.SetActive(true);
+                        cardItems[i].parentIconAtkList[j].SetActive(true);
                         int idPassive = threeAbi[i].passiveMatchingWithAttackIds[j];
                         Sprite sprite = Manager.Instance.GetSpriteAtkOwnedById(idPassive);
                         if (sprite != null)
                         {
-                            cardItems[i].ImageIconAtkList[j].sprite = sprite;
+                            cardItems[i].imageIconAtkList[j].sprite = sprite;
                         }
                     }
                     else
                     {
-                        //an 
-                        cardItems[i].ImageIconAtkList[j].gameObject.SetActive(false);
+                        //Hide
+                        //cardItems[i].imageIconAtkList[j].gameObject.SetActive(false);
+                        cardItems[i].parentIconAtkList[j].SetActive(false);
                     }
                 }
 
@@ -335,18 +336,20 @@ public class CardPanel : PopupBase
                     if(j <count)
                     {
                         //hien
-                        cardItems[i].ImageIconAtkList[j].gameObject.SetActive(true);
+                        //cardItems[i].imageIconAtkList[j].gameObject.SetActive(true);
+                        cardItems[i].parentIconAtkList[j].SetActive(true);
                         int idPassive = threeAbi[i].passiveMatchingWithAttackIds[j];
                         Sprite sprite = Manager.Instance.GetSpriteAtkOwnedById(idPassive);
                         if(sprite != null)
                         {
-                            cardItems[i].ImageIconAtkList[j].sprite = sprite;
+                            cardItems[i].imageIconAtkList[j].sprite = sprite;
                         }
                     }    
                     else
                     {
                         //an 
-                        cardItems[i].ImageIconAtkList[j].gameObject.SetActive(false);
+                        //cardItems[i].imageIconAtkList[j].gameObject.SetActive(false);
+                        cardItems[i].parentIconAtkList[j].SetActive(false);
                     }    
                 }    
 
@@ -578,5 +581,13 @@ public class CardPanel : PopupBase
     {
         listIconPassiveOwned[index].gameObject.SetActive(true);
         listIconPassiveOwned[index].sprite=icon;
-    }    
+    }
+
+    internal void ShowAdsImage()
+    {
+        for(int i =0;i < cardItems.Count;i++)
+        {
+            cardItems[i].ShowAdsImage(true);
+        }
+    }
 }
