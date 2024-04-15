@@ -27,12 +27,7 @@ public class HomeView : MonoBehaviour
 
     [SerializeField] Sprite selectSprite, defaultSprite;
     [SerializeField] Button shopBtn, inventoryBtn, battleBtn, specialModeBtn, talentTreeBtn;
-    [SerializeField] float _time = 0.3f;
-    [SerializeField] DG.Tweening.Ease ease;
-    private Image shopImage, inventoryImage, battleImage, specialModeImage, talentTreeImage,curImage;
-    private EffectButton shopEffect, inventoryEffect, battleEffect, specialModeEffect, talentTreeEffect, curEffect;
-    private Vector2 smallSize = new Vector2();
-    private Vector2 largeSize = new Vector2();
+    private ScreenChangeButton shopScreenChange, inventoryScreenChange, battleScreenChange, specialModeScreenChange, talentTreeScreenChange,curScreenChangeButton;
     
     private int currentMap;//map hien tai
     private int mapUnlocked;//map da unlock
@@ -67,18 +62,11 @@ public class HomeView : MonoBehaviour
         SetTermNameMap(mapUnlocked);
         Time.timeScale = 1f;
 
-        shopImage = shopBtn.gameObject.GetComponent<Image>();
-        inventoryImage = inventoryBtn.gameObject.GetComponent<Image>();
-        battleImage = battleBtn.gameObject.GetComponent<Image>();
-        specialModeImage = specialModeBtn.gameObject.GetComponent<Image>();
-        talentTreeImage = talentTreeBtn.gameObject.GetComponent<Image>();
-
-        shopEffect = shopBtn.gameObject.GetComponentInChildren<EffectButton>();
-        inventoryEffect = inventoryBtn.gameObject.GetComponentInChildren<EffectButton>();
-        battleEffect = battleBtn.gameObject.GetComponentInChildren<EffectButton>();
-        specialModeEffect = specialModeBtn.gameObject.GetComponentInChildren<EffectButton>();
-        talentTreeEffect = talentTreeBtn.gameObject.GetComponentInChildren<EffectButton>();
-
+        shopScreenChange = shopBtn.gameObject.GetComponent<ScreenChangeButton>();
+        inventoryScreenChange = inventoryBtn.gameObject.GetComponent<ScreenChangeButton>();
+        battleScreenChange = battleBtn.gameObject.GetComponent<ScreenChangeButton>();
+        specialModeScreenChange = specialModeBtn.gameObject.GetComponent<ScreenChangeButton>();
+        talentTreeScreenChange = talentTreeBtn.gameObject.GetComponent<ScreenChangeButton>();
 
         goldAmount = currency.goldNumber;
         gemAmount = currency.gem;
@@ -101,10 +89,7 @@ public class HomeView : MonoBehaviour
 
     private void Start()
     {
-        curImage = battleImage;
-        curEffect = battleEffect;
-        smallSize = shopImage.rectTransform.sizeDelta;
-        largeSize = curImage.rectTransform.sizeDelta;
+        curScreenChangeButton = battleScreenChange;
 
         packCardBtn.onClick.AddListener(ClickPackCardBtn);
         growthPackBtn.onClick.AddListener(ClickGrowthCardBtn);
@@ -150,17 +135,15 @@ public class HomeView : MonoBehaviour
 
     private void ClickTalentTreeBtn()
     {
-        if (curImage == talentTreeImage) return;
-        curImage.sprite = defaultSprite;
-        curImage.rectTransform.DOSizeDelta(smallSize, _time).SetEase(ease);
+        if (curScreenChangeButton == talentTreeScreenChange) return;
+        curScreenChangeButton.ZoomOutIcon();
+        curScreenChangeButton.ShowLeft(false);
+        curScreenChangeButton.ShowRight(false);
+        talentTreeScreenChange.ZoomInIcon();
+        talentTreeScreenChange.ShowLeft(true);
+        talentTreeScreenChange.ShowRight(false);
 
-        talentTreeImage.sprite = selectSprite;
-        talentTreeImage.rectTransform.DOSizeDelta(largeSize, _time).SetEase(ease);
-        curImage = talentTreeImage;
-
-        curEffect.ZoomOutIcon();
-        talentTreeEffect.ZoomInIcon();
-        curEffect = talentTreeEffect;
+        curScreenChangeButton = talentTreeScreenChange;
 
         HomeCanVas.Instance.SelectPopupBase(HomeCanVas.Instance.TalentTreePanel);
 
@@ -168,17 +151,15 @@ public class HomeView : MonoBehaviour
 
     private void ClickSpecialModeBtn()
     {
-        if(curImage == specialModeImage) return;
-        curImage.sprite = defaultSprite;
-        curImage.rectTransform.DOSizeDelta(smallSize, _time).SetEase(ease);
+        if (curScreenChangeButton == specialModeScreenChange) return;
+        curScreenChangeButton.ZoomOutIcon();
+        curScreenChangeButton.ShowLeft(false);
+        curScreenChangeButton.ShowRight(false);
+        specialModeScreenChange.ZoomInIcon();
+        specialModeScreenChange.ShowLeft(true);
+        specialModeScreenChange.ShowRight(true);
 
-        specialModeImage.sprite = selectSprite;
-        specialModeImage.rectTransform.DOSizeDelta(largeSize, _time).SetEase(ease);
-
-        curImage = specialModeImage;
-        curEffect.ZoomOutIcon();
-        specialModeEffect.ZoomInIcon();
-        curEffect = specialModeEffect;
+        curScreenChangeButton = specialModeScreenChange;
 
         HomeCanVas.Instance.SelectPopupBase(HomeCanVas.Instance.SpecialModePanel);
 
@@ -186,17 +167,16 @@ public class HomeView : MonoBehaviour
 
     private void ClickBattleBtn()
     {
-        if(curImage == battleImage) return;
-        curImage.sprite = defaultSprite;
-        curImage.rectTransform.DOSizeDelta(smallSize, _time).SetEase(ease);
+        if (curScreenChangeButton == battleScreenChange) return;
 
-        battleImage.sprite = selectSprite;
-        battleImage.rectTransform.DOSizeDelta(largeSize, _time).SetEase(ease);
+        curScreenChangeButton.ZoomOutIcon();
+        curScreenChangeButton.ShowLeft(false);
+        curScreenChangeButton.ShowRight(false);
+        battleScreenChange.ZoomInIcon();
+        battleScreenChange.ShowLeft(true);
+        battleScreenChange.ShowRight(true);
 
-        curImage = battleImage;
-        curEffect.ZoomOutIcon();
-        battleEffect.ZoomInIcon();
-        curEffect = battleEffect;
+        curScreenChangeButton = battleScreenChange;
 
         HomeCanVas.Instance.SelectPopupBase();
 
@@ -204,17 +184,17 @@ public class HomeView : MonoBehaviour
 
     private void ClickInventoryBtn()
     {
-        if(curImage == inventoryImage) return;
-        curImage.sprite = defaultSprite;
-        curImage.rectTransform.DOSizeDelta(smallSize, _time).SetEase(ease);
+        if (curScreenChangeButton == inventoryScreenChange) return;
 
-        inventoryImage.sprite = selectSprite;
-        inventoryImage.rectTransform.DOSizeDelta(largeSize, _time).SetEase(ease);
+        curScreenChangeButton.ZoomOutIcon();
+        curScreenChangeButton.ShowLeft(false);
+        curScreenChangeButton.ShowRight(false);
+        inventoryScreenChange.ZoomInIcon();
+        inventoryScreenChange.ShowLeft(true);
+        inventoryScreenChange.ShowRight(true);
 
-        curImage = inventoryImage;
-        curEffect.ZoomOutIcon();
-        inventoryEffect.ZoomInIcon();
-        curEffect = inventoryEffect;
+        curScreenChangeButton = inventoryScreenChange;
+
 
         HomeCanVas.Instance.SelectPopupBase(HomeCanVas.Instance.InventoryPanel);
 
@@ -222,17 +202,17 @@ public class HomeView : MonoBehaviour
 
     private void ClickShopBtn()
     {
-        if(curImage == shopImage) return;
-        curImage.sprite = defaultSprite;
-        curImage.rectTransform.DOSizeDelta(smallSize, _time).SetEase(ease);
+      
+        if (curScreenChangeButton == shopScreenChange) return;
 
-        shopImage.sprite = selectSprite;
-        shopImage.rectTransform.DOSizeDelta(largeSize, _time).SetEase(ease);
+        curScreenChangeButton.ZoomOutIcon();
+        curScreenChangeButton.ShowLeft(false);
+        curScreenChangeButton.ShowRight(false);
+        shopScreenChange.ZoomInIcon();
+        shopScreenChange.ShowLeft(false);
+        shopScreenChange.ShowRight(true);
 
-        curImage = shopImage;
-        curEffect.ZoomOutIcon();
-        shopEffect.ZoomInIcon();
-        curEffect = shopEffect;
+        curScreenChangeButton = shopScreenChange;
 
         HomeCanVas.Instance.SelectPopupBase(HomeCanVas.Instance.ShopPanel);
     }

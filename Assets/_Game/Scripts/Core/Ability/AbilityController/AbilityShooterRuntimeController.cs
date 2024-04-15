@@ -32,6 +32,7 @@ namespace SpaceShip.Core
         private bool _isActive;
         private bool _upgradingApply;
         private IUpdateData[] _cacheUpdateData;
+        private bool delayRefresh;
 
         public bool Active
         {
@@ -39,9 +40,11 @@ namespace SpaceShip.Core
             set
             {
                 if (_isActive == value) return;
+                delayRefresh = false;
                 if (value && _isActive != true)
                 {
                     GetComponent<CharacterStatComponentAgent>()?.RaiseEndLife();
+                    delayRefresh = true;
                 }
 
                 _isActive = value;
@@ -56,6 +59,7 @@ namespace SpaceShip.Core
             {
                 gameObject.AddComponent<CharacterStatComponentAgent>();
             }
+
             _shotControllers = GetComponentsInChildren<UbhShotCtrl>().ToList();
             foreach (var shotCtrl in _shotControllers)
             {
@@ -73,7 +77,8 @@ namespace SpaceShip.Core
 
         public void RefreshShotControllerList()
         {
-            _shotControllers = GetComponentsInChildren<UbhShotCtrl>().ToList();
+            // _shotControllers = GetComponentsInChildren<UbhShotCtrl>().ToList();
+            Debug.Log($"Refresh Controller {_shotControllers.Count}");
             // Debug.Log($"Ability Refresh Controller {_shotControllers.Count}");
             foreach (var s in _shotControllers)
             {
@@ -117,6 +122,19 @@ namespace SpaceShip.Core
         public void Refresh()
         {
             StopAllCoroutines();
+            StartCoroutine(IERefresh());
+        }
+
+        private IEnumerator IERefresh()
+        {
+            if (delayRefresh)
+            {
+                for (int i = 0; i < 3; i++)
+                {
+                    yield return new WaitForEndOfFrame();
+                }
+            }
+
             SetOwner(_characterStatsOwner);
             if (!Active)
             {

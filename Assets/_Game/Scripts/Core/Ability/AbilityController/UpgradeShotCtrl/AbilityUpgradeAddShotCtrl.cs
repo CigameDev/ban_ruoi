@@ -10,7 +10,7 @@ namespace SpaceShip.Core
 	public class AbilityUpgradeAddShotCtrl : AbilityUpgradeController<AbilityUpgradeAddShotCtrl>
 	{
 		public GameObject prefabShooter;
-		private List<UbhShotCtrl> _ubhShotCtrls;
+		private UbhShotCtrl _ubhShotCtrl;
 		private GameObject _newShooter;
 
 		public override void Init(AbilityShooterRuntimeController abilityShooterRuntimeController)
@@ -23,15 +23,15 @@ namespace SpaceShip.Core
 				prefabShooter.SetActive(false);
 			}
 			_newShooter = Object.Instantiate(prefabShooter, _abilityRuntimeCtrl.transform);
-			_ubhShotCtrls = _newShooter.GetComponents<UbhShotCtrl>().ToList();
-			foreach (var s in _ubhShotCtrls)
-			{
-				if (s._StartOnAwake)
+			_ubhShotCtrl = _newShooter.GetComponent<UbhShotCtrl>();
+			// foreach (var s in )
+			// {
+				if (_ubhShotCtrl._StartOnAwake)
 				{
-					s._StartOnAwake = false;
+					_ubhShotCtrl._StartOnAwake = false;
 					Debug.LogWarning("Ability Add ShotCtrl should not start on awake");
 				}
-			}
+			// }
 
 			if (originPrefabState)
 			{
@@ -47,16 +47,20 @@ namespace SpaceShip.Core
 			// {
 			//     _abilityRuntimeCtrl.RegisterShotCtrl(s);
 			// }
-			_abilityRuntimeCtrl.RefreshShotControllerList();
+			// _abilityRuntimeCtrl.RefreshShotControllerList();
+			_abilityRuntimeCtrl.RegisterShotCtrl(_ubhShotCtrl);
 		}
 
 		protected override void DoDownGrade()
 		{
-			for (int i = _ubhShotCtrls.Count - 1; i >= 0; i--)
-			{
-				_ubhShotCtrls[i].gameObject.SetActive(false);
-				_abilityRuntimeCtrl.UnRegisterShotCtrl(_ubhShotCtrls[i]);
-			}
+			_ubhShotCtrl.StopShotRoutine();
+			_ubhShotCtrl.gameObject.SetActive(false);
+			_abilityRuntimeCtrl.UnRegisterShotCtrl(_ubhShotCtrl);
+			// for (int i = _ubhShotCtrls.Count - 1; i >= 0; i--)
+			// {
+			// 	_ubhShotCtrls[i].gameObject.SetActive(false);
+			// 	_abilityRuntimeCtrl.UnRegisterShotCtrl(_ubhShotCtrls[i]);
+			// }
 		}
 
 		public override IAbilityUpgradeController Clone()

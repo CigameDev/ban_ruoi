@@ -1,7 +1,9 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using MoreMountains.Feedbacks;
 using Sirenix.OdinInspector;
 using Sirenix.Utilities;
 #if UNITY_EDITOR
@@ -16,21 +18,25 @@ namespace LoogLib.Utils
 	public class CopyComponentValues : MonoBehaviour
 	{
 	#if UNITY_EDITOR
-	    [System.Flags]
 	    public enum CopyMode
 	    {
 	        ComponentValues,
 	        ComponentValuesJson,
-	        Components
+	        Components,
+	        ComponentsValueReflect
 	    }
 	
 	    public CopyMode mode = CopyMode.Components;
 	
 	    #region ComponentValues
-	
-	    [ShowIf("@mode", CopyMode.ComponentValues | CopyMode.ComponentValuesJson)]
+
+	    public bool ShowFromTo =>  mode == CopyMode.ComponentValues 
+	                               || mode == CopyMode.ComponentValuesJson
+	                               || mode == CopyMode.ComponentsValueReflect
+	                               ;
+	    [ShowIf("@ShowFromTo")]
 	    public Component from;
-	    [ShowIf("@mode", CopyMode.ComponentValues | CopyMode.ComponentValuesJson)]
+	    [ShowIf("@ShowFromTo")]
 	    public Component to;
 	
 	    private void PerformCopyComponentValues()
@@ -56,6 +62,18 @@ namespace LoogLib.Utils
 			    Debug.LogError($"empty input");
 		    }
 	    }
+	    
+	    private void PerformCopyComponentReflect()
+	    {
+		    if (from != null && to != null)
+		    {
+			    CopyReflect(from, to);
+		    }
+		    else
+		    {
+			    Debug.LogError($"empty input");
+		    }
+	    }
 	
 	    private void CopyComponent(Component fromC, Component toC)
 	    {
@@ -74,7 +92,24 @@ namespace LoogLib.Utils
 		    EditorJsonUtility.FromJsonOverwrite(EditorJsonUtility.ToJson(fromC), toC);
 		    // EditorUtility.CopySerialized(fromC, toC);
 	    }
-	
+
+
+	    private void CopyReflect(Component fromC, Component toC)
+	    {
+		    FieldInfo[] sourceFields = fromC.GetType().GetFields(BindingFlags.Public | BindingFlags.Instance);
+		    FieldInfo[] targetFields = toC.GetType().GetFields(BindingFlags.Public | BindingFlags.Instance);
+
+		    foreach (var sourceField in sourceFields)
+		    {
+			    foreach (var targetField in targetFields)
+			    {
+				    if (sourceField.Name == targetField.Name && sourceField.FieldType == targetField.FieldType)
+				    {
+					    targetField.SetValue(toC, sourceField.GetValue(fromC));
+				    }
+			    }
+		    }
+	    }
 	
 	    #endregion
 	
@@ -292,6 +327,9 @@ namespace LoogLib.Utils
 		            break;
 	            case CopyMode.Components:
 	                PerformCopyComponents();
+	                break;
+	            case CopyMode.ComponentsValueReflect:
+		            PerformCopyComponentReflect();
 	                break;
 	            default: break;
 	        }
@@ -632,7 +670,92 @@ namespace LoogLib.Utils
 	
 	
 	#endif
-	
+
+
+		[BoxGroup("Find References")]
+		public Transform startSearch;
+		[BoxGroup("Find References")]
+		public Component targetSearch;
+		
+		[BoxGroup("Find References")]
+		[Button]
+		private void DoCheckReferencesInChild()
+		{
+			CheckReferencesInChild(startSearch, targetSearch);
+		}
+		void CheckReferencesInChild(Transform parent, Component target)
+		{
+			for (int i = 0; i < parent.childCount; i++)
+			{
+				var child = parent.GetChild(i);
+				Component[] components = child.GetComponents<Component>();
+				foreach (Component component in components)
+				{
+					checkedObjects.Clear(); // Clear the list before each distinct component to avoid false positive
+					CheckFields(component, target, component.gameObject.name); 
+				}
+
+				// Recursively check children
+				if (child.childCount > 0)
+				{
+					CheckReferencesInChild(child, target);
+				}
+			}
+		}
+		private HashSet<object> checkedObjects = new HashSet<object>(); // Use a HashSet to keep track of checked objects
+		void CheckFields(object obj, Component target, string gameObjectName)
+		{
+			// If this object has already been checked, skip it
+			if (checkedObjects.Contains(obj)) return;
+
+			Debug.Log($"Check Object {obj.GetType().Name}");
+			checkedObjects.Add(obj); // Add current object to checked objects
+			Type type = obj.GetType();
+			while (type != null)
+			{
+
+				FieldInfo[] fields = type.GetFields(BindingFlags.Public | BindingFlags.NonPublic |
+				                                    BindingFlags.Instance | BindingFlags.DeclaredOnly);
+				foreach (FieldInfo field in fields)
+				{
+					object fieldValue = field.GetValue(obj);
+					if (fieldValue != null)
+					{
+						if (field.FieldType.IsGenericType && fieldValue is IEnumerable enumerable)
+						{
+							foreach (var nestedObj in enumerable)
+							{
+								if (nestedObj != null) CheckFields(nestedObj, target, gameObjectName);
+							}
+						}
+						else if (!field.FieldType.IsPrimitive && field.FieldType != typeof(string))
+						{
+							// Check nested fields
+							CheckFields(fieldValue, target, gameObjectName);
+						}
+						else if (field.FieldType == target.GetType())
+						{
+							Component objectFieldValue = (Component)field.GetValue(fieldValue);
+							if (objectFieldValue == target)
+							{
+								Debug.Log(
+									$"Found reference to the target component in {obj} within object {gameObjectName}");
+							}
+						}
+					}
+				}
+				// Move to the base class
+				type = type.BaseType;
+			}
+		}
+
+		public MMF_Player mmfPlayer;
+		[Button]
+		private void DoTest()
+		{
+			mmfPlayer.FeedbacksList[0].Play(transform.position);
+		}
+
 	}
 	
 }
