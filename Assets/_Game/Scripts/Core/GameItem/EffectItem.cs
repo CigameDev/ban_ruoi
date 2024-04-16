@@ -24,7 +24,7 @@ namespace SpaceShip.Core
     public interface IEffectController
     {
         public void InitEffect(ReceiveEffect receiveEffect, EffectItem effectItem);
-        public bool DoStack(EffectInstance effectInstance);
+        public bool DoStack(EffectInstance effectInstance, CharacterStatComponent source, CharacterStatComponent target);
         public IEffectController Clone();
 
         public void ApplyEffectBehaviour(CharacterStatComponent source, CharacterStatComponent target);
@@ -62,7 +62,7 @@ namespace SpaceShip.Core
             // if(effectItem.)
         }
 
-        public abstract bool DoStack(EffectInstance effectInstance);
+        public abstract bool DoStack(EffectInstance effectInstance, CharacterStatComponent source, CharacterStatComponent target);
 
         public virtual IEffectController Clone()
         {
@@ -93,7 +93,7 @@ namespace SpaceShip.Core
     {
         public StatType targetStats;
 
-        public override bool DoStack(EffectInstance effectInstance)
+        public override bool DoStack(EffectInstance effectInstance, CharacterStatComponent source, CharacterStatComponent target)
         {
             return false;
         }
@@ -110,13 +110,16 @@ namespace SpaceShip.Core
         public List<StatModifier> statModifiers;
         public GameObject damageOverTimePrefab;
         public IDamageEffectBehaviour damageEffectBehaviour;
-
-        public override bool DoStack(EffectInstance effectInstance)
+        public override bool DoStack(EffectInstance effectInstance, CharacterStatComponent source, CharacterStatComponent target)
         {
             var eff = (EffectDamageOverTime)effectInstance.effectController;
             if (eff.channel == channel)
             {
-                return true;
+                if (damageEffectBehaviour != null)
+                {
+                    damageEffectBehaviour.ResetCD(this, source, target);
+                    return true;
+                }
             }
 
             return false;
@@ -160,7 +163,7 @@ namespace SpaceShip.Core
         public UbhShotCtrl rocketShotCtrl;
         public bool hasRocket;
 
-        public override bool DoStack(EffectInstance effectInstance)
+        public override bool DoStack(EffectInstance effectInstance, CharacterStatComponent source, CharacterStatComponent target)
         {
             return false;
         }
@@ -178,7 +181,7 @@ namespace SpaceShip.Core
         public DropItemConfig dropItemConfig;
         [ValueDropdown("GetAllAbilities")] public int abilityId;
 
-        public override bool DoStack(EffectInstance effectInstance)
+        public override bool DoStack(EffectInstance effectInstance, CharacterStatComponent source, CharacterStatComponent target)
         {
             var eff = (EffectDropItem)effectInstance.effectController;
             if (eff.channel == channel)
@@ -278,7 +281,7 @@ namespace SpaceShip.Core
             }
         }
 
-        public override bool DoStack(EffectInstance effectInstance)
+        public override bool DoStack(EffectInstance effectInstance, CharacterStatComponent source, CharacterStatComponent target)
         {
             level++;
             return true;
@@ -320,7 +323,7 @@ namespace SpaceShip.Core
             }
         }
 
-        public override bool DoStack(EffectInstance effectInstance)
+        public override bool DoStack(EffectInstance effectInstance, CharacterStatComponent source, CharacterStatComponent target)
         {
             return false;
         }
@@ -373,7 +376,7 @@ namespace SpaceShip.Core
         }
 
 
-        public override bool DoStack(EffectInstance effectInstance)
+        public override bool DoStack(EffectInstance effectInstance, CharacterStatComponent source, CharacterStatComponent target)
         {
             return false;
         }
@@ -413,7 +416,7 @@ namespace SpaceShip.Core
         }
 
 
-        public override bool DoStack(EffectInstance effectInstance)
+        public override bool DoStack(EffectInstance effectInstance, CharacterStatComponent source, CharacterStatComponent target)
         {
             return false;
         }

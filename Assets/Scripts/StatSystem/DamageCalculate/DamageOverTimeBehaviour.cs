@@ -22,6 +22,7 @@ public class DamageOverTimeBehaviour : MonoBehaviour, IDamageEffectBehaviour
         ApplyVfx(target);
         var characterStats = target;
         var healthManager = target.GetComponent<HealthManager>();
+        if(healthManager==null) yield break;
         var dotStatModifier = effect.statModifiers.Find(s => s.statType == StatType.damageOverTime);
         if (dotStatModifier == null)
         {

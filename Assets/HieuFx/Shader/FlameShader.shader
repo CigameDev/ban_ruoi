@@ -16,6 +16,8 @@ Shader "HieuFx/FlameShader"
         _FadeNear ("Fade Amount", Range(0, 1)) = 1
         [Space(10)]
         _Edge ("Edge", Range(0,1)) = 0
+        [Toggle] _EdgeColorUse ("Use edge color", float) = 0
+        [HDR]_EdgeCol ("Edge Color", color) = (1, 1, 1, 1)
     }
     SubShader
     {
@@ -34,6 +36,8 @@ Shader "HieuFx/FlameShader"
             #include "UnityCG.cginc"
             #pragma shader_feature _SOFTPARTICLE_ON
             #pragma shader_feature _USENOISE_ON
+            #pragma shader_feature _EDGECOLORUSE_ON
+
 
 
             struct appdata
@@ -58,6 +62,7 @@ Shader "HieuFx/FlameShader"
             float4 _MainTex_ST, _Noise_ST;
             sampler2D _CameraDepthTexture;
             float _FadeNear, _Edge;
+            float4 _EdgeCol;
 
             v2f vert (appdata v)
             {
@@ -79,7 +84,9 @@ Shader "HieuFx/FlameShader"
                 float sceneDepth = LinearEyeDepth(SAMPLE_DEPTH_TEXTURE(_CameraDepthTexture, screenPosUV));
                 float fade =  saturate(sceneDepth - _FadeNear - i.screenPos.w);
 
-                fixed4 col = tex2D(_MainTex, i.uv) * i.color;
+                fixed4 col = tex2D(_MainTex, i.uv);
+                col.rgb *= i.color.rgb;
+
                 fixed4 noise = tex2D(_Noise, i.uv_noise);
 
                 #if _USENOISE_ON
@@ -91,9 +98,13 @@ Shader "HieuFx/FlameShader"
                 #if _SOFTPARTICLE_ON
                 col.a *= fade;
                 #endif
+                //Edge color 
+                #if _EDGECOLORUSE_ON
+                col.rgb = lerp(col.rgb, _EdgeCol.rgb, 1 - noise.a);
+                #endif
 
-                // col.a *= ;
-
+                noise.a *= i.color.a;
+                
                 return col * noise.a;
             }
             ENDCG
