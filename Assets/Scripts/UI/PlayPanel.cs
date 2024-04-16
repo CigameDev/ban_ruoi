@@ -13,7 +13,7 @@ using SpaceShip.Data;
 using System.Data.Common;
 using ScriptableObjectArchitecture;
 
-public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventListener<LevelUpValue>
+public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventListener<LevelUpValue>,MMEventListener<AddExpEvent>
 {
     [SerializeField] Slider sliderExp;
     [SerializeField] TMP_Text levelText;
@@ -106,6 +106,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
 
         MMEventManager.AddListener<DropCoinValue>(this);
         MMEventManager.AddListener<LevelUpValue>(this);
+        MMEventManager.AddListener<AddExpEvent>(this);
         txtGold.text = _goldValue.ToString();
 
 
@@ -125,6 +126,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
 
         MMEventManager.RemoveListener<DropCoinValue>(this);
         MMEventManager.RemoveListener<LevelUpValue>(this);
+        MMEventManager.RemoveListener<AddExpEvent>(this);
     }
 
     private void OnDestroy()
@@ -173,6 +175,27 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         //UIManager.Instance.ShowWinPanel();
         UIManager.Instance.SetPlayerControll(false);
     }
+
+    public void AddExp(float amount)
+    {
+        bool levelUp = amount + remainExp >= 1000;
+        curExp += amount;
+        var time = (int)Math.Floor((amount + remainExp) / 1000);
+        remainExp = ( amount + remainExp) % 1000;
+        if (levelUp)
+        {
+            GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.SelectingAbility);
+            sliderExp.DOValue(1, expIncreaseTime).SetLoops(time - 1 > -1 ? time - 1 : 0).OnComplete(() =>
+            {
+                TweenRemain(true);
+            });
+        }
+        else
+        {
+            TweenRemain(false);
+        }
+    }
+
     private void OnWaveEnd(IMessage mes)
     {
 
@@ -218,9 +241,19 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         //}
 
         //Debug.Log($"update exp {waveIndex} {remainExp} {expConfig.wave} {expConfig.expReward}");
-        if (expConfig != null && expConfig.expReward * Manager.Instance.rateExp + remainExp >= 1000)
+        bool isGameOver = expConfig == null;
+        if (isGameOver)
         {
-            lastWaveIndex = waveIndex;
+            UIManager.Instance.OnGameOver();
+        }
+        else
+        {
+            float expAdd = expConfig.expReward * Manager.Instance.rateExp;
+            AddExp(expAdd);
+        }
+        /*if (expConfig != null && expConfig.expReward * Manager.Instance.rateExp + remainExp >= 1000)
+        {
+            // lastWaveIndex = waveIndex;
             curExp += expConfig.expReward * Manager.Instance.rateExp;
             remainExp = (expConfig.expReward * Manager.Instance.rateExp + remainExp) % 1000;
             var time = (int)Math.Floor((expConfig.expReward * Manager.Instance.rateExp + remainExp) / 1000);
@@ -239,8 +272,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
             //}
         } else
         {
-            UIManager.Instance.OnGameOver();
-        }
+        }*/
         Manager.Instance.saveData.exp = curExp;
         Manager.Instance.saveData.level = level;
         Manager.Instance.saveData.expRemain = remainExp;
@@ -266,6 +298,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         if (remainExp == 0)
         {
             //VfxManager.instance.SpawnPowerUpVfx(PlaneController.Instance.GetPlanePosition());
+            
             StartCoroutine(WaitShowCardPanel());
             UIManager.Instance.SetPlayerControll(false);
         }
@@ -289,6 +322,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
                     return;
                 }
                 //VfxManager.instance.SpawnPowerUpVfx(PlaneController.Instance.GetPlanePosition());
+                
                 StartCoroutine(WaitShowCardPanel());
                 UIManager.Instance.SetPlayerControll(false);
             });
@@ -343,4 +377,16 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
     {
         Manager.Instance.levelUpNumb = eventType.levelUpNumb;
     }
+
+    public void OnMMEvent(AddExpEvent addExpEventType)
+    {
+       AddExp(addExpEventType.amount);
+    }
+}
+
+
+[System.Serializable]
+public class AddExpEvent
+{
+    public float amount;
 }

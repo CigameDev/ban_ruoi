@@ -2,6 +2,8 @@ using Sirenix.OdinInspector;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using com.ootii.Messages;
+using MEC;
 using MoreMountains.Feedbacks;
 using MoreMountains.Tools;
 using UnityEditor;
@@ -17,14 +19,18 @@ namespace SpaceShip.Core
         public bool autoStop;
         [ShowIf("autoStop")] public float durationExists;
         public ItemDropType dropType;
-        [BoxGroup("Effect Config")]
-        [SerializeReference] public IEffectController effectController;
+
+        [BoxGroup("Effect Config")] [SerializeReference]
+        public IEffectController effectController;
     }
 
     public interface IEffectController
     {
         public void InitEffect(ReceiveEffect receiveEffect, EffectItem effectItem);
-        public bool DoStack(EffectInstance effectInstance, CharacterStatComponent source, CharacterStatComponent target);
+
+        public bool DoStack(EffectInstance effectInstance, CharacterStatComponent source,
+            CharacterStatComponent target);
+
         public IEffectController Clone();
 
         public void ApplyEffectBehaviour(CharacterStatComponent source, CharacterStatComponent target);
@@ -39,16 +45,18 @@ namespace SpaceShip.Core
         protected EffectItem _effectItem;
         protected ReceiveEffect _receiveEffect;
 
-        [FoldoutGroup("Feedback",false)]
-        [SerializeReference] public MMF_Feedback feedback;
+        [FoldoutGroup("Feedback", false)] [SerializeReference]
+        public MMF_Feedback feedback;
+
         protected GameObject effectFeedback;
 
         protected MMF_Player _fbEffect;
+
         public virtual void InitEffect(ReceiveEffect receiveEffect, EffectItem effectItem)
         {
             _effectItem = effectItem;
             _receiveEffect = receiveEffect;
-            
+
             if (feedback != null)
             {
                 GameObject newGO = new GameObject(GetType().Name);
@@ -62,7 +70,8 @@ namespace SpaceShip.Core
             // if(effectItem.)
         }
 
-        public abstract bool DoStack(EffectInstance effectInstance, CharacterStatComponent source, CharacterStatComponent target);
+        public abstract bool DoStack(EffectInstance effectInstance, CharacterStatComponent source,
+            CharacterStatComponent target);
 
         public virtual IEffectController Clone()
         {
@@ -93,7 +102,8 @@ namespace SpaceShip.Core
     {
         public StatType targetStats;
 
-        public override bool DoStack(EffectInstance effectInstance, CharacterStatComponent source, CharacterStatComponent target)
+        public override bool DoStack(EffectInstance effectInstance, CharacterStatComponent source,
+            CharacterStatComponent target)
         {
             return false;
         }
@@ -110,7 +120,9 @@ namespace SpaceShip.Core
         public List<StatModifier> statModifiers;
         public GameObject damageOverTimePrefab;
         public IDamageEffectBehaviour damageEffectBehaviour;
-        public override bool DoStack(EffectInstance effectInstance, CharacterStatComponent source, CharacterStatComponent target)
+
+        public override bool DoStack(EffectInstance effectInstance, CharacterStatComponent source,
+            CharacterStatComponent target)
         {
             var eff = (EffectDamageOverTime)effectInstance.effectController;
             if (eff.channel == channel)
@@ -163,7 +175,8 @@ namespace SpaceShip.Core
         public UbhShotCtrl rocketShotCtrl;
         public bool hasRocket;
 
-        public override bool DoStack(EffectInstance effectInstance, CharacterStatComponent source, CharacterStatComponent target)
+        public override bool DoStack(EffectInstance effectInstance, CharacterStatComponent source,
+            CharacterStatComponent target)
         {
             return false;
         }
@@ -181,7 +194,8 @@ namespace SpaceShip.Core
         public DropItemConfig dropItemConfig;
         [ValueDropdown("GetAllAbilities")] public int abilityId;
 
-        public override bool DoStack(EffectInstance effectInstance, CharacterStatComponent source, CharacterStatComponent target)
+        public override bool DoStack(EffectInstance effectInstance, CharacterStatComponent source,
+            CharacterStatComponent target)
         {
             var eff = (EffectDropItem)effectInstance.effectController;
             if (eff.channel == channel)
@@ -239,9 +253,10 @@ namespace SpaceShip.Core
         }
 #endif
     }
+
     public enum ItemDropType
     {
-        None =0,
+        None = 0,
         Gold,
         MiniHP,
         MinorHP,
@@ -281,7 +296,8 @@ namespace SpaceShip.Core
             }
         }
 
-        public override bool DoStack(EffectInstance effectInstance, CharacterStatComponent source, CharacterStatComponent target)
+        public override bool DoStack(EffectInstance effectInstance, CharacterStatComponent source,
+            CharacterStatComponent target)
         {
             level++;
             return true;
@@ -295,7 +311,7 @@ namespace SpaceShip.Core
             return clone;
         }
     }
-    
+
     [System.Serializable]
     public class EffectHeal : EffectController<EffectHeal>
     {
@@ -304,7 +320,6 @@ namespace SpaceShip.Core
         public override void InitEffect(ReceiveEffect receiveEffect, EffectItem effectItem)
         {
             base.InitEffect(receiveEffect, effectItem);
-
         }
 
         public override void OnDisabled()
@@ -323,7 +338,8 @@ namespace SpaceShip.Core
             }
         }
 
-        public override bool DoStack(EffectInstance effectInstance, CharacterStatComponent source, CharacterStatComponent target)
+        public override bool DoStack(EffectInstance effectInstance, CharacterStatComponent source,
+            CharacterStatComponent target)
         {
             return false;
         }
@@ -335,7 +351,7 @@ namespace SpaceShip.Core
             return clone;
         }
     }
-    
+
     [System.Serializable]
     public class EffectAddStats : EffectController<EffectAddStats>
     {
@@ -360,7 +376,7 @@ namespace SpaceShip.Core
             target.AddBuff(statsApply);
             if (duration > 0)
             {
-                target.StartCoroutine(CorouRemoveBuff(duration,target, statsApply));
+                target.StartCoroutine(CorouRemoveBuff(duration, target, statsApply));
             }
 
             if (_fbEffect != null)
@@ -376,7 +392,8 @@ namespace SpaceShip.Core
         }
 
 
-        public override bool DoStack(EffectInstance effectInstance, CharacterStatComponent source, CharacterStatComponent target)
+        public override bool DoStack(EffectInstance effectInstance, CharacterStatComponent source,
+            CharacterStatComponent target)
         {
             return false;
         }
@@ -384,16 +401,15 @@ namespace SpaceShip.Core
         public override IEffectController Clone()
         {
             var clone = (EffectAddStats)base.Clone();
-            clone.statModifier = statModifier.Select(x=> x.Clone()).ToList();
+            clone.statModifier = statModifier.Select(x => x.Clone()).ToList();
             clone.duration = duration;
             return clone;
         }
     }
-    
-     [System.Serializable]
+
+    [System.Serializable]
     public class EffectUpgradeBasicBullet : EffectController<EffectUpgradeBasicBullet>
     {
-
         public override void InitEffect(ReceiveEffect receiveEffect, EffectItem effectItem)
         {
             base.InitEffect(receiveEffect, effectItem);
@@ -416,7 +432,8 @@ namespace SpaceShip.Core
         }
 
 
-        public override bool DoStack(EffectInstance effectInstance, CharacterStatComponent source, CharacterStatComponent target)
+        public override bool DoStack(EffectInstance effectInstance, CharacterStatComponent source,
+            CharacterStatComponent target)
         {
             return false;
         }
@@ -424,6 +441,52 @@ namespace SpaceShip.Core
         public override IEffectController Clone()
         {
             var clone = (EffectUpgradeBasicBullet)base.Clone();
+            return clone;
+        }
+    }
+
+    [System.Serializable]
+    public class EffectAddExp : EffectController<EffectAddExp>
+    {
+        public float amountExp;
+        public override void InitEffect(ReceiveEffect receiveEffect, EffectItem effectItem)
+        {
+            base.InitEffect(receiveEffect, effectItem);
+        }
+
+        public override void OnDisabled()
+        {
+            base.OnDisabled();
+        }
+
+
+        public override void ApplyEffectBehaviour(CharacterStatComponent source, CharacterStatComponent target)
+        {
+            base.ApplyEffectBehaviour(source, target);
+            
+            MessageDispatcher.SendMessage(this, EventsMessages.SHOW_EXP_SLIDER, true, 0f);
+            
+            MMEventManager.TriggerEvent(new AddExpEvent()
+            {
+                amount = amountExp
+            });
+            if (_fbEffect != null)
+            {
+                _fbEffect.PlayFeedbacks();
+            }
+        }
+
+
+        public override bool DoStack(EffectInstance effectInstance, CharacterStatComponent source,
+            CharacterStatComponent target)
+        {
+            return false;
+        }
+
+        public override IEffectController Clone()
+        {
+            var clone = (EffectAddExp)base.Clone();
+            clone.amountExp = amountExp;
             return clone;
         }
     }
