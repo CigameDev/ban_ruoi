@@ -15,6 +15,7 @@ using SpaceShip.UI;
 [RequireComponent(typeof(CanvasGroup))]
 public class CardItem : MonoBehaviour
 {
+    [SerializeField] Image iconCard;
     [SerializeField] Image abilityIcon;
     [SerializeField] Image bgImage;
     [SerializeField] TMP_Text abilityName;
@@ -217,6 +218,7 @@ public class CardItem : MonoBehaviour
         HideBtnSelect();
 
         //selectImage.SetActive(true);
+        imageTienHoa.SetActive(false);
         ShowImageSelect(true);
         if (Manager.Instance.IsSkipSecondABi)
         {
@@ -429,6 +431,13 @@ public class CardItem : MonoBehaviour
     public void UpdateBGTitleName(Sprite sprite)
     {
         titleNameImage.sprite = sprite;
+    }
+   
+    public void UpdateIconCard(Sprite sprite)
+    {
+        if (iconCard == null || sprite == null) return;
+        iconCard.sprite = sprite;
+        iconCard.SetNativeSize();
     }
     public void UpdateBGIcon(Sprite sprite)
     {

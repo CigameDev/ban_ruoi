@@ -103,7 +103,7 @@ public class VfxManager : MonoBehaviour
             return;
         }
         var vfx = receiAbiVfx.Spawn(tf);
-        vfx.transform.localPosition = Vector3.zero;
+        vfx.transform.localPosition = new Vector2(0, 0.5f);
     }
 
     public void SpawnWeldingVfx(Vector3 pos)

@@ -60,6 +60,7 @@ public class CardPanel : PopupBase
     private List<SelectedAbilityItem> listSelectedAbilities = new();
 
     [SerializeField] private Sprite titleNamePassive, titleNameAttack, titleNameSupreme,bgNormal,bgSupreme;
+    [SerializeField] private Sprite iconCardAtk, iconCardPassive, iconCardSupreme;
 
     [SerializeField] private Sprite bgIconAttack, bgIconPassive, bgIconSupreme;
 
@@ -318,16 +319,21 @@ public class CardPanel : PopupBase
                 if(isAbiSupreme)
                 {
                     cardItems[i].UpdateBGIcon(bgIconSupreme);
+                    cardItems[i].UpdateIconCard(iconCardSupreme);
                 }
                 else
                 {
                     cardItems[i].UpdateBGIcon(bgIconAttack);
+                    cardItems[i].UpdateIconCard(iconCardAtk);
+
                 }
             }
             else if (threeAbi[i].abilityTag == AbilityTags.Passive)
             {
                 cardItems[i].UpdateBGTitleName(titleNamePassive);
                 cardItems[i].UpdateBGIcon(bgIconPassive);
+                cardItems[i].UpdateIconCard(iconCardPassive);
+
                 //Update Atk duoc ho tro o day,show ra 
                 cardItems[i].ShowIconAtkGroup(true);
                 int count = threeAbi[i].passiveMatchingWithAttackIds.Length;
