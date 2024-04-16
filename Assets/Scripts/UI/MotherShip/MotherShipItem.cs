@@ -23,7 +23,7 @@ public class MotherShipItem : MonoBehaviour
     {
         motherShipPanel = GetComponentInParent<MotherShipPanel>();
 
-        btnSelect = GetComponentInChildren<Button>();
+        btnSelect = GetComponent<Button>();
 
     }
 

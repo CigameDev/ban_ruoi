@@ -548,7 +548,7 @@ public class GenEnemy : MonoBehaviour
 		int num = UnityEngine.Random.Range(0, atkParterns.Count);
 		var partern = atkParterns[num];
 		var countdown = UnityEngine.Random.Range(partern.cdMin, partern.cdMax);
-		yield return new WaitForSeconds(countdown);
+		
 		if (listEnemies.Count <= 0) yield break;
 		var numAtk = UnityEngine.Random.Range(partern.numAttackMin, partern.numAttackMax);
         
@@ -565,10 +565,10 @@ public class GenEnemy : MonoBehaviour
 
 		for (var i = 0; i < listEnemies.Count; i++)
 		{
-		//	var rand = enemyRandom.Next(0, listEnemies.Count);
+			var rand = enemyRandom.Next(0, listEnemies.Count);
 			if (listEnemies.Count > 0)
 			{
-				var enemy = listEnemies[i];
+				var enemy = listEnemies[rand];
 				if (enemy.checkCurState == EnemyStates.Atk || enemy.checkCurState == EnemyStates.Frozen) continue;
 				if (enemy._path.enemyType != EnemyType.Swarm) continue;
 				listEnemyAttack.Add(enemy);
@@ -580,9 +580,11 @@ public class GenEnemy : MonoBehaviour
 		}
 		foreach(var enemy in listEnemyAttack)
         {
-			yield return new WaitForSeconds(UnityEngine.Random.Range(0f, 0.15f));
+			Debug.LogError("attack in" + Time.timeSinceLevelLoad);
 			enemy.Attack(partern);
+			yield return new WaitForSeconds(UnityEngine.Random.Range(0.4f, 0.6f));
 		}
+		yield return new WaitForSeconds(countdown);
 		StopCoroutine(StartAttack());
         StartCoroutine(StartAttack());
     }
@@ -695,7 +697,6 @@ public class GenEnemy : MonoBehaviour
 
 					i++;
 					_reinforcement -= 1;
-					Debug.Log($"_reinforcement {_reinforcement}");
 					if (_reinforcement <= 0) yield break;
 					yield return 0;
 					//if (i == _reinforcement) break;

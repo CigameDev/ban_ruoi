@@ -53,6 +53,7 @@ public class CardItem : MonoBehaviour
     public int upgradeIndex;
 
     private Coroutine coroutine;
+    private bool canClick = true;
    
     private void Awake()
     {
@@ -63,6 +64,7 @@ public class CardItem : MonoBehaviour
     private void OnEnable()
     {
         btnSelect.gameObject.SetActive(true);
+        canClick = true;
         ShowImageSelect(false);
         ShowAdsImage(false);
 
@@ -196,11 +198,16 @@ public class CardItem : MonoBehaviour
     public void HideBtnSelect()
     {
         //btnSelect.interactable = false;
+
         btnSelect.gameObject.SetActive(false);
+        //ShowImageSelect(false);
+        //canClick = false;
+
     }    
     public bool IsEnableBtnSelect()
     {
         return btnSelect.gameObject.activeInHierarchy;
+        //return selectImage.gameObject.activeInHierarchy;
     }    
     private Vector3 _position = Vector3.zero;
     private void ReceiveReward()
@@ -209,7 +216,8 @@ public class CardItem : MonoBehaviour
         cardPanel.ShowRerollBtn(false);
         HideBtnSelect();
 
-        selectImage.SetActive(true);
+        //selectImage.SetActive(true);
+        ShowImageSelect(true);
         if (Manager.Instance.IsSkipSecondABi)
         {
             cardPanel.HideAllButtonSelect();
