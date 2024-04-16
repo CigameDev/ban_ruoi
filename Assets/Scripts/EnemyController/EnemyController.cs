@@ -1071,6 +1071,8 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
         }
 	}
 
+	public UnityEvent StartCharge;
+	public UnityEvent EndCharge;
 	private void AttackCharge(AttackPartern partern)
     {
 		//Debug.Log("Charge");
@@ -1079,15 +1081,17 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 			doPathTween.Kill();
 		}
 		var chargeTime = partern.chargeTime > 0 ? partern.chargeTime : 1f;
+		StartCharge?.Invoke();
 		//if (speedMultiplier > 0) chargeTime *= (1 / speedMultiplier);
 		// logic reduce dmg luc charge
-		UpdateReduceDamage(0.6f);
-		var tweenCharge = base.transform.DOMove(new Vector3(transform.position.x, transform.position.y - Camera.main.orthographicSize*1.5f, 0), chargeTime).SetEase(Ease.InQuint);
+		UpdateReduceDamage(0.7f);
+		var tweenCharge = base.transform.DOMove(new Vector3(transform.position.x, transform.position.y - Camera.main.orthographicSize*1.5f, 0), chargeTime).SetEase(Ease.InCubic);
 		tweenCharge.OnComplete(()=>OnChargeComplete(partern));
     }
 
 	private void OnChargeComplete(AttackPartern partern)
     {
+		EndCharge?.Invoke();
 		//Debug.Log("OnComplete1");
 		var returnTime = partern.returnTime > 0 ? partern.returnTime : 1f;
 		//if (speedMultiplier > 0) returnTime *= (1 / speedMultiplier);
@@ -1117,10 +1121,12 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 		//if (speedMultiplier > 0) returnTime *= (1 / speedMultiplier);
 		var targetPos = PlaneController.Instance != null && PlaneController.Instance.gameObject.activeInHierarchy ? PlaneController.Instance.transform.position : new Vector3(0, -3.5f, 0);
 		var randomCrashPosX = new System.Random();
-		var tweenCrash = base.transform.DOMove(targetPos, chargeTime).SetEase(Ease.InQuint).SetSpeedBased(true);
-		UpdateReduceDamage(0.6f);
+		var tweenCrash = base.transform.DOMove(targetPos, chargeTime).SetEase(Ease.InCubic).SetSpeedBased(true);
+		StartCharge?.Invoke();
+		UpdateReduceDamage(0.7f);
 		tweenCrash.OnComplete(() => { 
 			isAttaking = false;
+			EndCharge?.Invoke();
 			Vector3 returnPos = Vector3.zero;
 			if (_pathData.isLoop)
 			{
@@ -1203,7 +1209,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 
 	private void EnemyIdle()
     {
-		StartCoroutine(DelayRemoveReduceDamage(1f));
+		StartCoroutine(DelayRemoveReduceDamage(0.75f));
 		ChangeState(idleState);
 		localPosOrigin = transform.localPosition;
 		base.transform.DOLocalRotate(new Vector3(0, 0, 0), 0);

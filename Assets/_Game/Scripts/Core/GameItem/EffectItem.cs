@@ -390,7 +390,6 @@ namespace SpaceShip.Core
      [System.Serializable]
     public class EffectUpgradeBasicBullet : EffectController<EffectUpgradeBasicBullet>
     {
-        public int abilityID;
 
         public override void InitEffect(ReceiveEffect receiveEffect, EffectItem effectItem)
         {
@@ -406,7 +405,7 @@ namespace SpaceShip.Core
         public override void ApplyEffectBehaviour(CharacterStatComponent source, CharacterStatComponent target)
         {
             base.ApplyEffectBehaviour(source, target);
-            Manager.Instance.PowerUpAtkPartern(abilityID);
+            Manager.Instance.PowerUpAtkPartern(1);
             if (_fbEffect != null)
             {
                 _fbEffect.PlayFeedbacks();
@@ -422,7 +421,6 @@ namespace SpaceShip.Core
         public override IEffectController Clone()
         {
             var clone = (EffectUpgradeBasicBullet)base.Clone();
-            clone.abilityID = abilityID;
             return clone;
         }
     }

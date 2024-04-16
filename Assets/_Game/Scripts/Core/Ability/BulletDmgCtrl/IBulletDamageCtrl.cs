@@ -34,6 +34,12 @@ namespace SpaceShip.Core
 		{
 			
 		}
+
+		public virtual IBulletDamageCtrl Clone()
+		{
+			var clone = new T();
+			return clone;
+		}
 	}
 	
 }

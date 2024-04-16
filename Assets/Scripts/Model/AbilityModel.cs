@@ -8,6 +8,7 @@ using SpaceShip.Core;
 using ScriptableObjectArchitecture;
 using com.ootii.Messages;
 using JetBrains.Annotations;
+using UnityEngine.Serialization;
 
 public enum AbilityPiority
 {
@@ -328,6 +329,8 @@ public class ReDropCounter
 public interface IAbilityEffect
 {
     public void ActiveEffect(Manager manager);
+
+    public bool IsRecordAbilitySelect();
 }
 
 [System.Serializable]
@@ -352,6 +355,11 @@ public class ShieldEffect : IAbilityEffect
         Manager.Instance.timeCooldownShield = timeCoolDown * Manager.Instance.rateShield;
         Manager.Instance.timeActiveShield = timeActive;
     }
+
+    public bool IsRecordAbilitySelect()
+    {
+        return true;
+    }
 }
 
 
@@ -372,6 +380,11 @@ public class IncreaseEXPGainEffect : IAbilityEffect
             manager.rateExp += rateIncreaseSubsequent;
         }
     }
+
+    public bool IsRecordAbilitySelect()
+    {
+        return true;
+    }
 }
 
 [System.Serializable]
@@ -391,15 +404,26 @@ public class IncreaseGoldGainEffect : IAbilityEffect
             manager.rateGold += rateIncreaseSubsequent;
         }
     }
+
+    public bool IsRecordAbilitySelect()
+    {
+        return true;
+    }
 }
 
 [System.Serializable]
 public class AddEffectToPlayer : IAbilityEffect
 {
     public EffectItem effectItem;
+    public bool recordAbilitySelect;
     public void ActiveEffect(Manager manager)
     {
         PlaneController.Instance.GetComponent<ReceiveEffect>().ApplyEffect(effectItem,null);
+    }
+
+    public bool IsRecordAbilitySelect()
+    {
+        return recordAbilitySelect;
     }
 
     [Button]
