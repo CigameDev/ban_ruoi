@@ -8,7 +8,9 @@ public class DropItemRecover : MonoBehaviour, IDropItemBehaviour
     public void ApplyItem(EffectDropItem dropItem, CharacterStatComponent target)
     {
         
-        VfxManager.instance.SpawnReceiAbiVfx(PlaneController.Instance.transform.position );
+        //VfxManager.instance.SpawnReceiAbiVfx(PlaneController.Instance.transform.position );
+        VfxManager.instance.SpawnReceiAbiVfxTf(PlaneController.Instance.transform);
+
         string des = I2.Loc.LocalizationManager.GetTranslation("DropItem/MiniHP");
         UIManager.Instance.SpawnDropItemText(des);
 
