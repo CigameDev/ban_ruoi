@@ -15,6 +15,7 @@ MonoBehaviour:
   id: 6
   imageSprite: {fileID: 21300000, guid: 255444fcece9b4a46a3ae47e97aef6f4, type: 3}
   upgradeControllers:
+  - rid: 6133090427081064568
   - rid: 6567690352856924171
   abilityName: "C\u1EA7u n\u0103ng l\u01B0\u1EE3ng"
   nameCodeI2: Spririt flameEvoFinal
@@ -25,6 +26,19 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
+    - rid: 6133090427081064568
+      type: {class: AbilityUpgradeShotCtrlParam, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        priority: 3
+        conditionUpgrade:
+          rid: -2
+        valueModified:
+          priority: 0
+          value: 3
+          modifiedType: 2
+        targetParam: 0
+        applyShotCtrlDelayAllShot: 0
+        lstIndexShotApply: 
     - rid: 6567690352856924171
       type: {class: AbilityUpgradeChangeState, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
