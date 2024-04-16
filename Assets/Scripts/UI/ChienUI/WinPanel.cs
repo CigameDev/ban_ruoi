@@ -18,6 +18,7 @@ public class WinPanel : ViewBase
 {
     [SerializeField] Button continueButton;
     [SerializeField] TextMeshProUGUI levelText;
+    [SerializeField] TextMeshProUGUI chapterText;
     [SerializeField] Image fillImageLevel;
     [SerializeField] PlayerDataVariable playerDataVariable;
     [SerializeField] GameObject levelContainer;
@@ -43,7 +44,7 @@ public class WinPanel : ViewBase
             initialized = true;
             return;
         }
-        
+        SetChapterText();
         _saveData = Manager.Instance.saveData;
         MMEventManager.TriggerEvent(new ResultWinEvent(){
             stage = _saveData.mapId,
@@ -125,4 +126,8 @@ public class WinPanel : ViewBase
         PlayAnimIdle();
         SetLevelText();
     }
+    private void SetChapterText()
+    {
+        chapterText.text = $"Chapter {DataManager.Instance.map.mapCurrent}";
+    }    
 }

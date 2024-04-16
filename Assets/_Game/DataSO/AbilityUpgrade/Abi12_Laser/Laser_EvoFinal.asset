@@ -15,6 +15,7 @@ MonoBehaviour:
   id: 6
   imageSprite: {fileID: 21300000, guid: fd1d9f11449cf8345874b8244e67992b, type: 3}
   upgradeControllers:
+  - rid: 6133090404748754985
   - rid: 7325098686134616131
   - rid: 220896784166158423
   - rid: 7325098686134616135
@@ -63,12 +64,25 @@ MonoBehaviour:
         conditionUpgrade:
           rid: 4395027351315677242
         floatVariable: {fileID: 11400000, guid: 879441de101319242a3a3af08c7f3e18, type: 2}
-        value: 0.75
+        value: 1.25
     - rid: 4395027351315677242
       type: {class: RequiredAlreadyUpgradedSO, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         abilityUpgrade: {fileID: 11400000, guid: 7d0a19a64ca58d042b4e86e810ccbbbb, type: 2}
         needExists: 1
+    - rid: 6133090404748754985
+      type: {class: AbilityUpgradeShotCtrlParam, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        priority: 99
+        conditionUpgrade:
+          rid: -2
+        valueModified:
+          priority: 2
+          value: 1.6
+          modifiedType: 1
+        targetParam: 0
+        applyShotCtrlDelayAllShot: 0
+        lstIndexShotApply: 
     - rid: 7325098686134616131
       type: {class: AbilityUpgradeShooterSpawnBullet, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
@@ -121,6 +135,7 @@ MonoBehaviour:
           - {x: 0, y: 0, z: 30}
           - {x: 0, y: 0, z: -30}
         random: 0
+        coroutineSpawn: 0
         targetPos: {x: 0, y: 0.5, z: 0}
         timeMove: 0.25
         timeDelay: 0
