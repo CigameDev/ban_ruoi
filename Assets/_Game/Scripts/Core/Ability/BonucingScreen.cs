@@ -34,27 +34,27 @@ namespace SpaceShip.Core
                         var offsetHit = Vector2.SqrMagnitude(hit.point - (Vector2)transform.position);
                         Vector2 reflection = Vector2.Reflect(direction, hit.normal).normalized;
                         var newPoint = hit.point + reflection * Mathf.Abs(offsetHit);
-                        Debug.DrawLine(bonucingTransform.position,
-                            (Vector2)bonucingTransform.position + direction * 10f,
-                            Color.red, 10f);
-                        Debug.DrawLine(hit.point, hit.point + hit.normal.normalized * 10f, Color.green, 10f);
-                        Debug.DrawLine(hit.point,
-                            hit.point + reflection * 8f,
-                            Color.blue, 10f);
+                        // Debug.DrawLine(bonucingTransform.position,
+                        //     (Vector2)bonucingTransform.position + direction * 10f,
+                        //     Color.red, 10f);
+                        // Debug.DrawLine(hit.point, hit.point + hit.normal.normalized * 10f, Color.green, 10f);
+                        // Debug.DrawLine(hit.point,
+                        //     hit.point + reflection * 8f,
+                        //     Color.blue, 10f);
 
                         float angle = Vector2.SignedAngle(direction, reflection);
 
                         var offsetByDirection = Quaternion.Euler(0f, 0f, angle) * _originOffset;
-                        Debug.DrawLine(newPoint, newPoint + Vector2.up * 10f, Color.magenta, 10f);
-                        MainTransform.transform.position = newPoint - reflection * Vector2.SqrMagnitude(_originOffset);
-                        Debug.DrawLine(MainTransform.position, (Vector2)MainTransform.position + Vector2.up * 10f,
-                            Color.magenta, 10f);
+                        // Debug.DrawLine(newPoint, newPoint + Vector2.up * 10f, Color.magenta, 10f);
+                        // MainTransform.transform.position = newPoint - reflection * Vector2.SqrMagnitude(_originOffset);
+                        // Debug.DrawLine(MainTransform.position, (Vector2)MainTransform.position + Vector2.up * 10f,
+                        //     Color.magenta, 10f);
                         float newAngle = Vector2.SignedAngle(Vector2.up, newPoint - (Vector2)MainTransform.position);
 
                         MainTransform.SetEulerAnglesZ(newAngle);
                         // Debug.Log("Bonucing Change");
-                        Debug.DrawLine(MainTransform.position, MainTransform.position + MainTransform.up * 2f,
-                            Color.yellow, 10f);
+                        // Debug.DrawLine(MainTransform.position, MainTransform.position + MainTransform.up * 2f,
+                        //     Color.yellow, 10f);
                         // Timing.CallDelayed(0f, Segment.LateUpdate, () => { Debug.Break(); });
                     }
                 }

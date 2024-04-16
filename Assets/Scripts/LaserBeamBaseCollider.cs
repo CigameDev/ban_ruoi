@@ -85,6 +85,10 @@ public class LaserBeamBaseCollider : MonoBehaviour, IBulletDamageCtrl
 
     private void OnEnable()
     {
+        if (IsCanBeBlock)
+        {
+            GetComponent<UbhBullet>().damageCtrl = this;
+        }
         _currentWarmUp = 0f;
         if (lengthLaserCtrl)
         {

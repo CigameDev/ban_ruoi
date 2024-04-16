@@ -41,7 +41,8 @@ public class MotherShipItem : MonoBehaviour
             Manager.Instance.RemoveFirstAbiOfMotherShipAbiRepeat();
         }    
         MessageDispatcher.SendMessage(EventsMessages.MOTHERSHIP_MOVEOUT,0.5f);
-
+        
+        Manager.Instance.UpdateSelectedAbilities((AbilityItem)_item.GetSourceData());
         MMEventManager.TriggerEvent(new SelectCardEventData()
         {
             selectCard = _item
