@@ -195,10 +195,11 @@ namespace Game02ToolEditor
                     return;
                 }
                 if (DataManagerLocal.Instance.savePaths.paths == null) DataManagerLocal.Instance.savePaths.paths = new List<PathData>();
-                DataManagerLocal.Instance.savePaths.paths.Insert(0,pathData);
+                DataManagerLocal.Instance.savePaths.paths.Add(pathData);
                 pathsPanel.UpdateNewItem(pathData);
                 DataManagerLocal.Instance.savePaths.curId = lastId + 1;
                 Debug.Log(++lastId);
+                DataManagerLocal.Instance.savePaths.paths.OrderBy(p => p.id);
             }
             
             DataManagerLocal.Instance.Save();
@@ -258,6 +259,7 @@ namespace Game02ToolEditor
             pathsPanel.RemovePath(_path);
             var found = DataManagerLocal.Instance.savePaths.paths != null ? DataManagerLocal.Instance.savePaths.paths.FindIndex(p => p.id == _path.id) : 0;
             DataManagerLocal.Instance.savePaths.paths.RemoveAt(found);
+            DataManagerLocal.Instance.savePaths.paths.OrderBy(p => p.id);
             DataManagerLocal.Instance.Save();
             _path = null;
         }
