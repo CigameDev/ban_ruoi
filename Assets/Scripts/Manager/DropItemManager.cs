@@ -60,7 +60,7 @@ public class DropItemManager : MonoBehaviour
                 dropItembyLevel.redropCounter.UpdateCounter();
                 if(dropItembyLevel.redropCounter.GetAllowCounter() && dropItembyLevel.redropCounter.GetCounter() % dropItembyLevel.numberEnemyReDrop == 0)
                 {
-                    SpawnObj(dropItembyLevel, dropItemObj.item, position);
+                    SpawnObj(dropItembyLevel, dropItemObj.item, position); 
                     dropItembyLevel.redropCounter.ResetCounter();
                 }
             }
