@@ -109,6 +109,8 @@ MonoBehaviour:
     rid: -2
   bulletBehavior:
     rid: -2
+  lstBulletBehavior: []
+  fbShotBullet: {fileID: 0}
   references:
     version: 2
     RefIds:
@@ -133,6 +135,10 @@ PrefabInstance:
       propertyPath: _ShotList.Array.data[0]._ShotObj
       value: 
       objectReference: {fileID: 8802614830452722694}
+    - target: {fileID: 2162422828588583521, guid: ef85db4e9b333bd4a8a39bacc15005fa, type: 3}
+      propertyPath: _ShotList.Array.data[0]._AfterDelay
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 5723229685863565610, guid: ef85db4e9b333bd4a8a39bacc15005fa, type: 3}
       propertyPath: _ShotList.Array.data[0]._ShotObj
       value: 
@@ -209,7 +215,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   statSettings: {fileID: 0}
-  raiseEventEndLife: 1
+  raiseEndLife: 0
   alignment:
     unityObjectReference: {fileID: 0}
   statModifiers:
