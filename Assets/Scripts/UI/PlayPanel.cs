@@ -15,14 +15,14 @@ using ScriptableObjectArchitecture;
 
 public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventListener<LevelUpValue>,MMEventListener<AddExpEvent>
 {
-    [SerializeField] Slider sliderExp;
+    [SerializeField] Image fillImageExp;
+    [SerializeField] GameObject expSlider;
     [SerializeField] TMP_Text levelText;
     [SerializeField] CardPanel cardPanel;
     [SerializeField] TMP_Text txtFps;
     [SerializeField] TMP_Text txtClock;
     [SerializeField] TextMeshProUGUI waveText;
     [SerializeField] Button cheatButton;
-    [SerializeField] GameObject sliderGroup;
     public GameEvent eventPlaneLevelUp;
 
     [Header("Gold UI")]
@@ -91,8 +91,9 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         level = Manager.Instance.saveData.level;
         curExp = Manager.Instance.saveData.exp;
         remainExp = Manager.Instance.saveData.expRemain;
-        levelText.text = level.ToString();
-        sliderExp.value = remainExp / 1000;
+        levelText.text = "Lv " + level;
+        fillImageExp.fillAmount = remainExp / 1000;
+
     }
 
     private void OnEnable()
@@ -115,8 +116,9 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
     private void OnShowExpSlider(IMessage rMessage)
     {
         bool isShow = (bool)rMessage.Data;
-        sliderGroup.SetActive(isShow);
+        expSlider.SetActive(isShow);
     }
+   
 
     private void OnDisable()
     {
@@ -257,7 +259,8 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
             curExp += expConfig.expReward * Manager.Instance.rateExp;
             remainExp = (expConfig.expReward * Manager.Instance.rateExp + remainExp) % 1000;
             var time = (int)Math.Floor((expConfig.expReward * Manager.Instance.rateExp + remainExp) / 1000);
-            sliderExp.DOValue(1, expIncreaseTime).SetLoops(time - 1 > -1 ? time - 1 : 0).OnComplete(() => {
+
+            fillImageExp.DOFillAmount(1, expIncreaseTime).SetLoops(time - 1 > -1 ? time - 1 : 0).OnComplete(() => {
                 TweenRemain(true);
             });
             //
@@ -289,8 +292,8 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         if (levelUp)
         {
             eventPlaneLevelUp?.Raise();
-            levelText.text = $"{++level}";
-            sliderExp.value = 0;
+            levelText.text = $"Lv {++level}";
+            fillImageExp.fillAmount = 0;
             Manager.Instance.UpdateLevel();
 
         }
@@ -304,20 +307,20 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         }
         else
         {
-            sliderExp.DOValue(remainExp / 1000, expIncreaseTime).OnComplete(() =>
+            fillImageExp.DOFillAmount(remainExp / 1000, expIncreaseTime).OnComplete(() =>
             {
                 if (!levelUp)
                 {
                     //Check xem start wave hay 
                     bool isMotherShip = GameManager.Instance.IsWaveMotherShip(currentWave);
-                    if(isMotherShip)
+                    if (isMotherShip)
                     {
                         GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.Mothership);
                     }
                     else
                     {
                         MessageDispatcher.SendMessage(this, EventsMessages.PLAY_WAVE_START, true, 0f);
-                    }    
+                    }
                     MessageDispatcher.SendMessage(this, EventsMessages.SHOW_EXP_SLIDER, false, 1f);
                     return;
                 }
@@ -366,8 +369,8 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         {
             levelUpNumb = Manager.Instance.levelUpNumb
         });
-        levelText.text = $"{++level}";
-        sliderExp.value = 0;
+        levelText.text = $"Lv {++level}";
+        fillImageExp.fillAmount = 0;
         Manager.Instance.UpdateLevel();
         cardPanel.Show();
         UIManager.Instance.SetPlayerControll(false);
