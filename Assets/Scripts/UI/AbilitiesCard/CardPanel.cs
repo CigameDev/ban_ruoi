@@ -281,7 +281,9 @@ public class CardPanel : PopupBase
                     }
                 }
             }
-
+            cardItems[i].idAbility = threeAbi[i].id;
+            bool isShowNewText = !DataPlayer.alldata.usedAbilityIDs.Contains(threeAbi[i].id);
+            cardItems[i].ShowNewText(isShowNewText);
             cardItems[i].gameObject.SetActive(true);
 
             bool isAbiSupreme = Manager.Instance.IsAbiSupreme(threeAbi[i]);
@@ -294,6 +296,7 @@ public class CardPanel : PopupBase
                 });
                 //neu la toi thuong doi bg sang toi thuong
                 cardItems[i].VisualBGImage(bgSupreme);
+                cardItems[i].VisualHaloSupreme(true);
                 cardItems[i].ShowRedStar(true);
                 cardItems[i].ShowStarGroup(false);
             }   
@@ -301,6 +304,7 @@ public class CardPanel : PopupBase
             {
                 //bg binh thuong
                 cardItems[i].VisualBGImage(bgNormal);
+                cardItems[i].VisualHaloSupreme(false);
                 cardItems[i].ShowRedStar(false);
                 cardItems[i].ShowStarGroup(true);
             }    

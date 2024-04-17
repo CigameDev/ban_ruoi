@@ -514,8 +514,10 @@ public class UIManager : MonoBehaviour
         if (levelUpText != null)
         {
             levelUpText.Spawn(player.transform.position + Vector3.up * 1.5f, text);
+
         }
-    }	
+
+    }
 }
 
 [System.Serializable]
