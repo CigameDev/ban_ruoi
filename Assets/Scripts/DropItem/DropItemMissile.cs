@@ -12,7 +12,8 @@ public class DropItemMissile : UbhShotCtrl, IDropItemBehaviour
         weaponStats = target;
         StartShotRoutine();
 
-        VfxManager.instance.SpawnReceiAbiVfx(PlaneController.Instance.transform.position);
+        //VfxManager.instance.SpawnReceiAbiVfx(PlaneController.Instance.transform.position);
+        VfxManager.instance.SpawnReceiAbiVfxTf(PlaneController.Instance.transform);
         string des = I2.Loc.LocalizationManager.GetTranslation("DropItem/Missile");
         UIManager.Instance.SpawnDropItemText(des);
     }
