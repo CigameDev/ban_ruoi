@@ -11,7 +11,7 @@ using UnityEngine;
 namespace SpaceShip.Core
 {
 	
-	public class MotherShip : MonoBehaviour
+	public class MotherShip : MonoBehaviour,MMEventListener<SelectCardEventData>
 	{
         private SkeletonAnimation skeAnim;
         private Spine.AnimationState skeState;
@@ -58,6 +58,16 @@ namespace SpaceShip.Core
             {
                 _timeScale = GameConst.TIMESCALE_MOTHERSHIP_FAST;
             }    
+        }
+
+        private void OnEnable()
+        {
+            MMEventManager.AddListener(this);
+        }
+
+        private void OnDisable()
+        {
+            MMEventManager.RemoveListener(this);
         }
 
         private void OnUpgrade(IMessage rMessage)
@@ -124,10 +134,7 @@ namespace SpaceShip.Core
         private void MoveOut_Complete(TrackEntry trackEntry)
         {
             transform.position = startPosition;
-            MessageDispatcher.SendMessage(this, EventsMessages.PLAY_WAVE_START, true, 2f);
-            MessageDispatcher.SendMessage(EventsMessages.ACTIVATE_SHIELD);
 
-            GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.WaveStart);
             plane.ShowExhaust(true);
             plane.ChangeExhaust(2,2f);
             plane.ShowHealthbar(true);
@@ -137,7 +144,17 @@ namespace SpaceShip.Core
                 DataPlayer.alldata.firstTimeMotherShip = false;
                 DataPlayer.SaveData();
                 _timeScale = GameConst.TIMESCALE_MOTHERSHIP_FAST;
-            }    
+            }
+
+
+
+            Manager.Instance.UpdateSelectedAbilities((AbilityItem)_selectCardItem.GetSourceData());
+            if (GameDatabase.Instance.gameStateVariable.Value.curState == GameState.Mothership)
+            {
+                GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.WaveStart);
+                MessageDispatcher.SendMessage(this, EventsMessages.PLAY_WAVE_START, true, 2f);
+                MessageDispatcher.SendMessage(EventsMessages.ACTIVATE_SHIELD);
+            }
             
         }
 
@@ -187,7 +204,13 @@ namespace SpaceShip.Core
             float y = UnityEngine.Random.Range(0f, 0.3f);
             Vector3 pos = playerTransform.position + new Vector3(x,y,0);
             VfxManager.instance.SpawnWeldingVfx(pos);
-        }    
+        }
+
+        private ICardData _selectCardItem;
+        public void OnMMEvent(SelectCardEventData eventType)
+        {
+            _selectCardItem = eventType.selectCard;
+        }
     }
 	
 }

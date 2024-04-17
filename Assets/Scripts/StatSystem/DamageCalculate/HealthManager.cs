@@ -72,6 +72,13 @@ public class HealthManager : MonoBehaviour
 		configuration.died += OnConfigurationDied;
 		_characterStats.OnStatChanged += OnStatsChanged;
 	}
+	
+	
+
+	public void Revive()
+	{
+		configuration.currentHealth = configuration.maxHealth;
+	}
 
 	private void OnDisable()
 	{

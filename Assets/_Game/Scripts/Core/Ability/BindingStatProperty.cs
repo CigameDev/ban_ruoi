@@ -65,7 +65,7 @@ namespace SpaceShip.Core
                 // {
                 //     valueSet = element.owner.Get<float>() * element.factor;
                 // }
-                Debug.Log($"Type Reflect {element.owner.sourceType} / {element.valueFloat.sourceType}");
+                // Debug.Log($"Type Reflect {element.owner.sourceType} / {element.valueFloat.sourceType}");
                 if (element.owner.sourceType == UnityMember.SourceType.Method)
                 {
                     valueSet = element.owner.GetOrInvoke<float>() * element.factor;
