@@ -96,11 +96,14 @@ public class GenEnemy : MonoBehaviour
     {
 		StartCoroutine(WaitWaveLoaded());
 		listEnemyGrid.Add(enemyGrid);
+        if (Manager.Instance != null)
+        {
+			waveCount = Manager.Instance.saveData.waveId;
 
-        waveCount = Manager.Instance.saveData.waveId;
-
-		Debug.Log(MapManager.Instance._mapData.waveIds.Count + "So wave");
-		Debug.Log(waveCount + "wave");
+			Debug.Log(MapManager.Instance._mapData.waveIds.Count + "So wave");
+			Debug.Log(waveCount + "wave");
+		}
+        
     }
 
 
@@ -623,7 +626,7 @@ public class GenEnemy : MonoBehaviour
 	{
 		allowCallReinforcement = pIndex;
 		//Debug.Log("StartCallReinforcement");
-		//yield return new WaitForSeconds(waveData.reinfocementTime + waveData.paths[0].returnTime);
+		//yield return new WaitForSeconds(waveData.reinfocementTime + waveData.paths[0].returnTime + waveData.paths[0].delayTime);
 		while (_reinforcement > 0 && allowCallReinforcement == pIndex)
 		{
 			//Debug.Log($"callReinforcement {pIndex}");
@@ -647,7 +650,7 @@ public class GenEnemy : MonoBehaviour
 					{
 						//StopCoroutine(StartCallReinforcement());
 						//StartCoroutine(StartCallReinforcement());
-						break;
+						continue;
 					}
 					GameObject prefab;
 
@@ -694,7 +697,6 @@ public class GenEnemy : MonoBehaviour
 
 					i++;
 					_reinforcement -= 1;
-					Debug.Log($"_reinforcement {_reinforcement}");
 					if (_reinforcement <= 0) yield break;
 					yield return 0;
 					//if (i == _reinforcement) break;
@@ -732,6 +734,7 @@ public class GenEnemy : MonoBehaviour
 			grid.SetupCell(enemyCellData);
 		}
 		grid.UpdateListFormation();
+		grid.UpdateEnemyCells(formation.enemyGridCells);
 	}
 
 	public void SetDefaultEnemyGrid(int col, int row, EnemyGrid grid)
@@ -917,6 +920,7 @@ public class GenEnemy : MonoBehaviour
     }	
     private void ShowWarningWave(Vector3 point)
 	{
+		if (VfxManager.instance == null) return;
 		if (point.y <= GameConst.Y_MAX_SHOW_WARNINGWAVE)
 		{
 			if (point.x < -2f)

@@ -135,9 +135,10 @@ namespace Game02ToolEditor
                     return;
                 }
                 if (DataManagerLocal.Instance.savedFormations.formations == null) DataManagerLocal.Instance.savedFormations.formations = new List<FormationData>();
-                DataManagerLocal.Instance.savedFormations.formations.Insert(0, formationData);
+                DataManagerLocal.Instance.savedFormations.formations.Add(formationData);
                 formationList.UpdateNewItem(formationData); // List Formation
                 DataManagerLocal.Instance.savedFormations.curId = lastId + 1;
+                DataManagerLocal.Instance.savedFormations.formations.OrderBy(f => f.id);
             }
 
             DataManagerLocal.Instance.Save();

@@ -15,7 +15,9 @@ using SpaceShip.UI;
 [RequireComponent(typeof(CanvasGroup))]
 public class CardItem : MonoBehaviour
 {
+    [SerializeField] Image iconCard;
     [SerializeField] Image abilityIcon;
+    [SerializeField] Image bgImage;
     [SerializeField] TMP_Text abilityName;
     [SerializeField] TMP_Text abilityDes;
     [SerializeField] CardItemFadeAway cardItemFadeAway;
@@ -25,11 +27,13 @@ public class CardItem : MonoBehaviour
     [SerializeField] Image titleNameImage,bgIconImage;
     [SerializeField] GameObject imageTienHoa;
     [SerializeField] GameObject iconAtkGroup;
+    [SerializeField] GameObject selectImage;
+    [SerializeField] GameObject haloSupreme;
 
     [SerializeField] GameObject starGroup, redStar;
-    private List<Image> imageIconAtkList;
-    public List<Image> ImageIconAtkList=>imageIconAtkList;
-    private Image bgImage;
+    [SerializeField] GameObject adsImage;
+    public List<Image> imageIconAtkList;
+    public List<GameObject> parentIconAtkList;
 
     private Button btnSelect;
     public Button ButtonSelect=>btnSelect;
@@ -55,18 +59,14 @@ public class CardItem : MonoBehaviour
     {
         cardPanel = GetComponentInParent<CardPanel>();
         cardSelectEvo = GetComponentInParent<CardSelectEvo>();
-        btnSelect = GetComponentInChildren<Button>();
-        rectTransform = GetComponent<RectTransform>();
-
-        bgImage = GetComponent<Image>();
-        if (iconAtkGroup != null)
-        {
-            imageIconAtkList = iconAtkGroup.GetComponentsInChildren<Image>().ToList();
-        }
+        btnSelect = GetComponent<Button>();
     }
     private void OnEnable()
     {
-        btnSelect.gameObject.SetActive(true);
+        btnSelect.interactable = true;
+        ShowImageSelect(false);
+        ShowAdsImage(false);
+
     }
     private void Start()
     {
@@ -123,6 +123,7 @@ public class CardItem : MonoBehaviour
     }    
     public void ShowIconAtkGroup(bool isShow)
     {
+        if (iconAtkGroup == null) return;
         iconAtkGroup.SetActive(isShow);
     }    
    
@@ -137,7 +138,10 @@ public class CardItem : MonoBehaviour
 
         string keyNameCode = GameConst.ABILITY_NAME + _item.GetNameCodeI2();
         string nameAbility = I2.Loc.LocalizationManager.GetTranslation(keyNameCode);
-        abilityName.text = nameAbility;
+        if (abilityName != null)
+        {
+            abilityName.text = nameAbility;
+        }
 
         _cardDataShooterAbility = null;
         upgradeOptions = null;
@@ -192,12 +196,16 @@ public class CardItem : MonoBehaviour
 
     public void HideBtnSelect()
     {
-        //btnSelect.interactable = false;
-        btnSelect.gameObject.SetActive(false);
+        btnSelect.interactable = false;
+
+        ShowAdsImage(false);
+
+        ShowImageSelect(true);
+
     }    
     public bool IsEnableBtnSelect()
     {
-        return btnSelect.gameObject.activeInHierarchy;
+        return btnSelect.interactable;
     }    
     private Vector3 _position = Vector3.zero;
     private void ReceiveReward()
@@ -206,7 +214,8 @@ public class CardItem : MonoBehaviour
         cardPanel.ShowRerollBtn(false);
         HideBtnSelect();
 
-        VisualBGImage(cardPanel.BgSelect);
+        imageTienHoa.SetActive(false);
+        ShowImageSelect(true);
         if (Manager.Instance.IsSkipSecondABi)
         {
             cardPanel.HideAllButtonSelect();
@@ -216,11 +225,13 @@ public class CardItem : MonoBehaviour
             if (cardPanel.numberAbilitySelect == 0)
             {
                 cardPanel.ShowContinueButton();
+                cardPanel.ShowAdsImage();
             }
             else
             {
                 cardPanel.HideAllButtonSelect();
             }
+            ShowAdsImage(false);
         }
 
         if (coroutine != null)
@@ -417,10 +428,32 @@ public class CardItem : MonoBehaviour
     {
         titleNameImage.sprite = sprite;
     }
+   
+    public void UpdateIconCard(Sprite sprite)
+    {
+        if (iconCard == null || sprite == null) return;
+        iconCard.sprite = sprite;
+        iconCard.SetNativeSize();
+    }
     public void UpdateBGIcon(Sprite sprite)
     {
         bgIconImage.sprite = sprite;
     }
+    public void ShowAdsImage(bool isShow)
+    {
+        if (adsImage == null) return;
+        adsImage.SetActive(isShow);
+    }    
+    public void ShowImageSelect(bool isShow)
+    {
+        if (selectImage == null) return;
+        selectImage.SetActive(isShow);
+    }    
+    public void ShowHaloSupreme(bool isShow)
+    {
+        if(haloSupreme == null) return;
+        haloSupreme.SetActive(isShow);
+    }    
 
 }
 

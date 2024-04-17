@@ -59,10 +59,10 @@ public class CardPanel : PopupBase
 
     private List<SelectedAbilityItem> listSelectedAbilities = new();
 
-    [SerializeField] private Sprite titleNamePassive, titleNameAttack,bgNormal,bgSupreme, bgSelect;
+    [SerializeField] private Sprite titleNamePassive, titleNameAttack, titleNameSupreme,bgNormal,bgSupreme;
+    [SerializeField] private Sprite iconCardAtk, iconCardPassive, iconCardSupreme;
 
-    [SerializeField] private Sprite bgIconAttack, bgIconPassive, bgIconSelect, bgIconSupreme;
-    public Sprite BgSelect => bgSelect;
+    [SerializeField] private Sprite bgIconAttack, bgIconPassive, bgIconSupreme;
 
     [SerializeField] private Button continueBtn;
 
@@ -145,110 +145,112 @@ public class CardPanel : PopupBase
         //GetThreeAbilities();
     }
    
-    private void GetThreeAbilities()
-    {
-        threeAbi = Manager.Instance.GetThreeAbilities();
-        threeAbilities = threeAbi.Cast<ICardData>().ToList();
+    //private void GetThreeAbilities()
+    //{
+    //    threeAbi = Manager.Instance.GetThreeAbilities();
+    //    threeAbilities = threeAbi.Cast<ICardData>().ToList();
 
-        for (int i = 0; i < cardItems.Count; i++)
-        {
-            if (threeAbi[0].abilityTag == AbilityTags.Special)
-            {
-                if (i == 2)
-                {
-                    cardItems[2].gameObject.SetActive(false);
-                    continue;
-                }
-            }
-            else
-            {
-                if (i != 0)
-                {
-                    if (threeAbi[i].abilityTag == AbilityTags.Special)
-                    {
-                        cardItems[i].gameObject.SetActive(false);
-                        continue;
-                    }
-                }
-            }
+    //    for (int i = 0; i < cardItems.Count; i++)
+    //    {
+    //        if (threeAbi[0].abilityTag == AbilityTags.Special)
+    //        {
+    //            if (i == 2)
+    //            {
+    //                cardItems[2].gameObject.SetActive(false);
+    //                continue;
+    //            }
+    //        }
+    //        else
+    //        {
+    //            if (i != 0)
+    //            {
+    //                if (threeAbi[i].abilityTag == AbilityTags.Special)
+    //                {
+    //                    cardItems[i].gameObject.SetActive(false);
+    //                    continue;
+    //                }
+    //            }
+    //        }
 
-            cardItems[i].gameObject.SetActive(true);
+    //        cardItems[i].gameObject.SetActive(true);
 
-            bool isAbiSupreme = Manager.Instance.IsAbiSupreme(threeAbi[i]);
-            if (isAbiSupreme)
-            {
-                //neu la toi thuong doi bg sang toi thuong
-                cardItems[i].VisualBGImage(bgSupreme);
-                cardItems[i].ShowRedStar(true);
-                cardItems[i].ShowStarGroup(false);
-            }
-            else
-            {
-                //bg binh thuong
-                cardItems[i].VisualBGImage(bgNormal);
-                cardItems[i].ShowRedStar(false);
-                cardItems[i].ShowStarGroup(true);
-            }
+    //        bool isAbiSupreme = Manager.Instance.IsAbiSupreme(threeAbi[i]);
+    //        if (isAbiSupreme)
+    //        {
+    //            //neu la toi thuong doi bg sang toi thuong
+    //            cardItems[i].VisualBGImage(bgSupreme);
+    //            cardItems[i].ShowRedStar(true);
+    //            cardItems[i].ShowStarGroup(false);
+    //        }
+    //        else
+    //        {
+    //            //bg binh thuong
+    //            cardItems[i].VisualBGImage(bgNormal);
+    //            cardItems[i].ShowRedStar(false);
+    //            cardItems[i].ShowStarGroup(true);
+    //        }
 
-            int numberStarYellow = Manager.Instance.GetLevelAbility(threeAbi[i]);
-            if (threeAbi[i].abilityTag != AbilityTags.Special)
-            {
-                cardItems[i].FlickerStar(numberStarYellow);
-                cardItems[i].VisualStarYellow(numberStarYellow);
-            }
+    //        int numberStarYellow = Manager.Instance.GetLevelAbility(threeAbi[i]);
+    //        if (threeAbi[i].abilityTag != AbilityTags.Special)
+    //        {
+    //            cardItems[i].FlickerStar(numberStarYellow);
+    //            cardItems[i].VisualStarYellow(numberStarYellow);
+    //        }
 
-            if (threeAbi[i].abilityTag == AbilityTags.Shooter)
-            {
-                cardItems[i].UpdateBGTitleName(titleNameAttack);
-                cardItems[i].ShowIconAtkGroup(false);
-                if (isAbiSupreme)
-                {
-                    cardItems[i].UpdateBGIcon(bgIconSupreme);
-                }
-                else
-                {
-                    cardItems[i].UpdateBGIcon(bgIconAttack);
-                }
-            }
-            else if (threeAbi[i].abilityTag == AbilityTags.Passive)
-            {
-                cardItems[i].UpdateBGTitleName(titleNamePassive);
-                cardItems[i].UpdateBGIcon(bgIconPassive);
-                //Update Atk duoc ho tro o day,show ra 
-                cardItems[i].ShowIconAtkGroup(true);
-                int count = threeAbi[i].passiveMatchingWithAttackIds.Length;
-                for (int j = 0; j < 3; j++)
-                {
-                    if (j < count)
-                    {
-                        //hien
-                        cardItems[i].ImageIconAtkList[j].gameObject.SetActive(true);
-                        int idPassive = threeAbi[i].passiveMatchingWithAttackIds[j];
-                        Sprite sprite = Manager.Instance.GetSpriteAtkOwnedById(idPassive);
-                        if (sprite != null)
-                        {
-                            cardItems[i].ImageIconAtkList[j].sprite = sprite;
-                        }
-                    }
-                    else
-                    {
-                        //an 
-                        cardItems[i].ImageIconAtkList[j].gameObject.SetActive(false);
-                    }
-                }
+    //        if (threeAbi[i].abilityTag == AbilityTags.Shooter)
+    //        {
+    //            cardItems[i].UpdateBGTitleName(titleNameAttack);
+    //            cardItems[i].ShowIconAtkGroup(false);
+    //            if (isAbiSupreme)
+    //            {
+    //                cardItems[i].UpdateBGIcon(bgIconSupreme);
+    //            }
+    //            else
+    //            {
+    //                cardItems[i].UpdateBGIcon(bgIconAttack);
+    //            }
+    //        }
+    //        else if (threeAbi[i].abilityTag == AbilityTags.Passive)
+    //        {
+    //            cardItems[i].UpdateBGTitleName(titleNamePassive);
+    //            cardItems[i].UpdateBGIcon(bgIconPassive);
+    //            //Update Atk duoc ho tro o day,show ra 
+    //            cardItems[i].ShowIconAtkGroup(true);
+    //            int count = threeAbi[i].passiveMatchingWithAttackIds.Length;
+    //            for (int j = 0; j < 3; j++)
+    //            {
+    //                if (j < count)
+    //                {
+    //                    //Show
+    //                    //cardItems[i].imageIconAtkList[j].gameObject.SetActive(true);
+    //                    cardItems[i].parentIconAtkList[j].SetActive(true);
+    //                    int idPassive = threeAbi[i].passiveMatchingWithAttackIds[j];
+    //                    Sprite sprite = Manager.Instance.GetSpriteAtkOwnedById(idPassive);
+    //                    if (sprite != null)
+    //                    {
+    //                        cardItems[i].imageIconAtkList[j].sprite = sprite;
+    //                    }
+    //                }
+    //                else
+    //                {
+    //                    //Hide
+    //                    //cardItems[i].imageIconAtkList[j].gameObject.SetActive(false);
+    //                    cardItems[i].parentIconAtkList[j].SetActive(false);
+    //                }
+    //            }
 
 
-            }
-            else if (threeAbi[i].abilityTag == AbilityTags.Special)
-            {
-                cardItems[i].ShowRedStar(false);
-                cardItems[i].ShowStarGroup(false);
-                cardItems[i].ShowIconAtkGroup(false);
+    //        }
+    //        else if (threeAbi[i].abilityTag == AbilityTags.Special)
+    //        {
+    //            cardItems[i].ShowRedStar(false);
+    //            cardItems[i].ShowStarGroup(false);
+    //            cardItems[i].ShowIconAtkGroup(false);
 
-            }
-        }
-        UpdateUI();
-    }    
+    //        }
+    //    }
+    //    UpdateUI();
+    //}    
     private IEnumerator GetAbilities()
     {
         Manager.Instance.GetAbilitiesFromPool2();
@@ -317,16 +319,21 @@ public class CardPanel : PopupBase
                 if(isAbiSupreme)
                 {
                     cardItems[i].UpdateBGIcon(bgIconSupreme);
+                    cardItems[i].UpdateIconCard(iconCardSupreme);
                 }
                 else
                 {
                     cardItems[i].UpdateBGIcon(bgIconAttack);
+                    cardItems[i].UpdateIconCard(iconCardAtk);
+
                 }
             }
             else if (threeAbi[i].abilityTag == AbilityTags.Passive)
             {
                 cardItems[i].UpdateBGTitleName(titleNamePassive);
                 cardItems[i].UpdateBGIcon(bgIconPassive);
+                cardItems[i].UpdateIconCard(iconCardPassive);
+
                 //Update Atk duoc ho tro o day,show ra 
                 cardItems[i].ShowIconAtkGroup(true);
                 int count = threeAbi[i].passiveMatchingWithAttackIds.Length;
@@ -335,18 +342,20 @@ public class CardPanel : PopupBase
                     if(j <count)
                     {
                         //hien
-                        cardItems[i].ImageIconAtkList[j].gameObject.SetActive(true);
+                        //cardItems[i].imageIconAtkList[j].gameObject.SetActive(true);
+                        cardItems[i].parentIconAtkList[j].SetActive(true);
                         int idPassive = threeAbi[i].passiveMatchingWithAttackIds[j];
                         Sprite sprite = Manager.Instance.GetSpriteAtkOwnedById(idPassive);
                         if(sprite != null)
                         {
-                            cardItems[i].ImageIconAtkList[j].sprite = sprite;
+                            cardItems[i].imageIconAtkList[j].sprite = sprite;
                         }
                     }    
                     else
                     {
                         //an 
-                        cardItems[i].ImageIconAtkList[j].gameObject.SetActive(false);
+                        //cardItems[i].imageIconAtkList[j].gameObject.SetActive(false);
+                        cardItems[i].parentIconAtkList[j].SetActive(false);
                     }    
                 }    
 
@@ -578,5 +587,13 @@ public class CardPanel : PopupBase
     {
         listIconPassiveOwned[index].gameObject.SetActive(true);
         listIconPassiveOwned[index].sprite=icon;
-    }    
+    }
+
+    internal void ShowAdsImage()
+    {
+        for(int i =0;i < cardItems.Count;i++)
+        {
+            cardItems[i].ShowAdsImage(true);
+        }
+    }
 }

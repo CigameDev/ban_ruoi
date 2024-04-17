@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using DG.Tweening;
 using Sirenix.OdinInspector;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public sealed class ObjectPool : MonoBehaviour
@@ -17,7 +18,7 @@ public sealed class ObjectPool : MonoBehaviour
     [Serializable]
     public class StartupPool
     {
-        private string Label => (prefab?.gameObject?.name ?? "Empty") + $" - {size}";
+        private string Label => (prefab==null || prefab.gameObject==null) ? "Empty" : prefab.gameObject.name + $" - {size}";
         public int size;
 
         public GameObject prefab;
@@ -26,7 +27,7 @@ public sealed class ObjectPool : MonoBehaviour
     [Serializable]
     public class WarmupPool
     {
-        private string Label => (prefab?.gameObject?.name ?? "Empty") + $" - {size}";
+        private string Label => (prefab==null || prefab.gameObject==null) ? "Empty" :prefab.gameObject.name + $" - {size}";
         public int size;
 
         public GameObject prefab;

@@ -112,7 +112,8 @@ public class LosePanel : ViewBase
      
     private void SetWavetext()
     {
-        waveText.text = $"Wave\n{Manager.Instance.saveData.waveId}";
+        //waveText.text = $"Wave\n{Manager.Instance.saveData.waveId}";
+        waveText.text = $"{Manager.Instance.saveData.waveId}";
     }    
 
     private void SetChapterText()

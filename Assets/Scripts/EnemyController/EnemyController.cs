@@ -224,7 +224,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 			StartCoroutine(Move());
 		}
 
-		explosionBulletPlayer = Manager.Instance.curentImpackEnemyVfx;
+		explosionBulletPlayer = Manager.Instance?.curentImpackEnemyVfx;
 		SetDeadAnim();
 		characterEvents.ActionSpawned();
 	}

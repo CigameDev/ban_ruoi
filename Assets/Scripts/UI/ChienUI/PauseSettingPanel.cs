@@ -7,6 +7,8 @@ using com.ootii.Messages;
 using System;
 using SpaceShip.Core;
 using SpaceShip.Data;
+using LoogLib.Utils;
+using System.Linq;
 
 public class PauseSettingPanel : ViewBase
 {
@@ -25,8 +27,11 @@ public class PauseSettingPanel : ViewBase
     [SerializeField] Button remuseButton;
     [SerializeField] Button homeButton;
 
-    [SerializeField] Transform parentSelectedAbilitiItem;
-    [SerializeField] GameObject itemAbilitiPrefab;
+    [SerializeField] List<GameObject> atkItemGameObjects;
+    [SerializeField] List<GameObject> passiveItemGameObjects;
+
+    List<AttackItem_Pause> attackItem_Pauses = new();
+    List<PassiveItem_Pause> passiveItem_Pauses = new();
 
     CanvasGroup controlDirectCanvasGroup;
     CanvasGroup controlTouchCanvasGroup;
@@ -52,9 +57,39 @@ public class PauseSettingPanel : ViewBase
         isSoundEffect = DataManager.Instance.settting.hasSoundEffect;
         isVibration = DataManager.Instance.settting.hasVibration;
         isAnimSpeedOnOff = DataManager.Instance.settting.hasAnimSpeedOnOff;
+
+        GetAbilityItemPause();
     }
+
+    private void GetAbilityItemPause()
+    {
+        for(int i =0;i< atkItemGameObjects.Count;i++)
+        {
+            AttackItem_Pause atk = atkItemGameObjects[i].GetComponent<AttackItem_Pause>();
+            if( atk != null )
+            {
+                attackItem_Pauses.Add(atk );
+            }    
+        }    
+
+        for(int i =0;i< passiveItemGameObjects.Count;i++)
+        {
+            PassiveItem_Pause pass = passiveItemGameObjects[i].GetComponent<PassiveItem_Pause>();
+            if (pass != null)
+            {
+                passiveItem_Pauses.Add(pass);
+            }
+        }    
+    }
+
     private void OnEnable()
     {
+        if (!initialized)
+        {
+            initialized = true;
+            return;
+        }
+
         DefaultMain();
         SpawnItemAbility();
         if(I2.Loc.LocalizationManager.CurrentLanguageCode == "vi")
@@ -67,16 +102,16 @@ public class PauseSettingPanel : ViewBase
             vietnameCanvasGroup.alpha = 0.3f;
             englishCanvasGroup.alpha = 1f;
         }
-        //PlaneController.Instance.SetEnableControll(false);
 
-        if(!initialized)
-        {
-            initialized = true;
-        }  
-        else
-        {
-            Time.timeScale = 0f;
-        }
+        //if(!initialized)
+        //{
+        //    initialized = true;
+        //}  
+        //else
+        //{
+        //    Time.timeScale = 0f;
+        //}
+        Time.timeScale = 0f;
         if (PlaneController.Instance != null)
         {
             PlaneController.Instance.SetControllPlayer(false);
@@ -161,21 +196,20 @@ public class PauseSettingPanel : ViewBase
     private void SpawnItemAbility()
     {
         if (Manager.Instance == null) return;
-        List<AbilityItem> abilities = Manager.Instance.GetSelectedAbilities();
-        if (abilities == null || abilities.Count == countItem) return;
-        //for(int i =0; i < abilities.Count; i++) 
-        for(int i =countItem; i < abilities.Count; i++) 
+        List<AbilityItem> listAtkItem = Manager.Instance.ShooterAbiOwned.ToList();
+        List<AbilityItem> listPassiveItem = Manager.Instance.PassiveAbiOwned.ToList();
+
+        for(int i =0;i< listAtkItem.Count;i++)
         {
-            var item = Instantiate(itemAbilitiPrefab, parentSelectedAbilitiItem);
-            item.gameObject.SetActive(true);
-            Sprite sprite = abilities[i].imageSprite;
-            if(sprite != null)
-            {
-                item.GetComponent<ItemAbility>().SetSpriteIcon(sprite);
-            }
-        }
-        countItem = abilities.Count;
-    }    
+            atkItemGameObjects[i].SetActive(true);
+            attackItem_Pauses[i].Show(listAtkItem[i]);
+        }    
+        for(int i =0;i< listPassiveItem.Count;i++)
+        {
+            passiveItemGameObjects[i].SetActive(true);
+            passiveItem_Pauses[i].Show(listPassiveItem[i]);
+        }    
+    }
     private void ClickMusicButton()
     {
         isMusic = !isMusic;

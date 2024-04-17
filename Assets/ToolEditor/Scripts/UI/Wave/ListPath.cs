@@ -192,6 +192,7 @@ namespace Game02ToolEditor.Wave
         {
             var data = (Tuple<int, Transform[]>)message.Data;
             var index = data.Item1;
+            if (!itemsdict.ContainsKey(index)) return;
             var pathItem = itemsdict[index];
             var pathInWave = pathItem.GetPathInWave();
             List<Transform> list = new List<Transform>(data.Item2);
@@ -200,6 +201,7 @@ namespace Game02ToolEditor.Wave
             var offset = WaveManager.Instance.GetPreviewPanelOffset();
             for (var i = 0; i < list.Count; i++)
             {
+                if (i >= pathInWave.pathData.points.Count || i >= list.Count) break;
                 pathInWave.pathData.points[i].position = list[i].position - offset;
             }
 
