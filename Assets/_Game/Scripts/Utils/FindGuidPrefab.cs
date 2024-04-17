@@ -19,6 +19,23 @@ namespace SpaceShip.Utils
 	        // Get the GUID of the prefab
 	        result = AssetDatabase.AssetPathToGUID(assetPath);
 	    }
+
+	    public string guid;
+
+	    [Button]
+	    private void FindAssetByGUID()
+	    {
+		    string assetPath = AssetDatabase.GUIDToAssetPath(guid);
+		    if (string.IsNullOrWhiteSpace(assetPath))
+		    {
+			    Debug.Log($"Not Found Asset with guid {guid}");
+		    }
+		    else
+		    {
+			    Debug.Log($"Found Asset {guid} at Path {assetPath}");
+			    Object asset = AssetDatabase.LoadAssetAtPath(assetPath, typeof(Object));
+		    }
+	    }
 	}
 	
 }

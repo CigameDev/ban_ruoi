@@ -116,7 +116,6 @@ GameObject:
   - component: {fileID: 6027847350185243392}
   - component: {fileID: 6027847350185243393}
   - component: {fileID: 6027847350185243394}
-  - component: {fileID: 6027847350185243517}
   - component: {fileID: 6027847350185243516}
   - component: {fileID: 8035744736190515891}
   m_Layer: 10
@@ -134,7 +133,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6027847350185243518}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: -1, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -161,9 +160,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: f15e721d1f28327458cfd8527402d2dc, type: 2}
-  - {fileID: 2100000, guid: 94e3762f8045fa04088b054d215c29f8, type: 2}
-  - {fileID: 2100000, guid: f15e721d1f28327458cfd8527402d2dc, type: 2}
+  - {fileID: 2100000, guid: 036ee8fcc7d1d844092c1d664189e343, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -193,27 +190,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6027847350185243518}
   m_Mesh: {fileID: 0}
---- !u!95 &6027847350185243517
-Animator:
-  serializedVersion: 5
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6027847350185243518}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: b696f8a3d64c2fe4d8d6fe0029cd43f4, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!114 &6027847350185243516
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -239,7 +215,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d247ba06193faa74d9335f5481b2b56c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  skeletonDataAsset: {fileID: 11400000, guid: a44d2e33def8b1543bca14a898439032, type: 2}
+  skeletonDataAsset: {fileID: 11400000, guid: 3606c3237dfe58e4fa2ccc942e3c6bdf, type: 2}
   initialSkinName: 
   fixPrefabOverrideViaMeshFilter: 2
   initialFlipX: 0
@@ -418,7 +394,6 @@ MonoBehaviour:
       loopSpeed: 0
       name: 
       imagePath: 
-      thumbnail: {fileID: 0}
       totalTime: 0
       totalLoopTime: 0
       groupName: 
@@ -452,7 +427,6 @@ MonoBehaviour:
     loopSpeed: 0
     name: 
     imagePath: 
-    thumbnail: {fileID: 0}
     totalTime: 0
     totalLoopTime: 0
     groupName: 
@@ -478,14 +452,14 @@ MonoBehaviour:
   inFormation: 0
   isAttaking: 0
   skeletonAnimation: {fileID: 0}
-  enemyAnimator: {fileID: 6027847350185243517}
+  enemyAnimator: {fileID: 0}
   enemyCollider: {fileID: 6027847350399877345}
   isReinforcement: 0
   tree: {fileID: 2289776774239844869}
-  characterEvents: {fileID: 0}
-  damageEffectManager: {fileID: 0}
-  characterStats: {fileID: 0}
-  healthManager: {fileID: 0}
+  characterEvents: {fileID: 446593642719004639}
+  damageEffectManager: {fileID: 2935024177165954528}
+  characterStats: {fileID: 4112228104504168311}
+  healthManager: {fileID: 6554749546689390619}
   isDying: 0
   enemyData:
     id: 0
@@ -498,7 +472,12 @@ MonoBehaviour:
     stats: {fileID: 0}
     enemyType: 0
     enemyRank: 0
-  transformShake: {fileID: 1928718389575264934}
+  StartCharge:
+    m_PersistentCalls:
+      m_Calls: []
+  EndCharge:
+    m_PersistentCalls:
+      m_Calls: []
   centerBody: {fileID: 0}
 --- !u!58 &6027847350399877345
 CircleCollider2D:
@@ -595,7 +574,7 @@ MonoBehaviour:
   genEnemy: {fileID: 0}
   explosion: {fileID: 1790484075533382453, guid: 499094764a0c4e77a25070445f18ecbc, type: 3}
   canMove: 1
-  bossAnimator: {fileID: 6027847350185243517}
+  bossAnimator: {fileID: 0}
   skeBone: {fileID: 0}
   meshRenderer: {fileID: 6027847350185243393}
   spriteRenderer: {fileID: 0}
@@ -670,9 +649,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4c94290b82a3c3b4ba2670d54853c468, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  characterEvents: {fileID: 0}
-  charStats: {fileID: 0}
-  damageEffectManager: {fileID: 0}
+  characterEvents: {fileID: 446593642719004639}
+  charStats: {fileID: 4112228104504168311}
+  damageEffectManager: {fileID: 2935024177165954528}
 --- !u!114 &4112228104504168311
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -685,8 +664,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88ba73ac1144bb5409c15d8a4ba818c1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  statSettings: {fileID: 0}
-  raiseEventEndLife: 1
+  statSettings: {fileID: 11400000, guid: d44ea88a905249f499a8e5f349005697, type: 2}
+  raiseEndLife: 0
   alignment:
     unityObjectReference: {fileID: 0}
 --- !u!114 &-7382395305126173251
@@ -701,9 +680,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f41bd1ecd62d4b54ba905f7573105ca0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  enemyTransform: {fileID: 0}
-  characterEvents: {fileID: 0}
-  damageEffectManager: {fileID: 0}
+  enemyTransform: {fileID: 6027847350399877350}
+  characterEvents: {fileID: 446593642719004639}
+  damageEffectManager: {fileID: 2935024177165954528}
   enemyVfxSO: {fileID: 11400000, guid: 5e2733f48badcab44adb17b4007aeba2, type: 2}
   objectPool: {fileID: 0}
 --- !u!114 &2845025671169833544
@@ -718,10 +697,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4885db61f80896242ae1626c262d86ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  healthManager: {fileID: 0}
-  charStats: {fileID: 0}
-  damageEffectManager: {fileID: 0}
-  effectReceiver: {fileID: 0}
+  healthManager: {fileID: 6554749546689390619}
+  charStats: {fileID: 4112228104504168311}
+  damageEffectManager: {fileID: 2935024177165954528}
+  effectReceiver: {fileID: -5075052784403201802}
 --- !u!114 &2935024177165954528
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -751,8 +730,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 17077f0ceff1a1d489298bca73fa5186, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  shieldPlayer: {fileID: 0}
   immortalManager: {fileID: 0}
   flickerManager: {fileID: 0}
+  fbRecover: {fileID: 0}
+  healthRecoverText: {fileID: 0}
+  textRecoverPos: {fileID: 0}
   configuration:
     maxHealth: 0
     startingHealth: 0
@@ -829,6 +812,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   findTargetShot:
     rid: -2
+  statSpeedDepend: 35
+  statAffectAtEnd: 0
   _AxisMove: 0
   _StartOnAwake: 0
   _StartOnAwakeDelay: 0
@@ -1103,9 +1088,9 @@ MonoBehaviour:
   hitColorTwo: {r: 1, g: 0.3764, b: 0, a: 1}
   hitDuration: 4
   coolDownDuration: 5
-  defaultMaterial: {fileID: 2100000, guid: 94e3762f8045fa04088b054d215c29f8, type: 2}
-  hitMaterialOne: {fileID: 2100000, guid: d8bbb53e4597d294fbe29236b543b46b, type: 2}
-  hitMaterialTwo: {fileID: 2100000, guid: 70c160ca08cd5fc4680dcb87ff6f01b5, type: 2}
+  defaultMaterial: {fileID: 2100000, guid: 036ee8fcc7d1d844092c1d664189e343, type: 2}
+  hitMaterialOne: {fileID: 2100000, guid: a212a1acefa8b5e4b8e5d2832f08101d, type: 2}
+  hitMaterialTwo: {fileID: 2100000, guid: 655cfd82d03550f41a3b5c7932681448, type: 2}
 --- !u!114 &4219339553533630891
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1240,7 +1225,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3232673984932293035, guid: 31b63499ee4a0c647ab0102331826fc6, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.25
+      value: 1.1
       objectReference: {fileID: 0}
     - target: {fileID: 3232673984932293035, guid: 31b63499ee4a0c647ab0102331826fc6, type: 3}
       propertyPath: m_LocalPosition.z
