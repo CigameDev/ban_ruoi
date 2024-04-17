@@ -458,7 +458,6 @@ namespace SpaceShip.Tracking
                 return "4";
             }
 
-            return string.Empty;
         }
 
         public void OnMMEvent(LoadResumeDoneEvent eventType)

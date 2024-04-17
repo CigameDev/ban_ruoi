@@ -970,7 +970,7 @@ MonoBehaviour:
     description: 
     passiveMatchingWithAttackIds: 
     requiredId: 
-    limit: 0
+    limit: 5
     unlockAt: 0
     piority: 0
     tag: MotherShip
@@ -986,7 +986,7 @@ MonoBehaviour:
     upgrade: 
     abilityUpgradeConfigs: []
     abilityEffect:
-      rid: -2
+      rid: 2513411390610604035
     acquired: 0
   references:
     version: 2
@@ -1009,6 +1009,11 @@ MonoBehaviour:
       data:
         rateIncreaseFirst: 0.5
         rateIncreaseSubsequent: 0.1
+    - rid: 2513411390610604035
+      type: {class: AddEffectToPlayer, ns: , asm: Assembly-CSharp}
+      data:
+        effectItem: {fileID: 11400000, guid: 4a1f98d929372f046838ecf5934e45db, type: 2}
+        recordAbilitySelect: 0
     - rid: 4395027349423521792
       type: {class: AddEffectToPlayer, ns: , asm: Assembly-CSharp}
       data:
@@ -1028,7 +1033,7 @@ MonoBehaviour:
       type: {class: AddEffectToPlayer, ns: , asm: Assembly-CSharp}
       data:
         effectItem: {fileID: 11400000, guid: 00603245ad77fb74e8d88e1fc09a05f3, type: 2}
-        recordAbilitySelect: 0
+        recordAbilitySelect: 1
     - rid: 4395027366878904321
       type: {class: AddEffectToPlayer, ns: , asm: Assembly-CSharp}
       data:

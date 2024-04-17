@@ -88,7 +88,7 @@ Shader "HieuFx/Lightning"
                 fixed4 second_tex1 = tex2D(_SecondTex, float2 (uv_secondTex.x, uv_secondTex.y + _SecondTexDistance));
                 fixed4 second_tex2 = tex2D(_SecondTex, float2 (uv_secondTex.x, uv_secondTex.y + 1 - _SecondTexDistance));
                 fixed4 mask = tex2D(_Mask, i.uv_mask);
-            
+                
 
 
                 float4 col = lerp(mainTex1, mainTex2, sin_time);

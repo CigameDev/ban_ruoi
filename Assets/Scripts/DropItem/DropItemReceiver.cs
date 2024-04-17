@@ -28,7 +28,7 @@ public class DropItemReceiver : ReceiveEffect, MMEventListener<LootItem>
         {
             if (effExists.effectItem == effect)
             {
-                isStack = effExists.effectController.DoStack(effExists);
+                isStack = effExists.effectController.DoStack(effExists,null,target);
             }
 
             if (isStack)
