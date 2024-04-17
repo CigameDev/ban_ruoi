@@ -187,7 +187,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         if (levelUp)
         {
             GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.SelectingAbility);
-            sliderExp.DOValue(1, expIncreaseTime).SetLoops(time - 1 > -1 ? time - 1 : 0).OnComplete(() =>
+            fillImageExp.DOFillAmount(1, expIncreaseTime).SetLoops(time - 1 > -1 ? time - 1 : 0).OnComplete(() =>
             {
                 TweenRemain(true);
             });
@@ -247,6 +247,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         if (isGameOver)
         {
             UIManager.Instance.OnGameOver();
+            
         }
         else
         {
@@ -269,10 +270,6 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
             curExp += expConfig.expReward * Manager.Instance.rateExp;
             remainExp += expConfig.expReward * Manager.Instance.rateExp;
             TweenRemain(false);
-            //if(DataManager.Instance.map.wavePassed == 5)
-            //{
-            //    GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.Mothership);
-            //}
         } else
         {
         }*/

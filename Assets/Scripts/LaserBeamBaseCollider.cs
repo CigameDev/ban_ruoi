@@ -57,7 +57,7 @@ public class LaserBeamBaseCollider : MonoBehaviour, IBulletDamageCtrl
 
     private Vector3 RayBeginPos => transform.position;
 
-    public bool IsCanBeBlock => blockBy.value != -1;
+    public bool IsCanBeBlock => blockBy.value != 0;
 
     private void Start()
     {

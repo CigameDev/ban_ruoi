@@ -31,6 +31,11 @@ namespace SpaceShip.Core
 
         public override TaskStatus OnUpdate()
         {
+            if (targetTransform == null)
+            {
+                return TaskStatus.Success;
+            }
+
             Rotate();
             return TaskStatus.Running;
         }

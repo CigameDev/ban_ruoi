@@ -15,7 +15,6 @@ namespace SpaceShip.Core
         public float duration = 3f;
 
         public float _BetweenDelay = 0.1f;
-        private float delayImpact = 1f;
 
         [FormerlySerializedAs("selectPosition")] [SerializeReference] public IFindTarget findTarget;
         private List<Transform> lstTarget = new();

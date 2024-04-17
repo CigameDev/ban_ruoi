@@ -9,7 +9,8 @@ Material:
   m_PrefabAsset: {fileID: 0}
   m_Name: Fire_Shader_AlphaBlend
   m_Shader: {fileID: 4800000, guid: 9efce5b74cf20974ea7914242e546e3c, type: 3}
-  m_ValidKeywords: []
+  m_ValidKeywords:
+  - _USENOISE_ON
   m_InvalidKeywords: []
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
@@ -25,7 +26,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Noise:
-        m_Texture: {fileID: 0}
+        m_Texture: {fileID: 2800000, guid: dc5553e5afa34754797000793d5a2337, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Ints: []
@@ -36,7 +37,7 @@ Material:
     - _FadeNear: 1
     - _SoftParticle: 0
     - _SrcBlend: 1
-    - _UseNoise: 0
+    - _UseNoise: 1
     m_Colors:
     - _EdgeCol: {r: 6.0628657, g: 3.6139436, b: 0, a: 0}
   m_BuildTextureStacks: []

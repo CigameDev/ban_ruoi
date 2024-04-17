@@ -4,8 +4,8 @@ Shader "HieuFx/FlameShader"
     {
         [Header(Blend Mode)]
         [Enum(UnityEngine.Rendering.BlendMode)]
-        _SrcBlend ("SrcFactor", float) = 1
-        [Enum(UnityEngine.Rendering.BlendMode)]
+          _SrcBlend ("SrcFactor", float) = 1
+           [Enum(UnityEngine.Rendering.BlendMode)]
         _DstBlend ("DstFactor", float) = 1
 
         [Space(10)]
@@ -47,7 +47,7 @@ Shader "HieuFx/FlameShader"
                 float4 color : COLOR;
             };
 
-            struct v2f
+              struct v2f
             {
                 float3 uv : TEXCOORD0;
                 float4 vertex : SV_POSITION;
