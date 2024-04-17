@@ -43,7 +43,7 @@ namespace ScriptableObjectArchitecture
 
 			foreach (WaveData wave in d.waveDatas)
 			{
-				var pIndex = Value.waveDatas.FindIndex(w => w.id == wave.id);
+				var pIndex = Value.waveDatas.FindIndex(w => w.id.Equals(wave));
 				if (pIndex < 0)
 				{
 					listWaves.Add(wave);

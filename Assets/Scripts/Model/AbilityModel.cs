@@ -316,6 +316,9 @@ public class DropItemConfig
     public int numberEnemyMustDrop;
     public int numberEnemyReDrop;
     public ReDropCounterVariable redropCounter;
+    [SerializeReference]
+    [ListDrawerSettings(ShowIndexLabels = true)]
+    public IDropItemCondition dropItemCondition;
 }
 
 [Serializable]
