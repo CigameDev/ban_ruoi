@@ -56,7 +56,7 @@ public class DropItemByWave: DropItemCondition<DropItemByWave>
     {
         dropCounter.UpdateCounter();
         var curWave = Manager.Instance.saveData.waveId;
-        if (listWaves[curIndex] == curWave)
+        if (curIndex < listWaves.Count && listWaves[curIndex] == curWave)
         {
             if (dropCounter.GetCounter() == 0)
             {
