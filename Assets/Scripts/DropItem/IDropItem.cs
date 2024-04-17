@@ -2,9 +2,12 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using System;
+using ScriptableObjectArchitecture;
 
 public interface IDropItemCondition
 {
+    public void Init(DropItemConfig dropItem);
+
     public bool CheckCanDrop();
 
     public IDropItemCondition Clone();
@@ -12,21 +15,77 @@ public interface IDropItemCondition
 
 
 [Serializable]
-public class DropItemByWave : IDropItemCondition
+public class DropItemCondition<T> : IDropItemCondition where T : DropItemCondition<T>, new()
 {
-    public List<int> waveCount;
+    public DropItemConfig dropItemConfig;
 
-    public bool CheckCanDrop()
+    public void Init(DropItemConfig dropItem)
     {
-        throw new NotImplementedException();
+        dropItemConfig = dropItem;
+
+        GameObject newGO = new GameObject(GetType().Name);
+        newGO.transform.parent = DropItemManager.Instance.transform;
+        newGO.transform.localPosition = Vector3.zero;
+        newGO.transform.localRotation = Quaternion.identity;
     }
 
-    public IDropItemCondition Clone()
+    public virtual IDropItemCondition Clone()
     {
-        return new DropItemByWave()
+        var clone = new T();
+        clone.dropItemConfig = (DropItemConfig)Sirenix.Serialization.SerializationUtility.CreateCopy(dropItemConfig);
+        return clone;
+    }
+
+    public virtual bool CheckCanDrop()
+    {
+        return false;
+    }
+}
+
+[Serializable]
+
+public class DropItemByWave: DropItemCondition<DropItemByWave>
+{
+    public List<int> listWaves;
+    public int[] listNumbersMustDrop;
+    public ReDropCounterVariable dropCounter;
+    private int curIndex;
+    private int target;
+
+    public override bool CheckCanDrop()
+    {
+        dropCounter.UpdateCounter();
+        var curWave = Manager.Instance.saveData.waveId;
+        if (listWaves[curIndex] == curWave)
         {
-            waveCount = waveCount,
-        };
+            if (dropCounter.GetCounter() == 0)
+            {
+                dropCounter.SetAllowCount(true);
+                target = listNumbersMustDrop[UnityEngine.Random.Range(0, listNumbersMustDrop.Length)];
+            }
+
+            if(dropCounter.GetCounter() == target)
+            {
+                curIndex++;
+                dropCounter.ResetCounter();
+                return true;
+            }
+            return false;
+        } else
+        {
+            dropCounter.ResetCounter();
+            return false;
+        }
+    }
+
+    public override IDropItemCondition Clone()
+    {
+        var clone = (DropItemByWave)base.Clone();
+        clone.listWaves = listWaves;
+        clone.curIndex = curIndex;
+        clone.dropCounter = dropCounter;
+        clone.listNumbersMustDrop = listNumbersMustDrop;
+        return clone;
     }
 }
 

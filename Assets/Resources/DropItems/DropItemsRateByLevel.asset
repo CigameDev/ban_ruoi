@@ -26,6 +26,8 @@ MonoBehaviour:
       numberEnemyMustDrop: 0
       numberEnemyReDrop: 0
       redropCounter: {fileID: 0}
+      dropItemCondition:
+        rid: -2
     - item: {fileID: 11400000, guid: a3e8c22cd0d806240b624fb03fbce7f1, type: 2}
       rate: 1
       amountMin: 1
@@ -35,6 +37,8 @@ MonoBehaviour:
       numberEnemyMustDrop: 0
       numberEnemyReDrop: 0
       redropCounter: {fileID: 0}
+      dropItemCondition:
+        rid: -2
     - item: {fileID: 11400000, guid: 4071b90fb5e3b7d4d8546917f148407e, type: 2}
       rate: 0.01
       amountMin: 100
@@ -44,6 +48,8 @@ MonoBehaviour:
       numberEnemyMustDrop: 0
       numberEnemyReDrop: 0
       redropCounter: {fileID: 0}
+      dropItemCondition:
+        rid: -2
     - item: {fileID: 11400000, guid: 9444420f934380e44b5e96a543ddf88b, type: 2}
       rate: 0.01
       amountMin: 1
@@ -53,12 +59,39 @@ MonoBehaviour:
       numberEnemyMustDrop: 100
       numberEnemyReDrop: 0
       redropCounter: {fileID: 0}
+      dropItemCondition:
+        rid: -2
     - item: {fileID: 11400000, guid: 57cd10a15bbaf9246a863894f20170bd, type: 2}
       rate: 0
       amountMin: 1
       amountMax: 1
       basisAmount: 1
-      numberEnemyFirstDrop: 7
-      numberEnemyMustDrop: 300
+      numberEnemyFirstDrop: 0
+      numberEnemyMustDrop: 0
       numberEnemyReDrop: 15
       redropCounter: {fileID: 11400000, guid: 5e2a56cf94155e24380c6750bcf02416, type: 2}
+      dropItemCondition:
+        rid: 3910335404570050562
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 3910335404570050562
+      type: {class: DropItemByWave, ns: , asm: Assembly-CSharp}
+      data:
+        dropItemConfig:
+          item: {fileID: 0}
+          rate: 0
+          amountMin: 0
+          amountMax: 0
+          basisAmount: 0
+          numberEnemyFirstDrop: 0
+          numberEnemyMustDrop: 0
+          numberEnemyReDrop: 0
+          redropCounter: {fileID: 0}
+          dropItemCondition:
+            rid: -2
+        listWaves: 0100000002000000030000000400000005000000060000000700000008000000
+        listNumbersMustDrop: 0500000008000000
+        dropCounter: {fileID: 11400000, guid: 899edae673b2def49893d00ea0c39cee, type: 2}

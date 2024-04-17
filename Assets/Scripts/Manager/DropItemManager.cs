@@ -2,6 +2,7 @@ using Game02ToolEditor;
 using SpaceShip.Core;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class DropItemManager : MonoBehaviour
@@ -11,6 +12,8 @@ public class DropItemManager : MonoBehaviour
 
     private System.Random rand = new();
     public static DropItemManager Instance { get; private set; }
+
+    public List<DropItemConditionInstance> listDropItemConditionInstance = new();
 
     //public Dictionary<string, >
 
@@ -50,7 +53,7 @@ public class DropItemManager : MonoBehaviour
             {
                 //Debug.Log($"currentEnemyDie {Manager.Instance.currentEnemyDie} {dropItembyLevel.numberEnemyMustDrop} {Manager.Instance.currentEnemyDie % dropItembyLevel.numberEnemyMustDrop}");
             }
-            
+            ApplyDropItem(dropItembyLevel, dropItemObj.item, position);
             if (randomRate <= rate || (dropItembyLevel.numberEnemyMustDrop != 0 && Manager.Instance.currentEnemyDie % dropItembyLevel.numberEnemyMustDrop == 0) || (dropItembyLevel.numberEnemyFirstDrop > 0 && Manager.Instance.currentEnemyDie == dropItembyLevel.numberEnemyFirstDrop))
             {
                 SpawnObj(dropItembyLevel, dropItemObj.item, position);
@@ -84,4 +87,38 @@ public class DropItemManager : MonoBehaviour
             }
         }
     }
+
+    public void ApplyDropItem(DropItemConfig dropItemConfig, EffectItem item, Vector3 position)
+    {
+        var canDrop = false;
+        if (dropItemConfig.dropItemCondition == null) return;
+        var findExists = listDropItemConditionInstance.FirstOrDefault(x => x.dropItemConfig == dropItemConfig);
+        
+        if (findExists != null)
+        {
+            canDrop = findExists.dropItemController.CheckCanDrop();
+            findExists.active = true;
+            if(canDrop) SpawnObj(dropItemConfig, item, position);
+            return;
+        }
+
+        listDropItemConditionInstance.Add(new DropItemConditionInstance()
+        {
+            dropItemController = dropItemConfig.dropItemCondition.Clone(),
+            dropItemConfig = dropItemConfig
+        });
+        var dropItemIns = listDropItemConditionInstance[^1];
+        dropItemIns.dropItemController.Init(dropItemConfig);
+        dropItemIns.active = true;
+        canDrop = dropItemIns.dropItemController.CheckCanDrop();
+        if (canDrop) SpawnObj(dropItemConfig, item, position);
+    }
+}
+
+[System.Serializable]
+public class DropItemConditionInstance
+{
+    [SerializeReference] public IDropItemCondition dropItemController;
+    public DropItemConfig dropItemConfig;
+    public bool active;
 }

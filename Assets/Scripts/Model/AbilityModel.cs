@@ -317,7 +317,7 @@ public class DropItemConfig
     public ReDropCounterVariable redropCounter;
     [SerializeReference]
     [ListDrawerSettings(ShowIndexLabels = true)]
-    public List<IDropItemCondition> dropItemCondition;
+    public IDropItemCondition dropItemCondition;
 }
 
 [Serializable]
