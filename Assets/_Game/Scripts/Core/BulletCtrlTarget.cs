@@ -16,7 +16,6 @@ namespace SpaceShip.Core
         private Vector3 target;
         private Transform _targetTransform;
         private UbhBullet ubhBullet;
-        private bool isArrived;
         public UnityEvent eventOnArrived;
         public UnityEvent eventOnAttack;
         public UnityEvent eventOnShot;
@@ -67,7 +66,6 @@ namespace SpaceShip.Core
 
         public void SetTarget(Vector3 memoryPos)
         {
-            isArrived = false;
             target = memoryPos;
             // Debug.Log("MonoBehaviorEventUtils SetTarget");
             OnStartMove();
@@ -85,7 +83,6 @@ namespace SpaceShip.Core
             // transform.SetParent(targetTransform);
             // transform.localPosition = Vector3.zero;
             // transform.localRotation = Quaternion.identity;
-            isArrived = false;
             fbStartTravel?.PlayFeedbacks();
 
             StopAllCoroutines();
@@ -179,7 +176,6 @@ namespace SpaceShip.Core
 
         private void OnArrived()
         {
-            isArrived = true;
             // Debug.Log($"OnArrived {GetInstanceID()} ");
             StopAllCoroutines();
             Bullet.StopMove();

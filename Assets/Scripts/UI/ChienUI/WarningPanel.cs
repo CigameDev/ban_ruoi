@@ -7,7 +7,7 @@ public class WarningPanel : MonoBehaviour
 {
     private SkeletonGraphic ske;
     [SerializeField]
-    [SpineAnimation] string temp_fullAnim;
+    [SpineAnimation] string action;
     private void Awake()
     {
         ske = GetComponentInChildren<SkeletonGraphic>();
@@ -15,10 +15,11 @@ public class WarningPanel : MonoBehaviour
     private void OnEnable()
     {
         ske.AnimationState.ClearTrack(0);
-        //ske.AnimationState.SetAnimation(0, "Temp_Full", false);
-        ske.AnimationState.SetAnimation(0, temp_fullAnim, false);
-        UIManager.Instance.ShakeScreen(0.02f, 3.5f);
-        Invoke(nameof(HideWarning), 3.5f);
+        ske.AnimationState.SetAnimation(0, action, false);
+        Spine.Animation animation = ske.Skeleton.Data.FindAnimation(action);
+        float duration = animation.Duration;
+        UIManager.Instance.ShakeScreen(0.02f, duration);
+        Invoke(nameof(HideWarning), duration);
     }
 
     private void HideWarning()

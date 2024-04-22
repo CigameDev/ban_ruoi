@@ -36,6 +36,19 @@ namespace SpaceShip.Utils
 			    Object asset = AssetDatabase.LoadAssetAtPath(assetPath, typeof(Object));
 		    }
 	    }
+
+	    [Button]
+	    private void SetStatusRefresh(bool isLock)
+	    {
+		    if (isLock)
+		    {
+			    EditorApplication.LockReloadAssemblies();
+		    }
+		    else
+		    {
+			    EditorApplication.UnlockReloadAssemblies();
+		    }
+	    }
 	}
 	
 }

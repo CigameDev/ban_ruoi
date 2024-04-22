@@ -33,7 +33,6 @@ namespace SpaceShip.Core
         {
             foreach (var shot in FilterShotCtrlAbility.GetValidShot(_abilityRuntimeCtrl))
             {
-                Debug.Log($"Bullet Behavior Apply Upgrade {shot.gameObject.name} {shot.GetInstanceID()}");
                 _baseShots.Add(shot);
                 _baseShots[^1].OnBulletReady += OnBulletReady;
             }

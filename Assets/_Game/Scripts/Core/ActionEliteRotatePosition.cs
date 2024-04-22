@@ -49,6 +49,11 @@ namespace SpaceShip.Core
         private void Rotate()
         {
             var targetTransform = UbhUtil.GetTransformFromTagName(tagetTagName);
+            if (targetTransform == null)
+            {
+                finishRotate = true;
+                return;
+            }
             var aimPos = targetTransform.position;
             if (radiusPos > 0)
             {

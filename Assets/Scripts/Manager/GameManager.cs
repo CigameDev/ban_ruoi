@@ -110,9 +110,15 @@ public class GameManager : MonoBehaviour
         //Debug.Log("State cur = " + state);
     }
 
+    private int _lastWaveMotherShip = -1;
     public bool IsWaveMotherShip(int index)
     {
-        return listIndexWaveMotherShip.Contains(index);
+        if (_lastWaveMotherShip != index && listIndexWaveMotherShip.Contains(index))
+        {
+            _lastWaveMotherShip = index;
+            return true;
+        }
+        return false;
     }    
 
 }
