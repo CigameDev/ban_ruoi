@@ -4792,7 +4792,7 @@ ParticleSystemRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -1361175411
-  m_SortingLayer: 10
+  m_SortingLayer: 7
   m_SortingOrder: 0
   m_RenderMode: 1
   m_MeshDistribution: 0
@@ -9618,7 +9618,7 @@ ParticleSystemRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -1361175411
-  m_SortingLayer: 10
+  m_SortingLayer: 7
   m_SortingOrder: 5
   m_RenderMode: 4
   m_MeshDistribution: 0
@@ -28998,6 +28998,9 @@ GameObject:
   - component: {fileID: 5714469233370034947}
   - component: {fileID: 5714469184045020099}
   - component: {fileID: 7563070693361849576}
+  - component: {fileID: 5159633752223653189}
+  - component: {fileID: 5370268000258333046}
+  - component: {fileID: 5386082219070546718}
   m_Layer: 0
   m_Name: Laser_EL01
   m_TagString: 
@@ -29158,6 +29161,118 @@ MonoBehaviour:
   laserHitEmitter: {fileID: 4618588577862542124}
   power: 1
   weaponEffect: 0
+--- !u!114 &5159633752223653189
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5714469233286148279}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c387986fb89619b9d53a1eae6af9326, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isTest: 1
+  mainBullet: {fileID: 5159633752223653189}
+  allowRecycle: 1
+  dmgMultiply: 1
+  power: 0
+  owner: {fileID: 0}
+  bulletLife: 1
+  noLife: 1
+  stateMachine: {fileID: 0}
+  isDamageOverTime: 0
+  dotDamageDelay: 0.5
+  singleTarget: 0
+  useFrameDamage: 0
+  numberFrameDamage: 3
+  frameDamageWhenEnable: 1
+  recycleFrameDamageDone: 0
+  damageOnExit: 0
+  cannotBeDestroy: 0
+  damageCtrl:
+    rid: -2
+  colliderDamage: {fileID: 0}
+  trail: {fileID: 0}
+  trails: []
+  bulletMoveCtrl:
+    rid: 6567690179441852416
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 6567690179441852416
+      type: {class: BulletMoveToLocalShot, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        bullet: {fileID: 0}
+        timeStay: 0.3
+        leaveOnArrived: 0
+        timeStayVar: {fileID: 0}
+--- !u!50 &5370268000258333046
+Rigidbody2D:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5714469233286148279}
+  m_BodyType: 1
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDrag: 0
+  m_AngularDrag: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 0
+  m_Constraints: 0
+--- !u!114 &5386082219070546718
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5714469233286148279}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53bcc90acc1ca9e4e9a6bce126686cbe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  blockBy:
+    serializedVersion: 2
+    m_Bits: 0
+  maxLaserSize: 15
+  laserHitEmitter: {fileID: 1790484075533382558, guid: 2d5a1a43d3cc49718537dbc625edaf75, type: 3}
+  laserMeltEmitter: {fileID: 1790484075533382401, guid: 7351575d821d420b9341ed6d4a1f0450, type: 3}
+  laserOn: 0
+  owner: {fileID: 0}
+  direction: {x: 0, y: 0}
+  isEnemy: 0
+  isPlayer: 0
+  laserWidthSize: 0.2
+  cooldownHit: 0.5
+  warmupTime: 0
+  lengthLaserCtrl: {fileID: 0}
+  OnStopLaser:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: UnityEngine.ParticleSystem, UnityEngine
+        m_MethodName: Stop
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
 --- !u!1 &6932944009331616763
 GameObject:
   m_ObjectHideFlags: 0
@@ -33950,7 +34065,7 @@ ParticleSystemRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -1361175411
-  m_SortingLayer: 10
+  m_SortingLayer: 7
   m_SortingOrder: 0
   m_RenderMode: 0
   m_MeshDistribution: 0
