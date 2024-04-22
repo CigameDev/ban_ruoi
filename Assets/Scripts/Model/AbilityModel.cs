@@ -188,7 +188,8 @@ public enum WeaponEffect
     Corrosive,
     Shock,
     Burn,
-    Slow
+    Slow,
+    Stun
 }
 
 public enum WeaponType
