@@ -89,6 +89,11 @@ public class ActionMoveToward : Action
     public Vector3 GetTargetPosition()
     {
         var targetTransform = UbhUtil.GetTransformFromTagName(playerTagName);
+        if (targetTransform == null)
+        {
+            finishMoved = true;
+            return transform.position;
+        }
         var moveToY = transform.position.y;
         if (modifiedY != 0) moveToY = modifiedY;
         if(toPlayerLastPosY) moveToY = targetTransform.position.y;

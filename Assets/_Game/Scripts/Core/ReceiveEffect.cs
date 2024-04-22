@@ -40,7 +40,7 @@ namespace SpaceShip.Core
             {
                 if (effExists.effectItem == effect)
                 {
-                    isStack = effExists.effectController.DoStack(effExists);
+                    isStack = effExists.effectController.DoStack(effExists,source, target);
                 }
 
                 if (isStack)

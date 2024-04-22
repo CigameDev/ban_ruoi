@@ -8,7 +8,8 @@ public class UBHAngelProjectile : MonoBehaviour
     [SerializeField] UbhLinearShot leftGun;
     [SerializeField] UbhLinearShot rightGun;
 
-    private void FixedUpdate()
+
+    private void Update()
     {
         leftGun._Angle = betweenGun._Angle;
         rightGun._Angle = betweenGun._Angle;

@@ -29,6 +29,7 @@ public class CardItem : MonoBehaviour
     [SerializeField] GameObject iconAtkGroup;
     [SerializeField] GameObject selectImage;
     [SerializeField] GameObject haloSupreme;
+    [SerializeField] GameObject newText;
 
     [SerializeField] GameObject starGroup, redStar;
     [SerializeField] GameObject adsImage;
@@ -52,6 +53,7 @@ public class CardItem : MonoBehaviour
     public SelectCardNeedEvo dataOptions;
     public AbilityItem upgradeAbility;
     public int upgradeIndex;
+    public int idAbility;
 
     private Coroutine coroutine;
    
@@ -213,7 +215,9 @@ public class CardItem : MonoBehaviour
         if (cardPanel == null) return;//neu co quang cao ,xem quang cao xong nhan thuong ben duoi
         cardPanel.ShowRerollBtn(false);
         HideBtnSelect();
-
+        //DataPlayer.AddIDAbility(cardPanel.threeAbi[idCardItem].id);
+        DataPlayer.AddIDAbility(idAbility);
+        ShowNewText(false);
         imageTienHoa.SetActive(false);
         ShowImageSelect(true);
         if (Manager.Instance.IsSkipSecondABi)
@@ -450,6 +454,16 @@ public class CardItem : MonoBehaviour
         selectImage.SetActive(isShow);
     }    
     public void ShowHaloSupreme(bool isShow)
+    {
+        if(haloSupreme == null) return;
+        haloSupreme.SetActive(isShow);
+    }    
+    public void ShowNewText(bool isShow)
+    {
+        if(newText == null) return;
+        newText.SetActive(isShow);
+    }   
+    public void VisualHaloSupreme(bool isShow)
     {
         if(haloSupreme == null) return;
         haloSupreme.SetActive(isShow);
