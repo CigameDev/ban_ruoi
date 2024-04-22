@@ -1,0 +1,1297 @@
+{
+"skeleton": {
+	"hash": "bwaEHc2hPU0",
+	"spine": "4.1.24",
+	"x": -603.47,
+	"y": -1253,
+	"width": 1205.09,
+	"height": 2521,
+	"images": "./Images/",
+	"audio": "D:/Thuatnt/G_02/Loading Screen/Images"
+},
+"bones": [
+	{ "name": "root" },
+	{ "name": "U_11", "parent": "root", "length": 293.69, "rotation": -90, "y": 1267.96, "color": "d507d1ff" },
+	{ "name": "D_11", "parent": "root", "length": 226, "rotation": 90, "y": -1252.26, "color": "c30101ff" },
+	{
+		"name": "U_Lightning_All",
+		"parent": "U_11",
+		"length": 323.46,
+		"rotation": -29.23,
+		"x": 310.67,
+		"y": 531.67,
+		"color": "d507d1ff"
+	},
+	{ "name": "Rotate", "parent": "root" },
+	{ "name": "DoorKey_11", "parent": "Rotate", "length": 124.48, "x": -2.2, "y": 4.03 },
+	{
+		"name": "DoorKey_61",
+		"parent": "Rotate",
+		"length": 59.59,
+		"rotation": 144.11,
+		"x": -2,
+		"y": 4.5,
+		"color": "e8e305ff"
+	},
+	{
+		"name": "DoorKey",
+		"parent": "Rotate",
+		"length": 99.8,
+		"rotation": 180,
+		"x": -1.6,
+		"y": 4.5,
+		"color": "dd0c0cff"
+	},
+	{ "name": "R_SecondDoor_11", "parent": "D_11", "x": 252.26, "color": "c30101ff" },
+	{ "name": "U_SecondDoor_11", "parent": "U_11", "x": 267.96, "color": "d507d1ff" },
+	{ "name": "L", "parent": "root", "x": 411.46, "color": "64ff8eff" },
+	{ "name": "L_MainDoor_11", "parent": "L", "length": 166.72, "x": 56.83, "transform": "noScale", "color": "64ff8eff" },
+	{ "name": "R", "parent": "root", "x": -406.25, "color": "64ff8eff" },
+	{
+		"name": "R_MainDoor_11",
+		"parent": "R",
+		"length": 195.95,
+		"rotation": 180,
+		"x": -62.03,
+		"transform": "noScale",
+		"color": "64ff8eff"
+	},
+	{
+		"name": "L_Pistol_11",
+		"parent": "L",
+		"length": 110.48,
+		"rotation": 0.91,
+		"x": 109.28,
+		"y": 597.8,
+		"transform": "noScale",
+		"color": "64ff8eff"
+	},
+	{
+		"name": "L_Pistol_21",
+		"parent": "L",
+		"length": 112.27,
+		"x": 111.33,
+		"y": -579.99,
+		"transform": "noScale",
+		"color": "64ff8eff"
+	},
+	{
+		"name": "R_Pistol_21",
+		"parent": "R",
+		"length": 168.83,
+		"rotation": 180,
+		"x": -111.07,
+		"y": -593.96,
+		"transform": "noScale",
+		"color": "64ff8eff"
+	},
+	{
+		"name": "R_Pistol_11",
+		"parent": "R",
+		"length": 149.87,
+		"rotation": 180,
+		"x": -107.38,
+		"y": 593.3,
+		"transform": "noScale",
+		"color": "64ff8eff"
+	},
+	{
+		"name": "U_MainDoor_11",
+		"parent": "U_11",
+		"length": 297.62,
+		"rotation": 180,
+		"x": 952.45,
+		"y": -2.07,
+		"color": "d507d1ff"
+	},
+	{
+		"name": "D_MainDoor_11",
+		"parent": "D_11",
+		"length": 450.16,
+		"rotation": 180,
+		"x": 952.4,
+		"y": 0.22,
+		"color": "c30101ff"
+	},
+	{ "name": "DoorKey_51a", "parent": "DoorKey_11", "length": 59.74, "rotation": 44.59, "x": 180.99, "y": 187.02 },
+	{ "name": "DoorKey_41", "parent": "DoorKey_11", "length": 84.64, "rotation": 131.99, "x": -180.3, "y": 180.73 },
+	{ "name": "DoorKey_31", "parent": "DoorKey_11", "length": 66.35, "rotation": -137.91, "x": -168.47, "y": -167.24 },
+	{ "name": "DoorKey_21", "parent": "DoorKey_11", "length": 105.7, "rotation": -50.03, "x": 173.42, "y": -161.29 },
+	{ "name": "DoorKey_00", "parent": "DoorKey_11", "length": 50, "rotation": -90, "color": "ff9d9dff" },
+	{ "name": "DoorKey_51b", "parent": "DoorKey_51a", "length": 29.87, "x": 59.74 },
+	{ "name": "DoorKey_31b", "parent": "DoorKey_31", "length": 33.18, "x": 66.35 }
+],
+"slots": [
+	{ "name": "Clip", "bone": "root" },
+	{ "name": "R_SecondDoor_11", "bone": "R_SecondDoor_11", "attachment": "R_SecondDoor_12" },
+	{ "name": "U_SecondDoor_11", "bone": "U_SecondDoor_11", "attachment": "U_SecondDoor_12" },
+	{ "name": "D_SubDoor_11", "bone": "D_11", "attachment": "D_SubDoor_11" },
+	{ "name": "U_SubDoor_11", "bone": "U_11", "attachment": "U_SubDoor_11" },
+	{ "name": "R_Pistol_11", "bone": "R_Pistol_11", "attachment": "R_Pistol_11" },
+	{ "name": "R_Pistol_21", "bone": "R_Pistol_21", "attachment": "R_Pistol_21" },
+	{ "name": "L_Pistol_21", "bone": "L_Pistol_21", "attachment": "L_Pistol_21" },
+	{ "name": "L_Pistol_11", "bone": "L_Pistol_11", "attachment": "L_Pistol_11" },
+	{ "name": "R_MainDoor_11", "bone": "R_MainDoor_11", "attachment": "R_MainDoor_11" },
+	{ "name": "L_MainDoor_11", "bone": "L_MainDoor_11", "attachment": "L_MainDoor_11" },
+	{ "name": "D_MainDoor_11", "bone": "D_MainDoor_11", "attachment": "D_MainDoor_11" },
+	{ "name": "U_MainDoor_11", "bone": "U_MainDoor_11", "attachment": "U_MainDoor_11" },
+	{ "name": "DoorKey_00", "bone": "DoorKey_11", "attachment": "DoorKey_12" },
+	{ "name": "DoorKey_21", "bone": "DoorKey_21", "attachment": "DoorKey_21" },
+	{ "name": "DoorKey_31", "bone": "DoorKey_31", "attachment": "DoorKey_31" },
+	{ "name": "DoorKey_41", "bone": "DoorKey_41", "attachment": "DoorKey_41" },
+	{ "name": "DoorKey_51", "bone": "DoorKey_51a", "attachment": "DoorKey_51" },
+	{ "name": "DoorKey_11", "bone": "DoorKey_00", "color": "ffffff59", "blend": "additive" },
+	{ "name": "Lightning_11", "bone": "U_Lightning_All", "color": "ffffff78", "attachment": "Lightning_11", "blend": "screen" },
+	{ "name": "DoorKey", "bone": "DoorKey", "attachment": "DoorKey" },
+	{ "name": "Lightning_21", "bone": "U_Lightning_All", "color": "ffffff78", "attachment": "Lightning_21", "blend": "screen" },
+	{ "name": "DoorKey_Led", "bone": "DoorKey" },
+	{ "name": "DoorKey_61", "bone": "DoorKey_61", "attachment": "DoorKey_61" }
+],
+"transform": [
+	{
+		"name": "U_MainDoor_11",
+		"bones": [ "Rotate" ],
+		"target": "U_MainDoor_11",
+		"rotation": -90,
+		"x": -315.51,
+		"y": -2.07,
+		"mixRotate": 0,
+		"mixScaleX": 0,
+		"mixShearY": 0
+	}
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"Clip": {
+				"Clip": {
+					"type": "clipping",
+					"end": "Clip",
+					"vertexCount": 4,
+					"vertices": [ -600.47, -1248.33, 598.23, -1253.99, 598.08, 1277.26, -607.65, 1272.74 ],
+					"color": "ce3a3aff"
+				}
+			},
+			"DoorKey": {
+				"DoorKey": { "x": 0.88, "y": -1.5, "rotation": 180, "width": 364, "height": 364 }
+			},
+			"DoorKey_00": {
+				"DoorKey_11": { "x": 0.72, "y": 1.47, "width": 620, "height": 623 },
+				"DoorKey_12": { "x": 0.72, "y": 1.47, "width": 617, "height": 619 }
+			},
+			"DoorKey_11": {
+				"DoorKey_00": { "x": -1.47, "y": 0.72, "rotation": 90, "width": 617, "height": 619 }
+			},
+			"DoorKey_21": {
+				"DoorKey_21": { "x": 68.94, "y": -0.64, "rotation": 50.03, "width": 133, "height": 139 }
+			},
+			"DoorKey_31": {
+				"DoorKey_31": {
+					"type": "mesh",
+					"uvs": [ 1, 1, 0.88904, 1, 0.62255, 1, 0.42034, 1, 0, 0.56231, 0, 0.36829, 0, 0.14295, 0, 0, 1, 0 ],
+					"triangles": [ 6, 2, 5, 2, 3, 4, 4, 5, 2, 7, 1, 6, 7, 8, 0, 2, 6, 1, 0, 1, 7 ],
+					"vertices": [ 1, 22, 68.64, 92.69, 1, 1, 22, 79.18, 83.17, 1, 1, 26, 38.14, 60.3, 1, 1, 26, 57.35, 42.95, 1, 1, 26, 59.72, -34.69, 1, 1, 26, 43.08, -53.12, 1, 1, 22, 90.09, -74.52, 1, 1, 22, 77.83, -88.1, 1, 1, 22, -17.16, -2.3, 1 ],
+					"hull": 9,
+					"edges": [ 14, 16, 0, 16, 14, 0, 8, 6, 12, 14, 0, 2, 12, 2, 8, 10, 10, 12, 2, 4, 4, 6, 10, 4 ],
+					"width": 128,
+					"height": 128
+				}
+			},
+			"DoorKey_41": {
+				"DoorKey_41": { "x": 56.58, "y": 4.21, "rotation": -131.99, "width": 120, "height": 126 }
+			},
+			"DoorKey_51": {
+				"DoorKey_51": {
+					"type": "mesh",
+					"uvs": [ 1, 0.45798, 1, 0.62651, 1, 0.885, 1, 1, 0, 1, 0, 0, 0.16089, 0, 0.39041, 0, 0.5726, 0 ],
+					"triangles": [ 1, 7, 0, 7, 8, 0, 6, 7, 1, 3, 6, 2, 6, 3, 5, 3, 4, 5, 2, 6, 1 ],
+					"vertices": [ 1, 25, 43.81, -45.58, 1, 1, 25, 28.9, -60.7, 1, 1, 20, 65.77, -83.89, 1, 1, 20, 55.6, -94.21, 1, 1, 20, -36.97, -2.94, 1, 1, 20, 51.49, 86.78, 1, 1, 20, 66.38, 72.1, 1, 1, 25, 27.89, 51.15, 1, 1, 25, 44.76, 34.52, 1 ],
+					"hull": 9,
+					"edges": [ 6, 8, 8, 10, 10, 6, 16, 0, 4, 6, 10, 12, 4, 12, 12, 14, 14, 16, 0, 2, 2, 4, 14, 2 ],
+					"width": 130,
+					"height": 126
+				}
+			},
+			"DoorKey_61": {
+				"DoorKey_61": { "x": -0.02, "y": -0.02, "rotation": -144.11, "width": 179, "height": 179 }
+			},
+			"DoorKey_Led": {
+				"DoorKey_Led": {
+					"type": "mesh",
+					"uvs": [ 1, 0.28131, 1, 0.71618, 1, 1, 0.76554, 1, 0.25315, 1, 0, 1, 0, 0.71354, 0, 0.30239, 0, 0, 0.29414, 0, 0.72711, 0, 1, 0, 0.51556, 0.51572 ],
+					"triangles": [ 10, 11, 0, 7, 8, 9, 12, 9, 10, 12, 10, 0, 7, 9, 12, 6, 7, 12, 12, 0, 1, 4, 5, 6, 12, 4, 6, 3, 12, 1, 4, 12, 3, 3, 1, 2 ],
+					"vertices": [ -176.12, -77.6, -176.12, 73.73, -176.12, 172.5, -92.19, 172.5, 91.25, 172.5, 181.88, 172.5, 181.88, 72.82, 181.88, -70.27, 181.88, -175.5, 76.57, -175.5, -78.43, -175.5, -176.12, -175.5, -2.69, 3.97 ],
+					"hull": 12,
+					"edges": [ 14, 16, 4, 2, 10, 12, 12, 14, 2, 24, 24, 14, 12, 24, 2, 0, 0, 22, 24, 0, 8, 10, 24, 8, 4, 6, 6, 8, 24, 6, 20, 22, 24, 20, 16, 18, 18, 20, 24, 18 ],
+					"width": 358,
+					"height": 348
+				},
+				"DoorKey_Led2": {
+					"type": "mesh",
+					"path": "DoorKey_Led",
+					"uvs": [ 0.51556, 0.51572, 0.29414, 0, 0.72711, 0 ],
+					"triangles": [ 0, 1, 2 ],
+					"vertices": [ -2.69, 3.97, 76.57, -175.5, -78.43, -175.5 ],
+					"hull": 3,
+					"edges": [ 0, 4, 2, 4, 0, 2 ],
+					"width": 358,
+					"height": 348
+				},
+				"DoorKey_Led3": {
+					"type": "mesh",
+					"path": "DoorKey_Led",
+					"uvs": [ 1, 0.28131, 0.51556, 0.51572, 0.29414, 0, 0.72711, 0, 1, 0 ],
+					"triangles": [ 3, 4, 0, 1, 2, 3, 1, 3, 0 ],
+					"vertices": [ -176.12, -77.6, -2.69, 3.97, 76.57, -175.5, -78.43, -175.5, -176.12, -175.5 ],
+					"hull": 5,
+					"edges": [ 0, 8, 2, 0, 6, 8, 2, 6, 4, 6, 2, 4 ],
+					"width": 358,
+					"height": 348
+				},
+				"DoorKey_Led4": {
+					"type": "mesh",
+					"path": "DoorKey_Led",
+					"uvs": [ 1, 0.28131, 1, 0.71618, 0.51556, 0.51572, 0.29414, 0, 0.72711, 0, 1, 0 ],
+					"triangles": [ 4, 5, 0, 2, 3, 4, 2, 4, 0, 2, 0, 1 ],
+					"vertices": [ -176.12, -77.6, -176.12, 73.73, -2.69, 3.97, 76.57, -175.5, -78.43, -175.5, -176.12, -175.5 ],
+					"hull": 6,
+					"edges": [ 2, 4, 2, 0, 0, 10, 4, 0, 8, 10, 4, 8, 6, 8, 4, 6 ],
+					"width": 358,
+					"height": 348
+				},
+				"DoorKey_Led5": {
+					"type": "mesh",
+					"path": "DoorKey_Led",
+					"uvs": [ 1, 0.28131, 1, 0.71618, 1, 1, 0.76554, 1, 0.51556, 0.51572, 0.29414, 0, 0.72711, 0, 1, 0 ],
+					"triangles": [ 6, 7, 0, 4, 5, 6, 4, 6, 0, 4, 0, 1, 3, 4, 1, 3, 1, 2 ],
+					"vertices": [ -176.12, -77.6, -176.12, 73.73, -176.12, 172.5, -92.19, 172.5, -2.69, 3.97, 76.57, -175.5, -78.43, -175.5, -176.12, -175.5 ],
+					"hull": 8,
+					"edges": [ 4, 2, 2, 8, 2, 0, 0, 14, 8, 0, 4, 6, 8, 6, 12, 14, 8, 12, 10, 12, 8, 10 ],
+					"width": 358,
+					"height": 348
+				},
+				"DoorKey_Led6": {
+					"type": "mesh",
+					"path": "DoorKey_Led",
+					"uvs": [ 1, 0.28131, 1, 0.71618, 1, 1, 0.76554, 1, 0.25315, 1, 0.51556, 0.51572, 0.29414, 0, 0.72711, 0, 1, 0 ],
+					"triangles": [ 7, 8, 0, 5, 6, 7, 5, 7, 0, 5, 0, 1, 3, 5, 1, 4, 5, 3, 3, 1, 2 ],
+					"vertices": [ -176.12, -77.6, -176.12, 73.73, -176.12, 172.5, -92.19, 172.5, 91.25, 172.5, -2.69, 3.97, 76.57, -175.5, -78.43, -175.5, -176.12, -175.5 ],
+					"hull": 9,
+					"edges": [ 4, 2, 2, 10, 2, 0, 0, 16, 10, 0, 10, 8, 4, 6, 6, 8, 10, 6, 14, 16, 10, 14, 12, 14, 10, 12 ],
+					"width": 358,
+					"height": 348
+				},
+				"DoorKey_Led7": {
+					"type": "mesh",
+					"path": "DoorKey_Led",
+					"uvs": [ 1, 0.28131, 1, 0.71618, 1, 1, 0.76554, 1, 0.25315, 1, 0, 1, 0, 0.71354, 0.51556, 0.51572, 0.29414, 0, 0.72711, 0, 1, 0 ],
+					"triangles": [ 9, 10, 0, 7, 8, 9, 7, 9, 0, 7, 0, 1, 4, 5, 6, 7, 4, 6, 3, 7, 1, 4, 7, 3, 3, 1, 2 ],
+					"vertices": [ -176.12, -77.6, -176.12, 73.73, -176.12, 172.5, -92.19, 172.5, 91.25, 172.5, 181.88, 172.5, 181.88, 72.82, -2.69, 3.97, 76.57, -175.5, -78.43, -175.5, -176.12, -175.5 ],
+					"hull": 11,
+					"edges": [ 4, 2, 10, 12, 2, 14, 12, 14, 2, 0, 0, 20, 14, 0, 8, 10, 14, 8, 4, 6, 6, 8, 14, 6, 18, 20, 14, 18, 16, 18, 14, 16 ],
+					"width": 358,
+					"height": 348
+				},
+				"DoorKey_Led8": {
+					"type": "mesh",
+					"path": "DoorKey_Led",
+					"uvs": [ 1, 0.28131, 1, 0.71618, 1, 1, 0.76554, 1, 0.25315, 1, 0, 1, 0, 0.71354, 0, 0.30239, 0.51556, 0.51572, 0.29414, 0, 0.72711, 0, 1, 0 ],
+					"triangles": [ 10, 11, 0, 8, 9, 10, 8, 10, 0, 6, 7, 8, 8, 0, 1, 4, 5, 6, 8, 4, 6, 3, 8, 1, 4, 8, 3, 3, 1, 2 ],
+					"vertices": [ -176.12, -77.6, -176.12, 73.73, -176.12, 172.5, -92.19, 172.5, 91.25, 172.5, 181.88, 172.5, 181.88, 72.82, 181.88, -70.27, -2.69, 3.97, 76.57, -175.5, -78.43, -175.5, -176.12, -175.5 ],
+					"hull": 12,
+					"edges": [ 4, 2, 10, 12, 12, 14, 2, 16, 16, 14, 12, 16, 2, 0, 0, 22, 16, 0, 8, 10, 16, 8, 4, 6, 6, 8, 16, 6, 20, 22, 16, 20, 18, 20, 16, 18 ],
+					"width": 358,
+					"height": 348
+				}
+			},
+			"D_MainDoor_11": {
+				"D_MainDoor_11": { "x": 85.13, "y": -5.76, "rotation": 90, "width": 973, "height": 760 }
+			},
+			"D_SubDoor_11": {
+				"D_SubDoor_11": { "x": 237.76, "y": 2.97, "rotation": -90, "width": 1201, "height": 477 }
+			},
+			"Lightning_11": {
+				"Lightning_11": { "x": 821.74, "y": -31.4, "rotation": 119.23, "width": 111, "height": 97 }
+			},
+			"Lightning_21": {
+				"Lightning_21": { "x": 940.34, "y": -1.7, "rotation": 119.23, "width": 77, "height": 81 }
+			},
+			"L_MainDoor_11": {
+				"L_MainDoor_11": { "x": 62.25, "y": 6.5, "width": 136, "height": 853 }
+			},
+			"L_Pistol_11": {
+				"L_Pistol_11": { "x": -24.82, "y": -6.91, "rotation": -0.91, "width": 205, "height": 103 }
+			},
+			"L_Pistol_21": {
+				"L_Pistol_21": { "x": -25.26, "y": -14.51, "width": 202, "height": 103 }
+			},
+			"R_MainDoor_11": {
+				"R_MainDoor_11": { "x": 67.19, "y": -6.5, "rotation": 180, "width": 136, "height": 853 }
+			},
+			"R_Pistol_11": {
+				"R_Pistol_11": { "x": -13.16, "y": 2.8, "rotation": 180, "width": 206, "height": 103 }
+			},
+			"R_Pistol_21": {
+				"R_Pistol_21": { "x": -14.85, "y": 0.54, "rotation": 180, "width": 202, "height": 103 }
+			},
+			"R_SecondDoor_11": {
+				"R_SecondDoor_12": {
+					"type": "mesh",
+					"uvs": [ 1, 0.54266, 1, 0.67971, 1, 1, 0, 1, 0, 0.6721, 0, 0.52743, 0, 0, 1, 0 ],
+					"triangles": [ 5, 6, 7, 5, 7, 0, 4, 5, 0, 4, 0, 1, 3, 4, 1, 3, 1, 2 ],
+					"vertices": [ 918.66, -601.61, -90.19, -601.61, -145.6, -601.61, -145.6, 600.39, -88.87, 600.39, 921.3, 600.39, 1012.54, 600.39, 1012.54, -601.61 ],
+					"hull": 8,
+					"edges": [ 4, 6, 12, 14, 10, 12, 0, 14, 10, 0, 0, 2, 2, 4, 6, 8, 8, 10, 2, 8 ],
+					"width": 1202,
+					"height": 173
+				}
+			},
+			"U_MainDoor_11": {
+				"U_MainDoor_11": { "x": 68.99, "y": 3.9, "rotation": -90, "width": 973, "height": 761 }
+			},
+			"U_SecondDoor_11": {
+				"U_SecondDoor_12": {
+					"type": "mesh",
+					"uvs": [ 1, 0.22353, 1, 0.42667, 1, 1, 0, 1, 0, 0.41784, 0, 0.24119, 0, 0, 1, 0 ],
+					"triangles": [ 6, 7, 0, 5, 6, 0, 1, 4, 5, 1, 5, 0, 3, 4, 1, 3, 1, 2 ],
+					"vertices": [ -116.96, 601, 924.27, 601, 1036.07, 601, 1036.07, -601, 922.55, -601, -113.51, -601, -160.54, -601, -160.54, 601 ],
+					"hull": 8,
+					"edges": [ 4, 6, 12, 14, 10, 12, 0, 14, 10, 0, 6, 8, 8, 10, 0, 2, 2, 4, 8, 2 ],
+					"width": 1202,
+					"height": 195
+				}
+			},
+			"U_SubDoor_11": {
+				"U_SubDoor_11": { "x": 237.96, "y": -2.97, "rotation": 90, "width": 1201, "height": 476 }
+			}
+		}
+	}
+],
+"animations": {
+	"Close_Action": {
+		"slots": {
+			"Clip": {
+				"attachment": [
+					{ "name": "Clip" }
+				]
+			},
+			"DoorKey_11": {
+				"rgba": [
+					{ "time": 1.2, "color": "ffffff59" },
+					{ "time": 1.4667, "color": "ffffff94" },
+					{ "time": 3.2667, "color": "ffffff59" },
+					{ "time": 3.6667, "color": "ffffff26" }
+				],
+				"attachment": [
+					{ "time": 1.2, "name": "DoorKey_00" },
+					{ "time": 3.6667 }
+				]
+			}
+		},
+		"bones": {
+			"U_Lightning_All": {
+				"translate": [
+					{ "x": -1242.65, "y": 41.21, "curve": "stepped" },
+					{ "time": 0.8, "x": -1242.65, "y": 41.21 },
+					{ "time": 1.3333, "x": -86.77, "y": 53.84 },
+					{ "time": 1.4, "x": -77.45, "y": 51.36 },
+					{ "time": 1.4667, "x": -90.41, "y": 52.01 },
+					{ "time": 1.5333, "x": -81.33, "y": 51.52 },
+					{ "time": 1.6, "x": -87.56, "y": 50.23 },
+					{ "time": 1.6667, "x": -83.27, "y": 50.86 },
+					{ "time": 1.7333, "x": -88.54, "y": 48.52 },
+					{ "time": 1.8667, "x": -78.6, "y": 49.61 },
+					{ "time": 2.6, "x": -90.75, "y": 36.41 },
+					{ "time": 2.6667, "x": -59.87, "y": 30.68 },
+					{ "time": 2.9333, "x": -16.85, "y": -12.63 },
+					{ "time": 3.7333 }
+				],
+				"scale": [
+					{ "x": 1.082, "y": 1.146, "curve": "stepped" },
+					{ "time": 2.6, "x": 1.082, "y": 1.146 },
+					{ "time": 2.9333 }
+				]
+			},
+			"DoorKey_11": {
+				"rotate": [
+					{ "value": 45.77, "curve": "stepped" },
+					{ "time": 3, "value": 45.77 },
+					{ "time": 3.2 }
+				],
+				"scale": [
+					{ "x": 1.06, "y": 1.06, "curve": "stepped" },
+					{ "time": 3, "x": 1.06, "y": 1.06 },
+					{ "time": 3.2 }
+				]
+			},
+			"DoorKey_61": {
+				"rotate": [
+					{ "value": -144.11, "curve": "stepped" },
+					{ "time": 3.0667, "value": -144.11 },
+					{ "time": 3.2667, "value": -54.21 },
+					{ "time": 3.3333 }
+				],
+				"scale": [
+					{ "x": 0.839, "y": 0.839, "curve": "stepped" },
+					{ "time": 3.0667, "x": 0.839, "y": 0.839 },
+					{ "time": 3.3333 }
+				]
+			},
+			"DoorKey": {
+				"rotate": [
+					{ "value": -360.16, "curve": "stepped" },
+					{
+						"time": 0.6667,
+						"value": -360.16,
+						"curve": [ 0.695, -360.16, 0.744, -361.76 ]
+					},
+					{
+						"time": 0.7667,
+						"value": -361.41,
+						"curve": [ 0.805, -360.81, 0.821, -357.82 ]
+					},
+					{
+						"time": 0.8667,
+						"value": -358.11,
+						"curve": [ 0.911, -358.39, 0.955, -361.66 ]
+					},
+					{
+						"time": 1,
+						"value": -361.59,
+						"curve": [ 1.036, -361.54, 1.097, -358.86 ]
+					},
+					{
+						"time": 1.1333,
+						"value": -359.18,
+						"curve": [ 1.185, -359.67, 1.859, -1079.44 ]
+					},
+					{ "time": 2.6667, "value": -1079.76, "curve": "stepped" },
+					{
+						"time": 3.6667,
+						"value": -1079.76,
+						"curve": [ 4.119, -1079.93, 3.374, -360.16 ]
+					},
+					{ "time": 3.7333, "value": -360.16 }
+				]
+			},
+			"R_SecondDoor_11": {
+				"translate": [
+					{ "x": -818.18, "curve": "stepped" },
+					{
+						"time": 0.3333,
+						"x": -818.18,
+						"curve": [ 0.557, -818.18, 0.776, 0, 0.557, 0, 0.776, 0 ]
+					},
+					{ "time": 1 }
+				]
+			},
+			"U_SecondDoor_11": {
+				"translate": [
+					{ "x": -832.39, "curve": "stepped" },
+					{
+						"time": 0.3333,
+						"x": -832.39,
+						"curve": [ 0.557, -832.39, 0.776, 0, 0.557, 0, 0.776, 0 ]
+					},
+					{ "time": 1 }
+				]
+			},
+			"L": {
+				"translate": [
+					{ "x": 455.82, "curve": "stepped" },
+					{
+						"time": 1.3333,
+						"x": 455.82,
+						"curve": [ 1.554, 455.82, 1.575, -9.56, 1.554, 0, 1.847, 0 ]
+					},
+					{ "time": 2 }
+				]
+			},
+			"L_MainDoor_11": {
+				"translate": [
+					{ "x": 22.07, "curve": "stepped" },
+					{ "time": 2.6, "x": 22.07 },
+					{ "time": 2.6667 }
+				]
+			},
+			"R": {
+				"translate": [
+					{ "x": -390.7, "curve": "stepped" },
+					{
+						"time": 1.3333,
+						"x": -390.7,
+						"curve": [ 1.554, -390.7, 1.557, -22.36, 1.554, 0, 1.847, 0 ]
+					},
+					{ "time": 2 }
+				]
+			},
+			"R_MainDoor_11": {
+				"translate": [
+					{ "x": -22.07, "curve": "stepped" },
+					{ "time": 2.6, "x": -22.07 },
+					{ "time": 2.6667 }
+				]
+			},
+			"L_Pistol_11": {
+				"translate": [
+					{ "x": 461.91, "y": 7.33, "curve": "stepped" },
+					{ "time": 2.2, "x": 461.91, "y": 7.33 },
+					{ "time": 2.3333, "x": -81.51, "y": -1.29 }
+				]
+			},
+			"L_Pistol_21": {
+				"translate": [
+					{ "x": 461.97, "curve": "stepped" },
+					{ "time": 2.4, "x": 461.97 },
+					{ "time": 2.5333, "x": -81.52 }
+				]
+			},
+			"R_Pistol_21": {
+				"translate": [
+					{ "x": -461.97, "curve": "stepped" },
+					{ "time": 2.4, "x": -461.97 },
+					{ "time": 2.5333, "x": 81.52 }
+				]
+			},
+			"R_Pistol_11": {
+				"translate": [
+					{ "x": -461.97, "curve": "stepped" },
+					{ "time": 2.2, "x": -461.97 },
+					{ "time": 2.3333, "x": 81.52 }
+				]
+			},
+			"U_MainDoor_11": {
+				"translate": [
+					{ "x": -1138.49, "curve": "stepped" },
+					{ "time": 0.8, "x": -1138.49 },
+					{ "time": 1.3333, "x": -21.59 },
+					{ "time": 1.4, "x": -16.99 },
+					{ "time": 1.4667, "x": -28.87 },
+					{ "time": 1.5333, "x": -13.97 },
+					{ "time": 1.6, "x": -22.41 },
+					{ "time": 1.6667, "x": -17.47 },
+					{ "time": 1.7333, "x": -21.59 },
+					{ "time": 1.8667, "x": -13.58 },
+					{ "time": 2.6, "x": -18.67 },
+					{ "time": 2.6667 }
+				]
+			},
+			"D_MainDoor_11": {
+				"translate": [
+					{ "x": -873.09, "y": -6, "curve": "stepped" },
+					{ "time": 0.8, "x": -873.09, "y": -6 },
+					{ "time": 1.3333, "x": -6.78, "y": -0.67 },
+					{ "time": 1.4667, "x": -28.31, "y": -0.67 },
+					{ "time": 1.5333, "x": -9.03, "y": -0.67 },
+					{ "time": 1.6, "x": -23.45, "y": -0.67 },
+					{ "time": 1.6667, "x": -9.65, "y": -0.67 },
+					{ "time": 1.7333, "x": -13.25, "y": -0.67 },
+					{ "time": 1.8667 }
+				]
+			},
+			"DoorKey_00": {
+				"rotate": [
+					{ "value": 1060.46, "curve": "stepped" },
+					{ "time": 1.2, "value": 1060.46 },
+					{ "time": 3.6667, "value": 461.07 }
+				]
+			},
+			"Rotate": {
+				"translate": [
+					{ "y": 1264.18 },
+					{ "time": 3.7333 }
+				]
+			}
+		}
+	},
+	"Idle_11": {
+		"slots": {
+			"DoorKey_Led": {
+				"attachment": [
+					{ "name": "DoorKey_Led2" },
+					{ "time": 0.1333, "name": "DoorKey_Led3" },
+					{ "time": 0.2667, "name": "DoorKey_Led4" },
+					{ "time": 0.4, "name": "DoorKey_Led5" },
+					{ "time": 0.5333, "name": "DoorKey_Led6" },
+					{ "time": 0.6667, "name": "DoorKey_Led7" },
+					{ "time": 0.8, "name": "DoorKey_Led8" },
+					{ "time": 0.9333, "name": "DoorKey_Led" },
+					{ "time": 1.0667 },
+					{ "time": 1.2, "name": "DoorKey_Led2" }
+				]
+			}
+		},
+		"bones": {
+			"DoorKey_61": {
+				"rotate": [
+					{ "value": -144.11 }
+				],
+				"scale": [
+					{ "x": 0.839, "y": 0.839 }
+				]
+			},
+			"DoorKey": {
+				"rotate": [
+					{ "value": -360.16 }
+				]
+			},
+			"L_Pistol_11": {
+				"translate": [
+					{ "x": -81.51, "y": -1.29 }
+				]
+			},
+			"L_Pistol_21": {
+				"translate": [
+					{ "x": -81.52 }
+				]
+			},
+			"R_Pistol_21": {
+				"translate": [
+					{ "x": 81.52 }
+				]
+			},
+			"R_Pistol_11": {
+				"translate": [
+					{ "x": 81.52 }
+				]
+			},
+			"DoorKey_00": {
+				"rotate": [
+					{ "value": 461.07 }
+				]
+			}
+		}
+	},
+	"Open_Action": {
+		"slots": {
+			"DoorKey_11": {
+				"rgba": [
+					{ "time": 0.8667, "color": "ffffff59" },
+					{ "time": 1.0667, "color": "ffffff26" }
+				]
+			},
+			"DoorKey_Led": {
+				"attachment": [
+					{ "name": "DoorKey_Led2" }
+				]
+			}
+		},
+		"bones": {
+			"U_11": {
+				"translate": [
+					{ "time": 1.6667 },
+					{ "time": 2, "y": 125.68 }
+				]
+			},
+			"D_11": {
+				"translate": [
+					{ "time": 1.6667 },
+					{ "time": 2, "y": -77.27 }
+				]
+			},
+			"U_Lightning_All": {
+				"translate": [
+					{},
+					{ "time": 0.4, "x": -59.16, "y": 55.34 },
+					{ "time": 0.6667, "x": -70.84, "y": 34.45 },
+					{ "time": 0.7, "x": -90.86, "y": 35.98 },
+					{ "time": 1.1333, "x": -100.39, "y": 39.49 },
+					{ "time": 1.2, "x": -132.29, "y": 31.25 },
+					{ "time": 1.2667, "x": -128.58, "y": 31.34 },
+					{ "time": 1.3, "x": -134.3, "y": 43.72 },
+					{ "time": 1.3333, "x": -122.66, "y": 42.28 },
+					{ "time": 1.3667, "x": -144.75, "y": 43 },
+					{ "time": 1.4, "x": -121.93, "y": 54.68 },
+					{ "time": 1.4333, "x": -134.35, "y": 41.21 },
+					{ "time": 1.8667, "x": -1242.65, "y": 41.21 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.4, "x": 1.082, "y": 1.146 }
+				]
+			},
+			"DoorKey_11": {
+				"rotate": [
+					{
+						"curve": [ 0.17, 4.02, 0.34, 11.28 ]
+					},
+					{ "time": 0.4, "value": 31.69 },
+					{ "time": 0.4667, "value": 48.37 },
+					{ "time": 0.5333, "value": 45.77 }
+				],
+				"scale": [
+					{},
+					{ "time": 0.4, "x": 1.06, "y": 1.06 }
+				]
+			},
+			"DoorKey_61": {
+				"rotate": [
+					{ "value": -144.11 }
+				],
+				"scale": [
+					{ "x": 0.839, "y": 0.839 }
+				]
+			},
+			"DoorKey": {
+				"rotate": [
+					{ "value": -360.16, "curve": "stepped" },
+					{
+						"time": 1.1667,
+						"value": -360.16,
+						"curve": [ 1.193, -360.16, 1.242, -357.98 ]
+					},
+					{
+						"time": 1.2667,
+						"value": -357.98,
+						"curve": [ 1.28, -357.98, 1.287, -363.27 ]
+					},
+					{
+						"time": 1.3,
+						"value": -363.29,
+						"curve": [ 1.313, -363.31, 1.321, -358.35 ]
+					},
+					{
+						"time": 1.3333,
+						"value": -358.34,
+						"curve": [ 1.346, -358.32, 1.354, -362.02 ]
+					},
+					{
+						"time": 1.3667,
+						"value": -362.03,
+						"curve": [ 1.38, -362.04, 1.387, -364.67 ]
+					},
+					{
+						"time": 1.4,
+						"value": -364.66,
+						"curve": [ 1.413, -364.64, 1.421, -362.4 ]
+					},
+					{
+						"time": 1.4333,
+						"value": -362.31,
+						"curve": [ 1.446, -362.23, 1.487, -364.91 ]
+					},
+					{
+						"time": 1.5,
+						"value": -364.82,
+						"curve": [ 1.526, -364.64, 1.542, -359.59 ]
+					},
+					{
+						"time": 1.5667,
+						"value": -359.18,
+						"curve": [ 1.585, -358.9, 1.622, -361.55 ]
+					},
+					{
+						"time": 1.6333,
+						"value": -361.59,
+						"curve": [ 1.65, -361.66, 1.65, -358.39 ]
+					},
+					{
+						"time": 1.6667,
+						"value": -358.11,
+						"curve": [ 1.684, -357.82, 1.717, -360.7 ]
+					},
+					{
+						"time": 1.7333,
+						"value": -361.41,
+						"curve": [ 1.75, -362.11, 1.75, -360.16 ]
+					},
+					{ "time": 1.7667, "value": -360.16 }
+				]
+			},
+			"R_SecondDoor_11": {
+				"translate": [
+					{
+						"time": 1.4,
+						"curve": [ 1.419, 0, 1.447, -3.47, 1.419, 0, 1.447, 0 ]
+					},
+					{ "time": 1.4667, "x": -19.09, "curve": "stepped" },
+					{
+						"time": 1.5333,
+						"x": -19.09,
+						"curve": [ 1.652, -764.96, 1.768, -818.18, 1.632, 0, 1.768, 0 ]
+					},
+					{ "time": 1.8667, "x": -818.18 }
+				]
+			},
+			"U_SecondDoor_11": {
+				"translate": [
+					{
+						"time": 1.4,
+						"curve": [ 1.413, 0, 1.42, -8.82, 1.413, 0, 1.42, 0 ]
+					},
+					{ "time": 1.4333, "x": -19.42, "curve": "stepped" },
+					{
+						"time": 1.5,
+						"x": -19.42,
+						"curve": [ 1.601, -146.24, 1.766, -832.39, 1.601, 0, 1.766, 0 ]
+					},
+					{ "time": 1.8667, "x": -832.39 }
+				]
+			},
+			"L": {
+				"translate": [
+					{
+						"time": 0.9667,
+						"curve": [ 1.372, -15.77, 1.522, 455.82, 1.113, 0, 1.522, 0 ]
+					},
+					{ "time": 1.6, "x": 455.82 }
+				]
+			},
+			"L_MainDoor_11": {
+				"translate": [
+					{ "time": 0.6667 },
+					{ "time": 0.7, "x": 22.07 }
+				]
+			},
+			"R": {
+				"translate": [
+					{
+						"time": 0.9667,
+						"curve": [ 1.389, -36.9, 1.522, -390.7, 1.113, 0, 1.522, 0 ]
+					},
+					{ "time": 1.6, "x": -390.7 }
+				]
+			},
+			"R_MainDoor_11": {
+				"translate": [
+					{ "time": 0.6667 },
+					{ "time": 0.7, "x": -22.07 }
+				]
+			},
+			"L_Pistol_11": {
+				"translate": [
+					{ "x": -81.51, "y": -1.29, "curve": "stepped" },
+					{ "time": 0.8667, "x": -81.51, "y": -1.29 },
+					{ "time": 1.1667, "x": 461.91, "y": 7.33 }
+				]
+			},
+			"L_Pistol_21": {
+				"translate": [
+					{ "x": -81.52, "curve": "stepped" },
+					{ "time": 0.7333, "x": -81.52 },
+					{ "time": 0.9667, "x": 461.97 }
+				]
+			},
+			"R_Pistol_21": {
+				"translate": [
+					{ "x": 81.52, "curve": "stepped" },
+					{ "time": 0.7333, "x": 81.52 },
+					{ "time": 0.9667, "x": -461.97 }
+				]
+			},
+			"R_Pistol_11": {
+				"translate": [
+					{ "x": 81.52, "curve": "stepped" },
+					{ "time": 0.8667, "x": 81.52 },
+					{ "time": 1.1667, "x": -461.97 }
+				]
+			},
+			"U_MainDoor_11": {
+				"translate": [
+					{ "time": 0.6667 },
+					{ "time": 0.7, "x": -18.67 },
+					{ "time": 1.1333, "x": -25.88 },
+					{ "time": 1.2, "x": -62.07 },
+					{ "time": 1.2667, "x": -57.95 },
+					{ "time": 1.3, "x": -62.89 },
+					{ "time": 1.3333, "x": -62.07 },
+					{ "time": 1.8667, "x": -1138.49 }
+				]
+			},
+			"D_MainDoor_11": {
+				"translate": [
+					{ "time": 1.1333 },
+					{ "time": 1.2, "x": -13.25, "y": -0.67 },
+					{ "time": 1.2667, "x": -9.65, "y": -0.67 },
+					{ "time": 1.3, "x": -23.45, "y": -0.67 },
+					{ "time": 1.3333, "x": -6.78, "y": -0.67 },
+					{ "time": 1.7333, "x": -873.09, "y": -6 }
+				]
+			},
+			"DoorKey_00": {
+				"rotate": [
+					{ "value": 461.07 },
+					{ "time": 1.3, "value": 1060.46 }
+				]
+			},
+			"Rotate": {
+				"translate": [
+					{},
+					{ "time": 2, "y": 1264.18 }
+				]
+			}
+		}
+	},
+	"Open_Pre": {
+		"slots": {
+			"DoorKey_11": {
+				"rgba": [
+					{ "time": 0.6667, "color": "ffffff02" },
+					{ "time": 0.9333, "color": "ffffff59" }
+				],
+				"attachment": [
+					{ "time": 0.6667, "name": "DoorKey_00" }
+				]
+			},
+			"DoorKey_Led": {
+				"attachment": [
+					{ "time": 0.2667, "name": "DoorKey_Led2" },
+					{ "time": 0.4 },
+					{ "time": 0.5333, "name": "DoorKey_Led2" },
+					{ "time": 1, "name": "DoorKey_Led3" },
+					{ "time": 1.1333, "name": "DoorKey_Led4" },
+					{ "time": 1.2667, "name": "DoorKey_Led5" },
+					{ "time": 1.4, "name": "DoorKey_Led6" },
+					{ "time": 1.5333, "name": "DoorKey_Led7" },
+					{ "time": 1.6667, "name": "DoorKey_Led8" },
+					{ "time": 1.8, "name": "DoorKey_Led" }
+				]
+			}
+		},
+		"bones": {
+			"DoorKey_61": {
+				"rotate": [
+					{},
+					{ "time": 0.2667, "value": -144.11 }
+				],
+				"scale": [
+					{ "time": 0.4 },
+					{ "time": 0.4667, "x": 0.839, "y": 0.839 }
+				]
+			},
+			"DoorKey": {
+				"rotate": [
+					{
+						"time": 0.5333,
+						"curve": [ 0.875, -6.66, 1.542, -352.6 ]
+					},
+					{ "time": 1.7333, "value": -360.16 }
+				]
+			},
+			"L_Pistol_11": {
+				"translate": [
+					{ "time": 0.9333 },
+					{ "time": 1.4, "x": -81.51, "y": -1.29 },
+					{ "time": 1.5333, "x": -70.68, "y": -1.12, "curve": "stepped" },
+					{ "time": 1.9333, "x": -70.68, "y": -1.12 },
+					{ "time": 2, "x": -81.51, "y": -1.29 }
+				]
+			},
+			"L_Pistol_21": {
+				"translate": [
+					{ "time": 1.5333 },
+					{ "time": 1.7333, "x": -81.52 }
+				]
+			},
+			"R_Pistol_21": {
+				"translate": [
+					{ "time": 1.5333 },
+					{ "time": 1.7333, "x": 81.52 }
+				]
+			},
+			"R_Pistol_11": {
+				"translate": [
+					{ "time": 0.9333 },
+					{ "time": 1.4, "x": 81.52 },
+					{ "time": 1.5333, "x": 70.69, "curve": "stepped" },
+					{ "time": 1.9333, "x": 70.69 },
+					{ "time": 2, "x": 81.52 }
+				]
+			},
+			"DoorKey_00": {
+				"rotate": [
+					{ "time": 0.6667 },
+					{ "time": 2, "value": 461.07 }
+				]
+			}
+		}
+	},
+	"Temp_Open_Full": {
+		"slots": {
+			"Clip": {
+				"attachment": [
+					{ "name": "Clip" }
+				]
+			},
+			"DoorKey_11": {
+				"rgba": [
+					{ "time": 0.6667, "color": "ffffff02" },
+					{ "time": 0.9333, "color": "ffffff59", "curve": "stepped" },
+					{ "time": 3, "color": "ffffff59" },
+					{ "time": 3.3333, "color": "ffffff26" }
+				],
+				"attachment": [
+					{ "time": 0.6667, "name": "DoorKey_00" }
+				]
+			},
+			"DoorKey_Led": {
+				"attachment": [
+					{ "time": 0.2667, "name": "DoorKey_Led2" },
+					{ "time": 0.4 },
+					{ "time": 0.5333, "name": "DoorKey_Led2" },
+					{ "time": 1, "name": "DoorKey_Led3" },
+					{ "time": 1.1333, "name": "DoorKey_Led4" },
+					{ "time": 1.2667, "name": "DoorKey_Led5" },
+					{ "time": 1.4, "name": "DoorKey_Led6" },
+					{ "time": 1.5333, "name": "DoorKey_Led7" },
+					{ "time": 1.6667, "name": "DoorKey_Led8" },
+					{ "time": 1.8, "name": "DoorKey_Led" }
+				]
+			}
+		},
+		"bones": {
+			"U_11": {
+				"translate": [
+					{ "time": 4.4333 },
+					{ "time": 5.3333, "y": 125.68 }
+				]
+			},
+			"D_11": {
+				"translate": [
+					{ "time": 4.4333 },
+					{ "time": 5.3333, "y": -77.27 }
+				]
+			},
+			"U_Lightning_All": {
+				"translate": [
+					{ "time": 2 },
+					{ "time": 2.4, "x": -59.16, "y": 55.34 },
+					{ "time": 2.6667, "x": -70.84, "y": 34.45 },
+					{ "time": 2.7333, "x": -90.86, "y": 35.98 },
+					{ "time": 3.4667, "x": -100.39, "y": 39.49 },
+					{ "time": 3.6, "x": -132.29, "y": 31.25 },
+					{ "time": 3.6667, "x": -128.58, "y": 31.34 },
+					{ "time": 3.7333, "x": -134.3, "y": 43.72 },
+					{ "time": 3.8, "x": -122.66, "y": 42.28 },
+					{ "time": 3.8667, "x": -144.75, "y": 43 },
+					{ "time": 3.9333, "x": -121.93, "y": 54.68 },
+					{ "time": 4, "x": -134.35, "y": 41.21 },
+					{ "time": 4.9333, "x": -1242.65, "y": 41.21 }
+				],
+				"scale": [
+					{ "time": 2 },
+					{ "time": 2.4, "x": 1.082, "y": 1.146 }
+				]
+			},
+			"DoorKey_11": {
+				"rotate": [
+					{
+						"time": 2,
+						"curve": [ 2.17, 4.02, 2.34, 11.28 ]
+					},
+					{ "time": 2.4, "value": 31.69 },
+					{ "time": 2.4667, "value": 48.37 },
+					{ "time": 2.5333, "value": 45.77 }
+				],
+				"scale": [
+					{ "time": 2 },
+					{ "time": 2.4, "x": 1.06, "y": 1.06 }
+				]
+			},
+			"DoorKey_61": {
+				"rotate": [
+					{},
+					{ "time": 0.2667, "value": -144.11 }
+				],
+				"scale": [
+					{ "time": 0.4 },
+					{ "time": 0.4667, "x": 0.839, "y": 0.839 }
+				]
+			},
+			"DoorKey": {
+				"rotate": [
+					{
+						"time": 0.5333,
+						"curve": [ 0.875, -6.66, 1.542, -352.6 ]
+					},
+					{ "time": 1.7333, "value": -360.16, "curve": "stepped" },
+					{
+						"time": 3.5333,
+						"value": -360.16,
+						"curve": [ 3.579, -360.16, 3.624, -357.98 ]
+					},
+					{
+						"time": 3.6667,
+						"value": -357.98,
+						"curve": [ 3.689, -357.98, 3.711, -363.27 ]
+					},
+					{
+						"time": 3.7333,
+						"value": -363.29,
+						"curve": [ 3.756, -363.31, 3.779, -358.35 ]
+					},
+					{
+						"time": 3.8,
+						"value": -358.34,
+						"curve": [ 3.822, -358.32, 3.845, -362.02 ]
+					},
+					{
+						"time": 3.8667,
+						"value": -362.03,
+						"curve": [ 3.889, -362.04, 3.911, -364.67 ]
+					},
+					{
+						"time": 3.9333,
+						"value": -364.66,
+						"curve": [ 3.956, -364.64, 3.979, -362.4 ]
+					},
+					{
+						"time": 4,
+						"value": -362.31,
+						"curve": [ 4.023, -362.23, 4.045, -364.91 ]
+					},
+					{
+						"time": 4.0667,
+						"value": -364.82,
+						"curve": [ 4.112, -364.64, 4.157, -359.59 ]
+					},
+					{
+						"time": 4.2,
+						"value": -359.18,
+						"curve": [ 4.245, -358.78, 4.289, -361.52 ]
+					},
+					{
+						"time": 4.3333,
+						"value": -361.59,
+						"curve": [ 4.378, -361.66, 4.423, -358.39 ]
+					},
+					{
+						"time": 4.4667,
+						"value": -358.11,
+						"curve": [ 4.512, -357.82, 4.556, -360.7 ]
+					},
+					{
+						"time": 4.6,
+						"value": -361.41,
+						"curve": [ 4.622, -361.76, 4.645, -360.16 ]
+					},
+					{ "time": 4.6667, "value": -360.16 }
+				]
+			},
+			"R_SecondDoor_11": {
+				"translate": [
+					{
+						"time": 4.1333,
+						"curve": [ 4.4, 0, 4.667, -818.18, 4.4, 0, 4.667, 0 ]
+					},
+					{ "time": 4.9333, "x": -818.18 }
+				]
+			},
+			"U_SecondDoor_11": {
+				"translate": [
+					{
+						"time": 4.1333,
+						"curve": [ 4.4, 0, 4.667, -832.39, 4.4, 0, 4.667, 0 ]
+					},
+					{ "time": 4.9333, "x": -832.39 }
+				]
+			},
+			"L": {
+				"translate": [
+					{
+						"time": 3.2,
+						"curve": [ 3.895, -15.77, 3.911, 455.82, 3.45, 0, 3.911, 0 ]
+					},
+					{ "time": 4.2667, "x": 455.82 }
+				]
+			},
+			"L_MainDoor_11": {
+				"translate": [
+					{ "time": 2.6667 },
+					{ "time": 2.7333, "x": 22.07 }
+				]
+			},
+			"R": {
+				"translate": [
+					{
+						"time": 3.2,
+						"curve": [ 3.924, -36.9, 3.911, -390.7, 3.45, 0, 3.911, 0 ]
+					},
+					{ "time": 4.2667, "x": -390.7 }
+				]
+			},
+			"R_MainDoor_11": {
+				"translate": [
+					{ "time": 2.6667 },
+					{ "time": 2.7333, "x": -22.07 }
+				]
+			},
+			"L_Pistol_11": {
+				"translate": [
+					{ "time": 0.9333 },
+					{ "time": 1.4, "x": -81.51, "y": -1.29 },
+					{ "time": 1.5333, "x": -70.68, "y": -1.12 },
+					{ "time": 1.6667, "x": -85.85, "y": -1.36 },
+					{ "time": 1.8, "x": -56.61, "y": -0.9 },
+					{ "time": 1.9333, "x": -81.51, "y": -1.29, "curve": "stepped" },
+					{ "time": 3, "x": -81.51, "y": -1.29 },
+					{ "time": 3.5333, "x": 461.91, "y": 7.33 }
+				]
+			},
+			"L_Pistol_21": {
+				"translate": [
+					{ "time": 1.5333 },
+					{ "time": 1.7333, "x": -81.52, "curve": "stepped" },
+					{ "time": 2.8, "x": -81.52 },
+					{ "time": 3.2, "x": 461.97 }
+				]
+			},
+			"R_Pistol_21": {
+				"translate": [
+					{ "time": 1.5333 },
+					{ "time": 1.7333, "x": 81.52, "curve": "stepped" },
+					{ "time": 2.8, "x": 81.52 },
+					{ "time": 3.2, "x": -461.97 }
+				]
+			},
+			"R_Pistol_11": {
+				"translate": [
+					{ "time": 0.9333 },
+					{ "time": 1.4, "x": 81.52 },
+					{ "time": 1.5333, "x": 70.69 },
+					{ "time": 1.6667, "x": 85.86 },
+					{ "time": 1.8, "x": 56.61 },
+					{ "time": 1.9333, "x": 81.52, "curve": "stepped" },
+					{ "time": 3, "x": 81.52 },
+					{ "time": 3.5333, "x": -461.97 }
+				]
+			},
+			"U_MainDoor_11": {
+				"translate": [
+					{ "time": 2.6667 },
+					{ "time": 2.7333, "x": -18.67 },
+					{ "time": 3.4667, "x": -25.88 },
+					{ "time": 3.6, "x": -62.07 },
+					{ "time": 3.6667, "x": -57.95 },
+					{ "time": 3.7333, "x": -62.89 },
+					{ "time": 3.8, "x": -54.45 },
+					{ "time": 3.8667, "x": -69.35 },
+					{ "time": 3.9333, "x": -57.47 },
+					{ "time": 4, "x": -62.07 },
+					{ "time": 4.9333, "x": -1138.49 }
+				]
+			},
+			"D_MainDoor_11": {
+				"translate": [
+					{ "time": 3.4667 },
+					{ "time": 3.6, "x": -13.25, "y": -0.67 },
+					{ "time": 3.6667, "x": -9.65, "y": -0.67 },
+					{ "time": 3.7333, "x": -23.45, "y": -0.67 },
+					{ "time": 3.8, "x": -9.03, "y": -0.67 },
+					{ "time": 3.8667, "x": -28.31, "y": -0.67 },
+					{ "time": 4, "x": -6.78, "y": -0.67 },
+					{ "time": 4.9333, "x": -873.09, "y": -6 }
+				]
+			},
+			"DoorKey_00": {
+				"rotate": [
+					{ "time": 0.6667 },
+					{ "time": 2, "value": 461.07 },
+					{ "time": 3.7333, "value": 1060.46 }
+				]
+			}
+		}
+	}
+}
+}
