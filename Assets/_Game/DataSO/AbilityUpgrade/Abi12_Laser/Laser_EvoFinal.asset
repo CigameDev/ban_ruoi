@@ -21,6 +21,8 @@ MonoBehaviour:
   - rid: 7325098686134616135
   - rid: 4395027351315677206
   - rid: 4395027351315677241
+  - rid: 4395027643758542938
+  - rid: 4395027643758542941
   abilityName: Laser
   nameCodeI2: LaserEvoFinal
   description: "C\u1EA7u v\u1ED3ng t\u1ED1i th\u01B0\u1EE3ng"
@@ -70,6 +72,50 @@ MonoBehaviour:
       data:
         abilityUpgrade: {fileID: 11400000, guid: 7d0a19a64ca58d042b4e86e810ccbbbb, type: 2}
         needExists: 1
+    - rid: 4395027643758542938
+      type: {class: AbilityUpgradeBulletBehavior, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        priority: 11
+        conditionUpgrade:
+          rid: 4395027643758542940
+        bulletBehavior:
+          rid: 4395027643758542939
+        filterShotCtrlAbility:
+          rid: -2
+    - rid: 4395027643758542939
+      type: {class: BulletBehaviorChangeState, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        autoDestroy: 1
+        state: ice
+        stateExit: unice
+        useTrigger: 0
+    - rid: 4395027643758542940
+      type: {class: RequiredAlreadyUpgradedSO, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        abilityUpgrade: {fileID: 11400000, guid: 2f6765ed2d6303b43b97815f90fd38dd, type: 2}
+        needExists: 1
+    - rid: 4395027643758542941
+      type: {class: AbilityUpgradeBulletBehavior, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        priority: 11
+        conditionUpgrade:
+          rid: 4395027643758542942
+        bulletBehavior:
+          rid: 4395027643758542943
+        filterShotCtrlAbility:
+          rid: -2
+    - rid: 4395027643758542942
+      type: {class: RequiredAlreadyUpgradedSO, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        abilityUpgrade: {fileID: 11400000, guid: cb82c32323b52ec4eb2ae6cf099a5c93, type: 2}
+        needExists: 1
+    - rid: 4395027643758542943
+      type: {class: BulletBehaviorChangeState, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        autoDestroy: 1
+        state: fire
+        stateExit: unfire
+        useTrigger: 0
     - rid: 6133090404748754985
       type: {class: AbilityUpgradeShotCtrlParam, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:

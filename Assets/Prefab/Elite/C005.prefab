@@ -10,6 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 4000393142014476510}
   - component: {fileID: 7852642137356249626}
+  - component: {fileID: 7062761052579969093}
+  - component: {fileID: 1790779149214433806}
   m_Layer: 0
   m_Name: GameObject
   m_TagString: Untagged
@@ -46,6 +48,42 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 82704730d989e954cbbcfe20a06f0f6f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!58 &7062761052579969093
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4409374817241450326}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  serializedVersion: 2
+  m_Radius: 0.9
+--- !u!114 &1790779149214433806
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4409374817241450326}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cd0eebb82ff9cb4f86de23cec1a1579, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isSpecial: 0
+  hitColorOne: {r: 1, g: 0.95, b: 0, a: 1}
+  hitColorTwo: {r: 1, g: 0.3764, b: 0, a: 1}
+  hitDuration: 4
+  coolDownDuration: 5
+  defaultMaterial: {fileID: 2100000, guid: 6f3c7c66c08dcd04d9781f34e6a2e52e, type: 2}
+  hitMaterialOne: {fileID: 2100000, guid: cbfe466ebf48426449b6f89f1cb40677, type: 2}
+  hitMaterialTwo: {fileID: 2100000, guid: 32e2eb524b25b3a41a410228a2c22ffc, type: 2}
 --- !u!1 &5931138820567105470
 GameObject:
   m_ObjectHideFlags: 0
@@ -87,15 +125,15 @@ PlayableDirector:
   m_GameObject: {fileID: 5931138820567105470}
   m_Enabled: 1
   serializedVersion: 3
-  m_PlayableAsset: {fileID: 11400000, guid: b29df76092fb3854882d9935c2b38409, type: 2}
+  m_PlayableAsset: {fileID: 11400000, guid: eb383458d42af1d44a058cbdcf3e0f1a, type: 2}
   m_InitialState: 1
   m_WrapMode: 2
   m_DirectorUpdateMode: 1
   m_InitialTime: 0
   m_SceneBindings:
-  - key: {fileID: 3402799353200863484, guid: b29df76092fb3854882d9935c2b38409, type: 2}
+  - key: {fileID: 3402799353200863484, guid: eb383458d42af1d44a058cbdcf3e0f1a, type: 2}
     value: {fileID: 632713642158802748}
-  - key: {fileID: -2030060586759791415, guid: b29df76092fb3854882d9935c2b38409, type: 2}
+  - key: {fileID: -2030060586759791415, guid: eb383458d42af1d44a058cbdcf3e0f1a, type: 2}
     value: {fileID: 5639271369240488417}
   m_ExposedReferences:
     m_References: []
@@ -413,7 +451,6 @@ MonoBehaviour:
       loopSpeed: 0
       name: 
       imagePath: 
-      thumbnail: {fileID: 0}
       totalTime: 0
       totalLoopTime: 0
       groupName: 
@@ -447,7 +484,6 @@ MonoBehaviour:
     loopSpeed: 0
     name: 
     imagePath: 
-    thumbnail: {fileID: 0}
     totalTime: 0
     totalLoopTime: 0
     groupName: 
@@ -493,7 +529,12 @@ MonoBehaviour:
     stats: {fileID: 0}
     enemyType: 0
     enemyRank: 0
-  transformShake: {fileID: 4000393142014476510}
+  StartCharge:
+    m_PersistentCalls:
+      m_Calls: []
+  EndCharge:
+    m_PersistentCalls:
+      m_Calls: []
   centerBody: {fileID: 0}
 --- !u!58 &6027847350399877345
 CircleCollider2D:
@@ -698,7 +739,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   statSettings: {fileID: 11400000, guid: b6dba524dcd007148b575b6d36984458, type: 2}
-  raiseEventEndLife: 1
+  raiseEndLife: 0
   alignment:
     unityObjectReference: {fileID: 0}
 --- !u!114 &7927109841414312695
@@ -713,8 +754,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 17077f0ceff1a1d489298bca73fa5186, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  shieldPlayer: {fileID: 0}
   immortalManager: {fileID: 0}
   flickerManager: {fileID: 0}
+  fbRecover: {fileID: 0}
+  healthRecoverText: {fileID: 0}
+  textRecoverPos: {fileID: 0}
   configuration:
     maxHealth: 0
     startingHealth: 0
@@ -839,6 +884,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   findTargetShot:
     rid: -2
+  statSpeedDepend: 35
+  statAffectAtEnd: 0
   _AxisMove: 0
   _StartOnAwake: 0
   _StartOnAwakeDelay: 0
@@ -1164,7 +1211,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: fde5a50a68db9f54b916b7f71236e878, type: 2}
+  - {fileID: 2100000, guid: 6f3c7c66c08dcd04d9781f34e6a2e52e, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1198,7 +1245,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d247ba06193faa74d9335f5481b2b56c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  skeletonDataAsset: {fileID: 11400000, guid: 2cca8080cc8c8bc458f0a2cbee9b142e, type: 2}
+  skeletonDataAsset: {fileID: 11400000, guid: 50278dabf95e6704bb435ecb28426b16, type: 2}
   initialSkinName: 
   fixPrefabOverrideViaMeshFilter: 2
   initialFlipX: 0
@@ -1243,7 +1290,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3232673984932293035, guid: 31b63499ee4a0c647ab0102331826fc6, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.75
+      value: 1.2
       objectReference: {fileID: 0}
     - target: {fileID: 3232673984932293035, guid: 31b63499ee4a0c647ab0102331826fc6, type: 3}
       propertyPath: m_LocalPosition.z

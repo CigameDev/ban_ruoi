@@ -40,6 +40,10 @@ public class ActionEliteRotatePlayer : Action
     private void Rotate()
     {
         var targetTransform = UbhUtil.GetTransformFromTagName(tagetTagName);
+        if(targetTransform == null)
+        {
+            return;
+        }
         var angle = UbhUtil.GetAngleFromTwoPosition(bossController.transform, targetTransform, UbhUtil.AXIS.X_AND_Y);
         bossController.gameObject.transform.SetEulerAnglesZ(angle + 180);
         //bossController.gameObject.transform.DORotate(target, rotateDuration).OnComplete(() => { finishRotate = true; });

@@ -4586,7 +4586,6 @@ namespace CogentWhir.Participle
                 nextParticleID = largestKey + 1;
             }
             particleInfo.Add(nextParticleID, workInfoItem);
-            Debug.Log($"ParticleEvent {GetInstanceID()} Process New  {nextParticleID}");
 
             // Is event dispatch happening for this particle?
             if (workInfoItem.dispatchEvents)
@@ -5505,7 +5504,6 @@ namespace CogentWhir.Participle
             // Remove any keyed client data.
             workInfoItem.clientDataDict.Clear();
             
-            Debug.Log($"ParticleEvent {GetInstanceID()} Process Remove  {nextParticleID}");
             // Remove from the particle dictionary. RIP.
             particleInfo.Remove(particleID);
             numParticlesLiving--;

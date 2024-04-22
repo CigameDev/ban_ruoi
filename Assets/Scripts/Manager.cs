@@ -616,7 +616,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
     }    
    
    
-    private bool CanShowAbility(AbilityItem abi)
+    public bool CanShowAbility(AbilityItem abi)
     {
         
         int levelAbi = GetLevelAbility(abi);
@@ -679,6 +679,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         }    
         return passiveAbiOwned.Count;//chua tung xuat hien
     }    
+
     public int GetLevelAbility(AbilityItem ability)
     {
         if (ability.abilityTag == AbilityTags.Special) return 0;

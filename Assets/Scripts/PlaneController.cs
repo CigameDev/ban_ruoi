@@ -661,6 +661,7 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
     public void OnDie(HealthManager health)
     {
         if (Manager.Instance.isEndGame == true) return;
+        SetControllPlayer(false);
 		Die();
 		Manager.Instance.isEndGame = true;
 	}
@@ -689,16 +690,17 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
         Manager.Instance.isEndGame = false;
         base.gameObject.SetActive(value: true);
         base.transform.position = pointBornPlayer.position;
-        healthManager.configuration.Init();
-        isAim = false;
-        canController = true;
-        SetShoot();
-        if (laser.activeSelf)
-        {
-            laser.GetComponent<LaserBeam>().Reset();
-            laser.SetActive(value: false);
-        }
-        bulletSpread.SetActive(value: false);
+        healthManager.Revive();
+        SetControllPlayer(true);
+        // isAim = false;
+        // canController = true;
+        // SetShoot();
+        // if (laser.activeSelf)
+        // {
+        //     laser.GetComponent<LaserBeam>().Reset();
+        //     laser.SetActive(value: false);
+        // }
+        // bulletSpread.SetActive(value: false);
         hPPlaneManager.SetValueHealthBar(1f);
         Manager.Instance.saveData.hp = healthManager.configuration.currentHealth;
 

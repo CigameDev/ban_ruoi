@@ -26,7 +26,6 @@ namespace SpaceShip.Core
                 bullet.transform.position = SupplyPosition.GetPosition();
                 yield return new WaitForFixedUpdate();
             }
-            yield return null;
         }
 
         public override IBulletMoveCtrl Clone()

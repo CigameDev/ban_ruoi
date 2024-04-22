@@ -904,6 +904,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
 
     public void SetAutoRelease(float timeDone)
     {
+        if(!gameObject.activeInHierarchy) return;
         StartCoroutine(DelayRecycle(timeDone));
     }
 
