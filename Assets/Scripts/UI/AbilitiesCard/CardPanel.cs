@@ -65,6 +65,7 @@ public class CardPanel : PopupBase
     [SerializeField] private Sprite bgIconAttack, bgIconPassive, bgIconSupreme;
 
     [SerializeField] private Button continueBtn;
+    [SerializeField] private GameObject selectText;
 
     [HideInInspector] public List<AbilityItem> threeAbi;
 
@@ -85,6 +86,7 @@ public class CardPanel : PopupBase
         levelText.text = "Lv." + Manager.Instance.UpgradeLevel;
 
         ShowRerollBtn(true);
+        ShowSelectText(true);
     }
 
    
@@ -555,6 +557,7 @@ public class CardPanel : PopupBase
 
     private IEnumerator CoroutineShowContinueBtn()
     {
+        ShowSelectText(false);
         yield return new WaitForSeconds(GameConst.DELAY_BUTTON_CONTINUE);
         continueBtn.gameObject.SetActive(true);
     }    
@@ -600,4 +603,9 @@ public class CardPanel : PopupBase
             cardItems[i].ShowAdsImage(true);
         }
     }
+
+    public void ShowSelectText(bool isShow)
+    {
+        selectText.SetActive(isShow);
+    }    
 }

@@ -92,7 +92,7 @@ public class UIManager : MonoBehaviour
 		//admob = GameObject.Find("Admob").GetComponent<Admobs>();
 		//admob.RequestInterstitial();
 
-		OnStartGame();
+		//OnStartGame();
 	}
 
 	public void EffectWinMap()
