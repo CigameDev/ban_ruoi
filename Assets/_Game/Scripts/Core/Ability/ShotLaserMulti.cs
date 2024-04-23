@@ -126,6 +126,19 @@ namespace SpaceShip.Core
             TriggerCallback();
         }
 
+        public void ForceStopLaser(float delay)
+        {
+            foreach (var laser in activeLaser)
+            {
+                laser.StopLaser(delay);
+                Timing.CallDelayed(delay, Segment.Update, () =>
+                {
+                    laser.gameObject.SetActive(value: false);
+                });
+            }
+            FinishedShot();
+            TriggerCallback();
+        }
         public void UpdateSelectTargetPattern(IFindTarget findTarget)
         {
             selectTargetPosition = findTarget;
