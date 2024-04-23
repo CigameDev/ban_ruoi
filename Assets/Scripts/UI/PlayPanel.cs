@@ -202,7 +202,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
     {
 
         countTime = false;
-        Debug.Log("Da vuot qua " + Manager.Instance.saveData.waveId + " Wave" + currentWave);
+        // Debug.Log("Da vuot qua " + Manager.Instance.saveData.waveId + " Wave" + currentWave);
         int indexCurWave = Manager.Instance.saveData.waveId;
         int indexCurMap = DataManager.Instance.map.mapCurrent;
 

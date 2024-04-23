@@ -1,7 +1,12 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using BehaviorDesigner.Runtime.Tasks;
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
 using UnityEngine;
+using UnityExtensions.Tween;
 
 namespace SpaceShip.Core
 {
@@ -34,6 +39,17 @@ namespace SpaceShip.Core
                 AddStatModRuntime(mod);
             }
         }
+
+        #if UNITY_EDITOR
+        private void OnValidate()
+        {
+            if (GetComponents<IDamager>().Length==0)
+            {
+                Debug.LogError($"GameObject [{LogicUtils.GetGameObjectPath(gameObject)}] Component type [IDamager] Is Required",gameObject);
+                // EditorUtility.DisplayDialog("Component Required",$"GameObject [{LogicUtils.GetGameObjectPath(gameObject)}] Component type [IDamager] Is Required","OK");
+            }
+        }
+        #endif
 
         protected override void OnEnable()
         {
