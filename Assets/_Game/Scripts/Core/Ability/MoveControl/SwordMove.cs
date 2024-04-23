@@ -27,13 +27,11 @@ namespace SpaceShip.Core
         {
             _targetCtrl = gameObject.transform;
             _targetCtrl.transform.DOKill();
-            Debug.Log($"Sword {_targetCtrl.gameObject.GetInstanceID()} Move ");
             targetSupply = target;
             float angel = Vector2.SignedAngle(Vector2.up, (Vector2)(targetSupply.GetPosition() - _targetCtrl.position));
             _targetCtrl.transform.DORotate(new Vector3(0f, 0f, angel), timeMove);
             _targetCtrl.transform.DOMove(target.GetPosition(), timeMove).SetEase(Ease.InCubic).OnComplete(() =>
             {
-                Debug.Log($"Sword {_targetCtrl.gameObject.GetInstanceID()} Move ");
                 _targetCtrl.transform.DOKill();
                 OnArrived?.Invoke();
             });
