@@ -330,6 +330,9 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
     }
     private IEnumerator WaitShowCardPanel()
     {
+        string des = I2.Loc.LocalizationManager.GetTranslation("UI/LevelUp");
+
+        UIManager.Instance.SpawnLevelUptext(des);
         yield return new WaitForSeconds(GameConst.WAIT_TIME_SHOW_CARDPANEL);
         cardPanel.Show();
     }    

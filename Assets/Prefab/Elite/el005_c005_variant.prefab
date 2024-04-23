@@ -71,6 +71,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 7745484115590436764, guid: c4b7e69ce623f154789b22bece9c897a, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8781392553289246742, guid: c4b7e69ce623f154789b22bece9c897a, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.6
@@ -89,3 +93,44 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c4b7e69ce623f154789b22bece9c897a, type: 3}
+--- !u!1 &5265582556106347960 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4409374817241450326, guid: c4b7e69ce623f154789b22bece9c897a, type: 3}
+  m_PrefabInstance: {fileID: 8368291082660516590}
+  m_PrefabAsset: {fileID: 0}
+--- !u!58 &637725477322097561
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5265582556106347960}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  serializedVersion: 2
+  m_Radius: 0.5
+--- !u!114 &7969074684823272492
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5265582556106347960}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cd0eebb82ff9cb4f86de23cec1a1579, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isSpecial: 0
+  hitColorOne: {r: 1, g: 0.95, b: 0, a: 1}
+  hitColorTwo: {r: 1, g: 0.3764, b: 0, a: 1}
+  hitDuration: 4
+  coolDownDuration: 5
+  defaultMaterial: {fileID: 2100000, guid: fde5a50a68db9f54b916b7f71236e878, type: 2}
+  hitMaterialOne: {fileID: 2100000, guid: 425ae0c34183072419f5d77daf6bdf20, type: 2}
+  hitMaterialTwo: {fileID: 2100000, guid: 96a9adda31a2bce40b59da8ca2515ec2, type: 2}

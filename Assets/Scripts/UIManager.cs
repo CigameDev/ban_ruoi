@@ -63,6 +63,7 @@ public class UIManager : MonoBehaviour
 
 	[SerializeField] private LuckyWheelPanel luckyWheelPanel;
     [SerializeField] private DamageNumber dropItemText;
+	[SerializeField] private DamageNumber levelUpText;
 
 
     private bool isLuckyWheelOpening;
@@ -91,7 +92,7 @@ public class UIManager : MonoBehaviour
 		//admob = GameObject.Find("Admob").GetComponent<Admobs>();
 		//admob.RequestInterstitial();
 
-		OnStartGame();
+		//OnStartGame();
 	}
 
 	public void EffectWinMap()
@@ -508,6 +509,15 @@ public class UIManager : MonoBehaviour
 			dropItemText.Spawn(player.transform.position +Vector3.up *1.5f, text);
 		}	
 	}	
+	public void SpawnLevelUptext(string text)
+	{
+        if (levelUpText != null)
+        {
+            levelUpText.Spawn(player.transform.position + Vector3.up * 1.5f, text);
+
+        }
+
+    }
 }
 
 [System.Serializable]

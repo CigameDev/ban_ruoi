@@ -224,8 +224,9 @@ public class HomeView : MonoBehaviour
 
     public void SetVisualLevel(int level)
     {
-        string text = I2.Loc.LocalizationManager.GetTranslation(GameConst.HOME_LEVEL);
-        levelText.text = $"{text} {level}";
+        //string text = I2.Loc.LocalizationManager.GetTranslation(GameConst.HOME_LEVEL);
+        //levelText.text = $"{text} {level}";
+        levelText.text = $"Lv.{level}";
 
         int expCur = currency.expCurrent;
         int expNeed;

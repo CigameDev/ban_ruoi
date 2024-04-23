@@ -20,9 +20,13 @@ public static class DataPlayer
                 wavePassed = 0,
                 firstTimeMotherShip = true,
                 canRevive = true,
+                usedAbilityIDs = new(),
+                a =0,
         };
             SaveData();
         }
+
+       
     }
 
     public static void SaveData()
@@ -31,6 +35,13 @@ public static class DataPlayer
         PlayerPrefs.SetString(ALL_DATA, json);
     }
 
+    public static void AddIDAbility(int id)
+    {
+        if (alldata.usedAbilityIDs.Contains(id)) return;
+
+        alldata.usedAbilityIDs.Add(id);
+        SaveData();
+    }
    
    
 }
@@ -43,4 +54,6 @@ public class AllData
     public int wavePassed;
     public bool firstTimeMotherShip;
     public bool canRevive;
+    public List<int> usedAbilityIDs;
+    public int a;
 }

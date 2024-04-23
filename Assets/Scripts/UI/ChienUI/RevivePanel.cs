@@ -1,4 +1,5 @@
 using com.ootii.Messages;
+using DG.Tweening;
 using SpaceShip.Data;
 using Spine.Unity;
 using System;
@@ -16,12 +17,12 @@ public class RevivePanel : ViewBase
     [SerializeField] private Button skipBtn;
     [SerializeField] TextMeshProUGUI timeCount;
     [SerializeField] TextMeshProUGUI gemText;
+    [SerializeField] Image fillImage;
 
 
     private int gemValue = 100;
     private bool initialized = false;
     private DataCurrency currency;
-
     protected override void Awake()
     {
         base.Awake();
@@ -34,6 +35,8 @@ public class RevivePanel : ViewBase
             initialized = true;
             return;
         }
+        Time.timeScale = 1f;
+        fillImage.fillAmount = 1f;
         StartCoroutine(IECoolDown());
         gemValue = currency.gem;
         gemText.text = gemValue.ToString();
@@ -88,6 +91,7 @@ public class RevivePanel : ViewBase
     private IEnumerator IECoolDown()
     {
         int count = 10;
+        fillImage.DOFillAmount(0, count).SetEase(Ease.Linear);
         skipBtn.gameObject.SetActive(false);
         timeCount.text = count.ToString();
 

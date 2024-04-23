@@ -65,6 +65,7 @@ public class CardPanel : PopupBase
     [SerializeField] private Sprite bgIconAttack, bgIconPassive, bgIconSupreme;
 
     [SerializeField] private Button continueBtn;
+    [SerializeField] private GameObject selectText;
 
     [HideInInspector] public List<AbilityItem> threeAbi;
 
@@ -85,6 +86,7 @@ public class CardPanel : PopupBase
         levelText.text = "Lv." + Manager.Instance.UpgradeLevel;
 
         ShowRerollBtn(true);
+        ShowSelectText(true);
     }
 
    
@@ -281,7 +283,9 @@ public class CardPanel : PopupBase
                     }
                 }
             }
-
+            cardItems[i].idAbility = threeAbi[i].id;
+            bool isShowNewText = !DataPlayer.alldata.usedAbilityIDs.Contains(threeAbi[i].id);
+            cardItems[i].ShowNewText(isShowNewText);
             cardItems[i].gameObject.SetActive(true);
 
             bool isAbiSupreme = Manager.Instance.IsAbiSupreme(threeAbi[i]);
@@ -294,6 +298,7 @@ public class CardPanel : PopupBase
                 });
                 //neu la toi thuong doi bg sang toi thuong
                 cardItems[i].VisualBGImage(bgSupreme);
+                cardItems[i].VisualHaloSupreme(true);
                 cardItems[i].ShowRedStar(true);
                 cardItems[i].ShowStarGroup(false);
             }   
@@ -301,6 +306,7 @@ public class CardPanel : PopupBase
             {
                 //bg binh thuong
                 cardItems[i].VisualBGImage(bgNormal);
+                cardItems[i].VisualHaloSupreme(false);
                 cardItems[i].ShowRedStar(false);
                 cardItems[i].ShowStarGroup(true);
             }    
@@ -551,6 +557,7 @@ public class CardPanel : PopupBase
 
     private IEnumerator CoroutineShowContinueBtn()
     {
+        ShowSelectText(false);
         yield return new WaitForSeconds(GameConst.DELAY_BUTTON_CONTINUE);
         continueBtn.gameObject.SetActive(true);
     }    
@@ -596,4 +603,9 @@ public class CardPanel : PopupBase
             cardItems[i].ShowAdsImage(true);
         }
     }
+
+    public void ShowSelectText(bool isShow)
+    {
+        selectText.SetActive(isShow);
+    }    
 }
