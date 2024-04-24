@@ -1220,6 +1220,7 @@ MonoBehaviour:
         timeScale: 1
         skeletonAnimation: {fileID: 3631077298746461186}
         lookUpTransform: {fileID: 4880777493500395734}
+        forceCleanStart: 0
 --- !u!1 &2139048457021501086
 GameObject:
   m_ObjectHideFlags: 0
@@ -1637,6 +1638,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1206942084077143541}
   - component: {fileID: 2200384518201200058}
+  - component: {fileID: 3392611797757095750}
   m_Layer: 0
   m_Name: Skill1_rightbaseshot
   m_TagString: 
@@ -1673,7 +1675,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   findTargetShot:
     rid: -2
-  _BulletPrefab: {fileID: 7471714376912503828, guid: 2656012a4d985db4caf893c7e19f4a10, type: 3}
+  _BulletPrefab: {fileID: 7471714376912503828, guid: dadf0114f93b05f43abf1c9e18d062e4, type: 3}
   _repeat: 0
   _BulletNum: 2
   _BulletSpeed: 10
@@ -1734,6 +1736,26 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
+--- !u!114 &3392611797757095750
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4002526491654943141}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2180f98c0e1a8ef448aa01225a6ee9e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  statSettings: {fileID: 0}
+  raiseEndLife: 0
+  alignment:
+    unityObjectReference: {fileID: 0}
+  statModifiers:
+  - statType: 10
+    Value: 0.5
+    Type: 300
 --- !u!1 &4011859741090564868
 GameObject:
   m_ObjectHideFlags: 0
@@ -2246,6 +2268,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   findTargetShot:
     rid: -2
+  statSpeedDepend: 35
+  statAffectAtEnd: 0
   _AxisMove: 0
   _StartOnAwake: 0
   _StartOnAwakeDelay: 0
@@ -2721,6 +2745,7 @@ MonoBehaviour:
         timeScale: 1
         skeletonAnimation: {fileID: 3631077298746461186}
         lookUpTransform: {fileID: 4880777493500395734}
+        forceCleanStart: 0
 --- !u!1 &5304294739890294016
 GameObject:
   m_ObjectHideFlags: 0
@@ -3829,7 +3854,7 @@ MeshRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 510796049
-  m_SortingLayer: 4
+  m_SortingLayer: -4
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!114 &3631077298746461186
@@ -4484,6 +4509,7 @@ MonoBehaviour:
         timeScale: 1
         skeletonAnimation: {fileID: 3631077298746461186}
         lookUpTransform: {fileID: 4880777493500395734}
+        forceCleanStart: 0
 --- !u!1 &8766704272977027343
 GameObject:
   m_ObjectHideFlags: 0
@@ -4832,12 +4858,37 @@ PrefabInstance:
       objectReference: {fileID: 2493254754427973959}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0903aa1ba7d91854c9859be1e89c3c10, type: 3}
+--- !u!1 &3132060870974900871 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2661142665750258469, guid: 0903aa1ba7d91854c9859be1e89c3c10, type: 3}
+  m_PrefabInstance: {fileID: 1123955846635727266}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &7427574076643326541
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3132060870974900871}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2180f98c0e1a8ef448aa01225a6ee9e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  statSettings: {fileID: 0}
+  raiseEndLife: 0
+  alignment:
+    unityObjectReference: {fileID: 0}
+  statModifiers:
+  - statType: 10
+    Value: 0.5
+    Type: 300
 --- !u!114 &5931160080757110393 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6761769221194194907, guid: 0903aa1ba7d91854c9859be1e89c3c10, type: 3}
   m_PrefabInstance: {fileID: 1123955846635727266}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 3132060870974900871}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cbcccadee068505d0f38df8aa4496e02, type: 3}
@@ -4848,7 +4899,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5890624574048161767, guid: 0903aa1ba7d91854c9859be1e89c3c10, type: 3}
   m_PrefabInstance: {fileID: 1123955846635727266}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 3132060870974900871}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e52de21a22b6dd44c9cc19f810c65059, type: 3}
@@ -4985,7 +5036,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   statSettings: {fileID: 11400000, guid: 3513249862087234484d4480b8dd20a4, type: 2}
-  raiseEventEndLife: 1
+  raiseEndLife: 0
   alignment:
     unityObjectReference: {fileID: 0}
 --- !u!114 &1382022547656073207
@@ -5177,7 +5228,6 @@ MonoBehaviour:
   index: 0
   countCoin: 0
   coin: {fileID: 0}
-  explosion: {fileID: 1790484075533382453, guid: 499094764a0c4e77a25070445f18ecbc, type: 3}
   explosionBulletPlayer: {fileID: 1790484075533382527, guid: 554a715d58c948a687bde159e738e1a9, type: 3}
   shooter: {fileID: 0}
   listPath: []
@@ -5192,7 +5242,6 @@ MonoBehaviour:
       loopSpeed: 0
       name: 
       imagePath: 
-      thumbnail: {fileID: 0}
       totalTime: 0
       totalLoopTime: 0
       groupName: 
@@ -5226,7 +5275,6 @@ MonoBehaviour:
     loopSpeed: 0
     name: 
     imagePath: 
-    thumbnail: {fileID: 0}
     totalTime: 0
     totalLoopTime: 0
     groupName: 
@@ -5272,6 +5320,12 @@ MonoBehaviour:
     stats: {fileID: 0}
     enemyType: 0
     enemyRank: 0
+  StartCharge:
+    m_PersistentCalls:
+      m_Calls: []
+  EndCharge:
+    m_PersistentCalls:
+      m_Calls: []
   centerBody: {fileID: 0}
 --- !u!114 &5406502868087575573
 MonoBehaviour:
@@ -5358,7 +5412,7 @@ MonoBehaviour:
   isEliteEnemy: 0
   powerVfx: {fileID: 0}
   boxShootSkill13_MB002: {fileID: 0}
-  warningAttackElite: {fileID: 0}
+  warningAttackElites: []
   sparkVfxElite:
   - {fileID: 0}
 --- !u!114 &6419835550086467203
@@ -5407,8 +5461,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 17077f0ceff1a1d489298bca73fa5186, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  shieldPlayer: {fileID: 0}
   immortalManager: {fileID: 0}
   flickerManager: {fileID: 0}
+  fbRecover: {fileID: 0}
+  healthRecoverText: {fileID: 0}
+  textRecoverPos: {fileID: 0}
   configuration:
     maxHealth: 0
     startingHealth: 0
@@ -5566,12 +5624,37 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9f840fd8d15b7764c80fc10dac8411ab, type: 3}
+--- !u!1 &3369121747729551713 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8993733873093400013, guid: 9f840fd8d15b7764c80fc10dac8411ab, type: 3}
+  m_PrefabInstance: {fileID: 5913700404601275564}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &7518617827564596397
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3369121747729551713}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2180f98c0e1a8ef448aa01225a6ee9e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  statSettings: {fileID: 0}
+  raiseEndLife: 0
+  alignment:
+    unityObjectReference: {fileID: 0}
+  statModifiers:
+  - statType: 10
+    Value: 0.5
+    Type: 300
 --- !u!114 &5807461518253290471 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 182835954068436811, guid: 9f840fd8d15b7764c80fc10dac8411ab, type: 3}
   m_PrefabInstance: {fileID: 5913700404601275564}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 3369121747729551713}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e52de21a22b6dd44c9cc19f810c65059, type: 3}
@@ -5582,7 +5665,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3810632435262552131, guid: 9f840fd8d15b7764c80fc10dac8411ab, type: 3}
   m_PrefabInstance: {fileID: 5913700404601275564}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 3369121747729551713}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cbcccadee068505d0f38df8aa4496e02, type: 3}
@@ -5599,6 +5682,10 @@ PrefabInstance:
       propertyPath: tree
       value: 
       objectReference: {fileID: 2493254754427973959}
+    - target: {fileID: 2805611270048907977, guid: fc3e38940ee7acf4aab51a7bca5da12d, type: 3}
+      propertyPath: statModifiers.Array.data[0].Value
+      value: 0.25
+      objectReference: {fileID: 0}
     - target: {fileID: 5455316964947924128, guid: fc3e38940ee7acf4aab51a7bca5da12d, type: 3}
       propertyPath: bossAtkPartern.id
       value: 2
@@ -5798,7 +5885,7 @@ PrefabInstance:
     - target: {fileID: 2108489829804255582, guid: b156fd9b60e30b141b50a396a5482040, type: 3}
       propertyPath: _BulletPrefab
       value: 
-      objectReference: {fileID: 7471714376912503828, guid: 2656012a4d985db4caf893c7e19f4a10, type: 3}
+      objectReference: {fileID: 7471714376912503828, guid: dadf0114f93b05f43abf1c9e18d062e4, type: 3}
     - target: {fileID: 2108489829804255582, guid: b156fd9b60e30b141b50a396a5482040, type: 3}
       propertyPath: _NextLineDelay
       value: 0.01
@@ -5904,6 +5991,26 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 2108489829804255580, guid: b156fd9b60e30b141b50a396a5482040, type: 3}
   m_PrefabInstance: {fileID: 6353489471319973022}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &4306513854714930014
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5003214787102356930}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2180f98c0e1a8ef448aa01225a6ee9e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  statSettings: {fileID: 0}
+  raiseEndLife: 0
+  alignment:
+    unityObjectReference: {fileID: 0}
+  statModifiers:
+  - statType: 10
+    Value: 0.5
+    Type: 300
 --- !u!114 &5003214787761649168 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2108489830269037198, guid: b156fd9b60e30b141b50a396a5482040, type: 3}

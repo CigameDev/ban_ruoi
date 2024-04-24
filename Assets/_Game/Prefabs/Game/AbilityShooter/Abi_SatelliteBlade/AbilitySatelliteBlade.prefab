@@ -111,6 +111,8 @@ MonoBehaviour:
     rid: -2
   bulletBehavior:
     rid: -2
+  lstBulletBehavior: []
+  fbShotBullet: {fileID: 0}
   references:
     version: 2
     RefIds:
@@ -156,6 +158,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8c1091bf7e9fce04fbb9cd011bed03b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  actionBeforeUpdate:
+    m_PersistentCalls:
+      m_Calls: []
   bindingElement:
   - valueFloat:
       _parameterTypes: []
@@ -168,6 +173,13 @@ MonoBehaviour:
       _component: SimpleShot
       _name: BulletSpeed
     factor: -90
+  operation:
+    rid: -2
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!1 &7729133197833994274
 GameObject:
   m_ObjectHideFlags: 0
@@ -216,6 +228,7 @@ MonoBehaviour:
   findTargetShot:
     rid: -2
   statSpeedDepend: 36
+  statAffectAtEnd: 0
   _AxisMove: 0
   _StartOnAwake: 0
   _StartOnAwakeDelay: 1
@@ -363,10 +376,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   statSettings: {fileID: 0}
-  raiseEventEndLife: 1
+  raiseEndLife: 0
   alignment:
     unityObjectReference: {fileID: 0}
   statModifiers:
   - statType: 10
-    Value: 1.5
+    Value: 5
     Type: 300

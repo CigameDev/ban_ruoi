@@ -234,7 +234,11 @@ namespace _Test
                 abilityToAdd = memoryAbiField;
                 upgradeString = memoryUpgradeField;
             }
-            Plane.GetComponent<ImmortalManager>()?.SetImmortal(startNotHit);
+
+            Timing.CallDelayed(0f, Segment.LateUpdate, () =>
+            {
+                Plane.GetComponent<ImmortalManager>()?.SetImmortal(startNotHit);
+            });
         }
     }
 

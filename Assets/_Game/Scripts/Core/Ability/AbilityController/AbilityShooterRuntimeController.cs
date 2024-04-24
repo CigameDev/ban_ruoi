@@ -77,7 +77,6 @@ namespace SpaceShip.Core
         public void RefreshShotControllerList()
         {
             // _shotControllers = GetComponentsInChildren<UbhShotCtrl>().ToList();
-            Debug.Log($"Refresh Controller {_shotControllers.Count}");
             // Debug.Log($"Ability Refresh Controller {_shotControllers.Count}");
             foreach (var s in _shotControllers)
             {

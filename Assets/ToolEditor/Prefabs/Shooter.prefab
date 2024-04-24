@@ -44,10 +44,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d7bfdc588c65bf8dd04afb33d219d7f1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  findTargetShot:
+    rid: -2
   _BulletPrefab: {fileID: 5386113759389572051, guid: 79b199ba85926774b80875d1bbbd86a9, type: 3}
   _repeat: 0
   _BulletNum: 1
-  _BulletSpeed: 3
+  _BulletSpeed: 2
   _AccelerationSpeed: 1
   _AccelerationTurn: 0
   _UsePauseAndResume: 0
@@ -56,8 +58,11 @@ MonoBehaviour:
   _InitialPooling: 1
   _UseAutoRelease: 1
   _AutoReleaseTime: 5
-  _CallbackReceiver: {fileID: 0}
   _CallbackMethod: 
+  countShot: 0
+  damage: 0
+  multiDamage: 1
+  _CallbackReceiver: {fileID: 0}
   bossAtkPartern:
     id: 0
     parternName: 
@@ -85,11 +90,21 @@ MonoBehaviour:
       laserSweapEndAngle: 15
     hpMul: 0
     dmgMul: 0
-  countShot: 0
-  damage: 0
+    disable: 0
   aimingLine: {fileID: 0}
+  finishShotEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  bulletAlignShot: 0
+  conditionShot:
+    rid: -2
   _Angle: 180
   _BetweenDelay: 0.1
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!1 &1790484075533382548
 GameObject:
   m_ObjectHideFlags: 0
@@ -136,6 +151,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cbcccadee068505d0f38df8aa4496e02, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  findTargetShot:
+    rid: -2
+  statSpeedDepend: 35
+  statAffectAtEnd: 0
   _AxisMove: 0
   _StartOnAwake: 0
   _StartOnAwakeDelay: 0
@@ -144,6 +163,9 @@ MonoBehaviour:
   _ShotList:
   - _ShotObj: {fileID: 2423037623777906116}
     _AfterDelay: 1.5
+    isEnable: 1
+    contributeTimeShot: 0
+    contributeTimeTotal: 0
   weight: 0
   phase: 0
   atkParternId: 0
@@ -174,11 +196,24 @@ MonoBehaviour:
       laserSweapEndAngle: 15
     hpMul: 0
     dmgMul: 0
+    disable: 0
   allowShot: 0
+  alwaysShot: 0
   isEnemy: 0
+  isCalculateDamage: 0
   power: 0
+  owner: {fileID: 0}
+  multiDamage: 1
+  stateMachine: {fileID: 0}
   muzzleVfx: {fileID: 0}
   muzzleSpawnPos: {fileID: 0}
+  isTest: 0
+  gizmoDirection: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!114 &3542615971062328397
 MonoBehaviour:
   m_ObjectHideFlags: 0

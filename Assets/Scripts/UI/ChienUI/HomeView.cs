@@ -19,6 +19,7 @@ public class HomeView : MonoBehaviour
     [SerializeField] TextMeshProUGUI goldText, gemText, energyText;
     [SerializeField] Button packCardBtn, growthPackBtn, dailyPackBtn, missionPackBtn, dailyRewardBtn, bagBtn, eventBtn;
     [SerializeField] Button showMapBtn,chapterRewardBtn, idleRewardBtn, playBtn;
+    [SerializeField] Button battlePassBtn;
     [SerializeField] Image iconMapImage,fillImageLevel;
     [SerializeField] GameEvent eventCommandShowBlockInput;
     [SerializeField] ListSpriteMap listSpriteMap;
@@ -90,7 +91,7 @@ public class HomeView : MonoBehaviour
     private void Start()
     {
         curScreenChangeButton = battleScreenChange;
-
+        battlePassBtn.onClick.AddListener(ClickBattlePassBtn);
         packCardBtn.onClick.AddListener(ClickPackCardBtn);
         growthPackBtn.onClick.AddListener(ClickGrowthCardBtn);
         dailyPackBtn.onClick.AddListener(ClickDailyCardBtn);
@@ -132,6 +133,8 @@ public class HomeView : MonoBehaviour
         }
         GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.Home);
     }
+
+   
 
     private void ClickTalentTreeBtn()
     {
@@ -216,7 +219,7 @@ public class HomeView : MonoBehaviour
 
         HomeCanVas.Instance.SelectPopupBase(HomeCanVas.Instance.ShopPanel);
     }
-
+   
     private void OnEnable()
     {
         //homeUIAddress.Value
@@ -224,8 +227,9 @@ public class HomeView : MonoBehaviour
 
     public void SetVisualLevel(int level)
     {
-        string text = I2.Loc.LocalizationManager.GetTranslation(GameConst.HOME_LEVEL);
-        levelText.text = $"{text} {level}";
+        //string text = I2.Loc.LocalizationManager.GetTranslation(GameConst.HOME_LEVEL);
+        //levelText.text = $"{text} {level}";
+        levelText.text = $"Lv.{level}";
 
         int expCur = currency.expCurrent;
         int expNeed;
@@ -241,14 +245,17 @@ public class HomeView : MonoBehaviour
     }    
     private void ClickIdleRewardBtn()
     {
-        
+        ShowComingSoon();
     }
 
     private void ClickChapterRewardBtn()
     {
-        
+        ShowComingSoon() ;
     }
-
+    private void ClickBattlePassBtn()
+    {
+        ShowComingSoon();
+    }
     private void ClickShowMapBtn()
     {
         HomeCanVas.Instance.ShowMenuMapView();
@@ -256,37 +263,43 @@ public class HomeView : MonoBehaviour
 
     private void ClickEventBtn()
     {
-        
+        ShowComingSoon();
+
     }
 
     private void ClickBagBtn()
     {
-        
+        ShowComingSoon();
+
     }
 
     private void ClickDailyRewardBtn()
     {
-        
+        ShowComingSoon();
+
     }
 
     private void ClickMissionCardBtn()
     {
-        
+        ShowComingSoon();
+
     }
 
     private void ClickDailyCardBtn()
     {
-        
+        ShowComingSoon();
+
     }
 
     private void ClickGrowthCardBtn()
     {
-        
+        ShowComingSoon();
+
     }
 
     private void ClickPackCardBtn()
     {
-        
+        ShowComingSoon();
     }
 
     private void ClickPlayButton()
@@ -301,6 +314,7 @@ public class HomeView : MonoBehaviour
     }
     private void OnDestroy()
     {
+        battlePassBtn.onClick.RemoveListener(ClickBattlePassBtn);
         packCardBtn.onClick.RemoveListener(ClickPackCardBtn);
         growthPackBtn.onClick.RemoveListener(ClickGrowthCardBtn);
         dailyPackBtn.onClick.RemoveListener(ClickDailyCardBtn);
@@ -362,4 +376,10 @@ public class HomeView : MonoBehaviour
 
         MapManager.Instance.SetCurMap(curMapId);
     }
+
+    private void ShowComingSoon()
+    {
+        string content = I2.Loc.LocalizationManager.GetTranslation("UI/COMMINGSOON");
+        NotiPanel.instance.SpawnNoti(content);
+    }    
 }

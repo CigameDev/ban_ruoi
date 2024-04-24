@@ -184,6 +184,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         curExp += amount;
         var time = (int)Math.Floor((amount + remainExp) / 1000);
         remainExp = ( amount + remainExp) % 1000;
+
         if (levelUp)
         {
             GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.SelectingAbility);
@@ -202,7 +203,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
     {
 
         countTime = false;
-        Debug.Log("Da vuot qua " + Manager.Instance.saveData.waveId + " Wave" + currentWave);
+        // Debug.Log("Da vuot qua " + Manager.Instance.saveData.waveId + " Wave" + currentWave);
         int indexCurWave = Manager.Instance.saveData.waveId;
         int indexCurMap = DataManager.Instance.map.mapCurrent;
 

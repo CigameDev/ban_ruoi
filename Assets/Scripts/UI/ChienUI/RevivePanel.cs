@@ -20,7 +20,7 @@ public class RevivePanel : ViewBase
     [SerializeField] Image fillImage;
 
 
-    private int gemValue = 100;
+    private int gemValue = 0;
     private bool initialized = false;
     private DataCurrency currency;
     protected override void Awake()
@@ -70,7 +70,8 @@ public class RevivePanel : ViewBase
         }    
         else
         {
-            Debug.Log("Khong du gem");
+            string content = I2.Loc.LocalizationManager.GetTranslation("UI/NOT_ENOUGH_GEM");
+            NotiPanel.instance.SpawnNoti(content);
         }    
     }
 

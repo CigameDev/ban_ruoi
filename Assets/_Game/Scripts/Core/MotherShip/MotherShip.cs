@@ -98,6 +98,9 @@ namespace SpaceShip.Core
         private void MoveIn_Complete(TrackEntry trackEntry)
         {
             UIManager.Instance.ShowMotherShipPanel();
+            MessageDispatcher.SendMessage(this, EventsMessages.CHANGE_SPEED_BG, 1f, 0.2f);
+            plane.ShowExhaust(false);
+
         }
         private GameObject weldingVfx;
         private void Upgrade()
@@ -161,18 +164,19 @@ namespace SpaceShip.Core
         private void PlaneMoveToLandingPoint()
         {
 
-            plane.ChangeExhaust(0.3f, 2f);
+            //plane.ChangeExhaust(0.3f, 2f);
 
             playerTransform.DOMove(aircraftTransform.position, 2f / _timeScale).SetEase(Ease.InOutSine).OnComplete(() =>
 
             {
                 Invoke(nameof(MoveIn), 0.5f);
-                plane.ShowExhaust(false);
+                //plane.ShowExhaust(false);
                 plane.ShowHealthbar(false);
                 if(boneFollower != null)
                 {
                     boneFollower.enabled = true;
                 }
+                MessageDispatcher.SendMessage(this, EventsMessages.CHANGE_SPEED_BG, GameConst.MAX_SPEED_BG, 0f);
                 // plane.SetShoot(false);
             });
         }    

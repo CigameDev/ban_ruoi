@@ -30,7 +30,10 @@ public class EnemyIdle : EnemyState
     }
     public override void OnExit()
     {
-        _enemy.transform.DOKill();
+        if(_enemy != null)
+        {
+            _enemy.transform.DOKill();
+        }    
         if (animator != null)
         {
             animator.SetBool("idle", false);
