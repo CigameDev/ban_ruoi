@@ -379,6 +379,7 @@ public class HomeView : MonoBehaviour
 
     private void ShowComingSoon()
     {
-        NotiPanel.instance.ShowNotiItem("Coming Soon");
+        //NotiPanel.instance.ShowNotiItem("Coming Soon");
+        NotiPanel.instance.SpawnNoti("Coming Soon");
     }    
 }
