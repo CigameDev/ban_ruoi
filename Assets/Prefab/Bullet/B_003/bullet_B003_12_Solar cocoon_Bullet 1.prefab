@@ -585,6 +585,7 @@ MonoBehaviour:
         timeScale: 1
         skeletonAnimation: {fileID: 5622768465086958863}
         lookUpTransform: {fileID: 1790484075583714233}
+        forceCleanStart: 0
 --- !u!1 &1790484075533382524
 GameObject:
   m_ObjectHideFlags: 0
@@ -788,6 +789,9 @@ MonoBehaviour:
   recycleFrameDamageDone: 0
   damageOnExit: 0
   cannotBeDestroy: 1
+  damageCtrl:
+    rid: -2
+  colliderDamage: {fileID: 0}
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
@@ -845,6 +849,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   findTargetShot:
     rid: 7222867324320088088
+  statSpeedDepend: 35
+  statAffectAtEnd: 0
   _AxisMove: 0
   _StartOnAwake: 1
   _StartOnAwakeDelay: 0
@@ -6944,6 +6950,9 @@ MonoBehaviour:
   recycleFrameDamageDone: 0
   damageOnExit: 0
   cannotBeDestroy: 0
+  damageCtrl:
+    rid: -2
+  colliderDamage: {fileID: 0}
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
@@ -7428,11 +7437,11 @@ MonoBehaviour:
   conditionShot:
     rid: -2
   _Angle: 180
-  _BetweenDelay: 0.5
+  _BetweenDelay: 1
   _SetTargetFromTag: 1
   _TargetTagName: Player
   _TargetTransform: {fileID: 0}
-  _Aiming: 0
+  _Aiming: 1
   references:
     version: 2
     RefIds:
