@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using SpaceShip.Core;
@@ -471,6 +472,28 @@ public class LaserBeam : MonoBehaviour
         _currentWarmUp = 0f;
         SetLauncherActive(false);
         deactiveLaser();
+    }
+
+    public UnityEvent OnPreStopLaser;
+
+    public void StopLaser(float delay)
+    {
+        OnPreStopLaser?.Invoke();
+        if (delay > 0)
+        {
+            StartCoroutine(DoActionDelay(delay,Reset));
+        }
+        else
+        {
+            Reset();
+        }
+    }
+    
+    
+    private IEnumerator DoActionDelay(float delay, Action action)
+    {
+        yield return new WaitForSeconds(delay);
+        action?.Invoke();
     }
 
     private void OnDisable()
