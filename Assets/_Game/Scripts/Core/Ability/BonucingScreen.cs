@@ -46,7 +46,7 @@ namespace SpaceShip.Core
 
                         var offsetByDirection = Quaternion.Euler(0f, 0f, angle) * _originOffset;
                         // Debug.DrawLine(newPoint, newPoint + Vector2.up * 10f, Color.magenta, 10f);
-                        // MainTransform.transform.position = newPoint - reflection * Vector2.SqrMagnitude(_originOffset);
+                        MainTransform.transform.position = newPoint - reflection * Vector2.SqrMagnitude(_originOffset);
                         // Debug.DrawLine(MainTransform.position, (Vector2)MainTransform.position + Vector2.up * 10f,
                         //     Color.magenta, 10f);
                         float newAngle = Vector2.SignedAngle(Vector2.up, newPoint - (Vector2)MainTransform.position);
