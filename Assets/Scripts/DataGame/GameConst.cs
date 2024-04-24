@@ -22,6 +22,8 @@ public class GameConst
     public const float Y_MAX_SHOW_WARNINGWAVE = 2f;
     public const float WAIT_TIME_SHOW_CARDPANEL = 0.5f;
 
+    public const float TIME_DELAY_NOTI = 2f;
+
     //String
     public const string GAMEPLAY = "GamePlay";
     public const string HOMESCENE = "HomeScene";
