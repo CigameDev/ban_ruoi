@@ -1638,6 +1638,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1206942084077143541}
   - component: {fileID: 2200384518201200058}
+  - component: {fileID: 3392611797757095750}
   m_Layer: 0
   m_Name: Skill1_rightbaseshot
   m_TagString: 
@@ -1735,6 +1736,26 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
+--- !u!114 &3392611797757095750
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4002526491654943141}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2180f98c0e1a8ef448aa01225a6ee9e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  statSettings: {fileID: 0}
+  raiseEndLife: 0
+  alignment:
+    unityObjectReference: {fileID: 0}
+  statModifiers:
+  - statType: 10
+    Value: 0.5
+    Type: 300
 --- !u!1 &4011859741090564868
 GameObject:
   m_ObjectHideFlags: 0
@@ -3833,7 +3854,7 @@ MeshRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 510796049
-  m_SortingLayer: 2
+  m_SortingLayer: -4
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!114 &3631077298746461186
@@ -4837,12 +4858,37 @@ PrefabInstance:
       objectReference: {fileID: 2493254754427973959}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0903aa1ba7d91854c9859be1e89c3c10, type: 3}
+--- !u!1 &3132060870974900871 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2661142665750258469, guid: 0903aa1ba7d91854c9859be1e89c3c10, type: 3}
+  m_PrefabInstance: {fileID: 1123955846635727266}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &7427574076643326541
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3132060870974900871}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2180f98c0e1a8ef448aa01225a6ee9e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  statSettings: {fileID: 0}
+  raiseEndLife: 0
+  alignment:
+    unityObjectReference: {fileID: 0}
+  statModifiers:
+  - statType: 10
+    Value: 0.5
+    Type: 300
 --- !u!114 &5931160080757110393 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6761769221194194907, guid: 0903aa1ba7d91854c9859be1e89c3c10, type: 3}
   m_PrefabInstance: {fileID: 1123955846635727266}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 3132060870974900871}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cbcccadee068505d0f38df8aa4496e02, type: 3}
@@ -4853,7 +4899,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5890624574048161767, guid: 0903aa1ba7d91854c9859be1e89c3c10, type: 3}
   m_PrefabInstance: {fileID: 1123955846635727266}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 3132060870974900871}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e52de21a22b6dd44c9cc19f810c65059, type: 3}
@@ -5578,12 +5624,37 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9f840fd8d15b7764c80fc10dac8411ab, type: 3}
+--- !u!1 &3369121747729551713 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8993733873093400013, guid: 9f840fd8d15b7764c80fc10dac8411ab, type: 3}
+  m_PrefabInstance: {fileID: 5913700404601275564}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &7518617827564596397
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3369121747729551713}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2180f98c0e1a8ef448aa01225a6ee9e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  statSettings: {fileID: 0}
+  raiseEndLife: 0
+  alignment:
+    unityObjectReference: {fileID: 0}
+  statModifiers:
+  - statType: 10
+    Value: 0.5
+    Type: 300
 --- !u!114 &5807461518253290471 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 182835954068436811, guid: 9f840fd8d15b7764c80fc10dac8411ab, type: 3}
   m_PrefabInstance: {fileID: 5913700404601275564}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 3369121747729551713}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e52de21a22b6dd44c9cc19f810c65059, type: 3}
@@ -5594,7 +5665,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3810632435262552131, guid: 9f840fd8d15b7764c80fc10dac8411ab, type: 3}
   m_PrefabInstance: {fileID: 5913700404601275564}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 3369121747729551713}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cbcccadee068505d0f38df8aa4496e02, type: 3}
@@ -5611,6 +5682,10 @@ PrefabInstance:
       propertyPath: tree
       value: 
       objectReference: {fileID: 2493254754427973959}
+    - target: {fileID: 2805611270048907977, guid: fc3e38940ee7acf4aab51a7bca5da12d, type: 3}
+      propertyPath: statModifiers.Array.data[0].Value
+      value: 0.25
+      objectReference: {fileID: 0}
     - target: {fileID: 5455316964947924128, guid: fc3e38940ee7acf4aab51a7bca5da12d, type: 3}
       propertyPath: bossAtkPartern.id
       value: 2
@@ -5916,6 +5991,26 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 2108489829804255580, guid: b156fd9b60e30b141b50a396a5482040, type: 3}
   m_PrefabInstance: {fileID: 6353489471319973022}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &4306513854714930014
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5003214787102356930}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2180f98c0e1a8ef448aa01225a6ee9e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  statSettings: {fileID: 0}
+  raiseEndLife: 0
+  alignment:
+    unityObjectReference: {fileID: 0}
+  statModifiers:
+  - statType: 10
+    Value: 0.5
+    Type: 300
 --- !u!114 &5003214787761649168 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2108489830269037198, guid: b156fd9b60e30b141b50a396a5482040, type: 3}

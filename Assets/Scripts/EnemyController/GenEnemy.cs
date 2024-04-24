@@ -413,7 +413,7 @@ public class GenEnemy : MonoBehaviour
 				EnemyCell enemyCell = null;
 				if(listEnemyCells.Count > 0 && listEnemyCells.ContainsKey(enemyPos)) enemyCell = listEnemyCells[enemyPos];
 				
-				if (waveData.isPre)
+				if (waveData.isPre && enemyCell != null)
 				{
 					var toGridOffset = enemyCell.transform.position - pathData.points[pathData.points.Count - 1].position;
 					spawnPoint = pathData.points[0].position + toGridOffset;
@@ -442,7 +442,7 @@ public class GenEnemy : MonoBehaviour
 					float rdDmgChance = UnityEngine.Random.Range(0f, 1f); 
 					if(rdDmgChance<= waveData.reduceDmgMul)
                     {
-						enemy.UpdateReduceDamage(0.8f);
+						enemy.UpdateReduceDamage(0.5f);
 					}
 					else
                     {
