@@ -70,7 +70,8 @@ public class RevivePanel : ViewBase
         }    
         else
         {
-            NotiPanel.instance.SpawnNoti("Not Enough Gem");
+            string content = I2.Loc.LocalizationManager.GetTranslation("UI/NOT_ENOUGH_GEM");
+            NotiPanel.instance.SpawnNoti(content);
         }    
     }
 
