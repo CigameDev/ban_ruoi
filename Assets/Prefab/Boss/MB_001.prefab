@@ -440,7 +440,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -889001435
-  m_SortingLayer: 5
+  m_SortingLayer: -5
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: dbe18983f49d40a5940397ccaae277fc, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -524,7 +524,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -889001435
-  m_SortingLayer: 5
+  m_SortingLayer: -5
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: dbe18983f49d40a5940397ccaae277fc, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -608,7 +608,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -889001435
-  m_SortingLayer: 5
+  m_SortingLayer: -5
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: dbe18983f49d40a5940397ccaae277fc, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -714,8 +714,9 @@ MonoBehaviour:
   isEliteEnemy: 0
   powerVfx: {fileID: 0}
   boxShootSkill13_MB002: {fileID: 0}
-  warningAttackElite: {fileID: 0}
-  sparkVfxElite: {fileID: 0}
+  warningAttackElites: []
+  sparkVfxElite:
+  - {fileID: 0}
 --- !u!114 &6782165374491889331
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -744,7 +745,6 @@ MonoBehaviour:
   index: 0
   countCoin: 0
   coin: {fileID: 0}
-  explosion: {fileID: 1790484075533382453, guid: 499094764a0c4e77a25070445f18ecbc, type: 3}
   explosionBulletPlayer: {fileID: 1790484075533382527, guid: 554a715d58c948a687bde159e738e1a9, type: 3}
   shooter: {fileID: 0}
   listPath: []
@@ -759,7 +759,6 @@ MonoBehaviour:
       loopSpeed: 0
       name: 
       imagePath: 
-      thumbnail: {fileID: 0}
       totalTime: 0
       totalLoopTime: 0
       groupName: 
@@ -793,7 +792,6 @@ MonoBehaviour:
     loopSpeed: 0
     name: 
     imagePath: 
-    thumbnail: {fileID: 0}
     totalTime: 0
     totalLoopTime: 0
     groupName: 
@@ -839,6 +837,13 @@ MonoBehaviour:
     stats: {fileID: 0}
     enemyType: 0
     enemyRank: 0
+  StartCharge:
+    m_PersistentCalls:
+      m_Calls: []
+  EndCharge:
+    m_PersistentCalls:
+      m_Calls: []
+  centerBody: {fileID: 0}
 --- !u!60 &5879251405836083410
 PolygonCollider2D:
   m_ObjectHideFlags: 0
@@ -1097,6 +1102,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   statSettings: {fileID: 11400000, guid: 0b3e0b985f971314e9b1d9570496b3a2, type: 2}
+  raiseEndLife: 0
   alignment:
     unityObjectReference: {fileID: 0}
 --- !u!114 &4707437063146255914
@@ -1111,8 +1117,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 17077f0ceff1a1d489298bca73fa5186, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  shieldPlayer: {fileID: 0}
   immortalManager: {fileID: 0}
   flickerManager: {fileID: 0}
+  fbRecover: {fileID: 0}
+  healthRecoverText: {fileID: 0}
+  textRecoverPos: {fileID: 0}
   configuration:
     maxHealth: 0
     startingHealth: 0
@@ -1270,7 +1280,7 @@ MeshRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 510796049
-  m_SortingLayer: 4
+  m_SortingLayer: -4
   m_SortingOrder: 2
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!114 &7996064388267809548
@@ -1450,7 +1460,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -889001435
-  m_SortingLayer: 5
+  m_SortingLayer: -5
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: dbe18983f49d40a5940397ccaae277fc, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -2743,6 +2753,31 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 31622bd096263aa43a9c9b53fbebadac, type: 3}
+--- !u!1 &721734593615821406 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1191696377765819258, guid: 31622bd096263aa43a9c9b53fbebadac, type: 3}
+  m_PrefabInstance: {fileID: 1913427598471137572}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &7788987991935482218
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 721734593615821406}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2180f98c0e1a8ef448aa01225a6ee9e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  statSettings: {fileID: 0}
+  raiseEndLife: 0
+  alignment:
+    unityObjectReference: {fileID: 0}
+  statModifiers:
+  - statType: 10
+    Value: 0.5
+    Type: 300
 --- !u!4 &5160375951320771731 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6706012494394844599, guid: 31622bd096263aa43a9c9b53fbebadac, type: 3}
@@ -3074,6 +3109,31 @@ PrefabInstance:
       objectReference: {fileID: 776767400274608712, guid: d6af52c90a3b26e4b9e4c2bec386deb9, type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f8b98a2dd88d858468aa7db37c1f8c64, type: 3}
+--- !u!1 &4664883326397655556 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 733470152633051245, guid: f8b98a2dd88d858468aa7db37c1f8c64, type: 3}
+  m_PrefabInstance: {fileID: 5373130379896570473}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &517837443932507732
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4664883326397655556}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2180f98c0e1a8ef448aa01225a6ee9e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  statSettings: {fileID: 0}
+  raiseEndLife: 0
+  alignment:
+    unityObjectReference: {fileID: 0}
+  statModifiers:
+  - statType: 10
+    Value: 0.7
+    Type: 300
 --- !u!114 &6344993892186502327 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1341162083618977502, guid: f8b98a2dd88d858468aa7db37c1f8c64, type: 3}

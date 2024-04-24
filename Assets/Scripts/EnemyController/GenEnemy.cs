@@ -158,8 +158,8 @@ public class GenEnemy : MonoBehaviour
 		if (!canStart) return;
 		CallSetupEnemy();
     }
-	
-	
+
+	int totalEnemy = 0;
 	public void CallSetupEnemy()
 	{
 		GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.WaveStart);
@@ -188,6 +188,11 @@ public class GenEnemy : MonoBehaviour
 				waveData = _listWavesInMap[waveCount];
 			}
 			var paths = waveData.paths;
+			foreach(var path in paths)
+            {
+				totalEnemy += path.totalEnemy;
+            }
+			Debug.LogWarning(totalEnemy);
 			_reinforcement = waveData.reinforcement;
 			
 			if(waveData.formations != null && waveData.formations.Count > 0)
@@ -408,7 +413,7 @@ public class GenEnemy : MonoBehaviour
 				EnemyCell enemyCell = null;
 				if(listEnemyCells.Count > 0 && listEnemyCells.ContainsKey(enemyPos)) enemyCell = listEnemyCells[enemyPos];
 				
-				if (waveData.isPre)
+				if (waveData.isPre && enemyCell != null)
 				{
 					var toGridOffset = enemyCell.transform.position - pathData.points[pathData.points.Count - 1].position;
 					spawnPoint = pathData.points[0].position + toGridOffset;
@@ -437,7 +442,7 @@ public class GenEnemy : MonoBehaviour
 					float rdDmgChance = UnityEngine.Random.Range(0f, 1f); 
 					if(rdDmgChance<= waveData.reduceDmgMul)
                     {
-						enemy.UpdateReduceDamage(0.8f);
+						enemy.UpdateReduceDamage(0.5f);
 					}
 					else
                     {
@@ -604,7 +609,7 @@ public class GenEnemy : MonoBehaviour
 		
 		if(waveData.moveHorizontal) enemyGrid.IdleSlowMoving();
 	}
-
+	bool emergencyReinforcement = false;
 	public void UpdateListEnemies(EnemyController enemy)
     {
 		var foundIndex = listEnemies.FindIndex(e => e.pathIndex == enemy.pathIndex && e.index == enemy.index);
@@ -614,6 +619,11 @@ public class GenEnemy : MonoBehaviour
 			Vector2Int diePosition = new Vector2Int(listEnemies[foundIndex].pathIndex, listEnemies[foundIndex].index);
 			dieEnemyPositions.Add(diePosition);
 			listEnemies.RemoveAt(foundIndex);
+			if((float)listEnemies.Count/ (float)totalEnemy<0.3f&&emergencyReinforcement==false)
+            {
+				Debug.LogWarning("Enemergency enemy left is" + listEnemies.Count + "/" + totalEnemy + " = " + listEnemies.Count / totalEnemy);
+				emergencyReinforcement = true;
+            }
 		}
     }
 
@@ -630,14 +640,28 @@ public class GenEnemy : MonoBehaviour
 		while (_reinforcement > 0 && allowCallReinforcement == pIndex)
 		{
 			//Debug.Log($"callReinforcement {pIndex}");
-			yield return new WaitForSeconds(waveData.reinfocementTime);
+			yield return new WaitForSeconds(0.5f);
 			if (_reinforcement <= 0 || allowCallReinforcement != pIndex) yield break;
 			var paths = waveData.paths;
 			var grid = listEnemyGrid[currentGridIndex];
 			var emptyCols = grid.GetEmptyCols();
 			if (emptyCols.Count <= 0) continue;
+
 			
-            foreach (KeyValuePair<int, Dictionary<string, EnemyCell>> cols in emptyCols)
+			for(float time =0f; time<waveData.reinfocementTime;time+=0.1f)
+            {
+				yield return new WaitForSeconds(0.1f);
+				if(emergencyReinforcement==true)
+                {
+					yield return new WaitForSeconds(0.5f);
+					emergencyReinforcement = false;
+					break;
+                }
+			}
+			
+			//yield return new WaitForSeconds(waveData.reinfocementTime);
+			emptyCols = grid.GetEmptyCols();
+			foreach (KeyValuePair<int, Dictionary<string, EnemyCell>> cols in emptyCols)
             {
 				var i = 0;
 				foreach (KeyValuePair<string, EnemyCell> emptyPos in cols.Value)

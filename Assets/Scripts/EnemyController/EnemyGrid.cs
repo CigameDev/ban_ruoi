@@ -170,6 +170,7 @@ public class EnemyGrid : MonoBehaviour
         }
         return cells;
     }
+   
 
     public void UpdateListFormation()
     {
