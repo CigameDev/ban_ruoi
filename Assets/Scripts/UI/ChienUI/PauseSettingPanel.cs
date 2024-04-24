@@ -15,8 +15,6 @@ public class PauseSettingPanel : ViewBase
     [SerializeField] Button musicButton;
     [SerializeField] Button soundEffectButton;
     [SerializeField] Button vibrationButton;
-    [SerializeField] Button dmgOnOffButton;
-    [SerializeField] Button animSpeedOnOffButton;
 
     [SerializeField] Button controlDirectButton;//moveMode =0
     [SerializeField] Button controlTouchButton;//moveMode =1
@@ -43,7 +41,6 @@ public class PauseSettingPanel : ViewBase
     private bool isMusic;
     private bool isSoundEffect;
     private bool isVibration;
-    private bool isAnimSpeedOnOff;
 
     protected override void Awake()
     {
@@ -53,10 +50,15 @@ public class PauseSettingPanel : ViewBase
         englishCanvasGroup = englishButton.GetComponent<CanvasGroup>();
         vietnameCanvasGroup = vietnameseButton.GetComponent<CanvasGroup>();
 
-        isMusic = DataManager.Instance.settting.hasMusic;
-        isSoundEffect = DataManager.Instance.settting.hasSoundEffect;
-        isVibration = DataManager.Instance.settting.hasVibration;
-        isAnimSpeedOnOff = DataManager.Instance.settting.hasAnimSpeedOnOff;
+        //isMusic = DataManager.Instance.settting.hasMusic;
+        //isSoundEffect = DataManager.Instance.settting.hasSoundEffect;
+        //isVibration = DataManager.Instance.settting.hasVibration;
+        //isAnimSpeedOnOff = DataManager.Instance.settting.hasAnimSpeedOnOff;
+
+
+        isMusic = DataPlayer.alldata.hasMusic;
+        isSoundEffect = DataPlayer.alldata.hasSoundEffect;
+        isVibration = DataPlayer.alldata.hasVibration;
 
         GetAbilityItemPause();
     }
@@ -103,14 +105,6 @@ public class PauseSettingPanel : ViewBase
             englishCanvasGroup.alpha = 1f;
         }
 
-        //if(!initialized)
-        //{
-        //    initialized = true;
-        //}  
-        //else
-        //{
-        //    Time.timeScale = 0f;
-        //}
         Time.timeScale = 0f;
         if (PlaneController.Instance != null)
         {
@@ -125,10 +119,6 @@ public class PauseSettingPanel : ViewBase
         soundEffectButton.onClick.AddListener(ClickSoundEffectButton);
 
         vibrationButton.onClick.AddListener(ClickVibrationButton);
-
-        dmgOnOffButton.onClick.AddListener (ClickDmgOnOffButton);
-
-        animSpeedOnOffButton.onClick.AddListener(ClickAnimSpeedOnOffButton);
 
         controlDirectButton.onClick.AddListener(ClickControlDirectButton);
 
@@ -150,10 +140,6 @@ public class PauseSettingPanel : ViewBase
         soundEffectButton.onClick.RemoveListener(ClickSoundEffectButton);
 
         vibrationButton.onClick.RemoveListener(ClickVibrationButton);
-
-        dmgOnOffButton.onClick.RemoveListener(ClickDmgOnOffButton);
-
-        animSpeedOnOffButton.onClick.RemoveListener(ClickAnimSpeedOnOffButton);
 
         controlDirectButton.onClick.RemoveListener(ClickControlDirectButton);
 
@@ -188,8 +174,6 @@ public class PauseSettingPanel : ViewBase
         ActiveMusic(isMusic);
         ActiveSoundEffect(isSoundEffect);
         ActiveVibration(isVibration);
-        ActiveDmgOnOff(DataPlayer.alldata.hasDmgOnOff);
-        ActiveAnimSpeedOnOff(isAnimSpeedOnOff);
         SetVisualMoveMode();
     }    
 
@@ -213,8 +197,10 @@ public class PauseSettingPanel : ViewBase
     private void ClickMusicButton()
     {
         isMusic = !isMusic;
-        DataManager.Instance.settting.hasMusic = isMusic;
-        DataManager.Instance.SaveData();
+        //DataManager.Instance.settting.hasMusic = isMusic;
+        //DataManager.Instance.SaveData();
+        DataPlayer.alldata.hasMusic = isMusic;
+        DataPlayer.SaveData();
         ActiveMusic(isMusic);
 
         MessageDispatcher.SendMessage(EventsMessages.ON_OFF_MUSIC, 0);
@@ -223,8 +209,11 @@ public class PauseSettingPanel : ViewBase
     private void ClickSoundEffectButton()
     {
         isSoundEffect = !isSoundEffect;
-        DataManager.Instance.settting.hasSoundEffect = isSoundEffect;
-        DataManager.Instance.SaveData();
+        //DataManager.Instance.settting.hasSoundEffect = isSoundEffect;
+        //DataManager.Instance.SaveData();
+
+        DataPlayer.alldata.hasSoundEffect = isSoundEffect;
+        DataPlayer.SaveData();
         ActiveSoundEffect(isSoundEffect);
 
     }    
@@ -232,25 +221,11 @@ public class PauseSettingPanel : ViewBase
     private void ClickVibrationButton()
     {
         isVibration = !isVibration;
-        DataManager.Instance.settting.hasVibration = isVibration;
-        DataManager.Instance.SaveData();
+        //DataManager.Instance.settting.hasVibration = isVibration;
+        //DataManager.Instance.SaveData();
+        DataPlayer.alldata.hasVibration = isVibration;
+        DataPlayer.SaveData();
         ActiveVibration(isVibration);
-    }
-    private void ClickDmgOnOffButton()
-    {
-        //chi lam mat hien thi,chua co chuc nang
-        bool isDmgOnOff = DataPlayer.alldata.hasDmgOnOff;
-        isDmgOnOff = !isDmgOnOff;
-        DataPlayer.alldata.hasDmgOnOff = isDmgOnOff;
-        ActiveDmgOnOff(isDmgOnOff);
-    }
-    private void ClickAnimSpeedOnOffButton()
-    {
-        //chi lam mat hien thi chua co chuc nang
-        isAnimSpeedOnOff = !isAnimSpeedOnOff;
-        DataManager.Instance.settting.hasAnimSpeedOnOff = isAnimSpeedOnOff;
-        DataManager.Instance.SaveData();
-        ActiveAnimSpeedOnOff(isAnimSpeedOnOff);
     }
     private void ClickRemuseButton()
     {
@@ -275,8 +250,8 @@ public class PauseSettingPanel : ViewBase
     {
         //Direct
         int moveMode = 0;
-        DataManager.Instance.settting.moveMode = moveMode;
-        DataManager.Instance.SaveData();
+        DataPlayer.alldata.moveMode = moveMode;
+        DataPlayer.SaveData();
         SetVisualMoveMode();
     }    
 
@@ -284,8 +259,8 @@ public class PauseSettingPanel : ViewBase
     {
         //Touch
         int moveMode = 1;
-        DataManager.Instance.settting.moveMode = moveMode;
-        DataManager.Instance.SaveData();
+        DataPlayer.alldata.moveMode = moveMode;
+        DataPlayer.SaveData();
         SetVisualMoveMode();
     }    
 
@@ -305,21 +280,9 @@ public class PauseSettingPanel : ViewBase
         vibrationButton.transform.GetChild(1).gameObject.SetActive(!isVibration);
     }    
 
-    private void ActiveDmgOnOff(bool isDmgOnOff)
-    {
-        dmgOnOffButton.transform.GetChild(0).gameObject.SetActive(isDmgOnOff);
-        dmgOnOffButton.transform.GetChild(1).gameObject.SetActive(!isDmgOnOff);
-    }    
-
-    private void ActiveAnimSpeedOnOff(bool isAnimSpeedOnOff)
-    {
-        animSpeedOnOffButton.transform.GetChild(0).gameObject.SetActive (isAnimSpeedOnOff);
-        animSpeedOnOffButton.transform.GetChild(1).gameObject.SetActive (!isAnimSpeedOnOff);
-    }    
-
     private void SetVisualMoveMode()
     {
-        int moveMode = DataManager.Instance.settting.moveMode;
+        int moveMode = DataPlayer.alldata.moveMode;
         if (moveMode == 0)
         {
             //lam sang direct,mo touch

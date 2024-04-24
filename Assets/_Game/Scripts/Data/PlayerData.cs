@@ -12,7 +12,6 @@ namespace SpaceShip.Data
 	public class PlayerData
 	{
 
-		public DataSetting dataSetting;
 		public DataSaveMap dataMap;
 		public DataTalentTree dataTalent;
 		public DataCurrency dataCurrency;

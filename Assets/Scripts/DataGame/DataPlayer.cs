@@ -19,9 +19,12 @@ public static class DataPlayer
                 hasDmgOnOff = true,
                 wavePassed = 0,
                 firstTimeMotherShip = true,
-                canRevive = true,
                 usedAbilityIDs = new(),
-                a =0,
+
+                hasMusic = true,
+                hasSoundEffect = true,
+                hasVibration = true,
+                moveMode = 0,
         };
             SaveData();
         }
@@ -53,7 +56,10 @@ public class AllData
     public bool hasDmgOnOff;
     public int wavePassed;
     public bool firstTimeMotherShip;
-    public bool canRevive;
     public List<int> usedAbilityIDs;
-    public int a;
+
+    public bool hasMusic;
+    public bool hasSoundEffect;
+    public bool hasVibration;
+    public int moveMode;
 }
