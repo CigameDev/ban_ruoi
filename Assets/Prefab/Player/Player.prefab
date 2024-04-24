@@ -693,7 +693,11 @@ MonoBehaviour:
   exhaust: {fileID: 949829679111462356}
   visual: {fileID: 7480395168250937485}
   idle: idle
-  upgrade: Upgrader_All
+  upgrade: upgrader_all
+  idle_left: idle_left
+  idle_right: idle_right
+  lean_left: lean_left
+  lean_right: lean_right
   animController: {fileID: 1582851202689393922}
   basicShootHolder: {fileID: 1508225839574340112}
   abilityShooterControllers: []
@@ -8824,7 +8828,7 @@ ParticleSystemRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -1833637063
-  m_SortingLayer: 3
+  m_SortingLayer: -3
   m_SortingOrder: 0
   m_RenderMode: 0
   m_MeshDistribution: 0
@@ -10273,12 +10277,6 @@ MeshRenderer:
   - {fileID: 2100000, guid: e7dbe6494e34e0840868eadf8f8e8194, type: 2}
   - {fileID: 2100000, guid: 20c3bf68c5c2ab4498bfbc04d0a693bf, type: 2}
   - {fileID: 2100000, guid: e7dbe6494e34e0840868eadf8f8e8194, type: 2}
-  - {fileID: 2100000, guid: 62e6721c756accf4ab8bda77324bfbef, type: 2}
-  - {fileID: 2100000, guid: e7dbe6494e34e0840868eadf8f8e8194, type: 2}
-  - {fileID: 2100000, guid: 62e6721c756accf4ab8bda77324bfbef, type: 2}
-  - {fileID: 2100000, guid: e7dbe6494e34e0840868eadf8f8e8194, type: 2}
-  - {fileID: 2100000, guid: 20c3bf68c5c2ab4498bfbc04d0a693bf, type: 2}
-  - {fileID: 2100000, guid: e7dbe6494e34e0840868eadf8f8e8194, type: 2}
   - {fileID: 2100000, guid: 20c3bf68c5c2ab4498bfbc04d0a693bf, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
@@ -10298,7 +10296,7 @@ MeshRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -1833637063
-  m_SortingLayer: 3
+  m_SortingLayer: -3
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!114 &1582851202689393922
@@ -10695,7 +10693,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -1833637063
-  m_SortingLayer: 3
+  m_SortingLayer: -3
   m_SortingOrder: 1
   m_Sprite: {fileID: 21300000, guid: 25b4a40d636b67b41b34cef4b94b894a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -10781,7 +10779,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -1833637063
-  m_SortingLayer: 3
+  m_SortingLayer: -3
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: c2bf0b90330ddf54299cd6e19f6fc41e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -10896,7 +10894,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -1833637063
-  m_SortingLayer: 3
+  m_SortingLayer: -3
   m_SortingOrder: 1
   m_Sprite: {fileID: 21300000, guid: 06c0577acda08ff4892c33d821a3a0a0, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}

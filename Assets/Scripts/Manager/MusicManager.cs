@@ -13,7 +13,7 @@ public class MusicManager : MonoBehaviour
     private void Awake()
     {
         audioSource = GetComponent<AudioSource>();
-        isMusic = DataManager.Instance.settting.hasMusic;
+        isMusic = DataPlayer.alldata.hasMusic;
     }
     private void Start()
     {

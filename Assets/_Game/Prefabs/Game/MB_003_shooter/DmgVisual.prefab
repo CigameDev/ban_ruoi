@@ -10,8 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 3164433232752058446}
   - component: {fileID: 6421237744562814833}
-  - component: {fileID: 7624945887606980630}
-  - component: {fileID: 5843689571301169691}
   m_Layer: 2
   m_Name: Circle
   m_TagString: Untagged
@@ -86,68 +84,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &7624945887606980630
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1195963316636230740}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6c387986fb89619b9d53a1eae6af9326, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  isTest: 0
-  mainBullet: {fileID: 0}
-  allowRecycle: 0
-  dmgMultiply: 1
-  power: 0
-  owner: {fileID: 0}
-  bulletLife: 1
-  noLife: 1
-  stateMachine: {fileID: 0}
-  isDamageOverTime: 1
-  dotDamageDelay: 0.5
-  singleTarget: 0
-  useFrameDamage: 0
-  numberFrameDamage: 3
-  frameDamageWhenEnable: 1
-  recycleFrameDamageDone: 0
-  damageOnExit: 0
-  cannotBeDestroy: 0
-  damageCtrl:
-    rid: -2
-  colliderDamage: {fileID: 0}
-  trail: {fileID: 0}
-  trails: []
-  bulletMoveCtrl:
-    rid: -2
-  references:
-    version: 2
-    RefIds:
-    - rid: -2
-      type: {class: , ns: , asm: }
---- !u!114 &5843689571301169691
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1195963316636230740}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2180f98c0e1a8ef448aa01225a6ee9e1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  statSettings: {fileID: 0}
-  raiseEndLife: 0
-  alignment:
-    unityObjectReference: {fileID: 0}
-  statModifiers:
-  - statType: 10
-    Value: 3
-    Type: 300
 --- !u!1 &8720471179177579873
 GameObject:
   m_ObjectHideFlags: 0

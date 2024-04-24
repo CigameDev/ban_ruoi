@@ -22,7 +22,7 @@ public class VibrationManager : MonoBehaviour
     }
     private void Start()
     {
-        isVibration = DataManager.Instance.settting.hasVibration;
+        isVibration = DataPlayer.alldata.hasVibration;
         Vibration.Init();
     }
 
