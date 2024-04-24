@@ -59,7 +59,10 @@ namespace SpaceShip.Core
                     ObjectPool.PoolObjectIfNotInPool(prefabSpawn, poolSize);
                 }
 
+                var prefabState = prefabSpawn.gameObject.activeSelf;
+                prefabSpawn.gameObject.SetActive(false);
                 var newInstance = prefabSpawn.Spawn();
+                prefabSpawn.gameObject.SetActive(prefabState);
                 if (spawnMode == SpawnMode.Local)
                 {
                     newInstance.transform.SetParent(_bullet.transform);
@@ -84,6 +87,10 @@ namespace SpaceShip.Core
                 if (delay > 0)
                 {
                     Timing.CallDelayed(delay, Segment.Update, () => { newInstance.gameObject.SetActive(true); });
+                }
+                else
+                {
+                    Timing.CallDelayed(0f, Segment.LateUpdate, () => { newInstance.gameObject.SetActive(true); });
                 }
 
                 if (autoDestroyAfterSpawn)
