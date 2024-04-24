@@ -136,11 +136,9 @@ public class UIManager : MonoBehaviour
 		
         sequence.Append(tfPlayer.DOMoveY(1f, timeFlyUp).SetEase(Ease.InOutExpo));
         sequence.Join(visualTfPlayer.DOScale(2f, timeFlyUp));
-        //sequence.Join(tfPlayer.DOScale(2f, timeFlyUp));
 		
         sequence.Append(tfPlayer.DOMoveY(player.pointBornPlayer.position.y, timeFlyDown).SetEase(Ease.InOutExpo));
         sequence.Join(visualTfPlayer.DOScale(1f, timeFlyDown));
-        //sequence.Join(tfPlayer.DOScale(1f, timeFlyDown));
 
         sequence.AppendInterval(0.5f);
 

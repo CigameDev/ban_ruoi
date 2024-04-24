@@ -184,6 +184,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         curExp += amount;
         var time = (int)Math.Floor((amount + remainExp) / 1000);
         remainExp = ( amount + remainExp) % 1000;
+
         if (levelUp)
         {
             GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.SelectingAbility);
