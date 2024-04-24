@@ -874,7 +874,7 @@ MonoBehaviour:
   _BulletPrefab: {fileID: 1790484075533382524, guid: d50e4c1d6d7c78749b880550f4358841, type: 3}
   _repeat: 0
   _BulletNum: 1
-  _BulletSpeed: 5
+  _BulletSpeed: 3.5
   _AccelerationSpeed: 1
   _AccelerationTurn: 0
   _UsePauseAndResume: 0
@@ -1880,7 +1880,7 @@ MonoBehaviour:
   cannotBeDestroy: 0
   damageCtrl:
     rid: -2
-  collider2DDot: {fileID: 0}
+  colliderDamage: {fileID: 0}
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
@@ -2194,7 +2194,7 @@ MonoBehaviour:
   _BulletPrefab: {fileID: 9003970158455688476, guid: 84e8ed08fb00dee43b12618a0441339d, type: 3}
   _repeat: 0
   _BulletNum: 3
-  _BulletSpeed: 8
+  _BulletSpeed: 5
   _AccelerationSpeed: 0
   _AccelerationTurn: 0
   _UsePauseAndResume: 0
@@ -6011,7 +6011,7 @@ MonoBehaviour:
   _BulletPrefab: {fileID: 9003970158455688476, guid: 84e8ed08fb00dee43b12618a0441339d, type: 3}
   _repeat: 0
   _BulletNum: 3
-  _BulletSpeed: 8
+  _BulletSpeed: 5
   _AccelerationSpeed: 0
   _AccelerationTurn: 0
   _UsePauseAndResume: 0
@@ -6312,7 +6312,7 @@ MonoBehaviour:
   _BulletPrefab: {fileID: 8061654843639167312, guid: 7156a006e201e964e83f2a947d978328, type: 3}
   _repeat: 0
   _BulletNum: 7
-  _BulletSpeed: 5
+  _BulletSpeed: 3
   _AccelerationSpeed: 0
   _AccelerationTurn: 0
   _UsePauseAndResume: 0
@@ -8113,7 +8113,7 @@ MeshRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 510796049
-  m_SortingLayer: 2
+  m_SortingLayer: -4
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!114 &3974515475012217282
@@ -9413,6 +9413,12 @@ MonoBehaviour:
     stats: {fileID: 0}
     enemyType: 0
     enemyRank: 0
+  StartCharge:
+    m_PersistentCalls:
+      m_Calls: []
+  EndCharge:
+    m_PersistentCalls:
+      m_Calls: []
   centerBody: {fileID: 0}
 --- !u!114 &2870390181945037959
 MonoBehaviour:

@@ -826,6 +826,7 @@ GameObject:
   - component: {fileID: 748253279968966394}
   - component: {fileID: 3994162017993339165}
   - component: {fileID: 2392001489253401255}
+  - component: {fileID: 1274172018802370954}
   m_Layer: 0
   m_Name: LaserAbi12_Ver2_Final
   m_TagString: 
@@ -874,8 +875,8 @@ MonoBehaviour:
   bulletLife: 1
   noLife: 1
   stateMachine: {fileID: 7514859603349435305}
-  isDamageOverTime: 0
-  dotDamageDelay: 0.5
+  isDamageOverTime: 1
+  dotDamageDelay: 0.125
   singleTarget: 0
   useFrameDamage: 0
   numberFrameDamage: 3
@@ -967,7 +968,7 @@ MonoBehaviour:
   isEnemy: 0
   isPlayer: 0
   laserWidthSize: 0.6
-  cooldownHit: 0.5
+  cooldownHit: 0.125
   warmupTime: 0
   lengthLaserCtrl: {fileID: 8170189995289292189}
   OnStopLaser:
@@ -985,6 +986,26 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+--- !u!114 &1274172018802370954
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7804465453814468892}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2180f98c0e1a8ef448aa01225a6ee9e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  statSettings: {fileID: 0}
+  raiseEndLife: 0
+  alignment:
+    unityObjectReference: {fileID: 0}
+  statModifiers:
+  - statType: 10
+    Value: 2
+    Type: 300
 --- !u!1 &7994603877948553695
 GameObject:
   m_ObjectHideFlags: 0
