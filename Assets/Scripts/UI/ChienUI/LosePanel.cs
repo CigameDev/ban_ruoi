@@ -16,6 +16,7 @@ using Spine;
 
 public class LosePanel : ViewBase
 {
+    [SerializeField] GameObject gContinue;
     [SerializeField] Button continueButton;
     [SerializeField] TextMeshProUGUI waveText;
     [SerializeField] TextMeshProUGUI chapterText;
@@ -102,7 +103,8 @@ public class LosePanel : ViewBase
         {
             DataManager.Instance.currency.expCurrent = expCur;
             DataManager.Instance.SaveData();
-            continueButton.gameObject.SetActive(true);
+            //continueButton.gameObject.SetActive(true);
+            gContinue.SetActive(true);
         });
 
     }

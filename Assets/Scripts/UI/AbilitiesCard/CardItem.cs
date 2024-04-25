@@ -220,6 +220,7 @@ public class CardItem : MonoBehaviour
         ShowNewText(false);
         imageTienHoa.SetActive(false);
         ShowImageSelect(true);
+        VisualHaloSupreme(false);
         if (Manager.Instance.IsSkipSecondABi)
         {
             cardPanel.HideAllButtonSelect();
@@ -453,11 +454,7 @@ public class CardItem : MonoBehaviour
         if (selectImage == null) return;
         selectImage.SetActive(isShow);
     }    
-    public void ShowHaloSupreme(bool isShow)
-    {
-        if(haloSupreme == null) return;
-        haloSupreme.SetActive(isShow);
-    }    
+   
     public void ShowNewText(bool isShow)
     {
         if(newText == null) return;

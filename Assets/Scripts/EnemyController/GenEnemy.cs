@@ -442,7 +442,7 @@ public class GenEnemy : MonoBehaviour
 					float rdDmgChance = UnityEngine.Random.Range(0f, 1f); 
 					if(rdDmgChance<= waveData.reduceDmgMul)
                     {
-						enemy.UpdateReduceDamage(0.5f);
+						enemy.UpdateReduceDamage(0.8f);
 					}
 					else
                     {
@@ -653,7 +653,8 @@ public class GenEnemy : MonoBehaviour
 				yield return new WaitForSeconds(0.1f);
 				if(emergencyReinforcement==true)
                 {
-					yield return new WaitForSeconds(0.5f);
+					float rdWait = UnityEngine.Random.Range(2f, 3f);
+					yield return new WaitForSeconds(rdWait);
 					emergencyReinforcement = false;
 					break;
                 }
