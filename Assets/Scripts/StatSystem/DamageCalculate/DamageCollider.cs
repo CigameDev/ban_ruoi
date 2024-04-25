@@ -51,7 +51,6 @@ public class DamageCollider : MonoBehaviour, IBulletTarget,IArea
                     // Debug.Log("Single Target Damage Collider Return");
                     return;
                 }
-                _bulletDealDamage?.HitTargetBefore(this);
             }
         }
 
@@ -68,6 +67,8 @@ public class DamageCollider : MonoBehaviour, IBulletTarget,IArea
         if (otherOwner==null || otherOwner.alignmentProvider == targetAlignmetnProvider) return;
         if (!otherOwner.alignmentProvider.CanHarm(targetAlignmetnProvider)) return;
 
+        
+        _bulletDealDamage?.HitTargetBefore(this);
 
         var damageResult = DamageCalculator.DamageCalculation(otherOwner, charStats);
         // Debug.Log($"damage deal is {damageResult.damageAmount}");

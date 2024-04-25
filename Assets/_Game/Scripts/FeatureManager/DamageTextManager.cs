@@ -34,6 +34,7 @@ namespace SpaceShip.FeatureManager
 
         public void SpawnDamage(DamageNumber prefab, float number, Vector3 pos)
         {
+            if(prefab==null) return;
             DamageNumber
                 newPopup = prefab.Spawn(pos, number); //Spawn DamageNumber At Target     <-----     [REQUIRED]
 
@@ -79,7 +80,6 @@ namespace SpaceShip.FeatureManager
     public class PrefabDamageConfig
     {
         public SimpleAlignment alignment;
-        [Required]
         public DamageNumber normalDamage;
         public DamageNumber criticalDamage;
 

@@ -215,6 +215,9 @@ namespace _Test
             if (Plane == null) return;
         }
 
+        private void SetEnemyHealth()
+        {
+        }
 
         private void UpdateConfig()
         {
