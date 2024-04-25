@@ -732,6 +732,9 @@ MonoBehaviour:
   recycleFrameDamageDone: 0
   damageOnExit: 0
   cannotBeDestroy: 1
+  damageCtrl:
+    rid: -2
+  colliderDamage: {fileID: 0}
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
@@ -802,6 +805,7 @@ MonoBehaviour:
   findTargetShot:
     rid: 7222867324320088088
   statSpeedDepend: 35
+  statAffectAtEnd: 0
   _AxisMove: 0
   _StartOnAwake: 1
   _StartOnAwakeDelay: 0
@@ -6690,7 +6694,7 @@ Transform:
   m_GameObject: {fileID: 5453711299702405615}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 3339486630013526849}
@@ -6816,6 +6820,9 @@ MonoBehaviour:
   recycleFrameDamageDone: 0
   damageOnExit: 0
   cannotBeDestroy: 1
+  damageCtrl:
+    rid: -2
+  colliderDamage: {fileID: 0}
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
@@ -6838,7 +6845,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   statSettings: {fileID: 11400000, guid: bc65920b566e21d418ee3e987fe577a2, type: 2}
-  raiseEventEndLife: 1
+  raiseEndLife: 0
   alignment:
     unityObjectReference: {fileID: 0}
   statModifiers:
@@ -7448,7 +7455,7 @@ MonoBehaviour:
   bulletAlignShot: 0
   conditionShot:
     rid: -2
-  _radius: 2
+  _radius: 3
   _BetweenDelay: 0.1
   ratioSceneWidthSize: 1
   ratioSceneHeightSize: 0.7
@@ -7538,7 +7545,7 @@ MonoBehaviour:
   firstPoint: {fileID: 3537888022424093690}
   secondPoint: {fileID: 0}
   line: {fileID: 2007705986112690521}
-  rotateSpeed: 75
+  rotateSpeed: 175
   targetAngle: 360
   enableRay: 0
   isRotate: 0
@@ -7595,8 +7602,8 @@ LineRenderer:
       serializedVersion: 2
       m_Curve:
       - serializedVersion: 3
-        time: 0
-        value: 0.30672455
+        time: 0.017677307
+        value: 0.51459503
         inSlope: 0
         outSlope: 0
         tangentMode: 0
