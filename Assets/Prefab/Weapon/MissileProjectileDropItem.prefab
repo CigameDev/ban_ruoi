@@ -169,7 +169,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   statSettings: {fileID: 11400000, guid: e35409ed552af5249ab255b282037cce, type: 2}
-  raiseEventEndLife: 1
+  raiseEndLife: 0
   alignment:
     unityObjectReference: {fileID: 0}
 --- !u!114 &8689512381493289001
@@ -202,6 +202,9 @@ MonoBehaviour:
   recycleFrameDamageDone: 0
   damageOnExit: 0
   cannotBeDestroy: 0
+  damageCtrl:
+    rid: -2
+  colliderDamage: {fileID: 0}
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
@@ -234,7 +237,6 @@ MonoBehaviour:
         isEnemyMissle: 0
         speedPhase1: 5
         speedAfterLock: 0
-        initFrameCount: -0.5
     - rid: 3910335244686852111
       type: {class: FindEnemyTarget, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:

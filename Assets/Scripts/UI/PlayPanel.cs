@@ -172,7 +172,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         if (mapUnlocked == MapManager.Instance.NumberMap)
         {
             DataManager.Instance.map.winAll = true;
-            DataManager.Instance.SaveData();
+            // DataManager.Instance.SaveData();
         }    
         //UIManager.Instance.ShowWinPanel();
         UIManager.Instance.SetPlayerControll(false);
@@ -201,7 +201,6 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
 
     private void OnWaveEnd(IMessage mes)
     {
-
         countTime = false;
         // Debug.Log("Da vuot qua " + Manager.Instance.saveData.waveId + " Wave" + currentWave);
         int indexCurWave = Manager.Instance.saveData.waveId;
@@ -215,7 +214,6 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
             {
                 wavePassed++;
                 DataManager.Instance.map.wavePassed = wavePassed;
-                DataManager.Instance.SaveData();
             }    
         }    
 
@@ -360,7 +358,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         txtGold.text = _goldValue.ToString();
         Manager.Instance.saveData.pickedGold = _goldValue;
         DataManager.Instance.currency.goldNumber += pickGold;
-        DataManager.Instance.SaveData();
+        // DataManager.Instance.SaveData();
     }
 
     public void LevelUpByItem()

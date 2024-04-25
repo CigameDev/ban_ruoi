@@ -100,8 +100,8 @@ public class GenEnemy : MonoBehaviour
         {
 			waveCount = Manager.Instance.saveData.waveId;
 
-			Debug.Log(MapManager.Instance._mapData.waveIds.Count + "So wave");
-			Debug.Log(waveCount + "wave");
+			// Debug.Log(MapManager.Instance._mapData.waveIds.Count + "So wave");
+			// Debug.Log(waveCount + "wave");
 		}
         
     }
@@ -130,7 +130,7 @@ public class GenEnemy : MonoBehaviour
     {
 		float x = Time.time;
 		var mapSetup = GameServiceManager.Instance.SetupMap();
-		Debug.Log(mapSetup + "map setup");
+		// Debug.Log(mapSetup + "map setup");
 		//yield return new WaitUntil(() => mapSetup);
 		//Debug.Log(mapSetup + "map setup");
 		//Debug.Log(Time.time - x + "Khoang thoi gian bi cham");
@@ -192,7 +192,7 @@ public class GenEnemy : MonoBehaviour
             {
 				totalEnemy += path.totalEnemy;
             }
-			Debug.LogWarning(totalEnemy);
+			// Debug.LogWarning(totalEnemy);
 			_reinforcement = waveData.reinforcement;
 			
 			if(waveData.formations != null && waveData.formations.Count > 0)
@@ -242,7 +242,7 @@ public class GenEnemy : MonoBehaviour
 					Timing.CallDelayed(path.delayTime +1f, Segment.Update, () => 
 					{
 						MessageDispatcher.SendMessage(EventsMessages.WAVE_ENEMY_START);
-						Debug.Log("Wave CallSetupEnemy");
+						// Debug.Log("Wave CallSetupEnemy");
 					});
 				}
 				minionHp = 0;
@@ -258,7 +258,7 @@ public class GenEnemy : MonoBehaviour
 					Timing.CallDelayed(1f, Segment.Update, () =>
 					{
 						MessageDispatcher.SendMessage(EventsMessages.WAVE_ENEMY_START);
-						Debug.Log("Wave CallSetupEnemy");
+						// Debug.Log("Wave CallSetupEnemy");
 					});
 					genTrap.SetTrapData(waveData.listTraps, level, waveData.hpMul, waveData.dmgMul);
 					level++;
@@ -585,7 +585,7 @@ public class GenEnemy : MonoBehaviour
 		}
 		foreach(var enemy in listEnemyAttack)
         {
-			Debug.LogError("attack in" + Time.timeSinceLevelLoad);
+			// Debug.LogError("attack in" + Time.timeSinceLevelLoad);
 			enemy.Attack(partern);
 			yield return new WaitForSeconds(UnityEngine.Random.Range(0.4f, 0.6f));
 		}
@@ -621,7 +621,7 @@ public class GenEnemy : MonoBehaviour
 			listEnemies.RemoveAt(foundIndex);
 			if((float)listEnemies.Count/ (float)totalEnemy<0.3f&&emergencyReinforcement==false)
             {
-				Debug.LogWarning("Enemergency enemy left is" + listEnemies.Count + "/" + totalEnemy + " = " + listEnemies.Count / totalEnemy);
+				// Debug.LogWarning("Enemergency enemy left is" + listEnemies.Count + "/" + totalEnemy + " = " + listEnemies.Count / totalEnemy);
 				emergencyReinforcement = true;
             }
 		}

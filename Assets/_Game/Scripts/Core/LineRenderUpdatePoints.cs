@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.Serialization;
 using Random = UnityEngine.Random;
 
 namespace SpaceShip.Core
@@ -15,12 +16,15 @@ namespace SpaceShip.Core
         public List<DistanceAndTilingConfig> distanceAndTilingConfigs;
         public float randomMin;
         public float randomMax;
+        // public bool startActive;
         private bool _active;
         private DistanceAndTilingConfig _matchConfig;
         private float _totalDistance;
         public float timeUpdatePoint;
         private float _accumTimeUpdate;
-
+        public string mat_prop_name = "_MainTex1_ST";
+        public string Mat_Prop_Name => string.IsNullOrWhiteSpace(mat_prop_name) ? "_MainTex1_ST" : mat_prop_name;
+        public bool notUpdatePoint = false;
         private bool Active
         {
             get { return _active; }
@@ -48,6 +52,7 @@ namespace SpaceShip.Core
 
         private void Update()
         {
+            // _active = startActive;
             if (Active)
             {
                 UpdateShowLine();
@@ -65,7 +70,10 @@ namespace SpaceShip.Core
                 _accumTimeUpdate = 0;
                 _lastPosStart = points[0].transform.position;
                 _lastPosEnd = points[^1].transform.position;
-                MakeThunderSimulator2();
+                if (!notUpdatePoint)
+                {
+                    MakeThunderSimulator2();
+                }
                 CheckAdjustTiling();
             }
             // UpdatePointToLine();
@@ -106,8 +114,9 @@ namespace SpaceShip.Core
         {
             MaterialPropertyBlock block = new MaterialPropertyBlock();
             lineRenderer.GetPropertyBlock(block);
-            block.SetVector("_MainTex1_ST", new Vector4(tiling.x, tiling.y, 0, 0));
+            block.SetVector(Mat_Prop_Name, new Vector4(tiling.x, tiling.y, 0, 0));
             lineRenderer.SetPropertyBlock(block);
+                
         }
 
         public float CalculateTotalDistance(Vector3[] vecArray)
