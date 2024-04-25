@@ -212,7 +212,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -1361175411
-  m_SortingLayer: 7
+  m_SortingLayer: 2
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: db6ab3793c964d84abe6cefb9d3cdfdb, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -342,7 +342,7 @@ MeshRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -1361175411
-  m_SortingLayer: 7
+  m_SortingLayer: 2
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!114 &1943236273461966347
@@ -5824,8 +5824,8 @@ MonoBehaviour:
     m_Bits: 32768
   maxLaserSize: 15
   laserGlowMultiplier: 5.3
-  laserHitEmitter: {fileID: 1790484075533382558, guid: 2d5a1a43d3cc49718537dbc625edaf75, type: 3}
-  laserMeltEmitter: {fileID: 1790484075533382401, guid: 7351575d821d420b9341ed6d4a1f0450, type: 3}
+  laserHitEmitter: {fileID: 0}
+  laserMeltEmitter: {fileID: 0}
   laserDamage: 5
   rayDuration: 5
   laserGlow: {fileID: 7804465453797692040}
@@ -5852,6 +5852,18 @@ MonoBehaviour:
   OnPreStopLaser:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 5069133755213188844}
+        m_TargetAssemblyTypeName: UnityEngine.ParticleSystem, UnityEngine
+        m_MethodName: Stop
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
       - m_Target: {fileID: 839076095468449280}
         m_TargetAssemblyTypeName: UnityEngine.ParticleSystem, UnityEngine
         m_MethodName: Stop
@@ -9054,6 +9066,11 @@ PrefabInstance:
 --- !u!4 &5069133755213188843 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3183559842609562923, guid: 86aa719fdf7d4f243a0b2dfb50d43aa0, type: 3}
+  m_PrefabInstance: {fileID: 7671715413870087104}
+  m_PrefabAsset: {fileID: 0}
+--- !u!198 &5069133755213188844 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 3183559842609562924, guid: 86aa719fdf7d4f243a0b2dfb50d43aa0, type: 3}
   m_PrefabInstance: {fileID: 7671715413870087104}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &8745540035499913406
