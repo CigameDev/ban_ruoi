@@ -16,7 +16,7 @@ public class ShieldPlayer : MonoBehaviour
 
     private void OnEnable()
     {
-        if(DataPlayer.alldata.canRevive == false)
+        if(Manager.Instance.saveData.canRevive == false)
         {
             if(GameServiceManager.Instance.isResumeGame == false)
             {

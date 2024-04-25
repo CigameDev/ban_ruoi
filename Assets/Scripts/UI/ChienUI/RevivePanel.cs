@@ -1,5 +1,6 @@
 using com.ootii.Messages;
 using DG.Tweening;
+using SpaceShip.Core;
 using SpaceShip.Data;
 using Spine.Unity;
 using System;
@@ -70,7 +71,8 @@ public class RevivePanel : ViewBase
         }    
         else
         {
-            NotiPanel.instance.SpawnNoti("Not Enough Gem");
+            string content = I2.Loc.LocalizationManager.GetTranslation("UI/NOT_ENOUGH_GEM");
+            NotiPanel.instance.SpawnNoti(content);
         }    
     }
 
@@ -80,10 +82,10 @@ public class RevivePanel : ViewBase
     }
      private void ReceiReward()
      {
-        DataPlayer.alldata.canRevive = false;
         PlaneController.Instance.gameObject.SetActive(true);
         PlaneController.Instance.OnRevive();
-        DataPlayer.SaveData();
+
+        Manager.Instance.saveData.canRevive = false;
 
         HidePopup();
      }    

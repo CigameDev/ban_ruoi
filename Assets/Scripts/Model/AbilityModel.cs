@@ -177,6 +177,7 @@ public class SaveLevelData
     public float exp;
     public float level;
     public float expRemain;
+    public bool canRevive = true;
 }
 
 

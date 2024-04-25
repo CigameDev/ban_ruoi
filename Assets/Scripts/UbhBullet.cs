@@ -173,6 +173,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
         }
         _isEnable = true;
         _lockTarget = null;
+        
         trail = GetComponentInChildren<TrailRenderer>();
         trails = GetComponentsInChildren<TrailRenderer>();
         _isDealDamage = !IsDamageFrameMode || (IsDamageFrameMode && frameDamageWhenEnable);
@@ -215,7 +216,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
         transform.ResetPosition();
         transform.ResetRotation();
         _Shooting = false;
-        _lockTarget = null;
+        // _lockTarget = null; 
         ResetState();
         ClearTrackingDamage();
     }
@@ -653,10 +654,11 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
 
         foreach (var target in other.GetComponentsInChildren<IBulletTarget>())
         {
-            if (_lockTarget == target)
-            {
-                _lockTarget = null;
-            }
+            //should keep memory target lock
+            // if (_lockTarget == target)
+            // {
+            //     _lockTarget = null;
+            // }
 
             if (!_memoryRemoveTargets.Contains(target))
             {

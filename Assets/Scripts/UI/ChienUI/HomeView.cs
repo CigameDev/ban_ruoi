@@ -311,6 +311,7 @@ public class HomeView : MonoBehaviour
     {
         eventCommandShowBlockInput?.Raise();
         SceneManager.LoadScene(GameConst.GAMEPLAY);
+        playBtn.interactable = false;
     }
     private void OnDestroy()
     {
@@ -379,7 +380,7 @@ public class HomeView : MonoBehaviour
 
     private void ShowComingSoon()
     {
-        //NotiPanel.instance.ShowNotiItem("Coming Soon");
-        NotiPanel.instance.SpawnNoti("Coming Soon");
+        string content = I2.Loc.LocalizationManager.GetTranslation("UI/COMMINGSOON");
+        NotiPanel.instance.SpawnNoti(content);
     }    
 }

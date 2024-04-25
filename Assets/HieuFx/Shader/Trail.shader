@@ -47,12 +47,14 @@ Shader "HieuFx/Trail"
             {
                 float4 vertex : POSITION;
                 float2 uv : TEXCOORD0;
+                float4 color : COLOR;
             };
 
             struct v2f
             {
                 float2 uv : TEXCOORD0;
                 float4 vertex : SV_POSITION;
+                float4 color : COLOR;
                 float4 uv_noise_mask : TEXCOORD1;
 
             };
@@ -68,6 +70,7 @@ Shader "HieuFx/Trail"
                 v2f o;
                 o.vertex = UnityObjectToClipPos(v.vertex);
                 o.uv = TRANSFORM_TEX(v.uv, _MainTex);
+                o.color = v.color;
                 o.uv_noise_mask.xy = TRANSFORM_TEX(v.uv, _Noise);
                 o.uv_noise_mask.zw = TRANSFORM_TEX(v.uv, _Mask);
                 return o;
@@ -79,9 +82,9 @@ Shader "HieuFx/Trail"
                 float2 uv_noise = float2 (i.uv_noise_mask.x + _Time.y * _OffsetSpeed.z, i.uv_noise_mask.y + _Time.y * _OffsetSpeed.w);
 
                 // sample the texture
-                fixed4 col = tex2D(_MainTex, uv_main) * _MainCol;
+                fixed4 col = tex2D(_MainTex, uv_main) * _MainCol * i.color;
                 fixed4 noise = tex2D(_Noise, uv_noise);
-                fixed4 mask = tex2D(_Mask, i.uv_noise_mask);
+                fixed4 mask = tex2D(_Mask, i.uv_noise_mask.zw);
 
                 float alpha = col.a;
 
@@ -91,7 +94,12 @@ Shader "HieuFx/Trail"
 
                 #if _USEMASK_ON
                     alpha = saturate(alpha + mask.a);
+                #else
+                    alpha = saturate(alpha * mask.a);
                 #endif
+
+                // alpha = saturate(alpha * mask.a);
+                
 
 
                 float disappear = smoothstep(_DisappearAmount, _DisappearAmount + _EdgeThreshold, alpha);

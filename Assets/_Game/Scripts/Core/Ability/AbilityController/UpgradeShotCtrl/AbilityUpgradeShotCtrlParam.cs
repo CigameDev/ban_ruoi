@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
@@ -33,6 +34,7 @@ namespace SpaceShip.Core
                         countShot++;
                         continue;
                     }
+                    var saveShot = shot._ShotObj;
 
                     float originValue = 0f;
                     bool isModify = true;
@@ -44,24 +46,22 @@ namespace SpaceShip.Core
                                 originValue = shot._AfterDelay;
                                 shot._AfterDelay = valueModified.GetValue(originValue);
                             }
+                            else if (countShot == 1)
+                            {
+                                var lastShot = shotCtrl._ShotList.LastOrDefault(x =>
+                                    x.isEnable || x.contributeTimeShot || x.contributeTimeTotal);
+                                saveShot = lastShot._ShotObj;
+                                originValue = lastShot._AfterDelay;
+                                var fullCd = shotCtrl.CalculateFullCooldown();
+                                lastShot._AfterDelay += valueModified.GetValue(fullCd) - fullCd; //apply change to last
+                                if (lastShot._AfterDelay <= 0)
+                                {
+                                    Debug.LogError("After Changed After Delay time less or equal zero");
+                                }
+                            }
                             else
                             {
-                                originValue = shot._AfterDelay;
-                                if (countShot == shotCtrl._ShotList.Count)
-                                {
-                                    var fullCd = shotCtrl.CalculateFullCooldown();
-                                    shot._AfterDelay += valueModified.GetValue(fullCd) - fullCd; //apply change to last
-#if UNITY_EDITOR
-                                    if (shot._AfterDelay <= 0)
-                                    {
-                                        Debug.LogError("After Changed After Delay time less or equal zero");
-                                    }
-#endif
-                                }
-                                else
-                                {
-                                    //nothing changed
-                                }
+                                //nothing changed
                             }
 
                             break;
@@ -78,8 +78,8 @@ namespace SpaceShip.Core
                             shot._ShotObj._AutoReleaseTime = valueModified.GetValue(originValue);
                             break;
                         case ShotCtrlParam.IsEnable:
-                            originValue = shot.isEnable?1f:0f;
-                            shot.isEnable = valueModified.GetValue(originValue) != 0 ? true:false;
+                            originValue = shot.isEnable ? 1f : 0f;
+                            shot.isEnable = valueModified.GetValue(originValue) != 0 ? true : false;
                             break;
                         default:
                             isModify = false;
@@ -90,7 +90,7 @@ namespace SpaceShip.Core
                     if (isModify)
                     {
                         _originValue.Add(originValue);
-                        _baseShots.Add(shot._ShotObj);
+                        _baseShots.Add(saveShot);
                     }
                 }
             }

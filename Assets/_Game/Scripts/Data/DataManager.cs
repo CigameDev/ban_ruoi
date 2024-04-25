@@ -10,12 +10,12 @@ namespace SpaceShip.Data
 	{
 		public static DataManager Instance {  get; private set; }
 
-		public DataSetting settting { get; set; }
 		public DataSaveMap map { get; set; }
 		public DataCurrency currency {  get; set; }
 		public DataTalentTree talentTree {  get; set; }
 
-		[SerializeField] private PlayerDataVariable data;
+		[SerializeField] private PlayerDataVariable _data;
+		public PlayerDataVariable data => _data;
 
         private void Awake()
         {
@@ -31,40 +31,30 @@ namespace SpaceShip.Data
         }
         void Start()
 	    {
-			InitDataSeting();
 			InitDataMap();
 			InitDataCurrency();
 			InitDataTalentTree();
 		}
 		
-		private void InitDataSeting()
-		{
-			settting = data.Value.dataSetting;
-            if (settting == null)
-            {
-                settting = new DataSetting();
-				data.Value.dataSetting = settting;
-            }
-
-		}	
+		
 
 		private void InitDataMap()
 		{
-			map = data.Value.dataMap;
+			map = _data.Value.dataMap;
 			if(map == null)
 			{
 				map= new DataSaveMap();
-				data.Value.dataMap = map;
+				_data.Value.dataMap = map;
 			}
 		}	
 
 		private void InitDataCurrency()
 		{
-			currency = data.Value.dataCurrency;
+			currency = _data.Value.dataCurrency;
 			if(currency == null)
 			{
 				currency= new DataCurrency();
-				data.Value.dataCurrency = currency;
+				_data.Value.dataCurrency = currency;
 			}
 
 			
@@ -72,17 +62,17 @@ namespace SpaceShip.Data
 
 		private void InitDataTalentTree()
 		{
-			talentTree = data.Value.dataTalent;
+			talentTree = _data.Value.dataTalent;
 			if( talentTree == null)
 			{
 				talentTree  = new DataTalentTree();
-				data.Value.dataTalent = talentTree;
+				_data.Value.dataTalent = talentTree;
 			}
 
 		}
 		public void SaveData()
 		{
-            data.Raise();
+            _data.Raise();
         }
         private void OnApplicationQuit()
         {
@@ -91,20 +81,10 @@ namespace SpaceShip.Data
 
 		public bool IsHasLastSaved()
 		{
-			return data.Value.IsHasLastSaved();
+			return _data.Value.IsHasLastSaved();
 		}	
     }
 
-    [System.Serializable]
-    public class DataSetting
-	{
-        public bool hasMusic = true;
-        public bool hasSoundEffect = true;
-        public bool hasVibration = true;
-        public bool hasAnimSpeedOnOff = true;
-        public int moveMode = 0;
-
-    }
 
     [System.Serializable]
     public class DataSaveMap
