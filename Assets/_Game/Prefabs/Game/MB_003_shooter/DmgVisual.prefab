@@ -93,9 +93,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1406081991775722357}
-  - component: {fileID: 3335232864088328224}
   - component: {fileID: 8773722674631497826}
   - component: {fileID: 2621157882262938072}
+  - component: {fileID: 4085939956028875251}
   m_Layer: 2
   m_Name: DmgVisual
   m_TagString: EnemyBullet
@@ -119,48 +119,6 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &3335232864088328224
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8720471179177579873}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6c387986fb89619b9d53a1eae6af9326, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  isTest: 0
-  mainBullet: {fileID: 0}
-  allowRecycle: 0
-  dmgMultiply: 1
-  power: 0
-  owner: {fileID: 0}
-  bulletLife: 1
-  noLife: 1
-  stateMachine: {fileID: 0}
-  isDamageOverTime: 1
-  dotDamageDelay: 0.25
-  singleTarget: 0
-  useFrameDamage: 0
-  numberFrameDamage: 3
-  frameDamageWhenEnable: 1
-  recycleFrameDamageDone: 0
-  damageOnExit: 0
-  cannotBeDestroy: 0
-  damageCtrl:
-    rid: -2
-  colliderDamage: {fileID: 0}
-  trail: {fileID: 0}
-  trails: []
-  bulletMoveCtrl:
-    rid: -2
-  references:
-    version: 2
-    RefIds:
-    - rid: -2
-      type: {class: , ns: , asm: }
 --- !u!58 &8773722674631497826
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -191,3 +149,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   targetRotation: {x: 0, y: 0, z: 0}
   isWorldRotation: 0
+--- !u!114 &4085939956028875251
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8720471179177579873}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 755095adbc06afd47b483876c461b485, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bullet: {fileID: 0}
+  damageAgent: {fileID: 0}

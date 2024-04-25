@@ -2,6 +2,7 @@ using SpaceShip.Core;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Sisus.ComponentNames;
 using UnityEngine;
 using UnityEngine.Events;
 
