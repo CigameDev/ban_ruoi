@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using MEC;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using UnityExtensions;
 
 namespace SpaceShip.Core
 {
@@ -75,12 +76,12 @@ namespace SpaceShip.Core
                 }
 
                 // Debug.DrawLine(_bullet.transform.position,(Vector2)_bullet.transform.position + Vector2.up*10f,Color.green,1f);
-                _bullet.OnSubBulletSpawn(newInstance);
                 if (bulletBehaviorApply != null && newInstance.TryGetComponent<UbhBullet>(out var newBullet))
                 {
                     newBullet.AddBulletBehavior(bulletBehaviorApply.Clone());
                 }
 
+                _bullet.OnSubBulletSpawn(newInstance);
                 if (delay > 0)
                 {
                     Timing.CallDelayed(delay, Segment.Update, () => { newInstance.gameObject.SetActive(true); });

@@ -311,6 +311,7 @@ public class HomeView : MonoBehaviour
     {
         eventCommandShowBlockInput?.Raise();
         SceneManager.LoadScene(GameConst.GAMEPLAY);
+        playBtn.interactable = false;
     }
     private void OnDestroy()
     {

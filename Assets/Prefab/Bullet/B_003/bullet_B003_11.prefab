@@ -623,6 +623,7 @@ GameObject:
   - component: {fileID: -7006856234371743146}
   - component: {fileID: 8064912825475196171}
   - component: {fileID: 2987689465751287799}
+  - component: {fileID: 8947495929205407274}
   m_Layer: 2
   m_Name: bullet_B003_11
   m_TagString: EnemyBullet
@@ -691,7 +692,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 66940185
-  m_SortingLayer: 6
+  m_SortingLayer: 1
   m_SortingOrder: 10
   m_Sprite: {fileID: 21300000, guid: bd7420a29f4524cbaac1f52724343889, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -735,8 +736,8 @@ MonoBehaviour:
       m_Calls: []
   fbStartTravel: {fileID: 6561548572307260546}
   fbArrived: {fileID: 5385301861237801229}
-  fbAttack: {fileID: 7290092364692740777}
-  customMove: 1
+  fbAttack: {fileID: 0}
+  customMove: 0
   moveCtrl:
     rid: -2
   references:
@@ -762,8 +763,8 @@ MonoBehaviour:
   dmgMultiply: 1
   power: 0
   owner: {fileID: 0}
-  bulletLife: 1
-  noLife: 1
+  bulletLife: 20
+  noLife: 0
   stateMachine: {fileID: 0}
   isDamageOverTime: 0
   dotDamageDelay: 0.5
@@ -776,50 +777,48 @@ MonoBehaviour:
   cannotBeDestroy: 0
   damageCtrl:
     rid: -2
-  colliderDamage: {fileID: 0}
+  colliderDamage: {fileID: 8064912825475196171}
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
-    rid: 7222867297642741772
+    rid: 3910335585389379594
   references:
     version: 2
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 7222867297642741772
+    - rid: 3910335585389379594
       type: {class: BulletMoveComplex, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         bullet: {fileID: 0}
         findTarget:
           rid: -2
         useShotFindTarget: 0
-        raiseEventEachMove: 1
+        raiseEventEachMove: 0
         bulletMoveCtrls:
-        - rid: 7222867297642741774
-        - rid: 7222867297642741776
-    - rid: 7222867297642741774
-      type: {class: BulletMoveToTarget, ns: SpaceShip.Core, asm: Assembly-CSharp}
+        - rid: 3910335585389379599
+    - rid: 3910335585389379599
+      type: {class: BulletMoveToTargetMotion, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         bullet: {fileID: 0}
         findTarget:
-          rid: 7222867297642741775
+          rid: 3910335585389379601
         useShotFindTarget: 0
-        easeMove: 0
-        durationMove: 1
+        speed: 3
         rotateSpeed: 60
+        accelSpeed: 0
+        accelTurn: 360
         endMoveRotation: {x: 0, y: 0, z: 0}
         isLookAt: 1
         delayMoveTarget: 0
-    - rid: 7222867297642741775
+        timeLockTarget: 2
+        continueOnArrived: 0
+        refreshOnArrived: 0
+        stopRotateWhenSuccess: 0
+        stopOnArrived: 0
+    - rid: 3910335585389379601
       type: {class: FindPlayerTarget, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data: 
-    - rid: 7222867297642741776
-      type: {class: BulletMoveForward, ns: SpaceShip.Core, asm: Assembly-CSharp}
-      data:
-        bullet: {fileID: 0}
-        timeMove: 1
-        speedMove: 3
-        accelSpd: 3
 --- !u!114 &5345404521624961793
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -838,8 +837,8 @@ MonoBehaviour:
   fbStartTravel: {fileID: 6561548572307260546}
   fbMoveBegin: {fileID: 0}
   fbArrived: {fileID: 5385301861237801229}
-  fbOnDeath: {fileID: 1427929117799997993}
-  fbOnAttack: {fileID: 7290092364692740777}
+  fbOnDeath: {fileID: 0}
+  fbOnAttack: {fileID: 0}
 --- !u!114 &7883195050112385043
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1124,6 +1123,21 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 7
+--- !u!114 &8947495929205407274
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1790484075533382524}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 088dc28d28eeb0744bbf5d93c8d57b9d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  healthManager: {fileID: -4339608211040120130}
+  bullet: {fileID: 4647066511578178419}
+  fbDeath: {fileID: 1427929117799997993}
 --- !u!1 &2281299448724248162
 GameObject:
   m_ObjectHideFlags: 0
@@ -1527,6 +1541,18 @@ MonoBehaviour:
                 m_StringArgument: 
                 m_BoolArgument: 1
               m_CallState: 2
+            - m_Target: {fileID: 3010979995867735098}
+              m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+              m_MethodName: SetActive
+              m_Mode: 6
+              m_Arguments:
+                m_ObjectArgument: {fileID: 0}
+                m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+                m_IntArgument: 0
+                m_FloatArgument: 0
+                m_StringArgument: 
+                m_BoolArgument: 0
+              m_CallState: 2
         StopEvents:
           m_PersistentCalls:
             m_Calls: []
@@ -1755,7 +1781,7 @@ MonoBehaviour:
   statSpeedDepend: 35
   statAffectAtEnd: 0
   _AxisMove: 0
-  _StartOnAwake: 1
+  _StartOnAwake: 0
   _StartOnAwakeDelay: 0
   _Loop: 0
   _AtRandom: 0
@@ -2297,7 +2323,7 @@ MonoBehaviour:
           TimescaleMode: 0
           ExcludeFromHoldingPauses: 0
           ContributeToTotalDuration: 1
-          InitialDelay: 1
+          InitialDelay: 0.2
           CooldownDuration: 0
           InterruptsOnStop: 1
           NumberOfRepeats: 0
@@ -2531,7 +2557,7 @@ MeshRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 510796049
-  m_SortingLayer: 2
+  m_SortingLayer: -4
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!114 &9108576016719776817
@@ -7960,6 +7986,30 @@ MonoBehaviour:
                 m_FloatArgument: 0
                 m_StringArgument: 
                 m_BoolArgument: 1
+              m_CallState: 2
+            - m_Target: {fileID: 7883195050112385043}
+              m_TargetAssemblyTypeName: EnemyController, Assembly-CSharp
+              m_MethodName: SetHPMax
+              m_Mode: 4
+              m_Arguments:
+                m_ObjectArgument: {fileID: 0}
+                m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+                m_IntArgument: 0
+                m_FloatArgument: 30
+                m_StringArgument: 
+                m_BoolArgument: 1
+              m_CallState: 2
+            - m_Target: {fileID: 3010979995867735098}
+              m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+              m_MethodName: SetActive
+              m_Mode: 6
+              m_Arguments:
+                m_ObjectArgument: {fileID: 0}
+                m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+                m_IntArgument: 0
+                m_FloatArgument: 0
+                m_StringArgument: 
+                m_BoolArgument: 0
               m_CallState: 2
         StopEvents:
           m_PersistentCalls:
