@@ -58,10 +58,9 @@ public class LosePanel : ViewBase
         PlayAnimAppear();
         UIManager.Instance.SetPlayerControll(false);
 
-        if (DataPlayer.alldata.canRevive == false)
+        if(Manager.Instance.saveData.canRevive == false)
         {
-            DataPlayer.alldata.canRevive = true;
-            DataPlayer.SaveData();
+            Manager.Instance.saveData.canRevive = true;
         }
     }
     private void Start()

@@ -142,6 +142,11 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
     #region Anim
     [SpineAnimation] public string idle;
     [SpineAnimation] public string upgrade;
+    [SpineAnimation] public string idle_left;
+    [SpineAnimation] public string idle_right;
+    [SpineAnimation] public string lean_left;
+    [SpineAnimation] public string lean_right;
+    
     [Header("Anim")] public SkeletonAnimation animController;
     private Spine.AnimationState animState;
     #endregion
@@ -280,7 +285,7 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
         }*/
         if (!Manager.Instance.isEndGame)
         {
-            switch (DataManager.Instance.settting.moveMode) //Chien
+            switch (DataPlayer.alldata.moveMode) //Chien
             {
                 case 0:
                     MoveOnModeDirect();
@@ -290,6 +295,10 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
                     break;
             }
             //UIManager.Instance.SetScorePlayPanel();
+        }
+        if (Input.GetMouseButtonUp(0))
+        {
+            animState.SetAnimation(0, idle, true);
         }
     }
 
@@ -362,8 +371,8 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
                 if (!turning)
                 {
                     turning = true;
-                    animState.SetAnimation(0, "lean_left", false);
-                    animState.AddAnimation(0, "idle", true, 0);
+                    animState.SetAnimation(0, lean_left, false);
+                    animState.AddAnimation(0, idle_left, true, 0);
                 }
             }
 
@@ -377,8 +386,8 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
                 if (!turning)
                 {
                     turning = true;
-                    animState.SetAnimation(0, "lean_right", false);
-                    animState.AddAnimation(0, "idle", true, 0);
+                    animState.SetAnimation(0, lean_right, false);
+                    animState.AddAnimation(0, idle_right, true, 0);
                     //Instantiate(chainLightning, transform.position, Quaternion.identity);
                 }
             }
@@ -437,8 +446,8 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
                 if (!turning)
                 {
                     turning = true;
-                    animState.SetAnimation(0, "lean_left", false);
-                    animState.AddAnimation(0, "idle", true, 0);
+                    animState.SetAnimation(0, lean_left, false);
+                    animState.AddAnimation(0, idle_left, true,0);
                 }
 
             }
@@ -451,8 +460,8 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
                 if (!turning)
                 {
                     turning = true;
-                    animState.SetAnimation(0, "lean_right", false);
-                    animState.AddAnimation(0, "idle", true, 0);
+                    animState.SetAnimation(0, lean_right, false);
+                    animState.AddAnimation(0, idle_right, true, 0);
                     //Instantiate(chainLightning, transform.position, Quaternion.identity);
                 }
             }
@@ -675,7 +684,10 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
 	private void ActionPlaneDie()
 	{
         base.gameObject.SetActive(value: false);
-        if(DataPlayer.alldata.canRevive)
+        //if(DataPlayer.alldata.canRevive)
+        //if(DataManager.Instance.data.Value.saveLevelData.canRevive)
+        //if(GameDatabase.instance.dataPlayer.Value.saveLevelData.canRevive)
+        if(Manager.Instance.saveData.canRevive)
         {
             UIManager.Instance.ShowRevivePanel();
         }    

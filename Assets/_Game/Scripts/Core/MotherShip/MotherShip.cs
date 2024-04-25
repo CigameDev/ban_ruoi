@@ -98,7 +98,6 @@ namespace SpaceShip.Core
         private void MoveIn_Complete(TrackEntry trackEntry)
         {
             UIManager.Instance.ShowMotherShipPanel();
-            MessageDispatcher.SendMessage(this, EventsMessages.CHANGE_SPEED_BG, 1f, 0.2f);
             plane.ShowExhaust(false);
 
         }
@@ -158,7 +157,8 @@ namespace SpaceShip.Core
                 MessageDispatcher.SendMessage(this, EventsMessages.PLAY_WAVE_START, true, 2f);
                 MessageDispatcher.SendMessage(EventsMessages.ACTIVATE_SHIELD);
             }
-            
+            MessageDispatcher.SendMessage(this, EventsMessages.CHANGE_SPEED_BG, 1f, 0.2f);
+
         }
 
         private void PlaneMoveToLandingPoint()

@@ -1,11 +1,11 @@
 {
 "skeleton": {
-	"hash": "oAWPMVqpcQg",
+	"hash": "jvNJFCzXcjg",
 	"spine": "4.1.24",
-	"x": -531.34,
-	"y": -14.76,
-	"width": 1065,
-	"height": 653,
+	"x": -522.97,
+	"y": -38.89,
+	"width": 1084.47,
+	"height": 677.13,
 	"images": "./Images/",
 	"audio": "D:/Thuatnt/G_02/UI/Rewark Win/Images"
 },
@@ -18,14 +18,23 @@
 	{ "name": "R_Wing_21", "parent": "Y", "length": 301.53, "rotation": -131.29, "x": -138.42, "y": -64.1 },
 	{ "name": "L_Wing_11", "parent": "Y", "length": 290, "rotation": 133.33, "x": -449.5, "y": 256.08 },
 	{ "name": "R_Wing_11", "parent": "Y", "length": 296.02, "rotation": -132.87, "x": -411.72, "y": -183.67 },
-	{ "name": "Text_BG_1_1", "parent": "X", "length": 504.34, "rotation": -179.49, "x": 0.91, "y": 216.34 },
-	{ "name": "Text_VICTORY_12", "parent": "Y", "length": 100, "rotation": -18.92, "x": -240.09, "y": 8.17 },
+	{ "name": "Text_BG_1_1", "parent": "X", "length": 504.34, "rotation": -179.49, "x": 28.75, "y": 270.5 },
+	{ "name": "Text_VICTORY_12", "parent": "Y", "length": 100, "rotation": -18.92, "x": -286.31, "y": 32.03 },
 	{ "name": "Text_VICTORY_11", "parent": "Text_VICTORY_12", "length": 100, "rotation": 179.98, "x": 11.41, "y": -16.8 },
 	{ "name": "L_Wings_EF11", "parent": "Y", "length": 409.23, "rotation": 130.45, "x": -406.52, "y": 246.1 },
 	{ "name": "R_Wings_EF21", "parent": "Y", "length": 320.05, "rotation": -134.54, "x": -354.2, "y": -202.25 },
 	{ "name": "Wing_T2", "parent": "Wing_T", "x": -40.34, "y": 21.48 },
 	{ "name": "XL_FX", "parent": "X", "length": 66.2, "rotation": 43.51, "x": 80.61, "y": 291.22 },
-	{ "name": "XR_FX2", "parent": "X", "length": 66.2, "rotation": 136.56, "x": -85.58, "y": 291.22 }
+	{ "name": "XR_FX2", "parent": "X", "length": 66.2, "rotation": 136.56, "x": -85.58, "y": 291.22 },
+	{
+		"name": "Asset 20",
+		"parent": "Y",
+		"length": 88.72,
+		"x": -191.4,
+		"y": 2.23,
+		"scaleX": 1.4377,
+		"scaleY": 1.4377
+	}
 ],
 "slots": [
 	{ "name": "Moon_Glow_1_1", "bone": "Wing_T2", "color": "ec2ac4ff", "attachment": "Moon_Glow_1_1" },
@@ -42,6 +51,7 @@
 	{ "name": "Wing_T2", "bone": "Wing_T", "color": "ffffff66", "blend": "additive" },
 	{ "name": "L_Wing_11", "bone": "L_Wing_11", "attachment": "L_Wing_11" },
 	{ "name": "R_Wing_11", "bone": "R_Wing_11", "attachment": "R_Wing_11" },
+	{ "name": "Asset 20", "bone": "Asset 20", "attachment": "Asset 20" },
 	{ "name": "Text_BG_1_1", "bone": "Text_BG_1_1", "attachment": "Text_BG_1_1" },
 	{ "name": "Text_Youlose_21", "bone": "Text_VICTORY_11", "attachment": "Text_Youlose_12" },
 	{ "name": "Text_Youlose_11", "bone": "Text_VICTORY_12", "attachment": "Text_Youlose_12" },
@@ -52,6 +62,9 @@
 	{
 		"name": "default",
 		"attachments": {
+			"Asset 20": {
+				"Asset 20": { "x": 34.4, "y": -2.41, "rotation": 90, "width": 154, "height": 182 }
+			},
 			"EF2": {
 				"EF2": { "x": 3.87, "y": 2.37, "width": 993, "height": 146 },
 				"EF11": { "x": 3.87, "y": 2.37, "width": 728, "height": 54 },
@@ -136,6 +149,12 @@
 "animations": {
 	"Appear": {
 		"slots": {
+			"Asset 20": {
+				"attachment": [
+					{},
+					{ "time": 0.8, "name": "Asset 20" }
+				]
+			},
 			"L_Wing_11": {
 				"attachment": [
 					{},
@@ -352,8 +371,7 @@
 					{ "x": 1.236, "curve": "stepped" },
 					{ "time": 0.2667, "x": 1.236 },
 					{ "time": 0.9333, "x": 0.78, "y": 0.816 },
-					{ "time": 1.3333, "curve": "stepped" },
-					{ "time": 1.7 }
+					{ "time": 1.3333 }
 				]
 			},
 			"Wing_T2": {
@@ -365,6 +383,19 @@
 					{ "time": 1.2667, "x": 0.1, "y": 0.1 },
 					{ "time": 1.4 }
 				]
+			},
+			"Asset 20": {
+				"translate": [
+					{ "x": -95.22, "curve": "stepped" },
+					{ "time": 0.8, "x": -95.22 },
+					{ "time": 1.0667 }
+				],
+				"scale": [
+					{ "x": 0.157, "y": 0.157, "curve": "stepped" },
+					{ "time": 0.8, "x": 0.157, "y": 0.157 },
+					{ "time": 1.0667, "curve": "stepped" },
+					{ "time": 1.7 }
+				]
 			}
 		}
 	},
@@ -373,6 +404,9 @@
 			"X": {
 				"translate": [
 					{ "y": 4.05 }
+				],
+				"scale": [
+					{ "time": 1.0667 }
 				]
 			}
 		},
@@ -390,6 +424,15 @@
 	},
 	"Out": {
 		"slots": {
+			"Asset 20": {
+				"rgba": [
+					{ "time": 0.4, "color": "ffffffff" },
+					{ "time": 0.8667, "color": "ffffff21" }
+				],
+				"attachment": [
+					{ "time": 0.8667 }
+				]
+			},
 			"L_Wings_EF11": {
 				"attachment": [
 					{ "time": 1.5333 }
@@ -607,6 +650,16 @@
 				"scale": [
 					{ "time": 0.6667 },
 					{ "time": 0.9333, "x": 1.834, "y": 1.834 }
+				]
+			},
+			"Asset 20": {
+				"translate": [
+					{ "time": 0.4 },
+					{ "time": 0.8667, "x": 91.14 }
+				],
+				"scale": [
+					{ "time": 0.4 },
+					{ "time": 0.8, "x": 0.58, "y": 0.58 }
 				]
 			}
 		}
