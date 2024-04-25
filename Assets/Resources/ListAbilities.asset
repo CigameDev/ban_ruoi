@@ -309,7 +309,7 @@ MonoBehaviour:
     sprite: 
     imageSprite: {fileID: 21300000, guid: 134814f511504b14d9ae61cdd91105d2, type: 3}
     description: "T\u0103ng s\xE1t th\u01B0\u01A1ng"
-    passiveMatchingWithAttackIds: 1f0000002000000021000000
+    passiveMatchingWithAttackIds: 2d000000
     requiredId: 
     limit: 5
     unlockAt: 0
@@ -336,7 +336,7 @@ MonoBehaviour:
     sprite: 
     imageSprite: {fileID: 21300000, guid: 34a38cedec6014b4a864ce994d1cb321, type: 3}
     description: "T\u0103ng t\u1ED1c \u0111\u1ED9 b\u1EAFn"
-    passiveMatchingWithAttackIds: 2c0000002300000024000000
+    passiveMatchingWithAttackIds: 1f000000
     requiredId: 
     limit: 5
     unlockAt: 0
@@ -363,7 +363,7 @@ MonoBehaviour:
     sprite: 
     imageSprite: {fileID: 21300000, guid: 5f0c988e8d46a454b98109de68f4947e, type: 3}
     description: "T\u0103ng ch\xED m\u1EA1ng"
-    passiveMatchingWithAttackIds: 25000000260000002e000000
+    passiveMatchingWithAttackIds: 2b000000
     requiredId: 
     limit: 5
     unlockAt: 0
@@ -387,8 +387,8 @@ MonoBehaviour:
     name: Crit Damage
     sprite: 
     imageSprite: {fileID: 21300000, guid: a5fa1e42a9e4efa4eb9c5e87aadde0f5, type: 3}
-    description: "T\u0103ng crit damage th\xEAm 30%"
-    passiveMatchingWithAttackIds: 26000000
+    description: "T\u0103ng crit damage th\xEAm 15%"
+    passiveMatchingWithAttackIds: 24000000
     requiredId: 
     limit: 5
     unlockAt: 0
@@ -401,7 +401,7 @@ MonoBehaviour:
     abilitiParams: []
     statModifiers:
     - statType: 70
-      Value: 0.3
+      Value: 0.15
       Type: 100
     upgrade: 
     abilityUpgradeConfigs: []
@@ -413,7 +413,7 @@ MonoBehaviour:
     sprite: 
     imageSprite: {fileID: 21300000, guid: d3f2eb64b6acbbb4e8bad2f4b121d45c, type: 3}
     description: "T\u0103ng m\xE1u t\u1ED1i \u0111a"
-    passiveMatchingWithAttackIds: 1e0000002b00000028000000
+    passiveMatchingWithAttackIds: 20000000
     requiredId: 
     limit: 5
     unlockAt: 0
@@ -438,7 +438,7 @@ MonoBehaviour:
     sprite: 
     imageSprite: {fileID: 21300000, guid: 867137347807ad94fa6571befeb2d592, type: 3}
     description: "Gi\u1EA3m dmg nh\u1EADn v\xE0o theo %"
-    passiveMatchingWithAttackIds: 25000000280000002d000000
+    passiveMatchingWithAttackIds: 28000000
     requiredId: 
     limit: 5
     unlockAt: 0
@@ -466,7 +466,7 @@ MonoBehaviour:
       X gi\xE2y, khi\xEAn t\u1ED3n t\u1EA1i Y gi\xE2y v\xE0 gi\xFAp ng\u01B0\u1EDDi
       ch\u01A1i mi\u1EC5n nhi\u1EC5m s\xE1t th\u01B0\u01A1ng trong th\u1EDDi gian
       t\u1ED3n t\u1EA1i"
-    passiveMatchingWithAttackIds: 25000000260000002e000000
+    passiveMatchingWithAttackIds: 26000000
     requiredId: 
     limit: 5
     unlockAt: 0
@@ -491,7 +491,7 @@ MonoBehaviour:
     sprite: 
     imageSprite: {fileID: 21300000, guid: 8448ca4bb4921094f82b03a2e181c942, type: 3}
     description: 
-    passiveMatchingWithAttackIds: 26000000
+    passiveMatchingWithAttackIds: 1e000000
     requiredId: 
     limit: 5
     unlockAt: 0
@@ -513,7 +513,7 @@ MonoBehaviour:
     sprite: 
     imageSprite: {fileID: 21300000, guid: 7afe2bbee33f24c409363e8daa97fd77, type: 3}
     description: 
-    passiveMatchingWithAttackIds: 2b000000
+    passiveMatchingWithAttackIds: 2c000000
     requiredId: 
     limit: 5
     unlockAt: 0
@@ -535,7 +535,7 @@ MonoBehaviour:
     sprite: 
     imageSprite: {fileID: 21300000, guid: 511bf426adb1dad4b9a22b53b21cb642, type: 3}
     description: 
-    passiveMatchingWithAttackIds: 2b000000
+    passiveMatchingWithAttackIds: 2e000000
     requiredId: 
     limit: 5
     unlockAt: 0
@@ -551,6 +551,33 @@ MonoBehaviour:
     abilityUpgradeConfigs: []
     abilityEffect:
       rid: 4395027366878904320
+    acquired: 0
+  - id: 29
+    name: Reduce cooldown
+    sprite: 
+    imageSprite: {fileID: 21300000, guid: 19f653c1b7249d4449b5baf72fe6f9d3, type: 3}
+    description: 
+    passiveMatchingWithAttackIds: 1f000000
+    requiredId: 
+    limit: 5
+    unlockAt: 0
+    piority: 1
+    tag: 
+    abilityTag: 16
+    abilityType: 2
+    nameCodeI2: Reduce cooldown
+    atkPartern: 0
+    abilitiParams:
+    - key: 6
+      valueAbilitiParams: 15
+    statModifiers:
+    - statType: 36
+      Value: 0.05
+      Type: 100
+    upgrade: 
+    abilityUpgradeConfigs: []
+    abilityEffect:
+      rid: -2
     acquired: 0
   - id: 30
     name: "Ki\u1EBFm kh\xED"
