@@ -29,11 +29,11 @@ namespace SpaceShip.Core
                 int countShot = 1;
                 foreach (var shot in shotCtrl._ShotList)
                 {
-                    if (lstIndexShotApply.Count > 0 && !lstIndexShotApply.Contains(countShot - 1))
-                    {
-                        countShot++;
-                        continue;
-                    }
+                    // if (lstIndexShotApply.Count > 0 && !lstIndexShotApply.Contains(countShot - 1))
+                    // {
+                    //     countShot++;
+                    //     continue;
+                    // }
                     var saveShot = shot._ShotObj;
 
                     float originValue = 0f;
@@ -61,6 +61,7 @@ namespace SpaceShip.Core
                             }
                             else
                             {
+                                isModify = false;
                                 //nothing changed
                             }
 
@@ -103,10 +104,10 @@ namespace SpaceShip.Core
                 int countShot = 1;
                 foreach (var shot in shotCtrl._ShotList)
                 {
-                    if (lstIndexShotApply.Count > 0 && !lstIndexShotApply.Contains(countShot - 1))
-                    {
-                        continue;
-                    }
+                    // if (lstIndexShotApply.Count > 0 && !lstIndexShotApply.Contains(countShot - 1))
+                    // {
+                    //     continue;
+                    // }
 
                     var indexShot = _baseShots.FindIndex(x => x == shot._ShotObj);
                     if (indexShot > -1)
@@ -130,17 +131,17 @@ namespace SpaceShip.Core
                                 break;
                         }
 
-                        _baseShots.RemoveAt(indexShot);
-                        _originValue.RemoveAt(indexShot);
                     }
                     else
                     {
-                        Debug.LogError("Should found shot");
+                        // Debug.LogError("Should found shot");
                     }
 
                     countShot++;
                 }
             }
+            _baseShots.Clear();
+            _originValue.Clear();
         }
 
 

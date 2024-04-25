@@ -106,11 +106,11 @@ public class PauseSettingPanel : ViewBase
         }
 
         Time.timeScale = 0f;
-        if (PlaneController.Instance != null)
-        {
-            PlaneController.Instance.SetControllPlayer(false);
-
-        }
+        // if (PlaneController.Instance != null)
+        // {
+        //     PlaneController.Instance.SetControllPlayer(false);
+        //
+        // }
     }
     private void Start()
     {

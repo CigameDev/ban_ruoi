@@ -16,7 +16,7 @@ namespace SpaceShip.Core
         public List<DistanceAndTilingConfig> distanceAndTilingConfigs;
         public float randomMin;
         public float randomMax;
-        // public bool startActive;
+        public bool startActive;
         private bool _active;
         private DistanceAndTilingConfig _matchConfig;
         private float _totalDistance;
@@ -48,6 +48,7 @@ namespace SpaceShip.Core
 
         private void OnEnable()
         {
+            Active = startActive;
         }
 
         private void Update()

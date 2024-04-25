@@ -180,6 +180,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
 
     public void AddExp(float amount)
     {
+        GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.ReceiveExp);
         bool levelUp = amount + remainExp >= 1000;
         curExp += amount;
         var time = (int)Math.Floor((amount + remainExp) / 1000);
