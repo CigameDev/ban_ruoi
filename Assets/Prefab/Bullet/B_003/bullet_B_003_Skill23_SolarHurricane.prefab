@@ -642,6 +642,9 @@ MonoBehaviour:
   recycleFrameDamageDone: 0
   damageOnExit: 0
   cannotBeDestroy: 0
+  damageCtrl:
+    rid: -2
+  colliderDamage: {fileID: 0}
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
@@ -699,6 +702,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   findTargetShot:
     rid: -2
+  statSpeedDepend: 35
+  statAffectAtEnd: 0
   _AxisMove: 0
   _StartOnAwake: 1
   _StartOnAwakeDelay: 0
@@ -1108,6 +1113,9 @@ MonoBehaviour:
   recycleFrameDamageDone: 0
   damageOnExit: 0
   cannotBeDestroy: 0
+  damageCtrl:
+    rid: -2
+  colliderDamage: {fileID: 0}
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
@@ -7123,7 +7131,7 @@ CircleCollider2D:
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0}
   serializedVersion: 2
-  m_Radius: 0.58
+  m_Radius: 1
 --- !u!114 &1282812303023288127
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7154,6 +7162,9 @@ MonoBehaviour:
   recycleFrameDamageDone: 0
   damageOnExit: 0
   cannotBeDestroy: 0
+  damageCtrl:
+    rid: -2
+  colliderDamage: {fileID: 0}
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
