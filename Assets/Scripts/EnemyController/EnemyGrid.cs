@@ -77,7 +77,6 @@ public class EnemyGrid : MonoBehaviour
     }
 
     public void UpdateEnemyCells(List<EnemyGridCell> enemyGridCells) {
-        Debug.Log($"enemyGridCells {enemyGridCells.Count}");
         for (var i = 0; i < enemyGridCells.Count; i++)
         {
             var enemyGridCell = enemyGridCells[i];
@@ -86,7 +85,6 @@ public class EnemyGrid : MonoBehaviour
                 if(enemyGridCell.enemyPos == enemyCell.Key)
                 {
                     enemyCell.Value.SetDead(enemyGridCell.enemyType != EnemyType.Swarm);
-                    Debug.Log($"enemyGridCell.enemyType != EnemyType.Swarm {enemyGridCells.Count} {enemyGridCell.enemyType != EnemyType.Swarm} {enemyGridCell.enemyType}");
                     break;
                 } 
             }

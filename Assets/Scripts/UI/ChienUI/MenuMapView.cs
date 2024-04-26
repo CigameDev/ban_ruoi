@@ -77,7 +77,7 @@ public class MenuMapView : PopupBase
 
         paramWavePassed.SetParameterValue(GameConst.NUMBER_WAVE, listMapData[homeView.CurrentMap - 1].waveIds.Count.ToString());
 
-        if (homeView.CurrentMap < dataSaveMap.mapUnlocked || dataSaveMap.winAll)
+        if (homeView.CurrentMap < dataSaveMap.mapUnlocked)
         {
             //Map hien tai nho map da unlocked
             rewardReceivedTf.gameObject.SetActive(true);
@@ -178,7 +178,7 @@ public class MenuMapView : PopupBase
     private IEnumerator IECentered(int mapTarget)
     {
         yield return new WaitForSeconds(0.5f);
-        if (mapTarget + 1 < dataSaveMap.mapUnlocked || dataSaveMap.winAll)
+        if (mapTarget + 1 < dataSaveMap.mapUnlocked )
         {
             ShowPassed();
         }
@@ -202,7 +202,7 @@ public class MenuMapView : PopupBase
         yield return new WaitForSeconds(0.6f);
         if(!isCentered)
         {
-            if( mapTarget +1 < dataSaveMap.mapUnlocked || dataSaveMap.winAll)
+            if( mapTarget +1 < dataSaveMap.mapUnlocked)
             {
                 ShowPassed();
 

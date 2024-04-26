@@ -12,6 +12,7 @@ using DG.Tweening;
 using SpaceShip.Core;
 using SpaceShip.Data;
 using Doozy.Runtime.Reactor.Easings;
+using Doozy.Runtime.UIManager.Triggers;
 
 public class HomeView : MonoBehaviour
 {
@@ -35,6 +36,7 @@ public class HomeView : MonoBehaviour
     private int playerLevel;
     private int expCur;
     private int expNeed;
+    private int allMap;
 
     private DataCurrency currency;
     private DataSaveMap dataSaveMap;
@@ -49,18 +51,28 @@ public class HomeView : MonoBehaviour
     {
 
         currency = DataManager.Instance.currency;
-        dataSaveMap = DataManager.Instance.map;    
+        dataSaveMap = DataManager.Instance.map;
 
+        allMap = MapManager.Instance.NumberMap;
         mapUnlocked = dataSaveMap.mapUnlocked;
         currentMap = dataSaveMap.mapCurrent;
         if(!DataManager.Instance.IsHasLastSaved())
         {
-            currentMap = mapUnlocked;
+            if(mapUnlocked > allMap)
+            {
+                currentMap = allMap;
+            }   
+            else
+            {
+                currentMap = mapUnlocked;
+            }    
+            //currentMap = mapUnlocked;
             dataSaveMap.mapCurrent = currentMap;
             DataManager.Instance.SaveData();
         }    
 
-        SetTermNameMap(mapUnlocked);
+        //SetTermNameMap(mapUnlocked);
+        SetTermNameMap(currentMap);
         Time.timeScale = 1f;
 
         shopScreenChange = shopBtn.gameObject.GetComponent<ScreenChangeButton>();
@@ -111,10 +123,12 @@ public class HomeView : MonoBehaviour
         talentTreeBtn.onClick.AddListener(ClickTalentTreeBtn);
 
         _maps = MapManager.Instance.GetMaps();
-        iconMapImage.sprite = listSpriteMap.spritesMap[this.mapUnlocked - 1];
+        //iconMapImage.sprite = listSpriteMap.spritesMap[this.mapUnlocked - 1];
+        iconMapImage.sprite = listSpriteMap.spritesMap[this.currentMap - 1];
 
 
-        SetMapPlay(mapUnlocked);
+        //SetMapPlay(mapUnlocked);
+        SetMapPlay(currentMap);
 
         SetGoldText();
         SetGemText();
