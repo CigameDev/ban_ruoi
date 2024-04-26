@@ -38,6 +38,8 @@ namespace SpaceShip.Core
         private bool _attacking;
         private bool _hasTargetAttacking;
 
+        public float idleSpeed = 1f;
+        public float idleRotateSpd = 720f;
         private BulletMoveMonoHandle _bulletMoveMonoHandle;
         public UbhBullet Bullet => _bulletMoveMonoHandle.bullet;
         public ISupplyPosition SupplyPosition => _bulletMoveMonoHandle.SupplyPosition;
@@ -45,8 +47,7 @@ namespace SpaceShip.Core
         public Transform TransAttack => Bullet.transform;
 
         private float _bulletSpeed;
-        [SerializeField]
-        private float speedMul;
+        [SerializeField] private float speedMul;
 
         private Coroutine _ieWait;
 
@@ -119,7 +120,7 @@ namespace SpaceShip.Core
             {
                 MoveToTarget();
             }
-            else if(_ieWait == null)
+            else if (_ieWait == null)
             {
                 _ieWait = StartCoroutine(WaitForTarget());
             }
@@ -127,7 +128,7 @@ namespace SpaceShip.Core
 
         private void MoveToTarget()
         {
-            if (!SupplyPosition.IsHasValidPosition() && _ieWait== null)
+            if (!SupplyPosition.IsHasValidPosition() && _ieWait == null)
             {
                 // Bullet.Recycle();
                 _ieWait = StartCoroutine(WaitForTarget());
@@ -145,11 +146,13 @@ namespace SpaceShip.Core
                 StopCoroutine(ieAttack);
                 ieAttack = null;
             }
+
             if (_ieWait != null)
             {
                 StopCoroutine(_ieWait);
                 _ieWait = null;
             }
+
 
             ieMove = StartCoroutine(IEMove());
         }
@@ -157,16 +160,52 @@ namespace SpaceShip.Core
         private IEnumerator WaitForTarget()
         {
             var step = Time.fixedDeltaTime;
+            Coroutine idleMove = null;
+            Vector3 idleTarget = Vector3.zero;
             while (true)
             {
                 yield return new WaitForSeconds(step);
                 SupplyPosition.RefreshSupply();
                 if (SupplyPosition.IsHasValidPosition())
                 {
+                    if (idleMove != null)
+                    {
+                        StopCoroutine(idleMove);
+                    }
                     MoveToTarget();
                     _ieWait = null;
                     yield break;
+                }else if (idleMove == null || Vector2.Distance(transform.position,idleTarget)<= 0.1f)
+                {
+                    if (idleMove != null)
+                    {
+                        StopCoroutine(idleMove);
+                    }
+                    idleTarget = LogicUtils.FindRandomPosInsideCircleClampScreenSize(transform.position, 5f, Vector2.one * 0.5f);
+                    idleMove = StartCoroutine(IdleMove(idleTarget));
                 }
+            }
+        }
+
+        private IEnumerator IdleMove(Vector3 target)
+        {
+            while (true)
+            {
+                // 2D Movement
+                Vector2 direction = target - transform.position;
+                float moveStep = idleSpeed * Time.deltaTime;
+                Vector2 newPosition = Vector2.MoveTowards(transform.position, target, moveStep);
+                transform.position = newPosition;
+
+                // 2D Rotation
+                direction = (Vector2)target - (Vector2)transform.position;
+                float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+                Quaternion toRotation = Quaternion.Euler(0, 0, angle - 90); // Offset used for correcting orientation
+                float rotationStep = idleRotateSpd * Time.deltaTime;
+                Quaternion newRotation = Quaternion.Lerp(transform.rotation, toRotation, rotationStep);
+                transform.rotation = newRotation;
+
+                yield return null;
             }
         }
 
@@ -209,9 +248,9 @@ namespace SpaceShip.Core
                     (transform.position - targetPoint).normalized * offsetMoveToTarget; //move to near target
                 // Debug.DrawLine(transform.position, targetPoint, Color.red, 1f);
                 if (IsValidPointToMove(targetPoint) &&
-                    Vector2.Distance(prevTargetPoint, targetPoint) >= 0.5f 
+                    Vector2.Distance(prevTargetPoint, targetPoint) >= 0.5f
                     // &&(!_sequenceMove?.IsActive() ?? true)
-                    ) //optimize reduce change move too much
+                   ) //optimize reduce change move too much
                 {
                     // if (mmStartMove != null) mmStartMove.PlayFeedbacks();
 
@@ -361,8 +400,9 @@ namespace SpaceShip.Core
                 // {
                 //     Debug.Break();
                 // });
-
+                
                 yield return new WaitForFixedUpdate();
+
                 damagePart.SetActive(false);
                 yield return new WaitForSeconds(attackRate / 2f);
             }

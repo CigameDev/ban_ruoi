@@ -580,9 +580,17 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
     [Required]
     public Transform basicShootHolder;
 
+    [HideInInspector]
+    public bool allowBasicShoot = true;
     //basic shoot or attack pattern
     public void SetShootMainOrAttackPattern(bool canShoot = true)
     {
+        if (!allowBasicShoot)
+        {
+            basicShootHolder.gameObject.SetActive(false);
+            if(atkParternController!=null) atkParternController.gameObject.SetActive(false);
+            return;
+        }
         if (!basicShootHolder.gameObject.activeSelf && canShoot)
         {
             basicShootHolder.gameObject.SetActive(true);

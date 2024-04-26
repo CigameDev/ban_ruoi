@@ -16,6 +16,7 @@ using UnityEngine.UI;
 
 public class WinPanel : ViewBase
 {
+    [SerializeField] GameObject gContinue;
     [SerializeField] Button continueButton;
     [SerializeField] TextMeshProUGUI levelText;
     [SerializeField] TextMeshProUGUI chapterText;
@@ -98,7 +99,8 @@ public class WinPanel : ViewBase
         {
             DataManager.Instance.currency.expCurrent = expCur;
             DataManager.Instance.SaveData();
-            continueButton.gameObject.SetActive(true);
+            //continueButton.gameObject.SetActive(true);
+            gContinue.SetActive(true);
         });
     }
    

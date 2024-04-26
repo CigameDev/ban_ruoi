@@ -82,6 +82,15 @@ namespace SpaceShip.Core
 
         public virtual void ApplyEffectBehaviour(CharacterStatComponent source, CharacterStatComponent target)
         {
+            PlayFeedback();
+        }
+
+        protected void PlayFeedback()
+        {
+            if (_fbEffect != null)
+            {
+                _fbEffect.PlayFeedbacks();
+            }
         }
 
         public virtual void ApplyEffectData(CharacterStatComponent target)
@@ -330,12 +339,12 @@ namespace SpaceShip.Core
 
         public override void ApplyEffectBehaviour(CharacterStatComponent source, CharacterStatComponent target)
         {
-            base.ApplyEffectBehaviour(source, target);
             var hpManager = target.gameObject.GetComponent<HealthManager>();
             if (hpManager != null)
             {
                 hpManager.ChangeHp(hpManager.MaxHp * (percentMaxHp) / 100f);
             }
+            base.ApplyEffectBehaviour(source, target);
         }
 
         public override bool DoStack(EffectInstance effectInstance, CharacterStatComponent source,
@@ -371,18 +380,13 @@ namespace SpaceShip.Core
 
         public override void ApplyEffectBehaviour(CharacterStatComponent source, CharacterStatComponent target)
         {
-            base.ApplyEffectBehaviour(source, target);
             List<StatModifier> statsApply = statModifier.Select(x => x.Clone()).ToList();
             target.AddBuff(statsApply);
             if (duration > 0)
             {
                 target.StartCoroutine(CorouRemoveBuff(duration, target, statsApply));
             }
-
-            if (_fbEffect != null)
-            {
-                _fbEffect.PlayFeedbacks();
-            }
+            base.ApplyEffectBehaviour(source, target);
         }
 
         private IEnumerator CorouRemoveBuff(float f, CharacterStatComponent target, List<StatModifier> statsApply)
@@ -423,12 +427,12 @@ namespace SpaceShip.Core
 
         public override void ApplyEffectBehaviour(CharacterStatComponent source, CharacterStatComponent target)
         {
-            base.ApplyEffectBehaviour(source, target);
             Manager.Instance.PowerUpAtkPartern(1);
             if (_fbEffect != null)
             {
                 _fbEffect.PlayFeedbacks();
             }
+            base.ApplyEffectBehaviour(source, target);
         }
 
 
@@ -462,7 +466,6 @@ namespace SpaceShip.Core
 
         public override void ApplyEffectBehaviour(CharacterStatComponent source, CharacterStatComponent target)
         {
-            base.ApplyEffectBehaviour(source, target);
             
             MessageDispatcher.SendMessage(this, EventsMessages.SHOW_EXP_SLIDER, true, 0f);
             
@@ -470,10 +473,7 @@ namespace SpaceShip.Core
             {
                 amount = amountExp
             });
-            if (_fbEffect != null)
-            {
-                _fbEffect.PlayFeedbacks();
-            }
+            base.ApplyEffectBehaviour(source, target);
         }
 
 

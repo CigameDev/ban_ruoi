@@ -162,19 +162,22 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         int mapUnlocked = DataManager.Instance.map.mapUnlocked;
         int mapCurrent = DataManager.Instance.map.mapCurrent;
 
-        if (mapCurrent == mapUnlocked && mapUnlocked < MapManager.Instance.NumberMap)
-        {
-            mapUnlocked++;
-            DataManager.Instance.map.mapUnlocked = mapUnlocked;
-            DataManager.Instance.map.wavePassed = 0;
-            DataManager.Instance.SaveData();
-        }
         if (mapUnlocked == MapManager.Instance.NumberMap)
         {
             DataManager.Instance.map.winAll = true;
-            DataManager.Instance.SaveData();
-        }    
-        //UIManager.Instance.ShowWinPanel();
+        }
+        else
+        {
+            DataManager.Instance.map.winAll = false;
+            if(mapCurrent == mapUnlocked)
+            {
+                mapUnlocked++;
+                DataManager.Instance.map.mapUnlocked = mapUnlocked;
+                DataManager.Instance.map.wavePassed = 0;
+            }    
+        }
+
+        DataManager.Instance.SaveData();
         UIManager.Instance.SetPlayerControll(false);
     }
 
