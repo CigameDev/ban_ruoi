@@ -63,9 +63,21 @@ namespace SpaceShip.FeatureManager
             }*/
         }
 
+        public List<string> filterSourceDmg = new List<string>();
         public void OnMMEvent(DamageSpawnEvent eventType)
         {
             if (!showZeroDmg  && eventType.damageInfo.damageAmount == 0) return;
+            if (filterSourceDmg.Count > 0)
+            {
+                foreach (var f in filterSourceDmg)
+                {
+                    if ((eventType.damageInfo?.caster?.GetID()?.ToLower()?.IndexOf(f) ?? 0) >= 0)
+                    {
+                        break;
+                    }
+                    return;
+                }
+            }
             var selectConfig = configs.FirstOrDefault(x =>
                 ReferenceEquals(x.alignment, eventType.damageInfo.target.alignment.GetInterface()));
             if (selectConfig == null)
