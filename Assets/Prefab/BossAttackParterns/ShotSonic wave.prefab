@@ -45,6 +45,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cbcccadee068505d0f38df8aa4496e02, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  findTargetShot:
+    rid: -2
+  statSpeedDepend: 35
+  statAffectAtEnd: 0
   _AxisMove: 0
   _StartOnAwake: 0
   _StartOnAwakeDelay: 0
@@ -53,6 +57,9 @@ MonoBehaviour:
   _ShotList:
   - _ShotObj: {fileID: 7570405495681208698}
     _AfterDelay: 0.2
+    isEnable: 1
+    contributeTimeShot: 0
+    contributeTimeTotal: 0
   weight: 0
   phase: 0
   atkParternId: 0
@@ -82,8 +89,25 @@ MonoBehaviour:
       laserSweapStartAngle: -45
       laserSweapEndAngle: 15
     hpMul: 0
+    dmgMul: 0
+    disable: 0
   allowShot: 0
+  alwaysShot: 0
   isEnemy: 0
+  isCalculateDamage: 0
+  power: 0
+  owner: {fileID: 0}
+  multiDamage: 1
+  stateMachine: {fileID: 0}
+  muzzleVfx: {fileID: 0}
+  muzzleSpawnPos: {fileID: 0}
+  isTest: 0
+  gizmoDirection: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!1 &4632872790487593401
 GameObject:
   m_ObjectHideFlags: 0
@@ -128,10 +152,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d1177fafe7a199906fc8e38f110b68a9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  findTargetShot:
+    rid: -2
   _BulletPrefab: {fileID: 1790484075533382555, guid: 676c03e918353454990ffa951409e5ec, type: 3}
   _repeat: 0
   _BulletNum: 42
-  _BulletSpeed: 10
+  _BulletSpeed: 6
   _AccelerationSpeed: -0.4
   _AccelerationTurn: 0
   _UsePauseAndResume: 0
@@ -140,8 +166,11 @@ MonoBehaviour:
   _InitialPooling: 0
   _UseAutoRelease: 0
   _AutoReleaseTime: 10
-  _CallbackReceiver: {fileID: 0}
   _CallbackMethod: 
+  countShot: 0
+  damage: 0
+  multiDamage: 1
+  _CallbackReceiver: {fileID: 0}
   bossAtkPartern:
     id: 0
     parternName: 
@@ -168,10 +197,22 @@ MonoBehaviour:
       laserSweapStartAngle: -45
       laserSweapEndAngle: 15
     hpMul: 0
-  countShot: 0
-  damage: 0
+    dmgMul: 0
+    disable: 0
   aimingLine: {fileID: 0}
+  finishShotEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  bulletAlignShot: 0
+  conditionShot:
+    rid: -2
   _WayNum: 7
+  OddIgnore: 0
   _CenterAngle: 180
   _BetweenAngle: 25
   _NextLineDelay: 0.4
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
