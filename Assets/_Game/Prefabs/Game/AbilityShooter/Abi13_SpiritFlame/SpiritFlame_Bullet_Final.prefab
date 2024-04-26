@@ -174,7 +174,7 @@ TrailRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1046660755
-  m_SortingLayer: -2
+  m_SortingLayer: -7
   m_SortingOrder: 0
   m_Time: 3
   m_Parameters:
@@ -680,7 +680,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1046660755
-  m_SortingLayer: -2
+  m_SortingLayer: -7
   m_SortingOrder: 3
   m_Sprite: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -801,7 +801,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1046660755
-  m_SortingLayer: -2
+  m_SortingLayer: -7
   m_SortingOrder: 5
   m_Sprite: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -1183,7 +1183,7 @@ MonoBehaviour:
                 m_StringArgument: 
                 m_BoolArgument: 1
               m_CallState: 2
-            - m_Target: {fileID: 6260258554719833712}
+            - m_Target: {fileID: 193115335207947711}
               m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
               m_MethodName: SetActive
               m_Mode: 6
@@ -1195,7 +1195,7 @@ MonoBehaviour:
                 m_StringArgument: 
                 m_BoolArgument: 1
               m_CallState: 2
-            - m_Target: {fileID: 7130946695941241589}
+            - m_Target: {fileID: 5613614290922604057}
               m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
               m_MethodName: SetActive
               m_Mode: 6
@@ -6063,7 +6063,7 @@ ParticleSystemRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1046660755
-  m_SortingLayer: -2
+  m_SortingLayer: -7
   m_SortingOrder: 4
   m_RenderMode: 0
   m_MeshDistribution: 0
@@ -6204,7 +6204,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1046660755
-  m_SortingLayer: -2
+  m_SortingLayer: -7
   m_SortingOrder: 1
   m_Sprite: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -6466,6 +6466,7 @@ MonoBehaviour:
   isDamageOverTime: 0
   dotDamageDelay: 0.5
   singleTarget: 0
+  singleTargetResetOnExit: 0
   useFrameDamage: 0
   numberFrameDamage: 3
   frameDamageWhenEnable: 1
@@ -6474,7 +6475,7 @@ MonoBehaviour:
   cannotBeDestroy: 0
   damageCtrl:
     rid: -2
-  collider2DDot: {fileID: 0}
+  colliderDamage: {fileID: 0}
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
@@ -6498,6 +6499,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   statSettings: {fileID: 0}
   raiseEndLife: 0
+  id: 
   alignment:
     unityObjectReference: {fileID: 0}
   statModifiers:
@@ -6641,6 +6643,7 @@ MonoBehaviour:
   isDamageOverTime: 0
   dotDamageDelay: 0.5
   singleTarget: 0
+  singleTargetResetOnExit: 0
   useFrameDamage: 0
   numberFrameDamage: 3
   frameDamageWhenEnable: 1
@@ -6649,7 +6652,7 @@ MonoBehaviour:
   cannotBeDestroy: 0
   damageCtrl:
     rid: -2
-  collider2DDot: {fileID: 0}
+  colliderDamage: {fileID: 0}
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
@@ -6858,7 +6861,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 0
-      - m_Target: {fileID: 7130946695941241589}
+      - m_Target: {fileID: 193115335207947711}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
         m_Mode: 6
@@ -6870,7 +6873,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 6260258554719833712}
+      - m_Target: {fileID: 5613614290922604057}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
         m_Mode: 6
@@ -7040,7 +7043,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -889001435
-  m_SortingLayer: 1
+  m_SortingLayer: -5
   m_SortingOrder: 0
   m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -7154,6 +7157,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3ac06f8c8fb83654db7a123c646eaea4, type: 3}
+--- !u!1 &193115335207947711 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 442612647907329759, guid: 3ac06f8c8fb83654db7a123c646eaea4, type: 3}
+  m_PrefabInstance: {fileID: 327193239148596064}
+  m_PrefabAsset: {fileID: 0}
 --- !u!96 &293627311754838670 stripped
 TrailRenderer:
   m_CorrespondingSourceObject: {fileID: 43137137643391470, guid: 3ac06f8c8fb83654db7a123c646eaea4, type: 3}
@@ -7162,11 +7170,6 @@ TrailRenderer:
 --- !u!1 &3405011811411657066 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3155726704458009098, guid: 3ac06f8c8fb83654db7a123c646eaea4, type: 3}
-  m_PrefabInstance: {fileID: 327193239148596064}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &7130946695941241589 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7384877241400701333, guid: 3ac06f8c8fb83654db7a123c646eaea4, type: 3}
   m_PrefabInstance: {fileID: 327193239148596064}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &8306669415129065214 stripped
@@ -7294,8 +7297,8 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 771934575070569518, guid: 85864287afa2b9a4db70c0f0101e1262, type: 3}
   m_PrefabInstance: {fileID: 5613614292127282773}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &6260258554719833712 stripped
+--- !u!1 &5613614290922604057 stripped
 GameObject:
-  m_CorrespondingSourceObject: {fileID: 1947656791477221413, guid: 85864287afa2b9a4db70c0f0101e1262, type: 3}
+  m_CorrespondingSourceObject: {fileID: 1211297868, guid: 85864287afa2b9a4db70c0f0101e1262, type: 3}
   m_PrefabInstance: {fileID: 5613614292127282773}
   m_PrefabAsset: {fileID: 0}
