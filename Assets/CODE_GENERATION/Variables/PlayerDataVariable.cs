@@ -30,6 +30,12 @@ namespace ScriptableObjectArchitecture
             Raise();
         }
 
+        public override void Raise()
+        {
+            Debug.Log("Call Save Data");
+            base.Raise();
+        }
+
 
         public SaveLevelData LoadBattleData()
         {

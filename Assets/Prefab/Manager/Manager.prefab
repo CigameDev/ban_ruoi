@@ -46,7 +46,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   dropItems_SO: {fileID: 11400000, guid: 38dfcf27e3e3a7041b6d680eb6c4a888, type: 2}
   dropItems_Rate_Level_SO: {fileID: 11400000, guid: 5430863919ec89241a39170841d86226, type: 2}
+  listDropItemConditionInstance: []
   itemDropPrefab: {fileID: 7645336600182568344, guid: ffd2caf174ffbf94bbad506de0832a12, type: 3}
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &8048374756991045141
 GameObject:
   m_ObjectHideFlags: 0
@@ -116,6 +120,7 @@ MonoBehaviour:
     exp: 0
     level: 0
     expRemain: 0
+    canRevive: 1
   playerDataVariable: {fileID: 11400000, guid: a982298f18ce90142be6b1f3fcd8aafc, type: 2}
   valueConfigRandomAbility: {fileID: 11400000, guid: 0988fa66d56b4b84ea3dcdb6add0757b, type: 2}
   spreadImpackEnemyVfx: {fileID: 2638662645565131029, guid: 19e7f44f47fa2f840b4ebd14dfb14dc7, type: 3}
@@ -167,6 +172,9 @@ MonoBehaviour:
   cheatPanel: {fileID: 0}
   luckyWheelPanel: {fileID: 0}
   dropItemText: {fileID: 1259023133563206875, guid: 4b379dfae99da0143ab24419d50362d1, type: 3}
+  dropMissile: {fileID: 1259023133563206875, guid: 98b84100ee811964a8bfd06ca3b31a2e, type: 3}
+  dropPowerUp: {fileID: 1259023133563206875, guid: 5d90b1d11cf9ada48b4c61b7a11f4124, type: 3}
+  dropRecover: {fileID: 1259023133563206875, guid: 2f149101eab1cf0498e5736f17eca205, type: 3}
   levelUpText: {fileID: 1259023133563206875, guid: a0e17488b428fd04d8932dc94bbce455, type: 3}
 --- !u!114 &8048374799655505918
 MonoBehaviour:

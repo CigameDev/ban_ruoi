@@ -34,6 +34,7 @@ namespace SpaceShip.Core
                         countShot++;
                         continue;
                     }
+                    
                     var saveShot = shot._ShotObj;
 
                     float originValue = 0f;
@@ -50,17 +51,26 @@ namespace SpaceShip.Core
                             {
                                 var lastShot = shotCtrl._ShotList.LastOrDefault(x =>
                                     x.isEnable || x.contributeTimeShot || x.contributeTimeTotal);
-                                saveShot = lastShot._ShotObj;
-                                originValue = lastShot._AfterDelay;
-                                var fullCd = shotCtrl.CalculateFullCooldown();
-                                lastShot._AfterDelay += valueModified.GetValue(fullCd) - fullCd; //apply change to last
-                                if (lastShot._AfterDelay <= 0)
+                                if (lastShot != null)
                                 {
-                                    Debug.LogError("After Changed After Delay time less or equal zero");
+                                    saveShot = lastShot._ShotObj;
+                                    originValue = lastShot._AfterDelay;
+                                    var fullCd = shotCtrl.CalculateFullCooldown();
+                                    lastShot._AfterDelay += valueModified.GetValue(fullCd) - fullCd; //apply change to last
+                                    if (lastShot._AfterDelay <= 0)
+                                    {
+                                        Debug.LogError("After Changed After Delay time less or equal zero");
+                                        Debug.Break();
+                                    }
+                                }
+                                else
+                                {
+                                    Debug.LogError($"Not found shot valid {LogicUtils.GetGameObjectPath(shotCtrl.gameObject)}");
                                 }
                             }
                             else
                             {
+                                isModify = false;
                                 //nothing changed
                             }
 
@@ -103,10 +113,10 @@ namespace SpaceShip.Core
                 int countShot = 1;
                 foreach (var shot in shotCtrl._ShotList)
                 {
-                    if (lstIndexShotApply.Count > 0 && !lstIndexShotApply.Contains(countShot - 1))
-                    {
-                        continue;
-                    }
+                    // if (lstIndexShotApply.Count > 0 && !lstIndexShotApply.Contains(countShot - 1))
+                    // {
+                    //     continue;    
+                    // }
 
                     var indexShot = _baseShots.FindIndex(x => x == shot._ShotObj);
                     if (indexShot > -1)
@@ -115,6 +125,11 @@ namespace SpaceShip.Core
                         {
                             case ShotCtrlParam.DelayShot:
                                 shot._AfterDelay = _originValue[indexShot];
+                                if (shot._AfterDelay == 0)
+                                {
+                                    Debug.LogError($"Change delay {LogicUtils.GetGameObjectPath(shotCtrl.gameObject)} {shot._AfterDelay} to {_originValue[indexShot]}");
+                                    Debug.Break();
+                                }
                                 break;
                             case ShotCtrlParam.ConditionRate:
                                 if (shot._ShotObj is ConditionShooter conditionShooter)
@@ -126,21 +141,24 @@ namespace SpaceShip.Core
                             case ShotCtrlParam.AutoRelease:
                                 shot._ShotObj._AutoReleaseTime = _originValue[indexShot];
                                 break;
+                            case ShotCtrlParam.IsEnable:
+                                shot.isEnable = _originValue[indexShot] != 0 ? true : false;
+                                break;
                             default:
                                 break;
                         }
 
-                        _baseShots.RemoveAt(indexShot);
-                        _originValue.RemoveAt(indexShot);
                     }
                     else
                     {
-                        Debug.LogError("Should found shot");
+                        // Debug.LogError("Should found shot");
                     }
 
                     countShot++;
                 }
             }
+            _baseShots.Clear();
+            _originValue.Clear();
         }
 
 
