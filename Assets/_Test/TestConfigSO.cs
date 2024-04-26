@@ -19,7 +19,7 @@ using UnityEngine.Serialization;
 namespace _Test
 {
     [CreateAssetMenu]
-    public class TestConfigSO : ScriptableObject,MMEventListener<EnemySpawn>
+    public class TestConfigSO : ScriptableObject
     {
         public List<AbilitySetupStarter> abilitySetupStarters;
         public bool startNotHit;
@@ -268,10 +268,6 @@ namespace _Test
 
         }
 
-        public void OnMMEvent(EnemySpawn eventType)
-        {
-            
-        }
     }
 
     [System.Serializable]
