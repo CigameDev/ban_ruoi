@@ -200,7 +200,7 @@ public class LaserBeamBaseCollider : MonoBehaviour, IBulletDamageCtrl
                 {
                     // var vToTarget = ((MonoBehaviour)closestTarget).transform.position - transform.position;
                     var vToTarget = closestHit - transform.position;
-                    _blockNormalize = Vector3.Dot(vToTarget, Direction) / maxLaserSize;
+                    _blockNormalize = (Vector3.Dot(vToTarget, Direction)+0.1f) / maxLaserSize; //add 0.1f for avoid collider not contact
                 }
                 else
                 {
