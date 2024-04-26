@@ -321,10 +321,10 @@ MonoBehaviour:
     atkPartern: 0
     abilitiParams:
     - key: 4
-      valueAbilitiParams: 20
+      valueAbilitiParams: 15
     statModifiers:
     - statType: 10
-      Value: 0.2
+      Value: 0.15
       Type: 200
     upgrade: 
     abilityUpgradeConfigs: []
@@ -351,7 +351,7 @@ MonoBehaviour:
       valueAbilitiParams: 15
     statModifiers:
     - statType: 35
-      Value: 0.15
+      Value: 0.1
       Type: 100
     upgrade: 
     abilityUpgradeConfigs: []
@@ -376,7 +376,7 @@ MonoBehaviour:
     abilitiParams: []
     statModifiers:
     - statType: 60
-      Value: 5
+      Value: 7
       Type: 100
     upgrade: 
     abilityUpgradeConfigs: []
@@ -387,7 +387,7 @@ MonoBehaviour:
     name: Crit Damage
     sprite: 
     imageSprite: {fileID: 21300000, guid: a5fa1e42a9e4efa4eb9c5e87aadde0f5, type: 3}
-    description: "T\u0103ng crit damage th\xEAm 15%"
+    description: "T\u0103ng crit damage"
     passiveMatchingWithAttackIds: 24000000
     requiredId: 
     limit: 5
@@ -401,7 +401,7 @@ MonoBehaviour:
     abilitiParams: []
     statModifiers:
     - statType: 70
-      Value: 0.15
+      Value: 0.1
       Type: 100
     upgrade: 
     abilityUpgradeConfigs: []
@@ -491,7 +491,7 @@ MonoBehaviour:
     sprite: 
     imageSprite: {fileID: 21300000, guid: 8448ca4bb4921094f82b03a2e181c942, type: 3}
     description: 
-    passiveMatchingWithAttackIds: 1e000000
+    passiveMatchingWithAttackIds: 1e00000025000000
     requiredId: 
     limit: 5
     unlockAt: 0
@@ -535,7 +535,7 @@ MonoBehaviour:
     sprite: 
     imageSprite: {fileID: 21300000, guid: 511bf426adb1dad4b9a22b53b21cb642, type: 3}
     description: 
-    passiveMatchingWithAttackIds: 2e000000
+    passiveMatchingWithAttackIds: 23000000
     requiredId: 
     limit: 5
     unlockAt: 0
@@ -557,7 +557,7 @@ MonoBehaviour:
     sprite: 
     imageSprite: {fileID: 21300000, guid: 19f653c1b7249d4449b5baf72fe6f9d3, type: 3}
     description: 
-    passiveMatchingWithAttackIds: 1f000000
+    passiveMatchingWithAttackIds: 2e000000
     requiredId: 
     limit: 5
     unlockAt: 0
@@ -1023,18 +1023,18 @@ MonoBehaviour:
     - rid: 1161227261837574202
       type: {class: ShieldEffect, ns: , asm: Assembly-CSharp}
       data:
-        timeActive: 5
-        timeCoolDown: 6
+        timeActive: 2
+        timeCoolDown: 10
         percentReduce: 0.1
     - rid: 1161227283608895498
       type: {class: IncreaseGoldGainEffect, ns: , asm: Assembly-CSharp}
       data:
-        rateIncreaseFirst: 0.5
+        rateIncreaseFirst: 0.3
         rateIncreaseSubsequent: 0.1
     - rid: 1161227283608895499
       type: {class: IncreaseEXPGainEffect, ns: , asm: Assembly-CSharp}
       data:
-        rateIncreaseFirst: 0.5
+        rateIncreaseFirst: 0.3
         rateIncreaseSubsequent: 0.1
     - rid: 2513411390610604035
       type: {class: AddEffectToPlayer, ns: , asm: Assembly-CSharp}
