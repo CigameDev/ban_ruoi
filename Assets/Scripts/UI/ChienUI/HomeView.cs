@@ -55,6 +55,7 @@ public class HomeView : MonoBehaviour
 
         allMap = MapManager.Instance.NumberMap;
         mapUnlocked = dataSaveMap.mapUnlocked;
+        Debug.Log(mapUnlocked + "mapunlocked");
         currentMap = dataSaveMap.mapCurrent;
         if(!DataManager.Instance.IsHasLastSaved())
         {

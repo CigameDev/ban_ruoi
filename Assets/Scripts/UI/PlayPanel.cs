@@ -87,6 +87,8 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
     {
         if (!GameServiceManager.Instance.isResumeGame) yield break;
         yield return new WaitUntil(() => { return Manager.Instance.saveData != null; });
+        currentWave = Manager.Instance.saveData.waveId + 1;
+        waveText.text = $"{currentWave}/{totalWave}";
 
         level = Manager.Instance.saveData.level;
         curExp = Manager.Instance.saveData.exp;
@@ -98,7 +100,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
 
     private void OnEnable()
     {
-       // _goldValue = GameDatabase.Instance.dataPlayer.Value.saveLevelData.pickedGold;
+        // _goldValue = GameDatabase.Instance.dataPlayer.Value.saveLevelData.pickedGold;
 
         waveText.text = $"{currentWave}/{totalWave}";
         MessageDispatcher.AddListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
@@ -330,6 +332,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
     }    
     private void OnStartWave(IMessage mes)
     {
+        Debug.Log("startwave");
         bool canStart = (bool)mes.Data;
         if (!canStart)
         {
