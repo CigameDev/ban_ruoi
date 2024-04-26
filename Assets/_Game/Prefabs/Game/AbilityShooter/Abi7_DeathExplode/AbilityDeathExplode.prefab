@@ -109,6 +109,8 @@ MonoBehaviour:
     rid: -2
   bulletBehavior:
     rid: -2
+  lstBulletBehavior: []
+  fbShotBullet: {fileID: 0}
   references:
     version: 2
     RefIds:
@@ -165,6 +167,7 @@ MonoBehaviour:
   findTargetShot:
     rid: -2
   statSpeedDepend: 35
+  statAffectAtEnd: 0
   _AxisMove: 0
   _StartOnAwake: 0
   _StartOnAwakeDelay: 1
@@ -429,7 +432,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   statSettings: {fileID: 0}
-  raiseEventEndLife: 1
+  raiseEndLife: 0
+  id: 1
   alignment:
     unityObjectReference: {fileID: 0}
   statModifiers:
