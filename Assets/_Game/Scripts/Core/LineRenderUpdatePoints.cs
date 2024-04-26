@@ -17,7 +17,7 @@ namespace SpaceShip.Core
         public float randomMin;
         public float randomMax;
         public bool startActive;
-        private bool _active;
+        [SerializeField] private bool _active;
         private DistanceAndTilingConfig _matchConfig;
         private float _totalDistance;
         public float timeUpdatePoint;
@@ -25,6 +25,9 @@ namespace SpaceShip.Core
         public string mat_prop_name = "_MainTex1_ST";
         public string Mat_Prop_Name => string.IsNullOrWhiteSpace(mat_prop_name) ? "_MainTex1_ST" : mat_prop_name;
         public bool notUpdatePoint = false;
+        public float minOffSet = 0f;
+        public float maxOffSet = 1f;
+
         private bool Active
         {
             get { return _active; }
@@ -41,14 +44,18 @@ namespace SpaceShip.Core
             // UpdatePointToLine();
         }
 
+        private void OnValidate()
+        {
+            Active = startActive;
+        }
+
         private void OnDisable()
         {
-            _active = false;
         }
 
         private void OnEnable()
         {
-            Active = startActive;
+            SetOffSet(line);
         }
 
         private void Update()
@@ -75,6 +82,7 @@ namespace SpaceShip.Core
                 {
                     MakeThunderSimulator2();
                 }
+
                 CheckAdjustTiling();
             }
             // UpdatePointToLine();
@@ -93,7 +101,7 @@ namespace SpaceShip.Core
 
         private void CheckAdjustTiling()
         {
-            SetLineRendererTiling(line, _matchConfig.GetTilingActual(_totalDistance));
+            // SetLineRendererTiling(line, _matchConfig.GetTilingActual(_totalDistance,line.positionCount));
         }
 
         public DistanceAndTilingConfig SelectConfigBasedOnDistance(List<DistanceAndTilingConfig> configs,
@@ -115,9 +123,20 @@ namespace SpaceShip.Core
         {
             MaterialPropertyBlock block = new MaterialPropertyBlock();
             lineRenderer.GetPropertyBlock(block);
-            block.SetVector(Mat_Prop_Name, new Vector4(tiling.x, tiling.y, 0, 0));
+            block.SetVector(Mat_Prop_Name, new Vector4(tiling.x, tiling.y, Random.Range(0f, 1f), 0));
             lineRenderer.SetPropertyBlock(block);
-                
+        }
+
+
+        void SetOffSet(LineRenderer lineRenderer)
+        {
+            if (minOffSet == 0 && maxOffSet == 0) return;
+            var mat = lineRenderer.material;
+            MaterialPropertyBlock block = new MaterialPropertyBlock();
+            lineRenderer.GetPropertyBlock(block);
+            var v = mat.GetVector(Mat_Prop_Name);
+            block.SetVector(Mat_Prop_Name, new Vector4(v.x, v.y, Random.Range(minOffSet, maxOffSet), 0));
+            lineRenderer.SetPropertyBlock(block);
         }
 
         public float CalculateTotalDistance(Vector3[] vecArray)
@@ -236,9 +255,13 @@ namespace SpaceShip.Core
         public Vector2 tiling;
         public int numberExtraPoint;
 
-        public Vector2 GetTilingActual(float actualDistance)
+        public Vector2 GetTilingActual(float actualDistance, int linePositionCount)
         {
-            return new Vector2(Random.Range(0, 0.15f) + tiling.x * actualDistance / maxDistance, tiling.y);
+            var space = Mathf.Max(1, linePositionCount - 1);
+            // return new Vector2(Random.Range(0, 0.15f) + tiling.x * actualDistance / maxDistance, tiling.y);
+            // return new Vector2( tiling.x * (actualDistance/space) / maxDistance, tiling.y);
+            // return new Vector2( tiling.x * actualDistance / maxDistance, tiling.y);
+            return new Vector2(tiling.x, tiling.y);
         }
 
         public int GetPointExtra(float actualDistance)

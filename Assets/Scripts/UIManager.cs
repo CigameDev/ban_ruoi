@@ -11,6 +11,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using TMPro;
 
 public class UIManager : MonoBehaviour
 {
@@ -62,7 +63,7 @@ public class UIManager : MonoBehaviour
 	[SerializeField] GameObject cheatPanel;
 
 	[SerializeField] private LuckyWheelPanel luckyWheelPanel;
-    [SerializeField] private DamageNumber dropItemText;
+    [SerializeField] private DamageNumber dropMissile,dropPowerUp,dropRecover;
 	[SerializeField] private DamageNumber levelUpText;
 
 
@@ -500,13 +501,24 @@ public class UIManager : MonoBehaviour
 	{
 		motherShipPanel.Show();
 	}	
-	public void SpawnDropItemText(string text)
-	{
-		if(dropItemText != null)
-		{
-			dropItemText.Spawn(player.transform.position +Vector3.up *1.5f, text);
-		}	
+    public void SpawnDropMissile()
+    {
+        string des = I2.Loc.LocalizationManager.GetTranslation("DropItem/Missile");
+
+        dropMissile.Spawn(player.transform.position + Vector3.up * 1.5f, des);
 	}	
+	public void SpawnDropPowerUp()
+	{
+        string des = I2.Loc.LocalizationManager.GetTranslation("DropItem/PowerUp");
+
+        dropPowerUp.Spawn(player.transform.position + Vector3.up * 1.5f, des);
+    }	
+	public void SpawnDropRecover()
+	{
+        string des = I2.Loc.LocalizationManager.GetTranslation("DropItem/MiniHP");
+
+        dropRecover.Spawn(player.transform.position + Vector3.up * 1.5f, des);
+    }	
 	public void SpawnLevelUptext(string text)
 	{
         if (levelUpText != null)

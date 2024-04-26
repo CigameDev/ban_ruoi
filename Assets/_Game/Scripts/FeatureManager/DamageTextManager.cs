@@ -34,7 +34,7 @@ namespace SpaceShip.FeatureManager
 
         public void SpawnDamage(DamageNumber prefab, float number, Vector3 pos)
         {
-            if(prefab==null) return;
+            if (prefab == null) return;
             DamageNumber
                 newPopup = prefab.Spawn(pos, number); //Spawn DamageNumber At Target     <-----     [REQUIRED]
 
@@ -63,16 +63,42 @@ namespace SpaceShip.FeatureManager
             }*/
         }
 
+        public List<string> filterSourceDmg = new();
+        private bool checkAllow = true;
+
         public void OnMMEvent(DamageSpawnEvent eventType)
         {
-            if (!showZeroDmg  && eventType.damageInfo.damageAmount == 0) return;
+            if (!showZeroDmg && eventType.damageInfo.damageAmount == 0) return;
+            if (filterSourceDmg.Count > 0)
+            {
+                checkAllow = false;
+                foreach (var f in filterSourceDmg)
+                {
+                    if ((eventType.damageInfo?.caster?.GetID()?.ToLower()?.IndexOf(f) ?? 0) >= 0)
+                    {
+                        checkAllow = true;
+                        break;
+                    }
+                }
+
+                if (!checkAllow)
+                {
+                    return;
+                }
+            }
+
             var selectConfig = configs.FirstOrDefault(x =>
-                ReferenceEquals(x.alignment, eventType.damageInfo.target.alignment.GetInterface()));
-            if (selectConfig == null)
+                ReferenceEquals(x.alignment, eventType.damageInfo.target.alignment.GetInterface()) &&
+                x.IsShowDmg(eventType.damageInfo));
+
+            if (selectConfig == null && configs.Count > 0)
             {
                 selectConfig = configs[0];
+                if (!selectConfig.IsShowDmg(eventType.damageInfo)) return;
             }
-            SpawnDamage(selectConfig.SelectPrefab(eventType.damageInfo), eventType.damageInfo.damageAmount, eventType.pos);
+
+            SpawnDamage(selectConfig.SelectPrefab(eventType.damageInfo), eventType.damageInfo.damageAmount,
+                eventType.pos);
         }
     }
 
@@ -87,6 +113,26 @@ namespace SpaceShip.FeatureManager
         {
             if (eventTypeDamageInfo.isCritical) return criticalDamage ? criticalDamage : normalDamage;
             return normalDamage;
+        }
+
+        public List<string> filterSourceDmg = new();
+
+        public bool IsShowDmg(DamageCalculator.DamageResult damageInfo)
+        {
+            if (filterSourceDmg.Count > 0)
+            {
+                foreach (var f in filterSourceDmg)
+                {
+                    if ((damageInfo?.caster?.GetID()?.ToLower()?.IndexOf(f) ?? 0) >= 0)
+                    {
+                        return true;
+                    }
+                }
+
+                return false;
+            }
+
+            return true;
         }
     }
 }

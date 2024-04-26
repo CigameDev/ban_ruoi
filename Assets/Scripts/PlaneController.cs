@@ -580,9 +580,17 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
     [Required]
     public Transform basicShootHolder;
 
+    [HideInInspector]
+    public bool allowBasicShoot = true;
     //basic shoot or attack pattern
     public void SetShootMainOrAttackPattern(bool canShoot = true)
     {
+        if (!allowBasicShoot)
+        {
+            basicShootHolder.gameObject.SetActive(false);
+            if(atkParternController!=null) atkParternController.gameObject.SetActive(false);
+            return;
+        }
         if (!basicShootHolder.gameObject.activeSelf && canShoot)
         {
             basicShootHolder.gameObject.SetActive(true);
@@ -684,9 +692,7 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
 	private void ActionPlaneDie()
 	{
         base.gameObject.SetActive(value: false);
-        //if(DataPlayer.alldata.canRevive)
-        //if(DataManager.Instance.data.Value.saveLevelData.canRevive)
-        //if(GameDatabase.instance.dataPlayer.Value.saveLevelData.canRevive)
+
         if(Manager.Instance.saveData.canRevive)
         {
             UIManager.Instance.ShowRevivePanel();

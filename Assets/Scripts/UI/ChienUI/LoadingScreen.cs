@@ -12,9 +12,6 @@ public class LoadingScreen : MonoBehaviour
     }
     public void FadeLoadingScreen()
     {
-        canvasGroup.DOFade(0, 1f).OnComplete(() =>
-        {
-            this.gameObject.SetActive(false);
-        });
+        this.gameObject.SetActive(false);
     }    
 }

@@ -98,6 +98,7 @@ public class LosePanel : ViewBase
             expNeed = 5000;
         }
         fillImageLevel.fillAmount = expCur * 1f / expNeed;
+        Debug.Log(Manager.Instance.saveData.waveId + "hahaha");
         expCur += Manager.Instance.saveData.waveId * GameDatabase.Instance.rewardConfigMap.GetExpReward(GameManager.Instance.mapPlay - 1, false);
         fillImageLevel.DOFillAmount(expCur*1f/expNeed, 2f).SetEase(Ease.Linear).OnComplete(() =>
         {

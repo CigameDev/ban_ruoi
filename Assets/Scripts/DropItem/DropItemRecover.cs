@@ -10,9 +10,7 @@ public class DropItemRecover : MonoBehaviour, IDropItemBehaviour
         
         //VfxManager.instance.SpawnReceiAbiVfx(PlaneController.Instance.transform.position );
         VfxManager.instance.SpawnReceiAbiVfxTf(PlaneController.Instance.transform);
-
-        string des = I2.Loc.LocalizationManager.GetTranslation("DropItem/MiniHP");
-        UIManager.Instance.SpawnDropItemText(des);
+        UIManager.Instance.SpawnDropRecover();
 
         var healthManager = target.GetComponent<HealthManager>();
         if (healthManager.configuration.isAtMaxHealth) return;

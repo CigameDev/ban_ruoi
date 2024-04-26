@@ -23,9 +23,12 @@ namespace _Test
     {
         public List<AbilitySetupStarter> abilitySetupStarters;
         public bool startNotHit;
+        public bool enableBasicShoot = true;
+
         [BoxGroup("Abilities")] [ValueDropdown(nameof(GetDropDownAbilities))]
         public string abilityToAdd;
 
+        
         private ValueDropdownList<string> GetDropDownAbilities()
         {
             var lst = new ValueDropdownList<string>();
@@ -71,7 +74,7 @@ namespace _Test
 
             RefreshPlaneAbility();
         }
-        
+
         [BoxGroup("Abilities")]
         [Button]
         public void AddAbilityToStarter()
@@ -84,13 +87,14 @@ namespace _Test
                 use = true
             });
             var addAbi = abilitySetupStarters[^1];
-            var data =  abilityShooterConfig.abilityShooterInitConfigs.FirstOrDefault(x => x.abilityShooterController.prefabAbility.name == abilityToAdd);
+            var data = abilityShooterConfig.abilityShooterInitConfigs.FirstOrDefault(x =>
+                x.abilityShooterController.prefabAbility.name == abilityToAdd);
             if (data != null)
             {
-                
-                var upgrades = upgradeString.Split(",").Where(x=> !string.IsNullOrWhiteSpace(x.Trim())).ToList();
-                addAbi.abilityUpgrades = data.abilityShooterController.abilityUpgradeConfigs.SelectMany(x=> x.abilityUpgradeOptions).GroupBy(x => x.id)
-                    .Select(g=> g.First())
+                var upgrades = upgradeString.Split(",").Where(x => !string.IsNullOrWhiteSpace(x.Trim())).ToList();
+                addAbi.abilityUpgrades = data.abilityShooterController.abilityUpgradeConfigs
+                    .SelectMany(x => x.abilityUpgradeOptions).GroupBy(x => x.id)
+                    .Select(g => g.First())
                     .Where(x => upgrades.Contains(x.id))
                     .OrderBy(x => upgrades.IndexOf(x.id))
                     .ToList();
@@ -213,22 +217,46 @@ namespace _Test
         private void OnValidate()
         {
             if (Plane == null) return;
+            
+            Timing.CallDelayed(1f, Segment.LateUpdate,
+                () =>
+                {
+                    Plane.GetComponent<ImmortalManager>()?.SetImmortal(startNotHit);
+                    Plane.allowBasicShoot = enableBasicShoot;
+                    Plane.SetShootMainOrAttackPattern();
+                });
         }
 
-        private void SetEnemyHealth()
+        [Button]
+        private void SetEnemyHealth(float health)
         {
+            var lst = GenEnemy.Instance.GetListEnemies();
+            for (int i = lst.Count - 1; i >= 0; i--)
+            {
+                var e = lst[i];
+                if (health > 0)
+                {
+                    e.GetComponent<HealthManager>().SetMaxHp(health);
+                    e.GetComponent<HealthManager>().configuration.currentHealth = health;
+                }
+                else
+                {
+                    e.GetComponent<HealthManager>().configuration.TakeDamage(99999f,null,out _);
+                }
+            }
         }
 
+        [Button]
         private void UpdateConfig()
         {
             OnValidate();
-            if (abilitySetupStarters.Count>0)
+            if (abilitySetupStarters.Count > 0)
             {
                 var memoryAbiField = abilityToAdd;
                 var memoryUpgradeField = upgradeString;
                 foreach (var a in abilitySetupStarters)
                 {
-                    if(!a.use)continue;
+                    if (!a.use) continue;
                     abilityToAdd = a.abilityToAdd;
                     upgradeString = a.upgradeString;
                     ApplyAbility();
@@ -238,11 +266,8 @@ namespace _Test
                 upgradeString = memoryUpgradeField;
             }
 
-            Timing.CallDelayed(0f, Segment.LateUpdate, () =>
-            {
-                Plane.GetComponent<ImmortalManager>()?.SetImmortal(startNotHit);
-            });
         }
+
     }
 
     [System.Serializable]

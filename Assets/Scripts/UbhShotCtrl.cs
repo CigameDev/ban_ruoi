@@ -385,13 +385,19 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
                     }
                 }
 
+                if (_lastShot && _Loop && CalculateFullCooldown() <= 0 )
+                {
+                    Debug.LogError($"Zero time wait shot ctrl");
+                    yield return new WaitForFixedUpdate();
+                }
+
                 _lastShot = false;
+                if (extraCd > 0)
+                {
+                    yield return new WaitForSeconds(extraCd);
+                }
             }
 
-            if (extraCd > 0)
-            {
-                yield return new WaitForSeconds(extraCd);
-            }
 
             onDoneShot?.Invoke();
         }
