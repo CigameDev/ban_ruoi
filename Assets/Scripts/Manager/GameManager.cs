@@ -4,6 +4,7 @@ using SpaceShip.SO_Data;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using TheraBytes.BetterUi;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
@@ -39,6 +40,7 @@ public class GameManager : MonoBehaviour
         cam = Camera.main;
 
         mapPlay = DataManager.Instance.map.mapCurrent;
+        Debug.Log("map current " + mapPlay);
         int amountBG = listBGSO.listBackGround.Count;
 
         if (mapPlay <= amountBG)
@@ -49,6 +51,7 @@ public class GameManager : MonoBehaviour
         {
             Instantiate(listBGSO.listBackGround[amountBG - 1], Vector3.zero, Quaternion.identity);
         }
+
     }
 
   
@@ -104,12 +107,13 @@ public class GameManager : MonoBehaviour
         StartCoroutine(IEChangeTimeScaleRealtime(timeScale, timeDelay,action));
     }
 
-    private void Update()
+    
+    public float GetWorldSreenXMax()
     {
-        //GameState state = GameDatabase.instance.gameStateVariable.GetCurrentState();
-        //Debug.Log("State cur = " + state);
-    }
-
+        Vector3 screenPos = new Vector3(Screen.width, Screen.height, 0);
+        Vector3 worldPos = Camera.main.ScreenToWorldPoint(screenPos);
+        return worldPos.x;
+    }    
     private int _lastWaveMotherShip = -1;
     public bool IsWaveMotherShip(int index)
     {

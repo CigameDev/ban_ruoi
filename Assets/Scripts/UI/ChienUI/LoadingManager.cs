@@ -73,7 +73,6 @@ public class LoadingManager : MonoBehaviour
     {
         int count = 0;
         string text = I2.Loc.LocalizationManager.GetTranslation("UI/LOADING");
-        Debug.Log("Text " + text);
         string tempText = text;
         while (true)
         {

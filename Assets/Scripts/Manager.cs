@@ -215,7 +215,6 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
                     wave = saveData.waveId,
                     time = Time.time - _waveTimePlay
                 });
-                Debug.Log("Wave Clear All/WaveEnd");
                 // UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseAll();
                 //UIManager.Instance.SetPlayerControll(false);
                 PlaneController.Instance.NotHitEndWave(true);
@@ -224,7 +223,6 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
 
             case GameState.WaveStart:
                 _waveTimePlay = Time.time;
-                Debug.Log("bat dau wave");
                 MMEventManager.TriggerEvent(new StartWave()
                 {
                     stage = saveData.mapId,
@@ -237,7 +235,6 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
                 break;
 
             case GameState.PrePlay:
-                Debug.Log("prePlay");
                 //animate plane intro
                 UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseAll();
                 UIManager.Instance.SetPlayerControll(false);
@@ -245,7 +242,6 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
 
             case GameState.StartPlay:
                 //active gun player
-                Debug.Log("Start Play");
                 UIManager.Instance.SetPlayerControll(true);
                 //PlaneController.Instance.StartShield();
 
@@ -257,11 +253,9 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
                 UIManager.Instance.SetPlayerControll(false);
                 MessageDispatcher.SendMessage(EventsMessages.PLAY_WAVE_MOTHRERSHIP, 1f);
                 MessageDispatcher.SendMessage(EventsMessages.UN_ACTIVATE_SHIELD);//an shield di
-                Debug.Log("Chuyen sang mother ship");
 
                 break;
             case GameState.SelectingAbility:
-                Debug.Log("man chon ability ");
 
                 break;
             case GameState.GameWin:

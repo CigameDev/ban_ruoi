@@ -94,6 +94,7 @@ public class WinPanel : ViewBase
             expNeed = 5000;
         }
         fillImageLevel.fillAmount = expCur * 1f / expNeed;
+        Debug.Log(Manager.Instance.saveData.waveId + "hahaha");
         expCur += Manager.Instance.saveData.waveId * GameDatabase.Instance.rewardConfigMap.GetExpReward(GameManager.Instance.mapPlay - 1, true);
         fillImageLevel.DOFillAmount(expCur * 1f / expNeed, 2f).SetEase(Ease.Linear).OnComplete(() =>
         {
@@ -130,6 +131,7 @@ public class WinPanel : ViewBase
     }
     private void SetChapterText()
     {
-        chapterText.text = $"Chapter {DataManager.Instance.map.mapCurrent}";
+        //chapterText.text = $"Chapter {DataManager.Instance.map.mapCurrent}";
+        chapterText.text = $"Chapter {GameManager.Instance.mapPlay}";
     }    
 }

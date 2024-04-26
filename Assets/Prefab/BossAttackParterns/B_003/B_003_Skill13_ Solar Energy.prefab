@@ -49,13 +49,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   findTargetShot:
     rid: -2
+  statSpeedDepend: 35
+  statAffectAtEnd: 0
   _AxisMove: 0
   _StartOnAwake: 0
   _StartOnAwakeDelay: 0
   _Loop: 0
   _AtRandom: 0
   _ShotList:
-  - _ShotObj: {fileID: 8980984235106378105}
+  - _ShotObj: {fileID: 67756174764109986}
     _AfterDelay: 0.1
     isEnable: 1
     contributeTimeShot: 0
@@ -186,7 +188,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6367008809147699344}
-  - component: {fileID: 8980984235106378105}
+  - component: {fileID: 67756174764109986}
   m_Layer: 0
   m_Name: ShotSolar cocoon
   m_TagString: 
@@ -209,7 +211,7 @@ Transform:
   m_Father: {fileID: 8051923157288658}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &8980984235106378105
+--- !u!114 &67756174764109986
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -218,15 +220,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 4794040584936950912}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f979267fa21728541841ba15bfd3e238, type: 3}
+  m_Script: {fileID: 11500000, guid: 80380d91b20a0f34f82328a8306768d1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   findTargetShot:
-    rid: 3910335067898249220
-  _BulletPrefab: {fileID: 1790484075533382524, guid: c5bb368e1dd636e42af0f81fd00f85a8, type: 3}
+    rid: 3910335067898249223
+  _BulletPrefab: {fileID: 1790484075533382524, guid: 50166558fcda721499ebd3f19ffa02de, type: 3}
   _repeat: 0
   _BulletNum: 1
-  _BulletSpeed: 2
+  _BulletSpeed: 4
   _AccelerationSpeed: 0
   _AccelerationTurn: 0
   _UsePauseAndResume: 0
@@ -275,22 +277,22 @@ MonoBehaviour:
   bulletAlignShot: 0
   conditionShot:
     rid: -2
+  _Angle: 180
   _BetweenDelay: 0.1
   _SetTargetFromTag: 1
   _TargetTagName: Player
   _TargetTransform: {fileID: 0}
-  ratioSceneWidthSize: 1
-  ratioSceneHeightSize: 0.7
-  normalizePos: {x: 0.5, y: 0.35}
-  centerPlayer: 1
-  bulletRotation: {x: 0, y: 0, z: 0}
+  _Aiming: 1
+  memoryPos: {x: 0, y: 0, z: 0}
   references:
     version: 2
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 3910335067898249220
+    - rid: 3910335067898249223
       type: {class: SimpleSelectTarget, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         targetPlayer: 1
         targetFullScreen: 0
+        targetSelf: 0
+        parentTransform: {fileID: 0}
