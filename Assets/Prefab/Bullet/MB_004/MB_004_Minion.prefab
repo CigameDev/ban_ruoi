@@ -28,7 +28,7 @@ Transform:
   m_GameObject: {fileID: 4157206373263751828}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.7, y: 0.7, z: 0.7}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 8061654843756609085}
@@ -83,7 +83,7 @@ MeshRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 510796049
-  m_SortingLayer: 4
+  m_SortingLayer: -4
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!114 &6446707123387262356
@@ -269,7 +269,6 @@ MonoBehaviour:
   index: 0
   countCoin: 1
   coin: {fileID: 1790484075533382412, guid: 89e80b64ce0143748765648bc3e54048, type: 3}
-  explosion: {fileID: 1790484075533382400, guid: b6bd495f968a4dbb8d2e242a9e8dc091, type: 3}
   explosionBulletPlayer: {fileID: 1790484075533382527, guid: 554a715d58c948a687bde159e738e1a9, type: 3}
   shooter: {fileID: 1790484075533382548, guid: 2750ed87f32c4d742a6f7d02b9e518b8, type: 3}
   listPath: []
@@ -292,7 +291,6 @@ MonoBehaviour:
       loopSpeed: 0
       name: 
       imagePath: 
-      thumbnail: {fileID: 0}
       totalTime: 0
       totalLoopTime: 0
       groupName: 
@@ -326,7 +324,6 @@ MonoBehaviour:
     loopSpeed: 0
     name: 
     imagePath: 
-    thumbnail: {fileID: 0}
     totalTime: 0
     totalLoopTime: 0
     groupName: 
@@ -372,6 +369,13 @@ MonoBehaviour:
     stats: {fileID: 0}
     enemyType: 0
     enemyRank: 0
+  StartCharge:
+    m_PersistentCalls:
+      m_Calls: []
+  EndCharge:
+    m_PersistentCalls:
+      m_Calls: []
+  centerBody: {fileID: 0}
 --- !u!114 &1367603589558346398
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -387,6 +391,7 @@ MonoBehaviour:
   healthManager: {fileID: 8555702080072724667}
   charStats: {fileID: 6396002982637797710}
   damageEffectManager: {fileID: 4518993587108044596}
+  effectReceiver: {fileID: 0}
 --- !u!114 &4518993587108044596
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -429,6 +434,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   statSettings: {fileID: 11400000, guid: c3f529dd98a006d4c85519674b6ca58e, type: 2}
+  raiseEndLife: 0
+  id: 
   alignment:
     unityObjectReference: {fileID: 0}
 --- !u!114 &8199401418061111947
@@ -475,8 +482,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 17077f0ceff1a1d489298bca73fa5186, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  shieldPlayer: {fileID: 0}
   immortalManager: {fileID: 0}
   flickerManager: {fileID: 0}
+  fbRecover: {fileID: 0}
+  healthRecoverText: {fileID: 0}
+  textRecoverPos: {fileID: 0}
   configuration:
     maxHealth: 0
     startingHealth: 0
@@ -529,7 +540,7 @@ MonoBehaviour:
         friendlyName: 
         instant: 1
         timeMove: 30
-        speedMove: 7
+        speedMove: 5
         target: {fileID: 8061654843756609085}
         transDirection: {fileID: 7358053138553536552}
         OnArrived:
@@ -547,6 +558,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63044a56fda29a64baaf7302c178104f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  idDebug: 
   eventOnAwake:
     m_PersistentCalls:
       m_Calls: []
