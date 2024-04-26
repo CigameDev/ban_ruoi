@@ -28,5 +28,6 @@ public enum GameState
     StartLuckyWheel = 50,
     SelectingAbility = 60,
     EndSelectAbility = 65,
-    Mothership = 70
+    Mothership = 70,
+    ReceiveExp = 80
 }

@@ -8,9 +8,11 @@ public class EnemyBulletStopMove : MonoBehaviour
     [SerializeField] private HealthManager healthManager;
     [SerializeField] private UbhBullet bullet;
     [SerializeField] private MMF_Player fbDeath;
+    private bool isDie;
 
     private void OnEnable()
     {
+        isDie = false;
         if (healthManager != null)
         {
             healthManager.died += EnemyDie;
@@ -27,7 +29,9 @@ public class EnemyBulletStopMove : MonoBehaviour
 
     void EnemyDie(HealthManager health)
     {
+        if (isDie) return;
+        isDie = true;
         bullet.StopMove();
-        fbDeath?.PlayFeedbacks();
+        if (fbDeath != null) fbDeath?.PlayFeedbacks();
     }
 }

@@ -85,6 +85,8 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
 
     [BoxGroup("Damage")] [Header("Only Deal Damage First Target Touch")]
     public bool singleTarget = false;
+    [BoxGroup("Damage")] [ShowIf("@singleTarget")]
+    public bool singleTargetResetOnExit = false;
 
     [BoxGroup("Damage")] public bool useFrameDamage;
     public bool IsDamageFrameMode => useFrameDamage;
@@ -164,8 +166,10 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
     public TrailRenderer[] trails;
     public event Action bulletStartMove;
     private bool _isEnable;
+    private float timeEnable;
     protected void OnEnable()
     {
+        timeEnable = Time.time;
         bulletMoveCtrl = _originBulletMoveCtrl;
         if (damageCtrl != null)
         {
@@ -185,6 +189,10 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
 
     protected virtual void OnDisable()
     {
+        if (isTest)
+        {
+            Debug.Log($"bullet disabled {Time.time- timeEnable}");
+        }
         if (owner != null)
         {
             owner.UnRegisterOnEndLife(RecycleByOwnerEndLife);
@@ -654,11 +662,10 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
 
         foreach (var target in other.GetComponentsInChildren<IBulletTarget>())
         {
-            //should keep memory target lock
-            // if (_lockTarget == target)
-            // {
-            //     _lockTarget = null;
-            // }
+            if (singleTarget && singleTargetResetOnExit && _lockTarget == target)
+            {
+                _lockTarget = null;
+            }
 
             if (!_memoryRemoveTargets.Contains(target))
             {
