@@ -202,5 +202,14 @@ namespace SpaceShip.Core
         {
             return _parentCharacterStatComponent?.GetRoot() ?? this;
         }
+
+        public override string GetID()
+        {
+            if (string.IsNullOrWhiteSpace(id) && _parentCharacterStatComponent != null)
+            {
+                return _parentCharacterStatComponent.GetID();
+            }
+            return base.GetID();
+        }
     }
 }

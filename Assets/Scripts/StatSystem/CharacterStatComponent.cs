@@ -24,6 +24,8 @@ public class CharacterStatComponent : MonoBehaviour
     public bool raiseEndLife;
     public Action OnEndLife;
 
+    public string id;
+
     public virtual void RegisterOnEndLife(Action action)
     {
         OnEndLife -= action;
@@ -249,5 +251,10 @@ public class CharacterStatComponent : MonoBehaviour
     public virtual CharacterStatComponent GetRoot()
     {
         return this;
+    }
+
+    public virtual string GetID()
+    {
+        return id;
     }
 }
