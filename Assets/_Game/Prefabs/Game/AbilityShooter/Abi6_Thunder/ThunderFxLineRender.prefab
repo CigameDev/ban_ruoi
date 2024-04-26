@@ -9859,7 +9859,12 @@ MonoBehaviour:
     numberExtraPoint: 0
   randomMin: 0
   randomMax: 0
+  startActive: 0
+  _active: 0
   timeUpdatePoint: 0
+  mat_prop_name: _MainTex1_ST
+  notUpdatePoint: 0
+  rateChangedSide: 0.3
 --- !u!1 &162794
 GameObject:
   m_ObjectHideFlags: 0
@@ -15282,7 +15287,7 @@ LineRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 510796049
-  m_SortingLayer: 2
+  m_SortingLayer: -4
   m_SortingOrder: 0
   m_Positions:
   - {x: 0, y: 0, z: 0}
@@ -15463,6 +15468,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: P_Ability_Thunder_Basic
       objectReference: {fileID: 0}
+    - target: {fileID: 9192522336693426728, guid: 798ad1187659a63419472c8634884e58, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 798ad1187659a63419472c8634884e58, type: 3}
 --- !u!4 &2533524216460899815 stripped
@@ -15484,7 +15493,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 5738726874957428611, guid: 8ad397b55ab99bc4eab834ee159b3322, type: 3}
       propertyPath: m_SortingLayer
-      value: 5
+      value: -1
       objectReference: {fileID: 0}
     - target: {fileID: 5738726874957428611, guid: 8ad397b55ab99bc4eab834ee159b3322, type: 3}
       propertyPath: m_SortingLayerID
@@ -15540,7 +15549,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5738726875953585339, guid: 8ad397b55ab99bc4eab834ee159b3322, type: 3}
       propertyPath: m_SortingLayer
-      value: 5
+      value: -1
       objectReference: {fileID: 0}
     - target: {fileID: 5738726875953585339, guid: 8ad397b55ab99bc4eab834ee159b3322, type: 3}
       propertyPath: m_SortingLayerID
@@ -15548,7 +15557,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5738726876256715568, guid: 8ad397b55ab99bc4eab834ee159b3322, type: 3}
       propertyPath: m_SortingLayer
-      value: 5
+      value: -1
       objectReference: {fileID: 0}
     - target: {fileID: 5738726876256715568, guid: 8ad397b55ab99bc4eab834ee159b3322, type: 3}
       propertyPath: m_SortingLayerID

@@ -17,7 +17,7 @@ namespace SpaceShip.Core
         public float randomMin;
         public float randomMax;
         public bool startActive;
-        private bool _active;
+        [SerializeField] private bool _active;
         private DistanceAndTilingConfig _matchConfig;
         private float _totalDistance;
         public float timeUpdatePoint;
@@ -41,14 +41,18 @@ namespace SpaceShip.Core
             // UpdatePointToLine();
         }
 
+        private void OnValidate()
+        {
+            Active = startActive;
+        }
+
         private void OnDisable()
         {
-            _active = false;
         }
 
         private void OnEnable()
         {
-            Active = startActive;
+            
         }
 
         private void Update()
