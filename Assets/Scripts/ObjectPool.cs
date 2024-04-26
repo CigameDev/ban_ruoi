@@ -4,6 +4,9 @@ using System.Linq;
 using DG.Tweening;
 using Sirenix.OdinInspector;
 using Unity.VisualScripting;
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
 using UnityEngine;
 
 public sealed class ObjectPool : MonoBehaviour
@@ -43,9 +46,104 @@ public sealed class ObjectPool : MonoBehaviour
     private Dictionary<GameObject, GameObject> spawnedObjects = new Dictionary<GameObject, GameObject>();
 
     public StartupPoolMode startupPoolMode;
+    
+#if UNITY_EDITOR
+    [FoldoutGroup("Dev")]
+    public GameObject targetPrefab;
+    [Button]
+    [FoldoutGroup("Dev")]
+    private void CheckPrefabIsPool()
+    {
+        if (targetPrefab == null)
+        {
+            EditorUtility.DisplayDialog("Prefab Missing", "Need Define Prefab to Find", "OK");
+            return;
+        }
+        foreach (var p in startupPools)
+        {
+            if (p.prefab == targetPrefab)
+            {
+                EditorUtility.DisplayDialog("Find Prefab In Pool", "Found Prefab In Pool", "OK");
+                return;
+            }
+        }
+        EditorUtility.DisplayDialog("Find Prefab In Pool", "Not Found Prefab In Pool", "OK");
+    }
+    
+    [Button]
+    [FoldoutGroup("Dev")]
+    private void AddPrefabIsPool(int size)
+    {
+        if (targetPrefab == null)
+        {
+            EditorUtility.DisplayDialog("Prefab Missing", "Need Define Prefab to Add", "OK");
+            return;
+        }
+
+        for (int i = 0; i < startupPools.Length; i++)
+        {
+            var p = startupPools[i];
+            if (p.prefab == targetPrefab)
+            {
+                if (size == -1)
+                {
+                    var lstRemove = startupPools.ToList();
+                    lstRemove.RemoveAt(i);
+                    startupPools = lstRemove.ToArray();
+                    EditorUtility.DisplayDialog("Find Prefab In Pool", "Remove Prefab From Pool", "OK");
+                }else if (p.size != size)
+                {
+                    p.size = size;
+                    EditorUtility.DisplayDialog("Find Prefab In Pool", "Update Prefab Size In Pool", "OK");
+                }
+                else
+                {
+                    EditorUtility.DisplayDialog("Find Prefab In Pool", "Found Prefab In Pool", "OK");
+                }
+                return;
+            }
+        }
+        var lst = startupPools.ToList();
+        lst.Add(new StartupPool()
+        {
+            prefab = targetPrefab,
+            size = size
+        });
+        startupPools = lst.ToArray();
+        EditorUtility.DisplayDialog("Add Prefab In Pool", "Added", "OK");
+    }
+    
+    
+    [Button]
+    [FoldoutGroup("Dev")]
+    private void RemovePrefabFromPool()
+    {
+        if (targetPrefab == null)
+        {
+            EditorUtility.DisplayDialog("Prefab Missing", "Need Define Prefab to Add", "OK");
+            return;
+        }
+
+        for (int i = 0; i < startupPools.Length; i++)
+        {
+            var p = startupPools[i];
+            if (p.prefab == targetPrefab)
+            {
+                    var lstRemove = startupPools.ToList();
+                    lstRemove.RemoveAt(i);
+                    startupPools = lstRemove.ToArray();
+                    EditorUtility.DisplayDialog("Remove Prefab In Pool", "Remove Prefab From Pool Success", "OK");
+                return;
+            }
+        }
+        EditorUtility.DisplayDialog("Remove Prefab In Pool", "Not Found", "OK");
+    }
+#endif
 
     [ListDrawerSettings(ShowIndexLabels = true, ListElementLabelName = "Label")]
     public StartupPool[] startupPools;
+    
+    
 
     [ListDrawerSettings(ShowIndexLabels = true, ListElementLabelName = "Label")]
     public WarmupPool[] warmupPools;

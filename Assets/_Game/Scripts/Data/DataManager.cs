@@ -76,7 +76,7 @@ namespace SpaceShip.Data
         }
         private void OnApplicationQuit()
         {
-			SaveData();
+			// SaveData();
         }
 
 		public bool IsHasLastSaved()
