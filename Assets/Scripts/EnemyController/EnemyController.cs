@@ -480,7 +480,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 		//}
 	
 		isDying = true;
-		enemyCollider.enabled = false;
+		if(enemyCollider != null) enemyCollider.enabled = false;
 		ChangeState(idleState);
 		var dataMessage = new Tuple<string, Transform>($"{pathIndex}-{index}", transform);
 		MessageDispatcher.SendMessage(this, EventsMessages.ON_ENEMY_DIE, dataMessage, 0f);
@@ -958,7 +958,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 		/*var destination = _waveData.formationsDes[i][enemyPos];
 		var tween = base.transform.DOMove(destination, speed).SetEase(Ease.Linear).OnComplete(EnemyIdle);*/
 		// DOLocalMove Method
-		
+		if (!listEnemyCells.ContainsKey(enemyPos)) return;
 		var enemyCell = listEnemyCells[enemyPos];
 		transform.SetParent(enemyCell.transform);
 		var tween = base.transform.DOLocalMove(Vector3.zero, speed).SetEase(Ease.Linear).OnComplete(EnemyIdle);

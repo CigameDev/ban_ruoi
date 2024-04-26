@@ -122,6 +122,8 @@ namespace SpaceShip.Core
                     {
                         receiveTarget.SetTarget(spawnPoint);
                     }
+                    OnAttackAfterAim -= bullet.TryEnterAttack;
+                    OnAttackAfterAim += bullet.TryEnterAttack;
                     AutoReleaseBulletGameObject(bullet.gameObject);
                 }
 
