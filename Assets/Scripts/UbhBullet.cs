@@ -101,8 +101,13 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
 
     [BoxGroup("Damage")] [Header("Auto Recycle When Frame Damage Done")] [ShowIf("@IsDamageFrameMode")]
     public bool recycleFrameDamageDone = false;
-
+    
+    [ValidateInput("RequireIfDamageOnExit", "Damage On Exit Required Config Collider", InfoMessageType.Error)]
     [BoxGroup("Damage")] public bool damageOnExit;
+    
+    [FormerlySerializedAs("collider2DDot")]
+    [Header("Collider Require for some damage calculate")] [BoxGroup("Damage")]
+    public Collider2D colliderDamage;
 
     [Header("Can be destroy by effect")][BoxGroup("Damage")]
     public bool cannotBeDestroy;
@@ -111,9 +116,17 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
     [SerializeReference]
     public IBulletDamageCtrl damageCtrl;
 
-    [FormerlySerializedAs("collider2DDot")]
-    [Header("Collider Require for some damage calculate")] [BoxGroup("Damage")]
-    public Collider2D colliderDamage;
+
+    private void OnDamageOnExitChanged()
+    {
+        SendMessage("OnValidate", null, SendMessageOptions.DontRequireReceiver);
+    }
+    //validate input collider damage when config damage on exit
+    private bool RequireIfDamageOnExit(bool dmgOnExit)
+    {
+        if (dmgOnExit && colliderDamage == null) return false;
+        return true;
+    }
 
     private bool _isDealDamage = true;
     private float _cooldownDamage = 0.1f;
@@ -653,10 +666,10 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
         if (damageOnExit)
         {
             if (other.TryGetComponent<DamageCollider>(out var damageCollider) &&
-                TryGetComponent<Collider2D>(out var bulletCol))
+               (colliderDamage))
             {
                 _offCheckDmgExit = true;
-                damageCollider.ManualTriggerEnter(bulletCol);
+                damageCollider.ManualTriggerEnter(colliderDamage);
             }
         }
 
