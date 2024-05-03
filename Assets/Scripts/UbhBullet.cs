@@ -202,10 +202,6 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
 
     protected virtual void OnDisable()
     {
-        if (isTest)
-        {
-            Debug.Log($"bullet disabled {Time.time- timeEnable}");
-        }
         if (owner != null)
         {
             owner.UnRegisterOnEndLife(RecycleByOwnerEndLife);

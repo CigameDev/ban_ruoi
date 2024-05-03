@@ -89,10 +89,6 @@ namespace SpaceShip.Core
         }
         private void OnStartMove()
         {
-            if (ubhBullet.isTest)
-            {
-                Debug.Log($"Bullet On Start Move {GetInstanceID()}");
-            }
             if (fbStartTravel != null) fbStartTravel.PlayFeedbacks();
         }
         
