@@ -13,5 +13,6 @@ public class LoadingScreen : MonoBehaviour
     public void FadeLoadingScreen()
     {
         this.gameObject.SetActive(false);
+
     }    
 }
