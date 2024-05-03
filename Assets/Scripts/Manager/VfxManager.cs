@@ -142,7 +142,8 @@ public class VfxManager : MonoBehaviour
             Debug.LogError("warningWave_Left null ");
             return;
         }
-        warningWave_Left.Spawn(objectPool, pos);
+        pos.x = -GameManager.Instance.GetWorldSreenXMax();
+       warningWave_Left.Spawn(objectPool, pos);
     }    
     public void SpawnWarningWaveRight(Vector3 pos)
     {
@@ -151,6 +152,7 @@ public class VfxManager : MonoBehaviour
             Debug.LogError("warningWave_Right null ");
             return;
         }
+        pos.x = GameManager.Instance.GetWorldSreenXMax();
         warningWave_Right.Spawn(objectPool, pos);
     }    
 }

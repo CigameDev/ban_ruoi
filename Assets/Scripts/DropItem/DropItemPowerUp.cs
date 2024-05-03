@@ -11,8 +11,6 @@ public class DropItemPowerUp : MonoBehaviour, IDropItemBehaviour
 
         //VfxManager.instance.SpawnReceiAbiVfx(PlaneController.Instance.transform.position);
         VfxManager.instance.SpawnReceiAbiVfxTf(PlaneController.Instance.transform);
-
-        string des = I2.Loc.LocalizationManager.GetTranslation("DropItem/PowerUp");
-        UIManager.Instance.SpawnDropItemText(des);
+        UIManager.Instance.SpawnDropPowerUp();
     }
 }

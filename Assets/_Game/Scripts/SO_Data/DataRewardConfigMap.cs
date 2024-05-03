@@ -57,6 +57,11 @@ namespace SpaceShip.SO_Data
 
 		public int GetExpReward(int index,bool isWin)
 		{
+			if(index >= rewardPerMaps.Count)
+			{
+				index = rewardPerMaps.Count - 1;
+				Debug.Log("dung tam ,dang bi thieu du lieu");
+			}	
 			int result;
             if (isWin)
             {
