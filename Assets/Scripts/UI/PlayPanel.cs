@@ -56,13 +56,14 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
     private void Awake()
     {
         totalWave = MapManager.Instance._mapData.waveIds.Count;
-        currentWave = Manager.Instance.saveData.waveId + 1;
-
+       
         Debug.Log("map hien tai co " + totalWave);
     }
     private void Start()
     {
-        
+        currentWave = Manager.Instance.saveData.waveId + 1;
+        waveText.text = $"{currentWave}/{totalWave}";
+
         _goldValue = Manager.Instance.saveData.pickedGold;
         txtGold.text = _goldValue.ToString();
 
