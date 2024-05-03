@@ -180,6 +180,10 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
     [Button]
     public virtual void StartShotRoutine()
     {
+        if (isTest)
+        {
+            Debug.Log($"Shot Ctrl shot {GetInstanceID()} {_Shooting}");
+        }
         if (_Shooting) return;
 
         _Shooting = true;
