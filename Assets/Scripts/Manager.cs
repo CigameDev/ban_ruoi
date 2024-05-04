@@ -119,8 +119,9 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
 
     #endregion
 
-    private bool isSkipSecondAbi = true;
+    [SerializeField] bool isSkipSecondAbi = true;
     public bool IsSkipSecondABi => isSkipSecondAbi;
+
 
     private void Awake()
     {

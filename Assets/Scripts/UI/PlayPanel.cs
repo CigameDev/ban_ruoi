@@ -28,6 +28,10 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
 
     [Header("Gold UI")]
     public TMP_Text txtGold;
+    [Header("Hide")]
+    [SerializeField] Button hideHUDBtn;
+    [SerializeField] GameObject hideObject;
+    [SerializeField] CanvasGroup sliderCanvasGroup, fillExpCanvasGroup, levelTextCanvasGroup;
 
     private float expIncreaseTime = 1f;
 
@@ -78,6 +82,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         countTime = true;
         cheatButton.onClick.AddListener(OnClickCheatButton);
         pauseButton.onClick.AddListener(OnClickPauseButton);
+        hideHUDBtn.onClick.AddListener(OnClickHideHUDBtn);
 
         MessageDispatcher.AddListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
         MessageDispatcher.AddListener(EventsMessages.PLAY_WAVE_START, OnStartWave);
@@ -86,6 +91,25 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         MMEventManager.AddListener<DropCoinValue>(this);
         MMEventManager.AddListener<LevelUpValue>(this);
         MMEventManager.AddListener<AddExpEvent>(this);
+    }
+
+    private void OnClickHideHUDBtn()
+    {
+        if (GameDatabase.instance.cheatSO.isHideHUD == false) return;
+        if(hideObject.activeInHierarchy == true)
+        {
+            hideObject.SetActive(false);
+            sliderCanvasGroup.alpha = 0f;
+            fillExpCanvasGroup.alpha = 0f;
+            levelTextCanvasGroup.alpha = 0f;
+        }
+        else
+        {
+            hideObject.SetActive(true);
+            sliderCanvasGroup.alpha = 1f;
+            fillExpCanvasGroup.alpha = 1f;
+            levelTextCanvasGroup.alpha = 1f;
+        }
     }
 
     private void OnClickPauseButton()
@@ -152,6 +176,8 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
     {
         cheatButton.onClick.RemoveListener(OnClickCheatButton);
         pauseButton.onClick.RemoveListener(OnClickPauseButton);
+        hideHUDBtn.onClick.RemoveListener(OnClickHideHUDBtn);
+
 
         MessageDispatcher.RemoveListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
         MessageDispatcher.RemoveListener(EventsMessages.PLAY_WAVE_START, OnStartWave);
