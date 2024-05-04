@@ -56,13 +56,14 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
     private void Awake()
     {
         totalWave = MapManager.Instance._mapData.waveIds.Count;
-        currentWave = Manager.Instance.saveData.waveId + 1;
-
+       
         Debug.Log("map hien tai co " + totalWave);
     }
     private void Start()
     {
-        
+        currentWave = Manager.Instance.saveData.waveId + 1;
+        waveText.text = $"{currentWave}/{totalWave}";
+
         _goldValue = Manager.Instance.saveData.pickedGold;
         txtGold.text = _goldValue.ToString();
 
@@ -198,18 +199,14 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
 
     private void OnWaveEnd(IMessage mes)
     {
-
         countTime = false;
-        int indexCurWave = Manager.Instance.saveData.waveId;
         int indexCurMap = DataManager.Instance.map.mapCurrent;
 
-        var waveIndex = (int)mes.Data;
-
+        Debug.Log("Current wave "+currentWave);
         if (indexCurMap == DataManager.Instance.map.mapUnlocked)
         {
             int wavePassed = DataManager.Instance.map.wavePassed;
-            //if (indexCurWave > wavePassed)
-            if (waveIndex > wavePassed)
+            if (currentWave > wavePassed)
             {
                 wavePassed++;
                 DataManager.Instance.map.wavePassed = wavePassed;
@@ -219,7 +216,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
 
         UIManager.Instance.ShowClearImage();
 
-        if (waveIndex == totalWave)
+        if (currentWave == totalWave)
         {
             Debug.Log("win roi");
             Manager.Instance.isEndGame = true;
@@ -229,15 +226,8 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
             return;
         }
         var mapIndex = MapManager.Instance.GetCurrentMapIndex() + 1;
-        var expConfig = listExps.Find(e => e.wave == waveIndex && e.level == mapIndex);
+        var expConfig = listExps.Find(e => e.wave == currentWave && e.level == mapIndex);
 
-        //if (expConfig == null)
-        //{
-        //    waveIndex = lastWaveIndex;
-        //    expConfig = listExps.Find(e => e.wave == waveIndex && e.level == mapIndex); // for endless play
-        //}
-
-        //Debug.Log($"update exp {waveIndex} {remainExp} {expConfig.wave} {expConfig.expReward}");
         bool isGameOver = expConfig == null;
         if (isGameOver)
         {
@@ -249,25 +239,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
             float expAdd = expConfig.expReward * Manager.Instance.rateExp;
             AddExp(expAdd);
         }
-        /*if (expConfig != null && expConfig.expReward * Manager.Instance.rateExp + remainExp >= 1000)
-        {
-            // lastWaveIndex = waveIndex;
-            curExp += expConfig.expReward * Manager.Instance.rateExp;
-            remainExp = (expConfig.expReward * Manager.Instance.rateExp + remainExp) % 1000;
-            var time = (int)Math.Floor((expConfig.expReward * Manager.Instance.rateExp + remainExp) / 1000);
-
-            fillImageExp.DOFillAmount(1, expIncreaseTime).SetLoops(time - 1 > -1 ? time - 1 : 0).OnComplete(() => {
-                TweenRemain(true);
-            });
-            //
-        } else if (expConfig != null && expConfig.expReward  * Manager.Instance.rateExp + remainExp < 1000)
-        {
-            curExp += expConfig.expReward * Manager.Instance.rateExp;
-            remainExp += expConfig.expReward * Manager.Instance.rateExp;
-            TweenRemain(false);
-        } else
-        {
-        }*/
+    
         Manager.Instance.saveData.exp = curExp;
         Manager.Instance.saveData.level = level;
         Manager.Instance.saveData.expRemain = remainExp;

@@ -46,7 +46,6 @@ public class MenuMapView : PopupBase
     List<MapData> listMapData = new List<MapData>();
     Coroutine centeredCoroutine;
     Coroutine selectedCoroutine;
-    int mapUnlocked;
     DataSaveMap dataSaveMap;
     protected override void Awake()
     {
