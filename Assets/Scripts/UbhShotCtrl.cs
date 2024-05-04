@@ -101,7 +101,6 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
 
     protected virtual void Start()
     {
-        
         if (atkParternId < 0)
         {
             allowShot = true;
@@ -133,7 +132,7 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
     protected virtual void OnDisable()
     {
         // Debug.Log($"Wave Shot {gameObject.name} OnDisable");
-        
+
         foreach (var shot in _ShotList)
         {
             shot._ShotObj.OnBulletReady -= OnBulletReadyForShot;
@@ -141,7 +140,6 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
 
         _Shooting = false;
         StopShotRoutine();
-
     }
 
     protected virtual void OnDestroy()
@@ -154,7 +152,6 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
 
         _Shooting = false;
         StopShotRoutine();
-
     }
 
     private void OnWaveEnd(IMessage rmessage)
@@ -174,7 +171,7 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
     /// </summary>
     public void DoShot()
     {
-        if(!gameObject.activeInHierarchy)return;
+        if (!gameObject.activeInHierarchy) return;
         StartCoroutine(ShotCoroutine());
     }
 
@@ -183,7 +180,7 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
     {
         if (_Shooting) return;
 
-        if(!gameObject.activeInHierarchy) return;
+        if (!gameObject.activeInHierarchy) return;
         _Shooting = true;
         StartCoroutine(ShotCoroutine(() => { _Shooting = false; }));
     }
@@ -204,24 +201,26 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
     float timeWaitAtEnd = 0f;
     private bool applyCooldownAtEnd;
     private float bonusAtkSpeed;
+
     private void CalculateAttackSpd()
     {
         bonusAtkSpeed = GetOwner().GetStatValue(statSpeedDepend);
-        var fullCooldown = CalculateFullCooldown() ;
+        var fullCooldown = CalculateFullCooldown();
         var timePerformShot = CalculateTimeFullShot();
-        timeWaitAtEnd = fullCooldown - timePerformShot; 
-        fullCooldown = fullCooldown - fullCooldown * bonusAtkSpeed; 
-        bool applyCooldownAtEnd = statAffectAtEnd && fullCooldown > timePerformShot && !_AtRandom;
+        timeWaitAtEnd = fullCooldown - timePerformShot;
+        fullCooldown = fullCooldown - fullCooldown * bonusAtkSpeed;
+        applyCooldownAtEnd = statAffectAtEnd && fullCooldown > timePerformShot && !_AtRandom;
         if (applyCooldownAtEnd) //recalculate timeWaitAtEnd with affect stats
         {
             timeWaitAtEnd = fullCooldown - timePerformShot;
         }
+
         if (!applyCooldownAtEnd && statAffectAtEnd)
         {
             Debug.Log($"Cant Apply Cooldown At End {gameObject.name}");
         }
-        
     }
+
     protected virtual IEnumerator ShotCoroutine(UnityAction onDoneShot = null)
     {
         if (owner == null)
@@ -276,7 +275,6 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
         }
         else
         {
-
             float time = Time.time;
             timeWaitAtEnd = 0f;
             applyCooldownAtEnd = false;
@@ -284,12 +282,12 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
             List<ShotInfo> tmpShotInfoList = new List<ShotInfo>(_ShotList);
             int nowIndex = 0;
             CalculateAttackSpd();
-            
-            
-            
+
 
             float timeWaitAfterShot = 0f;
             bool _lastShot = false;
+            float waitAtEndShot = 0f;
+            waitAtEndShot = timeWaitAtEnd;
             while (true)
             {
                 timeWaitAfterShot = 0f;
@@ -301,7 +299,11 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
                 if (!tmpShotInfoList[nowIndex].isEnable && !tmpShotInfoList[nowIndex].contributeTimeShot &&
                     tmpShotInfoList[nowIndex].contributeTimeTotal)
                 {
-                    timeWaitAtEnd +=  applyCooldownAtEnd ? 0 : tmpShotInfoList[nowIndex]._AfterDelay; //if apply cooldown at end, time already added to timeWaitAtEnd
+                    waitAtEndShot +=
+                        applyCooldownAtEnd
+                            ? 0
+                            : tmpShotInfoList[nowIndex]
+                                ._AfterDelay; //if apply cooldown at end, time already added to timeWaitAtEnd
                 }
 
                 if (tmpShotInfoList[nowIndex]._ShotObj != null && tmpShotInfoList[nowIndex].isEnable)
@@ -338,8 +340,10 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
                     // 	Debug.Log($"bonusAtkSpeed {bonusAtkSpeed}");
                     //             }
                     timeWaitAfterShot = tmpShotInfoList[nowIndex]._AfterDelay -
-                                  (applyCooldownAtEnd? 0 : (tmpShotInfoList[nowIndex]._AfterDelay * bonusAtkSpeed)); //if apply cooldown at end then only delay origin time
-                    
+                                        (applyCooldownAtEnd
+                                            ? 0
+                                            : (tmpShotInfoList[nowIndex]._AfterDelay *
+                                               bonusAtkSpeed)); //if apply cooldown at end then only delay origin time
                 }
 
                 if (_AtRandom)
@@ -348,11 +352,13 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
                     if (tmpShotInfoList.Count <= 0)
                     {
                         _lastShot = true;
-                        if (timeWaitAtEnd > 0f)
+                        if (waitAtEndShot > 0f)
                         {
                             yield return
-                                new WaitForSeconds(timeWaitAtEnd - timeWaitAtEnd * bonusAtkSpeed); //wait for full time
+                                new WaitForSeconds(waitAtEndShot - waitAtEndShot * bonusAtkSpeed); //wait for full time
+                            waitAtEndShot = timeWaitAtEnd; //reset time after wait
                         }
+
                         if (!_Loop)
                         {
                             break;
@@ -366,13 +372,15 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
                     if (tmpShotInfoList.Count - 1 <= nowIndex)
                     {
                         _lastShot = true;
-                        if (timeWaitAtEnd > 0f)
+                        if (waitAtEndShot > 0f)
                         {
                             yield return
-                                new WaitForSeconds(timeWaitAtEnd - 
-                                (applyCooldownAtEnd? 0 : (timeWaitAtEnd * bonusAtkSpeed))
-                                                   ); //wait for full time
+                                new WaitForSeconds(waitAtEndShot -
+                                                   (applyCooldownAtEnd ? 0 : (waitAtEndShot * bonusAtkSpeed))
+                                ); //wait for full time
+                            waitAtEndShot = timeWaitAtEnd; //reset time after wait
                         }
+
                         if (!_Loop)
                         {
                             allowShot = false;
@@ -382,7 +390,8 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
 
                     nowIndex = (int)Mathf.Repeat((float)nowIndex + 1f, tmpShotInfoList.Count);
                 }
-                if (0f < timeWaitAfterShot && !_lastShot) 
+
+                if (0f < timeWaitAfterShot && !_lastShot)
                 {
                     yield return StartCoroutine(UbhUtil.WaitForSeconds(timeWaitAfterShot));
                     if (muzzleVfx != null)
@@ -391,7 +400,7 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
                     }
                 }
 
-                if (_lastShot && _Loop && CalculateFullCooldown() <= 0 )
+                if (_lastShot && _Loop && CalculateFullCooldown() <= 0)
                 {
                     Debug.LogError($"Zero time wait shot ctrl");
                     yield return new WaitForFixedUpdate();
@@ -412,13 +421,13 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
     public float CalculateTimeFullShot()
     {
         float time = 0;
-        
-        for (int i = 0; i < (_ShotList.Count-1); i++) //exclude last shot
+
+        for (int i = 0; i < (_ShotList.Count - 1); i++) //exclude last shot
         {
             var s = _ShotList[i];
             if (s.isEnable || s.contributeTimeShot)
             {
-                time += s._AfterDelay;  
+                time += s._AfterDelay;
             }
         }
 
@@ -432,7 +441,7 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
         {
             if (s.isEnable || s.contributeTimeShot || s.contributeTimeTotal)
             {
-                time += s._AfterDelay;  
+                time += s._AfterDelay;
             }
         }
 
@@ -488,6 +497,7 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
                 s._ShotObj.StopShot();
             }
         }
+
         _Shooting = false;
     }
 
@@ -534,6 +544,7 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
             {
                 owner.OnStatChanged -= OnStatChanged;
             }
+
             owner = characterStatComponent;
             OnNewOwner();
         }
@@ -545,6 +556,7 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
         {
             owner.OnStatChanged += OnStatChanged;
         }
+
         UpdateOwnerSubShot();
     }
 
