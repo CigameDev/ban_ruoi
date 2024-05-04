@@ -628,7 +628,7 @@ MonoBehaviour:
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 0
-  m_FillAmount: 0
+  m_FillAmount: 0.58
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
@@ -1198,6 +1198,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   statSettings: {fileID: 0}
   raiseEndLife: 0
+  id: 
   alignment:
     unityObjectReference: {fileID: 0}
 --- !u!1 &4883261079010535200
@@ -1801,7 +1802,8 @@ MonoBehaviour:
   txtFps: {fileID: 7274599033940093191}
   txtClock: {fileID: 6331289296615202169}
   waveText: {fileID: 4591439135913613170}
-  cheatButton: {fileID: 9082450743007284034}
+  cheatButton: {fileID: 6984517712562499579}
+  pauseButton: {fileID: 4829043330236012768}
   eventPlaneLevelUp: {fileID: 11400000, guid: 723bdde2c114e76429ea32e0becb34a7, type: 2}
   txtGold: {fileID: 8045197688845018752}
   updateInterval: 0.5
@@ -2980,7 +2982,7 @@ GameObject:
   - component: {fileID: 5308768744904187809}
   - component: {fileID: 5308768744803524210}
   - component: {fileID: 5308768742991585066}
-  - component: {fileID: 5308768742991585077}
+  - component: {fileID: 4829043330236012768}
   m_Layer: 5
   m_Name: PauseButton
   m_TagString: 
@@ -3046,7 +3048,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &5308768742991585077
+--- !u!114 &4829043330236012768
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -3055,7 +3057,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 5308768713212026521}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 266537010df2f7d42a0c51583f328c0e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
@@ -3089,19 +3091,8 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 5308768742991585066}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: OnPauseGame
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
+  betterTransitions: []
 --- !u!1 &5308768713212026523
 GameObject:
   m_ObjectHideFlags: 0
@@ -3826,7 +3817,7 @@ GameObject:
   - component: {fileID: 5145270412842659196}
   - component: {fileID: 8838264295659025906}
   - component: {fileID: 5132661717016043189}
-  - component: {fileID: 9082450743007284034}
+  - component: {fileID: 6984517712562499579}
   m_Layer: 5
   m_Name: CheatButton
   m_TagString: Untagged
@@ -3893,7 +3884,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &9082450743007284034
+--- !u!114 &6984517712562499579
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -3902,7 +3893,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 7254203859484114676}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 266537010df2f7d42a0c51583f328c0e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
@@ -3937,6 +3928,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+  betterTransitions: []
 --- !u!1 &7389918982384464426
 GameObject:
   m_ObjectHideFlags: 0

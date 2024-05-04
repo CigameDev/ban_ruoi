@@ -224,7 +224,12 @@ public class UIManager : MonoBehaviour
 			pauseSettingPanel.ShowPopup();
 		//});
 	}
-
+	public void ShowPauseSettingPanel()
+	{
+        player.GetComponent<ShakeCamera>().Shake(0.1f, -1f);
+        pauseSettingPanel.ShowPopup();
+		playPanel.SetActive(false);
+    }
 	public void OnResumeGame()
 	{
 		Time.timeScale = 1f;
