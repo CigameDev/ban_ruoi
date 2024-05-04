@@ -156,6 +156,7 @@ GameObject:
   - component: {fileID: 6652254318022434274}
   - component: {fileID: 5055508851226847862}
   - component: {fileID: 5231521667849588455}
+  - component: {fileID: 7449718218819096462}
   m_Layer: 0
   m_Name: TweenAppear
   m_TagString: Untagged
@@ -195,7 +196,7 @@ MonoBehaviour:
   _foldoutControl: 1
   _foldoutEvents: 1
   _duration: 0.25
-  timeMode: 1
+  timeMode: 0
   wrapMode: 0
   arrivedAction: 3
   sampleOnAwake: 0
@@ -218,6 +219,18 @@ MonoBehaviour:
       - m_Target: {fileID: 5918242594583245463}
         m_TargetAssemblyTypeName: UbhShotCtrl, Assembly-CSharp
         m_MethodName: StartShotRoutine
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: MoreMountains.Feedbacks.MMF_Player, MoreMountains.Feedbacks
+        m_MethodName: PlayFeedbacks
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -321,6 +334,46 @@ MonoBehaviour:
   localTweenHide: {fileID: 0}
   RegisterOnBack: 0
   indexLayer: 0
+--- !u!114 &7449718218819096462
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 280896443385445383}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63044a56fda29a64baaf7302c178104f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  idDebug: 
+  eventOnAwake:
+    m_PersistentCalls:
+      m_Calls: []
+  eventOnStart:
+    m_PersistentCalls:
+      m_Calls: []
+  eventOnDestroy:
+    m_PersistentCalls:
+      m_Calls: []
+  eventOnEnable:
+    m_PersistentCalls:
+      m_Calls: []
+  eventOnDisable:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 5231521667849588455}
+        m_TargetAssemblyTypeName: EazyEngine.UI.UIElement, Assembly-CSharp
+        m_MethodName: close
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
 --- !u!1 &656802956160620085
 GameObject:
   m_ObjectHideFlags: 0
@@ -1057,7 +1110,7 @@ MonoBehaviour:
   stateMachine: {fileID: 0}
   muzzleVfx: {fileID: 0}
   muzzleSpawnPos: {fileID: 0}
-  isTest: 0
+  isTest: 1
   gizmoDirection: 0
   references:
     version: 2
@@ -2048,6 +2101,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   statSettings: {fileID: 0}
   raiseEndLife: 0
+  id: 
   alignment:
     unityObjectReference: {fileID: 0}
   statModifiers:

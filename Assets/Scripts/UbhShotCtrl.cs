@@ -133,6 +133,7 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
     protected virtual void OnDisable()
     {
         // Debug.Log($"Wave Shot {gameObject.name} OnDisable");
+        
         foreach (var shot in _ShotList)
         {
             shot._ShotObj.OnBulletReady -= OnBulletReadyForShot;
@@ -182,8 +183,8 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
     {
         if (_Shooting) return;
 
+        if(!gameObject.activeInHierarchy) return;
         _Shooting = true;
-        if(!gameObject.activeInHierarchy)return;
         StartCoroutine(ShotCoroutine(() => { _Shooting = false; }));
     }
 
@@ -200,13 +201,29 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
 
     public bool isTest;
 
+    float timeWaitAtEnd = 0f;
+    private bool applyCooldownAtEnd;
+    private float bonusAtkSpeed;
+    private void CalculateAttackSpd()
+    {
+        bonusAtkSpeed = GetOwner().GetStatValue(statSpeedDepend);
+        var fullCooldown = CalculateFullCooldown() ;
+        var timePerformShot = CalculateTimeFullShot();
+        timeWaitAtEnd = fullCooldown - timePerformShot; 
+        fullCooldown = fullCooldown - fullCooldown * bonusAtkSpeed; 
+        bool applyCooldownAtEnd = statAffectAtEnd && fullCooldown > timePerformShot && !_AtRandom;
+        if (applyCooldownAtEnd) //recalculate timeWaitAtEnd with affect stats
+        {
+            timeWaitAtEnd = fullCooldown - timePerformShot;
+        }
+        if (!applyCooldownAtEnd && statAffectAtEnd)
+        {
+            Debug.Log($"Cant Apply Cooldown At End {gameObject.name}");
+        }
+        
+    }
     protected virtual IEnumerator ShotCoroutine(UnityAction onDoneShot = null)
     {
-        if (isTest)
-        {
-            //Debug.Log($"Shot Ctrl {GetInstanceID()} Perform Shot Call");
-        }
-
         if (owner == null)
         {
             SetOwner(UbhUtil.FindInParents<CharacterStatComponent>(gameObject));
@@ -261,26 +278,15 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
         {
 
             float time = Time.time;
-            float timeWaitAtEnd = 0f;
+            timeWaitAtEnd = 0f;
+            applyCooldownAtEnd = false;
             var supplyTarget = findTargetShot?.GetLockOn(transform, true);
             List<ShotInfo> tmpShotInfoList = new List<ShotInfo>(_ShotList);
             int nowIndex = 0;
-            var bonusAtkSpeed = GetOwner().GetStatValue(statSpeedDepend);
-            var fullCooldown = CalculateFullCooldown() ;
-            var timePerformShot = CalculateTimeFullShot();
+            CalculateAttackSpd();
             
-            timeWaitAtEnd = fullCooldown - timePerformShot; 
             
-            fullCooldown = fullCooldown - fullCooldown * bonusAtkSpeed; 
-            bool applyCooldownAtEnd = statAffectAtEnd && fullCooldown > timePerformShot && !_AtRandom;
-            if (applyCooldownAtEnd) //recalculate timeWaitAtEnd with affect stats
-            {
-                timeWaitAtEnd = fullCooldown - timePerformShot;
-            }
-            if (!applyCooldownAtEnd && statAffectAtEnd)
-            {
-                Debug.Log($"Cant Apply Cooldown At End {gameObject.name}");
-            }
+            
 
             float timeWaitAfterShot = 0f;
             bool _lastShot = false;
@@ -546,8 +552,7 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
     {
         if (statChanged == statSpeedDepend)
         {
-            StopShotRoutine();
-            StartShotRoutine();
+            CalculateAttackSpd();
         }
     }
 
