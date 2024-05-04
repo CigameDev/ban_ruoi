@@ -12,11 +12,32 @@ public class DamageFreezeBehaviour : MonoBehaviour, IDamageEffectBehaviour
 
     public GameObject prefabUnfozen;
     public GameObject vfxUnfrozen;
+    private EffectDamageOverTime _effectDamageOverTime;
+    private CharacterStatComponent _source;
+    private CharacterStatComponent _target;
 
+    private Coroutine _ieFreeze;
     public void ResetCD(EffectDamageOverTime effect, CharacterStatComponent source, CharacterStatComponent target)
     {
-        StopCoroutine(DamageOverTime(effect, source, target));
-        StartCoroutine(DamageOverTime(effect, source, target));
+        if (_ieFreeze != null)
+        {
+            StopCoroutine(_ieFreeze);
+            _ieFreeze = null;
+        }
+        _effectDamageOverTime = effect;
+        _source = source;
+        _target = target;
+        _ieFreeze = StartCoroutine(DamageOverTime(effect, source, target));
+    }
+
+    public void StopBehavior()
+    {
+        if (_ieFreeze != null)
+        {
+            StopCoroutine(_ieFreeze);
+            _ieFreeze = null;
+        }
+        DisableVfx(_target);
     }
 
     private IEnumerator DamageOverTime(EffectDamageOverTime effect, CharacterStatComponent source, CharacterStatComponent target)
@@ -32,14 +53,14 @@ public class DamageFreezeBehaviour : MonoBehaviour, IDamageEffectBehaviour
         curCD = 0;
         while (curCD < effect.duration)
         {
-            
-            Debug.Log($"{dmgAmount} {curCD}");
+            // Debug.Log($"{dmgAmount} {curCD}");
             yield return new WaitForSeconds(1f);
             curCD += 1;
         }
         InvokeActionUnFrozen(source, target);
         healthManager.TakeDamage(dmgAmount, transform.position, source.alignmentProvider, dmgResult);
         DisableVfx(target);
+        _ieFreeze = null;
     }
 
     private void ApplyVfx(CharacterStatComponent target)

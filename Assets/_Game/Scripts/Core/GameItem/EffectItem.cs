@@ -99,6 +99,7 @@ namespace SpaceShip.Core
 
         public virtual void OnDisabled()
         {
+            StopBehavior();
         }
 
         public virtual void StopBehavior()
@@ -175,6 +176,12 @@ namespace SpaceShip.Core
                 damageEffectBehaviour = obj.GetComponent<IDamageEffectBehaviour>();
                 damageEffectBehaviour.ResetCD(this, source, target);
             }
+        }
+
+        public override void StopBehavior()
+        {
+            damageEffectBehaviour.StopBehavior();
+            base.StopBehavior();
         }
     }
 
