@@ -54,15 +54,17 @@ public class HomeView : MonoBehaviour
         dataSaveMap = DataManager.Instance.map;
 
         allMap = MapManager.Instance.NumberMap;
-        //if (GameDatabase.Instance.cheatSO.isOpenAllMap)
-        //{
-        //    mapUnlocked = allMap + 1;
-        //}
-        //else
-        //{
-        //    mapUnlocked = dataSaveMap.mapUnlocked;
-        //}
-        mapUnlocked = dataSaveMap.mapUnlocked;
+        if (GameDatabase.Instance.cheatSO.isOpenAllMap)
+        {
+            mapUnlocked = allMap + 1;
+            dataSaveMap.mapUnlocked = mapUnlocked;
+            DataManager.Instance.SaveData();
+        }
+        else
+        {
+            mapUnlocked = dataSaveMap.mapUnlocked;
+        }
+        //mapUnlocked = dataSaveMap.mapUnlocked;
         Debug.Log(mapUnlocked + "mapunlocked");
 
         currentMap = mapUnlocked > allMap ? allMap : mapUnlocked;
