@@ -31,6 +31,7 @@ public class GenTrapEnemy : MonoBehaviour
 
     private float waveHpMul;
     private float waveDamageMul;
+    private Coroutine coroutineGenTrap;
     private void Awake()
     {
         Instance = this;
@@ -109,11 +110,11 @@ public class GenTrapEnemy : MonoBehaviour
         yield return new WaitForSeconds(firstTrap.delay);
         var trapData = listTrap.enemies.Find(t => t.id == firstTrap.trap.id);
         var trap = trapData.prefab;
-        
-        for (int i =0; i < firstTrap.numberOfTraps; i++)
+        var trapCount = 0;
+        while (trapCount < firstTrap.numberOfTraps)
         {
             yield return new WaitForSeconds(firstTrap.spawnInterval);
-            var newTrap = trap.Spawn(objectPool, listPosTrap[i]);
+            var newTrap = trap.Spawn(objectPool, listPosTrap[trapCount]);
             yield return new WaitForEndOfFrame();
             if (newTrap.TryGetComponent(out TrapBase trapComp))
             {
@@ -124,6 +125,7 @@ public class GenTrapEnemy : MonoBehaviour
                 trapComp.enemyData = trapData;
                 GenEnemy.Instance.AddToListEnemy(trapComp);
             }
+            trapCount++;
         }
     }    
 
@@ -147,8 +149,8 @@ public class GenTrapEnemy : MonoBehaviour
             }
             listPosTrap.Add(point);
         }
-        
-        StartCoroutine(GenTrap());
+        coroutineGenTrap = StartCoroutine(GenTrap());
+        //StartCoroutine(GenTrap());
     }
 
     private Vector2 GetPositionOnScreen(int index)
@@ -164,5 +166,16 @@ public class GenTrapEnemy : MonoBehaviour
         var cellWidth = width / numberOfPosition;
         var pos = new Vector2(-width/2 + (index * cellWidth + cellWidth/2), cameraPos.y + screenSize.y + 1f);
         return pos;
+    }
+
+    public void NextTrapWave()
+    {
+        StopCoroutine(coroutineGenTrap);
+        var firstTrap = _trapsInWave[0];
+        firstTrap.numberOfTraps = 0;
+
+        countTrapDestroy = 0;
+        countSpawnTrap = 1;
+        CheckEndWaveTrap();
     }
 }

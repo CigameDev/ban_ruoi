@@ -72,8 +72,9 @@ public class GenEnemy : MonoBehaviour
 	private float minionHp;
 
 	private int allowCallReinforcement;
-
-	public static GenEnemy Instance
+	private Coroutine coroutineSetupEnemyPreview;
+	private bool isTriggerNextWave;
+    public static GenEnemy Instance
 	{
 		get;
 		private set;
@@ -246,7 +247,10 @@ public class GenEnemy : MonoBehaviour
 					});
 				}
 				minionHp = 0;
-				if(!path.isMinions) StartCoroutine(SetupEnemyPreview(path));
+				if (!path.isMinions)
+				{
+					coroutineSetupEnemyPreview = StartCoroutine(SetupEnemyPreview(path));
+				}
 			}
             if (genTrap != null)
             {
@@ -342,7 +346,11 @@ public class GenEnemy : MonoBehaviour
 			allowAtk = 1;
 			StartCoroutine(StartAttack());
 		}
-		
+		if (isTriggerNextWave)
+		{
+			isTriggerNextWave = false;
+            yield break;
+		}
 		yield return new WaitUntil(() => transform.parent.GetComponentInChildren<EnemyController>() == null);
 		level++;
 		if (waveCount >= _listWavesInMap.Count) waveCount = 0;
@@ -356,7 +364,8 @@ public class GenEnemy : MonoBehaviour
 
 	private IEnumerator SetupEnemyPreview(PathInWave path)
 	{
-		Vector3 pointWarning = LowestPositionsSpawnEnemy(path);
+		isTriggerNextWave = false;
+        Vector3 pointWarning = LowestPositionsSpawnEnemy(path);
 		float delay = path.delayTime > 0 ? path.delayTime : 1f;
 		if(pointWarning.y <= GameConst.Y_MAX_SHOW_WARNINGWAVE)
 		{
@@ -508,22 +517,19 @@ public class GenEnemy : MonoBehaviour
 	}
 	public void NextWave()
 	{
-		//GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.WaveEnd); //wave end should raise when level has not changed yet
-		//level++;
-		//UpdateWaveCount();
-		//ClearListPath();
-		//DestroyAllEnemy();
-		//listEnemies.Clear();
-		//dieEnemyPositions.Clear();
-		//StopCoroutine(StartAttack());
-		////StopCoroutine(StartCallReinforcement(path.index));
-		//StopCoroutine(IdleSlowMoving());
-		////MessageDispatcher.SendMessage(this, EventsMessages.SHOW_EXP_SLIDER, true, 0f);
+		//isTriggerNextWave = true;
 
-		////MessageDispatcher.SendMessage(this, EventsMessages.PLAY_WAVE_END, level, 1f);
-		
+       // StopCoroutine(coroutineSetupEnemyPreview);
+
 		_reinforcement = 0;
 		DestroyAllEnemy();
+		if (waveData.isTrap && genTrap != null)
+		{
+			genTrap.NextTrapWave();
+        }
+		/*MessageDispatcher.SendMessage(this, EventsMessages.SHOW_EXP_SLIDER, true, 0f);
+
+		MessageDispatcher.SendMessage(this, EventsMessages.PLAY_WAVE_END, level, 1f);*/
 	}
 	public void ClearListPath()
 	{
@@ -824,9 +830,9 @@ public class GenEnemy : MonoBehaviour
 		{
 			var path = paths[i];
 			if (!path.isMinions) continue;
-			StartCoroutine(SetupEnemyPreview(path));
-		}
-		StopCoroutine(StartAttack());
+            coroutineSetupEnemyPreview = StartCoroutine(SetupEnemyPreview(path));
+        }
+        StopCoroutine(StartAttack());
 		StartCoroutine(MinionAttack());
 	}
 

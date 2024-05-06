@@ -148,6 +148,7 @@ public class TrapBase : EnemyController, ICharacter, IDamager
         if (c.CompareTag("OutZone"))
         {
             RecycleTrap(healthManager);
+            Debug.Log("Trap outzone");
         }
     }
 
