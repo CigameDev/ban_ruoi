@@ -506,7 +506,25 @@ public class GenEnemy : MonoBehaviour
             MessageDispatcher.SendMessage(this, EventsMessages.PLAY_WAVE_END, level, 1f);
 		}
 	}
+	public void NextWave()
+	{
+		//GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.WaveEnd); //wave end should raise when level has not changed yet
+		//level++;
+		//UpdateWaveCount();
+		//ClearListPath();
+		//DestroyAllEnemy();
+		//listEnemies.Clear();
+		//dieEnemyPositions.Clear();
+		//StopCoroutine(StartAttack());
+		////StopCoroutine(StartCallReinforcement(path.index));
+		//StopCoroutine(IdleSlowMoving());
+		////MessageDispatcher.SendMessage(this, EventsMessages.SHOW_EXP_SLIDER, true, 0f);
 
+		////MessageDispatcher.SendMessage(this, EventsMessages.PLAY_WAVE_END, level, 1f);
+		
+		_reinforcement = 0;
+		DestroyAllEnemy();
+	}
 	public void ClearListPath()
 	{
 		listPath.Clear();
@@ -839,7 +857,16 @@ public class GenEnemy : MonoBehaviour
 			}
 		}
 	}
-
+	public void DestroyAllEnemy()
+	{
+        for (var i = listEnemies.Count - 1; i >= 0; i--)
+        {
+            var enemy = listEnemies[i];
+            enemy.healthManager.configuration.SetHealth(0);
+            enemy.EnemyDie(enemy.healthManager);
+        }
+		listEnemies.Clear();
+    }	
 	private IEnumerator MinionAttack() {
 		while (listEnemies.Count > 0)
 		{
