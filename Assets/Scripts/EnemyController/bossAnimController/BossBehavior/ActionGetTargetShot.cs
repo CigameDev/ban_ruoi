@@ -16,6 +16,7 @@ public class ActionGetTargetEdge : Action
 
     public SharedVector2 targetPos;
     public float radiusPos;
+    private int shotCount = 0;
 
     public override void OnAwake()
     {
@@ -58,7 +59,7 @@ public class ActionGetTargetEdge : Action
         }
 
         targetPos.SetValue((Vector2)aimPos);
-
+        shotCount++;
         finishRotate = true;
         return;
     }
@@ -74,7 +75,7 @@ public class ActionGetTargetEdge : Action
         var maxY = Mathf.Min(dimHeightHalf, playerPos.y + radiusPos);
         // Debug.DrawLine(new Vector2(minX, minY), new Vector2(maxX, maxY), Color.cyan, 10f);
         var posX = minX;
-        if (Random.Range(0, 2) == 0)
+        if (shotCount%2 == 1)
         {
             posX = maxX;
         }
