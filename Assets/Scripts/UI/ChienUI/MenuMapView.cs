@@ -46,7 +46,6 @@ public class MenuMapView : PopupBase
     List<MapData> listMapData = new List<MapData>();
     Coroutine centeredCoroutine;
     Coroutine selectedCoroutine;
-    int mapUnlocked;
     DataSaveMap dataSaveMap;
     protected override void Awake()
     {
@@ -138,6 +137,7 @@ public class MenuMapView : PopupBase
 
     private void OnPanelCentered(int arg0, int arg1)
     {
+        //so thu tu arg0 => map arg0 +1
         isCentered = true;
         idPanelCentered = arg0;
         Debug.Log(idPanelCentered + "Centered");

@@ -5,6 +5,7 @@ using CogentWhir.Participle.Utilities;
 using EazyEngine.Core;
 using MoreMountains.Feedbacks;
 using Sirenix.OdinInspector;
+using SpaceShip.Core;
 using Spine;
 using Spine.Unity;
 using Spine.Unity.Examples;
@@ -298,6 +299,23 @@ namespace SpaceShip.Utils
         protected override void CustomPlayFeedback(Vector3 position, float feedbacksIntensity = 1)
         {
             objectTransform.SetEulerAnglesZ(UnityEngine.Random.Range(min, max));
+        }
+    }
+
+    [FeedbackPath("Archer/MMF_RotationFollowTarget")]
+    [System.Serializable]
+    public class MMF_RotationFollowTarget : MMF_Feedback
+    {
+        [MMFInspectorGroup("Info", true, 16)] public float min;
+        public float max;
+        public Transform objectTransform;
+        public string targetTag;
+
+        protected override void CustomPlayFeedback(Vector3 position, float feedbacksIntensity = 1)
+        {
+            var target = GameObject.FindGameObjectWithTag(targetTag);
+            float angleFromTwoPosition = UbhUtil.GetAngleFromTwoPosition(objectTransform, target.transform, UbhUtil.AXIS.X_AND_Y);
+            objectTransform.SetEulerAnglesZ(angleFromTwoPosition);
         }
     }
 }

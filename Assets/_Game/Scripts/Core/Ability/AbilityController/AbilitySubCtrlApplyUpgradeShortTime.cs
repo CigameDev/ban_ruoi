@@ -27,13 +27,11 @@ namespace SpaceShip.Core
 
 		protected override void OnActive()
 		{
-			Debug.Log("short time OnActive");
 			_crApplyUpgrade = _abilityShooterRuntime.StartCoroutine(IEApplyUpgrade());
 		}
 
 		protected override void OnDeActive()
 		{
-			Debug.Log("short time OnDeActive");
 			ApplyDowngrade();
 			if (_crApplyUpgrade != null)
 			{
@@ -48,11 +46,11 @@ namespace SpaceShip.Core
 			yield return new WaitForSeconds(delayApply);
 			while (true)
 			{
-				toggleSpdUp.Value = true;
 				ApplyUpgrade();
+				toggleSpdUp.Value = true;
 				yield return new WaitForSeconds(timeApply);
-				toggleSpdUp.Value = false;
 				ApplyDowngrade();
+				toggleSpdUp.Value = false;
 				yield return new WaitForSeconds(cooldownApply);
 			}
 		}

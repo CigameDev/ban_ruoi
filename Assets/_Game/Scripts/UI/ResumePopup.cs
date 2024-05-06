@@ -57,9 +57,7 @@ namespace SpaceShip.UI
                     ability.abilityEffect = templateAbi.abilityEffect;
                 }
             }
-            //MapManager.Instance.SetCurMap(playerDataVariable.Value.saveLevelData.mapId);
             homeView?.SetMapPlay(dataMap.mapCurrent);
-
             GameServiceManager.Instance.isResumeGame = true;
             
             eventCommandPlayGame?.Raise();
@@ -68,7 +66,9 @@ namespace SpaceShip.UI
         public void OnCancelContinue()
         {
             MMEventManager.TriggerEvent(new ResumePopupSelectEvent());
-            dataMap.mapCurrent = dataMap.mapUnlocked;
+            int mapUnlocked = dataMap.mapUnlocked;
+            int allMap = MapManager.Instance.NumberMap;
+            dataMap.mapCurrent = mapUnlocked > allMap ? allMap : mapUnlocked;//mapunlocked co the lon hon allmap
             playerDataVariable.ClearSaveGame();
             uIElement.close();
         }
@@ -79,7 +79,7 @@ namespace SpaceShip.UI
 
         private void OnDisable()
         {
-            
+            DataManager.Instance.SaveData();
         }
     }
 

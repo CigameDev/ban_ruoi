@@ -93,7 +93,7 @@ public class CardPanel : PopupBase
 
     private void Start()
     {
-        btnReRoll.onClick.AddListener(OnReRoll);
+        btnReRoll.onClick.AddListener(OnClickReRoll);
         btnShowListAbilities.onClick.AddListener(OnShowListAbilities);
         toolTipBg.onClick.AddListener(OnToolTipClick);
         listBg.onClick.AddListener(OnToolTipClick);
@@ -112,7 +112,7 @@ public class CardPanel : PopupBase
 
     private void OnDestroy()
     {
-        btnReRoll.onClick.RemoveListener(OnReRoll);
+        btnReRoll.onClick.RemoveListener(OnClickReRoll);
         btnShowListAbilities.onClick.RemoveListener(OnShowListAbilities);
         toolTipBg.onClick.RemoveListener(OnToolTipClick);
         listBg.onClick.RemoveListener(OnToolTipClick);
@@ -268,6 +268,8 @@ public class CardPanel : PopupBase
             {
                 if (i == 2)
                 {
+                    //hoi mau va nhan vang khong can showReroll
+                    ShowRerollBtn(false);
                     cardItems[2].gameObject.SetActive(false);
                     continue;
                 }
@@ -438,10 +440,18 @@ public class CardPanel : PopupBase
     {
         Manager.Instance.ReRoll();
         StartCoroutine(GetAbilities());
-        //GetThreeAbilities();
-
-
     }
+    private void OnClickReRoll()
+    {
+        //neu khong co ads thuong luon 
+        //neu co ads xem het ads nhan thuong
+        ReceiRewardReRoll();
+    }    
+    private void ReceiRewardReRoll()
+    {
+        ShowRerollBtn(false);
+        OnReRoll();
+    }    
 
     public void OnShowListAbilities()
     {
@@ -508,11 +518,11 @@ public class CardPanel : PopupBase
         GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.SelectingAbility);
         canvasGroup.alpha = 1f;
         canvasGroup.interactable = true;
-        if(numberAbilitySelect ==1 && Manager.Instance.IsSkipSecondABi)
+        if(numberAbilitySelect ==1 && GameDatabase.instance.cheatSO.isSkipSecondAbi)
         {
             OnClickContinueBtn();
         }    
-        else if(numberAbilitySelect == 2 && !Manager.Instance.IsSkipSecondABi)
+        else if(numberAbilitySelect == 2 && !GameDatabase.instance.cheatSO.isSkipSecondAbi)
         {
             OnClickContinueBtn();
         }

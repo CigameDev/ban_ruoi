@@ -11,6 +11,7 @@ using System;
 using System.Linq;
 using SpaceShip.SO_Data;
 using SpaceShip.UI;
+using SpaceShip.Core;
 
 [RequireComponent(typeof(CanvasGroup))]
 public class CardItem : MonoBehaviour
@@ -221,7 +222,7 @@ public class CardItem : MonoBehaviour
         imageTienHoa.SetActive(false);
         ShowImageSelect(true);
         VisualHaloSupreme(false);
-        if (Manager.Instance.IsSkipSecondABi)
+        if (GameDatabase.instance.cheatSO.isSkipSecondAbi)
         {
             cardPanel.HideAllButtonSelect();
         }
@@ -369,11 +370,11 @@ public class CardItem : MonoBehaviour
             selectCard = _item
         });
 
-        if (cardPanel.numberAbilitySelect == 1 && Manager.Instance.IsSkipSecondABi)
+        if (cardPanel.numberAbilitySelect == 1 && GameDatabase.instance.cheatSO.isSkipSecondAbi)
         {
             cardPanel.OnClickContinueBtn();
         }
-        else if (cardPanel.numberAbilitySelect == 2 && !Manager.Instance.IsSkipSecondABi)
+        else if (cardPanel.numberAbilitySelect == 2 && !GameDatabase.instance.cheatSO.isSkipSecondAbi)
         {
             cardPanel.OnClickContinueBtn();
         }

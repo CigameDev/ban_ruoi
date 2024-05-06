@@ -145,6 +145,19 @@ public class AbilityItem : BaseGameData, ICardData
     }
 
     #endregion
+
+    [Button]
+    private void TestClaimAbility()
+    {
+        if (this.abilityTag == AbilityTags.Shooter &&
+            Manager.Instance.GetSelectedAbilities().FirstOrDefault(x => x.id == id) != null)
+        {
+            return;
+        }
+        Manager.Instance.UpdateSelectedAbilities(this);
+        PlaneController.Instance.SetControllPlayer(false);
+        PlaneController.Instance.SetControllPlayer(true);
+    }
 }
 
 [System.Serializable]
