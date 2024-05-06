@@ -28,31 +28,9 @@ public class UIManager : MonoBehaviour
 
 	public GenEnemy genEnemy_Left;
 
-	public Image coundDownItem;
-
-	public Image countDownAim;
-
-	public Image countDownDantoa;
-
-	public Image countDownLaser;
-
-	public Image countDownShield;
-
-	public Image countDownMagnet;
-
 	public GameObject playPanel;
 
-	public GameObject completeLevel;
-
-	public GameObject healthObj;
-
-	public GameObject countDownItemObj;
-
-	public GameObject bgLevel;
-
 	private bool check = true;
-
-	public Button btnShowVideo;
 
 	public GameObject hpEnemy;
 
@@ -171,23 +149,11 @@ public class UIManager : MonoBehaviour
 		player.coin = 0;
 		player.OnStart();
 		genEnemy_Left.gameObject.SetActive(value: true);
-        if (PlayerPrefs.GetInt("Mode") == 0)
-		{
-			bgLevel.SetActive(value: false);
-		}
-		else
-		{
-			bgLevel.SetActive(value: false);
-		}
 		playPanel.SetActive(value: true);
 		Manager.Instance.isEndGame = false;
-		//mainPanel.SetActive(value: false);
-		//optionPanel.SetActive(value: false);
 		if (GameServiceManager.Instance.isResumeGame) Invoke(nameof(ApplyResumeData), 1f);
 		GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.StartPlay);
 	}
- 
-	
 
     public void OnStartGame()
 	{
@@ -224,7 +190,12 @@ public class UIManager : MonoBehaviour
 			pauseSettingPanel.ShowPopup();
 		//});
 	}
-
+	public void ShowPauseSettingPanel()
+	{
+        player.GetComponent<ShakeCamera>().Shake(0.1f, -1f);
+        pauseSettingPanel.ShowPopup();
+		playPanel.SetActive(false);
+    }
 	public void OnResumeGame()
 	{
 		Time.timeScale = 1f;
@@ -274,114 +245,11 @@ public class UIManager : MonoBehaviour
 		player.gameObject.SetActive(value: false);
 	}
 
-	public void OnCompleteLevel()
-	{
-		completeLevel.GetComponent<Animator>().SetBool("levelAnim", value: true);
-	}
 
-
-	public void RestartBtnPausePanel()
-	{
-		genEnemy_Left.gameObject.SetActive(value: false);
-		genEnemy_Left.level = 0;
-		DestroyGameObject();
-		completeLevel.GetComponent<Animator>().SetBool("levelAnim", value: false);
-		Time.timeScale = 1f;
-		OnRestartGame();
-	}
 
 	public void RestartBtnGameOverPanel()
 	{
 		OnRestartGame();
-	}
-
-	public void ActiveCountDownItem(float time)
-	{
-		countDownItemObj.SetActive(value: true);
-		coundDownItem.fillAmount = time;
-	}
-
-	public void ActiveCountDownAim(float time)
-	{
-		countDownAim.gameObject.SetActive(value: true);
-		countDownAim.fillAmount = time;
-	}
-
-	public void ActiveCountDownDantoa(float time)
-	{
-		countDownDantoa.gameObject.SetActive(value: true);
-		countDownDantoa.fillAmount = time;
-	}
-
-	public void ActiveCountDownLaser(float time)
-	{
-		countDownLaser.gameObject.SetActive(value: true);
-		countDownLaser.fillAmount = time;
-	}
-
-	public void ActiveCountDownShield(float time)
-	{
-		countDownShield.gameObject.SetActive(value: true);
-		countDownShield.fillAmount = time;
-	}
-
-	public void ActiveCountDownMagnet(float time)
-	{
-		countDownMagnet.gameObject.SetActive(value: true);
-		countDownMagnet.fillAmount = time;
-	}
-
-	public void DeactiveCountDownItem()
-	{
-		countDownItemObj.SetActive(value: false);
-		coundDownItem.fillAmount = 1f;
-	}
-
-	public void DeactiveCountDownAim()
-	{
-		countDownAim.gameObject.SetActive(value: false);
-		countDownAim.fillAmount = 1f;
-	}
-
-	public void DeactiveCountDownDantoa()
-	{
-		countDownDantoa.gameObject.SetActive(value: false);
-		countDownDantoa.fillAmount = 1f;
-	}
-
-	public void DeactiveCountDownLaser()
-	{
-		countDownLaser.gameObject.SetActive(value: false);
-		countDownLaser.fillAmount = 1f;
-	}
-
-	public void DeactiveCountDownShield()
-	{
-		countDownShield.gameObject.SetActive(value: false);
-		countDownShield.fillAmount = 1f;
-	}
-
-	public void DeactiveCountDownMagnet()
-	{
-		countDownMagnet.gameObject.SetActive(value: false);
-		countDownMagnet.fillAmount = 1f;
-	}
-
-	public void PressedButtonHomePausePanel()
-	{
-		player.gameObject.SetActive(value: false);
-		DestroyGameObject();
-		genEnemy_Left.gameObject.SetActive(value: false);
-		completeLevel.GetComponent<Animator>().SetBool("levelAnim", value: false);
-		MonoBehaviour.print("=> 11");
-		playPanel.SetActive(value: false);
-		Time.timeScale = 1f;
-		SceneManager.LoadScene("TitleScene");
-	}
-
-	public void PressedButtonBack()
-	{
-		PressedButtonHomePausePanel();
 	}
 
 	public void PressButtonRate()

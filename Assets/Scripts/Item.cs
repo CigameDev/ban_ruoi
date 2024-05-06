@@ -46,7 +46,6 @@ public class Item : MonoBehaviour
 			case 2:
 				PlaneController.Instance.isShieldCountDown = true;
 				PlaneController.Instance.ShieldstartTime = Time.time;
-				UIManager.Instance.ActiveCountDownShield(1f);
 				break;
 			case 3:
 				PlaneController.Instance.AddUpLvItem();
@@ -58,13 +57,11 @@ public class Item : MonoBehaviour
 				PlaneController.Instance.AddAimItem();
 				PlaneController.Instance.isAimCountDown = true;
 				PlaneController.Instance.AimstartTime = Time.time;
-				UIManager.Instance.ActiveCountDownAim(1f);
 				break;
 			case 6:
 				PlaneController.Instance.AddSpreadBulletItem();
 				PlaneController.Instance.isDantoaCountDown = true;
 				PlaneController.Instance.DantoastartTime = Time.time;
-				UIManager.Instance.ActiveCountDownDantoa(1f);
 				break;
 			case 7:
 				PlaneController.Instance.AddBoom();
@@ -73,12 +70,10 @@ public class Item : MonoBehaviour
 				PlaneController.Instance.isLaserCountDown = true;
 				PlaneController.Instance.LaserstartTime = Time.time;
 				PlaneController.Instance.AddLaser();
-				UIManager.Instance.ActiveCountDownLaser(1f);
 				break;
 			case 9:
 				PlaneController.Instance.isMagnetCountDown = true;
 				PlaneController.Instance.MagnetstartTime = Time.time;
-				UIManager.Instance.ActiveCountDownMagnet(1f);
 				break;
 			}
 			DestroyItem();

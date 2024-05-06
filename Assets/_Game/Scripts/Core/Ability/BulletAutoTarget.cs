@@ -14,9 +14,6 @@ namespace SpaceShip.Core
         public float delay;
         public float speed = 1f;
         
-        private void OnEnable()
-        {
-        }
 
         protected override void OnDisable()
         {

@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using SpaceShip.Core;
 using UnityEngine;
 
@@ -32,8 +30,9 @@ public class FrozenVFXScaler : MonoBehaviour
         parentRenderer = transform.parent.GetComponentInChildren<Renderer>();
         if (parentRenderer != null)
         {
+            transform.localScale = Vector3.one;
             float ratio = parentRenderer.bounds.size.y / OriginRenderSize;
-            transform.localScale = Vector3.one * ratio;
+            transform.localScale = transform.lossyScale * ratio;
             
             var area = transform.parent.GetComponent<IArea>();
             if (area != null)

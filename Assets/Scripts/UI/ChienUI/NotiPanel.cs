@@ -17,7 +17,7 @@ public class NotiPanel : MonoBehaviour
     }
     private NotiItem GetNotiItemFromPool()
     {
-        for(int i =0;i< notiItems.Count;i++)
+        for (int i = 0; i < notiItems.Count; i++)
         {
             if (notiItems[i].gameObject.activeInHierarchy == false)
             {
@@ -25,14 +25,14 @@ public class NotiPanel : MonoBehaviour
             }
         }
 
-        NotiItem noti = Instantiate(notiPrefab,transform).GetComponent<NotiItem>();
+        NotiItem noti = Instantiate(notiPrefab, transform).GetComponent<NotiItem>();
         noti.notiPanel = this;
         notiItems.Add(noti);
         return noti;
     }
     private void MoveUpNotiActives()
     {
-        for(int i =0;i< notiActives.Count;i++)
+        for (int i = 0; i < notiActives.Count; i++)
         {
             notiActives[i].MoveUp(93f * i);
         }
@@ -49,7 +49,7 @@ public class NotiPanel : MonoBehaviour
 
     public void RemoveNoti(NotiItem noti)
     {
-        if(notiActives.Contains(noti))
+        if (notiActives.Contains(noti))
         {
             notiActives.Remove(noti);
         }
