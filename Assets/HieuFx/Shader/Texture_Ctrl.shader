@@ -77,10 +77,12 @@ Shader "HieuFx/Texture_Ctrl"
                 #if _USENOISE_ON
                 float alpha = smoothstep(i.uv.z, i.uv.z + _Edge, col.a * noise.a);
                 #else
-                float alpha = col.a;
+                float alpha = smoothstep(i.uv.z, i.uv.z + _Edge, col.a);
                 #endif
 
-                return col * alpha;
+                col.a = alpha * i.color.a;
+
+                return col;
             }
             ENDCG
         }

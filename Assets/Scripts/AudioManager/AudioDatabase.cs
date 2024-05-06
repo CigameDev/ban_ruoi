@@ -25,6 +25,10 @@ namespace AudioManager
         [Range(0, 1)]
         public float volume = 1;
         public AudioElementInfos[] clips;
+        [FoldoutGroup("Advance Settings")][InfoBox("Minimum time before play next time",InfoMessageType.Info)]
+        public float cooldown = 0f;
+        [FoldoutGroup("Advance Settings")][InfoBox("Only use if Owner persistent",InfoMessageType.Info)]
+        public bool cacheOwner;
     }
     [System.Serializable]
     public class MusicGroupInfo 
