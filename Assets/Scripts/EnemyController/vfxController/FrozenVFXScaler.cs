@@ -7,12 +7,11 @@ public class FrozenVFXScaler : MonoBehaviour
     public Renderer selfRenderer;
 
     public float originRenderSize;
-    [Range(0f,1f)]
-    public float randomMinRadius = 0f;
-    [Range(0f,1f)]
-    public float randomMaxRadius = 0f;
+    [Range(0f, 1f)] public float randomMinRadius = 0f;
+    [Range(0f, 1f)] public float randomMaxRadius = 0f;
 
     public float OriginRenderSize => originRenderSize == 0 ? (selfRenderer?.bounds.size.y ?? 1f) : originRenderSize;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -33,11 +32,21 @@ public class FrozenVFXScaler : MonoBehaviour
             transform.localScale = Vector3.one;
             float ratio = parentRenderer.bounds.size.y / OriginRenderSize;
             transform.localScale = transform.lossyScale * ratio;
-            
+
             var area = transform.parent.GetComponent<IArea>();
             if (area != null)
             {
-                transform.position = area.GetCenter() + Quaternion.Euler(0f,0f,Random.Range(0f,360f)) * (Vector2.up * area.GetRadius() * Random.Range(randomMinRadius,randomMaxRadius));
+                var collider = area.GetCollider();
+                var targetPoint = transform.position;
+                int count = 0;
+                do
+                {
+                    targetPoint = area.GetCenter() + Quaternion.Euler(0f, 0f, Random.Range(0f, 360f)) *
+                        (Vector2.up * area.GetRadius() * Random.Range(randomMinRadius, randomMaxRadius));
+                    count++;
+                } while (!collider.OverlapPoint(targetPoint) && count < 100);
+
+                transform.position = targetPoint;
             }
         }
     }

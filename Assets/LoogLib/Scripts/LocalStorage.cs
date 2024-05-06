@@ -115,6 +115,7 @@ namespace LoogLib
                 skipSave = false;
                 return;
             }
+            Debug.Log($"Save Data {cf.dataVariable.name}");
             var cast = cf.dataVariable;
             ES3.Save(cf.key, cf.dataVariable.BaseValue);
         }
