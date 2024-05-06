@@ -814,6 +814,7 @@ MonoBehaviour:
   isDamageOverTime: 0
   dotDamageDelay: 0.5
   singleTarget: 0
+  singleTargetResetOnExit: 0
   useFrameDamage: 0
   numberFrameDamage: 3
   frameDamageWhenEnable: 1
@@ -1392,6 +1393,7 @@ MonoBehaviour:
   isDamageOverTime: 1
   dotDamageDelay: 0.5
   singleTarget: 0
+  singleTargetResetOnExit: 0
   useFrameDamage: 0
   numberFrameDamage: 3
   frameDamageWhenEnable: 1
@@ -7453,6 +7455,7 @@ MonoBehaviour:
   isDamageOverTime: 0
   dotDamageDelay: 0.5
   singleTarget: 0
+  singleTargetResetOnExit: 0
   useFrameDamage: 0
   numberFrameDamage: 3
   frameDamageWhenEnable: 1
@@ -8479,6 +8482,46 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 6640874054495660206}
     m_Modifications:
+    - target: {fileID: 551899440946820144, guid: 577a027eb71951145b2c2dcb228d1bf3, type: 3}
+      propertyPath: looping
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 551899441426680340, guid: 577a027eb71951145b2c2dcb228d1bf3, type: 3}
+      propertyPath: looping
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 551899441851844422, guid: 577a027eb71951145b2c2dcb228d1bf3, type: 3}
+      propertyPath: looping
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 551899441851844422, guid: 577a027eb71951145b2c2dcb228d1bf3, type: 3}
+      propertyPath: lengthInSec
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 551899441851844422, guid: 577a027eb71951145b2c2dcb228d1bf3, type: 3}
+      propertyPath: EmissionModule.enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 551899441851844422, guid: 577a027eb71951145b2c2dcb228d1bf3, type: 3}
+      propertyPath: InitialModule.startLifetime.scalar
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 551899441854950457, guid: 577a027eb71951145b2c2dcb228d1bf3, type: 3}
+      propertyPath: looping
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 551899441854950457, guid: 577a027eb71951145b2c2dcb228d1bf3, type: 3}
+      propertyPath: lengthInSec
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 551899441854950457, guid: 577a027eb71951145b2c2dcb228d1bf3, type: 3}
+      propertyPath: EmissionModule.enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 551899441854950457, guid: 577a027eb71951145b2c2dcb228d1bf3, type: 3}
+      propertyPath: InitialModule.startLifetime.scalar
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 551899441854950458, guid: 577a027eb71951145b2c2dcb228d1bf3, type: 3}
       propertyPath: m_RootOrder
       value: 0
@@ -8543,6 +8586,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: MB_003_Skill_Fire_eye_warning
       objectReference: {fileID: 0}
+    - target: {fileID: 551899442595591511, guid: 577a027eb71951145b2c2dcb228d1bf3, type: 3}
+      propertyPath: looping
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 577a027eb71951145b2c2dcb228d1bf3, type: 3}
 --- !u!4 &8019989091714828176 stripped
@@ -8576,6 +8623,112 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!1 &8019989091728452753 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 551899441851844411, guid: 577a027eb71951145b2c2dcb228d1bf3, type: 3}
+  m_PrefabInstance: {fileID: 7558170507404356522}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5513576745650751662
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8019989091728452753}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0fdc95d9dfe9cf54398eecb6868b0335, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _updateMode: 0
+  _id: 
+  _foldoutControl: 1
+  _foldoutEvents: 0
+  _duration: 0.75
+  timeMode: 1
+  wrapMode: 1
+  arrivedAction: 0
+  sampleOnAwake: 1
+  runOnEnable: 1
+  _onForwardArrived:
+    m_PersistentCalls:
+      m_Calls: []
+  _onBackArrived:
+    m_PersistentCalls:
+      m_Calls: []
+  _animations:
+  - rid: 3027075495571488822
+  references:
+    version: 2
+    RefIds:
+    - rid: 3027075495571488822
+      type: {class: TweenUnityEvent, ns: UnityExtensions.Tween, asm: Assembly-CSharp}
+      data:
+        enabled: 1
+        _minNormalizedTime: 0
+        _maxNormalizedTime: 1
+        _holdBeforeStart: 1
+        _holdAfterEnd: 1
+        _interpolator:
+          type: 0
+          strength: 0
+          customCurve:
+            serializedVersion: 2
+            m_Curve: []
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+        _foldout: 1
+        _comment: 
+        runtimeFrom: 0
+        from: 0
+        to: 1
+        relative: 1
+        target: {fileID: 8019989091728452753}
+        onEvent:
+          m_PersistentCalls:
+            m_Calls:
+            - m_Target: {fileID: 8019989091728452753}
+              m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+              m_MethodName: SetActive
+              m_Mode: 6
+              m_Arguments:
+                m_ObjectArgument: {fileID: 0}
+                m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+                m_IntArgument: 0
+                m_FloatArgument: 0
+                m_StringArgument: 
+                m_BoolArgument: 0
+              m_CallState: 1
+            - m_Target: {fileID: 8019989091728452753}
+              m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+              m_MethodName: SetActive
+              m_Mode: 6
+              m_Arguments:
+                m_ObjectArgument: {fileID: 0}
+                m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+                m_IntArgument: 0
+                m_FloatArgument: 0
+                m_StringArgument: 
+                m_BoolArgument: 1
+              m_CallState: 1
+            - m_Target: {fileID: 8019989091728452844}
+              m_TargetAssemblyTypeName: UnityEngine.ParticleSystem, UnityEngine
+              m_MethodName: Play
+              m_Mode: 1
+              m_Arguments:
+                m_ObjectArgument: {fileID: 0}
+                m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+                m_IntArgument: 0
+                m_FloatArgument: 0
+                m_StringArgument: 
+                m_BoolArgument: 1
+              m_CallState: 1
+--- !u!198 &8019989091728452844 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 551899441851844422, guid: 577a027eb71951145b2c2dcb228d1bf3, type: 3}
+  m_PrefabInstance: {fileID: 7558170507404356522}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &7574429045910787288
 PrefabInstance:
   m_ObjectHideFlags: 0
