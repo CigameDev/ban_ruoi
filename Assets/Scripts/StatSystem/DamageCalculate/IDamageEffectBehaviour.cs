@@ -6,4 +6,5 @@ using UnityEngine;
 public interface IDamageEffectBehaviour
 {
     public void ResetCD(EffectDamageOverTime effect, CharacterStatComponent source, CharacterStatComponent target);
+    void StopBehavior();
 }

@@ -20,7 +20,10 @@ namespace SpaceShip.Core
         public float radius;
         public Vector2 offsetScreen;
         public SharedBool isFrozen;
+        private float _timeMoving = 0f;
+        private IEnumerator _ieFindTarget;
 
+        private EnemyController _enemyController;
         public override void OnAwake()
         {
             if (bossController == null)
@@ -32,16 +35,39 @@ namespace SpaceShip.Core
         public override void OnStart()
         {
             bossController.ChangeState(EnemyStates.Atk);
-            StartCoroutine(CalculateTargetPosition());
-            finishMove = false;
-            Debug.Log("EL 006 OnStart");
-            if (timeMove > 0)
+            _enemyController = bossController.GetComponent<EnemyController>();
+            if (_enemyController != null)
             {
-                var sequence = DOTween.Sequence();
-                sequence.AppendInterval(timeMove).AppendCallback(() => { finishMove = true; });
+                _enemyController.OnBeforeChangedState += CheckForDisableState;
+            }
+            finishMove = false;
+            _timeMoving = 0f;
+            StartIeFindTarget();
+        }
+
+        private void CheckForDisableState(EnemyStates newState, EnemyState enemyState)
+        {
+            if (enemyState.IsDisableAction())
+            {
+                enemyState.RequestResumeOnExit();
             }
         }
 
+        private void StartIeFindTarget()
+        {
+            StopIeFindTarget();
+            _ieFindTarget = CalculateTargetPosition();
+            StartCoroutine(_ieFindTarget);
+        }
+
+        private void StopIeFindTarget()
+        {
+            if (_ieFindTarget != null)
+            {
+                StopCoroutine(_ieFindTarget);
+                _ieFindTarget = null;
+            }
+        }
         private IEnumerator CalculateTargetPosition()
         {
             targetPosition = FindTarget();
@@ -55,29 +81,37 @@ namespace SpaceShip.Core
                 if (finishMove) break;
                 yield return new WaitForSeconds(intervalSearchTarget);
                 targetPosition = FindTarget();
+                Debug.DrawLine(transform.position,targetPosition,Color.red,1f);
             }
         }
 
         public override void OnPause(bool paused)
         {
             base.OnPause(paused);
-            StopCoroutine(CalculateTargetPosition());
-            Debug.Log("EL 006 OnPause");
-            finishMove = true;
+            // StopIeFindTarget();
+            // finishMove = true;
             StartCoroutine(UnFrozen());
         }
+
+        private void OnActionEnd()
+        {
+            if (_enemyController != null)
+            {
+                _enemyController.OnBeforeChangedState -= CheckForDisableState;
+            }
+        }
+
 
         private IEnumerator UnFrozen()
         {
             if (isFrozen == null) yield break;
             yield return new WaitUntil(() => { return !(bool)isFrozen.GetValue(); });
             
-            OnUpdate();
+            // OnUpdate();
         }
 
         public override void OnReset()
         {
-            Debug.Log("EL 006 OnReset");
             finishMove = true;
         }
 
@@ -90,17 +124,20 @@ namespace SpaceShip.Core
 
         public override TaskStatus OnUpdate()
         {
-            Debug.Log("EL 006 OnUpdate");
+            _timeMoving += Time.deltaTime;
+            if (timeMove > 0 && _timeMoving >= timeMove)
+            {
+                finishMove = true;
+            }
             if (finishMove)
             {
-                Debug.Log("EL 006 finishMove");
+                StopIeFindTarget();
                 return TaskStatus.Success;
             }
 
             if ((bool)isFrozen.GetValue())
             {
-                Debug.Log("EL 006 Frozen");
-                return TaskStatus.Success;
+                return TaskStatus.Running;
             }
 
             MoveToTarget();
@@ -109,7 +146,6 @@ namespace SpaceShip.Core
 
         public override void OnFixedUpdate()
         {
-            Debug.Log("EL 006 OnFixedUpdate");
         }
 
         private void MoveToTarget()

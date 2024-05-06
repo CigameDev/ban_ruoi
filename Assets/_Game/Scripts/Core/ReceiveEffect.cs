@@ -12,8 +12,33 @@ namespace SpaceShip.Core
         public List<EffectInstance> effectInstances = new();
         public CharacterStatComponent target;
 
+        private HealthManager _healthManager;
+        private void Awake()
+        {
+            _healthManager = GetComponent<HealthManager>();
+            if (_healthManager != null)
+            {
+                _healthManager.died += OnOwnerDie;
+            }
+        }
+
+        private void OnDestroy()
+        {
+            if (_healthManager != null)
+            {
+                _healthManager.died -= OnOwnerDie;
+            }
+        }
+
+        private void OnOwnerDie(HealthManager obj)
+        {
+            StopAllEffect();
+        }
+
+
         public void ApplyEffect(EffectItem effect, CharacterStatComponent source)
         {
+            if(_healthManager == null || _healthManager.isDead) return;
             if (source == null)
             {
                 source = GetComponent<CharacterStatComponent>();
@@ -95,6 +120,11 @@ namespace SpaceShip.Core
         }
 
         private void OnDisable()
+        {
+            StopAllEffect();
+        }
+
+        private void StopAllEffect()
         {
             for (int i = effectInstances.Count - 1; i >= 0; i--)
             {

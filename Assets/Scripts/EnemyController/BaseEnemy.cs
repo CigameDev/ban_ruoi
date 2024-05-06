@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class BaseEnemy : MonoBehaviour
 {
@@ -16,7 +17,7 @@ public class BaseEnemy : MonoBehaviour
 
     [HideInInspector] public EnemyStates checkCurState;
 
-    private EnemyState currentState;
+    protected EnemyState currentState;
 
     // Start is called before the first frame update
     protected virtual void Start()
@@ -37,12 +38,14 @@ public class BaseEnemy : MonoBehaviour
         {
             currentState.OnExit();
         }
+        OnBeforeChangedState?.Invoke(newState.state,newState);
         currentState = newState;
         newState.UpdateState();
         checkCurState = newState.state;
         currentState.OnEnter(this);
     }
 
+    public UnityAction<EnemyStates,EnemyState> OnBeforeChangedState;
     public void ChangeState(EnemyStates state)
     {
         if (currentState != null)
@@ -65,6 +68,7 @@ public class BaseEnemy : MonoBehaviour
                 newState = frozenState;
                 break;
         }
+        OnBeforeChangedState?.Invoke(state,newState);
         currentState = newState;
         currentState.UpdateState();
         currentState.OnEnter(this);
