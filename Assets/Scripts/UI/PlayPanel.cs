@@ -13,7 +13,7 @@ using SpaceShip.Data;
 using System.Data.Common;
 using ScriptableObjectArchitecture;
 
-public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventListener<LevelUpValue>,MMEventListener<AddExpEvent>
+public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventListener<LevelUpValue>, MMEventListener<AddExpEvent>
 {
     [SerializeField] Image fillImageExp;
     [SerializeField] GameObject expSlider;
@@ -22,14 +22,12 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
     [SerializeField] TMP_Text txtFps;
     [SerializeField] TMP_Text txtClock;
     [SerializeField] TextMeshProUGUI waveText;
-    [SerializeField] Button cheatButton;
     [SerializeField] Button pauseButton;
     public GameEvent eventPlaneLevelUp;
 
     [Header("Gold UI")]
     public TMP_Text txtGold;
     [Header("Hide")]
-    [SerializeField] Button hideHUDBtn;
     [SerializeField] GameObject hideObject;
     [SerializeField] CanvasGroup sliderCanvasGroup, fillExpCanvasGroup, levelTextCanvasGroup;
 
@@ -61,7 +59,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
     private void Awake()
     {
         totalWave = MapManager.Instance._mapData.waveIds.Count;
-       
+
         Debug.Log("map hien tai co " + totalWave);
     }
     private void Start()
@@ -80,9 +78,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
             StartCoroutine(LoadData());
         }
         countTime = true;
-        cheatButton.onClick.AddListener(OnClickCheatButton);
         pauseButton.onClick.AddListener(OnClickPauseButton);
-        hideHUDBtn.onClick.AddListener(OnClickHideHUDBtn);
 
         MessageDispatcher.AddListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
         MessageDispatcher.AddListener(EventsMessages.PLAY_WAVE_START, OnStartWave);
@@ -93,10 +89,9 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         MMEventManager.AddListener<AddExpEvent>(this);
     }
 
-    private void OnClickHideHUDBtn()
+    public void OnClickHideHUDBtn()//Inspector ,cheatpanel=>show hide HUD Btn
     {
-        if (GameDatabase.instance.cheatSO.isHideHUD == false) return;
-        if(hideObject.activeInHierarchy == true)
+        if (hideObject.activeInHierarchy == true)
         {
             hideObject.SetActive(false);
             sliderCanvasGroup.alpha = 0f;
@@ -117,10 +112,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         UIManager.Instance.ShowPauseSettingPanel();
     }
 
-    private void OnClickCheatButton()
-    {
-        UIManager.Instance.ShowCheatPanel();
-    }
+
 
     private IEnumerator LoadData()
     {
@@ -153,13 +145,13 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
 
 
     }
-    
+
     private void OnShowExpSlider(IMessage rMessage)
     {
         bool isShow = (bool)rMessage.Data;
         expSlider.SetActive(isShow);
     }
-   
+
 
     private void OnDisable()
     {
@@ -174,10 +166,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
 
     private void OnDestroy()
     {
-        cheatButton.onClick.RemoveListener(OnClickCheatButton);
         pauseButton.onClick.RemoveListener(OnClickPauseButton);
-        hideHUDBtn.onClick.RemoveListener(OnClickHideHUDBtn);
-
 
         MessageDispatcher.RemoveListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
         MessageDispatcher.RemoveListener(EventsMessages.PLAY_WAVE_START, OnStartWave);
@@ -213,7 +202,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
     {
         int mapUnlocked = DataManager.Instance.map.mapUnlocked;
         int mapCurrent = DataManager.Instance.map.mapCurrent;
-        if(mapCurrent == mapUnlocked)
+        if (mapCurrent == mapUnlocked)
         {
             mapUnlocked++;
             DataManager.Instance.map.mapUnlocked = mapUnlocked;
@@ -230,7 +219,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         bool levelUp = amount + remainExp >= 1000;
         curExp += amount;
         var time = (int)Math.Floor((amount + remainExp) / 1000);
-        remainExp = ( amount + remainExp) % 1000;
+        remainExp = (amount + remainExp) % 1000;
 
         if (levelUp)
         {
@@ -251,7 +240,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         countTime = false;
         int indexCurMap = DataManager.Instance.map.mapCurrent;
         ShowPauseButton(false);
-        Debug.Log("Current wave "+currentWave);
+        Debug.Log("Current wave " + currentWave);
         if (indexCurMap == DataManager.Instance.map.mapUnlocked)
         {
             int wavePassed = DataManager.Instance.map.wavePassed;
@@ -260,8 +249,8 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
                 wavePassed++;
                 DataManager.Instance.map.wavePassed = wavePassed;
                 DataManager.Instance.SaveData();
-            }    
-        }    
+            }
+        }
 
         UIManager.Instance.ShowClearImage();
 
@@ -281,21 +270,22 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         if (isGameOver)
         {
             UIManager.Instance.OnGameOver();
-            
+
         }
         else
         {
             float expAdd = expConfig.expReward * Manager.Instance.rateExp;
             AddExp(expAdd);
         }
-    
+
         Manager.Instance.saveData.exp = curExp;
         Manager.Instance.saveData.level = level;
         Manager.Instance.saveData.expRemain = remainExp;
 
     }
 
-    private void TweenRemain(bool levelUp) {
+    private void TweenRemain(bool levelUp)
+    {
         if (UIManager.Instance.CheckLuckyWheelOpen())
         {
             Manager.Instance.levelUpNumb += 1;
@@ -314,7 +304,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         if (remainExp == 0)
         {
             //VfxManager.instance.SpawnPowerUpVfx(PlaneController.Instance.GetPlanePosition());
-            
+
             StartCoroutine(WaitShowCardPanel());
             UIManager.Instance.SetPlayerControll(false);
         }
@@ -338,7 +328,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
                     return;
                 }
                 //VfxManager.instance.SpawnPowerUpVfx(PlaneController.Instance.GetPlanePosition());
-                
+
                 StartCoroutine(WaitShowCardPanel());
                 UIManager.Instance.SetPlayerControll(false);
             });
@@ -352,7 +342,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         yield return new WaitForSeconds(GameConst.WAIT_TIME_SHOW_CARDPANEL);
         Debug.Log("Show card panel");
         cardPanel.Show();
-    }    
+    }
     private void OnStartWave(IMessage mes)
     {
         Debug.Log("startwave");
@@ -363,7 +353,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         {
             LevelUpByItem();
             return;
-        } 
+        }
         currentWave++;
         waveText.text = $"{currentWave}/{totalWave}";
         cardPanel.Hide();
@@ -371,7 +361,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         countTime = true;
     }
 
-   
+
     public void OnMMEvent(DropCoinValue eventType)
     {
         float pickGold = Mathf.Floor(eventType.coinValue * Manager.Instance.rateGold);
@@ -403,7 +393,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
 
     public void OnMMEvent(AddExpEvent addExpEventType)
     {
-       AddExp(addExpEventType.amount);
+        AddExp(addExpEventType.amount);
     }
     private void ShowPauseButton(bool isShow)
     {

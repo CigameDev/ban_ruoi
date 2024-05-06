@@ -8,7 +8,6 @@ namespace SpaceShip.SO_Data
     public class CheatSO : ScriptableObject
 	{
         public bool isSkipSecondAbi;
-        public bool isHideHUD;
         public bool isOpenAllMap;
 
     }
