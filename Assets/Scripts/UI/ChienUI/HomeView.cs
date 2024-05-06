@@ -54,7 +54,17 @@ public class HomeView : MonoBehaviour
         dataSaveMap = DataManager.Instance.map;
 
         allMap = MapManager.Instance.NumberMap;
-        mapUnlocked = dataSaveMap.mapUnlocked;
+        if (GameDatabase.Instance.cheatSO.isOpenAllMap)
+        {
+            mapUnlocked = allMap + 1;
+            dataSaveMap.mapUnlocked = mapUnlocked;
+            DataManager.Instance.SaveData();
+        }
+        else
+        {
+            mapUnlocked = dataSaveMap.mapUnlocked;
+        }
+        //mapUnlocked = dataSaveMap.mapUnlocked;
         Debug.Log(mapUnlocked + "mapunlocked");
 
         currentMap = mapUnlocked > allMap ? allMap : mapUnlocked;
@@ -300,6 +310,7 @@ public class HomeView : MonoBehaviour
 
     private void ClickPlayButton()
     {
+        dataSaveMap.mapCurrent = currentMap;
         DataManager.Instance.SaveData();
         PlayGame();
     }
@@ -334,7 +345,10 @@ public class HomeView : MonoBehaviour
 
     public void SetCurrentMap(int currentMap)
     {
-       
+        if(currentMap >allMap)
+        {
+            currentMap = allMap;
+        }
         if(listSpriteMap== null || listSpriteMap.spritesMap.Count <=0)
         {
             Debug.LogError("Chua co List Sprite map");
@@ -342,7 +356,7 @@ public class HomeView : MonoBehaviour
         }    
         this.currentMap = currentMap;
         dataSaveMap.mapCurrent = this.currentMap;
-
+        DataManager.Instance.SaveData();
         iconMapImage.sprite = listSpriteMap.spritesMap[this.currentMap -1];
         int curMapId = _maps.maps[this.currentMap - 1].id;
 

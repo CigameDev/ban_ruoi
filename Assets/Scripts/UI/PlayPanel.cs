@@ -23,10 +23,15 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
     [SerializeField] TMP_Text txtClock;
     [SerializeField] TextMeshProUGUI waveText;
     [SerializeField] Button cheatButton;
+    [SerializeField] Button pauseButton;
     public GameEvent eventPlaneLevelUp;
 
     [Header("Gold UI")]
     public TMP_Text txtGold;
+    [Header("Hide")]
+    [SerializeField] Button hideHUDBtn;
+    [SerializeField] GameObject hideObject;
+    [SerializeField] CanvasGroup sliderCanvasGroup, fillExpCanvasGroup, levelTextCanvasGroup;
 
     private float expIncreaseTime = 1f;
 
@@ -76,7 +81,40 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         }
         countTime = true;
         cheatButton.onClick.AddListener(OnClickCheatButton);
+        pauseButton.onClick.AddListener(OnClickPauseButton);
+        hideHUDBtn.onClick.AddListener(OnClickHideHUDBtn);
 
+        MessageDispatcher.AddListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
+        MessageDispatcher.AddListener(EventsMessages.PLAY_WAVE_START, OnStartWave);
+        MessageDispatcher.AddListener(EventsMessages.SHOW_EXP_SLIDER, OnShowExpSlider);
+
+        MMEventManager.AddListener<DropCoinValue>(this);
+        MMEventManager.AddListener<LevelUpValue>(this);
+        MMEventManager.AddListener<AddExpEvent>(this);
+    }
+
+    private void OnClickHideHUDBtn()
+    {
+        if (GameDatabase.instance.cheatSO.isHideHUD == false) return;
+        if(hideObject.activeInHierarchy == true)
+        {
+            hideObject.SetActive(false);
+            sliderCanvasGroup.alpha = 0f;
+            fillExpCanvasGroup.alpha = 0f;
+            levelTextCanvasGroup.alpha = 0f;
+        }
+        else
+        {
+            hideObject.SetActive(true);
+            sliderCanvasGroup.alpha = 1f;
+            fillExpCanvasGroup.alpha = 1f;
+            levelTextCanvasGroup.alpha = 1f;
+        }
+    }
+
+    private void OnClickPauseButton()
+    {
+        UIManager.Instance.ShowPauseSettingPanel();
     }
 
     private void OnClickCheatButton()
@@ -104,13 +142,13 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         // _goldValue = GameDatabase.Instance.dataPlayer.Value.saveLevelData.pickedGold;
 
         waveText.text = $"{currentWave}/{totalWave}";
-        MessageDispatcher.AddListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
-        MessageDispatcher.AddListener(EventsMessages.PLAY_WAVE_START, OnStartWave);
-        MessageDispatcher.AddListener(EventsMessages.SHOW_EXP_SLIDER, OnShowExpSlider);
+        //MessageDispatcher.AddListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
+        //MessageDispatcher.AddListener(EventsMessages.PLAY_WAVE_START, OnStartWave);
+        //MessageDispatcher.AddListener(EventsMessages.SHOW_EXP_SLIDER, OnShowExpSlider);
 
-        MMEventManager.AddListener<DropCoinValue>(this);
-        MMEventManager.AddListener<LevelUpValue>(this);
-        MMEventManager.AddListener<AddExpEvent>(this);
+        //MMEventManager.AddListener<DropCoinValue>(this);
+        //MMEventManager.AddListener<LevelUpValue>(this);
+        //MMEventManager.AddListener<AddExpEvent>(this);
         txtGold.text = _goldValue.ToString();
 
 
@@ -125,6 +163,22 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
 
     private void OnDisable()
     {
+        //MessageDispatcher.RemoveListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
+        //MessageDispatcher.RemoveListener(EventsMessages.PLAY_WAVE_START, OnStartWave);
+        //MessageDispatcher.RemoveListener(EventsMessages.SHOW_EXP_SLIDER, OnShowExpSlider);
+
+        //MMEventManager.RemoveListener<DropCoinValue>(this);
+        //MMEventManager.RemoveListener<LevelUpValue>(this);
+        //MMEventManager.RemoveListener<AddExpEvent>(this);
+    }
+
+    private void OnDestroy()
+    {
+        cheatButton.onClick.RemoveListener(OnClickCheatButton);
+        pauseButton.onClick.RemoveListener(OnClickPauseButton);
+        hideHUDBtn.onClick.RemoveListener(OnClickHideHUDBtn);
+
+
         MessageDispatcher.RemoveListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
         MessageDispatcher.RemoveListener(EventsMessages.PLAY_WAVE_START, OnStartWave);
         MessageDispatcher.RemoveListener(EventsMessages.SHOW_EXP_SLIDER, OnShowExpSlider);
@@ -132,11 +186,6 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         MMEventManager.RemoveListener<DropCoinValue>(this);
         MMEventManager.RemoveListener<LevelUpValue>(this);
         MMEventManager.RemoveListener<AddExpEvent>(this);
-    }
-
-    private void OnDestroy()
-    {
-        cheatButton.onClick.RemoveListener(OnClickCheatButton);
     }
 
     void Update()
@@ -201,7 +250,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
     {
         countTime = false;
         int indexCurMap = DataManager.Instance.map.mapCurrent;
-
+        ShowPauseButton(false);
         Debug.Log("Current wave "+currentWave);
         if (indexCurMap == DataManager.Instance.map.mapUnlocked)
         {
@@ -301,11 +350,14 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
 
         UIManager.Instance.SpawnLevelUptext(des);
         yield return new WaitForSeconds(GameConst.WAIT_TIME_SHOW_CARDPANEL);
+        Debug.Log("Show card panel");
         cardPanel.Show();
     }    
     private void OnStartWave(IMessage mes)
     {
         Debug.Log("startwave");
+        ShowPauseButton(true);
+
         bool canStart = (bool)mes.Data;
         if (!canStart)
         {
@@ -352,6 +404,10 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
     public void OnMMEvent(AddExpEvent addExpEventType)
     {
        AddExp(addExpEventType.amount);
+    }
+    private void ShowPauseButton(bool isShow)
+    {
+        pauseButton.gameObject.SetActive(isShow);
     }
 }
 

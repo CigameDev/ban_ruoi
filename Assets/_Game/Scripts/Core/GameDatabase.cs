@@ -25,6 +25,7 @@ namespace SpaceShip.Core
         public DataRewardConfigMap rewardConfigMap => dataRewardConfigMap;
 
         public GameStateVariable gameStateVariable;
+        public CheatSO cheatSO;
 
         private void OnEnable()
         {

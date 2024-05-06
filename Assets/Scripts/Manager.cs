@@ -119,8 +119,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
 
     #endregion
 
-    private bool isSkipSecondAbi = true;
-    public bool IsSkipSecondABi => isSkipSecondAbi;
+
 
     private void Awake()
     {
@@ -218,7 +217,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
                 // UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseAll();
                 //UIManager.Instance.SetPlayerControll(false);
                 PlaneController.Instance.NotHitEndWave(true);
-
+                Debug.Log("wave end");
                 break;
 
             case GameState.WaveStart:
@@ -231,6 +230,8 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
                 UIManager.Instance.SetPlayerControll(true);
                 PlaneController.Instance.NotHitEndWave(false);
                 //PlaneController.Instance.StartShield();
+
+                Debug.Log("wave start");
 
                 break;
 

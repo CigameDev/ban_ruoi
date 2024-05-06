@@ -57,9 +57,7 @@ namespace SpaceShip.UI
                     ability.abilityEffect = templateAbi.abilityEffect;
                 }
             }
-            //MapManager.Instance.SetCurMap(playerDataVariable.Value.saveLevelData.mapId);
             homeView?.SetMapPlay(dataMap.mapCurrent);
-
             GameServiceManager.Instance.isResumeGame = true;
             
             eventCommandPlayGame?.Raise();
@@ -81,7 +79,7 @@ namespace SpaceShip.UI
 
         private void OnDisable()
         {
-            
+            DataManager.Instance.SaveData();
         }
     }
 
