@@ -9,16 +9,40 @@ public class DamageOverTimeBehaviour : MonoBehaviour, IDamageEffectBehaviour
 
     public GameObject prefabVfx;
     public GameObject objectVfx;
+    private EffectDamageOverTime _effectDamageOverTime;
+    private CharacterStatComponent _source;
+    private CharacterStatComponent _target;
 
+    private Coroutine _ieDot;
     public void ResetCD(EffectDamageOverTime effect, CharacterStatComponent source, CharacterStatComponent target)
     {
-        StopCoroutine(DamageOverTime(effect, source, target));
-        StartCoroutine(DamageOverTime(effect, source, target));
+        if (_ieDot != null)
+        {
+            StopCoroutine(_ieDot);
+            _ieDot = null;
+        }
+        _effectDamageOverTime = effect;
+        _source = source;
+        _target = target;
+        _ieDot = StartCoroutine(DamageOverTime(effect, source, target));
+    }
+
+    public void StopBehavior()
+    {
+        if (_ieDot != null)
+        {
+            StopCoroutine(_ieDot);
+            _ieDot = null;
+        }
+        DisableVfx();
     }
 
     private IEnumerator DamageOverTime(EffectDamageOverTime effect, CharacterStatComponent source, CharacterStatComponent target)
     {
-        if (target == null) yield break;
+        if (target == null)
+        {
+            yield break;
+        }
         ApplyVfx(target);
         var characterStats = target;
         var healthManager = target.GetComponent<HealthManager>();
@@ -42,6 +66,7 @@ public class DamageOverTimeBehaviour : MonoBehaviour, IDamageEffectBehaviour
             curCD += 1;
         }
         DisableVfx();
+        _ieDot = null;
     }
 
     private void ApplyVfx(CharacterStatComponent target)
@@ -51,7 +76,7 @@ public class DamageOverTimeBehaviour : MonoBehaviour, IDamageEffectBehaviour
         {
             if (prefabVfx != null) objectVfx = prefabVfx.Spawn(target.transform, target.transform.position);
         }
-        else
+        else if(!objectVfx.activeSelf)
         {
             objectVfx.gameObject.SetActive(true);
         }
