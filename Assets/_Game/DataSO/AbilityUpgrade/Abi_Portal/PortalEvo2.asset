@@ -15,7 +15,7 @@ MonoBehaviour:
   id: 4
   imageSprite: {fileID: 21300000, guid: cef07b7cf5eff1845b5760f9caf7637a, type: 3}
   upgradeControllers:
-  - rid: 220896378504347673
+  - rid: 5327638583620665344
   abilityName: "B\xE1m theo"
   nameCodeI2: PortalEvo2
   description: "C\u1ED5ng kh\xF4ng gian s\u1EBD \u0111i theo ng\u01B0\u1EDDi ch\u01A1i"
@@ -25,16 +25,29 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 220896378504347673
-      type: {class: AbilityUpgradeShotCtrlParam, ns: SpaceShip.Core, asm: Assembly-CSharp}
+    - rid: 5327638583620665344
+      type: {class: AbilityUpgradeBulletBehavior, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        priority: 0
+        conditionUpgrade:
+          rid: -2
+        bulletBehavior:
+          rid: 5327638583620665345
+        filterShotCtrlAbility:
+          rid: -2
+    - rid: 5327638583620665345
+      type: {class: BulletBehaviorUpgradeSubShooter, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        autoDestroy: 1
+        upgradeSubShooter:
+          rid: 5327638583620665346
+    - rid: 5327638583620665346
+      type: {class: AbilityUpgradeShooterBulletNumber, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         priority: 0
         conditionUpgrade:
           rid: -2
         valueModified:
-          priority: 4
-          value: 1.3
+          priority: 0
+          value: 1.5
           modifiedType: 1
-        targetParam: 0
-        applyShotCtrlDelayAllShot: 0
-        lstIndexShotApply: 

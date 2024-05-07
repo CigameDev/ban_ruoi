@@ -16,7 +16,6 @@ MonoBehaviour:
   imageSprite: {fileID: 21300000, guid: 4c273263c4dfafc4b83d1e52d4582219, type: 3}
   upgradeControllers:
   - rid: 6133090654660591813
-  - rid: 2122677130293936133
   - rid: 220896404117127168
   - rid: 4395027459426222127
   abilityName: "T\u1EEB tr\u01B0\u1EDDng"
@@ -52,19 +51,6 @@ MonoBehaviour:
         minValue: 0
         startValue: 1.65
         relativeToStartScale: 0
-    - rid: 2122677130293936133
-      type: {class: AbilityUpgradeShotCtrlParam, ns: SpaceShip.Core, asm: Assembly-CSharp}
-      data:
-        priority: 99
-        conditionUpgrade:
-          rid: -2
-        valueModified:
-          priority: 2
-          value: 1.1
-          modifiedType: 1
-        targetParam: 0
-        applyShotCtrlDelayAllShot: 0
-        lstIndexShotApply: 
     - rid: 4395027459426222127
       type: {class: AbilityUpgradeShotBulletModel, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:

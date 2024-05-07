@@ -1096,12 +1096,16 @@ MonoBehaviour:
   isDamageOverTime: 0
   dotDamageDelay: 0.5
   singleTarget: 0
+  singleTargetResetOnExit: 0
   useFrameDamage: 0
   numberFrameDamage: 3
   frameDamageWhenEnable: 1
   recycleFrameDamageDone: 0
   damageOnExit: 0
   cannotBeDestroy: 0
+  damageCtrl:
+    rid: -2
+  colliderDamage: {fileID: 0}
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
@@ -1228,9 +1232,21 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 4500630684910049236}
     m_Modifications:
+    - target: {fileID: 6899647724298229385, guid: db0d2c1a52e01d949b38b5fcb6c8a2ce, type: 3}
+      propertyPath: SizeModule.enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6899647724298229385, guid: db0d2c1a52e01d949b38b5fcb6c8a2ce, type: 3}
+      propertyPath: InitialModule.startSize.scalar
+      value: 3.5
+      objectReference: {fileID: 0}
     - target: {fileID: 6899647725077337784, guid: db0d2c1a52e01d949b38b5fcb6c8a2ce, type: 3}
       propertyPath: m_Name
       value: P_Ability_Bombard_Basic
+      objectReference: {fileID: 0}
+    - target: {fileID: 6899647725077337786, guid: db0d2c1a52e01d949b38b5fcb6c8a2ce, type: 3}
+      propertyPath: SizeModule.enabled
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6899647725077337789, guid: db0d2c1a52e01d949b38b5fcb6c8a2ce, type: 3}
       propertyPath: m_RootOrder
@@ -1291,6 +1307,34 @@ PrefabInstance:
     - target: {fileID: 6899647725077337789, guid: db0d2c1a52e01d949b38b5fcb6c8a2ce, type: 3}
       propertyPath: m_ConstrainProportionsScale
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6899647725394716882, guid: db0d2c1a52e01d949b38b5fcb6c8a2ce, type: 3}
+      propertyPath: SizeBySpeedModule.enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6899647725795672336, guid: db0d2c1a52e01d949b38b5fcb6c8a2ce, type: 3}
+      propertyPath: SizeModule.enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6899647725795672336, guid: db0d2c1a52e01d949b38b5fcb6c8a2ce, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6899647725795672336, guid: db0d2c1a52e01d949b38b5fcb6c8a2ce, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.g
+      value: 0.5607243
+      objectReference: {fileID: 0}
+    - target: {fileID: 6899647725795672336, guid: db0d2c1a52e01d949b38b5fcb6c8a2ce, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.r
+      value: 0.08018869
+      objectReference: {fileID: 0}
+    - target: {fileID: 6899647725799300241, guid: db0d2c1a52e01d949b38b5fcb6c8a2ce, type: 3}
+      propertyPath: SizeModule.enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6899647725799300241, guid: db0d2c1a52e01d949b38b5fcb6c8a2ce, type: 3}
+      propertyPath: InitialModule.startSize.scalar
+      value: 2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: db0d2c1a52e01d949b38b5fcb6c8a2ce, type: 3}

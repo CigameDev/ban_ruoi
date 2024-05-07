@@ -16,7 +16,6 @@ MonoBehaviour:
   imageSprite: {fileID: 21300000, guid: 6caecba9808bc0d4cab0277c075c93a3, type: 3}
   upgradeControllers:
   - rid: 6133090404748754990
-  - rid: 2122676808307441666
   - rid: 220896426274848773
   abilityName: "Lan tr\xE0n"
   nameCodeI2: Cresendal bladeEvo1
@@ -34,19 +33,6 @@ MonoBehaviour:
         conditionUpgrade:
           rid: -2
         prefabShooter: {fileID: 3963654161516230036, guid: f111bed8cc238c24f8d5fd878c98688e, type: 3}
-    - rid: 2122676808307441666
-      type: {class: AbilityUpgradeShotCtrlParam, ns: SpaceShip.Core, asm: Assembly-CSharp}
-      data:
-        priority: 99
-        conditionUpgrade:
-          rid: -2
-        valueModified:
-          priority: 2
-          value: 1.5
-          modifiedType: 1
-        targetParam: 0
-        applyShotCtrlDelayAllShot: 0
-        lstIndexShotApply: 
     - rid: 6133090404748754990
       type: {class: AbilityUpgradeAbilityDamage, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
