@@ -8,6 +8,7 @@ public class PassiveItem_Pause : MonoBehaviour
     [SerializeField] Image icon;
 
     [SerializeField] GameObject starGroup;
+    [SerializeField] GameObject visual;
     [SerializeField] List<GameObject> listStar;
 
     public void ShowStar(int n)
@@ -37,4 +38,8 @@ public class PassiveItem_Pause : MonoBehaviour
 
 
     }
+    public void ShowVisual()
+    {
+        visual.SetActive(true);
+    }    
 }

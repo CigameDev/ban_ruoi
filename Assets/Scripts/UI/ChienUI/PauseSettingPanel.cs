@@ -25,11 +25,8 @@ public class PauseSettingPanel : ViewBase
     [SerializeField] Button remuseButton;
     [SerializeField] Button homeButton;
 
-    [SerializeField] List<GameObject> atkItemGameObjects;
-    [SerializeField] List<GameObject> passiveItemGameObjects;
-
-    List<AttackItem_Pause> attackItem_Pauses = new();
-    List<PassiveItem_Pause> passiveItem_Pauses = new();
+    [SerializeField] List<AttackItem_Pause> attackItem_Pauses;
+    [SerializeField] List<PassiveItem_Pause> passiveItem_Pauses;
 
     CanvasGroup controlDirectCanvasGroup;
     CanvasGroup controlTouchCanvasGroup;
@@ -46,14 +43,9 @@ public class PauseSettingPanel : ViewBase
     {
         base.Awake();
         controlDirectCanvasGroup = controlDirectButton.GetComponent<CanvasGroup>();
-        controlTouchCanvasGroup = controlTouchButton.GetComponent<CanvasGroup> ();
+        controlTouchCanvasGroup = controlTouchButton.GetComponent<CanvasGroup>();
         englishCanvasGroup = englishButton.GetComponent<CanvasGroup>();
         vietnameCanvasGroup = vietnameseButton.GetComponent<CanvasGroup>();
-
-        //isMusic = DataManager.Instance.settting.hasMusic;
-        //isSoundEffect = DataManager.Instance.settting.hasSoundEffect;
-        //isVibration = DataManager.Instance.settting.hasVibration;
-        //isAnimSpeedOnOff = DataManager.Instance.settting.hasAnimSpeedOnOff;
 
 
         isMusic = DataPlayer.alldata.hasMusic;
@@ -65,23 +57,15 @@ public class PauseSettingPanel : ViewBase
 
     private void GetAbilityItemPause()
     {
-        for(int i =0;i< atkItemGameObjects.Count;i++)
+        if (attackItem_Pauses == null || attackItem_Pauses.Count != 4)
         {
-            AttackItem_Pause atk = atkItemGameObjects[i].GetComponent<AttackItem_Pause>();
-            if( atk != null )
-            {
-                attackItem_Pauses.Add(atk );
-            }    
-        }    
+            attackItem_Pauses = GetComponentsInChildren<AttackItem_Pause>().ToList();
+        }
 
-        for(int i =0;i< passiveItemGameObjects.Count;i++)
+        if (passiveItem_Pauses == null || passiveItem_Pauses.Count != 4)
         {
-            PassiveItem_Pause pass = passiveItemGameObjects[i].GetComponent<PassiveItem_Pause>();
-            if (pass != null)
-            {
-                passiveItem_Pauses.Add(pass);
-            }
-        }    
+            passiveItem_Pauses = GetComponentsInChildren<PassiveItem_Pause>().ToList();
+        }
     }
 
     private void OnEnable()
@@ -93,11 +77,11 @@ public class PauseSettingPanel : ViewBase
 
         DefaultMain();
         SpawnItemAbility();
-        if(I2.Loc.LocalizationManager.CurrentLanguageCode == "vi")
+        if (I2.Loc.LocalizationManager.CurrentLanguageCode == "vi")
         {
             vietnameCanvasGroup.alpha = 1f;
             englishCanvasGroup.alpha = 0.3f;
-        }   
+        }
         else
         {
             vietnameCanvasGroup.alpha = 0.3f;
@@ -174,7 +158,7 @@ public class PauseSettingPanel : ViewBase
         ActiveSoundEffect(isSoundEffect);
         ActiveVibration(isVibration);
         SetVisualMoveMode();
-    }    
+    }
 
     private void SpawnItemAbility()
     {
@@ -182,28 +166,28 @@ public class PauseSettingPanel : ViewBase
         List<AbilityItem> listAtkItem = Manager.Instance.ShooterAbiOwned.ToList();
         List<AbilityItem> listPassiveItem = Manager.Instance.PassiveAbiOwned.ToList();
 
-        for(int i =0;i< listAtkItem.Count;i++)
+        for (int i = 0; i < listAtkItem.Count; i++)
         {
-            atkItemGameObjects[i].SetActive(true);
+            //atkItemGameObjects[i].SetActive(true);
+            attackItem_Pauses[i].ShowVisual();
             attackItem_Pauses[i].Show(listAtkItem[i]);
-        }    
-        for(int i =0;i< listPassiveItem.Count;i++)
+        }
+        for (int i = 0; i < listPassiveItem.Count; i++)
         {
-            passiveItemGameObjects[i].SetActive(true);
+            //passiveItemGameObjects[i].SetActive(true);
+            passiveItem_Pauses[i].ShowVisual();
             passiveItem_Pauses[i].Show(listPassiveItem[i]);
-        }    
+        }
     }
     private void ClickMusicButton()
     {
         isMusic = !isMusic;
-        //DataManager.Instance.settting.hasMusic = isMusic;
-        //DataManager.Instance.SaveData();
         DataPlayer.alldata.hasMusic = isMusic;
         DataPlayer.SaveData();
         ActiveMusic(isMusic);
 
         MessageDispatcher.SendMessage(EventsMessages.ON_OFF_MUSIC, 0);
-    }    
+    }
 
     private void ClickSoundEffectButton()
     {
@@ -215,7 +199,7 @@ public class PauseSettingPanel : ViewBase
         DataPlayer.SaveData();
         ActiveSoundEffect(isSoundEffect);
 
-    }    
+    }
 
     private void ClickVibrationButton()
     {
@@ -231,7 +215,7 @@ public class PauseSettingPanel : ViewBase
         //UIManager.Instance.OnResumeGame();
         HidePopup();
         PlaneController.Instance.SetControllPlayer(true);
-    }    
+    }
 
     private void ClickHomeButton()
     {
@@ -252,7 +236,7 @@ public class PauseSettingPanel : ViewBase
         DataPlayer.alldata.moveMode = moveMode;
         DataPlayer.SaveData();
         SetVisualMoveMode();
-    }    
+    }
 
     private void ClickControlTouchButton()
     {
@@ -261,23 +245,23 @@ public class PauseSettingPanel : ViewBase
         DataPlayer.alldata.moveMode = moveMode;
         DataPlayer.SaveData();
         SetVisualMoveMode();
-    }    
+    }
 
     private void ActiveMusic(bool isMusic)
     {
         musicButton.transform.GetChild(0).gameObject.SetActive(isMusic);
         musicButton.transform.GetChild(1).gameObject.SetActive(!isMusic);
-    }    
+    }
     private void ActiveSoundEffect(bool isSoundEffect)
     {
         soundEffectButton.transform.GetChild(0).gameObject.SetActive(isSoundEffect);
         soundEffectButton.transform.GetChild(1).gameObject.SetActive(!isSoundEffect);
-    }    
+    }
     private void ActiveVibration(bool isVibration)
     {
         vibrationButton.transform.GetChild(0).gameObject.SetActive(isVibration);
         vibrationButton.transform.GetChild(1).gameObject.SetActive(!isVibration);
-    }    
+    }
 
     private void SetVisualMoveMode()
     {
@@ -295,7 +279,7 @@ public class PauseSettingPanel : ViewBase
 
             controlDirectCanvasGroup.alpha = 0.5f;
             controlTouchCanvasGroup.alpha = 1f;
-        }    
+        }
     }
     public override void OnCompleteShow()
     {
@@ -311,11 +295,11 @@ public class PauseSettingPanel : ViewBase
 
     private void OnDisable()
     {
-        if(!initialized)
+        if (!initialized)
         {
             initialized = true;
             return;
-        }    
+        }
         UIManager.Instance.OnResumeGame();
         GameDatabase.Instance.gameStateVariable.SetPause(false);
     }
