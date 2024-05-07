@@ -32,7 +32,6 @@ namespace ScriptableObjectArchitecture
 
         public override void Raise()
         {
-            Debug.Log("Call Save Data");
             base.Raise();
         }
 
