@@ -212,15 +212,21 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
             damageCtrl.OnDeActive();
         }
 
-        if (!_isBulletPart && allowRecycle && GameServiceManager.Instance.isPlaying) //try recycle bullet to parent pool
+        if (!_isBulletPart)
         {
-            UbhSingletonMonoBehavior<UbhObjectPool>.Instance.TryReparent(gameObject);
-            // Timing.CallDelayed(0f, Segment.EndOfFrame, () =>
-            // {
-            //     if (!gameObject.activeInHierarchy)
-            //     {
-            //     }
-            // });
+            if (allowRecycle && GameServiceManager.Instance.isPlaying) //try recycle bullet to parent pool
+            {
+                UbhSingletonMonoBehavior<UbhObjectPool>.Instance.TryReparent(gameObject);
+                // Timing.CallDelayed(0f, Segment.EndOfFrame, () =>
+                // {
+                //     if (!gameObject.activeInHierarchy)
+                //     {
+                //     }
+                // });
+            }
+            //not reset bullet sub part
+            transform.ResetPosition();
+            transform.ResetRotation();
         }
 
         _isEnable = false;
@@ -230,8 +236,6 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
         OnEndLife?.Invoke();
         AutoRemoveBulletBehavior();
         StopAllCoroutines();
-        transform.ResetPosition();
-        transform.ResetRotation();
         _Shooting = false;
         // _lockTarget = null; 
         ResetState();

@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Sirenix.Serialization;
 using UnityEngine;
 using UnityEngine.Serialization;
 using Random = UnityEngine.Random;
@@ -28,6 +29,7 @@ namespace SpaceShip.Core
         public bool notUpdateTiling = false;
         public float minOffSet = 0f;
         public float maxOffSet = 1f;
+        
         // private Material _runtimeMat;
         //
         // public Material RuntimeMat
@@ -149,7 +151,7 @@ namespace SpaceShip.Core
         {
             MaterialPropertyBlock block = new MaterialPropertyBlock();
             lineRenderer.GetPropertyBlock(block);
-            var v = lineRenderer.material.GetVector(Mat_Prop_Name);
+            var v = block.GetVector(Mat_Prop_Name);
             block.SetVector(Mat_Prop_Name, new Vector4(tiling.x, tiling.y, v.z, v.w));
             lineRenderer.SetPropertyBlock(block);
         }
@@ -161,7 +163,7 @@ namespace SpaceShip.Core
             var mat = lineRenderer.material;
             MaterialPropertyBlock block = new MaterialPropertyBlock();
             lineRenderer.GetPropertyBlock(block);
-            var v = mat.GetVector(Mat_Prop_Name);
+            var v = block.GetVector(Mat_Prop_Name);
             block.SetVector(Mat_Prop_Name, new Vector4(v.x, v.y, Random.Range(minOffSet, maxOffSet), 0));
             lineRenderer.SetPropertyBlock(block);
         }
