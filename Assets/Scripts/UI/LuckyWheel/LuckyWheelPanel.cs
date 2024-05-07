@@ -43,16 +43,14 @@ public class LuckyWheelPanel : PopupBase
     {
         PreSpin();
         btnSpin.interactable = true;
+        ResetSlots();
         GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.StartLuckyWheel);
     }
 
     private void OnDisable()
     {
         UIManager.Instance.SetLuckyWheelOpening(false);
-        foreach (LuckyWheelSlot slot in listSlots)
-        {
-            slot.ResetState();
-        }
+        ResetSlots();
     }
 
     private void PreSpin()
@@ -170,6 +168,7 @@ public class LuckyWheelPanel : PopupBase
         foreach(LuckyWheelSlot slot in listSlots)
         {
             slot.ResetState();
+            slot.ChangeState("Start");
         }
     }
 
@@ -288,7 +287,7 @@ public class LuckyWheelPanel : PopupBase
             yield return new WaitForSeconds(0.1f);
             curSlot = GetSlot(startIndex + (int)x);
             nextSlot = GetSlot(startIndex + (int)x + 1);
-            curSlot.ChangeState("Start");
+            curSlot.ChangeState("OutSelecting");
             nextSlot.ChangeState("Selecting");
             x++;
         }
