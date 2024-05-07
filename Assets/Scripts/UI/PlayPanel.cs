@@ -369,7 +369,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         txtGold.text = _goldValue.ToString();
         Manager.Instance.saveData.pickedGold = _goldValue;
         DataManager.Instance.currency.goldNumber += pickGold;
-        DataManager.Instance.SaveData();
+        // DataManager.Instance.SaveData();
     }
 
     public void LevelUpByItem()

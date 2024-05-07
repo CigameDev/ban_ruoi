@@ -70,6 +70,7 @@ namespace SpaceShip.UI
             int allMap = MapManager.Instance.NumberMap;
             dataMap.mapCurrent = mapUnlocked > allMap ? allMap : mapUnlocked;//mapunlocked co the lon hon allmap
             playerDataVariable.ClearSaveGame();
+            DataManager.Instance.SaveData();
             uIElement.close();
         }
 
@@ -79,7 +80,6 @@ namespace SpaceShip.UI
 
         private void OnDisable()
         {
-            DataManager.Instance.SaveData();
         }
     }
 
