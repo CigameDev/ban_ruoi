@@ -7,6 +7,7 @@ using MoreMountains.Feedbacks;
 using MoreMountains.Tools;
 using Sirenix.OdinInspector;
 using SpaceShip.Core;
+using DG.Tweening;
 
 public class HealthManager : MonoBehaviour
 {
@@ -14,6 +15,7 @@ public class HealthManager : MonoBehaviour
 	public ImmortalManager immortalManager;
 	public FlickerManager flickerManager;
 	private bool canTakeDamage = true;
+	public EnemyType enemyType;
 	public bool CanTakeDamage
 	{
 		get { return canTakeDamage; }
@@ -203,7 +205,29 @@ public class HealthManager : MonoBehaviour
 	{
 		if (died != null)
 		{
+
+			ShakeCamOnDeath();
 			died(this);
+		}
+	}
+	void ShakeCamOnDeath()
+    {
+		switch (enemyType)
+		{
+			case EnemyType.Swarm:
+				Camera.main.transform.DOShakePosition(0.03f, 0.08f);
+				break;
+
+			case EnemyType.Single:
+				Camera.main.transform.DOShakePosition(0.5f, 0.3f);
+				break;
+
+			case EnemyType.Boss:
+				Camera.main.transform.DOShakePosition(0.5f, 0.5f);
+				break;
+			case EnemyType.Trap:
+				Camera.main.transform.DOShakePosition(0.4f, 0.1f);
+				break;
 		}
 	}
 

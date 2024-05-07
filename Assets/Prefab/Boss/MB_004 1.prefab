@@ -122,6 +122,7 @@ MonoBehaviour:
   DebugActive: 0
   FeedbacksList:
   - rid: 3804253520863428610
+  AllowPlayWhenOwnerNotActive: 0
   KeepPlayModeChanges: 0
   PerformanceMode: 0
   ForceStopFeedbacksOnDisable: 1
@@ -339,7 +340,7 @@ MonoBehaviour:
     m_Bits: 16777216
 --- !u!95 &3406146387541919887
 Animator:
-  serializedVersion: 4
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -356,7 +357,8 @@ Animator:
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &95089319626056037
 GameObject:
   m_ObjectHideFlags: 0
@@ -695,6 +697,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cbcccadee068505d0f38df8aa4496e02, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  findTargetShot:
+    rid: -2
+  statSpeedDepend: 35
+  statAffectAtEnd: 0
   _AxisMove: 0
   _StartOnAwake: 0
   _StartOnAwakeDelay: 2.5
@@ -704,6 +710,8 @@ MonoBehaviour:
   - _ShotObj: {fileID: 578852374022755683}
     _AfterDelay: 3
     isEnable: 1
+    contributeTimeShot: 0
+    contributeTimeTotal: 0
   weight: 0
   phase: 0
   atkParternId: 4
@@ -745,7 +753,13 @@ MonoBehaviour:
   stateMachine: {fileID: 0}
   muzzleVfx: {fileID: 0}
   muzzleSpawnPos: {fileID: 0}
+  isTest: 0
   gizmoDirection: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!1 &655232597883374144
 GameObject:
   m_ObjectHideFlags: 0
@@ -790,6 +804,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 80380d91b20a0f34f82328a8306768d1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  findTargetShot:
+    rid: -2
   _BulletPrefab: {fileID: 1790484075533382524, guid: d50e4c1d6d7c78749b880550f4358841, type: 3}
   _repeat: 0
   _BulletNum: 1
@@ -802,8 +818,11 @@ MonoBehaviour:
   _InitialPooling: 0
   _UseAutoRelease: 0
   _AutoReleaseTime: 10
-  _CallbackReceiver: {fileID: 0}
   _CallbackMethod: 
+  countShot: 0
+  damage: 0
+  multiDamage: 1
+  _CallbackReceiver: {fileID: 0}
   bossAtkPartern:
     id: 0
     parternName: 
@@ -832,11 +851,13 @@ MonoBehaviour:
     hpMul: 0
     dmgMul: 0
     disable: 0
-  countShot: 0
-  damage: 0
-  multiDamage: 1
   aimingLine: {fileID: 0}
+  finishShotEvent:
+    m_PersistentCalls:
+      m_Calls: []
   bulletAlignShot: 0
+  conditionShot:
+    rid: -2
   _Angle: 180
   _BetweenDelay: 1
   _SetTargetFromTag: 1
@@ -844,6 +865,11 @@ MonoBehaviour:
   _TargetTransform: {fileID: 0}
   _Aiming: 0
   memoryPos: {x: 0, y: 0, z: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!1 &659537934088157788
 GameObject:
   m_ObjectHideFlags: 0
@@ -911,6 +937,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63044a56fda29a64baaf7302c178104f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  idDebug: 
   eventOnAwake:
     m_PersistentCalls:
       m_Calls: []
@@ -1027,6 +1054,7 @@ MonoBehaviour:
   DebugActive: 0
   FeedbacksList:
   - rid: 3804253560132861964
+  AllowPlayWhenOwnerNotActive: 0
   KeepPlayModeChanges: 0
   PerformanceMode: 0
   ForceStopFeedbacksOnDisable: 1
@@ -1107,6 +1135,7 @@ MonoBehaviour:
         timeScale: 1
         skeletonAnimation: {fileID: 3974515475012217282}
         lookUpTransform: {fileID: 5111721991844521238}
+        forceCleanStart: 0
 --- !u!1 &709960644976604818
 GameObject:
   m_ObjectHideFlags: 0
@@ -1153,6 +1182,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cbcccadee068505d0f38df8aa4496e02, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  findTargetShot:
+    rid: -2
+  statSpeedDepend: 35
+  statAffectAtEnd: 0
   _AxisMove: 0
   _StartOnAwake: 0
   _StartOnAwakeDelay: 0
@@ -1162,6 +1195,8 @@ MonoBehaviour:
   - _ShotObj: {fileID: 2388260753194797742}
     _AfterDelay: 1.5
     isEnable: 1
+    contributeTimeShot: 0
+    contributeTimeTotal: 0
   weight: 1
   phase: 0
   atkParternId: 3
@@ -1203,7 +1238,13 @@ MonoBehaviour:
   stateMachine: {fileID: 0}
   muzzleVfx: {fileID: 0}
   muzzleSpawnPos: {fileID: 0}
+  isTest: 0
   gizmoDirection: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!114 &16725555225353009
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1482,6 +1523,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cbcccadee068505d0f38df8aa4496e02, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  findTargetShot:
+    rid: -2
+  statSpeedDepend: 35
+  statAffectAtEnd: 0
   _AxisMove: 0
   _StartOnAwake: 0
   _StartOnAwakeDelay: 0
@@ -1491,6 +1536,8 @@ MonoBehaviour:
   - _ShotObj: {fileID: 5240950036933741563}
     _AfterDelay: 0.1
     isEnable: 1
+    contributeTimeShot: 0
+    contributeTimeTotal: 0
   weight: 0
   phase: 0
   atkParternId: 4
@@ -1532,7 +1579,13 @@ MonoBehaviour:
   stateMachine: {fileID: 0}
   muzzleVfx: {fileID: 0}
   muzzleSpawnPos: {fileID: 0}
+  isTest: 0
   gizmoDirection: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!114 &3313979067903010059
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1741,6 +1794,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c387986fb89619b9d53a1eae6af9326, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isTest: 0
   mainBullet: {fileID: 0}
   allowRecycle: 0
   dmgMultiply: 1
@@ -1752,8 +1806,25 @@ MonoBehaviour:
   isDamageOverTime: 0
   dotDamageDelay: 0.5
   singleTarget: 0
+  singleTargetResetOnExit: 0
+  useFrameDamage: 0
+  numberFrameDamage: 3
+  frameDamageWhenEnable: 1
+  recycleFrameDamageDone: 0
+  damageOnExit: 0
+  cannotBeDestroy: 0
+  damageCtrl:
+    rid: -2
+  colliderDamage: {fileID: 0}
   trail: {fileID: 0}
   trails: []
+  bulletMoveCtrl:
+    rid: -2
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!114 &513069361392087214
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1767,6 +1838,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   statSettings: {fileID: 0}
+  raiseEndLife: 0
+  id: 
   alignment:
     unityObjectReference: {fileID: 0}
   statModifiers:
@@ -2031,6 +2104,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 108456cea23b98863f09ab2a2f708642, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  findTargetShot:
+    rid: -2
   _BulletPrefab: {fileID: 9003970158455688476, guid: 84e8ed08fb00dee43b12618a0441339d, type: 3}
   _repeat: 0
   _BulletNum: 3
@@ -2043,8 +2118,11 @@ MonoBehaviour:
   _InitialPooling: 0
   _UseAutoRelease: 0
   _AutoReleaseTime: 10
-  _CallbackReceiver: {fileID: 0}
   _CallbackMethod: 
+  countShot: 0
+  damage: 0
+  multiDamage: 1
+  _CallbackReceiver: {fileID: 0}
   bossAtkPartern:
     id: 0
     parternName: 
@@ -2073,17 +2151,24 @@ MonoBehaviour:
     hpMul: 0
     dmgMul: 0
     disable: 0
-  countShot: 0
-  damage: 0
-  multiDamage: 1
   aimingLine: {fileID: 0}
+  finishShotEvent:
+    m_PersistentCalls:
+      m_Calls: []
   bulletAlignShot: 0
+  conditionShot:
+    rid: -2
   _Angle: 0
   _BetweenDelay: 0.1
   _SetTargetFromTag: 1
   _TargetTagName: Player
   _TargetTransform: {fileID: 0}
   _Aiming: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!1 &1807058520238742629
 GameObject:
   m_ObjectHideFlags: 0
@@ -2411,6 +2496,7 @@ MonoBehaviour:
   - rid: 3804253560132861962
   - rid: 3804253582486142976
   - rid: 3804253626156974080
+  AllowPlayWhenOwnerNotActive: 0
   KeepPlayModeChanges: 0
   PerformanceMode: 0
   ForceStopFeedbacksOnDisable: 1
@@ -2491,6 +2577,7 @@ MonoBehaviour:
         timeScale: 1
         skeletonAnimation: {fileID: 3974515475012217282}
         lookUpTransform: {fileID: 0}
+        forceCleanStart: 0
     - rid: 3804253582486142976
       type: {class: ChangeSpineGhostState, ns: SpaceShip.Utils, asm: Assembly-CSharp}
       data:
@@ -2977,6 +3064,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 49142df949cebd34d8818f65f4d4921c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  findTargetShot:
+    rid: -2
   _BulletPrefab: {fileID: 8061654843639167312, guid: 0e19d97f5f9872e4c8049b76b44af5b1, type: 3}
   _repeat: 0
   _BulletNum: 12
@@ -2989,8 +3078,11 @@ MonoBehaviour:
   _InitialPooling: 0
   _UseAutoRelease: 0
   _AutoReleaseTime: 10
-  _CallbackReceiver: {fileID: 0}
   _CallbackMethod: 
+  countShot: 0
+  damage: 0
+  multiDamage: 1
+  _CallbackReceiver: {fileID: 0}
   bossAtkPartern:
     id: 0
     parternName: 
@@ -3019,17 +3111,24 @@ MonoBehaviour:
     hpMul: 0
     dmgMul: 0
     disable: 0
-  countShot: 0
-  damage: 0
-  multiDamage: 1
   aimingLine: {fileID: 0}
+  finishShotEvent:
+    m_PersistentCalls:
+      m_Calls: []
   bulletAlignShot: 0
+  conditionShot:
+    rid: -2
   _Angle: 180
   _BetweenDelay: 0.35
   _SetTargetFromTag: 1
   _TargetTagName: Player
   _TargetTransform: {fileID: 0}
   _Aiming: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!1 &2726668621810201763
 GameObject:
   m_ObjectHideFlags: 0
@@ -3075,6 +3174,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cbcccadee068505d0f38df8aa4496e02, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  findTargetShot:
+    rid: -2
+  statSpeedDepend: 35
+  statAffectAtEnd: 0
   _AxisMove: 0
   _StartOnAwake: 0
   _StartOnAwakeDelay: 0
@@ -3084,6 +3187,8 @@ MonoBehaviour:
   - _ShotObj: {fileID: 9191685585403403626}
     _AfterDelay: 0.1
     isEnable: 1
+    contributeTimeShot: 0
+    contributeTimeTotal: 0
   weight: 0
   phase: 0
   atkParternId: 2
@@ -3125,7 +3230,13 @@ MonoBehaviour:
   stateMachine: {fileID: 0}
   muzzleVfx: {fileID: 0}
   muzzleSpawnPos: {fileID: 0}
+  isTest: 0
   gizmoDirection: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!1 &2732811166454892500
 GameObject:
   m_ObjectHideFlags: 0
@@ -3720,6 +3831,7 @@ MonoBehaviour:
   - rid: 3804253560132861960
   - rid: 3804253582486142977
   - rid: 3804253560132861961
+  AllowPlayWhenOwnerNotActive: 0
   KeepPlayModeChanges: 0
   PerformanceMode: 0
   ForceStopFeedbacksOnDisable: 1
@@ -4055,6 +4167,7 @@ MonoBehaviour:
         timeScale: 1
         skeletonAnimation: {fileID: 0}
         lookUpTransform: {fileID: 5111721991844521238}
+        forceCleanStart: 0
 --- !u!1 &3872002624170119454
 GameObject:
   m_ObjectHideFlags: 0
@@ -4611,6 +4724,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cbcccadee068505d0f38df8aa4496e02, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  findTargetShot:
+    rid: -2
+  statSpeedDepend: 35
+  statAffectAtEnd: 0
   _AxisMove: 0
   _StartOnAwake: 0
   _StartOnAwakeDelay: 0
@@ -4620,6 +4737,8 @@ MonoBehaviour:
   - _ShotObj: {fileID: 8173260154446248390}
     _AfterDelay: 0.1
     isEnable: 1
+    contributeTimeShot: 0
+    contributeTimeTotal: 0
   weight: 0
   phase: 0
   atkParternId: 4
@@ -4661,7 +4780,13 @@ MonoBehaviour:
   stateMachine: {fileID: 0}
   muzzleVfx: {fileID: 0}
   muzzleSpawnPos: {fileID: 0}
+  isTest: 0
   gizmoDirection: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!114 &9152677035353996424
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4821,6 +4946,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   hitColorOne: {r: 1, g: 0.95, b: 0, a: 1}
   hitColorTwo: {r: 1, g: 0.3764, b: 0, a: 1}
+  isSpecial: 0
   hitDuration: 4
   coolDownDuration: 10
   defaultMaterial: {fileID: 2100000, guid: c7d902b5d29603241af785f50b1cc3c2, type: 2}
@@ -5196,6 +5322,7 @@ MonoBehaviour:
   - rid: 5379551344339976192
   - rid: 3804253520863428610
   - rid: 3804253520863428611
+  AllowPlayWhenOwnerNotActive: 0
   KeepPlayModeChanges: 0
   PerformanceMode: 0
   ForceStopFeedbacksOnDisable: 1
@@ -5347,6 +5474,7 @@ MonoBehaviour:
         timeScale: 1
         skeletonAnimation: {fileID: 3974515475012217282}
         lookUpTransform: {fileID: 5111721991844521238}
+        forceCleanStart: 0
     - rid: 5379551344339976192
       type: {class: MMF_SetActive, ns: MoreMountains.Feedbacks, asm: MoreMountains.Feedbacks}
       data:
@@ -5543,7 +5671,7 @@ SpriteRenderer:
   m_SpriteSortPoint: 0
 --- !u!95 &9030172520138891505
 Animator:
-  serializedVersion: 4
+  serializedVersion: 5
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -5560,7 +5688,8 @@ Animator:
   m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &4646665870433422474
 GameObject:
   m_ObjectHideFlags: 0
@@ -5637,6 +5766,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 108456cea23b98863f09ab2a2f708642, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  findTargetShot:
+    rid: -2
   _BulletPrefab: {fileID: 9003970158455688476, guid: 84e8ed08fb00dee43b12618a0441339d, type: 3}
   _repeat: 0
   _BulletNum: 3
@@ -5649,8 +5780,11 @@ MonoBehaviour:
   _InitialPooling: 0
   _UseAutoRelease: 0
   _AutoReleaseTime: 10
-  _CallbackReceiver: {fileID: 0}
   _CallbackMethod: 
+  countShot: 0
+  damage: 0
+  multiDamage: 1
+  _CallbackReceiver: {fileID: 0}
   bossAtkPartern:
     id: 0
     parternName: 
@@ -5679,17 +5813,24 @@ MonoBehaviour:
     hpMul: 0
     dmgMul: 0
     disable: 0
-  countShot: 0
-  damage: 0
-  multiDamage: 1
   aimingLine: {fileID: 0}
+  finishShotEvent:
+    m_PersistentCalls:
+      m_Calls: []
   bulletAlignShot: 0
+  conditionShot:
+    rid: -2
   _Angle: 0
   _BetweenDelay: 0.1
   _SetTargetFromTag: 1
   _TargetTagName: Player
   _TargetTransform: {fileID: 0}
   _Aiming: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!1 &4716762205088498273
 GameObject:
   m_ObjectHideFlags: 0
@@ -5926,6 +6067,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b4283c4200b42514abdfbfee185bd105, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  findTargetShot:
+    rid: -2
   _BulletPrefab: {fileID: 8061654843639167312, guid: 7156a006e201e964e83f2a947d978328, type: 3}
   _repeat: 0
   _BulletNum: 1
@@ -5938,8 +6081,11 @@ MonoBehaviour:
   _InitialPooling: 0
   _UseAutoRelease: 0
   _AutoReleaseTime: 10
-  _CallbackReceiver: {fileID: 0}
   _CallbackMethod: 
+  countShot: 0
+  damage: 0
+  multiDamage: 1
+  _CallbackReceiver: {fileID: 0}
   bossAtkPartern:
     id: 0
     parternName: 
@@ -5968,11 +6114,13 @@ MonoBehaviour:
     hpMul: 0
     dmgMul: 0
     disable: 0
-  countShot: 0
-  damage: 0
-  multiDamage: 1
   aimingLine: {fileID: 0}
+  finishShotEvent:
+    m_PersistentCalls:
+      m_Calls: []
   bulletAlignShot: 0
+  conditionShot:
+    rid: -2
   callMinionConfig: {fileID: 11400000, guid: 4812f261773f22d42934c3e59b60766c, type: 2}
   _Angle: 0
   _BetweenDelay: 0.1
@@ -5980,6 +6128,11 @@ MonoBehaviour:
   _TargetTagName: Player
   _TargetTransform: {fileID: 0}
   _Aiming: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!1 &4929560940988934682
 GameObject:
   m_ObjectHideFlags: 0
@@ -6060,6 +6213,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   hitColorOne: {r: 1, g: 0.95, b: 0, a: 1}
   hitColorTwo: {r: 1, g: 0.3764, b: 0, a: 1}
+  isSpecial: 0
   hitDuration: 4
   coolDownDuration: 10
   defaultMaterial: {fileID: 2100000, guid: c7d902b5d29603241af785f50b1cc3c2, type: 2}
@@ -6176,6 +6330,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cbcccadee068505d0f38df8aa4496e02, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  findTargetShot:
+    rid: -2
+  statSpeedDepend: 35
+  statAffectAtEnd: 0
   _AxisMove: 0
   _StartOnAwake: 0
   _StartOnAwakeDelay: 0
@@ -6185,6 +6343,8 @@ MonoBehaviour:
   - _ShotObj: {fileID: 1275965047559241491}
     _AfterDelay: 0.1
     isEnable: 1
+    contributeTimeShot: 0
+    contributeTimeTotal: 0
   weight: 0
   phase: 0
   atkParternId: 1
@@ -6226,7 +6386,13 @@ MonoBehaviour:
   stateMachine: {fileID: 0}
   muzzleVfx: {fileID: 0}
   muzzleSpawnPos: {fileID: 0}
+  isTest: 0
   gizmoDirection: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!1 &5059378407969101366
 GameObject:
   m_ObjectHideFlags: 0
@@ -6804,6 +6970,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   hitColorOne: {r: 1, g: 0.95, b: 0, a: 1}
   hitColorTwo: {r: 1, g: 0.3764, b: 0, a: 1}
+  isSpecial: 0
   hitDuration: 4
   coolDownDuration: 10
   defaultMaterial: {fileID: 2100000, guid: c7d902b5d29603241af785f50b1cc3c2, type: 2}
@@ -7211,6 +7378,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   hitColorOne: {r: 1, g: 0.95, b: 0, a: 1}
   hitColorTwo: {r: 1, g: 0.3764, b: 0, a: 1}
+  isSpecial: 0
   hitDuration: 4
   coolDownDuration: 10
   defaultMaterial: {fileID: 2100000, guid: c7d902b5d29603241af785f50b1cc3c2, type: 2}
@@ -7349,6 +7517,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   hitColorOne: {r: 1, g: 0.95, b: 0, a: 1}
   hitColorTwo: {r: 1, g: 0.3764, b: 0, a: 1}
+  isSpecial: 0
   hitDuration: 4
   coolDownDuration: 10
   defaultMaterial: {fileID: 2100000, guid: c7d902b5d29603241af785f50b1cc3c2, type: 2}
@@ -7858,7 +8027,7 @@ MeshRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 510796049
-  m_SortingLayer: 4
+  m_SortingLayer: -4
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!114 &3974515475012217282
@@ -8275,6 +8444,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 10255240cafe6ea4d8e3c5447dfc2fee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  findTargetShot:
+    rid: -2
   _BulletPrefab: {fileID: 0}
   _repeat: 3
   _BulletNum: 10
@@ -8287,8 +8458,11 @@ MonoBehaviour:
   _InitialPooling: 0
   _UseAutoRelease: 0
   _AutoReleaseTime: 10
-  _CallbackReceiver: {fileID: 0}
   _CallbackMethod: 
+  countShot: 0
+  damage: 0
+  multiDamage: 1
+  _CallbackReceiver: {fileID: 0}
   bossAtkPartern:
     id: 0
     parternName: 
@@ -8317,11 +8491,13 @@ MonoBehaviour:
     hpMul: 0
     dmgMul: 0
     disable: 0
-  countShot: 0
-  damage: 0
-  multiDamage: 1
   aimingLine: {fileID: 7667026892231267245}
+  finishShotEvent:
+    m_PersistentCalls:
+      m_Calls: []
   bulletAlignShot: 0
+  conditionShot:
+    rid: -2
   _Angle: 180
   _BetweenDelay: 0.1
   _SetTargetFromTag: 1
@@ -8330,6 +8506,11 @@ MonoBehaviour:
   _EnemyTransform: {fileID: 0}
   _Aiming: 1
   skeletonGhost: {fileID: 5105658647770003254}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!1 &8306516724206062736
 GameObject:
   m_ObjectHideFlags: 0
@@ -8996,6 +9177,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   statSettings: {fileID: 11400000, guid: 3513249862087234484d4480b8dd20a4, type: 2}
+  raiseEndLife: 0
+  id: 
   alignment:
     unityObjectReference: {fileID: 0}
 --- !u!114 &1612732300435339831
@@ -9053,7 +9236,6 @@ MonoBehaviour:
   index: 0
   countCoin: 0
   coin: {fileID: 0}
-  explosion: {fileID: 1790484075533382453, guid: 499094764a0c4e77a25070445f18ecbc, type: 3}
   explosionBulletPlayer: {fileID: 1790484075533382527, guid: 554a715d58c948a687bde159e738e1a9, type: 3}
   shooter: {fileID: 0}
   listPath: []
@@ -9068,7 +9250,6 @@ MonoBehaviour:
       loopSpeed: 0
       name: 
       imagePath: 
-      thumbnail: {fileID: 0}
       totalTime: 0
       totalLoopTime: 0
       groupName: 
@@ -9102,7 +9283,6 @@ MonoBehaviour:
     loopSpeed: 0
     name: 
     imagePath: 
-    thumbnail: {fileID: 0}
     totalTime: 0
     totalLoopTime: 0
     groupName: 
@@ -9148,6 +9328,13 @@ MonoBehaviour:
     stats: {fileID: 0}
     enemyType: 0
     enemyRank: 0
+  StartCharge:
+    m_PersistentCalls:
+      m_Calls: []
+  EndCharge:
+    m_PersistentCalls:
+      m_Calls: []
+  centerBody: {fileID: 0}
 --- !u!114 &2870390181945037959
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9341,8 +9528,9 @@ MonoBehaviour:
   isEliteEnemy: 0
   powerVfx: {fileID: 0}
   boxShootSkill13_MB002: {fileID: 0}
-  warningAttackElite: {fileID: 0}
-  sparkVfxElite: {fileID: 0}
+  warningAttackElites: []
+  sparkVfxElite:
+  - {fileID: 0}
 --- !u!114 &6982381773722160519
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9358,6 +9546,7 @@ MonoBehaviour:
   healthManager: {fileID: 7530290427125529757}
   charStats: {fileID: 809803619659906507}
   damageEffectManager: {fileID: 9187883981504026835}
+  effectReceiver: {fileID: 0}
 --- !u!114 &7530290427125529757
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9370,8 +9559,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 17077f0ceff1a1d489298bca73fa5186, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  shieldPlayer: {fileID: 0}
   immortalManager: {fileID: 0}
   flickerManager: {fileID: 0}
+  enemyType: 4
+  fbRecover: {fileID: 0}
+  healthRecoverText: {fileID: 0}
+  textRecoverPos: {fileID: 0}
   configuration:
     maxHealth: 0
     startingHealth: 0

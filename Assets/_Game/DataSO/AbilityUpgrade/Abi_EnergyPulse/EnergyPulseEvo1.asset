@@ -15,7 +15,6 @@ MonoBehaviour:
   id: 3
   imageSprite: {fileID: 21300000, guid: 259b5926eb4a8fe46ba3c45d383f1e95, type: 3}
   upgradeControllers:
-  - rid: 2122677130293936130
   - rid: 220896399378612229
   - rid: 220896399378612234
   abilityName: "Li\xEAn k\xEDch"
@@ -50,15 +49,5 @@ MonoBehaviour:
       data:
         prefabBullet: {fileID: 5940006708856358619, guid: b56633834a315a0499a901a2b8be386d, type: 3}
         shotNumber: 2
+        shotNumbers: 
         isReverse: 0
-    - rid: 2122677130293936130
-      type: {class: AbilityUpgradeShotCtrlParam, ns: SpaceShip.Core, asm: Assembly-CSharp}
-      data:
-        priority: 99
-        conditionUpgrade:
-          rid: -2
-        valueModified:
-          priority: 2
-          value: 1.5
-          modifiedType: 1
-        targetParam: 0
