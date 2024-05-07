@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Sirenix.Utilities;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -47,6 +48,7 @@ namespace SpaceShip.Core
                     {
                         _originValue.Add(originValue);
                         _baseShots.Add(shot._ShotObj);
+                        shot._ShotObj.gameObject.GetComponents<IUpdateData>().ForEach(x => x.UpdateData());
                         // foreach (var updateData in shot._ShotObj.GetComponentsInChildren<IUpdateData>())
                         // {
                         //     updateData.UpdateData();
@@ -74,6 +76,7 @@ namespace SpaceShip.Core
                     default:
                         return;
                 }
+                shot.gameObject.GetComponents<IUpdateData>().ForEach(x => x.UpdateData());
                 
                 // foreach (var updateData in shot.GetComponentsInChildren<IUpdateData>())
                 // {

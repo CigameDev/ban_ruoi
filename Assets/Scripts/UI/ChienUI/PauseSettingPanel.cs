@@ -88,7 +88,6 @@ public class PauseSettingPanel : ViewBase
     {
         if (!initialized)
         {
-            initialized = true;
             return;
         }
 
@@ -307,12 +306,16 @@ public class PauseSettingPanel : ViewBase
 
     public override void OnCompleteHide()
     {
-        //UIManager.Instance.OnResumeGame();
-        GameDatabase.Instance.gameStateVariable.SetPause(false);
+
     }
 
     private void OnDisable()
     {
+        if(!initialized)
+        {
+            initialized = true;
+            return;
+        }    
         UIManager.Instance.OnResumeGame();
         GameDatabase.Instance.gameStateVariable.SetPause(false);
     }

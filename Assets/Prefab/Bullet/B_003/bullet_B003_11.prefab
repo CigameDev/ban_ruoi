@@ -640,7 +640,7 @@ Transform:
   m_GameObject: {fileID: 1790484075533382524}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.1, y: 1.1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5941295631342295719}
@@ -769,15 +769,16 @@ MonoBehaviour:
   isDamageOverTime: 0
   dotDamageDelay: 0.5
   singleTarget: 0
+  singleTargetResetOnExit: 0
   useFrameDamage: 0
   numberFrameDamage: 3
   frameDamageWhenEnable: 1
   recycleFrameDamageDone: 0
   damageOnExit: 0
+  colliderDamage: {fileID: 8064912825475196171}
   cannotBeDestroy: 0
   damageCtrl:
     rid: -2
-  colliderDamage: {fileID: 8064912825475196171}
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
@@ -804,14 +805,14 @@ MonoBehaviour:
         findTarget:
           rid: 3910335585389379601
         useShotFindTarget: 0
-        speed: 3
+        speed: 2.5
         rotateSpeed: 60
         accelSpeed: 0
         accelTurn: 360
         endMoveRotation: {x: 0, y: 0, z: 0}
         isLookAt: 1
         delayMoveTarget: 0
-        timeLockTarget: 2
+        timeLockTarget: 1
         continueOnArrived: 0
         refreshOnArrived: 0
         stopRotateWhenSuccess: 0
@@ -854,7 +855,7 @@ MonoBehaviour:
   enemySettings: {fileID: 0}
   checkCurState: 0
   spriteEnemy: []
-  point: 10
+  point: 8
   speedMove: 0
   canMove: 1
   typePath: 1
@@ -1016,6 +1017,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   statSettings: {fileID: 11400000, guid: 13c5389d1d1efee42a9a6a2ec9e5d73a, type: 2}
   raiseEndLife: 0
+  id: 
   alignment:
     unityObjectReference: {fileID: 0}
 --- !u!114 &3505824800393912431
@@ -1101,7 +1103,7 @@ CircleCollider2D:
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0}
   serializedVersion: 2
-  m_Radius: 0.25
+  m_Radius: 0.3
 --- !u!50 &2987689465751287799
 Rigidbody2D:
   serializedVersion: 4
@@ -2502,7 +2504,7 @@ Transform:
   m_GameObject: {fileID: 4638888946070004232}
   m_LocalRotation: {x: 0, y: 0, z: 1, w: 0}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.8, y: 0.8, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7793214182731546473}
@@ -7660,15 +7662,16 @@ MonoBehaviour:
   isDamageOverTime: 0
   dotDamageDelay: 0.5
   singleTarget: 0
+  singleTargetResetOnExit: 0
   useFrameDamage: 0
   numberFrameDamage: 3
   frameDamageWhenEnable: 1
   recycleFrameDamageDone: 0
   damageOnExit: 0
+  colliderDamage: {fileID: 0}
   cannotBeDestroy: 0
   damageCtrl:
     rid: -2
-  colliderDamage: {fileID: 0}
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
@@ -7995,7 +7998,7 @@ MonoBehaviour:
                 m_ObjectArgument: {fileID: 0}
                 m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
                 m_IntArgument: 0
-                m_FloatArgument: 30
+                m_FloatArgument: 800
                 m_StringArgument: 
                 m_BoolArgument: 1
               m_CallState: 2
@@ -8386,7 +8389,7 @@ MonoBehaviour:
     rid: -2
   _BulletPrefab: {fileID: 1790484075533382555, guid: 58f59c28980674c4e9361b044d907317, type: 3}
   _repeat: 5
-  _BulletNum: 12
+  _BulletNum: 8
   _BulletSpeed: 4
   _AccelerationSpeed: 0
   _AccelerationTurn: 0
@@ -8530,8 +8533,8 @@ Transform:
   m_GameObject: {fileID: 7235661208360796910}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 1.5, y: 1.5, z: 1.5}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 7793214182731546473}
   m_Father: {fileID: 1790484075583714233}
@@ -8567,6 +8570,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   statSettings: {fileID: 11400000, guid: 43e5523363e7368458da3d6dfa2843e5, type: 2}
   raiseEndLife: 0
+  id: 
   alignment:
     unityObjectReference: {fileID: 0}
   statModifiers:

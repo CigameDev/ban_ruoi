@@ -14,7 +14,7 @@ namespace SpaceShip.Core
 		protected override void OnActive()
 		{
 			_originMoveCtrl = _bullet.bulletMoveCtrl;
-			_bullet.ChangeBulletMoveCtrl(bulletMoveCtrl.Clone());
+			_bullet.ChangeBulletMoveCtrl(bulletMoveCtrl?.Clone());
 		}
 
 		protected override void OnDeActive()

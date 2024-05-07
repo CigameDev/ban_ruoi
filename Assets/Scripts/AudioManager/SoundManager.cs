@@ -51,7 +51,7 @@ namespace AudioManager
         public List<AudioSource> audios = new List<AudioSource>();
     }
 
-    public class LoadNewSceneEvent  
+    public class LoadNewSceneEvent
     {
     }
 
@@ -108,6 +108,7 @@ namespace AudioManager
             music.AddListener(OnChangeMusicSetting);
             vibrate.AddListener(OnChangeVibrationSetting);
             MMEventManager.AddListener(this);
+            _dictLastTimePlay.Clear();
         }
 
         private void OnDisable()
@@ -671,11 +672,38 @@ namespace AudioManager
             }
         }
 
+        public Dictionary<string, float> _dictLastTimePlay = new();
+
+        private bool IsValidCooldown(AudioGroupInfo pInfo)
+        {
+            if (pInfo.cooldown > 0)
+            {
+                var _lastTimePlay = -1f;
+                if (_dictLastTimePlay.TryGetValue(pInfo.groupName, out _lastTimePlay))
+                {
+                    if (Time.realtimeSinceStartup - _lastTimePlay <= pInfo.cooldown)
+                    {
+                        return false;
+                    }
+
+                    _dictLastTimePlay[pInfo.groupName] = Time.realtimeSinceStartup;
+                }
+                else
+                {
+                    _dictLastTimePlay.Add(pInfo.groupName, Time.realtimeSinceStartup);
+                }
+            }
+
+            return true;
+        }
         public void playGroupSound(AudioGroupInfo pInfo, bool singleton, GameObject pOwner = null,
             string conditionstate = "", float delay = 0)
         {
             if (!string.IsNullOrEmpty(conditionstate) && !states.Contains(conditionstate)) return;
             if (pInfo == null) return;
+
+            if(!IsValidCooldown(pInfo)) return;
+
             float pFactor = pInfo.volume;
             int pTotalWeight = 0;
             for (int i = 0; i < pInfo.clips.Length; ++i)
@@ -715,7 +743,8 @@ namespace AudioManager
                         SoundInfoFromCaller pSoundInfo = null;
                         foreach (var caller in callers)
                         {
-                            pSoundInfo = caller.dictAudios.Find(x => x.groupName == pInfo.groupName && x.conditionstate == conditionstate);
+                            pSoundInfo = caller.dictAudios.Find(x =>
+                                x.groupName == pInfo.groupName && x.conditionstate == conditionstate);
                             if (caller.owner == pOwner && pSoundInfo != null)
                             {
                                 pExistCaller = caller;
@@ -724,7 +753,7 @@ namespace AudioManager
 
                         var sources = PlaySound(pElementInfo.Clip, Vector3.zero, pElementInfo.isLoop,
                             pFactor * pElementInfo.volume);
-                        if (sources && (!singleton || pExistCaller == null))
+                        if (sources &&  pInfo.cacheOwner && (!singleton || pExistCaller == null))
                         {
                             if (pExistCaller == null)
                             {
@@ -747,7 +776,7 @@ namespace AudioManager
 
                             pSoundInfo.audios.Add(sources);
                         }
-                        else if (sources  && singleton && pExistCaller != null)
+                        else if (sources && singleton && pExistCaller != null)
                         {
                             if (pExistCaller == null)
                             {
@@ -769,11 +798,11 @@ namespace AudioManager
                             }
 
                             pSoundInfo.audios.Add(sources);
-                            foreach (var audioInfo in  pExistCaller.dictAudios)
+                            foreach (var audioInfo in pExistCaller.dictAudios)
                             {
                                 foreach (var audioSource in audioInfo.audios)
                                 {
-                                    if(audioSource != sources)
+                                    if (audioSource != sources)
                                         audioSource.gameObject.SetActive(false);
                                 }
                             }
@@ -1091,7 +1120,7 @@ namespace AudioManager
                 //    ingnoreClips.Remove(sfx);
                 //}));
                 var lifeTime = audioSource.GetOrAddComponent<AudioLifeTime>();
-         //       lifeTime.Pool = PoolInGameAudios;
+                //       lifeTime.Pool = PoolInGameAudios;
                 // StartCoroutine(delayAction(sfx.length, delegate
                 // {
                 //     if (PoolInGameAudios.Contains(audioSource))

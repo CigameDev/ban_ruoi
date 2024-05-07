@@ -6,8 +6,14 @@ using UnityEngine.UI;
 
 public class Cheat : MonoBehaviour
 {
-    [SerializeField] Button x1, x2, x3, hit, notHit, offCheat,nextWave;
+    private float maxDistanceTimeTap = 0.3f;
+    private float lastTapTime;
+    private int tapCount;
+    private int tapTotal = 4;
+
+    [SerializeField] Button x1, x2, x3, hit, notHit, offCheat, nextWave;
     [SerializeField] ImmortalManager immortalPlayer;
+    [SerializeField] GameObject visual;
 
     private void Start()
     {
@@ -19,16 +25,36 @@ public class Cheat : MonoBehaviour
         offCheat.onClick.AddListener(OnClickOffCheat);
         nextWave.onClick.AddListener(OnClickNextWave);
     }
+    private void Update()
+    {
+        if (Input.GetMouseButtonDown(0))
+        {
+            if (Time.time - lastTapTime < maxDistanceTimeTap)
+            {
+                tapCount++;
+            }
+            else
+            {
+                tapCount = 1;
+            }
 
+            lastTapTime = Time.time;
+
+            if (tapCount == tapTotal)
+            {
+                visual.SetActive(true);
+                tapCount = 0;
+            }
+        }
+    }
     private void OnClickNextWave()
     {
         //Code here
-        this.gameObject.SetActive(false);
     }
 
     private void OnClickOffCheat()
     {
-        this.gameObject.SetActive(false);
+        visual.SetActive(false);
     }
 
     private void OnClickNotHit()

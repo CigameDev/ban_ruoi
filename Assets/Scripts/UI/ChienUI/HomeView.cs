@@ -31,7 +31,7 @@ public class HomeView : MonoBehaviour
     [SerializeField] Button shopBtn, inventoryBtn, battleBtn, specialModeBtn, talentTreeBtn;
     private ScreenChangeButton shopScreenChange, inventoryScreenChange, battleScreenChange, specialModeScreenChange, talentTreeScreenChange,curScreenChangeButton;
     
-    private int currentMap;//map hien tai
+    private int currentMap;//map hien tai ,se choi
     private int mapUnlocked;//map da unlock
     private int playerLevel;
     private int expCur;
@@ -54,25 +54,20 @@ public class HomeView : MonoBehaviour
         dataSaveMap = DataManager.Instance.map;
 
         allMap = MapManager.Instance.NumberMap;
-        mapUnlocked = dataSaveMap.mapUnlocked;
-        Debug.Log(mapUnlocked + "mapunlocked");
-        currentMap = dataSaveMap.mapCurrent;
-        if(!DataManager.Instance.IsHasLastSaved())
+        if (GameDatabase.Instance.cheatSO.isOpenAllMap)
         {
-            if(mapUnlocked > allMap)
-            {
-                currentMap = allMap;
-            }   
-            else
-            {
-                currentMap = mapUnlocked;
-            }    
-            //currentMap = mapUnlocked;
-            dataSaveMap.mapCurrent = currentMap;
+            mapUnlocked = allMap + 1;
+            dataSaveMap.mapUnlocked = mapUnlocked;
             DataManager.Instance.SaveData();
-        }    
+        }
+        else
+        {
+            mapUnlocked = dataSaveMap.mapUnlocked;
+        }
+        //mapUnlocked = dataSaveMap.mapUnlocked;
+        Debug.Log(mapUnlocked + "mapunlocked");
 
-        //SetTermNameMap(mapUnlocked);
+        currentMap = mapUnlocked > allMap ? allMap : mapUnlocked;
         SetTermNameMap(currentMap);
         Time.timeScale = 1f;
 
@@ -96,8 +91,6 @@ public class HomeView : MonoBehaviour
         {
             expNeed = 5000;
         }
-
-
     }
 
 
@@ -124,11 +117,9 @@ public class HomeView : MonoBehaviour
         talentTreeBtn.onClick.AddListener(ClickTalentTreeBtn);
 
         _maps = MapManager.Instance.GetMaps();
-        //iconMapImage.sprite = listSpriteMap.spritesMap[this.mapUnlocked - 1];
+
         iconMapImage.sprite = listSpriteMap.spritesMap[this.currentMap - 1];
 
-
-        //SetMapPlay(mapUnlocked);
         SetMapPlay(currentMap);
 
         SetGoldText();
@@ -319,6 +310,7 @@ public class HomeView : MonoBehaviour
 
     private void ClickPlayButton()
     {
+        dataSaveMap.mapCurrent = currentMap;
         DataManager.Instance.SaveData();
         PlayGame();
     }
@@ -353,7 +345,10 @@ public class HomeView : MonoBehaviour
 
     public void SetCurrentMap(int currentMap)
     {
-       
+        if(currentMap >allMap)
+        {
+            currentMap = allMap;
+        }
         if(listSpriteMap== null || listSpriteMap.spritesMap.Count <=0)
         {
             Debug.LogError("Chua co List Sprite map");
@@ -361,7 +356,7 @@ public class HomeView : MonoBehaviour
         }    
         this.currentMap = currentMap;
         dataSaveMap.mapCurrent = this.currentMap;
-
+        DataManager.Instance.SaveData();
         iconMapImage.sprite = listSpriteMap.spritesMap[this.currentMap -1];
         int curMapId = _maps.maps[this.currentMap - 1].id;
 
@@ -388,10 +383,14 @@ public class HomeView : MonoBehaviour
 
    public void SetMapPlay(int index)
    {
+        if(index > allMap)
+        {
+            index = allMap;
+        }    
         int curMapId = _maps.maps[index - 1].id;
 
         MapManager.Instance.SetCurMap(curMapId);
-    }
+   }
 
     private void ShowComingSoon()
     {

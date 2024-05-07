@@ -36,6 +36,16 @@ public abstract class EnemyState
     public virtual void UpdateState()
     {
     }
+
+    public virtual bool IsDisableAction()
+    {
+        return false;
+    }
+
+    public virtual void RequestResumeOnExit()
+    {
+        
+    }
 }
 
 public enum EnemyStates

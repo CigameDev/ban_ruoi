@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Sirenix.Serialization;
 using UnityEngine;
 using UnityEngine.Serialization;
 using Random = UnityEngine.Random;
@@ -25,8 +26,26 @@ namespace SpaceShip.Core
         public string mat_prop_name = "_MainTex1_ST";
         public string Mat_Prop_Name => string.IsNullOrWhiteSpace(mat_prop_name) ? "_MainTex1_ST" : mat_prop_name;
         public bool notUpdatePoint = false;
+        public bool notUpdateTiling = false;
         public float minOffSet = 0f;
         public float maxOffSet = 1f;
+        
+        // private Material _runtimeMat;
+        //
+        // public Material RuntimeMat
+        // {
+        //     get
+        //     {
+        //         if (_runtimeMat == null)
+        //         {
+        //             Material newMaterial = Instantiate(line.material); // Tạo một bản copy của Material
+        //             line.material = newMaterial;
+        //             _runtimeMat = newMaterial;
+        //         }
+        //
+        //         return _runtimeMat;
+        //     }
+        // }
 
         private bool Active
         {
@@ -83,7 +102,10 @@ namespace SpaceShip.Core
                     MakeThunderSimulator2();
                 }
 
-                CheckAdjustTiling();
+                if (!notUpdateTiling)
+                {
+                    CheckAdjustTiling();
+                }
             }
             // UpdatePointToLine();
         }
@@ -101,12 +123,18 @@ namespace SpaceShip.Core
 
         private void CheckAdjustTiling()
         {
-            // SetLineRendererTiling(line, _matchConfig.GetTilingActual(_totalDistance,line.positionCount));
+            // RuntimeMat.SetTextureScale(Mat_Prop_Name, new Vector2(_matchConfig.GetScaleDepend(_totalDistance), 1));
+            // RuntimeMat.mainTextureScale = new Vector2(_matchConfig.GetScaleDepend(_totalDistance),1f);
+            SetLineRendererTiling(line, _matchConfig.GetTilingActual(_totalDistance, line.positionCount));
         }
 
         public DistanceAndTilingConfig SelectConfigBasedOnDistance(List<DistanceAndTilingConfig> configs,
             float distance)
         {
+            if (configs == null || configs.Count == 0)
+            {
+                return null;
+            }
             foreach (var config in configs)
             {
                 if (distance <= config.maxDistance)
@@ -123,7 +151,8 @@ namespace SpaceShip.Core
         {
             MaterialPropertyBlock block = new MaterialPropertyBlock();
             lineRenderer.GetPropertyBlock(block);
-            block.SetVector(Mat_Prop_Name, new Vector4(tiling.x, tiling.y, Random.Range(0f, 1f), 0));
+            var v = block.GetVector(Mat_Prop_Name);
+            block.SetVector(Mat_Prop_Name, new Vector4(tiling.x, tiling.y, v.z, v.w));
             lineRenderer.SetPropertyBlock(block);
         }
 
@@ -134,7 +163,7 @@ namespace SpaceShip.Core
             var mat = lineRenderer.material;
             MaterialPropertyBlock block = new MaterialPropertyBlock();
             lineRenderer.GetPropertyBlock(block);
-            var v = mat.GetVector(Mat_Prop_Name);
+            var v = block.GetVector(Mat_Prop_Name);
             block.SetVector(Mat_Prop_Name, new Vector4(v.x, v.y, Random.Range(minOffSet, maxOffSet), 0));
             lineRenderer.SetPropertyBlock(block);
         }
@@ -257,11 +286,17 @@ namespace SpaceShip.Core
 
         public Vector2 GetTilingActual(float actualDistance, int linePositionCount)
         {
-            var space = Mathf.Max(1, linePositionCount - 1);
+            // var space = Mathf.Max(1, linePositionCount - 1);
             // return new Vector2(Random.Range(0, 0.15f) + tiling.x * actualDistance / maxDistance, tiling.y);
             // return new Vector2( tiling.x * (actualDistance/space) / maxDistance, tiling.y);
             // return new Vector2( tiling.x * actualDistance / maxDistance, tiling.y);
-            return new Vector2(tiling.x, tiling.y);
+            // Debug.Log($"GetTilingActual {actualDistance}/{maxDistance}/{(tiling.x *  actualDistance/maxDistance)}");
+            return new Vector2(tiling.x * actualDistance / maxDistance, tiling.y);
+        }
+
+        public float GetScaleDepend(float actualDistance)
+        {
+            return actualDistance * tiling.x;
         }
 
         public int GetPointExtra(float actualDistance)

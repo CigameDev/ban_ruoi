@@ -24,7 +24,15 @@ public class EnemyFrozen : EnemyState
         if (skeletonAnimation)
         {
             var animState = skeletonAnimation.AnimationState;
-            animState.AddEmptyAnimation(0, 0, 0);
+            if (_isResume)
+            {
+                _animTimeScale = skeletonAnimation.timeScale;
+                skeletonAnimation.timeScale = 0f;
+            }
+            else
+            {
+                animState.AddEmptyAnimation(0, 0, 0);
+            }
         }
 
         if (bhTree != null)
@@ -62,6 +70,14 @@ public class EnemyFrozen : EnemyState
 
     public override void OnExit()
     {
+        if (_isResume)
+        {
+            _isResume = false;
+            if (skeletonAnimation)
+            {
+                skeletonAnimation.timeScale = _animTimeScale;
+            }
+        }
         if (animator != null)
         {
             animator.speed = 1;
@@ -81,5 +97,17 @@ public class EnemyFrozen : EnemyState
     {
         base.UpdateState();
         state = EnemyStates.Frozen;
+    }
+
+    public override bool IsDisableAction()
+    {
+        return true;
+    }
+
+    private bool _isResume = false;
+    private float _animTimeScale = 1f;
+    public override void RequestResumeOnExit()
+    {
+        _isResume = true;
     }
 }
