@@ -168,13 +168,11 @@ public class PauseSettingPanel : ViewBase
 
         for (int i = 0; i < listAtkItem.Count; i++)
         {
-            //atkItemGameObjects[i].SetActive(true);
             attackItem_Pauses[i].ShowVisual();
             attackItem_Pauses[i].Show(listAtkItem[i]);
         }
         for (int i = 0; i < listPassiveItem.Count; i++)
         {
-            //passiveItemGameObjects[i].SetActive(true);
             passiveItem_Pauses[i].ShowVisual();
             passiveItem_Pauses[i].Show(listPassiveItem[i]);
         }
@@ -192,9 +190,6 @@ public class PauseSettingPanel : ViewBase
     private void ClickSoundEffectButton()
     {
         isSoundEffect = !isSoundEffect;
-        //DataManager.Instance.settting.hasSoundEffect = isSoundEffect;
-        //DataManager.Instance.SaveData();
-
         DataPlayer.alldata.hasSoundEffect = isSoundEffect;
         DataPlayer.SaveData();
         ActiveSoundEffect(isSoundEffect);
@@ -204,8 +199,6 @@ public class PauseSettingPanel : ViewBase
     private void ClickVibrationButton()
     {
         isVibration = !isVibration;
-        //DataManager.Instance.settting.hasVibration = isVibration;
-        //DataManager.Instance.SaveData();
         DataPlayer.alldata.hasVibration = isVibration;
         DataPlayer.SaveData();
         ActiveVibration(isVibration);
