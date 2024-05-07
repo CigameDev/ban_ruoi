@@ -38,8 +38,6 @@ public class UIManager : MonoBehaviour
 
 	[SerializeField] GameObject warningPanel;
 
-	[SerializeField] GameObject cheatPanel;
-
 	[SerializeField] private LuckyWheelPanel luckyWheelPanel;
     [SerializeField] private DamageNumber dropMissile,dropPowerUp,dropRecover;
 	[SerializeField] private DamageNumber levelUpText;
@@ -279,12 +277,6 @@ public class UIManager : MonoBehaviour
 			UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(go2);
 		}
 	}
-
-	public void ShowCheatPanel()
-	{
-		if (cheatPanel == null) return;
-		cheatPanel.gameObject.SetActive(true);
-	}	
 
 	public void ShakeScreen(float power,float duration)
 	{

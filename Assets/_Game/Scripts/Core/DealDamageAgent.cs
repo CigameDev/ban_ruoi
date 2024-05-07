@@ -50,7 +50,7 @@ namespace SpaceShip.Core
 
 		public void SetOwner(CharacterStatComponent characterStatComponent)
 		{
-			Debug.LogError("Deal Damage agent should not set owner");
+			Debug.Log("Deal Damage agent should not receive owner");
 		}
 		public void Recycle()
 		{

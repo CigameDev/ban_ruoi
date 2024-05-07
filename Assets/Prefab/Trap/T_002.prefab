@@ -287,7 +287,7 @@ GameObject:
   - component: {fileID: 2943881504700000408}
   - component: {fileID: 2943881504700000411}
   - component: {fileID: 2943881504700000410}
-  - component: {fileID: 1121501614350065445}
+  - component: {fileID: 7468029280268132185}
   m_Layer: 10
   m_Name: Laser (1)
   m_TagString: Enemy
@@ -372,7 +372,7 @@ BoxCollider2D:
   m_Enabled: 1
   m_Density: 1
   m_Material: {fileID: 0}
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
   m_Offset: {x: 1.04, y: 0}
@@ -401,7 +401,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   damage: 2
---- !u!114 &1121501614350065445
+--- !u!114 &7468029280268132185
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -410,40 +410,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 2943881504700000404}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6c387986fb89619b9d53a1eae6af9326, type: 3}
+  m_Script: {fileID: 11500000, guid: 4daff7f1e9221eb48958e63801aa9c0d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  isTest: 0
-  mainBullet: {fileID: 0}
-  allowRecycle: 0
-  dmgMultiply: 1
-  power: 0
-  owner: {fileID: 0}
-  bulletLife: 1
-  noLife: 0
-  stateMachine: {fileID: 0}
-  isDamageOverTime: 0
-  dotDamageDelay: 0.5
-  singleTarget: 0
-  singleTargetResetOnExit: 0
-  useFrameDamage: 0
-  numberFrameDamage: 3
-  frameDamageWhenEnable: 1
-  recycleFrameDamageDone: 0
-  damageOnExit: 0
-  cannotBeDestroy: 0
-  damageCtrl:
-    rid: -2
-  colliderDamage: {fileID: 0}
-  trail: {fileID: 0}
-  trails: []
-  bulletMoveCtrl:
-    rid: -2
-  references:
-    version: 2
-    RefIds:
-    - rid: -2
-      type: {class: , ns: , asm: }
+  bullet: {fileID: 1538385882040784846}
+  damageAgent: {fileID: 0}
 --- !u!1 &2943881504858965463
 GameObject:
   m_ObjectHideFlags: 0
@@ -486,6 +457,7 @@ Transform:
   - {fileID: 2943881505588546550}
   - {fileID: 2943881506211007899}
   - {fileID: 2943881506321911846}
+  - {fileID: 4198405630248365410}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -923,7 +895,7 @@ GameObject:
   - component: {fileID: 2943881505073728440}
   - component: {fileID: 2943881505073728443}
   - component: {fileID: 2943881505073728442}
-  - component: {fileID: 5236832811557655640}
+  - component: {fileID: 8413064245376182575}
   m_Layer: 10
   m_Name: Laser
   m_TagString: Enemy
@@ -1008,7 +980,7 @@ BoxCollider2D:
   m_Enabled: 1
   m_Density: 1
   m_Material: {fileID: 0}
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
   m_Offset: {x: -1.04, y: 0}
@@ -1037,7 +1009,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   damage: 2
---- !u!114 &5236832811557655640
+--- !u!114 &8413064245376182575
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1046,40 +1018,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 2943881505073728436}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6c387986fb89619b9d53a1eae6af9326, type: 3}
+  m_Script: {fileID: 11500000, guid: 4daff7f1e9221eb48958e63801aa9c0d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  isTest: 0
-  mainBullet: {fileID: 0}
-  allowRecycle: 0
-  dmgMultiply: 1
-  power: 0
-  owner: {fileID: 0}
-  bulletLife: 1
-  noLife: 0
-  stateMachine: {fileID: 0}
-  isDamageOverTime: 0
-  dotDamageDelay: 0.5
-  singleTarget: 0
-  singleTargetResetOnExit: 0
-  useFrameDamage: 0
-  numberFrameDamage: 3
-  frameDamageWhenEnable: 1
-  recycleFrameDamageDone: 0
-  damageOnExit: 0
-  cannotBeDestroy: 0
-  damageCtrl:
-    rid: -2
-  colliderDamage: {fileID: 0}
-  trail: {fileID: 0}
-  trails: []
-  bulletMoveCtrl:
-    rid: -2
-  references:
-    version: 2
-    RefIds:
-    - rid: -2
-      type: {class: , ns: , asm: }
+  bullet: {fileID: 1538385882040784846}
+  damageAgent: {fileID: 0}
 --- !u!1 &2943881505117088622
 GameObject:
   m_ObjectHideFlags: 0
@@ -1092,7 +1035,7 @@ GameObject:
   - component: {fileID: 2943881505117088626}
   - component: {fileID: 2943881505117088621}
   - component: {fileID: 2943881505117088620}
-  - component: {fileID: 3810628927460431519}
+  - component: {fileID: 2955349437032257966}
   m_Layer: 10
   m_Name: Laser (1)
   m_TagString: Enemy
@@ -1177,7 +1120,7 @@ BoxCollider2D:
   m_Enabled: 1
   m_Density: 1
   m_Material: {fileID: 0}
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
   m_Offset: {x: -1.04, y: 0}
@@ -1206,7 +1149,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   damage: 2
---- !u!114 &3810628927460431519
+--- !u!114 &2955349437032257966
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1215,40 +1158,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 2943881505117088622}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6c387986fb89619b9d53a1eae6af9326, type: 3}
+  m_Script: {fileID: 11500000, guid: 4daff7f1e9221eb48958e63801aa9c0d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  isTest: 0
-  mainBullet: {fileID: 0}
-  allowRecycle: 0
-  dmgMultiply: 1
-  power: 0
-  owner: {fileID: 0}
-  bulletLife: 1
-  noLife: 0
-  stateMachine: {fileID: 0}
-  isDamageOverTime: 0
-  dotDamageDelay: 0.5
-  singleTarget: 0
-  singleTargetResetOnExit: 0
-  useFrameDamage: 0
-  numberFrameDamage: 3
-  frameDamageWhenEnable: 1
-  recycleFrameDamageDone: 0
-  damageOnExit: 0
-  cannotBeDestroy: 0
-  damageCtrl:
-    rid: -2
-  colliderDamage: {fileID: 0}
-  trail: {fileID: 0}
-  trails: []
-  bulletMoveCtrl:
-    rid: -2
-  references:
-    version: 2
-    RefIds:
-    - rid: -2
-      type: {class: , ns: , asm: }
+  bullet: {fileID: 1538385882040784846}
+  damageAgent: {fileID: 0}
 --- !u!1 &2943881505200245330
 GameObject:
   m_ObjectHideFlags: 0
@@ -1261,7 +1175,7 @@ GameObject:
   - component: {fileID: 2943881505200245334}
   - component: {fileID: 2943881505200245329}
   - component: {fileID: 2943881505200245328}
-  - component: {fileID: 4551368328835133017}
+  - component: {fileID: 4498406589154714366}
   m_Layer: 10
   m_Name: Laser
   m_TagString: Enemy
@@ -1346,7 +1260,7 @@ BoxCollider2D:
   m_Enabled: 1
   m_Density: 1
   m_Material: {fileID: 0}
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
   m_Offset: {x: 1.0815009, y: 0}
@@ -1375,7 +1289,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   damage: 2
---- !u!114 &4551368328835133017
+--- !u!114 &4498406589154714366
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1384,40 +1298,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 2943881505200245330}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6c387986fb89619b9d53a1eae6af9326, type: 3}
+  m_Script: {fileID: 11500000, guid: 4daff7f1e9221eb48958e63801aa9c0d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  isTest: 0
-  mainBullet: {fileID: 0}
-  allowRecycle: 0
-  dmgMultiply: 1
-  power: 0
-  owner: {fileID: 0}
-  bulletLife: 1
-  noLife: 0
-  stateMachine: {fileID: 0}
-  isDamageOverTime: 0
-  dotDamageDelay: 0.5
-  singleTarget: 0
-  singleTargetResetOnExit: 0
-  useFrameDamage: 0
-  numberFrameDamage: 3
-  frameDamageWhenEnable: 1
-  recycleFrameDamageDone: 0
-  damageOnExit: 0
-  cannotBeDestroy: 0
-  damageCtrl:
-    rid: -2
-  colliderDamage: {fileID: 0}
-  trail: {fileID: 0}
-  trails: []
-  bulletMoveCtrl:
-    rid: -2
-  references:
-    version: 2
-    RefIds:
-    - rid: -2
-      type: {class: , ns: , asm: }
+  bullet: {fileID: 1538385882040784846}
+  damageAgent: {fileID: 0}
 --- !u!1 &2943881505588546545
 GameObject:
   m_ObjectHideFlags: 0
@@ -1877,6 +1762,81 @@ MonoBehaviour:
   fps: 30
   startWidth: 0.25
   endWidth: 0.25
+--- !u!1 &4554256069645309532
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4198405630248365410}
+  - component: {fileID: 1538385882040784846}
+  m_Layer: 10
+  m_Name: DamageConfig
+  m_TagString: Enemy
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4198405630248365410
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4554256069645309532}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2943881504858965464}
+  m_RootOrder: 5
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1538385882040784846
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4554256069645309532}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c387986fb89619b9d53a1eae6af9326, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isTest: 0
+  mainBullet: {fileID: 0}
+  allowRecycle: 0
+  dmgMultiply: 1
+  power: 0
+  owner: {fileID: 0}
+  bulletLife: 1
+  noLife: 0
+  stateMachine: {fileID: 0}
+  isDamageOverTime: 0
+  dotDamageDelay: 0.5
+  singleTarget: 0
+  singleTargetResetOnExit: 0
+  useFrameDamage: 0
+  numberFrameDamage: 3
+  frameDamageWhenEnable: 1
+  recycleFrameDamageDone: 0
+  damageOnExit: 0
+  colliderDamage: {fileID: 0}
+  cannotBeDestroy: 0
+  damageCtrl:
+    rid: -2
+  trail: {fileID: 0}
+  trails: []
+  bulletMoveCtrl:
+    rid: -2
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!1 &5051955127637089784
 GameObject:
   m_ObjectHideFlags: 0

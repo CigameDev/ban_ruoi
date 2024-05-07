@@ -436,10 +436,16 @@ public class CardPanel : PopupBase
         //MessageDispatcher.SendMessage(this, EventsMessages.PLAY_WAVE_START, Manager.Instance.levelUpNumb <= 0, 2f);
         //GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.WaveStart);
     }
+    
     public void OnReRoll()
     {
         Manager.Instance.ReRoll();
         StartCoroutine(GetAbilities());
+    }
+    public void CheatReroll()
+    {
+        if (this.gameObject.activeInHierarchy == false) return;
+        OnReRoll();
     }
     private void OnClickReRoll()
     {

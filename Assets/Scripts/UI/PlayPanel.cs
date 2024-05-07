@@ -30,7 +30,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
     [Header("Hide")]
     [SerializeField] GameObject hideObject;
     [SerializeField] CanvasGroup sliderCanvasGroup, fillExpCanvasGroup, levelTextCanvasGroup;
-
+    [SerializeField] Button cheatButton;
     private float expIncreaseTime = 1f;
 
     private List<ExpConfig> listExps;
@@ -88,6 +88,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         MMEventManager.AddListener<LevelUpValue>(this);
         MMEventManager.AddListener<AddExpEvent>(this);
     }
+
 
     public void OnClickHideHUDBtn()//Inspector ,cheatpanel=>show hide HUD Btn
     {
@@ -167,6 +168,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
     private void OnDestroy()
     {
         pauseButton.onClick.RemoveListener(OnClickPauseButton);
+
 
         MessageDispatcher.RemoveListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
         MessageDispatcher.RemoveListener(EventsMessages.PLAY_WAVE_START, OnStartWave);
@@ -369,7 +371,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         txtGold.text = _goldValue.ToString();
         Manager.Instance.saveData.pickedGold = _goldValue;
         DataManager.Instance.currency.goldNumber += pickGold;
-        DataManager.Instance.SaveData();
+        // DataManager.Instance.SaveData();
     }
 
     public void LevelUpByItem()

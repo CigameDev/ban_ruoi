@@ -18,6 +18,7 @@ public class TrapBase : EnemyController, ICharacter, IDamager
     [SerializeField] protected float speed;
     private float localScale;
     private float scale;
+    private bool _isLive; //prevent multi trigger enter & recycle
 
     protected float shakeTimer = -1;
     //private bool canMove = true;
@@ -52,10 +53,12 @@ public class TrapBase : EnemyController, ICharacter, IDamager
             trailRenderer.startWidth =  originalTrailWidth*  scale;
         }
         canMove = true;
+        _isLive = true;
     }
 
     private void OnDisable()
     {
+        _isLive = false;
         if (healthManager != null)
         {
             healthManager.hit -= HitedEnemy;
@@ -112,6 +115,7 @@ public class TrapBase : EnemyController, ICharacter, IDamager
 
     protected void RecycleTrap(HealthManager health)
     {
+        if(!_isLive) return;
         GenEnemy.Instance.RemoveFromListEnemies(this);
         characterEvents.ActionDied();
         base.gameObject.Recycle();
@@ -148,6 +152,7 @@ public class TrapBase : EnemyController, ICharacter, IDamager
         if (c.CompareTag("OutZone"))
         {
             RecycleTrap(healthManager);
+            Debug.Log("Trap outzone");
         }
     }
 

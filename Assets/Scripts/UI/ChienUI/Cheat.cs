@@ -6,9 +6,10 @@ using UnityEngine.UI;
 
 public class Cheat : MonoBehaviour
 {
-    private float tapThreshold = 0.2f;
+    private float maxDistanceTimeTap = 0.3f;
     private float lastTapTime;
     private int tapCount;
+    private int tapTotal = 4;
 
     [SerializeField] Button x1, x2, x3, hit, notHit, offCheat, nextWave;
     [SerializeField] ImmortalManager immortalPlayer;
@@ -28,7 +29,7 @@ public class Cheat : MonoBehaviour
     {
         if (Input.GetMouseButtonDown(0))
         {
-            if (Time.time - lastTapTime < tapThreshold)
+            if (Time.time - lastTapTime < maxDistanceTimeTap)
             {
                 tapCount++;
             }
@@ -39,7 +40,7 @@ public class Cheat : MonoBehaviour
 
             lastTapTime = Time.time;
 
-            if (tapCount == 3)
+            if (tapCount == tapTotal)
             {
                 visual.SetActive(true);
                 tapCount = 0;
