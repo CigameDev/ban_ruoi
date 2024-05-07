@@ -71,6 +71,7 @@ MonoBehaviour:
   defaultMaterial: {fileID: 2100000, guid: f1d559d67e4e80a41889f797ef0d6b34, type: 2}
   hitMaterialOne: {fileID: 2100000, guid: c8eb7e55115a9954b957ef7a80e3c3e9, type: 2}
   hitMaterialTwo: {fileID: 2100000, guid: 9de76328fff571643bf630b47fd7d103, type: 2}
+  hitShader: {fileID: 0}
 --- !u!114 &8269726239330909859
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -158,7 +159,7 @@ MeshRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 510796049
-  m_SortingLayer: 2
+  m_SortingLayer: -4
   m_SortingOrder: 1
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &6027847350185243394
@@ -341,7 +342,6 @@ MonoBehaviour:
       loopSpeed: 0
       name: 
       imagePath: 
-      thumbnail: {fileID: 0}
       totalTime: 0
       totalLoopTime: 0
       groupName: 
@@ -375,7 +375,6 @@ MonoBehaviour:
     loopSpeed: 0
     name: 
     imagePath: 
-    thumbnail: {fileID: 0}
     totalTime: 0
     totalLoopTime: 0
     groupName: 
@@ -421,7 +420,12 @@ MonoBehaviour:
     stats: {fileID: 0}
     enemyType: 0
     enemyRank: 0
-  transformShake: {fileID: 3136779604416177954}
+  StartCharge:
+    m_PersistentCalls:
+      m_Calls: []
+  EndCharge:
+    m_PersistentCalls:
+      m_Calls: []
   centerBody: {fileID: 0}
 --- !u!58 &6027847350399877345
 CircleCollider2D:
@@ -621,7 +625,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   statSettings: {fileID: 11400000, guid: 2b0dfb6979954fa4c97a6ffe95c9b068, type: 2}
-  raiseEventEndLife: 1
+  raiseEndLife: 0
+  id: 
   alignment:
     unityObjectReference: {fileID: 0}
 --- !u!114 &3821550741558724514
@@ -686,8 +691,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 17077f0ceff1a1d489298bca73fa5186, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  shieldPlayer: {fileID: 0}
   immortalManager: {fileID: 0}
   flickerManager: {fileID: 0}
+  enemyType: 2
+  fbRecover: {fileID: 0}
+  healthRecoverText: {fileID: 0}
+  textRecoverPos: {fileID: 0}
   configuration:
     maxHealth: 0
     startingHealth: 0
@@ -762,6 +772,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   findTargetShot:
     rid: -2
+  statSpeedDepend: 35
+  statAffectAtEnd: 0
   _AxisMove: 0
   _StartOnAwake: 0
   _StartOnAwakeDelay: 0
