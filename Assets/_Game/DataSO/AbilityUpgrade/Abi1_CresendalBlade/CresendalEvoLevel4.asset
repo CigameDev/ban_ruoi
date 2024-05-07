@@ -14,11 +14,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: 2
   imageSprite: {fileID: 21300000, guid: f0038da7c47dba448b105eb36bde6b47, type: 3}
-  upgradeControllers: []
+  upgradeControllers:
+  - rid: 5327638655879610382
   abilityName: "Ki\u1EBFm kh\xED"
   nameCodeI2: Cresendal bladeEvoLevel4
   description: "T\u0103ng X2 Dmg"
-  abilitiParams: []
+  abilitiParams:
+  - key: 0
+    valueAbilitiParams: 0
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 5327638655879610382
+      type: {class: AbilityUpgradeAbilityDamage, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        priority: 0
+        conditionUpgrade:
+          rid: -2
+        valueModified:
+          priority: 5
+          value: 2
+          modifiedType: 2
