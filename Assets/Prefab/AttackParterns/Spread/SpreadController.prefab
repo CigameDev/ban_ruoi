@@ -94,19 +94,7 @@ MonoBehaviour:
   aimingLine: {fileID: 0}
   finishShotEvent:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 7053930483984470362}
-        m_TargetAssemblyTypeName: MoreMountains.Feedbacks.MMFeedbacks, MoreMountains.Feedbacks
-        m_MethodName: PlayFeedbacks
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   bulletAlignShot: 0
   conditionShot:
     rid: -2
@@ -441,19 +429,7 @@ MonoBehaviour:
   aimingLine: {fileID: 0}
   finishShotEvent:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 7053930483984470362}
-        m_TargetAssemblyTypeName: MoreMountains.Feedbacks.MMFeedbacks, MoreMountains.Feedbacks
-        m_MethodName: PlayFeedbacks
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   bulletAlignShot: 0
   conditionShot:
     rid: -2
@@ -497,11 +473,11 @@ MonoBehaviour:
     ExcludeFromHoldingPauses: 0
     ContributeToTotalDuration: 1
     InitialDelay: 0
-    CooldownDuration: 0.25
+    CooldownDuration: 0
     InterruptsOnStop: 1
     NumberOfRepeats: 0
-    RepeatForever: 0
-    DelayBetweenRepeats: 1
+    RepeatForever: 1
+    DelayBetweenRepeats: 0.3
     MMFeedbacksDirectionCondition: 0
     PlayDirection: 0
     ConstantIntensity: 0
@@ -521,7 +497,7 @@ MonoBehaviour:
     groupName:
       isMusic: 0
       groupName: Bullet fire
-    singleton: 0
+    singleton: 1
     owner: {fileID: 0}
     smoothTime: 0
     delay: 0
@@ -673,7 +649,7 @@ MonoBehaviour:
   Direction: 0
   AutoChangeDirectionOnEnd: 0
   AutoPlayOnStart: 0
-  AutoPlayOnEnable: 0
+  AutoPlayOnEnable: 1
   ForceTimescaleMode: 0
   ForcedTimescaleMode: 1
   DurationMultiplier: 1
@@ -714,7 +690,7 @@ MonoBehaviour:
   CooldownDuration: 0
   InitialDelay: 0
   CanPlay: 1
-  CanPlayWhileAlreadyPlaying: 1
+  CanPlayWhileAlreadyPlaying: 0
   ChanceToPlay: 100
   FeedbacksIntensity: 1
   Events:
