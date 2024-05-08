@@ -1213,17 +1213,17 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 		ChangeState(idleState);
 		localPosOrigin = transform.localPosition;
 		base.transform.DOLocalRotate(new Vector3(0, 0, 0), 0);
-		if (tree != null)
-		{
-			var canMove = tree.GetVariable("canMove");
-			canMove.SetValue(true);
-	    }
 	}
 
     private IEnumerator DelayRemoveReduceDamage(float waitTime)
     {
 		yield return new WaitForSeconds(waitTime);
 		if(damageReduceModifier != null) characterStats.RemoveBuff(damageReduceModifier);
+		if (tree != null)
+		{
+			var canMove = tree.GetVariable("canMove");
+			canMove.SetValue(true);
+		}
 	}
 
     private IEnumerator IEAfterDestroy(float time)
