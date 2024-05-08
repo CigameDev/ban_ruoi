@@ -63,6 +63,7 @@ public class CardPanel : PopupBase
     [SerializeField] private Sprite iconCardAtk, iconCardPassive, iconCardSupreme;
 
     [SerializeField] private Sprite bgIconAttack, bgIconPassive, bgIconSupreme;
+    [SerializeField] private Sprite bgIconAttack2,bgIconPassive2;
 
     [SerializeField] private Button continueBtn;
     [SerializeField] private GameObject selectText;
@@ -322,24 +323,29 @@ public class CardPanel : PopupBase
             
             if (threeAbi[i].abilityTag ==AbilityTags.Shooter)
             {
-                cardItems[i].UpdateBGTitleName(titleNameAttack);
+                //cardItems[i].UpdateBGTitleName(titleNameAttack);
                 cardItems[i].ShowIconAtkGroup(false);
                 if(isAbiSupreme)
                 {
                     cardItems[i].UpdateBGIcon(bgIconSupreme);
+                    cardItems[i].UpdateBGIcon2(bgIconAttack2);
                     cardItems[i].UpdateIconCard(iconCardSupreme);
+                    cardItems[i].UpdateBGTitleName(titleNameSupreme);
+
                 }
                 else
                 {
                     cardItems[i].UpdateBGIcon(bgIconAttack);
+                    cardItems[i].UpdateBGIcon2(bgIconAttack2);
                     cardItems[i].UpdateIconCard(iconCardAtk);
-
+                    cardItems[i].UpdateBGTitleName(titleNameAttack);
                 }
             }
             else if (threeAbi[i].abilityTag == AbilityTags.Passive)
             {
                 cardItems[i].UpdateBGTitleName(titleNamePassive);
                 cardItems[i].UpdateBGIcon(bgIconPassive);
+                cardItems[i].UpdateBGIcon2(bgIconPassive2);
                 cardItems[i].UpdateIconCard(iconCardPassive);
 
                 //Update Atk duoc ho tro o day,show ra 
