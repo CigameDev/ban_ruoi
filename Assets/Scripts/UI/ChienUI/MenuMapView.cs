@@ -10,6 +10,7 @@ using I2.Loc;
 using Game02ToolEditor;
 using SpaceShip.Core;
 using SpaceShip.Data;
+using Spine.Unity;
 
 public class MenuMapView : PopupBase
 {
@@ -26,9 +27,9 @@ public class MenuMapView : PopupBase
     [SerializeField] Transform rewardReceivedTf;
     [SerializeField] Transform abilityUnlockTf;
     [SerializeField] Transform selectButtonTf;
-    [SerializeField] Image iconMapPrefab;
     [SerializeField] Transform parrentIconMap;
-    [SerializeField] ListSpriteMap listSpriteMap;
+    [SerializeField] ListSkeletonDataMap listSkeDataMap;
+    [SerializeField] SkeletonGraphic skeMapPrefab;
 
     [Header("TextMesh")]
     [SerializeField] TextMeshProUGUI nameMap;
@@ -302,11 +303,15 @@ public class MenuMapView : PopupBase
 
     private void SpawnIconMap()
     {
-        for(int i =0; i < MapManager.Instance.NumberMap;i++)
+
+        for (int i = 0; i < MapManager.Instance.NumberMap; i++)
         {
-            Image image = Instantiate(iconMapPrefab, parrentIconMap);
-            image.sprite = listSpriteMap.spritesMap[i];
-        }    
+            SkeletonGraphic skeMap = Instantiate(skeMapPrefab, parrentIconMap);
+            skeMap.skeletonDataAsset = listSkeDataMap.GetSkeDataIndex(i);
+            skeMap.Initialize(true);
+        }
     }    
+
+
 
 }

@@ -18,15 +18,27 @@ namespace SpaceShip.Core
         private bool isListenStopSuppy;
         private IArea _area;
         private bool _cacheArea;
-
+        public float ratioToCenter;
+        private Vector3 _offsetCenter; 
         public Vector3 GetPosition()
         {
             if (!_cacheArea)
             {
                 _area = target.GetComponent<IArea>();
                 _cacheArea = true;
+                if (_area != null)
+                {
+                    _offsetCenter = new Vector3(ratioToCenter * 0.5f * Random.Range(-_area.GetRadius().x, _area.GetRadius().x),
+                        ratioToCenter * 0.5f * Random.Range(-_area.GetRadius().y, _area.GetRadius().y),
+                        ratioToCenter * 0.5f * Random.Range(-_area.GetRadius().z, _area.GetRadius().z)
+                    );
+                }
             }
-            if (_area != null) return _area.GetCenter();
+
+            if (_area != null)
+            {
+                return _area.GetCenter() + _offsetCenter;
+            }
             return target.position;
         }
 

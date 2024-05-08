@@ -25,7 +25,7 @@ public class CardItem : MonoBehaviour
     [SerializeField] int idCardItem;
 
     [SerializeField] List<Image> listStarYellow;
-    [SerializeField] Image titleNameImage,bgIconImage;
+    [SerializeField] Image titleNameImage,bgIconImage,bgIconImage2;
     [SerializeField] GameObject imageTienHoa;
     [SerializeField] GameObject iconAtkGroup;
     [SerializeField] GameObject selectImage;
@@ -216,7 +216,6 @@ public class CardItem : MonoBehaviour
         if (cardPanel == null) return;//neu co quang cao ,xem quang cao xong nhan thuong ben duoi
         cardPanel.ShowRerollBtn(false);
         HideBtnSelect();
-        //DataPlayer.AddIDAbility(cardPanel.threeAbi[idCardItem].id);
         DataPlayer.AddIDAbility(idAbility);
         ShowNewText(false);
         imageTienHoa.SetActive(false);
@@ -444,6 +443,10 @@ public class CardItem : MonoBehaviour
     public void UpdateBGIcon(Sprite sprite)
     {
         bgIconImage.sprite = sprite;
+    }
+    public void UpdateBGIcon2(Sprite sprite)
+    {
+        bgIconImage2.sprite = sprite;
     }
     public void ShowAdsImage(bool isShow)
     {

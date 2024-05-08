@@ -16,8 +16,18 @@ public class DamageCollider : MonoBehaviour, IBulletTarget,IArea
 
     public ReceiveEffect effectReceiver;
 
-    private void OnEnable()
+    private IArea _area;
+
+    public bool multiCollider;
+    public Collider2D checkCollider;
+
+    private void Awake()
     {
+        _area = GetComponent<IArea>();
+        if (!multiCollider)
+        {
+            checkCollider = GetComponent<Collider2D>();
+        }
     }
 
     private void OnDisable()
@@ -33,6 +43,10 @@ public class DamageCollider : MonoBehaviour, IBulletTarget,IArea
     }
     protected void OnTriggerEnter2D(Collider2D c)
     {
+        if (!multiCollider && checkCollider != null && !c.IsTouching(checkCollider))
+        {
+            return;
+        }
         var damager = (IDamager)c.gameObject.GetComponent<IDamager>();
         if (damager == null)
         {
@@ -59,7 +73,8 @@ public class DamageCollider : MonoBehaviour, IBulletTarget,IArea
         LoadStatComp();
         var otherOwner = damager.GetOwner();
         // Vector3 collisionPosition =  c.transform.position;
-        Vector3 collisionPosition = c.ClosestPoint(transform.position);
+        Vector3 collisionPosition = _area !=null ? c.ClosestPoint(_area.GetCenter()) : c.ClosestPoint(transform.position);
+        
         // Debug.DrawLine(transform.position,(Vector2)transform.position+Vector2.right,Color.red,1f);
         // Debug.DrawLine(transform.position,collisionPosition,Color.green,1f);
         // Debug.DrawLine(collisionPosition,(Vector2)collisionPosition+Vector2.left,Color.red,1f);
