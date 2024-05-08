@@ -15,6 +15,7 @@ MonoBehaviour:
   id: 6
   imageSprite: {fileID: 21300000, guid: 2b976ee5782f2a343b2b8f9c23a1ebb8, type: 3}
   upgradeControllers:
+  - rid: 5327638655879610383
   - rid: 3804253149827956741
   abilityName: "Ki\u1EBFm kh\xED"
   nameCodeI2: Cresendal bladeEvoFinal
@@ -46,4 +47,14 @@ MonoBehaviour:
         valueModified:
           priority: 0
           value: 0.5
+          modifiedType: 1
+    - rid: 5327638655879610383
+      type: {class: AbilityUpgradeAbilityDamage, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        priority: 0
+        conditionUpgrade:
+          rid: -2
+        valueModified:
+          priority: 5
+          value: 1.5
           modifiedType: 1

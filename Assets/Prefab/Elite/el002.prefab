@@ -161,7 +161,7 @@ MeshRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 510796049
-  m_SortingLayer: 2
+  m_SortingLayer: -4
   m_SortingOrder: 1
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &6027847350185243394
@@ -682,6 +682,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   statSettings: {fileID: 11400000, guid: 2b0dfb6979954fa4c97a6ffe95c9b068, type: 2}
   raiseEndLife: 0
+  id: 
   alignment:
     unityObjectReference: {fileID: 0}
 --- !u!114 &3821550741558724514
@@ -749,6 +750,7 @@ MonoBehaviour:
   shieldPlayer: {fileID: 0}
   immortalManager: {fileID: 0}
   flickerManager: {fileID: 0}
+  enemyType: 2
   fbRecover: {fileID: 0}
   healthRecoverText: {fileID: 0}
   textRecoverPos: {fileID: 0}
@@ -1100,7 +1102,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8352602679635339411, guid: d05b79a988162f54e912a364bee5e2fc, type: 3}
       propertyPath: m_Materials.Array.size
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8352602679635339421, guid: d05b79a988162f54e912a364bee5e2fc, type: 3}
       propertyPath: m_RootOrder
@@ -1221,7 +1223,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6097444654156268653, guid: 17fbea02829b3b04495f767970b053ba, type: 3}
       propertyPath: m_Materials.Array.size
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6097444654156268655, guid: 17fbea02829b3b04495f767970b053ba, type: 3}
       propertyPath: m_Name

@@ -253,7 +253,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   statSettings: {fileID: 11400000, guid: 13c5389d1d1efee42a9a6a2ec9e5d73a, type: 2}
-  raiseEventEndLife: 1
+  raiseEndLife: 0
+  id: 
   alignment:
     unityObjectReference: {fileID: 0}
 --- !u!114 &5585774296785893104
@@ -314,6 +315,7 @@ MonoBehaviour:
   shieldPlayer: {fileID: 0}
   immortalManager: {fileID: 0}
   flickerManager: {fileID: 0}
+  enemyType: 1
   fbRecover: {fileID: 0}
   healthRecoverText: {fileID: 0}
   textRecoverPos: {fileID: 0}
@@ -433,8 +435,6 @@ MeshRenderer:
   m_RendererPriority: 0
   m_Materials:
   - {fileID: 2100000, guid: 9b241fc5926ee2042bd52546b42d7e7d, type: 2}
-  - {fileID: 2100000, guid: 9634af8a5d004254999555c0725e3e2b, type: 2}
-  - {fileID: 2100000, guid: 9b241fc5926ee2042bd52546b42d7e7d, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -453,7 +453,7 @@ MeshRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 510796049
-  m_SortingLayer: 2
+  m_SortingLayer: -4
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &2659360419275414837
