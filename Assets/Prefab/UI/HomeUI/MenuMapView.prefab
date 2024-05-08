@@ -394,7 +394,6 @@ GameObject:
   - component: {fileID: 6770338649472766243}
   - component: {fileID: 6770338649472766252}
   - component: {fileID: 6770338649472766253}
-  - component: {fileID: 6770338649472766254}
   - component: {fileID: 6770338649472766255}
   - component: {fileID: 6770338649472766248}
   m_Layer: 5
@@ -534,7 +533,7 @@ MonoBehaviour:
   onTransitionEffects:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 6770338649472766254}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: DanielLochner.Assets.SimpleScrollSnap.TransitionEffectBase`1[[UnityEngine.CanvasGroup,
           UnityEngine
         m_MethodName: OnTransition
@@ -585,57 +584,6 @@ MonoBehaviour:
   onPanelCentered:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &6770338649472766254
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6770338649472766250}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6276bd81a2d1cef4e8b84355ddd9101e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  minMaxDisplacement:
-    min: -600
-    max: 600
-  minMaxValue:
-    min: 0.3
-    max: 1
-  function:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 136
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.5
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 136
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 136
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
 --- !u!114 &6770338649472766255
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3160,6 +3108,7 @@ GameObject:
   - component: {fileID: 6770338651402430828}
   - component: {fileID: 6770338651402430818}
   - component: {fileID: 6770338651402430819}
+  - component: {fileID: 3994523951542755544}
   m_Layer: 5
   m_Name: BG
   m_TagString: Untagged
@@ -3225,6 +3174,18 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &3994523951542755544
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6770338651402430829}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76c1cc3f222f3554a893210bb3de6e8a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &6770338651545961115
 GameObject:
   m_ObjectHideFlags: 0
