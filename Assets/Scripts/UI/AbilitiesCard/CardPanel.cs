@@ -323,7 +323,6 @@ public class CardPanel : PopupBase
             
             if (threeAbi[i].abilityTag ==AbilityTags.Shooter)
             {
-                //cardItems[i].UpdateBGTitleName(titleNameAttack);
                 cardItems[i].ShowIconAtkGroup(false);
                 if(isAbiSupreme)
                 {

@@ -13,6 +13,8 @@ using SpaceShip.Core;
 using SpaceShip.Data;
 using Doozy.Runtime.Reactor.Easings;
 using Doozy.Runtime.UIManager.Triggers;
+using Spine.Unity;
+using Spine;
 
 public class HomeView : MonoBehaviour
 {
@@ -21,14 +23,15 @@ public class HomeView : MonoBehaviour
     [SerializeField] Button packCardBtn, growthPackBtn, dailyPackBtn, missionPackBtn, dailyRewardBtn, bagBtn, eventBtn;
     [SerializeField] Button showMapBtn,chapterRewardBtn, idleRewardBtn, playBtn;
     [SerializeField] Button battlePassBtn;
-    [SerializeField] Image iconMapImage,fillImageLevel;
+    [SerializeField] Image fillImageLevel;
     [SerializeField] GameEvent eventCommandShowBlockInput;
-    [SerializeField] ListSpriteMap listSpriteMap;
+    [SerializeField] ListSkeletonDataMap listSkeDataMap;
     [SerializeField] Localize i2NameMap;
     public GameObjectVariable homeUIAddress;
 
     [SerializeField] Sprite selectSprite, defaultSprite;
     [SerializeField] Button shopBtn, inventoryBtn, battleBtn, specialModeBtn, talentTreeBtn;
+    [SerializeField] SkeletonGraphic skeMap;
     private ScreenChangeButton shopScreenChange, inventoryScreenChange, battleScreenChange, specialModeScreenChange, talentTreeScreenChange,curScreenChangeButton;
     
     private int currentMap;//map hien tai ,se choi
@@ -118,7 +121,7 @@ public class HomeView : MonoBehaviour
 
         _maps = MapManager.Instance.GetMaps();
 
-        iconMapImage.sprite = listSpriteMap.spritesMap[this.currentMap - 1];
+        ChangeSkeletonData(listSkeDataMap.GetSkeDataIndex(this.currentMap - 1));
 
         SetMapPlay(currentMap);
 
@@ -144,6 +147,9 @@ public class HomeView : MonoBehaviour
 
     private void ClickTalentTreeBtn()
     {
+        ShowComingSoon();
+        return;
+
         if (curScreenChangeButton == talentTreeScreenChange) return;
         curScreenChangeButton.ZoomOutIcon();
         curScreenChangeButton.ShowLeft(false);
@@ -160,6 +166,9 @@ public class HomeView : MonoBehaviour
 
     private void ClickSpecialModeBtn()
     {
+        ShowComingSoon();
+        return;
+
         if (curScreenChangeButton == specialModeScreenChange) return;
         curScreenChangeButton.ZoomOutIcon();
         curScreenChangeButton.ShowLeft(false);
@@ -193,6 +202,9 @@ public class HomeView : MonoBehaviour
 
     private void ClickInventoryBtn()
     {
+        ShowComingSoon();
+        return;
+
         if (curScreenChangeButton == inventoryScreenChange) return;
 
         curScreenChangeButton.ZoomOutIcon();
@@ -211,7 +223,10 @@ public class HomeView : MonoBehaviour
 
     private void ClickShopBtn()
     {
-      
+        //CommingSoon
+        ShowComingSoon();
+        return;
+
         if (curScreenChangeButton == shopScreenChange) return;
 
         curScreenChangeButton.ZoomOutIcon();
@@ -349,7 +364,7 @@ public class HomeView : MonoBehaviour
         {
             currentMap = allMap;
         }
-        if(listSpriteMap== null || listSpriteMap.spritesMap.Count <=0)
+        if(listSkeDataMap== null || listSkeDataMap.spritesMap.Count <=0)
         {
             Debug.LogError("Chua co List Sprite map");
             return;
@@ -357,7 +372,7 @@ public class HomeView : MonoBehaviour
         this.currentMap = currentMap;
         dataSaveMap.mapCurrent = this.currentMap;
         DataManager.Instance.SaveData();
-        iconMapImage.sprite = listSpriteMap.spritesMap[this.currentMap -1];
+        ChangeSkeletonData(listSkeDataMap.GetSkeDataIndex(this.currentMap - 1));
         int curMapId = _maps.maps[this.currentMap - 1].id;
 
         MapManager.Instance.SetCurMap(curMapId);
@@ -396,5 +411,16 @@ public class HomeView : MonoBehaviour
     {
         string content = I2.Loc.LocalizationManager.GetTranslation("UI/COMMINGSOON");
         NotiPanel.instance.SpawnNoti(content);
+    }    
+
+    private void ChangeSkeletonData(SkeletonDataAsset data)
+    {
+        if (skeMap == null || data == null)
+        {
+            return;
+        }
+
+        skeMap.skeletonDataAsset = data;
+        skeMap.Initialize(true);
     }    
 }
