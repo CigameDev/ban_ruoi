@@ -4756,6 +4756,7 @@ GameObject:
   - component: {fileID: 1790484075583714233}
   - component: {fileID: 1790484079073375497}
   - component: {fileID: 9103945804930662072}
+  - component: {fileID: 266060495690465240}
   m_Layer: 2
   m_Name: bullet_B003_TrailDamage
   m_TagString: EnemyBullet
@@ -4862,10 +4863,10 @@ MonoBehaviour:
   frameDamageWhenEnable: 1
   recycleFrameDamageDone: 0
   damageOnExit: 0
+  colliderDamage: {fileID: 0}
   cannotBeDestroy: 0
   damageCtrl:
     rid: -2
-  colliderDamage: {fileID: 0}
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
@@ -4875,6 +4876,20 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
+--- !u!114 &266060495690465240
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1790484075533382524}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 755095adbc06afd47b483876c461b485, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bullet: {fileID: 0}
+  damageAgent: {fileID: 0}
 --- !u!1 &3533265022390563641
 GameObject:
   m_ObjectHideFlags: 0
@@ -33943,8 +33958,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4daff7f1e9221eb48958e63801aa9c0d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bullet: {fileID: 9103945804930662072}
-  damageAgent: {fileID: 0}
+  bullet: {fileID: 0}
+  damageAgent: {fileID: 266060495690465240}
 --- !u!1 &9131185647284386706
 GameObject:
   m_ObjectHideFlags: 0
