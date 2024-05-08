@@ -4,6 +4,7 @@ using MEC;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Serialization;
+using UnityEngine.UIElements;
 
 namespace SpaceShip.Core
 {
@@ -152,11 +153,15 @@ namespace SpaceShip.Core
                 // fx.transform.localRotation = Quaternion.identity;
                 ctrl.Show(
                     lstTarget.Count == 0 ? this : lstTarget[^1].GetComponent<EnemyController>(),
-                    targetShot.GetComponent<EnemyController>()
+                    new SupplyPositionTransform()
+                    {
+                        target = targetShot
+                    }
+                    // targetShot.GetComponent<EnemyController>()
                 );
                 lstFx.Add(fx);
                 lstTarget.Add(targetShot);
-                bullets.Add(SpawnBulletForImpact(targetShot));
+                bullets.Add(SpawnBulletForImpact(ctrl.EndPoint));
 
                 // AutoReleaseBulletGameObject(bullet.gameObject);
                 return true;
@@ -180,7 +185,7 @@ namespace SpaceShip.Core
             enemyCtrl.RegisterOnEndLife(OnTargetEndLife);
         }
 
-        private UbhBullet SpawnBulletForImpact(Transform targetShot)
+        private UbhBullet SpawnBulletForImpact(ISupplyPosition targetShot)
         {
             // yield return new WaitForSeconds(delayImpact);
             UbhBullet bullet = GetBullet(base.transform.position, base.transform.rotation);
@@ -195,7 +200,7 @@ namespace SpaceShip.Core
             ShotBullet(bullet, _BulletSpeed, 0);
             if (bullet.TryGetComponent<IReceiveTarget>(out var receiveTarget))
             {
-                receiveTarget.SetTargetTransform(targetShot.GetComponent<EnemyController>());
+                receiveTarget.SetTargetTransform(targetShot);
             }
 
             return bullet;
@@ -231,8 +236,11 @@ namespace SpaceShip.Core
                     //can find new target
                     //update fx
                     lstTarget.Insert(index, targetShot);
-                    thunderCtrl.Show(thunderCtrl.StartPoint, targetShot.GetComponent<EnemyController>());
-                    bullets[index] = SpawnBulletForImpact(targetShot);
+                    thunderCtrl.Show(thunderCtrl.StartPoint,new SupplyPositionTransform()
+                    {
+                        target = targetShot
+                    });
+                    bullets[index] = SpawnBulletForImpact(thunderCtrl.EndPoint);
                     // if (bullets[index].TryGetComponent<IReceiveTarget>(out var receiveTarget))
                     // {
                     //     receiveTarget.SetTargetTransform(targetShot.GetComponent<EnemyController>());
