@@ -132,8 +132,18 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
     private float _cooldownDamage = 0.1f;
 
     private IBulletTarget _lockTarget;
-    
 
+    private IBulletTarget LockTarget
+    {
+        set
+        {
+            _lockTarget = value;
+        }
+        get
+        {
+            return _lockTarget;
+        }
+    }
 
     public void RaiseOnAttack()
     {
@@ -189,7 +199,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
             damageCtrl.OnActive(this);
         }
         _isEnable = true;
-        _lockTarget = null;
+        LockTarget = null;
         
         trail = GetComponentInChildren<TrailRenderer>();
         trails = GetComponentsInChildren<TrailRenderer>();
@@ -212,15 +222,21 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
             damageCtrl.OnDeActive();
         }
 
-        if (!_isBulletPart && allowRecycle && GameServiceManager.Instance.isPlaying) //try recycle bullet to parent pool
+        if (!_isBulletPart)
         {
-            UbhSingletonMonoBehavior<UbhObjectPool>.Instance.TryReparent(gameObject);
-            // Timing.CallDelayed(0f, Segment.EndOfFrame, () =>
-            // {
-            //     if (!gameObject.activeInHierarchy)
-            //     {
-            //     }
-            // });
+            if (allowRecycle && GameServiceManager.Instance.isPlaying) //try recycle bullet to parent pool
+            {
+                UbhSingletonMonoBehavior<UbhObjectPool>.Instance.TryReparent(gameObject);
+                // Timing.CallDelayed(0f, Segment.EndOfFrame, () =>
+                // {
+                //     if (!gameObject.activeInHierarchy)
+                //     {
+                //     }
+                // });
+            }
+            //not reset bullet sub part
+            transform.ResetPosition();
+            transform.ResetRotation();
         }
 
         _isEnable = false;
@@ -230,10 +246,8 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
         OnEndLife?.Invoke();
         AutoRemoveBulletBehavior();
         StopAllCoroutines();
-        transform.ResetPosition();
-        transform.ResetRotation();
         _Shooting = false;
-        // _lockTarget = null; 
+        // LockTarget = null; 
         ResetState();
         ClearTrackingDamage();
     }
@@ -511,7 +525,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
         if (bulletTarget == null) return;
         if (singleTarget)
         {
-            _lockTarget = bulletTarget;
+            LockTarget = bulletTarget;
         }
 
         OnBulletHitTargetBefore?.Invoke(bulletTarget);
@@ -535,7 +549,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
             }
         }
 
-        if (singleTarget && _lockTarget != null) //single target damage mode
+        if (singleTarget && LockTarget != null && LockTarget != damageCollider) //single target damage mode
         {
             return false;
         }
@@ -671,9 +685,9 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
 
         foreach (var target in other.GetComponentsInChildren<IBulletTarget>())
         {
-            if (singleTarget && singleTargetResetOnExit && _lockTarget == target)
+            if (singleTarget && singleTargetResetOnExit && LockTarget == target)
             {
-                _lockTarget = null;
+                LockTarget = null;
             }
 
             if (!_memoryRemoveTargets.Contains(target))
@@ -740,7 +754,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
             return;
         }
 
-        if (singleTarget && _lockTarget != null && _lockTarget != bulletTarget)
+        if (singleTarget && LockTarget != null && LockTarget != bulletTarget)
         {
             // Debug.Log("Single Target Bullet Return");
             return;

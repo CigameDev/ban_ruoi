@@ -223,7 +223,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1046660755
-  m_SortingLayer: -2
+  m_SortingLayer: -7
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 7266681bbd995004eb04df7495648d2b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -1466,12 +1466,16 @@ MonoBehaviour:
   isDamageOverTime: 1
   dotDamageDelay: 0.5
   singleTarget: 0
+  singleTargetResetOnExit: 0
   useFrameDamage: 0
   numberFrameDamage: 3
   frameDamageWhenEnable: 1
   recycleFrameDamageDone: 0
   damageOnExit: 0
   cannotBeDestroy: 0
+  damageCtrl:
+    rid: -2
+  colliderDamage: {fileID: 0}
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
@@ -1716,6 +1720,7 @@ MonoBehaviour:
         timeScale: 1
         skeletonAnimation: {fileID: 1221500758441176415}
         lookUpTransform: {fileID: 0}
+        forceCleanStart: 0
 --- !u!1 &3061076124156482869
 GameObject:
   m_ObjectHideFlags: 0
@@ -1760,6 +1765,8 @@ GameObject:
   m_Component:
   - component: {fileID: 2226077784156629890}
   - component: {fileID: 5417296105519229346}
+  - component: {fileID: 8242933123212508277}
+  - component: {fileID: 8183325407684315198}
   m_Layer: 2
   m_Name: OnAttack
   m_TagString: Untagged
@@ -1987,6 +1994,18 @@ MonoBehaviour:
                 m_StringArgument: 
                 m_BoolArgument: 0
               m_CallState: 2
+            - m_Target: {fileID: 8242933123212508277}
+              m_TargetAssemblyTypeName: MoreMountains.Feedbacks.MMFeedbacks, MoreMountains.Feedbacks
+              m_MethodName: PlayFeedbacks
+              m_Mode: 1
+              m_Arguments:
+                m_ObjectArgument: {fileID: 0}
+                m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+                m_IntArgument: 0
+                m_FloatArgument: 0
+                m_StringArgument: 
+                m_BoolArgument: 0
+              m_CallState: 2
         StopEvents:
           m_PersistentCalls:
             m_Calls: []
@@ -2136,6 +2155,155 @@ MonoBehaviour:
         ResetEvents:
           m_PersistentCalls:
             m_Calls: []
+--- !u!114 &8242933123212508277
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3135012262998579887}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 841b72de2996c5c40bfb394f3d0e0a98, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Feedbacks:
+  - {fileID: 8183325407684315198}
+  InitializationMode: 2
+  SafeMode: 3
+  Direction: 0
+  AutoChangeDirectionOnEnd: 0
+  AutoPlayOnStart: 0
+  AutoPlayOnEnable: 0
+  ForceTimescaleMode: 0
+  ForcedTimescaleMode: 1
+  DurationMultiplier: 1
+  RandomizeDuration: 0
+  RandomDurationMultiplier: {x: 0.5, y: 1.5}
+  DisplayFullDurationDetails: 0
+  PlayerTimescaleMode: 1
+  OnlyPlayIfWithinRange: 0
+  RangeCenter: {fileID: 0}
+  RangeDistance: 5
+  UseRangeFalloff: 0
+  RangeFalloff:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  RemapRangeFalloff: {x: 0, y: 1}
+  IgnoreRangeEvents: 0
+  CooldownDuration: 0
+  InitialDelay: 0
+  CanPlay: 1
+  CanPlayWhileAlreadyPlaying: 1
+  ChanceToPlay: 100
+  FeedbacksIntensity: 1
+  Events:
+    TriggerMMFeedbacksEvents: 0
+    TriggerUnityEvents: 1
+    OnPlay:
+      m_PersistentCalls:
+        m_Calls: []
+    OnPause:
+      m_PersistentCalls:
+        m_Calls: []
+    OnResume:
+      m_PersistentCalls:
+        m_Calls: []
+    OnRevert:
+      m_PersistentCalls:
+        m_Calls: []
+    OnComplete:
+      m_PersistentCalls:
+        m_Calls: []
+    OnRestoreInitialValues:
+      m_PersistentCalls:
+        m_Calls: []
+    OnSkipToTheEnd:
+      m_PersistentCalls:
+        m_Calls: []
+  DebugActive: 0
+--- !u!114 &8183325407684315198
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3135012262998579887}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0182906346ad7dc489891516de62b827, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Active: 1
+  Label: Audio
+  Chance: 100
+  Timing:
+    TimescaleMode: 0
+    ExcludeFromHoldingPauses: 0
+    ContributeToTotalDuration: 1
+    InitialDelay: 0
+    CooldownDuration: 0.2
+    InterruptsOnStop: 1
+    NumberOfRepeats: 0
+    RepeatForever: 0
+    DelayBetweenRepeats: 1
+    MMFeedbacksDirectionCondition: 0
+    PlayDirection: 0
+    ConstantIntensity: 0
+    UseIntensityInterval: 0
+    IntensityIntervalMin: 0
+    IntensityIntervalMax: 0
+    Sequence: {fileID: 0}
+    TrackID: 0
+    Quantized: 0
+    TargetBPM: 120
+  DebugActive: 0
+  audioAction:
+    conditionState: 
+    actionType: 0
+    volumeChange: 0
+    duration: 0
+    groupName:
+      isMusic: 0
+      groupName: MinerExplode
+    singleton: 1
+    owner: {fileID: 0}
+    smoothTime: 0
+    delay: 0
+  stopAction: 0
+  stopAudioAction:
+    conditionState: 
+    actionType: 0
+    volumeChange: 0
+    duration: 0
+    groupName:
+      isMusic: 0
+      groupName: 
+    singleton: 0
+    owner: {fileID: 0}
+    smoothTime: 0
+    delay: 0
 --- !u!1 &3592456210474131635
 GameObject:
   m_ObjectHideFlags: 0
@@ -2207,7 +2375,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1046660755
-  m_SortingLayer: -2
+  m_SortingLayer: -7
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 180805069975df34bba3a9b47fd53ce1, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -2295,12 +2463,16 @@ MonoBehaviour:
   isDamageOverTime: 0
   dotDamageDelay: 0.5
   singleTarget: 0
+  singleTargetResetOnExit: 0
   useFrameDamage: 0
   numberFrameDamage: 3
   frameDamageWhenEnable: 1
   recycleFrameDamageDone: 0
   damageOnExit: 0
   cannotBeDestroy: 0
+  damageCtrl:
+    rid: -2
+  colliderDamage: {fileID: 0}
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
@@ -2398,7 +2570,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -1903397629
-  m_SortingLayer: -3
+  m_SortingLayer: -8
   m_SortingOrder: 3
   m_Sprite: {fileID: 21300000, guid: 265ca5d59fc495f4586065dcd26a66ea, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -3146,7 +3318,7 @@ MeshRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1046660755
-  m_SortingLayer: -2
+  m_SortingLayer: -7
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!114 &1221500758441176415
@@ -3383,7 +3555,7 @@ MeshRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -1903397629
-  m_SortingLayer: -3
+  m_SortingLayer: -8
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!95 &8449940982647488088
@@ -3799,6 +3971,7 @@ MonoBehaviour:
         timeScale: 1
         skeletonAnimation: {fileID: 1221500758441176415}
         lookUpTransform: {fileID: 0}
+        forceCleanStart: 0
 --- !u!1 &8518926717982518130
 GameObject:
   m_ObjectHideFlags: 0
@@ -3871,7 +4044,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 1046660755
-  m_SortingLayer: -2
+  m_SortingLayer: -7
   m_SortingOrder: 1
   m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
   m_Color: {r: 0.9150943, g: 0.09023273, b: 0, a: 1}
@@ -4306,12 +4479,16 @@ MonoBehaviour:
   isDamageOverTime: 0
   dotDamageDelay: 0.5
   singleTarget: 0
+  singleTargetResetOnExit: 0
   useFrameDamage: 0
   numberFrameDamage: 3
   frameDamageWhenEnable: 1
   recycleFrameDamageDone: 0
   damageOnExit: 0
   cannotBeDestroy: 0
+  damageCtrl:
+    rid: -2
+  colliderDamage: {fileID: 0}
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
@@ -4582,7 +4759,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3970014323851419156, guid: 066183a4f8da42f4c92e30f348dc1027, type: 3}
       propertyPath: m_SortingLayer
-      value: -3
+      value: -8
       objectReference: {fileID: 0}
     - target: {fileID: 3970014323851419156, guid: 066183a4f8da42f4c92e30f348dc1027, type: 3}
       propertyPath: m_SortingLayerID
@@ -4590,7 +4767,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4066137714484649587, guid: 066183a4f8da42f4c92e30f348dc1027, type: 3}
       propertyPath: m_SortingLayer
-      value: -3
+      value: -8
       objectReference: {fileID: 0}
     - target: {fileID: 4066137714484649587, guid: 066183a4f8da42f4c92e30f348dc1027, type: 3}
       propertyPath: m_SortingLayerID
@@ -4618,7 +4795,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5810816272306308858, guid: 066183a4f8da42f4c92e30f348dc1027, type: 3}
       propertyPath: m_SortingLayer
-      value: -3
+      value: -8
       objectReference: {fileID: 0}
     - target: {fileID: 5810816272306308858, guid: 066183a4f8da42f4c92e30f348dc1027, type: 3}
       propertyPath: m_SortingOrder
@@ -4630,7 +4807,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6107553822945142035, guid: 066183a4f8da42f4c92e30f348dc1027, type: 3}
       propertyPath: m_SortingLayer
-      value: -3
+      value: -8
       objectReference: {fileID: 0}
     - target: {fileID: 6107553822945142035, guid: 066183a4f8da42f4c92e30f348dc1027, type: 3}
       propertyPath: m_SortingLayerID
@@ -4638,7 +4815,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7128636513768068893, guid: 066183a4f8da42f4c92e30f348dc1027, type: 3}
       propertyPath: m_SortingLayer
-      value: -3
+      value: -8
       objectReference: {fileID: 0}
     - target: {fileID: 7128636513768068893, guid: 066183a4f8da42f4c92e30f348dc1027, type: 3}
       propertyPath: m_SortingLayerID

@@ -9,6 +9,7 @@ public class AttackItem_Pause : MonoBehaviour
 
     [SerializeField] Image bg,bgAtk;
     [SerializeField] GameObject starGroup;
+    [SerializeField] GameObject visual;
     [SerializeField] List<GameObject> listStar;
     [SerializeField] Sprite bgSupreme, bgAtkSupreme;
 
@@ -82,6 +83,10 @@ public class AttackItem_Pause : MonoBehaviour
             icon.sprite = sprite;
         }
 
+    }    
+    public void ShowVisual()
+    {
+        visual.SetActive(true);
     }    
 
 }

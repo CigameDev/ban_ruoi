@@ -117,12 +117,16 @@ namespace SpaceShip.Core
             isShow = true;
             offsetCenter = Vector3.zero;
             _areaTarget = null;
-            if (_to is IArea area)
+            if (_to is SupplyPositionTransform sup)
             {
-                _areaTarget = area;
-
-                // points[^1].transform.position += (Vector3)Vector2.one * Random.Range(0f, area.GetRadius());
+                sup.ratioToCenter = ratioToCenter;
             }
+            // if (_to is IArea area)
+            // {
+            //     _areaTarget = area;
+            //
+            //     // points[^1].transform.position += (Vector3)Vector2.one * Random.Range(0f, area.GetRadius());
+            // }
 
             UpdateThunderPoints();
             _changeActive?.MakeActive();
