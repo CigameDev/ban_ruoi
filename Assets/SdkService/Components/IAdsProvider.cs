@@ -14,5 +14,6 @@ namespace SdkService.Components
         public void ShowBanner();
 
         public void HideBanner();
+        bool IsRewardedAvailable { get; set; }
     }
 }

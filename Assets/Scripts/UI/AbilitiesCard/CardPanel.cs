@@ -456,7 +456,10 @@ public class CardPanel : PopupBase
     {
         //neu khong co ads thuong luon 
         //neu co ads xem het ads nhan thuong
-        ReceiRewardReRoll();
+        GameGlobalManager.ShowRewardAdsProxy("reroll", () =>
+        {
+            ReceiRewardReRoll();
+        }, null,null);
     }    
     private void ReceiRewardReRoll()
     {

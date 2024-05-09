@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using EazyEngine.Core;
 using ScriptableObjectArchitecture;
+using SdkService.Runtime;
 using SpaceShip.SO_Data;
 #if UNITY_EDITOR
 using Sirenix.OdinInspector;
@@ -38,6 +39,7 @@ namespace SpaceShip.Core
         public List<BaseAbstractItem> categories;
         public List<BaseAbstractItem> items;
         public List<CategoryAndItems> categoryAndItems;
+        public SdkSetting sdkSettings;
 
 #if UNITY_EDITOR
         [Button]

@@ -1,4 +1,5 @@
 ﻿using System.Collections;
+using Firebase.Analytics;
 using UnityEngine;
 #if !DISABLED_FIREBASE
 using Firebase;
@@ -30,7 +31,16 @@ public class MyFirebaseManager : MonoBehaviour
             DontDestroyOnLoad(_instance);
         }
     }
-
+    public static void SetFirebaseProperty(string name, string value)
+    {
+        if (MyFirebaseManager.Instance != null && MyFirebaseManager.Instance.inited)
+        {
+#if TEST_FB
+            Debug.Log($"SetFirebaseProperty {name} : {value}");
+#endif
+            FirebaseAnalytics.SetUserProperty(name, value);
+        }
+    }
 
     public IEnumerator FirebaseInit()
     {

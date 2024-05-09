@@ -3,6 +3,7 @@ using SdkService.Components.Ads;
 using SdkService.Components.Tracking;
 using SdkService.Runtime;
 using System;
+using MoreMountains.Tools;
 using UnityEngine;
 
 namespace SdkService.Components
@@ -27,14 +28,15 @@ namespace SdkService.Components
             };
 
             MaxSdk.SetSdkKey(SdkSetting.RuntimeAsset.ApplovinMaxSetting.ApplovinSDKKey);
+            MaxSdk.SetTestDeviceAdvertisingIdentifiers(new string[]{"ee62b247-ca53-47ac-be4b-fb0535228d09"});
             MaxSdk.InitializeSdk();
         }
 
         public void RequestAds()
         {
             RequestRewardVideo();
-            RequestBanner();
-            RequestInterstitial();
+            // RequestBanner();
+            // RequestInterstitial();
         }
 
         #region Interstial ads
@@ -181,12 +183,15 @@ namespace SdkService.Components
             MaxSdk.HideBanner(SdkSetting.RuntimeAsset.ApplovinMaxSetting.BannerAdId);
         }
 
+        public bool IsRewardedAvailable { get; set; }
+
         #endregion Banner Ads
 
         #region Rewarded Ads
 
         private void RequestRewardVideo()
         {
+            Debug.Log("Check Ads RequestRewardVideo");
             // Attach callback
             MaxSdkCallbacks.Rewarded.OnAdLoadedEvent += OnRewardedAdLoadedEvent;
             MaxSdkCallbacks.Rewarded.OnAdLoadFailedEvent += OnRewardedAdLoadFailedEvent;
@@ -207,6 +212,8 @@ namespace SdkService.Components
 
         private void OnRewardedAdLoadedEvent(string adUnitId, MaxSdkBase.AdInfo adInfo)
         {
+            Debug.Log("Check Ads OnRewardedAdLoadedEvent");
+            IsRewardedAvailable = true;
             // Rewarded ad is ready for you to show. MaxSdk.IsRewardedAdReady(adUnitId) now returns 'true'. 
 #if HAS_FIREBASE_SDK
             TrackingService.Instance.FirebaseTracking_AdsCheck(FirebaseEvent.AD_REWARD_OFFER, adInfo.Placement);
@@ -221,6 +228,7 @@ namespace SdkService.Components
 
         private void OnRewardedAdLoadFailedEvent(string adUnitId, MaxSdkBase.ErrorInfo errorInfo)
         {
+            Debug.Log("Check Ads OnRewardedAdLoadFailedEvent");
 #if HAS_FIREBASE_SDK
             TrackingService.Instance.FirebaseTracking_AdsCheck(FirebaseEvent.AD_REWARD_FAIL, "", errorInfo.Message);
 #endif
@@ -283,13 +291,9 @@ namespace SdkService.Components
         public void ShowRewardVideo(string location, string buttonName, Action rewardedCallback,
             Action closeCallback = null, Action loadFailCallback = null)
         {
-#if UNITY_EDITOR
-            rewardedCallback.Invoke();
-            return;
-#endif
-
             if (!MaxSdk.IsRewardedAdReady(SdkSetting.RuntimeAsset.ApplovinMaxSetting.RewardAdId))
             {
+                loadFailCallback?.Invoke();
             }
             else
             {
@@ -313,8 +317,18 @@ namespace SdkService.Components
 #if HAS_APPSFLYER_SDK
             TrackingService.Instance.AppsFlyerTracking_AdsRevenue("AppLovin", adInfo.NetworkName, adInfo.AdUnitIdentifier, adInfo.AdFormat, adInfo.Revenue, "USD", AppsFlyerSDK.AppsFlyerAdRevenueMediationNetworkType.AppsFlyerAdRevenueMediationNetworkTypeApplovinMax); //All AppLovin revenue is sent in USD
 #endif
+            MMEventManager.TriggerEvent(new AdImpressionEvent()
+            {
+                revenue = adInfo.Revenue
+            });
         }
 
     }
+}
+
+[System.Serializable]
+public class AdImpressionEvent
+{
+    public double revenue;
 }
 #endif

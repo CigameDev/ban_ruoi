@@ -1,6 +1,9 @@
-using SdkService.Components.Log;
+using System;
+using System.Collections;
 using SdkService.Runtime;
 using System.Collections.Generic;
+using UnityEngine;
+using Logger = SdkService.Components.Log.Logger;
 
 namespace SdkService.Components.Tracking
 {
@@ -14,18 +17,24 @@ namespace SdkService.Components.Tracking
 
         private Dictionary<SdkType, ITrackingProvider> providers = new Dictionary<SdkType, ITrackingProvider>();
 
-        public void Init()
+        public IEnumerator Init()
         {
+            
+#if RELEASE
+            _isRelease = true;
+#endif
 #if HAS_FIREBASE_SDK
             FirebaseTracking firebase = new FirebaseTracking();
             firebase.Initialize();
             providers.Add(SdkType.Firebase, firebase);
+            yield return new WaitForSeconds(1);
 #endif
 
 #if HAS_APPSFLYER_SDK
             AppsFlyerTracking appsflyer = new AppsFlyerTracking();
             appsflyer.Initialize();
             providers.Add(SdkType.AppsFlyer, appsflyer);
+            yield return new WaitForSeconds(1);
 #endif
 
 #if HAS_ADJUST_SDK
@@ -35,11 +44,26 @@ namespace SdkService.Components.Tracking
 #endif
         }
 
-        public void LogEvent(string eventName,Dictionary<string,string> parameters)
+        public static void LogEventProxy(string eventName,Dictionary<string,string> parameters,SdkType sdkType = SdkType.All)
         {
+            if (TrackingService.Instance != null)
+            {
+                TrackingService.Instance.LogEvent(eventName,parameters,sdkType);
+            }
+        }
+
+        public static Action<SdkType> OnBeforeLog;
+        private bool _isRelease;
+        public void LogEvent(string eventName,Dictionary<string,string> parameters,SdkType sdkType = SdkType.All)
+        {
+            OnBeforeLog?.Invoke(sdkType);
             foreach (var p in providers)
             {
-                p.Value.LogEvent(eventName,parameters);
+                if (sdkType == SdkType.All || (sdkType & p.Key) > 0)
+                {
+                    Debug.Log($"Log Event name: {eventName} {p.Key.ToString()}");
+                    p.Value.LogEvent((_isRelease ? "" : "dev_") + eventName,parameters);
+                }
             }
         }
 

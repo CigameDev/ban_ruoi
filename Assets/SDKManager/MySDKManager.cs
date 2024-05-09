@@ -2,7 +2,9 @@
 using System.Collections;
 using EazyEngine.Core;
 using ScriptableObjectArchitecture;
+using SdkService.Components.Ads;
 using SdkService.Components.Tracking;
+using SdkService.Runtime;
 using UnityEngine;
 
 #if UNITY_IOS
@@ -13,7 +15,7 @@ using UnityEngine.iOS;
 public class MySDKManager : PersistentSingleton<MySDKManager>
 {
     public bool isLogged;
-
+    public SdkCollection sdkCollection;
     public new static MySDKManager Instance => _instance;
 
     protected override void Awake()
@@ -47,10 +49,10 @@ public class MySDKManager : PersistentSingleton<MySDKManager>
     {
         Debug.Log("SDK Manager Firebase Init");
         // blockLoading.Value++;
-        if (firebaseManager)
-            yield return firebaseManager.FirebaseInit();
         yield return new WaitForSeconds(1);
-        TrackingService.Instance.Init();
+        yield return TrackingService.Instance.Init();
+        yield return new WaitForSeconds(1);
+        AdsService.Instance.Init();
         // blockLoading.Value--;
     }
 

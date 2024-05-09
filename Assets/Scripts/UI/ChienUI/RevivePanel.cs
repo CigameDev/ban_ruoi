@@ -19,16 +19,18 @@ public class RevivePanel : ViewBase
     [SerializeField] TextMeshProUGUI timeCount;
     [SerializeField] TextMeshProUGUI gemText;
     [SerializeField] Image fillImage;
-    [SerializeField] Material backMat, yellowMat;
+    [SerializeField] TMP_FontAsset blackFont, yellowFont;
 
     private int gemValue = 0;
     private bool initialized = false;
     private DataCurrency currency;
+    private Coroutine _ieCooldown;
     protected override void Awake()
     {
         base.Awake();
         currency = DataManager.Instance.currency;
     }
+
     private void OnEnable()
     {
         if (!initialized)
@@ -36,13 +38,15 @@ public class RevivePanel : ViewBase
             initialized = true;
             return;
         }
+
         Time.timeScale = 1f;
         fillImage.fillAmount = 1f;
-        StartCoroutine(IECoolDown());
+        _ieCooldown = StartCoroutine(IECoolDown());
         gemValue = currency.gem;
         gemText.text = gemValue.ToString();
-        timeCount.fontSharedMaterial = backMat;
+        timeCount.font = blackFont;
     }
+
     private void Start()
     {
         adsBtn.onClick.AddListener(ClickAdsBtn);
@@ -56,6 +60,7 @@ public class RevivePanel : ViewBase
         gemBtn.onClick.RemoveListener(ClickGemBtn);
         skipBtn.onClick.RemoveListener(ClickSkipBtn);
     }
+
     private void ClickSkipBtn()
     {
         this.gameObject.SetActive(false);
@@ -79,8 +84,13 @@ public class RevivePanel : ViewBase
 
     private void ClickAdsBtn()
     {
-        ReceiReward();
+        if (_ieCooldown != null)
+        {
+            StopCoroutine(_ieCooldown);
+        }
+        GameGlobalManager.ShowRewardAdsProxy("revive", () => { ReceiReward(); }, ClickSkipBtn, ClickSkipBtn);
     }
+
     private void ReceiReward()
     {
         PlaneController.Instance.gameObject.SetActive(true);
@@ -104,18 +114,20 @@ public class RevivePanel : ViewBase
             count--;
             timeCount.text = count.ToString();
         }
+
         skipBtn.gameObject.SetActive(true);
 
         while (count > 0)
         {
             if (count == 5)
             {
-                timeCount.fontSharedMaterial = yellowMat;
+                timeCount.font = yellowFont;
             }    
             yield return new WaitForSeconds(1f);
             count--;
             timeCount.text = count.ToString();
         }
+
         ClickSkipBtn();
     }
 }

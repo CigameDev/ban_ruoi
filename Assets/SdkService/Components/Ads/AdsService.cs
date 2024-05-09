@@ -6,6 +6,17 @@ namespace SdkService.Components.Ads
     public class AdsService : SingletonMonoDontDestroy<AdsService>
     {
         private IAdsProvider adsProvider;
+        public bool IsRewardedAvailable
+        {
+            get
+            {
+#if UNITY_EDITOR
+                return true;
+#else
+            return adsProvider.IsRewardedAvailable;
+#endif
+            }
+        }
 
         public void Init()
         {

@@ -7,6 +7,7 @@ using SdkService.Components.Log;
 using SdkService.Runtime;
 using System.Collections.Generic;
 using System.Linq;
+using Firebase.Crashlytics;
 
 namespace SdkService.Components.Tracking
 {
@@ -66,6 +67,7 @@ namespace SdkService.Components.Tracking
                     Logger.Log(GetType().Name, "Firebase Analytics initialized");
                     FirebaseAnalytics.SetAnalyticsCollectionEnabled(true);
                     isReady = true;
+                    Crashlytics.ReportUncaughtExceptionsAsFatal = true;
                     PushEventCachedToServer();
                 }
                 else
