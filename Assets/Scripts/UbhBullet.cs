@@ -697,7 +697,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
                 (colliderDamage))
             {
                 _offCheckDmgExit = true;
-                damageCollider.ManualTriggerEnter(colliderDamage);
+                damageCollider.ManualTriggerEnter(colliderDamage,false);
             }
         }
 
