@@ -6,7 +6,7 @@ using Sisus.ComponentNames;
 using UnityEngine;
 using UnityEngine.Events;
 
-public class DamageCollider : MonoBehaviour, IBulletTarget,IArea
+public class DamageCollider : MonoBehaviour, IBulletTarget, IArea
 {
     public HealthManager healthManager;
 
@@ -37,16 +37,29 @@ public class DamageCollider : MonoBehaviour, IBulletTarget,IArea
 
     private IBulletDealDamage _bulletDealDamage;
 
-    public void ManualTriggerEnter(Collider2D c)
+    private bool _ignoreContact = false;
+
+    public void ManualTriggerEnter(Collider2D c, bool touchRequire = true)
     {
+        if (!touchRequire)
+        {
+            _ignoreContact = true;
+        }
+
         OnTriggerEnter2D(c);
     }
+
     protected void OnTriggerEnter2D(Collider2D c)
     {
-        if (!multiCollider && checkCollider != null && !c.IsTouching(checkCollider))
+        if (_ignoreContact)
+        {
+            _ignoreContact = false;
+        }
+        else if (!multiCollider && checkCollider != null && !c.IsTouching(checkCollider))
         {
             return;
         }
+
         var damager = (IDamager)c.gameObject.GetComponent<IDamager>();
         if (damager == null)
         {
@@ -73,16 +86,17 @@ public class DamageCollider : MonoBehaviour, IBulletTarget,IArea
         LoadStatComp();
         var otherOwner = damager.GetOwner();
         // Vector3 collisionPosition =  c.transform.position;
-        Vector3 collisionPosition = _area !=null ? c.ClosestPoint(_area.GetCenter()) : c.ClosestPoint(transform.position);
-        
+        Vector3 collisionPosition =
+            _area != null ? c.ClosestPoint(_area.GetCenter()) : c.ClosestPoint(transform.position);
+
         // Debug.DrawLine(transform.position,(Vector2)transform.position+Vector2.right,Color.red,1f);
         // Debug.DrawLine(transform.position,collisionPosition,Color.green,1f);
         // Debug.DrawLine(collisionPosition,(Vector2)collisionPosition+Vector2.left,Color.red,1f);
         var targetAlignmetnProvider = charStats.alignmentProvider;
-        if (otherOwner==null || otherOwner.alignmentProvider == targetAlignmetnProvider) return;
+        if (otherOwner == null || otherOwner.alignmentProvider == targetAlignmetnProvider) return;
         if (!otherOwner.alignmentProvider.CanHarm(targetAlignmetnProvider)) return;
 
-        
+
         _bulletDealDamage?.HitTargetBefore(this);
 
         var damageResult = DamageCalculator.DamageCalculation(otherOwner, charStats);
@@ -102,14 +116,14 @@ public class DamageCollider : MonoBehaviour, IBulletTarget,IArea
             {
                 damageEffectManager.TakeEffect(baseWeaponEffect.weaponEffect, otherOwner, collisionPosition);
             }*/
-            
+
             if (effectReceiver != null && effectApply.effectItem != null)
             {
                 effectReceiver.ApplyEffect(effectApply.effectItem, otherOwner);
             }
         }
 
-        
+
         if (_bulletDealDamage == null || _bulletDealDamage.IsDmgOnImpact(this)) //allow custom deal damage
         {
             healthManager.TakeDamage(damageResult.damageAmount, collisionPosition, otherOwner.alignmentProvider,
@@ -227,17 +241,17 @@ public class DamageCollider : MonoBehaviour, IBulletTarget,IArea
         {
             if (_planeCollider == null)
             {
-                 _planeCollider = GetComponentInChildren<Collider2D>();
+                _planeCollider = GetComponentInChildren<Collider2D>();
             }
 
             return _planeCollider;
         }
     }
+
     public Collider2D GetCollider()
     {
         return PlaneCollider;
     }
-    
+
     #endregion
-    
 }
