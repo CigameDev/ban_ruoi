@@ -57,7 +57,8 @@ namespace SpaceShip.Core
                     if (hit.collider != null)
                     {
                         
-                        var hitContact = other.ClosestPoint(transform.position);
+                        // var hitContact = other.ClosestPoint(transform.position);
+                        var hitContact = hit.point;
                         
                         var offsetHit = Vector2.SqrMagnitude(hitContact - (Vector2)transform.position);
                         Vector2 reflection = Vector2.Reflect(direction, hit.normal).normalized;
