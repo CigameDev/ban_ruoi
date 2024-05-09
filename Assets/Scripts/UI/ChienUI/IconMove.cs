@@ -9,6 +9,7 @@ public class IconMove : MonoBehaviour
 {
     public float scaleTo = 0.5f;
     public float scaleDuration = 0.3f;
+    public float duration = 0.3f;
 
     private RectTransform rectTransform;
 
@@ -26,7 +27,7 @@ public class IconMove : MonoBehaviour
     private IEnumerator CoroutineMove(Vector3 pos,Action action)
     {
         yield return new WaitForSeconds(0.25f);
-        rectTransform.DOMove(pos, 0.3f).OnComplete(() => OnCompleteMoveIcon(action));
+        rectTransform.DOMove(pos, duration).OnComplete(() => OnCompleteMoveIcon(action));
         rectTransform.DOScale(scaleTo, scaleDuration);
 
     }
