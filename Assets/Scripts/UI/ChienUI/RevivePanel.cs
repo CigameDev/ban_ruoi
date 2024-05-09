@@ -19,7 +19,7 @@ public class RevivePanel : ViewBase
     [SerializeField] TextMeshProUGUI timeCount;
     [SerializeField] TextMeshProUGUI gemText;
     [SerializeField] Image fillImage;
-
+    [SerializeField] TMP_FontAsset blackFont, yellowFont;
 
     private int gemValue = 0;
     private bool initialized = false;
@@ -41,6 +41,7 @@ public class RevivePanel : ViewBase
         StartCoroutine(IECoolDown());
         gemValue = currency.gem;
         gemText.text = gemValue.ToString();
+        timeCount.font = blackFont;
     }
     private void Start()
     {
@@ -63,32 +64,32 @@ public class RevivePanel : ViewBase
 
     private void ClickGemBtn()
     {
-        if(gemValue >= 30)
+        if (gemValue >= 30)
         {
             gemValue -= 30;
             gemText.text = gemValue.ToString();
             ReceiReward();
-        }    
+        }
         else
         {
             string content = I2.Loc.LocalizationManager.GetTranslation("UI/NOT_ENOUGH_GEM");
             NotiPanel.instance.SpawnNoti(content);
-        }    
+        }
     }
 
     private void ClickAdsBtn()
     {
         ReceiReward();
     }
-     private void ReceiReward()
-     {
+    private void ReceiReward()
+    {
         PlaneController.Instance.gameObject.SetActive(true);
         PlaneController.Instance.OnRevive();
 
         Manager.Instance.saveData.canRevive = false;
 
         HidePopup();
-     }    
+    }
 
     private IEnumerator IECoolDown()
     {
@@ -97,7 +98,7 @@ public class RevivePanel : ViewBase
         skipBtn.gameObject.SetActive(false);
         timeCount.text = count.ToString();
 
-        while (count>7)
+        while (count > 7)
         {
             yield return new WaitForSeconds(1f);
             count--;
@@ -107,10 +108,14 @@ public class RevivePanel : ViewBase
 
         while (count > 0)
         {
+            if (count == 5)
+            {
+                timeCount.font = yellowFont;
+            }    
             yield return new WaitForSeconds(1f);
             count--;
             timeCount.text = count.ToString();
         }
         ClickSkipBtn();
-    }    
+    }
 }

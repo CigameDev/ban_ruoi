@@ -216,7 +216,6 @@ public class CardItem : MonoBehaviour
         if (cardPanel == null) return;//neu co quang cao ,xem quang cao xong nhan thuong ben duoi
         cardPanel.ShowRerollBtn(false);
         HideBtnSelect();
-        //DataPlayer.AddIDAbility(cardPanel.threeAbi[idCardItem].id);
         DataPlayer.AddIDAbility(idAbility);
         ShowNewText(false);
         imageTienHoa.SetActive(false);
