@@ -215,7 +215,7 @@ public class HealthManager : MonoBehaviour
 		switch (enemyType)
 		{
 			case EnemyType.Swarm:
-				Camera.main.transform.DOShakePosition(0.03f, 0.08f);
+				Camera.main.transform.DOShakePosition(0.03f, 0.05f);
 				break;
 
 			case EnemyType.Single:
