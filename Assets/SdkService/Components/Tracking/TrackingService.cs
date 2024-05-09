@@ -42,6 +42,7 @@ namespace SdkService.Components.Tracking
             adjust.Initialize();
             providers.Add(SdkType.Adjust, adjust);
 #endif
+            yield return null;
         }
 
         public static void LogEventProxy(string eventName,Dictionary<string,string> parameters,SdkType sdkType = SdkType.All)

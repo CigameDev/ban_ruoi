@@ -326,9 +326,10 @@ namespace SdkService.Components
     }
 }
 
+#endif
+
 [System.Serializable]
 public class AdImpressionEvent
 {
     public double revenue;
 }
-#endif
