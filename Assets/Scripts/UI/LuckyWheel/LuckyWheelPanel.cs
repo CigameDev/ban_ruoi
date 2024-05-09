@@ -287,7 +287,14 @@ public class LuckyWheelPanel : PopupBase
             yield return new WaitForSeconds(0.1f);
             curSlot = GetSlot(startIndex + (int)x);
             nextSlot = GetSlot(startIndex + (int)x + 1);
-            curSlot.ChangeState("OutSelecting");
+            if (rewardNumb == 0)
+            {
+                curSlot.ChangeState("OutSelecting");
+            } else
+            {
+                curSlot.ChangeState("Start");
+            }
+            
             nextSlot.ChangeState("Selecting");
             x++;
         }
