@@ -1,4 +1,5 @@
 using com.ootii.Messages;
+using DG.Tweening;
 using SpaceShip.Core;
 using System;
 using System.Collections;
@@ -11,7 +12,6 @@ public class LWRewardUI : PopupBase
 {
     public LuckyWheelPanel luckyWheelPanel;
     public List<LuckyWheelSlot> rewardSlots;
-    public List<RewardItemCard> listRewardCards;
     public List<IconMove> listIconMove;
     public List<RewardItemCard> listRewardItemCards;
 
@@ -24,6 +24,7 @@ public class LWRewardUI : PopupBase
 
     public Button btnClose;
     public TMP_Text txtClose;
+    private float offsetY = 230f;
 
     private void Start()
     {
@@ -32,7 +33,7 @@ public class LWRewardUI : PopupBase
 
     private void CloseWheel()
     {
-        popupInfo.Close();
+        //popupInfo.Close();
         this.Close();
         luckyWheelPanel.Close();
         MessageDispatcher.SendMessage(this, EventsMessages.PLAY_WAVE_START, false, 1.5f);
@@ -51,26 +52,38 @@ public class LWRewardUI : PopupBase
         foreach (IconMove icon in listIconMove)
         {
             icon.gameObject.SetActive(false);
-            icon.transform.SetParent(iconsParent);
+        }
+
+        foreach (RewardItemCard card in listRewardItemCards)
+        {
+            card.gameObject.SetActive(false);
         }
     }
 
     private void GetRewardItems()
     {
+        popupInfo.UpdateUI(rewardSlots);
+        
+        StartCoroutine(StartMoving(0.5f));
+        StartCoroutine(ShowInfo());
+    }
+
+    private IEnumerator StartMoving(float delay)
+    {
         for (var i = 0; i < rewardSlots.Count; i++)
         {
             var rewardSlot = rewardSlots[i];
             SetRewardImage(rewardSlot, i);
+            yield return new WaitForSeconds(delay);
         }
-        StartCoroutine(ShowInfo());
     }
 
     private IEnumerator ShowInfo()
     {
         yield return new WaitForSeconds(1.5f);
-        popupIconMove.Close();
-        popupInfo.Open();
-        popupInfo.UpdateUI(rewardSlots);
+        //popupIconMove.Close();
+        //popupInfo.Open();
+        
         yield return new WaitForSeconds(1f);
         btnClose.interactable = true;
         txtClose.gameObject.SetActive(true);
@@ -93,19 +106,21 @@ public class LWRewardUI : PopupBase
         Action action = () =>
         {
             listIconMove[imgIndex].gameObject.SetActive(true);
-
-            botRow.gameObject.SetActive(rewardSlots.Count > 3);
-            
-            if (imgIndex < 3)
-            {
-                listIconMove[imgIndex].transform.SetParent(topRow);
-            }else
-            {
-                listIconMove[imgIndex].transform.SetParent(botRow);
-            }
-            
+            listIconMove[imgIndex].transform.DOScale(0.75f, 0.5f).OnComplete(
+                () => { listRewardItemCards[imgIndex].gameObject.SetActive(true); }
+            );           
         };
-        listIconMove[imgIndex].MoveTo(Camera.main.WorldToScreenPoint(Vector3.zero), action);
+        var movePosition = GetMovePosition(imgIndex);
+        if(listRewardItemCards[imgIndex].TryGetComponent(out RectTransform rect)){
+            rect.localPosition = movePosition;
+        }
+        listIconMove[imgIndex].MoveTo(listRewardItemCards[imgIndex].transform.position, action);
+    }
 
+    private Vector3 GetMovePosition(int index)
+    {
+        var maxY = Mathf.Floor(rewardSlots.Count / 2);
+        var posY = (maxY - index) * offsetY;
+        return new Vector3(0, posY, 0);
     }
 }
