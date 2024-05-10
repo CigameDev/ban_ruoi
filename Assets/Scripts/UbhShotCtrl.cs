@@ -18,6 +18,8 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
     public StatType statSpeedDepend = StatType.atkSpeed;
 
     public bool statAffectAtEnd = false;
+    public UnityEvent OnStartShotShooter;
+    public UnityEvent OnStartShotSession;
 
     [Serializable]
     public class ShotInfo
@@ -288,8 +290,15 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
             bool _lastShot = false;
             float waitAtEndShot = 0f;
             waitAtEndShot = timeWaitAtEnd;
+            bool isStartSession = true;
             while (true)
             {
+                if (isStartSession)
+                {
+                    OnStartShotSession?.Invoke();
+                    isStartSession = false;
+                }
+                OnStartShotShooter?.Invoke();
                 timeWaitAfterShot = 0f;
                 if (_AtRandom)
                 {
@@ -357,6 +366,7 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
                             yield return
                                 new WaitForSeconds(waitAtEndShot - waitAtEndShot * bonusAtkSpeed); //wait for full time
                             waitAtEndShot = timeWaitAtEnd; //reset time after wait
+                            isStartSession = true;
                         }
 
                         if (!_Loop)
@@ -379,6 +389,7 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
                                                    (applyCooldownAtEnd ? 0 : (waitAtEndShot * bonusAtkSpeed))
                                 ); //wait for full time
                             waitAtEndShot = timeWaitAtEnd; //reset time after wait
+                            isStartSession = true;
                         }
 
                         if (!_Loop)
