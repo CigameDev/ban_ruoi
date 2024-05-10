@@ -1,4 +1,5 @@
 using DG.Tweening;
+using Sirenix.OdinInspector;
 using Sirenix.Serialization;
 using SpaceShip.Core;
 using System.Collections;
@@ -15,6 +16,11 @@ public class LuckyWheelPanel : PopupBase
     [Header("UI")]
     [SerializeField] private Button btnSpin;
     [SerializeField] private LWRewardUI popupReward;
+    [SerializeField] private Button btnSkipSpin;
+    
+    [Header("Firework")]
+    [SerializeField] private ParticleSystem fireworkParticle;
+    [SerializeField] private float waitStartFirework = 2.5f;
 
     [Header("Parameters")]
     [SerializeField][Range(0,1)] private float lowRewardRate;
@@ -26,23 +32,31 @@ public class LuckyWheelPanel : PopupBase
     private double maxRewardRate;
     private int rewardNumb;
     private List<int> rewardSlots = new();
+    private List<IEnumerator> coroutineSpins = new();
+    private bool skipSpin;
 
     private void Start()
     {
         btnSpin.interactable = false;
         btnSpin.onClick.AddListener(Spin);
+        btnSkipSpin.onClick.AddListener(SkipSpining);
         foreach(RewardItem item in luckyWheelItem_SO.listRewardItems)
         {
             maxRewardRate += item.rewardChance;
         }
         PreSpin();
         btnSpin.interactable = true;
+        btnSpin.gameObject.SetActive(true);
+        btnSkipSpin.gameObject.SetActive(false);
+        fireworkParticle.gameObject.SetActive(false);
     }
 
     protected override void OnCompleteShow()
     {
         PreSpin();
         btnSpin.interactable = true;
+        btnSpin.gameObject.SetActive(true);
+        btnSkipSpin.gameObject.SetActive(false);
         ResetSlots();
         GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.StartLuckyWheel);
     }
@@ -50,7 +64,17 @@ public class LuckyWheelPanel : PopupBase
     private void OnDisable()
     {
         UIManager.Instance.SetLuckyWheelOpening(false);
+        fireworkParticle.gameObject.SetActive(false);
         ResetSlots();
+    }
+
+    [Button]
+    public void StartParticle()
+    {
+        fireworkParticle.Stop();
+        fireworkParticle.gameObject.SetActive(false);
+        fireworkParticle.gameObject.SetActive(true);
+        fireworkParticle.Play();
     }
 
     private void PreSpin()
@@ -85,17 +109,31 @@ public class LuckyWheelPanel : PopupBase
     {
         //ResetSlots();
         btnSpin.interactable = false;
+        btnSpin.gameObject.SetActive(false);
+        btnSkipSpin.gameObject.SetActive(true);
         var startOffset = 1;
+        var waitStart = 0f;
         if (rewardNumb == 2) startOffset = 3;
+        if (rewardNumb == 4)
+        {
+            StartParticle();
+            StartBigRewardEffect();
+            waitStart = waitStartFirework;
+        }
+        coroutineSpins.Clear();
         for (var i = rewardNumb; i > -1; i--)
         {
-            StartCoroutine(SpinCoroutine(i * startOffset, rewardSlots[i]));
+            IEnumerator spinCoroutine = SpinCoroutine(i * startOffset, rewardSlots[i], waitStart);
+            coroutineSpins.Add(spinCoroutine);
+            StartCoroutine(spinCoroutine);
         }
-        StartCoroutine(FinishCoroutine());
+        StartCoroutine(FinishCoroutine(waitStart));
     }
 
-    private IEnumerator FinishCoroutine()
+    private IEnumerator FinishCoroutine(float waitStart)
     {
+        if (waitStart == 0) waitStart = 2f;
+        yield return new WaitForSeconds(waitStart);
         yield return new WaitUntil(() => { 
             if(listSlots.FindIndex(slot => slot.GetCurrentState() == "Selecting") > -1)
             {
@@ -274,15 +312,17 @@ public class LuckyWheelPanel : PopupBase
         }
     }
 
-    private IEnumerator SpinCoroutine(int startIndex, int targetIndex)
+    private IEnumerator SpinCoroutine(int startIndex, int targetIndex, float waitStart = 0f)
     {
+        yield return new WaitForSeconds(waitStart);
+        fireworkParticle.Stop();
         var target = 32 + targetIndex - startIndex;
         var x = 0;
         var startSlot = listSlots[startIndex];
         startSlot.ChangeState("Selecting");
         var curSlot = GetSlot(startIndex + (int)x);
         LuckyWheelSlot nextSlot = GetSlot(startIndex + (int)x + 1);
-        while (x < target)
+        while (x < target && skipSpin == false)
         {
             yield return new WaitForSeconds(0.1f);
             curSlot = GetSlot(startIndex + (int)x);
@@ -305,6 +345,8 @@ public class LuckyWheelPanel : PopupBase
 
     private void OpenRewardPopup()
     {
+        btnSpin.gameObject.SetActive(false);
+        btnSkipSpin.gameObject.SetActive(false);
         popupReward.gameObject.SetActive(true);
         var slots = new List<LuckyWheelSlot>();
         for(var i = 0; i < rewardSlots.Count; i++)
@@ -314,6 +356,38 @@ public class LuckyWheelPanel : PopupBase
         }
         popupReward.rewardSlots = slots;
         popupReward.Open();
+    }
+
+    public void SkipSpining()
+    {
+        btnSkipSpin.gameObject.SetActive(false);
+        skipSpin = true;
+        StopAllCoroutines();
+        foreach(LuckyWheelSlot slot in listSlots)
+        {
+            slot.ChangeState("Start");
+        }
+        for (var i = rewardNumb; i > -1; i--)
+        {
+            var curSlot = GetSlot(rewardSlots[i]);
+            curSlot.ChangeState("Selected");
+        }
+        StartCoroutine(FinishCoroutine(1f));
+    }
+
+    private void StartBigRewardEffect()
+    {
+        for (var i = 0; i <= rewardNumb; i++)
+        {
+            var curSlot = GetSlot(i);
+            curSlot.ChangeState("Selecting");
+            curSlot.BlinkEffect();
+        }
+    }
+
+    public void CloseActivePanel()
+    {
+
     }
 }
 
