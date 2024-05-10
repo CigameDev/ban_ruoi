@@ -11,10 +11,10 @@ public class RewardItemCard : MonoBehaviour
     public Image iconItem;
 
     // Update is called once per frame
-    public void UpdateUI(RewardItem item)
+    public void UpdateUI(RewardItem item, int amount)
     {
         txtName.text = item.name;
-        txtDes.text = item.description;
+        txtDes.text = string.Format(item.description, amount);
         iconItem.sprite = item.icon;
     }
 }
