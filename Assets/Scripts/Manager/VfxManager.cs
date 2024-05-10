@@ -7,11 +7,11 @@ public class VfxManager : MonoBehaviour
 {
     public static VfxManager instance;
 
-    [SerializeField] private GameObject abilityVfx;
-    [SerializeField] private GameObject explosionBulletPlayerVfx;
+    [SerializeField] private GameObject abilityVfx;//1
+    [SerializeField] private GameObject explosionBulletPlayerVfx;//2
     [SerializeField] private GameObject spineMB2Psywave;//Spine song nao
     [SerializeField] private GameObject receiAbiVfx;
-    [SerializeField] private GameObject powerUpVfx;
+    [SerializeField] private GameObject powerUpVfx;//3
     [SerializeField] private GameObject weldingVfx;
     [SerializeField] private GameObject fixedVfx;
 
@@ -19,9 +19,6 @@ public class VfxManager : MonoBehaviour
     [SerializeField] private GameObject warningWave_Right;
 
     [SerializeField] private GameObject vfxCrit;
-    [SerializeField] private GameObject vfxCorrosive;
-    [SerializeField] private GameObject vfxRadiant;
-    [SerializeField] private GameObject vfxFrozen;
     [SerializeField] private GameObject shield;
     [SerializeField] Transform objectPool;
 
@@ -39,16 +36,6 @@ public class VfxManager : MonoBehaviour
         }    
     }
 
-   public void SpawnAbilityVfx(Vector2 position)
-    {
-        var spawnPos = position + new Vector2(0f, -0.05f);
-        abilityVfx.Spawn(objectPool, spawnPos);
-    }    
-
-    public void SpawnExplosionBulletPlayer(Vector2 position)
-    {
-        explosionBulletPlayerVfx.Spawn(objectPool, position);
-    }    
 
 
     public void SpawnSpineMB02Psywave(Vector2 position)
@@ -60,20 +47,6 @@ public class VfxManager : MonoBehaviour
         vfxCrit.Spawn(objectPool, position);
     }
 
-    public GameObject SpawnCorrosiveVfx(Vector3 position)
-    {
-        return vfxCorrosive.Spawn(objectPool, position);
-    }
-
-    public GameObject SpawnRadiantVfx(Vector3 position)
-    {
-        return vfxRadiant.Spawn(objectPool, position);
-    }
-
-    public GameObject SpawnFrozenVfx(Vector3 position)
-    {
-        return vfxFrozen.Spawn(objectPool, position);
-    }
 
     public void RecycleVfx(GameObject vfx)
     {
@@ -85,15 +58,6 @@ public class VfxManager : MonoBehaviour
         return shield.Spawn(transform, vector3);
     }    
 
-    public void SpawnReceiAbiVfx(Vector3 position)
-    {
-        if(receiAbiVfx ==null)
-        {
-            Debug.LogError("PowerUpVfx null ");
-            return;
-        }    
-        receiAbiVfx.Spawn(objectPool, position);
-    }    
 
     public void SpawnReceiAbiVfxTf(Transform tf)
     {
@@ -102,6 +66,7 @@ public class VfxManager : MonoBehaviour
             Debug.LogError("PowerUpVfx null ");
             return;
         }
+        Debug.Log("Nhan ability");
         var vfx = receiAbiVfx.Spawn(tf);
         vfx.transform.localPosition = new Vector2(0, 0.5f);
     }
@@ -125,15 +90,6 @@ public class VfxManager : MonoBehaviour
         fixedVfx.Spawn(objectPool,pos);
     }    
 
-    public void SpawnPowerUpVfx(Vector3 pos)
-    {
-        if (powerUpVfx == null)
-        {
-            Debug.LogError("powerUpVfx null ");
-            return;
-        }
-        powerUpVfx.Spawn(objectPool, pos);
-    }    
 
     public void SpawnWarningWaveLeft(Vector3 pos)
     {
