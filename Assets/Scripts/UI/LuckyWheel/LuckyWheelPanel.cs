@@ -101,7 +101,6 @@ public class LuckyWheelPanel : PopupBase
             }
         }
         rewardSlots.Clear();
-        rewardNumb = 4;
         GetRewardList(rewardNumb + 1);
         SetItems();
     }
