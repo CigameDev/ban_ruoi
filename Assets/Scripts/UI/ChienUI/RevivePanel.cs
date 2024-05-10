@@ -19,7 +19,7 @@ public class RevivePanel : ViewBase
     [SerializeField] TextMeshProUGUI timeCount;
     [SerializeField] TextMeshProUGUI gemText;
     [SerializeField] Image fillImage;
-    [SerializeField] TMP_FontAsset blackFont, yellowFont;
+    [SerializeField] Material backMat, yellowMat;
 
     private int gemValue = 0;
     private bool initialized = false;
@@ -41,7 +41,7 @@ public class RevivePanel : ViewBase
         StartCoroutine(IECoolDown());
         gemValue = currency.gem;
         gemText.text = gemValue.ToString();
-        timeCount.font = blackFont;
+        timeCount.fontSharedMaterial = backMat;
     }
     private void Start()
     {
@@ -110,7 +110,7 @@ public class RevivePanel : ViewBase
         {
             if (count == 5)
             {
-                timeCount.font = yellowFont;
+                timeCount.fontSharedMaterial = yellowMat;
             }    
             yield return new WaitForSeconds(1f);
             count--;

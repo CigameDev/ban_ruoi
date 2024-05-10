@@ -20,6 +20,7 @@ public class HomeView : MonoBehaviour
 {
     [SerializeField] TextMeshProUGUI chapterName,levelText;
     [SerializeField] TextMeshProUGUI goldText, gemText, energyText;
+    [SerializeField] Button settingBtn;
     [SerializeField] Button packCardBtn, growthPackBtn, dailyPackBtn, missionPackBtn, dailyRewardBtn, bagBtn, eventBtn;
     [SerializeField] Button showMapBtn,chapterRewardBtn, idleRewardBtn, playBtn;
     [SerializeField] Button battlePassBtn;
@@ -32,6 +33,7 @@ public class HomeView : MonoBehaviour
     [SerializeField] Sprite selectSprite, defaultSprite;
     [SerializeField] Button shopBtn, inventoryBtn, battleBtn, specialModeBtn, talentTreeBtn;
     [SerializeField] SkeletonGraphic skeMap;
+    [SerializeField] GameObject settingPanel;
     private ScreenChangeButton shopScreenChange, inventoryScreenChange, battleScreenChange, specialModeScreenChange, talentTreeScreenChange,curScreenChangeButton;
     
     private int currentMap;//map hien tai ,se choi
@@ -118,6 +120,8 @@ public class HomeView : MonoBehaviour
         battleBtn.onClick.AddListener(ClickBattleBtn);
         specialModeBtn.onClick.AddListener(ClickSpecialModeBtn);
         talentTreeBtn.onClick.AddListener(ClickTalentTreeBtn);
+
+        settingBtn.onClick.AddListener(OnClickSetting);
 
         _maps = MapManager.Instance.GetMaps();
 
@@ -355,8 +359,15 @@ public class HomeView : MonoBehaviour
         battleBtn.onClick.RemoveListener(ClickBattleBtn);
         specialModeBtn.onClick.RemoveListener(ClickSpecialModeBtn);
         talentTreeBtn.onClick.RemoveListener(ClickTalentTreeBtn);
+
+        settingBtn.onClick.RemoveListener(OnClickSetting);
+
     }
 
+    private void OnClickSetting()
+    {
+        settingPanel.SetActive(true);
+    }    
 
     public void SetCurrentMap(int currentMap)
     {
