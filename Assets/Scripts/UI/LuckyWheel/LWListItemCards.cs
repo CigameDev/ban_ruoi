@@ -21,9 +21,11 @@ public class LWListItemCards : PopupBase
             var itemCards = listItemCards[i];
             if(i < slots.Count)
             {
+                var rewardItem = slots[i].GetRewardItem();
+                var rewardAmount = slots[i].GetRewardItemAmount();
                 //itemCards.gameObject.SetActive(true);
-                itemCards.UpdateUI(slots[i].GetRewardItem());
-                listRewardItem.Add(slots[i].GetRewardItem());
+                itemCards.UpdateUI(rewardItem, rewardAmount);
+                listRewardItem.Add(rewardItem);
             } else
             {
                 itemCards.gameObject.SetActive(false);
