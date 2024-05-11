@@ -2,11 +2,15 @@ using com.ootii.Messages;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using ScriptableObjectArchitecture;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class SettingPanel : MonoBehaviour
 {
+    public BoolVariable musicVar;
+    public BoolVariable sfxVar;
+    public BoolVariable vibrationVar;
     [SerializeField] Button soundEffectButton, musicButton, vibrationButton;
     [SerializeField] Button controlDirectButton, controlTouchButton;
     [SerializeField] Button languageButton,closeButton;
@@ -119,6 +123,7 @@ public class SettingPanel : MonoBehaviour
         isMusic = !isMusic;
         DataPlayer.alldata.hasMusic = isMusic;
         DataPlayer.SaveData();
+        musicVar.Value = isMusic;
         ActiveMusic(isMusic);
 
         MessageDispatcher.SendMessage(EventsMessages.ON_OFF_MUSIC, 0);
@@ -129,6 +134,7 @@ public class SettingPanel : MonoBehaviour
         isSoundEffect = !isSoundEffect;
         DataPlayer.alldata.hasSoundEffect = isSoundEffect;
         DataPlayer.SaveData();
+        sfxVar.Value = isSoundEffect;
         ActiveSoundEffect(isSoundEffect);
 
     }
@@ -138,6 +144,7 @@ public class SettingPanel : MonoBehaviour
         isVibration = !isVibration;
         DataPlayer.alldata.hasVibration = isVibration;
         DataPlayer.SaveData();
+        vibrationVar.Value = isVibration;
         ActiveVibration(isVibration);
     }
     private void OnDestroy()
