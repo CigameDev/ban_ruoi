@@ -569,7 +569,10 @@ namespace AudioManager
 
         public void StopSoundGroupName(string pGroupName, GameObject pOwner)
         {
+            
+            // Debug.Log($"Sound Stop Call {pGroupName} ");
             var pFinds = callers.FindAll(x => x.owner == pOwner);
+            
 
             if (pFinds != null)
             {
@@ -674,14 +677,17 @@ namespace AudioManager
 
         public Dictionary<string, float> _dictLastTimePlay = new();
 
+        private float _cooldown = 0f;
         private bool IsValidCooldown(AudioGroupInfo pInfo)
         {
-            if (pInfo.cooldown > 0)
+            // _cooldown = Mathf.Max(0.1f, pInfo.cooldown);
+            _cooldown = pInfo.cooldown;
+            if (_cooldown > 0 )
             {
                 var _lastTimePlay = -1f;
                 if (_dictLastTimePlay.TryGetValue(pInfo.groupName, out _lastTimePlay))
                 {
-                    if (Time.realtimeSinceStartup - _lastTimePlay <= pInfo.cooldown)
+                    if (Time.realtimeSinceStartup - _lastTimePlay <= _cooldown)
                     {
                         return false;
                     }
@@ -699,9 +705,10 @@ namespace AudioManager
         public void playGroupSound(AudioGroupInfo pInfo, bool singleton, GameObject pOwner = null,
             string conditionstate = "", float delay = 0)
         {
+            // Debug.Log($"Sound Play Call {pInfo?.groupName ?? "Empty"} {pOwner.gameObject.name}");
             if (!string.IsNullOrEmpty(conditionstate) && !states.Contains(conditionstate)) return;
             if (pInfo == null) return;
-
+            
             if(!IsValidCooldown(pInfo)) return;
 
             float pFactor = pInfo.volume;
@@ -753,7 +760,7 @@ namespace AudioManager
 
                         var sources = PlaySound(pElementInfo.Clip, Vector3.zero, pElementInfo.isLoop,
                             pFactor * pElementInfo.volume);
-                        if (sources &&  pInfo.cacheOwner && (!singleton || pExistCaller == null))
+                        if (sources  && (!singleton || pExistCaller == null))
                         {
                             if (pExistCaller == null)
                             {

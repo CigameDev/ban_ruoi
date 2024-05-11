@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class EBTBullet : UbhBullet, IDamager
 {
@@ -8,6 +9,7 @@ public class EBTBullet : UbhBullet, IDamager
 	public float _angle;
 	public Vector3 startPos;
 	public BulletTrajectory_SO bulletTrajectory;
+	public UnityEvent OnStartTrajectory;
 	public override IEnumerator MoveCoroutine(float speed, float angle, float accelSpeed, float accelTurn, bool homing, Transform homingTarget, float homingAngleSpeed, bool wave, float waveSpeed, float waveRangeSize, bool pauseAndResume, float pauseTime, float resumeTime, UbhUtil.AXIS axisMove)
 	{
 		if (axisMove == UbhUtil.AXIS.X_AND_Z)
@@ -23,6 +25,7 @@ public class EBTBullet : UbhBullet, IDamager
 		startPos = transform.position;
 		_speed = speed;
 		_angle = angle;
+		OnStartTrajectory?.Invoke();
 		foreach(BulletTrajectory trajectory in bulletTrajectory.listTrajectories)
         {
 			
