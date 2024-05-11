@@ -14,6 +14,8 @@ using System.Reflection;
 using MoreMountains.Tools;
 using SpaceShip.Core;
 using SpaceShip.Data;
+using Mono.Cecil.Cil;
+using SpaceShip.SO_Data;
 
 public class CardPanel : PopupBase 
 {
@@ -551,6 +553,13 @@ public class CardPanel : PopupBase
             {
                 listIconAtkOwned[i].gameObject.SetActive(true);
                 listIconAtkOwned[i].sprite = Manager.Instance.ShooterAbiOwned[i].imageSprite;
+                if(Manager.Instance.IsAbiSupreme(Manager.Instance.ShooterAbiOwned[i]))
+                {
+                    int id = Manager.Instance.ShooterAbiOwned[i].id;
+                    var abiCtrl = PlaneController.Instance.abilityShooterControllers.FirstOrDefault(x => x.idAbility == id);
+                    listIconAtkOwned[i].sprite = GetSpriteFinal(Manager.Instance.ShooterAbiOwned[i]);
+                }
+
             }
             else
             {
@@ -558,7 +567,16 @@ public class CardPanel : PopupBase
             }
         }
     }
-
+    private Sprite GetSpriteFinal(AbilityItem abi)
+    {
+        int id = abi.id;
+        AbilityShooterConfig abilityShooterConfig = cardItems[0].abilityShooterConfig;
+        AbilityShooterInitConfig abilityShooterInitConfig = abilityShooterConfig.GetAbilityShooterByID(id);
+        AbilityShooterController shooterController = abilityShooterInitConfig.abilityShooterController;
+        AbilityUpgradeConfig abilityUpgradeConfig = shooterController.abilityUpgradeConfigs[^1];
+        AbilityUpgrade abilityUpgrade = abilityUpgradeConfig.abilityUpgradeOptions[^1];
+        return abilityUpgrade.imageSprite;
+    }
     public void VisualIconPassive(int numberPassiveOwned)
     {
         for(int i=0;i< 4;i++)
