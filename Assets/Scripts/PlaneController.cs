@@ -6,6 +6,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using MoreMountains.Tools;
+using ScriptableObjectArchitecture;
 using Sirenix.OdinInspector;
 using SpaceShip.Core;
 using SpaceShip.SO_Data;
@@ -495,6 +496,7 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
 
     private const int maxLevel = 99;
 
+    public IntVariable mainShotLevel;
     public void AddUpLvItem()
     {
         lv++;
@@ -502,7 +504,12 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
         {
             lv = maxLevel;
         }
+        else
+        {
+            
+        }
         //SetShoot();
+        mainShotLevel.Value = lv;
         if (atkParternController != null) atkParternController.UpdateLevel(lv);
         else SetShootMainOrAttackPattern();
     }
@@ -582,9 +589,13 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
 
     [HideInInspector]
     public bool allowBasicShoot = true;
+
+    public BoolVariable basicShotStateVar;
     //basic shoot or attack pattern
     public void SetShootMainOrAttackPattern(bool canShoot = true)
     {
+        Debug.Log($"SetShootMainOrAttackPattern {canShoot}");
+        basicShotStateVar.Value = canShoot;
         if (!allowBasicShoot)
         {
             basicShootHolder.gameObject.SetActive(false);
@@ -885,6 +896,7 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
 
         //lv = 4;
         atkParternController.UpdateLevel(lv);
+        SetShootMainOrAttackPattern(true);
     }
 
     

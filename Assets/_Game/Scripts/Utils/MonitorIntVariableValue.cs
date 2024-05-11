@@ -34,6 +34,7 @@ namespace SpaceShip.Utils
 		{
 			if (_isMeet)
 			{
+				Debug.Log($"RaiseDependValue {compareValue} {ope} {intVariable.Value}");
 				OnMeetCondition?.Invoke();	
 			}
 			else
@@ -47,6 +48,7 @@ namespace SpaceShip.Utils
 			var checkMeet = IsValid(arg0);
 			if (!onlyRaiseWhenChanged || _isMeet != checkMeet)
 			{
+				_isMeet = checkMeet;
 				RaiseDependValue();
 			}
 		}
