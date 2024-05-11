@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class ELinearAttachment: UbhBaseShot, ILinearConfig
 {
@@ -11,6 +12,7 @@ public class ELinearAttachment: UbhBaseShot, ILinearConfig
 
 	public Transform targetTransform;
 
+	public UnityEvent OnBulletShot;
 	protected override void Awake()
 	{
 		base.Awake();
@@ -46,6 +48,7 @@ public class ELinearAttachment: UbhBaseShot, ILinearConfig
 					break;
 				}
 				_Angle = GetZangleFromTwoPosition(transform.position, targetTransform.position);
+				OnBulletShot?.Invoke();
 				ShotBullet(bullet, _BulletSpeed, _Angle);
 				AutoReleaseBulletGameObject(bullet.gameObject);
 			}
