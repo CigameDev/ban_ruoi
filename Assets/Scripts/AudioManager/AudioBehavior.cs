@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Sirenix.OdinInspector;
 using System;
+using I2.Loc;
 using MoreMountains.Feedbacks;
 using MoreMountains.Tools;
 using Random = UnityEngine.Random;
@@ -30,6 +31,10 @@ namespace AudioManager
 
         protected override void CustomPlayFeedback(Vector3 position, float attenuation = 1)
         {
+            if (audioAction.owner == null && SoundManager.Instance!=null)
+            {
+                audioAction.owner = SoundManager.Instance.gameObject;
+            }
             if (!SoundManager.Instance.IsDestroyed())
             {
                 if (listAction.Count > 0)
@@ -78,6 +83,10 @@ namespace AudioManager
         {
             base.CustomStopFeedback(position, attenuation);
             if (SoundManager.InstanceRaw.IsDestroyed()) return;
+            if (audioAction.owner == null && SoundManager.Instance!=null)
+            {
+                audioAction.owner = SoundManager.Instance.gameObject;
+            }
             SoundManager.Instance.StopSoundGroupName(audioAction.groupName,
                 audioAction.owner == null ? Owner.gameObject : audioAction.owner);
             if (stopAction)
@@ -272,6 +281,7 @@ namespace AudioManager
 
         [ShowIf("@actionType == AudioActionType.Playlist  || actionType == AudioActionType.PlaySoundGroup")]
         public bool singleton;
+        
 
         [ShowIf("visibleGroupname", AudioActionType.StopSoundGroup)]
         public GameObject owner;

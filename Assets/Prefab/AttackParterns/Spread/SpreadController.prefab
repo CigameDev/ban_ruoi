@@ -167,6 +167,24 @@ MonoBehaviour:
     rid: -2
   statSpeedDepend: 35
   statAffectAtEnd: 0
+  OnStartShotShooter:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 7053930483984470362}
+        m_TargetAssemblyTypeName: MoreMountains.Feedbacks.MMFeedbacks, MoreMountains.Feedbacks
+        m_MethodName: PlayFeedbacks
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  OnStartShotSession:
+    m_PersistentCalls:
+      m_Calls: []
   _AxisMove: 0
   _StartOnAwake: 1
   _StartOnAwakeDelay: 0
@@ -275,6 +293,12 @@ MonoBehaviour:
     rid: -2
   statSpeedDepend: 35
   statAffectAtEnd: 0
+  OnStartShotShooter:
+    m_PersistentCalls:
+      m_Calls: []
+  OnStartShotSession:
+    m_PersistentCalls:
+      m_Calls: []
   _AxisMove: 0
   _StartOnAwake: 1
   _StartOnAwakeDelay: 0
@@ -497,7 +521,7 @@ MonoBehaviour:
     groupName:
       isMusic: 0
       groupName: Bullet fire
-    singleton: 1
+    singleton: 0
     owner: {fileID: 0}
     smoothTime: 0
     delay: 0
@@ -644,12 +668,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Feedbacks:
   - {fileID: 6935524862721493864}
-  InitializationMode: 2
+  InitializationMode: 1
   SafeMode: 3
   Direction: 0
   AutoChangeDirectionOnEnd: 0
   AutoPlayOnStart: 0
-  AutoPlayOnEnable: 1
+  AutoPlayOnEnable: 0
   ForceTimescaleMode: 0
   ForcedTimescaleMode: 1
   DurationMultiplier: 1

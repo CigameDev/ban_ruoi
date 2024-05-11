@@ -569,6 +569,8 @@ namespace AudioManager
 
         public void StopSoundGroupName(string pGroupName, GameObject pOwner)
         {
+            
+            Debug.Log($"Sound Stop Call {pGroupName} ");
             var pFinds = callers.FindAll(x => x.owner == pOwner);
 
             if (pFinds != null)
@@ -699,9 +701,10 @@ namespace AudioManager
         public void playGroupSound(AudioGroupInfo pInfo, bool singleton, GameObject pOwner = null,
             string conditionstate = "", float delay = 0)
         {
+            Debug.Log($"Sound Play Call {pInfo?.groupName ?? "Empty"} ");
             if (!string.IsNullOrEmpty(conditionstate) && !states.Contains(conditionstate)) return;
             if (pInfo == null) return;
-
+            
             if(!IsValidCooldown(pInfo)) return;
 
             float pFactor = pInfo.volume;
@@ -753,7 +756,7 @@ namespace AudioManager
 
                         var sources = PlaySound(pElementInfo.Clip, Vector3.zero, pElementInfo.isLoop,
                             pFactor * pElementInfo.volume);
-                        if (sources &&  pInfo.cacheOwner && (!singleton || pExistCaller == null))
+                        if (sources && pInfo.hasOwner  && (!singleton || pExistCaller == null))
                         {
                             if (pExistCaller == null)
                             {
