@@ -25,9 +25,9 @@ namespace SpaceShip.Core
         }
         
         
-        private void ValidStateVariable()
+        private void ValidStateVariable(bool newState)
         {
-            if (boolVariable)
+            if (newState)
             {
                 onValueTrue?.Invoke();
             }
