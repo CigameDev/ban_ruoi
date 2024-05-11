@@ -4,6 +4,7 @@ using System.Text.RegularExpressions;
 using EazyEngine.Core;
 using UnityEngine;
 using Sirenix.OdinInspector;
+using UnityEngine.Serialization;
 // using UnityEngine.AddressableAssets;
 
 #if UNITY_EDITOR
@@ -28,7 +29,7 @@ namespace AudioManager
         [FoldoutGroup("Advance Settings")][InfoBox("Minimum time before play next time",InfoMessageType.Info)]
         public float cooldown = 0f;
         [FoldoutGroup("Advance Settings")][InfoBox("Only use if Owner persistent",InfoMessageType.Info)]
-        public bool cacheOwner;
+        public bool hasOwner;
     }
     [System.Serializable]
     public class MusicGroupInfo 
