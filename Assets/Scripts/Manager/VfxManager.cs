@@ -7,11 +7,8 @@ public class VfxManager : MonoBehaviour
 {
     public static VfxManager instance;
 
-    [SerializeField] private GameObject abilityVfx;//1
-    [SerializeField] private GameObject explosionBulletPlayerVfx;//2
     [SerializeField] private GameObject spineMB2Psywave;//Spine song nao
     [SerializeField] private GameObject receiAbiVfx;
-    [SerializeField] private GameObject powerUpVfx;//3
     [SerializeField] private GameObject weldingVfx;
     [SerializeField] private GameObject fixedVfx;
 
@@ -21,7 +18,6 @@ public class VfxManager : MonoBehaviour
     [SerializeField] private GameObject vfxCrit;
     [SerializeField] private GameObject shield;
     [SerializeField] Transform objectPool;
-
 
 
     private void Awake()
