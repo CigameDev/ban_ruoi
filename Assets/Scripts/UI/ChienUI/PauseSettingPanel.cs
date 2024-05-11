@@ -9,9 +9,14 @@ using SpaceShip.Core;
 using SpaceShip.Data;
 using LoogLib.Utils;
 using System.Linq;
+using ScriptableObjectArchitecture;
+using UnityEngine.Serialization;
 
 public class PauseSettingPanel : ViewBase
 {
+    public BoolVariable musicVar;
+    public BoolVariable sfxVar;
+    public BoolVariable vibrationVar;
     [SerializeField] Button musicButton;
     [SerializeField] Button soundEffectButton;
     [SerializeField] Button vibrationButton;
@@ -182,8 +187,8 @@ public class PauseSettingPanel : ViewBase
         isMusic = !isMusic;
         DataPlayer.alldata.hasMusic = isMusic;
         DataPlayer.SaveData();
+        musicVar.Value = isMusic; 
         ActiveMusic(isMusic);
-
         MessageDispatcher.SendMessage(EventsMessages.ON_OFF_MUSIC, 0);
     }
 
@@ -192,6 +197,7 @@ public class PauseSettingPanel : ViewBase
         isSoundEffect = !isSoundEffect;
         DataPlayer.alldata.hasSoundEffect = isSoundEffect;
         DataPlayer.SaveData();
+        sfxVar.Value = isSoundEffect; 
         ActiveSoundEffect(isSoundEffect);
 
     }
@@ -201,6 +207,7 @@ public class PauseSettingPanel : ViewBase
         isVibration = !isVibration;
         DataPlayer.alldata.hasVibration = isVibration;
         DataPlayer.SaveData();
+        vibrationVar.Value = isVibration; 
         ActiveVibration(isVibration);
     }
     private void ClickRemuseButton()
