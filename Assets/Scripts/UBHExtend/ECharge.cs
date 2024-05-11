@@ -3,6 +3,7 @@ using Spine.Unity.Examples;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class ECharge : UbhLinearShot
 {
@@ -25,6 +26,7 @@ public class ECharge : UbhLinearShot
 
 	public SkeletonGhost skeletonGhost;
 
+	public UnityEvent OnCharge;
 	protected override void Awake()
 	{
 		base.Awake();
@@ -137,6 +139,7 @@ public class ECharge : UbhLinearShot
 			{
 				yield break;
 			}
+			OnCharge?.Invoke();
 			StartCoroutine(ShotBoss(boss.transform, _BulletSpeed, _Angle));
 			FinishedShot();
 		}
