@@ -392,6 +392,8 @@ MonoBehaviour:
   charStats: {fileID: 6396002982637797710}
   damageEffectManager: {fileID: 4518993587108044596}
   effectReceiver: {fileID: 0}
+  multiCollider: 0
+  checkCollider: {fileID: 0}
 --- !u!114 &4518993587108044596
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -485,6 +487,7 @@ MonoBehaviour:
   shieldPlayer: {fileID: 0}
   immortalManager: {fileID: 0}
   flickerManager: {fileID: 0}
+  enemyType: 0
   fbRecover: {fileID: 0}
   healthRecoverText: {fileID: 0}
   textRecoverPos: {fileID: 0}
@@ -583,9 +586,33 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 11400000, guid: a98d4f81a4a392f4da1b3848c1d6c7c9, type: 2}
+        m_TargetAssemblyTypeName: ScriptableObjectArchitecture.IntVariable, ScriptableObject-Architecture
+        m_MethodName: Addictive
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   eventOnDisable:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 11400000, guid: a98d4f81a4a392f4da1b3848c1d6c7c9, type: 2}
+        m_TargetAssemblyTypeName: ScriptableObjectArchitecture.IntVariable, ScriptableObject-Architecture
+        m_MethodName: Sub
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1001 &5982964503014866189
 PrefabInstance:
   m_ObjectHideFlags: 0
