@@ -25,28 +25,28 @@ public class Cheat : MonoBehaviour
         offCheat.onClick.AddListener(OnClickOffCheat);
         nextWave.onClick.AddListener(OnClickNextWave);
     }
-    private void Update()
-    {
-        if (Input.GetMouseButtonDown(0))
-        {
-            if (Time.time - lastTapTime < maxDistanceTimeTap)
-            {
-                tapCount++;
-            }
-            else
-            {
-                tapCount = 1;
-            }
+    //private void Update()
+    //{
+    //    if (Input.GetMouseButtonDown(0))
+    //    {
+    //        if (Time.time - lastTapTime < maxDistanceTimeTap)
+    //        {
+    //            tapCount++;
+    //        }
+    //        else
+    //        {
+    //            tapCount = 1;
+    //        }
 
-            lastTapTime = Time.time;
+    //        lastTapTime = Time.time;
 
-            if (tapCount == tapTotal)
-            {
-                visual.SetActive(true);
-                tapCount = 0;
-            }
-        }
-    }
+    //        if (tapCount == tapTotal)
+    //        {
+    //            visual.SetActive(true);
+    //            tapCount = 0;
+    //        }
+    //    }
+    //}
     private void OnClickNextWave()
     {
         //Code here
