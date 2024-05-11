@@ -760,7 +760,7 @@ namespace AudioManager
 
                         var sources = PlaySound(pElementInfo.Clip, Vector3.zero, pElementInfo.isLoop,
                             pFactor * pElementInfo.volume);
-                        if (sources && pInfo.hasOwner  && (!singleton || pExistCaller == null))
+                        if (sources  && (!singleton || pExistCaller == null))
                         {
                             if (pExistCaller == null)
                             {
