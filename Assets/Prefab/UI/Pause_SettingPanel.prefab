@@ -231,8 +231,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: HOME
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 0dfdb5e88fe28d64e95e0a16b1896914, type: 2}
-  m_sharedMaterial: {fileID: -6245430496651715983, guid: 0dfdb5e88fe28d64e95e0a16b1896914, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: f20bd0179d8c77e4485efd1586f77c17, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 0fed687cc8d9e7d4caabf429b8cb3611, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -406,8 +406,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: CONTINUE
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 0dfdb5e88fe28d64e95e0a16b1896914, type: 2}
-  m_sharedMaterial: {fileID: -6245430496651715983, guid: 0dfdb5e88fe28d64e95e0a16b1896914, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: f20bd0179d8c77e4485efd1586f77c17, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 0fed687cc8d9e7d4caabf429b8cb3611, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -599,7 +599,7 @@ GameObject:
   - component: {fileID: 6944385913428309617}
   - component: {fileID: 6944385913428309620}
   - component: {fileID: 6944385913428309619}
-  - component: {fileID: 6944385913428309618}
+  - component: {fileID: 2938799130798127273}
   - component: {fileID: 6944385913428309621}
   m_Layer: 5
   m_Name: RemuseButton
@@ -667,7 +667,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &6944385913428309618
+--- !u!114 &2938799130798127273
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -676,7 +676,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 6944385913428309616}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 266537010df2f7d42a0c51583f328c0e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
@@ -711,6 +711,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+  betterTransitions: []
 --- !u!114 &6944385913428309621
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -874,7 +875,7 @@ MonoBehaviour:
       m_Calls: []
   m_text: vi
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: e5913fe20476bd342811dac970ad29d6, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: f20bd0179d8c77e4485efd1586f77c17, type: 2}
   m_sharedMaterial: {fileID: 2707175728216853399, guid: e5913fe20476bd342811dac970ad29d6, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
@@ -905,7 +906,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 1
+  m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -938,7 +939,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 0
+  m_hasFontAssetChanged: 1
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1 &6944385913912571762
@@ -1078,7 +1079,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a4242bae39022644695c9575f1e7a549, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Type: 1
+  Type: 5
   ClickEvent:
     m_PersistentCalls:
       m_Calls: []
@@ -1539,7 +1540,7 @@ GameObject:
   - component: {fileID: 6944385914062822493}
   - component: {fileID: 6944385914062822464}
   - component: {fileID: 6944385914062822495}
-  - component: {fileID: 6944385914062822494}
+  - component: {fileID: 1366787273088647520}
   - component: {fileID: 6944385914062822465}
   m_Layer: 5
   m_Name: HomeButton
@@ -1607,7 +1608,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &6944385914062822494
+--- !u!114 &1366787273088647520
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1616,7 +1617,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 6944385914062822492}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 266537010df2f7d42a0c51583f328c0e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
@@ -1651,6 +1652,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+  betterTransitions: []
 --- !u!114 &6944385914062822465
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2352,8 +2354,8 @@ MonoBehaviour:
   controlTouchButton: {fileID: 5417281043350987930}
   englishButton: {fileID: 3279985212686475738}
   vietnameseButton: {fileID: 8682274533291228088}
-  remuseButton: {fileID: 6944385913428309618}
-  homeButton: {fileID: 6944385914062822494}
+  remuseButton: {fileID: 2938799130798127273}
+  homeButton: {fileID: 1366787273088647520}
   attackItem_Pauses:
   - {fileID: 9086624109811309172}
   - {fileID: 8560633884446389066}
@@ -3224,7 +3226,7 @@ MonoBehaviour:
       m_Calls: []
   m_text: en
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: e5913fe20476bd342811dac970ad29d6, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: f20bd0179d8c77e4485efd1586f77c17, type: 2}
   m_sharedMaterial: {fileID: 2707175728216853399, guid: e5913fe20476bd342811dac970ad29d6, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
@@ -3255,7 +3257,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 1
+  m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -3288,7 +3290,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 0
+  m_hasFontAssetChanged: 1
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1 &6944385914741258787
@@ -3797,7 +3799,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 1
+  m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -4585,7 +4587,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a4242bae39022644695c9575f1e7a549, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Type: 1
+  Type: 5
   ClickEvent:
     m_PersistentCalls:
       m_Calls: []

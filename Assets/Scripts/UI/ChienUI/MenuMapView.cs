@@ -30,6 +30,7 @@ public class MenuMapView : PopupBase
     [SerializeField] Transform parrentIconMap;
     [SerializeField] ListSkeletonDataMap listSkeDataMap;
     [SerializeField] SkeletonGraphic skeMapPrefab;
+    [SerializeField] GameObject left, right;
 
     [Header("TextMesh")]
     [SerializeField] TextMeshProUGUI nameMap;
@@ -60,6 +61,8 @@ public class MenuMapView : PopupBase
     private void OnEnable()
     {
         idPanelCentered = homeView.CurrentMap - 1;
+        ShowSelectBtn(false);
+        ShowLeftRight();
         simpleScrollSnap.StartingPanel = idPanelCentered;
         simpleScrollSnap.GoToPanel(idPanelCentered);
         localizeDes.SetTerm(GameConst.MAP_DES + homeView.CurrentMap);
@@ -142,7 +145,18 @@ public class MenuMapView : PopupBase
         isCentered = true;
         idPanelCentered = arg0;
         Debug.Log(idPanelCentered + "Centered");
+        ShowLeftRight();
         SetNameMap(arg0 + 1);
+        if(homeView.CurrentMap -1 == idPanelCentered)
+        {
+            //hide
+            ShowSelectBtn(false);
+        }    
+        else
+        {
+            //Show
+            ShowSelectBtn(true);
+        }    
         localizeDes.SetTerm(GameConst.MAP_DES + (arg0+1));
 
         if(arg0 +1 < dataSaveMap.mapUnlocked)//map da tung win
@@ -312,6 +326,39 @@ public class MenuMapView : PopupBase
         }
     }    
 
+    private void ShowLeft(bool isShow)
+    {
+        left.SetActive(isShow);
+    }
+
+    private void ShowRight(bool isShow)
+    {
+        right.SetActive(isShow);
+    }
+
+    private void ShowLeftRight()
+    {
+        if(idPanelCentered == 0)
+        {
+            ShowLeft(false);
+            ShowRight(true);
+        }
+        else if(idPanelCentered == 2)
+        {
+            ShowLeft(true);
+            ShowRight(false);
+        }
+        else
+        {
+            ShowLeft(true);
+            ShowRight(true);
+        }
+    }
+
+    private void ShowSelectBtn(bool isShow)
+    {
+        selectBtn.interactable = isShow;
+    }    
 
 
 }

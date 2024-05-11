@@ -77,12 +77,16 @@ namespace MyButton
                 case TypeAnimationButton.ZoomOut:
                     transform.DOScale(Vector3.one * 0.9f, 0.2f).OnComplete(() =>
                     {
-                        transform.DOScale(Vector3.one *1.1f, 0.2f).OnComplete(() =>
+                        //transform.DOScale(Vector3.one *1.1f, 0.2f).OnComplete(() =>
+                        //{
+                        //    transform.DOScale(Vector3.one * 1f, 0.2f).OnComplete(() =>
+                        //    {
+                        //        transform.localScale = Vector3.one;
+                        //    });
+                        //});
+                        transform.DOScale(Vector3.one * 1f, 0.2f).OnComplete(() =>
                         {
-                            transform.DOScale(Vector3.one * 1f, 0.2f).OnComplete(() =>
-                            {
-                                transform.localScale = Vector3.one;
-                            });
+                            transform.localScale = Vector3.one;
                         });
                     });
                     break;
