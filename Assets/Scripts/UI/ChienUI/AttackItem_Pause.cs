@@ -50,28 +50,13 @@ public class AttackItem_Pause : MonoBehaviour
 
     public void Show(AbilityItem abilityItem)
     {
-        //bool isSupreme = Manager.Instance.IsAbiSupreme(abilityItem);
-        //if (isSupreme)
-        //{
-        //    ShowStarGroup(false);
-        //    SetBgSupeme();
-        //}    
-        //else
-        //{
-        //    int numberStar = Manager.Instance.GetLevelAbility(abilityItem);
-        //    ShowStar(numberStar);
-        //}
-        //Sprite sprite = abilityItem.imageSprite;
-        //if(sprite != null && icon != null)
-        //{
-        //    icon.sprite = sprite;
-        //} 
 
         int numberStar = Manager.Instance.GetLevelAbility(abilityItem);
         if (numberStar >5)
         {
             ShowStarGroup(false);
             SetBgSupeme();
+            //chuyen sang icon toi thuong o day 
         }
         else
         {

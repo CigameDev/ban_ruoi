@@ -173,7 +173,7 @@ public class HomeView : MonoBehaviour
         timeCoolDown.text = TimeSpan.FromSeconds(timeFullEnergy).ToString("hh\\:mm\\:ss");
         if (timeFullEnergy <= 0)
         {
-            timeCoolDown.text = "00:00";
+            timeCoolDown.text = "00:00:00";
             isRecoverEnergy = false;
         }
     }
@@ -452,7 +452,6 @@ public class HomeView : MonoBehaviour
                 int energyRestore = (int)(timeOffHomeScene / (energySO.recoverTimeEnergy * 60));
                 energyAmount += energyRestore;
                 timeFullEnergy = (energySO.maxEnergy - energyAmount) * energySO.recoverTimeEnergy * 60;
-                Debug.Log("Full " + timeFullEnergy);
                 isRecoverEnergy = true;
 
             }
