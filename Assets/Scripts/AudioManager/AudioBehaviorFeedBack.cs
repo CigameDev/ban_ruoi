@@ -19,6 +19,10 @@ namespace AudioManager
         {
             if (!SoundManager.Instance.IsDestroyed())
             {
+                if (audioAction.owner == null && SoundManager.Instance!=null)
+                {
+                    audioAction.owner = SoundManager.Instance.gameObject;
+                }
                 switch (audioAction.actionType)
                 {
                     case AudioActionType.PlaySoundGroup:
@@ -53,6 +57,10 @@ namespace AudioManager
         {
             base.CustomStopFeedback(position, attenuation);
             if (SoundManager.InstanceRaw.IsDestroyed()) return;
+            if (audioAction.owner == null && SoundManager.Instance!=null)
+            {
+                audioAction.owner = SoundManager.Instance.gameObject;
+            }
             SoundManager.Instance.StopSoundGroupName(audioAction.groupName, audioAction.owner == null ? gameObject : audioAction.owner);
             if(stopAction)
                 if (!SoundManager.Instance.IsDestroyed())

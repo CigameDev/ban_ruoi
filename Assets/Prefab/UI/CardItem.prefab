@@ -456,6 +456,7 @@ GameObject:
   - component: {fileID: 1692538497040671898}
   - component: {fileID: 1692538497040671897}
   - component: {fileID: 7320333591755916066}
+  - component: {fileID: 6603989688924751959}
   m_Layer: 5
   m_Name: CardItem
   m_TagString: Untagged
@@ -658,6 +659,22 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   betterTransitions: []
+--- !u!114 &6603989688924751959
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1692538497040671901}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4242bae39022644695c9575f1e7a549, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Type: 5
+  ClickEvent:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &1692538497144829375
 GameObject:
   m_ObjectHideFlags: 0
@@ -1278,8 +1295,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Skill name
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 0dfdb5e88fe28d64e95e0a16b1896914, type: 2}
-  m_sharedMaterial: {fileID: -6245430496651715983, guid: 0dfdb5e88fe28d64e95e0a16b1896914, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: f20bd0179d8c77e4485efd1586f77c17, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 0fed687cc8d9e7d4caabf429b8cb3611, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2123,6 +2140,7 @@ GameObject:
   - component: {fileID: 3617305171818311354}
   - component: {fileID: 852676279713674448}
   - component: {fileID: 9099442275420687045}
+  - component: {fileID: 9099930370630062254}
   m_Layer: 5
   m_Name: NewText
   m_TagString: Untagged
@@ -2180,8 +2198,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: New!
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 0dfdb5e88fe28d64e95e0a16b1896914, type: 2}
-  m_sharedMaterial: {fileID: -6245430496651715983, guid: 0dfdb5e88fe28d64e95e0a16b1896914, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: f20bd0179d8c77e4485efd1586f77c17, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 0fed687cc8d9e7d4caabf429b8cb3611, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2286,6 +2304,27 @@ MonoBehaviour:
   mGUI_ShowCallback: 0
   mLocalizeTarget: {fileID: 0}
   mLocalizeTargetName: I2.Loc.LocalizeTarget_TextMeshPro_UGUI
+--- !u!95 &9099930370630062254
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5768935767249542610}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: b76f0f9cbd9e7e649a3873870e0507ee, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &6375748301330932169
 GameObject:
   m_ObjectHideFlags: 0
@@ -2986,8 +3025,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'Evo:'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 0dfdb5e88fe28d64e95e0a16b1896914, type: 2}
-  m_sharedMaterial: {fileID: -6245430496651715983, guid: 0dfdb5e88fe28d64e95e0a16b1896914, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: f20bd0179d8c77e4485efd1586f77c17, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 0fed687cc8d9e7d4caabf429b8cb3611, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

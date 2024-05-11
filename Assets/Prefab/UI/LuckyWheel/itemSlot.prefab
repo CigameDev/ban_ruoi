@@ -433,11 +433,35 @@ MonoBehaviour:
           m_Calls: []
       duration: 0
       timeMode: 0
+    - id: Transition 10
+      label: 
+      originID: Selecting
+      targetID: Start
+      onEnterTransition:
+        m_PersistentCalls:
+          m_Calls: []
+      onExitTransition:
+        m_PersistentCalls:
+          m_Calls: []
+      duration: 0
+      timeMode: 0
+    - id: Transition 11
+      label: 
+      originID: AnyState
+      targetID: Selected
+      onEnterTransition:
+        m_PersistentCalls:
+          m_Calls: []
+      onExitTransition:
+        m_PersistentCalls:
+          m_Calls: []
+      duration: 0
+      timeMode: 0
     preferences:
       zoomSettings:
-        zoomFactor: 0.75000006
+        zoomFactor: 0.8000001
       dragSettings:
-        dragOffset: {x: -190.41669, y: 73.58331}
+        dragOffset: {x: -99.16669, y: 67.33331}
       gridSettings:
         isEnabled: 1
       labelSettings:
@@ -537,6 +561,8 @@ MonoBehaviour:
   stateMachine: {fileID: 7108766633051471951}
   imgIcon: {fileID: 8949421250825242999}
   txtAmount: {fileID: 0}
+  borderHightlight: {fileID: 351663753097548811}
+  glowHightlight: {fileID: 2867890444647813399}
 --- !u!1 &5701420542150384406
 GameObject:
   m_ObjectHideFlags: 0

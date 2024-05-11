@@ -26,8 +26,7 @@ public class ECharge : UbhLinearShot
 
 	public SkeletonGhost skeletonGhost;
 
-	public UnityEvent StartCharge;
-
+	public UnityEvent OnCharge;
 	protected override void Awake()
 	{
 		base.Awake();
@@ -114,7 +113,6 @@ public class ECharge : UbhLinearShot
 
 	private void Charge()
     {
-		StartCharge?.Invoke();
 		LoadSkeletonGhost();
 		skeletonGhost.enabled = true;
 		StartCoroutine(ChargeCoroutine());
@@ -141,8 +139,9 @@ public class ECharge : UbhLinearShot
 			{
 				yield break;
 			}
+			OnCharge?.Invoke();
 			StartCoroutine(ShotBoss(boss.transform, _BulletSpeed, _Angle));
-			
+			FinishedShot();
 		}
 	}
 
@@ -173,7 +172,6 @@ public class ECharge : UbhLinearShot
 			}
 		}
 		skeletonGhost.enabled = false;
-		FinishedShot();
 	}
 
 	private void LoadSkeletonGhost()

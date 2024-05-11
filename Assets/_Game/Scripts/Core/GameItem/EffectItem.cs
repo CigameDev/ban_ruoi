@@ -435,10 +435,6 @@ namespace SpaceShip.Core
         public override void ApplyEffectBehaviour(CharacterStatComponent source, CharacterStatComponent target)
         {
             Manager.Instance.PowerUpAtkPartern(1);
-            if (_fbEffect != null)
-            {
-                _fbEffect.PlayFeedbacks();
-            }
             base.ApplyEffectBehaviour(source, target);
         }
 

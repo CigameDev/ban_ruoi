@@ -74,6 +74,23 @@ namespace MyButton
                         });
                     });
                     break;
+                case TypeAnimationButton.ZoomOut:
+                    transform.DOScale(Vector3.one * 0.9f, 0.2f).OnComplete(() =>
+                    {
+                        //transform.DOScale(Vector3.one *1.1f, 0.2f).OnComplete(() =>
+                        //{
+                        //    transform.DOScale(Vector3.one * 1f, 0.2f).OnComplete(() =>
+                        //    {
+                        //        transform.localScale = Vector3.one;
+                        //    });
+                        //});
+                        transform.DOScale(Vector3.one * 1f, 0.2f).OnComplete(() =>
+                        {
+                            transform.localScale = Vector3.one;
+                        });
+                    });
+                    break;
+
             }
         }
 
@@ -174,6 +191,11 @@ namespace MyButton
                         });
                     });
                     break;
+                case TypeAnimationButton.ZoomOut:
+                    ClickEvent.Invoke();
+                    AnimationIdle();
+                    break;
+
             }
         }
 
@@ -195,6 +217,7 @@ namespace MyButton
         Click,
         Bubble,
         InOut,
-        OutIn
+        OutIn,
+        ZoomOut
     }
 }

@@ -97,7 +97,7 @@ namespace SpaceShip.Data
     [System.Serializable]
     public class DataCurrency
 	{
-        public float goldNumber = 2000;
+        public float goldNumber = 0;
         public int skillPointNumber = 20;
         public int evolutionPointNumber = 20;
         public int playerLevel = 0;
