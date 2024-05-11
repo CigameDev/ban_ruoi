@@ -87,6 +87,12 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         MMEventManager.AddListener<DropCoinValue>(this);
         MMEventManager.AddListener<LevelUpValue>(this);
         MMEventManager.AddListener<AddExpEvent>(this);
+#if ENABLE_CHEAT
+        if(cheatButton != null)
+        {
+            cheatButton.gameObject.SetActive(true);
+        }
+#endif
     }
 
 
