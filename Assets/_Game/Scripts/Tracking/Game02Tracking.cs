@@ -620,6 +620,7 @@ namespace SpaceShip.Tracking
             MyFirebaseManager.SetFirebaseProperty("totalAdsView",TotalAdsView.ToString());
             MyFirebaseManager.SetFirebaseProperty("totalAdsRevenue",TotalAdsRevenue);
             
+            #if HAS_APPSFLYER_SDK
             //send appflyer
             Dictionary<string, string> dictionary = new Dictionary<string, string>() {
                 {AppsFlyerParameter.AF_ADPLATFORM, eventType.platform },
@@ -638,6 +639,7 @@ namespace SpaceShip.Tracking
                     dictionary,
                     SdkType.AppsFlyer
                 );
+            #endif
         }
 
     }
