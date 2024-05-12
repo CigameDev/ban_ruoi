@@ -4,16 +4,18 @@ using UnityEngine;
 
 namespace SdkService.Runtime
 {
+    [System.Flags]
     public enum SdkType
     {
-        Adjust = 1,
-        Firebase = 2,
-        AppsFlyer = 3,
-        Applovin = 4,
-        IronSource = 5,
-        Facebook = 6,
-        Google = 7,
-        AppleCenter = 8,
+        All = 1,
+        Adjust = 2,
+        Firebase = 4,
+        AppsFlyer = 8,
+        Applovin = 16,
+        IronSource = 32,
+        Facebook = 64,
+        Google = 128,
+        AppleCenter = 256,
     }
 
     [Serializable]
