@@ -190,7 +190,7 @@ public class LaserBeam : MonoBehaviour
             _bullet.noLife = true;
             _bullet.OnShot?.Invoke();
         }
-
+        OnStartLaser?.Invoke();
         //Invoke("deactiveLaser", rayDuration);
     }
 
@@ -451,6 +451,7 @@ public class LaserBeam : MonoBehaviour
         currentLerpTime = 0f;
     }
 
+    public UnityEvent OnStartLaser;
     public UnityEvent OnStopLaser;
 
     public void Reset()
