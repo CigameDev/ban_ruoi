@@ -52,6 +52,7 @@ namespace SpaceShip.Tracking
 
         public struct EVENT_PARAM
         {
+            public const string ADS_LOCATION = "location";
             public const string MAP = "map";
             public const string MAP_ID = "mapId";
             public const string WAVE = "wave";
@@ -608,8 +609,9 @@ namespace SpaceShip.Tracking
         }
         public void OnMMEvent(AdImpressionEvent eventType)
         {
+            var info = eventType.adInfo;
             TotalAdsView++;
-            double totalRevenue = eventType.revenue + Convert.ToDouble(TotalAdsRevenue);
+            double totalRevenue = info.Revenue + Convert.ToDouble(TotalAdsRevenue);
             TotalAdsRevenue = totalRevenue.ToString(CultureInfo.InvariantCulture);
             PlayerPrefs.SetInt("totalAdsView", TotalAdsView);
             PlayerPrefs.SetString("totalAdsRevenue", TotalAdsRevenue);
@@ -618,7 +620,24 @@ namespace SpaceShip.Tracking
             MyFirebaseManager.SetFirebaseProperty("totalAdsView",TotalAdsView.ToString());
             MyFirebaseManager.SetFirebaseProperty("totalAdsRevenue",TotalAdsRevenue);
             
-            
+            //send appflyer
+            Dictionary<string, string> dictionary = new Dictionary<string, string>() {
+                {AppsFlyerParameter.AF_ADPLATFORM, eventType.platform },
+                {AppsFlyerParameter.AF_ADSOURCE, info.NetworkName },
+                {AppsFlyerParameter.AF_ADUNIT_NAME, info.AdUnitIdentifier },
+                {AppsFlyerParameter.AF_ADFORMAT, info.AdFormat },
+                {AppsFlyerParameter.AF_VALUE, info.Revenue.ToString() },
+                {AppsFlyerParameter.AF_CURRENCY, "USD" },
+                { EVENT_PARAM.ADS_LOCATION, GameGlobalManager.RewardAdsPos },
+                { EVENT_PARAM.MAP, GetCurrentMap() },
+                { EVENT_PARAM.WAVE, GetCurrentWave() },
+                
+            };
+            LogEvent(
+                    "af_ad_complete",
+                    dictionary,
+                    SdkType.AppsFlyer
+                );
         }
 
     }

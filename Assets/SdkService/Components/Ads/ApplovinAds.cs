@@ -28,7 +28,7 @@ namespace SdkService.Components
             };
 
             MaxSdk.SetSdkKey(SdkSetting.RuntimeAsset.ApplovinMaxSetting.ApplovinSDKKey);
-            MaxSdk.SetTestDeviceAdvertisingIdentifiers(new string[]{"ee62b247-ca53-47ac-be4b-fb0535228d09"});
+            // MaxSdk.SetTestDeviceAdvertisingIdentifiers(new string[]{"ee62b247-ca53-47ac-be4b-fb0535228d09"});
             MaxSdk.InitializeSdk();
         }
 
@@ -310,6 +310,11 @@ namespace SdkService.Components
 
         private void OnAdRevenuePaidEvent(string adUnitId, MaxSdkBase.AdInfo adInfo)
         {
+            MMEventManager.TriggerEvent(new AdImpressionEvent()
+            {
+                platform = "AppLovin",
+                adInfo = adInfo
+            });
 #if HAS_FIREBASE_SDK
             TrackingService.Instance.FirebaseTracking_AdsImpression("AppLovin", adInfo.NetworkName, adInfo.AdUnitIdentifier, adInfo.AdFormat, adInfo.Revenue, "USD"); //All AppLovin revenue is sent in USD
 #endif
@@ -318,10 +323,6 @@ namespace SdkService.Components
             TrackingService.Instance.AppsFlyerTracking_AdsRevenue("AppLovin", adInfo.NetworkName, adInfo.AdUnitIdentifier, adInfo.AdFormat, adInfo.Revenue, "USD", AppsFlyerSDK.AppsFlyerAdRevenueMediationNetworkType.AppsFlyerAdRevenueMediationNetworkTypeApplovinMax); //All AppLovin revenue is sent in USD
                 
 #endif
-            MMEventManager.TriggerEvent(new AdImpressionEvent()
-            {
-                revenue = adInfo.Revenue,
-            });
         }
 
     }
@@ -332,5 +333,6 @@ namespace SdkService.Components
 [System.Serializable]
 public class AdImpressionEvent
 {
-    public double revenue;
+    public MaxSdkBase.AdInfo adInfo;
+    public string platform;
 }

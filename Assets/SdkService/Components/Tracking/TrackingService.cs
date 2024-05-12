@@ -232,19 +232,19 @@ namespace SdkService.Components.Tracking
             //     {AppsFlyerParameter.AF_CURRENCY, currency }
             // };
             
-            Dictionary<string, string> dictionary = new Dictionary<string, string>() {
-                {AppsFlyerParameter.AF_ADPLATFORM, adPlatform },
-                {AppsFlyerParameter.AF_ADSOURCE, adSource },
-                {AppsFlyerParameter.AF_ADUNIT_NAME, adUnitName },
-                {AppsFlyerParameter.AF_ADFORMAT, adFormat },
-                {AppsFlyerParameter.AF_VALUE, revenue.ToString() },
-                {AppsFlyerParameter.AF_CURRENCY, currency }
-            };
-            LogEvent(
-                    "af_ad_complete",
-                    dictionary,
-                    SdkType.AppsFlyer
-                );
+            // Dictionary<string, string> dictionary = new Dictionary<string, string>() {
+            //     {AppsFlyerParameter.AF_ADPLATFORM, adPlatform },
+            //     {AppsFlyerParameter.AF_ADSOURCE, adSource },
+            //     {AppsFlyerParameter.AF_ADUNIT_NAME, adUnitName },
+            //     {AppsFlyerParameter.AF_ADFORMAT, adFormat },
+            //     {AppsFlyerParameter.AF_VALUE, revenue.ToString() },
+            //     {AppsFlyerParameter.AF_CURRENCY, currency },
+            // };
+            // LogEvent(
+            //         "af_ad_complete",
+            //         dictionary,
+            //         SdkType.AppsFlyer
+            //     );
             // AppsFlyerSDK.AppsFlyerAdRevenue.logAdRevenue(adSource, type, revenue, currency, dictionary);
         }
 
