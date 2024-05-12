@@ -62,8 +62,9 @@ namespace SdkService.Components.Tracking
             {
                 if (sdkType == SdkType.All || (sdkType & p.Key) > 0)
                 {
-                    Debug.Log($"Log Event name: {eventName} {p.Key.ToString()}");
-                    p.Value.LogEvent((_isRelease ? "" : "dev_") + eventName,parameters);
+                    // Debug.Log($"Log Event name: {eventName} {p.Key.ToString()}");
+                    // p.Value.LogEvent((_isRelease ? "" : "dev_") + eventName,parameters);
+                    p.Value.LogEvent(eventName,parameters);
                 }
             }
         }
@@ -190,7 +191,7 @@ namespace SdkService.Components.Tracking
                 Logger.LogError(GetType().Name, "No AppsFlyer service installed!");
                 return;
             }
-            providers[SdkType.AppsFlyer].LogEvent(AppsFlyerEvent.AF_REWARDED_SUCCESSFULLY_LOADED, new Dictionary<string, string>());
+            // providers[SdkType.AppsFlyer].LogEvent(AppsFlyerEvent.AF_REWARDED_SUCCESSFULLY_LOADED, new Dictionary<string, string>());
         }
 
         public void AppsFlyerTracking_RewardedDisplayed()
@@ -200,7 +201,7 @@ namespace SdkService.Components.Tracking
                 Logger.LogError(GetType().Name, "No AppsFlyer service installed!");
                 return;
             }
-            providers[SdkType.AppsFlyer].LogEvent(AppsFlyerEvent.AF_REWARDED_DISPLAYED, new Dictionary<string, string>());
+            // providers[SdkType.AppsFlyer].LogEvent(AppsFlyerEvent.AF_REWARDED_DISPLAYED, new Dictionary<string, string>());
         }
 
         public void AppsFlyerTracking_RewardedComplete()
@@ -210,7 +211,7 @@ namespace SdkService.Components.Tracking
                 Logger.LogError(GetType().Name, "No AppsFlyer service installed!");
                 return;
             }
-            providers[SdkType.AppsFlyer].LogEvent(AppsFlyerEvent.AF_REWARDED_COMPLETED, new Dictionary<string, string>());
+            // providers[SdkType.AppsFlyer].LogEvent(AppsFlyerEvent.AF_REWARDED_COMPLETED, new Dictionary<string, string>());
         }
 
         public void AppsFlyerTracking_AdsRevenue(string adPlatform, string adSource, string adUnitName, string adFormat, double revenue, string currency,
@@ -222,6 +223,15 @@ namespace SdkService.Components.Tracking
                 return;
             }
 
+            // Dictionary<string, string> dictionary = new Dictionary<string, string>() {
+            //     {AppsFlyerParameter.AF_ADPLATFORM, adPlatform },
+            //     {AppsFlyerParameter.AF_ADSOURCE, adSource },
+            //     {AppsFlyerParameter.AF_ADUNIT_NAME, adUnitName },
+            //     {AppsFlyerParameter.AF_ADFORMAT, adFormat },
+            //     {AppsFlyerParameter.AF_VALUE, revenue.ToString() },
+            //     {AppsFlyerParameter.AF_CURRENCY, currency }
+            // };
+            
             Dictionary<string, string> dictionary = new Dictionary<string, string>() {
                 {AppsFlyerParameter.AF_ADPLATFORM, adPlatform },
                 {AppsFlyerParameter.AF_ADSOURCE, adSource },
@@ -230,8 +240,12 @@ namespace SdkService.Components.Tracking
                 {AppsFlyerParameter.AF_VALUE, revenue.ToString() },
                 {AppsFlyerParameter.AF_CURRENCY, currency }
             };
-
-            AppsFlyerSDK.AppsFlyerAdRevenue.logAdRevenue(adSource, type, revenue, currency, dictionary);
+            LogEvent(
+                    "af_ad_complete",
+                    dictionary,
+                    SdkType.AppsFlyer
+                );
+            // AppsFlyerSDK.AppsFlyerAdRevenue.logAdRevenue(adSource, type, revenue, currency, dictionary);
         }
 
 #endif

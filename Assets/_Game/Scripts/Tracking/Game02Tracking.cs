@@ -136,14 +136,14 @@ namespace SpaceShip.Tracking
         private void SetOnlineTimeFireBase()
         {
             var totalTime = _totalOnlineTime + (Time.realtimeSinceStartup - _lastTimeUpdate);
-            Debug.Log($"Online Time Set Firebase {totalTime}");
+            // Debug.Log($"Online Time Set Firebase {totalTime}");
             MyFirebaseManager.SetFirebaseProperty("onlineTime",totalTime.ToString());
         }
         private void SaveOnlineTime()
         {
             _totalOnlineTime += (Time.realtimeSinceStartup - _lastTimeUpdate); //add time from last update to total online time
             _lastTimeUpdate = Time.realtimeSinceStartup; //memory time update this session
-            Debug.Log($"Online Time Save {_totalOnlineTime} / {_lastTimeUpdate}");
+            // Debug.Log($"Online Time Save {_totalOnlineTime} / {_lastTimeUpdate}");
             PlayerPrefs.SetString("onlineTime",_totalOnlineTime.ToString(CultureInfo.InvariantCulture));
             PlayerPrefs.Save();
         }
@@ -211,15 +211,15 @@ namespace SpaceShip.Tracking
         public void LogEvent(string eventName, Dictionary<string, string> dictParam = null,
             SdkType sdkType = SdkType.Firebase)
         {
-            if (dictParam == null)
-            {
-                Debug.Log($"Event name: {eventName}, Parameters: none");
-            }
-            else
-            {
-                string parameters = string.Join(", ", dictParam.Select(x => x.Key + ": " + x.Value));
-                Debug.Log($"Event name: {eventName}, Parameters: {parameters}");
-            }
+            // if (dictParam == null)
+            // {
+            //     Debug.Log($"Event name: {eventName}, Parameters: none");
+            // }
+            // else
+            // {
+            //     string parameters = string.Join(", ", dictParam.Select(x => x.Key + ": " + x.Value));
+            //     Debug.Log($"Event name: {eventName}, Parameters: {parameters}");
+            // }
 
             StartCoroutine(IELogEvent(eventName, dictParam, sdkType));
         }
@@ -533,6 +533,8 @@ namespace SpaceShip.Tracking
                 { EVENT_PARAM.TIME, GetTimeForLog(eventType.time) },
                 { EVENT_PARAM.MAP_ID, GetCurrentMapID() },
             });
+            
+            LogEvent_AF($"af_complete_wave_{GetCurrentMap()}_{eventType.wave}");
         }
 
         private string GetTimeForLog(float time)
@@ -612,16 +614,12 @@ namespace SpaceShip.Tracking
             PlayerPrefs.SetInt("totalAdsView", TotalAdsView);
             PlayerPrefs.SetString("totalAdsRevenue", TotalAdsRevenue);
             PlayerPrefs.Save();
-            Debug.Log("Revenue {TotalAdsRevenue}");
+            // Debug.Log($"Revenue {TotalAdsRevenue}");
             MyFirebaseManager.SetFirebaseProperty("totalAdsView",TotalAdsView.ToString());
             MyFirebaseManager.SetFirebaseProperty("totalAdsRevenue",TotalAdsRevenue);
+            
+            
         }
 
-        
-        [Button]
-        private void Test(double ttt)
-        {
-            double totalRevenue = ttt + Convert.ToDouble(TotalAdsRevenue);
-        }
     }
 }

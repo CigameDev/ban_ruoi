@@ -180,7 +180,7 @@ using UnityEngine;
 //             OnViewSuccess?.Invoke();
 //             return;
 // #endif
-            if (_instance == null || AdsService.Instance == null || isNoAds) OnViewSuccess?.Invoke();
+            if (_instance == null || AdsService.Instance == null || !AdsService.Instance.IsAvailable || isNoAds) OnViewSuccess?.Invoke();
             else
             {
                 Instance.ShowRewardAds(location, OnViewSuccess, OnRewardNoReady, OnViewFailed);

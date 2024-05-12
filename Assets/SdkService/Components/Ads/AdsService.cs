@@ -13,10 +13,12 @@ namespace SdkService.Components.Ads
 #if UNITY_EDITOR
                 return true;
 #else
-            return adsProvider.IsRewardedAvailable;
+            return adsProvider == null || adsProvider.IsRewardedAvailable;
 #endif
             }
         }
+
+        public bool IsAvailable => adsProvider != null;
 
         public void Init()
         {

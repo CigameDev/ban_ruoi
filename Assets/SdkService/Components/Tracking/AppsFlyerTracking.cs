@@ -41,6 +41,10 @@ namespace SdkService.Components.Tracking
         FirebaseMessaging.TokenReceived += OnTokenReceived;
 #endif
             AppsFlyerAdRevenue.start();
+#if !RELEASE
+            AppsFlyer.setIsDebug(true);
+            AppsFlyerAdRevenue.setIsDebug(true); 
+#endif
         }
 
         private void OnTokenReceived(object sender, TokenReceivedEventArgs token)

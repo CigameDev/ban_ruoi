@@ -65,6 +65,8 @@ namespace SdkService.Components.Tracking
                 if (dependencyStatus == DependencyStatus.Available)
                 {
                     Logger.Log(GetType().Name, "Firebase Analytics initialized");
+                    Firebase.FirebaseApp app = Firebase.FirebaseApp.DefaultInstance;
+                    Logger.Log(GetType().Name, "ProjectId: " + app.Options.ProjectId);
                     FirebaseAnalytics.SetAnalyticsCollectionEnabled(true);
                     isReady = true;
                     Crashlytics.ReportUncaughtExceptionsAsFatal = true;

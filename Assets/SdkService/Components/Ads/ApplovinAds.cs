@@ -316,10 +316,11 @@ namespace SdkService.Components
 
 #if HAS_APPSFLYER_SDK
             TrackingService.Instance.AppsFlyerTracking_AdsRevenue("AppLovin", adInfo.NetworkName, adInfo.AdUnitIdentifier, adInfo.AdFormat, adInfo.Revenue, "USD", AppsFlyerSDK.AppsFlyerAdRevenueMediationNetworkType.AppsFlyerAdRevenueMediationNetworkTypeApplovinMax); //All AppLovin revenue is sent in USD
+                
 #endif
             MMEventManager.TriggerEvent(new AdImpressionEvent()
             {
-                revenue = adInfo.Revenue
+                revenue = adInfo.Revenue,
             });
         }
 
