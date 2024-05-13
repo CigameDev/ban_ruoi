@@ -1,10 +1,12 @@
 using System;
+using SpaceShip.Core;
 using UnityEditor;
 using UnityEngine;
 
 namespace SdkService.Runtime
 {
     [Serializable]
+    [CreateAssetMenu]
     public class SdkSetting : ScriptableObject
     {
         private const string resPath = "Assets/SdkService/Resources/SdkService";
@@ -23,7 +25,7 @@ namespace SdkService.Runtime
         {
             get
             {
-                if (runtimeAsset == null)
+                /*if (runtimeAsset == null)
                 {
                     runtimeAsset = Resources.Load<SdkSetting>("SdkService/" + assetPath.Replace(".asset", ""));
                     if (runtimeAsset == null)
@@ -34,9 +36,9 @@ namespace SdkService.Runtime
                         AssetDatabase.CreateAsset(runtimeAsset, path);
 #endif
                     }
-                }
+                }*/
 
-                return runtimeAsset;
+                return GameDatabase.Instance.sdkSettings;
             }
         }
     }

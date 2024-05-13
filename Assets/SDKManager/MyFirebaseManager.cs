@@ -1,6 +1,7 @@
 ﻿using System.Collections;
 using UnityEngine;
-#if !DISABLED_FIREBASE
+#if HAS_FIREBASE_SDK
+using Firebase.Analytics;
 using Firebase;
 using Firebase.Crashlytics;
 #endif
@@ -30,11 +31,23 @@ public class MyFirebaseManager : MonoBehaviour
             DontDestroyOnLoad(_instance);
         }
     }
-
+    public static void SetFirebaseProperty(string name, string value)
+    {
+        if (MyFirebaseManager.Instance != null && MyFirebaseManager.Instance.inited)
+        {
+#if TEST_FB
+            Debug.Log($"SetFirebaseProperty {name} : {value}");
+#endif
+            
+#if HAS_FIREBASE_SDK
+            FirebaseAnalytics.SetUserProperty(name, value);
+#endif
+        }
+    }
 
     public IEnumerator FirebaseInit()
     {
-#if !DISABLED_FIREBASE
+#if HAS_FIREBASE_SDK
         Debug.Log("Firebase Manager FirebaseInit 1");
         yield return FirebaseApp.CheckAndFixDependenciesAsync().ContinueWith(task =>
         {

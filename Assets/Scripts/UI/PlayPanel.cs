@@ -216,6 +216,10 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
             DataManager.Instance.map.mapUnlocked = mapUnlocked;
             DataManager.Instance.map.wavePassed = 0;
             DataManager.Instance.SaveData();
+            MMEventManager.TriggerEvent(new FirstWinMapEvent()
+            {
+                map = mapCurrent
+            });
 
         }
         UIManager.Instance.SetPlayerControll(false);
@@ -414,4 +418,10 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
 public class AddExpEvent
 {
     public float amount;
+}
+
+[System.Serializable]
+public class FirstWinMapEvent
+{
+    public int map;
 }
