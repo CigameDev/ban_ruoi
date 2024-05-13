@@ -51,17 +51,28 @@ public class DropItemByWave: DropItemCondition<DropItemByWave>
     public ReDropCounterVariable dropCounter;
     private int curIndex;
     private int target;
+    private Dictionary<int, int> dictEnemyCountInWaves = new(); 
 
     public override bool CheckCanDrop()
     {
         dropCounter.UpdateCounter();
         var curWave = Manager.Instance.saveData.waveId;
-        if (curIndex < listWaves.Count && listWaves[curIndex] == curWave)
+        int enemyCount = 0;
+        if (!dictEnemyCountInWaves.ContainsKey(curWave))
+        {
+            enemyCount = GenEnemy.Instance.GetEnemiesCountInWave(curWave);
+            dictEnemyCountInWaves.Add(curWave, enemyCount);
+        } else
+        {
+            enemyCount = dictEnemyCountInWaves[curWave];
+        }
+        if (curIndex < listWaves.Count && listWaves[curIndex] <= curWave)
         {
             if (dropCounter.GetCounter() == 0)
             {
                 dropCounter.SetAllowCount(true);
                 target = listNumbersMustDrop[UnityEngine.Random.Range(0, listNumbersMustDrop.Length)];
+                if (target > enemyCount) target = 0;
             }
 
             if(dropCounter.GetCounter() == target)

@@ -5,6 +5,7 @@ using SpaceShip.Core;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -17,7 +18,8 @@ public class LuckyWheelPanel : PopupBase
     [SerializeField] private Button btnSpin;
     [SerializeField] private LWRewardUI popupReward;
     [SerializeField] private Button btnSkipSpin;
-    
+    [SerializeField] private Transform textSkipSpin;
+
     [Header("Firework")]
     [SerializeField] private ParticleSystem fireworkParticle;
     [SerializeField] private float waitStartFirework = 2.5f;
@@ -47,7 +49,7 @@ public class LuckyWheelPanel : PopupBase
         PreSpin();
         btnSpin.interactable = true;
         btnSpin.gameObject.SetActive(true);
-        btnSkipSpin.gameObject.SetActive(false);
+        EnableTapToSkip(false);
         fireworkParticle.gameObject.SetActive(false);
     }
 
@@ -56,7 +58,7 @@ public class LuckyWheelPanel : PopupBase
         PreSpin();
         btnSpin.interactable = true;
         btnSpin.gameObject.SetActive(true);
-        btnSkipSpin.gameObject.SetActive(false);
+        EnableTapToSkip(false);
         ResetSlots();
         GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.StartLuckyWheel);
     }
@@ -108,9 +110,10 @@ public class LuckyWheelPanel : PopupBase
     private void Spin()
     {
         //ResetSlots();
+        skipSpin = false;
         btnSpin.interactable = false;
         btnSpin.gameObject.SetActive(false);
-        btnSkipSpin.gameObject.SetActive(true);
+        EnableTapToSkip(true);
         var startOffset = 1;
         var waitStart = 0f;
         if (rewardNumb == 2) startOffset = 3;
@@ -346,7 +349,7 @@ public class LuckyWheelPanel : PopupBase
     private void OpenRewardPopup()
     {
         btnSpin.gameObject.SetActive(false);
-        btnSkipSpin.gameObject.SetActive(false);
+        EnableTapToSkip(false);
         popupReward.gameObject.SetActive(true);
         var slots = new List<LuckyWheelSlot>();
         for(var i = 0; i < rewardSlots.Count; i++)
@@ -358,9 +361,15 @@ public class LuckyWheelPanel : PopupBase
         popupReward.Open();
     }
 
+    public void EnableTapToSkip(bool enable)
+    {
+        btnSkipSpin.interactable = enable;
+        textSkipSpin.gameObject.SetActive(enable);
+    }
+
     public void SkipSpining()
     {
-        btnSkipSpin.gameObject.SetActive(false);
+        EnableTapToSkip(false);
         skipSpin = true;
         StopAllCoroutines();
         foreach(LuckyWheelSlot slot in listSlots)
