@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 7088487416280963204}
   - component: {fileID: 7041862854444057632}
-  - component: {fileID: 3535408016941890016}
   m_Layer: 2
   m_Name: OnStartMove
   m_TagString: Untagged
@@ -213,10 +212,34 @@ MonoBehaviour:
                 m_StringArgument: 
                 m_BoolArgument: 1
               m_CallState: 2
-            - m_Target: {fileID: 0}
+            - m_Target: {fileID: 2820476102989984220}
               m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
               m_MethodName: SetActive
               m_Mode: 6
+              m_Arguments:
+                m_ObjectArgument: {fileID: 0}
+                m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+                m_IntArgument: 0
+                m_FloatArgument: 0
+                m_StringArgument: 
+                m_BoolArgument: 1
+              m_CallState: 2
+            - m_Target: {fileID: 8727148959051572267}
+              m_TargetAssemblyTypeName: UnityEngine.ParticleSystem, UnityEngine
+              m_MethodName: Clear
+              m_Mode: 1
+              m_Arguments:
+                m_ObjectArgument: {fileID: 0}
+                m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+                m_IntArgument: 0
+                m_FloatArgument: 0
+                m_StringArgument: 
+                m_BoolArgument: 1
+              m_CallState: 2
+            - m_Target: {fileID: 8727148959051572267}
+              m_TargetAssemblyTypeName: UnityEngine.ParticleSystem, UnityEngine
+              m_MethodName: Play
+              m_Mode: 1
               m_Arguments:
                 m_ObjectArgument: {fileID: 0}
                 m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -234,34 +257,6 @@ MonoBehaviour:
         ResetEvents:
           m_PersistentCalls:
             m_Calls: []
---- !u!114 &3535408016941890016
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 489132588804265039}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 63044a56fda29a64baaf7302c178104f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  idDebug: 
-  eventOnAwake:
-    m_PersistentCalls:
-      m_Calls: []
-  eventOnStart:
-    m_PersistentCalls:
-      m_Calls: []
-  eventOnDestroy:
-    m_PersistentCalls:
-      m_Calls: []
-  eventOnEnable:
-    m_PersistentCalls:
-      m_Calls: []
-  eventOnDisable:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!1 &2383065958150407335
 GameObject:
   m_ObjectHideFlags: 1
@@ -430,7 +425,6 @@ MonoBehaviour:
   DebugActive: 0
   FeedbacksList:
   - rid: 7241162874940555291
-  - rid: 7241162874940555293
   AllowPlayWhenOwnerNotActive: 0
   KeepPlayModeChanges: 0
   PerformanceMode: 0
@@ -531,78 +525,6 @@ MonoBehaviour:
         ResetEvents:
           m_PersistentCalls:
             m_Calls: []
-    - rid: 7241162874940555293
-      type: {class: MMF_DebugLog, ns: MoreMountains.Feedbacks, asm: MoreMountains.Feedbacks.MMTools}
-      data:
-        Active: 1
-        UniqueID: -358246611
-        Label: Log
-        ChannelMode: 0
-        Channel: 0
-        MMChannelDefinition: {fileID: 0}
-        Chance: 100
-        DisplayColor: {r: 0, g: 0, b: 0, a: 1}
-        Timing:
-          TimescaleMode: 0
-          ExcludeFromHoldingPauses: 0
-          ContributeToTotalDuration: 1
-          InitialDelay: 0
-          CooldownDuration: 0
-          InterruptsOnStop: 1
-          NumberOfRepeats: 0
-          RepeatForever: 0
-          DelayBetweenRepeats: 1
-          MMFeedbacksDirectionCondition: 0
-          PlayDirection: 0
-          ConstantIntensity: 0
-          UseIntensityInterval: 0
-          IntensityIntervalMin: 0
-          IntensityIntervalMax: 0
-          Sequence: {fileID: 0}
-          TrackID: 0
-          Quantized: 0
-          TargetBPM: 120
-        AutomatedTargetAcquisition:
-          Mode: 0
-          ChildIndex: 0
-        RandomizeOutput: 0
-        RandomMultiplier: {x: 0.8, y: 1}
-        RandomizeDuration: 0
-        RandomDurationMultiplier: {x: 0.5, y: 2}
-        UseRange: 0
-        RangeDistance: 5
-        UseRangeFalloff: 0
-        RangeFalloff:
-          serializedVersion: 2
-          m_Curve:
-          - serializedVersion: 3
-            time: 0
-            value: 1
-            inSlope: 0
-            outSlope: 0
-            tangentMode: 0
-            weightedMode: 0
-            inWeight: 0
-            outWeight: 0
-          - serializedVersion: 3
-            time: 1
-            value: 0
-            inSlope: 0
-            outSlope: 0
-            tangentMode: 0
-            weightedMode: 0
-            inWeight: 0
-            outWeight: 0
-          m_PreInfinity: 2
-          m_PostInfinity: 2
-          m_RotationOrder: 4
-        RemapRangeFalloff: {x: 0, y: 1}
-        Owner: {fileID: 1070107001620021490}
-        DebugActive: 0
-        DebugLogMode: 0
-        DebugMessage: mb 005 bullet skill 4 recycle
-        DebugColor: {r: 0, g: 1, b: 1, a: 1}
-        DisplayFrameCount: 1
 --- !u!1 &3368474038806440224
 GameObject:
   m_ObjectHideFlags: 0
@@ -20267,7 +20189,7 @@ ParticleSystem:
     startLifetime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 5
+      scalar: 2
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -24925,7 +24847,20 @@ MonoBehaviour:
         m_CallState: 2
   deathEvent:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 6840686059099443870}
+        m_TargetAssemblyTypeName: CogentWhir.Participle.Examples.EH_GameObjectAttachedToPosition,
+          Assembly-CSharp
+        m_MethodName: Death
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   dispatchStartEvent:
     m_PersistentCalls:
       m_Calls: []
@@ -30032,9 +29967,73 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5ab1bb0ddd9676e4b97cec71d2626527, type: 3}
+--- !u!1 &8727148959051572261 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7731481513761371537, guid: 5ab1bb0ddd9676e4b97cec71d2626527, type: 3}
+  m_PrefabInstance: {fileID: 1321440097057280436}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &693584563260994843
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8727148959051572261}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63044a56fda29a64baaf7302c178104f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  idDebug: 
+  eventOnAwake:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2366989774892040295}
+        m_TargetAssemblyTypeName: SpaceShip.Utils.ParticleController, Assembly-CSharp
+        m_MethodName: UpdateLifeTime
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  eventOnStart:
+    m_PersistentCalls:
+      m_Calls: []
+  eventOnDestroy:
+    m_PersistentCalls:
+      m_Calls: []
+  eventOnEnable:
+    m_PersistentCalls:
+      m_Calls: []
+  eventOnDisable:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &2366989774892040295
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8727148959051572261}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fc8e8adb7d9d2647bf7d7d2bed44c75, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  particleSystem: {fileID: 8727148959051572267}
+  lifeTime: 3
 --- !u!4 &8727148959051572266 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7731481513761371550, guid: 5ab1bb0ddd9676e4b97cec71d2626527, type: 3}
+  m_PrefabInstance: {fileID: 1321440097057280436}
+  m_PrefabAsset: {fileID: 0}
+--- !u!198 &8727148959051572267 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 7731481513761371551, guid: 5ab1bb0ddd9676e4b97cec71d2626527, type: 3}
   m_PrefabInstance: {fileID: 1321440097057280436}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1414537589940326448
@@ -30334,7 +30333,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8628323492014325723, guid: 5098c2339bb523042b6cfb9d28a1306e, type: 3}
       propertyPath: managedReferences[7241162874940555294].RepeatUntilStopped
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8628323492014325723, guid: 5098c2339bb523042b6cfb9d28a1306e, type: 3}
       propertyPath: managedReferences[7241162874940555292].MMChannelDefinition
@@ -30682,7 +30681,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8628323492014325723, guid: 5098c2339bb523042b6cfb9d28a1306e, type: 3}
       propertyPath: managedReferences[7241162874940555292].PlayEvents.m_PersistentCalls.m_Calls.Array.size
-      value: 3
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 8628323492014325723, guid: 5098c2339bb523042b6cfb9d28a1306e, type: 3}
       propertyPath: managedReferences[7241162874940555292].RangeFalloff.m_Curve.Array.data[0].weightedMode
@@ -30729,6 +30728,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8628323492014325723, guid: 5098c2339bb523042b6cfb9d28a1306e, type: 3}
+      propertyPath: managedReferences[7241162874940555292].PlayEvents.m_PersistentCalls.m_Calls.Array.data[4].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8628323492014325723, guid: 5098c2339bb523042b6cfb9d28a1306e, type: 3}
       propertyPath: managedReferences[7241162874940555292].PlayEvents.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 2820476102989984220}
@@ -30742,6 +30745,10 @@ PrefabInstance:
       objectReference: {fileID: 1119383674187342057}
     - target: {fileID: 8628323492014325723, guid: 5098c2339bb523042b6cfb9d28a1306e, type: 3}
       propertyPath: managedReferences[7241162874940555292].PlayEvents.m_PersistentCalls.m_Calls.Array.data[3].m_Target
+      value: 
+      objectReference: {fileID: 8727148959051572267}
+    - target: {fileID: 8628323492014325723, guid: 5098c2339bb523042b6cfb9d28a1306e, type: 3}
+      propertyPath: managedReferences[7241162874940555292].PlayEvents.m_PersistentCalls.m_Calls.Array.data[4].m_Target
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 8628323492014325723, guid: 5098c2339bb523042b6cfb9d28a1306e, type: 3}
@@ -30761,6 +30768,10 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 8628323492014325723, guid: 5098c2339bb523042b6cfb9d28a1306e, type: 3}
+      propertyPath: managedReferences[7241162874940555292].PlayEvents.m_PersistentCalls.m_Calls.Array.data[4].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8628323492014325723, guid: 5098c2339bb523042b6cfb9d28a1306e, type: 3}
       propertyPath: managedReferences[7241162874940555292].PlayEvents.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: SetActive
       objectReference: {fileID: 0}
@@ -30774,6 +30785,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8628323492014325723, guid: 5098c2339bb523042b6cfb9d28a1306e, type: 3}
       propertyPath: managedReferences[7241162874940555292].PlayEvents.m_PersistentCalls.m_Calls.Array.data[3].m_MethodName
+      value: Stop
+      objectReference: {fileID: 0}
+    - target: {fileID: 8628323492014325723, guid: 5098c2339bb523042b6cfb9d28a1306e, type: 3}
+      propertyPath: managedReferences[7241162874940555292].PlayEvents.m_PersistentCalls.m_Calls.Array.data[4].m_MethodName
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 8628323492014325723, guid: 5098c2339bb523042b6cfb9d28a1306e, type: 3}
@@ -30790,7 +30805,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8628323492014325723, guid: 5098c2339bb523042b6cfb9d28a1306e, type: 3}
       propertyPath: managedReferences[7241162874940555292].PlayEvents.m_PersistentCalls.m_Calls.Array.data[3].m_TargetAssemblyTypeName
-      value: UbhBullet, Assembly-CSharp
+      value: UnityEngine.ParticleSystem, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 8628323492014325723, guid: 5098c2339bb523042b6cfb9d28a1306e, type: 3}
+      propertyPath: managedReferences[7241162874940555292].PlayEvents.m_PersistentCalls.m_Calls.Array.data[4].m_TargetAssemblyTypeName
+      value: UnityEngine.ParticleSystem, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 8628323492014325723, guid: 5098c2339bb523042b6cfb9d28a1306e, type: 3}
       propertyPath: managedReferences[7241162874940555292].PlayEvents.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_IntArgument
@@ -30806,6 +30825,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8628323492014325723, guid: 5098c2339bb523042b6cfb9d28a1306e, type: 3}
       propertyPath: managedReferences[7241162874940555292].PlayEvents.m_PersistentCalls.m_Calls.Array.data[3].m_Arguments.m_IntArgument
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8628323492014325723, guid: 5098c2339bb523042b6cfb9d28a1306e, type: 3}
+      propertyPath: managedReferences[7241162874940555292].PlayEvents.m_PersistentCalls.m_Calls.Array.data[4].m_Arguments.m_IntArgument
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8628323492014325723, guid: 5098c2339bb523042b6cfb9d28a1306e, type: 3}
@@ -30825,6 +30848,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8628323492014325723, guid: 5098c2339bb523042b6cfb9d28a1306e, type: 3}
+      propertyPath: managedReferences[7241162874940555292].PlayEvents.m_PersistentCalls.m_Calls.Array.data[4].m_Arguments.m_BoolArgument
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8628323492014325723, guid: 5098c2339bb523042b6cfb9d28a1306e, type: 3}
       propertyPath: managedReferences[7241162874940555292].PlayEvents.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_FloatArgument
       value: 0
       objectReference: {fileID: 0}
@@ -30838,6 +30865,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8628323492014325723, guid: 5098c2339bb523042b6cfb9d28a1306e, type: 3}
       propertyPath: managedReferences[7241162874940555292].PlayEvents.m_PersistentCalls.m_Calls.Array.data[3].m_Arguments.m_FloatArgument
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8628323492014325723, guid: 5098c2339bb523042b6cfb9d28a1306e, type: 3}
+      propertyPath: managedReferences[7241162874940555292].PlayEvents.m_PersistentCalls.m_Calls.Array.data[4].m_Arguments.m_FloatArgument
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8628323492014325723, guid: 5098c2339bb523042b6cfb9d28a1306e, type: 3}
@@ -30873,6 +30904,14 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 8628323492014325723, guid: 5098c2339bb523042b6cfb9d28a1306e, type: 3}
+      propertyPath: managedReferences[7241162874940555292].PlayEvents.m_PersistentCalls.m_Calls.Array.data[4].m_Arguments.m_ObjectArgument
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8628323492014325723, guid: 5098c2339bb523042b6cfb9d28a1306e, type: 3}
+      propertyPath: managedReferences[7241162874940555292].PlayEvents.m_PersistentCalls.m_Calls.Array.data[4].m_Arguments.m_StringArgument
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8628323492014325723, guid: 5098c2339bb523042b6cfb9d28a1306e, type: 3}
       propertyPath: managedReferences[7241162874940555292].PlayEvents.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
@@ -30886,6 +30925,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8628323492014325723, guid: 5098c2339bb523042b6cfb9d28a1306e, type: 3}
       propertyPath: managedReferences[7241162874940555292].PlayEvents.m_PersistentCalls.m_Calls.Array.data[3].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 8628323492014325723, guid: 5098c2339bb523042b6cfb9d28a1306e, type: 3}
+      propertyPath: managedReferences[7241162874940555292].PlayEvents.m_PersistentCalls.m_Calls.Array.data[4].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 8685340570474595761, guid: 5098c2339bb523042b6cfb9d28a1306e, type: 3}
