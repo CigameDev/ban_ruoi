@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using SdkService.Runtime;
 using System.Collections.Generic;
+using System.Globalization;
 using UnityEngine;
 using Logger = SdkService.Components.Log.Logger;
 
@@ -130,7 +131,7 @@ namespace SdkService.Components.Tracking
                 {Firebase.Analytics.FirebaseAnalytics.ParameterAdSource, adSource },
                 {Firebase.Analytics.FirebaseAnalytics.ParameterAdUnitName, adUnitName },
                 {Firebase.Analytics.FirebaseAnalytics.ParameterAdFormat, adFormat },
-                {Firebase.Analytics.FirebaseAnalytics.ParameterValue, revenue.ToString() },
+                {Firebase.Analytics.FirebaseAnalytics.ParameterValue, revenue.ToString(CultureInfo.InvariantCulture) },
                 {Firebase.Analytics.FirebaseAnalytics.ParameterCurrency, currency }
             };
             providers[SdkType.Firebase].LogEvent(Firebase.Analytics.FirebaseAnalytics.EventAdImpression, dictionary);
