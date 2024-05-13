@@ -14,8 +14,10 @@ using System.Reflection;
 using MoreMountains.Tools;
 using SpaceShip.Core;
 using SpaceShip.Data;
+using Mono.Cecil.Cil;
+using SpaceShip.SO_Data;
 
-public class CardPanel : PopupBase 
+public class CardPanel : PopupBase
 {
     [SerializeField] List<CardItem> cardItems;
 
@@ -44,8 +46,8 @@ public class CardPanel : PopupBase
     [SerializeField] LocalizationParamsManager paramsI2DesToolTip;
 
     [SerializeField] List<Image> listIconAtkOwned;
-    public List<Image>ListIconAtkOwned => listIconAtkOwned;
-     
+    public List<Image> ListIconAtkOwned => listIconAtkOwned;
+
     [SerializeField] List<Image> listIconPassiveOwned;
 
     [SerializeField] List<RectTransform> listRectTfAtk;
@@ -59,11 +61,11 @@ public class CardPanel : PopupBase
 
     private List<SelectedAbilityItem> listSelectedAbilities = new();
 
-    [SerializeField] private Sprite titleNamePassive, titleNameAttack, titleNameSupreme,bgNormal,bgSupreme;
+    [SerializeField] private Sprite titleNamePassive, titleNameAttack, titleNameSupreme, bgNormal, bgSupreme;
     [SerializeField] private Sprite iconCardAtk, iconCardPassive, iconCardSupreme;
 
     [SerializeField] private Sprite bgIconAttack, bgIconPassive, bgIconSupreme;
-    [SerializeField] private Sprite bgIconAttack2,bgIconPassive2;
+    [SerializeField] private Sprite bgIconAttack2, bgIconPassive2;
 
     [SerializeField] private Button continueBtn;
     [SerializeField] private GameObject selectText;
@@ -90,7 +92,7 @@ public class CardPanel : PopupBase
         ShowSelectText(true);
     }
 
-   
+
 
     private void Start()
     {
@@ -102,7 +104,7 @@ public class CardPanel : PopupBase
         continueBtn.onClick.AddListener(OnClickContinueBtn);
     }
 
-   
+
 
     private void OnDisable()
     {
@@ -122,11 +124,11 @@ public class CardPanel : PopupBase
 
     public void HideAllButtonSelect()
     {
-        for(int i=0;i < cardItems.Count;i++)
+        for (int i = 0; i < cardItems.Count; i++)
         {
             cardItems[i].HideBtnSelect();
         }
-    }    
+    }
     public bool IsDisableAllBtnSelect()
     {
         for (int i = 0; i < cardItems.Count; i++)
@@ -134,11 +136,11 @@ public class CardPanel : PopupBase
             if (cardItems[i].IsEnableBtnSelect()) return false;
         }
         return true;
-    }    
+    }
     public void HideButtonSelectIndex(int index)
     {
         cardItems[index].HideBtnSelect();
-    }    
+    }
     public void Show()
     {
         //gameObject.SetActive(true);
@@ -147,7 +149,7 @@ public class CardPanel : PopupBase
         StartCoroutine(GetAbilities());
         //GetThreeAbilities();
     }
-   
+
     //private void GetThreeAbilities()
     //{
     //    threeAbi = Manager.Instance.GetThreeAbilities();
@@ -262,8 +264,8 @@ public class CardPanel : PopupBase
         //List<AbilityItem> listAbi = Manager.Instance.AvailableAbilities();
         threeAbi = Manager.Instance.AvailableAbilities();
         threeAbilities = threeAbi.Cast<ICardData>().ToList();
-       
-        for(int i=0;i< cardItems.Count;i++)
+
+        for (int i = 0; i < cardItems.Count; i++)
         {
             if (threeAbi[0].abilityTag == AbilityTags.Special)
             {
@@ -277,7 +279,7 @@ public class CardPanel : PopupBase
             }
             else
             {
-                if(i !=0)
+                if (i != 0)
                 {
                     if (threeAbi[i].abilityTag == AbilityTags.Special)
                     {
@@ -304,7 +306,7 @@ public class CardPanel : PopupBase
                 cardItems[i].VisualHaloSupreme(true);
                 cardItems[i].ShowRedStar(true);
                 cardItems[i].ShowStarGroup(false);
-            }   
+            }
             else
             {
                 //bg binh thuong
@@ -312,7 +314,7 @@ public class CardPanel : PopupBase
                 cardItems[i].VisualHaloSupreme(false);
                 cardItems[i].ShowRedStar(false);
                 cardItems[i].ShowStarGroup(true);
-            }    
+            }
 
             int numberStarYellow = Manager.Instance.GetLevelAbility(threeAbi[i]);
             if (threeAbi[i].abilityTag != AbilityTags.Special)
@@ -320,11 +322,11 @@ public class CardPanel : PopupBase
                 cardItems[i].FlickerStar(numberStarYellow);
                 cardItems[i].VisualStarYellow(numberStarYellow);
             }
-            
-            if (threeAbi[i].abilityTag ==AbilityTags.Shooter)
+
+            if (threeAbi[i].abilityTag == AbilityTags.Shooter)
             {
                 cardItems[i].ShowIconAtkGroup(false);
-                if(isAbiSupreme)
+                if (isAbiSupreme)
                 {
                     cardItems[i].UpdateBGIcon(bgIconSupreme);
                     cardItems[i].UpdateBGIcon2(bgIconAttack2);
@@ -350,27 +352,27 @@ public class CardPanel : PopupBase
                 //Update Atk duoc ho tro o day,show ra 
                 cardItems[i].ShowIconAtkGroup(true);
                 int count = threeAbi[i].passiveMatchingWithAttackIds.Length;
-                for(int j=0;j<3;j++)
+                for (int j = 0; j < 3; j++)
                 {
-                    if(j <count)
+                    if (j < count)
                     {
                         //hien
                         //cardItems[i].imageIconAtkList[j].gameObject.SetActive(true);
                         cardItems[i].parentIconAtkList[j].SetActive(true);
                         int idPassive = threeAbi[i].passiveMatchingWithAttackIds[j];
                         Sprite sprite = Manager.Instance.GetSpriteAtkOwnedById(idPassive);
-                        if(sprite != null)
+                        if (sprite != null)
                         {
                             cardItems[i].imageIconAtkList[j].sprite = sprite;
                         }
-                    }    
+                    }
                     else
                     {
                         //an 
                         //cardItems[i].imageIconAtkList[j].gameObject.SetActive(false);
                         cardItems[i].parentIconAtkList[j].SetActive(false);
-                    }    
-                }    
+                    }
+                }
 
 
             }
@@ -404,7 +406,7 @@ public class CardPanel : PopupBase
         if (canClickContinueButton == false) return;
         continueBtn.gameObject.SetActive(false);
         canClickContinueButton = false;
-        for (int i=0;i < numberAbilitySelect;i++)
+        for (int i = 0; i < numberAbilitySelect; i++)
         {
             listIconMoveToPlane[i].gameObject.SetActive(true);
             listIconMoveToPlane[i].MoveToPlane();
@@ -417,12 +419,12 @@ public class CardPanel : PopupBase
         MessageDispatcher.SendMessage(EventsMessages.HIDE_CARD_PANEL, 0.5f);
 
         bool levelUp = Manager.Instance.levelUpNumb <= 0f;
-        if(levelUp)
+        if (levelUp)
         {
-            int curWave = Manager.Instance.saveData.waveId ;//nhan continue thi no da cong 1 roi 
+            int curWave = Manager.Instance.saveData.waveId;//nhan continue thi no da cong 1 roi 
             Debug.Log("Wavevvvvvvvvvvvvvvvv " + curWave);
             bool isMotherShip = GameManager.Instance.IsWaveMotherShip(curWave);
-            if(isMotherShip)
+            if (isMotherShip)
             {
                 //show ra wave mother ship
                 GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.Mothership);
@@ -441,7 +443,7 @@ public class CardPanel : PopupBase
         //MessageDispatcher.SendMessage(this, EventsMessages.PLAY_WAVE_START, Manager.Instance.levelUpNumb <= 0, 2f);
         //GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.WaveStart);
     }
-    
+
     public void OnReRoll()
     {
         Manager.Instance.ReRoll();
@@ -456,13 +458,18 @@ public class CardPanel : PopupBase
     {
         //neu khong co ads thuong luon 
         //neu co ads xem het ads nhan thuong
-        ReceiRewardReRoll();
+
+        GameGlobalManager.ShowRewardAdsProxy("reroll", () =>
+        {
+            ReceiRewardReRoll();
+        }, null,null);
     }    
+
     private void ReceiRewardReRoll()
     {
         ShowRerollBtn(false);
         OnReRoll();
-    }    
+    }
 
     public void OnShowListAbilities()
     {
@@ -529,11 +536,11 @@ public class CardPanel : PopupBase
         GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.SelectingAbility);
         canvasGroup.alpha = 1f;
         canvasGroup.interactable = true;
-        if(numberAbilitySelect ==1 && GameDatabase.instance.cheatSO.isSkipSecondAbi)
+        if (numberAbilitySelect == 1 && GameDatabase.instance.cheatSO.isSkipSecondAbi)
         {
             OnClickContinueBtn();
-        }    
-        else if(numberAbilitySelect == 2 && !GameDatabase.instance.cheatSO.isSkipSecondAbi)
+        }
+        else if (numberAbilitySelect == 2 && !GameDatabase.instance.cheatSO.isSkipSecondAbi)
         {
             OnClickContinueBtn();
         }
@@ -542,15 +549,27 @@ public class CardPanel : PopupBase
     {
         canvasGroup.alpha = 0f;
         canvasGroup.interactable = false;
-    }    
+    }
     public void VisualIconAtk(int numberAtkOwned)
     {
-        for(int i=0;i< 4;i++)
+        for (int i = 0; i < 4; i++)
         {
-            if(i <numberAtkOwned)
+            if (i < numberAtkOwned)
             {
                 listIconAtkOwned[i].gameObject.SetActive(true);
-                listIconAtkOwned[i].sprite = Manager.Instance.ShooterAbiOwned[i].imageSprite;
+                AbilityItem abi = Manager.Instance.ShooterAbiOwned[i];
+                listIconAtkOwned[i].sprite = abi.imageSprite;
+                if (Manager.Instance.GetLevelAbility(abi) > 5)
+                {
+                    int id = abi.id;
+                    //var abiCtrl = PlaneController.Instance.abilityShooterControllers.FirstOrDefault(x => x.idAbility == id);
+                    Sprite spriteAbi = Manager.Instance.GetSpriteFinalAbility(abi);
+                    if(spriteAbi != null)
+                    {
+                        listIconAtkOwned[i].sprite = Manager.Instance.GetSpriteFinalAbility(abi);
+                    }
+                }
+
             }
             else
             {
@@ -558,10 +577,10 @@ public class CardPanel : PopupBase
             }
         }
     }
-
+   
     public void VisualIconPassive(int numberPassiveOwned)
     {
-        for(int i=0;i< 4;i++)
+        for (int i = 0; i < 4; i++)
 
         {
             if (i < numberPassiveOwned)
@@ -581,45 +600,45 @@ public class CardPanel : PopupBase
         ShowSelectText(false);
         yield return new WaitForSeconds(GameConst.DELAY_BUTTON_CONTINUE);
         continueBtn.gameObject.SetActive(true);
-    }    
+    }
     public void ShowContinueButton()
     {
         StartCoroutine(CoroutineShowContinueBtn());
-    }    
+    }
     public void HideReroll()
     {
         btnReRoll.gameObject.SetActive(false);
-    }    
+    }
 
     public void ShowRerollBtn(bool isShow)
     {
         btnReRoll.gameObject.SetActive(isShow);
-    }    
+    }
 
     public Vector3 GetPosMoveToAtk(int index)
     {
         return listRectTfAtk[index].position;
-    }    
+    }
     public Vector3 GetPosMoveToPassive(int index)
     {
         return listRectTfPassive[index].position;
     }
 
-    public void SetIconAtk(int index,Sprite icon)
+    public void SetIconAtk(int index, Sprite icon)
     {
         listIconAtkOwned[index].gameObject.SetActive(true);
         listIconAtkOwned[index].sprite = icon;
-    }    
+    }
 
-    public void SetIconPassive(int index,Sprite icon)
+    public void SetIconPassive(int index, Sprite icon)
     {
         listIconPassiveOwned[index].gameObject.SetActive(true);
-        listIconPassiveOwned[index].sprite=icon;
+        listIconPassiveOwned[index].sprite = icon;
     }
 
     internal void ShowAdsImage()
     {
-        for(int i =0;i < cardItems.Count;i++)
+        for (int i = 0; i < cardItems.Count; i++)
         {
             cardItems[i].ShowAdsImage(true);
         }
@@ -628,5 +647,5 @@ public class CardPanel : PopupBase
     public void ShowSelectText(bool isShow)
     {
         selectText.SetActive(isShow);
-    }    
+    }
 }
