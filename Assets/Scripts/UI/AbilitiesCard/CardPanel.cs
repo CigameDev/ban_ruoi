@@ -456,13 +456,10 @@ public class CardPanel : PopupBase
     }
     private void OnClickReRoll()
     {
-        //neu khong co ads thuong luon 
-        //neu co ads xem het ads nhan thuong
-
         GameGlobalManager.ShowRewardAdsProxy("reroll", () =>
         {
             ReceiRewardReRoll();
-        }, null,null);
+        }, null, null);
     }    
 
     private void ReceiRewardReRoll()
@@ -470,7 +467,11 @@ public class CardPanel : PopupBase
         ShowRerollBtn(false);
         OnReRoll();
     }
-
+    private void RewardNoReady()
+    {
+        string content = I2.Loc.LocalizationManager.GetTranslation("HomeUI/RewardAds_NoReady");
+        NotiPanel.instance.SpawnNoti(content);
+    }
     public void OnShowListAbilities()
     {
         var selectedAbilities = Manager.Instance.GetSelectedAbilities();

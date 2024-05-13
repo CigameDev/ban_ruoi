@@ -8,5 +8,6 @@ public class EnergySO : ScriptableObject
     public int maxEnergy;
     public int energyPerPlay;
     public float recoverTimeEnergy;
-    public int amountEnergyPerPurchase;
+    public int energyFromGem;
+    public int energyFromAd;
 }
