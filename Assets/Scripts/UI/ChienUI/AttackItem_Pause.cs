@@ -52,17 +52,19 @@ public class AttackItem_Pause : MonoBehaviour
     {
 
         int numberStar = Manager.Instance.GetLevelAbility(abilityItem);
+        Sprite sprite;
+
         if (numberStar >5)
         {
             ShowStarGroup(false);
             SetBgSupeme();
-            //chuyen sang icon toi thuong o day 
+            sprite = Manager.Instance.GetSpriteFinalAbility(abilityItem);
         }
         else
         {
             ShowStar(numberStar);
+            sprite = abilityItem.imageSprite;
         }
-        Sprite sprite = abilityItem.imageSprite;
         if (sprite != null && icon != null)
         {
             icon.sprite = sprite;
