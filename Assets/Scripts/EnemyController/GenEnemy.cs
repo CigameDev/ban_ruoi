@@ -1035,4 +1035,24 @@ public class GenEnemy : MonoBehaviour
 			listEnemies.RemoveAt(foundIndex);
 		}
 	}
+
+	public int GetEnemiesCountInWave(int waveId)
+    {
+		var count = 0;
+		var waveData = _listWavesInMap.Find(w => w.id == waveId);
+		if(waveData != null)
+        {
+			if (waveData.isTrap)
+            {
+				count = waveData.listTraps[0].numberOfTraps;
+			} else
+            {
+				foreach(PathInWave path in waveData.paths)
+                {
+					count += path.totalEnemy;
+                }
+            }
+        }
+		return count;
+	}
 }
