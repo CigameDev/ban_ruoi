@@ -29,6 +29,7 @@ public class RevivePanel : ViewBase
     {
         base.Awake();
         currency = DataManager.Instance.currency;
+        gemValue = currency.gem;
     }
 
     private void OnEnable()
@@ -88,7 +89,8 @@ public class RevivePanel : ViewBase
         {
             StopCoroutine(_ieCooldown);
         }
-        GameGlobalManager.ShowRewardAdsProxy("revive", () => { ReceiReward(); }, ClickSkipBtn, ClickSkipBtn);
+        //GameGlobalManager.ShowRewardAdsProxy("revive", () => { ReceiReward(); }, RewardNoReady, ClickSkipBtn);
+        GameGlobalManager.ShowRewardAdsProxy("revive", () => { ReceiReward(); }, RewardNoReady, null);
     }
 
     private void ReceiReward()
@@ -100,7 +102,11 @@ public class RevivePanel : ViewBase
 
         HidePopup();
     }
-
+    private void RewardNoReady()
+    {
+        string content = I2.Loc.LocalizationManager.GetTranslation("HomeUI/RewardAds_NoReady");
+        NotiPanel.instance.SpawnNoti(content);
+    }
     private IEnumerator IECoolDown()
     {
         int count = 10;
