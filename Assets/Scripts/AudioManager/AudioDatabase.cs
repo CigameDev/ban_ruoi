@@ -188,7 +188,7 @@ namespace AudioManager
             {
                 if (!string.IsNullOrEmpty(groups[i].groupName))
                 {
-                    pReplaceString += $"public static string {groups[i].groupName} = \"{ groups[i].groupName}\";\n";
+                    pReplaceString += $"public static string {groups[i].groupName.Replace(" ","_").ToUpper()} = \"{ groups[i].groupName}\";\n";
                 }
             }
             string pMusic = "\npublic static class MusicRegion \n{\n $replace \n}\n";
@@ -197,7 +197,7 @@ namespace AudioManager
             {
                 if (!string.IsNullOrEmpty(musics[i].groupName))
                 {
-                    pReplaceMusic += $"public static string {musics[i].groupName} = \"{ musics[i].groupName}\";\n";
+                    pReplaceMusic += $"public static string {musics[i].groupName.Replace(" ", "_").ToUpper()} = \"{ musics[i].groupName}\";\n";
                 }
             }
             pMusic = pMusic.Replace("$replace", pReplaceMusic);

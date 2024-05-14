@@ -3,6 +3,7 @@
 using AppsFlyerSDK;
 using SdkService.Runtime;
 using System.Collections.Generic;
+using Firebase.Messaging;
 
 namespace SdkService.Components.Tracking
 {
@@ -35,7 +36,22 @@ namespace SdkService.Components.Tracking
         {
             AppsFlyer.initSDK(SdkSetting.RuntimeAsset.AppsflyerSetting.DevKey, SdkSetting.RuntimeAsset.AppsflyerSetting.AppId);
             AppsFlyer.startSDK();
+            
+#if UNITY_ANDROID
+        FirebaseMessaging.TokenReceived += OnTokenReceived;
+#endif
             AppsFlyerAdRevenue.start();
+#if !RELEASE
+            AppsFlyer.setIsDebug(true);
+            AppsFlyerAdRevenue.setIsDebug(true); 
+#endif
+        }
+
+        private void OnTokenReceived(object sender, TokenReceivedEventArgs token)
+        {
+#if UNITY_ANDROID
+            AppsFlyer.updateServerUninstallToken(token.Token);
+#endif
         }
 
         public void LogEvent(string eventName, Dictionary<string, string> parameters)

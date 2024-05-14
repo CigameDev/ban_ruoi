@@ -1,10 +1,14 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text;
+using AppsFlyerSDK;
 using MoreMountains.Tools;
 using SdkService.Components.Tracking;
+using SdkService.Runtime;
+using Sirenix.OdinInspector;
 using SpaceShip.Data;
 using SpaceShip.UI;
 using UnityEngine;
@@ -26,6 +30,8 @@ namespace SpaceShip.Tracking
         , MMEventListener<ResultLoseEvent>
         , MMEventListener<WaveClearEvent>
         , MMEventListener<LoadResumeDoneEvent>
+        , MMEventListener<FirstWinMapEvent>
+        , MMEventListener<AdImpressionEvent>
     {
         public struct EVENT_NAME
         {
@@ -46,6 +52,7 @@ namespace SpaceShip.Tracking
 
         public struct EVENT_PARAM
         {
+            public const string ADS_LOCATION = "location";
             public const string MAP = "map";
             public const string MAP_ID = "mapId";
             public const string WAVE = "wave";
@@ -60,7 +67,7 @@ namespace SpaceShip.Tracking
             public const string RESUME_CONTINUE = "continue";
             public const string NAME = "name";
         }
-        
+
         public struct EVENT_PARAM_VALUE
         {
             public const string BTN_BATTLE_PASS = "battlePass";
@@ -80,9 +87,85 @@ namespace SpaceShip.Tracking
         }
 
         public static Game02Tracking Instance;
+
         private void Awake()
         {
             Instance = this;
+            TrackingService.OnBeforeLog += BeforeLogEvent;
+        }
+
+        private void BeforeLogEvent(SdkType sdkType)
+        {
+            if ((sdkType & SdkType.Firebase) > 0)
+            {
+                SetOnlineTimeFireBase();
+            }
+        }
+
+        private void Start()
+        {
+            StartCoroutine(WaitForAppsFlyerReady());
+            StartCoroutine(TrackingOnlineTime());
+        }
+
+        public float periodTrackingOnline = 60f;
+        private float _lastTimeUpdate;
+        private float _totalOnlineTime;
+        private IEnumerator TrackingOnlineTime()
+        {
+            _totalOnlineTime = Convert.ToSingle(PlayerPrefs.GetString("onlineTime", "0")); //read time from previous session
+            _lastTimeUpdate = 0f; //remember this session update time
+            float timeWaitToSend = _totalOnlineTime % periodTrackingOnline;
+            float timeAdd = timeWaitToSend;
+            yield return new WaitForSecondsRealtime(timeAdd);
+            while (true)
+            {
+                SaveOnlineTime();
+                // MyFirebaseManager.SetFirebaseProperty("onlineTime",_lastTime.ToString());
+                yield return new WaitForSecondsRealtime(periodTrackingOnline);
+            }
+        }
+
+        private void OnApplicationPause(bool pauseStatus)
+        {
+            if (pauseStatus)
+            {
+                SaveOnlineTime();
+            }
+        }
+
+        private void SetOnlineTimeFireBase()
+        {
+            var totalTime = _totalOnlineTime + (Time.realtimeSinceStartup - _lastTimeUpdate);
+            // Debug.Log($"Online Time Set Firebase {totalTime}");
+            MyFirebaseManager.SetFirebaseProperty("onlineTime",totalTime.ToString());
+        }
+        private void SaveOnlineTime()
+        {
+            _totalOnlineTime += (Time.realtimeSinceStartup - _lastTimeUpdate); //add time from last update to total online time
+            _lastTimeUpdate = Time.realtimeSinceStartup; //memory time update this session
+            // Debug.Log($"Online Time Save {_totalOnlineTime} / {_lastTimeUpdate}");
+            PlayerPrefs.SetString("onlineTime",_totalOnlineTime.ToString(CultureInfo.InvariantCulture));
+            PlayerPrefs.Save();
+        }
+
+        private IEnumerator WaitForAppsFlyerReady()
+        {
+            yield return new WaitUntil(() => { return AppsFlyer.instance != null;});
+            // yield return new WaitForSecondsRealtime(1f);
+            StartCoroutine(CheckForFirstOpen());
+            MyFirebaseManager.SetFirebaseProperty("appsflyer_id",AppsFlyer.getAppsFlyerId());
+        }
+
+        private IEnumerator CheckForFirstOpen()
+        {
+            if (!PlayerPrefs.HasKey("firstOpen"))
+            {
+                LogEvent_AF("af_first_open");
+                PlayerPrefs.SetInt("firstOpen",0);
+                PlayerPrefs.Save();
+            }
+            yield return null;
         }
 
         private void OnEnable()
@@ -101,6 +184,9 @@ namespace SpaceShip.Tracking
             MMEventManager.AddListener<ResultLoseEvent>(this);
             MMEventManager.AddListener<WaveClearEvent>(this);
             MMEventManager.AddListener<LoadResumeDoneEvent>(this);
+            MMEventManager.AddListener<FirstWinMapEvent>(this);
+            MMEventManager.AddListener<FirstWinMapEvent>(this);
+            MMEventManager.AddListener<AdImpressionEvent>(this);
         }
 
         private void OnDisable()
@@ -119,26 +205,40 @@ namespace SpaceShip.Tracking
             MMEventManager.RemoveListener<ResultLoseEvent>(this);
             MMEventManager.RemoveListener<WaveClearEvent>(this);
             MMEventManager.RemoveListener<LoadResumeDoneEvent>(this);
+            MMEventManager.RemoveListener<FirstWinMapEvent>(this);
+            MMEventManager.RemoveListener<AdImpressionEvent>(this);
         }
 
-        public void LogEvent(string eventName, Dictionary<string, string> dictParam = null)
+        public void LogEvent(string eventName, Dictionary<string, string> dictParam = null,
+            SdkType sdkType = SdkType.Firebase)
         {
-            if (dictParam == null)
-            {
-                Debug.Log($"Event name: {eventName}, Parameters: none");
-            }
-            else
-            {
-                string parameters = string.Join(", ", dictParam.Select(x => x.Key + ": " + x.Value));
-                Debug.Log($"Event name: {eventName}, Parameters: {parameters}");
-            }
+            // if (dictParam == null)
+            // {
+            //     Debug.Log($"Event name: {eventName}, Parameters: none");
+            // }
+            // else
+            // {
+            //     string parameters = string.Join(", ", dictParam.Select(x => x.Key + ": " + x.Value));
+            //     Debug.Log($"Event name: {eventName}, Parameters: {parameters}");
+            // }
 
-            StartCoroutine(IELogEvent(eventName, dictParam));
+            StartCoroutine(IELogEvent(eventName, dictParam, sdkType));
         }
 
-        private IEnumerator IELogEvent(string eventName, Dictionary<string, string> dictParam = null)
+        public void LogEvent_FB(string eventName, Dictionary<string, string> dictParam = null)
         {
-            TrackingService.Instance.LogEvent(eventName,dictParam ?? new Dictionary<string, string>());
+            StartCoroutine(IELogEvent(eventName, dictParam, SdkType.Firebase));
+        }
+
+        public void LogEvent_AF(string eventName, Dictionary<string, string> dictParam = null)
+        {
+            StartCoroutine(IELogEvent(eventName, dictParam, SdkType.AppsFlyer));
+        }
+
+        private IEnumerator IELogEvent(string eventName, Dictionary<string, string> dictParam = null,
+            SdkType sdkType = SdkType.All)
+        {
+            TrackingService.Instance.LogEvent(eventName, dictParam ?? new Dictionary<string, string>(), sdkType);
             yield return null;
         }
 
@@ -317,7 +417,8 @@ namespace SpaceShip.Tracking
             else if (rate <= 0.8f)
             {
                 return 4;
-            }else if (Math.Abs(rate - 1f) < Mathf.Epsilon)
+            }
+            else if (Math.Abs(rate - 1f) < Mathf.Epsilon)
             {
                 return 6;
             }
@@ -347,7 +448,7 @@ namespace SpaceShip.Tracking
         {
             return Manager.Instance?.saveData?.mapId.ToString() ?? "";
         }
-        
+
         private string GetCurrentMap()
         {
             if (DataManager.Instance != null)
@@ -373,6 +474,7 @@ namespace SpaceShip.Tracking
                 { EVENT_PARAM.HP_RATE, GetCurrentHpRate().ToString() },
                 { EVENT_PARAM.MAP_ID, GetCurrentMapID() },
             });
+            LogEvent_AF("af_complete_map_"+GetCurrentMap());
         }
 
         public void OnMMEvent(ResultLoseEvent eventType)
@@ -432,6 +534,8 @@ namespace SpaceShip.Tracking
                 { EVENT_PARAM.TIME, GetTimeForLog(eventType.time) },
                 { EVENT_PARAM.MAP_ID, GetCurrentMapID() },
             });
+            
+            LogEvent_AF($"af_complete_wave_{GetCurrentMap()}_{eventType.wave}");
         }
 
         private string GetTimeForLog(float time)
@@ -457,12 +561,86 @@ namespace SpaceShip.Tracking
             {
                 return "4";
             }
-
         }
 
         public void OnMMEvent(LoadResumeDoneEvent eventType)
         {
             _resumingData = false;
         }
+
+        public void OnMMEvent(FirstWinMapEvent eventType)
+        {
+            MyFirebaseManager.SetFirebaseProperty("max_stage",eventType.map.ToString());
+        }
+
+        private int _totalAdsViewSuccess = -1;
+
+        public int TotalAdsView
+        {
+            get
+            {
+                if (_totalAdsViewSuccess == -1)
+                {
+                    _totalAdsViewSuccess = PlayerPrefs.GetInt("totalAdsView", 0);
+                }
+                return _totalAdsViewSuccess;
+            }
+            set
+            {
+                _totalAdsViewSuccess = value;
+            }
+        }
+        private string _totalAdsRevenue = string.Empty;
+
+        public string TotalAdsRevenue
+        {
+            get
+            {
+                if (string.Empty.Equals(_totalAdsRevenue))
+                {
+                    _totalAdsRevenue = PlayerPrefs.GetString("totalAdsRevenue", "0");
+                }
+                return _totalAdsRevenue;
+            }
+            set
+            {
+                _totalAdsRevenue = value;
+            }
+        }
+        public void OnMMEvent(AdImpressionEvent eventType)
+        {
+            var info = eventType.adInfo;
+            TotalAdsView++;
+            double totalRevenue = info.Revenue + Convert.ToDouble(TotalAdsRevenue);
+            TotalAdsRevenue = totalRevenue.ToString(CultureInfo.InvariantCulture);
+            PlayerPrefs.SetInt("totalAdsView", TotalAdsView);
+            PlayerPrefs.SetString("totalAdsRevenue", TotalAdsRevenue);
+            PlayerPrefs.Save();
+            // Debug.Log($"Revenue {TotalAdsRevenue}");
+            MyFirebaseManager.SetFirebaseProperty("totalAdsView",TotalAdsView.ToString());
+            MyFirebaseManager.SetFirebaseProperty("totalAdsRevenue",TotalAdsRevenue);
+            
+            #if HAS_APPSFLYER_SDK
+            //send appflyer
+            Dictionary<string, string> dictionary = new Dictionary<string, string>() {
+                {AppsFlyerParameter.AF_ADPLATFORM, eventType.platform },
+                {AppsFlyerParameter.AF_ADSOURCE, info.NetworkName },
+                {AppsFlyerParameter.AF_ADUNIT_NAME, info.AdUnitIdentifier },
+                {AppsFlyerParameter.AF_ADFORMAT, info.AdFormat },
+                {AppsFlyerParameter.AF_VALUE, info.Revenue.ToString(CultureInfo.InvariantCulture) },
+                {AppsFlyerParameter.AF_CURRENCY, "USD" },
+                { EVENT_PARAM.ADS_LOCATION, GameGlobalManager.RewardAdsPos },
+                { EVENT_PARAM.MAP, GetCurrentMap() },
+                { EVENT_PARAM.WAVE, GetCurrentWave() },
+                
+            };
+            LogEvent(
+                    "af_ad_complete",
+                    dictionary,
+                    SdkType.AppsFlyer
+                );
+            #endif
+        }
+
     }
 }

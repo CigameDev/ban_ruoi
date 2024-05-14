@@ -8,7 +8,7 @@ namespace SpaceShip.Utils
 	public class ParticleController : MonoBehaviour
 	{
 		public ParticleSystem particleSystem;
-
+		public float lifeTime;
 
 		private float _timeAnimate;
 		public void SetDurationAnimate(float time)
@@ -41,6 +41,24 @@ namespace SpaceShip.Utils
 			}
         
 			mainModule.startSpeed = startSpeed;
+		}
+
+		public void UpdateLifeTime()
+		{
+			var mainPs = GetComponent<ParticleSystem>();
+			var rateChange = lifeTime / mainPs.main.startLifetime.constant;
+			// Get all child Particle Systems
+			ParticleSystem[] particleSystems = GetComponentsInChildren<ParticleSystem>();
+
+			// Iterate through each Particle System
+			foreach (var system in particleSystems)
+			{
+				// Get the main module of the Particle System
+				ParticleSystem.MainModule main = system.main;
+
+				// Update its lifetime value
+				main.startLifetime = main.startLifetime.constant * rateChange ;
+			}
 		}
 	}
 	

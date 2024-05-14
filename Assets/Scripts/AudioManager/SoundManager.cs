@@ -845,9 +845,12 @@ namespace AudioManager
             SceneManager.sceneLoaded += SceneManagerOnsceneLoaded;
             // setvibration = 1
 
-            sfxOn = PlayerPrefs.GetInt("Sound", 1) == 1 ? true : false;
-            musicOn = PlayerPrefs.GetInt("Music", 1) == 1 ? true : false;
-            vibaration = PlayerPrefs.GetInt("Vibration", 1) == 1 ? true : false;
+            // sfxOn = PlayerPrefs.GetInt("Sound", 1) == 1 ? true : false;
+            // musicOn = PlayerPrefs.GetInt("Music", 1) == 1 ? true : false;
+            // vibaration = PlayerPrefs.GetInt("Vibration", 1) == 1 ? true : false;
+            sfxOn = DataPlayer.alldata.hasSoundEffect;
+            musicOn = DataPlayer.alldata.hasMusic;
+            vibaration = DataPlayer.alldata.hasVibration;
         }
 
         private void OnDestroy()

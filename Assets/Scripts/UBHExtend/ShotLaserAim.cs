@@ -116,14 +116,15 @@ public class ShotLaserAim : UbhLinearShot, ILaserConfig
         {
 			base.Shot(); // shot bullet
         }
-		countShot++;
+		/*countShot++;
 		if (_repeat > 0 && countShot == _repeat)
 		{
+			Debug.Log($"Reset Laser {countShot}");
 			base.ShotCtrl.StopShotRoutine();
 			aimingLine.SetActive(false);
 			base.TriggerCallback();
 			return;
-		}
+		}*/
 	}
 
 	private IEnumerator ShotLaserCoroutine()
