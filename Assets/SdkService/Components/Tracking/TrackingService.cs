@@ -3,6 +3,7 @@ using System.Collections;
 using SdkService.Runtime;
 using System.Collections.Generic;
 using System.Globalization;
+using SpaceShip.Tracking;
 using UnityEngine;
 using Logger = SdkService.Components.Log.Logger;
 
@@ -108,8 +109,12 @@ namespace SdkService.Components.Tracking
 
             var dictionary = new Dictionary<string, string>
             {
-                {FirebaseParameter.PLACEMENT, placement }
+                {FirebaseParameter.PLACEMENT, placement },
             };
+            if (Game02Tracking.Instance != null)
+            {
+                Game02Tracking.Instance.CollectDataMap(dictionary);
+            }
             if (!string.IsNullOrEmpty(errorMsg))
             {
                 dictionary.Add(FirebaseParameter.ERRORMSG, errorMsg);
