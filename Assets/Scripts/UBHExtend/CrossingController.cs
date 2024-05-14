@@ -40,6 +40,7 @@ public class CrossingController : AtkParternController
             }
         }
         bulletSlotLinear._ShotList[0]._AfterDelay = settings.fireRateCrossing;
+        UpdateLevel(7);
     }
 
     // Update is called once per frame
@@ -64,6 +65,7 @@ public class CrossingController : AtkParternController
         homingShots[5].SetCurveOffset(settings.offsetCurveLv7);
 
         var linearShot = bulletSlotLinear._ShotList[0]._ShotObj.GetComponent<UbhLinearShot>();
+        level = 7;
         switch (level)
         {
             case 1:
