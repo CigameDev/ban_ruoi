@@ -33,7 +33,6 @@ public class DamageCollider : MonoBehaviour, IBulletTarget, IArea
 
     private void OnEnable()
     {
-        _memoryDamage.Clear();
     }
 
     private void OnDisable()
@@ -55,7 +54,6 @@ public class DamageCollider : MonoBehaviour, IBulletTarget, IArea
         OnTriggerEnter2D(c);
     }
 
-    private Dictionary<Collider2D, float> _memoryDamage = new();
     protected void OnTriggerEnter2D(Collider2D c)
     {
         if (_ignoreContact)
@@ -103,27 +101,12 @@ public class DamageCollider : MonoBehaviour, IBulletTarget, IArea
         if (otherOwner == null || otherOwner.alignmentProvider == targetAlignmetnProvider) return;
         if (!otherOwner.alignmentProvider.CanHarm(targetAlignmetnProvider)) return;
 
-        
-        if (_memoryDamage.Keys.Contains(c))
-        {
-            Debug.Log($"Same Collider Deal Damage {(Time.time - _memoryDamage[c])}");
-            if (Time.time - _memoryDamage[c] <= 0.1f)
-            {
-                return;
-            }
-
-            _memoryDamage[c] = Time.time;
-        }
-        else
-        {
-            _memoryDamage.Add(c,Time.time);
-        }
 
         _bulletDealDamage?.HitTargetBefore(this);
         
 
         var damageResult = DamageCalculator.DamageCalculation(otherOwner, charStats);
-        Debug.Log($"damage deal is {damageResult.damageAmount} {c.gameObject.name} {((MonoBehaviour)_bulletDealDamage).GetInstanceID()} To {gameObject.name}");
+        // Debug.Log($"damage deal is {damageResult.damageAmount} {c.gameObject.name} {((MonoBehaviour)_bulletDealDamage).GetInstanceID()} To {gameObject.name}");
         if (c.tag.Equals("Blast") || c.tag.Equals("Orbit"))
         {
             var baseWeaponEffect = (BaseWeaponEffect)c.gameObject.GetComponent(typeof(BaseWeaponEffect));
