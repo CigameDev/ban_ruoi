@@ -7,7 +7,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class BuyEnergyPanel : MonoBehaviour
+public class BuyEnergyPanel : PopupBase
 {
     [SerializeField] Button gemBtn, adsBtn, closeBtn;
     [SerializeField] TextMeshProUGUI energyText, coolDownToFull;
@@ -21,7 +21,7 @@ public class BuyEnergyPanel : MonoBehaviour
     private int energyFromAd = 5;
     private float timeReset;
 
-    private void Awake()
+    protected override void Awake()
     {
         currency = DataManager.Instance.currency;
         remainGem = currency.remainGemEnergy;
@@ -107,7 +107,8 @@ public class BuyEnergyPanel : MonoBehaviour
     }
     private void ClickCloseBtn()
     {
-        this.gameObject.SetActive(false);
+        //this.gameObject.SetActive(false);
+        Close();
     }
 
     public void SetTextEnergy()

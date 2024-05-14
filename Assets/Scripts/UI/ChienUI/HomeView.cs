@@ -26,6 +26,7 @@ public class HomeView : MonoBehaviour
     [SerializeField] TextMeshProUGUI timeCoolDown;
     [SerializeField] TextMeshProUGUI chapterName, levelText;
     [SerializeField] TextMeshProUGUI goldText, gemText, energyText;
+    [SerializeField] TextMeshProUGUI wavesCompletedText;
     [SerializeField] Button settingBtn;
     [SerializeField] Button packCardBtn, growthPackBtn, dailyPackBtn, missionPackBtn, dailyRewardBtn, bagBtn, eventBtn;
     [SerializeField] Button showMapBtn, chapterRewardBtn, idleRewardBtn, playBtn;
@@ -40,8 +41,10 @@ public class HomeView : MonoBehaviour
     [SerializeField] Sprite selectSprite, defaultSprite;
     [SerializeField] Button shopBtn, inventoryBtn, battleBtn, specialModeBtn, talentTreeBtn;
     [SerializeField] SkeletonGraphic skeMap;
-    [SerializeField] GameObject settingPanel, energyPanel;
+    [SerializeField] GameObject energyPanel;
+    [SerializeField] PopupBase settingPopup,energyPopup;
     [SerializeField] RectTransform rectFlyEnergy;
+    List<MapData> listMapData = new List<MapData>();
 
     public EnergySO energySO;
 
@@ -77,6 +80,8 @@ public class HomeView : MonoBehaviour
         dataSaveMap = DataManager.Instance.map;
 
         allMap = MapManager.Instance.NumberMap;
+        listMapData = MapManager.Instance.GetMaps().maps;
+
         if (GameDatabase.Instance.cheatSO.isOpenAllMap)
         {
             mapUnlocked = allMap + 1;
@@ -144,6 +149,8 @@ public class HomeView : MonoBehaviour
         ChangeSkeletonData(listSkeDataMap.GetSkeDataIndex(this.currentMap - 1));
 
         SetMapPlay(currentMap);
+        SetWaveCompletedText(currentMap);
+
 
         SetGoldText();
         SetGemText();
@@ -486,11 +493,11 @@ public class HomeView : MonoBehaviour
     }    
     private void OnClickSetting()
     {
-        settingPanel.SetActive(true);
+        settingPopup.Open();
     }
     private void OnClickEnergyBtn()
     {
-        energyPanel.SetActive(true);
+        energyPopup.Open();
     }
     public void SetCurrentMap(int currentMap)
     {
@@ -588,4 +595,18 @@ public class HomeView : MonoBehaviour
         if (x <= 0) return 0;
         return x;
     }
+
+    public void SetWaveCompletedText(int map)
+    {
+        int wavesCount = listMapData[map -1].waveIds.Count;
+        string content = I2.Loc.LocalizationManager.GetTranslation("HomeUI/Home_Wave_Completed");
+        if ( map < dataSaveMap.mapUnlocked)
+        {
+            wavesCompletedText.text = $"{content} {wavesCount}/{wavesCount}";
+        }    
+        else if(map == dataSaveMap.mapUnlocked)
+        {
+            wavesCompletedText.text = $"{content} {dataSaveMap.wavePassed}/{wavesCount}";
+        }
+    }    
 }

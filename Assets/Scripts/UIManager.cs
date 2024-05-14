@@ -12,6 +12,8 @@ using UnityEngine.Events;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using TMPro;
+using AudioManager;
+using SpaceShip.Audio;
 
 public class UIManager : MonoBehaviour
 {
@@ -366,12 +368,16 @@ public class UIManager : MonoBehaviour
         string des = I2.Loc.LocalizationManager.GetTranslation("DropItem/Missile");
 
         dropMissile.Spawn(player.transform.position + Vector3.up * 1.5f, des);
-	}	
-	public void SpawnDropPowerUp()
+        SoundManager.FastPlaySound(AudioConstant.ROCKETCOLLECT_SFX);
+
+    }
+    public void SpawnDropPowerUp()
 	{
         string des = I2.Loc.LocalizationManager.GetTranslation("DropItem/PowerUp");
 
         dropPowerUp.Spawn(player.transform.position + Vector3.up * 1.5f, des);
+		SoundManager.FastPlaySound(AudioConstant.POWERUP_SFX);
+
     }	
 	public void SpawnDropRecover()
 	{
@@ -386,6 +392,7 @@ public class UIManager : MonoBehaviour
             levelUpText.Spawn(player.transform.position + Vector3.up * 1.5f, text);
 
         }
+		SoundManager.FastPlaySound(AudioConstant.LEVELUP_SFX);
 
     }
 }

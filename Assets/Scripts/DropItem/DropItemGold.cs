@@ -1,4 +1,6 @@
+using AudioManager;
 using MoreMountains.Tools;
+using SpaceShip.Audio;
 using SpaceShip.Core;
 using System.Collections;
 using System.Collections.Generic;
@@ -12,6 +14,7 @@ public class DropItemGold : MonoBehaviour, IDropItemBehaviour
         {
             coinValue = dropItem.dropItemConfig.basisAmount
         });
+        SoundManager.FastPlaySound(AudioConstant.GOLDCOLLECT_SFX);
     }
 }
 

@@ -3964,6 +3964,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 5807828444821286779}
     - target: {fileID: 4317799299403179836, guid: b5d5b16985d7c9c499c6069114a314a9, type: 3}
+      propertyPath: energyPopup
+      value: 
+      objectReference: {fileID: 1829701180880408667}
+    - target: {fileID: 4317799299403179836, guid: b5d5b16985d7c9c499c6069114a314a9, type: 3}
       propertyPath: energyButton
       value: 
       objectReference: {fileID: 7634700502574830193}
@@ -3975,6 +3979,10 @@ PrefabInstance:
       propertyPath: settingPanel
       value: 
       objectReference: {fileID: 1345179168}
+    - target: {fileID: 4317799299403179836, guid: b5d5b16985d7c9c499c6069114a314a9, type: 3}
+      propertyPath: settingPopup
+      value: 
+      objectReference: {fileID: 5807828445334494108}
     - target: {fileID: 4317799299403179836, guid: b5d5b16985d7c9c499c6069114a314a9, type: 3}
       propertyPath: timeCoolDown
       value: 
@@ -4325,6 +4333,17 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 77a03be8283c1e64ba595e89fda72226, type: 3}
+--- !u!114 &1829701180880408667 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5331675595552472870, guid: 77a03be8283c1e64ba595e89fda72226, type: 3}
+  m_PrefabInstance: {fileID: 1829701180880408666}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5807828444821286779}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9b85fddabc8c2140af35c692e220a55, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &1989707603716680877
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4575,6 +4594,8 @@ GameObject:
   - component: {fileID: 6876240606399826946}
   - component: {fileID: 2041685415809585510}
   - component: {fileID: 6328628957678819959}
+  - component: {fileID: 6876240606399826948}
+  - component: {fileID: 6876240606399826947}
   m_Layer: 5
   m_Name: GemGroup
   m_TagString: Untagged
@@ -5395,12 +5416,27 @@ PrefabInstance:
       propertyPath: m_Name
       value: SettingPanel
       objectReference: {fileID: 0}
+    - target: {fileID: 5807828446679635387, guid: 6ac19f2d9033a3e479e7b5e4cc38c8f9, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5807828446721496041, guid: 6ac19f2d9033a3e479e7b5e4cc38c8f9, type: 3}
       propertyPath: mLocalizeTarget
       value: 
       objectReference: {fileID: 658893922}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6ac19f2d9033a3e479e7b5e4cc38c8f9, type: 3}
+--- !u!114 &5807828445334494108 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7264860775305008461, guid: 6ac19f2d9033a3e479e7b5e4cc38c8f9, type: 3}
+  m_PrefabInstance: {fileID: 5807828445334494107}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1345179168}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a7577c371a467bc4f993c809f8c245ec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!224 &6255296878817530620
 RectTransform:
   m_ObjectHideFlags: 0
@@ -5618,6 +5654,67 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 224, y: 52}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &6876240606399826947
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2910186257644600770}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4242bae39022644695c9575f1e7a549, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Type: 5
+  ClickEvent:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &6876240606399826948
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2910186257644600770}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 266537010df2f7d42a0c51583f328c0e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Navigation:
+    m_Mode: 3
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 6328628957678819959}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls: []
+  betterTransitions: []
 --- !u!224 &6906020257718717579
 RectTransform:
   m_ObjectHideFlags: 0
@@ -6022,6 +6119,8 @@ GameObject:
   - component: {fileID: 982527581965920210}
   - component: {fileID: 2618156287300792784}
   - component: {fileID: 8450641683239489033}
+  - component: {fileID: 8992965004378316178}
+  - component: {fileID: 8992965004378316177}
   m_Layer: 5
   m_Name: GoldGroup
   m_TagString: Untagged
@@ -6029,6 +6128,67 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &8992965004378316177
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8992965004378316176}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4242bae39022644695c9575f1e7a549, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Type: 5
+  ClickEvent:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &8992965004378316178
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8992965004378316176}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 266537010df2f7d42a0c51583f328c0e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Navigation:
+    m_Mode: 3
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 8450641683239489033}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls: []
+  betterTransitions: []
 --- !u!1001 &9105767849086832944
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6192,6 +6352,10 @@ PrefabInstance:
       propertyPath: homeView
       value: 
       objectReference: {fileID: 2570214792854213360}
+    - target: {fileID: 6770338651322827541, guid: bfabc8afb41689741b878c1afd7c8129, type: 3}
+      propertyPath: isSoundFx
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6770338651322827542, guid: bfabc8afb41689741b878c1afd7c8129, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5

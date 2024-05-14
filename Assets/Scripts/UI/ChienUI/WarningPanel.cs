@@ -1,3 +1,5 @@
+using AudioManager;
+using SpaceShip.Audio;
 using Spine.Unity;
 using System.Collections;
 using System.Collections.Generic;
@@ -20,6 +22,8 @@ public class WarningPanel : MonoBehaviour
         float duration = animation.Duration;
         UIManager.Instance.ShakeScreen(0.02f, duration);
         Invoke(nameof(HideWarning), duration);
+
+        SoundManager.FastPlaySound(AudioConstant.WARNINGBOSS_SFX);
     }
 
     private void HideWarning()

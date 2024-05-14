@@ -6,7 +6,7 @@ using ScriptableObjectArchitecture;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class SettingPanel : MonoBehaviour
+public class SettingPanel : PopupBase
 {
     public BoolVariable musicVar;
     public BoolVariable sfxVar;
@@ -23,7 +23,7 @@ public class SettingPanel : MonoBehaviour
 
     CanvasGroup controlDirectCanvasGroup;
     CanvasGroup controlTouchCanvasGroup;
-    private void Awake()
+    protected override void Awake()
     {
         isMusic = DataPlayer.alldata.hasMusic;
         isSoundEffect = DataPlayer.alldata.hasSoundEffect;
@@ -60,7 +60,8 @@ public class SettingPanel : MonoBehaviour
     }
     private void OnClickCloseBtn()
     {
-        this.gameObject.SetActive(false);
+        //this.gameObject.SetActive(false);
+        Close();
     }
 
     private void OnClickLanguageBtn()
