@@ -223,7 +223,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
             DataManager.Instance.SaveData();
             MMEventManager.TriggerEvent(new FirstWinMapEvent()
             {
-                map = mapCurrent
+                map = DataManager.Instance.map.GetBestMap()
             });
 
         }

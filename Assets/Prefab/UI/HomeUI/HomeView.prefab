@@ -3108,8 +3108,9 @@ GameObject:
   - component: {fileID: 4317799299309423096}
   - component: {fileID: 4317799299309422597}
   - component: {fileID: 4317799299309422598}
-  - component: {fileID: 4317799299309422599}
+  - component: {fileID: 4464673888991686957}
   - component: {fileID: 4317799299309422596}
+  - component: {fileID: 4626019968909511961}
   m_Layer: 5
   m_Name: SpecialModeBtn
   m_TagString: Untagged
@@ -3175,7 +3176,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &4317799299309422599
+--- !u!114 &4464673888991686957
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -3184,7 +3185,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 4317799299309423097}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 266537010df2f7d42a0c51583f328c0e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
@@ -3219,6 +3220,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+  betterTransitions: []
 --- !u!114 &4317799299309422596
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3235,6 +3237,23 @@ MonoBehaviour:
   ClickEvent:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &4626019968909511961
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4317799299309423097}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e719f88df5132f4c97f5fe77455a7cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cooldown: 1
+  eventName: PRESS_HOME_BTN
+  trackingParams:
+  - paramName: name
+    paramValue: specialMode
 --- !u!1 &4317799299347055615
 GameObject:
   m_ObjectHideFlags: 0
@@ -3248,6 +3267,7 @@ GameObject:
   - component: {fileID: 4317799299347055612}
   - component: {fileID: 5826951857465781014}
   - component: {fileID: 4317799299347055610}
+  - component: {fileID: 7836571169493886397}
   m_Layer: 5
   m_Name: ChapterRewardBtn
   m_TagString: Untagged
@@ -3377,6 +3397,23 @@ MonoBehaviour:
   ClickEvent:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &7836571169493886397
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4317799299347055615}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e719f88df5132f4c97f5fe77455a7cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cooldown: 1
+  eventName: PRESS_HOME_BTN
+  trackingParams:
+  - paramName: name
+    paramValue: chapterReward
 --- !u!1 &4317799299403179824
 GameObject:
   m_ObjectHideFlags: 0
@@ -3493,6 +3530,7 @@ MonoBehaviour:
   idleRewardBtn: {fileID: 1221059730125569995}
   playBtn: {fileID: 3840672094726851513}
   battlePassBtn: {fileID: 3854635938209440835}
+  energyButton: {fileID: 0}
   fillImageLevel: {fileID: 3833039182947668274}
   eventCommandShowBlockInput: {fileID: 11400000, guid: e608723b4c063f34c9b54e84931edd71, type: 2}
   listSkeDataMap: {fileID: 11400000, guid: ef68e79c7cc351e40acd2fa93c0e92fd, type: 2}
@@ -3507,6 +3545,7 @@ MonoBehaviour:
   talentTreeBtn: {fileID: 0}
   skeMap: {fileID: 8936656788210101149}
   settingPanel: {fileID: 0}
+  energyPanel: {fileID: 0}
   rectFlyEnergy: {fileID: 1119318466381886425}
   energySO: {fileID: 11400000, guid: c384bf3121696f141b7d3cd88cc0a823, type: 2}
   goldAmount: 0
@@ -3570,6 +3609,7 @@ GameObject:
   - component: {fileID: 4317799299437407659}
   - component: {fileID: 6388889541450809856}
   - component: {fileID: 4317799299437407657}
+  - component: {fileID: 5497937745970197889}
   m_Layer: 5
   m_Name: MissionBtn
   m_TagString: Untagged
@@ -3697,6 +3737,23 @@ MonoBehaviour:
   ClickEvent:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &5497937745970197889
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4317799299437407662}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e719f88df5132f4c97f5fe77455a7cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cooldown: 1
+  eventName: PRESS_HOME_BTN
+  trackingParams:
+  - paramName: name
+    paramValue: mission
 --- !u!1 &4317799299580788057
 GameObject:
   m_ObjectHideFlags: 0
@@ -4045,6 +4102,7 @@ GameObject:
   - component: {fileID: 4317799299700745890}
   - component: {fileID: 1931337887291588585}
   - component: {fileID: 4317799299700745888}
+  - component: {fileID: 3978176975922886372}
   m_Layer: 5
   m_Name: EventBtn
   m_TagString: Untagged
@@ -4172,6 +4230,23 @@ MonoBehaviour:
   ClickEvent:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &3978176975922886372
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4317799299700745893}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e719f88df5132f4c97f5fe77455a7cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cooldown: 1
+  eventName: PRESS_HOME_BTN
+  trackingParams:
+  - paramName: name
+    paramValue: event
 --- !u!1 &4317799299712428927
 GameObject:
   m_ObjectHideFlags: 0
@@ -4233,6 +4308,7 @@ GameObject:
   - component: {fileID: 4317799299765515221}
   - component: {fileID: 5462444175983404320}
   - component: {fileID: 4317799299765515219}
+  - component: {fileID: 8546877295700086956}
   m_Layer: 5
   m_Name: DailyPackBtn
   m_TagString: Untagged
@@ -4360,6 +4436,23 @@ MonoBehaviour:
   ClickEvent:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &8546877295700086956
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4317799299765515208}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e719f88df5132f4c97f5fe77455a7cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cooldown: 1
+  eventName: PRESS_HOME_BTN
+  trackingParams:
+  - paramName: name
+    paramValue: dailyPack
 --- !u!1 &4317799299795605109
 GameObject:
   m_ObjectHideFlags: 1
@@ -4971,6 +5064,7 @@ GameObject:
   - component: {fileID: 4317799300010681584}
   - component: {fileID: 7675836325757077473}
   - component: {fileID: 4317799300010681598}
+  - component: {fileID: 3839598153404953717}
   m_Layer: 5
   m_Name: DailyRewardBtn
   m_TagString: Untagged
@@ -5098,6 +5192,23 @@ MonoBehaviour:
   ClickEvent:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &3839598153404953717
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4317799300010681587}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e719f88df5132f4c97f5fe77455a7cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cooldown: 1
+  eventName: PRESS_HOME_BTN
+  trackingParams:
+  - paramName: name
+    paramValue: dailyReward
 --- !u!1 &4317799300060853136
 GameObject:
   m_ObjectHideFlags: 0
@@ -5185,8 +5296,9 @@ GameObject:
   - component: {fileID: 4317799300134131247}
   - component: {fileID: 4317799300134131244}
   - component: {fileID: 4317799300134131245}
-  - component: {fileID: 4317799300134131246}
+  - component: {fileID: 5167551955844996947}
   - component: {fileID: 4317799300134131243}
+  - component: {fileID: 6501446049212426401}
   m_Layer: 5
   m_Name: ShopBtn
   m_TagString: Untagged
@@ -5252,7 +5364,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &4317799300134131246
+--- !u!114 &5167551955844996947
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -5261,7 +5373,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 4317799300134131232}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 266537010df2f7d42a0c51583f328c0e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
@@ -5296,6 +5408,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+  betterTransitions: []
 --- !u!114 &4317799300134131243
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5312,6 +5425,23 @@ MonoBehaviour:
   ClickEvent:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &6501446049212426401
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4317799300134131232}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e719f88df5132f4c97f5fe77455a7cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cooldown: 1
+  eventName: PRESS_HOME_BTN
+  trackingParams:
+  - paramName: name
+    paramValue: shop
 --- !u!1 &4317799300149270480
 GameObject:
   m_ObjectHideFlags: 0
@@ -5416,6 +5546,7 @@ GameObject:
   - component: {fileID: 4317799300191020534}
   - component: {fileID: 6525041844815268128}
   - component: {fileID: 4317799300191020532}
+  - component: {fileID: 8203336668961013700}
   m_Layer: 5
   m_Name: PackCardBtn
   m_TagString: Untagged
@@ -5543,6 +5674,23 @@ MonoBehaviour:
   ClickEvent:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &8203336668961013700
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4317799300191020521}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e719f88df5132f4c97f5fe77455a7cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cooldown: 1
+  eventName: PRESS_HOME_BTN
+  trackingParams:
+  - paramName: name
+    paramValue: monthlyCard
 --- !u!1 &4317799300192871914
 GameObject:
   m_ObjectHideFlags: 0
@@ -5679,6 +5827,7 @@ GameObject:
   - component: {fileID: 4317799300308817224}
   - component: {fileID: 1221059730125569995}
   - component: {fileID: 4317799300308817238}
+  - component: {fileID: 8584207752535804129}
   m_Layer: 5
   m_Name: IdleRewardBtn
   m_TagString: Untagged
@@ -5808,6 +5957,23 @@ MonoBehaviour:
   ClickEvent:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &8584207752535804129
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4317799300308817227}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e719f88df5132f4c97f5fe77455a7cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cooldown: 1
+  eventName: PRESS_HOME_BTN
+  trackingParams:
+  - paramName: name
+    paramValue: idleReward
 --- !u!1 &4317799300315360897
 GameObject:
   m_ObjectHideFlags: 0
@@ -5994,7 +6160,7 @@ GameObject:
   - component: {fileID: 4317799300338176372}
   - component: {fileID: 4317799300338176369}
   - component: {fileID: 4317799300338176370}
-  - component: {fileID: 4317799300338176371}
+  - component: {fileID: 2433289385925947119}
   - component: {fileID: 4317799300338176368}
   m_Layer: 5
   m_Name: BattleBtn
@@ -6061,7 +6227,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &4317799300338176371
+--- !u!114 &2433289385925947119
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -6070,7 +6236,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 4317799300338176373}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 266537010df2f7d42a0c51583f328c0e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
@@ -6105,6 +6271,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+  betterTransitions: []
 --- !u!114 &4317799300338176368
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6132,8 +6299,9 @@ GameObject:
   - component: {fileID: 4317799300460970617}
   - component: {fileID: 4317799300460970630}
   - component: {fileID: 4317799300460970631}
-  - component: {fileID: 4317799300460970616}
+  - component: {fileID: 2139715224272836439}
   - component: {fileID: 4317799300460970629}
+  - component: {fileID: 7803270340988516951}
   m_Layer: 5
   m_Name: TalentTreeBtn
   m_TagString: Untagged
@@ -6199,7 +6367,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &4317799300460970616
+--- !u!114 &2139715224272836439
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -6208,7 +6376,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 4317799300460970618}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 266537010df2f7d42a0c51583f328c0e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
@@ -6243,6 +6411,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+  betterTransitions: []
 --- !u!114 &4317799300460970629
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6259,6 +6428,23 @@ MonoBehaviour:
   ClickEvent:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &7803270340988516951
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4317799300460970618}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e719f88df5132f4c97f5fe77455a7cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cooldown: 1
+  eventName: PRESS_HOME_BTN
+  trackingParams:
+  - paramName: name
+    paramValue: talentTree
 --- !u!1 &4317799300495799098
 GameObject:
   m_ObjectHideFlags: 0
@@ -6270,8 +6456,9 @@ GameObject:
   - component: {fileID: 4317799300495799097}
   - component: {fileID: 4317799300495799110}
   - component: {fileID: 4317799300495799111}
-  - component: {fileID: 4317799300495799096}
+  - component: {fileID: 2024541495518985145}
   - component: {fileID: 4317799300495799109}
+  - component: {fileID: 7051992422079858017}
   m_Layer: 5
   m_Name: InventoryBtn
   m_TagString: Untagged
@@ -6337,7 +6524,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &4317799300495799096
+--- !u!114 &2024541495518985145
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -6346,7 +6533,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 4317799300495799098}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 266537010df2f7d42a0c51583f328c0e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
@@ -6381,6 +6568,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+  betterTransitions: []
 --- !u!114 &4317799300495799109
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6397,6 +6585,23 @@ MonoBehaviour:
   ClickEvent:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &7051992422079858017
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4317799300495799098}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e719f88df5132f4c97f5fe77455a7cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cooldown: 1
+  eventName: PRESS_HOME_BTN
+  trackingParams:
+  - paramName: name
+    paramValue: equipment
 --- !u!1 &4317799300515314506
 GameObject:
   m_ObjectHideFlags: 0
@@ -6677,6 +6882,7 @@ GameObject:
   - component: {fileID: 4317799300546157794}
   - component: {fileID: 3757238749963200438}
   - component: {fileID: 4317799300546157792}
+  - component: {fileID: 7893509538987812589}
   m_Layer: 5
   m_Name: BagBtn
   m_TagString: Untagged
@@ -6804,6 +7010,23 @@ MonoBehaviour:
   ClickEvent:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &7893509538987812589
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4317799300546157797}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e719f88df5132f4c97f5fe77455a7cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cooldown: 1
+  eventName: PRESS_HOME_BTN
+  trackingParams:
+  - paramName: name
+    paramValue: bag
 --- !u!1 &4317799300617809988
 GameObject:
   m_ObjectHideFlags: 0
@@ -7440,6 +7663,7 @@ GameObject:
   - component: {fileID: 4317799300713203349}
   - component: {fileID: 4317799300713203350}
   - component: {fileID: 3854635938209440835}
+  - component: {fileID: 8024476011271604492}
   m_Layer: 5
   m_Name: BattlePassBtn
   m_TagString: Untagged
@@ -7553,6 +7777,23 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   betterTransitions: []
+--- !u!114 &8024476011271604492
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4317799300713203336}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e719f88df5132f4c97f5fe77455a7cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cooldown: 1
+  eventName: PRESS_HOME_BTN
+  trackingParams:
+  - paramName: name
+    paramValue: battlePass
 --- !u!1 &4317799300728203486
 GameObject:
   m_ObjectHideFlags: 0
@@ -8072,6 +8313,7 @@ GameObject:
   - component: {fileID: 4317799300959316129}
   - component: {fileID: 5503384972836824730}
   - component: {fileID: 4317799300959316143}
+  - component: {fileID: 2008220772357973859}
   m_Layer: 5
   m_Name: GrowthPackBtn
   m_TagString: Untagged
@@ -8199,6 +8441,23 @@ MonoBehaviour:
   ClickEvent:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &2008220772357973859
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4317799300959316132}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e719f88df5132f4c97f5fe77455a7cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cooldown: 1
+  eventName: PRESS_HOME_BTN
+  trackingParams:
+  - paramName: name
+    paramValue: growthFund
 --- !u!1 &4317799301016561615
 GameObject:
   m_ObjectHideFlags: 0

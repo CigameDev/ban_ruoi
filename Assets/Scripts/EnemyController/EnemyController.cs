@@ -10,10 +10,12 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using MoreMountains.Feedbacks;
 using MoreMountains.Tools;
 using SpaceShip.Core;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Serialization;
 using Random = UnityEngine.Random;
 
 public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,IMarkTarget,IArea
@@ -453,9 +455,10 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 		characterEvents.ActionHitVisualized(position);
 	}
 
-
+	public MMF_Player fbOnDead;
 	public void EnemyDie(HealthManager health)
 	{
+		if(fbOnDead!=null) fbOnDead.PlayFeedbacks();
 		characterEvents.ActionDied();
 		isAttaking = false;
 		if (isDying || !gameObject.activeSelf) return;
