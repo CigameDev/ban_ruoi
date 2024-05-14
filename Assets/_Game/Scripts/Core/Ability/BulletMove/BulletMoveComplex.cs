@@ -12,7 +12,7 @@ namespace SpaceShip.Core
         public bool raiseEventEachMove;
         [SerializeReference] public List<IBulletMoveCtrl> bulletMoveCtrls = new();
 
-        private int _currentMoveIndex;
+        public int _currentMoveIndex;
         private MemoryDataMove _memoryDataMove;
 
         private IBulletMoveCtrl CurrentMoveCtrl

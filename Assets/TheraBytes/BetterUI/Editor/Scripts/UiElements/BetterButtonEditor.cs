@@ -19,6 +19,10 @@ namespace TheraBytes.BetterUi.Editor
         public override void OnInspectorGUI()
         {
             base.OnInspectorGUI();
+            EditorGUILayout.PropertyField(serializedObject.FindProperty("sfxBtn"));
+            EditorGUILayout.PropertyField(serializedObject.FindProperty("btnSound"));
+            BetterButton btn = target as BetterButton;
+
 
             helper.DrawGui(serializedObject);
 
