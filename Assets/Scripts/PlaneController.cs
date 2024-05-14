@@ -137,7 +137,7 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
 
 	private Action actionPlaneDie;
 
-    [SerializeField] private GameObject exhaust;
+    [SerializeField] private List<PlaneSkin> planeSkins;
     [SerializeField] private Transform visual;
 
     #region Anim
@@ -588,14 +588,21 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
     public Transform basicShootHolder;
 
     [HideInInspector]
-    public bool allowBasicShoot = true;
+    public bool allowBasicShoot = false;
 
     public BoolVariable basicShotStateVar;
+
+    public IntVariable planeSkinIndex;
     //basic shoot or attack pattern
     public void SetShootMainOrAttackPattern(bool canShoot = true)
     {
         Debug.Log($"SetShootMainOrAttackPattern {canShoot}");
         basicShotStateVar.Value = canShoot;
+        planeSkinIndex.Value = planeSkins.FindIndex(s => s.gameObject.activeSelf);
+        if (atkParternController == null)
+        {
+            atkParternController = planeSkins[planeSkinIndex.Value].atkParternController;
+        }
         if (!allowBasicShoot)
         {
             basicShootHolder.gameObject.SetActive(false);
@@ -604,7 +611,7 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
         }
         if (!basicShootHolder.gameObject.activeSelf && canShoot)
         {
-            basicShootHolder.gameObject.SetActive(true);
+            //basicShootHolder.gameObject.SetActive(true);
         }
         if (atkParternController != null)
         {
@@ -945,7 +952,10 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
 
     public void ShowExhaust(bool isShow)
     {
-        exhaust.SetActive(isShow);
+        foreach(PlaneSkin planeSkin in planeSkins)
+        {
+            planeSkin.ShowExhaust(isShow);
+        }
     }
 
     public void ChangeExhaust(float targetValue,float time)
@@ -1101,6 +1111,25 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
         return visual;
     }    
 
+    public void ChangePlaneSkin()
+    {
+#if ENABLE_CHEAT
+        Debug.Log("ChangePlaneSkin");
+        var planeIndex = planeSkinIndex.Value + 1;
+        if (planeIndex >= planeSkins.Count) planeIndex = 0;
+        planeSkinIndex.Value = planeIndex;
+        for(var i = 0; i < planeSkins.Count; i++)
+        {
+            var plane = planeSkins[i];
+            plane.gameObject.SetActive(false);
+            if(i == planeSkinIndex.Value)
+            {
+                plane.gameObject.SetActive(true);
+            }
+        }
+        SetShoot();
+#endif
+    }
 }
 
 [System.Serializable]
