@@ -200,10 +200,10 @@ MonoBehaviour:
   frameDamageWhenEnable: 1
   recycleFrameDamageDone: 0
   damageOnExit: 0
+  colliderDamage: {fileID: 0}
   cannotBeDestroy: 0
   damageCtrl:
     rid: -2
-  colliderDamage: {fileID: 0}
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
@@ -224,6 +224,7 @@ MonoBehaviour:
         bulletMoveCtrls:
         - rid: 3910335244686852110
         - rid: 3910335244686852113
+        _currentMoveIndex: 0
     - rid: 3910335244686852110
       type: {class: BulletMoveMissile, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
@@ -251,7 +252,7 @@ MonoBehaviour:
       type: {class: BulletMoveForward, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         bullet: {fileID: 0}
-        timeMove: 1
+        timeMove: -1
         speedMove: 5
         accelSpd: 1
 --- !u!1001 &224896962954470056
@@ -264,6 +265,18 @@ PrefabInstance:
     - target: {fileID: 6390751429475083768, guid: 2a45a63f439f8194bad9b1099849abf0, type: 3}
       propertyPath: m_RootOrder
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6390751429475083768, guid: 2a45a63f439f8194bad9b1099849abf0, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.75
+      objectReference: {fileID: 0}
+    - target: {fileID: 6390751429475083768, guid: 2a45a63f439f8194bad9b1099849abf0, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.75
+      objectReference: {fileID: 0}
+    - target: {fileID: 6390751429475083768, guid: 2a45a63f439f8194bad9b1099849abf0, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.75
       objectReference: {fileID: 0}
     - target: {fileID: 6390751429475083768, guid: 2a45a63f439f8194bad9b1099849abf0, type: 3}
       propertyPath: m_LocalPosition.x
