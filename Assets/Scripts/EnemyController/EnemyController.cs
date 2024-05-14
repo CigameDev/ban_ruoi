@@ -144,7 +144,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 		Vector3 vector4 = Camera.main.ScreenToWorldPoint(new Vector3(0f, 0f, 0f));
 		width = x2 - vector4.x;
 		objectPool = GameObject.FindGameObjectWithTag("ObjectPool").transform;
-		skeletonAnimation = GetComponentInChildren<SkeletonAnimation>();
+		if(skeletonAnimation == null) skeletonAnimation = GetComponentInChildren<SkeletonAnimation>();
 
 		hpElite = GetComponentInChildren<HpElite>();
 

@@ -41,9 +41,10 @@ public class UIManager : MonoBehaviour
 	[SerializeField] private LuckyWheelPanel luckyWheelPanel;
     [SerializeField] private DamageNumber dropMissile,dropPowerUp,dropRecover;
 	[SerializeField] private DamageNumber levelUpText;
+	public bool hideHUD;
 
 
-    private bool isLuckyWheelOpening;
+	private bool isLuckyWheelOpening;
 
 	//public Admobs admob;
 
@@ -296,11 +297,13 @@ public class UIManager : MonoBehaviour
 
 	public void ShowClearImage()
 	{
+		if (hideHUD) return;
 		clearImage.SetActive(true);
 	}	
 
 	public void ShowWarningPanel(bool isShow)
 	{
+		if (hideHUD) return;
 		warningPanel.SetActive(isShow);
 	}	
 
@@ -311,6 +314,7 @@ public class UIManager : MonoBehaviour
 
 	public void ShowWaveCount(int waveCurrent,int totalWave)
 	{
+		if (hideHUD) return;
 		waveCount.ShowPopup();
 		waveCount.SetWaveText(waveCurrent,totalWave);
 	}	

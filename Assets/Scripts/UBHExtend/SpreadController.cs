@@ -9,6 +9,9 @@ public class SpreadController : AtkParternController
 
     [SerializeField] private UbhShotCtrl bulletSlot2;
 
+    public bool maxLv;
+    public int startLevel;
+
     private void Awake()
     {
         var settings = GameServiceManager.Instance.atkParternSettings;
@@ -24,6 +27,15 @@ public class SpreadController : AtkParternController
         bulletSlot1.gameObject.SetActive(true);
         bulletSlot2.gameObject.SetActive(false);
         bulletSlot1.transform.localPosition = Vector3.zero;
+        if(startLevel > 0)
+        {
+            UpdateLevel(startLevel);
+        }
+        if (maxLv)
+        {
+            UpdateLevel(8);
+        }
+        
     }
 
     // Update is called once per frame
@@ -33,6 +45,14 @@ public class SpreadController : AtkParternController
         var EnWayShot1 = bulletSlot1._ShotList[0]._ShotObj.GetComponent<ENwayShot>();
         var EnWayShot2 = bulletSlot2._ShotList[0]._ShotObj.GetComponent<ENwayShot>();
         Debug.LogError(level);
+        if (startLevel > 0)
+        {
+            level = startLevel;
+        }
+        if (maxLv)
+        {
+            level = 8;
+        }
         switch (level)
         {
             case 1:

@@ -55,6 +55,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
 
     public List<EffectInstance> effectInstances = new();
     public CharacterStatComponent target;
+    
 
     private void Awake()
     {
@@ -104,6 +105,8 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
             sliderCanvasGroup.alpha = 0f;
             fillExpCanvasGroup.alpha = 0f;
             levelTextCanvasGroup.alpha = 0f;
+            UIManager.Instance.hideHUD = true;
+            PlaneController.Instance.hPPlaneManager.Hide();
         }
         else
         {
@@ -111,6 +114,8 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
             sliderCanvasGroup.alpha = 1f;
             fillExpCanvasGroup.alpha = 1f;
             levelTextCanvasGroup.alpha = 1f;
+            UIManager.Instance.hideHUD = false;
+            PlaneController.Instance.hPPlaneManager.Show();
         }
     }
 
@@ -277,7 +282,10 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         }
         var mapIndex = MapManager.Instance.GetCurrentMapIndex() + 1;
         var expConfig = listExps.Find(e => e.wave == currentWave && e.level == mapIndex);
-
+        if (UIManager.Instance.hideHUD)
+        {
+            expConfig.expReward = 1f;
+        }
         bool isGameOver = expConfig == null;
         if (isGameOver)
         {
