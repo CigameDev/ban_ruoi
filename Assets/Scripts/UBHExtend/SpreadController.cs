@@ -20,6 +20,10 @@ public class SpreadController : AtkParternController
     // Start is called before the first frame update
     void Start()
     {
+        bulletSlot1._ShotList[0]._ShotObj._BulletNum = 1;
+        bulletSlot1.gameObject.SetActive(true);
+        bulletSlot2.gameObject.SetActive(false);
+        bulletSlot1.transform.localPosition = Vector3.zero;
     }
 
     // Update is called once per frame
