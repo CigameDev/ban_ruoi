@@ -16,6 +16,8 @@ using Doozy.Runtime.UIManager.Triggers;
 using Spine.Unity;
 using Spine;
 using com.ootii.Messages;
+using AudioManager;
+using SpaceShip.Audio;
 
 public class HomeView : MonoBehaviour
 {

@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace SpaceShip.Core
 {
@@ -14,7 +15,8 @@ namespace SpaceShip.Core
         public bool randomAngle;
         [ShowIf("@randomAngle")] public float randomMinAngle = 0f;
         [ShowIf("@randomAngle")] public float randomMaxAngle = 360f;
-
+        [ShowIf("@randomAngle")] [SerializeReference]
+        public IRandomAngle randomAngleLogic;
 
         [ShowIf("@!randomAngle")] [Range(0f, 360f)]
         public float _CenterAngle = 180f;
@@ -32,7 +34,7 @@ namespace SpaceShip.Core
             bullet.transform.position = shot.transform.position + dir * shot.transform.up * offset;
 
             bullet.transform.rotation = alignDirection ? shot.transform.rotation * dir : shot.transform.rotation;
-
+            
 
             yield return new WaitForSeconds(_NextLineDelay);
         }
@@ -51,6 +53,8 @@ namespace SpaceShip.Core
             }
             else
             {
+                if (randomAngleLogic != null) return Quaternion.Euler(0f, 0f, randomAngleLogic.GetAngle(indexBullet));
+                
                 return Quaternion.Euler(0f, 0f, Random.Range(randomMinAngle, randomMaxAngle));
             }
         }
@@ -83,7 +87,73 @@ namespace SpaceShip.Core
 
         public override void OnStopShot()
         {
+        }
+    }
+
+    public interface IRandomAngle
+    {
+        public float GetAngle(int seed);
+    }
+
+    [System.Serializable]
+    public class RandomFromList : IRandomAngle
+    {
+        [SerializeReference]
+        public List<IRandomAngle> randomAngles;
+
+        private System.Random _random;
+
+        private System.Random Random
+        {
+            get
+            {
+                if (_random == null)
+                {
+                    _random = new System.Random();
+                }
+
+                return _random;
+            }
+        }
+        public float GetAngle(int seed)
+        {
+            // Random.InitState(seed);
+            // Debug.Log($"Get Seed angle {seed} {Random.Range(0, randomAngles.Count)}");
+            return randomAngles[Random.Next(0, randomAngles.Count)].GetAngle(seed);
+        }
+    }
+
+    [System.Serializable]
+    public class RandomAngleLimit : IRandomAngle
+    {
+        public float randomMinAngle = 0f;
+        public float randomMaxAngle = 360f;
+
+        private System.Random _random;
+
+        private System.Random Random
+        {
+            get
+            {
+                if (_random == null)
+                {
+                    _random = new System.Random();
+                }
+
+                return _random;
+            }
+        }
+        public float GetAngle(int seed)
+        {
+            // Random.InitState(seed);
+            // Debug.Log($"Get Seed {seed} {Random.Range(randomMinAngle, randomMaxAngle)}");
             
+            return NextFloat(randomMinAngle,randomMaxAngle);
+        }
+        
+        private float NextFloat(float min, float max)
+        {
+            return (float)(Random.NextDouble() * (max - min) + min);
         }
     }
 }

@@ -19,7 +19,7 @@ public class DropItemCondition<T> : IDropItemCondition where T : DropItemConditi
 {
     public DropItemConfig dropItemConfig;
 
-    public void Init(DropItemConfig dropItem)
+    public virtual void Init(DropItemConfig dropItem)
     {
         dropItemConfig = dropItem;
 
@@ -51,13 +51,24 @@ public class DropItemByWave: DropItemCondition<DropItemByWave>
     public ReDropCounterVariable dropCounter;
     private int curIndex;
     private int target;
-    private Dictionary<int, int> dictEnemyCountInWaves = new(); 
+    private Dictionary<int, int> dictEnemyCountInWaves = new();
+
+    public override void Init(DropItemConfig dropItem)
+    {
+        base.Init(dropItem);
+        
+    }
 
     public override bool CheckCanDrop()
     {
         dropCounter.UpdateCounter();
         var curWave = Manager.Instance.saveData.waveId;
         int enemyCount = 0;
+        if (curIndex == 0 && PlaneController.Instance != null)
+        {
+            var curPlaneLevel = PlaneController.Instance.mainShotLevel.Value;
+            curIndex = (curPlaneLevel > 1)?curPlaneLevel:0;
+        }
         if (!dictEnemyCountInWaves.ContainsKey(curWave))
         {
             enemyCount = GenEnemy.Instance.GetEnemiesCountInWave(curWave);

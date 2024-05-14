@@ -2394,7 +2394,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 23, y: -17.5}
+  m_AnchoredPosition: {x: -5, y: -17.5}
   m_SizeDelta: {x: 139.8054, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1706517176
@@ -2417,7 +2417,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 00:00
+  m_text: 00:00:00
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f20bd0179d8c77e4485efd1586f77c17, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: 0fed687cc8d9e7d4caabf429b8cb3611, type: 2}
@@ -5757,6 +5757,7 @@ GameObject:
   - component: {fileID: 3700783352510798658}
   - component: {fileID: 2790417783737987713}
   - component: {fileID: 7634700502574830193}
+  - component: {fileID: 7634700502574830194}
   m_Layer: 5
   m_Name: EnergyGroup
   m_TagString: Untagged
@@ -5809,6 +5810,22 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   betterTransitions: []
+--- !u!114 &7634700502574830194
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7634700502574830192}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4242bae39022644695c9575f1e7a549, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Type: 5
+  ClickEvent:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!222 &8140397387101841857
 CanvasRenderer:
   m_ObjectHideFlags: 0

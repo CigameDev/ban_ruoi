@@ -566,7 +566,6 @@ GameObject:
   - component: {fileID: 2733829025456097096}
   - component: {fileID: 637098457425981892}
   - component: {fileID: 5195570015553736170}
-  - component: {fileID: 722532187709213326}
   m_Layer: 0
   m_Name: Sound
   m_TagString: Untagged
@@ -587,7 +586,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2665955870929888302}
-  m_RootOrder: 2
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &637098457425981892
 MonoBehaviour:
@@ -603,7 +602,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Feedbacks:
   - {fileID: 5195570015553736170}
-  - {fileID: 722532187709213326}
   InitializationMode: 1
   SafeMode: 3
   Direction: 0
@@ -739,46 +737,6 @@ MonoBehaviour:
     owner: {fileID: 0}
     smoothTime: 0
     delay: 0
---- !u!114 &722532187709213326
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 226646493646541005}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2259826e984028144bb46fc8fb30adbe, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Active: 1
-  Label: Log
-  Chance: 100
-  Timing:
-    TimescaleMode: 0
-    ExcludeFromHoldingPauses: 0
-    ContributeToTotalDuration: 1
-    InitialDelay: 0
-    CooldownDuration: 0
-    InterruptsOnStop: 1
-    NumberOfRepeats: 0
-    RepeatForever: 0
-    DelayBetweenRepeats: 1
-    MMFeedbacksDirectionCondition: 0
-    PlayDirection: 0
-    ConstantIntensity: 0
-    UseIntensityInterval: 0
-    IntensityIntervalMin: 0
-    IntensityIntervalMax: 0
-    Sequence: {fileID: 0}
-    TrackID: 0
-    Quantized: 0
-    TargetBPM: 120
-  DebugActive: 0
-  DebugLogMode: 0
-  DebugMessage: Sound mb 004 skill 1 shoot
-  DebugColor: {r: 0, g: 1, b: 1, a: 1}
-  DisplayFrameCount: 1
 --- !u!1 &293464794845770070
 GameObject:
   m_ObjectHideFlags: 0
@@ -1199,7 +1157,7 @@ Transform:
   - {fileID: 6493763879940175907}
   - {fileID: 1310265763487173294}
   m_Father: {fileID: 8965966954453723529}
-  m_RootOrder: 7
+  m_RootOrder: 8
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!320 &7949868105659113967
 PlayableDirector:
@@ -1823,7 +1781,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5836616363669325395}
-  m_Father: {fileID: 2665955870929888302}
+  m_Father: {fileID: 2692701103403183022}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: -94.28}
 --- !u!114 &8412780054871417831
@@ -1971,7 +1929,7 @@ RotationConstraint:
   m_Enabled: 1
   m_Weight: 1
   m_RotationAtRest: {x: 0, y: 0, z: 158.06615}
-  m_RotationOffset: {x: 0, y: 0, z: -81.27821}
+  m_RotationOffset: {x: 0, y: 0, z: -74.35385}
   m_AffectRotationX: 1
   m_AffectRotationY: 1
   m_AffectRotationZ: 1
@@ -1990,7 +1948,7 @@ PositionConstraint:
   m_Enabled: 1
   m_Weight: 1
   m_TranslationAtRest: {x: 0.52000463, y: 0.31938633, z: 0}
-  m_TranslationOffset: {x: -0.087412834, y: -0.27873424, z: 0}
+  m_TranslationOffset: {x: -0.023954451, y: -0.25122032, z: 0}
   m_AffectTranslationX: 1
   m_AffectTranslationY: 1
   m_AffectTranslationZ: 1
@@ -6027,11 +5985,11 @@ Transform:
   m_GameObject: {fileID: 4273755563828881023}
   m_LocalRotation: {x: -0, y: -0, z: -0.9938257, w: 0.11095345}
   m_LocalPosition: {x: -0.5851157, y: 0.38527927, z: 0}
-  m_LocalScale: {x: 0.94971365, y: 0.94971365, z: 1}
+  m_LocalScale: {x: 0.94971377, y: 0.94971377, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4206615514601340547}
-  m_Father: {fileID: 2665955870929888302}
+  m_Father: {fileID: 2692701103403183022}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: -145}
 --- !u!114 &195956348655930932
@@ -6237,11 +6195,9 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 3179493537205400622}
-  - {fileID: 2957185474422487790}
   - {fileID: 2733829025456097096}
   m_Father: {fileID: 8965966954453723529}
-  m_RootOrder: 6
+  m_RootOrder: 7
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!320 &5992107259198932615
 PlayableDirector:
@@ -7517,7 +7473,7 @@ Transform:
   - {fileID: 8259242709343228248}
   - {fileID: 4512929609484742393}
   m_Father: {fileID: 8965966954453723529}
-  m_RootOrder: 8
+  m_RootOrder: 9
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &8499249101581244304
 MonoBehaviour:
@@ -8781,7 +8737,7 @@ Transform:
   - {fileID: 5818034713226672643}
   - {fileID: 1162741585169315200}
   m_Father: {fileID: 8965966954453723529}
-  m_RootOrder: 9
+  m_RootOrder: 10
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7040646447291072163
 GameObject:
@@ -9891,6 +9847,9 @@ MonoBehaviour:
   _EnemyTransform: {fileID: 0}
   _Aiming: 1
   skeletonGhost: {fileID: 5105658647770003254}
+  OnCharge:
+    m_PersistentCalls:
+      m_Calls: []
   references:
     version: 2
     RefIds:
@@ -9907,7 +9866,6 @@ GameObject:
   - component: {fileID: 6493763879940175907}
   - component: {fileID: 3853359203198651423}
   - component: {fileID: 3119410555844113333}
-  - component: {fileID: 5182108513782411666}
   m_Layer: 0
   m_Name: SoundOn
   m_TagString: Untagged
@@ -9944,7 +9902,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Feedbacks:
   - {fileID: 3119410555844113333}
-  - {fileID: 5182108513782411666}
   InitializationMode: 1
   SafeMode: 3
   Direction: 0
@@ -10080,46 +10037,39 @@ MonoBehaviour:
     owner: {fileID: 0}
     smoothTime: 0
     delay: 0
---- !u!114 &5182108513782411666
-MonoBehaviour:
+--- !u!1 &8272586837486927887
+GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8161788000218926769}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2259826e984028144bb46fc8fb30adbe, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Active: 1
-  Label: Log
-  Chance: 100
-  Timing:
-    TimescaleMode: 0
-    ExcludeFromHoldingPauses: 0
-    ContributeToTotalDuration: 1
-    InitialDelay: 0
-    CooldownDuration: 0
-    InterruptsOnStop: 1
-    NumberOfRepeats: 0
-    RepeatForever: 0
-    DelayBetweenRepeats: 1
-    MMFeedbacksDirectionCondition: 0
-    PlayDirection: 0
-    ConstantIntensity: 0
-    UseIntensityInterval: 0
-    IntensityIntervalMin: 0
-    IntensityIntervalMax: 0
-    Sequence: {fileID: 0}
-    TrackID: 0
-    Quantized: 0
-    TargetBPM: 120
-  DebugActive: 0
-  DebugLogMode: 0
-  DebugMessage: Sound mb 004 skill 2 start
-  DebugColor: {r: 0, g: 1, b: 1, a: 1}
-  DisplayFrameCount: 1
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2692701103403183022}
+  m_Layer: 10
+  m_Name: ShootSting
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2692701103403183022
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8272586837486927887}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 3179493537205400622}
+  - {fileID: 2957185474422487790}
+  m_Father: {fileID: 8965966954453723529}
+  m_RootOrder: 6
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8303666422851564881
 GameObject:
   m_ObjectHideFlags: 0
@@ -10131,7 +10081,6 @@ GameObject:
   - component: {fileID: 1310265763487173294}
   - component: {fileID: 2144784706163410577}
   - component: {fileID: 7473672410003261004}
-  - component: {fileID: 7166437278192164292}
   m_Layer: 0
   m_Name: SoundOff
   m_TagString: Untagged
@@ -10168,7 +10117,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Feedbacks:
   - {fileID: 7473672410003261004}
-  - {fileID: 7166437278192164292}
   InitializationMode: 2
   SafeMode: 3
   Direction: 0
@@ -10304,46 +10252,6 @@ MonoBehaviour:
     owner: {fileID: 0}
     smoothTime: 0
     delay: 0
---- !u!114 &7166437278192164292
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8303666422851564881}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2259826e984028144bb46fc8fb30adbe, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Active: 1
-  Label: Log
-  Chance: 100
-  Timing:
-    TimescaleMode: 0
-    ExcludeFromHoldingPauses: 0
-    ContributeToTotalDuration: 1
-    InitialDelay: 0
-    CooldownDuration: 0
-    InterruptsOnStop: 1
-    NumberOfRepeats: 0
-    RepeatForever: 0
-    DelayBetweenRepeats: 1
-    MMFeedbacksDirectionCondition: 0
-    PlayDirection: 0
-    ConstantIntensity: 0
-    UseIntensityInterval: 0
-    IntensityIntervalMin: 0
-    IntensityIntervalMax: 0
-    Sequence: {fileID: 0}
-    TrackID: 0
-    Quantized: 0
-    TargetBPM: 120
-  DebugActive: 0
-  DebugLogMode: 0
-  DebugMessage: Sound mb 004 skill 2 off
-  DebugColor: {r: 0, g: 1, b: 1, a: 1}
-  DisplayFrameCount: 1
 --- !u!1 &8306516724206062736
 GameObject:
   m_ObjectHideFlags: 0
@@ -11161,6 +11069,7 @@ MonoBehaviour:
     stats: {fileID: 0}
     enemyType: 0
     enemyRank: 0
+  fbOnDead: {fileID: 0}
   StartCharge:
     m_PersistentCalls:
       m_Calls: []

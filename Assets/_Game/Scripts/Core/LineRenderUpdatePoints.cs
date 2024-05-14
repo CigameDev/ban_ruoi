@@ -116,8 +116,8 @@ namespace SpaceShip.Core
         private bool IsNeedUpdate()
         {
             return _accumTimeUpdate >= timeUpdatePoint
-                   || Vector3.SqrMagnitude(points[0].transform.position - _lastPosStart) > Mathf.Pow(0.3f, 2)
-                   || Vector3.SqrMagnitude(points[^1].transform.position - _lastPosEnd) > Mathf.Pow(0.3f, 2)
+                   || Vector3.SqrMagnitude(points[0].transform.position - _lastPosStart) > Mathf.Pow(0.1f, 2)
+                   || Vector3.SqrMagnitude(points[^1].transform.position - _lastPosEnd) > Mathf.Pow(0.1f, 2)
                 ;
         }
 

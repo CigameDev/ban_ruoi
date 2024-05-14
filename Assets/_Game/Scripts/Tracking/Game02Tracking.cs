@@ -92,6 +92,7 @@ namespace SpaceShip.Tracking
         {
             Instance = this;
             TrackingService.OnBeforeLog += BeforeLogEvent;
+            SetPropMaxStage((DataManager.Instance.map?.GetBestMap() ?? 0).ToString());
         }
 
         private void BeforeLogEvent(SdkType sdkType)
@@ -138,7 +139,8 @@ namespace SpaceShip.Tracking
         {
             var totalTime = _totalOnlineTime + (Time.realtimeSinceStartup - _lastTimeUpdate);
             // Debug.Log($"Online Time Set Firebase {totalTime}");
-            MyFirebaseManager.SetFirebaseProperty("onlineTime",totalTime.ToString());
+            
+            MyFirebaseManager.SetFirebaseProperty("onlineTime",((int)totalTime).ToString());
         }
         private void SaveOnlineTime()
         {
@@ -247,6 +249,12 @@ namespace SpaceShip.Tracking
             LogEvent(EVENT_NAME.RESUME_SHOW);
         }
 
+
+        public void CollectDataMap(Dictionary<string,string> dictData)
+        {
+            dictData.Add(EVENT_PARAM.MAP,GetCurrentMap());
+            dictData.Add(EVENT_PARAM.WAVE,GetCurrentWave());
+        }
 
         public void OnMMEvent(ResumePopupSelectEvent eventType)
         {
@@ -570,7 +578,12 @@ namespace SpaceShip.Tracking
 
         public void OnMMEvent(FirstWinMapEvent eventType)
         {
-            MyFirebaseManager.SetFirebaseProperty("max_stage",eventType.map.ToString());
+            SetPropMaxStage(eventType.map.ToString());
+        }
+
+        private void SetPropMaxStage(string data)
+        {
+            MyFirebaseManager.SetFirebaseProperty("max_stage",data);
         }
 
         private int _totalAdsViewSuccess = -1;
@@ -627,7 +640,7 @@ namespace SpaceShip.Tracking
                 {AppsFlyerParameter.AF_ADSOURCE, info.NetworkName },
                 {AppsFlyerParameter.AF_ADUNIT_NAME, info.AdUnitIdentifier },
                 {AppsFlyerParameter.AF_ADFORMAT, info.AdFormat },
-                {AppsFlyerParameter.AF_VALUE, info.Revenue.ToString() },
+                {AppsFlyerParameter.AF_VALUE, info.Revenue.ToString(CultureInfo.InvariantCulture) },
                 {AppsFlyerParameter.AF_CURRENCY, "USD" },
                 { EVENT_PARAM.ADS_LOCATION, GameGlobalManager.RewardAdsPos },
                 { EVENT_PARAM.MAP, GetCurrentMap() },

@@ -1,4 +1,5 @@
 ﻿using System.Collections;
+using SdkService.Components.Tracking;
 using UnityEngine;
 #if HAS_FIREBASE_SDK
 using Firebase.Analytics;
@@ -33,7 +34,7 @@ public class MyFirebaseManager : MonoBehaviour
     }
     public static void SetFirebaseProperty(string name, string value)
     {
-        if (MyFirebaseManager.Instance != null && MyFirebaseManager.Instance.inited)
+        if (TrackingService.Instance!=null || (MyFirebaseManager.Instance != null && MyFirebaseManager.Instance.inited))
         {
 #if TEST_FB
             Debug.Log($"SetFirebaseProperty {name} : {value}");
