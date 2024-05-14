@@ -105,6 +105,8 @@ namespace SpaceShip.Data
         public int expCurrent = 0;
         public int gem = 0;
         public int energyPoint = 0;
+		public int remainAdsEnergy = 0;
+		public int remainGemEnergy =0;
 		public string lastTime = "2024/1/1";
     }
 

@@ -16,9 +16,13 @@ using Doozy.Runtime.UIManager.Triggers;
 using Spine.Unity;
 using Spine;
 using com.ootii.Messages;
+using AudioManager;
+using SpaceShip.Audio;
 
 public class HomeView : MonoBehaviour
 {
+    public static HomeView Instance { get; private set; }
+
     [SerializeField] TextMeshProUGUI timeCoolDown;
     [SerializeField] TextMeshProUGUI chapterName, levelText;
     [SerializeField] TextMeshProUGUI goldText, gemText, energyText;
@@ -26,6 +30,7 @@ public class HomeView : MonoBehaviour
     [SerializeField] Button packCardBtn, growthPackBtn, dailyPackBtn, missionPackBtn, dailyRewardBtn, bagBtn, eventBtn;
     [SerializeField] Button showMapBtn, chapterRewardBtn, idleRewardBtn, playBtn;
     [SerializeField] Button battlePassBtn;
+    [SerializeField] Button energyButton;
     [SerializeField] Image fillImageLevel;
     [SerializeField] GameEvent eventCommandShowBlockInput;
     [SerializeField] ListSkeletonDataMap listSkeDataMap;
@@ -35,10 +40,11 @@ public class HomeView : MonoBehaviour
     [SerializeField] Sprite selectSprite, defaultSprite;
     [SerializeField] Button shopBtn, inventoryBtn, battleBtn, specialModeBtn, talentTreeBtn;
     [SerializeField] SkeletonGraphic skeMap;
-    [SerializeField] GameObject settingPanel;
+    [SerializeField] GameObject settingPanel, energyPanel;
     [SerializeField] RectTransform rectFlyEnergy;
 
-    [SerializeField] EnergySO energySO;
+    public EnergySO energySO;
+
     private ScreenChangeButton shopScreenChange, inventoryScreenChange, battleScreenChange, specialModeScreenChange, talentTreeScreenChange, curScreenChangeButton;
 
     private int currentMap;//map hien tai ,se choi
@@ -56,6 +62,7 @@ public class HomeView : MonoBehaviour
     private float timeOffHomeScene;
     private float timeFullEnergy;
     private bool isRecoverEnergy = true;
+    public bool IsRecoverEnergy => isRecoverEnergy;
 
     [HideInInspector] public float goldAmount;
     [HideInInspector] public int gemAmount;
@@ -64,6 +71,7 @@ public class HomeView : MonoBehaviour
 
     private void Awake()
     {
+        Instance = this;
 
         currency = DataManager.Instance.currency;
         dataSaveMap = DataManager.Instance.map;
@@ -130,7 +138,7 @@ public class HomeView : MonoBehaviour
         talentTreeBtn.onClick.AddListener(ClickTalentTreeBtn);
 
         settingBtn.onClick.AddListener(OnClickSetting);
-
+        energyButton.onClick.AddListener(OnClickEnergyBtn);
         _maps = MapManager.Instance.GetMaps();
 
         ChangeSkeletonData(listSkeDataMap.GetSkeDataIndex(this.currentMap - 1));
@@ -162,6 +170,16 @@ public class HomeView : MonoBehaviour
     {
         if (!isRecoverEnergy) return;
         timeFullEnergy -= Time.deltaTime;
+        if (timeFullEnergy <= 0f)
+        {
+            timeCoolDown.text = "00:00:00";
+            isRecoverEnergy = false;
+            energyAmount = energySO.maxEnergy;
+            SetEnergyText();
+            energyPanel.GetComponent<BuyEnergyPanel>().SetTextEnergy();
+            return;
+        }
+        timeCoolDown.text = TimeSpan.FromSeconds(timeFullEnergy).ToString("hh\\:mm\\:ss");
 
         coolDown += Time.deltaTime;
         if (coolDown >= energySO.recoverTimeEnergy * 60)
@@ -170,12 +188,7 @@ public class HomeView : MonoBehaviour
             energyAmount++;
             SetEnergyText();
         }
-        timeCoolDown.text = TimeSpan.FromSeconds(timeFullEnergy).ToString("hh\\:mm\\:ss");
-        if (timeFullEnergy <= 0)
-        {
-            timeCoolDown.text = "00:00";
-            isRecoverEnergy = false;
-        }
+       
     }
 
     private void ClickTalentTreeBtn()
@@ -434,6 +447,11 @@ public class HomeView : MonoBehaviour
         lastTime = GetLastTime();
         DateTime timeNow = DateTime.Now;
         TimeSpan durationTime = timeNow - lastTime;
+        if(new DateTime(timeNow.Year,timeNow.Month,timeNow.Day,0,0,0) > lastTime)
+        {
+            Debug.Log("Reset New Day");
+            ResetRemainGemAds();
+        }    
         timeOffHomeScene = (float)durationTime.TotalSeconds;
         energyAmount = currency.energyPoint;
         if (energyAmount >= energySO.maxEnergy)
@@ -452,7 +470,6 @@ public class HomeView : MonoBehaviour
                 int energyRestore = (int)(timeOffHomeScene / (energySO.recoverTimeEnergy * 60));
                 energyAmount += energyRestore;
                 timeFullEnergy = (energySO.maxEnergy - energyAmount) * energySO.recoverTimeEnergy * 60;
-                Debug.Log("Full " + timeFullEnergy);
                 isRecoverEnergy = true;
 
             }
@@ -460,11 +477,21 @@ public class HomeView : MonoBehaviour
         SetEnergyText();
 
     }
+
+    private void ResetRemainGemAds()
+    {
+        currency.remainGemEnergy = energySO.maxRemainGemEnergy;
+        currency.remainAdsEnergy = energySO.maxRemainAdsEnergy;
+        DataManager.Instance.SaveData();
+    }    
     private void OnClickSetting()
     {
         settingPanel.SetActive(true);
     }
-
+    private void OnClickEnergyBtn()
+    {
+        energyPanel.SetActive(true);
+    }
     public void SetCurrentMap(int currentMap)
     {
         if (currentMap > allMap)
@@ -542,5 +569,23 @@ public class HomeView : MonoBehaviour
         });
         sequence.Play();
 
+    }
+
+    public void AddEnergy(int energy)
+    {
+        energyAmount += energy;
+        SetEnergyText();
+        timeFullEnergy -= energy * energySO.recoverTimeEnergy * 60;
+        if (energyAmount >= energySO.maxEnergy)
+        {
+            isRecoverEnergy = false;
+            timeCoolDown.text = "00:00:00";
+        }
+    }
+    public float GetTimeReset()
+    {
+        float x = timeFullEnergy - energySO.recoverTimeEnergy * 60 * (energySO.maxEnergy - energyAmount - 1);
+        if (x <= 0) return 0;
+        return x;
     }
 }
