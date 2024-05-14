@@ -70,7 +70,6 @@ public class BuyEnergyPanel : PopupBase
         {
             HomeView.Instance.gemAmount -= 100;
             HomeView.Instance.AddEnergy(energyFromGem);
-            DataManager.Instance.SaveData();
             SetTextEnergy();
             ReduceRemainGem();
             CheckDisableAdsBtn();

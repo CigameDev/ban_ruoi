@@ -390,6 +390,7 @@ public class HomeView : MonoBehaviour
             energyAmount -= energySO.energyPerPlay;
             SetEnergyText();
             rectFlyEnergy.gameObject.SetActive(true);
+            playBtn.interactable = false;
             //PlayGame();
             FlyReduceEnergy();
         }
@@ -405,7 +406,6 @@ public class HomeView : MonoBehaviour
     {
         eventCommandShowBlockInput?.Raise();
         SceneManager.LoadScene(GameConst.GAMEPLAY);
-        playBtn.interactable = false;
     }
     private void OnDestroy()
     {
@@ -436,6 +436,10 @@ public class HomeView : MonoBehaviour
     private void SaveLastTime()
     {
         DateTime timeNow = DateTime.Now;
+        if(WorldTimeAPI.Instance.IsTimeLodaed)
+        {
+            timeNow = WorldTimeAPI.Instance.GetCurrentDateTime();
+        }    
         DateTime newTime = new DateTime(timeNow.Year, timeNow.Month, timeNow.Day, timeNow.Hour, timeNow.Minute, timeNow.Second);
         string timeString = newTime.ToString();
         currency.lastTime = timeString;
@@ -453,6 +457,10 @@ public class HomeView : MonoBehaviour
     {
         lastTime = GetLastTime();
         DateTime timeNow = DateTime.Now;
+        if(WorldTimeAPI.Instance.IsTimeLodaed)
+        {
+            timeNow = WorldTimeAPI.Instance.GetCurrentDateTime();
+        }
         TimeSpan durationTime = timeNow - lastTime;
         if(new DateTime(timeNow.Year,timeNow.Month,timeNow.Day,0,0,0) > lastTime)
         {
@@ -470,12 +478,15 @@ public class HomeView : MonoBehaviour
             if ((energySO.maxEnergy - energyAmount) * energySO.recoverTimeEnergy * 60 <= timeOffHomeScene)
             {
                 energyAmount = energySO.maxEnergy;
+                currency.energyPoint = energyAmount;
                 isRecoverEnergy = false;
             }
             else
             {
-                int energyRestore = (int)(timeOffHomeScene / (energySO.recoverTimeEnergy * 60));
+                //int energyRestore = (int)(timeOffHomeScene / (energySO.recoverTimeEnergy * 60));
+                int energyRestore = (int)Math.Floor((timeOffHomeScene / (energySO.recoverTimeEnergy * 60)));
                 energyAmount += energyRestore;
+                currency.energyPoint = energyAmount;
                 timeFullEnergy = (energySO.maxEnergy - energyAmount) * energySO.recoverTimeEnergy * 60;
                 isRecoverEnergy = true;
 
@@ -581,6 +592,8 @@ public class HomeView : MonoBehaviour
     public void AddEnergy(int energy)
     {
         energyAmount += energy;
+        currency.energyPoint = energyAmount;
+        DataManager.Instance.SaveData();
         SetEnergyText();
         timeFullEnergy -= energy * energySO.recoverTimeEnergy * 60;
         if (energyAmount >= energySO.maxEnergy)
