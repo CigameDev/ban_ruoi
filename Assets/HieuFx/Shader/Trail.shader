@@ -9,7 +9,7 @@ Shader "HieuFx/Trail"
         [Enum(UnityEngine.Rendering.BlendMode)]
         _DstBlend ("Destination Factor", Float) = 1
         [Space(10)]
-        _MainCol ("Main Color", color) = (1, 1, 1, 1)
+        [HDR]_MainCol ("Main Color", color) = (1, 1, 1, 1)
         _MainTex ("Texture", 2D) = "white" {}
         [Toggle] _UseNoise ("Use Noise", float) = 0
         _Noise ("Noise", 2D) = "white" {}

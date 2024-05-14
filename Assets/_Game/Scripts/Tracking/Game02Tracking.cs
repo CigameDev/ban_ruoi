@@ -627,7 +627,7 @@ namespace SpaceShip.Tracking
                 {AppsFlyerParameter.AF_ADSOURCE, info.NetworkName },
                 {AppsFlyerParameter.AF_ADUNIT_NAME, info.AdUnitIdentifier },
                 {AppsFlyerParameter.AF_ADFORMAT, info.AdFormat },
-                {AppsFlyerParameter.AF_VALUE, info.Revenue.ToString() },
+                {AppsFlyerParameter.AF_VALUE, info.Revenue.ToString(CultureInfo.InvariantCulture) },
                 {AppsFlyerParameter.AF_CURRENCY, "USD" },
                 { EVENT_PARAM.ADS_LOCATION, GameGlobalManager.RewardAdsPos },
                 { EVENT_PARAM.MAP, GetCurrentMap() },

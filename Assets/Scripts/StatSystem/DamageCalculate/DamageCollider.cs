@@ -2,6 +2,7 @@ using SpaceShip.Core;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using Sisus.ComponentNames;
 using UnityEngine;
 using UnityEngine.Events;
@@ -28,6 +29,10 @@ public class DamageCollider : MonoBehaviour, IBulletTarget, IArea
         {
             checkCollider = GetComponent<Collider2D>();
         }
+    }
+
+    private void OnEnable()
+    {
     }
 
     private void OnDisable()
@@ -98,9 +103,10 @@ public class DamageCollider : MonoBehaviour, IBulletTarget, IArea
 
 
         _bulletDealDamage?.HitTargetBefore(this);
+        
 
         var damageResult = DamageCalculator.DamageCalculation(otherOwner, charStats);
-        // Debug.Log($"damage deal is {damageResult.damageAmount}");
+        // Debug.Log($"damage deal is {damageResult.damageAmount} {c.gameObject.name} {((MonoBehaviour)_bulletDealDamage).GetInstanceID()} To {gameObject.name}");
         if (c.tag.Equals("Blast") || c.tag.Equals("Orbit"))
         {
             var baseWeaponEffect = (BaseWeaponEffect)c.gameObject.GetComponent(typeof(BaseWeaponEffect));
