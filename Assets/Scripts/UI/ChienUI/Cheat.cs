@@ -27,9 +27,10 @@ public class Cheat : MonoBehaviour
     }
     private void Update()
     {
+#if ENABLE_CHEAT
         if (Input.GetMouseButtonDown(0))
         {
-            if (Time.time - lastTapTime < maxDistanceTimeTap)
+            if (Time.realtimeSinceStartup - lastTapTime < maxDistanceTimeTap)
             {
                 tapCount++;
             }
@@ -38,7 +39,7 @@ public class Cheat : MonoBehaviour
                 tapCount = 1;
             }
 
-            lastTapTime = Time.time;
+            lastTapTime = Time.realtimeSinceStartup;
 
             if (tapCount == tapTotal)
             {
@@ -46,6 +47,7 @@ public class Cheat : MonoBehaviour
                 tapCount = 0;
             }
         }
+#endif
     }
     private void OnClickNextWave()
     {

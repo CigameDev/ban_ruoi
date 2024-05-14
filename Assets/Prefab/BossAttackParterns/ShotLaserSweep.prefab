@@ -78,6 +78,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cbcccadee068505d0f38df8aa4496e02, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  findTargetShot:
+    rid: -2
+  statSpeedDepend: 35
+  statAffectAtEnd: 0
   _AxisMove: 0
   _StartOnAwake: 0
   _StartOnAwakeDelay: 2.5
@@ -86,6 +90,9 @@ MonoBehaviour:
   _ShotList:
   - _ShotObj: {fileID: 7405857251449674273}
     _AfterDelay: 3
+    isEnable: 1
+    contributeTimeShot: 0
+    contributeTimeTotal: 0
   weight: 0
   phase: 0
   atkParternId: 0
@@ -115,8 +122,25 @@ MonoBehaviour:
       laserSweapStartAngle: -45
       laserSweapEndAngle: 15
     hpMul: 0
+    dmgMul: 0
+    disable: 0
   allowShot: 0
+  alwaysShot: 0
   isEnemy: 0
+  isCalculateDamage: 0
+  power: 0
+  owner: {fileID: 0}
+  multiDamage: 1
+  stateMachine: {fileID: 0}
+  muzzleVfx: {fileID: 0}
+  muzzleSpawnPos: {fileID: 0}
+  isTest: 0
+  gizmoDirection: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!1 &5009989184214103729
 GameObject:
   m_ObjectHideFlags: 0
@@ -174,7 +198,7 @@ Transform:
   m_GameObject: {fileID: 7060720592117538111}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0.08, z: 0}
-  m_LocalScale: {x: 0.75, y: 92.49712, z: 0}
+  m_LocalScale: {x: 1, y: 92.49712, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8462494539623145088}
@@ -277,7 +301,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a868a483a3dca594eb79ca2ea5132647, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _BulletPrefab: {fileID: 7804465453814468892, guid: 88b886e5a8f3a8a4f836c35db92a143d, type: 3}
+  findTargetShot:
+    rid: -2
+  _BulletPrefab: {fileID: 7565800760097489131, guid: 42ab0599ba793d34ab8ba917e39226b3, type: 3}
   _repeat: 3
   _BulletNum: 1
   _BulletSpeed: 2
@@ -289,8 +315,11 @@ MonoBehaviour:
   _InitialPooling: 0
   _UseAutoRelease: 0
   _AutoReleaseTime: 10
-  _CallbackReceiver: {fileID: 0}
   _CallbackMethod: 
+  countShot: 0
+  damage: 0
+  multiDamage: 1
+  _CallbackReceiver: {fileID: 0}
   bossAtkPartern:
     id: 0
     parternName: 
@@ -317,9 +346,15 @@ MonoBehaviour:
       laserSweapStartAngle: -45
       laserSweapEndAngle: 15
     hpMul: 0
-  countShot: 0
-  damage: 0
+    dmgMul: 0
+    disable: 0
   aimingLine: {fileID: 7060720592117538111}
+  finishShotEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  bulletAlignShot: 0
+  conditionShot:
+    rid: -2
   _Angle: 180
   _BetweenDelay: 0.1
   _SetTargetFromTag: 1
@@ -334,3 +369,8 @@ MonoBehaviour:
   aimTime: 0.5
   startAngle: -45
   endAngle: 30
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
