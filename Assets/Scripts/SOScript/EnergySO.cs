@@ -10,4 +10,6 @@ public class EnergySO : ScriptableObject
     public float recoverTimeEnergy;
     public int energyFromGem;
     public int energyFromAd;
+    public int maxRemainAdsEnergy;
+    public int maxRemainGemEnergy;
 }

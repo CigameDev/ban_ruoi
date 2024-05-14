@@ -141,11 +141,15 @@ public class BuyEnergyPanel : MonoBehaviour
     private void ReduceRemainAds()
     {
         remainAds--;
+        currency.remainAdsEnergy = remainAds;
+        DataManager.Instance.SaveData();
         SetTextRemainAds();
     }
     private void ReduceRemainGem()
     {
         remainGem--;
+        currency.remainGemEnergy = remainGem;
+        DataManager.Instance.SaveData();
         SetTextRemainGem();
     }
 

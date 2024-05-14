@@ -445,6 +445,11 @@ public class HomeView : MonoBehaviour
         lastTime = GetLastTime();
         DateTime timeNow = DateTime.Now;
         TimeSpan durationTime = timeNow - lastTime;
+        if(new DateTime(timeNow.Year,timeNow.Month,timeNow.Day,0,0,0) > lastTime)
+        {
+            Debug.Log("Reset New Day");
+            ResetRemainGemAds();
+        }    
         timeOffHomeScene = (float)durationTime.TotalSeconds;
         energyAmount = currency.energyPoint;
         if (energyAmount >= energySO.maxEnergy)
@@ -470,6 +475,13 @@ public class HomeView : MonoBehaviour
         SetEnergyText();
 
     }
+
+    private void ResetRemainGemAds()
+    {
+        currency.remainGemEnergy = energySO.maxRemainGemEnergy;
+        currency.remainAdsEnergy = energySO.maxRemainAdsEnergy;
+        DataManager.Instance.SaveData();
+    }    
     private void OnClickSetting()
     {
         settingPanel.SetActive(true);
