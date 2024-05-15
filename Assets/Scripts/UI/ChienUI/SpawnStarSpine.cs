@@ -12,17 +12,18 @@ public class SpawnStarSpine : MonoBehaviour
 
     private void Start()
     {
-        InitStarSpine();
+        //InitStarSpine();
+        StartCoroutine(IESpawnStar());
     }
 
     private void Update()
     {
-        cooldownTime += Time.deltaTime;
-        if(cooldownTime >= unitTime)
-        {
-            cooldownTime = 0;
-            InitStarSpine();
-        }    
+        //cooldownTime += Time.deltaTime;
+        //if(cooldownTime >= unitTime)
+        //{
+        //    cooldownTime = 0;
+        //    InitStarSpine();
+        //}    
     }
 
     private void InitStarSpine()
@@ -51,6 +52,39 @@ public class SpawnStarSpine : MonoBehaviour
                 starSpines.Add(star);
             }    
         }    
+    }    
+
+    private IEnumerator IESpawnStar()
+    {
+        while(true)
+        {
+            for (int count = 0; count < 5; count++)
+            {
+                yield return new WaitForSeconds(0.1f);
+                bool isSpawn = true;
+                for (int i = 0; i < starSpines.Count; i++)
+                {
+                    if (starSpines[i].activeSelf == false)
+                    {
+                        isSpawn = false;
+                        starSpines[i].SetActive(true);
+                        starSpines[i].transform.position = RandomPosition();
+                        float rotateZ = UnityEngine.Random.Range(25, 40);
+                        starSpines[i].transform.eulerAngles = new Vector3(0, 0, rotateZ);
+                        break;
+                    }
+                }
+                if (isSpawn)
+                {
+                    var star = Instantiate(starSpinePrefab, transform);
+                    star.transform.position = RandomPosition();
+                    float r = UnityEngine.Random.Range(25, 40);
+                    star.transform.eulerAngles = new Vector3(0, 0, r);
+                    starSpines.Add(star);
+                }
+            }
+            yield return new WaitForSeconds(unitTime);
+        }
     }    
 
     private Vector2 RandomPosition()
