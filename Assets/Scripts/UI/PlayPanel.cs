@@ -256,7 +256,6 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
     {
         countTime = false;
         int indexCurMap = DataManager.Instance.map.mapCurrent;
-        ShowPauseButton(false);
         Debug.Log("Current wave " + currentWave);
         if (indexCurMap == DataManager.Instance.map.mapUnlocked)
         {
@@ -363,9 +362,6 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
     }
     private void OnStartWave(IMessage mes)
     {
-        Debug.Log("startwave");
-        ShowPauseButton(true);
-
         bool canStart = (bool)mes.Data;
         if (!canStart)
         {
@@ -413,7 +409,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
     {
         AddExp(addExpEventType.amount);
     }
-    private void ShowPauseButton(bool isShow)
+    public void ShowPauseButton(bool isShow)
     {
         pauseButton.gameObject.SetActive(isShow);
     }
