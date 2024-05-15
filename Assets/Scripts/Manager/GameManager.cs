@@ -12,6 +12,7 @@ public class GameManager : MonoBehaviour
     public static GameManager Instance;
 
     [SerializeField] ListBGSO listBGSO;
+    [SerializeField] EnergySO energySO;
     [SerializeField] private Transform _transformPlayer;
 
     public Transform transformPlayer=> _transformPlayer;
@@ -66,6 +67,11 @@ public class GameManager : MonoBehaviour
         screenPosXMax = WorldScreenWidth();
 #endif
 
+        if(GameServiceManager.Instance.isResumeGame == false)
+        {
+            DataManager.Instance.currency.energyPoint -= energySO.energyPerPlay;
+            DataManager.Instance.SaveData();
+        }
     }
 
     private float WorldScreenWidth()

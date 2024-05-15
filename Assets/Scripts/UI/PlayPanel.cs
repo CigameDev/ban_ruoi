@@ -347,8 +347,6 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
                     MessageDispatcher.SendMessage(this, EventsMessages.SHOW_EXP_SLIDER, false, 1f);
                     return;
                 }
-                //VfxManager.instance.SpawnPowerUpVfx(PlaneController.Instance.GetPlanePosition());
-
                 StartCoroutine(WaitShowCardPanel());
                 UIManager.Instance.SetPlayerControll(false);
             });

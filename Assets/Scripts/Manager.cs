@@ -162,6 +162,8 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
             motherShipAbi = listAbilities.FindAll(a => a.tag == "MotherShip");
             GetMotherShipAbiRepeat();
 
+           
+
         }
 
         baseDamage = 1f;
