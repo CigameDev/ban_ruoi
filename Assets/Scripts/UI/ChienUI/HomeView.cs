@@ -25,7 +25,7 @@ public class HomeView : MonoBehaviour
 
     [SerializeField] TextMeshProUGUI timeCoolDown;
     [SerializeField] TextMeshProUGUI chapterName, levelText;
-    [SerializeField] TextMeshProUGUI goldText, gemText, energyText;
+    [SerializeField] TextMeshProUGUI goldText, gemText, energyText,textEnergyStart,textEnergyReduce;
     [SerializeField] TextMeshProUGUI wavesCompletedText;
     [SerializeField] Button settingBtn;
     [SerializeField] Button packCardBtn, growthPackBtn, dailyPackBtn, missionPackBtn, dailyRewardBtn, bagBtn, eventBtn;
@@ -156,6 +156,9 @@ public class HomeView : MonoBehaviour
         SetGemText();
         SetEnergyText();
         SetVisualLevel(playerLevel);
+
+        textEnergyStart.text = $"x{energySO.energyPerPlay}";
+        textEnergyReduce.text = $"-{energySO.energyPerPlay}";
 
         if (expCur >= expNeed)
         {
