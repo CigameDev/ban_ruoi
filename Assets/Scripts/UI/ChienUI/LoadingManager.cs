@@ -29,32 +29,33 @@ public class LoadingManager : MonoBehaviour
     {
         float timeCount = 0f;
         float timeLoading = 20f;
-       
-
-        yield return new WaitUntil(() => { return MapManager.Instance.GetMaps() != null && GameServiceManager.Instance.SetupMap(); });
-
         bool isSetupMap = false;
-        Maps maps = null;
-        while(true)
+        Maps map = null;
+        bool loadedTime = false;
+        while (true)
         {
             if(!isSetupMap)
             {
-                isSetupMap = GameServiceManager.Instance.SetupMap();
+                isSetupMap = GameServiceManager.Instance != null && GameServiceManager.Instance.SetupMap();
             }
-            if(maps == null)
+            if(map == null)
             {
-                maps = MapManager.Instance.GetMaps();
+                map = MapManager.Instance != null ? MapManager.Instance.GetMaps() : null;
             }
-            if(isSetupMap && maps != null)
+            if(!loadedTime)
             {
-                break;
+                loadedTime = WorldTimeAPI.Instance != null && WorldTimeAPI.Instance.IsTimeLodaed;
             }
             timeCount += Time.deltaTime;
-            fillLoadingImage.fillAmount = timeCount/timeLoading;
+            fillLoadingImage.fillAmount = timeCount / timeLoading;
             yield return null;
-        }    
+            if((isSetupMap && map!= null && loadedTime) || timeCount >= timeLoading)
+            {
+                break;
+            }    
+        }
 
-        if(timeCount < timeLoading)
+        if (timeCount < timeLoading)
         {
             fillLoadingImage.DOFillAmount(1f, 2f).SetEase(Ease.InExpo).OnComplete(() =>
             {
