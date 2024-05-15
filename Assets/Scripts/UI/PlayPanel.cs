@@ -221,6 +221,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         if (mapCurrent == mapUnlocked)
         {
             mapUnlocked++;
+            PlayerPrefs.SetInt("UnlockMap", mapUnlocked);
             DataManager.Instance.map.mapUnlocked = mapUnlocked;
             DataManager.Instance.map.wavePassed = 0;
             DataManager.Instance.SaveData();
