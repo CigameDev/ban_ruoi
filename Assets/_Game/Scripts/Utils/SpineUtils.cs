@@ -315,7 +315,7 @@ namespace SpaceShip.Utils
         {
             var target = GameObject.FindGameObjectWithTag(targetTag);
             float angleFromTwoPosition = UbhUtil.GetAngleFromTwoPosition(objectTransform, target.transform, UbhUtil.AXIS.X_AND_Y);
-            objectTransform.SetEulerAnglesZ(angleFromTwoPosition);
+            objectTransform.SetEulerAnglesZ(objectTransform.position.x < 0?-90f:90f);
         }
     }
 }

@@ -1,3 +1,5 @@
+using AudioManager;
+using SpaceShip.Audio;
 using Spine;
 using Spine.Unity;
 using System;
@@ -19,6 +21,7 @@ public class ClearPanel : MonoBehaviour
         ske.AnimationState.ClearTrack(0);
         ske.AnimationState.SetAnimation(0, apearAnim, false).TimeScale = 1f;
         ske.AnimationState.Complete += OnAnimationComplete;
+        SoundManager.FastPlaySound(AudioConstant.CLEARWAVE_SFX);
     }
     private void OnDisable()
     {

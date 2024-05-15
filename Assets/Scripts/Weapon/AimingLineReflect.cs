@@ -7,6 +7,7 @@ public class AimingLineReflect : MonoBehaviour
     [SerializeField] public int rayNumbs;
     [SerializeField] private LineRenderer line;
     [SerializeField] private LayerMask reflectLayer;
+    
 
     private float rotateZ;
     // Start is called before the first frame update
@@ -39,6 +40,7 @@ public class AimingLineReflect : MonoBehaviour
                 pos = hit.point;
                 dir = Vector3.Reflect(dir, hit.normal);
                 line.SetPosition(i + 1, hit.point);
+                
             } else
             {
                 line.SetPosition(i + 1, dir * 10f);

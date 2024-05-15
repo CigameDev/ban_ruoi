@@ -1,9 +1,11 @@
 using com.ootii.Messages;
 using DG.Tweening;
+using MoreMountains.Feedbacks;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class TrapBase : EnemyController, ICharacter, IDamager
 {
@@ -126,7 +128,14 @@ public class TrapBase : EnemyController, ICharacter, IDamager
     {
         Manager.Instance.currentEnemyDie++;
         SpawnItem();
+        Debug.Log("trap destroy");
+        if(mmOnTrapDestroy != null)
+        {
+            mmOnTrapDestroy.PlayFeedbacks();
+        }
     }
+    public MMFeedbacks mmOnTrapDestroy;
+    
 
     public new void HitedEnemy(DamageCalculator.DamageResult damageResult)
     {

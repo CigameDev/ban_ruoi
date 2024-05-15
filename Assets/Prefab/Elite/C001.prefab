@@ -230,6 +230,7 @@ MonoBehaviour:
     stats: {fileID: 0}
     enemyType: 0
     enemyRank: 0
+  fbOnDead: {fileID: 0}
   StartCharge:
     m_PersistentCalls:
       m_Calls: []
@@ -574,6 +575,12 @@ MonoBehaviour:
     rid: -2
   statSpeedDepend: 35
   statAffectAtEnd: 0
+  OnStartShotShooter:
+    m_PersistentCalls:
+      m_Calls: []
+  OnStartShotSession:
+    m_PersistentCalls:
+      m_Calls: []
   _AxisMove: 0
   _StartOnAwake: 0
   _StartOnAwakeDelay: 0
@@ -1217,20 +1224,24 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6269439223734259882, guid: ad25011952fc45148ba2acc64dd0b0e8, type: 3}
+      propertyPath: m_Parameters.alignment
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6269439223734259882, guid: ad25011952fc45148ba2acc64dd0b0e8, type: 3}
       propertyPath: m_Materials.Array.data[0]
       value: 
-      objectReference: {fileID: 2100000, guid: 9ee388f762487c84f9b624ee392dd9cb, type: 2}
+      objectReference: {fileID: 2100000, guid: 0b5478e3de0c27247b0429b2e7b849c9, type: 2}
     - target: {fileID: 6269439223734259882, guid: ad25011952fc45148ba2acc64dd0b0e8, type: 3}
       propertyPath: m_Parameters.colorGradient.key0.a
-      value: 0.49019608
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6269439223734259882, guid: ad25011952fc45148ba2acc64dd0b0e8, type: 3}
       propertyPath: m_Parameters.colorGradient.key0.b
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6269439223734259882, guid: ad25011952fc45148ba2acc64dd0b0e8, type: 3}
       propertyPath: m_Parameters.colorGradient.key0.g
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6269439223734259882, guid: ad25011952fc45148ba2acc64dd0b0e8, type: 3}
       propertyPath: m_Parameters.colorGradient.key0.r
@@ -1238,15 +1249,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6269439223734259882, guid: ad25011952fc45148ba2acc64dd0b0e8, type: 3}
       propertyPath: m_Parameters.colorGradient.key1.a
-      value: 0.49019608
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6269439223734259882, guid: ad25011952fc45148ba2acc64dd0b0e8, type: 3}
       propertyPath: m_Parameters.colorGradient.key1.b
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6269439223734259882, guid: ad25011952fc45148ba2acc64dd0b0e8, type: 3}
       propertyPath: m_Parameters.colorGradient.key1.g
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6269439223734259882, guid: ad25011952fc45148ba2acc64dd0b0e8, type: 3}
       propertyPath: m_Parameters.colorGradient.key1.r
@@ -1258,11 +1269,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6269439223734259882, guid: ad25011952fc45148ba2acc64dd0b0e8, type: 3}
       propertyPath: m_Parameters.widthCurve.m_Curve.Array.data[0].time
-      value: 0
+      value: 0.0036630037
       objectReference: {fileID: 0}
     - target: {fileID: 6269439223734259882, guid: ad25011952fc45148ba2acc64dd0b0e8, type: 3}
       propertyPath: m_Parameters.widthCurve.m_Curve.Array.data[0].value
-      value: 0.21343994
+      value: 0.5098826
       objectReference: {fileID: 0}
     - target: {fileID: 8930247542240247519, guid: ad25011952fc45148ba2acc64dd0b0e8, type: 3}
       propertyPath: m_Name

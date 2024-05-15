@@ -1,4 +1,6 @@
+using AudioManager;
 using Doozy.Runtime.UIManager.Containers;
+using SpaceShip.Audio;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -6,6 +8,7 @@ using UnityEngine;
 public class ViewBase : MonoBehaviour
 {
     protected UIView uiView;
+    [SerializeField] protected bool isSoundPopupFx;
 
     protected virtual void Awake()
     {
@@ -14,6 +17,10 @@ public class ViewBase : MonoBehaviour
 
     public void ShowPopup()
     {
+        if(isSoundPopupFx)
+        {
+            SoundManager.FastPlaySound(AudioConstant.POPUP_SFX);
+        }
         uiView.Show();
     }    
     

@@ -30,6 +30,8 @@ public class ECharge : UbhLinearShot
 	protected override void Awake()
 	{
 		base.Awake();
+		EnemyController boss = UbhUtil.FindInParents<EnemyController>(gameObject);
+		_EnemyTransform = boss.transform;
 	}
 
 	public override void Shot()
@@ -72,9 +74,9 @@ public class ECharge : UbhLinearShot
 		}
 		if (_TargetTransform != null)
 		{
-			_Angle = UbhUtil.GetAngleFromTwoPosition(base.transform, _TargetTransform, base.ShotCtrl._AxisMove);
-			
-			transform.SetEulerAnglesZ(_Angle);
+			_Angle = UbhUtil.GetAngleFromTwoPosition(_EnemyTransform, _TargetTransform, base.ShotCtrl._AxisMove);
+
+			_EnemyTransform.SetEulerAnglesZ(_Angle - 180);
 		}
 	}
 
@@ -147,7 +149,7 @@ public class ECharge : UbhLinearShot
 
 	private IEnumerator ShotBoss(Transform trans, float speed, float angle, float distance = 18f)
 	{
-		trans.SetEulerAnglesZ(angle - 180);
+		//trans.SetEulerAnglesZ(angle - 180);
 		var originalPos = trans.position;
 	
 		var cam = Camera.main;

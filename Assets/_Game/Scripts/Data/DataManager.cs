@@ -93,7 +93,12 @@ namespace SpaceShip.Data
         public int wavePassed = 0;
         public int mapCurrent = 1;
         public int mapUnlocked = 1;
-    }
+
+        public int GetBestMap()
+        {
+	        return mapUnlocked - 1;
+        }
+	}
 
     [System.Serializable]
     public class DataCurrency
