@@ -487,7 +487,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 		ChangeState(idleState);
 		var dataMessage = new Tuple<string, Transform>($"{pathIndex}-{index}", transform);
 		MessageDispatcher.SendMessage(this, EventsMessages.ON_ENEMY_DIE, dataMessage, 0f);
-		
+
 		MMEventManager.TriggerEvent(new EnemyDieEvent()
 		{
 			enemy = this
@@ -509,12 +509,24 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 					base.gameObject.Recycle();
 					
 				}
-				
-			} else if (enemyAnimator != null) {
+				if (gameObject.name == "Meteor(Clone)")
+				{
+					Debug.Log("Meteor Destroy skeletonAnimation");
+				}
+		} else if (enemyAnimator != null) {
 				enemyAnimator.SetTrigger("destroy");
 			} else
             {
-				base.gameObject.Recycle();
+				if (gameObject.TryGetComponent(out UbhBullet bullet))
+				{
+					isDying = false;
+					bullet.Recycle();
+				} else
+				{
+					isDying = false;
+					base.gameObject.Recycle();
+				}
+			
 				
 			}
 			
