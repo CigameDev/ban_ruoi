@@ -30,8 +30,8 @@ public class FrozenVFXScaler : MonoBehaviour
         if (parentRenderer != null)
         {
             transform.localScale = Vector3.one;
-            float ratio = parentRenderer.bounds.size.y / OriginRenderSize;
-            transform.localScale = transform.lossyScale * ratio;
+            float ratio = Mathf.Min(parentRenderer.bounds.size.x,parentRenderer.bounds.size.y) / OriginRenderSize;
+            transform.localScale = Vector3.one  * ratio;
 
             var area = transform.parent.GetComponent<IArea>();
             if (area != null)
