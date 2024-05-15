@@ -409,8 +409,7 @@ public class LaserBeamBaseCollider : MonoBehaviour, IBulletDamageCtrl
     public bool IsCanHit(IBulletTarget damageCollider)
     {
         if (!IsCanBeBlock) return true;
-        Debug.DrawLine(transform.position,((MonoBehaviour)damageCollider).transform.position,Color.green);
-        Debug.Log($"Laser Check Can hit {GetInstanceID()} {((MonoBehaviour)damageCollider).GetInstanceID()}");
+        // Debug.DrawLine(transform.position,((MonoBehaviour)damageCollider).transform.position,Color.green);
         CheckForBlock(true);
         return damageCollider == _target;
     }

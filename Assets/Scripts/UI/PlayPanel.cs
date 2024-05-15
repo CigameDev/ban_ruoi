@@ -15,7 +15,7 @@ using MoreMountains.Feedbacks;
 using ScriptableObjectArchitecture;
 using Sirenix.OdinInspector;
 
-public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventListener<LevelUpValue>, MMEventListener<AddExpEvent>
+public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventListener<LevelUpValue>, MMEventListener<AddExpEvent>,MMEventListener<SelectCardEventData>
 {
     [SerializeField] Image fillImageExp;
     [SerializeField] GameObject expSlider;
@@ -33,7 +33,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
     [SerializeField] GameObject hideObject;
     [SerializeField] CanvasGroup sliderCanvasGroup, fillExpCanvasGroup, levelTextCanvasGroup;
     [SerializeField] Button cheatButton;
-    private float expIncreaseTime = 5f;
+    private float expIncreaseTime = 1f;
 
     private List<ExpConfig> listExps;
     private float curExp = 0;
@@ -90,6 +90,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         MMEventManager.AddListener<DropCoinValue>(this);
         MMEventManager.AddListener<LevelUpValue>(this);
         MMEventManager.AddListener<AddExpEvent>(this);
+        MMEventManager.AddListener<SelectCardEventData>(this);
 #if ENABLE_CHEAT
         if(cheatButton != null)
         {
@@ -157,7 +158,6 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         //MMEventManager.AddListener<AddExpEvent>(this);
         txtGold.text = _goldValue.ToString();
 
-
     }
 
     private void OnShowExpSlider(IMessage rMessage)
@@ -190,6 +190,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         MMEventManager.RemoveListener<DropCoinValue>(this);
         MMEventManager.RemoveListener<LevelUpValue>(this);
         MMEventManager.RemoveListener<AddExpEvent>(this);
+        MMEventManager.RemoveListener<SelectCardEventData>(this);
     }
 
     void Update()
@@ -232,10 +233,19 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         UIManager.Instance.SetPlayerControll(false);
     }
 
+    private void PlayUXExpUp(int loop = 1)
+    {
+        var mat = fillImageExp.material;
+        mat.SetFloat("_ShineLocation", 0f);
+        DOTween.To(() => mat.GetFloat("_ShineLocation"), 
+            x => mat.SetFloat("_ShineLocation", x), 
+            1, expIncreaseTime).SetEase(Ease.InOutQuad).SetLoops(loop);
+    }
     public MMF_Player mmAddExp;
     public void AddExp(float amount)
     {
         GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.ReceiveExp);
+        fillImageExp.fillAmount = remainExp / 1000;
         bool levelUp = amount + remainExp >= 1000;
         curExp += amount;
         var time = (int)Math.Floor((amount + remainExp) / 1000);
@@ -244,17 +254,14 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         if (levelUp)
         {
             GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.SelectingAbility);
-            
-            var mat = fillImageExp.material;
-            mat.SetFloat("_ShineLocation", 0f);
-            DOTween.To(() => mat.GetFloat("_ShineLocation"), 
-                x => mat.SetFloat("_ShineLocation", x), 
-                1, expIncreaseTime+0.5f).SetLoops(time - 1 > -1 ? time - 1 : 0);
+
+            int loop = time - 1 > -1 ? time - 1 : 0;
+            PlayUXExpUp(loop);
             // if (mmAddExp != null)
             // {
             //     mmAddExp.PlayFeedbacks();
             // }
-            fillImageExp.DOFillAmount(1, expIncreaseTime).SetLoops(time - 1 > -1 ? time - 1 : 0).OnComplete(() =>
+            fillImageExp.DOFillAmount(1, expIncreaseTime).SetLoops(loop).OnComplete(() =>
             {
                 TweenRemain(true);
             });
@@ -326,6 +333,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
 
             return;
         }
+
         if (levelUp)
         {
             eventPlaneLevelUp?.Raise();
@@ -347,11 +355,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         }
         else
         {
-            var mat = fillImageExp.material;
-            mat.SetFloat("_ShineLocation", 0f);
-            DOTween.To(() => mat.GetFloat("_ShineLocation"), 
-                x => mat.SetFloat("_ShineLocation", x), 
-                1, expIncreaseTime+0.5f);
+            PlayUXExpUp();
             
             fillImageExp.fillAmount = 0;
             // if (mmAddExp != null)
@@ -382,6 +386,12 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
                 UIManager.Instance.SetPlayerControll(false);
             });
         }
+    }
+    
+    
+    public void OnMMEvent(SelectCardEventData eventType)
+    {
+        
     }
     private IEnumerator WaitShowCardPanel()
     {
@@ -430,7 +440,8 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
             levelUpNumb = Manager.Instance.levelUpNumb
         });
         levelText.text = $"Lv {++level}";
-        fillImageExp.fillAmount = 0;
+        fillImageExp.fillAmount = 1f;
+        if(mmLevelUp!=null) mmLevelUp.PlayFeedbacks();
         Manager.Instance.UpdateLevel();
         cardPanel.Show();
         UIManager.Instance.SetPlayerControll(false);
@@ -449,6 +460,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
     {
         pauseButton.gameObject.SetActive(isShow);
     }
+
 }
 
 
