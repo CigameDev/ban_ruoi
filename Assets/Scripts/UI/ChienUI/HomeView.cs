@@ -25,7 +25,7 @@ public class HomeView : MonoBehaviour
 
     [SerializeField] TextMeshProUGUI timeCoolDown;
     [SerializeField] TextMeshProUGUI chapterName, levelText;
-    [SerializeField] TextMeshProUGUI goldText, gemText, energyText;
+    [SerializeField] TextMeshProUGUI goldText, gemText, energyText,textEnergyStart,textEnergyReduce;
     [SerializeField] TextMeshProUGUI wavesCompletedText;
     [SerializeField] Button settingBtn;
     [SerializeField] Button packCardBtn, growthPackBtn, dailyPackBtn, missionPackBtn, dailyRewardBtn, bagBtn, eventBtn;
@@ -41,7 +41,7 @@ public class HomeView : MonoBehaviour
     [SerializeField] Sprite selectSprite, defaultSprite;
     [SerializeField] Button shopBtn, inventoryBtn, battleBtn, specialModeBtn, talentTreeBtn;
     [SerializeField] SkeletonGraphic skeMap;
-    [SerializeField] GameObject energyPanel;
+    [SerializeField] GameObject energyPanel,blockPanel;
     [SerializeField] PopupBase settingPopup,energyPopup;
     [SerializeField] RectTransform rectFlyEnergy;
     List<MapData> listMapData = new List<MapData>();
@@ -156,6 +156,9 @@ public class HomeView : MonoBehaviour
         SetGemText();
         SetEnergyText();
         SetVisualLevel(playerLevel);
+
+        textEnergyStart.text = $"x{energySO.energyPerPlay}";
+        textEnergyReduce.text = $"-{energySO.energyPerPlay}";
 
         if (expCur >= expNeed)
         {
@@ -379,20 +382,18 @@ public class HomeView : MonoBehaviour
 
     private void ClickPlayButton()
     {
-        //dataSaveMap.mapCurrent = currentMap;
-        //DataManager.Instance.SaveData();
-        //PlayGame();
-
         if (energyAmount >= energySO.energyPerPlay)
         {
-            // - energy ,bay text len
-            // 1s sau thi loadscene
-            energyAmount -= energySO.energyPerPlay;
+            //energyAmount -= energySO.energyPerPlay;
+            ShowBlockPanel();
+            energyText.text = $"{energyAmount - energySO.energyPerPlay}/{energySO.maxEnergy}";
+
             SetEnergyText();
             rectFlyEnergy.gameObject.SetActive(true);
             playBtn.interactable = false;
             //PlayGame();
             FlyReduceEnergy();
+
         }
         else
         {
@@ -464,7 +465,6 @@ public class HomeView : MonoBehaviour
         TimeSpan durationTime = timeNow - lastTime;
         if(new DateTime(timeNow.Year,timeNow.Month,timeNow.Day,0,0,0) > lastTime)
         {
-            Debug.Log("Reset New Day");
             ResetRemainGemAds();
         }    
         timeOffHomeScene = (float)durationTime.TotalSeconds;
@@ -622,4 +622,9 @@ public class HomeView : MonoBehaviour
             wavesCompletedText.text = $"{content} {dataSaveMap.wavePassed}/{wavesCount}";
         }
     }    
+
+    private void ShowBlockPanel()
+    {
+        blockPanel.SetActive(true);
+    }
 }

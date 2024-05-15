@@ -106,7 +106,7 @@ public class DamageCollider : MonoBehaviour, IBulletTarget, IArea
         
 
         var damageResult = DamageCalculator.DamageCalculation(otherOwner, charStats);
-        // Debug.Log($"damage deal is {damageResult.damageAmount} {c.gameObject.name} {((MonoBehaviour)_bulletDealDamage).GetInstanceID()} To {gameObject.name}");
+        // Debug.Log($"damage deal is {damageResult.damageAmount} {c.gameObject.name} {((MonoBehaviour)_bulletDealDamage)?.GetInstanceID()} To {gameObject.name}");
         if (c.tag.Equals("Blast") || c.tag.Equals("Orbit"))
         {
             var baseWeaponEffect = (BaseWeaponEffect)c.gameObject.GetComponent(typeof(BaseWeaponEffect));

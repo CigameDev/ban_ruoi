@@ -219,7 +219,7 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
 
         if (!applyCooldownAtEnd && statAffectAtEnd)
         {
-            Debug.Log($"Cant Apply Cooldown At End {gameObject.name}");
+            // Debug.Log($"Cant Apply Cooldown At End {gameObject.name}");
         }
     }
 

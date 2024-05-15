@@ -180,7 +180,7 @@ namespace SpaceShip.Core
 
         public override void StopBehavior()
         {
-            damageEffectBehaviour.StopBehavior();
+            damageEffectBehaviour?.StopBehavior();
             base.StopBehavior();
         }
     }

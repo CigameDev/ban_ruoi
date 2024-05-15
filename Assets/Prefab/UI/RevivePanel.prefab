@@ -647,6 +647,7 @@ GameObject:
   - component: {fileID: 7691961218677843972}
   - component: {fileID: 7864918017268396953}
   - component: {fileID: 1895939403696680520}
+  - component: {fileID: 7122550770013476229}
   m_Layer: 5
   m_Name: AdsBtn
   m_TagString: Untagged
@@ -758,7 +759,22 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+  sfxBtn: 1
+  btnSound: Button_Sfx
   betterTransitions: []
+--- !u!114 &7122550770013476229
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3932941653992891329}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2dac43cace4f0a242bbccdd9d01f9f7d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  timeDelayClick: 0.5
 --- !u!1 &4102816066514166140
 GameObject:
   m_ObjectHideFlags: 0
@@ -1132,6 +1148,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+  sfxBtn: 1
+  btnSound: Button_Sfx
   betterTransitions: []
 --- !u!222 &5760984173216597140
 CanvasRenderer:
@@ -2678,6 +2696,7 @@ GameObject:
   - component: {fileID: 6214146889090706203}
   - component: {fileID: 2552893257903552086}
   - component: {fileID: 8489227748613921510}
+  - component: {fileID: 5918025474118648230}
   m_Layer: 5
   m_Name: GemBtn
   m_TagString: Untagged
@@ -2759,6 +2778,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+  sfxBtn: 1
+  btnSound: Button_Sfx
   betterTransitions: []
 --- !u!114 &8489227748613921510
 MonoBehaviour:
@@ -2790,3 +2811,16 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &5918025474118648230
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9002760053981478035}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2dac43cace4f0a242bbccdd9d01f9f7d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  timeDelayClick: 0.5

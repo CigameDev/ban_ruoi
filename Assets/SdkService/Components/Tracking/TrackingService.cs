@@ -187,7 +187,7 @@ namespace SdkService.Components.Tracking
                 Logger.LogError(GetType().Name, "No AppsFlyer service installed!");
                 return;
             }
-            providers[SdkType.AppsFlyer].LogEvent(AppsFlyerEvent.AF_REWARDED_SHOWED, new Dictionary<string, string>());
+            //providers[SdkType.AppsFlyer].LogEvent(AppsFlyerEvent.AF_REWARDED_SHOWED, new Dictionary<string, string>());
         }
 
         public void AppsFlyerTracking_RewardedSuccessfullyLoaded()
