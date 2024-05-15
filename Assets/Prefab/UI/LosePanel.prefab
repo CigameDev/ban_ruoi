@@ -326,6 +326,7 @@ GameObject:
   - component: {fileID: 3797345559386125450}
   - component: {fileID: 6480792133132348798}
   - component: {fileID: 2051523265100721800}
+  - component: {fileID: 718896224122489737}
   m_Layer: 5
   m_Name: ContinueButton
   m_TagString: Untagged
@@ -436,7 +437,22 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+  sfxBtn: 1
+  btnSound: Button_Sfx
   betterTransitions: []
+--- !u!114 &718896224122489737
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6889662333593324778}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2dac43cace4f0a242bbccdd9d01f9f7d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  timeDelayClick: 0.5
 --- !u!1 &7856309222439379475
 GameObject:
   m_ObjectHideFlags: 0
@@ -3031,6 +3047,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b50db0308abc5b6468b2fcaecc8ae3d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isSoundPopupFx: 0
   gContinue: {fileID: 7856309222612357795}
   continueButton: {fileID: 2051523265100721800}
   waveText: {fileID: 5427986340015056738}
