@@ -78,7 +78,7 @@ public class BuyEnergyPanel : PopupBase
         }
         else
         {
-            string content = I2.Loc.LocalizationManager.GetTranslation("HomeUI/Not_Enough_Energy");
+            string content = I2.Loc.LocalizationManager.GetTranslation("UI/NOT_ENOUGH_GEM");
             NotiPanel.instance.SpawnNoti(content);
         }
     }
