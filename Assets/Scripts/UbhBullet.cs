@@ -110,6 +110,10 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
     [BoxGroup("Damage")]
     public bool damageOnExit;
 
+    [BoxGroup("Damage")]
+    [Header("Disable Damage Impact, Still Apply Effect")]
+    public bool nonDamageImpact;
+
     [FormerlySerializedAs("collider2DDot")] [Header("Collider Require for some damage calculate")] [BoxGroup("Damage")]
     public Collider2D colliderDamage;
 
@@ -659,6 +663,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
         return !_memoryBulletNews.Contains(target) //cooldown damage
                && !dictMemoryBulletTargets.ContainsKey(target)
                && (damageCtrl == null || damageCtrl.IsDmgOnImpact(target))
+               && !nonDamageImpact
             ; //in affect by damage over time
     }
 

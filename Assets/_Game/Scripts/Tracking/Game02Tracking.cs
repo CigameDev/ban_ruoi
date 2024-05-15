@@ -5,6 +5,8 @@ using System.Globalization;
 using System.Linq;
 using System.Text;
 using AppsFlyerSDK;
+using ES3Types;
+using MEC;
 using MoreMountains.Tools;
 using SdkService.Components.Tracking;
 using SdkService.Runtime;
@@ -92,6 +94,12 @@ namespace SpaceShip.Tracking
         {
             Instance = this;
             TrackingService.OnBeforeLog += BeforeLogEvent;
+            StartCoroutine(WaitMaxStageInfo());
+        }
+
+        private IEnumerator WaitMaxStageInfo()
+        {
+            yield return new WaitUntil(() => DataManager.Instance is { map: not null });
             SetPropMaxStage((DataManager.Instance.map?.GetBestMap() ?? 0).ToString());
         }
 
