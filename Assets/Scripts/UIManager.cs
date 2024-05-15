@@ -33,7 +33,7 @@ public class UIManager : MonoBehaviour
 	public GameObject playPanel;
 
 	private bool check = true;
-
+	private PlayPanel _playPanel;
 	public GameObject hpEnemy;
 
 	[SerializeField] GameObject clearImage;
@@ -68,7 +68,7 @@ public class UIManager : MonoBehaviour
 			PlayerPrefs.SetFloat("Audio", 1f);
 			PlayerPrefs.SetInt("IsSetAudio", 1);
 		}
-
+		_playPanel = playPanel.GetComponent<PlayPanel>();
 		//admob = GameObject.Find("Admob").GetComponent<Admobs>();
 		//admob.RequestInterstitial();
 
@@ -399,6 +399,14 @@ public class UIManager : MonoBehaviour
 		SoundManager.FastPlaySound(AudioConstant.LEVELUP_SFX);
 
     }
+	public void ShowPauseButton(bool isShow)
+	{
+		if(_playPanel == null)
+		{
+			_playPanel = GetComponent<PlayPanel>();
+		}
+		_playPanel.ShowPauseButton(isShow);
+	}
 }
 
 [System.Serializable]
