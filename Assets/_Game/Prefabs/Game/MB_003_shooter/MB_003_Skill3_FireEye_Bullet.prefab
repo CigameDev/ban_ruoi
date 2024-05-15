@@ -450,7 +450,6 @@ GameObject:
   - component: {fileID: 2285099341774646883}
   - component: {fileID: 6864036469693471474}
   - component: {fileID: 2387160345935122067}
-  - component: {fileID: 2132806352510435458}
   m_Layer: 2
   m_Name: Sound
   m_TagString: Untagged
@@ -487,7 +486,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Feedbacks:
   - {fileID: 2387160345935122067}
-  - {fileID: 2132806352510435458}
   InitializationMode: 1
   SafeMode: 3
   Direction: 0
@@ -623,46 +621,6 @@ MonoBehaviour:
     owner: {fileID: 0}
     smoothTime: 0
     delay: 0
---- !u!114 &2132806352510435458
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1249774869927571798}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2259826e984028144bb46fc8fb30adbe, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Active: 1
-  Label: Log
-  Chance: 100
-  Timing:
-    TimescaleMode: 0
-    ExcludeFromHoldingPauses: 0
-    ContributeToTotalDuration: 1
-    InitialDelay: 0
-    CooldownDuration: 0
-    InterruptsOnStop: 1
-    NumberOfRepeats: 0
-    RepeatForever: 0
-    DelayBetweenRepeats: 1
-    MMFeedbacksDirectionCondition: 0
-    PlayDirection: 0
-    ConstantIntensity: 0
-    UseIntensityInterval: 0
-    IntensityIntervalMin: 0
-    IntensityIntervalMax: 0
-    Sequence: {fileID: 0}
-    TrackID: 0
-    Quantized: 0
-    TargetBPM: 120
-  DebugActive: 0
-  DebugLogMode: 0
-  DebugMessage: Sound Mb 003 skill 3 indicator
-  DebugColor: {r: 0, g: 1, b: 1, a: 1}
-  DisplayFrameCount: 1
 --- !u!1 &1685811764346305435
 GameObject:
   m_ObjectHideFlags: 0
@@ -674,7 +632,6 @@ GameObject:
   - component: {fileID: 6803197919448719712}
   - component: {fileID: 4834589837428770765}
   - component: {fileID: 8652460104968410799}
-  - component: {fileID: 1089997630995234609}
   m_Layer: 2
   m_Name: Sound
   m_TagString: Untagged
@@ -711,7 +668,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Feedbacks:
   - {fileID: 8652460104968410799}
-  - {fileID: 1089997630995234609}
   InitializationMode: 1
   SafeMode: 3
   Direction: 0
@@ -847,46 +803,6 @@ MonoBehaviour:
     owner: {fileID: 0}
     smoothTime: 0
     delay: 0
---- !u!114 &1089997630995234609
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1685811764346305435}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2259826e984028144bb46fc8fb30adbe, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Active: 1
-  Label: Log
-  Chance: 100
-  Timing:
-    TimescaleMode: 0
-    ExcludeFromHoldingPauses: 0
-    ContributeToTotalDuration: 1
-    InitialDelay: 0
-    CooldownDuration: 0
-    InterruptsOnStop: 1
-    NumberOfRepeats: 0
-    RepeatForever: 0
-    DelayBetweenRepeats: 1
-    MMFeedbacksDirectionCondition: 0
-    PlayDirection: 0
-    ConstantIntensity: 0
-    UseIntensityInterval: 0
-    IntensityIntervalMin: 0
-    IntensityIntervalMax: 0
-    Sequence: {fileID: 0}
-    TrackID: 0
-    Quantized: 0
-    TargetBPM: 120
-  DebugActive: 0
-  DebugLogMode: 0
-  DebugMessage: Sound mb 003 skill 3 burn area
-  DebugColor: {r: 0, g: 1, b: 1, a: 1}
-  DisplayFrameCount: 1
 --- !u!1 &1790484075533382524
 GameObject:
   m_ObjectHideFlags: 0
@@ -901,6 +817,7 @@ GameObject:
   - component: {fileID: 1790484076489684080}
   - component: {fileID: 9008818000073732295}
   - component: {fileID: 3537888022424093690}
+  - component: {fileID: 459197179920473900}
   m_Layer: 2
   m_Name: MB_003_Skill3_FireEye_Bullet
   m_TagString: EnemyBullet
@@ -1103,6 +1020,58 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
+--- !u!114 &459197179920473900
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1790484075533382524}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63044a56fda29a64baaf7302c178104f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  idDebug: 
+  eventOnAwake:
+    m_PersistentCalls:
+      m_Calls: []
+  eventOnStart:
+    m_PersistentCalls:
+      m_Calls: []
+  eventOnDestroy:
+    m_PersistentCalls:
+      m_Calls: []
+  eventOnEnable:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 11400000, guid: c29bc35d5e0c43a4d9c0db9d9582d7d6, type: 2}
+        m_TargetAssemblyTypeName: ScriptableObjectArchitecture.IntVariable, ScriptableObject-Architecture
+        m_MethodName: Addictive
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  eventOnDisable:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 11400000, guid: c29bc35d5e0c43a4d9c0db9d9582d7d6, type: 2}
+        m_TargetAssemblyTypeName: ScriptableObjectArchitecture.IntVariable, ScriptableObject-Architecture
+        m_MethodName: Sub
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &3010979995867735098
 GameObject:
   m_ObjectHideFlags: 0

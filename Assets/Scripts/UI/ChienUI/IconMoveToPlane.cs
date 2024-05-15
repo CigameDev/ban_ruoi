@@ -4,8 +4,8 @@ using UnityEngine;
 using UnityEngine.UI;
 using DG.Tweening;
 using com.ootii.Messages;
-
-
+using AudioManager;
+using SpaceShip.Audio;
 
 public class IconMoveToPlane : MonoBehaviour
 {
@@ -43,6 +43,7 @@ public class IconMoveToPlane : MonoBehaviour
         {
             //VfxManager.instance.SpawnPowerUpVfx(UIManager.Instance.player.GetPlanePosition());
             VfxManager.instance.SpawnReceiAbiVfxTf(UIManager.Instance.player.transform);
+            SoundManager.FastPlaySound(AudioConstant.ABILITYCOLLECT_SFX);
         }
     }
 

@@ -4148,7 +4148,8 @@ GameObject:
   - component: {fileID: 5807828446679635386}
   - component: {fileID: 5807828446679635384}
   - component: {fileID: 5807828446679635385}
-  - component: {fileID: 5807828446679635391}
+  - component: {fileID: 7264860775305008461}
+  - component: {fileID: 6136047174880244653}
   m_Layer: 5
   m_Name: SettingPanel
   m_TagString: Untagged
@@ -4219,7 +4220,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &5807828446679635391
+--- !u!114 &7264860775305008461
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -4228,9 +4229,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 5807828446679635387}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9d16df73980b6394797f7ae8bb6d0adc, type: 3}
+  m_Script: {fileID: 11500000, guid: a7577c371a467bc4f993c809f8c245ec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  entryMode: 2
+  exitMode: 2
+  isSoundFx: 1
   musicVar: {fileID: 11400000, guid: 756ab58c0d64652489cc99211fdaf1af, type: 2}
   sfxVar: {fileID: 11400000, guid: 4c63ba075980bf04ba9fadd4632c67d7, type: 2}
   vibrationVar: {fileID: 11400000, guid: bd6de86912361734e89412ff7594aa3c, type: 2}
@@ -4242,6 +4246,18 @@ MonoBehaviour:
   languageButton: {fileID: 5807828445085067323}
   closeButton: {fileID: 5807828445870482975}
   languagePanel: {fileID: 5807828445809692728}
+--- !u!225 &6136047174880244653
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5807828446679635387}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &5807828446698651393
 GameObject:
   m_ObjectHideFlags: 0
