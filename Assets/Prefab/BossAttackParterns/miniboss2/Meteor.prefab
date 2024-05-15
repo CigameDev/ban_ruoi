@@ -81,7 +81,7 @@ MeshRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 66940185
-  m_SortingLayer: 6
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!114 &8694052179779711757
@@ -196,7 +196,7 @@ TrailRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 49675463
-  m_SortingLayer: 5
+  m_SortingLayer: -1
   m_SortingOrder: 0
   m_Time: 1.85
   m_Parameters:
@@ -9759,7 +9759,7 @@ ParticleSystemRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 510796049
-  m_SortingLayer: 2
+  m_SortingLayer: -4
   m_SortingOrder: -1
   m_RenderMode: 0
   m_MeshDistribution: 0
@@ -19551,7 +19551,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 66940185
-  m_SortingLayer: 6
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: 82f45e0d05d9c4d44af4af874490e17b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -19775,6 +19775,12 @@ MonoBehaviour:
     stats: {fileID: 0}
     enemyType: 0
     enemyRank: 0
+  StartCharge:
+    m_PersistentCalls:
+      m_Calls: []
+  EndCharge:
+    m_PersistentCalls:
+      m_Calls: []
   centerBody: {fileID: 0}
 --- !u!114 &1367603589558346398
 MonoBehaviour:
@@ -19792,6 +19798,8 @@ MonoBehaviour:
   charStats: {fileID: 6396002982637797710}
   damageEffectManager: {fileID: 4518993587108044596}
   effectReceiver: {fileID: 0}
+  multiCollider: 0
+  checkCollider: {fileID: 0}
 --- !u!114 &4518993587108044596
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19834,7 +19842,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   statSettings: {fileID: 11400000, guid: c3f529dd98a006d4c85519674b6ca58e, type: 2}
-  raiseEventEndLife: 1
+  raiseEndLife: 0
+  id: 
   alignment:
     unityObjectReference: {fileID: 0}
 --- !u!114 &8199401418061111947
@@ -19867,7 +19876,7 @@ MonoBehaviour:
   enemyTransform: {fileID: 8061654843756609085}
   characterEvents: {fileID: 1743223215239971561}
   damageEffectManager: {fileID: 4518993587108044596}
-  enemyVfxSO: {fileID: 11400000, guid: 5e2733f48badcab44adb17b4007aeba2, type: 2}
+  enemyVfxSO: {fileID: 11400000, guid: 0d3d5c2728ce26845a3e675e5cabac3b, type: 2}
   objectPool: {fileID: 0}
 --- !u!114 &8555702080072724667
 MonoBehaviour:
@@ -19881,8 +19890,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 17077f0ceff1a1d489298bca73fa5186, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  shieldPlayer: {fileID: 0}
   immortalManager: {fileID: 0}
   flickerManager: {fileID: 0}
+  enemyType: 0
   fbRecover: {fileID: 0}
   healthRecoverText: {fileID: 0}
   textRecoverPos: {fileID: 0}
