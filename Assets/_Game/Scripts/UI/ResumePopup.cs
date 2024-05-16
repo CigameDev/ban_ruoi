@@ -57,6 +57,7 @@ namespace SpaceShip.UI
                     ability.abilityEffect = templateAbi.abilityEffect;
                 }
             }
+            Debug.Log(dataMap.mapCurrent + "dmm");//da bi thay doi roi
             homeView?.SetMapPlay(dataMap.mapCurrent);
             GameServiceManager.Instance.isResumeGame = true;
             

@@ -51,7 +51,7 @@ public class HomeView : MonoBehaviour
 
     private ScreenChangeButton shopScreenChange, inventoryScreenChange, battleScreenChange, specialModeScreenChange, talentTreeScreenChange, curScreenChangeButton;
 
-    private int currentMap;//map hien tai ,se choi
+    private int _mapSelected;//map hien tai ,se choi
     private int mapUnlocked;//map da unlock
     private int playerLevel;
     private int expCur;
@@ -60,7 +60,7 @@ public class HomeView : MonoBehaviour
 
     private DataCurrency currency;
     private DataSaveMap dataSaveMap;
-    public int CurrentMap => currentMap;
+    public int mapSelected => _mapSelected;
     private Maps _maps;
     private DateTime lastTime;
     private float timeOffHomeScene;
@@ -96,8 +96,8 @@ public class HomeView : MonoBehaviour
         //mapUnlocked = dataSaveMap.mapUnlocked;
         Debug.Log(mapUnlocked + "mapunlocked");
 
-        currentMap = mapUnlocked > allMap ? allMap : mapUnlocked;
-        SetTermNameMap(currentMap);
+        _mapSelected = mapUnlocked > allMap ? allMap : mapUnlocked;
+        SetTermNameMap(_mapSelected);
         Time.timeScale = 1f;
 
         shopScreenChange = shopBtn.gameObject.GetComponent<ScreenChangeButton>();
@@ -120,6 +120,8 @@ public class HomeView : MonoBehaviour
         {
             expNeed = 5000;
         }
+
+        Debug.Log(dataSaveMap.mapCurrent+"hahaha");
     }
     private void Start()
     {
@@ -148,10 +150,10 @@ public class HomeView : MonoBehaviour
         energyButton.onClick.AddListener(OnClickEnergyBtn);
         _maps = MapManager.Instance.GetMaps();
 
-        ChangeSkeletonData(listSkeDataMap.GetSkeDataIndex(this.currentMap - 1));
+        ChangeSkeletonData(listSkeDataMap.GetSkeDataIndex(this._mapSelected - 1));
 
-        SetMapPlay(currentMap);
-        SetWaveCompletedText(currentMap);
+        SetMapPlay(_mapSelected);
+        SetWaveCompletedText(_mapSelected);
 
 
         SetGoldText();
@@ -447,7 +449,7 @@ public class HomeView : MonoBehaviour
         string timeString = newTime.ToString();
         currency.lastTime = timeString;
         currency.energyPoint = energyAmount;
-        dataSaveMap.mapCurrent = currentMap;
+        //dataSaveMap.mapCurrent = _mapSelected;
         DataManager.Instance.SaveData();
     }
     private DateTime GetLastTime()
@@ -523,11 +525,11 @@ public class HomeView : MonoBehaviour
             Debug.LogError("Chua co List Sprite map");
             return;
         }
-        this.currentMap = currentMap;
-        dataSaveMap.mapCurrent = this.currentMap;
+        this._mapSelected = currentMap;
+        dataSaveMap.mapCurrent = this._mapSelected;
         DataManager.Instance.SaveData();
-        ChangeSkeletonData(listSkeDataMap.GetSkeDataIndex(this.currentMap - 1));
-        int curMapId = _maps.maps[this.currentMap - 1].id;
+        ChangeSkeletonData(listSkeDataMap.GetSkeDataIndex(this._mapSelected - 1));
+        int curMapId = _maps.maps[this._mapSelected - 1].id;
 
         MapManager.Instance.SetCurMap(curMapId);
     }
@@ -556,6 +558,9 @@ public class HomeView : MonoBehaviour
         {
             index = allMap;
         }
+        //_mapSelected = dataSaveMap.mapCurrent;
+        Debug.Log("MapSelected =" + index);
+        
         int curMapId = _maps.maps[index - 1].id;
 
         MapManager.Instance.SetCurMap(curMapId);
