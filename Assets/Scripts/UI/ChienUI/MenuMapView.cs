@@ -61,17 +61,17 @@ public class MenuMapView : PopupBase
     }
     private void OnEnable()
     {
-        idPanelCentered = homeView.CurrentMap - 1;
+        idPanelCentered = homeView.mapSelected - 1;
         ShowSelectBtn(false);
         ShowLeftRight();
         simpleScrollSnap.StartingPanel = idPanelCentered;
         simpleScrollSnap.GoToPanel(idPanelCentered);
-        localizeDes.SetTerm(GameConst.MAP_DES + homeView.CurrentMap);
-        SetNameMap(homeView.CurrentMap);
+        localizeDes.SetTerm(GameConst.MAP_DES + homeView.mapSelected);
+        SetNameMap(homeView.mapSelected);
 
-        SetTextWavePassed(homeView.CurrentMap);
+        SetTextWavePassed(homeView.mapSelected);
 
-        if (homeView.CurrentMap < dataSaveMap.mapUnlocked)
+        if (homeView.mapSelected < dataSaveMap.mapUnlocked)
         {
             //Map hien tai nho map da unlocked
             rewardReceivedTf.gameObject.SetActive(true);
@@ -138,7 +138,7 @@ public class MenuMapView : PopupBase
         Debug.Log(idPanelCentered + "Centered");
         ShowLeftRight();
         SetNameMap(arg0 + 1);
-        if(homeView.CurrentMap -1 == idPanelCentered)
+        if(homeView.mapSelected -1 == idPanelCentered)
         {
             //hide
             ShowSelectBtn(false);
