@@ -49,6 +49,12 @@ MonoBehaviour:
     rid: -2
   statSpeedDepend: 36
   statAffectAtEnd: 0
+  OnStartShotShooter:
+    m_PersistentCalls:
+      m_Calls: []
+  OnStartShotSession:
+    m_PersistentCalls:
+      m_Calls: []
   _AxisMove: 0
   _StartOnAwake: 0
   _StartOnAwakeDelay: 1
@@ -240,6 +246,11 @@ MonoBehaviour:
           lstRotation: []
         random: 0
         coroutineSpawn: 1
+        follow: 0
+        delayFollow: 0
+        speedFollow: 0
+        rotateFollow: 0
+        accelSpeed: 0
     - rid: 6567690352856924173
       type: {class: FindEnemyTarget, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
@@ -480,6 +491,12 @@ MonoBehaviour:
     rid: -2
   statSpeedDepend: 36
   statAffectAtEnd: 0
+  OnStartShotShooter:
+    m_PersistentCalls:
+      m_Calls: []
+  OnStartShotSession:
+    m_PersistentCalls:
+      m_Calls: []
   _AxisMove: 0
   _StartOnAwake: 0
   _StartOnAwakeDelay: 1
@@ -675,7 +692,7 @@ MonoBehaviour:
       data:
         priorityTimingCtrl: 0
         delayShot: 0
-        isWorld: 0
+        isWorld: 1
         isAimTarget: 0
         formationCollection:
         - numberBullet: 
@@ -686,6 +703,11 @@ MonoBehaviour:
           lstRotation: []
         random: 0
         coroutineSpawn: 1
+        follow: 1
+        delayFollow: 0
+        speedFollow: 20
+        rotateFollow: 7200
+        accelSpeed: 40
 --- !u!1001 &6158738359278278609
 PrefabInstance:
   m_ObjectHideFlags: 0
