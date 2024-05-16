@@ -18,6 +18,7 @@ using Spine;
 using com.ootii.Messages;
 using AudioManager;
 using SpaceShip.Audio;
+using MoreMountains.Tools;
 
 public class HomeView : MonoBehaviour
 {
@@ -122,6 +123,7 @@ public class HomeView : MonoBehaviour
     }
     private void Start()
     {
+        MMEventManager.TriggerEvent(new LoadNewSceneEvent());
         curScreenChangeButton = battleScreenChange;
         battlePassBtn.onClick.AddListener(ClickBattlePassBtn);
         packCardBtn.onClick.AddListener(ClickPackCardBtn);

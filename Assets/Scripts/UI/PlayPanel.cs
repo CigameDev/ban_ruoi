@@ -14,6 +14,7 @@ using System.Data.Common;
 using MoreMountains.Feedbacks;
 using ScriptableObjectArchitecture;
 using Sirenix.OdinInspector;
+using AudioManager;
 
 public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventListener<LevelUpValue>, MMEventListener<AddExpEvent>,MMEventListener<SelectCardEventData>
 {
@@ -67,6 +68,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
     }
     private void Start()
     {
+        MMEventManager.TriggerEvent(new LoadNewSceneEvent());
         currentWave = Manager.Instance.saveData.waveId + 1;
         waveText.text = $"{currentWave}/{totalWave}";
 
