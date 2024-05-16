@@ -18,6 +18,7 @@ using Spine;
 using com.ootii.Messages;
 using AudioManager;
 using SpaceShip.Audio;
+using MoreMountains.Tools;
 
 public class HomeView : MonoBehaviour
 {
@@ -59,6 +60,7 @@ public class HomeView : MonoBehaviour
 
     private DataCurrency currency;
     private DataSaveMap dataSaveMap;
+    public DataSaveMap _dataSaveMap => dataSaveMap;
     public int CurrentMap => currentMap;
     private Maps _maps;
     private DateTime lastTime;
@@ -119,9 +121,12 @@ public class HomeView : MonoBehaviour
         {
             expNeed = 5000;
         }
+
+        Debug.Log(dataSaveMap.mapCurrent+"hahaha");
     }
     private void Start()
     {
+        MMEventManager.TriggerEvent(new LoadNewSceneEvent());
         curScreenChangeButton = battleScreenChange;
         battlePassBtn.onClick.AddListener(ClickBattlePassBtn);
         packCardBtn.onClick.AddListener(ClickPackCardBtn);
@@ -554,6 +559,9 @@ public class HomeView : MonoBehaviour
         {
             index = allMap;
         }
+        currentMap = dataSaveMap.mapCurrent;
+        Debug.Log("Index =" + index);
+        
         int curMapId = _maps.maps[index - 1].id;
 
         MapManager.Instance.SetCurMap(curMapId);

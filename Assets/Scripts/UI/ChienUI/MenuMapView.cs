@@ -170,6 +170,7 @@ public class MenuMapView : PopupBase
 
     private void OnClickBackBtn()
     {
+        //Debug.Log("map se choi " + dataSaveMap.mapCurrent);
         Debug.Log("map se choi " + dataSaveMap.mapCurrent);
         Close();
     }
