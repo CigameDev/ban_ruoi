@@ -6,6 +6,7 @@ using UnityEngine.Events;
 
 namespace SpaceShip.Core
 {
+    [DisallowMultipleComponent]
     public class ReceiveEffect : MonoBehaviour
     {
         public List<WeaponEffect> excludeEffects;
