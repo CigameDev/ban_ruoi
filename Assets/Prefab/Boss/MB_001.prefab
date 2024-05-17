@@ -644,7 +644,7 @@ GameObject:
   - component: {fileID: 208363508462943954}
   - component: {fileID: 2817873578113294696}
   - component: {fileID: -1631409114519238168}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: MB_001
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -837,6 +837,7 @@ MonoBehaviour:
     stats: {fileID: 0}
     enemyType: 0
     enemyRank: 0
+  fbOnDead: {fileID: 0}
   StartCharge:
     m_PersistentCalls:
       m_Calls: []
@@ -1164,6 +1165,8 @@ MonoBehaviour:
   charStats: {fileID: 7081197701466640009}
   damageEffectManager: {fileID: 2585071733745373823}
   effectReceiver: {fileID: 0}
+  multiCollider: 0
+  checkCollider: {fileID: 0}
 --- !u!114 &2817873578113294696
 MonoBehaviour:
   m_ObjectHideFlags: 0
