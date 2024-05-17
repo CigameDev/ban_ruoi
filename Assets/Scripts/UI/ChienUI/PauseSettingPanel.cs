@@ -9,6 +9,7 @@ using SpaceShip.Core;
 using SpaceShip.Data;
 using LoogLib.Utils;
 using System.Linq;
+using AudioManager;
 using ScriptableObjectArchitecture;
 using UnityEngine.Serialization;
 
@@ -286,6 +287,7 @@ public class PauseSettingPanel : ViewBase
         //Time.timeScale = 0f;
         //PlaneController.Instance.SetEnableControll(false);
         GameDatabase.Instance.gameStateVariable.SetPause(true);
+        SoundManager.PauseSounds();
     }
 
     public override void OnCompleteHide()
@@ -302,6 +304,7 @@ public class PauseSettingPanel : ViewBase
         }
         UIManager.Instance.OnResumeGame();
         GameDatabase.Instance.gameStateVariable.SetPause(false);
+        SoundManager.ResumeSounds();
     }
 
 }

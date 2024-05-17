@@ -49,6 +49,12 @@ MonoBehaviour:
     rid: -2
   statSpeedDepend: 36
   statAffectAtEnd: 0
+  OnStartShotShooter:
+    m_PersistentCalls:
+      m_Calls: []
+  OnStartShotSession:
+    m_PersistentCalls:
+      m_Calls: []
   _AxisMove: 0
   _StartOnAwake: 0
   _StartOnAwakeDelay: 1
@@ -101,7 +107,7 @@ MonoBehaviour:
   stateMachine: {fileID: 0}
   muzzleVfx: {fileID: 0}
   muzzleSpawnPos: {fileID: 0}
-  isTest: 0
+  isTest: 1
   gizmoDirection: 0
   references:
     version: 2
@@ -775,6 +781,11 @@ MonoBehaviour:
           lstRotation: []
         random: 0
         coroutineSpawn: 0
+        follow: 0
+        delayFollow: 0
+        speedFollow: 0
+        rotateFollow: 0
+        accelSpeed: 0
 --- !u!1 &6284762513506749456
 GameObject:
   m_ObjectHideFlags: 0
@@ -1161,6 +1172,10 @@ PrefabInstance:
     - target: {fileID: 5463354975939883054, guid: 7bee659c6f9725f47bc6bea715b1a5bb, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7111190027363758908, guid: 7bee659c6f9725f47bc6bea715b1a5bb, type: 3}
+      propertyPath: isTest
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7bee659c6f9725f47bc6bea715b1a5bb, type: 3}

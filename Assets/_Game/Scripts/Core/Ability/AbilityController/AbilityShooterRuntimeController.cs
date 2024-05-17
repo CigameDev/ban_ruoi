@@ -136,6 +136,10 @@ namespace SpaceShip.Core
             SetOwner(_characterStatsOwner);
             if (!Active)
             {
+                foreach (var s in _shotControllers)
+                {
+                    s.StopShotRoutine();
+                }
                 DownGradeCurrentUpgrades();
             }
             else
@@ -152,6 +156,7 @@ namespace SpaceShip.Core
             }
 
             // _ownerDamage = _planeController.GetCurrentDamage();
+            yield return new WaitForEndOfFrame();
             RefreshShotControllerList();
             if (Active) onAbilityReady?.Invoke();
         }

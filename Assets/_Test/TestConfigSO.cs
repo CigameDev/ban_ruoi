@@ -3,18 +3,12 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using BehaviorDesigner.Runtime;
-using Game02ToolEditor;
-using Game02ToolEditor.Wave;
 using MEC;
-using MoreMountains.Tools;
 using ScriptableObjectArchitecture;
 using Sirenix.OdinInspector;
 using SpaceShip.SO_Data;
-using TMPro;
 using UnityEditor;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 namespace _Test
 {
@@ -23,7 +17,8 @@ namespace _Test
     {
         public List<AbilitySetupStarter> abilitySetupStarters;
         public bool startNotHit;
-        public bool enableBasicShoot = true;
+        public bool startDisableBasicShoot = false;
+        public bool startDisableAbilityClaim = false;
 
         [BoxGroup("Abilities")] [ValueDropdown(nameof(GetDropDownAbilities))]
         public string abilityToAdd;
@@ -67,6 +62,14 @@ namespace _Test
 
             var abiCtrl = Plane.abilityShooterControllers.FirstOrDefault(x => x.idAbility == abiConfig.idAbility);
 
+            if (startDisableAbilityClaim)
+            {
+                var abiAdd= Plane.abilityShooterControllers.Find(x => x.idAbility == abiConfig.idAbility);
+                if (abiAdd != null)
+                {
+                    abiAdd.RuntimeController.transform.SetParent(Plane.transform);
+                }
+            }
             if (Manager.IsPlaying)
             {
                 // abiCtrl.RuntimeController.Active = true;
@@ -222,8 +225,9 @@ namespace _Test
                 () =>
                 {
                     Plane.GetComponent<ImmortalManager>()?.SetImmortal(startNotHit);
-                    Plane.allowBasicShoot = enableBasicShoot;
+                    Plane.allowBasicShoot = !startDisableBasicShoot;
                     Plane.SetShootMainOrAttackPattern();
+                    Plane.AbilitiesHolder.gameObject.SetActive(!startDisableAbilityClaim);
                 });
         }
 
