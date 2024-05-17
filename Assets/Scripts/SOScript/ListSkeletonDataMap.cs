@@ -12,10 +12,10 @@ public class ListSkeletonDataMap : ScriptableObject
 
     public SkeletonDataAsset GetSkeDataIndex(int index)
     {
-        if(index > skeDatas.Count)
+        if(index >= skeDatas.Count)
         {
             Debug.LogError("Thieu Skedata ,dang dung tam phan tu cua cung cua list");
-            index = skeDatas.Count;
+            index = skeDatas.Count -1;
         }
 
         return skeDatas[index];

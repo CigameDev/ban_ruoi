@@ -332,7 +332,7 @@ public class MenuMapView : PopupBase
             ShowLeft(false);
             ShowRight(true);
         }
-        else if(idPanelCentered == 2)
+        else if(idPanelCentered == MapManager.Instance.NumberMap -1)
         {
             ShowLeft(true);
             ShowRight(false);
