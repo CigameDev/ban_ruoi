@@ -51,7 +51,7 @@ public class HomeView : MonoBehaviour
 
     private ScreenChangeButton shopScreenChange, inventoryScreenChange, battleScreenChange, specialModeScreenChange, talentTreeScreenChange, curScreenChangeButton;
 
-    private int _mapSelected;//map hien tai ,se choi
+    public int mapSelected { get; set; }//map hien tai ,se choi
     private int mapUnlocked;//map da unlock
     private int playerLevel;
     private int expCur;
@@ -60,10 +60,9 @@ public class HomeView : MonoBehaviour
 
     private DataCurrency currency;
     private DataSaveMap dataSaveMap;
-    public int mapSelected => _mapSelected;
     private Maps _maps;
-    private DateTime lastTime;
-    private float timeOffHomeScene;
+    private DateTime lastTimeRecoverEnergy;
+    private int timeOffHomeScene;
     private float timeFullEnergy;
     private bool isRecoverEnergy = true;
     public bool IsRecoverEnergy => isRecoverEnergy;
@@ -93,11 +92,10 @@ public class HomeView : MonoBehaviour
         {
             mapUnlocked = dataSaveMap.mapUnlocked;
         }
-        //mapUnlocked = dataSaveMap.mapUnlocked;
         Debug.Log(mapUnlocked + "mapunlocked");
 
-        _mapSelected = mapUnlocked > allMap ? allMap : mapUnlocked;
-        SetTermNameMap(_mapSelected);
+        mapSelected = mapUnlocked > allMap ? allMap : mapUnlocked;
+        SetTermNameMap(mapSelected);
         Time.timeScale = 1f;
 
         shopScreenChange = shopBtn.gameObject.GetComponent<ScreenChangeButton>();
@@ -150,10 +148,10 @@ public class HomeView : MonoBehaviour
         energyButton.onClick.AddListener(OnClickEnergyBtn);
         _maps = MapManager.Instance.GetMaps();
 
-        ChangeSkeletonData(listSkeDataMap.GetSkeDataIndex(this._mapSelected - 1));
+        ChangeSkeletonData(listSkeDataMap.GetSkeDataIndex(this.mapSelected - 1));
 
-        SetMapPlay(_mapSelected);
-        SetWaveCompletedText(_mapSelected);
+        SetMapPlay(mapSelected);
+        SetWaveCompletedText(mapSelected);
 
 
         SetGoldText();
@@ -201,8 +199,9 @@ public class HomeView : MonoBehaviour
             coolDown = 0f;
             energyAmount++;
             SetEnergyText();
+            SaveLastTimeRecoverEnergy();
         }
-       
+
     }
 
     private void ClickTalentTreeBtn()
@@ -406,6 +405,9 @@ public class HomeView : MonoBehaviour
             string content = I2.Loc.LocalizationManager.GetTranslation("HomeUI/Not_Enough_Energy");
             NotiPanel.instance.SpawnNoti(content);
         }
+
+        dataSaveMap.mapCurrent = mapSelected;
+
     }
     public void PlayGame()
     {
@@ -435,10 +437,10 @@ public class HomeView : MonoBehaviour
 
         settingBtn.onClick.RemoveListener(OnClickSetting);
 
-        SaveLastTime();
-
+        //SaveLastTime();
+        SaveData();
     }
-    private void SaveLastTime()
+    private void SaveLastTimeRecoverEnergy()
     {
         DateTime timeNow = DateTime.Now;
         if(WorldTimeAPI.Instance.IsTimeLodaed)
@@ -448,8 +450,13 @@ public class HomeView : MonoBehaviour
         DateTime newTime = new DateTime(timeNow.Year, timeNow.Month, timeNow.Day, timeNow.Hour, timeNow.Minute, timeNow.Second);
         string timeString = newTime.ToString();
         currency.lastTime = timeString;
+        //currency.energyPoint = energyAmount;
+        //DataManager.Instance.SaveData();
+    }
+
+    private void SaveData()
+    {
         currency.energyPoint = energyAmount;
-        //dataSaveMap.mapCurrent = _mapSelected;
         DataManager.Instance.SaveData();
     }
     private DateTime GetLastTime()
@@ -460,39 +467,49 @@ public class HomeView : MonoBehaviour
     }
     private void SetEnergy()
     {
-        lastTime = GetLastTime();
+        lastTimeRecoverEnergy = GetLastTime();
+        Debug.Log("Lassttime " + lastTimeRecoverEnergy);
         DateTime timeNow = DateTime.Now;
         if(WorldTimeAPI.Instance.IsTimeLodaed)
         {
             timeNow = WorldTimeAPI.Instance.GetCurrentDateTime();
         }
-        TimeSpan durationTime = timeNow - lastTime;
-        if(new DateTime(timeNow.Year,timeNow.Month,timeNow.Day,0,0,0) > lastTime)
+        Debug.Log("TimeNow "+timeNow);
+        TimeSpan durationTime = timeNow - lastTimeRecoverEnergy;
+        if(new DateTime(timeNow.Year,timeNow.Month,timeNow.Day,0,0,0) > lastTimeRecoverEnergy)
         {
             ResetRemainGemAds();
         }    
-        timeOffHomeScene = (float)durationTime.TotalSeconds;
+        timeOffHomeScene = (int)Math.Floor(durationTime.TotalSeconds);
         energyAmount = currency.energyPoint;
         if (energyAmount >= energySO.maxEnergy)
         {
             isRecoverEnergy = false;
+            Debug.Log("11111111111");
         }
         else
         {
             if ((energySO.maxEnergy - energyAmount) * energySO.recoverTimeEnergy * 60 <= timeOffHomeScene)
             {
+                Debug.Log("Energy =" + energyAmount +"time = "+timeOffHomeScene);
+
                 energyAmount = energySO.maxEnergy;
                 currency.energyPoint = energyAmount;
                 isRecoverEnergy = false;
+                Debug.Log("222222222222");
+
             }
             else
             {
-                //int energyRestore = (int)(timeOffHomeScene / (energySO.recoverTimeEnergy * 60));
+                timeFullEnergy = (float)Math.Floor((energySO.maxEnergy - energyAmount) * energySO.recoverTimeEnergy * 60 - timeOffHomeScene);
+                coolDown = (int)timeFullEnergy % (energySO.recoverTimeEnergy * 60);
+                //chi can xu ly o day
                 int energyRestore = (int)Math.Floor((timeOffHomeScene / (energySO.recoverTimeEnergy * 60)));
                 energyAmount += energyRestore;
                 currency.energyPoint = energyAmount;
-                timeFullEnergy = (energySO.maxEnergy - energyAmount) * energySO.recoverTimeEnergy * 60;
+                //timeFullEnergy = (energySO.maxEnergy - energyAmount) * energySO.recoverTimeEnergy * 60;
                 isRecoverEnergy = true;
+                Debug.Log("333333333333");
 
             }
         }
@@ -525,11 +542,11 @@ public class HomeView : MonoBehaviour
             Debug.LogError("Chua co List Sprite map");
             return;
         }
-        this._mapSelected = currentMap;
-        dataSaveMap.mapCurrent = this._mapSelected;
+        this.mapSelected = currentMap;
+        dataSaveMap.mapCurrent = this.mapSelected;
         DataManager.Instance.SaveData();
-        ChangeSkeletonData(listSkeDataMap.GetSkeDataIndex(this._mapSelected - 1));
-        int curMapId = _maps.maps[this._mapSelected - 1].id;
+        ChangeSkeletonData(listSkeDataMap.GetSkeDataIndex(this.mapSelected - 1));
+        int curMapId = _maps.maps[this.mapSelected - 1].id;
 
         MapManager.Instance.SetCurMap(curMapId);
     }
