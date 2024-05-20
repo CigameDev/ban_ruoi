@@ -1,4 +1,4 @@
-using Game02ToolEditor;
+﻿using Game02ToolEditor;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -42,11 +42,12 @@ public class HomeView : MonoBehaviour
     [SerializeField] Sprite selectSprite, defaultSprite;
     [SerializeField] Button shopBtn, inventoryBtn, battleBtn, specialModeBtn, talentTreeBtn;
     [SerializeField] SkeletonGraphic skeMap;
-    [SerializeField] GameObject energyPanel, blockPanel;
+    [SerializeField] GameObject energyPanel;
     [SerializeField] PopupBase settingPopup, energyPopup;
     [SerializeField] RectTransform rectFlyEnergy;
+    [SerializeField] GameEvent showLoadingScreen;
     List<MapData> listMapData = new List<MapData>();
-
+    
     public EnergySO energySO;
 
     private ScreenChangeButton shopScreenChange, inventoryScreenChange, battleScreenChange, specialModeScreenChange, talentTreeScreenChange, curScreenChangeButton;
@@ -386,12 +387,10 @@ public class HomeView : MonoBehaviour
         if (energyAmount >= energySO.energyPerPlay)
         {
             //energyAmount -= energySO.energyPerPlay;
-            ShowBlockPanel();
             energyText.text = $"{energyAmount - energySO.energyPerPlay}/{energySO.maxEnergy}";
 
             rectFlyEnergy.gameObject.SetActive(true);
             playBtn.interactable = false;
-            //PlayGame();
             FlyReduceEnergy();
 
         }
@@ -404,10 +403,26 @@ public class HomeView : MonoBehaviour
         dataSaveMap.mapCurrent = mapSelected;
 
     }
+    private IEnumerator LoadAsyncGamePlay()
+    {
+        AsyncOperation asyncOperation = SceneManager.LoadSceneAsync(GameConst.GAMEPLAY);
+        asyncOperation.allowSceneActivation = false;
+
+        while (!asyncOperation.isDone)
+        {
+            // Khi tải xong, cho phép cảnh được kích hoạt
+            if (asyncOperation.progress >= 0.9f)
+            {
+                asyncOperation.allowSceneActivation = true;
+            }
+            yield return null;
+        }
+    }    
     public void PlayGame()
     {
         eventCommandShowBlockInput?.Raise();
-        SceneManager.LoadScene(GameConst.GAMEPLAY);
+        //SceneManager.LoadScene(GameConst.GAMEPLAY);
+        StartCoroutine(LoadAsyncGamePlay());
     }
     private void OnDestroy()
     {
@@ -569,7 +584,6 @@ public class HomeView : MonoBehaviour
         {
             index = allMap;
         }
-        //_mapSelected = dataSaveMap.mapCurrent;
         Debug.Log("MapSelected =" + index);
 
         int curMapId = _maps.maps[index - 1].id;
@@ -601,6 +615,7 @@ public class HomeView : MonoBehaviour
         sequence.AppendInterval(0.5f);
         sequence.AppendCallback(() =>
         {
+            showLoadingScreen.Raise();
             PlayGame();
         });
         sequence.Play();
@@ -637,10 +652,5 @@ public class HomeView : MonoBehaviour
         {
             wavesCompletedText.text = $"{content} {dataSaveMap.wavePassed}/{wavesCount}";
         }
-    }
-
-    private void ShowBlockPanel()
-    {
-        blockPanel.SetActive(true);
     }
 }
