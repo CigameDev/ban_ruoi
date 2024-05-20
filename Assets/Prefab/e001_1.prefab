@@ -572,6 +572,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6458508172819298122}
   - component: {fileID: 3381652069434740638}
+  - component: {fileID: 8972238399285451395}
   m_Layer: 0
   m_Name: OnDeath
   m_TagString: Untagged
@@ -770,6 +771,46 @@ MonoBehaviour:
         StateOnReset: 1
         SetStateOnSkip: 0
         StateOnSkip: 1
+--- !u!114 &8972238399285451395
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8459469292672882447}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63044a56fda29a64baaf7302c178104f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  idDebug: 
+  eventOnAwake:
+    m_PersistentCalls:
+      m_Calls: []
+  eventOnStart:
+    m_PersistentCalls:
+      m_Calls: []
+  eventOnDestroy:
+    m_PersistentCalls:
+      m_Calls: []
+  eventOnEnable:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2712403750033563162}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  eventOnDisable:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &8850429565183626983
 GameObject:
   m_ObjectHideFlags: 0
@@ -822,10 +863,6 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 1790484075583714327}
     m_Modifications:
-    - target: {fileID: 1852007412, guid: a3473d7ed7f41ee49bdf80cd923e65b2, type: 3}
-      propertyPath: scalingMode
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 7287217953391907491, guid: a3473d7ed7f41ee49bdf80cd923e65b2, type: 3}
       propertyPath: scalingMode
       value: 0
@@ -836,7 +873,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7287217955339249961, guid: a3473d7ed7f41ee49bdf80cd923e65b2, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7287217955339249972, guid: a3473d7ed7f41ee49bdf80cd923e65b2, type: 3}
       propertyPath: m_RootOrder
@@ -897,10 +934,6 @@ PrefabInstance:
     - target: {fileID: 7287217955339249972, guid: a3473d7ed7f41ee49bdf80cd923e65b2, type: 3}
       propertyPath: m_ConstrainProportionsScale
       value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7287217955339249975, guid: a3473d7ed7f41ee49bdf80cd923e65b2, type: 3}
-      propertyPath: scalingMode
-      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a3473d7ed7f41ee49bdf80cd923e65b2, type: 3}
