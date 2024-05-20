@@ -45,8 +45,9 @@ public class HomeView : MonoBehaviour
     [SerializeField] GameObject energyPanel, blockPanel;
     [SerializeField] PopupBase settingPopup, energyPopup;
     [SerializeField] RectTransform rectFlyEnergy;
+    [SerializeField] GameEvent showLoadingScreen, hideLoadingScreen;
     List<MapData> listMapData = new List<MapData>();
-
+    
     public EnergySO energySO;
 
     private ScreenChangeButton shopScreenChange, inventoryScreenChange, battleScreenChange, specialModeScreenChange, talentTreeScreenChange, curScreenChangeButton;
@@ -385,6 +386,7 @@ public class HomeView : MonoBehaviour
     {
         if (energyAmount >= energySO.energyPerPlay)
         {
+            //showLoadingScreen.Raise();
             //energyAmount -= energySO.energyPerPlay;
             ShowBlockPanel();
             energyText.text = $"{energyAmount - energySO.energyPerPlay}/{energySO.maxEnergy}";
@@ -569,7 +571,6 @@ public class HomeView : MonoBehaviour
         {
             index = allMap;
         }
-        //_mapSelected = dataSaveMap.mapCurrent;
         Debug.Log("MapSelected =" + index);
 
         int curMapId = _maps.maps[index - 1].id;
@@ -601,6 +602,7 @@ public class HomeView : MonoBehaviour
         sequence.AppendInterval(0.5f);
         sequence.AppendCallback(() =>
         {
+            showLoadingScreen.Raise();
             PlayGame();
         });
         sequence.Play();

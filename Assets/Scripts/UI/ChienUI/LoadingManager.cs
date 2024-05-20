@@ -1,5 +1,9 @@
 using DG.Tweening;
 using Game02ToolEditor;
+using ScriptableObjectArchitecture;
+using SpaceShip.Data;
+using SpaceShip.SO_Data;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Threading;
@@ -12,6 +16,7 @@ public class LoadingManager : MonoBehaviour
 {
     [SerializeField] Image fillLoadingImage;
     [SerializeField] TextMeshProUGUI loadingText;
+    [SerializeField] GameEvent eventShowLoadingScreen;
     private string[]textString = new string[] {"Loading","Loading.","Loading..","Loading..."};
 
     private void Awake()
@@ -59,13 +64,28 @@ public class LoadingManager : MonoBehaviour
         {
             fillLoadingImage.DOFillAmount(1f, 2f).SetEase(Ease.InExpo).OnComplete(() =>
             {
-                SceneManager.LoadScene("HomeScene");
+                if(DataPlayer.alldata.firstTimeEnterGame)
+                {
+                    FirstTimeEnterGame();
+                }
+                else
+                {
+                    SceneManager.LoadScene("HomeScene");
+                }
             });
         }    
         else
         {
-            yield return new WaitForSeconds(1f);
-            SceneManager.LoadScene("HomeScene");
+            if (DataPlayer.alldata.firstTimeEnterGame)
+            {
+                FirstTimeEnterGame();
+            }
+            else
+            {
+                yield return new WaitForSeconds(1f);
+                SceneManager.LoadScene("HomeScene");
+            }
+           
         }
     }
 
@@ -87,5 +107,16 @@ public class LoadingManager : MonoBehaviour
             }    
             yield return new WaitForSeconds(0.5f);
         }
+    }    
+
+    private void FirstTimeEnterGame()
+    {
+        DataPlayer.alldata.firstTimeEnterGame = false;
+        DataPlayer.SaveData();
+        Maps _maps = MapManager.Instance.GetMaps();
+        int curMapId = _maps.maps[0].id;
+        MapManager.Instance.SetCurMap(curMapId);
+        eventShowLoadingScreen?.Raise();
+        SceneManager.LoadScene(GameConst.GAMEPLAY);
     }    
 }
