@@ -19,7 +19,10 @@ public class DelayClickButton : MonoBehaviour
 
     private void OnClickButton()
     {
-        StartCoroutine(IEClickButton());
+        if(button.gameObject.activeSelf)
+        {
+            StartCoroutine(IEClickButton());
+        }
     }
 
     private void OnDestroy()
