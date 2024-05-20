@@ -16,10 +16,12 @@ namespace SpaceShip.UI
     public class ResumePopup : MonoBehaviour
     {
         public GameEvent eventCommandPlayGame;
+        public GameEvent eventShowLoadingScreen;
         public PlayerDataVariable playerDataVariable;
         public ListAbilities listAbilities;
 
         public UIElement uIElement;
+
 
         private DataSaveMap dataMap;
         private HomeView homeView;
@@ -57,10 +59,10 @@ namespace SpaceShip.UI
                     ability.abilityEffect = templateAbi.abilityEffect;
                 }
             }
-            Debug.Log(dataMap.mapCurrent + "dmm");//da bi thay doi roi
             homeView?.SetMapPlay(dataMap.mapCurrent);
             GameServiceManager.Instance.isResumeGame = true;
             
+            eventShowLoadingScreen?.Raise();
             eventCommandPlayGame?.Raise();
         }
 

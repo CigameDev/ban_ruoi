@@ -20,7 +20,7 @@ public static class DataPlayer
                 wavePassed = 0,
                 firstTimeMotherShip = true,
                 usedAbilityIDs = new(),
-
+                firstTimeEnterGame = true,
                 hasMusic = true,
                 hasSoundEffect = true,
                 hasVibration = true,
@@ -56,6 +56,7 @@ public class AllData
     public bool hasDmgOnOff;
     public int wavePassed;
     public bool firstTimeMotherShip;
+    public bool firstTimeEnterGame;
     public List<int> usedAbilityIDs;
 
     public bool hasMusic;
