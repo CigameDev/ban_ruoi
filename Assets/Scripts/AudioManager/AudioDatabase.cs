@@ -28,6 +28,8 @@ namespace AudioManager
         public AudioElementInfos[] clips;
         [FoldoutGroup("Advance Settings")][InfoBox("Minimum time before play next time",InfoMessageType.Info)]
         public float cooldown = 0f;
+        [FoldoutGroup("Advance Settings")][InfoBox("Minimum time before play next time",InfoMessageType.Info)]
+        public bool stopMatchCall;
         // [FoldoutGroup("Advance Settings")][InfoBox("Only use if Owner persistent",InfoMessageType.Info)]
         // public bool hasOwner;
     }
