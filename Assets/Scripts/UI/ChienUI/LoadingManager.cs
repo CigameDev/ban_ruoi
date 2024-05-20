@@ -1,4 +1,4 @@
-using DG.Tweening;
+﻿using DG.Tweening;
 using Game02ToolEditor;
 using ScriptableObjectArchitecture;
 using SpaceShip.Data;
@@ -17,6 +17,7 @@ public class LoadingManager : MonoBehaviour
     [SerializeField] Image fillLoadingImage;
     [SerializeField] TextMeshProUGUI loadingText;
     [SerializeField] GameEvent eventShowLoadingScreen;
+    [SerializeField] EnergySO energySO;
     private string[]textString = new string[] {"Loading","Loading.","Loading..","Loading..."};
 
     private void Awake()
@@ -111,12 +112,41 @@ public class LoadingManager : MonoBehaviour
 
     private void FirstTimeEnterGame()
     {
+        DataManager.Instance.currency.energyPoint = energySO.maxEnergy;
         DataPlayer.alldata.firstTimeEnterGame = false;
         DataPlayer.SaveData();
+        SaveLastTime();
         Maps _maps = MapManager.Instance.GetMaps();
         int curMapId = _maps.maps[0].id;
         MapManager.Instance.SetCurMap(curMapId);
         eventShowLoadingScreen?.Raise();
-        SceneManager.LoadScene(GameConst.GAMEPLAY);
-    }    
+        StartCoroutine(LoadAsyncGamePlay());
+    }
+
+    private IEnumerator LoadAsyncGamePlay()
+    {
+        AsyncOperation asyncOperation = SceneManager.LoadSceneAsync(GameConst.GAMEPLAY);
+        asyncOperation.allowSceneActivation = false;
+
+        while (!asyncOperation.isDone)
+        {
+            if (asyncOperation.progress >= 0.9f)
+            {
+                asyncOperation.allowSceneActivation = true;
+            }
+            yield return null;
+        }
+    }
+    private void SaveLastTime()
+    {
+        DateTime timeNow = DateTime.Now;
+        if (WorldTimeAPI.Instance.IsTimeLodaed)
+        {
+            timeNow = WorldTimeAPI.Instance.GetCurrentDateTime();
+        }
+        DateTime newTime = new DateTime(timeNow.Year, timeNow.Month, timeNow.Day, timeNow.Hour, timeNow.Minute, timeNow.Second);
+        string timeString = newTime.ToString();
+        DataManager.Instance.currency.lastTime = timeString;
+        DataManager.Instance.SaveData();
+    }
 }

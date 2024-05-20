@@ -10,14 +10,14 @@ public class LoadingScreen : MonoBehaviour
     [SerializeField] GameEvent eventStartGame;
     private void Awake()
     {
-        canvasGroup = GetComponent<CanvasGroup>();
+        //canvasGroup = GetComponent<CanvasGroup>();
     }
-    public void FadeLoadingScreen()
+    public void FadeLoadingScreen()//InSpector
     {
         this.gameObject.SetActive(false);
     }    
 
-    public void RaiseEventStartGame()
+    public void RaiseEventStartGame()//Inspector
     {
         eventStartGame?.Raise();
     }
