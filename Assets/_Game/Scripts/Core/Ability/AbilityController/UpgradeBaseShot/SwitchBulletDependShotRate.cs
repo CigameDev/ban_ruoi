@@ -70,7 +70,7 @@ namespace SpaceShip.Core
                 var shot = _shot[i];
                 shot.OnFinishedShot -= _callbackShotFinished[i];
                 if (dictOriginBullet.TryGetValue(shot, out var value))
-                { 
+                {
                     shot.SupplyBullet = value;
                 }
             }
@@ -84,7 +84,13 @@ namespace SpaceShip.Core
 
         private void OnShotFinished(int indexShot)
         {
+            if (!(_shot != null && _shot.Count > indexShot))
+            {
+                return;
+            }
+
             var shot = _shot[indexShot];
+            if (shot == null) return;
             dictCountShot[shot]++;
             var curShot = dictCountShot[shot];
             if (curShot == (everyNShot - 1))

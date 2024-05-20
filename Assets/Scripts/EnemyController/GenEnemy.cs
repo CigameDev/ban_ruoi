@@ -237,15 +237,18 @@ public class GenEnemy : MonoBehaviour
 					StartCoroutine(IEWarningBoss(1.5f));
 				}
 				
-				if (i == 0)
+				if (i == 0) //only run one time not loop
 				{
+					var minWaitTime = Mathf.Max(0,paths.Min(x => x.delayTime));
+            
 					//add extra wait for enemy fly into screen then shot ctrl start shot
-					Timing.CallDelayed(path.delayTime +1f, Segment.Update, () => 
+					Timing.CallDelayed(minWaitTime + 1f, Segment.Update, () => 
 					{
 						MessageDispatcher.SendMessage(EventsMessages.WAVE_ENEMY_START);
 						// Debug.Log("Wave CallSetupEnemy");
 					});
 				}
+				
 				minionHp = 0;
 				if (!path.isMinions)
 				{

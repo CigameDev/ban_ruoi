@@ -206,7 +206,14 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
 
     private void CalculateAttackSpd()
     {
-        bonusAtkSpeed = GetOwner().GetStatValue(statSpeedDepend);
+        bonusAtkSpeed = GetOwner()?.GetStatValue(statSpeedDepend) ?? 0;
+        if (isTest)
+        {
+            if (owner == null)
+            {
+                Debug.LogError($"Shot {GetInstanceID()} owner null");
+            }
+        }
         var fullCooldown = CalculateFullCooldown();
         var timePerformShot = CalculateTimeFullShot();
         timeWaitAtEnd = fullCooldown - timePerformShot;
