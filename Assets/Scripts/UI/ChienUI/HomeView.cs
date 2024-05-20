@@ -47,7 +47,7 @@ public class HomeView : MonoBehaviour
     [SerializeField] RectTransform rectFlyEnergy;
     [SerializeField] GameEvent showLoadingScreen;
     List<MapData> listMapData = new List<MapData>();
-    
+
     public EnergySO energySO;
 
     private ScreenChangeButton shopScreenChange, inventoryScreenChange, battleScreenChange, specialModeScreenChange, talentTreeScreenChange, curScreenChangeButton;
@@ -64,9 +64,8 @@ public class HomeView : MonoBehaviour
     private Maps _maps;
 
     private DateTime lastTimeHomeScene;
-    private int timeOffHomeScene;
-    private float timeRemainToFullEnergy;
-    private float timeRemainToRecoverEnergy;
+    private float timeToFullEnergy;
+    private float timeToRecoverEnergy;
     private bool isRecoverEnergy = false;
     public bool IsRecoverEnergy => isRecoverEnergy;
 
@@ -181,8 +180,8 @@ public class HomeView : MonoBehaviour
     private void Update()
     {
         if (!isRecoverEnergy) return;
-        timeRemainToFullEnergy -= Time.deltaTime;
-        if (timeRemainToFullEnergy <= 0f)
+        timeToFullEnergy -= Time.deltaTime;
+        if (timeToFullEnergy <= 0f)
         {
             timeCoolDown.text = "00:00:00";
             isRecoverEnergy = false;
@@ -191,12 +190,12 @@ public class HomeView : MonoBehaviour
             energyPanel.GetComponent<BuyEnergyPanel>().SetTextEnergy();
             return;
         }
-        timeCoolDown.text = TimeSpan.FromSeconds(timeRemainToFullEnergy).ToString("hh\\:mm\\:ss");
+        timeCoolDown.text = TimeSpan.FromSeconds(timeToFullEnergy).ToString("hh\\:mm\\:ss");
 
-        timeRemainToRecoverEnergy -= Time.deltaTime;
-        if (timeRemainToRecoverEnergy <= 0)
+        timeToRecoverEnergy -= Time.deltaTime;
+        if (timeToRecoverEnergy <= 0)
         {
-            timeRemainToRecoverEnergy = energySO.recoverTimeEnergy * 60;
+            timeToRecoverEnergy = energySO.recoverTimeEnergy * 60;
             energyAmount++;
             SetEnergyText();
         }
@@ -417,7 +416,7 @@ public class HomeView : MonoBehaviour
             }
             yield return null;
         }
-    }    
+    }
     public void PlayGame()
     {
         eventCommandShowBlockInput?.Raise();
@@ -448,7 +447,6 @@ public class HomeView : MonoBehaviour
         settingBtn.onClick.RemoveListener(OnClickSetting);
 
         SaveLastTime();
-        //SaveData();
     }
     private void SaveLastTime()
     {
@@ -461,15 +459,10 @@ public class HomeView : MonoBehaviour
         string timeString = newTime.ToString();
         currency.lastTime = timeString;
         currency.energyPoint = energyAmount;
-        currency.timeToIncreaseEnergy = (int)Math.Floor(timeRemainToRecoverEnergy);
+        currency.timeToFullEnergy = timeToFullEnergy;
         DataManager.Instance.SaveData();
     }
 
-    private void SaveData()
-    {
-        currency.energyPoint = energyAmount;
-        DataManager.Instance.SaveData();
-    }
     private DateTime GetLastTime()
     {
         string timeString = currency.lastTime;
@@ -479,7 +472,8 @@ public class HomeView : MonoBehaviour
     private void SetEnergyStart()
     {
         lastTimeHomeScene = GetLastTime();
-        timeRemainToRecoverEnergy = currency.timeToIncreaseEnergy;
+        //timeToRecoverEnergy = currency.timeToIncreaseEnergy;
+        timeToFullEnergy = currency.timeToFullEnergy;
         DateTime timeNow = DateTime.Now;
         if (WorldTimeAPI.Instance.IsTimeLodaed)
         {
@@ -490,8 +484,7 @@ public class HomeView : MonoBehaviour
         {
             ResetRemainGemAds();
         }
-        double timeDuration = durationTime.TotalSeconds;
-        timeOffHomeScene = (int)Math.Floor(durationTime.TotalSeconds);
+        float timeOffDuration = (float)durationTime.TotalSeconds;
         energyAmount = currency.energyPoint;
 
         if (energyAmount >= energySO.maxEnergy)
@@ -500,27 +493,19 @@ public class HomeView : MonoBehaviour
         }
         else
         {
-            if (timeDuration >= timeRemainToRecoverEnergy)
-            {
-                timeDuration -= timeRemainToRecoverEnergy;
-                timeRemainToRecoverEnergy = 0f;
-                energyAmount++;
-            }
-
-            int energyRestore = (int)Math.Floor(timeDuration / (energySO.recoverTimeEnergy * 60));
-            energyAmount += energyRestore;
-            if (energyAmount >= energySO.maxEnergy)
+            if(timeToFullEnergy <= timeOffDuration)
             {
                 energyAmount = energySO.maxEnergy;
-                timeRemainToRecoverEnergy = 0f;
                 isRecoverEnergy = false;
             }
             else
             {
-                timeRemainToRecoverEnergy = (float)(timeDuration - energyRestore * energySO.recoverTimeEnergy * 60f);
-                timeRemainToFullEnergy = timeRemainToRecoverEnergy + (energySO.maxEnergy - energyAmount - 1) * energySO.recoverTimeEnergy * 60f;
+                timeToFullEnergy -= timeOffDuration;
+                int energyToFull = (int)Math.Ceiling(timeToFullEnergy / (energySO.recoverTimeEnergy * 60f));
+                energyAmount = energySO.maxEnergy - energyToFull;
+                timeToRecoverEnergy = timeToFullEnergy - (energyToFull - 1) * energySO.recoverTimeEnergy * 60f;
                 isRecoverEnergy = true;
-            }
+            }    
         }
         SetEnergyText();
 
@@ -628,7 +613,7 @@ public class HomeView : MonoBehaviour
         currency.energyPoint = energyAmount;
         DataManager.Instance.SaveData();
         SetEnergyText();
-        timeRemainToFullEnergy -= energy * energySO.recoverTimeEnergy * 60;
+        timeToFullEnergy -= energy * energySO.recoverTimeEnergy * 60;
         if (energyAmount >= energySO.maxEnergy)
         {
             isRecoverEnergy = false;
@@ -637,7 +622,7 @@ public class HomeView : MonoBehaviour
     }
     public float GetTimeReset()
     {
-        return timeRemainToRecoverEnergy;
+        return timeToRecoverEnergy;
     }
 
     public void SetWaveCompletedText(int map)

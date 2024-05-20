@@ -112,10 +112,14 @@ public class LoadingManager : MonoBehaviour
 
     private void FirstTimeEnterGame()
     {
-        DataManager.Instance.currency.energyPoint = energySO.maxEnergy;
         DataPlayer.alldata.firstTimeEnterGame = false;
         DataPlayer.SaveData();
+
+        DataManager.Instance.currency.energyPoint = energySO.maxEnergy;
+        DataManager.Instance.currency.remainAdsEnergy = energySO.maxRemainAdsEnergy;
+        DataManager.Instance.currency.remainGemEnergy = energySO.maxRemainGemEnergy;
         SaveLastTime();
+
         Maps _maps = MapManager.Instance.GetMaps();
         int curMapId = _maps.maps[0].id;
         MapManager.Instance.SetCurMap(curMapId);
