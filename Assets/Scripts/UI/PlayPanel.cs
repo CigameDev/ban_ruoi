@@ -319,11 +319,13 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
             float expAdd = expConfig.expReward * Manager.Instance.rateExp;
             AddExp(expAdd);
         }
+    }
 
+    private void SaveDataExp()
+    {
         Manager.Instance.saveData.exp = curExp;
         Manager.Instance.saveData.level = level;
         Manager.Instance.saveData.expRemain = remainExp;
-
     }
 
     public MMF_Player mmLevelUp;
@@ -390,7 +392,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
     
     public void OnMMEvent(SelectCardEventData eventType)
     {
-        
+        SaveDataExp();
     }
     private IEnumerator WaitShowCardPanel()
     {
