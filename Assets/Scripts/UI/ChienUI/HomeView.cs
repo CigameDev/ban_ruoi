@@ -45,7 +45,6 @@ public class HomeView : MonoBehaviour
     [SerializeField] GameObject energyPanel;
     [SerializeField] PopupBase settingPopup, energyPopup;
     [SerializeField] RectTransform rectFlyEnergy;
-    [SerializeField] GameEvent showLoadingScreen;
     List<MapData> listMapData = new List<MapData>();
 
     public EnergySO energySO;
@@ -420,8 +419,8 @@ public class HomeView : MonoBehaviour
     public void PlayGame()
     {
         eventCommandShowBlockInput?.Raise();
-        //SceneManager.LoadScene(GameConst.GAMEPLAY);
-        StartCoroutine(LoadAsyncGamePlay());
+        SceneManager.LoadScene(GameConst.GAMEPLAY);
+        //StartCoroutine(LoadAsyncGamePlay());
     }
     private void OnDestroy()
     {
@@ -600,7 +599,6 @@ public class HomeView : MonoBehaviour
         sequence.AppendInterval(0.5f);
         sequence.AppendCallback(() =>
         {
-            showLoadingScreen.Raise();
             PlayGame();
         });
         sequence.Play();

@@ -16,7 +16,6 @@ namespace SpaceShip.UI
     public class ResumePopup : MonoBehaviour
     {
         public GameEvent eventCommandPlayGame;
-        public GameEvent eventShowLoadingScreen;
         public PlayerDataVariable playerDataVariable;
         public ListAbilities listAbilities;
 
@@ -62,7 +61,6 @@ namespace SpaceShip.UI
             homeView?.SetMapPlay(dataMap.mapCurrent);
             GameServiceManager.Instance.isResumeGame = true;
             
-            eventShowLoadingScreen?.Raise();
             eventCommandPlayGame?.Raise();
         }
 
