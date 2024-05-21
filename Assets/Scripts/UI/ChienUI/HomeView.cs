@@ -110,6 +110,7 @@ public class HomeView : MonoBehaviour
         gemAmount = currency.gem;
         playerLevel = currency.playerLevel;
         expCur = currency.expCurrent;
+        energyAmount = currency.energyPoint;
 
         if (playerLevel < GameDatabase.Instance.upgradeLevelConfig.listLevelUpgrade.Count)
         {
@@ -120,7 +121,6 @@ public class HomeView : MonoBehaviour
             expNeed = 5000;
         }
 
-        Debug.Log(dataSaveMap.mapCurrent + "hahaha");
     }
     private void Start()
     {
@@ -184,15 +184,6 @@ public class HomeView : MonoBehaviour
         timeToFullEnergy -= Time.deltaTime;
         timeToRecoverEnergy -= Time.deltaTime;
 
-        if (timeToRecoverEnergy <= 0)
-        {
-            timeToRecoverEnergy = energySO.recoverTimeEnergy * 60;
-            energyAmount++;
-            currency.lastTimeIncreaseEnergy = StringTimeNow();
-            SetEnergyText();
-        }
-
-        timeCoolDown.text = TimeSpan.FromSeconds(timeToFullEnergy).ToString("hh\\:mm\\:ss");
         if (timeToFullEnergy <= 0f)
         {
             timeCoolDown.text = "00:00:00";
@@ -202,9 +193,15 @@ public class HomeView : MonoBehaviour
             energyPanel.GetComponent<BuyEnergyPanel>().SetTextEnergy();
             return;
         }
+        timeCoolDown.text = TimeSpan.FromSeconds(timeToFullEnergy).ToString("hh\\:mm\\:ss");
 
-       
-
+        if (timeToRecoverEnergy <= 0)
+        {
+            timeToRecoverEnergy = energySO.recoverTimeEnergy * 60;
+            energyAmount++;
+            currency.lastTimeIncreaseEnergy = StringTimeNow();
+            SetEnergyText();
+        }
     }
 
     private void ClickTalentTreeBtn()
@@ -463,6 +460,8 @@ public class HomeView : MonoBehaviour
         DataManager.Instance.SaveData();
     }
 
+
+    #region EnergyGroup
     private String StringDateTime(DateTime dateTime)
     {
         DateTime newTime = new DateTime(dateTime.Year, dateTime.Month, dateTime.Day, dateTime.Hour, dateTime.Minute, dateTime.Second);
@@ -471,34 +470,25 @@ public class HomeView : MonoBehaviour
     }    
     private String StringTimeNow()
     {
-        DateTime timeNow = DateTime.Now;
-        if (WorldTimeAPI.Instance.IsTimeLodaed)
-        {
-            timeNow = WorldTimeAPI.Instance.GetCurrentDateTime();
-        }
+        DateTime timeNow = GetTimeNow();
         return StringDateTime(timeNow);
     }    
     private DateTime GetLastTimeIncreaseEnergy()
     {
         string timeString = currency.lastTimeIncreaseEnergy;
-        DateTime lastTime = DateTime.Parse(timeString);
+        DateTime lastTime = DateTime.Parse(timeString,CultureInfo.InvariantCulture);
         return lastTime;
     }
     private void SetEnergyStart()
     {
         lastTimeHomeScene = GetLastTimeIncreaseEnergy();
-        DateTime timeNow = DateTime.Now;
-        if (WorldTimeAPI.Instance.IsTimeLodaed)
-        {
-            timeNow = WorldTimeAPI.Instance.GetCurrentDateTime();
-        }
+        DateTime timeNow = GetTimeNow();
         TimeSpan durationTime = timeNow - lastTimeHomeScene;
         if (new DateTime(timeNow.Year, timeNow.Month, timeNow.Day, 0, 0, 0) > lastTimeHomeScene)
         {
             ResetRemainGemAds();
         }
         float timeOffDuration = (float)durationTime.TotalSeconds;
-        energyAmount = currency.energyPoint;
 
 
         if (energyAmount >= energySO.maxEnergy)
@@ -530,13 +520,32 @@ public class HomeView : MonoBehaviour
         SetEnergyText();
 
     }
-
+    public void SetEnergyText()
+    {
+        energyText.text = $"{energyAmount}/{energySO.maxEnergy}";
+    }
     private void ResetRemainGemAds()
     {
         currency.remainGemEnergy = energySO.maxRemainGemEnergy;
         currency.remainAdsEnergy = energySO.maxRemainAdsEnergy;
         DataManager.Instance.SaveData();
     }
+
+    public float GetTimeReset()
+    {
+        return timeToRecoverEnergy;
+    }
+
+    private DateTime GetTimeNow()
+    {
+        DateTime now = DateTime.Now;
+        if (WorldTimeAPI.Instance.IsTimeLodaed)
+        {
+            now = WorldTimeAPI.Instance.GetCurrentDateTime();
+        }
+        return new DateTime(now.Year, now.Month, now.Day, now.Hour, now.Minute, now.Second);
+    }
+    #endregion
     private void OnClickSetting()
     {
         settingPopup.Open();
@@ -578,10 +587,7 @@ public class HomeView : MonoBehaviour
     {
         gemText.text = $"{gemAmount}";
     }
-    public void SetEnergyText()
-    {
-        energyText.text = $"{energyAmount}/{energySO.maxEnergy}";
-    }
+   
 
     public void SetMapPlay(int index)
     {
@@ -641,10 +647,7 @@ public class HomeView : MonoBehaviour
             currency.lastTimeIncreaseEnergy = StringTimeNow();
         }
     }
-    public float GetTimeReset()
-    {
-        return timeToRecoverEnergy;
-    }
+   
 
     public void SetWaveCompletedText(int map)
     {

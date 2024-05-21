@@ -92,7 +92,6 @@ public class BuyEnergyPanel : PopupBase
     private void RewardAfterWatchAds()
     {
         HomeView.Instance.AddEnergy(energyFromAd);
-        DataManager.Instance.SaveData();
         SetTextEnergy();
         ReduceRemainAds();
         CheckDisableAdsBtn();
