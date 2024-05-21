@@ -19,6 +19,10 @@ public class DamageFreezeBehaviour : MonoBehaviour, IDamageEffectBehaviour
     private Coroutine _ieFreeze;
     public void ResetCD(EffectDamageOverTime effect, CharacterStatComponent source, CharacterStatComponent target)
     {
+        if(target.TryGetComponent(out EnemyController enemyController))
+        {
+            if (enemyController.isBoss) return;
+        }
         if (_ieFreeze != null)
         {
             StopCoroutine(_ieFreeze);
@@ -66,10 +70,6 @@ public class DamageFreezeBehaviour : MonoBehaviour, IDamageEffectBehaviour
     private void ApplyVfx(CharacterStatComponent target)
     {
         if (prefabVfx == null) return;
-        if(target.TryGetComponent(out EnemyController enemyController))
-        {
-            if (enemyController.isBoss) return;
-        }
         Vector3 offset = Vector3.zero;
         if (target.TryGetComponent(out Collider2D collider))
         {
