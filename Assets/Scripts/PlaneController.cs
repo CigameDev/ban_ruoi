@@ -795,6 +795,7 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
         yield return new WaitUntil(() => _isLoadSettingsDone);
         preHP = HPmax;
         lv = 1;
+        mainShotLevel.Value = lv;
         isAim = false;
         canController = true;
         SetShoot();
