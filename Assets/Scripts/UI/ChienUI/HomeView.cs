@@ -63,9 +63,9 @@ public class HomeView : MonoBehaviour
     private DataSaveMap dataSaveMap;
     private Maps _maps;
 
-    private DateTime lastTimeHomeScene;
+    private DateTime lastTimeIncreaseEnergy;
     private float timeToFullEnergy;
-    private float timeToRecoverEnergy;
+    public float timeToRecoverEnergy { get; private set; }
     private bool isRecoverEnergy = false;
     public bool IsRecoverEnergy => isRecoverEnergy;
 
@@ -188,7 +188,10 @@ public class HomeView : MonoBehaviour
         {
             timeCoolDown.text = "00:00:00";
             isRecoverEnergy = false;
-            energyAmount = energySO.maxEnergy;
+            if(energyAmount < energySO.maxEnergy)
+            {
+                energyAmount = energySO.maxEnergy;
+            }
             SetEnergyText();
             energyPanel.GetComponent<BuyEnergyPanel>().SetTextEnergy();
             return;
@@ -481,10 +484,10 @@ public class HomeView : MonoBehaviour
     }
     private void SetEnergyStart()
     {
-        lastTimeHomeScene = GetLastTimeIncreaseEnergy();
+        lastTimeIncreaseEnergy = GetLastTimeIncreaseEnergy();
         DateTime timeNow = GetTimeNow();
-        TimeSpan durationTime = timeNow - lastTimeHomeScene;
-        if (new DateTime(timeNow.Year, timeNow.Month, timeNow.Day, 0, 0, 0) > lastTimeHomeScene)
+        TimeSpan durationTime = timeNow - lastTimeIncreaseEnergy;
+        if (new DateTime(timeNow.Year, timeNow.Month, timeNow.Day, 0, 0, 0) > lastTimeIncreaseEnergy)
         {
             ResetRemainGemAds();
         }
@@ -493,9 +496,9 @@ public class HomeView : MonoBehaviour
 
         if (energyAmount >= energySO.maxEnergy)
         {
-            isRecoverEnergy = false;
             timeToFullEnergy = 0;
             currency.lastTimeIncreaseEnergy = StringTimeNow();
+            isRecoverEnergy = false;
         }
         else
         {
@@ -503,22 +506,21 @@ public class HomeView : MonoBehaviour
             if (energyAmount + numberEnergyIncrease >= energySO.maxEnergy)
             {
                 energyAmount = energySO.maxEnergy;
-                isRecoverEnergy = false;
                 timeToFullEnergy = 0;
                 currency.lastTimeIncreaseEnergy = StringTimeNow();
+                isRecoverEnergy = false;
             }
             else
             {
                 timeToFullEnergy = (energySO.maxEnergy - energyAmount) * energySO.recoverTimeEnergy * 60f - timeOffDuration;
                 energyAmount += numberEnergyIncrease;
                 timeToRecoverEnergy = timeToFullEnergy - (energySO.maxEnergy - energyAmount - 1) * energySO.recoverTimeEnergy * 60f;
+                TimeSpan newTimeSpan = TimeSpan.FromSeconds(numberEnergyIncrease * energySO.recoverTimeEnergy *60f);
+                currency.lastTimeIncreaseEnergy = StringDateTime(lastTimeIncreaseEnergy + newTimeSpan);
                 isRecoverEnergy = true;
-                TimeSpan newTimeSpan = TimeSpan.FromMinutes(numberEnergyIncrease * energySO.recoverTimeEnergy);
-                currency.lastTimeIncreaseEnergy = StringDateTime(timeNow + newTimeSpan);
             }
         }
         SetEnergyText();
-
     }
     public void SetEnergyText()
     {
