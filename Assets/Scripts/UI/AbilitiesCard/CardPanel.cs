@@ -430,7 +430,6 @@ public class CardPanel : PopupBase
         else
         {
             MessageDispatcher.SendMessage(this, EventsMessages.PLAY_WAVE_START, false, 2f);
-
             //continue show selectcard
         }
         //MessageDispatcher.SendMessage(this, EventsMessages.PLAY_WAVE_START, Manager.Instance.levelUpNumb <= 0, 2f);

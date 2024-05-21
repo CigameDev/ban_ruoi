@@ -1,5 +1,9 @@
-using DG.Tweening;
+﻿using DG.Tweening;
 using Game02ToolEditor;
+using ScriptableObjectArchitecture;
+using SpaceShip.Data;
+using SpaceShip.SO_Data;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Threading;
@@ -12,6 +16,7 @@ public class LoadingManager : MonoBehaviour
 {
     [SerializeField] Image fillLoadingImage;
     [SerializeField] TextMeshProUGUI loadingText;
+    [SerializeField] EnergySO energySO;
     private string[]textString = new string[] {"Loading","Loading.","Loading..","Loading..."};
 
     private void Awake()
@@ -29,42 +34,58 @@ public class LoadingManager : MonoBehaviour
     {
         float timeCount = 0f;
         float timeLoading = 20f;
-       
-
-        yield return new WaitUntil(() => { return MapManager.Instance.GetMaps() != null && GameServiceManager.Instance.SetupMap(); });
-
         bool isSetupMap = false;
-        Maps maps = null;
-        while(true)
+        Maps map = null;
+        bool loadedTime = false;
+        while (true)
         {
             if(!isSetupMap)
             {
-                isSetupMap = GameServiceManager.Instance.SetupMap();
+                isSetupMap = GameServiceManager.Instance != null && GameServiceManager.Instance.SetupMap();
             }
-            if(maps == null)
+            if(map == null)
             {
-                maps = MapManager.Instance.GetMaps();
+                map = MapManager.Instance != null ? MapManager.Instance.GetMaps() : null;
             }
-            if(isSetupMap && maps != null)
+            if(!loadedTime)
             {
-                break;
+                loadedTime = WorldTimeAPI.Instance != null && WorldTimeAPI.Instance.IsTimeLodaed;
             }
             timeCount += Time.deltaTime;
-            fillLoadingImage.fillAmount = timeCount/timeLoading;
+            fillLoadingImage.fillAmount = timeCount / timeLoading;
             yield return null;
-        }    
+            if((isSetupMap && map!= null && loadedTime) || timeCount >= timeLoading)
+            {
+                break;
+            }    
+        }
 
-        if(timeCount < timeLoading)
+        if (timeCount < timeLoading)
         {
             fillLoadingImage.DOFillAmount(1f, 2f).SetEase(Ease.InExpo).OnComplete(() =>
             {
-                SceneManager.LoadScene("HomeScene");
+                if(DataPlayer.alldata.firstTimeEnterGame)
+                {
+                    FirstTimeEnterGame();
+                }
+                else
+                {
+                    SceneManager.LoadScene("HomeScene");
+                }
             });
         }    
         else
         {
-            yield return new WaitForSeconds(1f);
-            SceneManager.LoadScene("HomeScene");
+            if (DataPlayer.alldata.firstTimeEnterGame)
+            {
+                FirstTimeEnterGame();
+            }
+            else
+            {
+                yield return new WaitForSeconds(1f);
+                SceneManager.LoadScene("HomeScene");
+            }
+           
         }
     }
 
@@ -87,4 +108,48 @@ public class LoadingManager : MonoBehaviour
             yield return new WaitForSeconds(0.5f);
         }
     }    
+
+    private void FirstTimeEnterGame()
+    {
+        DataPlayer.alldata.firstTimeEnterGame = false;
+        DataPlayer.SaveData();
+
+        DataManager.Instance.currency.energyPoint = energySO.maxEnergy;
+        DataManager.Instance.currency.remainAdsEnergy = energySO.maxRemainAdsEnergy;
+        DataManager.Instance.currency.remainGemEnergy = energySO.maxRemainGemEnergy;
+        SaveLastTime();
+
+        Maps _maps = MapManager.Instance.GetMaps();
+        int curMapId = _maps.maps[0].id;
+        MapManager.Instance.SetCurMap(curMapId);
+        //StartCoroutine(LoadAsyncGamePlay());
+        SceneManager.LoadScene(GameConst.GAMEPLAY);
+    }
+
+    private IEnumerator LoadAsyncGamePlay()
+    {
+        AsyncOperation asyncOperation = SceneManager.LoadSceneAsync(GameConst.GAMEPLAY);
+        asyncOperation.allowSceneActivation = false;
+
+        while (!asyncOperation.isDone)
+        {
+            if (asyncOperation.progress >= 0.9f)
+            {
+                asyncOperation.allowSceneActivation = true;
+            }
+            yield return null;
+        }
+    }
+    private void SaveLastTime()
+    {
+        DateTime timeNow = DateTime.Now;
+        if (WorldTimeAPI.Instance.IsTimeLodaed)
+        {
+            timeNow = WorldTimeAPI.Instance.GetCurrentDateTime();
+        }
+        DateTime newTime = new DateTime(timeNow.Year, timeNow.Month, timeNow.Day, timeNow.Hour, timeNow.Minute, timeNow.Second);
+        string timeString = newTime.ToString();
+        DataManager.Instance.currency.lastTime = timeString;
+        DataManager.Instance.SaveData();
+    }
 }

@@ -230,7 +230,66 @@ public class LaserBeamBaseCollider : MonoBehaviour, IBulletDamageCtrl
             }
         }
     }
+
+    public Collider2D colliderDamage;
     private void CheckForBlock(bool draw = false)
+    {
+        if (blockBy.value != -1) //default value
+        {
+                
+            IBulletTarget closestTarget = null;
+
+            Vector3 closestHit = Vector3.zero;
+            float closestDistance = Mathf.Pow(maxLaserSize, 2f);
+            
+            
+            ContactFilter2D contactFilter = new ContactFilter2D();
+            contactFilter.SetLayerMask(blockBy);
+            List<Collider2D> results = new List<Collider2D>();
+            int numResults = colliderDamage.OverlapCollider(contactFilter, results);
+            foreach (var result in results)
+            {
+                if (result.TryGetComponent(out IBulletTarget bulletTarget))
+                {
+                    ColliderDistance2D colliderDistance = colliderDamage.Distance(result);
+                    if (colliderDistance.isOverlapped)
+                    {
+                        Vector2 contactPoint = colliderDistance.pointA;
+                        float hitDistance = (contactPoint - (Vector2)RayBeginPos).sqrMagnitude;
+
+                        if (hitDistance < closestDistance)
+                        {
+                            // This result is closer, so update closestHit and closestDistance
+                            closestTarget = bulletTarget;
+                            closestHit = contactPoint;
+                            closestDistance = hitDistance;
+                        }
+                    }
+                }
+            }
+            
+            
+            _target = closestTarget;
+            if (closestTarget != null)
+            {
+                // var vToTarget = ((MonoBehaviour)closestTarget).transform.position - transform.position;
+                var vToTarget = closestHit - transform.position;
+                Debug.DrawLine(transform.position,closestHit,Color.green);
+                _blockNormalize = (Vector3.Dot(vToTarget, Direction)+0.1f) / maxLaserSize; //add 0.1f for avoid collider not contact
+            }
+            else
+            {
+                _blockNormalize = -1f;
+            }
+        }
+        else
+        {
+            _blockNormalize = -1f;
+            _target = null;
+        }
+    }
+
+    private void CheckForBlock3(bool draw = false)
     {
         if (blockBy.value != -1) //default value
         {
@@ -271,15 +330,27 @@ public class LaserBeamBaseCollider : MonoBehaviour, IBulletDamageCtrl
 
             if (hits.Length > 0)
             {
+                IBulletTarget targetCheck = null;
+                
+                IBulletTarget closestTarget = null;
+
+                Vector3 closestHit = Vector3.zero;
+                float closestDistance = Mathf.Pow(maxLaserSize, 2f);
+                
+                
+                
+                foreach (var h in hits)
+                {
+                    targetCheck = h.gameObject.GetComponent<IBulletTarget>();
+                    if(targetCheck==null) continue;
+                    
+                    
+                }
                 // Assume the first result is the closest hit initially
                 var hitBulletTargets = hits.Select(x => x.gameObject.GetComponent<IBulletTarget>())
                     .Where(x => x != null);
 
 
-
-                IBulletTarget closestTarget = null;
-                Vector3 closestHit = Vector3.zero;
-                float closestDistance = Mathf.Pow(maxLaserSize, 2f);
 
                 foreach (var h in hitBulletTargets)
                 {
@@ -409,8 +480,7 @@ public class LaserBeamBaseCollider : MonoBehaviour, IBulletDamageCtrl
     public bool IsCanHit(IBulletTarget damageCollider)
     {
         if (!IsCanBeBlock) return true;
-        Debug.DrawLine(transform.position,((MonoBehaviour)damageCollider).transform.position,Color.green);
-        Debug.Log($"Laser Check Can hit {GetInstanceID()} {((MonoBehaviour)damageCollider).GetInstanceID()}");
+        // Debug.DrawLine(transform.position,((MonoBehaviour)damageCollider).transform.position,Color.green);
         CheckForBlock(true);
         return damageCollider == _target;
     }

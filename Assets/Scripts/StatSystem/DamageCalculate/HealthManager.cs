@@ -155,7 +155,9 @@ public class HealthManager : MonoBehaviour
 			}
 			else if (immortalManager.notHit == false)
 			{
-				immortalManager.TriggerCountDownNotHit();
+
+
+                immortalManager.TriggerCountDownNotHit();
 				if (flickerManager != null)
 				{
 					float timeFlicker = immortalManager.CountDownNotHit;
@@ -164,7 +166,6 @@ public class HealthManager : MonoBehaviour
 			}
 		}
 
-		
 
 		HealthChangeInfo info;
 		configuration.TakeDamage(damageValue, alignment, out info);

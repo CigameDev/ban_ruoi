@@ -39,8 +39,7 @@ public class MenuMapView : PopupBase
     [Header("I2Localize")]
     [SerializeField] Localize localizeDes;
 
-    [SerializeField]
-    LocalizationParamsManager paramWavePassed;
+    [SerializeField] TextMeshProUGUI wavePassedText;
 
     EventTrigger trigger;
     int idPanelCentered;
@@ -49,6 +48,8 @@ public class MenuMapView : PopupBase
     Coroutine centeredCoroutine;
     Coroutine selectedCoroutine;
     DataSaveMap dataSaveMap;
+
+    private string idle_Lock = "Idle_Lock";
     protected override void Awake()
     {
         base.Awake();
@@ -60,27 +61,17 @@ public class MenuMapView : PopupBase
     }
     private void OnEnable()
     {
-        idPanelCentered = homeView.CurrentMap - 1;
+        idPanelCentered = homeView.mapSelected - 1;
         ShowSelectBtn(false);
         ShowLeftRight();
         simpleScrollSnap.StartingPanel = idPanelCentered;
         simpleScrollSnap.GoToPanel(idPanelCentered);
-        localizeDes.SetTerm(GameConst.MAP_DES + homeView.CurrentMap);
-        SetNameMap(homeView.CurrentMap);
+        localizeDes.SetTerm(GameConst.MAP_DES + homeView.mapSelected);
+        SetNameMap(homeView.mapSelected);
 
+        SetTextWavePassed(homeView.mapSelected);
 
-        if (homeView.CurrentMap < dataSaveMap.mapUnlocked)
-        {
-            paramWavePassed.SetParameterValue(GameConst.WAVE_PASSED, listMapData[homeView.CurrentMap - 1].waveIds.Count.ToString());
-        }
-        else if (homeView.CurrentMap == dataSaveMap.mapUnlocked)
-        {
-            paramWavePassed.SetParameterValue(GameConst.WAVE_PASSED, dataSaveMap.wavePassed.ToString());
-        }
-
-        paramWavePassed.SetParameterValue(GameConst.NUMBER_WAVE, listMapData[homeView.CurrentMap - 1].waveIds.Count.ToString());
-
-        if (homeView.CurrentMap < dataSaveMap.mapUnlocked)
+        if (homeView.mapSelected < dataSaveMap.mapUnlocked)
         {
             //Map hien tai nho map da unlocked
             rewardReceivedTf.gameObject.SetActive(true);
@@ -147,7 +138,7 @@ public class MenuMapView : PopupBase
         Debug.Log(idPanelCentered + "Centered");
         ShowLeftRight();
         SetNameMap(arg0 + 1);
-        if(homeView.CurrentMap -1 == idPanelCentered)
+        if(homeView.mapSelected -1 == idPanelCentered)
         {
             //hide
             ShowSelectBtn(false);
@@ -159,16 +150,7 @@ public class MenuMapView : PopupBase
         }    
         localizeDes.SetTerm(GameConst.MAP_DES + (arg0+1));
 
-        if(arg0 +1 < dataSaveMap.mapUnlocked)//map da tung win
-        {
-            paramWavePassed.SetParameterValue(GameConst.WAVE_PASSED, listMapData[arg0].waveIds.Count.ToString());
-
-        }
-        else if(arg0 +1 == dataSaveMap.mapUnlocked)//map chua win
-        {
-            paramWavePassed.SetParameterValue(GameConst.WAVE_PASSED, dataSaveMap.wavePassed.ToString());
-        }
-        paramWavePassed.SetParameterValue(GameConst.NUMBER_WAVE, listMapData[arg0].waveIds.Count.ToString());
+        SetTextWavePassed(arg0 + 1);
 
         centeredCoroutine = StartCoroutine(IECentered(arg0));
     }
@@ -178,7 +160,9 @@ public class MenuMapView : PopupBase
     {
         homeView.SetCurrentMap(idPanelCentered +1);
         homeView.SetTermNameMap(idPanelCentered +1);
+        homeView.SetWaveCompletedText(dataSaveMap.mapCurrent);
         Debug.Log(idPanelCentered + 1);
+        
         Debug.Log("map se choi " + dataSaveMap.mapCurrent);
 
         Close();
@@ -186,6 +170,7 @@ public class MenuMapView : PopupBase
 
     private void OnClickBackBtn()
     {
+        //Debug.Log("map se choi " + dataSaveMap.mapCurrent);
         Debug.Log("map se choi " + dataSaveMap.mapCurrent);
         Close();
     }
@@ -323,6 +308,10 @@ public class MenuMapView : PopupBase
             SkeletonGraphic skeMap = Instantiate(skeMapPrefab, parrentIconMap);
             skeMap.skeletonDataAsset = listSkeDataMap.GetSkeDataIndex(i);
             skeMap.Initialize(true);
+            if(i >= dataSaveMap.mapUnlocked)
+            {
+                skeMap.AnimationState.SetAnimation(0, idle_Lock, true);
+            }
         }
     }    
 
@@ -343,7 +332,7 @@ public class MenuMapView : PopupBase
             ShowLeft(false);
             ShowRight(true);
         }
-        else if(idPanelCentered == 2)
+        else if(idPanelCentered == MapManager.Instance.NumberMap -1)
         {
             ShowLeft(true);
             ShowRight(false);
@@ -360,5 +349,17 @@ public class MenuMapView : PopupBase
         selectBtn.interactable = isShow;
     }    
 
-
+    private void SetTextWavePassed(int map)
+    {
+        int wavesCount = listMapData[map - 1].waveIds.Count;
+        string content = I2.Loc.LocalizationManager.GetTranslation("HomeUI/Home_Wave_Completed");
+        if (map < dataSaveMap.mapUnlocked)
+        {
+            wavePassedText.text = $"{content} {wavesCount}/{wavesCount}";
+        }
+        else if (map == dataSaveMap.mapUnlocked)
+        {
+            wavePassedText.text = $"{content} {dataSaveMap.wavePassed}/{wavesCount}";
+        }
+    }    
 }

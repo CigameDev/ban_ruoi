@@ -9,6 +9,7 @@ public class LinkBullet : MonoBehaviour
     public UbhBullet firstPoint;
     public UbhBullet secondPoint;
     [SerializeField] private LineRenderer line;
+    [SerializeField] private LineRenderer lineContract;
 
     public float rotateSpeed = 1f;
     public float targetAngle = 180f;
@@ -55,8 +56,12 @@ public class LinkBullet : MonoBehaviour
     {
         if (!enableRay) return;
         line.positionCount = 2;
+        
         line.SetPosition(0, firstPoint.transform.position);
         line.SetPosition(1, secondPoint.transform.position);
+        lineContract.positionCount = 2;
+        lineContract.SetPosition(0, firstPoint.transform.position);
+        lineContract.SetPosition(1, secondPoint.transform.position);
     }
 
     public void RotateLinkBullet()
@@ -116,5 +121,7 @@ public class LinkBullet : MonoBehaviour
         enableRay = enable;
         line.positionCount = 0;
         line.enabled = enable;
+        lineContract.positionCount = 0;
+        lineContract.enabled = enable;
     }
 }

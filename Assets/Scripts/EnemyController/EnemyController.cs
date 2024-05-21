@@ -487,7 +487,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 		ChangeState(idleState);
 		var dataMessage = new Tuple<string, Transform>($"{pathIndex}-{index}", transform);
 		MessageDispatcher.SendMessage(this, EventsMessages.ON_ENEMY_DIE, dataMessage, 0f);
-		
+
 		MMEventManager.TriggerEvent(new EnemyDieEvent()
 		{
 			enemy = this
@@ -509,12 +509,24 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 					base.gameObject.Recycle();
 					
 				}
-				
-			} else if (enemyAnimator != null) {
+				if (gameObject.name == "Meteor(Clone)")
+				{
+					Debug.Log("Meteor Destroy skeletonAnimation");
+				}
+		} else if (enemyAnimator != null) {
 				enemyAnimator.SetTrigger("destroy");
 			} else
             {
-				base.gameObject.Recycle();
+				if (gameObject.TryGetComponent(out UbhBullet bullet))
+				{
+					isDying = false;
+					bullet.Recycle();
+				} else
+				{
+					isDying = false;
+					base.gameObject.Recycle();
+				}
+			
 				
 			}
 			
@@ -644,10 +656,18 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 	{
 		if(listAnimations != null)
 		{
-            var flyAnim = listAnimations.Find(a => a.Name.Contains("Fly"));
-            if (animState != null && flyAnim != null)
+			var moveAnim = listAnimations.Find(a => a.Name.Contains("Move"));
+			var flyAnim = listAnimations.Find(a => a.Name.Contains("Fly"));
+
+            if (animState != null)
             {
-                animState.SetAnimation(0, flyAnim, true);
+				if(flyAnim != null)
+                {
+					animState.SetAnimation(0, flyAnim, true);
+				} else if (moveAnim != null)
+                {
+					animState.SetAnimation(0, moveAnim, true);
+				}
             }
         }
 		ChangeState(moveState);
@@ -1212,6 +1232,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 
 	private void EnemyIdle()
     {
+		Debug.Log("EnemyIdle");
 		StartCoroutine(DelayRemoveReduceDamage(0.75f));
 		ChangeState(idleState);
 		localPosOrigin = transform.localPosition;
@@ -1221,7 +1242,8 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
     private IEnumerator DelayRemoveReduceDamage(float waitTime)
     {
 		yield return new WaitForSeconds(waitTime);
-		if(damageReduceModifier != null) characterStats.RemoveBuff(damageReduceModifier);
+		Debug.Log("EnemyIdle waitTime");
+		if (damageReduceModifier != null) characterStats.RemoveBuff(damageReduceModifier);
 		if (tree != null)
 		{
 			var canMove = tree.GetVariable("canMove");
@@ -1329,6 +1351,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 		if (checkCurState == EnemyStates.Frozen) return;
 		if (isBoss) return;
 		prevEnemyState = checkCurState;
+		Debug.Log($"Enemy prevEnemyState {prevEnemyState}");
 		ChangeState(frozenState);
 		DOTween.To(() => doPathTween.timeScale, x => doPathTween.timeScale = x, 0f, 0);
 	}
@@ -1336,12 +1359,14 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 	private void UnFrozen(CharacterStatComponent source)
     {
 		if (isBoss) return;
+		if (checkCurState != EnemyStates.Frozen) return;
 		ChangeState(EnemyStates.Idle);
 		DOTween.To(() => doPathTween.timeScale, x => doPathTween.timeScale = x, 1f, 0);
 		
         switch (prevEnemyState)
         {
 			case EnemyStates.Move:
+				Debug.Log("EnemyStates.Move");
 				ChangeState(EnemyStates.Move);
                 if (_path.isMinions)
                 {
@@ -1352,7 +1377,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 					var lastPathPoint = _pathData.points[lastPathIndex];
 					listPathLoop = new List<Vector3>();
 					listPointsLoop = new List<PointData>();
-					//Debug.Log($"_pathData.points.Count {_pathData.points.Count}");
+					Debug.Log($"_pathData.points.Count {_pathData.points.Count}");
 					listPathLoop.Add(lastPathPoint.position);
 					listPointsLoop.Add(lastPathPoint);
 
@@ -1390,10 +1415,12 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 				if(curAttackPartern != null) Attack(curAttackPartern);
 				break;
 			case EnemyStates.Idle:
-				ChangeState(EnemyStates.Idle);
+				Debug.Log("EnemyStates.Idle");
+				EnemyIdle();
 				break;
 			default:
-				ChangeState(EnemyStates.Idle);
+				Debug.Log($"EnemyStates.default {prevEnemyState}");
+				EnemyIdle();
 				break;
 		}
 		//DamageAfterFreeze(source);

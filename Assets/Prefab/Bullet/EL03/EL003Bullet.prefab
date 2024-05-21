@@ -242,7 +242,6 @@ GameObject:
   - component: {fileID: 6869873693245468223}
   - component: {fileID: 7114988210545326821}
   - component: {fileID: 5482231984268083418}
-  - component: {fileID: 8546076496018227716}
   m_Layer: 2
   m_Name: Sound
   m_TagString: Untagged
@@ -279,7 +278,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Feedbacks:
   - {fileID: 5482231984268083418}
-  - {fileID: 8546076496018227716}
   InitializationMode: 1
   SafeMode: 3
   Direction: 0
@@ -415,46 +413,6 @@ MonoBehaviour:
     owner: {fileID: 0}
     smoothTime: 0
     delay: 0
---- !u!114 &8546076496018227716
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5016662889384668808}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2259826e984028144bb46fc8fb30adbe, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Active: 1
-  Label: Log
-  Chance: 100
-  Timing:
-    TimescaleMode: 0
-    ExcludeFromHoldingPauses: 0
-    ContributeToTotalDuration: 1
-    InitialDelay: 0
-    CooldownDuration: 0
-    InterruptsOnStop: 1
-    NumberOfRepeats: 0
-    RepeatForever: 0
-    DelayBetweenRepeats: 1
-    MMFeedbacksDirectionCondition: 0
-    PlayDirection: 0
-    ConstantIntensity: 0
-    UseIntensityInterval: 0
-    IntensityIntervalMin: 0
-    IntensityIntervalMax: 0
-    Sequence: {fileID: 0}
-    TrackID: 0
-    Quantized: 0
-    TargetBPM: 120
-  DebugActive: 0
-  DebugLogMode: 0
-  DebugMessage: Sound EL 003 Bullet
-  DebugColor: {r: 0, g: 1, b: 1, a: 1}
-  DisplayFrameCount: 1
 --- !u!1 &9105501529965618870
 GameObject:
   m_ObjectHideFlags: 0

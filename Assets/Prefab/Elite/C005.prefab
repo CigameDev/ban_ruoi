@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 5891609371161812329}
   - component: {fileID: 5622125833583749076}
   - component: {fileID: 4708806277667330571}
-  - component: {fileID: 968654194044741766}
   m_Layer: 0
   m_Name: Sound
   m_TagString: Untagged
@@ -48,7 +47,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Feedbacks:
   - {fileID: 4708806277667330571}
-  - {fileID: 968654194044741766}
   InitializationMode: 2
   SafeMode: 3
   Direction: 0
@@ -184,46 +182,6 @@ MonoBehaviour:
     owner: {fileID: 0}
     smoothTime: 0
     delay: 0
---- !u!114 &968654194044741766
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1624224453228799747}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2259826e984028144bb46fc8fb30adbe, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Active: 1
-  Label: Log
-  Chance: 100
-  Timing:
-    TimescaleMode: 0
-    ExcludeFromHoldingPauses: 0
-    ContributeToTotalDuration: 1
-    InitialDelay: 0
-    CooldownDuration: 0
-    InterruptsOnStop: 1
-    NumberOfRepeats: 0
-    RepeatForever: 0
-    DelayBetweenRepeats: 1
-    MMFeedbacksDirectionCondition: 0
-    PlayDirection: 0
-    ConstantIntensity: 0
-    UseIntensityInterval: 0
-    IntensityIntervalMin: 0
-    IntensityIntervalMax: 0
-    Sequence: {fileID: 0}
-    TrackID: 0
-    Quantized: 0
-    TargetBPM: 120
-  DebugActive: 0
-  DebugLogMode: 0
-  DebugMessage: Sound c005/el005 shot
-  DebugColor: {r: 0, g: 1, b: 1, a: 1}
-  DisplayFrameCount: 1
 --- !u!1 &4409374817241450326
 GameObject:
   m_ObjectHideFlags: 0
@@ -755,6 +713,7 @@ MonoBehaviour:
     stats: {fileID: 0}
     enemyType: 0
     enemyRank: 0
+  fbOnDead: {fileID: 0}
   StartCharge:
     m_PersistentCalls:
       m_Calls: []
@@ -1074,7 +1033,6 @@ GameObject:
   m_Component:
   - component: {fileID: 6167134360560003307}
   - component: {fileID: 6167134372136282462}
-  - component: {fileID: 8964104676776243353}
   - component: {fileID: 5639271369240488417}
   - component: {fileID: 4811680135045637599}
   m_Layer: 10
@@ -1193,19 +1151,6 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
---- !u!114 &8964104676776243353
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6167134360576782144}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dd94ef6174f51a544b222d38e0ea86a3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  shotCtrl: {fileID: 6167134372136282462}
 --- !u!114 &5639271369240488417
 MonoBehaviour:
   m_ObjectHideFlags: 0

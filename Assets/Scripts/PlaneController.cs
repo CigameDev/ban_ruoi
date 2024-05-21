@@ -15,6 +15,8 @@ using UnityEngine.Events;
 using UnityEngine.EventSystems;
 using SpaceShip.Data;
 using SpaceShip.Utils;
+using AudioManager;
+using SpaceShip.Audio;
 
 public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwner
 {
@@ -671,6 +673,8 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
 
     public void OnHited(DamageCalculator.DamageResult damageResult)
     {
+        Debug.Log("TakeDamage");
+        SoundManager.FastPlaySound(AudioConstant.PLAYERHURT_SFX);
         anim.SetTrigger("isDamage");
         base.gameObject.GetComponent<ShakeCamera>().Shake(0.1f, 0.1f);
         hPPlaneManager.SetValueHealthBar(healthManager.configuration.currentHealth / healthManager.configuration.maxHealth);

@@ -15,20 +15,26 @@ MonoBehaviour:
   id: 5
   imageSprite: {fileID: 21300000, guid: 158c4f89e26ba1945817a736996be8ea, type: 3}
   upgradeControllers:
-  - rid: 3804253240424660993
-  abilityName: Chua co
+  - rid: 7241162926775861345
+  abilityName: Giam cooldown
   nameCodeI2: ThunderEvo3
-  description: Chua co
+  description: Giam cooldown
   abilitiParams: []
   references:
     version: 2
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 3804253240424660993
-      type: {class: AbilityUpgradeAddShotCtrl, ns: SpaceShip.Core, asm: Assembly-CSharp}
+    - rid: 7241162926775861345
+      type: {class: AbilityUpgradeShotCtrlParam, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
-        priority: 0
+        priority: 999
         conditionUpgrade:
           rid: -2
-        prefabShooter: {fileID: 387557669596404169, guid: 914b5bc34a283b941b9fdf11d1207fe3, type: 3}
+        valueModified:
+          priority: 0
+          value: 0.8
+          modifiedType: 1
+        targetParam: 0
+        applyShotCtrlDelayAllShot: 0
+        lstIndexShotApply: 

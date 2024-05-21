@@ -12,6 +12,8 @@ using UnityEngine.Events;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using TMPro;
+using AudioManager;
+using SpaceShip.Audio;
 
 public class UIManager : MonoBehaviour
 {
@@ -31,7 +33,7 @@ public class UIManager : MonoBehaviour
 	public GameObject playPanel;
 
 	private bool check = true;
-
+	private PlayPanel _playPanel;
 	public GameObject hpEnemy;
 
 	[SerializeField] GameObject clearImage;
@@ -66,7 +68,7 @@ public class UIManager : MonoBehaviour
 			PlayerPrefs.SetFloat("Audio", 1f);
 			PlayerPrefs.SetInt("IsSetAudio", 1);
 		}
-
+		_playPanel = playPanel.GetComponent<PlayPanel>();
 		//admob = GameObject.Find("Admob").GetComponent<Admobs>();
 		//admob.RequestInterstitial();
 
@@ -370,12 +372,16 @@ public class UIManager : MonoBehaviour
         string des = I2.Loc.LocalizationManager.GetTranslation("DropItem/Missile");
 
         dropMissile.Spawn(player.transform.position + Vector3.up * 1.5f, des);
-	}	
-	public void SpawnDropPowerUp()
+        SoundManager.FastPlaySound(AudioConstant.ROCKETCOLLECT_SFX);
+
+    }
+    public void SpawnDropPowerUp()
 	{
         string des = I2.Loc.LocalizationManager.GetTranslation("DropItem/PowerUp");
 
         dropPowerUp.Spawn(player.transform.position + Vector3.up * 1.5f, des);
+		SoundManager.FastPlaySound(AudioConstant.POWERUP_SFX);
+
     }	
 	public void SpawnDropRecover()
 	{
@@ -390,8 +396,17 @@ public class UIManager : MonoBehaviour
             levelUpText.Spawn(player.transform.position + Vector3.up * 1.5f, text);
 
         }
+		SoundManager.FastPlaySound(AudioConstant.LEVELUP_SFX);
 
     }
+	public void ShowPauseButton(bool isShow)
+	{
+		if(_playPanel == null)
+		{
+			_playPanel = GetComponent<PlayPanel>();
+		}
+		_playPanel.ShowPauseButton(isShow);
+	}
 }
 
 [System.Serializable]

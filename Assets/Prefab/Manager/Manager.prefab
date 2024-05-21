@@ -64,6 +64,7 @@ GameObject:
   - component: {fileID: 8048374799655505916}
   - component: {fileID: 8048374799655505918}
   - component: {fileID: 8048374799655505919}
+  - component: {fileID: 7634408553811236272}
   m_Layer: 0
   m_Name: Manager
   m_TagString: 
@@ -123,7 +124,7 @@ MonoBehaviour:
     canRevive: 1
   playerDataVariable: {fileID: 11400000, guid: a982298f18ce90142be6b1f3fcd8aafc, type: 2}
   valueConfigRandomAbility: {fileID: 11400000, guid: 0988fa66d56b4b84ea3dcdb6add0757b, type: 2}
-  spreadImpackEnemyVfx: {fileID: 2638662645565131029, guid: 19e7f44f47fa2f840b4ebd14dfb14dc7, type: 3}
+  spreadImpackEnemyVfx: {fileID: 3176772878658786248, guid: 07b5cd346ec5a9242a36e65a2f97ab5c, type: 3}
   twistImpackEnemyVfx: {fileID: 8097940808927536953, guid: a3ee0e41fbb0cbb418600891ebe1663c, type: 3}
   crossingImpackEnemyVfx: {fileID: 2638662645565131029, guid: 19e7f44f47fa2f840b4ebd14dfb14dc7, type: 3}
   curentImpackEnemyVfx: {fileID: 3701893440794589600, guid: ce05b2691ca6c1a41900456e50ac5de6, type: 3}
@@ -163,6 +164,7 @@ MonoBehaviour:
   dropPowerUp: {fileID: 1259023133563206875, guid: 5d90b1d11cf9ada48b4c61b7a11f4124, type: 3}
   dropRecover: {fileID: 1259023133563206875, guid: 2f149101eab1cf0498e5736f17eca205, type: 3}
   levelUpText: {fileID: 1259023133563206875, guid: a0e17488b428fd04d8932dc94bbce455, type: 3}
+  hideHUD: 0
 --- !u!114 &8048374799655505918
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -220,6 +222,38 @@ MonoBehaviour:
   eventOnDisable:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &7634408553811236272
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8048374756991045141}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5758ca93461aeeb4589456a052b07d74, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _showDebugFields: 0
+  _enableGizmoDebugging: 1
+  _debugColor: {r: 0, g: 1, b: 1, a: 1}
+  _previouslyRegisteredEvent: {fileID: 11400000, guid: adf6998155052c544b48362efe055ad0, type: 2}
+  _event: {fileID: 11400000, guid: adf6998155052c544b48362efe055ad0, type: 2}
+  _response:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 8048374799655505916}
+        m_TargetAssemblyTypeName: UIManager, Assembly-CSharp
+        m_MethodName: OnStartGame
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &8604269975385142596
 GameObject:
   m_ObjectHideFlags: 0
@@ -310,6 +344,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   listBGSO: {fileID: 11400000, guid: 186a13127e7364242adb9ded8793f2f0, type: 2}
+  energySO: {fileID: 11400000, guid: c384bf3121696f141b7d3cd88cc0a823, type: 2}
   _transformPlayer: {fileID: 0}
   mapPlay: 0
   screenPosYMax: 0
@@ -360,16 +395,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7efa8548ac4c0bd4db7ac7c6b72c7c4f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  abilityVfx: {fileID: 8634294504077895327, guid: 01a78a889db5c914cb1c984687dd3bab, type: 3}
-  explosionBulletPlayerVfx: {fileID: 1790484075533382527, guid: 554a715d58c948a687bde159e738e1a9, type: 3}
   spineMB2Psywave: {fileID: 5060366600218262843, guid: 1c3d100f2f141c04396d619985d7874d, type: 3}
   receiAbiVfx: {fileID: 8174272574881090071, guid: ad304dea052cf914790e373e26c1b7eb, type: 3}
-  powerUpVfx: {fileID: 1370264401776637870, guid: 0a679b6075b361748b61f3ab8adf4cc5, type: 3}
   weldingVfx: {fileID: 8517101796500232067, guid: 4a81ca242672ec448b0dbe3c7580e1fd, type: 3}
   fixedVfx: {fileID: 7900925027180532768, guid: 251a1139ffb84fe4981a39560e0c6f28, type: 3}
   warningWave_Left: {fileID: 4472440696610969261, guid: df783941c68388341b6840444cbd2da2, type: 3}
   warningWave_Right: {fileID: 7048244560624419499, guid: dc2f0a9a327ea2142afe571cd5fbb601, type: 3}
-  vfxCrit: {fileID: 1883610838541854, guid: 4d65f0c8fcc4d5842961539f15577ebe, type: 3}
+  vfxCrit: {fileID: 5610249478559221745, guid: daf2d0c62e3078d468c1ea4bfb45e883, type: 3}
   shield: {fileID: 6535269542706303358, guid: a0acf0d60278eef439ba252261ff873e, type: 3}
   objectPool: {fileID: 0}
 --- !u!1 &8604269975885941645
@@ -468,7 +500,7 @@ AudioSource:
   m_PlayOnAwake: 1
   m_Volume: 0.2
   m_Pitch: 1
-  Loop: 0
+  Loop: 1
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0

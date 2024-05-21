@@ -125,6 +125,7 @@ namespace MoreMountains.Feedbacks
 		protected SerializedProperty _mmfeedbacksCooldownDuration;
 		protected SerializedProperty _mmfeedbacksInitialDelay;
 		protected SerializedProperty _mmfeedbacksCanPlay;
+		protected SerializedProperty _mmfeedbacksCanPlayWhenDisabled;
 		protected SerializedProperty _mmfeedbacksCanPlayWhileAlreadyPlaying;
 		protected SerializedProperty _mmfeedbacksEvents;
 		protected SerializedProperty _mmfeedbacksChanceToPlay;
@@ -165,6 +166,7 @@ namespace MoreMountains.Feedbacks
 			_mmfeedbacksCooldownDuration = serializedObject.FindProperty("CooldownDuration");
 			_mmfeedbacksInitialDelay = serializedObject.FindProperty("InitialDelay");
 			_mmfeedbacksCanPlay = serializedObject.FindProperty("CanPlay");
+			_mmfeedbacksCanPlayWhenDisabled = serializedObject.FindProperty("CanPlayWhenDisabled");
 			_mmfeedbacksCanPlayWhileAlreadyPlaying = serializedObject.FindProperty("CanPlayWhileAlreadyPlaying");
 			_mmfeedbacksFeedbacksIntensity = serializedObject.FindProperty("FeedbacksIntensity");
 			_mmfeedbacksChanceToPlay = serializedObject.FindProperty("ChanceToPlay");
@@ -308,6 +310,7 @@ namespace MoreMountains.Feedbacks
 				EditorGUILayout.Space(10);
 				EditorGUILayout.LabelField("Play Conditions", EditorStyles.boldLabel);
 				EditorGUILayout.PropertyField(_mmfeedbacksCanPlay);
+				EditorGUILayout.PropertyField(_mmfeedbacksCanPlayWhenDisabled);
 				EditorGUILayout.PropertyField(_mmfeedbacksCanPlayWhileAlreadyPlaying);
 
 				EditorGUILayout.Space(10);
@@ -1019,6 +1022,7 @@ namespace MoreMountains.Feedbacks
 				finalPlayer.CooldownDuration = newPlayer.CooldownDuration;
 				finalPlayer.InitialDelay = newPlayer.InitialDelay;
 				finalPlayer.CanPlay = newPlayer.CanPlay;
+				finalPlayer.CanPlayWhenDisabled = newPlayer.CanPlayWhenDisabled;
 				finalPlayer.CanPlayWhileAlreadyPlaying = newPlayer.CanPlayWhileAlreadyPlaying;
 				finalPlayer.FeedbacksIntensity = newPlayer.FeedbacksIntensity;
 				finalPlayer.Events = newPlayer.Events;
@@ -1070,6 +1074,7 @@ namespace MoreMountains.Feedbacks
 			newPlayer.CooldownDuration = _targetMMFeedbacks.CooldownDuration;
 			newPlayer.InitialDelay = _targetMMFeedbacks.InitialDelay;
 			newPlayer.CanPlay = _targetMMFeedbacks.CanPlay;
+			newPlayer.CanPlayWhenDisabled = _targetMMFeedbacks.CanPlayWhenDisabled;
 			newPlayer.CanPlayWhileAlreadyPlaying = _targetMMFeedbacks.CanPlayWhileAlreadyPlaying;
 			newPlayer.FeedbacksIntensity = _targetMMFeedbacks.FeedbacksIntensity;
 			newPlayer.Events = _targetMMFeedbacks.Events;
