@@ -135,6 +135,12 @@ MonoBehaviour:
     rid: -2
   statSpeedDepend: 35
   statAffectAtEnd: 0
+  OnStartShotShooter:
+    m_PersistentCalls:
+      m_Calls: []
+  OnStartShotSession:
+    m_PersistentCalls:
+      m_Calls: []
   _AxisMove: 0
   _StartOnAwake: 0
   _StartOnAwakeDelay: 0
@@ -541,6 +547,7 @@ MonoBehaviour:
     stats: {fileID: 0}
     enemyType: 0
     enemyRank: 0
+  fbOnDead: {fileID: 0}
   StartCharge:
     m_PersistentCalls:
       m_Calls: []
@@ -1207,6 +1214,10 @@ PrefabInstance:
     - target: {fileID: 3645356663690589762, guid: ad25011952fc45148ba2acc64dd0b0e8, type: 3}
       propertyPath: m_ConstrainProportionsScale
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3708174534904121083, guid: ad25011952fc45148ba2acc64dd0b0e8, type: 3}
+      propertyPath: audioAction.groupName.groupName
+      value: EL_001 Shoot_Aim
       objectReference: {fileID: 0}
     - target: {fileID: 4727410711115281170, guid: ad25011952fc45148ba2acc64dd0b0e8, type: 3}
       propertyPath: m_RootOrder

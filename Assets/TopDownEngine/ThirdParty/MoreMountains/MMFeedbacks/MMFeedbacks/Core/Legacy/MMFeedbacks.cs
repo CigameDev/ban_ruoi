@@ -115,6 +115,8 @@ namespace MoreMountains.Feedbacks
 		/// whether this player can be played or not, useful to temporarily prevent play from another class, for example
 		[Tooltip("whether this player can be played or not, useful to temporarily prevent play from another class, for example")]
 		public bool CanPlay = true;
+		
+		public bool CanPlayWhenDisabled = false;
 		/// if this is true, you'll be able to trigger a new Play while this feedback is already playing, otherwise you won't be able to
 		[Tooltip("if this is true, you'll be able to trigger a new Play while this feedback is already playing, otherwise you won't be able to")]
 		public bool CanPlayWhileAlreadyPlaying = true;
@@ -437,7 +439,7 @@ namespace MoreMountains.Feedbacks
 				return;
 			}
 
-			if (!this.gameObject.activeInHierarchy)
+			if (!CanPlayWhenDisabled && !this.gameObject.activeInHierarchy)
 			{
 				return;
 			}

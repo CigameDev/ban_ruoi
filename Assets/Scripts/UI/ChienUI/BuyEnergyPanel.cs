@@ -73,7 +73,10 @@ public class BuyEnergyPanel : PopupBase
             SetTextEnergy();
             ReduceRemainGem();
             CheckDisableAdsBtn();
-
+            if (HomeView.Instance.energyAmount >= HomeView.Instance.energySO.maxEnergy)
+            {
+                coolDownToFull.text = "(00:00)";
+            }
 
         }
         else
@@ -94,6 +97,11 @@ public class BuyEnergyPanel : PopupBase
         SetTextEnergy();
         ReduceRemainAds();
         CheckDisableAdsBtn();
+        if(HomeView.Instance.energyAmount >= HomeView.Instance.energySO.maxEnergy)
+        {
+            coolDownToFull.text = $"({00}:{00})";
+        }    
+        
     }
     private void RewardNoReady()
     {

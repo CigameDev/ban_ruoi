@@ -59,8 +59,8 @@ namespace Game02ToolEditor
                 SceneManager.LoadScene("PreviewScene");
             } else
             {
-
                 SceneManager.LoadScene("GamePlay");
+                
             }
             GameServiceManager.Instance.ChangeResolution(GameServiceManager.Instance.EditorPlayResolutionIndex);
         }
