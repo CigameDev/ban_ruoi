@@ -66,10 +66,11 @@ public class GameManager : MonoBehaviour
         screenPosYMax = WorldSreenHeight();
         screenPosXMax = WorldScreenWidth();
 #endif
-
+      
         if(GameServiceManager.Instance.isResumeGame == false)
         {
             DataManager.Instance.currency.energyPoint -= energySO.energyPerPlay;
+            DataManager.Instance.currency.timeToFullEnergy += energySO.energyPerPlay * energySO.recoverTimeEnergy * 60f;
             DataManager.Instance.SaveData();
         }
     }
