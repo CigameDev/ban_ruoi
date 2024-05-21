@@ -505,6 +505,7 @@ namespace AudioManager
         public void PlaySound(string pGroupName, bool singleton = false, GameObject pOwner = null,
             string conditionstate = "", float delay = 0)
         {
+            // Debug.Log($"<color=green>Play Sound {pGroupName}</color>");
             var pDatabase = AudioDatabase.Instance;
             foreach (var pGroup in pDatabase.groups)
             {
@@ -569,12 +570,13 @@ namespace AudioManager
 
         public void StopSoundGroupName(string pGroupName, GameObject pOwner)
         {
+            // Debug.Log($"Sound Stop Call 1 {pGroupName} ");
             if (!DecreaseCountAndCheckStop(pGroupName))
             {
                 return;
             }
 
-            // Debug.Log($"Sound Stop Call {pGroupName} ");
+            // Debug.Log($"Sound Stop Call 2 {pGroupName} ");
             var pFinds = callers.FindAll(x => x.owner == pOwner);
 
 
