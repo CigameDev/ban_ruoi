@@ -149,7 +149,7 @@ public class LoadingManager : MonoBehaviour
         }
         DateTime newTime = new DateTime(timeNow.Year, timeNow.Month, timeNow.Day, timeNow.Hour, timeNow.Minute, timeNow.Second);
         string timeString = newTime.ToString();
-        DataManager.Instance.currency.lastTime = timeString;
+        DataManager.Instance.currency.lastTimeIncreaseEnergy = timeString;
         DataManager.Instance.SaveData();
     }
 }
