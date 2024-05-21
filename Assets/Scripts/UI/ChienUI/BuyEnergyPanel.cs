@@ -49,7 +49,6 @@ public class BuyEnergyPanel : PopupBase
         adsBtn.onClick.AddListener(ClickAdsBtn);
         closeBtn.onClick.AddListener(ClickCloseBtn);
     }
-    private float coolDown = 0f;
     private void Update()
     {
         if (HomeView.Instance.IsRecoverEnergy == false) return;
@@ -87,7 +86,7 @@ public class BuyEnergyPanel : PopupBase
     }
     private void ClickAdsBtn()
     {
-        GameGlobalManager.ShowRewardAdsProxy("BuyEnergy", () => { RewardAfterWatchAds(); }, RewardNoReady, WatchAdsFail);
+        GameGlobalManager.ShowRewardAdsProxy("BuyEnergy", () => { RewardAfterWatchAds(); }, null, null);
 
     }
     private void RewardAfterWatchAds()
@@ -99,7 +98,7 @@ public class BuyEnergyPanel : PopupBase
         CheckDisableAdsBtn();
         if(HomeView.Instance.energyAmount >= HomeView.Instance.energySO.maxEnergy)
         {
-            coolDownToFull.text = $"({00}:{00})";
+            coolDownToFull.text = "(00:00)";
         }    
         
     }

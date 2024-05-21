@@ -19,6 +19,7 @@ using com.ootii.Messages;
 using AudioManager;
 using SpaceShip.Audio;
 using MoreMountains.Tools;
+using System.Globalization;
 
 public class HomeView : MonoBehaviour
 {
@@ -179,7 +180,19 @@ public class HomeView : MonoBehaviour
     private void Update()
     {
         if (!isRecoverEnergy) return;
+
         timeToFullEnergy -= Time.deltaTime;
+        timeToRecoverEnergy -= Time.deltaTime;
+
+        if (timeToRecoverEnergy <= 0)
+        {
+            timeToRecoverEnergy = energySO.recoverTimeEnergy * 60;
+            energyAmount++;
+            currency.lastTimeIncreaseEnergy = StringTimeNow();
+            SetEnergyText();
+        }
+
+        timeCoolDown.text = TimeSpan.FromSeconds(timeToFullEnergy).ToString("hh\\:mm\\:ss");
         if (timeToFullEnergy <= 0f)
         {
             timeCoolDown.text = "00:00:00";
@@ -189,15 +202,8 @@ public class HomeView : MonoBehaviour
             energyPanel.GetComponent<BuyEnergyPanel>().SetTextEnergy();
             return;
         }
-        timeCoolDown.text = TimeSpan.FromSeconds(timeToFullEnergy).ToString("hh\\:mm\\:ss");
 
-        timeToRecoverEnergy -= Time.deltaTime;
-        if (timeToRecoverEnergy <= 0)
-        {
-            timeToRecoverEnergy = energySO.recoverTimeEnergy * 60;
-            energyAmount++;
-            SetEnergyText();
-        }
+       
 
     }
 
@@ -449,30 +455,38 @@ public class HomeView : MonoBehaviour
     }
     private void SaveLastTime()
     {
+        if(energyAmount - energySO.energyPerPlay  >= energySO.maxEnergy)
+        {
+            currency.lastTimeIncreaseEnergy = StringTimeNow();
+        }    
+        currency.energyPoint = energyAmount;
+        DataManager.Instance.SaveData();
+    }
+
+    private String StringDateTime(DateTime dateTime)
+    {
+        DateTime newTime = new DateTime(dateTime.Year, dateTime.Month, dateTime.Day, dateTime.Hour, dateTime.Minute, dateTime.Second);
+        string timeString = newTime.ToString(CultureInfo.InvariantCulture);
+        return timeString;
+    }    
+    private String StringTimeNow()
+    {
         DateTime timeNow = DateTime.Now;
         if (WorldTimeAPI.Instance.IsTimeLodaed)
         {
             timeNow = WorldTimeAPI.Instance.GetCurrentDateTime();
         }
-        DateTime newTime = new DateTime(timeNow.Year, timeNow.Month, timeNow.Day, timeNow.Hour, timeNow.Minute, timeNow.Second);
-        string timeString = newTime.ToString();
-        currency.lastTime = timeString;
-        currency.energyPoint = energyAmount;
-        currency.timeToFullEnergy = timeToFullEnergy;
-        DataManager.Instance.SaveData();
-    }
-
-    private DateTime GetLastTime()
+        return StringDateTime(timeNow);
+    }    
+    private DateTime GetLastTimeIncreaseEnergy()
     {
-        string timeString = currency.lastTime;
+        string timeString = currency.lastTimeIncreaseEnergy;
         DateTime lastTime = DateTime.Parse(timeString);
         return lastTime;
     }
     private void SetEnergyStart()
     {
-        lastTimeHomeScene = GetLastTime();
-        //timeToRecoverEnergy = currency.timeToIncreaseEnergy;
-        timeToFullEnergy = currency.timeToFullEnergy;
+        lastTimeHomeScene = GetLastTimeIncreaseEnergy();
         DateTime timeNow = DateTime.Now;
         if (WorldTimeAPI.Instance.IsTimeLodaed)
         {
@@ -486,25 +500,32 @@ public class HomeView : MonoBehaviour
         float timeOffDuration = (float)durationTime.TotalSeconds;
         energyAmount = currency.energyPoint;
 
+
         if (energyAmount >= energySO.maxEnergy)
         {
             isRecoverEnergy = false;
+            timeToFullEnergy = 0;
+            currency.lastTimeIncreaseEnergy = StringTimeNow();
         }
         else
         {
-            if(timeToFullEnergy <= timeOffDuration)
+            int numberEnergyIncrease = (int)Math.Floor(timeOffDuration / (energySO.recoverTimeEnergy * 60f));
+            if (energyAmount + numberEnergyIncrease >= energySO.maxEnergy)
             {
                 energyAmount = energySO.maxEnergy;
                 isRecoverEnergy = false;
+                timeToFullEnergy = 0;
+                currency.lastTimeIncreaseEnergy = StringTimeNow();
             }
             else
             {
-                timeToFullEnergy -= timeOffDuration;
-                int energyToFull = (int)Math.Ceiling(timeToFullEnergy / (energySO.recoverTimeEnergy * 60f));
-                energyAmount = energySO.maxEnergy - energyToFull;
-                timeToRecoverEnergy = timeToFullEnergy - (energyToFull - 1) * energySO.recoverTimeEnergy * 60f;
+                timeToFullEnergy = (energySO.maxEnergy - energyAmount) * energySO.recoverTimeEnergy * 60f - timeOffDuration;
+                energyAmount += numberEnergyIncrease;
+                timeToRecoverEnergy = timeToFullEnergy - (energySO.maxEnergy - energyAmount - 1) * energySO.recoverTimeEnergy * 60f;
                 isRecoverEnergy = true;
-            }    
+                TimeSpan newTimeSpan = TimeSpan.FromMinutes(numberEnergyIncrease * energySO.recoverTimeEnergy);
+                currency.lastTimeIncreaseEnergy = StringDateTime(timeNow + newTimeSpan);
+            }
         }
         SetEnergyText();
 
@@ -611,11 +632,13 @@ public class HomeView : MonoBehaviour
         currency.energyPoint = energyAmount;
         DataManager.Instance.SaveData();
         SetEnergyText();
-        timeToFullEnergy -= energy * energySO.recoverTimeEnergy * 60;
+        timeToFullEnergy -= energy * energySO.recoverTimeEnergy * 60f;
         if (energyAmount >= energySO.maxEnergy)
         {
             isRecoverEnergy = false;
             timeCoolDown.text = "00:00:00";
+            timeToFullEnergy = 0;
+            currency.lastTimeIncreaseEnergy = StringTimeNow();
         }
     }
     public float GetTimeReset()

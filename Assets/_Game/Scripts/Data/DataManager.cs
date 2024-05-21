@@ -112,8 +112,7 @@ namespace SpaceShip.Data
         public int energyPoint = 0;
 		public int remainAdsEnergy = 0;
 		public int remainGemEnergy =0;
-		public string lastTime = "2024/1/1";
-		public float timeToFullEnergy = 0;
+		public string lastTimeIncreaseEnergy = "2024/1/1";
     }
 
 	[System.Serializable]
