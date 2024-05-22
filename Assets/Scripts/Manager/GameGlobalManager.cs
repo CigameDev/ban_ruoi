@@ -176,11 +176,11 @@ using UnityEngine;
         public static void ShowRewardAdsProxy(string location, Action OnViewSuccess, Action OnRewardNoReady,
             Action OnViewFailed)
         {
-// #if UNITY_EDITOR || DEV
-//             OnViewSuccess?.Invoke();
-//             return;
-// #endif
-            if (_instance == null || AdsService.Instance == null || !AdsService.Instance.IsAvailable || isNoAds) OnViewSuccess?.Invoke();
+#if UNITY_EDITOR || DEV
+        OnViewSuccess?.Invoke();
+        return;
+#endif
+        if (_instance == null || AdsService.Instance == null || !AdsService.Instance.IsAvailable || isNoAds) OnViewSuccess?.Invoke();
             else
             {
                 Instance.ShowRewardAds(location, OnViewSuccess, OnRewardNoReady, OnViewFailed);
@@ -224,10 +224,8 @@ using UnityEngine;
                         // OnViewAdsFailed();
                     }
                 };
-                Action callbackSuccess = () => { callbackResult(true); };
-                Action callbackFailed = () => { callbackResult(true); };
 
-                AdsService.Instance.ShowRewardVideo(location,location, callbackSuccess,callbackFailed);
+                AdsService.Instance.ShowRewardVideo(location,location, callbackResult);
             }
         }
 
