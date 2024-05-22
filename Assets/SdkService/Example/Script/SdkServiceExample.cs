@@ -53,7 +53,7 @@ public class SdkServiceExample : MonoBehaviour
 
     private void ShowReward()
     {
-        AdsService.Instance.ShowRewardVideo("Example", "Button_ShowReward", () =>
+        AdsService.Instance.ShowRewardVideo("Example", "Button_ShowReward", (result) =>
         {
             //Handle rewarded
         });

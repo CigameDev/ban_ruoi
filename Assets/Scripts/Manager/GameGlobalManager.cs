@@ -224,10 +224,8 @@ using UnityEngine;
                         // OnViewAdsFailed();
                     }
                 };
-                Action callbackSuccess = () => { callbackResult(true); };
-                Action callbackFailed = () => { callbackResult(true); };
 
-                AdsService.Instance.ShowRewardVideo(location,location, callbackSuccess,callbackFailed);
+                AdsService.Instance.ShowRewardVideo(location,location, callbackResult);
             }
         }
 
