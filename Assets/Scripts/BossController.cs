@@ -250,7 +250,7 @@ public class BossController : MonoBehaviour
         // UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseAll(); //should destroy only self bullet
 		
 		UIManager.Instance.ShowHPEnemy(false);
-
+		Debug.Log("Boss chet");
 	}
 
 	private IEnumerator IEAfterDestroy(float duration)

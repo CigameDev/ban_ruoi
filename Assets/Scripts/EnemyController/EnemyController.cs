@@ -544,6 +544,8 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 			bossController.Die();
 			bossController.ShowSparkEliteVfx(false);
 			bossController.DisableAimingLine();
+			Invoke(nameof(VfxBossDie),destroyAnim.Duration-0.3f);
+
         }
 		characterStats.RemoveAllBuff();
         genEnemy?.UpdateListEnemies(this);
@@ -644,7 +646,11 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 		base.transform.DOKill();
 		base.gameObject.Recycle();
 	}
-
+	private void VfxBossDie()
+	{
+		EnemyVFXController enemyVFXController = GetComponent<EnemyVFXController>();
+		enemyVFXController.DisableSmallVfxExplodeBossDie();
+	}	
     private void StopAllTimeline()
     {
 		PlayableDirector[] directors = GetComponentsInChildren<PlayableDirector>();
