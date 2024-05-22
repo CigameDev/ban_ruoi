@@ -3,6 +3,7 @@ using SdkService.Components.Ads;
 using SdkService.Components.Tracking;
 using SdkService.Runtime;
 using System;
+using System.Linq;
 using MoreMountains.Tools;
 using UnityEngine;
 
@@ -29,6 +30,14 @@ namespace SdkService.Components
 
             MaxSdk.SetSdkKey(SdkSetting.RuntimeAsset.ApplovinMaxSetting.ApplovinSDKKey);
             // MaxSdk.SetTestDeviceAdvertisingIdentifiers(new string[]{"ee62b247-ca53-47ac-be4b-fb0535228d09"});
+            // MaxSdk.SetTestDeviceAdvertisingIdentifiers(new string[]{"7e3549d1-1ddb-4d69-b2c8-ad2717fa944a"});
+            #if !RELEASE
+            if (SdkSetting.RuntimeAsset.ApplovinMaxSetting.gaDevices != null &&
+                SdkSetting.RuntimeAsset.ApplovinMaxSetting.gaDevices.Length > 0)
+            {
+                MaxSdk.SetTestDeviceAdvertisingIdentifiers(SdkSetting.RuntimeAsset.ApplovinMaxSetting.gaDevices.Select(x=> x.gaId).ToArray());
+            }
+            #endif
             MaxSdk.InitializeSdk();
         }
 
@@ -255,6 +264,7 @@ namespace SdkService.Components
 #if HAS_FIREBASE_SDK
             TrackingService.Instance.FirebaseTracking_AdsCheck(FirebaseEvent.AD_REWARD_FAIL, adInfo.Placement, errorInfo.Message);
 #endif
+            
             // Rewarded ad failed to display. AppLovin recommends that you load the next ad.
             LoadRewardedAd();
         }
