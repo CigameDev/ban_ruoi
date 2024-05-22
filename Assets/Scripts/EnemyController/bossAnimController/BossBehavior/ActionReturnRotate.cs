@@ -10,6 +10,7 @@ public class ActionReturnRotate : Action
     public BossController bossController;
     public float rotateDuration = 0.5f;
     private bool finishRotate;
+    private float updateCD;
 
     public override void OnAwake()
     {
@@ -21,12 +22,14 @@ public class ActionReturnRotate : Action
     public override void OnStart()
     {
         finishRotate = false;
+        updateCD = rotateDuration;
         Rotate();
     }
 
     public override TaskStatus OnUpdate()
     {
-        if (finishRotate)
+        updateCD -= Time.deltaTime;
+        if (finishRotate || updateCD < 0)
         {
             return TaskStatus.Success;
         }
@@ -36,6 +39,7 @@ public class ActionReturnRotate : Action
     private void Rotate()
     {
         bossController.gameObject.transform.DORotate(Vector3.zero, rotateDuration).OnComplete(() => { finishRotate = true; });
+
         bossController.ResetSkePosition();
     }
 }
