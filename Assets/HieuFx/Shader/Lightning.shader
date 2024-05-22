@@ -2,6 +2,10 @@ Shader "HieuFx/Lightning"
 {
     Properties
     {
+        [Enum(UnityEngine.Rendering.BlendMode)]
+        _SrcBlend ("Src Factor", float) = 1
+        [Enum(UnityEngine.Rendering.BlendMode)]
+        _DstBlend ("Dst Factor", float) = 1
         [Header(MainTex)]
         [HDR]_Color ("Color", color) = (1, 1, 1, 1)
         _MainTex1 ("Texture1", 2D) = "white" {}
@@ -18,7 +22,7 @@ Shader "HieuFx/Lightning"
     SubShader
     {
         Tags { "RenderType"="Transparent" "Queue"="Transparent" }
-        Blend SrcAlpha One
+        Blend [_SrcBlend][_DstBlend]
         Zwrite Off
         Cull Off
         LOD 100

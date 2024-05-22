@@ -17,6 +17,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Serialization;
 using Random = UnityEngine.Random;
+using UnityEngine.Playables;
 
 public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,IMarkTarget,IArea
 {
@@ -494,24 +495,22 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 		});
 			base.transform.DOKill();
 			if(tree != null) tree.DisableBehavior();
+		StopAllTimeline();	
 			if (skeletonAnimation != null)
 			{
 				animState.ClearTracks();
 				if (destroyAnim != null)
                 {
                     var track = animState.SetAnimation(0, deadAnim, false);
-					animState.AddEmptyAnimation(0, 0.2f, destroyAnim.Duration);
+					animState.AddEmptyAnimation(0, 0.2f, destroyAnim.Duration + 0.5f);
 					StartCoroutine(IEAfterDestroy(destroyAnim.Duration));
-                    //track.End += AfterDestroyed;
-					
+				
+					//track.End += AfterDestroyed;
+
 				} else
                 {
 					base.gameObject.Recycle();
 					
-				}
-				if (gameObject.name == "Meteor(Clone)")
-				{
-					Debug.Log("Meteor Destroy skeletonAnimation");
 				}
 		} else if (enemyAnimator != null) {
 				enemyAnimator.SetTrigger("destroy");
@@ -646,7 +645,19 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 		base.gameObject.Recycle();
 	}
 
-	protected void SpawnItem()
+    private void StopAllTimeline()
+    {
+		PlayableDirector[] directors = GetComponentsInChildren<PlayableDirector>();
+		
+		foreach (PlayableDirector director in directors)
+		{
+			director.Stop();
+			director.gameObject.SetActive(false);
+			Debug.Log($"director {director.gameObject.name}");
+		}
+	}
+
+    protected void SpawnItem()
 	{
 		//Manager.Instance.gamePlayConfig.prefabItem.Spawn(null,transform.position);	
 		DropItemManager.Instance.SpawnItem(enemyData, transform.position);
@@ -1373,41 +1384,14 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 					DoLoopCircle();
                 } else
                 {
-					if (lastPathIndex + 1 >= listPath.Count) lastPathIndex = 0;
-					var lastPathPoint = _pathData.points[lastPathIndex];
-					listPathLoop = new List<Vector3>();
-					listPointsLoop = new List<PointData>();
-					Debug.Log($"_pathData.points.Count {_pathData.points.Count}");
-					listPathLoop.Add(lastPathPoint.position);
-					listPointsLoop.Add(lastPathPoint);
-
-					listPathLoop.Add(transform.position);
-					var curPointData = new PointData() { position = transform.position, index = lastPathPoint.index, realSpeed = lastPathPoint.realSpeed, speed = lastPathPoint.speed };
-					listPointsLoop.Add(curPointData);
-
-					var offset = new Vector3(0, 0, 0);
-					if (WaveManager.Instance != null) offset = WaveManager.Instance.GetPreviewPanelOffset();
-					
-					for (var i = lastPathIndex + 1; i < listPath.Count; i++)
+					if (_pathData.isLoop)
 					{
-						listPathLoop.Add(listPath[i]);
-						listPointsLoop.Add(_pathData.points[i]);
+						DoLoopPath();
 					}
-					DOTween.To(() => doPathTween.timeScale, x => doPathTween.timeScale = x, 1f, 0);
-					for (int i = 0; i < listPointsLoop.Count; i++)
+					else
 					{
-						speedMove += listPointsLoop[i].speed;
+						ToPosition(_waveData.formations);
 					}
-					Tween tween = base.transform.DOPath(listPathLoop.ToArray(), speedMove, PathType.CatmullRom, PathMode.TopDown2D).SetEase(Ease.Linear);
-					tween.OnComplete(()=> {
-						if (_pathData.isLoop)
-						{
-							DoLoopPath();
-						} else
-                        {
-							ToPosition(_waveData.formations);
-                        }
-					});
 				}
 				
 				break;

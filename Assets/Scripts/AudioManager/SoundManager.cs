@@ -570,12 +570,6 @@ namespace AudioManager
 
         public void StopSoundGroupName(string pGroupName, GameObject pOwner)
         {
-            // Debug.Log($"Sound Stop Call 1 {pGroupName} ");
-            if (!DecreaseCountAndCheckStop(pGroupName))
-            {
-                return;
-            }
-
             // Debug.Log($"Sound Stop Call 2 {pGroupName} ");
             var pFinds = callers.FindAll(x => x.owner == pOwner);
 
@@ -710,38 +704,10 @@ namespace AudioManager
             return true;
         }
 
-        private Dictionary<string, int> _countPlayRequest = new Dictionary<string, int>();
-
-        private void IncreaseCountPlay(string groupName)
-        {
-            if (!_countPlayRequest.Keys.Contains(groupName))
-            {
-                _countPlayRequest.Add(groupName, 0);
-            }
-
-            _countPlayRequest[groupName]++;
-        }
-
-        private bool DecreaseCountAndCheckStop(string groupName)
-        {
-            if (_countPlayRequest.Keys.Contains(groupName))
-            {
-                _countPlayRequest[groupName] -= 1;
-                if (_countPlayRequest[groupName] <= 0)
-                {
-                    return true;
-                }
-
-                return false;
-            }
-
-            return true;
-        }
 
         public void playGroupSound(AudioGroupInfo pInfo, bool singleton, GameObject pOwner = null,
             string conditionstate = "", float delay = 0)
         {
-            IncreaseCountPlay(pInfo.groupName);
             // Debug.Log($"Sound Play Call {pInfo?.groupName ?? "Empty"} {pOwner.gameObject.name}");
             if (!string.IsNullOrEmpty(conditionstate) && !states.Contains(conditionstate)) return;
             if (pInfo == null) return;

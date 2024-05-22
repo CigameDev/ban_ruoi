@@ -60,6 +60,7 @@ public class LuckyWheelPanel : PopupBase
         btnSpin.gameObject.SetActive(true);
         EnableTapToSkip(false);
         ResetSlots();
+        UIManager.Instance.SetPlayerControll(false);
         GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.StartLuckyWheel);
     }
 
