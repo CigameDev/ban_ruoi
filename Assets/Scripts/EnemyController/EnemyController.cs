@@ -1481,7 +1481,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 
 	private List<TargetMarkInfo> _markInfos = new();
 	private List<int> channelMark = new();
-	
+
 	public void MarkTarget(int chanel, object source)
 	{
 		if (_markInfos.FirstOrDefault(x => x.source == source)!=null)
@@ -1506,6 +1506,15 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 		channelMark = _markInfos.Select(x => x.channel).Distinct().ToList();
 	}
 
+	public void ClearMarkTarget()
+	{
+		var clearLst = _markInfos.Select(x => x.source).ToList();
+		for (int i = clearLst.Count - 1; i >= 0; i--)
+		{
+			UnMarkTarget(clearLst[i]);
+		}
+	}
+
 	public List<TargetMarkInfo> GetCurrentMarkInfos()
 	{
 		return _markInfos;
@@ -1514,6 +1523,30 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 	public bool IsMarkByChannel(int channel)
 	{
 		return channelMark.IndexOf(channel) >= 0;
+	}
+
+	[SerializeField] private bool _cannotMarkTarget;
+
+	public bool CannotMarkTarget
+	{
+		get
+		{
+			return _cannotMarkTarget;
+		}
+		set
+		{
+			_cannotMarkTarget = value;
+			
+			if (!_cannotMarkTarget)
+			{
+				MMEventManager.TriggerEvent(new CanMarkTargetEvent(){target = this});
+			}
+		}
+	}
+
+	public bool IsCanTarget()
+	{
+		return !CannotMarkTarget;
 	}
 
 
@@ -1573,4 +1606,10 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 public struct EnemyDieEvent
 {
 	public EnemyController enemy;
+}
+
+[System.Serializable]
+public class CanMarkTargetEvent
+{
+	public IMarkTarget target;
 }

@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using MEC;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -28,17 +29,18 @@ namespace SpaceShip.Core
             }
 
             gameObjectTransform.position = _supplyPosition.GetPosition();
-            onArrived?.Invoke();
+            var bullet = gameObjectTransform.GetComponent<UbhBullet>().GetInstanceID();
             float countTimeFollow = 0f;
             while (true)
             {
                 gameObjectTransform.position = _supplyPosition.GetPosition();
                 if (timeFollow == 0 || (timeFollow > 0 && countTimeFollow > timeFollow))
                 {
+                    onArrived?.Invoke();
                     yield break;
                 }
 
-                yield return wait;
+                yield return new WaitForEndOfFrame();;
                 countTimeFollow += Time.deltaTime;
             }
         }
@@ -48,8 +50,11 @@ namespace SpaceShip.Core
             _supplyPosition = target;
             _monoCtrl = monoBehaviour;
             _supplyPosition.RegisterOnStopSupply(OnStopSupplyPosition);
-            _corouMove =
-                monoBehaviour.StartCoroutine(MoveCoroutine(UbhUtil.AXIS.X_AND_Y, gameObject.transform, target));
+            Timing.CallDelayed(0.1f, Segment.Update, () =>
+            {
+                _corouMove =
+                    monoBehaviour.StartCoroutine(MoveCoroutine(UbhUtil.AXIS.X_AND_Y, gameObject.transform, target));
+            });
         }
 
         private void OnStopSupplyPosition()
