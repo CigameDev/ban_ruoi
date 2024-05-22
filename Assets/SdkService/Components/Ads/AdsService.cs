@@ -66,7 +66,7 @@ namespace SdkService.Components.Ads
             adsProvider.ShowInterstitial(location, interCallback);
         }
 
-        public void ShowRewardVideo(string location, string buttonName, Action rewardedCallback,
+        public void ShowRewardVideo(string location, string buttonName, Action<bool> rewardedCallback,
             Action closeCallback = null, Action loadFailCallback = null)
         {
             if (adsProvider == null)

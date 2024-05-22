@@ -14,9 +14,12 @@ namespace SdkService.Components
 
         private int interstitialRetryAttempt;
         private int rewardedRetryAttempt;
-        private Action rewardAdsCloseCallback;
-        private Action rewardAdsRewardedCallback;
         private Action interCallback;
+        
+        private bool gotRewarded;
+        public Action onRewardedShowFailed;
+        public Action onRewardedClose;
+        public Action<bool> onRewardedFinished;
         private bool showBanner = false;
 
         public void InitAds()
@@ -31,6 +34,7 @@ namespace SdkService.Components
             // MaxSdk.SetTestDeviceAdvertisingIdentifiers(new string[]{"ee62b247-ca53-47ac-be4b-fb0535228d09"});
             MaxSdk.InitializeSdk();
         }
+
 
         public void RequestAds()
         {
@@ -255,6 +259,8 @@ namespace SdkService.Components
 #if HAS_FIREBASE_SDK
             TrackingService.Instance.FirebaseTracking_AdsCheck(FirebaseEvent.AD_REWARD_FAIL, adInfo.Placement, errorInfo.Message);
 #endif
+            onRewardedShowFailed?.Invoke();
+            onRewardedShowFailed = null;
             // Rewarded ad failed to display. AppLovin recommends that you load the next ad.
             LoadRewardedAd();
         }
@@ -268,9 +274,11 @@ namespace SdkService.Components
 
         private void OnRewardedAdHiddenEvent(string adUnitId, MaxSdkBase.AdInfo adInfo)
         {
-            // Rewarded ad is hidden. Pre-load the next ad     
-            rewardAdsCloseCallback?.Invoke();
-            rewardAdsCloseCallback = null;
+            onRewardedFinished?.Invoke(gotRewarded);
+            onRewardedFinished = null;
+            gotRewarded = false;
+            onRewardedClose?.Invoke();
+            onRewardedClose = null;
             LoadRewardedAd();
         }
 
@@ -283,12 +291,11 @@ namespace SdkService.Components
 #if HAS_APPSFLYER_SDK
             TrackingService.Instance.AppsFlyerTracking_RewardedComplete();
 #endif
-            rewardAdsRewardedCallback?.Invoke();
-            rewardAdsRewardedCallback = null;
+            gotRewarded = true;
             LoadRewardedAd();
         }
 
-        public void ShowRewardVideo(string location, string buttonName, Action rewardedCallback,
+        public void ShowRewardVideo(string location, string buttonName, Action<bool> rewardedCallback,
             Action closeCallback = null, Action loadFailCallback = null)
         {
             if (!MaxSdk.IsRewardedAdReady(SdkSetting.RuntimeAsset.ApplovinMaxSetting.RewardAdId))
@@ -297,8 +304,10 @@ namespace SdkService.Components
             }
             else
             {
-                this.rewardAdsRewardedCallback = rewardedCallback;
-                this.rewardAdsCloseCallback = closeCallback;
+                gotRewarded = false;
+                onRewardedFinished = rewardedCallback;
+                onRewardedClose = closeCallback;
+                onRewardedShowFailed = () => rewardedCallback?.Invoke(false);
                 MaxSdk.ShowRewardedAd(SdkSetting.RuntimeAsset.ApplovinMaxSetting.RewardAdId);
 #if HAS_APPSFLYER_SDK
                 TrackingService.Instance.AppsFlyerTracking_RewardedShowed();
