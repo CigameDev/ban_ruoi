@@ -6,6 +6,7 @@ using SpaceShip.SO_Data;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Threading;
 using TMPro;
 using UnityEngine;
@@ -148,7 +149,7 @@ public class LoadingManager : MonoBehaviour
             timeNow = WorldTimeAPI.Instance.GetCurrentDateTime();
         }
         DateTime newTime = new DateTime(timeNow.Year, timeNow.Month, timeNow.Day, timeNow.Hour, timeNow.Minute, timeNow.Second);
-        string timeString = newTime.ToString();
+        string timeString = newTime.ToString(CultureInfo.InvariantCulture);
         DataManager.Instance.currency.lastTimeIncreaseEnergy = timeString;
         DataManager.Instance.SaveData();
     }

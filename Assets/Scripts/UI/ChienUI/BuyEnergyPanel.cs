@@ -19,7 +19,6 @@ public class BuyEnergyPanel : PopupBase
     private int remainAds ;
     private int energyFromGem = 20;
     private int energyFromAd = 5;
-    private float timeReset;
 
     protected override void Awake()
     {
@@ -34,7 +33,6 @@ public class BuyEnergyPanel : PopupBase
     }
     private void OnEnable()
     {
-        timeReset = HomeView.Instance.GetTimeReset();
         SetTextEnergy();
         SetTextRemainGem();
         SetTextRemainAds();
@@ -52,15 +50,8 @@ public class BuyEnergyPanel : PopupBase
     private void Update()
     {
         if (HomeView.Instance.IsRecoverEnergy == false) return;
-        
-        timeReset -= Time.deltaTime;
-        coolDownToFull.text = "("+TimeSpan.FromSeconds(timeReset).ToString("mm\\:ss")+")";
-
-        if (timeReset <= 0)
-        {
-            timeReset = HomeView.Instance.energySO.recoverTimeEnergy * 60;
-            SetTextEnergy();
-        }
+        coolDownToFull.text = "(" + TimeSpan.FromSeconds(HomeView.Instance.timeToRecoverEnergy).ToString("mm\\:ss") + ")";
+        SetTextEnergy();
     }
 
     private void ClickGemBtn()
@@ -92,7 +83,6 @@ public class BuyEnergyPanel : PopupBase
     private void RewardAfterWatchAds()
     {
         HomeView.Instance.AddEnergy(energyFromAd);
-        DataManager.Instance.SaveData();
         SetTextEnergy();
         ReduceRemainAds();
         CheckDisableAdsBtn();
