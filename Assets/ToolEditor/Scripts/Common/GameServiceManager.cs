@@ -103,13 +103,38 @@ public class GameServiceManager : MonoBehaviour
         HideBgOverlay();
     }
 
+    public bool SetupMaps()
+    {
+        var mapManager = MapManager.Instance;
+        var waveManager = WaveManager.Instance;
+        if (mapManager == null || waveManager == null) return false;
+        if (mapManager.GetMaps() == null || waveManager._waves == null) return false;
+        for (var i = 0; i < mapManager.GetMaps().maps.Count; i++)
+        {
+            var map = mapManager.GetMaps().maps[i];
+            var mapData = mapManager.GetMapData(map.id);
+            var waves = waveManager._waves;
+            
+            var listWaves = waves.waveDatas;
+            var waveIds = mapData.waveIds;
+
+            foreach (var wave in listWaves.Where(w => waveIds.Contains(w.id)))
+            {
+                var waveData = SetupWave(wave);
+            }
+        }
+        
+        return true;
+    }
+
     public bool SetupMap()
     {
         var mapManager = MapManager.Instance;
         var waveManager = WaveManager.Instance;
-        if (mapManager == null || waveManager == null) return true;
+        if (mapManager == null || waveManager == null) return false;
         var mapData = mapManager._mapData;
         var waves = waveManager._waves;
+        if (waves == null || mapData == null) return false;
         var listWaves = waves.waveDatas;
         var waveIds = mapData.waveIds;
 
