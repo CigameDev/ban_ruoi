@@ -73,6 +73,7 @@ namespace SdkService.Runtime
         public string RewardAdId;
         public string OpenAppAdId;
 
+        public ApplovinGaTest[] gaDevices;
         public BannerPosition BannerPos;
 
         [Serializable]
@@ -88,6 +89,14 @@ namespace SdkService.Runtime
             BottomCenter,
             BottomRight
         }
+    }
+
+    [Serializable]
+    public class ApplovinGaTest
+    {
+        public string note;
+        public string gaId;
+        public bool enable;
     }
 
     [Serializable]

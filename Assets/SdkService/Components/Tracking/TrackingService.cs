@@ -3,6 +3,9 @@ using System.Collections;
 using SdkService.Runtime;
 using System.Collections.Generic;
 using System.Globalization;
+#if HAS_FACEBOOK_TRACKING
+using SpaceShip.SDK;
+#endif
 using SpaceShip.Tracking;
 using UnityEngine;
 using Logger = SdkService.Components.Log.Logger;
@@ -21,7 +24,6 @@ namespace SdkService.Components.Tracking
 
         public IEnumerator Init()
         {
-            
 #if RELEASE
             _isRelease = true;
 #endif
@@ -29,14 +31,21 @@ namespace SdkService.Components.Tracking
             FirebaseTracking firebase = new FirebaseTracking();
             firebase.Initialize();
             providers.Add(SdkType.Firebase, firebase);
-            yield return new WaitForSeconds(1);
+            yield return new WaitForEndOfFrame();
 #endif
 
 #if HAS_APPSFLYER_SDK
             AppsFlyerTracking appsflyer = new AppsFlyerTracking();
             appsflyer.Initialize();
             providers.Add(SdkType.AppsFlyer, appsflyer);
-            yield return new WaitForSeconds(1);
+            yield return new WaitForEndOfFrame();
+#endif
+
+#if HAS_FACEBOOK_TRACKING
+            FacebookTracking fbTracking = new FacebookTracking();
+            fbTracking.Initialize();
+            providers.Add(SdkType.Facebook, fbTracking);
+            yield return new WaitForEndOfFrame();
 #endif
 
 #if HAS_ADJUST_SDK
@@ -47,26 +56,35 @@ namespace SdkService.Components.Tracking
             yield return null;
         }
 
-        public static void LogEventProxy(string eventName,Dictionary<string,string> parameters,SdkType sdkType = SdkType.All)
+        public static void LogEventProxy(string eventName, Dictionary<string, string> parameters,
+            SdkType sdkType = SdkType.All)
         {
             if (TrackingService.Instance != null)
             {
-                TrackingService.Instance.LogEvent(eventName,parameters,sdkType);
+                TrackingService.Instance.LogEvent(eventName, parameters, sdkType);
             }
         }
 
         public static Action<SdkType> OnBeforeLog;
         private bool _isRelease;
-        public void LogEvent(string eventName,Dictionary<string,string> parameters,SdkType sdkType = SdkType.All)
+
+        public void LogEvent(string eventName, Dictionary<string, string> parameters, SdkType sdkType = SdkType.All)
         {
             OnBeforeLog?.Invoke(sdkType);
+#if HAS_FACEBOOK_TRACKING
+            //send appflyer also send facebook event
+            if ((sdkType & SdkType.AppsFlyer) != 0)
+            {
+                sdkType |= SdkType.Facebook;
+            }
+#endif
             foreach (var p in providers)
             {
                 if (sdkType == SdkType.All || (sdkType & p.Key) > 0)
                 {
                     // Debug.Log($"Log Event name: {eventName} {p.Key.ToString()}");
                     // p.Value.LogEvent((_isRelease ? "" : "dev_") + eventName,parameters);
-                    p.Value.LogEvent(eventName,parameters);
+                    p.Value.LogEvent(eventName, parameters);
                 }
             }
         }
@@ -85,17 +103,19 @@ namespace SdkService.Components.Tracking
 
             var dictionary = new Dictionary<string, string>
             {
-                {Firebase.Analytics.FirebaseAnalytics.ParameterVirtualCurrencyName, currencyName },
-                {Firebase.Analytics.FirebaseAnalytics.ParameterValue, value.ToString() },
-                {Firebase.Analytics.FirebaseAnalytics.ParameterSource, source }
+                { Firebase.Analytics.FirebaseAnalytics.ParameterVirtualCurrencyName, currencyName },
+                { Firebase.Analytics.FirebaseAnalytics.ParameterValue, value.ToString() },
+                { Firebase.Analytics.FirebaseAnalytics.ParameterSource, source }
             };
             if (isAdd)
             {
-                providers[SdkType.Firebase].LogEvent(Firebase.Analytics.FirebaseAnalytics.EventEarnVirtualCurrency, dictionary);
+                providers[SdkType.Firebase].LogEvent(Firebase.Analytics.FirebaseAnalytics.EventEarnVirtualCurrency,
+                    dictionary);
             }
             else
             {
-                providers[SdkType.Firebase].LogEvent(Firebase.Analytics.FirebaseAnalytics.EventSpendVirtualCurrency, dictionary);
+                providers[SdkType.Firebase].LogEvent(Firebase.Analytics.FirebaseAnalytics.EventSpendVirtualCurrency,
+                    dictionary);
             }
         }
 
@@ -109,20 +129,24 @@ namespace SdkService.Components.Tracking
 
             var dictionary = new Dictionary<string, string>
             {
-                {FirebaseParameter.PLACEMENT, placement },
+                { FirebaseParameter.PLACEMENT, placement },
             };
             if (Game02Tracking.Instance != null)
             {
                 Game02Tracking.Instance.CollectDataMap(dictionary);
             }
+
             if (!string.IsNullOrEmpty(errorMsg))
             {
                 dictionary.Add(FirebaseParameter.ERRORMSG, errorMsg);
             }
-            providers[SdkType.Firebase].LogEvent(eventName, dictionary);
+
+            // providers[SdkType.Firebase].LogEvent(eventName, dictionary);
+            LogEvent(eventName, dictionary, SdkType.Firebase);
         }
 
-        public void FirebaseTracking_AdsImpression(string adPlatform, string adSource, string adUnitName, string adFormat, double revenue, string currency)
+        public void FirebaseTracking_AdsImpression(string adPlatform, string adSource, string adUnitName,
+            string adFormat, double revenue, string currency)
         {
             if (!providers.ContainsKey(SdkType.Firebase) || providers[SdkType.Firebase] == null)
             {
@@ -132,14 +156,15 @@ namespace SdkService.Components.Tracking
 
             var dictionary = new Dictionary<string, string>
             {
-                {Firebase.Analytics.FirebaseAnalytics.ParameterAdPlatform, adPlatform },
-                {Firebase.Analytics.FirebaseAnalytics.ParameterAdSource, adSource },
-                {Firebase.Analytics.FirebaseAnalytics.ParameterAdUnitName, adUnitName },
-                {Firebase.Analytics.FirebaseAnalytics.ParameterAdFormat, adFormat },
-                {Firebase.Analytics.FirebaseAnalytics.ParameterValue, revenue.ToString(CultureInfo.InvariantCulture) },
-                {Firebase.Analytics.FirebaseAnalytics.ParameterCurrency, currency }
+                { Firebase.Analytics.FirebaseAnalytics.ParameterAdPlatform, adPlatform },
+                { Firebase.Analytics.FirebaseAnalytics.ParameterAdSource, adSource },
+                { Firebase.Analytics.FirebaseAnalytics.ParameterAdUnitName, adUnitName },
+                { Firebase.Analytics.FirebaseAnalytics.ParameterAdFormat, adFormat },
+                { Firebase.Analytics.FirebaseAnalytics.ParameterValue, revenue.ToString(CultureInfo.InvariantCulture) },
+                { Firebase.Analytics.FirebaseAnalytics.ParameterCurrency, currency }
             };
-            providers[SdkType.Firebase].LogEvent(Firebase.Analytics.FirebaseAnalytics.EventAdImpression, dictionary);
+            LogEvent(Firebase.Analytics.FirebaseAnalytics.EventAdImpression, dictionary, SdkType.Firebase);
+            // providers[SdkType.Firebase].LogEvent(Firebase.Analytics.FirebaseAnalytics.EventAdImpression, dictionary);
         }
 
 #endif
@@ -157,6 +182,7 @@ namespace SdkService.Components.Tracking
                 Logger.LogError(GetType().Name, "No AppsFlyer service installed!");
                 return;
             }
+
             providers[SdkType.AppsFlyer].LogEvent(AppsFlyerEvent.AF_INTER_SHOWED, new Dictionary<string, string>());
         }
 
@@ -167,7 +193,9 @@ namespace SdkService.Components.Tracking
                 Logger.LogError(GetType().Name, "No AppsFlyer service installed!");
                 return;
             }
-            providers[SdkType.AppsFlyer].LogEvent(AppsFlyerEvent.AF_INTER_SUCCESSFULLY_LOADED, new Dictionary<string, string>());
+
+            providers[SdkType.AppsFlyer]
+                .LogEvent(AppsFlyerEvent.AF_INTER_SUCCESSFULLY_LOADED, new Dictionary<string, string>());
         }
 
         public void AppsFlyerTracking_InterDisplayed()
@@ -177,6 +205,7 @@ namespace SdkService.Components.Tracking
                 Logger.LogError(GetType().Name, "No AppsFlyer service installed!");
                 return;
             }
+
             providers[SdkType.AppsFlyer].LogEvent(AppsFlyerEvent.AF_INTER_DISPLAYED, new Dictionary<string, string>());
         }
 
@@ -220,7 +249,8 @@ namespace SdkService.Components.Tracking
             // providers[SdkType.AppsFlyer].LogEvent(AppsFlyerEvent.AF_REWARDED_COMPLETED, new Dictionary<string, string>());
         }
 
-        public void AppsFlyerTracking_AdsRevenue(string adPlatform, string adSource, string adUnitName, string adFormat, double revenue, string currency,
+        public void AppsFlyerTracking_AdsRevenue(string adPlatform, string adSource, string adUnitName, string adFormat,
+            double revenue, string currency,
             AppsFlyerSDK.AppsFlyerAdRevenueMediationNetworkType type)
         {
             if (!providers.ContainsKey(SdkType.AppsFlyer) || providers[SdkType.AppsFlyer] == null)
@@ -237,7 +267,7 @@ namespace SdkService.Components.Tracking
             //     {AppsFlyerParameter.AF_VALUE, revenue.ToString() },
             //     {AppsFlyerParameter.AF_CURRENCY, currency }
             // };
-            
+
             // Dictionary<string, string> dictionary = new Dictionary<string, string>() {
             //     {AppsFlyerParameter.AF_ADPLATFORM, adPlatform },
             //     {AppsFlyerParameter.AF_ADSOURCE, adSource },

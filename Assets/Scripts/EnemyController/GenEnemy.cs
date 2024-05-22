@@ -114,14 +114,16 @@ public class GenEnemy : MonoBehaviour
 		yield return new WaitUntil(() => { return WaveManager.Instance._waves != null; });
 		var waves = WaveManager.Instance._waves;
 		_listWaves = waves.waveDatas;
-		SetPathsInWave();
+		var firstPath = SetPathsInWave();
+		yield return new WaitUntil(() => firstPath != null);
+		SetUpMapData();
 	}
 
 	private void OnEnable()
 	{
 		//StartCoroutine(IESetupMapData());
 		//var mapSetup = GameServiceManager.Instance.SetupMap();
-		SetUpMapData();
+		//SetUpMapData();
 		
 		MessageDispatcher.AddListener(EventsMessages.PLAY_WAVE_START, OnNewWaveStart);
 		MessageDispatcher.AddListener(EventsMessages.CALL_MINIONS, OnCallMinions);
@@ -130,7 +132,7 @@ public class GenEnemy : MonoBehaviour
 	IEnumerator IESetupMapData()
     {
 		float x = Time.time;
-		var mapSetup = GameServiceManager.Instance.SetupMap();
+		//var mapSetup = GameServiceManager.Instance.SetupMap();
 		// Debug.Log(mapSetup + "map setup");
 		//yield return new WaitUntil(() => mapSetup);
 		//Debug.Log(mapSetup + "map setup");
@@ -140,7 +142,7 @@ public class GenEnemy : MonoBehaviour
 	}
 	public void SetUpMapData()
 	{
-        var mapSetup = GameServiceManager.Instance.SetupMap();
+        //var mapSetup = GameServiceManager.Instance.SetupMap();
         Invoke(nameof(CallSetupEnemy), 1f);
     }
 
@@ -295,6 +297,7 @@ public class GenEnemy : MonoBehaviour
 		}
 		_listWavesInMap = _listWavesInMap.OrderBy(w => w.waveGroup).ToList();
 		return _listWavesInMap[waveCount];
+		//Debug.Log();
 	}
 
 	private IEnumerator SetupEnemy()
@@ -969,6 +972,7 @@ public class GenEnemy : MonoBehaviour
 	}
 	private Vector3 LowestPositionsSpawnEnemy(PathInWave path)
 	{
+		if (path.spawnPoints == null) return Vector3.zero;
         Vector3 point = path.spawnPoints.ElementAt(0).Value;
         for (int i = 0; i < path.spawnPoints.Count; i++)
         {
