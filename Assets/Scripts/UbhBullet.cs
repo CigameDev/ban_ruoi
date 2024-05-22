@@ -297,10 +297,6 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
     public CharacterStatComponent GetOwner()
     {
         LoadOwner();
-        if (isTest)
-        {
-            Debug.Log($"Bullet {GetInstanceID()} Get Owner {(owner?.GetInstanceID() ?? -1)}");
-        }
         return owner;
     }
 
@@ -311,10 +307,6 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
 
     public void SetOwner(CharacterStatComponent characterStatComponent)
     {
-        if (isTest)
-        {
-            Debug.Log($"Bullet {GetInstanceID()} Set Owner {(characterStatComponent?.GetInstanceID() ?? -1)}");
-        }
         if (owner != null)
         {
             owner.UnRegisterOnEndLife(RecycleByOwnerEndLife);
