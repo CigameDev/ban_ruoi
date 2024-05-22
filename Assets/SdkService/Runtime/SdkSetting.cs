@@ -96,6 +96,7 @@ namespace SdkService.Runtime
     {
         public string note;
         public string gaId;
+        public bool enable;
     }
 
     [Serializable]

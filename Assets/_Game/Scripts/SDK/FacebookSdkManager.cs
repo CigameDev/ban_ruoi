@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+#if HAS_FACEBOOK_TRACKING
 using Facebook.Unity;
 using Firebase;
 using Firebase.Analytics;
@@ -9,6 +10,7 @@ using Firebase.Crashlytics;
 using Firebase.Extensions;
 using SdkService.Components;
 using SdkService.Components.Tracking;
+#endif
 using UnityEngine;
 
 namespace SpaceShip.SDK

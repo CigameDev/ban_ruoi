@@ -38,7 +38,7 @@ namespace SdkService.Components
             if (SdkSetting.RuntimeAsset.ApplovinMaxSetting.gaDevices != null &&
                 SdkSetting.RuntimeAsset.ApplovinMaxSetting.gaDevices.Length > 0)
             {
-                MaxSdk.SetTestDeviceAdvertisingIdentifiers(SdkSetting.RuntimeAsset.ApplovinMaxSetting.gaDevices.Select(x=> x.gaId).ToArray());
+                MaxSdk.SetTestDeviceAdvertisingIdentifiers(SdkSetting.RuntimeAsset.ApplovinMaxSetting.gaDevices.Where(x=> x.enable).Select(x=> x.gaId).ToArray());
             }
             #endif
             MaxSdk.InitializeSdk();
