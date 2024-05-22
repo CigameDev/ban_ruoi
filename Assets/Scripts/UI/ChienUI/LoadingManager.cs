@@ -42,7 +42,7 @@ public class LoadingManager : MonoBehaviour
         {
             if(!isSetupMap)
             {
-                isSetupMap = GameServiceManager.Instance != null && GameServiceManager.Instance.SetupMap();
+                isSetupMap = GameServiceManager.Instance != null && GameServiceManager.Instance.SetupMaps();
             }
             if(map == null)
             {
