@@ -29,7 +29,8 @@ public class MotherShipPanel : PopupBase
     }
     public void Hide()
     {
-        gameObject.SetActive(false);
+        //gameObject.SetActive(false);
+        Close();
     }
 
     private void GetAbilities()
