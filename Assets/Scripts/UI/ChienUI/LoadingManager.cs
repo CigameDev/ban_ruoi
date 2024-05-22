@@ -67,7 +67,8 @@ public class LoadingManager : MonoBehaviour
             {
                 if(DataPlayer.alldata.firstTimeEnterGame)
                 {
-                    FirstTimeEnterGame();
+                    StartCoroutine(IEFirstTimeEnterGame());
+
                 }
                 else
                 {
@@ -79,7 +80,7 @@ public class LoadingManager : MonoBehaviour
         {
             if (DataPlayer.alldata.firstTimeEnterGame)
             {
-                FirstTimeEnterGame();
+                StartCoroutine(IEFirstTimeEnterGame());
             }
             else
             {
@@ -109,15 +110,18 @@ public class LoadingManager : MonoBehaviour
             yield return new WaitForSeconds(0.5f);
         }
     }    
+    private IEnumerator IEFirstTimeEnterGame()
+    {
+        SaveLastTime();
 
+        Maps _maps = MapManager.Instance.GetMaps();
+        int curMapId = _maps.maps[0].id;
+        MapManager.Instance.SetCurMap(curMapId);
+        yield return new WaitForSeconds(0.5f);
+        SceneManager.LoadScene(GameConst.GAMEPLAY);
+    }
     private void FirstTimeEnterGame()
     {
-        DataPlayer.alldata.firstTimeEnterGame = false;
-        DataPlayer.SaveData();
-
-        DataManager.Instance.currency.energyPoint = energySO.maxEnergy;
-        DataManager.Instance.currency.remainAdsEnergy = energySO.maxRemainAdsEnergy;
-        DataManager.Instance.currency.remainGemEnergy = energySO.maxRemainGemEnergy;
         SaveLastTime();
 
         Maps _maps = MapManager.Instance.GetMaps();
@@ -143,6 +147,13 @@ public class LoadingManager : MonoBehaviour
     }
     private void SaveLastTime()
     {
+        DataPlayer.alldata.firstTimeEnterGame = false;
+        DataPlayer.SaveData();
+
+        DataManager.Instance.currency.energyPoint = energySO.maxEnergy;
+        DataManager.Instance.currency.remainAdsEnergy = energySO.maxRemainAdsEnergy;
+        DataManager.Instance.currency.remainGemEnergy = energySO.maxRemainGemEnergy;
+
         DateTime timeNow = DateTime.Now;
         if (WorldTimeAPI.Instance.IsTimeLodaed)
         {

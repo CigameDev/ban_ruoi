@@ -12,6 +12,7 @@ using SpaceShip.Core;
 using SpaceShip.SO_Data;
 using SpaceShip.UI;
 using UnityEngine.Serialization;
+using SpaceShip.Data;
 
 public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEventListener<SelectCardNeedEvo>
 {
@@ -94,6 +95,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
 
 
     [SerializeField] private ValueConfigRandomAbility valueConfigRandomAbility;  
+    [SerializeField] private EnergySO energySO;  
     [SerializeField] private GameObject spreadImpackEnemyVfx;
     [SerializeField] private GameObject twistImpackEnemyVfx;
     [SerializeField] private GameObject crossingImpackEnemyVfx;
@@ -167,8 +169,13 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         }
 
         baseDamage = 1f;
-        if (!GameServiceManager.Instance.isResumeGame)
-            Manager.Instance.saveData.mapId = MapManager.Instance.GetCurrentMapId();
+        //if (!GameServiceManager.Instance.isResumeGame)
+        //{
+        //    Manager.Instance.saveData.mapId = MapManager.Instance.GetCurrentMapId();
+        //    Save();
+        //    DataManager.Instance.currency.energyPoint -= energySO.energyPerPlay;
+        //    DataManager.Instance.SaveData();
+        //}
 
        
 
@@ -1172,7 +1179,14 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
 
     IEnumerator LoadData()
     {
-        if (!GameServiceManager.Instance.isResumeGame) yield break;
+        if (!GameServiceManager.Instance.isResumeGame)
+        {
+            Manager.Instance.saveData.mapId = MapManager.Instance.GetCurrentMapId();
+            Save();
+            DataManager.Instance.currency.energyPoint -= energySO.energyPerPlay;
+            DataManager.Instance.SaveData();
+            yield break;
+        } 
         yield return new WaitUntil(() => { return saveData != null; });
         MapManager.Instance.SetDefaultMap(saveData.mapId);
         if (saveData.level > 0) UpgradeLevel = (int)saveData.level;
