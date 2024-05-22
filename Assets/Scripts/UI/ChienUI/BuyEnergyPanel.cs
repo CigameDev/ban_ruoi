@@ -67,7 +67,6 @@ public class BuyEnergyPanel : PopupBase
             {
                 coolDownToFull.text = "(00:00)";
             }
-
         }
         else
         {
