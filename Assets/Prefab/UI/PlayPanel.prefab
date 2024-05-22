@@ -850,6 +850,7 @@ MonoBehaviour:
   CooldownDuration: 0
   InitialDelay: 0
   CanPlay: 1
+  CanPlayWhenDisabled: 0
   CanPlayWhileAlreadyPlaying: 1
   ChanceToPlay: 100
   FeedbacksIntensity: 1
@@ -2750,7 +2751,7 @@ GameObject:
   - component: {fileID: 4705707842673955621}
   - component: {fileID: 5610030374457032271}
   - component: {fileID: 3536577792001007423}
-  - component: {fileID: 4550846382666236097}
+  - component: {fileID: 8253166591612285679}
   m_Layer: 5
   m_Name: Button
   m_TagString: Untagged
@@ -2816,7 +2817,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &4550846382666236097
+--- !u!114 &8253166591612285679
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2825,7 +2826,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 6221733471976697166}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 266537010df2f7d42a0c51583f328c0e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
@@ -2872,6 +2873,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  sfxBtn: 1
+  btnSound: Button_Sfx
+  betterTransitions: []
 --- !u!1 &6835620187249284235
 GameObject:
   m_ObjectHideFlags: 0
@@ -3023,6 +3027,7 @@ MonoBehaviour:
   CooldownDuration: 0
   InitialDelay: 0
   CanPlay: 1
+  CanPlayWhenDisabled: 0
   CanPlayWhileAlreadyPlaying: 1
   ChanceToPlay: 100
   FeedbacksIntensity: 1
