@@ -19,23 +19,24 @@ namespace AudioManager
         {
             if (!SoundManager.Instance.IsDestroyed())
             {
-                if (audioAction.owner == null && SoundManager.Instance!=null)
+                var owner = audioAction.owner;
+                if (owner == null && SoundManager.Instance!=null)
                 {
-                    audioAction.owner = SoundManager.Instance.gameObject;
+                    owner = SoundManager.Instance.gameObject;
                 }
                 switch (audioAction.actionType)
                 {
                     case AudioActionType.PlaySoundGroup:
-                        SoundManager.Instance.PlaySound(audioAction.groupName,audioAction.singleton, audioAction.owner == null ? gameObject : audioAction.owner, audioAction.conditionState,audioAction.delay);
+                        SoundManager.Instance.PlaySound(audioAction.groupName,audioAction.singleton, owner, audioAction.conditionState,audioAction.delay);
                         break;
                     case AudioActionType.Playlist:
-                        SoundManager.Instance.PlayMusic(audioAction.groupName, audioAction.singleton, audioAction.owner == null ? SoundManager.Instance.gameObject : audioAction.owner, audioAction.conditionState, audioAction.smoothTime);
+                        SoundManager.Instance.PlayMusic(audioAction.groupName, audioAction.singleton, owner, audioAction.conditionState, audioAction.smoothTime);
                         break;
                     case AudioActionType.StopSoundGroup:
-                        SoundManager.Instance.StopSoundGroupName(audioAction.groupName, audioAction.owner == null ? gameObject : audioAction.owner);
+                        SoundManager.Instance.StopSoundGroupName(audioAction.groupName, owner);
                         break;
                     case AudioActionType.StopPlaylist:
-                        SoundManager.Instance.StopMusicGroupName(audioAction.groupName, audioAction.owner == null ? SoundManager.Instance.gameObject : audioAction.owner, audioAction.smoothTime);
+                        SoundManager.Instance.StopMusicGroupName(audioAction.groupName, owner, audioAction.smoothTime);
                         break;
                     case AudioActionType.StopAllPlaylist:
                         SoundManager.Instance.StopAllMusic(audioAction.smoothTime);
@@ -44,10 +45,10 @@ namespace AudioManager
                         SoundManager.Instance.Preload(audioAction.groupName);
                         break;
                     case AudioActionType.ChangeVolumePLaylist:
-                        SoundManager.Instance.ChangeVolumePlayList(audioAction.groupName,audioAction.volumeChange,audioAction.duration,audioAction.owner,audioAction.smoothTime,audioAction.delay);
+                        SoundManager.Instance.ChangeVolumePlayList(audioAction.groupName,audioAction.volumeChange,audioAction.duration,owner,audioAction.smoothTime,audioAction.delay);
                         break;
                     case AudioActionType.ChangeVolumeSoundGroup:
-                        SoundManager.Instance.ChangeVolumeSoundGroupName(audioAction.groupName,audioAction.volumeChange,audioAction.smoothTime,audioAction.duration,audioAction.delay,audioAction.owner);
+                        SoundManager.Instance.ChangeVolumeSoundGroupName(audioAction.groupName,audioAction.volumeChange,audioAction.smoothTime,audioAction.duration,audioAction.delay,owner);
                         break;
                 }
             }
@@ -57,9 +58,10 @@ namespace AudioManager
         {
             base.CustomStopFeedback(position, attenuation);
             if (SoundManager.InstanceRaw.IsDestroyed()) return;
-            if (audioAction.owner == null && SoundManager.Instance!=null)
+            var owner = stopAudioAction.owner;
+            if (owner == null && SoundManager.Instance!=null)
             {
-                audioAction.owner = SoundManager.Instance.gameObject;
+                owner = SoundManager.Instance.gameObject;
             }
             SoundManager.Instance.StopSoundGroupName(audioAction.groupName, audioAction.owner == null ? gameObject : audioAction.owner);
             if(stopAction)
@@ -68,16 +70,16 @@ namespace AudioManager
                     switch (stopAudioAction.actionType)
                     {
                         case AudioActionType.PlaySoundGroup:
-                            SoundManager.Instance.PlaySound(stopAudioAction.groupName,stopAudioAction.singleton, stopAudioAction.owner == null ? gameObject : stopAudioAction.owner, stopAudioAction.conditionState);
+                            SoundManager.Instance.PlaySound(stopAudioAction.groupName,stopAudioAction.singleton, owner, stopAudioAction.conditionState);
                             break;
                         case AudioActionType.Playlist:
-                            SoundManager.Instance.PlayMusic(stopAudioAction.groupName, stopAudioAction.singleton, stopAudioAction.owner == null ? SoundManager.Instance.gameObject : stopAudioAction.owner, stopAudioAction.conditionState, stopAudioAction.smoothTime);
+                            SoundManager.Instance.PlayMusic(stopAudioAction.groupName, stopAudioAction.singleton, owner, stopAudioAction.conditionState, stopAudioAction.smoothTime);
                             break;
                         case AudioActionType.StopSoundGroup:
-                            SoundManager.Instance.StopSoundGroupName(stopAudioAction.groupName, stopAudioAction.owner == null ? gameObject : stopAudioAction.owner);
+                            SoundManager.Instance.StopSoundGroupName(stopAudioAction.groupName, owner);
                             break;
                         case AudioActionType.StopPlaylist:
-                            SoundManager.Instance.StopMusicGroupName(stopAudioAction.groupName, stopAudioAction.owner == null ? SoundManager.Instance.gameObject : stopAudioAction.owner, stopAudioAction.smoothTime);
+                            SoundManager.Instance.StopMusicGroupName(stopAudioAction.groupName, owner, stopAudioAction.smoothTime);
                             break;
                         case AudioActionType.StopAllPlaylist:
                             SoundManager.Instance.StopAllMusic(stopAudioAction.smoothTime);
@@ -86,10 +88,10 @@ namespace AudioManager
                             SoundManager.Instance.Preload(stopAudioAction.groupName);
                             break;
                         case AudioActionType.ChangeVolumePLaylist:
-                            SoundManager.Instance.ChangeVolumePlayList(audioAction.groupName,audioAction.volumeChange,audioAction.duration,audioAction.owner,audioAction.smoothTime,audioAction.delay);
+                            SoundManager.Instance.ChangeVolumePlayList(audioAction.groupName,audioAction.volumeChange,audioAction.duration,owner,audioAction.smoothTime,audioAction.delay);
                             break;
                         case AudioActionType.ChangeVolumeSoundGroup:
-                            SoundManager.Instance.ChangeVolumeSoundGroupName(audioAction.groupName,audioAction.volumeChange,audioAction.smoothTime,audioAction.duration,audioAction.delay,audioAction.owner);
+                            SoundManager.Instance.ChangeVolumeSoundGroupName(audioAction.groupName,audioAction.volumeChange,audioAction.smoothTime,audioAction.duration,audioAction.delay,owner);
                             break;
                     }
                 }

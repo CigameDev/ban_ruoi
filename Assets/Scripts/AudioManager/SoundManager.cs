@@ -1245,7 +1245,7 @@ namespace AudioManager
                 {
                     continue;
                 }
-                if (sound.isPlaying && sound.loop)
+                if (sound.isPlaying)
                 {
                     sound.Pause();
                     _instance._lstPause.Add(sound);
