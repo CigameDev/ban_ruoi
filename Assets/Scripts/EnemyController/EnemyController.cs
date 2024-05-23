@@ -180,7 +180,8 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 
 
     private void OnEnable()
-	{
+    {
+	    OnEndLife += StopSupplyPosition;
 		if(damageEffectManager != null && damageEffectManager.enabled)
         {
 			damageEffectManager.actionOnFrozen += Frozen;
@@ -237,6 +238,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 		_markInfos.Clear();
 		OnEndLife?.Invoke();
 		OnEndLifeGO?.Invoke(gameObject);
+		OnEndLife -= StopSupplyPosition;
 		if (damageEffectManager != null && damageEffectManager.enabled)
 		{
 			damageEffectManager.actionOnFrozen -= Frozen;
@@ -1451,15 +1453,20 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 
 	private UnityAction OnEndLife;
 	private UnityAction<GameObject> OnEndLifeGO;
+	private UnityAction OnStopSupplyPosition;
 
+	public void StopSupplyPosition()
+	{
+		OnStopSupplyPosition?.Invoke();
+	}
 	public void RegisterOnStopSupply(UnityAction onStopSupply)
 	{
-		OnEndLife += onStopSupply;
+		OnStopSupplyPosition += onStopSupply;
 	}
 
 	public void UnRegisterOnStopSupply(UnityAction onStopSupply)
 	{
-		OnEndLife -= onStopSupply;
+		OnStopSupplyPosition -= onStopSupply;
 	}
 
 	public bool RefreshSupply()
@@ -1536,9 +1543,13 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 		set
 		{
 			_cannotMarkTarget = value;
-			
+			if (_cannotMarkTarget)
+			{
+				OnEndLifeGO?.Invoke(gameObject);
+			}
 			if (!_cannotMarkTarget)
 			{
+				Debug.Log("Trigger Target");
 				MMEventManager.TriggerEvent(new CanMarkTargetEvent(){target = this});
 			}
 		}

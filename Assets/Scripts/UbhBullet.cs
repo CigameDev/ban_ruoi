@@ -24,7 +24,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
 
     public float dmgMultiply = 1f;
     public float power;
-
+    private bool _isExists;
     public float Power
     {
         get { return power; }
@@ -184,6 +184,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
 
     private void Awake()
     {
+        _isExists = true;
         _originOwner = owner;
         _isBulletPart = transform.parent != null && transform.parent.GetComponentInParent<UbhBullet>() != null;
         if (_isBulletPart && !allowRecycle)
@@ -196,6 +197,11 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
         _shotCtrls = GetComponentsInChildren<UbhShotCtrl>(true).ToList();
         _originBulletLife = bulletLife;
         _originBulletMoveCtrl = bulletMoveCtrl;
+    }
+
+    private void OnDestroy()
+    {
+        _isExists = false;
     }
 
     public TrailRenderer trail;
@@ -979,6 +985,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
 
     public void Recycle(bool force)
     {
+        if(!_isExists) return;
         if (!allowRecycle && !force) return;
 //         if (!_isEnable || !gameObject.activeInHierarchy)
 //         {

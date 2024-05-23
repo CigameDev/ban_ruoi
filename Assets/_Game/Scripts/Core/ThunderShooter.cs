@@ -227,7 +227,7 @@ namespace SpaceShip.Core
         {
             if (lstTarget.Count <= index || index < 0) return;
             var target = lstTarget[index];
-            if (target.TryGetComponent<EnemyController>(out var enemyCtrl))
+            if (target!=null && target.TryGetComponent<EnemyController>(out var enemyCtrl))
             {
                 enemyCtrl.UnMarkTarget(this);
                 enemyCtrl.UnRegisterOnEndLife(OnTargetEndLife);

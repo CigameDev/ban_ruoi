@@ -19,12 +19,12 @@ namespace SpaceShip.Core
         public bool isShow = false;
         public float random = 0.5f;
         private LightningSplineScript _lightning;
-        private bool _isRecycle = false;
         private Vector3 _lastFromPos;
         private Vector3 offsetCenter;
         public float ratioToCenter = 0.6f;
         private IChangeActive _changeActive;
         private IArea _areaTarget;
+        private bool _isAlive;
 
         private LightningSplineScript LightningSplineScript
         {
@@ -46,11 +46,13 @@ namespace SpaceShip.Core
 
         private void OnEnable()
         {
-            _isRecycle = false;
+            _isAlive = true;
+            UpdateThunderPoints();
         }
 
         private void OnDisable()
         {
+            _isAlive = false;
             if (isShow)
             {
                 Clear();
@@ -67,7 +69,7 @@ namespace SpaceShip.Core
 
         protected void UpdateThunderPoints()
         {
-            if (!isShow) return;
+            if (!isShow || !_isAlive) return;
 
             if (_from != null && !ReferenceEquals(_from, null))
             {
@@ -189,9 +191,9 @@ namespace SpaceShip.Core
             Recycle();
         }
 
-        protected void Recycle()
+        public void Recycle()
         {
-            if (gameObject.activeSelf)
+            if (_isAlive && gameObject.activeSelf)
             {
                 gameObject.Recycle();
             }

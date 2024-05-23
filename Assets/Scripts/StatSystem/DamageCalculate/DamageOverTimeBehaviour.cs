@@ -1,6 +1,9 @@
+using System;
 using SpaceShip.Core;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class DamageOverTimeBehaviour : MonoBehaviour, IDamageEffectBehaviour
@@ -14,12 +17,14 @@ public class DamageOverTimeBehaviour : MonoBehaviour, IDamageEffectBehaviour
     private CharacterStatComponent _target;
 
     private Coroutine _ieDot;
+    private List<StatModifier> _statModifiers = new ();
     public void ResetCD(EffectDamageOverTime effect, CharacterStatComponent source, CharacterStatComponent target)
     {
         if (_ieDot != null)
         {
             StopCoroutine(_ieDot);
             _ieDot = null;
+            RemoveBuff(_target);
         }
         _effectDamageOverTime = effect;
         _source = source;
@@ -43,30 +48,59 @@ public class DamageOverTimeBehaviour : MonoBehaviour, IDamageEffectBehaviour
         {
             yield break;
         }
+
+        var dmgTime = Mathf.Max(0.5f, effect.damageTime);
+        var countTimeDealDmg = 0f;
+        var updateWait = new WaitForFixedUpdate();
         ApplyVfx(target);
         var characterStats = target;
         var healthManager = target.GetComponent<HealthManager>();
         if(healthManager==null) yield break;
         var dotStatModifier = effect.statModifiers.Find(s => s.statType == StatType.damageOverTime);
-        if (dotStatModifier == null)
+        float dot = 0f;
+        if (dotStatModifier != null)
         {
-            DisableVfx();
-            yield break;
+            dot = dotStatModifier.Value;
+            // DisableVfx();
+            // yield break;
         }
-        var dot = dotStatModifier.Value;
+
+        foreach (var stats in effect.statModifiers.Where(x=> x.statType!=StatType.damageOverTime))
+        {
+            var clone = stats.Clone();
+            _statModifiers.Add(clone);
+            target.AddBuff(clone);
+        }
         var weaponDmg = source.GetStatValue(StatType.damage);
         var dmgAmount = weaponDmg * dot;
         DamageCalculator.DamageResult dmgResult = new DamageCalculator.DamageResult { caster = source, target = characterStats, damageAmount = dmgAmount, isDamageOverTime = true };
         curCD = 0;
         while (curCD < effect.duration)
         {
-            healthManager.TakeDamage(dmgAmount, transform.position, source.alignmentProvider, dmgResult);
-            // Debug.Log($"{dmgAmount} {curCD}");
-            yield return new WaitForSeconds(1f);
-            curCD += 1;
+            yield return updateWait;
+            curCD += Time.fixedDeltaTime;
+            countTimeDealDmg += Time.fixedDeltaTime;
+            if (countTimeDealDmg >= dmgTime)
+            {
+                // Debug.Log($"Damage Dot {healthManager.GetInstanceID()} {countTimeDealDmg} {curCD}");
+                healthManager.TakeDamage(dmgAmount, transform.position, source.alignmentProvider, dmgResult);
+                countTimeDealDmg = 0f;
+            }
         }
+
+        RemoveBuff(target);
+        
         DisableVfx();
         _ieDot = null;
+    }
+
+    private void RemoveBuff(CharacterStatComponent target)
+    {
+        for (int i = _statModifiers.Count - 1; i >= 0; i--)
+        {
+            target.RemoveBuff(_statModifiers[i]);
+        }
+        _statModifiers.Clear();
     }
 
     private void ApplyVfx(CharacterStatComponent target)

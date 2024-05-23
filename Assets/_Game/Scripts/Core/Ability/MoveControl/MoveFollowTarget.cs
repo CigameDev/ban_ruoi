@@ -64,7 +64,7 @@ namespace SpaceShip.Core
                 _supplyPosition.UnRegisterOnStopSupply(OnStopSupplyPosition);
             }
 
-            if (_corouMove != null)
+            if (_corouMove != null && _monoCtrl!=null)
             {
                 _monoCtrl.StopCoroutine(_corouMove);
                 _corouMove = null;
