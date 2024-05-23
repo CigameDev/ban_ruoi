@@ -28,16 +28,21 @@ MonoBehaviour:
   category: {fileID: 11400000, guid: d9438cfc4a2516e4a9c8669bb3fe56a9, type: 2}
   singleton: 0
   isStackable: 0
+  autoStop: 0
+  durationExists: 0
+  dropType: 5
   effectController:
     rid: 745296716395971115
-  dropType: 5
-  namecodeI2: 
   references:
     version: 2
     RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
     - rid: 745296716395971115
       type: {class: EffectDropItem, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
+        feedback:
+          rid: -2
         effect: 0
         channel: 4
         duration: 0
@@ -53,4 +58,6 @@ MonoBehaviour:
           numberEnemyMustDrop: 0
           numberEnemyReDrop: 0
           redropCounter: {fileID: 0}
-        abilityId: 1
+          dropItemCondition:
+            rid: -2
+        abilityId: 11
