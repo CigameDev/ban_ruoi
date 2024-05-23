@@ -598,7 +598,7 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
     //basic shoot or attack pattern
     public void SetShootMainOrAttackPattern(bool canShoot = true)
     {
-        Debug.Log($"SetShootMainOrAttackPattern {canShoot}");
+        //Debug.Log($"SetShootMainOrAttackPattern {canShoot}");
         basicShotStateVar.Value = canShoot;
         planeSkinIndex.Value = planeSkins.FindIndex(s => s.gameObject.activeSelf);
         if (atkParternController == null)
@@ -794,7 +794,7 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
     {
         yield return new WaitUntil(() => _isLoadSettingsDone);
         preHP = HPmax;
-        lv = 1;
+        lv = 0;
         mainShotLevel.Value = lv;
         isAim = false;
         canController = true;
@@ -812,10 +812,12 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
         if(GameServiceManager.Instance.isResumeGame && Manager.Instance.saveData != null)
 		{
 			healthManager.configuration.SetHealth(Manager.Instance.saveData.hp);
-		} else
+		} else if(!GameServiceManager.Instance.isResumeGame && Manager.Instance.saveData != null)
 		{
 			Manager.Instance.saveData.hp = healthManager.configuration.currentHealth;
-		}
+            Manager.Instance.playerDataVariable.SaveBattleData(Manager.Instance.saveData);
+        }
+        
         //hPPlaneManager.Show();
 		hPPlaneManager.SetValueHealthBar(healthManager.configuration.currentHealth / healthManager.configuration.maxHealth);
     }
