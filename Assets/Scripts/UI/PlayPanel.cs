@@ -15,6 +15,7 @@ using MoreMountains.Feedbacks;
 using ScriptableObjectArchitecture;
 using Sirenix.OdinInspector;
 using AudioManager;
+using SpaceShip.Audio;
 
 public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventListener<LevelUpValue>, MMEventListener<AddExpEvent>,MMEventListener<SelectCardEventData>
 {
@@ -218,6 +219,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
 
     private void WinMap()
     {
+        SoundManager.FastPlaySound(AudioConstant.WIN_SFX);
         int mapUnlocked = DataManager.Instance.map.mapUnlocked;
         int mapCurrent = DataManager.Instance.map.mapCurrent;
         if (mapCurrent == mapUnlocked)

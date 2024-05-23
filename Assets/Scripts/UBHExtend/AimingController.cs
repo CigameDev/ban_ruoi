@@ -76,7 +76,7 @@ public class AimingController : MonoBehaviour
     {
         if (reflectRenderer == null)
         {
-            reflectRenderer = aimingReflect.GetComponent<Renderer>();
+            reflectRenderer = aimingReflect.GetComponentInChildren<Renderer>();
         }
     }
 

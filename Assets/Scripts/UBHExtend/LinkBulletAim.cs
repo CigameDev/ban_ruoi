@@ -7,6 +7,7 @@ public class LinkBulletAim : MonoBehaviour
 {
     [SerializeField] private LineRenderer line;
     [SerializeField] private Transform warningSign;
+    [SerializeField] private Transform parentBullet;
 
     public void CastRay(Vector3 firstPos, Vector3 secondPos)
     {
@@ -19,6 +20,7 @@ public class LinkBulletAim : MonoBehaviour
         if (warningSign != null && line.positionCount > 1)
         {
             warningSign.position = Vector3.Lerp(firstPos, secondPos, 0.5f);
+            warningSign.SetEulerAnglesZ(0 - parentBullet.rotation.z);
         }
     }
 

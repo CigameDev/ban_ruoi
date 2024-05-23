@@ -118,6 +118,11 @@ public static string POPUP_SFX = "Popup_Sfx";
 public static string POWERUP_SFX = "PowerUp_Sfx";
 public static string ROCKETCOLLECT_SFX = "RocketCollect_Sfx";
 public static string WARNINGBOSS_SFX = "WarningBoss_Sfx";
+public static string EL002_SHOT = "EL002 shot";
+public static string B003_SKILL_2_LOOP = "B003 skill 2 loop";
+public static string B003_SKILL_1_BIRTH = "B003 skill 1 birth";
+public static string B003_SKILL_1_FLY = "B003 skill 1 fly";
+public static string WIN_SFX = "Win_Sfx";
 
 public static class MusicRegion 
 {
