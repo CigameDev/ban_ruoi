@@ -81,6 +81,7 @@ public class UIManager : MonoBehaviour
         Transform tfPlayer = player.transform;
 		float yTarget = tfPlayer.position.y -2f;
         player.SetControllPlayer(false);
+        UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseAll();
         Transform visualTfPlayer = player.GetVisualTransform();
 
         Sequence sequence = DOTween.Sequence();

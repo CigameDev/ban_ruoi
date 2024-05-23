@@ -126,6 +126,7 @@ namespace SpaceShip.Core
     {
         public WeaponEffect effect;
         public int channel;
+        public float damageTime = 0f;
         public float duration;
         public List<StatModifier> statModifiers;
         public GameObject damageOverTimePrefab;

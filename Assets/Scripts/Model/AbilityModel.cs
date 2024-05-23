@@ -191,6 +191,7 @@ public class SaveLevelData
     public float level;
     public float expRemain;
     public bool canRevive = true;
+    public bool isRevivePopup = false;
 }
 
 

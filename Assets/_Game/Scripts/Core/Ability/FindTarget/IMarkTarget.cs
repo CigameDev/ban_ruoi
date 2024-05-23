@@ -14,6 +14,8 @@ namespace SpaceShip.Core
         public List<TargetMarkInfo> GetCurrentMarkInfos();
 
         public bool IsMarkByChannel(int channel);
+
+        public bool IsCanTarget();
     }
 
     public interface IDoMarkTarget

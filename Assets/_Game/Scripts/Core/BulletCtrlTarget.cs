@@ -84,7 +84,7 @@ namespace SpaceShip.Core
             // transform.localPosition = Vector3.zero;
             // transform.localRotation = Quaternion.identity;
             fbStartTravel?.PlayFeedbacks();
-
+            
             StopAllCoroutines();
             Bullet.StopMove();
             bool autoArrived = true;

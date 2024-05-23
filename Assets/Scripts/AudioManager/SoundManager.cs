@@ -1195,6 +1195,7 @@ namespace AudioManager
 
         public void OnMMEvent(LoadNewSceneEvent eventType)
         {
+            _lstPause.Clear();
             for (int i = PoolInGameAudios.Count - 1; i >= 0; --i)
             {
                 if (PoolInGameAudios[i].IsDestroyed())
@@ -1240,7 +1241,11 @@ namespace AudioManager
             if (_instance == null) return;
             foreach (var sound in PoolInGameAudios)
             {
-                if (sound.isPlaying && sound.loop)
+                if (sound == null)
+                {
+                    continue;
+                }
+                if (sound.isPlaying)
                 {
                     sound.Pause();
                     _instance._lstPause.Add(sound);
@@ -1254,8 +1259,9 @@ namespace AudioManager
             if (_instance == null) return;
             foreach (var sound in _instance._lstPause)
             {
-                sound.Play();
+                sound?.Play();
             }
+            _instance._lstPause.Clear();
         }
     }
 }
