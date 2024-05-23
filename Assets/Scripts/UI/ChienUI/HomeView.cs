@@ -47,7 +47,9 @@ public class HomeView : MonoBehaviour
     [SerializeField] PopupBase settingPopup, energyPopup;
     [SerializeField] RectTransform rectFlyEnergy;
     List<MapData> listMapData = new List<MapData>();
-
+    float unitTime;
+    int energyToFull;
+    public float timeToRecoverEnergy { get; private set; }
     public EnergySO energySO;
 
     private ScreenChangeButton shopScreenChange, inventoryScreenChange, battleScreenChange, specialModeScreenChange, talentTreeScreenChange, curScreenChangeButton;
@@ -65,7 +67,6 @@ public class HomeView : MonoBehaviour
 
     private DateTime lastTimeIncreaseEnergy;
     private float timeToFullEnergy;
-    public float timeToRecoverEnergy { get; private set; }
     private bool isRecoverEnergy = false;
     public bool IsRecoverEnergy => isRecoverEnergy;
 
@@ -176,14 +177,22 @@ public class HomeView : MonoBehaviour
         GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.Home);
 
         SetEnergyStart();
+        unitTime = energySO.recoverTimeEnergy * 60f;
     }
+   
     private void Update()
     {
         if (!isRecoverEnergy) return;
 
         timeToFullEnergy -= Time.deltaTime;
-        timeToRecoverEnergy -= Time.deltaTime;
-
+        timeToRecoverEnergy = timeToFullEnergy - (energyToFull - 1) * unitTime;
+        if(timeToFullEnergy <= (energyToFull -1)*unitTime)
+        {
+            energyAmount++;
+            energyToFull--;
+            currency.lastTimeIncreaseEnergy = StringTimeNow();
+            SetEnergyText();
+        }    
         if (timeToFullEnergy <= 0f)
         {
             timeCoolDown.text = "00:00:00";
@@ -197,14 +206,6 @@ public class HomeView : MonoBehaviour
             return;
         }
         timeCoolDown.text = TimeSpan.FromSeconds(timeToFullEnergy).ToString("hh\\:mm\\:ss");
-
-        if (timeToRecoverEnergy <= 0)
-        {
-            timeToRecoverEnergy = energySO.recoverTimeEnergy * 60;
-            energyAmount++;
-            currency.lastTimeIncreaseEnergy = StringTimeNow();
-            SetEnergyText();
-        }
     }
 
     private void ClickTalentTreeBtn()
@@ -514,12 +515,12 @@ public class HomeView : MonoBehaviour
             {
                 timeToFullEnergy = (energySO.maxEnergy - energyAmount) * energySO.recoverTimeEnergy * 60f - timeOffDuration;
                 energyAmount += numberEnergyIncrease;
-                timeToRecoverEnergy = timeToFullEnergy - (energySO.maxEnergy - energyAmount - 1) * energySO.recoverTimeEnergy * 60f;
                 TimeSpan newTimeSpan = TimeSpan.FromSeconds(numberEnergyIncrease * energySO.recoverTimeEnergy *60f);
                 currency.lastTimeIncreaseEnergy = StringDateTime(lastTimeIncreaseEnergy + newTimeSpan);
                 isRecoverEnergy = true;
             }
         }
+        energyToFull = energySO.maxEnergy - energyAmount;
         SetEnergyText();
     }
     public void SetEnergyText()
@@ -531,11 +532,6 @@ public class HomeView : MonoBehaviour
         currency.remainGemEnergy = energySO.maxRemainGemEnergy;
         currency.remainAdsEnergy = energySO.maxRemainAdsEnergy;
         DataManager.Instance.SaveData();
-    }
-
-    public float GetTimeReset()
-    {
-        return timeToRecoverEnergy;
     }
 
     private DateTime GetTimeNow()

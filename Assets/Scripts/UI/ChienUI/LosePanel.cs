@@ -13,6 +13,8 @@ using MoreMountains.Tools;
 using SpaceShip.Data;
 using Spine.Unity;
 using Spine;
+using AudioManager;
+using SpaceShip.Audio;
 
 public class LosePanel : ViewBase
 {
@@ -46,7 +48,7 @@ public class LosePanel : ViewBase
             initialized = true;
             return;
         }
-
+        SoundManager.FastPlaySound(AudioConstant.LOSE_SFX);
         _saveData = Manager.Instance.saveData;
         MMEventManager.TriggerEvent(new ResultLoseEvent(){
             stage = _saveData.mapId,

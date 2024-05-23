@@ -49,6 +49,7 @@ namespace SpaceShip.Data
 
         private void SpawnClickVfx()
         {
+            if (!clickVfx) return;
             for (int i = 0; i < clickVfxs.Count; i++)
             {
                 if (clickVfxs[i].activeSelf == false)
