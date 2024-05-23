@@ -400,6 +400,8 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
 
         UIManager.Instance.SpawnLevelUptext(des);
         yield return new WaitForSeconds(GameConst.WAIT_TIME_SHOW_CARDPANEL);
+        
+        MessageDispatcher.SendMessage(this, EventsMessages.SHOW_EXP_SLIDER, false, 0f);
         Debug.Log("Show card panel");
         cardPanel.Show();
     }
