@@ -9959,7 +9959,7 @@ ParticleSystemRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -1361175411
-  m_SortingLayer: 7
+  m_SortingLayer: 5
   m_SortingOrder: 0
   m_RenderMode: 0
   m_MeshDistribution: 0
@@ -24944,7 +24944,7 @@ ParticleSystemRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -1361175411
-  m_SortingLayer: 7
+  m_SortingLayer: 5
   m_SortingOrder: 0
   m_RenderMode: 0
   m_MeshDistribution: 0
@@ -40188,6 +40188,7 @@ MonoBehaviour:
   CooldownDuration: 0
   InitialDelay: 3
   CanPlay: 1
+  CanPlayWhenDisabled: 0
   CanPlayWhileAlreadyPlaying: 1
   ChanceToPlay: 100
   FeedbacksIntensity: 1
@@ -40342,12 +40343,17 @@ MonoBehaviour:
   isDamageOverTime: 1
   dotDamageDelay: 0.2
   singleTarget: 0
+  singleTargetResetOnExit: 0
   useFrameDamage: 0
   numberFrameDamage: 3
   frameDamageWhenEnable: 1
   recycleFrameDamageDone: 0
   damageOnExit: 0
+  nonDamageImpact: 0
+  colliderDamage: {fileID: 2244591806850402059}
   cannotBeDestroy: 0
+  damageCtrl:
+    rid: -2
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:

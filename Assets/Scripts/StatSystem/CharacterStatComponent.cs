@@ -257,4 +257,17 @@ public class CharacterStatComponent : MonoBehaviour
     {
         return id;
     }
+
+    [Button]
+    private void LogAllCurrentStats()
+    {
+        foreach (var s in stats)
+        {
+            Debug.Log($"Stat {((StatType)s.Key).ToString()} {s.Value.baseValue}");
+            foreach (var mod in s.Value.StatModifiers)
+            {
+                Debug.Log($"Stat Mod {mod.statType} {mod.Type} {mod.Value}");
+            }
+        }
+    }
 }

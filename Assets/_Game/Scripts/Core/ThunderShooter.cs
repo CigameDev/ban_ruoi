@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using MEC;
+using MoreMountains.Tools;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Serialization;
@@ -8,7 +9,7 @@ using UnityEngine.UIElements;
 
 namespace SpaceShip.Core
 {
-    public class ThunderShooter : UbhBaseShot, ICustomFindTarget, ISupplyPosition
+    public class ThunderShooter : UbhBaseShot, ICustomFindTarget, ISupplyPosition,MMEventListener<CanMarkTargetEvent>
     {
         public float duration = 3f;
 
@@ -22,8 +23,15 @@ namespace SpaceShip.Core
         public List<UbhBullet> bullets = new();
         private bool _waitNewTarget;
 
+        protected override void OnEnable()
+        {
+            MMEventManager.AddListener(this);
+            base.OnEnable();
+        }
+
         protected override void OnDisable()
         {
+            MMEventManager.RemoveListener(this);
             base.OnDisable();
             StopAllCoroutines();
         }
@@ -219,7 +227,7 @@ namespace SpaceShip.Core
         {
             if (lstTarget.Count <= index || index < 0) return;
             var target = lstTarget[index];
-            if (target.TryGetComponent<EnemyController>(out var enemyCtrl))
+            if (target!=null && target.TryGetComponent<EnemyController>(out var enemyCtrl))
             {
                 enemyCtrl.UnMarkTarget(this);
                 enemyCtrl.UnRegisterOnEndLife(OnTargetEndLife);
@@ -320,6 +328,20 @@ namespace SpaceShip.Core
                 CheckCanWaitNewTarget();
             }
         }
+        
+        
+        public void OnMMEvent(CanMarkTargetEvent eventType)
+        {
+            if (_ieWaitTarget != null)
+            {
+                StopCoroutine(_ieWaitTarget);
+                _ieWaitTarget = null;
+                if (ShotThunderBranch())
+                {
+                    CheckCanWaitNewTarget();
+                }
+            }
+        }
 
         public void UpdateSelectTargetPattern(IFindTarget findTarget)
         {
@@ -364,5 +386,6 @@ namespace SpaceShip.Core
         {
             return false;
         }
+
     }
 }

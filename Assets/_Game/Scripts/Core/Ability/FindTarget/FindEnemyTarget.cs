@@ -117,7 +117,7 @@ namespace SpaceShip.Core
         private List<EnemyController> GetPoolTarget()
         {
             var lst1 = GenEnemy.GetListEnemies().Where(x =>
-                !x.isDying
+                !x.isDying && x.IsCanTarget()
             );
             if (channelHandle is ChannelHandleTarget.MustSame or ChannelHandleTarget.PrioritySame)
             {
