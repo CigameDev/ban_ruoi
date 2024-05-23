@@ -93,6 +93,7 @@ MonoBehaviour:
   CooldownDuration: 0
   InitialDelay: 0
   CanPlay: 1
+  CanPlayWhenDisabled: 0
   CanPlayWhileAlreadyPlaying: 1
   ChanceToPlay: 100
   FeedbacksIntensity: 1
@@ -5363,7 +5364,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &4815303636507757391
 Transform:
   m_ObjectHideFlags: 0
@@ -5470,6 +5471,7 @@ Transform:
   - {fileID: 7832050326591404248}
   - {fileID: 7554097629337422156}
   - {fileID: 1154088637650682022}
+  - {fileID: 5573484308378698939}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -5500,7 +5502,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6502840843654095917}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -5591,6 +5593,7 @@ MonoBehaviour:
   frameDamageWhenEnable: 1
   recycleFrameDamageDone: 0
   damageOnExit: 0
+  nonDamageImpact: 0
   colliderDamage: {fileID: 0}
   cannotBeDestroy: 0
   damageCtrl:
@@ -5660,7 +5663,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &5237613424958638873
 Transform:
   m_ObjectHideFlags: 0
@@ -5775,3 +5778,65 @@ MonoBehaviour:
   nameOverride: SpawnDamageCollider
   tooltipOverride: 
   target: {fileID: 5788234789529847625}
+--- !u!1001 &3215015549014495078
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 6502840843637318663}
+    m_Modifications:
+    - target: {fileID: 7045593447406603229, guid: a27a2892820d59847ab4aa9614fe8b31, type: 3}
+      propertyPath: m_RootOrder
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 7045593447406603229, guid: a27a2892820d59847ab4aa9614fe8b31, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7045593447406603229, guid: a27a2892820d59847ab4aa9614fe8b31, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7045593447406603229, guid: a27a2892820d59847ab4aa9614fe8b31, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7045593447406603229, guid: a27a2892820d59847ab4aa9614fe8b31, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7045593447406603229, guid: a27a2892820d59847ab4aa9614fe8b31, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7045593447406603229, guid: a27a2892820d59847ab4aa9614fe8b31, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7045593447406603229, guid: a27a2892820d59847ab4aa9614fe8b31, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7045593447406603229, guid: a27a2892820d59847ab4aa9614fe8b31, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7045593447406603229, guid: a27a2892820d59847ab4aa9614fe8b31, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7045593447406603229, guid: a27a2892820d59847ab4aa9614fe8b31, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7045593447406603230, guid: a27a2892820d59847ab4aa9614fe8b31, type: 3}
+      propertyPath: m_Name
+      value: B_003_Skill_Solar_Energy_Point
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a27a2892820d59847ab4aa9614fe8b31, type: 3}
+--- !u!4 &5573484308378698939 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7045593447406603229, guid: a27a2892820d59847ab4aa9614fe8b31, type: 3}
+  m_PrefabInstance: {fileID: 3215015549014495078}
+  m_PrefabAsset: {fileID: 0}

@@ -132,7 +132,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &5232174586828808245
 Transform:
   m_ObjectHideFlags: 0
@@ -237,7 +237,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1095737837318961765
 Transform:
   m_ObjectHideFlags: 0
@@ -269,7 +269,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   aimingLine: {fileID: 4728521683037214190}
   aimingReflect: {fileID: 38947846183388209}
-  isReflect: 0
+  isReflect: 1
 --- !u!1 &7861458575390708271
 GameObject:
   m_ObjectHideFlags: 0
@@ -363,6 +363,7 @@ MonoBehaviour:
   CooldownDuration: 0
   InitialDelay: 0
   CanPlay: 1
+  CanPlayWhenDisabled: 0
   CanPlayWhileAlreadyPlaying: 1
   ChanceToPlay: 100
   FeedbacksIntensity: 1
@@ -586,6 +587,46 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 1095737837318961765}
     m_Modifications:
+    - target: {fileID: 6036466929940765517, guid: 999506de686bdf84284c2b8fb4df6fc9, type: 3}
+      propertyPath: m_UseWorldSpace
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6036466929940765517, guid: 999506de686bdf84284c2b8fb4df6fc9, type: 3}
+      propertyPath: m_Parameters.alignment
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6036466929940765517, guid: 999506de686bdf84284c2b8fb4df6fc9, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 9a9ffb352c8b2104788771f1effc2b60, type: 2}
+    - target: {fileID: 6036466929940765517, guid: 999506de686bdf84284c2b8fb4df6fc9, type: 3}
+      propertyPath: m_Positions.Array.data[1].y
+      value: 35
+      objectReference: {fileID: 0}
+    - target: {fileID: 6036466929940765517, guid: 999506de686bdf84284c2b8fb4df6fc9, type: 3}
+      propertyPath: m_Positions.Array.data[1].z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6036466929940765517, guid: 999506de686bdf84284c2b8fb4df6fc9, type: 3}
+      propertyPath: m_Parameters.widthMultiplier
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6036466929940765517, guid: 999506de686bdf84284c2b8fb4df6fc9, type: 3}
+      propertyPath: m_Parameters.colorGradient.atime2
+      value: 65342
+      objectReference: {fileID: 0}
+    - target: {fileID: 6036466929940765517, guid: 999506de686bdf84284c2b8fb4df6fc9, type: 3}
+      propertyPath: m_Parameters.colorGradient.atime3
+      value: 65535
+      objectReference: {fileID: 0}
+    - target: {fileID: 6036466929940765517, guid: 999506de686bdf84284c2b8fb4df6fc9, type: 3}
+      propertyPath: m_Parameters.widthCurve.m_Curve.Array.data[0].value
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6036466930416769736, guid: 999506de686bdf84284c2b8fb4df6fc9, type: 3}
+      propertyPath: rayNumbs
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6036466930416769741, guid: 999506de686bdf84284c2b8fb4df6fc9, type: 3}
       propertyPath: m_Name
       value: AimingReflect
