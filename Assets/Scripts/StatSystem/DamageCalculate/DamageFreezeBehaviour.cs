@@ -25,6 +25,11 @@ public class DamageFreezeBehaviour : MonoBehaviour, IDamageEffectBehaviour
         }
         if (_ieFreeze != null)
         {
+            if (_target == target)
+            {
+                //should wait until finish freeze
+                return;
+            }
             StopCoroutine(_ieFreeze);
             _ieFreeze = null;
         }

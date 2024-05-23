@@ -47,6 +47,35 @@ namespace SpaceShip.Editor
 			}
 		}
 		
+		[Button]
+		public void FindAllBulletDamageOverTime()
+		{
+			results = new List<GameObject>();
+			foreach (var folderPath in searchFolders)
+			{
+				string[] allAssetPaths = AssetDatabase.GetAllAssetPaths();
+				foreach (var path in allAssetPaths)
+				{
+					if (path.StartsWith(folderPath) && path.EndsWith(".prefab"))
+					{
+						// Debug.Log(path);
+						GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+
+						foreach (var btn in prefab.GetComponentsInChildren<UbhBullet>())
+						{
+							if (btn.isDamageOverTime && btn.colliderDamage==null)
+							{
+								if (!results.Contains(btn.gameObject))
+								{
+									results.Add(btn.gameObject);
+								}
+							}	
+						}
+					}
+				}
+			}
+		}
+		
 		static bool IsNestedPrefab(GameObject go)
 		{
 			// Return false if gameobject is not part of a prefab

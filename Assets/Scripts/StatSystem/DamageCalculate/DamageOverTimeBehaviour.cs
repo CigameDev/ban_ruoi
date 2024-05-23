@@ -22,6 +22,12 @@ public class DamageOverTimeBehaviour : MonoBehaviour, IDamageEffectBehaviour
     {
         if (_ieDot != null)
         {
+            if (_target == target)
+            {
+                //should extends cooldown not reset
+                curCD = 0f;
+                return;
+            }
             StopCoroutine(_ieDot);
             _ieDot = null;
             RemoveBuff(_target);
