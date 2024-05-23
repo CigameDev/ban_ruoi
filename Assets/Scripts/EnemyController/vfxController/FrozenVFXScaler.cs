@@ -26,14 +26,18 @@ public class FrozenVFXScaler : MonoBehaviour
 
     void Resize()
     {
+        var area = transform.parent.GetComponent<IArea>();
+        var colliderSize = area ==null ? 0f : Mathf.Min(area.GetRadius().x,area.GetRadius().y);
         parentRenderer = transform.parent.GetComponentInChildren<Renderer>();
-        if (parentRenderer != null)
-        {
+        var sizeRender = parentRenderer == null
+            ? 0
+            : Mathf.Min(parentRenderer.bounds.size.x, parentRenderer.bounds.size.y);
+        float size = Mathf.Max(colliderSize, sizeRender);
             transform.localScale = Vector3.one;
-            float ratio = Mathf.Min(parentRenderer.bounds.size.x,parentRenderer.bounds.size.y) / OriginRenderSize;
-            transform.localScale = Vector3.one  * ratio;
+            float ratio = size / OriginRenderSize;
+            transform.localScale = Vector3.one * ratio;
 
-            var area = transform.parent.GetComponent<IArea>();
+            
             if (area != null)
             {
                 var collider = area.GetCollider();
@@ -48,6 +52,5 @@ public class FrozenVFXScaler : MonoBehaviour
 
                 transform.position = targetPoint;
             }
-        }
     }
 }

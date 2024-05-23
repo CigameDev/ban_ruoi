@@ -25,6 +25,11 @@ public class DamageFreezeBehaviour : MonoBehaviour, IDamageEffectBehaviour
         }
         if (_ieFreeze != null)
         {
+            if (_target == target)
+            {
+                //should wait until finish freeze
+                return;
+            }
             StopCoroutine(_ieFreeze);
             _ieFreeze = null;
         }
@@ -54,13 +59,13 @@ public class DamageFreezeBehaviour : MonoBehaviour, IDamageEffectBehaviour
         var weaponDmg = source.GetStatValue(StatType.damage);
         var dmgAmount = weaponDmg;
         DamageCalculator.DamageResult dmgResult = new DamageCalculator.DamageResult { caster = source, target = characterStats, damageAmount = dmgAmount, isDamageOverTime = true };
-        curCD = 0;
-        while (curCD < effect.duration)
-        {
-            // Debug.Log($"{dmgAmount} {curCD}");
-            yield return new WaitForSeconds(1f);
-            curCD += 1;
-        }
+        // curCD = 0;
+        // while (curCD < effect.duration)
+        // {
+        //     // Debug.Log($"{dmgAmount} {curCD}");
+        //     curCD += Time.fixedDeltaTime;
+        // }
+        yield return new WaitForSeconds(effect.duration);
         InvokeActionUnFrozen(source, target);
         healthManager.TakeDamage(dmgAmount, transform.position, source.alignmentProvider, dmgResult);
         DisableVfx(target);
@@ -107,6 +112,11 @@ public class DamageFreezeBehaviour : MonoBehaviour, IDamageEffectBehaviour
         if (vfxUnfrozen == null)
         {
             if (prefabUnfozen != null) vfxUnfrozen = prefabUnfozen.Spawn(target.transform, target.transform.position + offset);
+        }
+        else
+        {
+            vfxUnfrozen.transform.position = target.transform.position + offset;
+            vfxUnfrozen.gameObject.SetActive(true);
         }
     }
 

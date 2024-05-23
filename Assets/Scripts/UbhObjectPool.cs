@@ -122,7 +122,7 @@ public class UbhObjectPool : UbhSingletonMonoBehavior<UbhObjectPool>
 			{
 				try
 				{
-					if (!go.gameObject.activeSelf) //only reparent if not active
+					if (go != null && !go.gameObject.activeSelf) //only reparent if not active
 					{
 						go.transform.SetParent(transform);
 					}

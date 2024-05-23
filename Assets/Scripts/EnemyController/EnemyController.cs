@@ -180,7 +180,8 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 
 
     private void OnEnable()
-	{
+    {
+	    OnEndLife += StopSupplyPosition;
 		if(damageEffectManager != null && damageEffectManager.enabled)
         {
 			damageEffectManager.actionOnFrozen += Frozen;
@@ -237,6 +238,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 		_markInfos.Clear();
 		OnEndLife?.Invoke();
 		OnEndLifeGO?.Invoke(gameObject);
+		OnEndLife -= StopSupplyPosition;
 		if (damageEffectManager != null && damageEffectManager.enabled)
 		{
 			damageEffectManager.actionOnFrozen -= Frozen;
@@ -1457,15 +1459,20 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 
 	private UnityAction OnEndLife;
 	private UnityAction<GameObject> OnEndLifeGO;
+	private UnityAction OnStopSupplyPosition;
 
+	public void StopSupplyPosition()
+	{
+		OnStopSupplyPosition?.Invoke();
+	}
 	public void RegisterOnStopSupply(UnityAction onStopSupply)
 	{
-		OnEndLife += onStopSupply;
+		OnStopSupplyPosition += onStopSupply;
 	}
 
 	public void UnRegisterOnStopSupply(UnityAction onStopSupply)
 	{
-		OnEndLife -= onStopSupply;
+		OnStopSupplyPosition -= onStopSupply;
 	}
 
 	public bool RefreshSupply()
@@ -1487,7 +1494,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 
 	private List<TargetMarkInfo> _markInfos = new();
 	private List<int> channelMark = new();
-	
+
 	public void MarkTarget(int chanel, object source)
 	{
 		if (_markInfos.FirstOrDefault(x => x.source == source)!=null)
@@ -1512,6 +1519,15 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 		channelMark = _markInfos.Select(x => x.channel).Distinct().ToList();
 	}
 
+	public void ClearMarkTarget()
+	{
+		var clearLst = _markInfos.Select(x => x.source).ToList();
+		for (int i = clearLst.Count - 1; i >= 0; i--)
+		{
+			UnMarkTarget(clearLst[i]);
+		}
+	}
+
 	public List<TargetMarkInfo> GetCurrentMarkInfos()
 	{
 		return _markInfos;
@@ -1520,6 +1536,34 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 	public bool IsMarkByChannel(int channel)
 	{
 		return channelMark.IndexOf(channel) >= 0;
+	}
+
+	[SerializeField] private bool _cannotMarkTarget;
+
+	public bool CannotMarkTarget
+	{
+		get
+		{
+			return _cannotMarkTarget;
+		}
+		set
+		{
+			_cannotMarkTarget = value;
+			if (_cannotMarkTarget)
+			{
+				OnEndLifeGO?.Invoke(gameObject);
+			}
+			if (!_cannotMarkTarget)
+			{
+				Debug.Log("Trigger Target");
+				MMEventManager.TriggerEvent(new CanMarkTargetEvent(){target = this});
+			}
+		}
+	}
+
+	public bool IsCanTarget()
+	{
+		return !CannotMarkTarget;
 	}
 
 
@@ -1579,4 +1623,10 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 public struct EnemyDieEvent
 {
 	public EnemyController enemy;
+}
+
+[System.Serializable]
+public class CanMarkTargetEvent
+{
+	public IMarkTarget target;
 }
