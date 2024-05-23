@@ -1182,9 +1182,9 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         if (!GameServiceManager.Instance.isResumeGame)
         {
             Manager.Instance.saveData.mapId = MapManager.Instance.GetCurrentMapId();
-            Save();
             DataManager.Instance.currency.energyPoint -= energySO.energyPerPlay;
-            DataManager.Instance.SaveData();
+            //DataManager.Instance.SaveData();
+            Save();
             yield break;
         } 
         yield return new WaitUntil(() => { return saveData != null; });

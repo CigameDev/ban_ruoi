@@ -20,7 +20,7 @@ namespace SpaceShip.Data
 
 		internal bool IsHasLastSaved()
 		{
-            return !(saveLevelData == null || saveLevelData.mapId <= 0);
+            return !(saveLevelData == null || saveLevelData.mapId <= 0 || saveLevelData.isRevivePopup);
 		}
 
 		public Inventory inventory = new Inventory();
