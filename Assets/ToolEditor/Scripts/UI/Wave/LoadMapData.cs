@@ -17,7 +17,7 @@ public class LoadMapData : MonoBehaviour
     {
         overlay.gameObject.SetActive(true);
         float timeCount = 0f;
-        float timeLoading = 20f;
+        float timeLoading = 0.5f;
         bool isSetupMap = false;
         Maps map = null;
         bool loadedTime = false;
@@ -25,7 +25,7 @@ public class LoadMapData : MonoBehaviour
         {
             if (!isSetupMap)
             {
-                isSetupMap = GameServiceManager.Instance != null && GameServiceManager.Instance.SetupMaps();
+                isSetupMap = true;
             }
             if (map == null)
             {

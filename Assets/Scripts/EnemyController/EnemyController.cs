@@ -1078,7 +1078,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 
 	public void Attack(AttackPartern partern) {
 		curAttackPartern = partern;
-		if (CheckDisarm()) return;
+		if (CheckDisarm() || isDying) return;
 		if ( !_pathData.isLoop && checkCurState == EnemyStates.Move || !_pathData.isLoop && checkCurState == EnemyStates.Atk) return;
 		isAttaking = true;
 		characterEvents.ActionAttacking();
