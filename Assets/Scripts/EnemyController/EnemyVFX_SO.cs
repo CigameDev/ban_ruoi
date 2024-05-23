@@ -11,4 +11,5 @@ public class EnemyVFX_SO : ScriptableObject
     public GameObject prefabVfxCorrosive;
     public GameObject prefabVfxStatic;
     public GameObject prefabVfxExplosion;
+    public GameObject prefabVfxBigExplosionBoss;
 }

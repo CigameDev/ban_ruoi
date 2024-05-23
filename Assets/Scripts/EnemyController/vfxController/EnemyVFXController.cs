@@ -160,12 +160,22 @@ public class EnemyVFXController : MonoBehaviour
         if (vfxStatic != null) vfxStatic.Recycle();
         if (vfxUnfrozen != null) vfxUnfrozen.Recycle();
     }
-
+    GameObject smallVfxExplodeBossDie;
     private void OnDied()
     {
-       if(enemyVfxSO.prefabVfxExplosion != null) enemyVfxSO.prefabVfxExplosion.Spawn(objectPool.transform, transform.position);
+        if (enemyVfxSO.prefabVfxExplosion != null)
+        {
+            smallVfxExplodeBossDie = enemyVfxSO.prefabVfxExplosion.Spawn(objectPool.transform, transform.position);
+        }
     }
-
+    public void DisableSmallVfxExplodeBossDie()
+    {
+        smallVfxExplodeBossDie.Recycle();
+        if(enemyVfxSO.prefabVfxBigExplosionBoss != null)
+        {
+            enemyVfxSO.prefabVfxBigExplosionBoss.Spawn(objectPool.transform, transform.position);
+        }    
+    }    
     private void OnHitVisualized(Vector3 pos)
     {
         if (pos == Vector3.zero) return;

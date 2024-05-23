@@ -15,8 +15,8 @@ public class BuyEnergyPanel : PopupBase
     [SerializeField] TextMeshProUGUI energyFromAdText, energyFromGemText;
     private DataCurrency currency;
 
-    private int remainGem ;
-    private int remainAds ;
+    private int remainGem;
+    private int remainAds;
     private int energyFromGem = 20;
     private int energyFromAd = 5;
 
@@ -56,6 +56,7 @@ public class BuyEnergyPanel : PopupBase
 
     private void ClickGemBtn()
     {
+        if (remainGem <= 0) return;
         if (HomeView.Instance.gemAmount >= 100)
         {
             HomeView.Instance.gemAmount -= 100;
@@ -76,8 +77,8 @@ public class BuyEnergyPanel : PopupBase
     }
     private void ClickAdsBtn()
     {
+        if (remainAds <= 0) return;
         GameGlobalManager.ShowRewardAdsProxy("BuyEnergy", () => { RewardAfterWatchAds(); }, null, null);
-
     }
     private void RewardAfterWatchAds()
     {
@@ -85,11 +86,11 @@ public class BuyEnergyPanel : PopupBase
         SetTextEnergy();
         ReduceRemainAds();
         CheckDisableAdsBtn();
-        if(HomeView.Instance.energyAmount >= HomeView.Instance.energySO.maxEnergy)
+        if (HomeView.Instance.energyAmount >= HomeView.Instance.energySO.maxEnergy)
         {
             coolDownToFull.text = "(00:00)";
-        }    
-        
+        }
+
     }
     private void RewardNoReady()
     {

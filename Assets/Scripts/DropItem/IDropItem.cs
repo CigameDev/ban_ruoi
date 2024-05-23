@@ -67,7 +67,7 @@ public class DropItemByWave: DropItemCondition<DropItemByWave>
         if (curIndex == 0 && PlaneController.Instance != null)
         {
             var curPlaneLevel = PlaneController.Instance.mainShotLevel.Value;
-            curIndex = (curPlaneLevel > 1)?curPlaneLevel:0;
+            curIndex = curPlaneLevel;
         }
         if (!dictEnemyCountInWaves.ContainsKey(curWave))
         {
