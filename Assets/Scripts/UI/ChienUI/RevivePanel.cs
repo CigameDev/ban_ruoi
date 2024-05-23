@@ -1,5 +1,6 @@
 using com.ootii.Messages;
 using DG.Tweening;
+using ScriptableObjectArchitecture;
 using SpaceShip.Core;
 using SpaceShip.Data;
 using Spine.Unity;
@@ -16,6 +17,7 @@ public class RevivePanel : ViewBase
     [SerializeField] private Button adsBtn;
     [SerializeField] private Button gemBtn;
     [SerializeField] private Button skipBtn;
+    [SerializeField] private PlayerDataVariable playerDataVariable;
     [SerializeField] TextMeshProUGUI timeCount;
     [SerializeField] TextMeshProUGUI gemText;
     [SerializeField] Image fillImage;
@@ -39,13 +41,15 @@ public class RevivePanel : ViewBase
             initialized = true;
             return;
         }
-
         Time.timeScale = 1f;
         fillImage.fillAmount = 1f;
         _ieCooldown = StartCoroutine(IECoolDown());
         gemValue = currency.gem;
         gemText.text = gemValue.ToString();
         timeCount.font = blackFont;
+
+        playerDataVariable.Value.saveLevelData.isRevivePopup = true;
+        playerDataVariable.Raise();
     }
 
     private void Start()
@@ -89,17 +93,16 @@ public class RevivePanel : ViewBase
         {
             StopCoroutine(_ieCooldown);
         }
-        GameGlobalManager.ShowRewardAdsProxy("revive", () => { ReceiReward(); }, ClickSkipBtn, ClickSkipBtn);
-        //GameGlobalManager.ShowRewardAdsProxy("revive", () => { ReceiReward(); }, RewardNoReady, null);
+        GameGlobalManager.ShowRewardAdsProxy("revive", () => { ReceiReward(); }, null, ClickSkipBtn);
     }
 
     private void ReceiReward()
     {
         PlaneController.Instance.gameObject.SetActive(true);
         PlaneController.Instance.OnRevive();
-
-        Manager.Instance.saveData.canRevive = false;
-
+        playerDataVariable.Value.saveLevelData.canRevive = false;
+        playerDataVariable.Value.saveLevelData.isRevivePopup = false;
+        playerDataVariable.Raise();
         HidePopup();
     }
     private void RewardNoReady()
@@ -136,4 +139,6 @@ public class RevivePanel : ViewBase
 
         ClickSkipBtn();
     }
+
+    
 }
