@@ -100,9 +100,11 @@ public class RevivePanel : ViewBase
     {
         PlaneController.Instance.gameObject.SetActive(true);
         PlaneController.Instance.OnRevive();
-        playerDataVariable.Value.saveLevelData.canRevive = false;
-        playerDataVariable.Value.saveLevelData.isRevivePopup = false;
-        playerDataVariable.Raise();
+        Manager.Instance.saveData.canRevive = false;
+        Manager.Instance.saveData.isRevivePopup = false;
+        //playerDataVariable.Value.saveLevelData.canRevive = false;
+        //playerDataVariable.Value.saveLevelData.isRevivePopup = false;
+        //playerDataVariable.Raise();
         HidePopup();
     }
     private void RewardNoReady()

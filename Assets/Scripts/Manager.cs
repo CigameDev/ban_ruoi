@@ -1183,7 +1183,6 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         {
             Manager.Instance.saveData.mapId = MapManager.Instance.GetCurrentMapId();
             DataManager.Instance.currency.energyPoint -= energySO.energyPerPlay;
-            //DataManager.Instance.SaveData();
             Save();
             yield break;
         } 

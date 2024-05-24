@@ -116,14 +116,14 @@ public class GenEnemy : MonoBehaviour
 		_listWaves = waves.waveDatas;
 		var firstPath = SetPathsInWave();
 		yield return new WaitUntil(() => firstPath != null);
-		SetUpMapData();
+		//SetUpMapData();
 	}
 
 	private void OnEnable()
 	{
 		//StartCoroutine(IESetupMapData());
 		//var mapSetup = GameServiceManager.Instance.SetupMap();
-		//SetUpMapData();
+		SetUpMapData();
 		
 		MessageDispatcher.AddListener(EventsMessages.PLAY_WAVE_START, OnNewWaveStart);
 		MessageDispatcher.AddListener(EventsMessages.CALL_MINIONS, OnCallMinions);
@@ -142,7 +142,7 @@ public class GenEnemy : MonoBehaviour
 	}
 	public void SetUpMapData()
 	{
-        //var mapSetup = GameServiceManager.Instance.SetupMap();
+        var mapSetup = GameServiceManager.Instance.SetupMap();
         Invoke(nameof(CallSetupEnemy), 1f);
     }
 
