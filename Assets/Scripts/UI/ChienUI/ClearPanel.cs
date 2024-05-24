@@ -21,7 +21,7 @@ public class ClearPanel : MonoBehaviour
         ske.AnimationState.ClearTrack(0);
         ske.AnimationState.SetAnimation(0, apearAnim, false).TimeScale = 1f;
         ske.AnimationState.Complete += OnAnimationComplete;
-        SoundManager.FastPlaySound(AudioConstant.CLEARWAVE_SFX);
+        //SoundManager.FastPlaySound(AudioConstant.CLEARWAVE_SFX);
     }
     private void OnDisable()
     {
