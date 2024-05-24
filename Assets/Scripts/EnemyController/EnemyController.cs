@@ -501,6 +501,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 			if (skeletonAnimation != null)
 			{
 				animState.ClearTracks();
+				SetDeadAnim();
 				if (destroyAnim != null)
                 {
                     var track = animState.SetAnimation(0, deadAnim, false);
