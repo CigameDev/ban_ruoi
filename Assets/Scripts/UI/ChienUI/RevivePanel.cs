@@ -93,7 +93,7 @@ public class RevivePanel : ViewBase
         {
             StopCoroutine(_ieCooldown);
         }
-        GameGlobalManager.ShowRewardAdsProxy("revive", () => { ReceiReward(); }, null, ClickSkipBtn);
+        GameGlobalManager.ShowRewardAdsProxy("revive", () => { ReceiReward(); }, ClickSkipBtn, ClickSkipBtn);
     }
 
     private void ReceiReward()
