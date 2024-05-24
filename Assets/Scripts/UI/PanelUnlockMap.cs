@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using EazyEngine.UI;
+using Game02ToolEditor;
 using Sirenix.OdinInspector;
 using Spine.Unity;
 using TMPro;
@@ -54,6 +55,13 @@ public class PanelUnlockMap : MonoBehaviour
                 return false;
             }
             
+            var allMap = MapManager.Instance.NumberMap;
+            if (mapId > allMap)
+            {
+                Debug.Log("Not Show Map");
+                return false;
+            }
+
             // des.text = zoneData.zoneDescription;
             
             string name = I2.Loc.LocalizationManager.GetTranslation(GameConst.MAP_NAME + mapId);
