@@ -8,7 +8,7 @@ public class AimingController : MonoBehaviour
     [SerializeField] public GameObject aimingLine;
     [SerializeField] public GameObject aimingReflect;
     [SerializeField] public bool isReflect;
-
+    public bool disableBlink;
     private Renderer aimingLineRenderer;
     private Renderer reflectRenderer;
 
@@ -36,11 +36,13 @@ public class AimingController : MonoBehaviour
 
     public void EnableBlink(IMessage msg)
     {
+        if (disableBlink) return;
         animator.enabled = true;
     }
 
     public void EnableBlink()
     {
+        if (disableBlink) return;
         animator.enabled = true;
     }
 
