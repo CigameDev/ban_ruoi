@@ -18,6 +18,7 @@ public class LoadingManager : MonoBehaviour
     [SerializeField] Image fillLoadingImage;
     [SerializeField] TextMeshProUGUI loadingText;
     [SerializeField] EnergySO energySO;
+    [SerializeField] GameEvent eventShowLoadingScreen;
     private string[]textString = new string[] {"Loading","Loading.","Loading..","Loading..."};
 
     private void Awake()
@@ -68,7 +69,6 @@ public class LoadingManager : MonoBehaviour
                 if(DataPlayer.alldata.firstTimeEnterGame)
                 {
                     StartCoroutine(IEFirstTimeEnterGame());
-
                 }
                 else
                 {
@@ -112,6 +112,7 @@ public class LoadingManager : MonoBehaviour
     }    
     private IEnumerator IEFirstTimeEnterGame()
     {
+        eventShowLoadingScreen?.Raise();
         SaveLastTime();
 
         Maps _maps = MapManager.Instance.GetMaps();
@@ -127,8 +128,8 @@ public class LoadingManager : MonoBehaviour
         Maps _maps = MapManager.Instance.GetMaps();
         int curMapId = _maps.maps[0].id;
         MapManager.Instance.SetCurMap(curMapId);
-        //StartCoroutine(LoadAsyncGamePlay());
-        SceneManager.LoadScene(GameConst.GAMEPLAY);
+        StartCoroutine(LoadAsyncGamePlay());
+        //SceneManager.LoadScene(GameConst.GAMEPLAY);
     }
 
     private IEnumerator LoadAsyncGamePlay()
