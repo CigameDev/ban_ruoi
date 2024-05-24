@@ -545,6 +545,22 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
 
     #region deal damage
 
+    private object _agentSource;
+
+    public void SetAgentSource(object source)
+    {
+        _agentSource = source;
+    }
+
+    public bool IsAgentSource => _agentSource != null;
+
+    public void ClearAgentSource(object source)
+    {
+        if (_agentSource == source)
+        {
+            _agentSource = null;
+        }
+    }
     public void HitTargetBefore(IBulletTarget bulletTarget)
     {
         if (bulletTarget == null) return;
@@ -587,8 +603,11 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
 
     private void ForgetMemoryRemoveTarget(IBulletTarget target)
     {
-        _memoryRemoveTargets.RemoveAll(x => x == null || x == target);
-        OnMemoryBulletChanged?.Invoke();
+        var rs = _memoryRemoveTargets.RemoveAll(x => x == null || x == target);
+        if (rs > 0)
+        {
+            OnMemoryBulletChanged?.Invoke();
+        }
     }
 
     public void HitTarget(IBulletTarget bulletTarget)
@@ -728,6 +747,14 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
         OnMemoryBulletChanged?.Invoke();
     }
 
+    public void OnTriggerStay2D(Collider2D other)
+    {
+        foreach (var target in other.GetComponentsInChildren<IBulletTarget>())
+        {
+            ForgetMemoryRemoveTarget(target);
+        }
+    }
+
     private void OnTriggerEnter2D(Collider2D other)
     {
     }
@@ -837,8 +864,10 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
 
     private IEnumerator IEDotDamage()
     {
-        var step = 0.02f;
-        var wait = new WaitForSeconds(step);
+        // var step = 0.02f;
+        var step = Time.fixedDeltaTime;
+        // var wait = new WaitForSeconds(step);
+        var wait = new WaitForFixedUpdate();
         var memoryRemove = new List<IBulletTarget>();
         while (dictMemoryBulletTargets.Count > 0)
         {
@@ -847,6 +876,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
                 dictMemoryBulletTargets[k] -= step;
                 if (dictMemoryBulletTargets[k] <= 0f)
                 {
+                    // Debug.Log($"Hit Dot Should hit");
                     //target already exit when need deal damage
                     if (_memoryRemoveTargets.Contains(k))
                     {
@@ -1005,6 +1035,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
 
         UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(mainRecycle);
     }
+
 
     #endregion
 

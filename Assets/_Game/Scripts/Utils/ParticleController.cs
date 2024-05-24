@@ -11,6 +11,18 @@ namespace SpaceShip.Utils
 		public float lifeTime;
 
 		private float _timeAnimate;
+
+		public ParticleSystem ParticleSystem
+		{
+			get{
+				if (particleSystem == null)
+				{
+					particleSystem = GetComponentInChildren<ParticleSystem>();
+				}
+
+				return particleSystem;
+			}
+		}
 		public void SetDurationAnimate(float time)
 		{
 			_timeAnimate = time;
@@ -24,7 +36,7 @@ namespace SpaceShip.Utils
 		
 		IEnumerator ChangeStartSpeedOverTime(float startSpeed, float duration)
 		{
-			var mainModule = particleSystem.main;
+			var mainModule = ParticleSystem.main;
 			float initialSpeed = mainModule.startSpeed.constant;
 			float timer = 0;
 
@@ -45,7 +57,7 @@ namespace SpaceShip.Utils
 
 		public void UpdateLifeTime()
 		{
-			var mainPs = GetComponent<ParticleSystem>();
+			var mainPs = ParticleSystem;
 			var rateChange = lifeTime / mainPs.main.startLifetime.constant;
 			// Get all child Particle Systems
 			ParticleSystem[] particleSystems = GetComponentsInChildren<ParticleSystem>();

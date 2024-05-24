@@ -5,72 +5,88 @@ using UnityEngine;
 
 namespace SpaceShip.Core
 {
-	
-	public class DealDamageAgent : MonoBehaviour,IBulletDealDamage, IDamager,IBullet
-	{
-		public UbhBullet bullet;
-		public DealDamageAgent damageAgent;
+    public class DealDamageAgent : MonoBehaviour, IBulletDealDamage, IDamager, IBullet
+    {
+        public UbhBullet bullet;
+        public DealDamageAgent damageAgent;
 
 
-		public IBullet ActualDamage => (IBullet)bullet ?? damageAgent;
-		private void OnTriggerEnter2D(Collider2D other)
-		{
-		}
+        public IBullet ActualDamage => (IBullet)bullet ?? damageAgent;
 
-		public void HitTarget(IBulletTarget bulletTarget)
-		{
-			ActualDamage.HitTarget(bulletTarget);
-		}
+        private void OnTriggerEnter2D(Collider2D other)
+        {
+        }
 
-		public bool IsDmgOnImpact(IBulletTarget bulletTarget)
-		{
-			return ActualDamage.IsDmgOnImpact(bulletTarget);
-		}
+        private void SetSourceBullet()
+        {
+            if (bullet != null) bullet.SetAgentSource(this);
+        }
+        private void ClearSourceBullet()
+        {
+            if (bullet != null) bullet.ClearAgentSource(this);
+        }
+        public void HitTarget(IBulletTarget bulletTarget)
+        {
+            ActualDamage.HitTarget(bulletTarget);
+        }
 
-		public void HitTargetBefore(IBulletTarget bulletTarget)
-		{
-			ActualDamage.HitTargetBefore(bulletTarget);
-		}
+        public bool IsDmgOnImpact(IBulletTarget bulletTarget)
+        {
+            return ActualDamage.IsDmgOnImpact(bulletTarget);
+        }
 
-		public bool IsCanHit(IBulletTarget bulletTarget)
-		{
-				return ActualDamage.IsCanHit(bulletTarget);
-		}
+        public void HitTargetBefore(IBulletTarget bulletTarget)
+        {
+            ActualDamage.HitTargetBefore(bulletTarget);
+        }
 
-		public void OnTriggerExit2D(Collider2D other)
-		{
-			ActualDamage?.OnTriggerExit2D(other);
-		}
+        public bool IsCanHit(IBulletTarget bulletTarget)
+        {
+            SetSourceBullet();
+            return ActualDamage.IsCanHit(bulletTarget);
+        }
 
-    
-		public CharacterStatComponent GetOwner()
-		{
-			return ActualDamage?.GetOwner();
-		}
+        public void OnTriggerExit2D(Collider2D other)
+        {
+            ActualDamage?.OnTriggerExit2D(other);
+        }
 
-		public void SetOwner(CharacterStatComponent characterStatComponent)
-		{
-			Debug.Log("Deal Damage agent should not receive owner");
-		}
-		public void Recycle()
-		{
-			Recycle(false);
-		}
-		public void Recycle(bool force)
-		{
-			ActualDamage?.Recycle(force);
-		}
-	}
+        public void OnTriggerStay2D(Collider2D other)
+        {
+            ActualDamage?.OnTriggerStay2D(other);
+        }
 
-	public interface IBullet
-	{
-		void HitTarget(IBulletTarget bulletTarget);
-		bool IsDmgOnImpact(IBulletTarget bulletTarget);
-		void HitTargetBefore(IBulletTarget bulletTarget);
-		bool IsCanHit(IBulletTarget bulletTarget);
-		void OnTriggerExit2D(Collider2D other);
-		CharacterStatComponent GetOwner();
+        public CharacterStatComponent GetOwner()
+        {
+            return ActualDamage?.GetOwner();
+        }
 
-		void Recycle(bool force);
-	}
+        public void SetOwner(CharacterStatComponent characterStatComponent)
+        {
+            Debug.Log("Deal Damage agent should not receive owner");
+        }
+
+        public void Recycle()
+        {
+            Recycle(false);
+        }
+
+        public void Recycle(bool force)
+        {
+            ActualDamage?.Recycle(force);
+        }
+    }
+
+    public interface IBullet
+    {
+        void HitTarget(IBulletTarget bulletTarget);
+        bool IsDmgOnImpact(IBulletTarget bulletTarget);
+        void HitTargetBefore(IBulletTarget bulletTarget);
+        bool IsCanHit(IBulletTarget bulletTarget);
+        void OnTriggerExit2D(Collider2D other);
+        CharacterStatComponent GetOwner();
+
+        void Recycle(bool force);
+        void OnTriggerStay2D(Collider2D other);
+    }
 }
