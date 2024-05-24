@@ -16,8 +16,9 @@ using ScriptableObjectArchitecture;
 using Sirenix.OdinInspector;
 using AudioManager;
 using SpaceShip.Audio;
+using static TMPro.SpriteAssetUtilities.TexturePacker_JsonArray;
 
-public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventListener<LevelUpValue>, MMEventListener<AddExpEvent>,MMEventListener<SelectCardEventData>
+public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventListener<LevelUpValue>, MMEventListener<AddExpEvent>, MMEventListener<SelectCardEventData>
 {
     [SerializeField] Image fillImageExp;
     [SerializeField] GameObject expSlider;
@@ -59,21 +60,17 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
 
     public List<EffectInstance> effectInstances = new();
     public CharacterStatComponent target;
-    
 
-    private void Awake()
-    {
-        totalWave = MapManager.Instance._mapData.waveIds.Count;
-
-        Debug.Log("map hien tai co " + totalWave);
-    }
     private void Start()
     {
-        MMEventManager.TriggerEvent(new LoadNewSceneEvent());
         currentWave = Manager.Instance.saveData.waveId + 1;
-        waveText.text = $"{currentWave}/{totalWave}";
-
         _goldValue = Manager.Instance.saveData.pickedGold;
+
+        StartCoroutine(IELoadMap());
+
+        MMEventManager.TriggerEvent(new LoadNewSceneEvent());
+        //waveText.text = $"{currentWave}/{totalWave}";
+
         txtGold.text = _goldValue.ToString();
 
 
@@ -95,14 +92,19 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         MMEventManager.AddListener<AddExpEvent>(this);
         MMEventManager.AddListener<SelectCardEventData>(this);
 #if ENABLE_CHEAT
-        if(cheatButton != null)
+        if (cheatButton != null)
         {
             cheatButton.gameObject.SetActive(true);
         }
 #endif
     }
+    private IEnumerator IELoadMap()
+    {
+        yield return new WaitUntil(() => (MapManager.Instance && MapManager.Instance._mapData != null));
+        totalWave = MapManager.Instance._mapData.waveIds.Count;
+        waveText.text = $"{currentWave}/{totalWave}";
 
-
+    }
     public void OnClickHideHUDBtn()//Inspector ,cheatpanel=>show hide HUD Btn
     {
         if (hideObject.activeInHierarchy == true)
@@ -242,8 +244,8 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
     {
         var mat = fillImageExp.material;
         mat.SetFloat("_ShineLocation", 0f);
-        DOTween.To(() => mat.GetFloat("_ShineLocation"), 
-            x => mat.SetFloat("_ShineLocation", x), 
+        DOTween.To(() => mat.GetFloat("_ShineLocation"),
+            x => mat.SetFloat("_ShineLocation", x),
             1, expIncreaseTime).SetEase(Ease.InOutQuad).SetLoops(loop);
     }
     public MMF_Player mmAddExp;
@@ -362,7 +364,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         else
         {
             PlayUXExpUp();
-            
+
             fillImageExp.fillAmount = 0;
             // if (mmAddExp != null)
             // {
@@ -390,8 +392,8 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
             });
         }
     }
-    
-    
+
+
     public void OnMMEvent(SelectCardEventData eventType)
     {
         SaveDataExp();
@@ -402,7 +404,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
 
         UIManager.Instance.SpawnLevelUptext(des);
         yield return new WaitForSeconds(GameConst.WAIT_TIME_SHOW_CARDPANEL);
-        
+
         MessageDispatcher.SendMessage(this, EventsMessages.SHOW_EXP_SLIDER, false, 0f);
         Debug.Log("Show card panel");
         cardPanel.Show();
@@ -444,7 +446,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         });
         levelText.text = $"Lv {++level}";
         fillImageExp.fillAmount = 1f;
-        if(mmLevelUp!=null) mmLevelUp.PlayFeedbacks();
+        if (mmLevelUp != null) mmLevelUp.PlayFeedbacks();
         Manager.Instance.UpdateLevel();
         cardPanel.Show();
         UIManager.Instance.SetPlayerControll(false);
