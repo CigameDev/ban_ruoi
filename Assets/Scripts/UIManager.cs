@@ -389,8 +389,10 @@ public class UIManager : MonoBehaviour
         string des = I2.Loc.LocalizationManager.GetTranslation("DropItem/MiniHP");
 
         dropRecover.Spawn(player.transform.position + Vector3.up * 1.5f, des);
-    }	
-	public void SpawnLevelUptext(string text)
+        SoundManager.FastPlaySound(AudioConstant.LEVELUP_SFX);
+
+    }
+    public void SpawnLevelUptext(string text)
 	{
         if (levelUpText != null)
         {
