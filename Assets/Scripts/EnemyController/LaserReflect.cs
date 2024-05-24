@@ -19,9 +19,10 @@ public class LaserReflect : MonoBehaviour
     private float hitDuration;
     public float power;
     public WeaponEffect weaponEffect;
+    public GameObject laserBeamPrefab;
 
     private List<int> listHit = new();
-
+    private List<Transform> listLaserBeams = new();
     // Start is called before the first frame update
     void Start()
     {
@@ -79,9 +80,10 @@ public class LaserReflect : MonoBehaviour
                 var hit = hits[hits.Length - 1];
                 pos = hit.point;
                 dir = Vector3.Reflect(dir, hit.normal);
-                line.SetPosition(i + 1, hit.point);
+                /*line.SetPosition(i + 1, hit.point);
                 line.startWidth = 1f;
-                line.endWidth = 1f;
+                line.endWidth = 1f;*/
+                CastBeam(pos, dir, i);
             }
             else
             {
@@ -89,6 +91,25 @@ public class LaserReflect : MonoBehaviour
             }
             
         }
+    }
+
+    private void CastBeam(Vector3 position, Vector3 dir, int index)
+    {
+        if (laserBeamPrefab == null) return;
+        var angle = UbhUtil.GetAngleFromTwoPosition(position, dir, UbhUtil.AXIS.X_AND_Y);
+        Transform beam = null;
+        if(index >= listLaserBeams.Count)
+        {
+            var beamObj = laserBeamPrefab.Spawn(transform);
+            beamObj.SetActive(true);
+            listLaserBeams.Add(beamObj.transform);
+            beam = beamObj.transform;
+        } else
+        {
+            beam = listLaserBeams[index];
+        }
+        beam.position = position;
+        beam.SetEulerAnglesZ(180 - angle);
     }
 
     private void CheckHitTarget(Vector3 pos, Vector3 dir)

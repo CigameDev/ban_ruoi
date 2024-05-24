@@ -4792,7 +4792,7 @@ ParticleSystemRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -1361175411
-  m_SortingLayer: 2
+  m_SortingLayer: 5
   m_SortingOrder: 0
   m_RenderMode: 1
   m_MeshDistribution: 0
@@ -9618,7 +9618,7 @@ ParticleSystemRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -1361175411
-  m_SortingLayer: 2
+  m_SortingLayer: 5
   m_SortingOrder: 5
   m_RenderMode: 4
   m_MeshDistribution: 0
@@ -29147,7 +29147,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 22772dc9de9c06f4ca2f57ec7d2de64b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxCount: 1
+  maxCount: 0
   reflectCount: 0
   startPos: {x: 0, y: 0, z: 0}
   reflectDir: {x: 0, y: 0, z: 0}
@@ -29162,6 +29162,7 @@ MonoBehaviour:
   laserHitEmitter: {fileID: 4618588577862542124}
   power: 1
   weaponEffect: 0
+  laserBeamPrefab: {fileID: 0}
 --- !u!114 &5159633752223653189
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -34069,7 +34070,7 @@ ParticleSystemRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: -1361175411
-  m_SortingLayer: 2
+  m_SortingLayer: 5
   m_SortingOrder: 0
   m_RenderMode: 0
   m_MeshDistribution: 0
@@ -34194,6 +34195,7 @@ MonoBehaviour:
   CooldownDuration: 0
   InitialDelay: 0
   CanPlay: 1
+  CanPlayWhenDisabled: 0
   CanPlayWhileAlreadyPlaying: 1
   ChanceToPlay: 100
   FeedbacksIntensity: 1
