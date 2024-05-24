@@ -35,7 +35,7 @@ public class HomeView : MonoBehaviour
     [SerializeField] Button battlePassBtn;
     [SerializeField] Button energyButton;
     [SerializeField] Image fillImageLevel;
-    [SerializeField] GameEvent eventCommandShowBlockInput;
+    [SerializeField] GameEvent eventCommandShowBlockInput,eventShowLoadingScreen;
     [SerializeField] ListSkeletonDataMap listSkeDataMap;
     [SerializeField] Localize i2NameMap;
     public GameObjectVariable homeUIAddress;
@@ -434,8 +434,9 @@ public class HomeView : MonoBehaviour
     public void PlayGame()
     {
         eventCommandShowBlockInput?.Raise();
-        SceneManager.LoadScene(GameConst.GAMEPLAY);
-        //StartCoroutine(LoadAsyncGamePlay());
+        eventShowLoadingScreen?.Raise();
+        //SceneManager.LoadScene(GameConst.GAMEPLAY);
+        StartCoroutine(LoadAsyncGamePlay());
     }
     private void OnDestroy()
     {
@@ -671,8 +672,11 @@ public class HomeView : MonoBehaviour
 
     private void SpawnClickVfx()
     {
-        Debug.Log("Spawn");
-        if (!clickVfx) return;
+        if (!clickVfx)
+        {
+            Debug.Log("thieu vfx");
+            return;
+        }    
         for (int i = 0; i < clickVfxs.Count; i++)
         {
             if (clickVfxs[i].activeSelf == false)
@@ -682,7 +686,6 @@ public class HomeView : MonoBehaviour
                 return;
             }
         }
-        //GameObject click = Instantiate(clickVfx, GetMousePosition(), Quaternion.identity);
         GameObject click = Instantiate(clickVfx, GetMousePosition(), Quaternion.identity);
         clickVfxs.Add(click);
     }
