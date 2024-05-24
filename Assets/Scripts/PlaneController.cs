@@ -177,8 +177,16 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
         animState = animController.AnimationState;
 
         healthManager.Init(characterStats);
-        Manager.Instance.saveData.hp = healthManager.configuration.currentHealth;
-        Manager.Instance.playerDataVariable.SaveBattleData(Manager.Instance.saveData);
+
+        if (GameServiceManager.Instance.isResumeGame && Manager.Instance.saveData != null)
+        {
+            healthManager.configuration.SetHealth(Manager.Instance.saveData.hp);
+        }
+        else if (!GameServiceManager.Instance.isResumeGame && Manager.Instance.saveData != null)
+        {
+            Manager.Instance.saveData.hp = healthManager.configuration.currentHealth;
+            Manager.Instance.playerDataVariable.SaveBattleData(Manager.Instance.saveData);
+        }
         //hPPlaneManager = GetComponentInChildren<HPPlaneManager>();
     }
    
