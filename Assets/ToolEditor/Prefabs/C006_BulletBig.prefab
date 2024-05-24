@@ -11,9 +11,9 @@ GameObject:
   - component: {fileID: 1790484075583714233}
   - component: {fileID: 1790484079073375497}
   - component: {fileID: 1790484076355466328}
-  - component: {fileID: 1790484076489684080}
   - component: {fileID: 924136815418034532}
   - component: {fileID: 4920174775454957254}
+  - component: {fileID: 6397952235841395991}
   m_Layer: 2
   m_Name: C006_BulletBig
   m_TagString: EnemyBullet
@@ -110,22 +110,6 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
---- !u!58 &1790484076489684080
-CircleCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1790484075533382524}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0}
-  serializedVersion: 2
-  m_Radius: 0.5
 --- !u!114 &924136815418034532
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -177,7 +161,7 @@ MonoBehaviour:
   recycleFrameDamageDone: 0
   damageOnExit: 0
   nonDamageImpact: 0
-  colliderDamage: {fileID: 1790484076489684080}
+  colliderDamage: {fileID: 0}
   cannotBeDestroy: 0
   damageCtrl:
     rid: -2
@@ -190,6 +174,20 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
+--- !u!114 &6397952235841395991
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1790484075533382524}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 755095adbc06afd47b483876c461b485, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bullet: {fileID: 0}
+  damageAgent: {fileID: 0}
 --- !u!1 &7235661208360796910
 GameObject:
   m_ObjectHideFlags: 0
@@ -235,6 +233,7 @@ GameObject:
   - component: {fileID: 8842621400967239542}
   - component: {fileID: 1194331204968220194}
   - component: {fileID: 5646045749757914853}
+  - component: {fileID: 6947893351392853704}
   m_Layer: 2
   m_Name: Circle
   m_TagString: EnemyBullet
@@ -251,7 +250,7 @@ Transform:
   m_GameObject: {fileID: 8094246147275386838}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.8, y: 0.8, z: 0.8}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 5941295631342295719}
@@ -295,11 +294,11 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: -1903397629
-  m_SortingLayer: -5
+  m_SortingLayerID: -936398339
+  m_SortingLayer: 6
   m_SortingOrder: 0
   m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.5372549}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -372,3 +371,17 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &6947893351392853704
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8094246147275386838}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4daff7f1e9221eb48958e63801aa9c0d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bullet: {fileID: 0}
+  damageAgent: {fileID: 6397952235841395991}
