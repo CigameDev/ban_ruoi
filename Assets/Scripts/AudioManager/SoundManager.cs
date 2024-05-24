@@ -1259,7 +1259,10 @@ namespace AudioManager
             if (_instance == null) return;
             foreach (var sound in _instance._lstPause)
             {
-                sound?.Play();
+                if (sound != null)
+                {
+                    sound.Play();
+                }
             }
             _instance._lstPause.Clear();
         }
