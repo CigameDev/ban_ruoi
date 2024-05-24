@@ -80,8 +80,8 @@ public class LaserReflect : MonoBehaviour
                 pos = hit.point;
                 dir = Vector3.Reflect(dir, hit.normal);
                 line.SetPosition(i + 1, hit.point);
-                line.startWidth = 0.5f;
-                line.endWidth = 0.5f;
+                line.startWidth = 1f;
+                line.endWidth = 1f;
             }
             else
             {
