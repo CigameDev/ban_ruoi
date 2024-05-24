@@ -20,6 +20,7 @@ namespace SpaceShip.Core
 
         public SharedVector2 targetPos;
         public float radiusPos;
+        public bool disableReset;
 
         public override void OnAwake()
         {
@@ -77,7 +78,7 @@ namespace SpaceShip.Core
                 () =>
                 {
                     finishRotate = true;
-                    bossController.ResetSkePosition();
+                    if(!disableReset) bossController.ResetSkePosition();
                 });
         }
 
