@@ -33,12 +33,14 @@ Shader "HieuFx/Lightning"
             #pragma vertex vert
             #pragma fragment frag
             #include "UnityCG.cginc"
+            #pragma multi_compile_instancing
 
             struct appdata
             {
                 float4 vertex : POSITION;
                 float4 uv : TEXCOORD0;
                 float4 color : COLOR;
+                UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
             struct v2f
@@ -48,11 +50,17 @@ Shader "HieuFx/Lightning"
                 float2 uv_mask : TEXCOORD1;
                 float4 color : COLOR;
 
+                UNITY_VERTEX_INPUT_INSTANCE_ID // use this to access instanced properties in the fragment shader.
+
             };
+
+            UNITY_INSTANCING_BUFFER_START(Props)
+                UNITY_DEFINE_INSTANCED_PROP(float4, _Color)
+            UNITY_INSTANCING_BUFFER_END(Props)
 
             sampler2D _MainTex1, _MainTex2,  _SecondTex, _Mask;
             float4 _MainTex1_ST, _SecondTex_ST, _Mask_ST;
-            float4 _MainOffset, _Color, _ColorSecond;
+            float4 _MainOffset, _ColorSecond;
             float _Frequency, _SecondTexDistance;
 
             float2 Unity_Remap_float2(float2 In, float2 InMinMax, float2 OutMinMax)
@@ -63,6 +71,10 @@ Shader "HieuFx/Lightning"
             v2f vert (appdata v)
             {
                 v2f o;
+
+                UNITY_SETUP_INSTANCE_ID(v);
+                UNITY_TRANSFER_INSTANCE_ID(v, o);
+
                 o.vertex = UnityObjectToClipPos(v.vertex);
                 o.uv.xy = TRANSFORM_TEX(v.uv.xy, _MainTex1);
                 o.uv.zw = TRANSFORM_TEX(v.uv.xy, _SecondTex);
@@ -74,6 +86,9 @@ Shader "HieuFx/Lightning"
 
             fixed4 frag (v2f i) : SV_Target
             {   
+                UNITY_SETUP_INSTANCE_ID(i);
+                float4 main_color = UNITY_ACCESS_INSTANCED_PROP(Props, _Color);
+
                 //feather mask
                 float feather_mask = smoothstep(0, 0.1, i.uv.x) * smoothstep(0, 0.1, 1 - i.uv.x);
                 //sin time
@@ -109,7 +124,7 @@ Shader "HieuFx/Lightning"
 
 
 
-                col *= _Color;
+                col *= main_color;
 
                 col += second_all;
 

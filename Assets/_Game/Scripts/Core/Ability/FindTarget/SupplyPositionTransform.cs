@@ -19,9 +19,11 @@ namespace SpaceShip.Core
         private IArea _area;
         private bool _cacheArea;
         public float ratioToCenter;
-        private Vector3 _offsetCenter; 
+        private Vector3 _offsetCenter;
+        private Vector3 _lastPos;
         public Vector3 GetPosition()
         {
+            if (target == null) return _lastPos;
             if (!_cacheArea)
             {
                 _area = target.GetComponent<IArea>();
@@ -37,9 +39,14 @@ namespace SpaceShip.Core
 
             if (_area != null)
             {
-                return _area.GetCenter() + _offsetCenter;
+                _lastPos = _area.GetCenter() + _offsetCenter;
+                // return _area.GetCenter() + _offsetCenter;
             }
-            return target.position;
+            else
+            {
+                _lastPos = target.position;
+            }
+            return _lastPos;
         }
 
         public bool IsHasValidPosition()
