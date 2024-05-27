@@ -50,11 +50,12 @@ namespace SpaceShip.Core
             _supplyPosition = target;
             _monoCtrl = monoBehaviour;
             _supplyPosition.RegisterOnStopSupply(OnStopSupplyPosition);
-            Timing.CallDelayed(0.1f, Segment.Update, () =>
-            {
-                _corouMove =
-                    monoBehaviour.StartCoroutine(MoveCoroutine(UbhUtil.AXIS.X_AND_Y, gameObject.transform, target));
-            });
+            
+            _corouMove =
+                monoBehaviour.StartCoroutine(MoveCoroutine(UbhUtil.AXIS.X_AND_Y, gameObject.transform, target));
+            // Timing.CallDelayed(0.1f, Segment.Update, () =>
+            // {
+            // });
         }
 
         private void OnStopSupplyPosition()

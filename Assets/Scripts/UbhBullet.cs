@@ -1093,4 +1093,9 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
 
         bulletMoveCtrl = newBulletMoveCtrl;
     }
+
+    public void SetLockTarget(IBulletTarget lockTarget)
+    {
+        _lockTarget = lockTarget;
+    }
 }
