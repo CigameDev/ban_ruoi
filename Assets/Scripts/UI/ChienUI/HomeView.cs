@@ -48,8 +48,6 @@ public class HomeView : MonoBehaviour
     [SerializeField] RectTransform rectFlyEnergy;
     List<MapData> listMapData = new List<MapData>();
 
-    [SerializeField] GameObject clickVfx;
-    private List<GameObject> clickVfxs = new List<GameObject>();
     float unitTime;
     int energyToFull;
     public float timeToRecoverEnergy { get; private set; }
@@ -185,10 +183,6 @@ public class HomeView : MonoBehaviour
    
     private void Update()
     {
-        if (Input.GetMouseButtonDown(0))
-        {
-            SpawnClickVfx();
-        }
 
         if (!isRecoverEnergy) return;
 
@@ -668,32 +662,5 @@ public class HomeView : MonoBehaviour
         {
             wavesCompletedText.text = $"{content} {dataSaveMap.wavePassed}/{wavesCount}";
         }
-    }
-
-    private void SpawnClickVfx()
-    {
-        if (!clickVfx)
-        {
-            Debug.Log("thieu vfx");
-            return;
-        }    
-        for (int i = 0; i < clickVfxs.Count; i++)
-        {
-            if (clickVfxs[i].activeSelf == false)
-            {
-                clickVfxs[i].SetActive(true);
-                clickVfxs[i].transform.position = GetMousePosition();
-                return;
-            }
-        }
-        GameObject click = Instantiate(clickVfx, GetMousePosition(), Quaternion.identity);
-        clickVfxs.Add(click);
-    }
-    private Vector2 GetMousePosition()
-    {
-        Camera cam = Camera.main;
-        Vector2 pos = Vector2.zero;
-        pos = cam.ScreenToWorldPoint(Input.mousePosition);
-        return pos;
     }
 }
