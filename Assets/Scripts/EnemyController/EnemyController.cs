@@ -1252,7 +1252,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 
 	private void EnemyIdle()
     {
-		Debug.Log("EnemyIdle");
+		//Debug.Log("EnemyIdle");
 		StartCoroutine(DelayRemoveReduceDamage(0.75f));
 		ChangeState(idleState);
 		localPosOrigin = transform.localPosition;
@@ -1262,7 +1262,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
     private IEnumerator DelayRemoveReduceDamage(float waitTime)
     {
 		yield return new WaitForSeconds(waitTime);
-		Debug.Log("EnemyIdle waitTime");
+		//Debug.Log("EnemyIdle waitTime");
 		if (damageReduceModifier != null) characterStats.RemoveBuff(damageReduceModifier);
 		if (tree != null)
 		{

@@ -14,6 +14,8 @@ public class ActionEliteRotatePlayer : Action
     public float rotateDuration = 0.5f;
     private bool finishRotate;
     public SharedVector2 targetPlayer;
+    public SharedFloat stopRotateFloat;
+    private float rotateTime;
     public override void OnAwake()
     {
         if (bossController == null)
@@ -23,12 +25,19 @@ public class ActionEliteRotatePlayer : Action
     }
     public override void OnStart()
     {
+        stopRotateFloat.SetValue(0f);
         finishRotate = false;
-        StartCoroutine(StopRotate());
+        rotateTime = 0f;
+        //StartCoroutine(StopRotate());
     }
 
     public override TaskStatus OnUpdate()
     {
+        if((float)stopRotateFloat.GetValue() == 1f)
+        {
+            finishRotate = true;
+            stopRotateFloat.SetValue(0f);
+        }
         if (finishRotate)
         {
             return TaskStatus.Success;
@@ -47,6 +56,8 @@ public class ActionEliteRotatePlayer : Action
         var angle = UbhUtil.GetAngleFromTwoPosition(bossController.transform, targetTransform, UbhUtil.AXIS.X_AND_Y);
         bossController.gameObject.transform.SetEulerAnglesZ(angle + 180);
         //bossController.gameObject.transform.DORotate(target, rotateDuration).OnComplete(() => { finishRotate = true; });
+
+        StopEliteRotate();
     }
 
     private IEnumerator StopRotate()
@@ -57,5 +68,15 @@ public class ActionEliteRotatePlayer : Action
         Vector2 x = GameManager.Instance.transformPlayer.position;
         targetPlayer.SetValue(x);
 
+    }
+
+    private void StopEliteRotate()
+    {
+        rotateTime += Time.deltaTime;
+        if (rotateTime < rotateDuration) return;
+        finishRotate = true;
+        bossController.ResetSkePosition();
+        Vector2 x = GameManager.Instance.transformPlayer.position;
+        targetPlayer.SetValue(x);
     }
 }
