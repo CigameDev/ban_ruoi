@@ -36,7 +36,7 @@ public class LoadingManager : MonoBehaviour
     private IEnumerator Loading()
     {
         float timeCount = 0f;
-        float timeLoading = 20f;
+        float timeLoading = 10f;
         bool isSetupMap = false;
         Maps map = null;
         bool loadedTime = false;
