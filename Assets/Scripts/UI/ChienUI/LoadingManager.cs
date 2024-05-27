@@ -24,6 +24,7 @@ public class LoadingManager : MonoBehaviour
     private void Awake()
     {
         fillLoadingImage.fillAmount = 0;
+        Debug.unityLogger.logEnabled = false;
     }
     private void Start()
     {
