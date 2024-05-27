@@ -25,6 +25,8 @@ public static class DataPlayer
                 hasSoundEffect = true,
                 hasVibration = true,
                 moveMode = 0,
+                firstWin = false,
+                hasRequestedRate = false,
         };
             SaveData();
         }
@@ -63,4 +65,6 @@ public class AllData
     public bool hasSoundEffect;
     public bool hasVibration;
     public int moveMode;
+    public bool firstWin;
+    public bool hasRequestedRate;
 }

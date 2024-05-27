@@ -20,6 +20,7 @@ using AudioManager;
 using SpaceShip.Audio;
 using MoreMountains.Tools;
 using System.Globalization;
+using SpaceShip.SDK;
 
 public class HomeView : MonoBehaviour
 {
@@ -179,6 +180,8 @@ public class HomeView : MonoBehaviour
 
         SetEnergyStart();
         unitTime = energySO.recoverTimeEnergy * 60f;
+
+        CheckForRateRequest();
     }
    
     private void Update()
@@ -663,4 +666,14 @@ public class HomeView : MonoBehaviour
             wavesCompletedText.text = $"{content} {dataSaveMap.wavePassed}/{wavesCount}";
         }
     }
+
+    private void CheckForRateRequest()
+    {
+        if(DataPlayer.alldata.firstWin  && DataPlayer.alldata.hasRequestedRate == false)
+        {
+            RateManager.instance.RequestReview();
+            DataPlayer.alldata.hasRequestedRate = true;
+            DataPlayer.SaveData();
+        }    
+    }    
 }
