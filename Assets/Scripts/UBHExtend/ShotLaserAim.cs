@@ -24,6 +24,8 @@ public class ShotLaserAim : UbhLinearShot, ILaserConfig
 
 	public bool shotLaser;
 
+	public bool noNeedApplyAngle;
+
 	private float frameCount = 0;
 
 	private bool stillAim;
@@ -80,8 +82,8 @@ public class ShotLaserAim : UbhLinearShot, ILaserConfig
 		if (_TargetTransform != null)
 		{
 			_Angle = UbhUtil.GetAngleFromTwoPosition(base.transform, _TargetTransform, base.ShotCtrl._AxisMove);
-			
-			transform.SetEulerAnglesZ(_Angle);
+
+			if (!noNeedApplyAngle) transform.SetEulerAnglesZ(_Angle);
 			if(boss != null && boss.skeBone != null)
             {
 				var target = Vector3.Lerp(base.transform.position, _TargetTransform.position, frameCount);
@@ -154,7 +156,8 @@ public class ShotLaserAim : UbhLinearShot, ILaserConfig
 				}
 				bullet.transform.SetParent(transform);
 				var laser = bullet.GetComponent<LaserReflect>();
-				laser.transform.SetEulerAnglesZ(_Angle);
+
+				if (!noNeedApplyAngle) laser.transform.SetEulerAnglesZ(_Angle);
 				laser.UpdatePower(ShotCtrl.power);
 				laser.SetOwner(ShotCtrl.owner);
 				yield return new WaitForEndOfFrame();
