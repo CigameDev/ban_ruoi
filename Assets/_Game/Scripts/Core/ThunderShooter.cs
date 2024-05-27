@@ -159,8 +159,13 @@ namespace SpaceShip.Core
                 // fx.transform.SetParent(transform);
                 // fx.transform.localPosition = Vector3.zero;
                 // fx.transform.localRotation = Quaternion.identity;
+                var startPoint = (ISupplyPosition)(lstTarget.Count == 0 ? this : lstTarget[^1].GetComponent<EnemyController>());
+                if (i > 0)
+                {
+                    startPoint = thunderFxCtrls[i - 1].EndPoint;
+                }
                 ctrl.Show(
-                    lstTarget.Count == 0 ? this : lstTarget[^1].GetComponent<EnemyController>(),
+                    startPoint,
                     new SupplyPositionTransform()
                     {
                         target = targetShot
@@ -169,7 +174,7 @@ namespace SpaceShip.Core
                 );
                 lstFx.Add(fx);
                 lstTarget.Add(targetShot);
-                bullets.Add(SpawnBulletForImpact(ctrl.EndPoint));
+                bullets.Add(SpawnBulletForImpact(ctrl.EndPoint,targetShot.GetComponent<IBulletTarget>()));
 
                 // AutoReleaseBulletGameObject(bullet.gameObject);
                 return true;
@@ -193,7 +198,7 @@ namespace SpaceShip.Core
             enemyCtrl.RegisterOnEndLife(OnTargetEndLife);
         }
 
-        private UbhBullet SpawnBulletForImpact(ISupplyPosition targetShot)
+        private UbhBullet SpawnBulletForImpact(ISupplyPosition targetShot, IBulletTarget lockTarget)
         {
             // yield return new WaitForSeconds(delayImpact);
             UbhBullet bullet = GetBullet(base.transform.position, base.transform.rotation);
@@ -204,7 +209,7 @@ namespace SpaceShip.Core
                 // break;
             }
 
-
+            bullet.SetLockTarget(lockTarget);
             ShotBullet(bullet, _BulletSpeed, 0);
             if (bullet.TryGetComponent<IReceiveTarget>(out var receiveTarget))
             {
@@ -237,6 +242,11 @@ namespace SpaceShip.Core
                 var thunderCtrl = thunderFxCtrls[index];
                 //Debug.Log("Thunder Target endlife");
 
+                var startPoint = index == 0
+                    ? (ISupplyPosition)this
+                    : thunderFxCtrls[index - 1].EndPoint;
+                var debugStart = startPoint.GetPosition();
+                var debugEnd = debugStart;
                 if (continueAttack && findTargetShot.GetTargetTransform(out var targetShot, transform, lstTarget))
                 {
                     //Debug.Log("Thunder Target new target");
@@ -244,21 +254,27 @@ namespace SpaceShip.Core
                     //can find new target
                     //update fx
                     lstTarget.Insert(index, targetShot);
-                    thunderCtrl.Show(thunderCtrl.StartPoint,new SupplyPositionTransform()
+                    
+                    thunderCtrl.Show(startPoint,new SupplyPositionTransform()
                     {
                         target = targetShot
                     });
-                    bullets[index] = SpawnBulletForImpact(thunderCtrl.EndPoint);
+                    bullets[index] = SpawnBulletForImpact(thunderCtrl.EndPoint,targetShot.GetComponent<IBulletTarget>());
                     // if (bullets[index].TryGetComponent<IReceiveTarget>(out var receiveTarget))
                     // {
                     //     receiveTarget.SetTargetTransform(targetShot.GetComponent<EnemyController>());
                     // }
+                    debugEnd = thunderCtrl.EndPoint.GetPosition();
 
+                    //update next segment thunder start point
                     if (index < (lstTarget.Count - 1))
                     {
-                        thunderCtrl = thunderFxCtrls[index + 1];
-                        thunderCtrl.Show(targetShot.GetComponent<EnemyController>(), thunderCtrl.EndPoint);
+                        var nextThunderCtrl = thunderFxCtrls[index + 1];
+                        // nextThunderCtrl.Show(targetShot.GetComponent<EnemyController>(), nextThunderCtrl.EndPoint);
+                        nextThunderCtrl.Show(thunderCtrl.EndPoint, nextThunderCtrl.EndPoint);
                     }
+                    Debug.DrawLine(debugStart,debugStart + (Vector3)Vector2.up *3f,Color.red,1f);
+                    Debug.DrawLine(debugEnd,debugEnd + (Vector3)Vector2.up *3f,Color.red,1f);
                 }
                 else
                 {
@@ -271,9 +287,9 @@ namespace SpaceShip.Core
                     if (index < lstTarget.Count)
                     {
                         thunderCtrl = thunderFxCtrls[index];
-                        var startPoint = index == 0
-                            ? (ISupplyPosition)this
-                            : lstTarget[index - 1].GetComponent<EnemyController>();
+                        // var startPoint = index == 0
+                        //     ? (ISupplyPosition)this
+                        //     : lstTarget[index - 1].GetComponent<EnemyController>();
                         thunderCtrl.Show(startPoint, thunderCtrl.EndPoint);
                     }
 

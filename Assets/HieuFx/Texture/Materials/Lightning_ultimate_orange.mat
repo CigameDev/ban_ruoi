@@ -10,9 +10,10 @@ Material:
   m_Name: Lightning_ultimate_orange
   m_Shader: {fileID: 4800000, guid: 4b88d66342da43344adbc376134ea221, type: 3}
   m_ValidKeywords: []
-  m_InvalidKeywords: []
+  m_InvalidKeywords:
+  - GPU Instancing
   m_LightmapFlags: 4
-  m_EnableInstancingVariants: 0
+  m_EnableInstancingVariants: 1
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
   stringTagMap: {}
@@ -52,6 +53,7 @@ Material:
     - _NoiseOffset: 60
     - _SecondTexDistance: 0
     - _SrcBlend: 1
+    - _UseGPUInstancing: 1
     m_Colors:
     - _Color: {r: 2.745098, g: 0.8156863, b: 2.9960785, a: 1}
     - _ColorSecond: {r: 0.18761113, g: 0, b: 0.5849056, a: 1}
