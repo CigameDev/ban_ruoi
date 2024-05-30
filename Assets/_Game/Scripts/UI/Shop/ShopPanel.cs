@@ -5,7 +5,6 @@ using UnityEngine;
 
 namespace SpaceShip.UI
 {
-	
 	public class ShopPanel : BaseBox<ShopGroup,ShopGroupData>
 	{
 
@@ -19,7 +18,6 @@ namespace SpaceShip.UI
 		{
 			var i = (ShopGroup)item;
 			var index =  i.Index;
-
 		}
 	}
 	

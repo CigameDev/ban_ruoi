@@ -33,6 +33,18 @@ namespace SpaceShip.UI
 	[System.Serializable]
 	public class ShopGroupData
 	{
+		public List<ChapterPackConfig> chapterPackConfigs;
+	}
+
+	[System.Serializable]
+	public class ChapterPackConfig
+	{
+		public int gold;
+		public int gem;
+		public int epicKeyCard;
+		public int randomMode;
+		public float priceReal;
+		public float priceSale;
 		
 	}
 }
