@@ -263,6 +263,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6da43522623d4704e979466dc7650b65, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  Target: {fileID: 0}
   Feedbacks: []
   InitializationMode: 2
   SafeMode: 3
@@ -310,6 +311,7 @@ MonoBehaviour:
   CooldownDuration: 0
   InitialDelay: 0
   CanPlay: 1
+  CanPlayWhenDisabled: 0
   CanPlayWhileAlreadyPlaying: 1
   ChanceToPlay: 100
   FeedbacksIntensity: 1
@@ -619,6 +621,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6da43522623d4704e979466dc7650b65, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  Target: {fileID: 0}
   Feedbacks: []
   InitializationMode: 2
   SafeMode: 3
@@ -666,6 +669,7 @@ MonoBehaviour:
   CooldownDuration: 0
   InitialDelay: 0
   CanPlay: 1
+  CanPlayWhenDisabled: 0
   CanPlayWhileAlreadyPlaying: 1
   ChanceToPlay: 100
   FeedbacksIntensity: 1
@@ -772,16 +776,17 @@ MonoBehaviour:
         RemapRangeFalloff: {x: 0, y: 1}
         Owner: {fileID: 8995796162914755177}
         DebugActive: 0
-        prefab: {fileID: 2988501266280973584, guid: 53fb5c5e1385f66489e8ba389fa2b0a6, type: 3}
+        prefab: {fileID: 6601295450674422704, guid: 05193e77978c79d4fa3c61cca73c18d8, type: 3}
         parent: {fileID: 0}
         isLocal: 0
+        refSizeColliderTargetRatio: 2
         refScale: {fileID: 0}
         refRotation: {fileID: 0}
         inheritBullet: {fileID: 0}
         autoPool: 1
         poolSize: 5
         autoDestroy: 1
-        destroyDelay: 0.5
+        destroyDelay: 1
 --- !u!1 &7551703148247239346
 GameObject:
   m_ObjectHideFlags: 0
@@ -881,10 +886,11 @@ MonoBehaviour:
   frameDamageWhenEnable: 1
   recycleFrameDamageDone: 0
   damageOnExit: 0
+  nonDamageImpact: 0
+  colliderDamage: {fileID: 0}
   cannotBeDestroy: 0
   damageCtrl:
     rid: -2
-  colliderDamage: {fileID: 0}
   trail: {fileID: 0}
   trails: []
   bulletMoveCtrl:
@@ -924,7 +930,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4433995172242297481, guid: 5c9df9a59076a2340873fe06236925bd, type: 3}
       propertyPath: m_SortingLayer
-      value: -1
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 4433995172242297481, guid: 5c9df9a59076a2340873fe06236925bd, type: 3}
       propertyPath: m_SortingLayerID
