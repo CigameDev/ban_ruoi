@@ -482,6 +482,7 @@ GameObject:
   - component: {fileID: 709483999123562645}
   - component: {fileID: 346775595542692844}
   - component: {fileID: 5814904305943442403}
+  - component: {fileID: 6627681601360365022}
   m_Layer: 5
   m_Name: Halo
   m_TagString: Untagged
@@ -547,6 +548,68 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &6627681601360365022
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2427748469014154007}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0fdc95d9dfe9cf54398eecb6868b0335, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _updateMode: 0
+  _id: 
+  _foldoutControl: 1
+  _foldoutEvents: 0
+  _duration: 10
+  timeMode: 0
+  wrapMode: 1
+  arrivedAction: 0
+  sampleOnAwake: 1
+  runOnEnable: 1
+  _onForwardArrived:
+    m_PersistentCalls:
+      m_Calls: []
+  _onBackArrived:
+    m_PersistentCalls:
+      m_Calls: []
+  _animations:
+  - rid: 627489792993263631
+  references:
+    version: 2
+    RefIds:
+    - rid: 627489792993263631
+      type: {class: TweenTransformEulerAngles, ns: UnityExtensions.Tween, asm: Assembly-CSharp}
+      data:
+        enabled: 1
+        _minNormalizedTime: 0
+        _maxNormalizedTime: 1
+        _holdBeforeStart: 1
+        _holdAfterEnd: 1
+        _interpolator:
+          type: 0
+          strength: 0
+          customCurve:
+            serializedVersion: 2
+            m_Curve: []
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+        _foldout: 1
+        _comment: 
+        runtimeFrom: 0
+        from: {x: -0, y: 0, z: 0}
+        to: {x: -0, y: 0, z: -359}
+        relative: 0
+        target: {fileID: 709483999123562645}
+        toggle:
+          x: 0
+          y: 0
+          z: 1
+        space: 1
 --- !u!1 &2696299905914294963
 GameObject:
   m_ObjectHideFlags: 0
@@ -851,6 +914,7 @@ GameObject:
   - component: {fileID: 6501490125434799032}
   - component: {fileID: 6690754132412700004}
   - component: {fileID: 4050320964443400264}
+  - component: {fileID: 4688226472055667721}
   m_Layer: 5
   m_Name: Halo
   m_TagString: Untagged
@@ -916,6 +980,68 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &4688226472055667721
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3994365907357427599}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0fdc95d9dfe9cf54398eecb6868b0335, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _updateMode: 0
+  _id: 
+  _foldoutControl: 1
+  _foldoutEvents: 0
+  _duration: 10
+  timeMode: 0
+  wrapMode: 1
+  arrivedAction: 0
+  sampleOnAwake: 1
+  runOnEnable: 1
+  _onForwardArrived:
+    m_PersistentCalls:
+      m_Calls: []
+  _onBackArrived:
+    m_PersistentCalls:
+      m_Calls: []
+  _animations:
+  - rid: 627489792993263631
+  references:
+    version: 2
+    RefIds:
+    - rid: 627489792993263631
+      type: {class: TweenTransformEulerAngles, ns: UnityExtensions.Tween, asm: Assembly-CSharp}
+      data:
+        enabled: 1
+        _minNormalizedTime: 0
+        _maxNormalizedTime: 1
+        _holdBeforeStart: 1
+        _holdAfterEnd: 1
+        _interpolator:
+          type: 0
+          strength: 0
+          customCurve:
+            serializedVersion: 2
+            m_Curve: []
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+        _foldout: 1
+        _comment: 
+        runtimeFrom: 0
+        from: {x: -0, y: 0, z: 0}
+        to: {x: -0, y: 0, z: -359}
+        relative: 0
+        target: {fileID: 6501490125434799032}
+        toggle:
+          x: 0
+          y: 0
+          z: 1
+        space: 1
 --- !u!1 &4085907638975246612
 GameObject:
   m_ObjectHideFlags: 0

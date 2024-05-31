@@ -8,8 +8,12 @@ namespace SpaceShip.UI
 
 	public class ShopGroup : BaseItem<ShopGroupData>
 	{
-		// Start is called before the first frame update
-		void Start()
+        // Start is called before the first frame update
+        private void OnEnable()
+        {
+            
+        }
+        void Start()
 		{
 
 		}
@@ -25,26 +29,63 @@ namespace SpaceShip.UI
             base.setData(data);
 
 			//show ui by data
+			Debug.Log("Show");
         }
-
-
     }
 
-	[System.Serializable]
+    [System.Serializable]
+    public class ShopData
+    {
+        public List<ShopGroupData> shopDatas;
+    }
+
+    [System.Serializable]
 	public class ShopGroupData
 	{
-		public List<ChapterPackConfig> chapterPackConfigs;
+		public int id;
+		public string title;
+		public List<PackInfos> packInfos;
 	}
 
-	[System.Serializable]
-	public class ChapterPackConfig
+
+    [System.Serializable]
+    public enum RewardType
 	{
-		public int gold;
-		public int gem;
-		public int epicKeyCard;
-		public int randomMode;
-		public float priceReal;
-		public float priceSale;
-		
+		Free,
+		Ads,
+		Gold,
+		Gem,
+		Money
 	}
+
+    [System.Serializable]
+    public enum Reward
+	{
+		Gold,
+		Gem,
+		EpicKeyCard,
+		RandomMode
+	}
+
+    [System.Serializable]
+	public class RewardDetail
+	{
+		public Reward reward;
+		public int amount;
+	}
+    [System.Serializable]
+	public class PackInfos
+	{
+		public RewardType rewardType;
+		public List<RewardDetail> rewardDetails;
+		public string description;
+		public float costReal;
+		public float costSale;
+		public float discount;//giam gia (0,1)
+
+        public float GetDiscountedCost()
+        {
+            return (costSale * (1 - discount));
+        }
+    }
 }

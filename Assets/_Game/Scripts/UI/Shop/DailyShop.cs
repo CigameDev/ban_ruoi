@@ -6,7 +6,7 @@ using UnityEngine;
 namespace SpaceShip.UI
 {
 	
-	public class DailyShop : MonoBehaviour
+	public class DailyShop : ShopGroup
 	{
         [SerializeField] TextMeshProUGUI coolDownTime;
 
@@ -32,6 +32,11 @@ namespace SpaceShip.UI
         {
 
         }    
+    }
+
+    public class DailyShopData : ShopGroupData
+    {
+
     }
 	
 }
