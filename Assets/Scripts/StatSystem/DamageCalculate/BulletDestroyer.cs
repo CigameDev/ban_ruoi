@@ -63,12 +63,15 @@ public class BulletDestroyer : MonoBehaviour
                 if (bullet != null && bullet.IsCanDestroyByEffect())
                 {
                     var pos = bullet.transform.position;
-                    if (bullet.IsCanDestroyByEffect() && bullet.DeductLife(bulletDamage))
+                    if (bullet.IsCanDestroyByEffect())
                     {
                         if (fbDestroyBullet)
                         {
+                            fbDestroyBullet.Target = bullet.gameObject;
                             fbDestroyBullet.PlayFeedbacks(pos);
                         }
+
+                        bullet.DeductLife(bulletDamage);
                     }
                 }
             }

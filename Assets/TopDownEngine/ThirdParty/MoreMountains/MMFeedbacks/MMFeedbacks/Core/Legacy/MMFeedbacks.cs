@@ -22,6 +22,7 @@ namespace MoreMountains.Feedbacks
 	[AddComponentMenu("More Mountains/Feedbacks/MMFeedbacks")]
 	public class MMFeedbacks : MonoBehaviour
 	{
+		[HideInInspector] public GameObject Target;
 		/// the possible directions MMFeedbacks can be played
 		public enum Directions { TopToBottom, BottomToTop }
 		/// the possible SafeModes (will perform checks to make sure no serialization error has damaged them)
