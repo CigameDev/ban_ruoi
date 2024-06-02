@@ -42,6 +42,7 @@ namespace SpaceShip.Core
                     switch (targetParam)
                     {
                         case ShotCtrlParam.DelayShot:
+                            
                             if (applyShotCtrlDelayAllShot)
                             {
                                 originValue = shot._AfterDelay;
@@ -49,7 +50,10 @@ namespace SpaceShip.Core
                             }
                             else if (countShot == 1)
                             {
-                                var lastShot = shotCtrl._ShotList.LastOrDefault(x =>
+                                originValue = shotCtrl.expectCooldown;
+                                shotCtrl.expectCooldown = valueModified.GetValue(originValue);
+                                saveShot = shot._ShotObj;
+                                /*var lastShot = shotCtrl._ShotList.LastOrDefault(x =>
                                     x.isEnable || x.contributeTimeShot || x.contributeTimeTotal);
                                 if (lastShot != null)
                                 {
@@ -66,7 +70,7 @@ namespace SpaceShip.Core
                                 else
                                 {
                                     Debug.LogError($"Not found shot valid {LogicUtils.GetGameObjectPath(shotCtrl.gameObject)}");
-                                }
+                                }*/
                             }
                             else
                             {
@@ -124,12 +128,19 @@ namespace SpaceShip.Core
                         switch (targetParam)
                         {
                             case ShotCtrlParam.DelayShot:
-                                shot._AfterDelay = _originValue[indexShot];
-                                if (shot._AfterDelay == 0)
+                                if (applyShotCtrlDelayAllShot)
                                 {
-                                    Debug.LogError($"Change delay {LogicUtils.GetGameObjectPath(shotCtrl.gameObject)} {shot._AfterDelay} to {_originValue[indexShot]}");
-                                    Debug.Break();
+                                    shot._AfterDelay = _originValue[indexShot];
                                 }
+                                else
+                                {
+                                    shotCtrl.expectCooldown = _originValue[indexShot];
+                                }
+                                // if (shot._AfterDelay == 0)
+                                // {
+                                //     Debug.LogError($"Change delay {LogicUtils.GetGameObjectPath(shotCtrl.gameObject)} {shot._AfterDelay} to {_originValue[indexShot]}");
+                                //     Debug.Break();
+                                // }
                                 break;
                             case ShotCtrlParam.ConditionRate:
                                 if (shot._ShotObj is ConditionShooter conditionShooter)

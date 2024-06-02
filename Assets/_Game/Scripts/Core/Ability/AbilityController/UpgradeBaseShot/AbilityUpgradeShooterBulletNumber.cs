@@ -43,6 +43,7 @@ namespace SpaceShip.Core
                     _originAmount.Add( cbnShot.GetCurrentBulletNum());
                     _baseShots.Add(shot);
                     cbnShot.UpdateBulletNum((int)valueModified.GetValue(cbnShot.GetCurrentBulletNum()));
+                    Debug.Log($"Upgrade bullet num {_originAmount[^1]} => {cbnShot.GetCurrentBulletNum()}");
                 }
             }
         }

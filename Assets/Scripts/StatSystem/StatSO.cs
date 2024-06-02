@@ -9,4 +9,6 @@ public class StatSO : ScriptableObject
     public SerializableIAlignmentProvider alignment;
     public List<SingleStatData> listStats;
     public List<ScriptableBuff> listBuffs;
+
+    public List<StatModifier> statModifiers = new List<StatModifier>();
 }

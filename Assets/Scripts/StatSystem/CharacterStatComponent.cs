@@ -1,6 +1,7 @@
 using MEC;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Events;
@@ -60,7 +61,7 @@ public class CharacterStatComponent : MonoBehaviour
         }
     }
 
-    public void CharacterStatInit()
+    public virtual void CharacterStatInit()
     {
         if (statSettings == null)
         {
@@ -72,6 +73,10 @@ public class CharacterStatComponent : MonoBehaviour
         {
             stats[(int)stat.statType] = new CharacterStat();
             stats[(int)stat.statType].baseValue = stat.baseValue;
+            stats[(int)stat.statType]
+                .AddModifiers(
+                    statSettings.statModifiers.Where(x =>
+                        x.statType == stat.statType)); //read mod default from so settings
         }
 
         listApplyBuffs.Clear();

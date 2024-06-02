@@ -34,22 +34,33 @@ namespace SpaceShip.Core
         private void Awake()
         {
             RegisterOwnerAgent();
+            if (statSettings != null && statSettings.statModifiers != null)
+            {
+                foreach (var mod in statSettings.statModifiers)
+                {
+                    AddStatModRuntime(mod.Clone());
+                }
+            }
+
             foreach (var mod in statModifiers)
             {
                 AddStatModRuntime(mod);
             }
         }
 
-        #if UNITY_EDITOR
+
+#if UNITY_EDITOR
         private void OnValidate()
         {
-            if (GetComponents<IDamager>().Length==0)
+            if (GetComponents<IDamager>().Length == 0)
             {
-                Debug.LogError($"GameObject [{LogicUtils.GetGameObjectPath(gameObject)}] Component type [IDamager] Is Required",gameObject);
+                Debug.LogError(
+                    $"GameObject [{LogicUtils.GetGameObjectPath(gameObject)}] Component type [IDamager] Is Required",
+                    gameObject);
                 // EditorUtility.DisplayDialog("Component Required",$"GameObject [{LogicUtils.GetGameObjectPath(gameObject)}] Component type [IDamager] Is Required","OK");
             }
         }
-        #endif
+#endif
 
         protected override void OnEnable()
         {
@@ -192,7 +203,6 @@ namespace SpaceShip.Core
         }
 
 
-
         public void RaiseEndLife()
         {
             OnEndLife?.Invoke();
@@ -209,6 +219,7 @@ namespace SpaceShip.Core
             {
                 return _parentCharacterStatComponent.GetID();
             }
+
             return base.GetID();
         }
     }
