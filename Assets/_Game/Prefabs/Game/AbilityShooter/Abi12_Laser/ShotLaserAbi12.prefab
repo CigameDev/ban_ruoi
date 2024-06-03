@@ -53,6 +53,13 @@ MonoBehaviour:
     rid: -2
   statSpeedDepend: 36
   statAffectAtEnd: 0
+  OnStartShotShooter:
+    m_PersistentCalls:
+      m_Calls: []
+  OnStartShotSession:
+    m_PersistentCalls:
+      m_Calls: []
+  expectCooldown: 4
   _AxisMove: 0
   _StartOnAwake: 0
   _StartOnAwakeDelay: 2.5
@@ -63,12 +70,10 @@ MonoBehaviour:
     _AfterDelay: 1
     isEnable: 1
     contributeTimeShot: 0
-    contributeTimeTotal: 0
   - _ShotObj: {fileID: 1597054111542804121}
     _AfterDelay: 3
     isEnable: 0
     contributeTimeShot: 0
-    contributeTimeTotal: 1
   weight: 0
   phase: 0
   atkParternId: 0
@@ -600,6 +605,7 @@ MonoBehaviour:
   bulletBehavior:
     rid: -2
   lstBulletBehavior: []
+  fbShotBullet: {fileID: 0}
   references:
     version: 2
     RefIds:
@@ -640,6 +646,11 @@ MonoBehaviour:
           lstRotation: []
         random: 0
         coroutineSpawn: 0
+        follow: 0
+        delayFollow: 0
+        speedFollow: 0
+        rotateFollow: 0
+        accelSpeed: 0
 --- !u!4 &8462494539623145088 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 418627565542902380, guid: a0fdbce59eec4a340acffb694bc59351, type: 3}
@@ -798,6 +809,7 @@ MonoBehaviour:
   bulletBehavior:
     rid: -2
   lstBulletBehavior: []
+  fbShotBullet: {fileID: 0}
   references:
     version: 2
     RefIds:
@@ -838,6 +850,11 @@ MonoBehaviour:
           lstRotation: []
         random: 0
         coroutineSpawn: 0
+        follow: 0
+        delayFollow: 0
+        speedFollow: 0
+        rotateFollow: 0
+        accelSpeed: 0
 --- !u!4 &8735470390812916242 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 418627565542902380, guid: a0fdbce59eec4a340acffb694bc59351, type: 3}
