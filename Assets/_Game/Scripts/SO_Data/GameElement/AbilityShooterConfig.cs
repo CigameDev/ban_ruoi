@@ -1,10 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using BehaviorDesigner.Runtime.Tasks.Unity.UnityGameObject;
 using Sirenix.OdinInspector;
+using SpaceShip.BG_Database;
 using SpaceShip.Core;
-using Unity.VisualScripting;
 using UnityEngine;
 
 namespace SpaceShip.SO_Data
@@ -21,6 +20,15 @@ namespace SpaceShip.SO_Data
         public AbilityShooterInitConfig GetAbilityShooterByID(int idAbility)
         {
             return abilityShooterInitConfigs.FirstOrDefault(x => x.idAbility == idAbility);
+        }
+
+        [SerializeReference]
+        public BaseReadDatabase readDatabaseHandle;
+
+        [Button]
+        private void LoadData()
+        {
+            readDatabaseHandle?.LoadData(this);
         }
     }
 

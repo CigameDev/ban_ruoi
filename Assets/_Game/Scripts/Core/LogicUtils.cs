@@ -1,6 +1,8 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace SpaceShip.Core
 {
@@ -114,6 +116,32 @@ namespace SpaceShip.Core
 
 			// Convert the list to an array and return it
 			return matchingChildren.ToArray();
+		}
+		
+		public static ModifiedType GetModType(string config)
+		{
+			switch (config)
+			{
+				default: return ModifiedType.PercentMulti;
+				case "fixed": return ModifiedType.Fixed;
+				case "f": return ModifiedType.Fixed;
+				case "perAdd": return ModifiedType.PercentAdd;
+				case "multi": return ModifiedType.Multi;
+				case "fAdd": return ModifiedType.FlatAdd;
+			}
+		}
+		
+		public static float GetValueByModType(string config, ModifiedType modType)
+		{
+			switch (modType)
+			{
+				default: return Convert.ToSingle(config);
+				case ModifiedType.PercentMulti: return 1f + Convert.ToSingle(config);
+				case ModifiedType.Fixed: return Convert.ToSingle(config);
+				case ModifiedType.PercentAdd: return Convert.ToSingle(config);
+				case ModifiedType.Multi: return Convert.ToSingle(config);
+				case ModifiedType.FlatAdd: return Convert.ToSingle(config);
+			}
 		}
 	}
 	

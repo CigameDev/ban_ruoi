@@ -1,12 +1,14 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using SpaceShip.SO_Data;
 using UnityEngine;
 
 namespace SpaceShip.Core
 {
     [System.Serializable]
-    public class AbilityUpgradeShooterBulletNumber : AbilityUpgradeController<AbilityUpgradeShooterBulletNumber>,IUpgradeSubShooter
+    public class AbilityUpgradeShooterBulletNumber : AbilityUpgradeController<AbilityUpgradeShooterBulletNumber>,IUpgradeSubShooter,IDatabaseUpdate
     {
         public ValueModified valueModified;
         private List<UbhBaseShot> _baseShots = new();
@@ -43,7 +45,6 @@ namespace SpaceShip.Core
                     _originAmount.Add( cbnShot.GetCurrentBulletNum());
                     _baseShots.Add(shot);
                     cbnShot.UpdateBulletNum((int)valueModified.GetValue(cbnShot.GetCurrentBulletNum()));
-                    Debug.Log($"Upgrade bullet num {_originAmount[^1]} => {cbnShot.GetCurrentBulletNum()}");
                 }
             }
         }
@@ -78,5 +79,25 @@ namespace SpaceShip.Core
             clone.valueModified = this.valueModified.Clone();
             return clone;
         }
+
+        
+        #region read database
+
+        public IAbilityUpgradeController BuildUpgradeController(string[] configs)
+        {
+            var newUpgrade = new AbilityUpgradeShooterBulletNumber();
+            newUpgrade.priority = Convert.ToInt32(configs[2]);
+            var modType = configs.Length > 3 ? LogicUtils.GetModType(configs[3]) : ModifiedType.PercentMulti;
+            newUpgrade.valueModified = new ValueModified()
+            {
+                priority = newUpgrade.priority,
+                modifiedType = modType,
+                value = LogicUtils.GetValueByModType(configs[1], modType)
+            };
+            return newUpgrade;
+        }
+
+
+        #endregion
     }
 }

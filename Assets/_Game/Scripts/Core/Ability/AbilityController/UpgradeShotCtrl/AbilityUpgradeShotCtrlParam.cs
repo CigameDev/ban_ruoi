@@ -1,13 +1,15 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Sirenix.OdinInspector;
+using SpaceShip.SO_Data;
 using UnityEngine;
 
 namespace SpaceShip.Core
 {
     [System.Serializable]
-    public class AbilityUpgradeShotCtrlParam : AbilityUpgradeController<AbilityUpgradeShotCtrlParam>
+    public class AbilityUpgradeShotCtrlParam : AbilityUpgradeController<AbilityUpgradeShotCtrlParam>, IDatabaseUpdate
     {
         public ValueModified valueModified;
         public ShotCtrlParam targetParam = ShotCtrlParam.DelayShot;
@@ -22,6 +24,7 @@ namespace SpaceShip.Core
 
         protected override void DoUpgrade()
         {
+            Debug.Log("TTT Upgrade Shot ctrl param");
             _baseShots = new List<UbhBaseShot>();
             _originValue = new List<float>();
             foreach (var shotCtrl in _abilityRuntimeCtrl._shotControllers)
@@ -34,7 +37,7 @@ namespace SpaceShip.Core
                         countShot++;
                         continue;
                     }
-                    
+
                     var saveShot = shot._ShotObj;
 
                     float originValue = 0f;
@@ -42,7 +45,7 @@ namespace SpaceShip.Core
                     switch (targetParam)
                     {
                         case ShotCtrlParam.DelayShot:
-                            
+
                             if (applyShotCtrlDelayAllShot)
                             {
                                 originValue = shot._AfterDelay;
@@ -136,6 +139,7 @@ namespace SpaceShip.Core
                                 {
                                     shotCtrl.expectCooldown = _originValue[indexShot];
                                 }
+
                                 // if (shot._AfterDelay == 0)
                                 // {
                                 //     Debug.LogError($"Change delay {LogicUtils.GetGameObjectPath(shotCtrl.gameObject)} {shot._AfterDelay} to {_originValue[indexShot]}");
@@ -158,7 +162,6 @@ namespace SpaceShip.Core
                             default:
                                 break;
                         }
-
                     }
                     else
                     {
@@ -168,6 +171,7 @@ namespace SpaceShip.Core
                     countShot++;
                 }
             }
+
             _baseShots.Clear();
             _originValue.Clear();
         }
@@ -190,5 +194,24 @@ namespace SpaceShip.Core
             AutoRelease, //should not use
             IsEnable
         }
+
+        #region read database
+
+        public IAbilityUpgradeController BuildUpgradeController(string[] configs)
+        {
+            var newUpgrade = new AbilityUpgradeShotCtrlParam();
+            newUpgrade.targetParam = ShotCtrlParam.DelayShot;
+            newUpgrade.priority = Convert.ToInt32(configs[2]);
+            var modType = configs.Length > 3 ? LogicUtils.GetModType(configs[3]) : ModifiedType.PercentMulti;
+            newUpgrade.valueModified = new ValueModified()
+            {
+                priority = newUpgrade.priority,
+                modifiedType = modType,
+                value = LogicUtils.GetValueByModType(configs[1], modType)
+            };
+            return newUpgrade;
+        }
+
+        #endregion
     }
 }
