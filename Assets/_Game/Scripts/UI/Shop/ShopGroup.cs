@@ -1,4 +1,5 @@
 using EazyEngine.UI;
+using SpaceShip.Core;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -49,7 +50,7 @@ namespace SpaceShip.UI
 
 
     [System.Serializable]
-    public enum RewardType
+    public enum TicketType
 	{
 		Free,
 		Ads,
@@ -76,16 +77,18 @@ namespace SpaceShip.UI
     [System.Serializable]
 	public class PackInfos
 	{
-		public RewardType rewardType;
-		public List<RewardDetail> rewardDetails;
-		public string description;
-		public float costReal;
-		public float costSale;
+		public TicketType ticketType;
+		//public List<RewardDetail> rewardDetails;
+		public List<SimpleReward> rewards;
+		public string packName;
+		public string packDes;
+		public float priceReal;
+		public float priceSale;
 		public float discount;//giam gia (0,1)
 
-        public float GetDiscountedCost()
+        public float GetDiscountedPrice()
         {
-            return (costSale * (1 - discount));
+            return (priceSale * (1 - discount));
         }
     }
 }

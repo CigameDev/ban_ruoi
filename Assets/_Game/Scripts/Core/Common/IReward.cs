@@ -32,4 +32,41 @@ namespace SpaceShip.Core
         public abstract IReward Clone();
         public abstract string GetName();
     }
+
+    [System.Serializable]
+    public class SimpleReward : BaseReward
+    {
+        public Sprite sprite;
+        public int amount;
+        public string name;
+        public override bool ClaimReward()
+        {
+            return true;
+        }
+
+        public override IReward Clone()
+        {
+            return new SimpleReward()
+            {
+                name = name,
+                sprite = sprite,
+                amount = amount,
+            };
+        }
+
+        public override Sprite GetIcon()
+        {
+            return sprite;
+        }
+
+        public override string GetName()
+        {
+            return name;
+        }
+
+        public override string GetText()
+        {
+            return $"{amount}";
+        }
+    }
 }
