@@ -25,21 +25,6 @@ public partial class Bgdb_AbilityUpgrade : BGEntity
 		get => _Bgdb_name[Index];
 		set => _Bgdb_name[Index] = value;
 	}
-	public System.String Bgdb_baseDamage
-	{
-		get => _Bgdb_baseDamage[Index];
-		set => _Bgdb_baseDamage[Index] = value;
-	}
-	public System.String Bgdb_baseCooldown
-	{
-		get => _Bgdb_baseCooldown[Index];
-		set => _Bgdb_baseCooldown[Index] = value;
-	}
-	public System.String Bgdb_baseNumber
-	{
-		get => _Bgdb_baseNumber[Index];
-		set => _Bgdb_baseNumber[Index] = value;
-	}
 	public System.String Bgdb_defaultUpgrade
 	{
 		get => _Bgdb_defaultUpgrade[Index];
@@ -80,14 +65,23 @@ public partial class Bgdb_AbilityUpgrade : BGEntity
 		get => _Bgdb_abiId[Index];
 		set => _Bgdb_abiId[Index] = value;
 	}
+	public System.String Bgdb_baseDamage
+	{
+		get => _Bgdb_baseDamage[Index];
+		set => _Bgdb_baseDamage[Index] = value;
+	}
+	public System.String Bgdb_baseCooldown
+	{
+		get => _Bgdb_baseCooldown[Index];
+		set => _Bgdb_baseCooldown[Index] = value;
+	}
+	public System.String Bgdb_baseNumber
+	{
+		get => _Bgdb_baseNumber[Index];
+		set => _Bgdb_baseNumber[Index] = value;
+	}
 	private static BansheeGz.BGDatabase.BGFieldEntityName _ufle12jhs77_Bgdb_name;
 	public static BansheeGz.BGDatabase.BGFieldEntityName _Bgdb_name => _ufle12jhs77_Bgdb_name ?? (_ufle12jhs77_Bgdb_name = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldEntityName>(MetaDefault, new BGId(5455795189915469249UL, 8060561226362324402UL), () => _ufle12jhs77_Bgdb_name = null));
-	private static BansheeGz.BGDatabase.BGFieldString _ufle12jhs77_Bgdb_baseDamage;
-	public static BansheeGz.BGDatabase.BGFieldString _Bgdb_baseDamage => _ufle12jhs77_Bgdb_baseDamage ?? (_ufle12jhs77_Bgdb_baseDamage = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldString>(MetaDefault, new BGId(5438811152574354251UL, 3678117366669069991UL), () => _ufle12jhs77_Bgdb_baseDamage = null));
-	private static BansheeGz.BGDatabase.BGFieldString _ufle12jhs77_Bgdb_baseCooldown;
-	public static BansheeGz.BGDatabase.BGFieldString _Bgdb_baseCooldown => _ufle12jhs77_Bgdb_baseCooldown ?? (_ufle12jhs77_Bgdb_baseCooldown = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldString>(MetaDefault, new BGId(5464607517620917021UL, 794414333454076558UL), () => _ufle12jhs77_Bgdb_baseCooldown = null));
-	private static BansheeGz.BGDatabase.BGFieldString _ufle12jhs77_Bgdb_baseNumber;
-	public static BansheeGz.BGDatabase.BGFieldString _Bgdb_baseNumber => _ufle12jhs77_Bgdb_baseNumber ?? (_ufle12jhs77_Bgdb_baseNumber = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldString>(MetaDefault, new BGId(5433134244988370526UL, 4041791689712074624UL), () => _ufle12jhs77_Bgdb_baseNumber = null));
 	private static BansheeGz.BGDatabase.BGFieldString _ufle12jhs77_Bgdb_defaultUpgrade;
 	public static BansheeGz.BGDatabase.BGFieldString _Bgdb_defaultUpgrade => _ufle12jhs77_Bgdb_defaultUpgrade ?? (_ufle12jhs77_Bgdb_defaultUpgrade = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldString>(MetaDefault, new BGId(5700921768662730998UL, 6582037610736917436UL), () => _ufle12jhs77_Bgdb_defaultUpgrade = null));
 	private static BansheeGz.BGDatabase.BGFieldString _ufle12jhs77_Bgdb_level2;
@@ -104,6 +98,12 @@ public partial class Bgdb_AbilityUpgrade : BGEntity
 	public static BansheeGz.BGDatabase.BGFieldString _Bgdb_final => _ufle12jhs77_Bgdb_final ?? (_ufle12jhs77_Bgdb_final = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldString>(MetaDefault, new BGId(5714519658969075075UL, 11723005938342455942UL), () => _ufle12jhs77_Bgdb_final = null));
 	private static BansheeGz.BGDatabase.BGFieldString _ufle12jhs77_Bgdb_abiId;
 	public static BansheeGz.BGDatabase.BGFieldString _Bgdb_abiId => _ufle12jhs77_Bgdb_abiId ?? (_ufle12jhs77_Bgdb_abiId = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldString>(MetaDefault, new BGId(5504163129505342438UL, 17868491219187948164UL), () => _ufle12jhs77_Bgdb_abiId = null));
+	private static BansheeGz.BGDatabase.BGFieldString _ufle12jhs77_Bgdb_baseDamage;
+	public static BansheeGz.BGDatabase.BGFieldString _Bgdb_baseDamage => _ufle12jhs77_Bgdb_baseDamage ?? (_ufle12jhs77_Bgdb_baseDamage = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldString>(MetaDefault, new BGId(5692673443572755837UL, 12419590981362877626UL), () => _ufle12jhs77_Bgdb_baseDamage = null));
+	private static BansheeGz.BGDatabase.BGFieldString _ufle12jhs77_Bgdb_baseCooldown;
+	public static BansheeGz.BGDatabase.BGFieldString _Bgdb_baseCooldown => _ufle12jhs77_Bgdb_baseCooldown ?? (_ufle12jhs77_Bgdb_baseCooldown = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldString>(MetaDefault, new BGId(5688357687772142625UL, 12978590084760689820UL), () => _ufle12jhs77_Bgdb_baseCooldown = null));
+	private static BansheeGz.BGDatabase.BGFieldString _ufle12jhs77_Bgdb_baseNumber;
+	public static BansheeGz.BGDatabase.BGFieldString _Bgdb_baseNumber => _ufle12jhs77_Bgdb_baseNumber ?? (_ufle12jhs77_Bgdb_baseNumber = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldString>(MetaDefault, new BGId(5165500361571722258UL, 10952222278127602578UL), () => _ufle12jhs77_Bgdb_baseNumber = null));
 	private static readonly Bgdb_AbilityUpgrade.Factory _factory0_PFS = new Bgdb_AbilityUpgrade.Factory();
 	private Bgdb_AbilityUpgrade() : base(MetaDefault) {}
 	private Bgdb_AbilityUpgrade(BGId id) : base(MetaDefault, id) {}

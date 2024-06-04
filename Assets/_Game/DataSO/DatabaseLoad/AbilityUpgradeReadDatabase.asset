@@ -21,9 +21,9 @@ MonoBehaviour:
     PrefabModificationsReferencedUnityObjects: []
     PrefabModifications: []
     SerializationNodes:
-    - Name: templateUpdates
+    - Name: dictRewrite
       Entry: 7
-      Data: 0|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[SpaceShip.SO_Data.IDatabaseUpdate,
+      Data: 0|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[SpaceShip.BG_Database.IRewriteConfig,
         Assembly-CSharp]], mscorlib
     - Name: comparer
       Entry: 7
@@ -40,10 +40,122 @@ MonoBehaviour:
       Data: 
     - Name: $k
       Entry: 1
+      Data: cdfix
+    - Name: $v
+      Entry: 7
+      Data: 2|SpaceShip.BG_Database.RewriteStringFormat, Assembly-CSharp
+    - Name: templateFormat
+      Entry: 1
+      Data: cd;{1};{2};f
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 1
+      Data: cdmod
+    - Name: $v
+      Entry: 7
+      Data: 3|SpaceShip.BG_Database.RewriteStringFormat, Assembly-CSharp
+    - Name: templateFormat
+      Entry: 1
+      Data: cd;{1};{2};perMulti
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 1
+      Data: number
+    - Name: $v
+      Entry: 7
+      Data: 4|SpaceShip.BG_Database.RewriteStringFormat, Assembly-CSharp
+    - Name: templateFormat
+      Entry: 1
+      Data: num;{1};{2};fAdd
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: configParses
+      Entry: 7
+      Data: 5|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[SpaceShip.SO_Data.IDatabaseUpdate,
+        Assembly-CSharp]], mscorlib
+    - Name: comparer
+      Entry: 9
+      Data: 1
+    - Name: 
+      Entry: 12
+      Data: 3
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 1
+      Data: cd
+    - Name: $v
+      Entry: 7
+      Data: 6|SpaceShip.Core.AbilityUpgradeShotCtrlParam, Assembly-CSharp
+    - Name: priority
+      Entry: 3
+      Data: 0
+    - Name: conditionUpgrade
+      Entry: 6
+      Data: 
+    - Name: valueModified
+      Entry: 6
+      Data: 
+    - Name: targetParam
+      Entry: 3
+      Data: 0
+    - Name: applyShotCtrlDelayAllShot
+      Entry: 5
+      Data: false
+    - Name: lstIndexShotApply
+      Entry: 7
+      Data: 7|System.Collections.Generic.List`1[[System.Int32, mscorlib]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 1
       Data: num
     - Name: $v
       Entry: 7
-      Data: 2|SpaceShip.Core.AbilityUpgradeShooterBulletNumber, Assembly-CSharp
+      Data: 8|SpaceShip.Core.AbilityUpgradeShooterBulletNumber, Assembly-CSharp
     - Name: priority
       Entry: 3
       Data: 0
@@ -67,7 +179,7 @@ MonoBehaviour:
       Data: dmg
     - Name: $v
       Entry: 7
-      Data: 3|SpaceShip.Core.AbilityUpgradeAbilityDamage, Assembly-CSharp
+      Data: 9|SpaceShip.Core.AbilityUpgradeAbilityDamage, Assembly-CSharp
     - Name: priority
       Entry: 3
       Data: 0
@@ -76,48 +188,6 @@ MonoBehaviour:
       Data: 
     - Name: valueModified
       Entry: 6
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 8
-      Data: 
-    - Name: 
-      Entry: 7
-      Data: 
-    - Name: $k
-      Entry: 1
-      Data: cdmod
-    - Name: $v
-      Entry: 7
-      Data: 4|SpaceShip.Core.AbilityUpgradeShotCtrlParam, Assembly-CSharp
-    - Name: priority
-      Entry: 3
-      Data: 0
-    - Name: conditionUpgrade
-      Entry: 6
-      Data: 
-    - Name: valueModified
-      Entry: 6
-      Data: 
-    - Name: targetParam
-      Entry: 3
-      Data: 0
-    - Name: applyShotCtrlDelayAllShot
-      Entry: 5
-      Data: false
-    - Name: lstIndexShotApply
-      Entry: 7
-      Data: 5|System.Collections.Generic.List`1[[System.Int32, mscorlib]], mscorlib
-    - Name: 
-      Entry: 12
-      Data: 0
-    - Name: 
-      Entry: 13
-      Data: 
-    - Name: 
-      Entry: 8
       Data: 
     - Name: 
       Entry: 8

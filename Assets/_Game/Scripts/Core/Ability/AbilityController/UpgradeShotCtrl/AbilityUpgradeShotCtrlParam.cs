@@ -24,7 +24,6 @@ namespace SpaceShip.Core
 
         protected override void DoUpgrade()
         {
-            Debug.Log("TTT Upgrade Shot ctrl param");
             _baseShots = new List<UbhBaseShot>();
             _originValue = new List<float>();
             foreach (var shotCtrl in _abilityRuntimeCtrl._shotControllers)
