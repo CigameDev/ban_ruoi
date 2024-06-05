@@ -185,6 +185,7 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
 
     private IEnumerator InitHealth()
     {
+        if (GameServiceManager.Instance.isResumeGame) yield break;
         yield return new WaitUntil(() => Manager.Instance.saveData != null);
         Manager.Instance.saveData.hp = healthManager.configuration.maxHealth;
         Manager.Instance.playerDataVariable.SaveBattleData(Manager.Instance.saveData);
