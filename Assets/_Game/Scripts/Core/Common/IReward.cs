@@ -41,6 +41,7 @@ namespace SpaceShip.Core
         public string name;
         public override bool ClaimReward()
         {
+            Debug.Log("Nhan " + amount + " name");
             return true;
         }
 
