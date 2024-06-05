@@ -15,6 +15,7 @@ namespace SpaceShip.Core
     public abstract class AbilityUpgradeController<T> : IAbilityUpgradeController
         where T : AbilityUpgradeController<T>, new()
     {
+        public string id;
         protected AbilityShooterRuntimeController _abilityRuntimeCtrl;
         public int priority;
         [SerializeReference]
@@ -60,6 +61,11 @@ namespace SpaceShip.Core
         protected abstract void DoDownGrade();
 
 
+        public string GetIdentity()
+        {
+            return id;
+        }
+
         public virtual IAbilityUpgradeController Clone()
         {
             var controller = new T();
@@ -71,6 +77,7 @@ namespace SpaceShip.Core
 
     public interface IAbilityUpgradeController
     {
+        string GetIdentity();
         IAbilityUpgradeController Clone();
 
         void Init(AbilityShooterRuntimeController abilityShooterRuntimeController);

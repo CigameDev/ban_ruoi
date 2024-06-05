@@ -2,7 +2,9 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Sirenix.OdinInspector;
+#if UNITY_EDITOR
 using SpaceShip.BG_Database;
+#endif
 using SpaceShip.Core;
 using UnityEngine;
 
@@ -21,15 +23,18 @@ namespace SpaceShip.SO_Data
         {
             return abilityShooterInitConfigs.FirstOrDefault(x => x.idAbility == idAbility);
         }
-
+#if UNITY_EDITOR
         [SerializeReference]
         public BaseReadDatabase readDatabaseHandle;
-
+        
         [Button]
         private void LoadData()
         {
             readDatabaseHandle?.LoadData(this);
         }
+        
+#endif
+
     }
 
 

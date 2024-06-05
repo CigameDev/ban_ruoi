@@ -74,7 +74,11 @@ namespace SpaceShip.SO_Data
 
 	public interface IDatabaseUpdate
 	{
-		IAbilityUpgradeController BuildUpgradeController(string[] configs);
+		object BuildUpgradeController(string[] configs);
+		bool IsCanReload();
+		void DoUpdate(string[] infoConfigs);
+
+		void SetCanReload(bool canReload);
 	}
 	
 }

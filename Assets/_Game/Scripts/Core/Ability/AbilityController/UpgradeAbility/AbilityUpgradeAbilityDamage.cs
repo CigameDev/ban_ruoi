@@ -39,7 +39,7 @@ namespace SpaceShip.Core
 
 		#region read database
 
-		public IAbilityUpgradeController BuildUpgradeController(string[] configs)
+		public object BuildUpgradeController(string[] configs)
 		{
 			var newUpgrade = new AbilityUpgradeAbilityDamage();
 			newUpgrade.priority = Convert.ToInt32(configs[2]);
@@ -51,6 +51,21 @@ namespace SpaceShip.Core
 				value = LogicUtils.GetValueByModType(configs[1], modType)
 			};
 			return newUpgrade;
+		}
+
+		public bool IsCanReload()
+		{
+			return true;
+		}
+
+		public void DoUpdate(string[] infoConfigs)
+		{
+			Debug.LogError($"{GetType().Name} not support update upgrade");
+		}
+
+		public void SetCanReload(bool canReload)
+		{
+			//always can reload
 		}
 
 		#endregion

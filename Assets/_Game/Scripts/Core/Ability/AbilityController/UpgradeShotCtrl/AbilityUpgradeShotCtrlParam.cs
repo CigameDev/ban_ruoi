@@ -196,10 +196,19 @@ namespace SpaceShip.Core
 
         #region read database
 
-        public IAbilityUpgradeController BuildUpgradeController(string[] configs)
+        public object BuildUpgradeController(string[] configs)
         {
             var newUpgrade = new AbilityUpgradeShotCtrlParam();
-            newUpgrade.targetParam = ShotCtrlParam.DelayShot;
+            switch (configs[0])
+            {
+                case "rate":
+                    newUpgrade.targetParam = ShotCtrlParam.ConditionRate;
+                    break;
+                default:
+                    newUpgrade.targetParam = ShotCtrlParam.DelayShot;
+                    break;
+            }
+
             newUpgrade.priority = Convert.ToInt32(configs[2]);
             var modType = configs.Length > 3 ? LogicUtils.GetModType(configs[3]) : ModifiedType.PercentMulti;
             newUpgrade.valueModified = new ValueModified()
@@ -209,6 +218,22 @@ namespace SpaceShip.Core
                 value = LogicUtils.GetValueByModType(configs[1], modType)
             };
             return newUpgrade;
+        }
+
+        
+        public void DoUpdate(string[] infoConfigs)
+        {
+            Debug.LogError($"{GetType().Name} not support update upgrade");
+        }
+
+        public void SetCanReload(bool canReload)
+        {
+            //only depend logic
+        }
+
+        public bool IsCanReload()
+        {
+            return targetParam == ShotCtrlParam.DelayShot || targetParam == ShotCtrlParam.ConditionRate;
         }
 
         #endregion

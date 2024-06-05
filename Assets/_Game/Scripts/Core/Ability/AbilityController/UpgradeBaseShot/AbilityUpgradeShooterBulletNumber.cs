@@ -83,7 +83,7 @@ namespace SpaceShip.Core
         
         #region read database
 
-        public IAbilityUpgradeController BuildUpgradeController(string[] configs)
+        public object BuildUpgradeController(string[] configs)
         {
             var newUpgrade = new AbilityUpgradeShooterBulletNumber();
             newUpgrade.priority = Convert.ToInt32(configs[2]);
@@ -97,6 +97,27 @@ namespace SpaceShip.Core
             return newUpgrade;
         }
 
+        public void DoUpdate(string[] configs)
+        {
+            priority =  Convert.ToInt32(configs[2]);
+            var modType = configs.Length > 3 ? LogicUtils.GetModType(configs[3]) : ModifiedType.PercentMulti;
+            valueModified = new ValueModified()
+            {
+                priority = priority,
+                modifiedType = modType,
+                value = LogicUtils.GetValueByModType(configs[1], modType)
+            };
+        }
+
+        public void SetCanReload(bool canReload)
+        {
+            //always reload
+        }
+
+        public bool IsCanReload()
+        {
+            return true;
+        }
 
         #endregion
     }
