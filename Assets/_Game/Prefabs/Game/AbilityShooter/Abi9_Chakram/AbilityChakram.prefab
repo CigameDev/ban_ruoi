@@ -31,7 +31,7 @@ Transform:
   m_Children:
   - {fileID: 6956485254922152567}
   m_Father: {fileID: 3712536677708795548}
-  m_RootOrder: 1
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &6277267917883595520
 MonoBehaviour:
@@ -49,6 +49,13 @@ MonoBehaviour:
     rid: -2
   statSpeedDepend: 36
   statAffectAtEnd: 0
+  OnStartShotShooter:
+    m_PersistentCalls:
+      m_Calls: []
+  OnStartShotSession:
+    m_PersistentCalls:
+      m_Calls: []
+  expectCooldown: 0
   _AxisMove: 0
   _StartOnAwake: 0
   _StartOnAwakeDelay: 0
@@ -59,7 +66,6 @@ MonoBehaviour:
     _AfterDelay: 8
     isEnable: 1
     contributeTimeShot: 0
-    contributeTimeTotal: 0
   weight: 0
   phase: 0
   atkParternId: 0
@@ -250,6 +256,8 @@ MonoBehaviour:
         randomAngle: 1
         randomMinAngle: -70
         randomMaxAngle: 70
+        randomAngleLogic:
+          rid: -2
         _CenterAngle: 180
         evenDistribute: 0
         _BetweenAngle: 10
@@ -265,6 +273,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 841b72de2996c5c40bfb394f3d0e0a98, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  Target: {fileID: 0}
   Feedbacks:
   - {fileID: 1271879423333904484}
   InitializationMode: 2
@@ -313,6 +322,7 @@ MonoBehaviour:
   CooldownDuration: 0
   InitialDelay: 0
   CanPlay: 1
+  CanPlayWhenDisabled: 0
   CanPlayWhileAlreadyPlaying: 1
   ChanceToPlay: 100
   FeedbacksIntensity: 1
@@ -490,7 +500,4 @@ MonoBehaviour:
   id: 1
   alignment:
     unityObjectReference: {fileID: 0}
-  statModifiers:
-  - statType: 10
-    Value: 6
-    Type: 300
+  statModifiers: []

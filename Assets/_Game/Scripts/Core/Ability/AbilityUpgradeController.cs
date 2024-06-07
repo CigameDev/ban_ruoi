@@ -58,6 +58,11 @@ namespace SpaceShip.Core
             this.priority = priority;
         }
 
+        public virtual string GetDescriptionDev()
+        {
+            return GetType().Name;
+        }
+
         protected abstract void DoDownGrade();
 
 
@@ -88,6 +93,7 @@ namespace SpaceShip.Core
         int GetPriority();
 
         void SetPriority(int priority);
+        string GetDescriptionDev();
     }
 
 }

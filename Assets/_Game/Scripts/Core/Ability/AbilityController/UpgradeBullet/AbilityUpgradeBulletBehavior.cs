@@ -107,5 +107,10 @@ namespace SpaceShip.Core
             return dbReload && (bulletBehavior == null ||
                    (bulletBehavior is IDatabaseUpdate databaseUpdate && databaseUpdate.IsCanReload()));
         }
+
+        public override string GetDescriptionDev()
+        {
+            return $"{base.GetDescriptionDev()}/{bulletBehavior?.GetType().Name}";
+        }
     }
 }

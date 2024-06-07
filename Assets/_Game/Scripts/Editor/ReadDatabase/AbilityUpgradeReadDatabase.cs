@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text;
 using System.Text.RegularExpressions;
 using Sirenix.OdinInspector;
 using SpaceShip.Core;
@@ -20,7 +21,6 @@ namespace SpaceShip.BG_Database
     {
         public Dictionary<string, IRewriteConfig> dictRewrite;
         public Dictionary<string, IDatabaseUpdate> configParses;
-
         public override void LoadData(object receiveData)
         {
             if (receiveData is not AbilityShooterConfig abilityShooterConfig) return;
@@ -85,6 +85,9 @@ namespace SpaceShip.BG_Database
                 var final = soUpgradeFinal.upgradeControllers;
                 ClearBeforeLoad(final);
                 AddUpgrades(updateAbiInfo.Bgdb_final, final);
+
+
+                
             }
 
             EditorUtility.SetDirty(abilityShooterConfig);
@@ -101,19 +104,19 @@ namespace SpaceShip.BG_Database
         private string BuildStringConfigBaseDamage(string bgdbBaseDamage)
         {
             if (string.IsNullOrWhiteSpace(bgdbBaseDamage)) return string.Empty;
-            return $"dmg;{bgdbBaseDamage};900;perMulti";
+            return $"dmg;{bgdbBaseDamage};500;perMulti";
         }
 
         private string BuildStringConfigBaseCooldown(string bgdbBaseDamage)
         {
             if (string.IsNullOrWhiteSpace(bgdbBaseDamage)) return string.Empty;
-            return $"cd;{bgdbBaseDamage};900;f";
+            return $"cd;{bgdbBaseDamage};500;f";
         }
 
         private string BuildStringConfigBaseBulletNumber(string bgdbBaseDamage)
         {
             if (string.IsNullOrWhiteSpace(bgdbBaseDamage)) return string.Empty;
-            return $"num;{bgdbBaseDamage};900;f";
+            return $"num;{bgdbBaseDamage};500;f";
         }
 
         private void AddUpgrades(string bgdbBaseDamage, List<IAbilityUpgradeController> defaultUpgrade)
