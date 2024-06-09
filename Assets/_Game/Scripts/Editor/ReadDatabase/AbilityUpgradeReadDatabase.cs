@@ -104,19 +104,19 @@ namespace SpaceShip.BG_Database
         private string BuildStringConfigBaseDamage(string bgdbBaseDamage)
         {
             if (string.IsNullOrWhiteSpace(bgdbBaseDamage)) return string.Empty;
-            return $"dmg;{bgdbBaseDamage};500;perMulti";
+            return $"dmg;{bgdbBaseDamage};0;perMulti";
         }
 
         private string BuildStringConfigBaseCooldown(string bgdbBaseDamage)
         {
             if (string.IsNullOrWhiteSpace(bgdbBaseDamage)) return string.Empty;
-            return $"cd;{bgdbBaseDamage};500;f";
+            return $"cd;{bgdbBaseDamage};400;f";
         }
 
         private string BuildStringConfigBaseBulletNumber(string bgdbBaseDamage)
         {
             if (string.IsNullOrWhiteSpace(bgdbBaseDamage)) return string.Empty;
-            return $"num;{bgdbBaseDamage};500;f";
+            return $"num;{bgdbBaseDamage};300;f";
         }
 
         private void AddUpgrades(string bgdbBaseDamage, List<IAbilityUpgradeController> defaultUpgrade)
@@ -147,7 +147,8 @@ namespace SpaceShip.BG_Database
                 var newUpgrade = parse.BuildUpgradeController(infoConfigs);
                 if (newUpgrade != null && newUpgrade is IAbilityUpgradeController abilityUpgradeController)
                 {
-                    defaultUpgrade.Add(abilityUpgradeController);
+                    (abilityUpgradeController  as IDatabaseUpdate)?.SetCanReload(true);
+                    defaultUpgrade.Add(abilityUpgradeController); 
                 }
             }
             else if (keyUpgrade.IndexOf("u_") == 0) //update exists upgrade

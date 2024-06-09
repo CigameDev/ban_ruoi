@@ -119,6 +119,10 @@ namespace SpaceShip.Core
             return true;
         }
 
+        public override string GetDescriptionDev()
+        {
+            return base.GetDescriptionDev() + $" {valueModified.modifiedType}";
+        }
         #endregion
     }
 }

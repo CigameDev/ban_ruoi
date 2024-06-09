@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using SpaceShip.SO_Data;
 using UnityEngine;
@@ -87,7 +88,8 @@ namespace SpaceShip.Core
         public object BuildUpgradeController(string[] configs)
         {
             if (bulletBehavior == null || bulletBehavior is not IDatabaseUpdate databaseUpdate) return null;
-            var clone = new AbilityUpgradeBulletBehavior();
+            var clone =  (AbilityUpgradeBulletBehavior)(Clone());
+            clone.priority = Convert.ToInt32(configs[2]);
             clone.bulletBehavior = (IBulletBehavior)databaseUpdate.BuildUpgradeController(configs);
             return clone;
         }

@@ -235,6 +235,12 @@ namespace SpaceShip.Core
         {
             return targetParam == ShotCtrlParam.DelayShot || targetParam == ShotCtrlParam.ConditionRate;
         }
+        
+        
+		public override string GetDescriptionDev()
+		{
+			return base.GetDescriptionDev() + $" {valueModified.modifiedType}";
+		}
 
         #endregion
     }

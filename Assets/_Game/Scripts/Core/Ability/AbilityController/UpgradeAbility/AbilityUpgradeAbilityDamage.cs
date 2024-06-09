@@ -68,6 +68,11 @@ namespace SpaceShip.Core
 			//always can reload
 		}
 
+		public override string GetDescriptionDev()
+		{
+			return base.GetDescriptionDev() + $" {valueModified.modifiedType}";
+		}
+
 		#endregion
 	}
 	

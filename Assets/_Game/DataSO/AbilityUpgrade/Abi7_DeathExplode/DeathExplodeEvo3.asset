@@ -15,7 +15,7 @@ MonoBehaviour:
   id: 5
   imageSprite: {fileID: 21300000, guid: 1138dcd2c3dbf7542b348346e4f3f09b, type: 3}
   upgradeControllers:
-  - rid: 6567690334329372679
+  - rid: 3898109789515284692
   abilityName: "L\u1ED7i"
   nameCodeI2: Death explodeEvo3
   description: Bug
@@ -25,19 +25,19 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 6567690334329372679
+    - rid: 3898109789515284692
       type: {class: AbilityUpgradeBulletBehavior, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
-        id: scale
+        id: 
         priority: 0
         conditionUpgrade:
           rid: -2
         bulletBehavior:
-          rid: 6567690334329372680
+          rid: 3898109789515284693
         dbReload: 1
         filterShotCtrlAbility:
           rid: -2
-    - rid: 6567690334329372680
+    - rid: 3898109789515284693
       type: {class: BulletBehaviorSizeBiggerOverTime, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         autoDestroy: 1
@@ -47,7 +47,7 @@ MonoBehaviour:
           modifiedType: 1
         timeApply: 0.02
         options: {x: 1, y: 1, z: 1}
-        maxValue: 2
-        minValue: 0
-        startValue: 2
+        maxValue: 1.5
+        minValue: 1.5
+        startValue: 1.5
         relativeToStartScale: 0

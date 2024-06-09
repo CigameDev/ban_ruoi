@@ -151,6 +151,7 @@ namespace SpaceShip.Core
             }
 
             clone.valueModified.value = LogicUtils.GetValueByModType(configs[1], clone.valueModified.modifiedType);
+            clone.startValue = clone.valueModified.value;
             clone.maxValue = clone.startValue; //force change size immediate
             clone.minValue = clone.startValue; //force change size immediate
             return clone;
