@@ -13,7 +13,7 @@ namespace SpaceShip.Core
     [DisallowMultipleComponent]
     public class CharacterStatComponentAgent : CharacterStatComponent
     {
-        private CharacterStatComponent _parentCharacterStatComponent;
+        public CharacterStatComponent parentCharacterStatComponent;
 
         public List<StatModifier> statModifiers = new List<StatModifier>();
 
@@ -21,7 +21,7 @@ namespace SpaceShip.Core
 
         public override IAlignmentProvider alignmentProvider
         {
-            get { return _parentCharacterStatComponent?.alignmentProvider; }
+            get { return parentCharacterStatComponent?.alignmentProvider; }
         }
 
         // public new IAlignmentProvider alignmentProvider
@@ -33,7 +33,7 @@ namespace SpaceShip.Core
         // }
         private void Awake()
         {
-            RegisterOwnerAgent();
+            // RegisterOwnerAgent();
             if (statSettings != null && statSettings.statModifiers != null)
             {
                 foreach (var mod in statSettings.statModifiers)
@@ -129,11 +129,15 @@ namespace SpaceShip.Core
                 return;
             }
 
-            if (parent != null && parent.gameObject == this.gameObject)
+            if (parentCharacterStatComponent != null && parent == parentCharacterStatComponent)
             {
-                Debug.LogError("Parent CharacterStatComponentAgent should not on same game object");
                 return;
             }
+            // if (parent != null && parent.gameObject == this.gameObject)
+            // {
+            //     Debug.LogError("Parent CharacterStatComponentAgent should not on same game object");
+            //     return;
+            // }
 
             if (parent != null)
             {
@@ -141,7 +145,7 @@ namespace SpaceShip.Core
                 parent.OnStatChanged -= OnParentStatChanged;
             }
 
-            _parentCharacterStatComponent = parent;
+            parentCharacterStatComponent = parent;
             if (parent != null)
             {
                 parent.RegisterOnEndLife(OnParentEndLife);
@@ -161,37 +165,37 @@ namespace SpaceShip.Core
 
         public override void AddBuff(List<StatModifier> statModifiers)
         {
-            _parentCharacterStatComponent.AddBuff(statModifiers);
+            parentCharacterStatComponent.AddBuff(statModifiers);
         }
 
         public override void RemoveBuff(List<StatModifier> statModifiers)
         {
-            _parentCharacterStatComponent.RemoveBuff(statModifiers);
+            parentCharacterStatComponent.RemoveBuff(statModifiers);
         }
 
         public override void RemoveAllBuff(StatType statType = StatType.none)
         {
-            _parentCharacterStatComponent.RemoveAllBuff(statType);
+            parentCharacterStatComponent.RemoveAllBuff(statType);
         }
 
         public override void AddBuff(StatModifier modifier)
         {
-            _parentCharacterStatComponent.AddBuff(modifier);
+            parentCharacterStatComponent.AddBuff(modifier);
         }
 
         public override void RemoveBuff(StatModifier modifier)
         {
-            _parentCharacterStatComponent.RemoveBuff(modifier);
+            parentCharacterStatComponent.RemoveBuff(modifier);
         }
 
         public override void EventTriggered(ActionCanSub actionTrigger)
         {
-            _parentCharacterStatComponent.EventTriggered(actionTrigger);
+            parentCharacterStatComponent.EventTriggered(actionTrigger);
         }
 
         public override float GetStatValue(StatType statType)
         {
-            var value = _parentCharacterStatComponent.GetStatValue(statType);
+            var value = parentCharacterStatComponent?.GetStatValue(statType) ?? 0f;
             if (stats.TryGetValue((int)statType, out var mod))
             {
                 mod.baseValue = value;
@@ -210,14 +214,14 @@ namespace SpaceShip.Core
 
         public override CharacterStatComponent GetRoot()
         {
-            return _parentCharacterStatComponent?.GetRoot() ?? this;
+            return parentCharacterStatComponent?.GetRoot() ?? this;
         }
 
         public override string GetID()
         {
-            if (string.IsNullOrWhiteSpace(id) && _parentCharacterStatComponent != null)
+            if (string.IsNullOrWhiteSpace(id) && parentCharacterStatComponent != null)
             {
-                return _parentCharacterStatComponent.GetID();
+                return parentCharacterStatComponent.GetID();
             }
 
             return base.GetID();
