@@ -31,7 +31,7 @@ Transform:
   m_Children:
   - {fileID: 6956485254922152567}
   m_Father: {fileID: 3712536677708795548}
-  m_RootOrder: 1
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &7198961638906137565
 MonoBehaviour:
@@ -48,6 +48,14 @@ MonoBehaviour:
   findTargetShot:
     rid: -2
   statSpeedDepend: 36
+  statAffectAtEnd: 0
+  OnStartShotShooter:
+    m_PersistentCalls:
+      m_Calls: []
+  OnStartShotSession:
+    m_PersistentCalls:
+      m_Calls: []
+  expectCooldown: 0
   _AxisMove: 0
   _StartOnAwake: 0
   _StartOnAwakeDelay: 0
@@ -58,7 +66,6 @@ MonoBehaviour:
     _AfterDelay: 5
     isEnable: 1
     contributeTimeShot: 0
-    contributeTimeTotal: 0
   weight: 0
   phase: 0
   atkParternId: 0
@@ -309,10 +316,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   statSettings: {fileID: 0}
-  raiseEventEndLife: 1
+  raiseEndLife: 0
+  id: 
   alignment:
     unityObjectReference: {fileID: 0}
-  statModifiers:
-  - statType: 10
-    Value: 6
-    Type: 300
+  statModifiers: []

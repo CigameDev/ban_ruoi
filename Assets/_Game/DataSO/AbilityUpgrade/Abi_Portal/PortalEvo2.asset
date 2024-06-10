@@ -28,11 +28,13 @@ MonoBehaviour:
     - rid: 5327638583620665344
       type: {class: AbilityUpgradeBulletBehavior, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
+        id: number
         priority: 0
         conditionUpgrade:
           rid: -2
         bulletBehavior:
           rid: 5327638583620665345
+        dbReload: 0
         filterShotCtrlAbility:
           rid: -2
     - rid: 5327638583620665345
@@ -41,9 +43,11 @@ MonoBehaviour:
         autoDestroy: 1
         upgradeSubShooter:
           rid: 5327638583620665346
+        dbReload: 0
     - rid: 5327638583620665346
       type: {class: AbilityUpgradeShooterBulletNumber, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
+        id: 
         priority: 0
         conditionUpgrade:
           rid: -2

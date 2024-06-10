@@ -10,6 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 5759189897814971890}
   - component: {fileID: 70629735598376403}
+  - component: {fileID: 412609833910324882}
+  - component: {fileID: 3258261491887180256}
   m_Layer: 0
   m_Name: Thunder_Final_ShotCtrl_Circle_Electric
   m_TagString: PointBullet
@@ -55,6 +57,7 @@ MonoBehaviour:
   OnStartShotSession:
     m_PersistentCalls:
       m_Calls: []
+  expectCooldown: 0
   _AxisMove: 0
   _StartOnAwake: 0
   _StartOnAwakeDelay: 0
@@ -65,7 +68,6 @@ MonoBehaviour:
     _AfterDelay: 6
     isEnable: 1
     contributeTimeShot: 0
-    contributeTimeTotal: 0
   weight: 0
   phase: 0
   atkParternId: 0
@@ -114,6 +116,63 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
+--- !u!114 &412609833910324882
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1698462127343163852}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2180f98c0e1a8ef448aa01225a6ee9e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  statSettings: {fileID: 11400000, guid: 0f0023ddc38654a45bb288f4ceaae179, type: 2}
+  raiseEndLife: 0
+  id: 
+  alignment:
+    unityObjectReference: {fileID: 0}
+  statModifiers: []
+--- !u!114 &3258261491887180256
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1698462127343163852}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59ac11f9120c7e348a2dc2f5018a628f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  abilityStatsConfigs:
+  - rid: 5478218900918501619
+  statsHolderTrans: {fileID: 5759189897814971890}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5478218900918501619
+      type: {class: AbilityStatsConfig, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        statType: 129
+        abiGetValueConfig:
+          rid: 5478218900918501620
+        configAbility:
+          rid: 5478218900918501621
+        abiConfigAction:
+          rid: 5478218900918501622
+    - rid: 5478218900918501620
+      type: {class: AbiGetCustomStats, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        key: utilCooldown
+    - rid: 5478218900918501621
+      type: {class: AbiConfigTargetShotCtrl, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        shotCtrl: {fileID: 70629735598376403}
+    - rid: 5478218900918501622
+      type: {class: AbiConfigSkillCooldown, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data: 
 --- !u!1 &6702899303619652598
 GameObject:
   m_ObjectHideFlags: 0

@@ -15,10 +15,10 @@ MonoBehaviour:
   id: 4
   imageSprite: {fileID: 21300000, guid: cbd7e7a8f52e665479acd57a8324bb42, type: 3}
   upgradeControllers:
-  - rid: 3804253240495439887
-  - rid: 3804253240495439889
   - rid: 220896404117127184
   - rid: 220896605622763549
+  - rid: 3898109789515284719
+  - rid: 3898109789515284720
   abilityName: "Li\xEAn k\xEDch"
   nameCodeI2: BombardEvo2
   description: "B\u1EAFn li\xEAn ti\u1EBFp"
@@ -31,50 +31,55 @@ MonoBehaviour:
     - rid: 220896404117127184
       type: {class: AbilityUpgradeShotBulletModel, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
-        priority: 3
+        id: 
+        priority: 600
         conditionUpgrade:
           rid: -2
         prefabBullet: {fileID: 6750942618939667051, guid: 5ea4aad81a54feb4f8c01241fae314c6, type: 3}
     - rid: 220896605622763549
       type: {class: AbilityUpgradeChangeState, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
+        id: 
         priority: 0
         conditionUpgrade:
           rid: -2
         state: evo2
         stateExit: 
         useTrigger: 0
-    - rid: 3804253240495439887
+    - rid: 3898109789515284719
       type: {class: AbilityUpgradeBulletBehavior, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
-        priority: 1
+        id: 
+        priority: 600
         conditionUpgrade:
           rid: -2
         bulletBehavior:
-          rid: 3804253240495439888
+          rid: 3898109789515284721
+        dbReload: 1
         filterShotCtrlAbility:
           rid: -2
-    - rid: 3804253240495439888
+    - rid: 3898109789515284720
+      type: {class: AbilityUpgradeAbilityDamage, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        id: 
+        priority: 901
+        conditionUpgrade:
+          rid: -2
+        valueModified:
+          priority: 901
+          value: 0.75
+          modifiedType: 1
+    - rid: 3898109789515284721
       type: {class: BulletBehaviorSizeBiggerOverTime, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         autoDestroy: 1
         valueModified:
-          priority: 0
-          value: -1
-          modifiedType: 0
+          priority: 600
+          value: 1.7
+          modifiedType: 1
         timeApply: 0.02
         options: {x: 1, y: 1, z: 1}
-        maxValue: 1
-        minValue: 0.7
-        startValue: 0.7
+        maxValue: 1.7
+        minValue: 1.7
+        startValue: 1.7
         relativeToStartScale: 0
-    - rid: 3804253240495439889
-      type: {class: AbilityUpgradeAbilityDamage, ns: SpaceShip.Core, asm: Assembly-CSharp}
-      data:
-        priority: 0
-        conditionUpgrade:
-          rid: -2
-        valueModified:
-          priority: 2
-          value: 0.75
-          modifiedType: 1

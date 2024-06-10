@@ -1,0 +1,15 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:VisualElement name="background" class="background" />
+    <ui:VisualElement name="banner" class="banner banner--hidden" />
+    <ui:VisualElement name="disclaimer" class="disclaimer disclaimer--hidden">
+        <ui:VisualElement class="disclaimer__icon" />
+        <ui:VisualElement class="disclaimer__panel">
+            <ui:Label text="Important Notice" display-tooltip-when-elided="true" class="disclaimer__title" />
+            <ui:Label text="Our tool includes an automatic detection and reserialization feature when converting fields to/from a bind type to maintain consistent values. Enabling this feature will greatly assist in transitioning to the bind system, practically eliminating the need for manual value input in nearly all serialized fields.&#10;&#10;While we&apos;ve taken great care to ensure its reliability, there is a slight possibility that it could affect your project files.&#10;&#10;For your peace of mind, please remember to &lt;b&gt;back up your project&lt;/b&gt; before using this functionality." display-tooltip-when-elided="true" class="disclaimer__text" />
+            <ui:VisualElement class="disclaimer__buttons">
+                <ui:Button name="enable-btn" text="Enable Feature" display-tooltip-when-elided="true" class="disclaimer__button disclaimer__button--accept" />
+                <ui:Button name="cancel-btn" text="Skip for Now" display-tooltip-when-elided="true" class="disclaimer__button--cancel disclaimer__button" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

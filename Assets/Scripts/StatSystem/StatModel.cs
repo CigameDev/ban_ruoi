@@ -40,6 +40,8 @@ public enum StatType
     bodyScale = 100,
     freezeTime = 101,
     disarmTime = 102,
+    skillCooldown = 129,
+    skillBulletNumber = 130
 }
 
 public enum ActionCanSub

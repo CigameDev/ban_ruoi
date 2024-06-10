@@ -1,0 +1,2148 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>BindingSystem.Runtime</name>
+    </assembly>
+    <members>
+        <member name="T:Postica.BindingSystem.FormatStringConverters">
+            <summary>
+            This class contains all <see cref="T:Postica.BindingSystem.FormatStringConverter`1"/> converters for default types.
+            </summary>
+        </member>
+        <member name="M:Postica.BindingSystem.FormatStringConverters.RegisterDefaultTypes">
+            <summary>
+            Registers all defined converters
+            </summary>
+        </member>
+        <member name="T:Postica.BindingSystem.FormatStringConverter`1">
+            <summary>
+            A converter which transforms a given <typeparamref name="T"/> value into a string using the specified format.
+            </summary>
+            <typeparam name="T">The type of the value to be formatted</typeparam>
+        </member>
+        <member name="P:Postica.BindingSystem.FormatStringConverter`1.Format">
+            <summary>
+            The format to use for this converter.
+            </summary>
+            <remarks>The format should be compatible with <see cref="T:System.IFormattable"/> <typeparamref name="T"/> type</remarks>
+        </member>
+        <member name="P:Postica.BindingSystem.FormatStringConverter`1.Id">
+            <inheritdoc/>
+        </member>
+        <member name="P:Postica.BindingSystem.FormatStringConverter`1.Description">
+            <inheritdoc/>
+        </member>
+        <member name="P:Postica.BindingSystem.FormatStringConverter`1.IsSafe">
+            <inheritdoc/>
+        </member>
+        <member name="M:Postica.BindingSystem.FormatStringConverter`1.Convert(`0)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Postica.BindingSystem.FormatStringConverter`1.Convert(System.Object)">
+            <inheritdoc/>
+        </member>
+        <member name="T:Postica.BindingSystem.FormatStringConverter">
+            <summary>
+            A converter which transforms any given value into a string using the specified format.
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.FormatStringConverter.Format">
+            <summary>
+            The format to use for this converter in case the value is of <see cref="T:System.IFormattable"/> type.
+            </summary>
+            <remarks>The format should be compatible with <see cref="T:System.IFormattable"/> type</remarks>
+        </member>
+        <member name="P:Postica.BindingSystem.FormatStringConverter.Id">
+            <inheritdoc/>
+        </member>
+        <member name="P:Postica.BindingSystem.FormatStringConverter.Description">
+            <inheritdoc/>
+        </member>
+        <member name="P:Postica.BindingSystem.FormatStringConverter.IsSafe">
+            <inheritdoc/>
+        </member>
+        <member name="M:Postica.BindingSystem.FormatStringConverter.Convert(System.Object)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Postica.BindingSystem.FormatStringConverter.Postica#BindingSystem#IConverter{System#Object,System#String}#Convert(System.Object)">
+            <inheritdoc/>
+        </member>
+        <member name="T:Postica.BindingSystem.ListArrayConverters">
+            <summary>
+            This class contains all <see cref="T:Postica.BindingSystem.ListArrayConverter`1"/> converters for default types.
+            </summary>
+        </member>
+        <member name="M:Postica.BindingSystem.ListArrayConverters.RegisterDefaultTypes">
+            <summary>
+            Registers all defined converters
+            </summary>
+        </member>
+        <member name="T:Postica.BindingSystem.ListArrayConverter`1">
+            <summary>
+            A converter which converts from List to Array of type <typeparamref name="T"/> and/or viceversa
+            </summary>
+            <typeparam name="T">The type of the element</typeparam>
+        </member>
+        <member name="P:Postica.BindingSystem.ListArrayConverter`1.Id">
+            <inheritdoc/>
+        </member>
+        <member name="P:Postica.BindingSystem.ListArrayConverter`1.Description">
+            <inheritdoc/>
+        </member>
+        <member name="P:Postica.BindingSystem.ListArrayConverter`1.IsSafe">
+            <inheritdoc/>
+        </member>
+        <member name="M:Postica.BindingSystem.ListArrayConverter`1.Convert(System.Object)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Postica.BindingSystem.ListArrayConverter`1.Convert(`0[])">
+            <inheritdoc/>
+        </member>
+        <member name="M:Postica.BindingSystem.ListArrayConverter`1.Convert(System.Collections.Generic.List{`0})">
+            <inheritdoc/>
+        </member>
+        <member name="T:Postica.BindingSystem.Accessors.BaseAccessorProvider`1">
+            <summary>
+            This class may serve as a starting point to implement custom <see cref="T:Postica.BindingSystem.Accessors.IAccessorProvider"/>s
+            </summary>
+            <typeparam name="T">The type of the object this provider should get the data from</typeparam>
+        </member>
+        <member name="P:Postica.BindingSystem.Accessors.BaseAccessorProvider`1.Id">
+            <summary>
+            The id of the provider, should be unique and is also used when showing the bind menu
+            </summary>
+        </member>
+        <member name="M:Postica.BindingSystem.Accessors.BaseAccessorProvider`1.GetAvailablePaths(`0)">
+            <summary>
+            Returns a list of available <see cref="T:Postica.BindingSystem.Accessors.AccessorPath"/>s for <paramref name="source"/> of type <typeparamref name="T"/>
+            </summary>
+            <remarks>The list will be further filtered by the binding system to find only compatible paths</remarks>
+            <param name="source">The source to get the list from</param>
+            <returns>A list of <see cref="T:Postica.BindingSystem.Accessors.AccessorPath"/></returns>
+        </member>
+        <member name="M:Postica.BindingSystem.Accessors.BaseAccessorProvider`1.GetAccessor(System.String)">
+            <summary>
+            Builds and returns an <see cref="T:Postica.BindingSystem.Accessors.IAccessor"/> to handle the specified <paramref name="path"/>. <br/>
+            The path is usually the one selected by the user in the bind menu.
+            </summary>
+            <param name="path">The path to get the accessor for</param>
+            <returns>The <see cref="T:Postica.BindingSystem.Accessors.IAccessor"/> which handles the path, or null if path is not compatible</returns>
+        </member>
+        <member name="M:Postica.BindingSystem.Accessors.BaseAccessorProvider`1.GetAccessor(System.Type,System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Postica.BindingSystem.Accessors.BaseAccessorProvider`1.GetAvailablePaths(System.Object)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Postica.BindingSystem.Accessors.BaseAccessorProvider`1.TryGetPreciseObject(System.Object,`0@)">
+            <summary>
+            Tries to get the correct source object from the specified source. Useful when the source is part of a bigger object.
+            </summary>
+            <param name="source">The source to get the object from</param>
+            <param name="tSource">The object of type <typeparamref name="T"/> to get</param>
+            <returns>True if the operation succeeded, false otherwise</returns>
+        </member>
+        <member name="M:Postica.BindingSystem.Accessors.BaseAccessorProvider`1.TryConvertIdToPath(System.String,System.String,System.String@)">
+            <inheritdoc/>
+        </member>
+        <member name="T:Postica.BindingSystem.Accessors.ComponentAccessorProvider`1">
+            <summary>
+            This class serves as a starting point to implement custom <see cref="T:Postica.BindingSystem.Accessors.IComponentAccessorProvider"/> classes
+            </summary>
+            <typeparam name="T">The type of the <see cref="T:UnityEngine.Component"/> to handle</typeparam>
+        </member>
+        <member name="M:Postica.BindingSystem.Accessors.ComponentAccessorProvider`1.GetComponent(UnityEngine.GameObject)">
+            <inheritdoc/>
+        </member>
+        <member name="P:Postica.BindingSystem.Accessors.MaterialsAccessorProvider.Id">
+            <inheritdoc/>
+        </member>
+        <member name="M:Postica.BindingSystem.Accessors.MaterialsAccessorProvider.GetAvailablePaths(UnityEngine.Renderer)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Postica.BindingSystem.Accessors.MaterialsAccessorProvider.GetAccessor(System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Postica.BindingSystem.Accessors.MaterialsAccessorProvider.TryConvertIdToPath(System.String,System.String,System.String@)">
+            <inheritdoc/>
+        </member>
+        <member name="T:Postica.BindingSystem.Accessors.AccessorPath">
+            <summary>
+            A more contextual representation of the binding path.
+            </summary>
+        </member>
+        <member name="F:Postica.BindingSystem.Accessors.AccessorPath.ArrayPrefix">
+            <summary>
+            This prefix is used to mark the path which points to an Array element
+            </summary>
+        </member>
+        <member name="F:Postica.BindingSystem.Accessors.AccessorPath.ProviderPrefix">
+            <summary>
+            This prefix is used to mark the path which is handled by a provider
+            </summary>
+        </member>
+        <member name="F:Postica.BindingSystem.Accessors.AccessorPath.Separator">
+            <summary>
+            The separator between logical parts of a binding path
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.Accessors.AccessorPath.Parent">
+            <summary>
+            The parent of this path, the hierarchy allows to have relative paths
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.Accessors.AccessorPath.BindMode">
+            <summary>
+            Whether this path can handle <see cref="F:Postica.BindingSystem.BindMode.Read"/>, <see cref="F:Postica.BindingSystem.BindMode.Write"/> or both
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.Accessors.AccessorPath.Id">
+            <summary>
+            The id of the path. The id is used by bind menu to uniquely identify the path
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.Accessors.AccessorPath.Object">
+            <summary>
+            The value this path originated from, or contains along the path. <br/><i>Used only for preview purposes</i>
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.Accessors.AccessorPath.Type">
+            <summary>
+            The type of the value this path points to.
+            </summary>
+        </member>
+        <member name="M:Postica.BindingSystem.Accessors.AccessorPath.#ctor(Postica.BindingSystem.Accessors.IAccessorProvider,System.String,Postica.BindingSystem.BindMode,System.Type,System.String,System.Boolean,System.String)">
+            <summary>
+            Constructor. Builds the path with specified parameters
+            </summary>
+            <param name="provider">The provider of this path, if any</param>
+            <param name="id">The id of the path</param>
+            <param name="mode">How this path accesses the data</param>
+            <param name="type">The type of the data this path points to</param>
+            <param name="menuPath">[Optional] The path to be shown in the menu. Default is <paramref name="id"/></param>
+            <param name="isSealed">[Optional] When true, further path chains from <paramref name="type"/> are not allowed</param>
+            <param name="description">[Optional] The description to be shown in the menu. Default is empty</param>
+        </member>
+        <member name="M:Postica.BindingSystem.Accessors.AccessorPath.#ctor(Postica.BindingSystem.Accessors.IAccessorProvider,Postica.BindingSystem.Accessors.AccessorPath,System.String,Postica.BindingSystem.BindMode,System.Type,System.Object,System.String,System.Boolean,System.String)">
+            <summary>
+            Constructor. Builds the path with specified parameters
+            </summary>
+            <param name="provider"></param>
+            <param name="parent"></param>
+            <param name="id"></param>
+            <param name="mode"></param>
+            <param name="type"></param>
+            <param name="object"></param>
+            <param name="menuPath"></param>
+            <param name="isSealed"></param>
+            <param name="description"></param>
+            <exception cref="T:System.ArgumentException"></exception>
+        </member>
+        <member name="M:Postica.BindingSystem.Accessors.AccessorPath.TryGetProviderId(System.String,System.String@,System.String@)">
+            <summary>
+            Tries to infer the provider id out of the specified path id
+            </summary>
+            <param name="pathId">The id of the path</param>
+            <param name="providerId">Output var. The provider id part of the path</param>
+            <param name="cleanId">Output var. The rest of the path without provider id</param>
+            <returns>True if the operation succeeded, false otherwise</returns>
+        </member>
+        <member name="T:Postica.BindingSystem.Accessors.IAccessor">
+            <summary>
+            A wrapper to read and/or write values to an object
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.Accessors.IAccessor.ObjectType">
+            <summary>
+            The type of the object to read/write values from/to
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.Accessors.IAccessor.ValueType">
+            <summary>
+            The type of the value to read/write
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.Accessors.IAccessor.CanRead">
+            <summary>
+            Whether this object can read the value or not
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.Accessors.IAccessor.CanWrite">
+            <summary>
+            Whether this object can write the value or not
+            </summary>
+        </member>
+        <member name="M:Postica.BindingSystem.Accessors.IAccessor.GetValue(System.Object)">
+            <summary>
+            Reads the value out of the target. <br/>
+            The <paramref name="target"/> <b>must be compatible</b> with <see cref="P:Postica.BindingSystem.Accessors.IAccessor.ObjectType"/>
+            </summary>
+            <param name="target">The object compatible with <see cref="P:Postica.BindingSystem.Accessors.IAccessor.ObjectType"/></param>
+            <returns>The value (usually of <see cref="P:Postica.BindingSystem.Accessors.IAccessor.ValueType"/>) red from the target</returns>
+        </member>
+        <member name="M:Postica.BindingSystem.Accessors.IAccessor.SetValue(System.Object,System.Object)">
+            <summary>
+            Writes the <paramref name="value"/> to the target. <br/>
+            The <paramref name="target"/> <b>must be compatible</b> with <see cref="P:Postica.BindingSystem.Accessors.IAccessor.ObjectType"/> and 
+            the <paramref name="value"/> <b>must be compatible</b> with <see cref="P:Postica.BindingSystem.Accessors.IAccessor.ValueType"/>
+            </summary>
+            <param name="target">The object compatible with <see cref="P:Postica.BindingSystem.Accessors.IAccessor.ObjectType"/></param>
+            <param name="value">The value to be written, compatible with <see cref="P:Postica.BindingSystem.Accessors.IAccessor.ValueType"/></param>
+        </member>
+        <member name="M:Postica.BindingSystem.Accessors.IAccessor.Duplicate">
+            <summary>
+            Duplicates the accessor
+            </summary>
+            <returns>Completly identical duplicate of the accessor</returns>
+        </member>
+        <member name="M:Postica.BindingSystem.Accessors.IAccessor.MakeConcurrent">
+            <summary>
+            Make this accessor concurrent to be used in multithreaded environment.
+            </summary>
+            <remarks>The concurrent accessor is slower but it avoids race conditions</remarks>
+            <returns>The concurrent version of this accessor</returns>
+        </member>
+        <member name="T:Postica.BindingSystem.Accessors.IConcurrentAccessor">
+            <summary>
+            A concurrent <see cref="T:Postica.BindingSystem.Accessors.IAccessor"/> which is slower than traditional one, but can be used a multithreaded environment.
+            </summary>
+        </member>
+        <member name="M:Postica.BindingSystem.Accessors.IConcurrentAccessor.GetValue(System.Object)">
+            <summary>
+            Reads the value out of the target. <br/>
+            The <paramref name="target"/> must be compatible with <see cref="P:Postica.BindingSystem.Accessors.IAccessor.ObjectType"/>
+            </summary>
+            <param name="target">The object compatible with <see cref="P:Postica.BindingSystem.Accessors.IAccessor.ObjectType"/></param>
+            <returns>The value (usually of <see cref="P:Postica.BindingSystem.Accessors.IAccessor.ValueType"/>) red from the target</returns>
+        </member>
+        <member name="M:Postica.BindingSystem.Accessors.IConcurrentAccessor.SetValue(System.Object,System.Object)">
+            <summary>
+            Writes the <paramref name="value"/> to the target. <br/>
+            The <paramref name="target"/> must be compatible with <see cref="P:Postica.BindingSystem.Accessors.IAccessor.ObjectType"/> and 
+            the <paramref name="value"/> must be compatible with <see cref="P:Postica.BindingSystem.Accessors.IAccessor.ValueType"/>
+            </summary>
+            <param name="target">The object compatible with <see cref="P:Postica.BindingSystem.Accessors.IAccessor.ObjectType"/></param>
+            <param name="value">The value to be written, compatible with <see cref="P:Postica.BindingSystem.Accessors.IAccessor.ValueType"/></param>
+        </member>
+        <member name="T:Postica.BindingSystem.Accessors.IAccessor`1">
+            <summary>
+            A partially specialized <see cref="T:Postica.BindingSystem.Accessors.IAccessor"/>.
+            </summary>
+            <remarks>Please note that <b>this accessor does not inherit</b> from <see cref="T:Postica.BindingSystem.Accessors.IAccessor"/>. 
+            This is because of optimization reasons.</remarks>
+            <typeparam name="T">Type of the value this accessor reads/writes</typeparam>
+        </member>
+        <member name="M:Postica.BindingSystem.Accessors.IAccessor`1.GetValue(System.Object)">
+            <summary>
+            Reads the value out of the target. <br/>
+            The <paramref name="target"/> must be compatible with <see cref="P:Postica.BindingSystem.Accessors.IAccessor.ObjectType"/>
+            </summary>
+            <param name="target">The object compatible with <see cref="P:Postica.BindingSystem.Accessors.IAccessor.ObjectType"/></param>
+            <returns>The value of type <typeparamref name="T"/> red from the target</returns>
+        </member>
+        <member name="M:Postica.BindingSystem.Accessors.IAccessor`1.SetValue(System.Object,`0@)">
+            <summary>
+            Writes the <paramref name="value"/> to the target. <br/>
+            The <paramref name="target"/> must be compatible with <see cref="!:ObjectType"/> and 
+            the <paramref name="value"/> must be compatible with <see cref="T:System.ValueTuple"/>
+            </summary>
+            <param name="target">The object compatible with <see cref="!:ObjectType"/></param>
+            <param name="value">The value to be written, compatible with <see cref="P:Postica.BindingSystem.Accessors.IAccessor.ValueType"/></param>
+        </member>
+        <member name="M:Postica.BindingSystem.Accessors.IAccessor`1.MakeConcurrent">
+            <summary>
+            Make this accessor concurrent to be used in multithreaded environment.
+            </summary>
+            <remarks>The concurrent accessor is slower but it avoids race conditions</remarks>
+            <returns>The concurrent version of this accessor</returns>
+        </member>
+        <member name="T:Postica.BindingSystem.Accessors.IParametricAccessor">
+            <summary>
+            An <see cref="T:Postica.BindingSystem.Accessors.IAccessor"/> which stores paramter values.
+            </summary>
+            <remarks>Please note that <b>this accessor does not inherit</b> from <see cref="T:Postica.BindingSystem.Accessors.IAccessor"/>. 
+            This is because of optimization reasons.</remarks>
+        </member>
+        <member name="P:Postica.BindingSystem.Accessors.IParametricAccessor.MainParamIndex">
+            <summary>
+            Which parameter is considererd the main one in <see cref="P:Postica.BindingSystem.Accessors.IParametricAccessor.Parameters"/>. <br/>
+            The main parameter will serve as the value write.
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.Accessors.IParametricAccessor.Parameters">
+            <summary>
+            The parameters values
+            </summary>
+        </member>
+        <member name="T:Postica.BindingSystem.Accessors.IConcurrentAccessor`1">
+            <summary>
+            A concurrent <see cref="T:Postica.BindingSystem.Accessors.IAccessor`1"/> which is slower than traditional one, but can be used a multithreaded environment.
+            </summary>
+        </member>
+        <member name="M:Postica.BindingSystem.Accessors.IConcurrentAccessor`1.GetValue(System.Object)">
+            <summary>
+            Reads the value out of the target. <br/>
+            The <paramref name="target"/> must be compatible with <see cref="P:Postica.BindingSystem.Accessors.IAccessor.ObjectType"/>
+            </summary>
+            <param name="target">The object compatible with <see cref="P:Postica.BindingSystem.Accessors.IAccessor.ObjectType"/></param>
+            <returns>The value of type <typeparamref name="T"/> red from the target</returns>
+        </member>
+        <member name="M:Postica.BindingSystem.Accessors.IConcurrentAccessor`1.SetValue(System.Object,`0@)">
+            <summary>
+            Writes the <paramref name="value"/> to the target. <br/>
+            The <paramref name="target"/> must be compatible with <see cref="!:ObjectType"/> and 
+            the <paramref name="value"/> must be compatible with <see cref="T:System.ValueTuple"/>
+            </summary>
+            <param name="target">The object compatible with <see cref="!:ObjectType"/></param>
+            <param name="value">The value to be written, compatible with <see cref="P:Postica.BindingSystem.Accessors.IAccessor.ValueType"/></param>
+        </member>
+        <member name="T:Postica.BindingSystem.Accessors.IAccessor`2">
+            <summary>
+            A fully specialized <see cref="T:Postica.BindingSystem.Accessors.IAccessor"/>
+            </summary>
+            <remarks>Please note that <b>this accessor does not inherit</b> from <see cref="T:Postica.BindingSystem.Accessors.IAccessor"/>. 
+            This is because of optimization reasons.</remarks>
+            <typeparam name="S">The type of the object to read/write values from/to</typeparam>
+            <typeparam name="T">The type of data to read/write</typeparam>
+        </member>
+        <member name="M:Postica.BindingSystem.Accessors.IAccessor`2.GetValue(`0)">
+            <summary>
+            Reads the value from the target.
+            </summary>
+            <param name="target">The target to read the data from</param>
+            <returns>The value of type <typeparamref name="T"/></returns>
+        </member>
+        <member name="M:Postica.BindingSystem.Accessors.IAccessor`2.SetValue(`0,`1@)">
+            <summary>
+            Writes the value to the target.
+            </summary>
+            <param name="target">The target to write the data to</param>
+            <param name="value">The value to write</param>
+        </member>
+        <member name="M:Postica.BindingSystem.Accessors.IAccessor`2.MakeConcurrent">
+            <summary>
+            Make this accessor concurrent to be used in multithreaded environment.
+            </summary>
+            <remarks>The concurrent accessor is slower but it avoids race conditions</remarks>
+            <returns>The concurrent version of this accessor</returns>
+        </member>
+        <member name="T:Postica.BindingSystem.Accessors.IConcurrentAccessor`2">
+            <summary>
+            A concurrent <see cref="T:Postica.BindingSystem.Accessors.IAccessor`2"/> which is slower than traditional one, but can be used a multithreaded environment.
+            </summary>
+        </member>
+        <member name="M:Postica.BindingSystem.Accessors.IConcurrentAccessor`2.GetValue(`0)">
+            <summary>
+            Reads the value from the target.
+            </summary>
+            <param name="target">The target to read the data from</param>
+            <returns>The value of type <typeparamref name="T"/></returns>
+        </member>
+        <member name="M:Postica.BindingSystem.Accessors.IConcurrentAccessor`2.SetValue(`0,`1@)">
+            <summary>
+            Writes the value to the target.
+            </summary>
+            <param name="target">The target to write the data to</param>
+            <param name="value">The value to write</param>
+        </member>
+        <member name="T:Postica.BindingSystem.Accessors.IBoundAccessor`1">
+            <summary>
+            An accessor which is bound to a certain target. <br/>
+            This accessor is crucial for chained accessors.
+            </summary>
+            <typeparam name="T">The type of date to read/write</typeparam>
+        </member>
+        <member name="M:Postica.BindingSystem.Accessors.IBoundAccessor`1.GetValue">
+            <summary>
+            Get the value from the bound target
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Postica.BindingSystem.Accessors.IBoundAccessor`1.GetValueToSet">
+            <summary>
+            A version of GetValue which optimizes the accessors chain
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Postica.BindingSystem.Accessors.IBoundAccessor`1.SetValue(`0@)">
+            <summary>
+            Writes the value to the bound object
+            </summary>
+            <param name="value"></param>
+        </member>
+        <member name="T:Postica.BindingSystem.Accessors.IAccessorNode">
+            <summary>
+            An <see cref="T:Postica.BindingSystem.Accessors.IAccessor"/> node in a chain of accessors.
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.Accessors.IAccessorNode.Parent">
+            <summary>
+            The parent of this node
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.Accessors.IAccessorNode.Child">
+            <summary>
+            The child of this node
+            </summary>
+        </member>
+        <member name="T:Postica.BindingSystem.Accessors.IAccessorProvider">
+            <summary>
+            A provider is crucial when extending the binding system functionality. 
+            It allows to have a custom collection of <see cref="T:Postica.BindingSystem.Accessors.IAccessor"/>s.
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.Accessors.IAccessorProvider.Id">
+            <summary>
+            The unique id of this provider. A non-unique Id will fail the registration.
+            </summary>
+        </member>
+        <member name="M:Postica.BindingSystem.Accessors.IAccessorProvider.TryConvertIdToPath(System.String,System.String,System.String@)">
+            <summary>
+            Tries to get the path out of an Id, which typically is the full path from bind menu
+            </summary>
+            <param name="id">The id of the path, usually coincides with the full bind path in the bind menu</param>
+            <param name="separator">The string used to separate various parts of the path</param>
+            <param name="path">The canonical path used by <see cref="T:Postica.BindingSystem.AccessorsFactory"/></param>
+            <returns>True if the conversion succeeded, false otherwise</returns>
+        </member>
+        <member name="M:Postica.BindingSystem.Accessors.IAccessorProvider.GetAvailablePaths(System.Object)">
+            <summary>
+            Returns a list of available <see cref="T:Postica.BindingSystem.Accessors.AccessorPath"/>s for <paramref name="source"/>
+            </summary>
+            <remarks>The list will be further filtered by the binding system to find only compatible paths</remarks>
+            <param name="source">The source to get the list from</param>
+            <returns>A list of <see cref="T:Postica.BindingSystem.Accessors.AccessorPath"/></returns>
+        </member>
+        <member name="M:Postica.BindingSystem.Accessors.IAccessorProvider.GetAccessor(System.Type,System.String)">
+            <summary>
+            Builds and returns an <see cref="T:Postica.BindingSystem.Accessors.IAccessor"/> to handle the specified 
+            <paramref name="pathId"/> and the <param name="sourceType"> the path points to</param>. <br/>
+            The path is usually the one selected by the user in the bind menu.
+            </summary>
+            <param name="sourceType">The type where the path points to</param>
+            <param name="pathId">The path id to get the accessor for</param>
+            <returns>The <see cref="T:Postica.BindingSystem.Accessors.IAccessor"/> which handles the path, or null if path is not compatible</returns>
+        </member>
+        <member name="T:Postica.BindingSystem.Accessors.IComponentAccessorProvider">
+            <summary>
+            A more specific <see cref="T:Postica.BindingSystem.Accessors.IAccessorProvider"/> which focuses mainly on <see cref="T:UnityEngine.Component"/> types
+            </summary>
+        </member>
+        <member name="M:Postica.BindingSystem.Accessors.IComponentAccessorProvider.GetComponent(UnityEngine.GameObject)">
+            <summary>
+            Gets the component of type <typeparamref name="T"/> from the specified <see cref="T:UnityEngine.GameObject"/>
+            </summary>
+            <param name="gameObject">The gameobject to get the component from</param>
+            <returns>The <typeparamref name="T"/> component or null</returns>
+        </member>
+        <member name="T:Postica.BindingSystem.AccessorsFactory">
+            <summary>
+            Class which returns <see cref="T:Postica.BindingSystem.Accessors.IAccessor"/>s based on specified parameters 
+            (mostly an object target and a path).<br/>
+            It can return methods, fields and properties.
+            <para/>
+            <example>
+            Here below are examples of paths:
+            <para>
+            -- <b>Methods</b> -- <i>[Experimental]</i><br/>
+            Read-Only Method: <c>"localPosition.ToString()"</c><br/>
+            Write-Only Method: <c>"localPosition.Scale(Vector3.one)"</c><br/>
+            ReadWrite Method: <c>"localPosition.Scale(Vector3.one)|localPosition.ToString()"</c><br/>
+            </para>
+            <para>
+            -- <b>Properties</b> --<br/>
+            Standard Property: <c>"localPosition.normalized"</c><br/>
+            Indexer Property: <c>"listOfTransforms.Item[index].localPosition"</c><br/>
+            </para>
+            <para>
+            -- <b>Fields</b> --<br/>
+            Field: <c>"localPosition.x"</c>
+            </para>
+            </example>
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.AccessorsFactory.SafeMode">
+            <summary>
+            Safe mode will wrap all critical calls with a try-catch block to allow a safer although slower execution 
+            </summary>
+        </member>
+        <member name="M:Postica.BindingSystem.AccessorsFactory.ValueGetter``2(System.String)">
+            <summary>
+            Creates a strongly typed getter function for the specified member path
+            </summary>
+            <typeparam name="T">The type to search the member path in</typeparam>
+            <typeparam name="S">The type the member path points to</typeparam>
+            <param name="memberName">The path of the member, separated by .</param>
+            <returns>The <see cref="T:System.Func`2"/> of the specified path, null otherwise</returns>
+            <exception cref="T:System.ArgumentException">If the <paramref name="memberName"/> points to non-existent or not-available member</exception>
+        </member>
+        <member name="M:Postica.BindingSystem.AccessorsFactory.RegisterAccessors(System.ValueTuple{System.Type,System.String,Postica.BindingSystem.Accessors.IAccessor}[])">
+            <summary>
+            Registered pre-compiled <see cref="T:Postica.BindingSystem.Accessors.IAccessor"/>s. Used mostly to optimize certain members access.
+            </summary>
+            <param name="accessors">A triplet of <see cref="T:System.Type"/> of the source for the accessor, the path of the accessor and the accessor itself</param>
+            <returns>A list of tuples with the outcome of the registration for each passed accessor</returns>
+        </member>
+        <member name="M:Postica.BindingSystem.AccessorsFactory.RegisterAccessorProvider(Postica.BindingSystem.Accessors.IAccessorProvider)">
+            <summary>
+            Registers the <see cref="T:Postica.BindingSystem.Accessors.IAccessorProvider"/> in the system
+            </summary>
+            <param name="provider">The provider to be registered</param>
+            <exception cref="T:System.ArgumentException">When there is already a provider with the same id as the specified one</exception>
+        </member>
+        <member name="M:Postica.BindingSystem.AccessorsFactory.UnregisterAccessorProvider(Postica.BindingSystem.Accessors.IAccessorProvider)">
+            <summary>
+            Unregisters the specified <see cref="T:Postica.BindingSystem.Accessors.IAccessorProvider"/>
+            </summary>
+            <param name="provider">The provider to unregister</param>
+            <returns>True if the provider was previously registered, false otherwise</returns>
+        </member>
+        <member name="M:Postica.BindingSystem.AccessorsFactory.GetTypeAtPath(System.Type,System.String,System.Int32)">
+            <summary>
+            Gets the type a path points to.
+            </summary>
+            <param name="sourceType">The source for the path</param>
+            <param name="path">The path</param>
+            <param name="mainParamIndex">Optional, the parameter index if the path contains an indexer property or an array</param>
+            <returns>The type the path points to</returns>
+        </member>
+        <member name="M:Postica.BindingSystem.AccessorsFactory.GetMemberAtPath(System.Type,System.String)">
+            <summary>
+            Gets the member the path points to
+            </summary>
+            <param name="sourceType">The source for the path</param>
+            <param name="path">The path</param>
+            <returns>The <see cref="T:System.Reflection.MemberInfo"/> the path points to</returns>
+        </member>
+        <member name="M:Postica.BindingSystem.AccessorsFactory.GetAccessor(System.Object,System.String,System.Object[],System.Int32)">
+            <summary>
+            Gets a generic <see cref="T:Postica.BindingSystem.Accessors.IAccessor"/> using the specified parameters
+            </summary>
+            <param name="target">The source for the accessor, can be any object which is compatible with the path</param>
+            <param name="path">The path</param>
+            <param name="parameters">Parameters values to use if the path has methods along the way</param>
+            <param name="mainParamIndex">Optional, the index of the write parameter if the path contains methods</param>
+            <returns>The accessor if found, or null otherwise</returns>
+        </member>
+        <member name="M:Postica.BindingSystem.AccessorsFactory.GetAccessor``1(System.Object,System.String)">
+            <summary>
+            Get a partially specific <see cref="T:Postica.BindingSystem.Accessors.IAccessor`1"/> using the specifed parameters
+            </summary>
+            <typeparam name="T">The type the path points to</typeparam>
+            <param name="target">The source object which is compatible with the path</param>
+            <param name="path">The path</param>
+            <returns>The accessor if found, null otherwise</returns>
+        </member>
+        <member name="M:Postica.BindingSystem.AccessorsFactory.GetAccessor``2(System.String)">
+            <summary>
+            Gets a specific <see cref="T:Postica.BindingSystem.Accessors.IAccessor`2"/> for the specified path
+            </summary>
+            <typeparam name="S">The type of the object compatible with the path</typeparam>
+            <typeparam name="T">The type the path points to</typeparam>
+            <param name="path">The path</param>
+            <returns>The accessor if found, null otherwise</returns>
+        </member>
+        <member name="M:Postica.BindingSystem.CompoundAccessor`2.#ctor(Postica.BindingSystem.CompoundAccessor{`0,`1})">
+            <summary>
+            Constructor for thread-safe version
+            </summary>
+            <param name="other"></param>
+        </member>
+        <member name="T:Postica.BindingSystem.AutoGeneratedAttribute">
+            <summary>
+            Marks that the object definition has been auto generated
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.AutoGeneratedAttribute.Generator">
+            <summary>
+            The type of the generator
+            </summary>
+        </member>
+        <member name="M:Postica.BindingSystem.AutoGeneratedAttribute.#ctor(System.Type)">
+            <summary>
+            Mark this object as auto generated.
+            </summary>
+            <param name="generator">The type of the generator</param>
+        </member>
+        <member name="T:Postica.BindingSystem.BindAttribute">
+            <summary>
+            Marks the field as bound, and forces a <see cref="P:Postica.BindingSystem.BindAttribute.BindMode"/> on that field
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.BindAttribute.BindMode">
+            <summary>
+            The mode to bind
+            </summary>
+        </member>
+        <member name="M:Postica.BindingSystem.BindAttribute.#ctor(Postica.BindingSystem.BindMode)">
+            <summary>
+            Forces the bind field into the specified <paramref name="bindMode"/>
+            </summary>
+            <param name="bindMode">The mode this bind should operate in</param>
+        </member>
+        <member name="M:Postica.BindingSystem.BindAttribute.#ctor">
+            <summary>
+            Marks this bind field as a bind type. This is required when multiple draw attributes are used, 
+            it will order them into a new draw pipeline.
+            </summary>
+        </member>
+        <member name="T:Postica.BindingSystem.BindTypeAttribute">
+            <summary>
+            Registers the value type for generic binds
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.BindTypeAttribute.BindType">
+            <summary>
+            The type of the value this bind should allow
+            </summary>
+        </member>
+        <member name="M:Postica.BindingSystem.BindTypeAttribute.#ctor(System.Type)">
+            <summary>
+            Forces the bind field to operate only on <paramref name="bindType"/> types
+            </summary>
+            <param name="bindType">Type of the value for bind field</param>
+        </member>
+        <member name="T:Postica.BindingSystem.BindTypeSourceAttribute">
+            <summary>
+            Stores the information where to get the source for the bind
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.BindTypeSourceAttribute.FieldPath">
+            <summary>
+            The relative path to source for the bind
+            </summary>
+        </member>
+        <member name="M:Postica.BindingSystem.BindTypeSourceAttribute.#ctor(System.String)">
+            <summary>
+            Stores the information where to get the source for the bind. Only for expert users
+            </summary>
+            <param name="fieldPath">The relative path to the source for the bind</param>
+        </member>
+        <member name="T:Postica.BindingSystem.GeneratedBindAttribute">
+            <summary>
+            Marks the bind field as being generated automatically by the system
+            </summary>
+        </member>
+        <member name="T:Postica.BindingSystem.HideMemberAttribute">
+            <summary>
+            Use this attribute to hide members from binding system. 
+            When hidded, the member won't appear in the bind menu.
+            </summary>
+        </member>
+        <member name="T:Postica.BindingSystem.HideMemberAttribute.Hide">
+            <summary>
+            Type of hide for the member
+            </summary>
+        </member>
+        <member name="F:Postica.BindingSystem.HideMemberAttribute.Hide.Completely">
+            <summary>
+            The member will be hidden completely
+            </summary>
+        </member>
+        <member name="F:Postica.BindingSystem.HideMemberAttribute.Hide.InternalsOnly">
+            <summary>
+            The member itself will be visible, but won't allow further navigation into its own members
+            </summary>
+        </member>
+        <member name="F:Postica.BindingSystem.HideMemberAttribute.Hide.ShowOnlyOnce">
+            <summary>
+            The member will appear only once per type in the bind menu. 
+            This means another member of the same type from other sources won't be visible anymore in the bind menu
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.HideMemberAttribute.HowToHide">
+            <summary>
+            How to hide the member
+            </summary>
+        </member>
+        <member name="M:Postica.BindingSystem.HideMemberAttribute.#ctor(Postica.BindingSystem.HideMemberAttribute.Hide)">
+            <summary>
+            Hides the member from binding system.
+            </summary>
+            <param name="howToHide">How to hide the member. Default is <see cref="F:Postica.BindingSystem.HideMemberAttribute.Hide.Completely"/></param>
+        </member>
+        <member name="T:Postica.BindingSystem.ReadOnlyBindAttribute">
+            <summary>
+            Marks the bind field as read-only. This will let the bind access only members which are read-enabled
+            </summary>
+        </member>
+        <member name="M:Postica.BindingSystem.ReadOnlyBindAttribute.#ctor">
+            <summary>
+            Marks the bind field as read-only. This will let the bind access only members which are read-enabled
+            </summary>
+        </member>
+        <member name="T:Postica.BindingSystem.WriteOnlyBindAttribute">
+            <summary>
+            Marks the bind field as write-only. This will let the bind access only members which are write-enabled
+            </summary>
+        </member>
+        <member name="M:Postica.BindingSystem.WriteOnlyBindAttribute.#ctor">
+            <summary>
+            Marks the bind field as write-only. This will let the bind access only members which are write-enabled
+            </summary>
+        </member>
+        <member name="T:Postica.BindingSystem.Bind`1">
+            <summary>
+            This class allows binding a value to another value directly from the inspector. 
+            <para/>
+            Visually this object operates in two modes, one bound to other object's value, the other not. 
+            The first mode allows the user to select a bind source and a path, and the value
+            returned by this object will be the value found at the source following the selected path.
+            The second mode behaves as a normal value field where user inserts the value directly.
+            <para/>
+            This object is designed to operate with minimum overhead possible and reach an execution performance 
+            close to direct access of the members while generating near-zero memory allocations (in most cases it is zero).
+            <para/>
+            This object implicitly converts to <typeparamref name="T"/>. 
+            To convert a value of type <typeparamref name="T"/> to this object, use <see cref="M:Postica.BindingSystem.BindExtensions.Bind``1(``0)"/>
+            </summary>
+            <typeparam name="T">The type to bind</typeparam>
+        </member>
+        <member name="E:Postica.BindingSystem.Bind`1.ValueChanged">
+            <summary>
+            This event will be raised each time the bound value has changed. <br/>
+            Beware that this event will be raised at the closest Unity Player Loop stage.
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.Bind`1.BindData">
+            <summary>
+            Gets the <see cref="P:Postica.BindingSystem.Bind`1.BindData"/> if the field is bound to, null otherwise.
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.Bind`1.Accessor">
+            <summary>
+            Gets the <see cref="T:Postica.BindingSystem.Accessors.IAccessor"/> associated with this bind. <br/>
+            The accessor typically handles all the heavy lifting for value read/write.
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.Bind`1.IsBound">
+            <summary>
+            Whether this object should be bound to another object value or not
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.Bind`1.Source">
+            <summary>
+            Gets or sets the source for the bind. <br/>
+            Setting the value requires this bind object to have <i><see cref="P:Postica.BindingSystem.Bind`1.IsBound"/></i> <b>to be true first</b>.
+            </summary>
+            <exception cref="T:System.InvalidOperationException">Is thrown if the new source value is not compatible with the existing bind path</exception>
+        </member>
+        <member name="P:Postica.BindingSystem.Bind`1.Value">
+            <summary>
+            Gets or sets the value of this binder.
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.Bind`1.FallbackValue">
+            <summary>
+            Gets or sets the unbound value of this bind
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.Bind`1.UnsafeValue">
+            <inheritdoc/>
+        </member>
+        <member name="M:Postica.BindingSystem.Bind`1.CanRefresh">
+            <inheritdoc/>
+        </member>
+        <member name="M:Postica.BindingSystem.Bind`1.Refresh">
+            <inheritdoc/>
+        </member>
+        <member name="M:Postica.BindingSystem.Bind`1.Dispose">
+            <inheritdoc/>
+        </member>
+        <member name="M:Postica.BindingSystem.Bind`1.#ctor(UnityEngine.Object,System.String,System.Object[])">
+            <summary>
+            Constructor. Creates a bind field for <paramref name="target"/> at specified <paramref name="path"/>
+            </summary>
+            <param name="target">The object to bind to</param>
+            <param name="path">The path to bind at</param>
+            <param name="parameters">Parameters for the specified path. Can be either direct values or <see cref="T:Postica.BindingSystem.IValueProvider"/>s</param>
+        </member>
+        <member name="M:Postica.BindingSystem.Bind`1.#ctor(`0@)">
+            <summary>
+            Constructor. Creates an unbound field with specified direct <paramref name="value"/>
+            </summary>
+            <param name="value">The value to set</param>
+        </member>
+        <member name="T:Postica.BindingSystem.BindData">
+            <summary>
+            This struct holds all required information to identify and potentially create 
+            <see cref="T:Postica.BindingSystem.Accessors.IAccessor"/> complete with <see cref="T:Postica.BindingSystem.IConverter"/>s and/or <see cref="T:Postica.BindingSystem.IModifier"/>s. 
+            <para/>
+            The data can be serialized, essentially allowing this object to be easily persist and inspected. <br/>
+            The inspector view of this object allows specifying all its data in a very user-friendly way.
+            </summary>
+        </member>
+        <member name="T:Postica.BindingSystem.BindData.BitFlags">
+            <summary>
+            Additional meta information on how this object should be previewed.
+            </summary>
+        </member>
+        <member name="F:Postica.BindingSystem.BindData.BitFlags.None">
+            <summary>
+            No flags set
+            </summary>
+        </member>
+        <member name="F:Postica.BindingSystem.BindData.BitFlags.LiveDebug">
+            <summary>
+            When active, the values of each stage (value fetch, conversion, modification, etc.) will be displayed on every frame 
+            </summary>
+        </member>
+        <member name="F:Postica.BindingSystem.BindData.BitFlags.ShowAllConverters">
+            <summary>
+            Shows all converters, even if they are implicit converters
+            </summary>
+        </member>
+        <member name="F:Postica.BindingSystem.BindData.Source">
+            <summary>
+            The source to bind
+            </summary>
+        </member>
+        <member name="F:Postica.BindingSystem.BindData.Path">
+            <summary>
+            The path to bind
+            </summary>
+        </member>
+        <member name="M:Postica.BindingSystem.BindData.#ctor(UnityEngine.Object,System.String,Postica.BindingSystem.IValueProvider[],System.Int32,Postica.BindingSystem.IModifier[])">
+            <summary>
+            Constructor. Builds the data with specified values.
+            </summary>
+            <param name="source">The source to bind to</param>
+            <param name="path">The path to bind</param>
+            <param name="parameters">The parameters if the path points either to an array, indexer property or method</param>
+            <param name="mainParamIndex">The index of the parameter to be considered for write operation</param>
+            <param name="modifiers">The modifiers, if there are any</param>
+        </member>
+        <member name="P:Postica.BindingSystem.BindData.IsValid">
+            <summary>
+            Whether the bind is valid or not. <br/>
+            It is only a shallow validation, it checks only if the source is set and the path is non empty. <br/>
+            <b>It does not check</b> if the path is compatible with the source for performance reasons.
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.BindData.Mode">
+            <summary>
+            The bind mode, that is, if the value at <see cref="F:Postica.BindingSystem.BindData.Path"/> should be red, written or both.
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.BindData.MainParameterIndex">
+            <summary>
+            The index of the parameter used for write operations. <br/>
+            If the path doesn't point to an array, an indexer property or a method, or there are no parameters, 
+            this property will return -1
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.BindData.Parameters">
+            <summary>
+            The parameters to get the values from.
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.BindData.MainParameter">
+            <summary>
+            The main parameter for write operations, if available.
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.BindData.Modifiers">
+            <summary>
+            The <see cref="T:Postica.BindingSystem.IModifier"/>s for this bind data.
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.BindData.ReadConverter">
+            <summary>
+            The <see cref="T:Postica.BindingSystem.IConverter"/> used for read operations, may be null or implicit.
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.BindData.WriteConverter">
+            <summary>
+            The <see cref="T:Postica.BindingSystem.IConverter"/> used for write operations, may be null or implicit.
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.BindData.Flags">
+            <summary>
+            The various additional options as flags. Please see <see cref="T:Postica.BindingSystem.BindData.BitFlags"/> for more information.
+            </summary>
+        </member>
+        <member name="M:Postica.BindingSystem.BindData.GetRawData">
+            <summary>
+            Gets the raw data of this bind data. Moslty used for debug purposes.
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="P:Postica.BindingSystem.BindData.IsLiveDebug">
+            <summary>
+            Gets whether the live debug is enabled or not. <br/>
+            When live debug is active, the values of each stage (value fetch, conversion, modification, etc.) 
+            will be displayed on every frame, both for write and/or read operations as separate values.
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.BindData.DebugValue">
+            <summary>
+            The current frame debug value. This property is loosely related to <see cref="M:Postica.BindingSystem.BindData.GetRawData"/>. <br/>
+            The difference is that this property value has at most one change per frame.
+            </summary>
+        </member>
+        <member name="T:Postica.BindingSystem.BindDataLite">
+            <summary>
+            This struct is used instead of <see cref="T:Postica.BindingSystem.BindData"/> to avoid recursive serialization.
+            <para/>
+            This struct holds all required information to identify and potentially create 
+            <see cref="T:Postica.BindingSystem.Accessors.IAccessor"/> complete with <see cref="T:Postica.BindingSystem.IConverter"/>s and/or <see cref="T:Postica.BindingSystem.IModifier"/>s.
+            <para/>
+            The data can be serialized, essentially allowing this object to be easily persist and inspected. 
+            The inspector view of this object allows specifying all its data in a very user-friendly way.
+            </summary>
+            <remarks>This struct <b>does not have parameters</b>, unlike the fully-fledged <see cref="T:Postica.BindingSystem.BindData"/></remarks>
+        </member>
+        <member name="F:Postica.BindingSystem.BindDataLite.Source">
+            <summary>
+            The source to bind
+            </summary>
+        </member>
+        <member name="F:Postica.BindingSystem.BindDataLite.Path">
+            <summary>
+            The path to bind
+            </summary>
+        </member>
+        <member name="M:Postica.BindingSystem.BindDataLite.#ctor(UnityEngine.Object,System.String,Postica.BindingSystem.IModifier[])">
+            <summary>
+            Constructor. Builds the data with specified values.
+            </summary>
+            <param name="source">The source to bind to</param>
+            <param name="path">The path to bind</param>
+            <param name="modifiers">The modifiers, if there are any</param>
+        </member>
+        <member name="P:Postica.BindingSystem.BindDataLite.IsValid">
+            <summary>
+            Whether the bind is valid or not. <br/>
+            It is only a shallow validation, it checks only if the source is set and the path is non empty. <br/>
+            <b>It does not check</b> if the path is compatible with the source for performance reasons.
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.BindDataLite.Mode">
+            <summary>
+            The bind mode, that is, if the value at <see cref="F:Postica.BindingSystem.BindDataLite.Path"/> should be red, written or both.
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.BindDataLite.Modifiers">
+            <summary>
+            The <see cref="T:Postica.BindingSystem.IModifier"/>s for this bind data.
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.BindDataLite.ReadConverter">
+            <summary>
+            The <see cref="T:Postica.BindingSystem.IConverter"/> used for read operations, may be null or implicit.
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.BindDataLite.WriteConverter">
+            <summary>
+            The <see cref="T:Postica.BindingSystem.IConverter"/> used for write operations, may be null or implicit.
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.BindDataLite.Flags">
+            <summary>
+            The various additional options as flags. Please see <see cref="T:Postica.BindingSystem.BindData.BitFlags"/> for more information.
+            </summary>
+        </member>
+        <member name="M:Postica.BindingSystem.BindDataLite.GetRawData">
+            <summary>
+            Gets the raw data of this bind data. Moslty used for debug purposes.
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="P:Postica.BindingSystem.BindDataLite.IsLiveDebug">
+            <summary>
+            Gets whether the live debug is enabled or not. <br/>
+            When live debug is active, the values of each stage (value fetch, conversion, modification, etc.) 
+            will be displayed on every frame, both for write and/or read operations as separate values.
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.BindDataLite.DebugValue">
+            <summary>
+            The current frame debug value. This property is loosely related to <see cref="M:Postica.BindingSystem.BindDataLite.GetRawData"/>. <br/>
+            The difference is that this property value has at most one change per frame.
+            </summary>
+        </member>
+        <member name="T:Postica.BindingSystem.BindDataFor`1">
+            <summary>
+            This class allows binding a value to another value directly from the inspector. 
+            <para/>
+            This class allows the user to select a bind source and a path, and the value
+            returned by this object will be the value found at the source following the selected path.
+            <para/>
+            This object is designed to operate with minimum overhead possible and reach an execution performance 
+            close to direct access of the members while generating near-zero memory allocations (in some cases it is zero).
+            <para/>
+            This object implicitly converts to <typeparamref name="T"/>. 
+            To convert a value of type <typeparamref name="T"/> to this object, use <see cref="M:Postica.BindingSystem.BindExtensions.Bind``1(``0)"/>
+            </summary>
+            <typeparam name="T">The type to bind</typeparam>
+        </member>
+        <member name="E:Postica.BindingSystem.BindDataFor`1.ValueChanged">
+            <summary>
+            This event will be raised each time the bound value has changed. <br/>
+            Beware that this event will be raised at the closest Unity Player Loop stage.
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.BindDataFor`1.BindData">
+            <summary>
+            Gets the <see cref="P:Postica.BindingSystem.BindDataFor`1.BindData"/> if the field is bound to, null otherwise.
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.BindDataFor`1.Accessor">
+            <summary>
+            Gets the <see cref="T:Postica.BindingSystem.Accessors.IAccessor"/> associated with this bind. <br/>
+            The accessor typically handles all the heavy lifting for value read/write.
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.BindDataFor`1.Source">
+            <summary>
+            Gets or sets the source for the bind.
+            </summary>
+            <exception cref="T:System.InvalidOperationException">Is thrown if the new source value is not compatible with the existing bind path</exception>
+        </member>
+        <member name="P:Postica.BindingSystem.BindDataFor`1.Value">
+            <summary>
+            Gets or sets the value of this binder.
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.BindDataFor`1.UnsafeValue">
+            <inheritdoc/>
+        </member>
+        <member name="M:Postica.BindingSystem.BindDataFor`1.CanRefresh">
+            <inheritdoc/>
+        </member>
+        <member name="M:Postica.BindingSystem.BindDataFor`1.Refresh">
+            <inheritdoc/>
+        </member>
+        <member name="T:Postica.BindingSystem.ReadOnlyBind`1">
+            <summary>
+            This class allows binding a value to another value directly from the inspector. 
+            This class provides <b>only read-only values</b>.
+            <para/>
+            Visually this object operates in two modes, one bound to other object's value, the other not. 
+            The first mode allows the user to select a bind source and a path, and the value
+            returned by this object will be the value found at the source following the selected path.
+            The second mode behaves as a normal value field where user inserts the value directly.
+            <para/>
+            This object is designed to operate with minimum overhead possible and reach an execution performance 
+            close to direct access of the members while generating near-zero memory allocations (in most cases it is zero).
+            <para/>
+            This object implicitly converts to <typeparamref name="T"/>. 
+            To convert a value of type <typeparamref name="T"/> to this object, use <see cref="M:Postica.BindingSystem.BindExtensions.Bind``1(``0)"/>
+            </summary>
+            <typeparam name="T">The type to bind</typeparam>
+        </member>
+        <member name="E:Postica.BindingSystem.ReadOnlyBind`1.ValueChanged">
+            <summary>
+            This event will be raised each time the bound value has changed. <br/>
+            Beware that this event will be raised at the closest Unity Player Loop stage.
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.ReadOnlyBind`1.BindData">
+            <summary>
+            Gets the <see cref="P:Postica.BindingSystem.ReadOnlyBind`1.BindData"/> if the field is bound to, null otherwise.
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.ReadOnlyBind`1.Accessor">
+            <summary>
+            Gets the <see cref="T:Postica.BindingSystem.Accessors.IAccessor"/> associated with this bind. 
+            The accessor typically handles all the heavy lifting for value read.
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.ReadOnlyBind`1.IsBound">
+            <summary>
+            Whether this object should be bound to another object value or not
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.ReadOnlyBind`1.Source">
+            <summary>
+            Gets or sets the source for the bind. <br/>
+            Setting the value requires this bind object to have <see cref="P:Postica.BindingSystem.ReadOnlyBind`1.IsBound"/> <b>to be true first</b>.
+            </summary>
+            <exception cref="T:System.InvalidOperationException">Is thrown if the new source value is not compatible with the existing bind path</exception>
+        </member>
+        <member name="P:Postica.BindingSystem.ReadOnlyBind`1.Value">
+            <summary>
+            Gets the value of this binder.
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.ReadOnlyBind`1.FallbackValue">
+            <summary>
+            Gets or sets the unbound value of this bind
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.ReadOnlyBind`1.UnsafeValue">
+            <inheritdoc/>
+        </member>
+        <member name="M:Postica.BindingSystem.ReadOnlyBind`1.CanRefresh">
+            <inheritdoc/>
+        </member>
+        <member name="M:Postica.BindingSystem.ReadOnlyBind`1.Refresh">
+            <inheritdoc/>
+        </member>
+        <member name="M:Postica.BindingSystem.ReadOnlyBind`1.Dispose">
+            <inheritdoc/>
+        </member>
+        <member name="M:Postica.BindingSystem.ReadOnlyBind`1.#ctor(UnityEngine.Object,System.String,System.Object[])">
+            <summary>
+            Constructor. Creates a bind field for <paramref name="target"/> at specified <paramref name="path"/>
+            </summary>
+            <param name="target">The object to bind to</param>
+            <param name="path">The path to bind at</param>
+            <param name="parameters">Parameters for the specified path. Can be either direct values or <see cref="T:Postica.BindingSystem.IValueProvider"/>s</param>
+        </member>
+        <member name="M:Postica.BindingSystem.ReadOnlyBind`1.#ctor">
+            <summary>
+            Constructor. Creates a read-only bind field with a default value of type <typeparamref name="T"/>
+            </summary>
+        </member>
+        <member name="M:Postica.BindingSystem.ReadOnlyBind`1.#ctor(`0@)">
+            <summary>
+            Constructor. Creates an unbound field with specified direct <paramref name="value"/>
+            </summary>
+            <param name="value">The value to set</param>
+        </member>
+        <member name="T:Postica.BindingSystem.ReadOnlyBindLite`1">
+            <summary>
+            This class allows binding a value to another value directly from the inspector.
+            This class provides <b>only read-only values</b>.<br/>
+            <b>This class is similar to <see cref="T:Postica.BindingSystem.ReadOnlyBind`1"/> but it does not allow parameters.</b>
+            <para/>
+            Visually this object operates in two modes, one bound to other object's value, the other not. 
+            The first mode allows the user to select a bind source and a path, and the value
+            returned by this object will be the value found at the source following the selected path.
+            The second mode behaves as a normal value field where user inserts the value directly.
+            <para/>
+            This object is designed to operate with minimum overhead possible and reach an execution performance 
+            close to direct access of the members while generating near-zero memory allocations (in most cases it is zero).
+            <para/>
+            This object implicitly converts to <typeparamref name="T"/>. 
+            To convert a value of type <typeparamref name="T"/> to this object, use <see cref="M:Postica.BindingSystem.BindExtensions.Bind``1(``0)"/>
+            </summary>
+            <typeparam name="T">The type to bind</typeparam>
+        </member>
+        <member name="E:Postica.BindingSystem.ReadOnlyBindLite`1.ValueChanged">
+            <summary>
+            This event will be raised each time the bound value has changed. <br/>
+            Beware that this event will be raised at the closest Unity Player Loop stage.
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.ReadOnlyBindLite`1.BindData">
+            <summary>
+            Gets the <see cref="T:Postica.BindingSystem.BindDataLite"/> if the field is bound to, null otherwise.
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.ReadOnlyBindLite`1.Accessor">
+            <summary>
+            Gets the <see cref="T:Postica.BindingSystem.Accessors.IAccessor"/> associated with this bind. <br/>
+            The accessor typically handles all the heavy lifting for value read.
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.ReadOnlyBindLite`1.IsBound">
+            <summary>
+            Whether this object should be bound to another object value or not
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.ReadOnlyBindLite`1.Source">
+            <summary>
+            Gets or sets the source for the bind. Setting the value requires this bind object to have <see cref="P:Postica.BindingSystem.ReadOnlyBindLite`1.IsBound"/> to be true first.
+            </summary>
+            <exception cref="T:System.InvalidOperationException">Is thrown if the new source value is not compatible with the existing bind path</exception>
+        </member>
+        <member name="P:Postica.BindingSystem.ReadOnlyBindLite`1.Value">
+            <summary>
+            Gets the value of this binder.
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.ReadOnlyBindLite`1.FallbackValue">
+            <summary>
+            Gets or sets the unbound value of this bind
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.ReadOnlyBindLite`1.UnsafeValue">
+            <inheritdoc/>
+        </member>
+        <member name="M:Postica.BindingSystem.ReadOnlyBindLite`1.CanRefresh">
+            <inheritdoc/>
+        </member>
+        <member name="M:Postica.BindingSystem.ReadOnlyBindLite`1.Refresh">
+            <inheritdoc/>
+        </member>
+        <member name="M:Postica.BindingSystem.ReadOnlyBindLite`1.Dispose">
+            <inheritdoc/>
+        </member>
+        <member name="M:Postica.BindingSystem.ReadOnlyBindLite`1.#ctor(UnityEngine.Object,System.String)">
+            <summary>
+            Constructor. Creates a bind field for <paramref name="target"/> at specified <paramref name="path"/>
+            </summary>
+            <param name="target">The object to bind to</param>
+            <param name="path">The path to bind at</param>
+        </member>
+        <member name="M:Postica.BindingSystem.ReadOnlyBindLite`1.#ctor">
+            <summary>
+            Constructor. Creates a read-only bind field with a default value of type <typeparamref name="T"/>
+            </summary>
+        </member>
+        <member name="M:Postica.BindingSystem.ReadOnlyBindLite`1.#ctor(`0@)">
+            <summary>
+            Constructor. Creates an unbound field with specified direct <paramref name="value"/>
+            </summary>
+            <param name="value">The value to set</param>
+        </member>
+        <member name="T:Postica.BindingSystem.WriteOnlyBind`1">
+            <summary>
+            This class allows binding a value to another value directly from the inspector. 
+            This class provides <b> write-only values </b>.
+            <para/>
+            Visually this object operates in two modes, one bound to other object's value, the other not. 
+            The first mode allows the user to select a bind source and a path, and the value
+            returned by this object will be the value found at the source following the selected path.
+            The second mode behaves as a normal value field where user checks (for debug purposes) the value directly.
+            <para/>
+            This object is designed to operate with minimum overhead possible and reach an execution performance 
+            close to direct access of the members while generating near-zero memory allocations (in most cases it is zero).
+            <para/>
+            This object implicitly converts to <typeparamref name="T"/>. 
+            To convert a value of type <typeparamref name="T"/> to this object, use <see cref="M:Postica.BindingSystem.BindExtensions.Bind``1(``0)"/>
+            </summary>
+            <typeparam name="T">The type to bind</typeparam>
+        </member>
+        <member name="P:Postica.BindingSystem.WriteOnlyBind`1.BindData">
+            <summary>
+            Gets the <see cref="P:Postica.BindingSystem.WriteOnlyBind`1.BindData"/> if the field is bound to, null otherwise.
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.WriteOnlyBind`1.Accessor">
+            <summary>
+            Gets the <see cref="T:Postica.BindingSystem.Accessors.IAccessor"/> associated with this bind. 
+            The accessor typically handles all the heavy lifting for value writing.
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.WriteOnlyBind`1.IsBound">
+            <summary>
+            Whether this object should be bound to another object value or not
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.WriteOnlyBind`1.Source">
+            <summary>
+            Gets or sets the source for the bind. <br/>
+            Setting the value requires this bind object to have <see cref="P:Postica.BindingSystem.WriteOnlyBind`1.IsBound"/> <b>to be true first</b>.
+            </summary>
+            <exception cref="T:System.InvalidOperationException">Is thrown if the new source value is not compatible with the existing bind path</exception>
+        </member>
+        <member name="P:Postica.BindingSystem.WriteOnlyBind`1.Value">
+            <summary>
+            Sets the value of this binder.
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.WriteOnlyBind`1.FallbackValue">
+            <summary>
+            Gets or sets the fixed value of this bind
+            </summary>
+        </member>
+        <member name="M:Postica.BindingSystem.WriteOnlyBind`1.#ctor(UnityEngine.Object,System.String,System.Object[])">
+            <summary>
+            Constructor. Creates a bind field for <paramref name="target"/> at specified <paramref name="path"/>
+            </summary>
+            <param name="target">The object to bind to</param>
+            <param name="path">The path to bind at</param>
+            <param name="parameters">Parameters for the specified path. Can be either direct values or <see cref="T:Postica.BindingSystem.IValueProvider"/>s</param>
+        </member>
+        <member name="M:Postica.BindingSystem.WriteOnlyBind`1.#ctor(`0@)">
+            <summary>
+            Constructor. Creates an unbound field with specified direct <paramref name="value"/>
+            </summary>
+            <param name="value">The value to set</param>
+        </member>
+        <member name="T:Postica.BindingSystem.IConverter">
+            <summary>
+            Converts one value into another.
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.IConverter.Id">
+            <summary>
+            The unique id of this converter. It is also used as a displayed name
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.IConverter.Description">
+            <summary>
+            A short description about what this object converts. This value will show as a tooltip where needed..
+            </summary>
+        </member>
+        <member name="M:Postica.BindingSystem.IConverter.Convert(System.Object)">
+            <summary>
+            Converts the value into another value
+            </summary>
+            <param name="value">The value to be converted</param>
+            <returns>The converted value</returns>
+        </member>
+        <member name="P:Postica.BindingSystem.IConverter.IsSafe">
+            <summary>
+            If true, the conversion will always succeed, regardles of the data. <br/>
+            If false, hovewer, the conversion may fail and it may as well generate an error or an exception.
+            </summary>
+        </member>
+        <member name="T:Postica.BindingSystem.IConverter`2">
+            <summary>
+            A strongly typed version of <see cref="T:Postica.BindingSystem.IConverter"/>. <br/>
+            It generally should be faster and potentially make zero memory allocations
+            </summary>
+            <typeparam name="T">The type of the value to be converted</typeparam>
+            <typeparam name="TResult">The type of the converted value</typeparam>
+        </member>
+        <member name="M:Postica.BindingSystem.IConverter`2.Convert(`0)">
+            <summary>
+            Converts the value of type <typeparamref name="T"/> into a value of type <typeparamref name="TResult"/>
+            </summary>
+            <param name="value">The value to be converted</param>
+            <returns>The converted value</returns>
+        </member>
+        <member name="T:Postica.BindingSystem.IConverterTemplate">
+            <summary>
+            A convertes template which is used as a reference when creating new converters. <br/>
+            The templates are used internally as a lazy factory for converters.
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.IConverterTemplate.Id">
+            <summary>
+            The id of the template, should be unique. The created converters will use this id as a reference.
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.IConverterTemplate.IsSafe">
+            <summary>
+            Whether the converters are safe or not. Please refer to <see cref="P:Postica.BindingSystem.IConverter.IsSafe"/>.
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.IConverterTemplate.FromType">
+            <summary>
+            The type of the value to be converted.
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.IConverterTemplate.ToType">
+            <summary>
+            The type of the converted value.
+            </summary>
+        </member>
+        <member name="M:Postica.BindingSystem.IConverterTemplate.Create">
+            <summary>
+            The factory method to create a converter out of this template.
+            </summary>
+            <returns>The <see cref="T:Postica.BindingSystem.IConverter"/> based on this template</returns>
+        </member>
+        <member name="T:Postica.BindingSystem.ConvertersFactory">
+            <summary>
+            This class is responsable of creating explicitly and implicitly converters, 
+            both for user needs as well as for other internal binding systems.
+            </summary>
+        </member>
+        <member name="T:Postica.BindingSystem.ConvertersFactory.__ConverterDef`2">
+            <summary>
+            Used for internal purposes only. Please ignore.
+            </summary>
+            <typeparam name="T"></typeparam>
+            <typeparam name="S"></typeparam>
+        </member>
+        <member name="T:Postica.BindingSystem.ConvertersFactory.__CastConverterDef`4">
+            <summary>
+            Used for internal purposes only. Please ignore.
+            </summary>
+            <typeparam name="T"></typeparam>
+            <typeparam name="TF"></typeparam>
+            <typeparam name="SF"></typeparam>
+            <typeparam name="S"></typeparam>
+        </member>
+        <member name="M:Postica.BindingSystem.ConvertersFactory.GetConversion``2">
+            <summary>
+            Gets a conversion functor to convert from <typeparamref name="TFrom"/> to <typeparamref name="TTo"/>. <br/>
+            Returns null on failure.
+            </summary>
+            <typeparam name="TFrom"></typeparam>
+            <typeparam name="TTo"></typeparam>
+            <returns>The conversion functor or null</returns>
+        </member>
+        <member name="M:Postica.BindingSystem.ConvertersFactory.GetConvertersFor(System.Type)">
+            <summary>
+            Gets all available converters which can convert to <paramref name="type"/>
+            </summary>
+            <param name="type">The type to convert to</param>
+            <returns>A dictionary containing types to convert from as keys and converters as values</returns>
+        </member>
+        <member name="M:Postica.BindingSystem.ConvertersFactory.TryGetConverter(System.String,Postica.BindingSystem.IConverter@)">
+            <summary>
+            Gets the converter with specified id.
+            </summary>
+            <param name="id">The id of the converter</param>
+            <param name="converter">The converter</param>
+            <returns>True if the conveter was found, false otherwise</returns>
+        </member>
+        <member name="M:Postica.BindingSystem.ConvertersFactory.TryGetConverter(System.Type,System.Type,Postica.BindingSystem.IConverter@)">
+            <summary>
+            Tries to get a converter which can convert from <paramref name="from"/> type to <paramref name="to"/> type.
+            </summary>
+            <param name="from">The type to convert from</param>
+            <param name="to">The type to convert to</param>
+            <param name="converter">The requested converter</param>
+            <returns>True if the converter was found, false otherwise</returns>
+        </member>
+        <member name="M:Postica.BindingSystem.ConvertersFactory.Register``2(Postica.BindingSystem.IConverter{``0,``1})">
+            <summary>
+            Registers a new converter into the factore store. <br/>
+            If there is already a converter which converts from <typeparamref name="TFrom"/> to <typeparamref name="TTo"/>, 
+            then the specified one will overwrite the existing one. <br/>
+            This method can be used to overwrite an existing conversion as well.
+            </summary>
+            <typeparam name="TFrom">The type the converter converts from</typeparam>
+            <typeparam name="TTo">The type the converter converts to</typeparam>
+            <param name="converter">The converter to be registered</param>
+        </member>
+        <member name="M:Postica.BindingSystem.ConvertersFactory.RegisterTemplate``1(System.String,System.Boolean)">
+            <summary>
+            Register a template for subsequent converters creation. <br/>
+            The template serves as a deferred converter creation and registration.
+            </summary>
+            <typeparam name="T">The type of the converter for the template</typeparam>
+            <param name="id">The ids the converters will be based on</param>
+            <param name="isSafe">Whether the converters will be safe or not</param>
+        </member>
+        <member name="M:Postica.BindingSystem.ConvertersFactory.RegisterTemplate(System.Type,System.String,System.Boolean)">
+            <summary>
+            Register a template for subsequent converters creation. <br/>
+            The template serves as a deferred converter creation and registration.
+            </summary>
+            <param name="converterType">The type of the converter</param>
+            <param name="id"></param>
+            <param name="isSafe">Whether the conversion will be safe or not</param>
+        </member>
+        <member name="M:Postica.BindingSystem.ConvertersFactory.HasTemplatesFor(System.Type)">
+            <summary>
+            Gets whether the type <paramref name="to"/> has templates or not.
+            </summary>
+            <param name="to">THe type to get whether there are templates or not</param>
+            <returns>True if there are templates for <paramref name="to"/> type, false otherwise</returns>
+        </member>
+        <member name="M:Postica.BindingSystem.ConvertersFactory.HasTemplatesFor(System.Type,System.Type)">
+            <summary>
+            Gets whether there are templates for conversions <paramref name="from"/> type to <paramref name="to"/> type
+            </summary>
+            <param name="from">The type to convert from</param>
+            <param name="to">The type to convert to</param>
+            <returns>True if there are templates, false otherwise</returns>
+        </member>
+        <member name="M:Postica.BindingSystem.ConvertersFactory.GetTemplatesFor(System.Type)">
+            <summary>
+            Gets the templates for conversion to <paramref name="to"/> type.
+            </summary>
+            <param name="to">The type to convert to</param>
+            <returns>A read-only list of templates</returns>
+        </member>
+        <member name="M:Postica.BindingSystem.ConvertersFactory.GetTemplates(System.Type,System.Type)">
+            <summary>
+            Gets the templates for conversion from <paramref name="from"/> type to <paramref name="to"/> type.
+            </summary>
+            <param name="from">The type to convert from</param>
+            <param name="to">The type to convert to</param>
+            <returns>A read-only list of templates</returns>
+        </member>
+        <member name="M:Postica.BindingSystem.ConvertersFactory.Register``2(System.String,System.Func{``0,``1},System.Boolean)">
+            <summary>
+            Registers a new conversion into the system.
+            </summary>
+            <typeparam name="TFrom">The type to convert from</typeparam>
+            <typeparam name="TTo">The type to convert to</typeparam>
+            <param name="id">The id of the conversion, it will be used to further retrieve this conversion when needed</param>
+            <param name="conversion">The conversion functor</param>
+            <param name="isSafe">Whether the conversion is considered safe or not. An safe conversion guarantees to convert always</param>
+        </member>
+        <member name="M:Postica.BindingSystem.ConvertersFactory.Register``2(System.Func{``0,``1},System.Boolean)">
+            <summary>
+            Registers a new conversion into the system.
+            </summary>
+            <typeparam name="TFrom">The type to convert from</typeparam>
+            <typeparam name="TTo">The type to convert to</typeparam>
+            <param name="id">The id of the conversion, it will be used to further retrieve this conversion when needed</param>
+            <param name="conversion">The conversion functor</param>
+            <param name="isSafe">Whether the conversion is considered safe or not. An safe conversion guarantees to convert always</param>
+        </member>
+        <member name="M:Postica.BindingSystem.ConvertersFactory.ConverterExists(System.String)">
+            <summary>
+            Gets whether a conversion with specified <paramref name="converterId"/> exists in the system or not.
+            </summary>
+            <param name="converterId"></param>
+            <returns>True if the conversion exists, false otherwise</returns>
+        </member>
+        <member name="T:Postica.BindingSystem.BindMode">
+            <summary>
+            The bind mode defines the direction of a bind operation relative to the bind source. <br/>
+            That is, a read operation will read data from the bind source 
+            and a write operation will write the data to the source.
+            </summary>
+        </member>
+        <member name="M:Postica.BindingSystem.BindModeExtensions.CanRead(Postica.BindingSystem.BindMode)">
+            <summary>
+            Returns a Boolean indicating whether the mode is set to BindMode.Read or BindMode.ReadWrite.
+            </summary>
+            <param name="mode">The BindMode value to check.</param>
+            <returns>True if the mode is set to BindMode.Read or BindMode.ReadWrite, False otherwise.</returns>
+        </member>
+        <member name="M:Postica.BindingSystem.BindModeExtensions.CanWrite(Postica.BindingSystem.BindMode)">
+            <summary>
+            Returns a Boolean indicating whether the mode is set to BindMode.Write or BindMode.ReadWrite.
+            </summary>
+            <param name="mode">The BindMode value to check.</param>
+            <returns>True if the mode is set to BindMode.Write or BindMode.ReadWrite, False otherwise.</returns>
+        </member>
+        <member name="M:Postica.BindingSystem.BindModeExtensions.ToShortName(Postica.BindingSystem.BindMode)">
+            <summary>
+            Returns a string representation of the mode in the form of a short string (e.g. "R", "W", "RW").
+            </summary>
+            <param name="mode">The BindMode value to convert.</param>
+            <returns>A string representation of the mode in the form of a short string.</returns>
+        </member>
+        <member name="M:Postica.BindingSystem.BindModeExtensions.NextMode(Postica.BindingSystem.BindMode)">
+            <summary>
+            Returns the next mode in the sequence of BindMode.Read, BindMode.Write, and BindMode.ReadWrite.
+            </summary>
+            <param name="mode">The BindMode value to get the next mode for.</param>
+            <returns>The next mode in the sequence of BindMode.Read, BindMode.Write, and BindMode.ReadWrite.</returns>
+        </member>
+        <member name="M:Postica.BindingSystem.BindModeExtensions.IsCompatibleWith(Postica.BindingSystem.BindMode,Postica.BindingSystem.BindMode)">
+            <summary>
+            Returns a Boolean indicating whether the current mode is compatible with <paramref name="other"/> mode. 
+            Being compatible means that a mode is a subset of or equals to the other.
+            </summary>
+            <param name="mode">The BindMode value to check compatibility for.</param>
+            <param name="other">The BindMode value to compare to.</param>
+            <returns>True if the current mode is compatible with the other, False otherwise.</returns>
+        </member>
+        <member name="M:Postica.BindingSystem.BindExtensions.Bind``1(``0)">
+            <summary>
+            Creates a new bound value and returns it. Used mostly for initializing serialized fields.
+            </summary>
+            <remarks>Please note that in case of assignment the newly created bind <b>will overwrite</b> the asignee bind</remarks>
+            <typeparam name="T">The type of the value to be bound</typeparam>
+            <param name="value">The value to be bound</param>
+            <returns>A newly created bind</returns>
+        </member>
+        <member name="M:Postica.BindingSystem.StringExtensions.ToByteArray(System.String)">
+            <summary>
+            Convert a hexadecimal string to a byte array
+            </summary>
+        </member>
+        <member name="T:Postica.BindingSystem.IBind">
+            <summary>
+            A value wrapper which works in two modes, either in direct value mode or in bound mode
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.IBind.IsBound">
+            <summary>
+            Gets or sets whether this wrapper has its value bound or not
+            </summary>
+        </member>
+        <member name="T:Postica.BindingSystem.IBind`1">
+            <summary>
+            A value wrapper which works in two modes, either in direct value mode or in bound mode
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.IBind`1.BindData">
+            <summary>
+            The <typeparamref name="T"/> associated to this object. Null if not bound
+            </summary>
+        </member>
+        <member name="T:Postica.BindingSystem.IValueProvider">
+            <summary>
+            An object which returns a value. Used mostly for generalization purposes.
+            </summary>
+        </member>
+        <member name="T:Postica.BindingSystem.IValueProvider`1">
+            <summary>
+            A specialized variant of the <see cref="T:Postica.BindingSystem.IValueProvider"/>. Returns a value of type <typeparamref name="T"/>. <br/>
+            Is typically used for parameters, as those may not be a direct value, but a proxy one as well.
+            </summary>
+            <typeparam name="T">The type of the value it provides.</typeparam>
+        </member>
+        <member name="T:Postica.BindingSystem.IDataRefresher">
+            <summary>
+            This object is used by a binding update engine to update in background data refreshers. 
+            </summary>
+        </member>
+        <member name="M:Postica.BindingSystem.IDataRefresher.CanRefresh">
+            <summary>
+            Returns a Boolean indicating if this object can update its data.
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:Postica.BindingSystem.IDataRefresher.Refresh">
+            <summary>
+            Updates the data internally.
+            </summary>
+        </member>
+        <!-- Badly formed XML comment ignored for member "T:Postica.BindingSystem.IModifier" -->
+        <member name="P:Postica.BindingSystem.IModifier.Id">
+            <summary>
+            The unique identifier of the modifier.
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.IModifier.ShortDataDescription">
+            <summary>
+            A very short description of how the data is modified.
+            </summary>
+            <example>
+            A modifier which inverses the number whould have its description as follows: [-X]
+            </example>
+        </member>
+        <member name="M:Postica.BindingSystem.IModifier.Modify(System.Object)">
+            <summary>
+            Applies the changes to input <paramref name="value"/> and returns it as the same type of <paramref name="value"/>.
+            </summary>
+            <param name="value">The value to modify.</param>
+            <returns>The result of the modification.</returns>
+        </member>
+        <member name="P:Postica.BindingSystem.IModifier.ModifyMode">
+            <summary>
+            In which mode this object operates.
+            </summary>
+        </member>
+        <member name="T:Postica.BindingSystem.IReadModifier`1">
+            <summary>
+            A specialized variant of <see cref="T:Postica.BindingSystem.IModifier"/> for read only operations.
+            </summary>
+            <typeparam name="T">The type of data to modify.</typeparam>
+        </member>
+        <member name="M:Postica.BindingSystem.IReadModifier`1.ModifyRead(`0@)">
+            <summary>
+            Modifies the <paramref name="value"/> obtained from a read operation.
+            </summary>
+            <param name="value">The data to modify.</param>
+            <returns>The result of the modification.</returns>
+        </member>
+        <member name="T:Postica.BindingSystem.IWriteModifier`1">
+            <summary>
+            A specialized variant of <see cref="T:Postica.BindingSystem.IModifier"/> for write only operations.
+            </summary>
+            <typeparam name="T">The type of data to modify.</typeparam>
+        </member>
+        <member name="M:Postica.BindingSystem.IWriteModifier`1.ModifyWrite(`0@)">
+            <summary>
+            Modifies the <paramref name="value"/> obtained from a write operation.
+            </summary>
+            <param name="value">The data to modify.</param>
+            <returns>The result of the modification.</returns>
+        </member>
+        <member name="T:Postica.BindingSystem.IModifier`1">
+            <summary>
+            A specialized variant of <see cref="T:Postica.BindingSystem.IModifier"/>.
+            </summary>
+            <remarks>This object is both a <see cref="T:Postica.BindingSystem.IReadModifier`1"/> and <see cref="T:Postica.BindingSystem.IWriteModifier`1"/>.</remarks>
+            <typeparam name="T">The type of data to modify.</typeparam>
+        </member>
+        <member name="M:Postica.BindingSystem.ModifierExtensions.AsReadModifier``1(Postica.BindingSystem.IModifier)">
+            <summary>
+            Gets the generic modifier as a specialized <see cref="T:Postica.BindingSystem.IReadModifier`1"/>. <br/>
+            It may return null if the modifier is not a <see cref="T:Postica.BindingSystem.IReadModifier`1"/>.
+            </summary>
+            <typeparam name="T">The type of data to modify.</typeparam>
+            <param name="modifier">The modifier to transform.</param>
+            <returns>The <see cref="T:Postica.BindingSystem.IReadModifier`1"/> or null.</returns>
+        </member>
+        <member name="M:Postica.BindingSystem.ModifierExtensions.AsWriteModifier``1(Postica.BindingSystem.IModifier)">
+            <summary>
+            Gets the generic modifier as a specialized <see cref="T:Postica.BindingSystem.IWriteModifier`1"/>. <br/>
+            It may return null if the modifier is not a <see cref="T:Postica.BindingSystem.IWriteModifier`1"/>.
+            </summary>
+            <typeparam name="T">The type of data to modify.</typeparam>
+            <param name="modifier">The modifier to transform.</param>
+            <returns>The <see cref="T:Postica.BindingSystem.IWriteModifier`1"/> or null.</returns>
+        </member>
+        <member name="T:Postica.BindingSystem.ModifiersFactory">
+            <summary>
+            This class will store and provide different types of <see cref="T:Postica.BindingSystem.IModifier"/>s.
+            </summary>
+        </member>
+        <member name="T:Postica.BindingSystem.ModifiersFactory.IModifierTemplate">
+            <summary>
+            A template from which to create a modifier. <br/>
+            Useful when the modifier instance is not needed immediately and it can be instead lazily created.
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.ModifiersFactory.IModifierTemplate.ModifierId">
+            <summary>
+            The unique id of the modifier. See <see cref="P:Postica.BindingSystem.IModifier.Id"/>.
+            </summary>
+        </member>
+        <member name="M:Postica.BindingSystem.ModifiersFactory.IModifierTemplate.CanModifyType(System.Type)">
+            <summary>
+            Returns a Boolean indicating if the modifier will be able to modify the given <paramref name="type"/>.
+            </summary>
+            <param name="type">The type to check whether the modifier is capable of modify or not.</param>
+            <returns>True if the type can be modified by the modifier, False otherwise.</returns>
+        </member>
+        <member name="M:Postica.BindingSystem.ModifiersFactory.IModifierTemplate.TryGetBindModeFor(System.Type,Postica.BindingSystem.BindMode@)">
+            <summary>
+            Tries go get the <see cref="T:Postica.BindingSystem.BindMode"/> the modifier will be capable to modify the <paramref name="type"/> with.
+            </summary>
+            <param name="type">The type get the modification bind mode for.</param>
+            <param name="mode">[Output] the resulting mode.</param>
+            <returns>True if it was possible to infer the mode, False otherwise.</returns>
+        </member>
+        <member name="M:Postica.BindingSystem.ModifiersFactory.IModifierTemplate.Create(Postica.BindingSystem.BindMode)">
+            <summary>
+            Creates the <see cref="T:Postica.BindingSystem.IModifier"/> which will operate in the given <paramref name="mode"/>.
+            </summary>
+            <param name="mode">The <see cref="T:Postica.BindingSystem.BindMode"/> the modifier will operate in.</param>
+            <returns>The modifier.</returns>
+        </member>
+        <member name="M:Postica.BindingSystem.ModifiersFactory.RegisterModifier(Postica.BindingSystem.IModifier)">
+            <summary>
+            Registers the modifier for further usage by other users.
+            </summary>
+            <remarks>If there is already a previously registered modifier with the same id, an <see cref="T:System.ArgumentException"/> will be thrown.</remarks>
+            <param name="modifier">The modifier</param>
+            <exception cref="T:System.ArgumentNullException"> if the modifier is null.</exception>
+            <exception cref="T:System.ArgumentException"> if there is already a modifier with the same <see cref="P:Postica.BindingSystem.IModifier.Id"/>.</exception>
+        </member>
+        <member name="M:Postica.BindingSystem.ModifiersFactory.Register``1">
+            <summary>
+            Registers a type of modifier. The modifier will be instantiated only when needed.
+            </summary>
+            <typeparam name="T">The type of the modifier to register.</typeparam>
+        </member>
+        <member name="M:Postica.BindingSystem.ModifiersFactory.RegisterTemplate(System.Type)">
+            <summary>
+            Registers a type of modifier. The modifier will be instantiated only when needed.
+            </summary>
+            <param name="modifierType">The type of the modifier to register.</param>
+            <exception cref="T:System.ArgumentNullException"> if the specified <paramref name="modifierType"/> is null.</exception>
+            <exception cref="T:System.ArgumentException"> if the specified <paramref name="modifierType"/> is not a <see cref="T:Postica.BindingSystem.IModifier"/> type.</exception>
+        </member>
+        <member name="M:Postica.BindingSystem.ModifiersFactory.GetModifiersFor``1">
+            <summary>
+            Returns a list of all modifiers which can modify <typeparamref name="T"/>s.
+            </summary>
+            <typeparam name="T">The type to get the compatible modifiers for.</typeparam>
+            <returns>A read-only list of modifiers.</returns>
+        </member>
+        <member name="M:Postica.BindingSystem.ModifiersFactory.GetModifiersFor(System.Type)">
+            <summary>
+            Returns a list of all modifiers which can modify data of specified <paramref name="type"/>.
+            </summary>
+            <param name="type">The type to get the compatible modifiers for.</param>
+            <returns>A read-only list of modifiers.</returns>
+        </member>
+        <member name="M:Postica.BindingSystem.ModifiersFactory.GetTemplatesFor``1">
+            <summary>
+            Returns a list of all modifier templates which can modify <typeparamref name="T"/>s. 
+            The templates can be further used to create <see cref="T:Postica.BindingSystem.IModifier"/>s to include in various pipelines.
+            </summary>
+            <typeparam name="T">The type to get the compatible modifiers' templates for.</typeparam>
+            <returns>A read-only list of modifier templates.</returns>
+        </member>
+        <member name="M:Postica.BindingSystem.ModifiersFactory.GetTemplatesFor(System.Type)">
+            <summary>
+            Returns a list of all modifier templates which can modify data of specified <paramref name="type"/>. 
+            The templates can be further used to create <see cref="T:Postica.BindingSystem.IModifier"/>s to include in various pipelines.
+            </summary>
+            <param name="type">The type to get the compatible modifiers' templates for.</param>
+            <returns>A read-only list of modifier templates.</returns>
+        </member>
+        <member name="M:Postica.BindingSystem.ModifiersFactory.HasModifiersFor(System.Type)">
+            <summary>
+            Returns a Boolean indicating if the factory contains modifiers which can handle the <paramref name="type"/> Type.
+            </summary>
+            <param name="type">The type to check against.</param>
+            <returns>True if there are compatible modifiers, False otherwise.</returns>
+        </member>
+        <member name="T:Postica.BindingSystem.UnityThread">
+            <summary>
+            This class allows to queue callbacks on Unity's main thread.
+            </summary>
+        </member>
+        <member name="M:Postica.BindingSystem.UnityThread.RunAsync(System.Action)">
+            <summary>
+            Run the specified <paramref name="action"/> on the Unity's main thread asynchronously.
+            </summary>
+            <param name="action">The action to execute.</param>
+            <exception cref="T:System.ArgumentNullException">If the <paramref name="action"/> is null.</exception>
+        </member>
+        <member name="M:Postica.BindingSystem.UnityThread.Run(System.Action)">
+            <summary>
+            Runs the specified <paramref name="action"/> on the Unity's main thread and blocks the current thread until the <paramref name="action"/> is executed.
+            </summary>
+            <param name="action">The action to execute.</param>
+            <exception cref="T:System.ArgumentNullException">If the <paramref name="action"/> is null.</exception>
+        </member>
+        <member name="T:Postica.BindingSystem.ColorUtility">
+            <summary>
+            Provides multiple additional utility functions to <see cref="T:UnityEngine.Color"/> class.
+            </summary>
+        </member>
+        <member name="M:Postica.BindingSystem.ColorUtility.Red(UnityEngine.Color,System.Single)">
+            <summary>
+            Changes the Red channel value and returns the color
+            </summary>
+            <param name="color">The color to change the channel from</param>
+            <param name="red">The value of the channel to change. Should be [0, 1]</param>
+            <returns>A new color with changed channel value</returns>
+        </member>
+        <member name="M:Postica.BindingSystem.ColorUtility.Green(UnityEngine.Color,System.Single)">
+            <summary>
+            Changes the Green channel value and returns the color
+            </summary>
+            <param name="color">The color to change the channel from</param>
+            <param name="green">The value of the channel to change. Should be [0, 1]</param>
+            <returns>A new color with changed channel value</returns>
+        </member>
+        <member name="M:Postica.BindingSystem.ColorUtility.Blue(UnityEngine.Color,System.Single)">
+            <summary>
+            Changes the Blue channel value and returns the color
+            </summary>
+            <param name="color">The color to change the channel from</param>
+            <param name="blue">The value of the channel to change. Should be [0, 1]</param>
+            <returns>A new color with changed channel value</returns>
+        </member>
+        <member name="M:Postica.BindingSystem.ColorUtility.WithAlpha(UnityEngine.Color,System.Single)">
+            <summary>
+            Changes the Alpha channel value and returns the color
+            </summary>
+            <param name="color">The color to change the channel from</param>
+            <param name="alpha">The value of the channel to change. Should be [0, 1]</param>
+            <returns>A new color with changed channel value</returns>
+        </member>
+        <member name="M:Postica.BindingSystem.ColorUtility.AdaptFormat(UnityEngine.Color,UnityEngine.TextureFormat)">
+            <summary>
+            Adapts the channels of the color to be compatible with the specified <see cref="T:UnityEngine.TextureFormat"/>
+            </summary>
+            <remarks>Some formats require more advanced channels manipulation, this is why not every format is supported.</remarks>
+            <param name="color">The color to adapt</param>
+            <param name="format">The <see cref="T:UnityEngine.TextureFormat"/> to adapt the color to</param>
+            <returns>A new color which is compatible with the format</returns>
+        </member>
+        <member name="T:Postica.BindingSystem.AbsoluteValueModifier">
+            <summary>
+            A modifier which return the absolute value of the input numeric value.
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.AbsoluteValueModifier.Id">
+            <inheritdoc/>
+        </member>
+        <member name="T:Postica.BindingSystem.BaseModifier`1">
+            <summary>
+            Starting point for custom modifiers.
+            </summary>
+            <typeparam name="T"></typeparam>
+        </member>
+        <member name="P:Postica.BindingSystem.BaseModifier`1.Id">
+            <inheritdoc/>
+        </member>
+        <member name="P:Postica.BindingSystem.BaseModifier`1.ShortDataDescription">
+            <inheritdoc/>
+        </member>
+        <member name="P:Postica.BindingSystem.BaseModifier`1.ModifyMode">
+            <inheritdoc/>
+        </member>
+        <member name="M:Postica.BindingSystem.BaseModifier`1.Modify(System.Object)">
+            <inheritdoc/>
+        </member>
+        <member name="T:Postica.BindingSystem.ClampValueModifier">
+            <summary>
+            Clamps the input numeric value between min and max;
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.ClampValueModifier.Id">
+            <inheritdoc/>
+        </member>
+        <member name="P:Postica.BindingSystem.ClampValueModifier.ShortDataDescription">
+            <inheritdoc/>
+        </member>
+        <member name="T:Postica.BindingSystem.CompoundModifier">
+            <summary>
+            A modifier which may contain other modifiers.
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.CompoundModifier.Id">
+            <inheritdoc/>
+        </member>
+        <member name="P:Postica.BindingSystem.CompoundModifier.ShortDataDescription">
+            <inheritdoc/>
+        </member>
+        <member name="P:Postica.BindingSystem.CompoundModifier.ModifyMode">
+            <inheritdoc/>
+        </member>
+        <member name="M:Postica.BindingSystem.CompoundModifier.Modify(System.Object)">
+            <inheritdoc/>
+        </member>
+        <member name="T:Postica.BindingSystem.CompoundModifier`1">
+            <summary>
+            A modifier which may contain other modifiers of type <typeparamref name="T"/>
+            </summary>
+            <typeparam name="T">The type of data to modify</typeparam>
+        </member>
+        <member name="P:Postica.BindingSystem.CompoundModifier`1.Id">
+            <inheritdoc/>
+        </member>
+        <member name="P:Postica.BindingSystem.CompoundModifier`1.ShortDataDescription">
+            <inheritdoc/>
+        </member>
+        <member name="P:Postica.BindingSystem.CompoundModifier`1.ModifyMode">
+            <inheritdoc/>
+        </member>
+        <member name="M:Postica.BindingSystem.CompoundModifier`1.#ctor(System.Collections.Generic.IEnumerable{Postica.BindingSystem.IModifier})">
+            <summary>
+            Creates a modifier containing the given <paramref name="modifiers"/> set.
+            </summary>
+            <param name="modifiers">The modifiers to handle.</param>
+        </member>
+        <member name="M:Postica.BindingSystem.CompoundModifier`1.Modify(System.Object)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Postica.BindingSystem.CompoundModifier`1.ModifyRead(`0@)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Postica.BindingSystem.CompoundModifier`1.ModifyWrite(`0@)">
+            <inheritdoc/>
+        </member>
+        <member name="T:Postica.BindingSystem.InvertBoolModifier">
+            <summary>
+            A modifier which negates a boolean value.
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.InvertBoolModifier.Id">
+            <inheritdoc/>
+        </member>
+        <member name="P:Postica.BindingSystem.InvertBoolModifier.ShortDataDescription">
+            <inheritdoc/>
+        </member>
+        <member name="T:Postica.BindingSystem.LogicOperationModifier">
+            <summary>
+            Performs a logic operation change on input boolean value.
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.LogicOperationModifier.Id">
+            <inheritdoc/>
+        </member>
+        <member name="P:Postica.BindingSystem.LogicOperationModifier.ShortDataDescription">
+            <inheritdoc/>
+        </member>
+        <member name="T:Postica.BindingSystem.ModulusValueModifier">
+            <summary>
+            Returns the modulus of the input numeric value.
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.ModulusValueModifier.Id">
+            <inheritdoc/>
+        </member>
+        <member name="P:Postica.BindingSystem.ModulusValueModifier.ShortDataDescription">
+            <inheritdoc/>
+        </member>
+        <member name="T:Postica.BindingSystem.NormalizeValueModifier">
+            <summary>
+            Normalizes the input float value between min and max.
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.NormalizeValueModifier.Id">
+            <inheritdoc/>
+        </member>
+        <member name="P:Postica.BindingSystem.NormalizeValueModifier.ShortDataDescription">
+            <inheritdoc/>
+        </member>
+        <member name="T:Postica.BindingSystem.NumericModifier">
+            <summary>
+            Starting point for custom modifiers for numeric data types.
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.NumericModifier.Id">
+            <inheritdoc/>
+        </member>
+        <member name="P:Postica.BindingSystem.NumericModifier.ShortDataDescription">
+            <inheritdoc/>
+        </member>
+        <member name="P:Postica.BindingSystem.NumericModifier.ModifyMode">
+            <inheritdoc/>
+        </member>
+        <member name="M:Postica.BindingSystem.NumericModifier.Modify(System.Object)">
+            <inheritdoc/>
+        </member>
+        <member name="T:Postica.BindingSystem.OperationModifier">
+            <summary>
+            Performs math operations on input numeric value.
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.OperationModifier.ShortDataDescription">
+            <inheritdoc/>
+        </member>
+        <member name="T:Postica.BindingSystem.StringConcatModifier">
+            <summary>
+            Concatenates the input string with the other parameter strings.
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.StringConcatModifier.ShortDataDescription">
+            <inheritdoc/>
+        </member>
+        <member name="T:Postica.BindingSystem.StringFormatModifier">
+            <summary>
+            Formats the input string.
+            </summary>
+        </member>
+        <member name="P:Postica.BindingSystem.StringFormatModifier.ShortDataDescription">
+            <inheritdoc/>
+        </member>
+        <member name="T:Unity.IL2CPP.CompilerServices.Option">
+            <summary>
+            The code generation options available for IL to C++ conversion.
+            Enable or disabled these with caution.
+            </summary>
+        </member>
+        <member name="F:Unity.IL2CPP.CompilerServices.Option.NullChecks">
+             <summary>
+             Enable or disable code generation for null checks.
+            
+             Global null check support is enabled by default when il2cpp.exe
+             is launched from the Unity editor.
+            
+             Disabling this will prevent NullReferenceException exceptions from
+             being thrown in generated code. In *most* cases, code that dereferences
+             a null pointer will crash then. Sometimes the point where the crash
+             happens is later than the location where the null reference check would
+             have been emitted though.
+             </summary>
+        </member>
+        <member name="F:Unity.IL2CPP.CompilerServices.Option.ArrayBoundsChecks">
+             <summary>
+             Enable or disable code generation for array bounds checks.
+            
+             Global array bounds check support is enabled by default when il2cpp.exe
+             is launched from the Unity editor.
+            
+             Disabling this will prevent IndexOutOfRangeException exceptions from
+             being thrown in generated code. This will allow reading and writing to
+             memory outside of the bounds of an array without any runtime checks.
+             Disable this check with extreme caution.
+             </summary>
+        </member>
+        <member name="F:Unity.IL2CPP.CompilerServices.Option.DivideByZeroChecks">
+             <summary>
+             Enable or disable code generation for divide by zero checks.
+            
+             Global divide by zero check support is disabled by default when il2cpp.exe
+             is launched from the Unity editor.
+            
+             Enabling this will cause DivideByZeroException exceptions to be
+             thrown in generated code. Most code doesn't need to handle this
+             exception, so it is probably safe to leave it disabled.
+             </summary>
+        </member>
+        <member name="T:Unity.IL2CPP.CompilerServices.Il2CppSetOptionAttribute">
+             <summary>
+             Use this attribute on a class, method, or property to inform the IL2CPP code conversion utility to override the
+             global setting for one of a few different runtime checks.
+            
+             Example:
+            
+                 [Il2CppSetOption(Option.NullChecks, false)]
+                 public static string MethodWithNullChecksDisabled()
+                 {
+                     var tmp = new Object();
+                     return tmp.ToString();
+                 }
+             </summary>
+        </member>
+    </members>
+</doc>

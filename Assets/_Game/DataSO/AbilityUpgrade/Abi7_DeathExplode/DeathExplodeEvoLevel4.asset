@@ -15,7 +15,7 @@ MonoBehaviour:
   id: 2
   imageSprite: {fileID: 21300000, guid: 4d75b333738174b41b2f865879f9e466, type: 3}
   upgradeControllers:
-  - rid: 3804253240495439894
+  - rid: 3898109789515284724
   abilityName: "V\u1EE5 n\u1ED5 t\u1EED th\u1EA7n"
   nameCodeI2: Death explodeEvoLevel4
   description: "T\u0103ng t\u1EC9 l\u1EC7 n\u1ED5 x\xE1c l\xEAn 75%"
@@ -25,14 +25,17 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 3804253240495439894
+    - rid: 3898109789515284724
       type: {class: AbilityUpgradeShotCtrlParam, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
-        priority: 0
+        id: 
+        priority: 902
         conditionUpgrade:
           rid: -2
         valueModified:
-          priority: 0
-          value: 0.5
+          priority: 902
+          value: 0.75
           modifiedType: 2
         targetParam: 1
+        applyShotCtrlDelayAllShot: 0
+        lstIndexShotApply: 
