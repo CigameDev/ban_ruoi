@@ -107,14 +107,32 @@ public class CharacterStatComponent : MonoBehaviour
             Timing.KillCoroutines(buffCoroutine.Value);
         }
     }
+    
+    protected virtual void AddStatModRuntime(StatModifier mod)
+    {
+        if (!stats.ContainsKey((int)mod.statType))
+        {
+            stats.Add((int)mod.statType, new CharacterStat());
+        }
 
+        stats[(int)mod.statType].AddModifier(mod);
+        OnStatChanged?.Invoke(mod.statType);
+    }
+    
+    protected virtual void RemoveStatModRuntime(StatModifier mod)
+    {
+        if (stats.ContainsKey((int)mod.statType))
+        {
+            stats[(int)mod.statType].RemoveModifier(mod);
+            OnStatChanged?.Invoke(mod.statType);
+        }
+    }
     public virtual void AddBuff(List<StatModifier> statModifiers)
     {
         for (int i = 0; i < statModifiers.Count; i++)
         {
             StatModifier mod = statModifiers[i];
-            if (stats.ContainsKey((int)mod.statType)) stats[(int)mod.statType].AddModifier(mod);
-            OnStatChanged?.Invoke(mod.statType);
+            AddStatModRuntime(mod);
         }
     }
 
@@ -123,8 +141,7 @@ public class CharacterStatComponent : MonoBehaviour
         for (int i = 0; i < statModifiers.Count; i++)
         {
             StatModifier mod = statModifiers[i];
-            if (stats.ContainsKey((int)mod.statType)) stats[(int)mod.statType].RemoveModifier(mod);
-            OnStatChanged?.Invoke(mod.statType);
+            RemoveStatModRuntime(mod);
         }
     }
 
@@ -152,18 +169,14 @@ public class CharacterStatComponent : MonoBehaviour
     {
         if (stats.ContainsKey((int)modifier.statType))
         {
-            stats[(int)modifier.statType].AddModifier(modifier);
-            OnStatChanged?.Invoke(modifier.statType);
+            AddStatModRuntime(modifier);
+            // stats[(int)modifier.statType].AddModifier(modifier);
         }
     }
 
     public virtual void RemoveBuff(StatModifier modifier)
     {
-        if (stats.ContainsKey((int)modifier.statType))
-        {
-            stats[(int)modifier.statType].RemoveModifier(modifier);
-            OnStatChanged?.Invoke(modifier.statType);
-        }
+        RemoveStatModRuntime(modifier);
     }
 
     public virtual void EventTriggered(ActionCanSub actionTrigger)

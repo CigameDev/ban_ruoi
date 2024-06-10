@@ -83,15 +83,7 @@ namespace SpaceShip.Core
             iDamager.SetOwner(this);
         }
 
-        private void AddStatModRuntime(StatModifier mod)
-        {
-            if (!stats.ContainsKey((int)mod.statType))
-            {
-                stats.Add((int)mod.statType, new CharacterStat());
-            }
-
-            stats[(int)mod.statType].AddModifier(mod);
-        }
+        
 
         public void AddStatModified(StatModifier mod)
         {
@@ -116,7 +108,7 @@ namespace SpaceShip.Core
                 if (mod.Source == source)
                 {
                     statModifiers.RemoveAt(i);
-                    stats[(int)mod.statType].RemoveModifier(mod);
+                    RemoveStatModified(mod);
                 }
             }
         }
@@ -163,30 +155,6 @@ namespace SpaceShip.Core
             OnEndLife?.Invoke();
         }
 
-        public override void AddBuff(List<StatModifier> statModifiers)
-        {
-            parentCharacterStatComponent.AddBuff(statModifiers);
-        }
-
-        public override void RemoveBuff(List<StatModifier> statModifiers)
-        {
-            parentCharacterStatComponent.RemoveBuff(statModifiers);
-        }
-
-        public override void RemoveAllBuff(StatType statType = StatType.none)
-        {
-            parentCharacterStatComponent.RemoveAllBuff(statType);
-        }
-
-        public override void AddBuff(StatModifier modifier)
-        {
-            parentCharacterStatComponent.AddBuff(modifier);
-        }
-
-        public override void RemoveBuff(StatModifier modifier)
-        {
-            parentCharacterStatComponent.RemoveBuff(modifier);
-        }
 
         public override void EventTriggered(ActionCanSub actionTrigger)
         {
