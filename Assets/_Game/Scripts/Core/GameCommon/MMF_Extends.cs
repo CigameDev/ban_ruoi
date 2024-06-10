@@ -6,6 +6,7 @@ using MEC;
 using MoreMountains.Feedbacks;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace SpaceShip.Core
 {
@@ -78,8 +79,7 @@ namespace SpaceShip.Core
     [System.Serializable]
     public class ArcherShakeCam : GameAction
     {
-        [MMFInspectorGroup("Info", true, 16)] 
-        public float duration = 0.1f;
+        [MMFInspectorGroup("Info", true, 16)] public float duration = 0.1f;
         public float power = 0.1f;
 
 
@@ -105,7 +105,7 @@ namespace SpaceShip.Core
         {
             if (ShakeCamera != null)
             {
-                ShakeCamera.Shake(power,duration);
+                ShakeCamera.Shake(power, duration);
             }
         }
     }
@@ -118,6 +118,7 @@ namespace SpaceShip.Core
 
         public Transform parent;
         public bool isLocal;
+        public float refSizeColliderTargetRatio;
         public Transform refScale;
         public Transform refRotation;
         public UbhBullet inheritBullet;
@@ -145,7 +146,7 @@ namespace SpaceShip.Core
 
             if (isLocal && parent == null)
             {
-                parent = Owner.transform;
+                parent = Owner.Target != null ? Owner.Target.transform : Owner.transform;
             }
 
             var spawn = prefab.Spawn(position);
@@ -159,7 +160,13 @@ namespace SpaceShip.Core
                 inheritBullet.OnSubBulletSpawn(spawn);
             }
 
-            if (refScale != null)
+            if (refSizeColliderTargetRatio != 0 && Owner != null && Owner.Target != null)
+            {
+                var collider = Owner.Target.GetComponentInChildren<Collider2D>();
+                var size = Mathf.Min(collider.bounds.size.x, collider.bounds.size.y);
+                spawn.transform.localScale = Vector3.one * size * refSizeColliderTargetRatio;
+            }
+            else if (refScale != null)
             {
                 spawn.transform.localScale = refScale.transform.localScale;
             }
@@ -175,6 +182,7 @@ namespace SpaceShip.Core
             }
         }
     }
+
 
     [FeedbackPath("Debug/Debug Break")]
     [System.Serializable]

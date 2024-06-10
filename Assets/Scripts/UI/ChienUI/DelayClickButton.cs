@@ -8,6 +8,14 @@ public class DelayClickButton : MonoBehaviour
 {
     [SerializeField] private float timeDelayClick = 0.5f;
     private Button button;
+
+    private void OnEnable()
+    {
+        if(button != null)
+        {
+            button.interactable = true;
+        }
+    }
     void Start()
     {
         button = GetComponent<Button>();

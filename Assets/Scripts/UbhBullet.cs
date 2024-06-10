@@ -63,11 +63,13 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
     }
 
     public bool noLife = false;
+    public bool noRecycleLifeZero = false;
 
     #region callback event
 
     public UnityAction OnShot;
     public UnityAction OnEndLife;
+    public UnityAction OnLifeHealthBelowZero;
     public UnityAction OnFinishTravel;
     public UnityAction<Vector3> OnAttack;
     public UnityAction<string> bulletCustomEvent;
@@ -670,7 +672,11 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
         if (noLife || isDamageOverTime) bulletLife = 1;
         if (bulletLife <= 0)
         {
-            Recycle();
+            if (!noRecycleLifeZero)
+            {
+                Recycle();
+            }
+            OnLifeHealthBelowZero?.Invoke();
             return true; //true end life
         }
 
