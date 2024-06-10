@@ -11,6 +11,7 @@ using Game02ToolEditor;
 using SpaceShip.Core;
 using SpaceShip.Data;
 using Spine.Unity;
+using DG.Tweening;
 
 public class MenuMapView : PopupBase
 {
@@ -30,7 +31,6 @@ public class MenuMapView : PopupBase
     [SerializeField] Transform parrentIconMap;
     [SerializeField] ListSkeletonDataMap listSkeDataMap;
     [SerializeField] SkeletonGraphic skeMapPrefab;
-    [SerializeField] GameObject left, right;
     [SerializeField] Button leftBtn, rightBtn;
 
     [Header("TextMesh")]
@@ -181,12 +181,12 @@ public class MenuMapView : PopupBase
     }
     private void OnClickLeftBtn()
     {
-        Debug.Log("Click Left Btn");
+        simpleScrollSnap.GoToPreviousPanel();
     }    
 
     private void OnClickRightBtn()
     {
-        Debug.Log("Click Right Btn");
+        simpleScrollSnap.GoToNextPanel();
     }    
     private IEnumerator IECentered(int mapTarget)
     {
@@ -332,7 +332,6 @@ public class MenuMapView : PopupBase
 
     private void ShowLeft(bool isShow)
     {
-        //left.SetActive(isShow);
         leftBtn.gameObject.SetActive(isShow);
     }
 
