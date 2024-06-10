@@ -11,8 +11,10 @@ GameObject:
   - component: {fileID: 7315430025034932038}
   - component: {fileID: 8790520495612900345}
   - component: {fileID: 4866096730870872872}
+  - component: {fileID: 5555086790770378608}
+  - component: {fileID: 1907347308187808651}
   m_Layer: 5
-  m_Name: Left
+  m_Name: LeftBtn
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -76,6 +78,65 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &5555086790770378608
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 910874057195298760}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 266537010df2f7d42a0c51583f328c0e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Navigation:
+    m_Mode: 3
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 4866096730870872872}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls: []
+  sfxBtn: 1
+  btnSound: Button_Sfx
+  betterTransitions: []
+--- !u!114 &1907347308187808651
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 910874057195298760}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2d8c1ec91638e944aa3da7e3d464ad7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1313321860491218434
 GameObject:
   m_ObjectHideFlags: 0
@@ -240,8 +301,10 @@ GameObject:
   - component: {fileID: 3846027857374504887}
   - component: {fileID: 2950648488033488114}
   - component: {fileID: 7060540524714392165}
+  - component: {fileID: 902497679948883940}
+  - component: {fileID: 6923200518768248525}
   m_Layer: 5
-  m_Name: Right
+  m_Name: RightBtn
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -305,6 +368,65 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &902497679948883940
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3261098742907586999}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 266537010df2f7d42a0c51583f328c0e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Navigation:
+    m_Mode: 3
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 7060540524714392165}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls: []
+  sfxBtn: 1
+  btnSound: Button_Sfx
+  betterTransitions: []
+--- !u!114 &6923200518768248525
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3261098742907586999}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2d8c1ec91638e944aa3da7e3d464ad7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &3477757437845160829
 GameObject:
   m_ObjectHideFlags: 0
@@ -1668,7 +1790,7 @@ GameObject:
   - component: {fileID: 6770338649896353694}
   - component: {fileID: 6770338649896353695}
   - component: {fileID: 2486344141163100181}
-  - component: {fileID: 6770338649896353689}
+  - component: {fileID: 4819950620268903891}
   m_Layer: 5
   m_Name: BackBtn
   m_TagString: Untagged
@@ -1781,7 +1903,7 @@ MonoBehaviour:
   sfxBtn: 1
   btnSound: Button_Sfx
   betterTransitions: []
---- !u!114 &6770338649896353689
+--- !u!114 &4819950620268903891
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1790,13 +1912,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 6770338649896353691}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a4242bae39022644695c9575f1e7a549, type: 3}
+  m_Script: {fileID: 11500000, guid: c2d8c1ec91638e944aa3da7e3d464ad7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Type: 3
-  ClickEvent:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!1 &6770338649905395478
 GameObject:
   m_ObjectHideFlags: 0
@@ -2052,9 +2170,9 @@ GameObject:
   - component: {fileID: 6770338650174545462}
   - component: {fileID: 6770338650174545463}
   - component: {fileID: 468205000528293552}
-  - component: {fileID: 6770338650174545457}
   - component: {fileID: 6770338650174545460}
   - component: {fileID: 6770338650174545461}
+  - component: {fileID: 8395891578644115761}
   m_Layer: 5
   m_Name: SelectBtn
   m_TagString: Untagged
@@ -2277,22 +2395,6 @@ MonoBehaviour:
                 m_StringArgument: 
                 m_BoolArgument: 1
               m_CallState: 2
---- !u!114 &6770338650174545457
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6770338650174545459}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a4242bae39022644695c9575f1e7a549, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Type: 5
-  ClickEvent:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!225 &6770338650174545460
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -2320,6 +2422,18 @@ MonoBehaviour:
   entryMode: 2
   exitMode: 2
   isSoundFx: 0
+--- !u!114 &8395891578644115761
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6770338650174545459}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2d8c1ec91638e944aa3da7e3d464ad7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &6770338650256317637
 GameObject:
   m_ObjectHideFlags: 0
@@ -3552,6 +3666,8 @@ MonoBehaviour:
   skeMapPrefab: {fileID: 4161684012901553775, guid: 0240d51084f0d194da22cd274003d6c5, type: 3}
   left: {fileID: 910874057195298760}
   right: {fileID: 3261098742907586999}
+  leftBtn: {fileID: 5555086790770378608}
+  rightBtn: {fileID: 902497679948883940}
   nameMap: {fileID: 6770338650304724259}
   desMap: {fileID: 0}
   localizeDes: {fileID: 6770338650144987157}

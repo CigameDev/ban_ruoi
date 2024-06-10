@@ -31,6 +31,7 @@ public class MenuMapView : PopupBase
     [SerializeField] ListSkeletonDataMap listSkeDataMap;
     [SerializeField] SkeletonGraphic skeMapPrefab;
     [SerializeField] GameObject left, right;
+    [SerializeField] Button leftBtn, rightBtn;
 
     [Header("TextMesh")]
     [SerializeField] TextMeshProUGUI nameMap;
@@ -89,7 +90,8 @@ public class MenuMapView : PopupBase
     private void SetNameMap(int indexMap)
     {
         string name = I2.Loc.LocalizationManager.GetTranslation(GameConst.MAP_NAME + indexMap);
-        nameMap.text = $"{indexMap}.{name}";
+        //nameMap.text = $"{indexMap}.{name}";
+        nameMap.text = $"{name}";
     }
         
         
@@ -97,6 +99,9 @@ public class MenuMapView : PopupBase
     {
         backBtn.onClick.AddListener(OnClickBackBtn);
         selectBtn.onClick.AddListener(OnClickSelectBtn);
+        leftBtn.onClick.AddListener(OnClickLeftBtn);
+        rightBtn.onClick.AddListener(OnClickRightBtn);
+
 
         simpleScrollSnap.OnPanelCentered.AddListener(OnPanelCentered);
         simpleScrollSnap.OnPanelSelected.AddListener(OnPanelSelected);
@@ -174,7 +179,15 @@ public class MenuMapView : PopupBase
         Debug.Log("map se choi " + dataSaveMap.mapCurrent);
         Close();
     }
+    private void OnClickLeftBtn()
+    {
+        Debug.Log("Click Left Btn");
+    }    
 
+    private void OnClickRightBtn()
+    {
+        Debug.Log("Click Right Btn");
+    }    
     private IEnumerator IECentered(int mapTarget)
     {
         yield return new WaitForSeconds(0.5f);
@@ -253,6 +266,8 @@ public class MenuMapView : PopupBase
     {
         backBtn.onClick.RemoveListener(OnClickBackBtn);
         selectBtn.onClick.RemoveListener(OnClickSelectBtn);
+        leftBtn.onClick.RemoveListener(OnClickLeftBtn);
+        rightBtn.onClick.RemoveListener(OnClickRightBtn);
 
         simpleScrollSnap.OnPanelCentered.RemoveListener(OnPanelCentered);
         simpleScrollSnap.OnPanelSelected.RemoveListener(OnPanelSelected);
@@ -317,12 +332,14 @@ public class MenuMapView : PopupBase
 
     private void ShowLeft(bool isShow)
     {
-        left.SetActive(isShow);
+        //left.SetActive(isShow);
+        leftBtn.gameObject.SetActive(isShow);
     }
 
     private void ShowRight(bool isShow)
     {
-        right.SetActive(isShow);
+        //right.SetActive(isShow);
+        rightBtn.gameObject.SetActive(isShow);
     }
 
     private void ShowLeftRight()
