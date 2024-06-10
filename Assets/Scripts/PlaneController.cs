@@ -166,6 +166,9 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
     {
         basicShootHolder.gameObject.SetActive(false);
         Instance = this;
+
+        
+        
     }
 
     private void Start()
@@ -175,19 +178,17 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
         genEnemy = GameObject.FindGameObjectWithTag("GenEnemy");
         //UpdateAtkPartern(PlaneAttackPartern.Twist);
         animState = animController.AnimationState;
-
         healthManager.Init(characterStats);
-
-        if (GameServiceManager.Instance.isResumeGame && Manager.Instance.saveData != null)
-        {
-            healthManager.configuration.SetHealth(Manager.Instance.saveData.hp);
-        }
-        else if (!GameServiceManager.Instance.isResumeGame && Manager.Instance.saveData != null)
-        {
-            Manager.Instance.saveData.hp = healthManager.configuration.currentHealth;
-            Manager.Instance.playerDataVariable.SaveBattleData(Manager.Instance.saveData);
-        }
+        StartCoroutine(InitHealth());
         //hPPlaneManager = GetComponentInChildren<HPPlaneManager>();
+    }
+
+    private IEnumerator InitHealth()
+    {
+        if (GameServiceManager.Instance.isResumeGame) yield break;
+        yield return new WaitUntil(() => Manager.Instance.saveData != null);
+        Manager.Instance.saveData.hp = healthManager.configuration.maxHealth;
+        Manager.Instance.playerDataVariable.SaveBattleData(Manager.Instance.saveData);
     }
    
     public void UpdatePlayZone()
