@@ -71,7 +71,14 @@ namespace SpaceShip.SO_Data
 			nameCodeI2 = this.name;
 		}
 	}
-	
-	
+
+	public interface IDatabaseUpdate
+	{
+		object BuildUpgradeController(string[] configs);
+		bool IsCanReload();
+		void DoUpdate(string[] infoConfigs);
+
+		void SetCanReload(bool canReload);
+	}
 	
 }

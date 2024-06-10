@@ -21,6 +21,19 @@ namespace SpaceShip.Core
     {
         private IAbilityOwner _owner;
         private CharacterStatComponent _characterStatsOwner;
+
+        public CharacterStatComponent StatsHolder
+        {
+            get
+            {
+                if (owner == null)
+                {
+                    owner = GetComponent<CharacterStatComponent>();
+                }
+
+                return owner;
+            }
+        }
         [Unity.Collections.ReadOnly] public List<UbhShotCtrl> _shotControllers;
         public float damageMulti = 1f;
         public float abiExtraRawDamage;
@@ -140,13 +153,17 @@ namespace SpaceShip.Core
                 {
                     s.StopShotRoutine();
                 }
-                DownGradeCurrentUpgrades();
+                yield return DownGradeCurrentUpgrades();
             }
             else
             {
-                RefreshUpgrade();
+                yield return RefreshUpgrade();
             }
 
+
+            // _ownerDamage = _planeController.GetCurrentDamage();
+            yield return new WaitForEndOfFrame();
+            RefreshShotControllerList();
             if (_cacheUpdateData != null)
             {
                 foreach (var updateData in _cacheUpdateData)
@@ -154,10 +171,6 @@ namespace SpaceShip.Core
                     updateData.UpdateData();
                 }
             }
-
-            // _ownerDamage = _planeController.GetCurrentDamage();
-            yield return new WaitForEndOfFrame();
-            RefreshShotControllerList();
             if (Active) onAbilityReady?.Invoke();
         }
 
@@ -281,14 +294,14 @@ namespace SpaceShip.Core
         private List<IAbilityUpgradeController> _upgradeControllers;
         private bool _isUpgrade;
 
-        private void RefreshUpgrade()
+        private IEnumerator RefreshUpgrade()
         {
             _upgradeControllers = _abilityUpgradeControllers.OrderBy(x => x.GetPriority()).ToList();
-            DownGradeCurrentUpgrades();
-            UpgradeCurrentUpgrades();
+           yield return  DownGradeCurrentUpgrades();
+           yield return    UpgradeCurrentUpgrades();
         }
 
-        private void DownGradeCurrentUpgrades()
+        private IEnumerator DownGradeCurrentUpgrades()
         {
             if (_isUpgrade)
             {
@@ -296,6 +309,7 @@ namespace SpaceShip.Core
                 for (int i = _upgradeControllers.Count - 1; i >= 0; i--)
                 {
                     _upgradeControllers[i].DownGrade();
+                    yield return new WaitForFixedUpdate();
                 }
 
                 _isUpgrade = false;
@@ -303,7 +317,7 @@ namespace SpaceShip.Core
             }
         }
 
-        private void UpgradeCurrentUpgrades()
+        private IEnumerator  UpgradeCurrentUpgrades()
         {
             if (!_isUpgrade)
             {
@@ -311,6 +325,7 @@ namespace SpaceShip.Core
                 for (int i = 0; i < _upgradeControllers.Count; i++)
                 {
                     _upgradeControllers[i].Upgrade();
+                    yield return new WaitForFixedUpdate();
                 }
 
                 _isUpgrade = true;

@@ -15,8 +15,8 @@ MonoBehaviour:
   id: 5
   imageSprite: {fileID: 21300000, guid: 0dc9212bda969f640b985599e2b3f814, type: 3}
   upgradeControllers:
-  - rid: 5327638583620665348
   - rid: 220896426274848777
+  - rid: 3898109789515284698
   abilityName: "\u0110i\u1EC7n t\u1EEB"
   nameCodeI2: Cresendal bladeEvo3
   description: "Ph\xE1 h\u1EE7y \u0111\u1EA1n k\u1EBB \u0111\u1ECBch"
@@ -29,11 +29,13 @@ MonoBehaviour:
     - rid: 220896426274848777
       type: {class: AbilityUpgradeBulletBehavior, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
-        priority: 2
+        id: 
+        priority: 501
         conditionUpgrade:
           rid: -2
         bulletBehavior:
           rid: 220896426274848778
+        dbReload: 0
         filterShotCtrlAbility:
           rid: -2
     - rid: 220896426274848778
@@ -43,14 +45,15 @@ MonoBehaviour:
         state: destroyBullet
         stateExit: 
         useTrigger: 0
-    - rid: 5327638583620665348
+    - rid: 3898109789515284698
       type: {class: AbilityUpgradeShotCtrlParam, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
-        priority: 99
+        id: 
+        priority: 901
         conditionUpgrade:
           rid: -2
         valueModified:
-          priority: 2
+          priority: 901
           value: 2
           modifiedType: 1
         targetParam: 0

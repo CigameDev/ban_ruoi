@@ -17,7 +17,7 @@ MonoBehaviour:
   upgradeControllers:
   - rid: 6567690195874349076
   - rid: 7325098686134616138
-  - rid: 2122676498668191745
+  - rid: 3898109789000958877
   abilityName: "\u0110inh ba"
   nameCodeI2: LaserEvo3
   description: "Laser b\u1EAFn t\u1ECFa ra 3 h\u01B0\u1EDBng"
@@ -27,19 +27,21 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 2122676498668191745
+    - rid: 3898109789000958877
       type: {class: AbilityUpgradeShooterBulletNumber, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
-        priority: 0
+        id: 
+        priority: 901
         conditionUpgrade:
           rid: -2
         valueModified:
-          priority: 0
+          priority: 901
           value: 1
           modifiedType: 0
     - rid: 6567690195874349076
       type: {class: AbilityUpgradeShooterSpawnBullet, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
+        id: 
         priority: 0
         conditionUpgrade:
           rid: -2
@@ -85,9 +87,15 @@ MonoBehaviour:
           - {x: 0, y: 0, z: -20}
         random: 0
         coroutineSpawn: 0
+        follow: 0
+        delayFollow: 0
+        speedFollow: 0
+        rotateFollow: 0
+        accelSpeed: 0
     - rid: 7325098686134616138
       type: {class: AbilityUpgradeShotCtrlChangeState, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
+        id: 
         priority: 9
         conditionUpgrade:
           rid: -2

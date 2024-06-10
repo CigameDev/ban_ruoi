@@ -1,10 +1,12 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using BehaviorDesigner.Runtime.Tasks.Unity.UnityGameObject;
+using System.Text;
 using Sirenix.OdinInspector;
+#if UNITY_EDITOR
+using SpaceShip.BG_Database;
+#endif
 using SpaceShip.Core;
-using Unity.VisualScripting;
 using UnityEngine;
 
 namespace SpaceShip.SO_Data
@@ -15,20 +17,33 @@ namespace SpaceShip.SO_Data
         order = 120)]
     public class AbilityShooterConfig : ScriptableObject
     {
-        [ListDrawerSettings(ShowIndexLabels = true,ListElementLabelName = "@Label")]
+        [ListDrawerSettings(ShowIndexLabels = true, ListElementLabelName = "@Label")]
         public List<AbilityShooterInitConfig> abilityShooterInitConfigs;
 
         public AbilityShooterInitConfig GetAbilityShooterByID(int idAbility)
         {
             return abilityShooterInitConfigs.FirstOrDefault(x => x.idAbility == idAbility);
         }
+#if UNITY_EDITOR
+        [SerializeReference] public BaseReadDatabase readDatabaseHandle;
+
+        [Button]
+        private void LoadData()
+        {
+            readDatabaseHandle?.LoadData(this);
+        }
+
+#endif
     }
 
 
     [System.Serializable]
     public class AbilityShooterInitConfig
     {
-        public string Label =>  abilityShooterController?.prefabAbility!=null ? (idAbility + " " +abilityShooterController.prefabAbility.name  ) : "Undefined";
+        public string Label => abilityShooterController?.prefabAbility != null
+            ? (idAbility + " " + abilityShooterController.prefabAbility.name)
+            : "Undefined";
+
         public int idAbility;
         [SerializeReference] public AbilityShooterController abilityShooterController;
     }
@@ -44,10 +59,11 @@ namespace SpaceShip.SO_Data
         private AbilityShooterRuntimeController _runtimeController;
         public AbilityShooterRuntimeController RuntimeController => _runtimeController;
         private List<IAbilityUpgradeController> _abilityUpgradeControllers = new();
+
         [SerializeReference] [ListDrawerSettings(ShowIndexLabels = true)]
         public List<IAbilityUpgradeController> defaultUpgrades;
 
-        private List<AbilityUpgrade> _abilityUpgrades = new ();
+        private List<AbilityUpgrade> _abilityUpgrades = new();
         public List<AbilityUpgrade> AbilityUpgrades => _abilityUpgrades;
 
         #endregion
@@ -55,7 +71,7 @@ namespace SpaceShip.SO_Data
         public GameObject prefabAbility;
 
 
-        [ListDrawerSettings(ShowIndexLabels = true,ListElementLabelName = "@Label")]
+        [ListDrawerSettings(ShowIndexLabels = true, ListElementLabelName = "@Label")]
         public List<AbilityUpgradeConfig> abilityUpgradeConfigs;
 
 
@@ -67,6 +83,7 @@ namespace SpaceShip.SO_Data
                 Refresh(); //some condition update required check add upgrade
                 return;
             }
+
             foreach (var u in upgrade.upgradeControllers)
             {
                 var newUpgradeController = u.Clone();
@@ -92,7 +109,7 @@ namespace SpaceShip.SO_Data
                 _runtimeController.Add(newUpgradeController);
             }
         }
-        
+
         public void Destroy()
         {
             if (_abilityGO != null)
@@ -106,7 +123,7 @@ namespace SpaceShip.SO_Data
             var newInstance = new AbilityShooterController();
             newInstance.prefabAbility = this.prefabAbility;
             newInstance.abilityUpgradeConfigs = this.abilityUpgradeConfigs;
-            newInstance.defaultUpgrades = this.defaultUpgrades.Select(x=> x.Clone()).ToList();
+            newInstance.defaultUpgrades = this.defaultUpgrades.Select(x => x.Clone()).ToList();
             return newInstance;
         }
 
@@ -118,15 +135,16 @@ namespace SpaceShip.SO_Data
                 {
                     return abilityUpgradeConfigs[indexLevel].abilityUpgradeOptions.First();
                 }
+
                 return abilityUpgradeConfigs[indexLevel].abilityUpgradeOptions.FirstOrDefault(x => x.id == upgradeId);
             }
 
             return null;
         }
-        
+
         public List<AbilityUpgrade> GetAllUpgradeLevel(int indexLevel)
         {
-            if (indexLevel >= 0 && abilityUpgradeConfigs.Count > indexLevel )
+            if (indexLevel >= 0 && abilityUpgradeConfigs.Count > indexLevel)
             {
                 return abilityUpgradeConfigs[indexLevel].abilityUpgradeOptions;
             }
@@ -149,6 +167,72 @@ namespace SpaceShip.SO_Data
         {
             return abilityUpgradeConfigs.Count;
         }
+
+
+        #region debug log
+
+        [Button]
+        private void GetLogUpgradeAbilityAsList()
+        {
+            StringBuilder logUpgrade = new StringBuilder();
+
+            var abiConfig = this;
+            var defaultUpgrade = abiConfig.defaultUpgrades;
+            var soUpgradeLeve2 = abiConfig.FindUpgrade("1");
+            var soUpgradeLeve4 = abiConfig.FindUpgrade("2");
+            var soUpgradeEvo1 = abiConfig.FindUpgrade("3");
+            var soUpgradeEvo2 = abiConfig.FindUpgrade("4");
+            var soUpgradeEvo3 = abiConfig.FindUpgrade("5");
+            var soUpgradeFinal = abiConfig.FindUpgrade("6");
+            var newList = defaultUpgrade.Select(x=> new {lst = "default",elem = x}).ToList();
+            newList.AddRange(soUpgradeLeve2.upgradeControllers.Select(x=> new {lst = "level2",elem = x}).ToList());
+            newList.AddRange(soUpgradeLeve4.upgradeControllers.Select(x=> new {lst = "level4",elem = x}).ToList());
+            newList.AddRange(soUpgradeEvo1.upgradeControllers.Select(x=> new {lst = "evo1",elem = x}).ToList());
+            newList.AddRange(soUpgradeEvo2.upgradeControllers.Select(x=> new {lst = "evo2",elem = x}).ToList());
+            newList.AddRange(soUpgradeEvo3.upgradeControllers.Select(x=> new {lst = "evo3",elem = x}).ToList());
+            newList.AddRange(soUpgradeFinal.upgradeControllers.Select(x=> new {lst = "final",elem = x}).ToList());
+            newList = newList.OrderBy(x => x.elem.GetPriority()).ToList();
+            foreach (var u in newList)
+            {
+                logUpgrade.Append($"\r\n\t{u.lst} - {u.elem.GetDescriptionDev()} : {u.elem.GetPriority()}");
+            }
+            Debug.Log(logUpgrade.ToString());
+        }
+
+        [Button]
+        private void GetLogUpgradeAbility()
+        {
+            StringBuilder logUpgrade = new StringBuilder();
+
+            var abiConfig = this;
+            var defaultUpgrade = abiConfig.defaultUpgrades;
+            GetLogUpgrade(logUpgrade, "Default", defaultUpgrade);
+            var soUpgradeLeve2 = abiConfig.FindUpgrade("1");
+            GetLogUpgrade(logUpgrade, "Level2", soUpgradeLeve2.upgradeControllers);
+            var soUpgradeLeve4 = abiConfig.FindUpgrade("2");
+            GetLogUpgrade(logUpgrade, "Level 4", soUpgradeLeve4.upgradeControllers);
+            var soUpgradeEvo1 = abiConfig.FindUpgrade("3");
+            GetLogUpgrade(logUpgrade, "Evo 1", soUpgradeEvo1.upgradeControllers);
+            var soUpgradeEvo2 = abiConfig.FindUpgrade("4");
+            GetLogUpgrade(logUpgrade, "Evo 2", soUpgradeEvo2.upgradeControllers);
+            var soUpgradeEvo3 = abiConfig.FindUpgrade("5");
+            GetLogUpgrade(logUpgrade, "Evo 3", soUpgradeEvo3.upgradeControllers);
+            var soUpgradeFinal = abiConfig.FindUpgrade("6");
+            GetLogUpgrade(logUpgrade, "Final", soUpgradeFinal.upgradeControllers);
+            Debug.Log(logUpgrade.ToString());
+        }
+
+        private void GetLogUpgrade(StringBuilder stringBuilder, string nameUpgrade,
+            List<IAbilityUpgradeController> defaultUpgrade)
+        {
+            stringBuilder.Append($"\r\nUpgrade {nameUpgrade}:");
+            foreach (var u in defaultUpgrade)
+            {
+                stringBuilder.Append($"\r\n\t{u.GetDescriptionDev()}:{u.GetPriority()}");
+            }
+        }
+
+        #endregion
     }
 
     public interface IAbilityOwner

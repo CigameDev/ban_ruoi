@@ -17,6 +17,7 @@ MonoBehaviour:
   upgradeControllers:
   - rid: 3804253240495439875
   - rid: 6567690171498627072
+  - rid: 3898109789515284700
   abilityName: "\u0110i\u1EC7n tr\u01B0\u1EDDng"
   nameCodeI2: ThunderEvoFinal
   description: "S\u1EE9c m\u1EA1nh t\u1EEB th\u1EA7n s\u1EA5m"
@@ -29,15 +30,31 @@ MonoBehaviour:
     - rid: 3804253240495439875
       type: {class: AbilityUpgradeShotCtrlChangeState, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
+        id: 
         priority: 1
         conditionUpgrade:
           rid: -2
         state: final
         stateExit: 
         useTrigger: 0
+    - rid: 3898109789515284700
+      type: {class: AbilityUpgradeShotCtrlParam, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        id: 
+        priority: 900
+        conditionUpgrade:
+          rid: -2
+        valueModified:
+          priority: 900
+          value: 6
+          modifiedType: 2
+        targetParam: 0
+        applyShotCtrlDelayAllShot: 0
+        lstIndexShotApply: 
     - rid: 6567690171498627072
       type: {class: AbilityUpgradeAddShotCtrl, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
+        id: 
         priority: 5
         conditionUpgrade:
           rid: -2

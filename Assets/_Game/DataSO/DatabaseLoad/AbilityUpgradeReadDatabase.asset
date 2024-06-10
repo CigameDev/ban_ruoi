@@ -1,0 +1,602 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a83702d869ca5864d82fd6534b5a336b, type: 3}
+  m_Name: AbilityUpgradeReadDatabase
+  m_EditorClassIdentifier: 
+  serializationData:
+    SerializedFormat: 2
+    SerializedBytes: 
+    ReferencedUnityObjects: []
+    SerializedBytesString: 
+    Prefab: {fileID: 0}
+    PrefabModificationsReferencedUnityObjects: []
+    PrefabModifications: []
+    SerializationNodes:
+    - Name: dictRewrite
+      Entry: 7
+      Data: 0|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[SpaceShip.BG_Database.IRewriteConfig,
+        Assembly-CSharp-Editor]], mscorlib
+    - Name: comparer
+      Entry: 7
+      Data: 1|System.Collections.Generic.GenericEqualityComparer`1[[System.String,
+        mscorlib]], mscorlib
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 12
+      Data: 6
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 1
+      Data: cdfix
+    - Name: $v
+      Entry: 7
+      Data: 2|SpaceShip.BG_Database.RewriteStringFormat, Assembly-CSharp-Editor
+    - Name: templateFormat
+      Entry: 1
+      Data: cd;{1};{2};{3}
+    - Name: defaultValue
+      Entry: 7
+      Data: 3|System.String[], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 4
+    - Name: 
+      Entry: 1
+      Data: 
+    - Name: 
+      Entry: 1
+      Data: 
+    - Name: 
+      Entry: 1
+      Data: 900
+    - Name: 
+      Entry: 1
+      Data: f
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 1
+      Data: cdmod
+    - Name: $v
+      Entry: 7
+      Data: 4|SpaceShip.BG_Database.RewriteStringFormat, Assembly-CSharp-Editor
+    - Name: templateFormat
+      Entry: 1
+      Data: cd;{1};{2};{3}
+    - Name: defaultValue
+      Entry: 7
+      Data: 5|System.String[], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 4
+    - Name: 
+      Entry: 1
+      Data: 
+    - Name: 
+      Entry: 1
+      Data: 
+    - Name: 
+      Entry: 1
+      Data: 900
+    - Name: 
+      Entry: 1
+      Data: perMulti
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 1
+      Data: number
+    - Name: $v
+      Entry: 7
+      Data: 6|SpaceShip.BG_Database.RewriteStringFormat, Assembly-CSharp-Editor
+    - Name: templateFormat
+      Entry: 1
+      Data: num;{1};{2};{3}
+    - Name: defaultValue
+      Entry: 7
+      Data: 7|System.String[], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 4
+    - Name: 
+      Entry: 1
+      Data: 
+    - Name: 
+      Entry: 1
+      Data: 
+    - Name: 
+      Entry: 1
+      Data: 900
+    - Name: 
+      Entry: 1
+      Data: fAdd
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 1
+      Data: spd
+    - Name: $v
+      Entry: 7
+      Data: 8|SpaceShip.BG_Database.RewriteStringFormat, Assembly-CSharp-Editor
+    - Name: templateFormat
+      Entry: 1
+      Data: spd;{1};{2};{3}
+    - Name: defaultValue
+      Entry: 7
+      Data: 9|System.String[], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 4
+    - Name: 
+      Entry: 1
+      Data: 
+    - Name: 
+      Entry: 1
+      Data: 
+    - Name: 
+      Entry: 1
+      Data: 900
+    - Name: 
+      Entry: 1
+      Data: perMulti
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 1
+      Data: damage
+    - Name: $v
+      Entry: 7
+      Data: 10|SpaceShip.BG_Database.RewriteStringFormat, Assembly-CSharp-Editor
+    - Name: templateFormat
+      Entry: 1
+      Data: dmg;{1};{2};{3}
+    - Name: defaultValue
+      Entry: 7
+      Data: 11|System.String[], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 4
+    - Name: 
+      Entry: 1
+      Data: 
+    - Name: 
+      Entry: 1
+      Data: 
+    - Name: 
+      Entry: 1
+      Data: 900
+    - Name: 
+      Entry: 1
+      Data: perMulti
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 1
+      Data: dmg
+    - Name: $v
+      Entry: 7
+      Data: 12|SpaceShip.BG_Database.RewriteStringFormat, Assembly-CSharp-Editor
+    - Name: templateFormat
+      Entry: 1
+      Data: dmg;{1};{2};{3}
+    - Name: defaultValue
+      Entry: 7
+      Data: 13|System.String[], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 4
+    - Name: 
+      Entry: 1
+      Data: 
+    - Name: 
+      Entry: 1
+      Data: 
+    - Name: 
+      Entry: 1
+      Data: 900
+    - Name: 
+      Entry: 1
+      Data: perMulti
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: configParses
+      Entry: 7
+      Data: 14|System.Collections.Generic.Dictionary`2[[System.String, mscorlib],[SpaceShip.SO_Data.IDatabaseUpdate,
+        Assembly-CSharp]], mscorlib
+    - Name: comparer
+      Entry: 9
+      Data: 1
+    - Name: 
+      Entry: 12
+      Data: 6
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 1
+      Data: cd
+    - Name: $v
+      Entry: 7
+      Data: 15|SpaceShip.Core.AbilityUpgradeShotCtrlParam, Assembly-CSharp
+    - Name: id
+      Entry: 6
+      Data: 
+    - Name: priority
+      Entry: 3
+      Data: 0
+    - Name: conditionUpgrade
+      Entry: 6
+      Data: 
+    - Name: valueModified
+      Entry: 6
+      Data: 
+    - Name: targetParam
+      Entry: 3
+      Data: 0
+    - Name: applyShotCtrlDelayAllShot
+      Entry: 5
+      Data: false
+    - Name: lstIndexShotApply
+      Entry: 7
+      Data: 16|System.Collections.Generic.List`1[[System.Int32, mscorlib]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 1
+      Data: num
+    - Name: $v
+      Entry: 7
+      Data: 17|SpaceShip.Core.AbilityUpgradeShooterBulletNumber, Assembly-CSharp
+    - Name: id
+      Entry: 6
+      Data: 
+    - Name: priority
+      Entry: 3
+      Data: 0
+    - Name: conditionUpgrade
+      Entry: 6
+      Data: 
+    - Name: valueModified
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 1
+      Data: dmg
+    - Name: $v
+      Entry: 7
+      Data: 18|SpaceShip.Core.AbilityUpgradeAbilityDamage, Assembly-CSharp
+    - Name: id
+      Entry: 6
+      Data: 
+    - Name: priority
+      Entry: 3
+      Data: 0
+    - Name: conditionUpgrade
+      Entry: 6
+      Data: 
+    - Name: valueModified
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 1
+      Data: scale
+    - Name: $v
+      Entry: 7
+      Data: 19|SpaceShip.Core.AbilityUpgradeBulletBehavior, Assembly-CSharp
+    - Name: id
+      Entry: 6
+      Data: 
+    - Name: priority
+      Entry: 3
+      Data: 0
+    - Name: conditionUpgrade
+      Entry: 6
+      Data: 
+    - Name: bulletBehavior
+      Entry: 7
+      Data: 20|SpaceShip.Core.BulletBehaviorSizeBiggerOverTime, Assembly-CSharp
+    - Name: autoDestroy
+      Entry: 5
+      Data: true
+    - Name: valueModified
+      Entry: 7
+      Data: 21|SpaceShip.Core.ValueModified, Assembly-CSharp
+    - Name: priority
+      Entry: 3
+      Data: 0
+    - Name: value
+      Entry: 4
+      Data: 1
+    - Name: modifiedType
+      Entry: 3
+      Data: 1
+    - Name: owner
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: timeApply
+      Entry: 4
+      Data: 0.02
+    - Name: options
+      Entry: 7
+      Data: UnityEngine.Vector3, UnityEngine.CoreModule
+    - Name: 
+      Entry: 4
+      Data: 1
+    - Name: 
+      Entry: 4
+      Data: 1
+    - Name: 
+      Entry: 4
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: maxValue
+      Entry: 4
+      Data: 1
+    - Name: minValue
+      Entry: 4
+      Data: 0
+    - Name: startValue
+      Entry: 4
+      Data: 1
+    - Name: relativeToStartScale
+      Entry: 5
+      Data: false
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: dbReload
+      Entry: 5
+      Data: false
+    - Name: filterShotCtrlAbility
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 1
+      Data: rate
+    - Name: $v
+      Entry: 7
+      Data: 22|SpaceShip.Core.AbilityUpgradeShotCtrlParam, Assembly-CSharp
+    - Name: id
+      Entry: 6
+      Data: 
+    - Name: priority
+      Entry: 3
+      Data: 0
+    - Name: conditionUpgrade
+      Entry: 6
+      Data: 
+    - Name: valueModified
+      Entry: 7
+      Data: 23|SpaceShip.Core.ValueModified, Assembly-CSharp
+    - Name: priority
+      Entry: 3
+      Data: 0
+    - Name: value
+      Entry: 4
+      Data: 0.5
+    - Name: modifiedType
+      Entry: 3
+      Data: 2
+    - Name: owner
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: targetParam
+      Entry: 3
+      Data: 1
+    - Name: applyShotCtrlDelayAllShot
+      Entry: 5
+      Data: false
+    - Name: lstIndexShotApply
+      Entry: 7
+      Data: 24|System.Collections.Generic.List`1[[System.Int32, mscorlib]], mscorlib
+    - Name: 
+      Entry: 12
+      Data: 0
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 7
+      Data: 
+    - Name: $k
+      Entry: 1
+      Data: spd
+    - Name: $v
+      Entry: 7
+      Data: 25|SpaceShip.Core.AbilityUpgradeShotParam, Assembly-CSharp
+    - Name: id
+      Entry: 6
+      Data: 
+    - Name: priority
+      Entry: 3
+      Data: 0
+    - Name: conditionUpgrade
+      Entry: 6
+      Data: 
+    - Name: valueModified
+      Entry: 7
+      Data: 26|SpaceShip.Core.ValueModified, Assembly-CSharp
+    - Name: priority
+      Entry: 3
+      Data: 0
+    - Name: value
+      Entry: 4
+      Data: 0
+    - Name: modifiedType
+      Entry: 3
+      Data: 1
+    - Name: owner
+      Entry: 6
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: shotParam
+      Entry: 3
+      Data: 1
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 
+    - Name: 
+      Entry: 13
+      Data: 
+    - Name: 
+      Entry: 8
+      Data: 

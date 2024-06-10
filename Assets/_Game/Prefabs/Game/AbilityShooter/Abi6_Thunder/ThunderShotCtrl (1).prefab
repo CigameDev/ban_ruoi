@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7814535737658626297}
   - component: {fileID: 9208446024539533026}
+  - component: {fileID: 2839459320697261278}
   m_Layer: 0
   m_Name: ThunderShotCtrl (1)
   m_TagString: PointBullet
@@ -58,6 +59,7 @@ MonoBehaviour:
   OnStartShotSession:
     m_PersistentCalls:
       m_Calls: []
+  expectCooldown: 0
   _AxisMove: 0
   _StartOnAwake: 0
   _StartOnAwakeDelay: 0
@@ -68,12 +70,10 @@ MonoBehaviour:
     _AfterDelay: 3
     isEnable: 1
     contributeTimeShot: 0
-    contributeTimeTotal: 0
   - _ShotObj: {fileID: 1345207440899874917}
     _AfterDelay: 6
     isEnable: 0
     contributeTimeShot: 0
-    contributeTimeTotal: 0
   weight: 0
   phase: 0
   atkParternId: 0
@@ -122,6 +122,164 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
+--- !u!114 &2839459320697261278
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 387557669596404169}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2180f98c0e1a8ef448aa01225a6ee9e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  statSettings: {fileID: 11400000, guid: 0f0023ddc38654a45bb288f4ceaae179, type: 2}
+  raiseEndLife: 0
+  id: 
+  alignment:
+    unityObjectReference: {fileID: 0}
+  statModifiers: []
+--- !u!1 &1029740435561043146
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6417298048107029353}
+  - component: {fileID: 6041311074507512925}
+  m_Layer: 0
+  m_Name: SetupStatsBinding
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &6417298048107029353
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1029740435561043146}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2752864549518319888}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6041311074507512925
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1029740435561043146}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59ac11f9120c7e348a2dc2f5018a628f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  abilityStatsConfigs:
+  - rid: 5478218900918501528
+  statsHolderTrans: {fileID: 7814535737658626297}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 5478218900918501528
+      type: {class: AbilityStatsConfig, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        statType: 129
+        abiGetValueConfig:
+          rid: -2
+        configAbility:
+          rid: 5478218900918501529
+        abiConfigAction:
+          rid: 5478218900918501530
+    - rid: 5478218900918501529
+      type: {class: AbiConfigTargetShotCtrl, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        shotCtrl: {fileID: 9208446024539533026}
+    - rid: 5478218900918501530
+      type: {class: AbiConfigSkillCooldown, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data: 
+--- !u!1 &1824017648579719725
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4500650196515687548}
+  - component: {fileID: 425522556564126281}
+  m_Layer: 0
+  m_Name: SetupStatsBinding (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &4500650196515687548
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1824017648579719725}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7997638649627421952}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &425522556564126281
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1824017648579719725}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59ac11f9120c7e348a2dc2f5018a628f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  abilityStatsConfigs:
+  - rid: 5478218900918501528
+  statsHolderTrans: {fileID: 7814535737658626297}
+  references:
+    version: 2
+    RefIds:
+    - rid: 5478218900918501528
+      type: {class: AbilityStatsConfig, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        statType: 1
+        abiGetValueConfig:
+          rid: 5478218900918501534
+        configAbility:
+          rid: 5478218900918501529
+        abiConfigAction:
+          rid: 5478218900918501530
+    - rid: 5478218900918501529
+      type: {class: AbiConfigTargetShotCtrl, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        shotCtrl: {fileID: 9208446024539533026}
+    - rid: 5478218900918501530
+      type: {class: AbiConfigSkillCooldown, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data: 
+    - rid: 5478218900918501534
+      type: {class: AbiGetCustomStats, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        key: utilCooldown
 --- !u!1 &6458206276028072113
 GameObject:
   m_ObjectHideFlags: 0
@@ -150,7 +308,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 6417298048107029353}
   m_Father: {fileID: 7814535737658626297}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -409,7 +568,7 @@ MonoBehaviour:
       onUpdateState:
         m_PersistentCalls:
           m_Calls: []
-    - position: {x: 660, y: 126}
+    - position: {x: 666, y: 126}
       id: final
       onEnterState:
         m_PersistentCalls:
@@ -520,7 +679,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 4500650196515687548}
   m_Father: {fileID: 7814535737658626297}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

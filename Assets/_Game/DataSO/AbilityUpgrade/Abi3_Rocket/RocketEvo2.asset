@@ -16,11 +16,11 @@ MonoBehaviour:
   imageSprite: {fileID: 21300000, guid: ca92f5f63160e11418d0b0e88bfe6b50, type: 3}
   upgradeControllers:
   - rid: 3804253149827956774
-  - rid: 2122676808307441667
   - rid: 3910335267755524106
   - rid: 3910335267755524097
   - rid: 6567690148689215489
   - rid: 6567690148689215491
+  - rid: 3898109789515284699
   abilityName: "\u0110\u1ED9ng c\u01A1 \u0111\u1EA9y"
   nameCodeI2: RocketEvo2
   description: "Gi\u1EA3m m\u1EA1nh cooldown tuy nhi\xEAn t\xEAn l\u1EEDa s\u1EBD
@@ -31,30 +31,33 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 2122676808307441667
+    - rid: 3804253149827956774
+      type: {class: AbilityUpgradeShotBulletModel, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        id: 
+        priority: 505
+        conditionUpgrade:
+          rid: -2
+        prefabBullet: {fileID: 1497589032378854456, guid: 24ed086a50aa87142996e4cd0c21bc36, type: 3}
+    - rid: 3898109789515284699
       type: {class: AbilityUpgradeShotCtrlParam, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
-        priority: 999
+        id: 
+        priority: 902
         conditionUpgrade:
           rid: -2
         valueModified:
-          priority: 0
+          priority: 902
           value: 0.75
           modifiedType: 1
         targetParam: 0
         applyShotCtrlDelayAllShot: 0
         lstIndexShotApply: 
-    - rid: 3804253149827956774
-      type: {class: AbilityUpgradeShotBulletModel, ns: SpaceShip.Core, asm: Assembly-CSharp}
-      data:
-        priority: 3
-        conditionUpgrade:
-          rid: -2
-        prefabBullet: {fileID: 1497589032378854456, guid: 24ed086a50aa87142996e4cd0c21bc36, type: 3}
     - rid: 3910335267755524097
       type: {class: AbilityUpgradeShotCtrlParam, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
-        priority: 2
+        id: 
+        priority: 350
         conditionUpgrade:
           rid: -2
         valueModified:
@@ -67,7 +70,8 @@ MonoBehaviour:
     - rid: 3910335267755524106
       type: {class: AbilityUpgradeShotCtrlParam, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
-        priority: 2
+        id: 
+        priority: 350
         conditionUpgrade:
           rid: -2
         valueModified:
@@ -80,7 +84,8 @@ MonoBehaviour:
     - rid: 6567690148689215489
       type: {class: AbilityUpgradeShooterSpawnBullet, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
-        priority: 5
+        id: 
+        priority: 505
         conditionUpgrade:
           rid: -2
         shotBulletCtrl:
@@ -122,10 +127,16 @@ MonoBehaviour:
           lstRotation: []
         random: 0
         coroutineSpawn: 0
+        follow: 0
+        delayFollow: 0
+        speedFollow: 0
+        rotateFollow: 0
+        accelSpeed: 0
     - rid: 6567690148689215491
       type: {class: AbilityUpgradeShooterBetweenDelay, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
-        priority: -4
+        id: 
+        priority: 501
         conditionUpgrade:
           rid: -2
         valueModified:
