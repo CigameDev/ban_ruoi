@@ -69,6 +69,16 @@ public class CharacterStat
 		}
 	}
 
+	public virtual void AddModifiers(IEnumerable<StatModifier> mods)
+	{
+		if (mods == null) return;
+		isDirty = true;
+		foreach (var mod in mods)
+		{
+			if (mod != null)
+				AddModifier(mod);
+		}
+	}
 	public virtual bool RemoveModifier(StatModifier mod)
 	{
         if (listFlat.Contains(mod))

@@ -1,0 +1,118 @@
+.background {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgb(254, 154, 18);
+}
+
+.background--moved {
+    background-color: rgb(255, 167, 47);
+    transition: background-color 1s 0s ease;
+}
+
+.banner {
+    background-image: resource('Banner');
+    width: 520px;
+    height: 347px;
+}
+
+.banner--hidden {
+    opacity: 0;
+}
+
+.banner--start {
+    opacity: 1;
+    translate: 0 -60px;
+    transition: translate 1s 2s ease, opacity 1s 0s ease;
+}
+
+.disclaimer {
+    flex-direction: row;
+    background-color: rgb(29, 29, 29);
+    padding-left: 4px;
+    padding-right: 4px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+    flex-grow: 1;
+    flex-shrink: 0;
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    left: 10px;
+    border-top-left-radius: 8px;
+    border-bottom-left-radius: 8px;
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px;
+    transition: opacity 1s 2s ease, translate 1s 2s ease;
+}
+
+.disclaimer--hidden {
+    opacity: 0;
+    translate: 0 60px;
+}
+
+.disclaimer__icon {
+    background-image: resource('Conversion_Icon');
+    width: 64px;
+    height: 60px;
+}
+
+.disclaimer__panel {
+    margin-left: 4px;
+    margin-right: 4px;
+    margin-top: 4px;
+    margin-bottom: 4px;
+}
+
+.disclaimer__title {
+    font-size: 16px;
+    color: rgb(82, 208, 238);
+}
+
+.disclaimer__text {
+    white-space: normal;
+    color: rgba(210, 210, 210, 255);
+}
+
+.disclaimer__buttons {
+    flex-direction: row;
+    justify-content: flex-end;
+}
+
+.disclaimer__button {
+    padding-left: 6px;
+    padding-right: 6px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+    border-width: 0px;
+    border-radius: 4px;
+}
+
+.disclaimer__button--accept {
+    background-color: rgb(14, 160, 195);
+    color: rgb(29, 29, 29);
+}
+
+.disclaimer__button--accept:hover {
+    background-color: rgb(26, 186, 224);
+}
+
+    .disclaimer__button--accept:active {
+        background-color: rgb(36, 206, 244);
+    }
+
+.disclaimer__button--cancel {
+    background-color: rgba(152, 32, 32, 255);
+    margin-right: 0;
+    color: rgba(210, 210, 210, 255);
+}
+
+.disclaimer__button--cancel:hover {
+    background-color: rgb(195, 47, 47);
+}
+
+    .disclaimer__button--cancel:active {
+        background-color: rgb(215, 47, 47);
+    }

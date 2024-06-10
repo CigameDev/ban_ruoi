@@ -32,5 +32,11 @@ namespace SpaceShip.Core
 			clone.subController = this.subController.Clone();
 			return clone;
 		}
+
+		public override string GetDescriptionDev()
+		{
+			return $"{base.GetDescriptionDev()}/{subController?.GetType().Name}";
+		}
+		
 	}
 }

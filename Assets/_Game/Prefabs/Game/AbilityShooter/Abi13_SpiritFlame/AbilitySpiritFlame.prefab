@@ -31,7 +31,7 @@ Transform:
   m_Children:
   - {fileID: 6956485254922152567}
   m_Father: {fileID: 3712536677708795548}
-  m_RootOrder: 1
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2671261464552884889
 MonoBehaviour:
@@ -55,6 +55,7 @@ MonoBehaviour:
   OnStartShotSession:
     m_PersistentCalls:
       m_Calls: []
+  expectCooldown: 0
   _AxisMove: 0
   _StartOnAwake: 0
   _StartOnAwakeDelay: 1
@@ -65,7 +66,6 @@ MonoBehaviour:
     _AfterDelay: 4.5
     isEnable: 1
     contributeTimeShot: 0
-    contributeTimeTotal: 0
   weight: 0
   phase: 0
   atkParternId: 0
@@ -292,7 +292,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3712536677708795548}
-  m_RootOrder: 3
+  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1413816721337563083
 MonoBehaviour:
@@ -473,7 +473,7 @@ Transform:
   m_Children:
   - {fileID: 212934976317637844}
   m_Father: {fileID: 3712536677708795548}
-  m_RootOrder: 2
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &5518669220189548253
 MonoBehaviour:
@@ -497,6 +497,7 @@ MonoBehaviour:
   OnStartShotSession:
     m_PersistentCalls:
       m_Calls: []
+  expectCooldown: 0
   _AxisMove: 0
   _StartOnAwake: 0
   _StartOnAwakeDelay: 1
@@ -507,7 +508,6 @@ MonoBehaviour:
     _AfterDelay: 5
     isEnable: 1
     contributeTimeShot: 0
-    contributeTimeTotal: 0
   weight: 0
   phase: 0
   atkParternId: 0
@@ -815,7 +815,4 @@ MonoBehaviour:
   id: 1
   alignment:
     unityObjectReference: {fileID: 0}
-  statModifiers:
-  - statType: 10
-    Value: 2
-    Type: 300
+  statModifiers: []

@@ -1,12 +1,14 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using SpaceShip.SO_Data;
 using UnityEngine;
 
 namespace SpaceShip.Core
 {
     [System.Serializable]
-    public class AbilityUpgradeShooterBulletNumber : AbilityUpgradeController<AbilityUpgradeShooterBulletNumber>,IUpgradeSubShooter
+    public class AbilityUpgradeShooterBulletNumber : AbilityUpgradeController<AbilityUpgradeShooterBulletNumber>,IUpgradeSubShooter,IDatabaseUpdate
     {
         public ValueModified valueModified;
         private List<UbhBaseShot> _baseShots = new();
@@ -77,5 +79,50 @@ namespace SpaceShip.Core
             clone.valueModified = this.valueModified.Clone();
             return clone;
         }
+
+        
+        #region read database
+
+        public object BuildUpgradeController(string[] configs)
+        {
+            var newUpgrade = new AbilityUpgradeShooterBulletNumber();
+            newUpgrade.priority = Convert.ToInt32(configs[2]);
+            var modType = configs.Length > 3 ? LogicUtils.GetModType(configs[3]) : ModifiedType.PercentMulti;
+            newUpgrade.valueModified = new ValueModified()
+            {
+                priority = newUpgrade.priority,
+                modifiedType = modType,
+                value = LogicUtils.GetValueByModType(configs[1], modType)
+            };
+            return newUpgrade;
+        }
+
+        public void DoUpdate(string[] configs)
+        {
+            priority =  Convert.ToInt32(configs[2]);
+            var modType = configs.Length > 3 ? LogicUtils.GetModType(configs[3]) : ModifiedType.PercentMulti;
+            valueModified = new ValueModified()
+            {
+                priority = priority,
+                modifiedType = modType,
+                value = LogicUtils.GetValueByModType(configs[1], modType)
+            };
+        }
+
+        public void SetCanReload(bool canReload)
+        {
+            //always reload
+        }
+
+        public bool IsCanReload()
+        {
+            return true;
+        }
+
+        public override string GetDescriptionDev()
+        {
+            return base.GetDescriptionDev() + $" {valueModified.modifiedType}";
+        }
+        #endregion
     }
 }

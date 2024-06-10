@@ -1,6 +1,8 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using Sirenix.Utilities;
+using SpaceShip.SO_Data;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -8,7 +10,7 @@ namespace SpaceShip.Core
 {
 	
 	[System.Serializable]
-    public class AbilityUpgradeShotParam : AbilityUpgradeController<AbilityUpgradeShotParam>
+    public class AbilityUpgradeShotParam : AbilityUpgradeController<AbilityUpgradeShotParam>,IDatabaseUpdate
     {
         public ValueModified valueModified;
         public ShotParam shotParam;
@@ -98,6 +100,33 @@ namespace SpaceShip.Core
         {
             ThunderDuration,
             BulletSpeed,
+        }
+
+        public object BuildUpgradeController(string[] configs)
+        {
+            var clone = (AbilityUpgradeShotParam)Clone();
+            clone.shotParam = ShotParam.BulletSpeed;
+            if (clone.valueModified == null) clone.valueModified = new ValueModified();
+            clone.valueModified.priority =  clone.priority;
+            clone.priority  = Convert.ToInt32(configs[2]);
+            clone.valueModified.modifiedType = LogicUtils.GetModType(configs[3]);
+            clone.valueModified.value =
+                LogicUtils.GetValueByModType(configs[2], clone.valueModified.modifiedType);
+            return clone;
+        }
+
+        public bool IsCanReload()
+        {
+            return shotParam == ShotParam.BulletSpeed;
+        }
+
+        public void DoUpdate(string[] infoConfigs)
+        {
+            Debug.LogError("AbilityUpgradeShotParam not support update");
+        }
+
+        public void SetCanReload(bool canReload)
+        {
         }
     }
 	

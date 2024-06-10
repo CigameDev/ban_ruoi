@@ -15,7 +15,7 @@ MonoBehaviour:
   id: 5
   imageSprite: {fileID: 21300000, guid: fbc67224f81a8a548aeb23dce310c1fb, type: 3}
   upgradeControllers:
-  - rid: 220896377330466822
+  - rid: 3898109789515284710
   abilityName: "Kh\u1ED5ng l\u1ED3"
   nameCodeI2: BladeEvo3
   description: "T\u0103ng k\xEDch th\u01B0\u1EDBc thanh ki\u1EBFm"
@@ -25,27 +25,29 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 220896377330466822
+    - rid: 3898109789515284710
       type: {class: AbilityUpgradeBulletBehavior, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
+        id: 
         priority: 0
         conditionUpgrade:
           rid: -2
         bulletBehavior:
-          rid: 6538901915654160385
+          rid: 3898109789515284711
+        dbReload: 1
         filterShotCtrlAbility:
           rid: -2
-    - rid: 6538901915654160385
+    - rid: 3898109789515284711
       type: {class: BulletBehaviorSizeBiggerOverTime, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         autoDestroy: 1
         valueModified:
           priority: 0
-          value: 2
-          modifiedType: 4
-        timeApply: 1
+          value: 1.25
+          modifiedType: 1
+        timeApply: 0.02
         options: {x: 1, y: 1, z: 1}
         maxValue: 1.25
-        minValue: 1
-        startValue: 1.5
+        minValue: 1.25
+        startValue: 1.25
         relativeToStartScale: 0

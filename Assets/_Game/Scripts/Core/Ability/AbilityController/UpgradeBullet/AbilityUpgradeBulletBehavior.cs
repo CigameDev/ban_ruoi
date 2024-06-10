@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using SpaceShip.SO_Data;
 using UnityEngine;
 
 namespace SpaceShip.Core
@@ -8,9 +10,10 @@ namespace SpaceShip.Core
     /// </summary>
     [System.Serializable]
     public class AbilityUpgradeBulletBehavior : AbilityUpgradeController<AbilityUpgradeBulletBehavior>,
-        IUpgradeSubShooter
+        IUpgradeSubShooter,IDatabaseUpdate
     {
         [SerializeReference] public IBulletBehavior bulletBehavior;
+        public bool dbReload;
 
         private List<UbhBaseShot> _baseShots = new();
         private IBulletBehavior _cacheBulletBehavior;
@@ -78,7 +81,38 @@ namespace SpaceShip.Core
         {
             var clone = (AbilityUpgradeBulletBehavior)base.Clone();
             clone.bulletBehavior = this.bulletBehavior.Clone();
+            clone.dbReload = dbReload;
             return clone;
+        }
+
+        public object BuildUpgradeController(string[] configs)
+        {
+            if (bulletBehavior == null || bulletBehavior is not IDatabaseUpdate databaseUpdate) return null;
+            var clone =  (AbilityUpgradeBulletBehavior)(Clone());
+            clone.priority = Convert.ToInt32(configs[2]);
+            clone.bulletBehavior = (IBulletBehavior)databaseUpdate.BuildUpgradeController(configs);
+            return clone;
+        }
+
+        public void DoUpdate(string[] infoConfigs)
+        {
+            (bulletBehavior as IDatabaseUpdate)?.DoUpdate(infoConfigs);
+        }
+
+        public void SetCanReload(bool canReload)
+        {
+            dbReload = canReload;
+        }
+
+        public bool IsCanReload()
+        {
+            return dbReload && (bulletBehavior == null ||
+                   (bulletBehavior is IDatabaseUpdate databaseUpdate && databaseUpdate.IsCanReload()));
+        }
+
+        public override string GetDescriptionDev()
+        {
+            return $"{base.GetDescriptionDev()}/{bulletBehavior?.GetType().Name}";
         }
     }
 }

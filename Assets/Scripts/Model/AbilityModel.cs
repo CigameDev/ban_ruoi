@@ -166,6 +166,7 @@ public class AbilityUpgradeConfig
     public string Label =>
         $"x{abilityUpgradeOptions.Count} {string.Join(" ", abilityUpgradeOptions.Select(x => x.name.Split("_").Last()))}";
 
+    [InlineEditor]
     public List<AbilityUpgrade> abilityUpgradeOptions;
 }
 

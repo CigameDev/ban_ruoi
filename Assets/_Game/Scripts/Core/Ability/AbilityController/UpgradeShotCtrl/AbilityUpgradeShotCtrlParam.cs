@@ -1,13 +1,15 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Sirenix.OdinInspector;
+using SpaceShip.SO_Data;
 using UnityEngine;
 
 namespace SpaceShip.Core
 {
     [System.Serializable]
-    public class AbilityUpgradeShotCtrlParam : AbilityUpgradeController<AbilityUpgradeShotCtrlParam>
+    public class AbilityUpgradeShotCtrlParam : AbilityUpgradeController<AbilityUpgradeShotCtrlParam>, IDatabaseUpdate
     {
         public ValueModified valueModified;
         public ShotCtrlParam targetParam = ShotCtrlParam.DelayShot;
@@ -34,7 +36,7 @@ namespace SpaceShip.Core
                         countShot++;
                         continue;
                     }
-                    
+
                     var saveShot = shot._ShotObj;
 
                     float originValue = 0f;
@@ -42,6 +44,7 @@ namespace SpaceShip.Core
                     switch (targetParam)
                     {
                         case ShotCtrlParam.DelayShot:
+
                             if (applyShotCtrlDelayAllShot)
                             {
                                 originValue = shot._AfterDelay;
@@ -49,7 +52,10 @@ namespace SpaceShip.Core
                             }
                             else if (countShot == 1)
                             {
-                                var lastShot = shotCtrl._ShotList.LastOrDefault(x =>
+                                originValue = shotCtrl.expectCooldown;
+                                shotCtrl.expectCooldown = valueModified.GetValue(originValue);
+                                saveShot = shot._ShotObj;
+                                /*var lastShot = shotCtrl._ShotList.LastOrDefault(x =>
                                     x.isEnable || x.contributeTimeShot || x.contributeTimeTotal);
                                 if (lastShot != null)
                                 {
@@ -66,7 +72,7 @@ namespace SpaceShip.Core
                                 else
                                 {
                                     Debug.LogError($"Not found shot valid {LogicUtils.GetGameObjectPath(shotCtrl.gameObject)}");
-                                }
+                                }*/
                             }
                             else
                             {
@@ -124,12 +130,20 @@ namespace SpaceShip.Core
                         switch (targetParam)
                         {
                             case ShotCtrlParam.DelayShot:
-                                shot._AfterDelay = _originValue[indexShot];
-                                if (shot._AfterDelay == 0)
+                                if (applyShotCtrlDelayAllShot)
                                 {
-                                    Debug.LogError($"Change delay {LogicUtils.GetGameObjectPath(shotCtrl.gameObject)} {shot._AfterDelay} to {_originValue[indexShot]}");
-                                    Debug.Break();
+                                    shot._AfterDelay = _originValue[indexShot];
                                 }
+                                else
+                                {
+                                    shotCtrl.expectCooldown = _originValue[indexShot];
+                                }
+
+                                // if (shot._AfterDelay == 0)
+                                // {
+                                //     Debug.LogError($"Change delay {LogicUtils.GetGameObjectPath(shotCtrl.gameObject)} {shot._AfterDelay} to {_originValue[indexShot]}");
+                                //     Debug.Break();
+                                // }
                                 break;
                             case ShotCtrlParam.ConditionRate:
                                 if (shot._ShotObj is ConditionShooter conditionShooter)
@@ -147,7 +161,6 @@ namespace SpaceShip.Core
                             default:
                                 break;
                         }
-
                     }
                     else
                     {
@@ -157,6 +170,7 @@ namespace SpaceShip.Core
                     countShot++;
                 }
             }
+
             _baseShots.Clear();
             _originValue.Clear();
         }
@@ -179,5 +193,55 @@ namespace SpaceShip.Core
             AutoRelease, //should not use
             IsEnable
         }
+
+        #region read database
+
+        public object BuildUpgradeController(string[] configs)
+        {
+            var newUpgrade = new AbilityUpgradeShotCtrlParam();
+            switch (configs[0])
+            {
+                case "rate":
+                    newUpgrade.targetParam = ShotCtrlParam.ConditionRate;
+                    break;
+                default:
+                    newUpgrade.targetParam = ShotCtrlParam.DelayShot;
+                    break;
+            }
+
+            newUpgrade.priority = Convert.ToInt32(configs[2]);
+            var modType = configs.Length > 3 ? LogicUtils.GetModType(configs[3]) : ModifiedType.PercentMulti;
+            newUpgrade.valueModified = new ValueModified()
+            {
+                priority = newUpgrade.priority,
+                modifiedType = modType,
+                value = LogicUtils.GetValueByModType(configs[1], modType)
+            };
+            return newUpgrade;
+        }
+
+        
+        public void DoUpdate(string[] infoConfigs)
+        {
+            Debug.LogError($"{GetType().Name} not support update upgrade");
+        }
+
+        public void SetCanReload(bool canReload)
+        {
+            //only depend logic
+        }
+
+        public bool IsCanReload()
+        {
+            return targetParam == ShotCtrlParam.DelayShot || targetParam == ShotCtrlParam.ConditionRate;
+        }
+        
+        
+		public override string GetDescriptionDev()
+		{
+			return base.GetDescriptionDev() + $" {valueModified.modifiedType}";
+		}
+
+        #endregion
     }
 }
