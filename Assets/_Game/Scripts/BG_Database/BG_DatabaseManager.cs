@@ -113,6 +113,7 @@ public partial class Bgdb_AbilityUpgrade : BGEntity
 	public static BansheeGz.BGDatabase.BGFieldBool _Bgdb_isSync => _ufle12jhs77_Bgdb_isSync ?? (_ufle12jhs77_Bgdb_isSync = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldBool>(MetaDefault, new BGId(5191423115534095387UL, 6278239636999087791UL), () => _ufle12jhs77_Bgdb_isSync = null));
 	private static readonly Bgdb_AbilityUpgrade.Factory _factory0_PFS = new Bgdb_AbilityUpgrade.Factory();
 	private static readonly Bgdb_DB_WaveExp.Factory _factory1_PFS = new Bgdb_DB_WaveExp.Factory();
+	private static readonly Bgdb_LuckyWheelReward.Factory _factory2_PFS = new Bgdb_LuckyWheelReward.Factory();
 	private Bgdb_AbilityUpgrade() : base(MetaDefault) {}
 	private Bgdb_AbilityUpgrade(BGId id) : base(MetaDefault, id) {}
 	private Bgdb_AbilityUpgrade(BGMetaEntity meta) : base(meta) {}
@@ -137,7 +138,7 @@ public partial class Bgdb_DB_WaveExp : BGEntity
 		public BGEntity NewEntity(BGMetaEntity meta, BGId id) => new Bgdb_DB_WaveExp(meta, id);
 	}
 	private static BansheeGz.BGDatabase.BGMetaRow _metaDefault;
-	public static BansheeGz.BGDatabase.BGMetaRow MetaDefault => _metaDefault ?? (_metaDefault = BGCodeGenUtils.GetMeta<BansheeGz.BGDatabase.BGMetaRow>(new BGId(5263063412427830233UL,2884410679307855515UL), () => _metaDefault = null));
+	public static BansheeGz.BGDatabase.BGMetaRow MetaDefault => _metaDefault ?? (_metaDefault = BGCodeGenUtils.GetMeta<BansheeGz.BGDatabase.BGMetaRow>(new BGId(5087271584739224940UL,6899477922563534265UL), () => _metaDefault = null));
 	public static BansheeGz.BGDatabase.BGRepoEvents Events => BGRepo.I.Events;
 	public static int CountEntities => MetaDefault.CountEntities;
 	public System.String Bgdb_name
@@ -161,15 +162,16 @@ public partial class Bgdb_DB_WaveExp : BGEntity
 		set => _Bgdb_exp_reward[Index] = value;
 	}
 	private static BansheeGz.BGDatabase.BGFieldEntityName _ufle12jhs77_Bgdb_name;
-	public static BansheeGz.BGDatabase.BGFieldEntityName _Bgdb_name => _ufle12jhs77_Bgdb_name ?? (_ufle12jhs77_Bgdb_name = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldEntityName>(MetaDefault, new BGId(4651235908316589836UL, 4064740454721711492UL), () => _ufle12jhs77_Bgdb_name = null));
+	public static BansheeGz.BGDatabase.BGFieldEntityName _Bgdb_name => _ufle12jhs77_Bgdb_name ?? (_ufle12jhs77_Bgdb_name = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldEntityName>(MetaDefault, new BGId(5106436921029452127UL, 8309335548008828604UL), () => _ufle12jhs77_Bgdb_name = null));
 	private static BansheeGz.BGDatabase.BGFieldInt _ufle12jhs77_Bgdb_level;
-	public static BansheeGz.BGDatabase.BGFieldInt _Bgdb_level => _ufle12jhs77_Bgdb_level ?? (_ufle12jhs77_Bgdb_level = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldInt>(MetaDefault, new BGId(5419770839595349196UL, 13679608945590949808UL), () => _ufle12jhs77_Bgdb_level = null));
+	public static BansheeGz.BGDatabase.BGFieldInt _Bgdb_level => _ufle12jhs77_Bgdb_level ?? (_ufle12jhs77_Bgdb_level = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldInt>(MetaDefault, new BGId(5609456380782946012UL, 5568558643034856871UL), () => _ufle12jhs77_Bgdb_level = null));
 	private static BansheeGz.BGDatabase.BGFieldInt _ufle12jhs77_Bgdb_wave;
-	public static BansheeGz.BGDatabase.BGFieldInt _Bgdb_wave => _ufle12jhs77_Bgdb_wave ?? (_ufle12jhs77_Bgdb_wave = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldInt>(MetaDefault, new BGId(5391108374168166152UL, 12802836083189433487UL), () => _ufle12jhs77_Bgdb_wave = null));
+	public static BansheeGz.BGDatabase.BGFieldInt _Bgdb_wave => _ufle12jhs77_Bgdb_wave ?? (_ufle12jhs77_Bgdb_wave = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldInt>(MetaDefault, new BGId(5570210810617755122UL, 16443565099317845386UL), () => _ufle12jhs77_Bgdb_wave = null));
 	private static BansheeGz.BGDatabase.BGFieldFloat _ufle12jhs77_Bgdb_exp_reward;
-	public static BansheeGz.BGDatabase.BGFieldFloat _Bgdb_exp_reward => _ufle12jhs77_Bgdb_exp_reward ?? (_ufle12jhs77_Bgdb_exp_reward = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldFloat>(MetaDefault, new BGId(4677754752351462290UL, 5157472450776228536UL), () => _ufle12jhs77_Bgdb_exp_reward = null));
+	public static BansheeGz.BGDatabase.BGFieldFloat _Bgdb_exp_reward => _ufle12jhs77_Bgdb_exp_reward ?? (_ufle12jhs77_Bgdb_exp_reward = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldFloat>(MetaDefault, new BGId(5146240541110226269UL, 2437431751184094596UL), () => _ufle12jhs77_Bgdb_exp_reward = null));
 	private static readonly Bgdb_AbilityUpgrade.Factory _factory0_PFS = new Bgdb_AbilityUpgrade.Factory();
 	private static readonly Bgdb_DB_WaveExp.Factory _factory1_PFS = new Bgdb_DB_WaveExp.Factory();
+	private static readonly Bgdb_LuckyWheelReward.Factory _factory2_PFS = new Bgdb_LuckyWheelReward.Factory();
 	private Bgdb_DB_WaveExp() : base(MetaDefault) {}
 	private Bgdb_DB_WaveExp(BGId id) : base(MetaDefault, id) {}
 	private Bgdb_DB_WaveExp(BGMetaEntity meta) : base(meta) {}
@@ -183,5 +185,77 @@ public partial class Bgdb_DB_WaveExp : BGEntity
 	public static Bgdb_DB_WaveExp NewEntity() => (Bgdb_DB_WaveExp) MetaDefault.NewEntity();
 	public static Bgdb_DB_WaveExp NewEntity(BGId entityId) => (Bgdb_DB_WaveExp) MetaDefault.NewEntity(entityId);
 	public static Bgdb_DB_WaveExp NewEntity(Action<Bgdb_DB_WaveExp> callback) => (Bgdb_DB_WaveExp) MetaDefault.NewEntity(new BGMetaEntity.NewEntityContext(entity => callback((Bgdb_DB_WaveExp)entity)));
+}
+
+public partial class Bgdb_LuckyWheelReward : BGEntity
+{
+
+	public class Factory : BGEntity.EntityFactory
+	{
+		public BGEntity NewEntity(BGMetaEntity meta) => new Bgdb_LuckyWheelReward(meta);
+		public BGEntity NewEntity(BGMetaEntity meta, BGId id) => new Bgdb_LuckyWheelReward(meta, id);
+	}
+	private static BansheeGz.BGDatabase.BGMetaRow _metaDefault;
+	public static BansheeGz.BGDatabase.BGMetaRow MetaDefault => _metaDefault ?? (_metaDefault = BGCodeGenUtils.GetMeta<BansheeGz.BGDatabase.BGMetaRow>(new BGId(5643381401111353437UL,5589450986614500491UL), () => _metaDefault = null));
+	public static BansheeGz.BGDatabase.BGRepoEvents Events => BGRepo.I.Events;
+	public static int CountEntities => MetaDefault.CountEntities;
+	public System.String Bgdb_name
+	{
+		get => _Bgdb_name[Index];
+		set => _Bgdb_name[Index] = value;
+	}
+	public System.Int32 Bgdb_reward_id
+	{
+		get => _Bgdb_reward_id[Index];
+		set => _Bgdb_reward_id[Index] = value;
+	}
+	public System.String Bgdb_reward_name
+	{
+		get => _Bgdb_reward_name[Index];
+		set => _Bgdb_reward_name[Index] = value;
+	}
+	public System.Single Bgdb_reward_chance
+	{
+		get => _Bgdb_reward_chance[Index];
+		set => _Bgdb_reward_chance[Index] = value;
+	}
+	public System.Int32 Bgdb_amount_min
+	{
+		get => _Bgdb_amount_min[Index];
+		set => _Bgdb_amount_min[Index] = value;
+	}
+	public System.Int32 Bgdb_amount_max
+	{
+		get => _Bgdb_amount_max[Index];
+		set => _Bgdb_amount_max[Index] = value;
+	}
+	private static BansheeGz.BGDatabase.BGFieldEntityName _ufle12jhs77_Bgdb_name;
+	public static BansheeGz.BGDatabase.BGFieldEntityName _Bgdb_name => _ufle12jhs77_Bgdb_name ?? (_ufle12jhs77_Bgdb_name = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldEntityName>(MetaDefault, new BGId(4687613591069171207UL, 10818289052190237119UL), () => _ufle12jhs77_Bgdb_name = null));
+	private static BansheeGz.BGDatabase.BGFieldInt _ufle12jhs77_Bgdb_reward_id;
+	public static BansheeGz.BGDatabase.BGFieldInt _Bgdb_reward_id => _ufle12jhs77_Bgdb_reward_id ?? (_ufle12jhs77_Bgdb_reward_id = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldInt>(MetaDefault, new BGId(5360728569505130451UL, 11556272945627031735UL), () => _ufle12jhs77_Bgdb_reward_id = null));
+	private static BansheeGz.BGDatabase.BGFieldString _ufle12jhs77_Bgdb_reward_name;
+	public static BansheeGz.BGDatabase.BGFieldString _Bgdb_reward_name => _ufle12jhs77_Bgdb_reward_name ?? (_ufle12jhs77_Bgdb_reward_name = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldString>(MetaDefault, new BGId(5652251213176186105UL, 2079264515464000644UL), () => _ufle12jhs77_Bgdb_reward_name = null));
+	private static BansheeGz.BGDatabase.BGFieldFloat _ufle12jhs77_Bgdb_reward_chance;
+	public static BansheeGz.BGDatabase.BGFieldFloat _Bgdb_reward_chance => _ufle12jhs77_Bgdb_reward_chance ?? (_ufle12jhs77_Bgdb_reward_chance = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldFloat>(MetaDefault, new BGId(5218157047993230819UL, 11307846217590473131UL), () => _ufle12jhs77_Bgdb_reward_chance = null));
+	private static BansheeGz.BGDatabase.BGFieldInt _ufle12jhs77_Bgdb_amount_min;
+	public static BansheeGz.BGDatabase.BGFieldInt _Bgdb_amount_min => _ufle12jhs77_Bgdb_amount_min ?? (_ufle12jhs77_Bgdb_amount_min = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldInt>(MetaDefault, new BGId(4867127764224449161UL, 1207336425802156456UL), () => _ufle12jhs77_Bgdb_amount_min = null));
+	private static BansheeGz.BGDatabase.BGFieldInt _ufle12jhs77_Bgdb_amount_max;
+	public static BansheeGz.BGDatabase.BGFieldInt _Bgdb_amount_max => _ufle12jhs77_Bgdb_amount_max ?? (_ufle12jhs77_Bgdb_amount_max = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldInt>(MetaDefault, new BGId(5279729083742908840UL, 14378880218505983139UL), () => _ufle12jhs77_Bgdb_amount_max = null));
+	private static readonly Bgdb_AbilityUpgrade.Factory _factory0_PFS = new Bgdb_AbilityUpgrade.Factory();
+	private static readonly Bgdb_DB_WaveExp.Factory _factory1_PFS = new Bgdb_DB_WaveExp.Factory();
+	private static readonly Bgdb_LuckyWheelReward.Factory _factory2_PFS = new Bgdb_LuckyWheelReward.Factory();
+	private Bgdb_LuckyWheelReward() : base(MetaDefault) {}
+	private Bgdb_LuckyWheelReward(BGId id) : base(MetaDefault, id) {}
+	private Bgdb_LuckyWheelReward(BGMetaEntity meta) : base(meta) {}
+	private Bgdb_LuckyWheelReward(BGMetaEntity meta, BGId id) : base(meta, id) {}
+	public static Bgdb_LuckyWheelReward FindEntity(Predicate<Bgdb_LuckyWheelReward> filter) => BGCodeGenUtils.FindEntity(MetaDefault, filter);
+	public static List<Bgdb_LuckyWheelReward> FindEntities(Predicate<Bgdb_LuckyWheelReward> filter, List<Bgdb_LuckyWheelReward> result=null, Comparison<Bgdb_LuckyWheelReward> sort=null) => BGCodeGenUtils.FindEntities(MetaDefault, filter, result, sort);
+	public static void ForEachEntity(Action<Bgdb_LuckyWheelReward> action, Predicate<Bgdb_LuckyWheelReward> filter=null, Comparison<Bgdb_LuckyWheelReward> sort=null) => BGCodeGenUtils.ForEachEntity(MetaDefault, action, filter, sort);
+	public static Bgdb_LuckyWheelReward GetEntity(BGId entityId) => (Bgdb_LuckyWheelReward) MetaDefault.GetEntity(entityId);
+	public static Bgdb_LuckyWheelReward GetEntity(int index) => (Bgdb_LuckyWheelReward) MetaDefault[index];
+	public static Bgdb_LuckyWheelReward GetEntity(string entityName) => (Bgdb_LuckyWheelReward) MetaDefault.GetEntity(entityName);
+	public static Bgdb_LuckyWheelReward NewEntity() => (Bgdb_LuckyWheelReward) MetaDefault.NewEntity();
+	public static Bgdb_LuckyWheelReward NewEntity(BGId entityId) => (Bgdb_LuckyWheelReward) MetaDefault.NewEntity(entityId);
+	public static Bgdb_LuckyWheelReward NewEntity(Action<Bgdb_LuckyWheelReward> callback) => (Bgdb_LuckyWheelReward) MetaDefault.NewEntity(new BGMetaEntity.NewEntityContext(entity => callback((Bgdb_LuckyWheelReward)entity)));
 }
 #pragma warning restore 414
