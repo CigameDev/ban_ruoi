@@ -60,6 +60,12 @@ public class WinPanel : ViewBase
             Manager.Instance.saveData.canRevive = true;
         }
 
+        if(DataPlayer.alldata.firstWin == false)
+        {
+            DataPlayer.alldata.firstWin = true;
+            DataPlayer.SaveData();
+        }    
+
     }
     private void Start()
     {

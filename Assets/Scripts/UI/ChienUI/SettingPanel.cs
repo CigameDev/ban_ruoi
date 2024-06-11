@@ -58,7 +58,7 @@ public class SettingPanel : PopupBase
         //ActiveVibration(isVibration);
         SetVisualMoveMode();
     }
-    private void OnClickCloseBtn()
+    public void OnClickCloseBtn()
     {
         //this.gameObject.SetActive(false);
         Close();
