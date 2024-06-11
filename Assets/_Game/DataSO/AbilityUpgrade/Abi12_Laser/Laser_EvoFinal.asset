@@ -22,7 +22,7 @@ MonoBehaviour:
   - rid: 4395027351315677241
   - rid: 4395027643758542938
   - rid: 4395027643758542941
-  - rid: 3898109789000958872
+  - rid: 5478219081657090082
   abilityName: Laser
   nameCodeI2: LaserEvoFinal
   description: "C\u1EA7u v\u1ED3ng t\u1ED1i th\u01B0\u1EE3ng"
@@ -47,20 +47,6 @@ MonoBehaviour:
         bullet: {fileID: 0}
         timeStay: 0.25
         timeStayVar: {fileID: 11400000, guid: a079501ec15d4b940b6c2852047bae74, type: 2}
-    - rid: 3898109789000958872
-      type: {class: AbilityUpgradeShotCtrlParam, ns: SpaceShip.Core, asm: Assembly-CSharp}
-      data:
-        id: 
-        priority: 901
-        conditionUpgrade:
-          rid: -2
-        valueModified:
-          priority: 901
-          value: 6
-          modifiedType: 2
-        targetParam: 0
-        applyShotCtrlDelayAllShot: 0
-        lstIndexShotApply: 
     - rid: 4395027351315677206
       type: {class: AbilityUpgradeChangeFloatVar, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
@@ -124,7 +110,7 @@ MonoBehaviour:
           rid: 4395027643758542943
         dbReload: 0
         filterShotCtrlAbility:
-          rid: -2
+          rid: 5478219081657090048
     - rid: 4395027643758542942
       type: {class: RequiredAlreadyUpgradedSO, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
@@ -137,6 +123,23 @@ MonoBehaviour:
         state: fire
         stateExit: unfire
         useTrigger: 0
+    - rid: 5478219081657090048
+      type: {class: FilterGetAllShot, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data: 
+    - rid: 5478219081657090082
+      type: {class: AbilityUpgradeShotCtrlParam, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        id: 
+        priority: 920
+        conditionUpgrade:
+          rid: -2
+        valueModified:
+          priority: 920
+          value: 6
+          modifiedType: 2
+        targetParam: 0
+        applyShotCtrlDelayAllShot: 0
+        lstIndexShotApply: 
     - rid: 7325098686134616131
       type: {class: AbilityUpgradeShooterSpawnBullet, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
@@ -203,7 +206,7 @@ MonoBehaviour:
       type: {class: AbilityUpgradeShotCtrlChangeState, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         id: 
-        priority: 10
+        priority: 910
         conditionUpgrade:
           rid: -2
         state: final

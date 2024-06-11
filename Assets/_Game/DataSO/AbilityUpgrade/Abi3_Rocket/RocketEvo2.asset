@@ -20,7 +20,7 @@ MonoBehaviour:
   - rid: 3910335267755524097
   - rid: 6567690148689215489
   - rid: 6567690148689215491
-  - rid: 3898109789515284699
+  - rid: 5478219081657090115
   abilityName: "\u0110\u1ED9ng c\u01A1 \u0111\u1EA9y"
   nameCodeI2: RocketEvo2
   description: "Gi\u1EA3m m\u1EA1nh cooldown tuy nhi\xEAn t\xEAn l\u1EEDa s\u1EBD
@@ -39,20 +39,6 @@ MonoBehaviour:
         conditionUpgrade:
           rid: -2
         prefabBullet: {fileID: 1497589032378854456, guid: 24ed086a50aa87142996e4cd0c21bc36, type: 3}
-    - rid: 3898109789515284699
-      type: {class: AbilityUpgradeShotCtrlParam, ns: SpaceShip.Core, asm: Assembly-CSharp}
-      data:
-        id: 
-        priority: 902
-        conditionUpgrade:
-          rid: -2
-        valueModified:
-          priority: 902
-          value: 0.75
-          modifiedType: 1
-        targetParam: 0
-        applyShotCtrlDelayAllShot: 0
-        lstIndexShotApply: 
     - rid: 3910335267755524097
       type: {class: AbilityUpgradeShotCtrlParam, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
@@ -81,6 +67,20 @@ MonoBehaviour:
         targetParam: 3
         applyShotCtrlDelayAllShot: 0
         lstIndexShotApply: 01000000
+    - rid: 5478219081657090115
+      type: {class: AbilityUpgradeShotCtrlParam, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        id: 
+        priority: 902
+        conditionUpgrade:
+          rid: -2
+        valueModified:
+          priority: 902
+          value: 0.75
+          modifiedType: 1
+        targetParam: 0
+        applyShotCtrlDelayAllShot: 0
+        lstIndexShotApply: 
     - rid: 6567690148689215489
       type: {class: AbilityUpgradeShooterSpawnBullet, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
