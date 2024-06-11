@@ -531,11 +531,16 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
     {
         if (owner == null)
         {
-            // owner = UbhUtil.FindInParents<CharacterStatComponent>(gameObject);
-            var parentDamager = transform.parent?.GetComponentInParent<IDamager>();
-            if (parentDamager != null)
+            owner = UbhUtil.FindInParents<CharacterStatComponent>(gameObject);
+            
+            // var parentDamager = transform.parent?.GetComponentInParent<IDamager>();
+            if (owner != null)
             {
-                owner = parentDamager.GetOwner();
+                if (owner.gameObject.TryGetComponent<CharacterStatComponentAgent>(out var agent))
+                {
+                    owner = agent;
+                }
+                // owner = parentDamager.GetOwner();
                 OnNewOwner();
             }
             // var statsCompAgent = GetComponent<CharacterStatComponentAgent>();
