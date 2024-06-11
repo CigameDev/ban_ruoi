@@ -181,7 +181,7 @@ public class HomeView : MonoBehaviour
         SetEnergyStart();
         unitTime = energySO.recoverTimeEnergy * 60f;
 
-#if !UNITY_EDITOR
+#if !UNITY_EDITOR && ENABLE_RATE
 CheckForRateRequest();
 #endif
 
