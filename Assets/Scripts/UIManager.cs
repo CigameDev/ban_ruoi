@@ -330,7 +330,7 @@ public class UIManager : MonoBehaviour
 
 	public void ShowRevivePanel()
 	{
-		revivePanel.ShowPopup();
+		revivePanel.show();
 	}	
 	public void ShowConfirmPopup()
 	{
