@@ -21,6 +21,7 @@ using SpaceShip.Audio;
 using MoreMountains.Tools;
 using System.Globalization;
 using SpaceShip.SDK;
+using SpaceShip.SO_Data;
 
 public class HomeView : MonoBehaviour
 {
@@ -181,10 +182,7 @@ public class HomeView : MonoBehaviour
         SetEnergyStart();
         unitTime = energySO.recoverTimeEnergy * 60f;
 
-#if !UNITY_EDITOR && ENABLE_RATE
-CheckForRateRequest();
-#endif
-
+        CheckForRateRequest();
     }
 
     private void Update()
@@ -672,11 +670,14 @@ CheckForRateRequest();
 
     private void CheckForRateRequest()
     {
-        if (DataPlayer.alldata.firstWin && DataPlayer.alldata.hasRequestedRate == false)
+#if !UNITY_EDITOR
+
+        if (DataPlayer.alldata.firstWin && DataPlayer.alldata.hasRequestedRate == false && !GameDatabase.Instance.cheatSO.disableRate)
         {
             RateManager.instance.RequestReview();
             DataPlayer.alldata.hasRequestedRate = true;
             DataPlayer.SaveData();
         }
+#endif
     }
 }
