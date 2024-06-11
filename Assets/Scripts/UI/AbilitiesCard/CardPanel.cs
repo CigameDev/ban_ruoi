@@ -527,16 +527,31 @@ public class CardPanel : PopupBase
     private void OnShowCardPanel(IMessage rMessage)
     {
         GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.SelectingAbility);
-        canvasGroup.alpha = 1f;
         canvasGroup.interactable = true;
-        if (numberAbilitySelect == 1 && GameDatabase.instance.cheatSO.isSkipSecondAbi)
+        //if (numberAbilitySelect == 1 && GameDatabase.instance.cheatSO.isSkipSecondAbi)
+        //{
+        //    canvasGroup.alpha = 1f;
+        //    OnClickContinueBtn();
+        //}
+        //else if (numberAbilitySelect == 2 && !GameDatabase.instance.cheatSO.isSkipSecondAbi)
+        //{
+        //    OnClickContinueBtn();
+        //}
+        if(GameDatabase.instance.cheatSO.isSkipSecondAbi)
         {
             OnClickContinueBtn();
         }
-        else if (numberAbilitySelect == 2 && !GameDatabase.instance.cheatSO.isSkipSecondAbi)
+        else
         {
-            OnClickContinueBtn();
-        }
+            if(numberAbilitySelect == 1)
+            {
+                canvasGroup.alpha = 1f;//show len de cho chon tiep
+            }    
+            else if(numberAbilitySelect == 2)
+            {
+                OnClickContinueBtn();
+            }
+        }    
     }
     public void HideCardPanel()
     {

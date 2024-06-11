@@ -385,16 +385,20 @@ public class CardItem : MonoBehaviour
         {
             if(cardPanel.numberAbilitySelect ==0)
             {
+                Debug.Log("Nhan card item lan 1");
                 ReceiveReward();
             }    
             else
             {
+                Debug.Log("Nhan card item lan 2");
                 //xem quang cao xong moi nhan reward
                 ReceiveReward();
             }
         }
         else//card Evo
         {
+            Debug.Log("Nhan vao card Evo");
+
             //Nhan vao 1 trong 3 tien hoa ,an card evo di va show card panel ra 
             AbilityUpgrade abiUpdate = (AbilityUpgrade)_item;
             Manager.Instance.UpgradeAbility(upgradeAbility, abiUpdate.id);
@@ -403,7 +407,8 @@ public class CardItem : MonoBehaviour
             {
                 Debug.LogError("CardSelect Evo null, check again");
             }
-            cardSelectEvo.gameObject.SetActive(false);
+            //cardSelectEvo.gameObject.SetActive(false);
+            cardSelectEvo.Close();
             MessageDispatcher.SendMessage(EventsMessages.SHOW_CARD_PANEL);
 
             UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseAll();
