@@ -20,6 +20,7 @@ using AudioManager;
 using SpaceShip.Audio;
 using MoreMountains.Tools;
 using System.Globalization;
+using SpaceShip.SDK;
 
 public class HomeView : MonoBehaviour
 {
@@ -35,7 +36,7 @@ public class HomeView : MonoBehaviour
     [SerializeField] Button battlePassBtn;
     [SerializeField] Button energyButton;
     [SerializeField] Image fillImageLevel;
-    [SerializeField] GameEvent eventCommandShowBlockInput,eventShowLoadingScreen;
+    [SerializeField] GameEvent eventCommandShowBlockInput, eventShowLoadingScreen;
     [SerializeField] ListSkeletonDataMap listSkeDataMap;
     [SerializeField] Localize i2NameMap;
     public GameObjectVariable homeUIAddress;
@@ -179,8 +180,13 @@ public class HomeView : MonoBehaviour
 
         SetEnergyStart();
         unitTime = energySO.recoverTimeEnergy * 60f;
+
+#if !UNITY_EDITOR
+CheckForRateRequest();
+#endif
+
     }
-   
+
     private void Update()
     {
 
@@ -188,18 +194,18 @@ public class HomeView : MonoBehaviour
 
         timeToFullEnergy -= Time.deltaTime;
         timeToRecoverEnergy = timeToFullEnergy - (energyToFull - 1) * unitTime;
-        if(timeToFullEnergy <= (energyToFull -1)*unitTime)
+        if (timeToFullEnergy <= (energyToFull - 1) * unitTime)
         {
             energyAmount++;
             energyToFull--;
             currency.lastTimeIncreaseEnergy = StringTimeNow();
             SetEnergyText();
-        }    
+        }
         if (timeToFullEnergy <= 0f)
         {
             timeCoolDown.text = "00:00:00";
             isRecoverEnergy = false;
-            if(energyAmount < energySO.maxEnergy)
+            if (energyAmount < energySO.maxEnergy)
             {
                 energyAmount = energySO.maxEnergy;
             }
@@ -459,10 +465,10 @@ public class HomeView : MonoBehaviour
     }
     private void SaveLastTime()
     {
-        if(energyAmount - energySO.energyPerPlay  >= energySO.maxEnergy)
+        if (energyAmount - energySO.energyPerPlay >= energySO.maxEnergy)
         {
             currency.lastTimeIncreaseEnergy = StringTimeNow();
-        }    
+        }
         currency.energyPoint = energyAmount;
         DataManager.Instance.SaveData();
     }
@@ -474,16 +480,16 @@ public class HomeView : MonoBehaviour
         DateTime newTime = new DateTime(dateTime.Year, dateTime.Month, dateTime.Day, dateTime.Hour, dateTime.Minute, dateTime.Second);
         string timeString = newTime.ToString(CultureInfo.InvariantCulture);
         return timeString;
-    }    
+    }
     private String StringTimeNow()
     {
         DateTime timeNow = GetTimeNow();
         return StringDateTime(timeNow);
-    }    
+    }
     private DateTime GetLastTimeIncreaseEnergy()
     {
         string timeString = currency.lastTimeIncreaseEnergy;
-        DateTime lastTime = DateTime.Parse(timeString,CultureInfo.InvariantCulture);
+        DateTime lastTime = DateTime.Parse(timeString, CultureInfo.InvariantCulture);
         return lastTime;
     }
     private void SetEnergyStart()
@@ -518,7 +524,7 @@ public class HomeView : MonoBehaviour
             {
                 timeToFullEnergy = (energySO.maxEnergy - energyAmount) * energySO.recoverTimeEnergy * 60f - timeOffDuration;
                 energyAmount += numberEnergyIncrease;
-                TimeSpan newTimeSpan = TimeSpan.FromSeconds(numberEnergyIncrease * energySO.recoverTimeEnergy *60f);
+                TimeSpan newTimeSpan = TimeSpan.FromSeconds(numberEnergyIncrease * energySO.recoverTimeEnergy * 60f);
                 currency.lastTimeIncreaseEnergy = StringDateTime(lastTimeIncreaseEnergy + newTimeSpan);
                 isRecoverEnergy = true;
             }
@@ -588,7 +594,7 @@ public class HomeView : MonoBehaviour
     {
         gemText.text = $"{gemAmount}";
     }
-   
+
 
     public void SetMapPlay(int index)
     {
@@ -648,7 +654,7 @@ public class HomeView : MonoBehaviour
             currency.lastTimeIncreaseEnergy = StringTimeNow();
         }
     }
-   
+
 
     public void SetWaveCompletedText(int map)
     {
@@ -661,6 +667,16 @@ public class HomeView : MonoBehaviour
         else if (map == dataSaveMap.mapUnlocked)
         {
             wavesCompletedText.text = $"{content} {dataSaveMap.wavePassed}/{wavesCount}";
+        }
+    }
+
+    private void CheckForRateRequest()
+    {
+        if (DataPlayer.alldata.firstWin && DataPlayer.alldata.hasRequestedRate == false)
+        {
+            RateManager.instance.RequestReview();
+            DataPlayer.alldata.hasRequestedRate = true;
+            DataPlayer.SaveData();
         }
     }
 }
