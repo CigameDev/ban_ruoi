@@ -41,7 +41,8 @@ public enum StatType
     freezeTime = 101,
     disarmTime = 102,
     skillCooldown = 129,
-    skillBulletNumber = 130
+    skillBulletNumber = 130,
+    penetration = 131
 }
 
 public enum ActionCanSub

@@ -67,15 +67,22 @@ public class HealthManager : MonoBehaviour
 	private CharacterStatComponent _characterStats;
 	public void Init(CharacterStatComponent characterStats)
 	{
+		bool update = false;
+		if (_characterStats != null && _characterStats != characterStats)
+		{
+			_characterStats.OnStatChanged -= OnStatsChanged;
+			update = true;
+		}
 		_characterStats = characterStats;
 		configuration.alignment = characterStats.alignment;
 		SetMaxHp(characterStats.GetStatValue(StatType.maxHp));
-		configuration.Init();
-		configuration.died += OnConfigurationDied;
+		if (!update)
+		{
+			configuration.Init();
+			configuration.died += OnConfigurationDied;
+		}
 		_characterStats.OnStatChanged += OnStatsChanged;
 	}
-	
-	
 
 	public void Revive()
 	{

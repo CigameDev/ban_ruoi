@@ -76,11 +76,14 @@ public static class DamageCalculator
     private static float HandleResistances(CharacterStatComponent casterCharComp, CharacterStatComponent targetEntity, float damage)
     {
         float resistancePercent = targetEntity.GetStatValue(StatType.damageReduce);
-        //float penetrationPercent = GetPenetrations(casterCharComp, 0);  // For penetrations
-        //if (!(resistancePercent > 0)) return damage;
-        var finalBaseTypeRES = resistancePercent;
+        float penetrationPercent = casterCharComp.GetStatValue(StatType.penetration);  // For penetrations
+
+        var finalBaseTypeRES = resistancePercent - penetrationPercent;
+        if (finalBaseTypeRES <= 0) return damage;
         //if (finalBaseTypeRES < 0) finalBaseTypeRES = 0;
+        
         finalBaseTypeRES = 1 - finalBaseTypeRES;
+        if (finalBaseTypeRES < 0) finalBaseTypeRES = 0;
         damage *= finalBaseTypeRES;
 
         return damage;

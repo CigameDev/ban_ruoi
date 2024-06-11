@@ -20,7 +20,7 @@ namespace SpaceShip.Core
         MMEventListener<CommandAbilityAction>
     {
         private IAbilityOwner _owner;
-        private CharacterStatComponent _characterStatsOwner;
+        // private CharacterStatComponent _characterStatsOwner;
 
         public CharacterStatComponent StatsHolder
         {
@@ -34,6 +34,7 @@ namespace SpaceShip.Core
                 return owner;
             }
         }
+        
         [Unity.Collections.ReadOnly] public List<UbhShotCtrl> _shotControllers;
         public float damageMulti = 1f;
         public float abiExtraRawDamage;
@@ -125,7 +126,7 @@ namespace SpaceShip.Core
         public void Init(IAbilityOwner owner)
         {
             _owner = owner;
-            _characterStatsOwner = owner.GetCharacterStats();
+            SetOwner(owner.GetCharacterStats());
             // SetOwner(_planeController.GetOwner());
             Refresh();
         }
@@ -146,7 +147,7 @@ namespace SpaceShip.Core
                 }
             }
 
-            SetOwner(_characterStatsOwner);
+            // SetOwner(_characterStatsOwner);
             if (!Active)
             {
                 foreach (var s in _shotControllers)

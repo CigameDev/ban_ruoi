@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 1790484077429208392}
   - component: {fileID: 1790484076540015750}
   - component: {fileID: 8689512381493289001}
+  - component: {fileID: 1509721120807092717}
   m_Layer: 2
   m_Name: MissileProjectileDropItem
   m_TagString: PlayerBullet
@@ -151,9 +152,10 @@ MonoBehaviour:
   allowRecycle: 1
   dmgMultiply: 1
   power: 0
-  owner: {fileID: 0}
+  owner: {fileID: 1509721120807092717}
   bulletLife: 1
   noLife: 0
+  noRecycleLifeZero: 0
   stateMachine: {fileID: 0}
   isDamageOverTime: 0
   dotDamageDelay: 0.5
@@ -164,6 +166,7 @@ MonoBehaviour:
   frameDamageWhenEnable: 1
   recycleFrameDamageDone: 0
   damageOnExit: 0
+  nonDamageImpact: 0
   colliderDamage: {fileID: 0}
   cannotBeDestroy: 0
   damageCtrl:
@@ -219,6 +222,27 @@ MonoBehaviour:
         timeMove: -1
         speedMove: 5
         accelSpd: 1
+--- !u!114 &1509721120807092717
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1790484075533382490}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2180f98c0e1a8ef448aa01225a6ee9e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  statSettings: {fileID: 0}
+  raiseEndLife: 0
+  id: 
+  alignment:
+    unityObjectReference: {fileID: 11400000, guid: 277bcca82fde8b747b08b4eaf0862b1f, type: 2}
+  statModifiers:
+  - statType: 131
+    Value: 0.9
+    Type: 100
 --- !u!1001 &224896962954470056
 PrefabInstance:
   m_ObjectHideFlags: 0
