@@ -82,7 +82,6 @@ namespace SpaceShip.Core
             iDamager.SetOwner(this);
         }
 
-        
 
         public void AddStatModified(StatModifier mod)
         {
@@ -192,6 +191,13 @@ namespace SpaceShip.Core
             }
 
             return base.GetID();
+        }
+
+        public override void SetUnitType(UnitType type)
+        {
+            unitType = type;
+            if (parentCharacterStatComponent != null)
+                parentCharacterStatComponent.SetUnitType(type);
         }
     }
 }

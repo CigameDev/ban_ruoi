@@ -31,6 +31,7 @@ public enum StatType
     maxHp = 30,
     atkSpeed = 35,
     cooldownSkill = 36,
+    bulletSpeed = 37,
     moveSpeed = 40,
     dodge = 50,
     criticalRate = 60,
@@ -42,7 +43,18 @@ public enum StatType
     disarmTime = 102,
     skillCooldown = 129,
     skillBulletNumber = 130,
-    penetration = 131
+    penetration = 131,
+    expBonus = 150,
+    goldBonus = 151,
+    dmgBoss = 160,
+    dmgBossReduce = 161,
+    healBonus= 170,
+    healPackBonus = 171,
+    dropRateHeal = 180,
+    dropRateGold = 181,
+    dropRateMissile = 182,
+    dropRateEquip = 183,
+    dropRateMaterial = 184,
 }
 
 public enum ActionCanSub

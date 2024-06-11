@@ -8,6 +8,13 @@ using UnityEngine.Events;
 
 public class CharacterStatComponent : MonoBehaviour
 {
+    public UnitType unitType = UnitType.Unknown;
+
+    public virtual void SetUnitType(UnitType type)
+    {
+        unitType = type;
+    }
+    
     public StatSO statSettings;
 
     public Dictionary<int, CharacterStat> stats = new();
@@ -294,4 +301,15 @@ public class CharacterStatComponent : MonoBehaviour
     {
         Debug.Log($"Value {statType.ToString()} is {GetStatValue(statType)}");
     }
+}
+
+public enum UnitType
+{
+    Unknown,
+    Player,
+    EnemyNormal,
+    EnemyElite,
+    EnemyChampion,
+    EnemyBoss,
+    EnemyTrap
 }

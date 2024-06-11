@@ -1056,6 +1056,7 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
             // }
 
             characterStats = characterStatComponent;
+            characterStats.SetUnitType(UnitType.Player);
             OnNewOwner();
         }
         // Debug.LogError("Plane should not has owner");

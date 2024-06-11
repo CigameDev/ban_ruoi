@@ -50,6 +50,7 @@ MonoBehaviour:
   _repeat: 0
   _BulletNum: 1
   _BulletSpeed: 15
+  bulletSpeedDependStat: 37
   _AccelerationSpeed: 0
   _AccelerationTurn: 0
   _UsePauseAndResume: 0
@@ -173,6 +174,7 @@ MonoBehaviour:
   OnStartShotSession:
     m_PersistentCalls:
       m_Calls: []
+  expectCooldown: 0
   _AxisMove: 0
   _StartOnAwake: 1
   _StartOnAwakeDelay: 0
@@ -183,7 +185,6 @@ MonoBehaviour:
     _AfterDelay: 0.5
     isEnable: 1
     contributeTimeShot: 0
-    contributeTimeTotal: 0
   weight: 0
   phase: 0
   atkParternId: 0
@@ -287,6 +288,7 @@ MonoBehaviour:
   OnStartShotSession:
     m_PersistentCalls:
       m_Calls: []
+  expectCooldown: 0
   _AxisMove: 0
   _StartOnAwake: 1
   _StartOnAwakeDelay: 0
@@ -297,7 +299,6 @@ MonoBehaviour:
     _AfterDelay: 0.5
     isEnable: 1
     contributeTimeShot: 0
-    contributeTimeTotal: 0
   weight: 0
   phase: 0
   atkParternId: 0
@@ -397,6 +398,7 @@ MonoBehaviour:
   _repeat: 0
   _BulletNum: 1
   _BulletSpeed: 15
+  bulletSpeedDependStat: 37
   _AccelerationSpeed: 0
   _AccelerationTurn: 0
   _UsePauseAndResume: 0
@@ -609,3 +611,5 @@ MonoBehaviour:
   - {fileID: 1431705205948068373}
   bulletSlot1: {fileID: 1431705205948068373}
   bulletSlot2: {fileID: 1431705206697194243}
+  maxLv: 0
+  startLevel: 0

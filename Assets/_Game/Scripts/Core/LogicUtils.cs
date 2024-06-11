@@ -20,6 +20,11 @@ namespace SpaceShip.Core
             return path;
         }
 
+        public static CharacterStatComponent GetCompStats(this GameObject gameObject)
+        {
+            return gameObject.GetComponent<CharacterStatComponentAgent>() ??
+                   gameObject.GetComponent<CharacterStatComponent>();
+        }
         public static void SetParentKeepScale(this Transform transform, Transform parent)
         {
             // Vector3 currentGlobalScale = transform.lossyScale;
