@@ -25,6 +25,13 @@ public class ExpConfig
     public int level;
     public int wave;
     public float expReward;
+
+    public ExpConfig(int l, int w, float e)
+    {
+        level = l;
+        wave = w;
+        expReward = e;
+    }
 }
 
 

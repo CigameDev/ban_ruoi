@@ -112,6 +112,7 @@ public partial class Bgdb_AbilityUpgrade : BGEntity
 	private static BansheeGz.BGDatabase.BGFieldBool _ufle12jhs77_Bgdb_isSync;
 	public static BansheeGz.BGDatabase.BGFieldBool _Bgdb_isSync => _ufle12jhs77_Bgdb_isSync ?? (_ufle12jhs77_Bgdb_isSync = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldBool>(MetaDefault, new BGId(5191423115534095387UL, 6278239636999087791UL), () => _ufle12jhs77_Bgdb_isSync = null));
 	private static readonly Bgdb_AbilityUpgrade.Factory _factory0_PFS = new Bgdb_AbilityUpgrade.Factory();
+	private static readonly Bgdb_DB_WaveExp.Factory _factory1_PFS = new Bgdb_DB_WaveExp.Factory();
 	private Bgdb_AbilityUpgrade() : base(MetaDefault) {}
 	private Bgdb_AbilityUpgrade(BGId id) : base(MetaDefault, id) {}
 	private Bgdb_AbilityUpgrade(BGMetaEntity meta) : base(meta) {}
@@ -125,5 +126,62 @@ public partial class Bgdb_AbilityUpgrade : BGEntity
 	public static Bgdb_AbilityUpgrade NewEntity() => (Bgdb_AbilityUpgrade) MetaDefault.NewEntity();
 	public static Bgdb_AbilityUpgrade NewEntity(BGId entityId) => (Bgdb_AbilityUpgrade) MetaDefault.NewEntity(entityId);
 	public static Bgdb_AbilityUpgrade NewEntity(Action<Bgdb_AbilityUpgrade> callback) => (Bgdb_AbilityUpgrade) MetaDefault.NewEntity(new BGMetaEntity.NewEntityContext(entity => callback((Bgdb_AbilityUpgrade)entity)));
+}
+
+public partial class Bgdb_DB_WaveExp : BGEntity
+{
+
+	public class Factory : BGEntity.EntityFactory
+	{
+		public BGEntity NewEntity(BGMetaEntity meta) => new Bgdb_DB_WaveExp(meta);
+		public BGEntity NewEntity(BGMetaEntity meta, BGId id) => new Bgdb_DB_WaveExp(meta, id);
+	}
+	private static BansheeGz.BGDatabase.BGMetaRow _metaDefault;
+	public static BansheeGz.BGDatabase.BGMetaRow MetaDefault => _metaDefault ?? (_metaDefault = BGCodeGenUtils.GetMeta<BansheeGz.BGDatabase.BGMetaRow>(new BGId(5263063412427830233UL,2884410679307855515UL), () => _metaDefault = null));
+	public static BansheeGz.BGDatabase.BGRepoEvents Events => BGRepo.I.Events;
+	public static int CountEntities => MetaDefault.CountEntities;
+	public System.String Bgdb_name
+	{
+		get => _Bgdb_name[Index];
+		set => _Bgdb_name[Index] = value;
+	}
+	public System.Int32 Bgdb_level
+	{
+		get => _Bgdb_level[Index];
+		set => _Bgdb_level[Index] = value;
+	}
+	public System.Int32 Bgdb_wave
+	{
+		get => _Bgdb_wave[Index];
+		set => _Bgdb_wave[Index] = value;
+	}
+	public System.Single Bgdb_exp_reward
+	{
+		get => _Bgdb_exp_reward[Index];
+		set => _Bgdb_exp_reward[Index] = value;
+	}
+	private static BansheeGz.BGDatabase.BGFieldEntityName _ufle12jhs77_Bgdb_name;
+	public static BansheeGz.BGDatabase.BGFieldEntityName _Bgdb_name => _ufle12jhs77_Bgdb_name ?? (_ufle12jhs77_Bgdb_name = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldEntityName>(MetaDefault, new BGId(4651235908316589836UL, 4064740454721711492UL), () => _ufle12jhs77_Bgdb_name = null));
+	private static BansheeGz.BGDatabase.BGFieldInt _ufle12jhs77_Bgdb_level;
+	public static BansheeGz.BGDatabase.BGFieldInt _Bgdb_level => _ufle12jhs77_Bgdb_level ?? (_ufle12jhs77_Bgdb_level = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldInt>(MetaDefault, new BGId(5419770839595349196UL, 13679608945590949808UL), () => _ufle12jhs77_Bgdb_level = null));
+	private static BansheeGz.BGDatabase.BGFieldInt _ufle12jhs77_Bgdb_wave;
+	public static BansheeGz.BGDatabase.BGFieldInt _Bgdb_wave => _ufle12jhs77_Bgdb_wave ?? (_ufle12jhs77_Bgdb_wave = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldInt>(MetaDefault, new BGId(5391108374168166152UL, 12802836083189433487UL), () => _ufle12jhs77_Bgdb_wave = null));
+	private static BansheeGz.BGDatabase.BGFieldFloat _ufle12jhs77_Bgdb_exp_reward;
+	public static BansheeGz.BGDatabase.BGFieldFloat _Bgdb_exp_reward => _ufle12jhs77_Bgdb_exp_reward ?? (_ufle12jhs77_Bgdb_exp_reward = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldFloat>(MetaDefault, new BGId(4677754752351462290UL, 5157472450776228536UL), () => _ufle12jhs77_Bgdb_exp_reward = null));
+	private static readonly Bgdb_AbilityUpgrade.Factory _factory0_PFS = new Bgdb_AbilityUpgrade.Factory();
+	private static readonly Bgdb_DB_WaveExp.Factory _factory1_PFS = new Bgdb_DB_WaveExp.Factory();
+	private Bgdb_DB_WaveExp() : base(MetaDefault) {}
+	private Bgdb_DB_WaveExp(BGId id) : base(MetaDefault, id) {}
+	private Bgdb_DB_WaveExp(BGMetaEntity meta) : base(meta) {}
+	private Bgdb_DB_WaveExp(BGMetaEntity meta, BGId id) : base(meta, id) {}
+	public static Bgdb_DB_WaveExp FindEntity(Predicate<Bgdb_DB_WaveExp> filter) => BGCodeGenUtils.FindEntity(MetaDefault, filter);
+	public static List<Bgdb_DB_WaveExp> FindEntities(Predicate<Bgdb_DB_WaveExp> filter, List<Bgdb_DB_WaveExp> result=null, Comparison<Bgdb_DB_WaveExp> sort=null) => BGCodeGenUtils.FindEntities(MetaDefault, filter, result, sort);
+	public static void ForEachEntity(Action<Bgdb_DB_WaveExp> action, Predicate<Bgdb_DB_WaveExp> filter=null, Comparison<Bgdb_DB_WaveExp> sort=null) => BGCodeGenUtils.ForEachEntity(MetaDefault, action, filter, sort);
+	public static Bgdb_DB_WaveExp GetEntity(BGId entityId) => (Bgdb_DB_WaveExp) MetaDefault.GetEntity(entityId);
+	public static Bgdb_DB_WaveExp GetEntity(int index) => (Bgdb_DB_WaveExp) MetaDefault[index];
+	public static Bgdb_DB_WaveExp GetEntity(string entityName) => (Bgdb_DB_WaveExp) MetaDefault.GetEntity(entityName);
+	public static Bgdb_DB_WaveExp NewEntity() => (Bgdb_DB_WaveExp) MetaDefault.NewEntity();
+	public static Bgdb_DB_WaveExp NewEntity(BGId entityId) => (Bgdb_DB_WaveExp) MetaDefault.NewEntity(entityId);
+	public static Bgdb_DB_WaveExp NewEntity(Action<Bgdb_DB_WaveExp> callback) => (Bgdb_DB_WaveExp) MetaDefault.NewEntity(new BGMetaEntity.NewEntityContext(entity => callback((Bgdb_DB_WaveExp)entity)));
 }
 #pragma warning restore 414
