@@ -187,7 +187,10 @@ namespace _Test
         {
             if (planeAddress.Value != null)
             {
-                UpdateConfig();
+                Timing.CallDelayed(0.1f, Segment.EndOfFrame, () =>
+                {
+                    UpdateConfig();
+                });
             }
             else
             {

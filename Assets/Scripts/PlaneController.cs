@@ -16,6 +16,7 @@ using UnityEngine.EventSystems;
 using SpaceShip.Data;
 using SpaceShip.Utils;
 using AudioManager;
+using Sisus.ComponentNames;
 using SpaceShip.Audio;
 
 public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwner
@@ -118,6 +119,21 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
 	[Header("Character Stats")]
 	public CharacterStatComponent characterStats;
 
+    #region child damager manager
+
+    private List<IDamager> _damagers = new();
+
+
+    private void UpdateOwnerAllDamagers()
+    {
+        foreach (var d in _damagers)
+        {
+            d.SetOwner(GetOwner());
+        }
+    }
+
+    #endregion
+
     #region Component
     public HealthManager healthManager;
     public ImmortalManager immortalManager;
@@ -166,9 +182,6 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
     {
         basicShootHolder.gameObject.SetActive(false);
         Instance = this;
-
-        
-        
     }
 
     private void Start()
@@ -178,7 +191,19 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
         genEnemy = GameObject.FindGameObjectWithTag("GenEnemy");
         //UpdateAtkPartern(PlaneAttackPartern.Twist);
         animState = animController.AnimationState;
+
         healthManager.Init(characterStats);
+        
+
+        if (GameServiceManager.Instance.isResumeGame && Manager.Instance.saveData != null)
+        {
+            healthManager.configuration.SetHealth(Manager.Instance.saveData.hp);
+        }
+        else if (!GameServiceManager.Instance.isResumeGame && Manager.Instance.saveData != null)
+        {
+            Manager.Instance.saveData.hp = healthManager.configuration.currentHealth;
+            Manager.Instance.playerDataVariable.SaveBattleData(Manager.Instance.saveData);
+        }
         StartCoroutine(InitHealth());
         //hPPlaneManager = GetComponentInChildren<HPPlaneManager>();
     }
@@ -915,6 +940,8 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
             atkParternController.SetShoot();
             foreach (var shot in spreadObj.GetComponentsInChildren<UbhShotCtrl>())
             {
+                _damagers.RemoveAll(x => ReferenceEquals(x, shot));
+                _damagers.Add(shot);
                 shot.SetOwner(GetOwner());
             }
         }
@@ -1011,13 +1038,36 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
     }
     public CharacterStatComponent GetOwner()
 	{
+        Debug.Log($"Plane Get Owner {characterStats?.GetType().Name}");
 		return characterStats;
 	}
 
     public void SetOwner(CharacterStatComponent characterStatComponent)
     {
-        characterStats = characterStatComponent;
+        Debug.Log("Plane Set Owner");
+        if (characterStats == characterStatComponent) return;
+        if (characterStats != null && characterStats is CharacterStatComponentAgent ownerAgent && ownerAgent.gameObject == gameObject)
+        {
+            ownerAgent.SetParent(characterStatComponent);
+        }
+        else
+        {
+            // if (characterStats != null)
+            // {
+            //     characterStats.OnStatChanged -= OnStatChanged;
+            // }
+
+            characterStats = characterStatComponent;
+            OnNewOwner();
+        }
         // Debug.LogError("Plane should not has owner");
+    }
+
+
+    private void OnNewOwner()
+    {
+        healthManager.Init(characterStats);
+        UpdateOwnerAllDamagers();
     }
 
     private List<IBaseUseItemController> effectControllers = new();
