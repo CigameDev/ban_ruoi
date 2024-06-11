@@ -17,8 +17,8 @@ MonoBehaviour:
   upgradeControllers:
   - rid: 220896404117127184
   - rid: 220896605622763549
-  - rid: 3898109789515284719
-  - rid: 3898109789515284720
+  - rid: 5478219084227674115
+  - rid: 5478219084227674116
   abilityName: "Li\xEAn k\xEDch"
   nameCodeI2: BombardEvo2
   description: "B\u1EAFn li\xEAn ti\u1EBFp"
@@ -46,7 +46,7 @@ MonoBehaviour:
         state: evo2
         stateExit: 
         useTrigger: 0
-    - rid: 3898109789515284719
+    - rid: 5478219084227674115
       type: {class: AbilityUpgradeBulletBehavior, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         id: 
@@ -54,11 +54,11 @@ MonoBehaviour:
         conditionUpgrade:
           rid: -2
         bulletBehavior:
-          rid: 3898109789515284721
+          rid: 5478219084227674117
         dbReload: 1
         filterShotCtrlAbility:
           rid: -2
-    - rid: 3898109789515284720
+    - rid: 5478219084227674116
       type: {class: AbilityUpgradeAbilityDamage, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         id: 
@@ -69,17 +69,17 @@ MonoBehaviour:
           priority: 901
           value: 0.75
           modifiedType: 1
-    - rid: 3898109789515284721
+    - rid: 5478219084227674117
       type: {class: BulletBehaviorSizeBiggerOverTime, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         autoDestroy: 1
         valueModified:
           priority: 600
-          value: 1.7
-          modifiedType: 1
+          value: 0.7
+          modifiedType: 2
         timeApply: 0.02
         options: {x: 1, y: 1, z: 1}
-        maxValue: 1.7
-        minValue: 1.7
-        startValue: 1.7
+        maxValue: 0.7
+        minValue: 0.7
+        startValue: 0.7
         relativeToStartScale: 0

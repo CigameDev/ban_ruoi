@@ -17,7 +17,6 @@ namespace SpaceShip.Core
 
         public List<StatModifier> statModifiers = new List<StatModifier>();
 
-        private Dictionary<int, CharacterStat> stats = new();
 
         public override IAlignmentProvider alignmentProvider
         {
