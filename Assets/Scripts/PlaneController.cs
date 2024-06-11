@@ -204,7 +204,16 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
             Manager.Instance.saveData.hp = healthManager.configuration.currentHealth;
             Manager.Instance.playerDataVariable.SaveBattleData(Manager.Instance.saveData);
         }
+        StartCoroutine(InitHealth());
         //hPPlaneManager = GetComponentInChildren<HPPlaneManager>();
+    }
+
+    private IEnumerator InitHealth()
+    {
+        if (GameServiceManager.Instance.isResumeGame) yield break;
+        yield return new WaitUntil(() => Manager.Instance.saveData != null);
+        Manager.Instance.saveData.hp = healthManager.configuration.maxHealth;
+        Manager.Instance.playerDataVariable.SaveBattleData(Manager.Instance.saveData);
     }
    
     public void UpdatePlayZone()
