@@ -53,7 +53,7 @@ public class LanguagePanel : MonoBehaviour
 
     }
 
-    private void OnClickCloseBtn()
+    public void OnClickCloseBtn()
     {
         this.gameObject.SetActive(false);
     }
