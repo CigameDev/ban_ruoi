@@ -141,9 +141,9 @@ namespace SpaceShip.Core
         {
             var clone = (BulletBehaviorSizeBiggerOverTime)Clone();
             clone.valueModified.priority = Convert.ToInt32(configs[2]);
-            if (configs.Length > 2)
+            if (configs.Length > 3)
             {
-                clone.valueModified.modifiedType = LogicUtils.GetModType(configs[2]);
+                clone.valueModified.modifiedType = LogicUtils.GetModType(configs[3]);   
             }
             else
             {

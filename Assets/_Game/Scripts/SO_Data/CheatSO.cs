@@ -9,7 +9,7 @@ namespace SpaceShip.SO_Data
 	{
         public bool isSkipSecondAbi;
         public bool isOpenAllMap;
-
+        public bool disableRate;
     }
 	
 }

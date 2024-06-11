@@ -10,6 +10,7 @@ using UnityEngine.UI;
 public class BuyEnergyPanel : PopupBase
 {
     [SerializeField] Button gemBtn, adsBtn, closeBtn;
+    [SerializeField] Button closeBtn2;
     [SerializeField] TextMeshProUGUI energyText, coolDownToFull;
     [SerializeField] TextMeshProUGUI remainGemText, remainAdsText;
     [SerializeField] TextMeshProUGUI energyFromAdText, energyFromGemText;
@@ -46,6 +47,7 @@ public class BuyEnergyPanel : PopupBase
         gemBtn.onClick.AddListener(ClickGemBtn);
         adsBtn.onClick.AddListener(ClickAdsBtn);
         closeBtn.onClick.AddListener(ClickCloseBtn);
+        closeBtn2.onClick.AddListener(ClickCloseBtn);
     }
     private void Update()
     {
@@ -155,6 +157,7 @@ public class BuyEnergyPanel : PopupBase
         gemBtn.onClick.RemoveListener(ClickGemBtn);
         adsBtn.onClick.RemoveListener(ClickAdsBtn);
         closeBtn.onClick.RemoveListener(ClickCloseBtn);
+        closeBtn2.onClick.RemoveListener(ClickCloseBtn);
     }
 
 

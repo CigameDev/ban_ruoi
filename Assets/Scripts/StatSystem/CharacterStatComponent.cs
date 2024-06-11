@@ -288,4 +288,10 @@ public class CharacterStatComponent : MonoBehaviour
             }
         }
     }
+
+    [Button]
+    private void TestTriggerCalculateStats(StatType statType)
+    {
+        Debug.Log($"Value {statType.ToString()} is {GetStatValue(statType)}");
+    }
 }

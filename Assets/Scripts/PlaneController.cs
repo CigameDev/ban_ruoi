@@ -1038,13 +1038,11 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
     }
     public CharacterStatComponent GetOwner()
 	{
-        Debug.Log($"Plane Get Owner {characterStats?.GetType().Name}");
 		return characterStats;
 	}
 
     public void SetOwner(CharacterStatComponent characterStatComponent)
     {
-        Debug.Log("Plane Set Owner");
         if (characterStats == characterStatComponent) return;
         if (characterStats != null && characterStats is CharacterStatComponentAgent ownerAgent && ownerAgent.gameObject == gameObject)
         {
