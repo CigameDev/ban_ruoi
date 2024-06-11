@@ -15,8 +15,9 @@ using Spine.Unity;
 using Spine;
 using AudioManager;
 using SpaceShip.Audio;
+using EazyEngine.UI;
 
-public class LosePanel : ViewBase
+public class LosePanel : UIElement
 {
     [SerializeField] GameObject gContinue;
     [SerializeField] Button continueButton;
@@ -31,23 +32,17 @@ public class LosePanel : ViewBase
     [SpineAnimation] public string idle;
     private SkeletonGraphic skeAnim;
     private Spine.AnimationState skeState;
-    private bool initialized = false;
     private SaveLevelData _saveData;
 
-    protected override void Awake()
+    private void Awake()
     {
-        base.Awake();
         skeAnim = GetComponentInChildren<SkeletonGraphic>();
         skeState = skeAnim.AnimationState;
 
     }
     private void OnEnable()
     {
-        if(!initialized)
-        {
-            initialized = true;
-            return;
-        }
+        GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.GameLose);
         SoundManager.FastPlaySound(AudioConstant.LOSE_SFX);
         _saveData = Manager.Instance.saveData;
         MMEventManager.TriggerEvent(new ResultLoseEvent(){
@@ -124,17 +119,6 @@ public class LosePanel : ViewBase
     {
         //chapterText.text = $"CHAPTER {DataPlayer.alldata.mapCurrent}";
         chapterText.text = $"CHAPTER {GameManager.Instance.mapPlay}";
-    }
-
-    public override void OnStartShow()
-    {
-        base.OnStartShow();
-        //playerDataVariable.ClearSaveGame();
-
-        //SetLevelText();
-        //SetWavetext();
-        //SetChapterText();
-        GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.GameLose);
     }
 
     public void PlayAnimIdle()

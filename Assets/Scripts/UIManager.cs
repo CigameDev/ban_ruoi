@@ -14,6 +14,7 @@ using UnityEngine.UI;
 using TMPro;
 using AudioManager;
 using SpaceShip.Audio;
+using EazyEngine.UI;
 
 public class UIManager : MonoBehaviour
 {
@@ -23,7 +24,7 @@ public class UIManager : MonoBehaviour
 	[SerializeField] LosePanel losePanel;
 	[SerializeField] MotherShipPanel motherShipPanel;
 	[SerializeField] RevivePanel revivePanel;
-
+	[SerializeField] UIElement confirmPopUp;
 	public WaveCount waveCount;
 
 	public PlaneController player;
@@ -189,13 +190,13 @@ public class UIManager : MonoBehaviour
             //Time.timeScale = 0f;
 			player.GetComponent<ShakeCamera>().Shake(0.1f, -1f);
 			playPanel.SetActive(value: false);
-			pauseSettingPanel.ShowPopup();
+			pauseSettingPanel.show();
 		//});
 	}
 	public void ShowPauseSettingPanel()
 	{
         player.GetComponent<ShakeCamera>().Shake(0.1f, -1f);
-        pauseSettingPanel.ShowPopup();
+        pauseSettingPanel.show();
 		playPanel.SetActive(false);
     }
 	public void OnResumeGame()
@@ -234,7 +235,7 @@ public class UIManager : MonoBehaviour
         //Time.timeScale = 0f;
 			//btnShowVideo.interactable = !Manager.isShowVideo;
 			playPanel.SetActive(value: false);
-			losePanel.ShowPopup();
+			losePanel.show();
 			//levelTextGameOverPanel.text = levelTextPlayPanel.text;
 		//});
 	}
@@ -312,7 +313,7 @@ public class UIManager : MonoBehaviour
 
 	public void ShowGameOverPanel()
 	{
-		losePanel.ShowPopup();
+		losePanel.show();
 	}
 
 	public void ShowWaveCount(int waveCurrent,int totalWave)
@@ -324,14 +325,21 @@ public class UIManager : MonoBehaviour
 
 	public void ShowWinPanel()
 	{
-		winPanel.ShowPopup();
+		winPanel.show();
 	}	
 
 	public void ShowRevivePanel()
 	{
 		revivePanel.ShowPopup();
 	}	
-	
+	public void ShowConfirmPopup()
+	{
+		confirmPopUp.show();
+	}	
+	public void HideConfirmPopup()
+	{
+		confirmPopUp.close();
+	}	
 	public bool IsPlaneRightScreen()
 	{
 		if(player == null)
