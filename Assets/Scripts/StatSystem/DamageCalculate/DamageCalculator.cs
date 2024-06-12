@@ -42,6 +42,11 @@ public static class DamageCalculator
 
         if (result.damageAmount > 0) result.damageAmount = HandleResistances(casterCharComp, targetCharComp, result.damageAmount);
 
+        float damageReceiveMulti = targetCharComp.GetStatValue(StatType.damageReceivedMultiplier);
+        if (damageReceiveMulti != 0)
+        {
+            result.damageAmount *= (1f + damageReceiveMulti);
+        }
         //if (result.damageAmount > 0) HandleStatEffects(casterCharComp, targetCharComp, abilityRank, effectRank, result);
 
         /*if (result.isActivelyBlocked)

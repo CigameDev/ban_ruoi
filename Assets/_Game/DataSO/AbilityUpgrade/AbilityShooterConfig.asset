@@ -350,9 +350,9 @@ MonoBehaviour:
       data:
         idAbility: 0
         defaultUpgrades:
-        - rid: 5478219081657090066
-        - rid: 5478219081657090067
-        - rid: 5478219081657090068
+        - rid: 5478219103029690429
+        - rid: 5478219103029690430
+        - rid: 5478219103029690431
         prefabAbility: {fileID: 6406734996391347117, guid: 9bf9e5048adf3d14c9c10bc68f3dae57, type: 3}
         abilityUpgradeConfigs:
         - abilityUpgradeOptions:
@@ -719,42 +719,6 @@ MonoBehaviour:
           priority: 300
           value: 3
           modifiedType: 2
-    - rid: 5478219081657090066
-      type: {class: AbilityUpgradeAbilityDamage, ns: SpaceShip.Core, asm: Assembly-CSharp}
-      data:
-        id: 
-        priority: 0
-        conditionUpgrade:
-          rid: -2
-        valueModified:
-          priority: 0
-          value: 6
-          modifiedType: 1
-    - rid: 5478219081657090067
-      type: {class: AbilityUpgradeShotCtrlParam, ns: SpaceShip.Core, asm: Assembly-CSharp}
-      data:
-        id: 
-        priority: 400
-        conditionUpgrade:
-          rid: -2
-        valueModified:
-          priority: 400
-          value: 8
-          modifiedType: 2
-        targetParam: 0
-        applyShotCtrlDelayAllShot: 0
-        lstIndexShotApply: 
-    - rid: 5478219081657090068
-      type: {class: AbilityUpgradeShooterBulletNumber, ns: SpaceShip.Core, asm: Assembly-CSharp}
-      data:
-        id: 
-        priority: 300
-        conditionUpgrade:
-          rid: -2
-        valueModified:
-          priority: 300
-          value: 1
-          modifiedType: 2
     - rid: 5478219081657090072
       type: {class: AbilityUpgradeAbilityDamage, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
@@ -945,6 +909,42 @@ MonoBehaviour:
         valueModified:
           priority: 300
           value: 3
+          modifiedType: 2
+    - rid: 5478219103029690429
+      type: {class: AbilityUpgradeAbilityDamage, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        id: 
+        priority: 0
+        conditionUpgrade:
+          rid: -2
+        valueModified:
+          priority: 0
+          value: 6
+          modifiedType: 1
+    - rid: 5478219103029690430
+      type: {class: AbilityUpgradeShotCtrlParam, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        id: 
+        priority: 400
+        conditionUpgrade:
+          rid: -2
+        valueModified:
+          priority: 400
+          value: 8
+          modifiedType: 2
+        targetParam: 0
+        applyShotCtrlDelayAllShot: 0
+        lstIndexShotApply: 
+    - rid: 5478219103029690431
+      type: {class: AbilityUpgradeShooterBulletNumber, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        id: 
+        priority: 300
+        conditionUpgrade:
+          rid: -2
+        valueModified:
+          priority: 300
+          value: 1
           modifiedType: 2
     - rid: 6567690240133955584
       type: {class: BulletBehaviorSpawnGameObjectEvent, ns: SpaceShip.Core, asm: Assembly-CSharp}
