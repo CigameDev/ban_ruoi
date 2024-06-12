@@ -1,7 +1,9 @@
 ﻿using System;
+using AudioManager;
 using EazyEngine.Tween;
 using Sirenix.OdinInspector;
 using Sirenix.Serialization;
+using SpaceShip.Audio;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityExtensions.Tween;
@@ -26,6 +28,9 @@ namespace EazyEngine.UI
 
         public TweenPlayer localTweenShow;
         public TweenPlayer localTweenHide;
+
+        [SerializeField] protected bool isSoundPopupFx;
+
 
         public void showRelative()
         {
@@ -208,6 +213,11 @@ namespace EazyEngine.UI
             if (localTweenShow)
             {
                 localTweenShow.onForwardArrived += OnCompleteShow;
+            }
+
+            if (isSoundPopupFx)
+            {
+                SoundManager.FastPlaySound(AudioConstant.POPUP_SFX);
             }
         }
 

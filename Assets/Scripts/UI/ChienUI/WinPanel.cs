@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using DG.Tweening;
+using EazyEngine.UI;
 using MoreMountains.Tools;
 using ScriptableObjectArchitecture;
 using SpaceShip.Core;
@@ -14,7 +15,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-public class WinPanel : ViewBase
+public class WinPanel : UIElement
 {
     [SerializeField] GameObject gContinue;
     [SerializeField] Button continueButton;
@@ -28,23 +29,18 @@ public class WinPanel : ViewBase
     [SpineAnimation] public string idle;
     private SkeletonGraphic skeAnim;
     private Spine.AnimationState skeState;
-    private bool initialized = false;
     private SaveLevelData _saveData;
 
-    protected override void Awake()
+    private void Awake()
     {
-        base.Awake();
         skeAnim = GetComponentInChildren<SkeletonGraphic>();
         skeState = skeAnim.AnimationState;
 
     }
     private void OnEnable()
     {
-        if(!initialized)
-        {
-            initialized = true;
-            return;
-        }
+        GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.GameWin);
+
         SetChapterText();
         _saveData = Manager.Instance.saveData;
         MMEventManager.TriggerEvent(new ResultWinEvent(){
@@ -111,12 +107,6 @@ public class WinPanel : ViewBase
         });
     }
    
-    public override void OnStartShow()
-    {
-        //SetLevelText();
-        //playerDataVariable.ClearSaveGame();
-        GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.GameWin);
-    }
 
     public void PlayAnimIdle()
     {

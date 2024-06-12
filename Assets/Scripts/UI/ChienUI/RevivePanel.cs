@@ -1,5 +1,7 @@
+using BansheeGz.BGDatabase;
 using com.ootii.Messages;
 using DG.Tweening;
+using EazyEngine.UI;
 using ScriptableObjectArchitecture;
 using SpaceShip.Core;
 using SpaceShip.Data;
@@ -12,7 +14,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class RevivePanel : ViewBase
+public class RevivePanel : UIElement
 {
     [SerializeField] private Button adsBtn;
     [SerializeField] private Button gemBtn;
@@ -24,23 +26,17 @@ public class RevivePanel : ViewBase
     [SerializeField] TMP_FontAsset blackFont, yellowFont;
 
     private int gemValue = 0;
-    private bool initialized = false;
     private DataCurrency currency;
     private Coroutine _ieCooldown;
-    protected override void Awake()
+    private void Awake()
     {
-        base.Awake();
         currency = DataManager.Instance.currency;
         gemValue = currency.gem;
     }
 
     private void OnEnable()
     {
-        if (!initialized)
-        {
-            initialized = true;
-            return;
-        }
+       
         Time.timeScale = 1f;
         fillImage.fillAmount = 1f;
         _ieCooldown = StartCoroutine(IECoolDown());
@@ -103,7 +99,7 @@ public class RevivePanel : ViewBase
         Manager.Instance.saveData.canRevive = false;
         playerDataVariable.Value.saveLevelData.isRevivePopup = false;
         playerDataVariable.Raise();
-        HidePopup();
+        close();
     }
     private void RewardNoReady()
     {

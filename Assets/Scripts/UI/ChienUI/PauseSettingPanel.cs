@@ -12,8 +12,9 @@ using System.Linq;
 using AudioManager;
 using ScriptableObjectArchitecture;
 using UnityEngine.Serialization;
+using EazyEngine.UI;
 
-public class PauseSettingPanel : ViewBase
+public class PauseSettingPanel : UIElement
 {
     public BoolVariable musicVar;
     public BoolVariable sfxVar;
@@ -25,9 +26,6 @@ public class PauseSettingPanel : ViewBase
     [SerializeField] Button controlDirectButton;//moveMode =0
     [SerializeField] Button controlTouchButton;//moveMode =1
 
-    [SerializeField] Button englishButton;
-    [SerializeField] Button vietnameseButton;
-
     [SerializeField] Button remuseButton;
     [SerializeField] Button homeButton;
 
@@ -36,23 +34,16 @@ public class PauseSettingPanel : ViewBase
 
     CanvasGroup controlDirectCanvasGroup;
     CanvasGroup controlTouchCanvasGroup;
-    CanvasGroup englishCanvasGroup;
-    CanvasGroup vietnameCanvasGroup;
 
     private int countItem = 0;
-    private bool initialized = false;
     private bool isMusic;
     private bool isSoundEffect;
     private bool isVibration;
 
-    protected override void Awake()
+    private  void Awake()
     {
-        base.Awake();
         controlDirectCanvasGroup = controlDirectButton.GetComponent<CanvasGroup>();
         controlTouchCanvasGroup = controlTouchButton.GetComponent<CanvasGroup>();
-        englishCanvasGroup = englishButton.GetComponent<CanvasGroup>();
-        vietnameCanvasGroup = vietnameseButton.GetComponent<CanvasGroup>();
-
 
         isMusic = DataPlayer.alldata.hasMusic;
         isSoundEffect = DataPlayer.alldata.hasSoundEffect;
@@ -76,30 +67,13 @@ public class PauseSettingPanel : ViewBase
 
     private void OnEnable()
     {
-        if (!initialized)
-        {
-            return;
-        }
 
+        GameDatabase.Instance.gameStateVariable.SetPause(true);
+        SoundManager.PauseSounds();
         DefaultMain();
         SpawnItemAbility();
-        if (I2.Loc.LocalizationManager.CurrentLanguageCode == "vi")
-        {
-            vietnameCanvasGroup.alpha = 1f;
-            englishCanvasGroup.alpha = 0.3f;
-        }
-        else
-        {
-            vietnameCanvasGroup.alpha = 0.3f;
-            englishCanvasGroup.alpha = 1f;
-        }
 
         Time.timeScale = 0f;
-        // if (PlaneController.Instance != null)
-        // {
-        //     PlaneController.Instance.SetControllPlayer(false);
-        //
-        // }
     }
     private void Start()
     {
@@ -117,9 +91,6 @@ public class PauseSettingPanel : ViewBase
 
         homeButton.onClick.AddListener(ClickHomeButton);
 
-        englishButton.onClick.AddListener(ClickEnglishButton);
-
-        vietnameseButton.onClick.AddListener(ClickVietnameseButton);
     }
 
     private void OnDestroy()
@@ -138,26 +109,8 @@ public class PauseSettingPanel : ViewBase
 
         homeButton.onClick.RemoveListener(ClickHomeButton);
 
-        englishButton.onClick.RemoveListener(ClickEnglishButton);
-
-        vietnameseButton.onClick.RemoveListener(ClickVietnameseButton);
-
-        GameDatabase.Instance.gameStateVariable.SetPause(false);
+        //GameDatabase.Instance.gameStateVariable.SetPause(false);
     }
-    private void ClickVietnameseButton()
-    {
-        I2.Loc.LocalizationManager.CurrentLanguageCode = "vi";
-        vietnameCanvasGroup.alpha = 1f;
-        englishCanvasGroup.alpha = 0.3f;
-    }
-
-    private void ClickEnglishButton()
-    {
-        I2.Loc.LocalizationManager.CurrentLanguageCode = "en";
-        vietnameCanvasGroup.alpha = 0.3f;
-        englishCanvasGroup.alpha = 1f;
-    }
-
     private void DefaultMain()
     {
         ActiveMusic(isMusic);
@@ -213,21 +166,28 @@ public class PauseSettingPanel : ViewBase
     }
     private void ClickRemuseButton()
     {
-        //UIManager.Instance.OnResumeGame();
-        HidePopup();
+        UIManager.Instance.OnResumeGame();
+        GameDatabase.Instance.gameStateVariable.SetPause(false);
+        SoundManager.ResumeSounds();
+        close();
         PlaneController.Instance.SetControllPlayer(true);
+
+
     }
 
     private void ClickHomeButton()
     {
-        GameServiceManager.Instance.isPlaying = false;
-        Time.timeScale = 1f;
+        //        GameServiceManager.Instance.isPlaying = false;
+        //        Time.timeScale = 1f;
 
-#if UNITY_EDITOR
-        SceneManager.LoadScene("TitleScene");
-#else
-        SceneManager.LoadScene("HomeScene");
-#endif
+        //#if UNITY_EDITOR
+        //        SceneManager.LoadScene("TitleScene");
+        //#else
+        //        SceneManager.LoadScene("HomeScene");
+        //#endif
+
+        UIManager.Instance.ShowConfirmPopup();
+        this.gameObject.SetActive(false);
     }
 
     private void ClickControlDirectButton()
@@ -282,29 +242,12 @@ public class PauseSettingPanel : ViewBase
             controlTouchCanvasGroup.alpha = 1f;
         }
     }
-    public override void OnCompleteShow()
+    public  void OnCompleteShow()
     {
         //Time.timeScale = 0f;
         //PlaneController.Instance.SetEnableControll(false);
         GameDatabase.Instance.gameStateVariable.SetPause(true);
         SoundManager.PauseSounds();
-    }
-
-    public override void OnCompleteHide()
-    {
-
-    }
-
-    private void OnDisable()
-    {
-        if (!initialized)
-        {
-            initialized = true;
-            return;
-        }
-        UIManager.Instance.OnResumeGame();
-        GameDatabase.Instance.gameStateVariable.SetPause(false);
-        SoundManager.ResumeSounds();
     }
 
 }
