@@ -309,6 +309,7 @@ public enum BulletSize
 public class DropItem:BaseGameData
 {
     public EffectItem item;
+    public string key;
     public List<DropItemRateMultiple> dropItemRates;
 
 }
@@ -331,6 +332,7 @@ public class DropItemRateByLevel:BaseGameData
 [Serializable]
 public class DropItemConfig
 {
+    public string key;
     public EffectItem item;
     public float rate;
     public float amountMin;
