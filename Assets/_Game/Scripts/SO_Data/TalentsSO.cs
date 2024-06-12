@@ -20,7 +20,7 @@ namespace SpaceShip.SO_Data
 		public int amount;
 		public int costGold;
 		public int costPoint;
-		public TalentItem talentItem;
+        public TalentItem talentItem;
 	}
 	
 }

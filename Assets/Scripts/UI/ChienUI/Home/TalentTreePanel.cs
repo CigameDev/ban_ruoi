@@ -1,4 +1,5 @@
-﻿using ScriptableObjectArchitecture;
+﻿using EazyEngine.UI;
+using ScriptableObjectArchitecture;
 using SpaceShip.Core;
 using SpaceShip.Data;
 using SpaceShip.SO_Data;
@@ -11,7 +12,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class TalentTreePanel : SlidePopup, IPointerClickHandler
+public class TalentTreePanel : MonoBehaviour, IPointerClickHandler
 {
     [SerializeField] GameObject normal_Skill;
     [SerializeField] GameObject special_Skill;
@@ -28,12 +29,11 @@ public class TalentTreePanel : SlidePopup, IPointerClickHandler
     private List<TalentTreeItem> listTalentItems = new();
 
     public List<int> listIDLearned { get; set; } = new();
-    [HideInInspector] public PopupBase curPopupBase;
+    [HideInInspector] public UIElement curPopupBase;
     [HideInInspector]public  int skillPoint, evolutionPoint;
 
-    protected override void Awake()
+    private  void Awake()
     {
-        base.Awake();
         scrollRect = GetComponentInChildren<ScrollRect>();
         totalLevel = talentsSO.allTalents.Count;
       
@@ -214,7 +214,7 @@ public class TalentTreePanel : SlidePopup, IPointerClickHandler
     {
         if (curPopupBase != null)
         {
-            curPopupBase.Close();
+            curPopupBase.close();
             curPopupBase = null;
         }
     }

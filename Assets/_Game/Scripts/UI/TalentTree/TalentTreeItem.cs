@@ -1,3 +1,4 @@
+using EazyEngine.UI;
 using SpaceShip.Core;
 using SpaceShip.Data;
 using System;
@@ -14,7 +15,7 @@ namespace SpaceShip.UI
 		[SerializeField] Image trunk, branch, leaf,icon;
 		[SerializeField] Button leafButton;
         [SerializeField] GameObject notiGameObject;
-        [SerializeField] PopupBase unlockedPopup, lockedPopup, learnedPopup;
+        [SerializeField] UIElement unlockedPopup, lockedPopup, learnedPopup;
 		private TalentTreePanel talentTreePanel;
         private bool show = true;
         public TalentStatus talentStatus { get; set; }
@@ -50,7 +51,7 @@ namespace SpaceShip.UI
             Debug.Log("Leaf button");
             if (talentTreePanel.curPopupBase != null && talentTreePanel.curPopupBase.gameObject.activeInHierarchy)
             {
-                talentTreePanel.curPopupBase.Close();
+                talentTreePanel.curPopupBase.close();
                 talentTreePanel.curPopupBase = null;
             }
 
@@ -60,7 +61,7 @@ namespace SpaceShip.UI
                
                 if (!lockedPopup.gameObject.activeInHierarchy)
                 {
-                    lockedPopup.Open();
+                    lockedPopup.show();
                     talentTreePanel.curPopupBase = lockedPopup;
                 }
             }
@@ -70,7 +71,7 @@ namespace SpaceShip.UI
                
                 if (!unlockedPopup.gameObject.activeInHierarchy)
                 {
-                    unlockedPopup.Open();
+                    unlockedPopup.show();
                     talentTreePanel.curPopupBase = unlockedPopup;
                 }
             }
@@ -79,7 +80,7 @@ namespace SpaceShip.UI
                
                 if (!learnedPopup.gameObject.activeInHierarchy)
                 {
-                    learnedPopup.Open();
+                    learnedPopup.show();
                     talentTreePanel.curPopupBase = learnedPopup;
                 }    
 
@@ -87,7 +88,7 @@ namespace SpaceShip.UI
         }
         public void ClickLearnButton()
         {
-            talentTreePanel.curPopupBase?.Close();
+            talentTreePanel.curPopupBase?.close();
             talentTreePanel.curPopupBase = null;
             talentStatus = TalentStatus.Learned;
             HomeCanVas.Instance.HomeView.goldAmount -= costGold;

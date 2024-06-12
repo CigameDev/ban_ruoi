@@ -1,3 +1,4 @@
+using EazyEngine.UI;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -7,15 +8,14 @@ using UnityEngine.UI;
 namespace SpaceShip.UI
 {
 	
-	public class LockPopup_Talent : PopupBase
+	public class LockPopup_Talent : UIElement
 	{
 		[SerializeField] TextMeshProUGUI skillName;
 		[SerializeField] TextMeshProUGUI des;
 		private TalentTreeItem talentTreeItem;
 
-        protected override void Awake()
+        private void Awake()
         {
-            base.Awake();
             talentTreeItem = GetComponentInParent<TalentTreeItem>();
 
         }

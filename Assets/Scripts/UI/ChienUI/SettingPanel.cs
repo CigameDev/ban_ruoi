@@ -5,8 +5,9 @@ using System.Collections.Generic;
 using ScriptableObjectArchitecture;
 using UnityEngine;
 using UnityEngine.UI;
+using EazyEngine.UI;
 
-public class SettingPanel : PopupBase
+public class SettingPanel : UIElement
 {
     public BoolVariable musicVar;
     public BoolVariable sfxVar;
@@ -23,7 +24,7 @@ public class SettingPanel : PopupBase
 
     CanvasGroup controlDirectCanvasGroup;
     CanvasGroup controlTouchCanvasGroup;
-    protected override void Awake()
+    private  void Awake()
     {
         isMusic = DataPlayer.alldata.hasMusic;
         isSoundEffect = DataPlayer.alldata.hasSoundEffect;
@@ -60,8 +61,7 @@ public class SettingPanel : PopupBase
     }
     public void OnClickCloseBtn()
     {
-        //this.gameObject.SetActive(false);
-        Close();
+        close();
     }
 
     private void OnClickLanguageBtn()

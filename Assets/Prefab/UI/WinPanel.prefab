@@ -3740,8 +3740,7 @@ GameObject:
   - component: {fileID: 7944323723426428527}
   - component: {fileID: 7944323723426428525}
   - component: {fileID: 6713830442273139462}
-  - component: {fileID: 2426330533427717585}
-  - component: {fileID: 8893977651525831656}
+  - component: {fileID: 4473572506222460030}
   m_Layer: 5
   m_Name: WinPanel
   m_TagString: Untagged
@@ -3835,8 +3834,9 @@ MonoBehaviour:
   onCompleteShow:
     m_PersistentCalls:
       m_Calls: []
-  localTweenShow: {fileID: 2426330533427717585}
+  localTweenShow: {fileID: 4473572506222460030}
   localTweenHide: {fileID: 0}
+  isSoundPopupFx: 0
   RegisterOnBack: 0
   indexLayer: 0
   gContinue: {fileID: 7944323721903558056}
@@ -3860,7 +3860,7 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
---- !u!114 &2426330533427717585
+--- !u!114 &4473572506222460030
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -3892,6 +3892,7 @@ MonoBehaviour:
   - rid: 5516518367826280657
   - rid: 5516518367826280658
   - rid: 5516518367826280659
+  - rid: 5516518390353625089
   references:
     version: 2
     RefIds:
@@ -3924,7 +3925,7 @@ MonoBehaviour:
       data:
         enabled: 1
         _minNormalizedTime: 0
-        _maxNormalizedTime: 0.875
+        _maxNormalizedTime: 0.75
         _holdBeforeStart: 1
         _holdAfterEnd: 0
         _interpolator:
@@ -3940,7 +3941,7 @@ MonoBehaviour:
         _comment: 
         runtimeFrom: 0
         from: {x: 0, y: 0, z: 1}
-        to: {x: 1.05, y: 0.05, z: 1}
+        to: {x: 1, y: 1, z: 1}
         relative: 0
         target: {fileID: 7944323723426428521}
         toggle:
@@ -3951,12 +3952,40 @@ MonoBehaviour:
       type: {class: TweenTransformScale, ns: UnityExtensions.Tween, asm: Assembly-CSharp}
       data:
         enabled: 1
+        _minNormalizedTime: 0.75
+        _maxNormalizedTime: 0.875
+        _holdBeforeStart: 0
+        _holdAfterEnd: 0
+        _interpolator:
+          type: 2
+          strength: 0.5
+          customCurve:
+            serializedVersion: 2
+            m_Curve: []
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+        _foldout: 1
+        _comment: 
+        runtimeFrom: 0
+        from: {x: 1, y: 1, z: 1}
+        to: {x: 1.05, y: 1.05, z: 1}
+        relative: 0
+        target: {fileID: 7944323723426428521}
+        toggle:
+          x: 1
+          y: 1
+          z: 0
+    - rid: 5516518390353625089
+      type: {class: TweenTransformScale, ns: UnityExtensions.Tween, asm: Assembly-CSharp}
+      data:
+        enabled: 1
         _minNormalizedTime: 0.875
         _maxNormalizedTime: 1
         _holdBeforeStart: 0
         _holdAfterEnd: 1
         _interpolator:
-          type: 2
+          type: 6
           strength: 0.5
           customCurve:
             serializedVersion: 2
@@ -3975,38 +4004,6 @@ MonoBehaviour:
           x: 1
           y: 1
           z: 0
---- !u!114 &8893977651525831656
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7944323723426428520}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0fdc95d9dfe9cf54398eecb6868b0335, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _updateMode: 0
-  _id: 
-  _foldoutControl: 1
-  _foldoutEvents: 0
-  _duration: 1
-  timeMode: 1
-  wrapMode: 0
-  arrivedAction: 3
-  sampleOnAwake: 0
-  runOnEnable: 0
-  _onForwardArrived:
-    m_PersistentCalls:
-      m_Calls: []
-  _onBackArrived:
-    m_PersistentCalls:
-      m_Calls: []
-  _animations: []
-  references:
-    version: 2
-    RefIds: []
 --- !u!1 &7944323723429273145
 GameObject:
   m_ObjectHideFlags: 0

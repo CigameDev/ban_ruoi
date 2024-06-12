@@ -223,13 +223,27 @@ MonoBehaviour:
   lockedPopup: {fileID: 1617025859402793070}
   learnedPopup: {fileID: 72004660023932109}
   playerData:
-    goldNumber: 2000
-    skillPointNumber: 20
-    evolutionPointNumber: 20
-    idTalentUnlocked: 0
-    lastIDLearnedNormal: -1
-    listIDTalentLearned: 
+    dataMap:
+      wavePassed: 0
+      mapCurrent: 1
+      mapUnlocked: 1
+    dataTalent:
+      idTalentUnlocked: 0
+      lastIDLearnedNormal: -1
+      listIDTalentLearned: 
+    dataCurrency:
+      goldNumber: 0
+      skillPointNumber: 20
+      evolutionPointNumber: 20
+      playerLevel: 0
+      expCurrent: 0
+      gem: 0
+      energyPoint: 0
+      remainAdsEnergy: 0
+      remainGemEnergy: 0
+      lastTimeIncreaseEnergy: 2024/1/1
     saveLevelData:
+      pickedGold: 0
       hp: 0
       listAbilities: []
       mapId: 0
@@ -237,6 +251,8 @@ MonoBehaviour:
       exp: 0
       level: 0
       expRemain: 0
+      canRevive: 1
+      isRevivePopup: 0
     inventory:
       slots: []
     itemAdd: 
@@ -407,7 +423,7 @@ GameObject:
   - component: {fileID: 3423720564285143486}
   - component: {fileID: 1005588505911198826}
   - component: {fileID: 7088399139977626409}
-  - component: {fileID: 571802092771584814}
+  - component: {fileID: 163775253296974250}
   m_Layer: 5
   m_Name: Leaf
   m_TagString: Untagged
@@ -523,7 +539,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &571802092771584814
+--- !u!114 &163775253296974250
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -532,13 +548,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 8884283070140337778}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a4242bae39022644695c9575f1e7a549, type: 3}
+  m_Script: {fileID: 11500000, guid: c2d8c1ec91638e944aa3da7e3d464ad7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Type: 1
-  ClickEvent:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!1 &9168258478128011555
 GameObject:
   m_ObjectHideFlags: 0
