@@ -105,7 +105,7 @@ public class HealthManager : MonoBehaviour
 			var newMaxHp = (int)_characterStats.GetStatValue(StatType.maxHp);
 			// SetMaxHp(newMaxHp);
 			configuration.maxHealth = (int)newMaxHp;
-			ChangeHp(newMaxHp - oldMaxHp);
+			ChangeHp(newMaxHp - oldMaxHp,-1); //-1 make health not apply recovery bonus
 		}
 	}
 
@@ -117,14 +117,21 @@ public class HealthManager : MonoBehaviour
 	public float MaxHp => configuration.maxHealth;
 
 	[Button]
-	public void ChangeHp(float amountChange)
+	public void ChangeHp(float amountChange,float bonusRecovery = 0f)
 	{
+		if (amountChange > 0 && bonusRecovery >= 0) //negative ignore bonus heal
+		{
+			//apply bonus heal
+			var bonusHeal = bonusRecovery + _characterStats.GetStatValue(StatType.healBonus);
+			amountChange += amountChange * bonusHeal;
+		}
 		var newHealth = Mathf.Min(configuration.currentHealth + amountChange, MaxHp);
 		if (amountChange > 0)
 		{
 			if(fbRecover!=null)
 			{
 				fbRecover.PlayFeedbacks();
+				
 			}
 		}
 		if (newHealth != configuration.currentHealth)

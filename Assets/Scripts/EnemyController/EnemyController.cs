@@ -1439,7 +1439,31 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
     public void SetOwner(CharacterStatComponent characterStatComponent)
     {
 	    characterStats = characterStatComponent;
+	    characterStats.SetUnitType(GetUnityType());
 	    // Debug.LogError("Enemy controller should not has owner");
+    }
+
+    private UnitType GetUnityType()
+    {
+	    if (enemyData != null)
+	    {
+		    if (enemyData.enemyType == EnemyType.Trap)
+		    {
+			    return UnitType.EnemyTrap;
+		    }
+		    switch (enemyData.enemyRank)
+		    {
+			    default: return UnitType.EnemyNormal;
+			    case EnemyRank.Boss : return UnitType.EnemyBoss;
+			    case EnemyRank.MiniBoss : return UnitType.EnemyBoss;
+			    case EnemyRank.Elite : return UnitType.EnemyBoss;
+			    case EnemyRank.Champion : return UnitType.EnemyBoss;
+		    }
+	    }
+	    else
+	    {
+		    return UnitType.EnemyNormal;
+	    }
     }
 
     public void OnHit(float power)

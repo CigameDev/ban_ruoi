@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using BehaviorDesigner.Runtime.Tasks;
 #if UNITY_EDITOR
 using UnityEditor;
@@ -13,9 +14,9 @@ namespace SpaceShip.Core
     [DisallowMultipleComponent]
     public class CharacterStatComponentAgent : CharacterStatComponent
     {
+        [SerializeReference]
+        public List<ICustomHandleStat> customHandleStat;
         public CharacterStatComponent parentCharacterStatComponent;
-
-        public List<StatModifier> statModifiers = new List<StatModifier>();
 
 
         public override IAlignmentProvider alignmentProvider
@@ -33,21 +34,12 @@ namespace SpaceShip.Core
         private void Awake()
         {
             // RegisterOwnerAgent();
-            if (statSettings != null && statSettings.statModifiers != null)
-            {
-                foreach (var mod in statSettings.statModifiers)
-                {
-                    AddStatModRuntime(mod.Clone());
-                }
-            }
-
-            foreach (var mod in statModifiers)
-            {
-                AddStatModRuntime(mod);
-            }
+            LoadModified();
         }
 
 
+        
+        
 #if UNITY_EDITOR
         private void OnValidate()
         {
@@ -82,35 +74,8 @@ namespace SpaceShip.Core
             iDamager.SetOwner(this);
         }
 
+
         
-
-        public void AddStatModified(StatModifier mod)
-        {
-            statModifiers.Add(mod);
-            AddStatModRuntime(mod);
-        }
-
-        public void RemoveStatModified(StatModifier mod)
-        {
-            statModifiers.Remove(mod);
-            if (stats.ContainsKey((int)mod.statType))
-            {
-                stats[(int)mod.statType].RemoveModifier(mod);
-            }
-        }
-
-        public void RemoveStatModified(object source)
-        {
-            for (int i = statModifiers.Count - 1; i >= 0; i--)
-            {
-                var mod = statModifiers[i];
-                if (mod.Source == source)
-                {
-                    statModifiers.RemoveAt(i);
-                    RemoveStatModified(mod);
-                }
-            }
-        }
 
         public void SetParent(CharacterStatComponent parent)
         {
@@ -160,8 +125,18 @@ namespace SpaceShip.Core
             parentCharacterStatComponent.EventTriggered(actionTrigger);
         }
 
+        public bool IsSkipCustomHandle { get; set; }
+
         public override float GetStatValue(StatType statType)
         {
+            if (!IsSkipCustomHandle)
+            {
+                var customHandle = customHandleStat?.FirstOrDefault(x => x.IsCustomHandle(statType));
+                if (customHandle != null)
+                {
+                    return customHandle.GetStatValue(statType,this);
+                }
+            }
             var value = parentCharacterStatComponent?.GetStatValue(statType) ?? 0f;
             if (stats.TryGetValue((int)statType, out var mod))
             {
@@ -192,6 +167,38 @@ namespace SpaceShip.Core
             }
 
             return base.GetID();
+        }
+
+        public override void SetUnitType(UnitType type)
+        {
+            unitType = type;
+            if (parentCharacterStatComponent != null)
+                parentCharacterStatComponent.SetUnitType(type);
+        }
+    }
+
+    public interface ICustomHandleStat
+    {
+        bool IsCustomHandle(StatType statType);
+        float GetStatValue(StatType statType, CharacterStatComponentAgent characterStatComponentAgent);
+    }
+
+    [System.Serializable]
+    public class CustomStatAbilityDamage : ICustomHandleStat
+    {
+        public bool IsCustomHandle(StatType statType)
+        {
+            return statType == StatType.damage;
+        }
+
+        public float GetStatValue(StatType statType, CharacterStatComponentAgent characterStatComponentAgent)
+        {
+            characterStatComponentAgent.IsSkipCustomHandle = true;
+            var valueDamage = characterStatComponentAgent.GetStatValue(StatType.damage);
+            var abilityDamageBonus = characterStatComponentAgent.GetStatValue(StatType.damageSkillBonus);
+            var finalValue = valueDamage * (1f + abilityDamageBonus);
+            characterStatComponentAgent.IsSkipCustomHandle = false;
+            return finalValue;
         }
     }
 }

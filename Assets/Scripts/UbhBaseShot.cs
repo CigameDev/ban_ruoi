@@ -22,7 +22,9 @@ public abstract class UbhBaseShot : UbhMonoBehaviour, IDamager, IChangeBulletNum
     public int _BulletNum = 10;
 
     public float _BulletSpeed = 2f;
-
+    public StatType bulletSpeedDependStat = StatType.none;
+    private float _originBulletSpeed;
+    private bool _isInit;
     public float BulletSpeed
     {
         get => _BulletSpeed;
@@ -129,6 +131,7 @@ public abstract class UbhBaseShot : UbhMonoBehaviour, IDamager, IChangeBulletNum
 
     protected virtual void Awake()
     {
+        Init();
         if (!_InitialPooling)
         {
             return;
@@ -148,6 +151,13 @@ public abstract class UbhBaseShot : UbhMonoBehaviour, IDamager, IChangeBulletNum
         {
             UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(list[j]);
         }
+    }
+
+    private void Init()
+    {
+        if(_isInit) return;
+        _originBulletSpeed = _BulletSpeed;
+        _isInit = true;
     }
 
     protected virtual void OnEnable()
@@ -389,6 +399,11 @@ public abstract class UbhBaseShot : UbhMonoBehaviour, IDamager, IChangeBulletNum
         else
         {
             _owner = characterStatComponent;
+            if (bulletSpeedDependStat != StatType.none)
+            {
+                Init();
+                _BulletSpeed = _originBulletSpeed - _originBulletSpeed * _owner.GetStatValue(bulletSpeedDependStat);
+            }
         }
     }
 

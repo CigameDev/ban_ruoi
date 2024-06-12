@@ -17,7 +17,7 @@ public class DropItemRecover : MonoBehaviour, IDropItemBehaviour
         var recoverRate = dropItem.statModifiers[0].Value;
         var recoverHP = recoverRate * healthManager.configuration.maxHealth;
         // healthManager.configuration.IncreaseHealth(recoverHP);
-        healthManager.ChangeHp(recoverHP);
+        healthManager.ChangeHp(recoverHP,target?.GetStatValue(StatType.healPackBonus) ?? 0f);
         
     }
 }

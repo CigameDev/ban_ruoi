@@ -82,6 +82,7 @@ public class CardPanel : PopupBase
         levelText.text = "Lv." + Manager.Instance.UpgradeLevel;
 
         ShowRerollBtn(true);
+        btnReRoll.interactable = true;
         ShowSelectText(true);
     }
 
