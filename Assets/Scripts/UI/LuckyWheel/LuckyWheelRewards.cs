@@ -19,4 +19,20 @@ public class LuckyWheelRewards : BaseListGameData<RewardItem>
     protected override List<RewardItem> Data => listRewardItems;
 
 #endif
+
+    [Button]
+    private void LoadFromDGDB()
+    {
+        var entities = Bgdb_LuckyWheelReward.FindEntities(entity => !string.IsNullOrEmpty(entity.Bgdb_name));
+        foreach (Bgdb_LuckyWheelReward entity in entities)
+        {
+            var reward = listRewardItems.Find(r => r.id == entity.Bgdb_reward_id);
+            if(reward != null)
+            {
+                reward.rewardChance = entity.Bgdb_reward_chance;
+                reward.amountMin = entity.Bgdb_amount_min;
+                reward.amountMax = entity.Bgdb_amount_max;
+            }
+        }
+    }
 }

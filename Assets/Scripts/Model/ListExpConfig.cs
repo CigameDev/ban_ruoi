@@ -26,4 +26,15 @@ public class ListExpConfig : ScriptableObject
         listExpConfig.AddRange(newData);
         listExpConfig = listExpConfig.OrderBy(x => x.level).ThenBy(x => x.wave).ToList();
     }
+
+    [Button]
+    private void LoadFromDGDB()
+    {
+        var db_waveExpEntities = Bgdb_DB_WaveExp.FindEntities(entity => !string.IsNullOrEmpty(entity.Bgdb_name));
+        listExpConfig.Clear();
+        foreach(Bgdb_DB_WaveExp entity in db_waveExpEntities)
+        {
+            listExpConfig.Add(new ExpConfig(entity.Bgdb_level, entity.Bgdb_wave, entity.Bgdb_exp_reward));
+        }
+    }
 }
