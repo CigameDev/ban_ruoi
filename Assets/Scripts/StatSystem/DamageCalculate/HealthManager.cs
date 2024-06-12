@@ -65,23 +65,23 @@ public class HealthManager : MonoBehaviour
 	}
 
 	private CharacterStatComponent _characterStats;
+	bool init = false;
 	public void Init(CharacterStatComponent characterStats)
 	{
-		bool update = false;
-		if (_characterStats != null && _characterStats != characterStats)
+		if (_characterStats != null)
 		{
 			_characterStats.OnStatChanged -= OnStatsChanged;
-			update = true;
 		}
 		_characterStats = characterStats;
 		configuration.alignment = characterStats.alignment;
 		SetMaxHp(characterStats.GetStatValue(StatType.maxHp));
-		if (!update)
+		if (!init)
 		{
 			configuration.Init();
 			configuration.died += OnConfigurationDied;
 		}
 		_characterStats.OnStatChanged += OnStatsChanged;
+		init = true;
 	}
 
 	public void Revive()
@@ -99,7 +99,7 @@ public class HealthManager : MonoBehaviour
 
 	private void OnStatsChanged(StatType statType)
 	{
-		if (statType == StatType.maxHp)
+		if (statType == StatType.maxHp || statType == StatType.all)
 		{
 			var oldMaxHp = configuration.maxHealth;
 			var newMaxHp = (int)_characterStats.GetStatValue(StatType.maxHp);

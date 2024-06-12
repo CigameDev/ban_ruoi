@@ -75,7 +75,7 @@ public class DamageOverTimeBehaviour : MonoBehaviour, IDamageEffectBehaviour
         {
             var clone = stats.Clone();
             _statModifiers.Add(clone);
-            target.AddBuff(clone);
+            target.AddStatModified(clone);
         }
         var weaponDmg = source.GetStatValue(StatType.damage);
         var dmgAmount = weaponDmg * dot;
@@ -104,7 +104,7 @@ public class DamageOverTimeBehaviour : MonoBehaviour, IDamageEffectBehaviour
     {
         for (int i = _statModifiers.Count - 1; i >= 0; i--)
         {
-            target.RemoveBuff(_statModifiers[i]);
+            target.RemoveStatModified(_statModifiers[i]);
         }
         _statModifiers.Clear();
     }

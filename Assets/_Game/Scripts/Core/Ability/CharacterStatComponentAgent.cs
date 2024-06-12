@@ -34,7 +34,10 @@ namespace SpaceShip.Core
         private void Awake()
         {
             // RegisterOwnerAgent();
-            LoadModified();
+            CheckAndInit();
+            RegisterParentEvent();
+            // LoadModified();
+            OnStatChanged?.Invoke(StatType.all);
         }
 
 
@@ -94,21 +97,32 @@ namespace SpaceShip.Core
             //     Debug.LogError("Parent CharacterStatComponentAgent should not on same game object");
             //     return;
             // }
-
-            if (parent != null)
-            {
-                parent.UnRegisterOnEndLife(OnParentEndLife);
-                parent.OnStatChanged -= OnParentStatChanged;
-            }
-
+            UnRegisterParentEvent();
             parentCharacterStatComponent = parent;
-            if (parent != null)
+            RegisterParentEvent();
+            OnStatChanged?.Invoke(StatType.all);
+        }
+
+
+        private void RegisterParentEvent()
+        {
+            if (parentCharacterStatComponent != null)
             {
-                parent.RegisterOnEndLife(OnParentEndLife);
-                parent.OnStatChanged += OnParentStatChanged;
+                parentCharacterStatComponent.RegisterOnEndLife(OnParentEndLife);
+                parentCharacterStatComponent.OnStatChanged += OnParentStatChanged;
             }
         }
 
+        private void UnRegisterParentEvent()
+        {
+            if (parentCharacterStatComponent != null)
+            {
+                parentCharacterStatComponent.UnRegisterOnEndLife(OnParentEndLife);
+                parentCharacterStatComponent.OnStatChanged -= OnParentStatChanged;
+            }
+
+            
+        }
         private void OnParentStatChanged(StatType stat)
         {
             OnStatChanged?.Invoke(stat);
@@ -129,6 +143,7 @@ namespace SpaceShip.Core
 
         public override float GetStatValue(StatType statType)
         {
+            CheckAndInit();
             if (!IsSkipCustomHandle)
             {
                 var customHandle = customHandleStat?.FirstOrDefault(x => x.IsCustomHandle(statType));

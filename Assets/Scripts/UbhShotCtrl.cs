@@ -591,7 +591,7 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
 
     private void OnStatChanged(StatType statChanged)
     {
-        if (statChanged == statSpeedDepend)
+        if (statChanged == statSpeedDepend || statChanged == StatType.all)
         {
             CalculateAttackSpd();
         }
