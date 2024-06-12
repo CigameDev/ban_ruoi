@@ -20,4 +20,41 @@ public class DropItems_Rate_Level_SO : BaseListGameData<DropItemRateByLevel>
     protected override List<DropItemRateByLevel> Data => listItemRateByLevel;
 
 #endif
+
+    [Button]
+    private void LoadFromDGDB()
+    {
+        var entities = Bgdb_DropItemRateByLevel.FindEntities(entity => !string.IsNullOrEmpty(entity.Bgdb_name));
+        foreach (Bgdb_DropItemRateByLevel entity in entities)
+        {
+            var levelObj = listItemRateByLevel.Find(r => r.level == entity.Bgdb_level);
+            if(levelObj != null)
+            {
+                var listDropItemConfig = levelObj.listDropItemConfig;
+                foreach(DropItemConfig item in listDropItemConfig)
+                {
+                    float chance = 0f;
+                    switch (item.key)
+                    {
+                        case "mini_hp":
+                            chance = entity.Bgdb_mini_hp;
+                            break;
+                        case "gold_drop_rate":
+                            chance = entity.Bgdb_gold_drop_rate;
+                            int[] amounts = entity.Bgdb_gold_amount.Split("|")?.Select(Int32.Parse).ToArray();
+                            item.amountMin = amounts[0];
+                            item.amountMax = amounts[1];
+                            break;
+                        case "rocket_drop_rate":
+                            chance = entity.Bgdb_rocket_drop_rate;
+                            break;
+                        case "equipment_drop_rate":
+                            chance = entity.Bgdb_equipment_drop_rate;
+                            break;
+                    }
+                    item.rate = chance;
+                }
+            }
+        }
+    }
 }

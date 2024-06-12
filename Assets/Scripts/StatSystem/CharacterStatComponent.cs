@@ -8,6 +8,13 @@ using UnityEngine.Events;
 
 public class CharacterStatComponent : MonoBehaviour
 {
+    public UnitType unitType = UnitType.Unknown;
+
+    public virtual void SetUnitType(UnitType type)
+    {
+        unitType = type;
+    }
+    
     public StatSO statSettings;
 
     public Dictionary<int, CharacterStat> stats = new();
@@ -20,9 +27,12 @@ public class CharacterStatComponent : MonoBehaviour
 
     protected Dictionary<string, CoroutineHandle> listBuffStacking = new();
 
+    public List<StatModifier> statModifiers = new List<StatModifier>();
+
     public UnityAction<StatType> OnStatChanged;
 
     public bool raiseEndLife;
+    
     public Action OnEndLife;
 
     public string id;
@@ -58,6 +68,24 @@ public class CharacterStatComponent : MonoBehaviour
         foreach (var v in GetComponentsInChildren<IDamager>())
         {
             v.SetOwner(this);
+        }
+
+        LoadModified();
+    }
+
+    protected void LoadModified()
+    {
+        if (statSettings != null && statSettings.statModifiers != null)
+        {
+            foreach (var mod in statSettings.statModifiers)
+            {
+                AddStatModRuntime(mod.Clone());
+            }
+        }
+
+        foreach (var mod in statModifiers)
+        {
+            AddStatModRuntime(mod);
         }
     }
 
@@ -248,6 +276,34 @@ public class CharacterStatComponent : MonoBehaviour
         CheckForRemove(buff);
     }
 
+    public void AddStatModified(StatModifier mod)
+    {
+        statModifiers.Add(mod);
+        AddStatModRuntime(mod);
+    }
+
+    public void RemoveStatModified(StatModifier mod)
+    {
+        statModifiers.Remove(mod);
+        if (stats.ContainsKey((int)mod.statType))
+        {
+            stats[(int)mod.statType].RemoveModifier(mod);
+        }
+    }
+
+    public void RemoveStatModified(object source)
+    {
+        for (int i = statModifiers.Count - 1; i >= 0; i--)
+        {
+            var mod = statModifiers[i];
+            if (mod.Source == source)
+            {
+                statModifiers.RemoveAt(i);
+                RemoveStatModified(mod);
+            }
+        }
+    }
+    
     public virtual float GetStatValue(StatType statType)
     {
         if (stats.ContainsKey((int)statType))
@@ -260,7 +316,7 @@ public class CharacterStatComponent : MonoBehaviour
         }
     }
 
-    [Button]
+    [Button][FoldoutGroup("Dev")]
     public void ForceRaiseEndLife()
     {
         OnEndLife?.Invoke();
@@ -276,7 +332,26 @@ public class CharacterStatComponent : MonoBehaviour
         return id;
     }
 
-    [Button]
+    [Button][FoldoutGroup("Dev")]
+    private void RemoveModAtIndex(int index)
+    {
+        if (statModifiers.Count > index)
+        {
+            RemoveStatModRuntime(statModifiers[index]);
+        }
+    }
+    
+    [Button][FoldoutGroup("Dev")]
+    private void AddModAtIndex(int index)
+    {
+        if (statModifiers.Count > index)
+        {
+            RemoveStatModRuntime(statModifiers[index]);
+            AddStatModRuntime(statModifiers[index]);
+        }
+    }
+
+    [Button][FoldoutGroup("Dev")]
     private void LogAllCurrentStats()
     {
         foreach (var s in stats)
@@ -289,9 +364,20 @@ public class CharacterStatComponent : MonoBehaviour
         }
     }
 
-    [Button]
+    [Button][FoldoutGroup("Dev")]
     private void TestTriggerCalculateStats(StatType statType)
     {
         Debug.Log($"Value {statType.ToString()} is {GetStatValue(statType)}");
     }
+}
+
+public enum UnitType
+{
+    Unknown,
+    Player,
+    EnemyNormal,
+    EnemyElite,
+    EnemyChampion,
+    EnemyBoss,
+    EnemyTrap
 }

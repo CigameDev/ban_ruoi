@@ -118,6 +118,22 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
 
 	[Header("Character Stats")]
 	public CharacterStatComponent characterStats;
+    [Header("Character Stats Raw")]
+    private CharacterStatComponent _characterStatsRaw;
+
+    public CharacterStatComponent CharacterStatsRaw
+    {
+        get
+        {
+            if (_characterStatsRaw == null)
+            {
+                _characterStatsRaw = GetComponents<CharacterStatComponent>()
+                    .FirstOrDefault(x => x.GetType() == typeof(CharacterStatComponent));
+            }
+
+            return _characterStatsRaw;
+        }
+    }
 
     #region child damager manager
 
@@ -1056,6 +1072,7 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
             // }
 
             characterStats = characterStatComponent;
+            characterStats.SetUnitType(UnitType.Player);
             OnNewOwner();
         }
         // Debug.LogError("Plane should not has owner");

@@ -111,7 +111,7 @@ namespace SpaceShip.Core
             clone.priority  = Convert.ToInt32(configs[2]);
             clone.valueModified.modifiedType = LogicUtils.GetModType(configs[3]);
             clone.valueModified.value =
-                LogicUtils.GetValueByModType(configs[2], clone.valueModified.modifiedType);
+                LogicUtils.GetValueByModType(configs[1], clone.valueModified.modifiedType);
             return clone;
         }
 

@@ -25,6 +25,13 @@ public class ExpConfig
     public int level;
     public int wave;
     public float expReward;
+
+    public ExpConfig(int l, int w, float e)
+    {
+        level = l;
+        wave = w;
+        expReward = e;
+    }
 }
 
 
@@ -302,6 +309,7 @@ public enum BulletSize
 public class DropItem:BaseGameData
 {
     public EffectItem item;
+    public string key;
     public List<DropItemRateMultiple> dropItemRates;
 
 }
@@ -324,6 +332,7 @@ public class DropItemRateByLevel:BaseGameData
 [Serializable]
 public class DropItemConfig
 {
+    public string key;
     public EffectItem item;
     public float rate;
     public float amountMin;
