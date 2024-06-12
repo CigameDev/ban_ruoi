@@ -42,7 +42,7 @@ namespace SpaceShip.Core
             if(_healthManager == null || _healthManager.isDead) return;
             if (source == null)
             {
-                source = GetComponent<CharacterStatComponent>();
+                source = gameObject.GetCompStats();
             }
 
             LoadTargetComp();
@@ -117,7 +117,7 @@ namespace SpaceShip.Core
         public void LoadTargetComp()
         {
             if (target != null) return;
-            target = GetComponent<CharacterStatComponent>();
+            target = gameObject.GetCompStats();
         }
 
         private void OnDisable()

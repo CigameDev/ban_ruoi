@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Linq;
 using UnityEngine;
 
 [Serializable]
@@ -128,34 +129,51 @@ public class CharacterStat
 
 	protected virtual float CalculateFinalValue()
 	{
-		if (listFixed.Count > 0)
-		{
-			return listFixed[^1].Value;
-		}
-		var flatValue = baseValue;
-		foreach (StatModifier flatMod in listFlat)
-        {
-			flatValue += flatMod.Value;
-		}
+		var distinctPriorities = listFlat.Concat(listPercentAdd).Concat(listPercentMul).Concat(listFixed).Select(modifier => modifier.priority).Distinct().OrderBy(x => x).ToList();
 
-		var modifiers = 1f;
-		foreach (var mod in listPercentAdd)
-        {
-			modifiers += mod.Value;
+		float finalValue = baseValue;
+		foreach (var d in distinctPriorities)
+		{
+			var fixedMod = listFixed.LastOrDefault(x => x.priority == d);
+			if (fixedMod!=null)
+			{
+				finalValue = fixedMod.Value;
+				continue;
+			}
+			
+			var flatValue = finalValue;
+			var lstFlats = listFlat.Where(x => x.priority == d);
+			foreach (StatModifier flatMod in lstFlats)
+			{
+				flatValue += flatMod.Value;
+			}
+
+			var modifiers = 1f;
+			var lstPerAdd = listPercentAdd.Where(x => x.priority == d);
+			foreach (var mod in lstPerAdd)
+			{
+				modifiers += mod.Value;
+			}
+			modifiers = modifiers == 0 ? 1f : modifiers;
+			
+			
+			var multipliers = 1f;
+			var lstPerMulti = listPercentMul.Where(x => x.priority == d);
+			foreach (var mul in lstPerMulti)
+			{
+				multipliers *= mul.Value;
+			}
+			multipliers = multipliers == 0 ? 1f : multipliers;
+			
+			finalValue = flatValue * modifiers * multipliers;
 		}
-		modifiers = modifiers == 0 ? 1f : modifiers;
-		var multipliers = 1f;
-		foreach (var mul in listPercentMul)
-        {
-			multipliers *= mul.Value;
-		}
-		multipliers = multipliers == 0 ? 1f : multipliers;
-		var finalValue = flatValue * modifiers * multipliers;
+		
 		var roundedValue = (float)Math.Round(finalValue, 4);
 		if (maxValue != 0)
-        {
+		{
 			return Math.Min(roundedValue, maxValue);
-        }
+		}
+		
 		return (float)Math.Round(finalValue, 4);
 	}
 }

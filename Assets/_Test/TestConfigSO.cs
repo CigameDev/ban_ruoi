@@ -2,13 +2,16 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using MEC;
 using ScriptableObjectArchitecture;
 using Sirenix.OdinInspector;
 using SpaceShip.SO_Data;
+using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
+using SerializationUtility = Sirenix.Serialization.SerializationUtility;
 
 namespace _Test
 {
@@ -20,10 +23,10 @@ namespace _Test
         public bool startDisableBasicShoot = false;
         public bool startDisableAbilityClaim = false;
 
-        [BoxGroup("Abilities")] [ValueDropdown(nameof(GetDropDownAbilities))]
+        [FoldoutGroup("Abilities")] [ValueDropdown(nameof(GetDropDownAbilities))]
         public string abilityToAdd;
 
-        
+
         private ValueDropdownList<string> GetDropDownAbilities()
         {
             var lst = new ValueDropdownList<string>();
@@ -35,9 +38,9 @@ namespace _Test
             return lst;
         }
 
-        [BoxGroup("Abilities")] public string upgradeString;
+        [FoldoutGroup("Abilities")] public string upgradeString;
 
-        [BoxGroup("Abilities")]
+        [FoldoutGroup("Abilities")]
         [Button]
         public void ApplyAbility()
         {
@@ -64,12 +67,13 @@ namespace _Test
 
             if (startDisableAbilityClaim)
             {
-                var abiAdd= Plane.abilityShooterControllers.Find(x => x.idAbility == abiConfig.idAbility);
+                var abiAdd = Plane.abilityShooterControllers.Find(x => x.idAbility == abiConfig.idAbility);
                 if (abiAdd != null)
                 {
                     abiAdd.RuntimeController.transform.SetParent(Plane.transform);
                 }
             }
+
             if (Manager.IsPlaying)
             {
                 // abiCtrl.RuntimeController.Active = true;
@@ -78,7 +82,7 @@ namespace _Test
             RefreshPlaneAbility();
         }
 
-        [BoxGroup("Abilities")]
+        [FoldoutGroup("Abilities")]
         [Button]
         public void AddAbilityToStarter()
         {
@@ -104,7 +108,7 @@ namespace _Test
             }
         }
 
-        [BoxGroup("Abilities")]
+        [FoldoutGroup("Abilities")]
         [Button]
         public void RemoveAbility()
         {
@@ -121,10 +125,10 @@ namespace _Test
             RefreshPlaneAbility();
         }
 
-        [BoxGroup("Abilities")] [ReadOnly] public List<string> abilityAdded;
+        [FoldoutGroup("Abilities")] [ReadOnly] public List<string> abilityAdded;
 
         [Button]
-        [BoxGroup("Abilities")]
+        [FoldoutGroup("Abilities")]
         private void RefreshPlaneAbility()
         {
             if (Plane == null)
@@ -189,6 +193,7 @@ namespace _Test
             {
                 Timing.CallDelayed(0.1f, Segment.EndOfFrame, () =>
                 {
+                    UpdateStats();
                     UpdateConfig();
                 });
             }
@@ -197,6 +202,7 @@ namespace _Test
                 abilityAdded.Clear();
             }
         }
+
 
         private void OnDisable()
         {
@@ -223,7 +229,7 @@ namespace _Test
         private void OnValidate()
         {
             if (Plane == null) return;
-            
+
             Timing.CallDelayed(1f, Segment.LateUpdate,
                 () =>
                 {
@@ -248,7 +254,7 @@ namespace _Test
                 }
                 else
                 {
-                    e.GetComponent<HealthManager>().configuration.TakeDamage(99999f,null,out _);
+                    e.GetComponent<HealthManager>().configuration.TakeDamage(99999f, null, out _);
                 }
             }
         }
@@ -272,9 +278,83 @@ namespace _Test
                 abilityToAdd = memoryAbiField;
                 upgradeString = memoryUpgradeField;
             }
-
         }
 
+        #region Test stats
+
+        [FoldoutGroup("Stats")]
+        [BoxGroup("Stats/At Start")]
+        public List<SingleStatData> characterStats;
+        [FoldoutGroup("Stats")]
+        [BoxGroup("Stats/At Start")]
+        public List<StatModifier> statModifiers;
+
+        private void UpdateStats()
+        {
+            lstModAdded.Clear();
+            var charStats = Plane.CharacterStatsRaw;
+            foreach (var s in characterStats)
+            {
+                var updateStat = new CharacterStat()
+                {
+                    baseValue = s.baseValue,
+                    maxValue = s.maxValue
+                };
+                if (charStats.stats.ContainsKey((int)s.statType))
+                {
+                    charStats.stats[(int)s.statType] = updateStat;
+                }
+                else
+                {
+                    charStats.stats.Add((int)s.statType, updateStat);
+                }
+                Debug.Log($"Start add Stat {s.statType}");
+            }
+
+            foreach (var m in statModifiers)
+            {
+                charStats.AddStatModified(m.Clone());
+                Debug.Log($"Start add Mod {m.statType}");
+            }
+        }
+
+        [FoldoutGroup("Stats")]
+        [BoxGroup("Stats/Runtime")]
+        public List<StatModifier> lstModShow = new();
+        [ReadOnly]
+        [FoldoutGroup("Stats")]
+        [BoxGroup("Stats/Runtime")]
+        public List<StatModifier> lstModAdded = new();
+
+        [FoldoutGroup("Stats")]
+        [BoxGroup("Stats/Runtime")]
+        [Button]
+        private void UpdateRuntimeModifiedStats()
+        {
+            if (Plane == null) return;
+            for (int i = lstModAdded.Count - 1; i >= 0; i--)
+            {
+                var modAdded = lstModAdded[i];
+                if (!lstModShow.Contains(modAdded))
+                {
+                    Plane.characterStats.RemoveStatModified(modAdded);
+                    Debug.Log("Remove Modified");
+                    lstModAdded.Remove(modAdded);
+                }
+            }
+
+            foreach (var m in lstModShow)
+            {
+                if (!lstModAdded.Contains(m))
+                {
+                    lstModAdded.Add(m);
+                    Plane.characterStats.AddStatModified(m);
+                    Debug.Log("Add Modified");
+                }
+            }
+        }
+
+        #endregion
     }
 
     [System.Serializable]

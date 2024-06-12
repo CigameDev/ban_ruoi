@@ -287,10 +287,12 @@ namespace SpaceShip.Core
         public float startAmount = 5f;
         public float increaseAmount = 0.5f;
         private int level;
+        private CharacterStatComponent _statsHolder;
 
         public override void InitEffect(ReceiveEffect receiveEffect, EffectItem effectItem)
         {
             base.InitEffect(receiveEffect, effectItem);
+            _statsHolder = receiveEffect.GetComponent<CharacterStatComponent>();
             level = 1;
 
             GameDatabase.Instance.gameStateVariable.AddListener(OnGameStateChanged);

@@ -376,6 +376,7 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
                                 new WaitForSeconds(waitAtEndShot); //wait for full time
                             waitAtEndShot = timeWaitAtEnd; //reset time after wait
                             isStartSession = true;
+                            accumTimeWait = 0f;
                         }
 
                         if (!_Loop)
@@ -405,6 +406,7 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
                                 new WaitForSeconds(waitAtEndShot); //wait for full time
                             waitAtEndShot = timeWaitAtEnd; //reset time after wait
                             isStartSession = true;
+                            accumTimeWait = 0f;
                         }
 
                         if (!_Loop)

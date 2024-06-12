@@ -24,18 +24,29 @@ public static class DamageCalculator
 
         //if (isDamageOverTime) result.damageAmount = AddDamageOverTimeBonus(casterCharComp, result.damageAmount);
 
-
+        if (result.caster.unitType == UnitType.Player)
+        {
+            float dmgBonusOnBoss = casterCharComp.GetStatValue(StatType.dmgBoss);
+            if (dmgBonusOnBoss != 0 && IsBoss(result.target.unitType))
+            {
+                result.damageAmount *= (1f + dmgBonusOnBoss);
+            }
+        }
         float CriticalHitChance = GetCriticalHitChance(casterCharComp);
         float CriticalHitPower = casterCharComp.GetStatValue(StatType.criticalDamage);
         if (IsDamageCrit(CriticalHitChance))
         {
             result.damageAmount = HandleCriticalDamage(result.damageAmount, CriticalHitPower);
             result.isCritical = true;
-
         }
 
         if (result.damageAmount > 0) result.damageAmount = HandleResistances(casterCharComp, targetCharComp, result.damageAmount);
 
+        float damageReceiveMulti = targetCharComp.GetStatValue(StatType.damageReceivedMultiplier);
+        if (damageReceiveMulti != 0)
+        {
+            result.damageAmount *= (1f + damageReceiveMulti);
+        }
         //if (result.damageAmount > 0) HandleStatEffects(casterCharComp, targetCharComp, abilityRank, effectRank, result);
 
         /*if (result.isActivelyBlocked)
@@ -44,6 +55,11 @@ public static class DamageCalculator
         }*/
 
         return result;
+    }
+
+    private static bool IsBoss(UnitType targetUnitType)
+    {
+        return targetUnitType == UnitType.EnemyBoss;
     }
 
     private static float GetCriticalHitChance(CharacterStatComponent casterEntity)
@@ -76,6 +92,13 @@ public static class DamageCalculator
     private static float HandleResistances(CharacterStatComponent casterCharComp, CharacterStatComponent targetEntity, float damage)
     {
         float resistancePercent = targetEntity.GetStatValue(StatType.damageReduce);
+        
+        //reduce dmg from boss stats
+        if (IsBoss(casterCharComp.unitType) && targetEntity.unitType == UnitType.Player)
+        {
+            resistancePercent += casterCharComp.GetStatValue(StatType.dmgBossReduce);
+        }
+        
         float penetrationPercent = casterCharComp.GetStatValue(StatType.penetration);  // For penetrations
 
         var finalBaseTypeRES = resistancePercent - penetrationPercent;
