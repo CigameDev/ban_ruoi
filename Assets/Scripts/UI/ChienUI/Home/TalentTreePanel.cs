@@ -1,4 +1,5 @@
-﻿using ScriptableObjectArchitecture;
+﻿using EazyEngine.UI;
+using ScriptableObjectArchitecture;
 using SpaceShip.Core;
 using SpaceShip.Data;
 using SpaceShip.SO_Data;
@@ -11,13 +12,11 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class TalentTreePanel : SlidePopup, IPointerClickHandler
+public class TalentTreePanel : MonoBehaviour, IPointerClickHandler
 {
     [SerializeField] GameObject normal_Skill;
     [SerializeField] GameObject special_Skill;
     [SerializeField] Transform content;
-    [SerializeField] Sprite[] arrSpriteUnlocked;
-    [SerializeField] Sprite[] arrSpriteLearned;
     [SerializeField] Material greyScaleMaterial;
     [SerializeField] TextMeshProUGUI skillPointText, evolutionPointText;
     [SerializeField] TalentsSO talentsSO;
@@ -28,12 +27,11 @@ public class TalentTreePanel : SlidePopup, IPointerClickHandler
     private List<TalentTreeItem> listTalentItems = new();
 
     public List<int> listIDLearned { get; set; } = new();
-    [HideInInspector] public PopupBase curPopupBase;
+    [HideInInspector] public UIElement curPopupBase;
     [HideInInspector]public  int skillPoint, evolutionPoint;
 
-    protected override void Awake()
+    private  void Awake()
     {
-        base.Awake();
         scrollRect = GetComponentInChildren<ScrollRect>();
         totalLevel = talentsSO.allTalents.Count;
       
@@ -91,6 +89,8 @@ public class TalentTreePanel : SlidePopup, IPointerClickHandler
             _item.nameSkill = talentsSO.allTalents[i].talentItem.Name;
             _item.des = talentsSO.allTalents[i].talentItem.Description;
             _item.iconSprite = talentsSO.allTalents[i].talentItem.GetIcon(0);
+
+            bool isShowBranchLearned = false;
             if (i < idUnlocked)
             {
                 if (listIDLearned.Contains(i))
@@ -102,7 +102,8 @@ public class TalentTreePanel : SlidePopup, IPointerClickHandler
                     if(i< lastIDLearnedNormal)
                     {
                         talentStatus = TalentStatus.Unlocked;
-                        VisualTrunkWhite(_item);
+                        isShowBranchLearned = true;
+                        //VisualTrunkWhite(_item);
                     }
                     else
                     {
@@ -133,7 +134,10 @@ public class TalentTreePanel : SlidePopup, IPointerClickHandler
             {
                 VisualLocked(_item);
             }    
-           
+           if(isShowBranchLearned)
+            {
+                VisualBranchLearned(_item);
+            }
         }    
     }    
 
@@ -144,29 +148,37 @@ public class TalentTreePanel : SlidePopup, IPointerClickHandler
         DataManager.Instance.SaveData();
     }    
 
-    public void VisualTrunkWhite(TalentTreeItem item)
+    public void VisualBranchLearned(TalentTreeItem item)
     {
-        item.SetTrunkSprite(arrSpriteLearned[0]);
-        item.SetBranchSprite(arrSpriteLearned[1]);
+        //item.SetTrunkSprite(arrSpriteLearned[0]);
+        //item.SetBranchSprite(arrSpriteLearned[1]);
+        item.ShowBranchLearned();
+        item.ShowTrunkLearned();
+
     }    
     public void VisualLearned(TalentTreeItem item)
     {
-        item.SetTrunkSprite(arrSpriteLearned[0]);
-        item.SetBranchSprite(arrSpriteLearned[1]);
-        item.SetLeafSprite(arrSpriteLearned[2]);
-        item.ShowNoti(false);
-        item.SetMaterial();
+        //item.SetTrunkSprite(arrSpriteLearned[0]);
+        //item.SetBranchSprite(arrSpriteLearned[1]);
+        //item.SetLeafSprite(arrSpriteLearned[2]);
+        //item.ShowNoti(false);
+        //item.SetMaterial();
+
+        item.VisualLearned();
         
     }
     public void VisualUnlocked(TalentTreeItem item)
     {
-        item.ShowNoti(true);
-        item.SetMaterial(greyScaleMaterial);
+        //item.ShowNoti(true);
+        //item.SetMaterial(greyScaleMaterial);
+
+        item.VisualUnlocked();
     }
 
     public void VisualLocked(TalentTreeItem item)
     {
-        item.SetMaterial(greyScaleMaterial);
+       // item.SetMaterial(greyScaleMaterial);
+        item.VisualLock();
 
     }
     public void UnlockItem()
@@ -178,7 +190,7 @@ public class TalentTreePanel : SlidePopup, IPointerClickHandler
             if (listTalentItems[i].isSpecial && listTalentItems[i].talentStatus == TalentStatus.Locked)
             {
                 VisualUnlocked(listTalentItems[i]);
-                VisualTrunkWhite(listTalentItems[i]);
+                VisualBranchLearned(listTalentItems[i]);
                 listTalentItems[i].SetTalentStatus(TalentStatus.Unlocked);
             }
         }
@@ -214,7 +226,7 @@ public class TalentTreePanel : SlidePopup, IPointerClickHandler
     {
         if (curPopupBase != null)
         {
-            curPopupBase.Close();
+            curPopupBase.close();
             curPopupBase = null;
         }
     }

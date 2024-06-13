@@ -8,6 +8,7 @@ namespace SpaceShip.Core
     {
         public bool isSpecial = false;
         public List<UpgradeCostConfig> upgradeCostConfigs;
+        public StatModifier statModifier;
     }
 
 

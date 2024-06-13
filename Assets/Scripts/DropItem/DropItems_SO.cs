@@ -20,4 +20,47 @@ public class DropItems_SO : BaseListGameData<DropItem>
     protected override List<DropItem> Data => listDropItems;
 
 #endif
+    [Button]
+    private void LoadFromDGDB()
+    {
+        
+        foreach (DropItem dropitem in listDropItems)
+        {
+            List<float> rates = new();
+            rates = GetListRates(dropitem.key);
+            if (rates.Count <= 0) continue;
+            for (var i = 0; i < dropitem.dropItemRates.Count; i++)
+            {
+                dropitem.dropItemRates[i].multiple = rates[i];
+            }
+        }
+    }
+
+    private List<float> GetListRates(string key)
+    {
+        List<float> rates = new();
+        var entities = Bgdb_DropItemRateByEnemy.FindEntities(entity => !string.IsNullOrEmpty(entity.Bgdb_name));
+        foreach (Bgdb_DropItemRateByEnemy entity in entities)
+        {
+            switch (key)
+            {
+                case "mini_hp":
+                    rates.Add(entity.Bgdb_mini_hp);
+                    break;
+                case "minor_hp":
+                    rates.Add(entity.Bgdb_minor_hp);
+                    break;
+                case "gold_drop_rate":
+                    rates.Add(entity.Bgdb_gold_drop_rate);
+                    break;
+                case "rocket_drop_rate":
+                    rates.Add(entity.Bgdb_rocket_drop_rate);
+                    break;
+                case "equipment_drop_rate":
+                    rates.Add(entity.Bgdb_equipment_drop_rate);
+                    break;
+            }
+        }
+        return rates;
+    }
 }

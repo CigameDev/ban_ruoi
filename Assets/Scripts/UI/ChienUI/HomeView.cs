@@ -22,6 +22,7 @@ using MoreMountains.Tools;
 using System.Globalization;
 using SpaceShip.SDK;
 using SpaceShip.SO_Data;
+using EazyEngine.UI;
 
 public class HomeView : MonoBehaviour
 {
@@ -46,7 +47,7 @@ public class HomeView : MonoBehaviour
     [SerializeField] Button shopBtn, inventoryBtn, battleBtn, specialModeBtn, talentTreeBtn;
     [SerializeField] SkeletonGraphic skeMap;
     [SerializeField] GameObject energyPanel;
-    [SerializeField] PopupBase settingPopup, energyPopup;
+    [SerializeField] UIElement energyPopup,settingPopup;
     [SerializeField] RectTransform rectFlyEnergy;
     List<MapData> listMapData = new List<MapData>();
 
@@ -216,8 +217,8 @@ public class HomeView : MonoBehaviour
 
     private void ClickTalentTreeBtn()
     {
-        ShowComingSoon();
-        return;
+        //ShowComingSoon();
+        //return;
 
         if (curScreenChangeButton == talentTreeScreenChange) return;
         curScreenChangeButton.ZoomOutIcon();
@@ -229,14 +230,14 @@ public class HomeView : MonoBehaviour
 
         curScreenChangeButton = talentTreeScreenChange;
 
-        HomeCanVas.Instance.SelectPopupBase(HomeCanVas.Instance.TalentTreePanel);
+        HomeCanVas.Instance.SelectPopupBase(HomeCanVas.Instance.talentTreeSlide);
 
     }
 
     private void ClickSpecialModeBtn()
     {
-        ShowComingSoon();
-        return;
+        //ShowComingSoon();
+        //return;
 
         if (curScreenChangeButton == specialModeScreenChange) return;
         curScreenChangeButton.ZoomOutIcon();
@@ -248,7 +249,7 @@ public class HomeView : MonoBehaviour
 
         curScreenChangeButton = specialModeScreenChange;
 
-        HomeCanVas.Instance.SelectPopupBase(HomeCanVas.Instance.SpecialModePanel);
+        HomeCanVas.Instance.SelectPopupBase(HomeCanVas.Instance.specialModelSlide);
 
     }
 
@@ -271,8 +272,8 @@ public class HomeView : MonoBehaviour
 
     private void ClickInventoryBtn()
     {
-        ShowComingSoon();
-        return;
+        //ShowComingSoon();
+        //return;
 
         if (curScreenChangeButton == inventoryScreenChange) return;
 
@@ -286,15 +287,15 @@ public class HomeView : MonoBehaviour
         curScreenChangeButton = inventoryScreenChange;
 
 
-        HomeCanVas.Instance.SelectPopupBase(HomeCanVas.Instance.InventoryPanel);
+        //HomeCanVas.Instance.SelectPopupBase(HomeCanVas.Instance.InventoryPanel);
+        HomeCanVas.Instance.SelectPopupBase(HomeCanVas.Instance.inventorySlide);
 
     }
 
     private void ClickShopBtn()
     {
-        //CommingSoon
-        ShowComingSoon();
-        return;
+        //ShowComingSoon();
+        //return;
 
         if (curScreenChangeButton == shopScreenChange) return;
 
@@ -307,7 +308,7 @@ public class HomeView : MonoBehaviour
 
         curScreenChangeButton = shopScreenChange;
 
-        HomeCanVas.Instance.SelectPopupBase(HomeCanVas.Instance.ShopPanel);
+        HomeCanVas.Instance.SelectPopupBase(HomeCanVas.Instance.shopSlide);
     }
 
     private void OnEnable()
@@ -553,11 +554,11 @@ public class HomeView : MonoBehaviour
     #endregion
     private void OnClickSetting()
     {
-        settingPopup.Open();
+        settingPopup.show();
     }
     private void OnClickEnergyBtn()
     {
-        energyPopup.Open();
+        energyPopup.show();
     }
     public void SetCurrentMap(int currentMap)
     {

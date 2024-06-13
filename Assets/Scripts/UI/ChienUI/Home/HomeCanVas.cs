@@ -10,17 +10,10 @@ public class HomeCanVas : MonoBehaviour
 
     [SerializeField] private MenuMapView menuMapView;
 
-    [SerializeField] private ShopPanel shopPanel;
-    public ShopPanel ShopPanel => shopPanel;
-
-    [SerializeField]private InventoryPanel inventoryPanel;
-    public InventoryPanel InventoryPanel => inventoryPanel;
-
-    [SerializeField]private SpecialModePanel specialModePanel;
-    public SpecialModePanel SpecialModePanel => specialModePanel;
-
-    [SerializeField] private TalentTreePanel talentTreePanel;
-    public TalentTreePanel TalentTreePanel => talentTreePanel;
+    public SlidePopup shopSlide;
+    public SlidePopup inventorySlide;
+    public SlidePopup specialModelSlide;
+    public SlidePopup talentTreeSlide;
 
     [HideInInspector] public SlidePopup curSlidePopup,preSlidePopup;
     private void Awake()

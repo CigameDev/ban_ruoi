@@ -1,3 +1,4 @@
+using EazyEngine.UI;
 using SpaceShip.Data;
 using System;
 using System.Collections;
@@ -7,7 +8,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class BuyEnergyPanel : PopupBase
+public class BuyEnergyPanel : UIElement
 {
     [SerializeField] Button gemBtn, adsBtn, closeBtn;
     [SerializeField] Button closeBtn2;
@@ -21,7 +22,7 @@ public class BuyEnergyPanel : PopupBase
     private int energyFromGem = 20;
     private int energyFromAd = 5;
 
-    protected override void Awake()
+    private  void Awake()
     {
         currency = DataManager.Instance.currency;
         remainGem = currency.remainGemEnergy;
@@ -106,7 +107,7 @@ public class BuyEnergyPanel : PopupBase
     private void ClickCloseBtn()
     {
         //this.gameObject.SetActive(false);
-        Close();
+        close();
     }
 
     public void SetTextEnergy()

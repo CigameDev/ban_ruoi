@@ -1,3 +1,4 @@
+using EazyEngine.UI;
 using SpaceShip.Core;
 using SpaceShip.Data;
 using System;
@@ -10,7 +11,7 @@ using UnityEngine.UI;
 namespace SpaceShip.UI
 {
 	
-	public class UnlockPopup_Talent : PopupBase
+	public class UnlockPopup_Talent : UIElement
 	{
 		[SerializeField] Button learnButton;
         [SerializeField] TextMeshProUGUI skillName;
@@ -21,9 +22,8 @@ namespace SpaceShip.UI
         private TalentTreeItem talentTreeItem;
         private bool canLearn;
 
-        protected override void Awake()
+        private  void Awake()
         {
-            base.Awake();
             talentTreeItem = GetComponentInParent<TalentTreeItem>();
 
         }
