@@ -77,9 +77,11 @@ public class CharacterStatComponent : MonoBehaviour
     {
         if (_isInit) return;
         _isInit = true;
+        _skipRaiseChanged = true;
         CharacterStatInit();
         LoadModified();
-        OnStatChanged?.Invoke(StatType.all);
+        _skipRaiseChanged = false;
+        RaiseStatChangedEvent(StatType.all);
     }
 
     public void ForceRefresh()
@@ -87,6 +89,7 @@ public class CharacterStatComponent : MonoBehaviour
         _isInit = false;
         CheckAndInit();
     }
+
     protected void LoadModified()
     {
         if (statSettings != null && statSettings.statModifiers != null)
@@ -158,7 +161,7 @@ public class CharacterStatComponent : MonoBehaviour
         }
 
         stats[(int)mod.statType].AddModifier(mod);
-        OnStatChanged?.Invoke(mod.statType);
+        RaiseStatChangedEvent(mod.statType);
     }
 
     protected virtual void RemoveStatModRuntime(StatModifier mod)
@@ -166,8 +169,16 @@ public class CharacterStatComponent : MonoBehaviour
         if (stats.ContainsKey((int)mod.statType))
         {
             stats[(int)mod.statType].RemoveModifier(mod);
-            OnStatChanged?.Invoke(mod.statType);
+            RaiseStatChangedEvent(mod.statType);
         }
+    }
+
+    protected bool _skipRaiseChanged;
+
+    protected void RaiseStatChangedEvent(StatType statType)
+    {
+        if (_skipRaiseChanged) return;
+        OnStatChanged?.Invoke(statType);
     }
 
     public virtual void AddBuff(List<StatModifier> statModifiers)
@@ -195,7 +206,7 @@ public class CharacterStatComponent : MonoBehaviour
             if (stats.ContainsKey((int)statType))
             {
                 stats[(int)statType].ClearAllModifiers();
-                OnStatChanged?.Invoke(statType);
+                RaiseStatChangedEvent(statType);
             }
         }
         else
@@ -203,7 +214,7 @@ public class CharacterStatComponent : MonoBehaviour
             foreach (KeyValuePair<int, CharacterStat> stat in stats)
             {
                 stat.Value.ClearAllModifiers();
-                OnStatChanged?.Invoke(statType);
+                RaiseStatChangedEvent(statType);
             }
         }
     }

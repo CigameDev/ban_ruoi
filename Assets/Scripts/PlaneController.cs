@@ -22,6 +22,9 @@ using SpaceShip.Audio;
 public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwner
 {
     public PlaneDataVariable planeDataVariable;
+
+    public PlaneData PlaneData => planeDataVariable.Value;
+    
     public bool isAim;
 
     public float HPmax;
@@ -628,6 +631,7 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
 
     public void SetShoot(bool canShoot = true)
     {
+        PlaneData.canShoot = canShoot;
         // characterStats.ForceRaiseEndLife(); //raise event for all current bullet of player destroy
         SetShootMainOrAttackPattern(canShoot);
         SetShootAbilities(canShoot);
@@ -881,7 +885,6 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
         CharacterStatsRaw.ForceRefresh();
         
         healthManager.Init(characterStats);
-        Debug.Log($"Plane Set Health {data.currentHealth}");
         healthManager.configuration.SetHealth(data.currentHealth > 0? data.currentHealth : healthManager.configuration.maxHealth);
         //UIManager.Instance.DeactiveCountDownItem();
         //UIManager.Instance.SetScorePlayPanel();
@@ -969,6 +972,7 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
 
     public void SetControllPlayer(bool enable = true)
     {
+        PlaneData.canController = enable;
         canController = enable;
         SetShoot(enable);
     }

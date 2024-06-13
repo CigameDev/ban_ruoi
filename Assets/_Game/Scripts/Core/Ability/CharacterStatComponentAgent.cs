@@ -37,7 +37,7 @@ namespace SpaceShip.Core
             CheckAndInit();
             RegisterParentEvent();
             // LoadModified();
-            OnStatChanged?.Invoke(StatType.all); //raise refresh all stats action
+            RaiseStatChangedEvent(StatType.all); //raise refresh all stats action
         }
 
 
@@ -100,7 +100,7 @@ namespace SpaceShip.Core
             UnRegisterParentEvent();
             parentCharacterStatComponent = parent;
             RegisterParentEvent();
-            OnStatChanged?.Invoke(StatType.all); //raise refresh all stats action
+            RaiseStatChangedEvent(StatType.all); //raise refresh all stats action
         }
 
 
@@ -125,7 +125,7 @@ namespace SpaceShip.Core
         }
         private void OnParentStatChanged(StatType stat)
         {
-            OnStatChanged?.Invoke(stat);
+            RaiseStatChangedEvent(stat);
         }
 
         private void OnParentEndLife()
