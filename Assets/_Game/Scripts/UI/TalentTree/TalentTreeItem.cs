@@ -15,7 +15,7 @@ namespace SpaceShip.UI
 		[SerializeField] Image trunk, branch, leaf,icon;
 		[SerializeField] Button leafButton;
         [SerializeField] GameObject notiGameObject;
-        [SerializeField] GameObject trunk_Learned, branch_Learned,leaf_Flicker,leaf_Lock,leaf_Learned,lock_Object;
+        [SerializeField] GameObject trunk_Learned, branch_Learned,leaf_Lock,leaf_Learned,lock_Object;
         [SerializeField] UIElement unlockedPopup, lockedPopup, learnedPopup;
 		private TalentTreePanel talentTreePanel;
         private bool show = true;
@@ -146,7 +146,6 @@ namespace SpaceShip.UI
         {
             trunk_Learned.SetActive(true);
             branch_Learned.SetActive(true);
-            leaf_Flicker.SetActive(false);
             leaf_Lock.SetActive(false);
             notiGameObject.SetActive(false);
             leaf_Learned.SetActive(true);
@@ -157,7 +156,6 @@ namespace SpaceShip.UI
         {
             trunk_Learned.SetActive(false);
             branch_Learned.SetActive(false);
-            leaf_Flicker.SetActive(true);
             leaf_Lock.SetActive(true);
             notiGameObject.SetActive(true);
             leaf_Learned.SetActive(false);
@@ -167,7 +165,6 @@ namespace SpaceShip.UI
         {
             trunk_Learned.SetActive(false);
             branch_Learned.SetActive(false);
-            leaf_Flicker.SetActive(false);
             leaf_Lock.SetActive(true);
             notiGameObject.SetActive(false);
             leaf_Learned.SetActive(false);

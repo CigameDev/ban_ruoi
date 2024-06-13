@@ -103,7 +103,6 @@ public class TalentTreePanel : MonoBehaviour, IPointerClickHandler
                     {
                         talentStatus = TalentStatus.Unlocked;
                         isShowBranchLearned = true;
-                        //VisualTrunkWhite(_item);
                     }
                     else
                     {
@@ -136,7 +135,7 @@ public class TalentTreePanel : MonoBehaviour, IPointerClickHandler
             }    
            if(isShowBranchLearned)
             {
-                VisualBranchLearned(_item);
+                VisualTrunkLearned(_item);
             }
         }    
     }    
@@ -148,30 +147,16 @@ public class TalentTreePanel : MonoBehaviour, IPointerClickHandler
         DataManager.Instance.SaveData();
     }    
 
-    public void VisualBranchLearned(TalentTreeItem item)
+    public void VisualTrunkLearned(TalentTreeItem item)
     {
-        //item.SetTrunkSprite(arrSpriteLearned[0]);
-        //item.SetBranchSprite(arrSpriteLearned[1]);
-        item.ShowBranchLearned();
         item.ShowTrunkLearned();
-
     }    
     public void VisualLearned(TalentTreeItem item)
     {
-        //item.SetTrunkSprite(arrSpriteLearned[0]);
-        //item.SetBranchSprite(arrSpriteLearned[1]);
-        //item.SetLeafSprite(arrSpriteLearned[2]);
-        //item.ShowNoti(false);
-        //item.SetMaterial();
-
         item.VisualLearned();
-        
     }
     public void VisualUnlocked(TalentTreeItem item)
     {
-        //item.ShowNoti(true);
-        //item.SetMaterial(greyScaleMaterial);
-
         item.VisualUnlocked();
     }
 
@@ -190,7 +175,7 @@ public class TalentTreePanel : MonoBehaviour, IPointerClickHandler
             if (listTalentItems[i].isSpecial && listTalentItems[i].talentStatus == TalentStatus.Locked)
             {
                 VisualUnlocked(listTalentItems[i]);
-                VisualBranchLearned(listTalentItems[i]);
+                VisualTrunkLearned(listTalentItems[i]);
                 listTalentItems[i].SetTalentStatus(TalentStatus.Unlocked);
             }
         }
