@@ -15,6 +15,7 @@ namespace SpaceShip.UI
 		[SerializeField] Image trunk, branch, leaf,icon;
 		[SerializeField] Button leafButton;
         [SerializeField] GameObject notiGameObject;
+        [SerializeField] GameObject trunk_Learned, branch_Learned,leaf_Flicker,leaf_Lock,leaf_Learned,lock_Object;
         [SerializeField] UIElement unlockedPopup, lockedPopup, learnedPopup;
 		private TalentTreePanel talentTreePanel;
         private bool show = true;
@@ -127,28 +128,6 @@ namespace SpaceShip.UI
             leafButton.onClick.RemoveListener(OnClickLeafButton);
         }
 
-         
-
-        public void SetTrunkSprite(Sprite _trunk)
-        {
-            trunk.sprite = _trunk;
-
-        }
-
-        public void SetBranchSprite(Sprite _branch)
-        {
-            branch.sprite = _branch;
-        }    
-
-        public void SetLeafSprite(Sprite _leaf)
-        {
-            leaf.sprite = _leaf;
-        }
-
-        public void SetIconSprite(Sprite _icon = null)
-        {
-            icon.sprite = _icon;
-        }
         public void SetMaterial(Material _material = null)
         {
             if(icon != null)
@@ -161,9 +140,47 @@ namespace SpaceShip.UI
         {
             talentStatus = _status;
         }    
-        public void ShowNoti(bool isShow)
+      
+
+        public void VisualLearned()
         {
-            notiGameObject.SetActive(isShow);
+            trunk_Learned.SetActive(true);
+            branch_Learned.SetActive(true);
+            leaf_Flicker.SetActive(false);
+            leaf_Lock.SetActive(false);
+            notiGameObject.SetActive(false);
+            leaf_Learned.SetActive(true);
+            lock_Object.SetActive(false);
+        }
+
+        public void VisualUnlocked()
+        {
+            trunk_Learned.SetActive(false);
+            branch_Learned.SetActive(false);
+            leaf_Flicker.SetActive(true);
+            leaf_Lock.SetActive(true);
+            notiGameObject.SetActive(true);
+            leaf_Learned.SetActive(false);
+            lock_Object.SetActive(false);
+        }
+        public void VisualLock()
+        {
+            trunk_Learned.SetActive(false);
+            branch_Learned.SetActive(false);
+            leaf_Flicker.SetActive(false);
+            leaf_Lock.SetActive(true);
+            notiGameObject.SetActive(false);
+            leaf_Learned.SetActive(false);
+            lock_Object.SetActive(true);
+        }    
+
+        public void ShowBranchLearned()
+        {
+            branch_Learned.SetActive(true);
+        }    
+        public void ShowTrunkLearned()
+        {
+            trunk_Learned.SetActive(true);
         }    
     }
 
