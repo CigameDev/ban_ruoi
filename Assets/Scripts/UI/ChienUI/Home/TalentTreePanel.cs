@@ -96,6 +96,10 @@ public class TalentTreePanel : MonoBehaviour, IPointerClickHandler
                 if (listIDLearned.Contains(i))
                 {
                     talentStatus = TalentStatus.Learned;
+                    if(i == lastIDLearnedNormal)
+                    {
+                        _item.ShowProcessObject(true);
+                    }
                 }
                 else
                 {
@@ -226,5 +230,9 @@ public class TalentTreePanel : MonoBehaviour, IPointerClickHandler
         evolutionPointText.text = evolutionPoint.ToString();
     }    
 
+    public void HideProcessObjectIndex(int  index)
+    {
+        listTalentItems[index].ShowProcessObject(false);
+    }
     
 }
