@@ -151,7 +151,6 @@ namespace _Test
 
         [FoldoutGroup("Dev")] [ShowIf("@devConfig")]
         public AbilityShooterConfig abilityShooterConfig;
-
         private PlaneController Plane
         {
             get
@@ -191,10 +190,12 @@ namespace _Test
         {
             if (planeAddress.Value != null)
             {
+                Plane.delayInitData = true;
                 Timing.CallDelayed(0.1f, Segment.EndOfFrame, () =>
                 {
                     UpdateStats();
                     UpdateConfig();
+                    Plane.delayInitData = false;
                 });
             }
             else
@@ -282,17 +283,20 @@ namespace _Test
 
         #region Test stats
 
-        [FoldoutGroup("Stats")]
+        /*[FoldoutGroup("Stats")]
         [BoxGroup("Stats/At Start")]
-        public List<SingleStatData> characterStats;
+        public List<SingleStatData> characterStats;*/
         [FoldoutGroup("Stats")]
         [BoxGroup("Stats/At Start")]
         public List<StatModifier> statModifiers;
-
+        
         private void UpdateStats()
         {
             lstModAdded.Clear();
-            var charStats = Plane.CharacterStatsRaw;
+            var planeDataVar = Plane.planeDataVariable.Value;
+            planeDataVar.statModifiers.Clear();
+            
+            /*var charStats = Plane.CharacterStatsRaw;
             foreach (var s in characterStats)
             {
                 var updateStat = new CharacterStat()
@@ -309,11 +313,11 @@ namespace _Test
                     charStats.stats.Add((int)s.statType, updateStat);
                 }
                 Debug.Log($"Start add Stat {s.statType}");
-            }
+            }*/
 
             foreach (var m in statModifiers)
             {
-                charStats.AddStatModified(m.Clone());
+                planeDataVar.statModifiers.Add(m.Clone());
                 Debug.Log($"Start add Mod {m.statType}");
             }
         }

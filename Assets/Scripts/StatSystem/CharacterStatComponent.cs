@@ -29,7 +29,7 @@ public class CharacterStatComponent : MonoBehaviour
 
     public List<StatModifier> statModifiers = new List<StatModifier>();
 
-    public UnityAction<StatType> OnStatChanged;
+    public UnityAction<StatType> OnStatChanged; //stat type all mean refresh
 
     public bool raiseEndLife;
 
@@ -76,11 +76,17 @@ public class CharacterStatComponent : MonoBehaviour
     protected virtual void CheckAndInit()
     {
         if (_isInit) return;
+        _isInit = true;
         CharacterStatInit();
         LoadModified();
-        _isInit = true;
+        OnStatChanged?.Invoke(StatType.all);
     }
 
+    public void ForceRefresh()
+    {
+        _isInit = false;
+        CheckAndInit();
+    }
     protected void LoadModified()
     {
         if (statSettings != null && statSettings.statModifiers != null)

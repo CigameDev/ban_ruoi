@@ -21,6 +21,7 @@ using SpaceShip.Audio;
 
 public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwner
 {
+    public PlaneDataVariable planeDataVariable;
     public bool isAim;
 
     public float HPmax;
@@ -187,7 +188,6 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
     #endregion
 
 
-
     public static PlaneController Instance
 	{
 		get;
@@ -207,12 +207,10 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
         genEnemy = GameObject.FindGameObjectWithTag("GenEnemy");
         //UpdateAtkPartern(PlaneAttackPartern.Twist);
         animState = animController.AnimationState;
-
-        healthManager.Init(characterStats);
-        
-
+        /*healthManager.Init(characterStats);
         if (GameServiceManager.Instance.isResumeGame && Manager.Instance.saveData != null)
         {
+            Debug.Log($"OnStatsChanged Set Heath 1");
             healthManager.configuration.SetHealth(Manager.Instance.saveData.hp);
         }
         else if (!GameServiceManager.Instance.isResumeGame && Manager.Instance.saveData != null)
@@ -220,12 +218,14 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
             Manager.Instance.saveData.hp = healthManager.configuration.currentHealth;
             Manager.Instance.playerDataVariable.SaveBattleData(Manager.Instance.saveData);
         }
-        StartCoroutine(InitHealth());
+        StartCoroutine(InitHealth());*/
         //hPPlaneManager = GetComponentInChildren<HPPlaneManager>();
     }
 
+    public bool delayInitData = false; //stop init to setup data
     private IEnumerator InitHealth()
     {
+        yield return new WaitUntil(() => !delayInitData);
         if (GameServiceManager.Instance.isResumeGame) yield break;
         yield return new WaitUntil(() => Manager.Instance.saveData != null);
         Manager.Instance.saveData.hp = healthManager.configuration.maxHealth;
@@ -256,11 +256,15 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
         }
 		MessageDispatcher.AddListener(EventsMessages.ON_ENEMY_DIE, OnEnemyDie);
 		actionPlaneDie += ActionPlaneDie;
+        planeDataVariable.AddListener(OnDataChanged);
+        OnDataChanged();
     }
+
 
 
     private void OnDisable()
 	{
+        planeDataVariable.RemoveListener(OnDataChanged);
 		if(!Manager.Instance.isEndGame)
 		{
 			return;
@@ -839,13 +843,66 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
     {
         hPPlaneManager.Show();
         GameServiceManager.Instance.StartCoroutine(CorouStart());
-
     }
 
+    private bool _isInit;
+    private void OnDataChanged()
+    {
+        if (!_isInit)
+        {
+            preHP = HPmax;
+            lv = 0;
+            mainShotLevel.Value = lv;
+            isAim = false;
+        }
+        var data = planeDataVariable.Value;
+        ShowHealthbar(data.showHealth);
+        canController = data.canController;
+        SetShoot(data.canShoot);
+
+        //boomItem.SetActive(value: false);
+        if (laser.activeSelf)
+        {
+            laser.GetComponent<LaserBeam>().Reset();
+            laser.SetActive(value: false);
+        }
+        bulletSpread.SetActive(value: false);
+        
+        //setup base stats
+        if (data.statSo != null)
+        {
+            CharacterStatsRaw.statSettings = data.statSo;
+        }
+        CharacterStatsRaw.statModifiers.Clear();
+        foreach (var m in data.statModifiers)
+        {
+            CharacterStatsRaw.statModifiers.Add(m.Clone());
+        }
+        CharacterStatsRaw.ForceRefresh();
+        
+        healthManager.Init(characterStats);
+        Debug.Log($"Plane Set Health {data.currentHealth}");
+        healthManager.configuration.SetHealth(data.currentHealth > 0? data.currentHealth : healthManager.configuration.maxHealth);
+        //UIManager.Instance.DeactiveCountDownItem();
+        //UIManager.Instance.SetScorePlayPanel();
+        /*if(GameServiceManager.Instance.isResumeGame && Manager.Instance.saveData != null)
+        {
+            var hp = Manager.Instance.saveData.hp;
+            healthManager.configuration.SetHealth( hp > 0 ? hp : healthManager.configuration.maxHealth );
+        } else if(!GameServiceManager.Instance.isResumeGame && Manager.Instance.saveData != null)
+        {
+            Manager.Instance.saveData.hp = healthManager.configuration.currentHealth;
+            Manager.Instance.playerDataVariable.SaveBattleData(Manager.Instance.saveData);
+        }*/
+        
+        //hPPlaneManager.Show();
+        hPPlaneManager.SetValueHealthBar(healthManager.configuration.currentHealth / healthManager.configuration.maxHealth);
+        _isInit = true;
+    }
     private IEnumerator CorouStart()
     {
         yield return new WaitUntil(() => _isLoadSettingsDone);
-        preHP = HPmax;
+        /*preHP = HPmax;
         lv = 0;
         mainShotLevel.Value = lv;
         isAim = false;
@@ -859,11 +916,13 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
             laser.SetActive(value: false);
         }
         bulletSpread.SetActive(value: false);
+        healthManager.Init(characterStats);
         //UIManager.Instance.DeactiveCountDownItem();
         //UIManager.Instance.SetScorePlayPanel();
         if(GameServiceManager.Instance.isResumeGame && Manager.Instance.saveData != null)
-		{
-			healthManager.configuration.SetHealth(Manager.Instance.saveData.hp);
+        {
+            var hp = Manager.Instance.saveData.hp;
+			healthManager.configuration.SetHealth( hp > 0 ? hp : healthManager.configuration.maxHealth );
 		} else if(!GameServiceManager.Instance.isResumeGame && Manager.Instance.saveData != null)
 		{
 			Manager.Instance.saveData.hp = healthManager.configuration.currentHealth;
@@ -871,7 +930,7 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
         }
         
         //hPPlaneManager.Show();
-		hPPlaneManager.SetValueHealthBar(healthManager.configuration.currentHealth / healthManager.configuration.maxHealth);
+		hPPlaneManager.SetValueHealthBar(healthManager.configuration.currentHealth / healthManager.configuration.maxHealth);*/
     }
 
    
@@ -1002,8 +1061,14 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
     {
         if (obj.oldHealth > obj.newHealth) return; // recover only
         //hPPlaneManager.Show();
+        ShowHpBarValue();
+    }
+
+    [Button]
+    private void ShowHpBarValue()
+    {
         hPPlaneManager.SetValueHealthBar(healthManager.configuration.currentHealth / healthManager.configuration.maxHealth);
-        Manager.Instance.saveData.hp = healthManager.configuration.currentHealth;
+        // Manager.Instance.saveData.hp = healthManager.configuration.currentHealth;
     }
 
     public void ShowHealthbar(bool isShow)
