@@ -315,7 +315,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 	// 		{
 	// 			TakeEffect(c.GetComponent<MissileEffect>().weaponEffect);
 	// 		}
-	// 		UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(c.gameObject);
+	// 		UbhObjectPool.ReleaseGameObjectProxy(c.gameObject);
 	// 	} else if (c.tag.Equals("Blast"))
 	// 	{
 	// 		TakeEffect(c.GetComponent<BlastEffect>().weaponEffect);

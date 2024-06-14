@@ -193,7 +193,7 @@ namespace SpaceShip.Core
 
         public void ReleaseBullet()
         {
-            UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(gameObject);
+            UbhObjectPool.ReleaseGameObjectProxy(gameObject);
         }
 
         public void UpdateMovePattern(IMoveCtrl _moveCtrl)

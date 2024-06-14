@@ -376,7 +376,7 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
             else
             {
                 OnHit(power);
-                UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(collision.gameObject);
+                UbhObjectPool.ReleaseGameObjectProxy(collision.gameObject);
             }
         }
 

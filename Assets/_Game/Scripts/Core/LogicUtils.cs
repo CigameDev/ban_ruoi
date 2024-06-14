@@ -154,5 +154,11 @@ namespace SpaceShip.Core
                 case ModifiedType.FlatAdd: return Convert.ToSingle(config);
             }
         }
+
+        public static int GetPriorityInConfig(string[] infoConfigs,int defValue = 0 )
+        {
+            if (infoConfigs == null || infoConfigs.Length <= 2) return defValue;
+            return Convert.ToInt32(infoConfigs[2]);
+        }
     }
 }

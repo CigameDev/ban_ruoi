@@ -279,13 +279,13 @@ public class UIManager : MonoBehaviour
 		GameObject[] array4 = array3;
 		foreach (GameObject go in array4)
 		{
-			UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(go);
+			UbhObjectPool.ReleaseGameObjectProxy(go);
 		}
 		GameObject[] array5 = GameObject.FindGameObjectsWithTag("PlayerBullet");
 		GameObject[] array6 = array5;
 		foreach (GameObject go2 in array6)
 		{
-			UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(go2);
+			UbhObjectPool.ReleaseGameObjectProxy(go2);
 		}
 	}
 

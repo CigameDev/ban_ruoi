@@ -102,7 +102,7 @@ public class UbhDestroyArea : UbhMonoBehaviour
 		string name = colTrans.name;
 		if (name.Contains("EnemyBullet") || name.Contains("PlayerBullet"))
 		{
-			UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(colTrans.parent.gameObject);
+			UbhObjectPool.ReleaseGameObjectProxy(colTrans.parent.gameObject);
 		}
 		else if (!name.Contains("Player"))
 		{

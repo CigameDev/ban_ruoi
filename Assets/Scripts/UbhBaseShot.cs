@@ -149,7 +149,7 @@ public abstract class UbhBaseShot : UbhMonoBehaviour, IDamager, IChangeBulletNum
 
         for (int j = 0; j < list.Count; j++)
         {
-            UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(list[j]);
+            UbhObjectPool.ReleaseGameObjectProxy(list[j]);
         }
     }
 
@@ -170,7 +170,6 @@ public abstract class UbhBaseShot : UbhMonoBehaviour, IDamager, IChangeBulletNum
     {
         _Shooting = false;
         OnEndLife?.Invoke();
-        SetOwner(null);
         // RemoveAutoShotTarget();
     }
 
@@ -352,7 +351,7 @@ public abstract class UbhBaseShot : UbhMonoBehaviour, IDamager, IChangeBulletNum
             countUpTime += UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime;
         }
 
-        UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(goBullet);
+        UbhObjectPool.ReleaseGameObjectProxy(goBullet);
     }
 
     public virtual void SetBulletPrefab(GameObject obj)

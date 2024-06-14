@@ -46,6 +46,22 @@ public sealed class ObjectPool : MonoBehaviour
     private Dictionary<GameObject, GameObject> spawnedObjects = new Dictionary<GameObject, GameObject>();
 
     public StartupPoolMode startupPoolMode;
+
+    protected static bool _isExists;
+
+
+    protected static bool IsExists
+    {
+        get
+        {
+            return _isExists;
+        }
+        set
+        {
+            Debug.Log("Set IsExists");
+            _isExists = value;
+        }
+    }
     
 #if UNITY_EDITOR
     [FoldoutGroup("Dev")]
@@ -178,6 +194,7 @@ public sealed class ObjectPool : MonoBehaviour
     private void Awake()
     {
         _instance = this;
+        IsExists = true;
         if (startupPoolMode == StartupPoolMode.Awake)
         {
             CreateStartupPools();
@@ -191,6 +208,11 @@ public sealed class ObjectPool : MonoBehaviour
         {
             CreateStartupPools();
         }
+    }
+
+    private void OnDestroy()
+    {
+        IsExists = false;
     }
 
     public static void CreateStartupPools()
@@ -370,6 +392,10 @@ public sealed class ObjectPool : MonoBehaviour
 
     public static GameObject Spawn(GameObject prefab, Transform parent, Vector3 position, Quaternion rotation)
     {
+        if (!IsExists)
+        {
+            Debug.Log("Object Pool Call Spawn");
+        }
         if (instance.pooledObjects.TryGetValue(prefab, out List<GameObject> value))
         {
             GameObject gameObject = null;
@@ -396,6 +422,7 @@ public sealed class ObjectPool : MonoBehaviour
 
             gameObject = UnityEngine.Object.Instantiate(prefab, position, rotation, parent);
             instance.spawnedObjects.Add(gameObject, prefab);
+            gameObject.GetOrAddComponent<PoolObjectState>();
             return gameObject;
         }
 
@@ -442,7 +469,7 @@ public sealed class ObjectPool : MonoBehaviour
         {
             if (obj.TryGetComponent<UbhBullet>(out var bullet))
             {
-                UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(obj);
+                UbhObjectPool.ReleaseGameObjectProxy(obj);
             }
             else
             {
@@ -453,6 +480,7 @@ public sealed class ObjectPool : MonoBehaviour
 
     public static bool IsGOFreeSpawn(GameObject obj)
     {
+        if (!IsExists) return false;
         return instance.spawnedObjects.ContainsKey(obj);
     }
 

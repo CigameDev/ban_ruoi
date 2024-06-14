@@ -139,7 +139,7 @@ public class DamageCollider : MonoBehaviour, IBulletTarget, IArea
             }
             else
             {
-                UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(c.gameObject);
+                UbhObjectPool.ReleaseGameObjectProxy(c.gameObject);
             }
         }
     }
