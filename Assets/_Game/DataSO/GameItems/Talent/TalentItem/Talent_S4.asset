@@ -10,18 +10,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0d854cd42273c4944aa77dee4350e46a, type: 3}
-  m_Name: CRIT DMG_N
+  m_Name: Talent_S4
   m_EditorClassIdentifier: 
-  ID: n5
+  ID: SPECIAL_4
   Names:
   - state: Default
-    value: CRIT DMG
+    value: SPECIAL 4
   Descriptions:
   - state: Default
-    value: CRIT DMG
+    value: S4
   Icons:
   - state: Default
-    value: {fileID: 21300000, guid: 4a44d462d79c234469abde582fc50cdb, type: 3}
+    value: {fileID: 21300000, guid: b51c1675b5b649544aa08644285121e8, type: 3}
   Models:
   - state: Default
     value: {fileID: 0}
@@ -30,7 +30,19 @@ MonoBehaviour:
   weightInventory: 0
   useItemControllers: []
   isSpecial: 0
-  upgradeCostConfigs: []
+  upgradeCostConfigs:
+  - itemCost: {fileID: 0}
+    amountByLevel:
+      baseUnit: 0
+      progressLevel:
+        rid: -2
+  statModifier:
+    statType: 0
+    Value: 0
+    Type: 0
+    priority: 0
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

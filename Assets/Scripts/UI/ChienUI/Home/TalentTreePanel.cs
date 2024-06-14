@@ -234,5 +234,24 @@ public class TalentTreePanel : MonoBehaviour, IPointerClickHandler
     {
         listTalentItems[index].ShowProcessObject(false);
     }
-    
+
+    public bool EnoughGold(TalentTreeItem talentTreeItem)
+    {
+        if (DataManager.Instance.currency.goldNumber < talentTreeItem.costGold) return false;
+        return true;
+    }
+
+    public bool EnoughPoint(TalentTreeItem talentTreeItem)
+    {
+        if (talentTreeItem.isSpecial)
+        {
+            if (DataManager.Instance.currency.evolutionPointNumber < talentTreeItem.costPoint) return false;
+        }
+        else
+        {
+            if (DataManager.Instance.currency.skillPointNumber < talentTreeItem.costPoint) return false;
+        }
+        return true;
+    }
+
 }

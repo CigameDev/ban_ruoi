@@ -1,4 +1,5 @@
 using EazyEngine.UI;
+using SpaceShip.Data;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -12,12 +13,49 @@ namespace SpaceShip.UI
 	{
 		[SerializeField] TextMeshProUGUI skillName;
 		[SerializeField] TextMeshProUGUI des;
-		private TalentTreeItem talentTreeItem;
+        [SerializeField] TextMeshProUGUI gold;
+        [SerializeField] TextMeshProUGUI point;
+        [SerializeField] Color redColor, whiteColor;
+
+        private TalentTreeItem talentTreeItem;
 
         private void Awake()
         {
             talentTreeItem = GetComponentInParent<TalentTreeItem>();
 
+        }
+
+        private void OnEnable()
+        {
+            if (talentTreeItem.isSpecial)
+            {
+                point.text = $"{DataManager.Instance.currency.evolutionPointNumber}/{talentTreeItem.costPoint}";
+            }
+            else
+            {
+                point.text = $"{DataManager.Instance.currency.skillPointNumber}/{talentTreeItem.costPoint}";
+            }
+
+            if (EnoughPoint())
+            {
+                point.color = whiteColor;
+
+            }
+            else
+            {
+                point.color = redColor;
+            }
+
+            gold.text = $"{DataManager.Instance.currency.goldNumber}/{talentTreeItem.costGold}";
+
+            if (EnoughGold())
+            {
+                gold.color = whiteColor;
+            }
+            else
+            {
+                gold.color = redColor;
+            }
         }
         private void Start()
         {
@@ -26,6 +64,27 @@ namespace SpaceShip.UI
             des.text = $"{talentTreeItem.des}+ {talentTreeItem.amount}";
 
         }
+
+        private bool EnoughGold()
+        {
+            if (DataManager.Instance.currency.goldNumber < talentTreeItem.costGold) return false;
+            return true;
+        }
+
+        private bool EnoughPoint()
+        {
+            if (talentTreeItem.isSpecial)
+            {
+                if (DataManager.Instance.currency.evolutionPointNumber < talentTreeItem.costPoint) return false;
+            }
+            else
+            {
+                if (DataManager.Instance.currency.skillPointNumber < talentTreeItem.costPoint) return false;
+            }
+            return true;
+        }
+
+       
     }
 	
 }

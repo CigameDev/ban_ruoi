@@ -10,18 +10,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0d854cd42273c4944aa77dee4350e46a, type: 3}
-  m_Name: CRIT CHANCE_N
+  m_Name: Talent_S3
   m_EditorClassIdentifier: 
-  ID: n4
+  ID: SPECIAL_3
   Names:
   - state: Default
-    value: CRIT CHANCE
+    value: SPECIAL 3
   Descriptions:
   - state: Default
-    value: CRIT CHANCE
+    value: S3
   Icons:
   - state: Default
-    value: {fileID: 21300000, guid: 40a2d1446ce30884399db626e851f83a, type: 3}
+    value: {fileID: 21300000, guid: e486365e629d4fb4eb8ac4f790592775, type: 3}
   Models:
   - state: Default
     value: {fileID: 0}
@@ -30,7 +30,19 @@ MonoBehaviour:
   weightInventory: 0
   useItemControllers: []
   isSpecial: 0
-  upgradeCostConfigs: []
+  upgradeCostConfigs:
+  - itemCost: {fileID: 0}
+    amountByLevel:
+      baseUnit: 0
+      progressLevel:
+        rid: -2
+  statModifier:
+    statType: 0
+    Value: 0
+    Type: 0
+    priority: 0
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

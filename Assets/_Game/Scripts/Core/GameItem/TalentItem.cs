@@ -6,7 +6,6 @@ namespace SpaceShip.Core
     [CreateAssetMenu(menuName = "Game Item SO/Talent Item", fileName = "TalentItem.asset")]
     public class TalentItem : BaseItem
     {
-        public bool isSpecial = false;
         public List<UpgradeCostConfig> upgradeCostConfigs;
         public StatModifier statModifier;
     }
