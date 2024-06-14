@@ -31,7 +31,7 @@ public enum StatType
     hp = 29,
     maxHp = 30,
     atkSpeed = 35,
-    cooldownSkill = 36,
+    atkSpeedSkill = 36, 
     damageSkillBonus = 38,
     moveSpeed = 40,
     bulletSpeed = 41,
@@ -57,6 +57,7 @@ public enum StatType
     dropRateMissile = 182,
     dropRateEquip = 183,
     dropRateMaterial = 184,
+    all = 9999,
 }
 
 public enum ActionCanSub

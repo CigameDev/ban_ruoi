@@ -39,7 +39,7 @@ public class ReplaceComponent : MonoBehaviour
                     newComponent._StartOnAwake = false;
 
                     // statSpeedDepend field
-                    newComponent.statSpeedDepend = StatType.cooldownSkill;
+                    newComponent.statSpeedDepend = StatType.atkSpeedSkill;
 
                     // DestroyImmediate(oldComponent, true);
                 }

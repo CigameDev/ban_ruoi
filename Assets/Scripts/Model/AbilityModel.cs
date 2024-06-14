@@ -308,6 +308,7 @@ public enum BulletSize
 [Serializable]
 public class DropItem:BaseGameData
 {
+    [InlineEditor]
     public EffectItem item;
     public string key;
     public List<DropItemRateMultiple> dropItemRates;
@@ -443,6 +444,7 @@ public class IncreaseGoldGainEffect : IAbilityEffect
 [System.Serializable]
 public class AddEffectToPlayer : IAbilityEffect
 {
+    [InlineEditor]
     public EffectItem effectItem;
     public bool recordAbilitySelect;
     public void ActiveEffect(Manager manager)

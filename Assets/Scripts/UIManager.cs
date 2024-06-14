@@ -1,24 +1,18 @@
 ﻿using com.ootii.Messages;
 using DamageNumbersPro;
 using DG.Tweening;
-using Game02ToolEditor;
 using SpaceShip.Core;
 using SpaceShip.Data;
 using System.Collections;
-using System.Runtime.CompilerServices;
 using MoreMountains.Tools;
 using UnityEngine;
-using UnityEngine.Events;
-using UnityEngine.SceneManagement;
-using UnityEngine.UI;
-using TMPro;
 using AudioManager;
 using SpaceShip.Audio;
 using EazyEngine.UI;
+using ScriptableObjectArchitecture;
 
 public class UIManager : MonoBehaviour
 {
-
 	[SerializeField] PauseSettingPanel pauseSettingPanel;
 	[SerializeField] WinPanel winPanel;
 	[SerializeField] LosePanel losePanel;
@@ -141,6 +135,8 @@ public class UIManager : MonoBehaviour
 
         sequence.Play();
     }
+
+    public PlaneDataVariable planeDataVariable;
     private void StartFight()
 	{
 
@@ -150,7 +146,17 @@ public class UIManager : MonoBehaviour
         Time.timeScale = 1f;
 		genEnemy_Left.level = 0;
 		player.coin = 0;
-		player.OnStart();
+
+		var planeData = planeDataVariable.Value;
+		planeData.currentHealth = 0f;
+		if(GameServiceManager.Instance.isResumeGame && Manager.Instance.saveData != null)
+		{
+			planeData.currentHealth = Manager.Instance.saveData.hp;
+		}
+
+		planeData.SetStartGame();
+		planeDataVariable.Value = planeData;
+		// player.OnStart();
 		genEnemy_Left.gameObject.SetActive(value: true);
 		playPanel.SetActive(value: true);
 		Manager.Instance.isEndGame = false;

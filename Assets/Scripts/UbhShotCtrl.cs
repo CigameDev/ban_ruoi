@@ -22,6 +22,11 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
     public UnityEvent OnStartShotSession;
     public float expectCooldown;
 
+    public float ActualCooldown
+    {
+        get { return expectCooldown / (1f + bonusAtkSpeed); }
+    }
+
     [Serializable]
     public class ShotInfo
     {
@@ -218,7 +223,7 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
 
         CalculateFullCooldown();
         timeWaitAtEnd = timeFullCooldown - timePerformShot;
-        timeFullCooldown = timeFullCooldown - timeFullCooldown * bonusAtkSpeed;
+        timeFullCooldown = timeFullCooldown / (1f + bonusAtkSpeed);
         applyCooldownAtEnd = statAffectAtEnd && timeFullCooldown > timePerformShot && !_AtRandom;
         if (applyCooldownAtEnd) //recalculate timeWaitAtEnd with affect stats
         {
@@ -306,6 +311,10 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
             {
                 if (isStartSession)
                 {
+                    if (isTest)
+                    {
+                        Debug.Log($"Shot Ctrl Start Session {GetInstanceID()} {gameObject.name}");
+                    }
                     OnStartShotSession?.Invoke();
                     isStartSession = false;
                 }
@@ -351,10 +360,10 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
                     //             {
                     // 	Debug.Log($"bonusAtkSpeed {bonusAtkSpeed}");
                     //             }
-                    timeWaitAfterShot = tmpShotInfoList[nowIndex]._AfterDelay -
+                    timeWaitAfterShot = tmpShotInfoList[nowIndex]._AfterDelay /
                                         (applyCooldownAtEnd
-                                            ? 0
-                                            : (tmpShotInfoList[nowIndex]._AfterDelay *
+                                            ? 1
+                                            : (1 +
                                                bonusAtkSpeed)); //if apply cooldown at end then only delay origin time
                 }
 
@@ -366,10 +375,10 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
                         _lastShot = true;
                         if (waitAtEndShot > 0f)
                         {
-                            waitAtEndShot = (waitAtEndShot - waitAtEndShot * bonusAtkSpeed);
-                            if (expectCooldown > 0)
+                            waitAtEndShot = (waitAtEndShot / (1f + bonusAtkSpeed));
+                            if (ActualCooldown > 0)
                             {
-                                waitAtEndShot = Mathf.Max(0f, expectCooldown - accumTimeWait);
+                                waitAtEndShot = Mathf.Max(0f, ActualCooldown - accumTimeWait);
                             }
 
                             yield return
@@ -394,12 +403,12 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
                         _lastShot = true;
                         if (waitAtEndShot > 0f)
                         {
-                            waitAtEndShot = waitAtEndShot -
-                                            (applyCooldownAtEnd ? 0 : (waitAtEndShot * bonusAtkSpeed));
+                            waitAtEndShot = waitAtEndShot /
+                                            (applyCooldownAtEnd ? 1f : (1f + bonusAtkSpeed));
 
-                            if (expectCooldown > 0)
+                            if (ActualCooldown > 0)
                             {
-                                waitAtEndShot = Mathf.Max(0f, expectCooldown - accumTimeWait);
+                                waitAtEndShot = Mathf.Max(0f, ActualCooldown - accumTimeWait);
                             }
 
                             yield return
@@ -467,7 +476,7 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
         }
 
         timePerformShot = time - timeLastShot;
-        timeFullCooldown = Mathf.Max(time, expectCooldown);
+        timeFullCooldown = Mathf.Max(time, ActualCooldown);
     }
 
     public void SetShotAtIndexEnable(int index)
@@ -534,7 +543,7 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
         if (owner == null)
         {
             owner = UbhUtil.FindInParents<CharacterStatComponent>(gameObject);
-            
+
             // var parentDamager = transform.parent?.GetComponentInParent<IDamager>();
             if (owner != null)
             {
@@ -542,6 +551,7 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
                 {
                     owner = agent;
                 }
+
                 // owner = parentDamager.GetOwner();
                 OnNewOwner();
             }
@@ -591,7 +601,7 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
 
     private void OnStatChanged(StatType statChanged)
     {
-        if (statChanged == statSpeedDepend)
+        if (statChanged == statSpeedDepend || statChanged == StatType.all)
         {
             CalculateAttackSpd();
         }
