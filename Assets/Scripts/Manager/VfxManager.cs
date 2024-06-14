@@ -17,8 +17,10 @@ public class VfxManager : MonoBehaviour
 
     [SerializeField] private GameObject vfxCrit;
     [SerializeField] private GameObject shield;
+    [SerializeField] private GameObject vfxCoinReceive;
     [SerializeField] Transform objectPool;
-
+    private bool isReceivingGold;
+    private float receivingGoldCD;
 
     private void Awake()
     {
@@ -32,7 +34,16 @@ public class VfxManager : MonoBehaviour
         }    
     }
 
-
+    private void FixedUpdate()
+    {
+        if (isReceivingGold) {
+            receivingGoldCD -= Time.deltaTime;
+        }
+        if(receivingGoldCD <= 0 && isReceivingGold)
+        {
+            isReceivingGold = false;
+        }
+    }
 
     public void SpawnSpineMB02Psywave(Vector2 position)
     {
@@ -106,5 +117,22 @@ public class VfxManager : MonoBehaviour
         }
         pos.x = GameManager.Instance.GetWorldSreenXMax();
         warningWave_Right.Spawn(objectPool, pos);
-    }    
+    }
+
+    public void SpawnCoinReceiveVfx(Transform tf)
+    {
+        if (isReceivingGold) return;
+        if (receiAbiVfx == null)
+        {
+            Debug.LogError("PowerUpVfx null ");
+            return;
+        }
+        Debug.Log("Nhan coin");
+       /* var vfx = vfxCoinReceive.Spawn();
+        vfx.transform.position = position;*/
+        var vfx = vfxCoinReceive.Spawn(tf);
+        vfx.transform.localPosition = new Vector2(0f, 0f);
+        isReceivingGold = true;
+        receivingGoldCD = 0.2f;
+    }
 }

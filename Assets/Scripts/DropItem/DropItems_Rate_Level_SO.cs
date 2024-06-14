@@ -14,12 +14,54 @@ public class DropItems_Rate_Level_SO : BaseListGameData<DropItemRateByLevel>
 {
     [ListDrawerSettings(ShowIndexLabels = true, ListElementLabelName = "name")]
     public List<DropItemRateByLevel> listItemRateByLevel;
-
+    private List<DropItemRateByLevel> listItemRateClone;
 
 #if UNITY_EDITOR
     protected override List<DropItemRateByLevel> Data => listItemRateByLevel;
 
 #endif
+
+    public void AddRate(int curLevel, StatType statType, float ratePercenAdd)
+    {
+        if(listItemRateClone == null || listItemRateClone.Count <= 0)
+        {
+            listItemRateClone = new();
+        }
+        listItemRateClone.Clear();
+        listItemRateClone = (List<DropItemRateByLevel>)SerializationUtility.CreateCopy(listItemRateByLevel);
+        var curLevelObj = listItemRateClone.Find(i => i.level == curLevel);
+        if (curLevelObj == null)
+        {
+            curLevelObj = listItemRateByLevel[0];
+        }
+        var key = "";
+        switch (statType)
+        {
+            case StatType.dropRateHeal:
+                key = "mini_hp";
+                break;
+            case StatType.dropRateGold:
+                key = "gold_drop_rate";
+                break;
+            case StatType.dropRateMissile:
+                key = "rocket_drop_rate";
+                break;
+            case StatType.dropRateEquip:
+                key = "equipment_drop_rate";
+                break;
+        }
+        var curListDropItem = curLevelObj.listDropItemConfig;
+        var dropItem = curListDropItem.Find(i => key == i.key);
+        if (dropItem != null)
+        {
+            dropItem.rate += dropItem.rate * ratePercenAdd;
+        }
+    }
+
+    public List<DropItemRateByLevel> GetFinalRate()
+    {
+        return listItemRateClone;
+    }
 
     [Button]
     private void LoadFromDGDB()

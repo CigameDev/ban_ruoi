@@ -1,5 +1,6 @@
 using Game02ToolEditor;
 using SpaceShip.Core;
+using SpaceShip.Data;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,6 +10,7 @@ public class DropItemManager : MonoBehaviour
 {
     public DropItems_SO dropItems_SO;
     public DropItems_Rate_Level_SO dropItems_Rate_Level_SO;
+    public List<StatModifier> rawStatModifiers = new List<StatModifier>();
 
     private System.Random rand = new();
     public static DropItemManager Instance { get; private set; }
@@ -27,7 +29,31 @@ public class DropItemManager : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        
+        StartCoroutine(SetListener());
+    }
+
+    private IEnumerator SetListener()
+    {
+        yield return new WaitUntil(() => PlaneController.Instance != null);
+        PlaneController.Instance.planeDataVariable.AddListener(OnDataChanged);
+    }
+
+    private void OnDisable()
+    {
+        PlaneController.Instance.planeDataVariable.AddListener(OnDataChanged);
+    }
+
+    void OnDataChanged()
+    {
+        var data = PlaneController.Instance.planeDataVariable.Value;
+        if (data == null) return;
+        foreach (var m in data.statModifiers)
+        {
+            var statModifier = rawStatModifiers.Find(rs => rs.statType == m.statType);
+            if (statModifier == null) continue;
+            statModifier.Value += m.Value;
+            dropItems_Rate_Level_SO.AddRate(DataManager.Instance.map.mapCurrent, statModifier.statType, statModifier.Value);
+        }
     }
 
     public void SpawnItem(EnemyData enemyData, Vector3 position)
@@ -35,11 +61,11 @@ public class DropItemManager : MonoBehaviour
         var level = MapManager.Instance.GetCurrentMapIndex();
         double min = 0;
         double max = 1f;
-
-        var dropRateByLevel = dropItems_Rate_Level_SO.listItemRateByLevel.Find(i => i.level == level);
+        var listItemRateByLevel = dropItems_Rate_Level_SO.GetFinalRate();
+        var dropRateByLevel = listItemRateByLevel.Find(i => i.level == level);
         if (dropRateByLevel == null)
         {
-            dropRateByLevel = dropItems_Rate_Level_SO.listItemRateByLevel[0];
+            dropRateByLevel = listItemRateByLevel[0];
         }
         foreach (DropItemConfig dropItembyLevel in dropRateByLevel.listDropItemConfig)
         {
