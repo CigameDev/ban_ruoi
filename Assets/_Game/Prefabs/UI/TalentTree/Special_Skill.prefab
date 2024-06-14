@@ -801,7 +801,6 @@ GameObject:
   - component: {fileID: 1500254257597208376}
   - component: {fileID: 4523532435763789561}
   - component: {fileID: 7290189192563933079}
-  - component: {fileID: 4252673174600091016}
   m_Layer: 5
   m_Name: Leaf_Flicker
   m_TagString: Untagged
@@ -897,7 +896,6 @@ MonoBehaviour:
       m_Calls: []
   _animations:
   - rid: 5516518436138123285
-  - rid: 5516518436138123286
   references:
     version: 2
     RefIds:
@@ -929,48 +927,6 @@ MonoBehaviour:
           x: 1
           y: 1
           z: 0
-    - rid: 5516518436138123286
-      type: {class: TweenMaterialFloat, ns: UnityExtensions.Tween, asm: Assembly-CSharp}
-      data:
-        enabled: 0
-        _minNormalizedTime: 0
-        _maxNormalizedTime: 1
-        _holdBeforeStart: 1
-        _holdAfterEnd: 1
-        _interpolator:
-          type: 0
-          strength: 0
-          customCurve:
-            serializedVersion: 2
-            m_Curve: []
-            m_PreInfinity: 2
-            m_PostInfinity: 2
-            m_RotationOrder: 4
-        _foldout: 1
-        _comment: 
-        runtimeFrom: 0
-        from: 0
-        to: 0
-        relative: 0
-        target: {fileID: 4523532435763789561}
-        _fieldName: 
-        _isCloneMat: 0
---- !u!114 &4252673174600091016
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8201967765367402542}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ee158225ee1e59f4791627785501d950, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  shaderTypes: 0
-  normalStrength: 5
-  normalSmoothing: 1
-  computingNormal: 0
 --- !u!1 &8348690501856692427
 GameObject:
   m_ObjectHideFlags: 0
