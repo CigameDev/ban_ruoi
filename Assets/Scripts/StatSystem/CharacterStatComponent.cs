@@ -345,6 +345,13 @@ public class CharacterStatComponent : MonoBehaviour
 
     [Button]
     [FoldoutGroup("Dev")]
+    private void DebugStatValue(StatType statType)
+    {
+        Debug.Log($"Value {statType} is {GetStatValue(statType)}");
+    }
+
+    [Button]
+    [FoldoutGroup("Dev")]
     public void ForceRaiseEndLife()
     {
         OnEndLife?.Invoke();
