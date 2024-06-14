@@ -313,7 +313,7 @@ public class CharacterStatComponent : MonoBehaviour
         statModifiers.Remove(mod);
         if (stats.ContainsKey((int)mod.statType))
         {
-            stats[(int)mod.statType].RemoveModifier(mod);
+            RemoveStatModRuntime(mod);
         }
     }
 

@@ -88,7 +88,7 @@ namespace SpaceShip.FeatureManager
             }
 
             var selectConfig = configs.FirstOrDefault(x =>
-                ReferenceEquals(x.alignment, eventType.damageInfo.target.alignment.GetInterface()) &&
+                ReferenceEquals(x.alignment, eventType.damageInfo.target.alignmentProvider) &&
                 x.IsShowDmg(eventType.damageInfo));
 
             if (selectConfig == null && configs.Count > 0)
