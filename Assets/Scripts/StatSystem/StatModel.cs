@@ -57,6 +57,7 @@ public enum StatType
     dropRateMissile = 182,
     dropRateEquip = 183,
     dropRateMaterial = 184,
+    all = 9999,
 }
 
 public enum ActionCanSub

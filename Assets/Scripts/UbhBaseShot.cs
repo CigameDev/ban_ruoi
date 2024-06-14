@@ -170,6 +170,7 @@ public abstract class UbhBaseShot : UbhMonoBehaviour, IDamager, IChangeBulletNum
     {
         _Shooting = false;
         OnEndLife?.Invoke();
+        SetOwner(null);
         // RemoveAutoShotTarget();
     }
 
@@ -398,12 +399,33 @@ public abstract class UbhBaseShot : UbhMonoBehaviour, IDamager, IChangeBulletNum
         }
         else
         {
-            _owner = characterStatComponent;
-            if (bulletSpeedDependStat != StatType.none)
+            if (_owner != null)
             {
-                Init();
-                _BulletSpeed = _originBulletSpeed - _originBulletSpeed * _owner.GetStatValue(bulletSpeedDependStat);
+                _owner.OnStatChanged -= OnStatChanged;
             }
+            _owner = characterStatComponent;
+            if (_owner != null)
+            {
+                CalculateBulletSpeed();
+                _owner.OnStatChanged += OnStatChanged;
+            }
+        }
+    }
+
+    private void CalculateBulletSpeed()
+    {
+        if (bulletSpeedDependStat != StatType.none)
+        {
+            Init();
+            _BulletSpeed = _originBulletSpeed  * (1f + _owner.GetStatValue(bulletSpeedDependStat));
+        }
+    }
+
+    private void OnStatChanged(StatType statType)
+    {
+        if (statType == bulletSpeedDependStat)
+        {
+            CalculateBulletSpeed();
         }
     }
 

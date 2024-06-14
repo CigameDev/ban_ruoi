@@ -185,7 +185,7 @@ public class DamageCollider : MonoBehaviour, IBulletTarget, IArea
             return;
         }
 
-        charStats = GetComponent<CharacterStatComponent>();
+        charStats = gameObject.GetCompStats();
     }
 
     protected void LoadDamageEffect()
