@@ -100,7 +100,7 @@ public static class DamageCalculator
         }
         
         float penetrationPercent = casterCharComp.GetStatValue(StatType.penetration);  // For penetrations
-
+        //Debug.Log($"penetrationPercent {penetrationPercent} casterCharComp {casterCharComp.gameObject.name}");
         var finalBaseTypeRES = resistancePercent - penetrationPercent;
         if (finalBaseTypeRES <= 0) return damage;
         //if (finalBaseTypeRES < 0) finalBaseTypeRES = 0;
