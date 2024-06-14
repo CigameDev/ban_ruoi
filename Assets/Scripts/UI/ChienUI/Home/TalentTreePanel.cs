@@ -88,6 +88,7 @@ public class TalentTreePanel : MonoBehaviour, IPointerClickHandler
             _item.costPoint = talentsSO.allTalents[i].costPoint;
             _item.nameSkill = talentsSO.allTalents[i].talentItem.Name;
             _item.des = talentsSO.allTalents[i].talentItem.Description;
+            _item.nameCodeI2 = talentsSO.allTalents[i].talentItem.ID;
             _item.iconSprite = talentsSO.allTalents[i].talentItem.GetIcon(0);
 
             bool isShowBranchLearned = false;

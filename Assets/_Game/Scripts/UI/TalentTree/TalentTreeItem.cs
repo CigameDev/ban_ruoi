@@ -21,6 +21,7 @@ namespace SpaceShip.UI
 		private TalentTreePanel talentTreePanel;
         private bool show = true;
         public TalentStatus talentStatus { get; set; }
+        public string nameCodeI2 { get; set; }
         
 
         public bool isSpecial { get; set; }

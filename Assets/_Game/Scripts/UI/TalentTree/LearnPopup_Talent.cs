@@ -19,11 +19,24 @@ namespace SpaceShip.UI
             talentTreeItem = GetComponentInParent<TalentTreeItem>();
 
         }
+        private void OnEnable()
+        {
+            skillName.text = I2.Loc.LocalizationManager.GetTranslation("TalentName/"+talentTreeItem.nameCodeI2);
+            if (talentTreeItem.isSpecial)
+            {
+                des.text = I2.Loc.LocalizationManager.GetTranslation("SpecialTalent/" + talentTreeItem.nameCodeI2) + " " + talentTreeItem.amount + "%";
+            }
+            else
+            {
+                des.text = I2.Loc.LocalizationManager.GetTranslation("NormalTalent/" + talentTreeItem.nameCodeI2) + "+ " + talentTreeItem.amount;
+            }
+
+        }
         private void Start()
         {
-            skillName.text = talentTreeItem.nameSkill;
+            //skillName.text = talentTreeItem.nameSkill;
 
-            des.text = $"{talentTreeItem.des}+ {talentTreeItem.amount}";
+            //des.text = $"{talentTreeItem.des}+ {talentTreeItem.amount}";
         }
     }
 	

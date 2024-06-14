@@ -29,14 +29,19 @@ namespace SpaceShip.UI
         }
         private void OnEnable()
         {
+            skillName.text = I2.Loc.LocalizationManager.GetTranslation("TalentName/" + talentTreeItem.nameCodeI2);
 
             if (talentTreeItem.isSpecial)
             {
                 point.text = $"{DataManager.Instance.currency.evolutionPointNumber}/{talentTreeItem.costPoint}";
+                des.text = I2.Loc.LocalizationManager.GetTranslation("SpecialTalent/" + talentTreeItem.nameCodeI2) + " " + talentTreeItem.amount + "%";
+
             }
             else
             {
                 point.text = $"{DataManager.Instance.currency.skillPointNumber}/{talentTreeItem.costPoint}";
+                des.text = I2.Loc.LocalizationManager.GetTranslation("NormalTalent/" + talentTreeItem.nameCodeI2) + " + " + talentTreeItem.amount;
+
             }
 
             if (EnoughPoint())
@@ -65,9 +70,9 @@ namespace SpaceShip.UI
         private void Start()
         {
             learnButton.onClick.AddListener(OnClickLearnButton);
-            skillName.text = talentTreeItem.nameSkill;
+            //skillName.text = talentTreeItem.nameSkill;
 
-            des.text = $"{talentTreeItem.des}+ {talentTreeItem.amount}";
+            //des.text = $"{talentTreeItem.des}+ {talentTreeItem.amount}";
 
         }
 
