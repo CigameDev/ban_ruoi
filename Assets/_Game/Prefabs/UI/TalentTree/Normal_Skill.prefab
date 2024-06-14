@@ -185,7 +185,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8407518955641981547}
-  m_RootOrder: 0
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
@@ -248,7 +248,7 @@ MonoBehaviour:
   _foldoutEvents: 0
   _duration: 1
   timeMode: 1
-  wrapMode: 1
+  wrapMode: 2
   arrivedAction: 0
   sampleOnAwake: 0
   runOnEnable: 1
@@ -260,7 +260,6 @@ MonoBehaviour:
       m_Calls: []
   _animations:
   - rid: 5516518415705833472
-  - rid: 5516518415705833473
   references:
     version: 2
     RefIds:
@@ -269,37 +268,9 @@ MonoBehaviour:
       data:
         enabled: 1
         _minNormalizedTime: 0
-        _maxNormalizedTime: 0.5
+        _maxNormalizedTime: 1
         _holdBeforeStart: 1
         _holdAfterEnd: 0
-        _interpolator:
-          type: 5
-          strength: 0.5
-          customCurve:
-            serializedVersion: 2
-            m_Curve: []
-            m_PreInfinity: 2
-            m_PostInfinity: 2
-            m_RotationOrder: 4
-        _foldout: 1
-        _comment: 
-        runtimeFrom: 0
-        from: {x: 1, y: 1, z: 1}
-        to: {x: 1.2, y: 1.2, z: 1}
-        relative: 0
-        target: {fileID: 2743669201485123681}
-        toggle:
-          x: 1
-          y: 1
-          z: 0
-    - rid: 5516518415705833473
-      type: {class: TweenTransformScale, ns: UnityExtensions.Tween, asm: Assembly-CSharp}
-      data:
-        enabled: 1
-        _minNormalizedTime: 0.5
-        _maxNormalizedTime: 1
-        _holdBeforeStart: 0
-        _holdAfterEnd: 1
         _interpolator:
           type: 1
           strength: 0.5
@@ -312,10 +283,10 @@ MonoBehaviour:
         _foldout: 1
         _comment: 
         runtimeFrom: 0
-        from: {x: 1.2, y: 1.2, z: 1}
-        to: {x: 1, y: 1, z: 1}
+        from: {x: 1, y: 1, z: 1}
+        to: {x: 1.1, y: 1.1, z: 1}
         relative: 0
-        target: {fileID: 0}
+        target: {fileID: 2743669201485123681}
         toggle:
           x: 1
           y: 1
@@ -469,6 +440,8 @@ MonoBehaviour:
   leaf_Learned: {fileID: 8348690501856692427}
   lock_Object: {fileID: 7670948962242511152}
   process_Object: {fileID: 8470489272912973293}
+  boderUnlocked: {fileID: 6285865206911985630}
+  leaf_Flicker: {fileID: 8201967765367402542}
   unlockedPopup: {fileID: 7531403641777766431}
   lockedPopup: {fileID: 6540017004905501799}
   learnedPopup: {fileID: 1456989753823619227}
@@ -539,6 +512,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 5223561522762982021}
   - {fileID: 2743669201485123681}
   - {fileID: 3736745778992668269}
   m_Father: {fileID: 6284428285909801529}
@@ -587,6 +561,82 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!1 &6285865206911985630
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5223561522762982021}
+  - component: {fileID: 726400035454411120}
+  - component: {fileID: 7512110678996704475}
+  m_Layer: 5
+  m_Name: Border
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &5223561522762982021
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6285865206911985630}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8407518955641981547}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0.4000001}
+  m_SizeDelta: {x: 208, y: 208}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &726400035454411120
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6285865206911985630}
+  m_CullTransparentMesh: 1
+--- !u!114 &7512110678996704475
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6285865206911985630}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 84ac2bb321b5d9145a490905662d8974, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 1
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &7670948962242511152
 GameObject:
   m_ObjectHideFlags: 0
@@ -618,7 +668,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8407518955641981547}
-  m_RootOrder: 1
+  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
@@ -750,6 +800,7 @@ GameObject:
   - component: {fileID: 7553874354268482075}
   - component: {fileID: 1500254257597208376}
   - component: {fileID: 4523532435763789561}
+  - component: {fileID: 9122664541181112430}
   m_Layer: 5
   m_Name: Leaf_Flicker
   m_TagString: Untagged
@@ -815,6 +866,94 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &9122664541181112430
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8201967765367402542}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0fdc95d9dfe9cf54398eecb6868b0335, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _updateMode: 0
+  _id: 
+  _foldoutControl: 1
+  _foldoutEvents: 0
+  _duration: 1
+  timeMode: 1
+  wrapMode: 2
+  arrivedAction: 0
+  sampleOnAwake: 0
+  runOnEnable: 1
+  _onForwardArrived:
+    m_PersistentCalls:
+      m_Calls: []
+  _onBackArrived:
+    m_PersistentCalls:
+      m_Calls: []
+  _animations:
+  - rid: 5516518436138123285
+  - rid: 5516518436138123286
+  references:
+    version: 2
+    RefIds:
+    - rid: 5516518436138123285
+      type: {class: TweenTransformScale, ns: UnityExtensions.Tween, asm: Assembly-CSharp}
+      data:
+        enabled: 1
+        _minNormalizedTime: 0
+        _maxNormalizedTime: 1
+        _holdBeforeStart: 1
+        _holdAfterEnd: 1
+        _interpolator:
+          type: 1
+          strength: 0.5
+          customCurve:
+            serializedVersion: 2
+            m_Curve: []
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+        _foldout: 1
+        _comment: 
+        runtimeFrom: 0
+        from: {x: 1, y: 1, z: 1}
+        to: {x: 1.03, y: 1.03, z: 1}
+        relative: 0
+        target: {fileID: 7553874354268482075}
+        toggle:
+          x: 1
+          y: 1
+          z: 0
+    - rid: 5516518436138123286
+      type: {class: TweenMaterialFloat, ns: UnityExtensions.Tween, asm: Assembly-CSharp}
+      data:
+        enabled: 0
+        _minNormalizedTime: 0
+        _maxNormalizedTime: 1
+        _holdBeforeStart: 1
+        _holdAfterEnd: 1
+        _interpolator:
+          type: 0
+          strength: 0
+          customCurve:
+            serializedVersion: 2
+            m_Curve: []
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+        _foldout: 1
+        _comment: 
+        runtimeFrom: 0
+        from: 0
+        to: 0
+        relative: 0
+        target: {fileID: 4523532435763789561}
+        _fieldName: 
+        _isCloneMat: 0
 --- !u!1 &8348690501856692427
 GameObject:
   m_ObjectHideFlags: 0

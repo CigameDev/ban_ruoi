@@ -185,7 +185,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8407518955641981547}
-  m_RootOrder: 0
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
@@ -248,7 +248,7 @@ MonoBehaviour:
   _foldoutEvents: 0
   _duration: 1
   timeMode: 1
-  wrapMode: 1
+  wrapMode: 2
   arrivedAction: 0
   sampleOnAwake: 0
   runOnEnable: 1
@@ -260,7 +260,6 @@ MonoBehaviour:
       m_Calls: []
   _animations:
   - rid: 5516518415705833472
-  - rid: 5516518415705833473
   references:
     version: 2
     RefIds:
@@ -269,7 +268,7 @@ MonoBehaviour:
       data:
         enabled: 1
         _minNormalizedTime: 0
-        _maxNormalizedTime: 0.5
+        _maxNormalizedTime: 1
         _holdBeforeStart: 1
         _holdAfterEnd: 0
         _interpolator:
@@ -292,34 +291,82 @@ MonoBehaviour:
           x: 1
           y: 1
           z: 0
-    - rid: 5516518415705833473
-      type: {class: TweenTransformScale, ns: UnityExtensions.Tween, asm: Assembly-CSharp}
-      data:
-        enabled: 1
-        _minNormalizedTime: 0.5
-        _maxNormalizedTime: 1
-        _holdBeforeStart: 0
-        _holdAfterEnd: 1
-        _interpolator:
-          type: 1
-          strength: 0.5
-          customCurve:
-            serializedVersion: 2
-            m_Curve: []
-            m_PreInfinity: 2
-            m_PostInfinity: 2
-            m_RotationOrder: 4
-        _foldout: 1
-        _comment: 
-        runtimeFrom: 0
-        from: {x: 1.1, y: 1.1, z: 1}
-        to: {x: 1, y: 1, z: 1}
-        relative: 0
-        target: {fileID: 2743669201485123681}
-        toggle:
-          x: 1
-          y: 1
-          z: 0
+--- !u!1 &3767571883815943476
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 792310969608967330}
+  - component: {fileID: 8885816076752990311}
+  - component: {fileID: 8540751645646276392}
+  m_Layer: 5
+  m_Name: Boder
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &792310969608967330
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3767571883815943476}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8407518955641981547}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 240, y: 282}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &8885816076752990311
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3767571883815943476}
+  m_CullTransparentMesh: 1
+--- !u!114 &8540751645646276392
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3767571883815943476}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: d53af46d64609b74882fdcc6bda6a08a, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 1
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &3920447962176391458
 GameObject:
   m_ObjectHideFlags: 0
@@ -469,6 +516,8 @@ MonoBehaviour:
   leaf_Learned: {fileID: 8348690501856692427}
   lock_Object: {fileID: 5650159569221319400}
   process_Object: {fileID: 0}
+  boderUnlocked: {fileID: 3767571883815943476}
+  leaf_Flicker: {fileID: 8201967765367402542}
   unlockedPopup: {fileID: 6057651038366222422}
   lockedPopup: {fileID: 3362476155833578332}
   learnedPopup: {fileID: 8681455029034031987}
@@ -539,6 +588,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 792310969608967330}
   - {fileID: 2743669201485123681}
   - {fileID: 8196444759811232540}
   m_Father: {fileID: 6284428285909801529}
@@ -618,7 +668,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8407518955641981547}
-  m_RootOrder: 1
+  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
@@ -833,10 +883,10 @@ MonoBehaviour:
   _id: 
   _foldoutControl: 1
   _foldoutEvents: 0
-  _duration: 0.5
+  _duration: 1
   timeMode: 1
-  wrapMode: 0
-  arrivedAction: 3
+  wrapMode: 2
+  arrivedAction: 0
   sampleOnAwake: 0
   runOnEnable: 1
   _onForwardArrived:
@@ -872,7 +922,7 @@ MonoBehaviour:
         _comment: 
         runtimeFrom: 0
         from: {x: 1, y: 1, z: 1}
-        to: {x: 1.1, y: 1.1, z: 1}
+        to: {x: 1.03, y: 1.03, z: 1}
         relative: 0
         target: {fileID: 7553874354268482075}
         toggle:
@@ -882,7 +932,7 @@ MonoBehaviour:
     - rid: 5516518436138123286
       type: {class: TweenMaterialFloat, ns: UnityExtensions.Tween, asm: Assembly-CSharp}
       data:
-        enabled: 1
+        enabled: 0
         _minNormalizedTime: 0
         _maxNormalizedTime: 1
         _holdBeforeStart: 1
