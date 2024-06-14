@@ -1,9 +1,10 @@
+using EazyEngine.UI;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-public class MotherShipPanel : PopupBase
+public class MotherShipPanel : UIElement
 {
     [SerializeField] List<MotherShipItem> motherShipItems;
 
@@ -24,13 +25,12 @@ public class MotherShipPanel : PopupBase
 
     public void Show()
     {
-        Open();
+        show();
         GetAbilities();
     }
     public void Hide()
     {
-        //gameObject.SetActive(false);
-        Close();
+        close();
     }
 
     private void GetAbilities()

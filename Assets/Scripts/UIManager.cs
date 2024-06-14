@@ -319,7 +319,7 @@ public class UIManager : MonoBehaviour
 	public void ShowWaveCount(int waveCurrent,int totalWave)
 	{
 		if (hideHUD) return;
-		waveCount.ShowPopup();
+		waveCount.show();
 		waveCount.SetWaveText(waveCurrent,totalWave);
 	}	
 
