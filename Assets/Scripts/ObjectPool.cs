@@ -422,7 +422,6 @@ public sealed class ObjectPool : MonoBehaviour
 
             gameObject = UnityEngine.Object.Instantiate(prefab, position, rotation, parent);
             instance.spawnedObjects.Add(gameObject, prefab);
-            gameObject.GetOrAddComponent<PoolObjectState>();
             return gameObject;
         }
 
