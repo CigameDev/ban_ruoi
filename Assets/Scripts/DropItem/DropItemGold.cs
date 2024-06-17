@@ -14,6 +14,7 @@ public class DropItemGold : MonoBehaviour, IDropItemBehaviour
         {
             coinValue = dropItem.dropItemConfig.basisAmount
         });
+        VfxManager.instance.SpawnCoinReceiveVfx(PlaneController.Instance.transform);
         SoundManager.FastPlaySound(AudioConstant.GOLDCOLLECT_SFX);
     }
 }
