@@ -15,6 +15,7 @@ public class CharacterStatComponent : MonoBehaviour
         unitType = type;
     }
 
+    [InlineEditor]
     public StatSO statSettings;
 
     public Dictionary<int, CharacterStat> stats = new();

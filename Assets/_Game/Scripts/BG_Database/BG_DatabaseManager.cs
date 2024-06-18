@@ -590,6 +590,11 @@ public partial class Bgdb_EntityStats : BGEntity
 		get => _Bgdb_isSync[Index];
 		set => _Bgdb_isSync[Index] = value;
 	}
+	public System.String Bgdb_note
+	{
+		get => _Bgdb_note[Index];
+		set => _Bgdb_note[Index] = value;
+	}
 	private static BansheeGz.BGDatabase.BGFieldEntityName _ufle12jhs77_Bgdb_name;
 	public static BansheeGz.BGDatabase.BGFieldEntityName _Bgdb_name => _ufle12jhs77_Bgdb_name ?? (_ufle12jhs77_Bgdb_name = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldEntityName>(MetaDefault, new BGId(5564851449126998337UL, 11596923508014075576UL), () => _ufle12jhs77_Bgdb_name = null));
 	private static BansheeGz.BGDatabase.BGFieldString _ufle12jhs77_Bgdb_so_id;
@@ -602,6 +607,8 @@ public partial class Bgdb_EntityStats : BGEntity
 	public static BansheeGz.BGDatabase.BGFieldString _Bgdb_stats_custom => _ufle12jhs77_Bgdb_stats_custom ?? (_ufle12jhs77_Bgdb_stats_custom = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldString>(MetaDefault, new BGId(4866149644557600170UL, 11056632841578222778UL), () => _ufle12jhs77_Bgdb_stats_custom = null));
 	private static BansheeGz.BGDatabase.BGFieldBool _ufle12jhs77_Bgdb_isSync;
 	public static BansheeGz.BGDatabase.BGFieldBool _Bgdb_isSync => _ufle12jhs77_Bgdb_isSync ?? (_ufle12jhs77_Bgdb_isSync = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldBool>(MetaDefault, new BGId(5260940814753610872UL, 16356950671794066366UL), () => _ufle12jhs77_Bgdb_isSync = null));
+	private static BansheeGz.BGDatabase.BGFieldString _ufle12jhs77_Bgdb_note;
+	public static BansheeGz.BGDatabase.BGFieldString _Bgdb_note => _ufle12jhs77_Bgdb_note ?? (_ufle12jhs77_Bgdb_note = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldString>(MetaDefault, new BGId(5563950267804934914UL, 8961652481354575238UL), () => _ufle12jhs77_Bgdb_note = null));
 	private static readonly Bgdb_AbilityUpgrade.Factory _factory0_PFS = new Bgdb_AbilityUpgrade.Factory();
 	private static readonly Bgdb_DB_WaveExp.Factory _factory1_PFS = new Bgdb_DB_WaveExp.Factory();
 	private static readonly Bgdb_LuckyWheelReward.Factory _factory2_PFS = new Bgdb_LuckyWheelReward.Factory();

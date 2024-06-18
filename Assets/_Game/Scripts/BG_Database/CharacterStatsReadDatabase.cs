@@ -1,7 +1,10 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
+using System.Text;
+using BansheeGz.BGDatabase;
 using Sirenix.OdinInspector;
 using SpaceShip.Core;
 using UnityEditor;
@@ -140,6 +143,124 @@ namespace SpaceShip.BG_Database
 			if (string.IsNullOrWhiteSpace(s)) return string.Empty;
 			return s.Split(';')[0];
 		}
+		
+		
+		#region insert to database
+
+		public string folderSearch;
+		[Button]
+		private void FindAllStatsSoToList()
+		{
+			string searchFolder = string.IsNullOrWhiteSpace(folderSearch) ? "Asset" : folderSearch;
+			Dirs(searchFolder,statSos);
+		}
+		public List<StatSO> statSos;
+		private static void Dirs(string path, List<StatSO> result)
+		{
+			var info = new DirectoryInfo(path);
+			var fileInfo = info.GetFiles();
+			foreach (var file in fileInfo)
+			{
+				if (file.Extension == ".asset")
+				{
+					string assetPath = file.FullName.Replace("\\","/");
+					assetPath = assetPath.Replace(Application.dataPath, "Assets");
+					var asset = AssetDatabase.LoadAssetAtPath<StatSO>(assetPath);
+					if (asset != null)
+					{
+						result.Add(asset);
+					}
+				}
+			}
+       
+			var dirInfo = info.GetDirectories();
+			foreach (var subDir in dirInfo)
+			{
+				Dirs(subDir.FullName,result);
+			}
+		}
+		[Button]
+		private void UpdateToDatabase()
+		{
+			Dictionary<string, Bgdb_EntityStats> dictDataStats = new Dictionary<string, Bgdb_EntityStats>();
+			var data = Bgdb_EntityStats.FindEntities(x => true);
+			foreach (var d in data)
+			{
+				dictDataStats.Add(d.Bgdb_so_id,d);
+			}
+
+			foreach (var so in statSos)
+			{
+				Bgdb_EntityStats entityEdit = null;
+				if (dictDataStats.ContainsKey(so.name))
+				{
+					entityEdit = dictDataStats[so.name];
+				}
+				else
+				{
+					entityEdit = Bgdb_EntityStats.NewEntity();
+				}
+
+				entityEdit.Bgdb_so_id = so.name;
+				
+				//stats modified
+				entityEdit.Bgdb_stats_modified = string.Empty;
+				if (so.statModifiers != null)
+				{
+					StringBuilder stringBuilder = new StringBuilder();
+					foreach (var mod in so.statModifiers)
+					{
+						if (stringBuilder.Length != 0)
+						{
+							stringBuilder.Append("|");
+						}
+
+						stringBuilder.Append(BuildStringConfigMod(mod));
+					}
+
+					entityEdit.Bgdb_stats_modified = stringBuilder.ToString();
+				}
+				
+				//custom stats
+				entityEdit.Bgdb_stats_custom = string.Empty;
+				if (so.optionValues != null)
+				{
+					StringBuilder stringBuilder = new StringBuilder();
+					foreach (var mod in so.optionValues)
+					{
+						if (stringBuilder.Length != 0)
+						{
+							stringBuilder.Append("|");
+						}
+
+						stringBuilder.Append($"{mod.Key};{mod.Value}");
+					}
+
+					entityEdit.Bgdb_stats_custom = stringBuilder.ToString();
+				}
+			}
+			
+			
+		}
+
+		private string BuildStringConfigMod(StatModifier mod)
+		{
+			return $"{mod.statType.ToString()};{mod.Value};{mod.priority};{GetModTypeString(mod.Type)}";
+		}
+
+		private string GetModTypeString(StatModType modType)
+		{
+			switch (modType)
+			{
+				case StatModType.PercentMult: return "perMulti";
+				case StatModType.PercentAdd: return "perAdd";
+				case StatModType.Flat: return "flat";
+				case StatModType.Fixed: return "fixed";
+				default: return string.Empty;
+			}
+		}
+
+		#endregion
 
 	}
 	
