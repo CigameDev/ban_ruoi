@@ -44,6 +44,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6da43522623d4704e979466dc7650b65, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  Target: {fileID: 0}
   Feedbacks: []
   InitializationMode: 1
   SafeMode: 3
@@ -266,6 +267,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6da43522623d4704e979466dc7650b65, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  Target: {fileID: 0}
   Feedbacks: []
   InitializationMode: 1
   SafeMode: 3
@@ -657,6 +659,7 @@ MonoBehaviour:
   owner: {fileID: 0}
   bulletLife: 1
   noLife: 1
+  noRecycleLifeZero: 0
   stateMachine: {fileID: 0}
   isDamageOverTime: 1
   dotDamageDelay: 0.2
@@ -693,15 +696,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2180f98c0e1a8ef448aa01225a6ee9e1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  unitType: 0
   statSettings: {fileID: 0}
-  raiseEndLife: 0
-  id: 
-  alignment:
-    unityObjectReference: {fileID: 0}
   statModifiers:
   - statType: 10
     Value: 0.2
     Type: 300
+    priority: 0
+  raiseEndLife: 0
+  id: 
+  alignment:
+    unityObjectReference: {fileID: 0}
+  customHandleStat: []
+  parentCharacterStatComponent: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
 --- !u!114 &4108387645495455014
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -824,6 +834,7 @@ MonoBehaviour:
   owner: {fileID: 0}
   bulletLife: 1
   noLife: 0
+  noRecycleLifeZero: 0
   stateMachine: {fileID: 0}
   isDamageOverTime: 0
   dotDamageDelay: 0.5
@@ -909,6 +920,7 @@ MonoBehaviour:
   owner: {fileID: 0}
   bulletLife: 1
   noLife: 1
+  noRecycleLifeZero: 0
   stateMachine: {fileID: 7514859603349435305}
   isDamageOverTime: 1
   dotDamageDelay: 0.125
@@ -960,6 +972,7 @@ MonoBehaviour:
   fbArrived: {fileID: 4074031956474952626}
   fbOnDeath: {fileID: 0}
   fbOnAttack: {fileID: 0}
+  fbOnLifeBelowZero: {fileID: 0}
 --- !u!50 &3994162017993339165
 Rigidbody2D:
   serializedVersion: 4
@@ -1036,15 +1049,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2180f98c0e1a8ef448aa01225a6ee9e1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  statSettings: {fileID: 0}
+  unitType: 0
+  statSettings: {fileID: 11400000, guid: 40a2ff11bcd8a244eb8c6636f8c6a73c, type: 2}
+  statModifiers: []
   raiseEndLife: 0
   id: 
   alignment:
     unityObjectReference: {fileID: 0}
-  statModifiers:
-  - statType: 10
-    Value: 2
-    Type: 300
+  customHandleStat: []
+  parentCharacterStatComponent: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &7994603877948553695
 GameObject:
   m_ObjectHideFlags: 0
@@ -1316,6 +1332,7 @@ MonoBehaviour:
   owner: {fileID: 0}
   bulletLife: 1
   noLife: 0
+  noRecycleLifeZero: 0
   stateMachine: {fileID: 0}
   isDamageOverTime: 0
   dotDamageDelay: 0.5

@@ -20,7 +20,7 @@ public class Electric : MonoBehaviour
 		if (collision.tag.Equals("PlayerBullet"))
 		{
 			explosionBulletPlayer.Spawn(objectPool, collision.transform.position);
-			UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(collision.gameObject);
+			UbhObjectPool.ReleaseGameObjectProxy(collision.gameObject);
 		}
 	}
 }

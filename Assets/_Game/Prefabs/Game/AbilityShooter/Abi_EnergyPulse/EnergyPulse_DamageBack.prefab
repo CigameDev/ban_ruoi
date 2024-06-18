@@ -139,6 +139,7 @@ MonoBehaviour:
   owner: {fileID: 0}
   bulletLife: 1
   noLife: 0
+  noRecycleLifeZero: 0
   stateMachine: {fileID: 0}
   isDamageOverTime: 0
   dotDamageDelay: 0.5
@@ -149,6 +150,7 @@ MonoBehaviour:
   frameDamageWhenEnable: 1
   recycleFrameDamageDone: 0
   damageOnExit: 0
+  nonDamageImpact: 0
   colliderDamage: {fileID: 0}
   cannotBeDestroy: 1
   damageCtrl:
@@ -195,15 +197,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2180f98c0e1a8ef448aa01225a6ee9e1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  statSettings: {fileID: 0}
+  unitType: 0
+  statSettings: {fileID: 11400000, guid: 53fa18a6c836ac144947d45443d2eb78, type: 2}
+  statModifiers: []
   raiseEndLife: 0
   id: 
   alignment:
     unityObjectReference: {fileID: 0}
-  statModifiers:
-  - statType: 10
-    Value: 0.5
-    Type: 300
+  customHandleStat: []
+  parentCharacterStatComponent: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &1787911502509106324
 GameObject:
   m_ObjectHideFlags: 0
@@ -275,6 +280,7 @@ MonoBehaviour:
   owner: {fileID: 0}
   bulletLife: 1
   noLife: 1
+  noRecycleLifeZero: 0
   stateMachine: {fileID: 0}
   isDamageOverTime: 0
   dotDamageDelay: 0.5
@@ -285,6 +291,7 @@ MonoBehaviour:
   frameDamageWhenEnable: 1
   recycleFrameDamageDone: 0
   damageOnExit: 1
+  nonDamageImpact: 0
   colliderDamage: {fileID: 2220849902411514027}
   cannotBeDestroy: 0
   damageCtrl:

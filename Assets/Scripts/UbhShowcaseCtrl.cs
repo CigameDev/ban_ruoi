@@ -41,7 +41,7 @@ public class UbhShowcaseCtrl : MonoBehaviour
 		}
 		for (int j = 0; j < list.Count; j++)
 		{
-			UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(list[j]);
+			UbhObjectPool.ReleaseGameObjectProxy(list[j]);
 		}
 		if (_GoShotCtrlList != null)
 		{

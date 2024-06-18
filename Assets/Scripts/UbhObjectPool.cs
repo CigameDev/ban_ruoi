@@ -12,6 +12,7 @@ public class UbhObjectPool : UbhSingletonMonoBehavior<UbhObjectPool>
 
 	protected override void Awake()
 	{
+		_isExists = true;
 		base.Awake();
 	}
 
@@ -54,6 +55,11 @@ public class UbhObjectPool : UbhSingletonMonoBehavior<UbhObjectPool>
 		return gameObject;
 	}
 
+	public static void ReleaseGameObjectProxy(GameObject go, bool destroy = false)
+	{
+		if(!_isExists) return;
+		Instance.ReleaseGameObject(go,destroy);
+	}
 	public void ReleaseGameObject(GameObject go, bool destroy = false)
 	{
 		if (destroy)
@@ -113,8 +119,16 @@ public class UbhObjectPool : UbhSingletonMonoBehavior<UbhObjectPool>
 		ObjectPool.ReleaseAll();
     }
 
+
+	private static bool _isExists;
+	private void OnDestroy()
+	{
+		_isExists = false;
+	}
+
 	public void TryReparent(GameObject go)
 	{
+		if(!_isExists) return;
 		if (go.transform.parent != transform && GameServiceManager.Instance.isPlaying)
 		{
 			var instance = go.name;
@@ -122,7 +136,7 @@ public class UbhObjectPool : UbhSingletonMonoBehavior<UbhObjectPool>
 			{
 				try
 				{
-					if (go != null && !go.gameObject.activeSelf) //only reparent if not active
+					if (go != null && !go.gameObject.activeSelf && _isExists) //only reparent if not active
 					{
 						go.transform.SetParent(transform);
 					}

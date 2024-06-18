@@ -60,7 +60,7 @@ public class EdgeController : MonoBehaviour
 
 	private void HitCheck(Transform colTrans)
 	{
-		UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(colTrans.gameObject);
+		UbhObjectPool.ReleaseGameObjectProxy(colTrans.gameObject);
 	}
 
 	private IEnumerator DestroyAfter(Transform colTrans)

@@ -52,7 +52,7 @@ public class UbhEnemy : UbhMonoBehaviour
 		if (c.name.Contains("PlayerBullet"))
 		{
 			UbhSimpleBullet component = c.transform.parent.GetComponent<UbhSimpleBullet>();
-			UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(c.transform.parent.gameObject);
+			UbhObjectPool.ReleaseGameObjectProxy(c.transform.parent.gameObject);
 			_Hp -= component._Power;
 			if (_Hp <= 0)
 			{

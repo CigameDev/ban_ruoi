@@ -168,7 +168,7 @@ public class UbhPlayer : UbhMonoBehaviour
 		string name = colTrans.name;
 		if (name.Contains("EnemyBullet"))
 		{
-			UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(colTrans.parent.gameObject);
+			UbhObjectPool.ReleaseGameObjectProxy(colTrans.parent.gameObject);
 		}
 		if (name.Contains("Enemy"))
 		{

@@ -60,6 +60,11 @@ public class DropItems_Rate_Level_SO : BaseListGameData<DropItemRateByLevel>
 
     public List<DropItemRateByLevel> GetFinalRate()
     {
+        if(listItemRateClone == null)
+        {
+            listItemRateClone = (List<DropItemRateByLevel>)SerializationUtility.CreateCopy(listItemRateByLevel);
+        }
+        
         return listItemRateClone;
     }
 

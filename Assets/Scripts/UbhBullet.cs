@@ -1011,7 +1011,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
     private IEnumerator DelayRecycle(float time)
     {
         yield return new WaitForSeconds(time);
-        UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(gameObject);
+        UbhObjectPool.ReleaseGameObjectProxy(gameObject);
     }
 
     public void Recycle()
@@ -1039,7 +1039,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
             return;
         }
 
-        UbhSingletonMonoBehavior<UbhObjectPool>.Instance.ReleaseGameObject(mainRecycle);
+        UbhObjectPool.ReleaseGameObjectProxy(mainRecycle);
     }
 
 
