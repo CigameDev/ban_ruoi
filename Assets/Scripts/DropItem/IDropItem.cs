@@ -88,7 +88,7 @@ public class DropItemByWave: DropItemCondition<DropItemByWave>
 
             if(dropCounter.GetCounter() == target)
             {
-                curIndex++;
+                curIndex += 1;
                 dropCounter.ResetCounter();
                 return true;
             }
