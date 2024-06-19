@@ -85,8 +85,6 @@ namespace SpaceShip.BG_Database
                 var final = soUpgradeFinal.upgradeControllers;
                 ClearBeforeLoad(final);
                 AddUpgrades(updateAbiInfo.Bgdb_final, final);
-
-
                 
             }
 
@@ -167,6 +165,25 @@ namespace SpaceShip.BG_Database
                 Debug.LogError($"Not Found template for upgrade with key {keyUpgrade}");
             }
         }
+
+        public AbilityShooterConfig abilityShooterConfig;
+
+        [Button]
+        private void LoadDatabaseAbilityTarget()
+        {
+            if (abilityShooterConfig == null)
+            {
+                EditorUtility.DisplayDialog("No Target Set", "Field [abilityUpgradeConfig] is empty", "OK");
+                return;
+            }
+            LoadData(abilityShooterConfig);
+        }
+
+        #region load database ability passive
+        
+        
+
+        #endregion
     }
 
     [System.Serializable]

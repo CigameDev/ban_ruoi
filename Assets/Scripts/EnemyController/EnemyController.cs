@@ -10,6 +10,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Doozy.Runtime.UIManager.Components;
 using MoreMountains.Feedbacks;
 using MoreMountains.Tools;
 using SpaceShip.Core;
@@ -123,7 +124,23 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 	private Shooter shootCtrl;
 	private float power;
 
-	public EnemyData enemyData;
+	private EnemyData enemyData = new();
+
+	public EnemyData EnemyData
+	{
+		get
+		{
+			return  enemyData;
+		}
+		set
+		{
+			enemyData = value;
+			if (characterStats != null)
+			{
+				characterStats.SetUnitType(GetUnityType());
+			}
+		}
+	}
 
 	private StatModifier damageReduceModifier;
 	protected StatModifier damageModifier;
@@ -150,7 +167,6 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 		if(skeletonAnimation == null) skeletonAnimation = GetComponentInChildren<SkeletonAnimation>();
 
 		hpElite = GetComponentInChildren<HpElite>();
-
     }
 
     protected override void Start()
@@ -166,7 +182,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 
 	private void GetShakeTransform()
 	{
-        if (enemyData.enemyRank == EnemyRank.Normal || enemyData.enemyRank == EnemyRank.Elite || enemyData.enemyRank == EnemyRank.Champion)
+        if (EnemyData.enemyRank == EnemyRank.Normal || EnemyData.enemyRank == EnemyRank.Elite || EnemyData.enemyRank == EnemyRank.Champion)
         {
             ShakeTransform shakeTransform = GetComponentInChildren<ShakeTransform>();
             if (shakeTransform == null)
@@ -407,14 +423,14 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 
     private void OnChangeHealthBarEnemy(DamageCalculator.DamageResult damageResult)
     {
-		if (enemyData.enemyRank == EnemyRank.Normal) return;
+		if (EnemyData.enemyRank == EnemyRank.Normal) return;
 
-        if (enemyData.enemyRank == EnemyRank.MiniBoss || enemyData.enemyRank == EnemyRank.Boss)
+        if (EnemyData.enemyRank == EnemyRank.MiniBoss || EnemyData.enemyRank == EnemyRank.Boss)
         {
             MessageDispatcher.SendMessage(this, EventsMessages.CHANGE_PRE_HB_BOSS, (healthManager.configuration.currentHealth + damageResult.damageAmount) / healthManager.configuration.maxHealth, 0.1f);
             MessageDispatcher.SendMessage(this, EventsMessages.CHANGE_CUR_HB_BOSS, healthManager.configuration.currentHealth / healthManager.configuration.maxHealth, 0);
         }
-        else if (enemyData.enemyRank == EnemyRank.Elite || enemyData.enemyRank == EnemyRank.Champion)
+        else if (EnemyData.enemyRank == EnemyRank.Elite || EnemyData.enemyRank == EnemyRank.Champion)
         {
             if (hpElite != null)
             {
@@ -425,23 +441,23 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 
     private void ShakeEnemy()
 	{
-		if (!isShake || transformShake == null || enemyData.enemyRank == EnemyRank.MiniBoss || enemyData.enemyRank == EnemyRank.Boss ) return;
+		if (!isShake || transformShake == null || EnemyData.enemyRank == EnemyRank.MiniBoss || EnemyData.enemyRank == EnemyRank.Boss ) return;
 
         isShake = false;
 		float targetY = transformShake.localPosition.y;
 		float shakeDuration = 0.1f;
 
-        if (enemyData.enemyRank == EnemyRank.Normal)
+        if (EnemyData.enemyRank == EnemyRank.Normal)
         {
             targetY += GameConst.BACK_DISTANCE_ENEMY;
 			shakeDuration = GameConst.TIME_SHAKE_ENEMY;
         }
-        else if (enemyData.enemyRank == EnemyRank.Elite)
+        else if (EnemyData.enemyRank == EnemyRank.Elite)
         {
             targetY += GameConst.BACK_DISTANCE_ELITE;
             shakeDuration = GameConst.TIME_SHAKE_ELITE;
         }
-        else if (enemyData.enemyRank == EnemyRank.Champion)
+        else if (EnemyData.enemyRank == EnemyRank.Champion)
         {
             targetY += GameConst.BACK_DISTANCE_CHAMPION;
             shakeDuration = GameConst.TIME_SHAKE_CHAMPION;
@@ -669,7 +685,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
     protected void SpawnItem()
 	{
 		//Manager.Instance.gamePlayConfig.prefabItem.Spawn(null,transform.position);	
-		DropItemManager.Instance.SpawnItem(enemyData, transform.position);
+		DropItemManager.Instance.SpawnItem(EnemyData, transform.position);
 	}
 
 	public IEnumerator Move()
@@ -1445,13 +1461,13 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 
     private UnitType GetUnityType()
     {
-	    if (enemyData != null)
+	    if (EnemyData != null)
 	    {
-		    if (enemyData.enemyType == EnemyType.Trap)
+		    if (EnemyData.enemyType == EnemyType.Trap)
 		    {
 			    return UnitType.EnemyTrap;
 		    }
-		    switch (enemyData.enemyRank)
+		    switch (EnemyData.enemyRank)
 		    {
 			    default: return UnitType.EnemyNormal;
 			    case EnemyRank.Boss : return UnitType.EnemyBoss;

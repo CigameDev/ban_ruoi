@@ -122,7 +122,7 @@ public class GenTrapEnemy : MonoBehaviour
                 float maxHp = trapData.hp;
                 trapComp.UpdateHP(waveHpMul);
                 trapComp.UpdatePower(waveDamageMul);
-                trapComp.enemyData = trapData;
+                trapComp.EnemyData = trapData;
                 GenEnemy.Instance.AddToListEnemy(trapComp);
             }
             trapCount++;

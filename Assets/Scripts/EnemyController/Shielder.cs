@@ -2,7 +2,6 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using UnityEngine.Rendering.UI;
 
 public class Shielder : MonoBehaviour
 {
@@ -21,6 +20,7 @@ public class Shielder : MonoBehaviour
             lines = GetComponentsInChildren<Line>().ToList();
         }
     }
+    
     private void Start()
     {
         if(lines.Count < linkedEnemyCount)
@@ -63,7 +63,7 @@ public class Shielder : MonoBehaviour
             listEnemies[i].BuffStatModifier(damageReduceModifier);
 
             GameObject shield= VfxManager.instance.SpawnShield(tfEnemy, tfEnemy.position);
-            EnemyRank enemyRank = listEnemies[i].enemyData.enemyRank;
+            EnemyRank enemyRank = listEnemies[i].EnemyData.enemyRank;
             if(enemyRank == EnemyRank.Normal)
             {
                 shield.transform.localScale = Vector3.one * 0.25f;
