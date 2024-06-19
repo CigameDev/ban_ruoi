@@ -282,7 +282,7 @@ namespace SpaceShip.Core
     }
 
     [System.Serializable]
-    public class EffectHpRecover : EffectController<EffectHpRecover>
+    public class EffectHpRecover : EffectController<EffectHpRecover>,IConfigValueIncrease
     {
         public float startAmount = 5f;
         public float increaseAmount = 0.5f;
@@ -293,7 +293,6 @@ namespace SpaceShip.Core
         {
             base.InitEffect(receiveEffect, effectItem);
             _statsHolder = receiveEffect.GetComponent<CharacterStatComponent>();
-            level = 1;
 
             GameDatabase.Instance.gameStateVariable.AddListener(OnGameStateChanged);
         }
@@ -329,6 +328,26 @@ namespace SpaceShip.Core
             clone.increaseAmount = increaseAmount;
             return clone;
         }
+
+        public float StartValue
+        {
+            get => startAmount;
+            set => startAmount = value;
+        }
+        public float IncreaseValue
+        {
+            get => increaseAmount;
+            set => increaseAmount = value;
+        }
+        public bool IsCanConfig()
+        {
+            return true;
+        }
+
+        public void MarkSave()
+        {
+            
+        }
     }
 
     [System.Serializable]
@@ -354,6 +373,7 @@ namespace SpaceShip.Core
             {
                 hpManager.ChangeHp(hpManager.MaxHp * (percentMaxHp) / 100f);
             }
+
             base.ApplyEffectBehaviour(source, target);
         }
 
@@ -396,6 +416,7 @@ namespace SpaceShip.Core
             {
                 target.StartCoroutine(CorouRemoveBuff(duration, target, statsApply));
             }
+
             base.ApplyEffectBehaviour(source, target);
         }
 
@@ -418,6 +439,77 @@ namespace SpaceShip.Core
             clone.statModifier = statModifier.Select(x => x.Clone()).ToList();
             clone.duration = duration;
             return clone;
+        }
+    }
+
+    [System.Serializable]
+    public class EffectAddStatNumberStack : EffectController<EffectAddStatNumberStack>, IConfigValueIncrease
+    {
+        public StatModifier modTemplate;
+        public float startValue;
+        public float increaseValue;
+
+        private StatModifier _runtimeModified;
+        private int level;
+
+        public override void InitEffect(ReceiveEffect receiveEffect, EffectItem effectItem)
+        {
+            _runtimeModified = modTemplate.Clone();
+            base.InitEffect(receiveEffect, effectItem);
+        }
+
+        public override void OnDisabled()
+        {
+            base.OnDisabled();
+        }
+
+        public override void ApplyEffectBehaviour(CharacterStatComponent source, CharacterStatComponent target)
+        {
+            _runtimeModified.Value = startValue;
+            target.AddStatModified(_runtimeModified);
+            base.ApplyEffectBehaviour(source, target);
+        }
+
+
+        public override bool DoStack(EffectInstance effectInstance, CharacterStatComponent source,
+            CharacterStatComponent target)
+        {
+            level++;
+            target.RemoveStatModified(_runtimeModified);
+            _runtimeModified.Value = startValue + (level * increaseValue);
+            target.AddStatModified(_runtimeModified);
+            return true;
+        }
+
+        public override IEffectController Clone()
+        {
+            var clone = (EffectAddStatNumberStack)base.Clone();
+            clone.modTemplate = modTemplate.Clone();
+            clone.startValue = startValue;
+            clone.increaseValue = increaseValue;
+            return clone;
+        }
+
+        public float StartValue
+        {
+            get => startValue;
+            set => startValue = value;
+        }
+
+        public float IncreaseValue 
+        {
+            get => increaseValue;
+            set => increaseValue = value;
+        }
+
+        public bool IsCanConfig()
+        {
+            return true;
+        }
+
+        public void MarkSave()
+        {
+            
         }
     }
 
@@ -459,6 +551,7 @@ namespace SpaceShip.Core
     public class EffectAddExp : EffectController<EffectAddExp>
     {
         public float amountExp;
+
         public override void InitEffect(ReceiveEffect receiveEffect, EffectItem effectItem)
         {
             base.InitEffect(receiveEffect, effectItem);
@@ -472,9 +565,8 @@ namespace SpaceShip.Core
 
         public override void ApplyEffectBehaviour(CharacterStatComponent source, CharacterStatComponent target)
         {
-            
             MessageDispatcher.SendMessage(this, EventsMessages.SHOW_EXP_SLIDER, true, 0f);
-            
+
             MMEventManager.TriggerEvent(new AddExpEvent()
             {
                 amount = amountExp
@@ -496,4 +588,18 @@ namespace SpaceShip.Core
             return clone;
         }
     }
+
+
+    #region interface
+
+    public interface IConfigValueIncrease
+    {
+        public float StartValue { get; set; }
+        public float IncreaseValue { get; set; }
+
+        public bool IsCanConfig();
+        public void MarkSave();
+    }
+
+    #endregion
 }
