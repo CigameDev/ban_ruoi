@@ -280,6 +280,11 @@ public class HealthManager : MonoBehaviour
         OnDeath();
         Remove();
     }
+
+    public void SetRecycle()
+    {
+        init = false;
+    }
 }
 
 [System.Serializable]
