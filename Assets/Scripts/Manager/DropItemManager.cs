@@ -24,6 +24,7 @@ public class DropItemManager : MonoBehaviour
     private void Awake()
     {
         Instance = this;
+        dropItems_Rate_Level_SO.RestRate();
     }
 
     // Start is called before the first frame update
