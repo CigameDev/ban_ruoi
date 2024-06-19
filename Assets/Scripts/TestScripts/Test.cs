@@ -10,16 +10,19 @@ using System;
 public class Test : MonoBehaviour, ILocalizationParamsManager
 {
     [SerializeField]LocalizationParamsManager localizationParamsManager;
+    [SerializeField] Localize localize;
     [SerializeField] Transform tf;
     [SerializeField] Button btn;
     private void OnEnable()
     {
+        localize.SetTerm("Test2");
         if(!LocalizationManager.ParamManagers.Contains(this))
         {
             LocalizationManager.ParamManagers.Add(this);
             LocalizationManager.LocalizeAll(true);
         }
-        localizationParamsManager.SetParameterValue("WINNER","HAHAHA");
+        //localizationParamsManager.SetParameterValue("WINNER","HAHAHA");
+        //localizationParamsManager.SetParameterValue("Value","HAHAHA");
         btn.onClick.AddListener(OnclickBtn);
     }
 
@@ -32,16 +35,26 @@ public class Test : MonoBehaviour, ILocalizationParamsManager
     {
         LocalizationManager.ParamManagers.Remove(this);
     }
-    public string GetParameterValue(string ParamName)
+    public virtual string GetParameterValue(string ParamName)
     {
-        if (ParamName == "WINNER") return "Javier";
+        if (ParamName == "WINNER")
+        {
+            Debug.Log("1111111111111");
+            return "Javier";
+        }
 
         if(ParamName =="NUM PLAYERS")
         {
+            Debug.Log("22222222222222");
             return 5.1.ToString();
         }
-
-        return null;
+        if(ParamName =="Value")
+        {
+            Debug.Log("3333333333333");
+            return "hm";
+        }
+        return "";
+        //return null;
     }
 
     private void Update()

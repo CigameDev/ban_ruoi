@@ -55,6 +55,8 @@ public class HomeView : MonoBehaviour
     int energyToFull;
     public float timeToRecoverEnergy { get; private set; }
     public EnergySO energySO;
+    public PlaneDataVariable planeDataVariable;
+
 
     private ScreenChangeButton shopScreenChange, inventoryScreenChange, battleScreenChange, specialModeScreenChange, talentTreeScreenChange, curScreenChangeButton;
 
@@ -404,7 +406,7 @@ public class HomeView : MonoBehaviour
             rectFlyEnergy.gameObject.SetActive(true);
             playBtn.interactable = false;
             FlyReduceEnergy();
-
+            RefreshPlaneData();
         }
         else
         {
@@ -415,6 +417,13 @@ public class HomeView : MonoBehaviour
         dataSaveMap.mapCurrent = mapSelected;
 
     }
+
+    public void RefreshPlaneData()
+    {
+        var newdata = new PlaneData();
+        newdata.statSo = planeDataVariable.Value.statSo;
+        planeDataVariable.Value = newdata;
+    }    
     private IEnumerator LoadAsyncGamePlay()
     {
         AsyncOperation asyncOperation = SceneManager.LoadSceneAsync(GameConst.GAMEPLAY);

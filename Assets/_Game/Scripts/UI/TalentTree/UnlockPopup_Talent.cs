@@ -1,4 +1,5 @@
 using EazyEngine.UI;
+using I2.Loc;
 using SpaceShip.Core;
 using SpaceShip.Data;
 using System;
@@ -11,11 +12,15 @@ using UnityEngine.UI;
 namespace SpaceShip.UI
 {
 	
-	public class UnlockPopup_Talent : UIElement
-	{
+	public class UnlockPopup_Talent : UIElement, ILocalizationParamsManager
+    {
 		[SerializeField] Button learnButton;
         [SerializeField] TextMeshProUGUI skillName;
         [SerializeField] TextMeshProUGUI des;
+        [SerializeField]
+        LocalizationParamsManager paramDes;
+        [SerializeField] Localize localizeDes;
+
         [SerializeField] TextMeshProUGUI gold;
         [SerializeField] TextMeshProUGUI point;
         [SerializeField] Color redColor, whiteColor;
@@ -30,18 +35,27 @@ namespace SpaceShip.UI
         private void OnEnable()
         {
             skillName.text = I2.Loc.LocalizationManager.GetTranslation("TalentName/" + talentTreeItem.nameCodeI2);
+            localizeDes.SetTerm("TalentName/" + talentTreeItem.nameCodeI2);
+            if (!LocalizationManager.ParamManagers.Contains(this))
+            {
+                LocalizationManager.ParamManagers.Add(this);
+                LocalizationManager.LocalizeAll(true);
+            }
 
             if (talentTreeItem.isSpecial)
             {
                 point.text = $"{DataManager.Instance.currency.evolutionPointNumber}/{talentTreeItem.costPoint}";
-                des.text = I2.Loc.LocalizationManager.GetTranslation("SpecialTalent/" + talentTreeItem.nameCodeI2) + " " + talentTreeItem.amount + "%";
+                localizeDes.SetTerm("SpecialTalent/" + talentTreeItem.nameCodeI2);
+
+                //des.text = I2.Loc.LocalizationManager.GetTranslation("SpecialTalent/" + talentTreeItem.nameCodeI2) + " " + talentTreeItem.amount + "%";
 
             }
             else
             {
                 point.text = $"{DataManager.Instance.currency.skillPointNumber}/{talentTreeItem.costPoint}";
-                des.text = I2.Loc.LocalizationManager.GetTranslation("NormalTalent/" + talentTreeItem.nameCodeI2) + " + " + talentTreeItem.amount;
+                localizeDes.SetTerm("NormalTalent/" + talentTreeItem.nameCodeI2);
 
+                //des.text = I2.Loc.LocalizationManager.GetTranslation("NormalTalent/" + talentTreeItem.nameCodeI2) + " + " + talentTreeItem.amount;
             }
 
             if (EnoughPoint())
@@ -111,7 +125,21 @@ namespace SpaceShip.UI
                 if (DataManager.Instance.currency.skillPointNumber < talentTreeItem.costPoint) return false;
             }
             return true;
-        }    
+        }
+
+        public virtual string GetParameterValue(string Param)
+        {
+            if(Param == "Value")
+            {
+                return talentTreeItem.amount.ToString();
+            }
+            return "";
+        }
+
+        private void OnDisable()
+        {
+            LocalizationManager.ParamManagers.Remove(this);
+        }
     }
 	
 }
