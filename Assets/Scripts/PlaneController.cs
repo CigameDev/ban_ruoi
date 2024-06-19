@@ -741,7 +741,7 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
         Manager.Instance.saveData.hp = healthManager.configuration.currentHealth;
         MMEventManager.TriggerEvent(new PlayerDamagedEvent()
         {
-            enemy = damageResult.caster.GetRoot().GetComponent<EnemyController>()?.enemyData.name ?? "Unknown"
+            enemy = damageResult.caster.GetRoot().GetComponent<EnemyController>()?.EnemyData.name ?? "Unknown"
         });
 		
 		if (VibrationManager.instance != null) VibrationManager.instance.VibrationLight();

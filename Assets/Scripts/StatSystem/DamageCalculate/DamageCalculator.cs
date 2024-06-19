@@ -96,7 +96,7 @@ public static class DamageCalculator
         //reduce dmg from boss stats
         if (IsBoss(casterCharComp.unitType) && targetEntity.unitType == UnitType.Player)
         {
-            resistancePercent += casterCharComp.GetStatValue(StatType.dmgBossReduce);
+            resistancePercent += targetEntity.GetStatValue(StatType.dmgBossReduce);
         }
         
         float penetrationPercent = casterCharComp.GetStatValue(StatType.penetration);  // For penetrations
