@@ -293,6 +293,7 @@ namespace _Test
         private void UpdateStats()
         {
             lstModAdded.Clear();
+            if(statModifiers == null || statModifiers.Count==0) return;
             var planeDataVar = Plane.planeDataVariable.Value;
             planeDataVar.statModifiers.Clear();
             

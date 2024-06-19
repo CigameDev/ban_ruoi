@@ -4,7 +4,6 @@ using SpaceShip.Audio;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Rendering.UI;
 
 [RequireComponent(typeof(CanvasGroup))]
 public class PopupBase : MonoBehaviour

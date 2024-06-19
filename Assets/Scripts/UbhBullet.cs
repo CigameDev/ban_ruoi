@@ -183,9 +183,16 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
     private List<UbhBaseShot> _ubhBaseShots = new();
     private List<UbhShotCtrl> _shotCtrls = new();
     private CharacterStatComponent _originOwner;
-
+    private bool _isInit;
     private void Awake()
     {
+        Init();
+    }
+
+
+    private void Init()
+    {
+        if(_isInit) return;
         _isExists = true;
         _originOwner = owner;
         _isBulletPart = transform.parent != null && transform.parent.GetComponentInParent<UbhBullet>() != null;
@@ -199,6 +206,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
         _shotCtrls = GetComponentsInChildren<UbhShotCtrl>(true).ToList();
         _originBulletLife = bulletLife;
         _originBulletMoveCtrl = bulletMoveCtrl;
+        _isInit = true;
     }
 
     private void OnDestroy()
@@ -329,6 +337,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
         else
         {
             owner = characterStatComponent;
+            Init();
             foreach (var bullet in _ubhBullets)
             {
                 bullet.SetOwner(GetOwner());
