@@ -102,8 +102,8 @@ namespace SpaceShip.Data
     public class DataCurrency
     {
         public float goldNumber = 0;
-        public int skillPointNumber = 20;
-        public int evolutionPointNumber = 20;
+        public int skillPointNumber = 0;
+        public int evolutionPointNumber = 0;
         public int playerLevel = 0;
         public int expCurrent = 0;
         public int gem = 0;

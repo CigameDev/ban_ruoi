@@ -3,6 +3,7 @@ using Sirenix.OdinInspector;
 using SpaceShip.Core;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
 using UnityExtensions.Editor;
@@ -51,7 +52,7 @@ namespace SpaceShip.SO_Data
                     {
                         if (entity.Bgdb_TalentType == talentItem.ID)
                         {
-                            talent.talentItem = talentItem;
+							talent.talentItem = talentItem;
                             continue;
                         }
                     }

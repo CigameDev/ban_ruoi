@@ -236,8 +236,8 @@ public class HomeView : MonoBehaviour
 
     private void ClickSpecialModeBtn()
     {
-        //ShowComingSoon();
-        //return;
+        ShowComingSoon();
+        return;
 
         if (curScreenChangeButton == specialModeScreenChange) return;
         curScreenChangeButton.ZoomOutIcon();
@@ -272,8 +272,8 @@ public class HomeView : MonoBehaviour
 
     private void ClickInventoryBtn()
     {
-        //ShowComingSoon();
-        //return;
+        ShowComingSoon();
+        return;
 
         if (curScreenChangeButton == inventoryScreenChange) return;
 
@@ -294,8 +294,8 @@ public class HomeView : MonoBehaviour
 
     private void ClickShopBtn()
     {
-        //ShowComingSoon();
-        //return;
+        ShowComingSoon();
+        return;
 
         if (curScreenChangeButton == shopScreenChange) return;
 
