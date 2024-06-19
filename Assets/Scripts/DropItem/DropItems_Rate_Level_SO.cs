@@ -60,11 +60,13 @@ public class DropItems_Rate_Level_SO : BaseListGameData<DropItemRateByLevel>
 
     public List<DropItemRateByLevel> GetFinalRate()
     {
-        if(listItemRateClone == null)
+        if (listItemRateClone == null || listItemRateClone.Count <= 0)
         {
-            listItemRateClone = (List<DropItemRateByLevel>)SerializationUtility.CreateCopy(listItemRateByLevel);
+            listItemRateClone = new();
         }
-        
+        listItemRateClone.Clear();
+        listItemRateClone = (List<DropItemRateByLevel>)SerializationUtility.CreateCopy(listItemRateByLevel);
+
         return listItemRateClone;
     }
 
@@ -85,6 +87,9 @@ public class DropItems_Rate_Level_SO : BaseListGameData<DropItemRateByLevel>
                     {
                         case "mini_hp":
                             chance = entity.Bgdb_mini_hp;
+                            break;
+                        case "minor_hp":
+                            chance = entity.Bgdb_minor_hp;
                             break;
                         case "gold_drop_rate":
                             chance = entity.Bgdb_gold_drop_rate;

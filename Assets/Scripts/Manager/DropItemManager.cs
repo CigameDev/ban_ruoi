@@ -118,7 +118,7 @@ public class DropItemManager : MonoBehaviour
     {
         var canDrop = false;
         if (dropItemConfig.dropItemCondition == null) return;
-        var findExists = listDropItemConditionInstance.FirstOrDefault(x => x.dropItemConfig == dropItemConfig);
+        var findExists = listDropItemConditionInstance.FirstOrDefault(x => x.dropItemConfig.key == dropItemConfig.key);
         
         if (findExists != null)
         {
