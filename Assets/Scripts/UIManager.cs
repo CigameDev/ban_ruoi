@@ -148,8 +148,9 @@ public class UIManager : MonoBehaviour
         Time.timeScale = 1f;
 		genEnemy_Left.level = 0;
 		player.coin = 0;
-
+		
 		var planeData = planeDataVariable.Value;
+		
 		planeData.currentHealth = 0f;
 		if(GameServiceManager.Instance.isResumeGame && Manager.Instance.saveData != null)
 		{
@@ -190,7 +191,15 @@ public class UIManager : MonoBehaviour
 				if (!talentsSO.allTalents[i].isSpecial)
 				{
 					StatModifier statModifier = talentsSO.allTalents[i].talentItem.statModifier.Clone();
-					statModifier.Value = talentsSO.allTalents[i].amount *1f/100f;
+					if(statModifier.Type == StatModType.Flat )
+					{
+						statModifier.Value = talentsSO.allTalents[i].amount;
+
+                    }	
+					else if(statModifier.Type == StatModType.PercentAdd)
+					{
+                        statModifier.Value = talentsSO.allTalents[i].amount * 1f / 100f;
+                    }
 					planeDataVariable.Value.statModifiers.Add(statModifier);
 				}	
 				else
