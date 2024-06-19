@@ -452,7 +452,7 @@ public class GenEnemy : MonoBehaviour
 					enemy.pathIndex = path.index;
 					enemy._path = path;
 					enemy._pathData = path.pathData;
-					enemy.enemyData = path.enemy;
+					enemy.EnemyData = path.enemy;
 					enemy.UpdateHP(waveData.hpMul);
 					float rdDmgChance = UnityEngine.Random.Range(0f, 1f); 
 					if(rdDmgChance<= waveData.reduceDmgMul)
@@ -742,7 +742,7 @@ public class GenEnemy : MonoBehaviour
 						enemy.UpdateHP(waveData.hpMul);
 						enemy.UpdateReduceDamage(0.9f);
 						enemy.isReinforcement = true;
-						enemy.enemyData = path.enemy;
+						enemy.EnemyData = path.enemy;
 						if (enemy.TryGetComponent(out EnemyEliteApplyConfig eliteConfig))
 						{
 							eliteConfig.UpdateData(path.enemyName);
