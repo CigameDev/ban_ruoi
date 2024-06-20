@@ -17,3 +17,22 @@ public class DropItemMissile : UbhShotCtrl, IDropItemBehaviour
         UIManager.Instance.SpawnDropMissile();
     }
 }
+
+[System.Serializable]
+public class CustomStatDropItemMissileDamage : ICustomHandleStat
+{
+    public bool IsCustomHandle(StatType statType)
+    {
+        return statType == StatType.damage;
+    }
+
+    public float GetStatValue(StatType statType, CharacterStatComponentAgent characterStatComponentAgent)
+    {
+        characterStatComponentAgent.IsSkipCustomHandle = true;
+        var valueDamage = characterStatComponentAgent.GetStatValue(StatType.damage);
+        var abilityDamageBonus = PlaneController.Instance.GetOwner().GetStatValue(StatType.damageMissileDropItem);
+        var finalValue = valueDamage * (1f + abilityDamageBonus);
+        characterStatComponentAgent.IsSkipCustomHandle = false;
+        return finalValue;
+    }
+}
