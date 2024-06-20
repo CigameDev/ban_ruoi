@@ -234,15 +234,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2180f98c0e1a8ef448aa01225a6ee9e1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  unitType: 1
   statSettings: {fileID: 0}
-  raiseEndLife: 0
-  id: 
-  alignment:
-    unityObjectReference: {fileID: 11400000, guid: 277bcca82fde8b747b08b4eaf0862b1f, type: 2}
   statModifiers:
   - statType: 131
     Value: 0.9
     Type: 100
+    priority: 0
+  raiseEndLife: 0
+  id: 
+  alignment:
+    unityObjectReference: {fileID: 11400000, guid: 277bcca82fde8b747b08b4eaf0862b1f, type: 2}
+  customHandleStat:
+  - rid: 8378956357472616452
+  parentCharacterStatComponent: {fileID: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: 8378956357472616452
+      type: {class: CustomStatDropItemMissileDamage, ns: , asm: Assembly-CSharp}
+      data: 
 --- !u!1001 &224896962954470056
 PrefabInstance:
   m_ObjectHideFlags: 0
