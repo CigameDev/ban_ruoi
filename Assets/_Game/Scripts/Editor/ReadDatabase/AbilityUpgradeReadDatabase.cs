@@ -90,6 +90,7 @@ namespace SpaceShip.BG_Database
 
             EditorUtility.SetDirty(abilityShooterConfig);
             AssetDatabase.Refresh();
+            AssetDatabase.SaveAssets();
         }
 
         private void ClearBeforeLoad(List<IAbilityUpgradeController> defaultUpgrade)
@@ -194,6 +195,30 @@ namespace SpaceShip.BG_Database
                 EditorUtility.DisplayDialog("No Target Set", "Field [listAbilitiesTarget] is empty", "OK");
                 return;
             }
+            Dictionary<int, Bgdb_PassiveAbility> dictDataStats = new Dictionary<int, Bgdb_PassiveAbility>();
+            var data = Bgdb_PassiveAbility.FindEntities(x => x.Bgdb_inGame_ID != 0);
+            foreach (var d in data)
+            {
+                dictDataStats.Add(d.Bgdb_inGame_ID, d);
+            }
+
+            Bgdb_PassiveAbility passiveAbility = null;
+            foreach (var abilityItem in listAbilitiesTarget.listAbilities)
+            {
+                if (dictDataStats.TryGetValue(abilityItem.id,out passiveAbility) && abilityItem.abilityEffect!=null && abilityItem.abilityEffect is  IConfigValueIncrease configValueIncrease && configValueIncrease.IsCanConfig())
+                {
+                    abilityItem.name = passiveAbility.Bgdb_name;
+                    configValueIncrease.StartValue = passiveAbility.Bgdb_baseValue;
+                    configValueIncrease.IncreaseValue = passiveAbility.Bgdb_IncreasePerLevel;
+                    abilityItem.passiveMatchingWithAttackIds = string.IsNullOrWhiteSpace(passiveAbility.Bgdb_Synergy)
+                        ? new int[0]
+                        : passiveAbility.Bgdb_Synergy.Split(',').Select(x=> Convert.ToInt32(x)).ToArray();
+                    configValueIncrease.MarkSave();
+                    EditorUtility.SetDirty(listAbilitiesTarget);
+                }
+            }
+            EditorUtility.SetDirty(listAbilitiesTarget);
+            AssetDatabase.SaveAssets();
         }
 
         [BoxGroup("Passive Ability")]
@@ -222,6 +247,7 @@ namespace SpaceShip.BG_Database
                 }
 
                 entityEdit.Bgdb_inGame_ID = abilityItem.id;
+                entityEdit.Name = abilityItem.name;
 
                 entityEdit.Bgdb_baseValue = configEffect.StartValue;
                 entityEdit.Bgdb_IncreasePerLevel = configEffect.IncreaseValue;

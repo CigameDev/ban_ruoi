@@ -365,7 +365,7 @@ public interface IAbilityEffect
 }
 
 [System.Serializable]
-public class ShieldEffect : IAbilityEffect
+public class ShieldEffect : IAbilityEffect,IConfigValueIncrease
 {
     public float timeActive = 5f;
     public float timeCoolDown = 6f;
@@ -391,6 +391,25 @@ public class ShieldEffect : IAbilityEffect
     public bool IsRecordAbilitySelect()
     {
         return true;
+    }
+
+    public float StartValue
+    {
+        get => timeCoolDown;
+        set => timeCoolDown = value;
+    }
+    public float IncreaseValue
+    {
+        get => percentReduce;
+        set => percentReduce = value;
+    }
+    public bool IsCanConfig()
+    {
+        return true;
+    }
+
+    public void MarkSave()
+    {
     }
 }
 
