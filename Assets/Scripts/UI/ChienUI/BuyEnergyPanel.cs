@@ -116,11 +116,13 @@ public class BuyEnergyPanel : UIElement
     }
     private void SetTextRemainGem()
     {
-        remainGemText.text = $"Remaining:{remainGem}";
+        string text = I2.Loc.LocalizationManager.GetTranslation("UI/Remaining");
+        remainGemText.text = $"{text}:{remainGem}";
     }
     private void SetTextRemainAds()
     {
-        remainAdsText.text = $"Remaining:{remainAds}";
+        string text = I2.Loc.LocalizationManager.GetTranslation("UI/Remaining");
+        remainAdsText.text = $"{text}:{remainAds}";
     }
 
     private void CheckDisableGemBtn()
