@@ -23,6 +23,7 @@ using System.Globalization;
 using SpaceShip.SDK;
 using SpaceShip.SO_Data;
 using EazyEngine.UI;
+using static BansheeGz.BGDatabase.BGSyncNameMapConfig;
 
 public class HomeView : MonoBehaviour
 {
@@ -591,7 +592,8 @@ public class HomeView : MonoBehaviour
 
     public void SetTermNameMap(int mapIndex)
     {
-        i2NameMap.SetTerm(GameConst.MAP_NAME + mapIndex);
+        string name = I2.Loc.LocalizationManager.GetTranslation(GameConst.MAP_NAME + mapIndex);
+        chapterName.text = $"{mapIndex}.{name}";
     }
 
     public void SetGoldText()
