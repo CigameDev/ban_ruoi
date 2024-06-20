@@ -28,14 +28,37 @@ MonoBehaviour:
   category: {fileID: 11400000, guid: ceb6bd773b7f95f40bf3f201380d1ad4, type: 2}
   rank: 0
   weightInventory: 0
-  useItemControllers: []
-  isSpecial: 0
+  useItemControllers:
+  - rid: 5516518549652504578
   upgradeCostConfigs: []
   statModifier:
-    statType: 0
+    statType: 30
     Value: 0
-    Type: 0
+    Type: 100
     priority: 0
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 5516518549652504578
+      type: {class: TalentBuffStatsEffectController, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        id: 
+        oneShotItem: 0
+        _isSingleton: 0
+        durationType: 0
+        duration: 1
+        levelMathDuration:
+          rid: -2
+        findEffectOwner:
+          rid: -2
+        statModifier:
+          statType: 29
+          Value: 0
+          Type: 100
+          priority: 0
+        levelStats:
+          baseUnit: 0
+          progressLevel:
+            rid: -2

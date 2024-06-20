@@ -10,6 +10,7 @@ using AudioManager;
 using SpaceShip.Audio;
 using EazyEngine.UI;
 using ScriptableObjectArchitecture;
+using SpaceShip.SO_Data;
 
 public class UIManager : MonoBehaviour
 {
@@ -19,6 +20,7 @@ public class UIManager : MonoBehaviour
 	[SerializeField] MotherShipPanel motherShipPanel;
 	[SerializeField] RevivePanel revivePanel;
 	[SerializeField] UIElement confirmPopUp;
+	[SerializeField] TalentsSO talentsSO;
 	public WaveCount waveCount;
 
 	public PlaneController player;
@@ -146,8 +148,9 @@ public class UIManager : MonoBehaviour
         Time.timeScale = 1f;
 		genEnemy_Left.level = 0;
 		player.coin = 0;
-
+		
 		var planeData = planeDataVariable.Value;
+		
 		planeData.currentHealth = 0f;
 		if(GameServiceManager.Instance.isResumeGame && Manager.Instance.saveData != null)
 		{
@@ -155,6 +158,7 @@ public class UIManager : MonoBehaviour
 		}
 
 		planeData.SetStartGame();
+		ApplyTalentTreeStartGame();
 		planeDataVariable.Value = planeData;
 		// player.OnStart();
 		genEnemy_Left.gameObject.SetActive(value: true);
@@ -178,7 +182,34 @@ public class UIManager : MonoBehaviour
 			check = true;
 		}
 	}
+	private void ApplyTalentTreeStartGame()
+	{
+		for(int i =0;i < talentsSO.allTalents.Count;i++)
+		{
+            if(DataManager.Instance.talentTree.listIDTalentLearned.Contains(i))
+			{
+				if (!talentsSO.allTalents[i].isSpecial)
+				{
+					StatModifier statModifier = talentsSO.allTalents[i].talentItem.statModifier.Clone();
+					if(statModifier.Type == StatModType.Flat )
+					{
+						statModifier.Value = talentsSO.allTalents[i].amount;
 
+                    }	
+					else if(statModifier.Type == StatModType.PercentAdd)
+					{
+                        statModifier.Value = talentsSO.allTalents[i].amount * 1f / 100f;
+                    }
+					planeDataVariable.Value.statModifiers.Add(statModifier);
+				}	
+				else
+				{
+
+				}		
+			}	
+
+        }	
+    }	
 	public void ApplyResumeData()
     {
 		Manager.Instance.ApplyAbilities();

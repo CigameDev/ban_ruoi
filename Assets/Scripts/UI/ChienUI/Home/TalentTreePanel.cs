@@ -30,6 +30,9 @@ public class TalentTreePanel : MonoBehaviour, IPointerClickHandler
     [HideInInspector] public UIElement curPopupBase;
     [HideInInspector]public  int skillPoint, evolutionPoint;
 
+    [SerializeField] Button cheatButton;
+    [SerializeField] GameObject cheatObject;
+
     private  void Awake()
     {
         scrollRect = GetComponentInChildren<ScrollRect>();
@@ -52,6 +55,11 @@ public class TalentTreePanel : MonoBehaviour, IPointerClickHandler
         GetData();
         SpawnItem();
         scrollRect.normalizedPosition = new Vector2(0.5f, idUnlocked * 1.0f / 10);
+
+        cheatButton.onClick.AddListener(OnClickCheatButton);
+#if ENABLE_CHEAT
+        cheatButton.gameObject.SetActive(true);
+#endif
 
     }
 
@@ -254,5 +262,15 @@ public class TalentTreePanel : MonoBehaviour, IPointerClickHandler
         }
         return true;
     }
+    private void OnClickCheatButton()
+    {
+#if ENABLE_CHEAT
+        cheatObject.SetActive(true);
+#endif
+    }
+    private void OnDestroy()
+    {
+        cheatButton.onClick.RemoveListener(OnClickCheatButton);
 
+    }
 }

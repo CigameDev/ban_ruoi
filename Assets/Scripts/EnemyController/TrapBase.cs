@@ -67,6 +67,7 @@ public class TrapBase : EnemyController, ICharacter, IDamager
             healthManager.died -= RecycleTrap;
             healthManager.died -= OnTrapDestroy;
             healthManager.hitVisualized -= HitVisualized;
+            healthManager.SetRecycle();
         }
         
         if (damageModifier != null) characterStats.RemoveBuff(damageModifier);
@@ -117,7 +118,7 @@ public class TrapBase : EnemyController, ICharacter, IDamager
 
     protected void RecycleTrap(HealthManager health)
     {
-        if(!_isLive) return;
+        if (!_isLive) return;
         GenEnemy.Instance.RemoveFromListEnemies(this);
         characterEvents.ActionDied();
         base.gameObject.Recycle();
@@ -161,7 +162,8 @@ public class TrapBase : EnemyController, ICharacter, IDamager
         if (c.CompareTag("OutZone"))
         {
             RecycleTrap(healthManager);
-            Debug.Log("Trap outzone");
+            _isLive = false;
+            //Debug.Log($"Trap outzone {gameObject.transform.GetInstanceID()}");
         }
     }
 

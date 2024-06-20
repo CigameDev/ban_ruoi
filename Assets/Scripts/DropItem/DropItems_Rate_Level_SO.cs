@@ -32,7 +32,7 @@ public class DropItems_Rate_Level_SO : BaseListGameData<DropItemRateByLevel>
         var curLevelObj = listItemRateClone.Find(i => i.level == curLevel);
         if (curLevelObj == null)
         {
-            curLevelObj = listItemRateByLevel[0];
+            curLevelObj = listItemRateClone[0];
         }
         var key = "";
         switch (statType)
@@ -60,12 +60,22 @@ public class DropItems_Rate_Level_SO : BaseListGameData<DropItemRateByLevel>
 
     public List<DropItemRateByLevel> GetFinalRate()
     {
-        if(listItemRateClone == null)
+        if (listItemRateClone == null || listItemRateClone.Count <= 0)
         {
-            listItemRateClone = (List<DropItemRateByLevel>)SerializationUtility.CreateCopy(listItemRateByLevel);
+            return listItemRateByLevel;
         }
-        
+
         return listItemRateClone;
+    }
+
+    public void RestRate()
+    {
+        if (listItemRateClone == null || listItemRateClone.Count <= 0)
+        {
+            listItemRateClone = new();
+        }
+        listItemRateClone.Clear();
+        listItemRateClone = (List<DropItemRateByLevel>)SerializationUtility.CreateCopy(listItemRateByLevel);
     }
 
     [Button]
@@ -85,6 +95,9 @@ public class DropItems_Rate_Level_SO : BaseListGameData<DropItemRateByLevel>
                     {
                         case "mini_hp":
                             chance = entity.Bgdb_mini_hp;
+                            break;
+                        case "minor_hp":
+                            chance = entity.Bgdb_minor_hp;
                             break;
                         case "gold_drop_rate":
                             chance = entity.Bgdb_gold_drop_rate;

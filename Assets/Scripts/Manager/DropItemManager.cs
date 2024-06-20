@@ -24,6 +24,7 @@ public class DropItemManager : MonoBehaviour
     private void Awake()
     {
         Instance = this;
+        dropItems_Rate_Level_SO.RestRate();
     }
 
     // Start is called before the first frame update
@@ -118,7 +119,7 @@ public class DropItemManager : MonoBehaviour
     {
         var canDrop = false;
         if (dropItemConfig.dropItemCondition == null) return;
-        var findExists = listDropItemConditionInstance.FirstOrDefault(x => x.dropItemConfig == dropItemConfig);
+        var findExists = listDropItemConditionInstance.FirstOrDefault(x => x.dropItemConfig.key == dropItemConfig.key);
         
         if (findExists != null)
         {

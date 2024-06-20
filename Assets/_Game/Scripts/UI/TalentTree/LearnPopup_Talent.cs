@@ -1,4 +1,5 @@
 using EazyEngine.UI;
+using I2.Loc;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -8,12 +9,24 @@ using UnityEngine.UI;
 namespace SpaceShip.UI
 {
 	
-	public class LearnPopup_Talent : UIElement
-	{
-		[SerializeField] TextMeshProUGUI skillName;
-		[SerializeField] TextMeshProUGUI des;
+	public class LearnPopup_Talent : UIElement, ILocalizationParamsManager
+    {
+        [SerializeField]
+        LocalizationParamsManager paramDes;
+        [SerializeField] Localize localizeDes;
+        [SerializeField] Localize localizeSkillName;
 
         private TalentTreeItem talentTreeItem;
+
+        public virtual string GetParameterValue(string Param)
+        {
+            if (Param == "Value")
+            {
+                return talentTreeItem.amount.ToString();
+            }
+            return "";
+        }
+
         private void Awake()
         {
             talentTreeItem = GetComponentInParent<TalentTreeItem>();
@@ -21,23 +34,32 @@ namespace SpaceShip.UI
         }
         private void OnEnable()
         {
-            skillName.text = I2.Loc.LocalizationManager.GetTranslation("TalentName/"+talentTreeItem.nameCodeI2);
+            localizeSkillName.SetTerm("TalentName/" + talentTreeItem.nameCodeI2);
+            localizeDes.SetTerm("TalentName/" + talentTreeItem.nameCodeI2);
+
+            if (!LocalizationManager.ParamManagers.Contains(this))
+            {
+                LocalizationManager.ParamManagers.Add(this);
+                LocalizationManager.LocalizeAll(true);
+            }
+
             if (talentTreeItem.isSpecial)
             {
-                des.text = I2.Loc.LocalizationManager.GetTranslation("SpecialTalent/" + talentTreeItem.nameCodeI2) + " " + talentTreeItem.amount + "%";
+                localizeDes.SetTerm("SpecialTalent/" + talentTreeItem.nameCodeI2);
+
             }
             else
             {
-                des.text = I2.Loc.LocalizationManager.GetTranslation("NormalTalent/" + talentTreeItem.nameCodeI2) + "+ " + talentTreeItem.amount;
+                localizeDes.SetTerm("NormalTalent/" + talentTreeItem.nameCodeI2);
+
             }
-
         }
-        private void Start()
+
+        private void OnDisable()
         {
-            //skillName.text = talentTreeItem.nameSkill;
-
-            //des.text = $"{talentTreeItem.des}+ {talentTreeItem.amount}";
+            LocalizationManager.ParamManagers.Remove(this);
         }
+
     }
 	
 }
