@@ -110,10 +110,6 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
     private List<int> idSpecial = new ();
 
     #region Ability Modifiers
-    public float rateExp { get; set; } = 1f;
-    public bool firstAbiIncreaseEXPgain { get; set; } = true;
-    public float rateGold { get;set; } = 1f;
-    public bool firstAbiIncreaseGoldgain { get; set; } = true;
     public float rateShield {  get; set; } = 1f;
     public float timeActiveShield { get; set; } = 5f;
     public float timeCooldownShield { get; set; } = 6f;
@@ -163,9 +159,6 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
 
             motherShipAbi = listAbilities.FindAll(a => a.tag == "MotherShip");
             GetMotherShipAbiRepeat();
-
-           
-
         }
 
         baseDamage = 1f;

@@ -61,6 +61,7 @@ namespace SpaceShip.SO_Data
 			}
             EditorUtility.SetDirty(this);
             AssetDatabase.Refresh();
+            AssetDatabase.SaveAssets();
         }
 #endif
 	}

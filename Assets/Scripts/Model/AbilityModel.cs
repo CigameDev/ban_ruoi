@@ -8,6 +8,7 @@ using SpaceShip.Core;
 using ScriptableObjectArchitecture;
 using com.ootii.Messages;
 using JetBrains.Annotations;
+using UnityEditor;
 using UnityEngine.Serialization;
 
 public enum AbilityPiority
@@ -41,7 +42,7 @@ public class AbilityItem : BaseGameData, ICardData
 #if UNITY_EDITOR
     public string Label => $"[{id} - {name}]" +
                            (abilityTag == AbilityTags.Passive && passiveMatchingWithAttackIds != null
-                               ? "Evo : "+String.Join(",",passiveMatchingWithAttackIds.Select(x => x.ToString()))
+                               ? "Evo : " + String.Join(",", passiveMatchingWithAttackIds.Select(x => x.ToString()))
                                : "");
 #endif
     [BoxGroup("Info")] public string sprite;
@@ -67,8 +68,10 @@ public class AbilityItem : BaseGameData, ICardData
     public string upgrade = "";
 
     public List<AbilityUpgradeConfig> abilityUpgradeConfigs;
-    [SerializeReference][ES3NonSerializable]
+
+    [SerializeReference] [ES3NonSerializable]
     public IAbilityEffect abilityEffect;
+
     public bool acquired;
 
     public int GetUpgradeLevel()
@@ -105,6 +108,7 @@ public class AbilityItem : BaseGameData, ICardData
             //when restore should not record
             return;
         }
+
         upgrade = upgrade.Trim();
         if (upgrade.Length > 0)
         {
@@ -161,6 +165,7 @@ public class AbilityItem : BaseGameData, ICardData
         {
             return;
         }
+
         Manager.Instance.UpdateSelectedAbilities(this);
         PlaneController.Instance.SetControllPlayer(false);
         PlaneController.Instance.SetControllPlayer(true);
@@ -173,8 +178,7 @@ public class AbilityUpgradeConfig
     public string Label =>
         $"x{abilityUpgradeOptions.Count} {string.Join(" ", abilityUpgradeOptions.Select(x => x.name.Split("_").Last()))}";
 
-    [InlineEditor]
-    public List<AbilityUpgrade> abilityUpgradeOptions;
+    [InlineEditor] public List<AbilityUpgrade> abilityUpgradeOptions;
 }
 
 
@@ -187,7 +191,6 @@ public class AbilitiParams
 
 
 [Serializable]
-
 public class SaveLevelData
 {
     public float pickedGold;
@@ -247,6 +250,7 @@ public enum AbilityTags
     Shooter,
     Passive
 }
+
 public enum AbilityType
 {
     None,
@@ -255,6 +259,7 @@ public enum AbilityType
     Special,
     MotherShip
 }
+
 public enum PlaneAttackPartern
 {
     undefined,
@@ -269,6 +274,7 @@ public enum PlaneAttackPartern
     Blade,
     Pong
 }
+
 public enum AbilitiParamsKey
 {
     None,
@@ -288,14 +294,13 @@ public enum AbilitiParamsKey
     SizeReduce
 }
 
-[Serializable] 
+[Serializable]
 public class AnimEventModifyData
 {
     public string animationName;
     public string eventName;
     public int key;
-    [Range(0, 1)]
-    public float fireAt;
+    [Range(0, 1)] public float fireAt;
 }
 
 public enum BulletSize
@@ -306,16 +311,14 @@ public enum BulletSize
 }
 
 [Serializable]
-public class DropItem:BaseGameData
+public class DropItem : BaseGameData
 {
-    [InlineEditor]
-    public EffectItem item;
+    [InlineEditor] public EffectItem item;
     public string key;
     public List<DropItemRateMultiple> dropItemRates;
-
 }
 
-[Serializable] 
+[Serializable]
 public class DropItemRateMultiple
 {
     public EnemyRank enemyRank;
@@ -323,8 +326,7 @@ public class DropItemRateMultiple
 }
 
 [Serializable]
-
-public class DropItemRateByLevel:BaseGameData
+public class DropItemRateByLevel : BaseGameData
 {
     public int level;
     public List<DropItemConfig> listDropItemConfig;
@@ -343,13 +345,12 @@ public class DropItemConfig
     public int numberEnemyMustDrop;
     public int numberEnemyReDrop;
     public ReDropCounterVariable redropCounter;
-    [SerializeReference]
-    [ListDrawerSettings(ShowIndexLabels = true)]
+
+    [SerializeReference] [ListDrawerSettings(ShowIndexLabels = true)]
     public IDropItemCondition dropItemCondition;
 }
 
 [Serializable]
-
 public class ReDropCounter
 {
     public bool allowCount;
@@ -364,7 +365,7 @@ public interface IAbilityEffect
 }
 
 [System.Serializable]
-public class ShieldEffect : IAbilityEffect
+public class ShieldEffect : IAbilityEffect,IConfigValueIncrease
 {
     public float timeActive = 5f;
     public float timeCoolDown = 6f;
@@ -372,7 +373,7 @@ public class ShieldEffect : IAbilityEffect
 
     public void ActiveEffect(Manager manager)
     {
-        if(!manager.planeHasShield)
+        if (!manager.planeHasShield)
         {
             manager.planeHasShield = true;
             //cho abilityShield hoat dong
@@ -382,6 +383,7 @@ public class ShieldEffect : IAbilityEffect
         {
             manager.rateShield -= percentReduce;
         }
+
         Manager.Instance.timeCooldownShield = timeCoolDown * Manager.Instance.rateShield;
         Manager.Instance.timeActiveShield = timeActive;
     }
@@ -390,66 +392,39 @@ public class ShieldEffect : IAbilityEffect
     {
         return true;
     }
-}
 
-
-[System.Serializable]
-public class IncreaseEXPGainEffect : IAbilityEffect
-{
-    public float rateIncreaseFirst = 0.5f;
-    public float rateIncreaseSubsequent = 0.1f;
-    public void ActiveEffect(Manager manager)
+    public float StartValue
     {
-        if(manager.firstAbiIncreaseEXPgain)
-        {
-            manager.firstAbiIncreaseEXPgain = false;
-            manager.rateExp += rateIncreaseFirst;
-        }    
-        else
-        {
-            manager.rateExp += rateIncreaseSubsequent;
-        }
+        get => timeCoolDown;
+        set => timeCoolDown = value;
     }
-
-    public bool IsRecordAbilitySelect()
+    public float IncreaseValue
+    {
+        get => percentReduce;
+        set => percentReduce = value;
+    }
+    public bool IsCanConfig()
     {
         return true;
     }
-}
 
-[System.Serializable]
-public class IncreaseGoldGainEffect : IAbilityEffect
-{
-    public float rateIncreaseFirst = 0.5f;
-    public float rateIncreaseSubsequent = 0.1f;
-    public void ActiveEffect(Manager manager)
+    public void MarkSave()
     {
-        if(manager.firstAbiIncreaseGoldgain)
-        {
-            manager.firstAbiIncreaseGoldgain = false;
-            manager.rateGold += rateIncreaseFirst;   
-        }
-        else
-        {
-            manager.rateGold += rateIncreaseSubsequent;
-        }
-    }
-
-    public bool IsRecordAbilitySelect()
-    {
-        return true;
     }
 }
 
 [System.Serializable]
-public class AddEffectToPlayer : IAbilityEffect
+public class AddEffectToPlayer : IAbilityEffect, IConfigValueIncrease
 {
-    [InlineEditor]
-    public EffectItem effectItem;
+    [InlineEditor] public EffectItem effectItem;
     public bool recordAbilitySelect;
+
+    public IConfigValueIncrease EffectConfig =>
+        effectItem == null ? null : (effectItem.effectController as IConfigValueIncrease);
+
     public void ActiveEffect(Manager manager)
     {
-        PlaneController.Instance.GetComponent<ReceiveEffect>().ApplyEffect(effectItem,null);
+        PlaneController.Instance.GetComponent<ReceiveEffect>().ApplyEffect(effectItem, null);
     }
 
     public bool IsRecordAbilitySelect()
@@ -462,5 +437,28 @@ public class AddEffectToPlayer : IAbilityEffect
     {
         ActiveEffect(Manager.Instance);
     }
-    
+
+    public float StartValue
+    {
+        get => EffectConfig.StartValue;
+        set => EffectConfig.StartValue = value;
+    }
+
+    public float IncreaseValue
+    {
+        get => EffectConfig.IncreaseValue;
+        set => EffectConfig.IncreaseValue = value;
+    }
+
+    public bool IsCanConfig()
+    {
+        return EffectConfig != null;
+    }
+
+    public void MarkSave()
+    {
+        #if UNITY_EDITOR
+        EditorUtility.SetDirty(effectItem);
+        #endif
+    }
 }

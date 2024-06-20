@@ -19,8 +19,9 @@ namespace SpaceShip.BG_Database
     [System.Serializable]
     public class AbilityUpgradeReadDatabase : BaseReadDatabase
     {
-        public Dictionary<string, IRewriteConfig> dictRewrite;
-        public Dictionary<string, IDatabaseUpdate> configParses;
+        [BoxGroup("Active Ability")] public Dictionary<string, IRewriteConfig> dictRewrite;
+        [BoxGroup("Active Ability")] public Dictionary<string, IDatabaseUpdate> configParses;
+
         public override void LoadData(object receiveData)
         {
             if (receiveData is not AbilityShooterConfig abilityShooterConfig) return;
@@ -85,11 +86,11 @@ namespace SpaceShip.BG_Database
                 var final = soUpgradeFinal.upgradeControllers;
                 ClearBeforeLoad(final);
                 AddUpgrades(updateAbiInfo.Bgdb_final, final);
-                
             }
 
             EditorUtility.SetDirty(abilityShooterConfig);
             AssetDatabase.Refresh();
+            AssetDatabase.SaveAssets();
         }
 
         private void ClearBeforeLoad(List<IAbilityUpgradeController> defaultUpgrade)
@@ -145,8 +146,8 @@ namespace SpaceShip.BG_Database
                 var newUpgrade = parse.BuildUpgradeController(infoConfigs);
                 if (newUpgrade != null && newUpgrade is IAbilityUpgradeController abilityUpgradeController)
                 {
-                    (abilityUpgradeController  as IDatabaseUpdate)?.SetCanReload(true);
-                    defaultUpgrade.Add(abilityUpgradeController); 
+                    (abilityUpgradeController as IDatabaseUpdate)?.SetCanReload(true);
+                    defaultUpgrade.Add(abilityUpgradeController);
                 }
             }
             else if (keyUpgrade.IndexOf("u_") == 0) //update exists upgrade
@@ -166,8 +167,9 @@ namespace SpaceShip.BG_Database
             }
         }
 
-        public AbilityShooterConfig abilityShooterConfig;
+        [BoxGroup("Active Ability")] public AbilityShooterConfig abilityShooterConfig;
 
+        [BoxGroup("Active Ability")]
         [Button]
         private void LoadDatabaseAbilityTarget()
         {
@@ -176,12 +178,82 @@ namespace SpaceShip.BG_Database
                 EditorUtility.DisplayDialog("No Target Set", "Field [abilityUpgradeConfig] is empty", "OK");
                 return;
             }
+
             LoadData(abilityShooterConfig);
         }
 
         #region load database ability passive
-        
-        
+
+        [BoxGroup("Passive Ability")] public ListAbilities listAbilitiesTarget;
+
+        [BoxGroup("Passive Ability")]
+        [Button]
+        private void LoadPassiveAbility()
+        {
+            if (listAbilitiesTarget == null)
+            {
+                EditorUtility.DisplayDialog("No Target Set", "Field [listAbilitiesTarget] is empty", "OK");
+                return;
+            }
+            Dictionary<int, Bgdb_PassiveAbility> dictDataStats = new Dictionary<int, Bgdb_PassiveAbility>();
+            var data = Bgdb_PassiveAbility.FindEntities(x => x.Bgdb_inGame_ID != 0);
+            foreach (var d in data)
+            {
+                dictDataStats.Add(d.Bgdb_inGame_ID, d);
+            }
+
+            Bgdb_PassiveAbility passiveAbility = null;
+            foreach (var abilityItem in listAbilitiesTarget.listAbilities)
+            {
+                if (dictDataStats.TryGetValue(abilityItem.id,out passiveAbility) && abilityItem.abilityEffect!=null && abilityItem.abilityEffect is  IConfigValueIncrease configValueIncrease && configValueIncrease.IsCanConfig())
+                {
+                    abilityItem.name = passiveAbility.Bgdb_name;
+                    configValueIncrease.StartValue = passiveAbility.Bgdb_baseValue;
+                    configValueIncrease.IncreaseValue = passiveAbility.Bgdb_IncreasePerLevel;
+                    abilityItem.passiveMatchingWithAttackIds = string.IsNullOrWhiteSpace(passiveAbility.Bgdb_Synergy)
+                        ? new int[0]
+                        : passiveAbility.Bgdb_Synergy.Split(',').Select(x=> Convert.ToInt32(x)).ToArray();
+                    configValueIncrease.MarkSave();
+                    EditorUtility.SetDirty(listAbilitiesTarget);
+                }
+            }
+            EditorUtility.SetDirty(listAbilitiesTarget);
+            AssetDatabase.SaveAssets();
+        }
+
+        [BoxGroup("Passive Ability")]
+        [Button]
+        private void ExportDatabaseAbility()
+        {
+            Dictionary<int, Bgdb_PassiveAbility> dictDataStats = new Dictionary<int, Bgdb_PassiveAbility>();
+            var data = Bgdb_PassiveAbility.FindEntities(x => x.Bgdb_inGame_ID != 0);
+            foreach (var d in data)
+            {
+                dictDataStats.Add(d.Bgdb_inGame_ID, d);
+            }
+
+            foreach (var abilityItem in listAbilitiesTarget.listAbilities)
+            {
+                var configEffect = abilityItem.abilityEffect as IConfigValueIncrease;
+                if (abilityItem.id <= 0 || (configEffect == null) || !configEffect.IsCanConfig()) continue;
+                Bgdb_PassiveAbility entityEdit = null;
+                if (dictDataStats.ContainsKey(abilityItem.id))
+                {
+                    entityEdit = dictDataStats[abilityItem.id];
+                }
+                else
+                {
+                    entityEdit = Bgdb_PassiveAbility.NewEntity();
+                }
+
+                entityEdit.Bgdb_inGame_ID = abilityItem.id;
+                entityEdit.Name = abilityItem.name;
+
+                entityEdit.Bgdb_baseValue = configEffect.StartValue;
+                entityEdit.Bgdb_IncreasePerLevel = configEffect.IncreaseValue;
+                entityEdit.Bgdb_Synergy = String.Join(",",abilityItem.passiveMatchingWithAttackIds);
+            }
+        }
 
         #endregion
     }
