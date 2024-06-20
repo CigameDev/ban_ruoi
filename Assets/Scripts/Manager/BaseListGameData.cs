@@ -74,6 +74,7 @@ public abstract class BaseListGameData<T> : ScriptableObject where T : BaseGameD
             // editData = null;
             EditorUtility.SetDirty(this);
             AssetDatabase.Refresh();
+            AssetDatabase.SaveAssets();
         }
     }
 
