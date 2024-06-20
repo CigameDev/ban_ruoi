@@ -15,11 +15,11 @@ namespace SpaceShip.UI
 	public class UnlockPopup_Talent : UIElement, ILocalizationParamsManager
     {
 		[SerializeField] Button learnButton;
-        [SerializeField] TextMeshProUGUI skillName;
-        [SerializeField] TextMeshProUGUI des;
         [SerializeField]
         LocalizationParamsManager paramDes;
         [SerializeField] Localize localizeDes;
+        [SerializeField] Localize localizeSkillName;
+
 
         [SerializeField] TextMeshProUGUI gold;
         [SerializeField] TextMeshProUGUI point;
@@ -34,7 +34,7 @@ namespace SpaceShip.UI
         }
         private void OnEnable()
         {
-            skillName.text = I2.Loc.LocalizationManager.GetTranslation("TalentName/" + talentTreeItem.nameCodeI2);
+            localizeSkillName.SetTerm("TalentName/" + talentTreeItem.nameCodeI2);
             localizeDes.SetTerm("TalentName/" + talentTreeItem.nameCodeI2);
             if (!LocalizationManager.ParamManagers.Contains(this))
             {
@@ -46,16 +46,11 @@ namespace SpaceShip.UI
             {
                 point.text = $"{DataManager.Instance.currency.evolutionPointNumber}/{talentTreeItem.costPoint}";
                 localizeDes.SetTerm("SpecialTalent/" + talentTreeItem.nameCodeI2);
-
-                //des.text = I2.Loc.LocalizationManager.GetTranslation("SpecialTalent/" + talentTreeItem.nameCodeI2) + " " + talentTreeItem.amount + "%";
-
             }
             else
             {
                 point.text = $"{DataManager.Instance.currency.skillPointNumber}/{talentTreeItem.costPoint}";
                 localizeDes.SetTerm("NormalTalent/" + talentTreeItem.nameCodeI2);
-
-                //des.text = I2.Loc.LocalizationManager.GetTranslation("NormalTalent/" + talentTreeItem.nameCodeI2) + " + " + talentTreeItem.amount;
             }
 
             if (EnoughPoint())
@@ -84,10 +79,6 @@ namespace SpaceShip.UI
         private void Start()
         {
             learnButton.onClick.AddListener(OnClickLearnButton);
-            //skillName.text = talentTreeItem.nameSkill;
-
-            //des.text = $"{talentTreeItem.des}+ {talentTreeItem.amount}";
-
         }
 
         private void OnClickLearnButton()

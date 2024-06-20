@@ -12,8 +12,6 @@ namespace SpaceShip.UI
 	
 	public class LockPopup_Talent : UIElement, ILocalizationParamsManager
     {
-		[SerializeField] TextMeshProUGUI skillName;
-		[SerializeField] TextMeshProUGUI des;
         [SerializeField] TextMeshProUGUI gold;
         [SerializeField] TextMeshProUGUI point;
         [SerializeField] Color redColor, whiteColor;
@@ -21,6 +19,7 @@ namespace SpaceShip.UI
         [SerializeField]
         LocalizationParamsManager paramDes;
         [SerializeField] Localize localizeDes;
+        [SerializeField] Localize localizeSkillName;
 
         private TalentTreeItem talentTreeItem;
 
@@ -32,7 +31,7 @@ namespace SpaceShip.UI
 
         private void OnEnable()
         {
-            skillName.text = I2.Loc.LocalizationManager.GetTranslation("TalentName/"+talentTreeItem.nameCodeI2);
+            localizeSkillName.SetTerm("TalentName/" + talentTreeItem.nameCodeI2);
             localizeDes.SetTerm("TalentName/" + talentTreeItem.nameCodeI2);
             if (!LocalizationManager.ParamManagers.Contains(this))
             {
@@ -40,23 +39,15 @@ namespace SpaceShip.UI
                 LocalizationManager.LocalizeAll(true);
             }
 
-            //des.text = $"{talentTreeItem.des}+ {talentTreeItem.amount}";
-
-
             if (talentTreeItem.isSpecial)
             {
                 point.text = $"{DataManager.Instance.currency.evolutionPointNumber}/{talentTreeItem.costPoint}";
                 localizeDes.SetTerm("SpecialTalent/" + talentTreeItem.nameCodeI2);
-
-                //des.text = I2.Loc.LocalizationManager.GetTranslation("SpecialTalent/" + talentTreeItem.nameCodeI2) + " " + talentTreeItem.amount + "%";
-
             }
             else
             {
                 point.text = $"{DataManager.Instance.currency.skillPointNumber}/{talentTreeItem.costPoint}";
                 localizeDes.SetTerm("NormalTalent/" + talentTreeItem.nameCodeI2);
-
-                //des.text = I2.Loc.LocalizationManager.GetTranslation("NormalTalent/" + talentTreeItem.nameCodeI2) + " + " + talentTreeItem.amount;
             }
 
             if (EnoughPoint())
@@ -80,13 +71,6 @@ namespace SpaceShip.UI
                 gold.color = redColor;
             }
         }
-        private void Start()
-        {
-            //skillName.text = talentTreeItem.nameSkill;
-
-            //des.text = $"{talentTreeItem.des}+ {talentTreeItem.amount}";
-        }
-
         private bool EnoughGold()
         {
             if (DataManager.Instance.currency.goldNumber < talentTreeItem.costGold) return false;

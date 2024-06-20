@@ -11,12 +11,10 @@ namespace SpaceShip.UI
 	
 	public class LearnPopup_Talent : UIElement, ILocalizationParamsManager
     {
-		[SerializeField] TextMeshProUGUI skillName;
-		[SerializeField] TextMeshProUGUI des;
-
         [SerializeField]
         LocalizationParamsManager paramDes;
         [SerializeField] Localize localizeDes;
+        [SerializeField] Localize localizeSkillName;
 
         private TalentTreeItem talentTreeItem;
 
@@ -36,7 +34,7 @@ namespace SpaceShip.UI
         }
         private void OnEnable()
         {
-            skillName.text = I2.Loc.LocalizationManager.GetTranslation("TalentName/"+talentTreeItem.nameCodeI2);
+            localizeSkillName.SetTerm("TalentName/" + talentTreeItem.nameCodeI2);
             localizeDes.SetTerm("TalentName/" + talentTreeItem.nameCodeI2);
 
             if (!LocalizationManager.ParamManagers.Contains(this))
@@ -55,7 +53,6 @@ namespace SpaceShip.UI
                 localizeDes.SetTerm("NormalTalent/" + talentTreeItem.nameCodeI2);
 
             }
-
         }
 
         private void OnDisable()
