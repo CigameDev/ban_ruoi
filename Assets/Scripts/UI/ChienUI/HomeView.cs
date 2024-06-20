@@ -11,8 +11,6 @@ using I2.Loc;
 using DG.Tweening;
 using SpaceShip.Core;
 using SpaceShip.Data;
-using Doozy.Runtime.Reactor.Easings;
-using Doozy.Runtime.UIManager.Triggers;
 using Spine.Unity;
 using Spine;
 using com.ootii.Messages;
