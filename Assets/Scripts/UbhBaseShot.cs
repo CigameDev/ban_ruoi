@@ -422,7 +422,7 @@ public abstract class UbhBaseShot : UbhMonoBehaviour, IDamager, IChangeBulletNum
 
     private void OnStatChanged(StatType statType)
     {
-        if (statType == bulletSpeedDependStat)
+        if (statType == bulletSpeedDependStat || statType == StatType.all)
         {
             CalculateBulletSpeed();
         }

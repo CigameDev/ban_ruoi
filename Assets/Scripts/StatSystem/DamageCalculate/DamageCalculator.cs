@@ -24,6 +24,10 @@ public static class DamageCalculator
 
         //if (isDamageOverTime) result.damageAmount = AddDamageOverTimeBonus(casterCharComp, result.damageAmount);
 
+        //armor
+        var armor = targetCharComp.GetStatValue(StatType.armor);
+        result.damageAmount = Mathf.Max(result.damageAmount - armor,0f);
+        
         if (result.caster.unitType == UnitType.Player)
         {
             float dmgBonusOnBoss = casterCharComp.GetStatValue(StatType.dmgBoss);
