@@ -246,7 +246,8 @@ public class MenuMapView : PopupBase
         Show(nameMapTf);
         Show(numberWavePassedTf);
         Show(desMapTf);
-        Show(selectButtonTf);
+        //Show(selectButtonTf);
+        selectButtonTf.gameObject.SetActive(true);
         Show(rewardReceivedTf);
     }  
     private void ShowUnlocked()
@@ -254,7 +255,8 @@ public class MenuMapView : PopupBase
         Show(nameMapTf);
         Show(numberWavePassedTf);
         Show(desMapTf);
-        Show(selectButtonTf);
+        //Show(selectButtonTf);
+        selectButtonTf.gameObject.SetActive(true);
         Show(abilityUnlockTf);
     }  
     private void ShowNotPassYet()
