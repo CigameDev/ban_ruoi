@@ -46,6 +46,7 @@ public class LuckyWheelPanel : PopupBase
         {
             maxRewardRate += item.rewardChance;
         }
+        SetRewardNumbRate();
         PreSpin();
         btnSpin.interactable = true;
         btnSpin.gameObject.SetActive(true);
@@ -53,6 +54,14 @@ public class LuckyWheelPanel : PopupBase
         fireworkParticle.gameObject.SetActive(false);
     }
 
+    private void SetRewardNumbRate()
+    {
+        var entities = Bgdb_LuckyWheelRewardNumb.FindEntities(entity => !string.IsNullOrEmpty(entity.Bgdb_name));
+        if (entities[0] == null) return;
+        lowRewardRate = entities[0].Bgdb_one_reward;
+        midRewardRate = entities[0].Bgdb_three_rewards;
+        highRewardRate = entities[0].Bgdb_five_rewards;
+    }
     protected override void OnCompleteShow()
     {
         PreSpin();
