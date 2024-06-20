@@ -119,6 +119,7 @@ public partial class Bgdb_AbilityUpgrade : BGEntity
 	private static readonly Bgdb_TalentTree.Factory _factory5_PFS = new Bgdb_TalentTree.Factory();
 	private static readonly Bgdb_EntityStats.Factory _factory6_PFS = new Bgdb_EntityStats.Factory();
 	private static readonly Bgdb_PassiveAbility.Factory _factory7_PFS = new Bgdb_PassiveAbility.Factory();
+	private static readonly Bgdb_LuckyWheelRewardNumb.Factory _factory8_PFS = new Bgdb_LuckyWheelRewardNumb.Factory();
 	private Bgdb_AbilityUpgrade() : base(MetaDefault) {}
 	private Bgdb_AbilityUpgrade(BGId id) : base(MetaDefault, id) {}
 	private Bgdb_AbilityUpgrade(BGMetaEntity meta) : base(meta) {}
@@ -182,6 +183,7 @@ public partial class Bgdb_DB_WaveExp : BGEntity
 	private static readonly Bgdb_TalentTree.Factory _factory5_PFS = new Bgdb_TalentTree.Factory();
 	private static readonly Bgdb_EntityStats.Factory _factory6_PFS = new Bgdb_EntityStats.Factory();
 	private static readonly Bgdb_PassiveAbility.Factory _factory7_PFS = new Bgdb_PassiveAbility.Factory();
+	private static readonly Bgdb_LuckyWheelRewardNumb.Factory _factory8_PFS = new Bgdb_LuckyWheelRewardNumb.Factory();
 	private Bgdb_DB_WaveExp() : base(MetaDefault) {}
 	private Bgdb_DB_WaveExp(BGId id) : base(MetaDefault, id) {}
 	private Bgdb_DB_WaveExp(BGMetaEntity meta) : base(meta) {}
@@ -259,6 +261,7 @@ public partial class Bgdb_LuckyWheelReward : BGEntity
 	private static readonly Bgdb_TalentTree.Factory _factory5_PFS = new Bgdb_TalentTree.Factory();
 	private static readonly Bgdb_EntityStats.Factory _factory6_PFS = new Bgdb_EntityStats.Factory();
 	private static readonly Bgdb_PassiveAbility.Factory _factory7_PFS = new Bgdb_PassiveAbility.Factory();
+	private static readonly Bgdb_LuckyWheelRewardNumb.Factory _factory8_PFS = new Bgdb_LuckyWheelRewardNumb.Factory();
 	private Bgdb_LuckyWheelReward() : base(MetaDefault) {}
 	private Bgdb_LuckyWheelReward(BGId id) : base(MetaDefault, id) {}
 	private Bgdb_LuckyWheelReward(BGMetaEntity meta) : base(meta) {}
@@ -364,6 +367,7 @@ public partial class Bgdb_DropItemRateByLevel : BGEntity
 	private static readonly Bgdb_TalentTree.Factory _factory5_PFS = new Bgdb_TalentTree.Factory();
 	private static readonly Bgdb_EntityStats.Factory _factory6_PFS = new Bgdb_EntityStats.Factory();
 	private static readonly Bgdb_PassiveAbility.Factory _factory7_PFS = new Bgdb_PassiveAbility.Factory();
+	private static readonly Bgdb_LuckyWheelRewardNumb.Factory _factory8_PFS = new Bgdb_LuckyWheelRewardNumb.Factory();
 	private Bgdb_DropItemRateByLevel() : base(MetaDefault) {}
 	private Bgdb_DropItemRateByLevel(BGId id) : base(MetaDefault, id) {}
 	private Bgdb_DropItemRateByLevel(BGMetaEntity meta) : base(meta) {}
@@ -448,6 +452,7 @@ public partial class Bgdb_DropItemRateByEnemy : BGEntity
 	private static readonly Bgdb_TalentTree.Factory _factory5_PFS = new Bgdb_TalentTree.Factory();
 	private static readonly Bgdb_EntityStats.Factory _factory6_PFS = new Bgdb_EntityStats.Factory();
 	private static readonly Bgdb_PassiveAbility.Factory _factory7_PFS = new Bgdb_PassiveAbility.Factory();
+	private static readonly Bgdb_LuckyWheelRewardNumb.Factory _factory8_PFS = new Bgdb_LuckyWheelRewardNumb.Factory();
 	private Bgdb_DropItemRateByEnemy() : base(MetaDefault) {}
 	private Bgdb_DropItemRateByEnemy(BGId id) : base(MetaDefault, id) {}
 	private Bgdb_DropItemRateByEnemy(BGMetaEntity meta) : base(meta) {}
@@ -539,6 +544,7 @@ public partial class Bgdb_TalentTree : BGEntity
 	private static readonly Bgdb_TalentTree.Factory _factory5_PFS = new Bgdb_TalentTree.Factory();
 	private static readonly Bgdb_EntityStats.Factory _factory6_PFS = new Bgdb_EntityStats.Factory();
 	private static readonly Bgdb_PassiveAbility.Factory _factory7_PFS = new Bgdb_PassiveAbility.Factory();
+	private static readonly Bgdb_LuckyWheelRewardNumb.Factory _factory8_PFS = new Bgdb_LuckyWheelRewardNumb.Factory();
 	private Bgdb_TalentTree() : base(MetaDefault) {}
 	private Bgdb_TalentTree(BGId id) : base(MetaDefault, id) {}
 	private Bgdb_TalentTree(BGMetaEntity meta) : base(meta) {}
@@ -623,6 +629,7 @@ public partial class Bgdb_EntityStats : BGEntity
 	private static readonly Bgdb_TalentTree.Factory _factory5_PFS = new Bgdb_TalentTree.Factory();
 	private static readonly Bgdb_EntityStats.Factory _factory6_PFS = new Bgdb_EntityStats.Factory();
 	private static readonly Bgdb_PassiveAbility.Factory _factory7_PFS = new Bgdb_PassiveAbility.Factory();
+	private static readonly Bgdb_LuckyWheelRewardNumb.Factory _factory8_PFS = new Bgdb_LuckyWheelRewardNumb.Factory();
 	private Bgdb_EntityStats() : base(MetaDefault) {}
 	private Bgdb_EntityStats(BGId id) : base(MetaDefault, id) {}
 	private Bgdb_EntityStats(BGMetaEntity meta) : base(meta) {}
@@ -707,6 +714,7 @@ public partial class Bgdb_PassiveAbility : BGEntity
 	private static readonly Bgdb_TalentTree.Factory _factory5_PFS = new Bgdb_TalentTree.Factory();
 	private static readonly Bgdb_EntityStats.Factory _factory6_PFS = new Bgdb_EntityStats.Factory();
 	private static readonly Bgdb_PassiveAbility.Factory _factory7_PFS = new Bgdb_PassiveAbility.Factory();
+	private static readonly Bgdb_LuckyWheelRewardNumb.Factory _factory8_PFS = new Bgdb_LuckyWheelRewardNumb.Factory();
 	private Bgdb_PassiveAbility() : base(MetaDefault) {}
 	private Bgdb_PassiveAbility(BGId id) : base(MetaDefault, id) {}
 	private Bgdb_PassiveAbility(BGMetaEntity meta) : base(meta) {}
@@ -720,5 +728,69 @@ public partial class Bgdb_PassiveAbility : BGEntity
 	public static Bgdb_PassiveAbility NewEntity() => (Bgdb_PassiveAbility) MetaDefault.NewEntity();
 	public static Bgdb_PassiveAbility NewEntity(BGId entityId) => (Bgdb_PassiveAbility) MetaDefault.NewEntity(entityId);
 	public static Bgdb_PassiveAbility NewEntity(Action<Bgdb_PassiveAbility> callback) => (Bgdb_PassiveAbility) MetaDefault.NewEntity(new BGMetaEntity.NewEntityContext(entity => callback((Bgdb_PassiveAbility)entity)));
+}
+
+public partial class Bgdb_LuckyWheelRewardNumb : BGEntity
+{
+
+	public class Factory : BGEntity.EntityFactory
+	{
+		public BGEntity NewEntity(BGMetaEntity meta) => new Bgdb_LuckyWheelRewardNumb(meta);
+		public BGEntity NewEntity(BGMetaEntity meta, BGId id) => new Bgdb_LuckyWheelRewardNumb(meta, id);
+	}
+	private static BansheeGz.BGDatabase.BGMetaRow _metaDefault;
+	public static BansheeGz.BGDatabase.BGMetaRow MetaDefault => _metaDefault ?? (_metaDefault = BGCodeGenUtils.GetMeta<BansheeGz.BGDatabase.BGMetaRow>(new BGId(5370509871013955578UL,17334770907553723051UL), () => _metaDefault = null));
+	public static BansheeGz.BGDatabase.BGRepoEvents Events => BGRepo.I.Events;
+	public static int CountEntities => MetaDefault.CountEntities;
+	public System.String Bgdb_name
+	{
+		get => _Bgdb_name[Index];
+		set => _Bgdb_name[Index] = value;
+	}
+	public System.Single Bgdb_one_reward
+	{
+		get => _Bgdb_one_reward[Index];
+		set => _Bgdb_one_reward[Index] = value;
+	}
+	public System.Single Bgdb_three_rewards
+	{
+		get => _Bgdb_three_rewards[Index];
+		set => _Bgdb_three_rewards[Index] = value;
+	}
+	public System.Single Bgdb_five_rewards
+	{
+		get => _Bgdb_five_rewards[Index];
+		set => _Bgdb_five_rewards[Index] = value;
+	}
+	private static BansheeGz.BGDatabase.BGFieldEntityName _ufle12jhs77_Bgdb_name;
+	public static BansheeGz.BGDatabase.BGFieldEntityName _Bgdb_name => _ufle12jhs77_Bgdb_name ?? (_ufle12jhs77_Bgdb_name = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldEntityName>(MetaDefault, new BGId(5531622765672792969UL, 12979221698602958214UL), () => _ufle12jhs77_Bgdb_name = null));
+	private static BansheeGz.BGDatabase.BGFieldFloat _ufle12jhs77_Bgdb_one_reward;
+	public static BansheeGz.BGDatabase.BGFieldFloat _Bgdb_one_reward => _ufle12jhs77_Bgdb_one_reward ?? (_ufle12jhs77_Bgdb_one_reward = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldFloat>(MetaDefault, new BGId(5712005719064252369UL, 16609483258591230904UL), () => _ufle12jhs77_Bgdb_one_reward = null));
+	private static BansheeGz.BGDatabase.BGFieldFloat _ufle12jhs77_Bgdb_three_rewards;
+	public static BansheeGz.BGDatabase.BGFieldFloat _Bgdb_three_rewards => _ufle12jhs77_Bgdb_three_rewards ?? (_ufle12jhs77_Bgdb_three_rewards = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldFloat>(MetaDefault, new BGId(5662838658274601986UL, 3044329363999648422UL), () => _ufle12jhs77_Bgdb_three_rewards = null));
+	private static BansheeGz.BGDatabase.BGFieldFloat _ufle12jhs77_Bgdb_five_rewards;
+	public static BansheeGz.BGDatabase.BGFieldFloat _Bgdb_five_rewards => _ufle12jhs77_Bgdb_five_rewards ?? (_ufle12jhs77_Bgdb_five_rewards = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldFloat>(MetaDefault, new BGId(4940763395752999648UL, 16272697562228486322UL), () => _ufle12jhs77_Bgdb_five_rewards = null));
+	private static readonly Bgdb_AbilityUpgrade.Factory _factory0_PFS = new Bgdb_AbilityUpgrade.Factory();
+	private static readonly Bgdb_DB_WaveExp.Factory _factory1_PFS = new Bgdb_DB_WaveExp.Factory();
+	private static readonly Bgdb_LuckyWheelReward.Factory _factory2_PFS = new Bgdb_LuckyWheelReward.Factory();
+	private static readonly Bgdb_DropItemRateByLevel.Factory _factory3_PFS = new Bgdb_DropItemRateByLevel.Factory();
+	private static readonly Bgdb_DropItemRateByEnemy.Factory _factory4_PFS = new Bgdb_DropItemRateByEnemy.Factory();
+	private static readonly Bgdb_TalentTree.Factory _factory5_PFS = new Bgdb_TalentTree.Factory();
+	private static readonly Bgdb_EntityStats.Factory _factory6_PFS = new Bgdb_EntityStats.Factory();
+	private static readonly Bgdb_PassiveAbility.Factory _factory7_PFS = new Bgdb_PassiveAbility.Factory();
+	private static readonly Bgdb_LuckyWheelRewardNumb.Factory _factory8_PFS = new Bgdb_LuckyWheelRewardNumb.Factory();
+	private Bgdb_LuckyWheelRewardNumb() : base(MetaDefault) {}
+	private Bgdb_LuckyWheelRewardNumb(BGId id) : base(MetaDefault, id) {}
+	private Bgdb_LuckyWheelRewardNumb(BGMetaEntity meta) : base(meta) {}
+	private Bgdb_LuckyWheelRewardNumb(BGMetaEntity meta, BGId id) : base(meta, id) {}
+	public static Bgdb_LuckyWheelRewardNumb FindEntity(Predicate<Bgdb_LuckyWheelRewardNumb> filter) => BGCodeGenUtils.FindEntity(MetaDefault, filter);
+	public static List<Bgdb_LuckyWheelRewardNumb> FindEntities(Predicate<Bgdb_LuckyWheelRewardNumb> filter, List<Bgdb_LuckyWheelRewardNumb> result=null, Comparison<Bgdb_LuckyWheelRewardNumb> sort=null) => BGCodeGenUtils.FindEntities(MetaDefault, filter, result, sort);
+	public static void ForEachEntity(Action<Bgdb_LuckyWheelRewardNumb> action, Predicate<Bgdb_LuckyWheelRewardNumb> filter=null, Comparison<Bgdb_LuckyWheelRewardNumb> sort=null) => BGCodeGenUtils.ForEachEntity(MetaDefault, action, filter, sort);
+	public static Bgdb_LuckyWheelRewardNumb GetEntity(BGId entityId) => (Bgdb_LuckyWheelRewardNumb) MetaDefault.GetEntity(entityId);
+	public static Bgdb_LuckyWheelRewardNumb GetEntity(int index) => (Bgdb_LuckyWheelRewardNumb) MetaDefault[index];
+	public static Bgdb_LuckyWheelRewardNumb GetEntity(string entityName) => (Bgdb_LuckyWheelRewardNumb) MetaDefault.GetEntity(entityName);
+	public static Bgdb_LuckyWheelRewardNumb NewEntity() => (Bgdb_LuckyWheelRewardNumb) MetaDefault.NewEntity();
+	public static Bgdb_LuckyWheelRewardNumb NewEntity(BGId entityId) => (Bgdb_LuckyWheelRewardNumb) MetaDefault.NewEntity(entityId);
+	public static Bgdb_LuckyWheelRewardNumb NewEntity(Action<Bgdb_LuckyWheelRewardNumb> callback) => (Bgdb_LuckyWheelRewardNumb) MetaDefault.NewEntity(new BGMetaEntity.NewEntityContext(entity => callback((Bgdb_LuckyWheelRewardNumb)entity)));
 }
 #pragma warning restore 414
