@@ -26,6 +26,7 @@ public enum StatType
 {
     none = 1,
     damage = 10,
+    armor = 15,
     damageReduce = 20,
     damageReceivedMultiplier = 21,
     hp = 29,
