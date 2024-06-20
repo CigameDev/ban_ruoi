@@ -90,8 +90,8 @@ public class MenuMapView : PopupBase
     private void SetNameMap(int indexMap)
     {
         string name = I2.Loc.LocalizationManager.GetTranslation(GameConst.MAP_NAME + indexMap);
-        //nameMap.text = $"{indexMap}.{name}";
-        nameMap.text = $"{name}";
+        //nameMap.text = $"{name}";
+        nameMap.text = $"{indexMap}.{name}";
     }
         
         
