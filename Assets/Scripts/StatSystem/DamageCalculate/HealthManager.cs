@@ -82,6 +82,7 @@ public class HealthManager : MonoBehaviour
         if (!init)
         {
             configuration.Init();
+            configuration.died -= OnConfigurationDied;
             configuration.died += OnConfigurationDied;
         }
 
@@ -100,14 +101,11 @@ public class HealthManager : MonoBehaviour
         {
             _characterStats.OnStatChanged -= OnStatsChanged;
         }
+        configuration.died -= OnConfigurationDied;
+        init = false;
     }
-
     private void OnStatsChanged(StatType statType)
     {
-        if (gameObject.name.IndexOf("Player") >= 0)
-        {
-            Debug.Log($"OnStatsChanged {statType.ToString()}");
-        }
         if (statType == StatType.maxHp)
         {
             var oldMaxHp = configuration.maxHealth;
