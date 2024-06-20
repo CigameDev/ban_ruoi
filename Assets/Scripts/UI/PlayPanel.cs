@@ -251,6 +251,8 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
     public MMF_Player mmAddExp;
     public void AddExp(float amount)
     {
+        var expBonus = PlaneController.Instance.GetOwner().GetStatValue(StatType.expBonus);
+        amount *= (1f + expBonus);
         GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.ReceiveExp);
         fillImageExp.fillAmount = remainExp / 1000;
         bool levelUp = amount + remainExp >= 1000;
@@ -320,7 +322,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         }
         else
         {
-            float expAdd = expConfig.expReward * Manager.Instance.rateExp;
+            float expAdd = expConfig.expReward;
             AddExp(expAdd);
         }
     }
@@ -429,7 +431,9 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
 
     public void OnMMEvent(DropCoinValue eventType)
     {
-        float pickGold = Mathf.Floor(eventType.coinValue * Manager.Instance.rateGold);
+        // float pickGold = Mathf.Floor(eventType.coinValue * Manager.Instance.rateGold);
+        var bonusGold = PlaneController.Instance.GetOwner().GetStatValue(StatType.goldBonus);
+        float pickGold = Mathf.Floor(eventType.coinValue * (1f + bonusGold));
         _goldValue += pickGold;
         txtGold.text = _goldValue.ToString();
         Manager.Instance.saveData.pickedGold = _goldValue;

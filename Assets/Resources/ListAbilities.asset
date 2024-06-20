@@ -322,15 +322,11 @@ MonoBehaviour:
     abilitiParams:
     - key: 4
       valueAbilitiParams: 10
-    statModifiers:
-    - statType: 10
-      Value: 0.1
-      Type: 200
-      priority: 0
+    statModifiers: []
     upgrade: 
     abilityUpgradeConfigs: []
     abilityEffect:
-      rid: -2
+      rid: 5478219262501585029
     acquired: 0
   - id: 20
     name: 'Atk Speed Boost '
@@ -350,15 +346,11 @@ MonoBehaviour:
     abilitiParams:
     - key: 6
       valueAbilitiParams: 15
-    statModifiers:
-    - statType: 35
-      Value: 0.1
-      Type: 100
-      priority: 0
+    statModifiers: []
     upgrade: 
     abilityUpgradeConfigs: []
     abilityEffect:
-      rid: -2
+      rid: 5478219262501585030
     acquired: 0
   - id: 21
     name: Crit rate
@@ -376,15 +368,11 @@ MonoBehaviour:
     nameCodeI2: Crit rate
     atkPartern: 0
     abilitiParams: []
-    statModifiers:
-    - statType: 60
-      Value: 7
-      Type: 100
-      priority: 0
+    statModifiers: []
     upgrade: 
     abilityUpgradeConfigs: []
     abilityEffect:
-      rid: -2
+      rid: 5478219262501585031
     acquired: 0
   - id: 22
     name: Crit Damage
@@ -402,15 +390,11 @@ MonoBehaviour:
     nameCodeI2: Crit damage
     atkPartern: 0
     abilitiParams: []
-    statModifiers:
-    - statType: 70
-      Value: 0.1
-      Type: 100
-      priority: 0
+    statModifiers: []
     upgrade: 
     abilityUpgradeConfigs: []
     abilityEffect:
-      rid: -2
+      rid: 5478219262501585032
     acquired: 0
   - id: 23
     name: Increase HP
@@ -428,15 +412,11 @@ MonoBehaviour:
     nameCodeI2: Increase HP
     atkPartern: 0
     abilitiParams: []
-    statModifiers:
-    - statType: 30
-      Value: 0.2
-      Type: 200
-      priority: 0
+    statModifiers: []
     upgrade: 
     abilityUpgradeConfigs: []
     abilityEffect:
-      rid: -2
+      rid: 5478219262501585033
     acquired: 0
   - id: 24
     name: Armor
@@ -454,15 +434,11 @@ MonoBehaviour:
     nameCodeI2: Armor
     atkPartern: 0
     abilitiParams: []
-    statModifiers:
-    - statType: 20
-      Value: 0.05
-      Type: 100
-      priority: 0
+    statModifiers: []
     upgrade: 
     abilityUpgradeConfigs: []
     abilityEffect:
-      rid: -2
+      rid: 5478219262501585034
     acquired: 0
   - id: 25
     name: Shield
@@ -513,7 +489,7 @@ MonoBehaviour:
     upgrade: 
     abilityUpgradeConfigs: []
     abilityEffect:
-      rid: 1161227283608895498
+      rid: 5478219269064097897
     acquired: 0
   - id: 27
     name: Increase EXP gain
@@ -535,7 +511,7 @@ MonoBehaviour:
     upgrade: 
     abilityUpgradeConfigs: []
     abilityEffect:
-      rid: 1161227283608895499
+      rid: 5478219269064097892
     acquired: 0
   - id: 28
     name: Heal
@@ -577,15 +553,11 @@ MonoBehaviour:
     abilitiParams:
     - key: 6
       valueAbilitiParams: 15
-    statModifiers:
-    - statType: 36
-      Value: 0.05
-      Type: 100
-      priority: 0
+    statModifiers: []
     upgrade: 
     abilityUpgradeConfigs: []
     abilityEffect:
-      rid: -2
+      rid: 5478219262501585035
     acquired: 0
   - id: 30
     name: "Ki\u1EBFm kh\xED"
@@ -1037,16 +1009,6 @@ MonoBehaviour:
         timeActive: 2
         timeCoolDown: 10
         percentReduce: 0.1
-    - rid: 1161227283608895498
-      type: {class: IncreaseGoldGainEffect, ns: , asm: Assembly-CSharp}
-      data:
-        rateIncreaseFirst: 0.3
-        rateIncreaseSubsequent: 0.1
-    - rid: 1161227283608895499
-      type: {class: IncreaseEXPGainEffect, ns: , asm: Assembly-CSharp}
-      data:
-        rateIncreaseFirst: 0.3
-        rateIncreaseSubsequent: 0.1
     - rid: 2513411390610604035
       type: {class: AddEffectToPlayer, ns: , asm: Assembly-CSharp}
       data:
@@ -1077,3 +1039,48 @@ MonoBehaviour:
       data:
         effectItem: {fileID: 11400000, guid: 759976b69c700984791641e116918e26, type: 2}
         recordAbilitySelect: 0
+    - rid: 5478219262501585029
+      type: {class: AddEffectToPlayer, ns: , asm: Assembly-CSharp}
+      data:
+        effectItem: {fileID: 11400000, guid: 5e47f7b8d4d8e1744b617d52b36a1b10, type: 2}
+        recordAbilitySelect: 1
+    - rid: 5478219262501585030
+      type: {class: AddEffectToPlayer, ns: , asm: Assembly-CSharp}
+      data:
+        effectItem: {fileID: 11400000, guid: aa9d09187b6ceec4d892200e60766bc5, type: 2}
+        recordAbilitySelect: 1
+    - rid: 5478219262501585031
+      type: {class: AddEffectToPlayer, ns: , asm: Assembly-CSharp}
+      data:
+        effectItem: {fileID: 11400000, guid: 094e3529180422942a1fd73a90cf0727, type: 2}
+        recordAbilitySelect: 1
+    - rid: 5478219262501585032
+      type: {class: AddEffectToPlayer, ns: , asm: Assembly-CSharp}
+      data:
+        effectItem: {fileID: 11400000, guid: 57678d5d90e6cea4b81541f96da0e8aa, type: 2}
+        recordAbilitySelect: 1
+    - rid: 5478219262501585033
+      type: {class: AddEffectToPlayer, ns: , asm: Assembly-CSharp}
+      data:
+        effectItem: {fileID: 11400000, guid: 60d32473e690ca54391e109d04b467da, type: 2}
+        recordAbilitySelect: 1
+    - rid: 5478219262501585034
+      type: {class: AddEffectToPlayer, ns: , asm: Assembly-CSharp}
+      data:
+        effectItem: {fileID: 11400000, guid: f3babecf4d85d044b892d6897cd6a799, type: 2}
+        recordAbilitySelect: 1
+    - rid: 5478219262501585035
+      type: {class: AddEffectToPlayer, ns: , asm: Assembly-CSharp}
+      data:
+        effectItem: {fileID: 11400000, guid: aa448bfc2fe23e642b2c7c7deffb90bd, type: 2}
+        recordAbilitySelect: 1
+    - rid: 5478219269064097892
+      type: {class: AddEffectToPlayer, ns: , asm: Assembly-CSharp}
+      data:
+        effectItem: {fileID: 11400000, guid: 531e7f7427e8a0b4882bb1aea737d40c, type: 2}
+        recordAbilitySelect: 1
+    - rid: 5478219269064097897
+      type: {class: AddEffectToPlayer, ns: , asm: Assembly-CSharp}
+      data:
+        effectItem: {fileID: 11400000, guid: 92ee8fd8e615c614bbadcd864ed7b93a, type: 2}
+        recordAbilitySelect: 1
