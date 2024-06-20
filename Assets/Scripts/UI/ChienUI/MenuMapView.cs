@@ -313,7 +313,8 @@ public class MenuMapView : PopupBase
         Hide(desMapTf);
         Hide(rewardReceivedTf);
         Hide(abilityUnlockTf);
-        Hide(selectButtonTf);
+        //Hide(selectButtonTf);
+        selectButtonTf.gameObject.SetActive(false);
     }    
 
     private void SpawnIconMap()

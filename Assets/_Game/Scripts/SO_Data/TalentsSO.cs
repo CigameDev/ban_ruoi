@@ -31,6 +31,7 @@ namespace SpaceShip.SO_Data
 				talent.isSpecial = entity.Bgdb_IsSpecialtalent;
 				talent.amount = entity.Bgdb_IncreaseAmount;
 				talent.costGold = entity.Bgdb_CostGold;
+				talent.isPercent = entity.Bgdb_IsPercent;
 				if(talent.isSpecial)
 				{
 					talent.costPoint = entity.Bgdb_CostEvolutionPoint;
@@ -75,6 +76,7 @@ namespace SpaceShip.SO_Data
 		public int amount;
 		public int costGold;
 		public int costPoint;
+		public bool isPercent;
         public TalentItem talentItem;
 	}
     [System.Serializable]

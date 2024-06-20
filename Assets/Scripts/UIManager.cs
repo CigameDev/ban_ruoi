@@ -191,15 +191,15 @@ public class UIManager : MonoBehaviour
 				if (!talentsSO.allTalents[i].isSpecial)
 				{
 					StatModifier statModifier = talentsSO.allTalents[i].talentItem.statModifier.Clone();
-					if(statModifier.Type == StatModType.Flat )
-					{
-						statModifier.Value = talentsSO.allTalents[i].amount;
 
-                    }	
-					else if(statModifier.Type == StatModType.PercentAdd)
+					if (talentsSO.allTalents[i].isPercent)
 					{
                         statModifier.Value = talentsSO.allTalents[i].amount * 1f / 100f;
-                    }
+                    }	
+					else
+					{
+                        statModifier.Value = talentsSO.allTalents[i].amount;
+                    }	
 					planeDataVariable.Value.statModifiers.Add(statModifier);
 				}	
 				else

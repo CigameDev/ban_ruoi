@@ -520,6 +520,11 @@ public partial class Bgdb_TalentTree : BGEntity
 		get => _Bgdb_CostEvolutionPoint[Index];
 		set => _Bgdb_CostEvolutionPoint[Index] = value;
 	}
+	public System.Boolean Bgdb_IsPercent
+	{
+		get => _Bgdb_IsPercent[Index];
+		set => _Bgdb_IsPercent[Index] = value;
+	}
 	private static BansheeGz.BGDatabase.BGFieldEntityName _ufle12jhs77_Bgdb_name;
 	public static BansheeGz.BGDatabase.BGFieldEntityName _Bgdb_name => _ufle12jhs77_Bgdb_name ?? (_ufle12jhs77_Bgdb_name = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldEntityName>(MetaDefault, new BGId(4624950515871437341UL, 5150317821756456639UL), () => _ufle12jhs77_Bgdb_name = null));
 	private static BansheeGz.BGDatabase.BGFieldInt _ufle12jhs77_Bgdb_TalentID;
@@ -536,6 +541,8 @@ public partial class Bgdb_TalentTree : BGEntity
 	public static BansheeGz.BGDatabase.BGFieldInt _Bgdb_CostSkillPoint => _ufle12jhs77_Bgdb_CostSkillPoint ?? (_ufle12jhs77_Bgdb_CostSkillPoint = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldInt>(MetaDefault, new BGId(5651733270233398109UL, 16998992756340910001UL), () => _ufle12jhs77_Bgdb_CostSkillPoint = null));
 	private static BansheeGz.BGDatabase.BGFieldInt _ufle12jhs77_Bgdb_CostEvolutionPoint;
 	public static BansheeGz.BGDatabase.BGFieldInt _Bgdb_CostEvolutionPoint => _ufle12jhs77_Bgdb_CostEvolutionPoint ?? (_ufle12jhs77_Bgdb_CostEvolutionPoint = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldInt>(MetaDefault, new BGId(5706698697236363572UL, 17444029380806133170UL), () => _ufle12jhs77_Bgdb_CostEvolutionPoint = null));
+	private static BansheeGz.BGDatabase.BGFieldBool _ufle12jhs77_Bgdb_IsPercent;
+	public static BansheeGz.BGDatabase.BGFieldBool _Bgdb_IsPercent => _ufle12jhs77_Bgdb_IsPercent ?? (_ufle12jhs77_Bgdb_IsPercent = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldBool>(MetaDefault, new BGId(5730896707818287350UL, 1039280487727122364UL), () => _ufle12jhs77_Bgdb_IsPercent = null));
 	private static readonly Bgdb_AbilityUpgrade.Factory _factory0_PFS = new Bgdb_AbilityUpgrade.Factory();
 	private static readonly Bgdb_DB_WaveExp.Factory _factory1_PFS = new Bgdb_DB_WaveExp.Factory();
 	private static readonly Bgdb_LuckyWheelReward.Factory _factory2_PFS = new Bgdb_LuckyWheelReward.Factory();
