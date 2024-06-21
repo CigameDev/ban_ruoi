@@ -22,7 +22,7 @@ public class Test : MonoBehaviour, ILocalizationParamsManager
             LocalizationManager.LocalizeAll(true);
         }
         //localizationParamsManager.SetParameterValue("WINNER","HAHAHA");
-        //localizationParamsManager.SetParameterValue("Value","HAHAHA");
+        localizationParamsManager.SetParameterValue("Value","HAHAHA");
         btn.onClick.AddListener(OnclickBtn);
     }
 
