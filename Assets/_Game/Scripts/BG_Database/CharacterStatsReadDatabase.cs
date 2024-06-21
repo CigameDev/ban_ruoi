@@ -90,14 +90,17 @@ namespace SpaceShip.BG_Database
 								statSo.optionValues.Add(k,v);
 							}
 						}
-						
-						
-						
+
+
+						#if UNITY_EDITOR
 						EditorUtility.SetDirty(statSo);
+						#endif
 					}
 				}
 			}
+			#if UNITY_EDITOR
 			AssetDatabase.SaveAssets();
+			#endif
 		}
 
 		private StatModifier BuildModStatFromConfig(StatType stat, string s)
@@ -157,6 +160,7 @@ namespace SpaceShip.BG_Database
 		public List<StatSO> statSos;
 		private static void Dirs(string path, List<StatSO> result)
 		{
+#if UNITY_EDITOR
 			var info = new DirectoryInfo(path);
 			var fileInfo = info.GetFiles();
 			foreach (var file in fileInfo)
@@ -178,6 +182,7 @@ namespace SpaceShip.BG_Database
 			{
 				Dirs(subDir.FullName,result);
 			}
+#endif
 		}
 		[Button]
 		private void UpdateToDatabase()
