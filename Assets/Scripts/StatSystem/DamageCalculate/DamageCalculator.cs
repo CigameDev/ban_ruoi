@@ -28,10 +28,10 @@ public static class DamageCalculator
         var armor = targetCharComp.GetStatValue(StatType.armor);
         result.damageAmount = Mathf.Max(result.damageAmount - armor,0f);
         
-        if (result.caster.unitType == UnitType.Player)
+        if (result.caster.GetUnityType() == UnitType.Player)
         {
             float dmgBonusOnBoss = casterCharComp.GetStatValue(StatType.dmgBoss);
-            if (dmgBonusOnBoss != 0 && IsBoss(result.target.unitType))
+            if (dmgBonusOnBoss != 0 && IsBoss(result.target.GetUnityType()))
             {
                 result.damageAmount *= (1f + dmgBonusOnBoss);
             }
@@ -98,7 +98,7 @@ public static class DamageCalculator
         float resistancePercent = targetEntity.GetStatValue(StatType.damageReduce);
         
         //reduce dmg from boss stats
-        if (IsBoss(casterCharComp.unitType) && targetEntity.unitType == UnitType.Player)
+        if (IsBoss(casterCharComp.GetUnityType()) && targetEntity.GetUnityType() == UnitType.Player)
         {
             resistancePercent += targetEntity.GetStatValue(StatType.dmgBossReduce);
         }
