@@ -108,6 +108,7 @@ namespace SpaceShip.Core
         {
             if (parentCharacterStatComponent != null)
             {
+                unitType = parentCharacterStatComponent.unitType;
                 parentCharacterStatComponent.RegisterOnEndLife(OnParentEndLife);
                 parentCharacterStatComponent.OnStatChanged += OnParentStatChanged;
             }
@@ -115,6 +116,7 @@ namespace SpaceShip.Core
 
         private void UnRegisterParentEvent()
         {
+            unitType = UnitType.Unknown;
             if (parentCharacterStatComponent != null)
             {
                 parentCharacterStatComponent.UnRegisterOnEndLife(OnParentEndLife);

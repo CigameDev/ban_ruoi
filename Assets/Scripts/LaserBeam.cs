@@ -303,11 +303,11 @@ public class LaserBeam : MonoBehaviour
                             // {
                             // 	hitDuration = 0;
                             var damageResult = DamageCalculator.DamageCalculation(owner,
-                                hit.collider.gameObject.GetComponent<CharacterStatComponent>());
+                                hit.collider.gameObject.GetComponent<IDamager>()?.GetOwner());
                             var healthManager = hit.collider.GetComponent<HealthManager>();
                             if (healthManager != null)
                             {
-                                healthManager.TakeDamage(damageResult.damageAmount, transform.position,
+                                healthManager.TakeDamage(damageResult?.damageAmount ?? 0, hit.transform.position,
                                     owner.alignmentProvider, damageResult);
                             }
                             // listHit.Add(PlaneController.Instance.gameObject.GetInstanceID());
@@ -317,11 +317,11 @@ public class LaserBeam : MonoBehaviour
                         {
                             // _bullet.HitTarget(hit.collider.GetComponent<EnemyController>());
                             var damageResult = DamageCalculator.DamageCalculation(owner,
-                                hit.collider.gameObject.GetComponent<CharacterStatComponent>());
+                                hit.collider.gameObject.GetComponent<IDamager>()?.GetOwner());
                             var healthManager = hit.collider.GetComponent<HealthManager>();
                             if (healthManager != null)
                             {
-                                healthManager.TakeDamage(damageResult.damageAmount, transform.position,
+                                healthManager.TakeDamage(damageResult?.damageAmount ?? 0, transform.position,
                                     owner.alignmentProvider, damageResult);
                             }
 
