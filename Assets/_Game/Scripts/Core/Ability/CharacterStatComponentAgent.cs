@@ -21,7 +21,10 @@ namespace SpaceShip.Core
 
         public override UnitType GetUnityType()
         {
-            return parentCharacterStatComponent!=null ? parentCharacterStatComponent.GetUnityType() : unitType;
+            var parentUnitType = parentCharacterStatComponent != null
+                ? parentCharacterStatComponent.GetUnityType()
+                : UnitType.Unknown;
+            return parentUnitType != UnitType.Unknown ? parentUnitType : unitType;
         }
 
         public override IAlignmentProvider alignmentProvider
@@ -201,8 +204,6 @@ namespace SpaceShip.Core
         public override void SetUnitType(UnitType type)
         {
             unitType = type;
-            if (parentCharacterStatComponent != null)
-                parentCharacterStatComponent.SetUnitType(type);
         }
     }
 
