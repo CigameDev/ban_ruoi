@@ -53,6 +53,8 @@ namespace SpaceShip.UI
                 localizeDes.SetTerm("NormalTalent/" + talentTreeItem.nameCodeI2);
 
             }
+
+            paramDes.SetParameterValue("Value", talentTreeItem.amount.ToString());
         }
 
         private void OnDisable()

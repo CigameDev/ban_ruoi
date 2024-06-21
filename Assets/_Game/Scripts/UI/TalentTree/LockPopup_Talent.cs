@@ -49,6 +49,7 @@ namespace SpaceShip.UI
                 point.text = $"{DataManager.Instance.currency.skillPointNumber}/{talentTreeItem.costPoint}";
                 localizeDes.SetTerm("NormalTalent/" + talentTreeItem.nameCodeI2);
             }
+            paramDes.SetParameterValue("Value", talentTreeItem.amount.ToString());
 
             if (EnoughPoint())
             {
