@@ -8,11 +8,18 @@ using UnityEngine.Events;
 
 public class CharacterStatComponent : MonoBehaviour
 {
-    public UnitType unitType = UnitType.Unknown;
+    protected UnitType unitType = UnitType.Unknown;
 
     public virtual void SetUnitType(UnitType type)
     {
+        var oldUnitType = unitType;
         unitType = type;
+        OnUnitTypeChanged?.Invoke(oldUnitType);
+    }
+
+    public virtual UnitType GetUnityType()
+    {
+        return unitType;
     }
 
     [InlineEditor]
@@ -31,6 +38,7 @@ public class CharacterStatComponent : MonoBehaviour
     public List<StatModifier> statModifiers = new List<StatModifier>();
 
     public UnityAction<StatType> OnStatChanged; //stat type all mean refresh
+    public UnityAction<UnitType> OnUnitTypeChanged; //stat type all mean refresh
 
     public bool raiseEndLife;
 

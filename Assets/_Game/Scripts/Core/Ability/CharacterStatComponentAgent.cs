@@ -19,6 +19,11 @@ namespace SpaceShip.Core
         public CharacterStatComponent parentCharacterStatComponent;
 
 
+        public override UnitType GetUnityType()
+        {
+            return parentCharacterStatComponent!=null ? parentCharacterStatComponent.GetUnityType() : unitType;
+        }
+
         public override IAlignmentProvider alignmentProvider
         {
             get { return parentCharacterStatComponent?.alignmentProvider; }
@@ -108,9 +113,16 @@ namespace SpaceShip.Core
         {
             if (parentCharacterStatComponent != null)
             {
+                SetUnitType(parentCharacterStatComponent.GetUnityType());
                 parentCharacterStatComponent.RegisterOnEndLife(OnParentEndLife);
                 parentCharacterStatComponent.OnStatChanged += OnParentStatChanged;
+                parentCharacterStatComponent.OnUnitTypeChanged += OnParentUnitTypeChanged;
             }
+        }
+
+        private void OnParentUnitTypeChanged(UnitType oldUnitType)
+        {
+            unitType = parentCharacterStatComponent.GetUnityType();
         }
 
         private void UnRegisterParentEvent()
@@ -119,6 +131,8 @@ namespace SpaceShip.Core
             {
                 parentCharacterStatComponent.UnRegisterOnEndLife(OnParentEndLife);
                 parentCharacterStatComponent.OnStatChanged -= OnParentStatChanged;
+                parentCharacterStatComponent.OnUnitTypeChanged -= OnParentUnitTypeChanged;
+                SetUnitType(UnitType.Unknown);
             }
 
             
