@@ -6,6 +6,7 @@ using com.ootii.Messages;
 using MEC;
 using MoreMountains.Feedbacks;
 using MoreMountains.Tools;
+using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
 
@@ -449,35 +450,46 @@ namespace SpaceShip.Core
         public float startValue;
         public float increaseValue;
 
-        private StatModifier _runtimeModified;
+        private List<StatModifier> _runtimeModifieds;
         private int level;
+        private CharacterStatComponent _target;
 
         public override void InitEffect(ReceiveEffect receiveEffect, EffectItem effectItem)
         {
-            _runtimeModified = modTemplate.Clone();
+            _runtimeModifieds = new List<StatModifier>();
             base.InitEffect(receiveEffect, effectItem);
         }
 
         public override void OnDisabled()
         {
+            for (int i = _runtimeModifieds.Count - 1; i >= 0; i--)
+            {
+                _target.RemoveStatModified(_runtimeModifieds[i]);
+            }
+            _runtimeModifieds.Clear();
             base.OnDisabled();
         }
 
         public override void ApplyEffectBehaviour(CharacterStatComponent source, CharacterStatComponent target)
         {
-            _runtimeModified.Value = startValue;
-            target.AddStatModified(_runtimeModified);
+            _target = target;
+            AddNewMod(startValue,target);
             base.ApplyEffectBehaviour(source, target);
         }
 
+        private void AddNewMod(float value,CharacterStatComponent target)
+        {
+            var newMod = modTemplate.Clone();
+            newMod.Value = value;
+            _runtimeModifieds.Add(newMod);
+            target.AddStatModified(newMod);
+        }
 
         public override bool DoStack(EffectInstance effectInstance, CharacterStatComponent source,
             CharacterStatComponent target)
         {
             level++;
-            target.RemoveStatModified(_runtimeModified);
-            _runtimeModified.Value = startValue + (level * increaseValue);
-            target.AddStatModified(_runtimeModified);
+            AddNewMod(increaseValue,target);
             return true;
         }
 
