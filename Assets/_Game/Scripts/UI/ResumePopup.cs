@@ -8,6 +8,7 @@ using MoreMountains.Tools;
 using ScriptableObjectArchitecture;
 using Sirenix.OdinInspector;
 using SpaceShip.Data;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -18,6 +19,7 @@ namespace SpaceShip.UI
         public GameEvent eventCommandPlayGame;
         public PlayerDataVariable playerDataVariable;
         public ListAbilities listAbilities;
+        public TextMeshProUGUI infoText;
 
         public UIElement uIElement;
 
@@ -40,6 +42,7 @@ namespace SpaceShip.UI
         {
             MMEventManager.TriggerEvent(new ResumePopupShowEvent());
             uIElement.show();
+            infoText.text = $"Chapter {dataMap.mapCurrent} wave {playerDataVariable.Value.saveLevelData.waveId +1}";
         }
 
         public void OnSelectContinue()
