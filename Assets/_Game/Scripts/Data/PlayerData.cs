@@ -23,6 +23,7 @@ namespace SpaceShip.Data
             return !(saveLevelData == null || saveLevelData.mapId <= 0 || saveLevelData.isRevivePopup);
 		}
 
+		
 		public Inventory inventory = new Inventory();
 
 		#if UNITY_EDITOR
@@ -34,6 +35,7 @@ namespace SpaceShip.Data
 		{
 			return GameDatabase.Instance.items.Select(x => new ValueDropdownItem(x.ID, x.ID));
 		}
+		
 		[Button] 
 		[FoldoutGroup("dev")]
 		private void AddItem()

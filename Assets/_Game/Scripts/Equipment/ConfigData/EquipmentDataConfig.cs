@@ -49,7 +49,14 @@ namespace SpaceShip.Equipment
 	public class CharacterEquipmentUpgradeCost
 	{
 		public int level;
-		public int coin;
-		public int material;
+		public CharacterEquipmentSlot equipmentSlotType;
+		public List<ItemAndQuantity> priceCost;
+	}
+
+	[System.Serializable]
+	public class ItemAndQuantity
+	{
+		public InventoryItem item;
+		public int amount;
 	}
 }
