@@ -99,6 +99,71 @@ namespace SpaceShip.Core
             }
             return (T)(items.FirstOrDefault(x => x.ID == item && x is T));
         }
+        
+        #region sub es 3
+        [BoxGroup("App Config")]
+        public ES3Defaults subSettings;
+
+
+        private Dictionary<string, object> cacheData;
+
+        public Dictionary<String, object> CacheData
+        {
+            get
+            {
+                if (cacheData == null)
+                {
+                    cacheData = new Dictionary<string, object>();
+                }
+
+                return cacheData;
+            }
+        }
+        public bool IsStoreDataExistsKey(string key)
+        {
+            return CacheData.ContainsKey(key) || ES3.KeyExists(key, subSettings.settings);
+        }
+        public T LoadData<T>(string key, T data)
+        {
+            if (!CacheData.ContainsKey(key))
+            {
+                var value = ES3.Load(key, data, subSettings.settings);
+
+                CacheData.Add(key, value);
+                return value;
+            }
+
+            return (T)CacheData[key];
+        }
+
+        public void SaveData<T>(string key, T data)
+        {
+            if (!CacheData.ContainsKey(key))
+            {
+                CacheData.Add(key, data);
+            }
+            else
+            {
+                CacheData[key] = data;
+            }
+
+            ES3.Save(key, data, subSettings.settings);
+        }
+
+        public string LoadString(string key, string data)
+        {
+            if (!CacheData.ContainsKey(key))
+            {
+                var value = ES3.LoadString(key, data, subSettings.settings.path);
+
+                CacheData.Add(key, value);
+                return value;
+            }
+
+            return (string)CacheData[key];
+        }
+        
+        #endregion
     }
 
     [Serializable]
