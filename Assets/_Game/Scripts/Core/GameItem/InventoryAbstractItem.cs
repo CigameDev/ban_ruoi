@@ -4,14 +4,8 @@ using UnityEngine;
 
 namespace SpaceShip.Core
 {
-	public abstract class InventoryAbstractItem : BaseAbstractItem
+	public abstract class InventoryAbstractItem : BaseItem
 	{
-		public int rank;
-		public int weightInventory;
-		public virtual IExtendData Data => new ItemInstance()
-		{
-			Level = 1,
-		};
 	}
 	
 }
