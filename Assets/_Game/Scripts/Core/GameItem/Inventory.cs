@@ -309,4 +309,9 @@ namespace SpaceShip.Core
 			set => isEquip = value;
 		}
 	}
+
+	public interface IMemoryLocation
+	{
+		void SetLocation(string location);
+	}
 }
