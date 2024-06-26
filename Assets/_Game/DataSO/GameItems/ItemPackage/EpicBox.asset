@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21962dce9791cd44fa68071a6f7d1498, type: 3}
+  m_Name: EpicBox
+  m_EditorClassIdentifier: 
+  ID: 
+  Names:
+  - state: Default
+    value: 
+  Descriptions:
+  - state: Default
+    value: 
+  Icons:
+  - state: Default
+    value: {fileID: 0}
+  Models:
+  - state: Default
+    value: {fileID: 0}
+  category: {fileID: 0}
+  rank: 0
+  weightInventory: 0
+  useItemControllers: []
+  items:
+  - rid: 3898110174395891712
+  references:
+    version: 2
+    RefIds:
+    - rid: 3898110174395891712
+      type: {class: CategoryExtractConfig, ns: SpaceShip.Equipment, asm: Assembly-CSharp}
+      data:
+        weight: 1
+        value: {fileID: 0}
+        categoryItem: {fileID: 11400000, guid: 013894adf225e3c469518e839531a5ac, type: 2}
+        itemTier:
+        - weight: 1
+          value: {fileID: 11400000, guid: 531c874084ee1fe4dbcfa295bc933022, type: 2}
+        rarityTier:
+        - weight: 65
+          value: {fileID: 11400000, guid: 50123bde006bee24682b042845c580fc, type: 2}
+        - weight: 25
+          value: {fileID: 11400000, guid: 81ff310cf1bcef24da028b4b4f17a6aa, type: 2}
+        - weight: 10
+          value: {fileID: 11400000, guid: 386b46294059ae14a805b8c5512b5e0f, type: 2}
+        iControlExtract:
+        - rid: 3898110175338299392
+    - rid: 3898110175338299392
+      type: {class: ModifyRankEquipmentItemNumberTime, ns: SpaceShip.Equipment, asm: Assembly-CSharp}
+      data:
+        saveKey: epic_box_pity
+        time: 2
+        rarityAlter: {fileID: 11400000, guid: 6fdbbb8669a57c74d9224d17cdd4c2b5, type: 2}

@@ -83,21 +83,47 @@ namespace SpaceShip.Equipment
         public CategoryItem categoryItem;
         public ItemTierRandomConfig[] itemTier;
         public RarityTierRandomConfig[] rarityTier;
-        public RarityRandomConfig[] rarity;
-
+        [SerializeReference]
+        public IControlExtract[] iControlExtract;
         public override ItemTreasureInfo ExtractData()
         {
+            ItemTreasureInfo result = ExtractCharacterEquip();
+            if (iControlExtract != null && iControlExtract.Length>0)
+            {
+                foreach (var icontrol in iControlExtract)
+                {
+                    result = icontrol.ExtractData(this,result);
+                }
+            }
+            return result;
+        }
+
+        private ItemTreasureInfo ExtractCharacterEquip()
+        {
             var itemTierSelected = (itemTier == null || itemTier.Length == 0) ? null : itemTier.RandomWithWeight();
-            var rarityTierSelected =
-                (rarityTier == null || rarityTier.Length == 0) ? null : rarityTier.RandomWithWeight();
-            var raritySelected = (rarity == null || rarity.Length == 0) ? null : rarity.RandomWithWeight();
-            var poolItem = GameDatabase.Instance.GetItems<CharacterEquipmentItem>(categoryItem.ID).Where(x =>
+            ItemRarityTier rarityTierSelected = null;
+            if (rarityTier == null || rarityTier.Length == 0)
+            {
+                var allRarityTier = GameDatabase.Instance.GetItems<ItemRarityTier>();
+                allRarityTier.Shuffle();
+                rarityTierSelected = allRarityTier.FirstOrDefault();
+            }
+            else
+            {
+                rarityTierSelected = rarityTier.RandomWithWeight().value;
+            }
+
+            var allItem = GameDatabase.Instance.GetItems<CharacterEquipmentItem>(categoryItem.ID);
+            var poolItem = allItem.Where(x =>
                 (itemTierSelected == null || x.equipmentSet.itemTier == itemTierSelected.value)
             ).ToList();
             var itemSelect = new ItemTreasureInfo()
             {
-                item = poolItem[Random.Range(0, poolItem.Count())]
+                item = poolItem[Random.Range(0, poolItem.Count())],
+                quantity = 1,
+                rarityID = GameDatabase.Instance.GetItems<ItemRarity>().Where(x=> x.itemRarityTier == rarityTierSelected).OrderBy(x => x.level).FirstOrDefault()?.ID
             };
+            
             return itemSelect;
         }
     }
@@ -206,6 +232,21 @@ namespace SpaceShip.Equipment
             return Array.Empty<ItemTreasureInfo>();
         }
 
+        #if UNITY_EDITOR
+        [Button]
+        private void TestExtract(int time)
+        {
+            for (int i = 0; i < time; i++)
+            {
+                Debug.Log($"Extract Time {time}");
+                for (int j = 0; j < items.Length; j++)
+                {
+                    Debug.Log($"{JsonUtility.ToJson(items[j].ExtractData())}");
+                }
+            }
+        }
+        #endif
+
         //Assign Item
         /*public BaseItem[] itemPool;
         public List<Vector2Int> rate;
@@ -230,6 +271,11 @@ namespace SpaceShip.Equipment
 
     public interface IControlExtract
     {
+        ItemTreasureInfo Modify(ItemTreasureInfo result,
+            CategoryExtractConfig characterEquipmentExtractConfig);
+
+        ItemTreasureInfo ExtractData(CategoryExtractConfig characterEquipmentExtractConfig,
+            ItemTreasureInfo itemTreasureInfo);
     }
 
     [System.Serializable]
@@ -257,6 +303,58 @@ namespace SpaceShip.Equipment
 
                 return rarity;
             }
+        }
+    }
+    
+    
+    [System.Serializable]
+    public class ModifyRankEquipmentItemNumberTime : IControlExtract
+    {
+        public string saveKey;
+        public int time = 1;
+        public ItemRarity rarityAlter;
+
+        private int current = -1;
+
+        public int Current
+        {
+            get
+            {
+                if (current == -1)
+                {
+                    current = GameDatabase.Instance.LoadData(saveKey, 0);
+                    if (current < 0) current = 0;
+                }
+
+                return current;
+            }
+            set { current = value; }
+        }
+
+
+        public ItemTreasureInfo Modify(ItemTreasureInfo result,
+            CategoryExtractConfig characterEquipmentExtractConfig)
+        {
+            return null;
+        }
+
+        public ItemTreasureInfo ExtractData(CategoryExtractConfig characterEquipmentExtractConfig,
+            ItemTreasureInfo itemTreasureInfo)
+        {
+            Current++;
+            if (Current == time)
+            {
+                itemTreasureInfo.rarityID = rarityAlter.ID;
+            }
+
+            if (itemTreasureInfo.rarityID == rarityAlter.ID)
+            {
+                Current = 0;
+            }
+
+            GameDatabase.Instance.SaveData(saveKey, Current);
+
+            return itemTreasureInfo;
         }
     }
 }

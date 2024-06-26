@@ -30,7 +30,7 @@ namespace SpaceShip.Data
 		[ValueDropdown("GetAllItems")]
 		[FoldoutGroup("dev")]
 		public string itemAdd;
-		
+
 		private static IEnumerable GetAllItems()
 		{
 			return GameDatabase.Instance.items.Select(x => new ValueDropdownItem(x.ID, x.ID));

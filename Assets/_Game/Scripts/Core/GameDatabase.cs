@@ -108,12 +108,13 @@ namespace SpaceShip.Core
                 {
                     if (categories[i].ID == category)
                     {
-                        return categoryAndItems[i].items.Where(x => x is T) as T[];
+                        var result = categoryAndItems[i].items.Where(x => x is T)?.Cast<T>().ToArray();
+                        return result as T[];
                     }
                 }
             }
 
-            return (items.Where(x => x is T) as T[]);
+            return (items.Where(x => x is T)?.Cast<T>().ToArray());
         }
         
         #region sub es 3
