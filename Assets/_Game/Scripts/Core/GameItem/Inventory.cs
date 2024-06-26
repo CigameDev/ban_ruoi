@@ -7,13 +7,27 @@ using UnityEngine.Serialization;
 
 namespace SpaceShip.Core
 {
+	public interface IOwnerInventory
+	{
+		public IEquipBehavior EquipBehavior { get; }
+		void AddUseItemController(IBaseUseItemController controller);
+	}
 
+
+	public interface IEquipBehavior
+	{
+		void EquipItem(SlotInventory slot);
+		void UnEquipItem(SlotInventory slot);
+		GameObject gameObject { get; }
+	}
+	
 	[System.Serializable]
 	public class Inventory
 	{
 		public List<SlotInventory> slots = new List<SlotInventory>();
 		
 		public static System.Action<BehaviorInventoryEvent> onInventoryChangeEvent;
+        public IOwnerInventory Owner { get; set; }
 		public SlotInventory AddItem(BaseItem item, int quantity, IExtendData data = null)
         {
             SlotInventory slot;
@@ -110,6 +124,63 @@ namespace SpaceShip.Core
 		{
 			return slots.Where(x => x.GetItem() is T);
 		}
+		
+		// public int GetQuantity(string itemID, string categoryItem)
+		// {
+		// 	return GetQuantity(itemID, CategoryCollection.Instance.GetItem(categoryItem));
+		// }
+
+		public int GetQuantity(string itemID, CategoryItem categoryItem)
+		{
+			var quantity = 0;
+			foreach (var slot in slots)
+			{
+				if (slot.item != itemID || slot.category != categoryItem.ID) continue;
+				quantity += slot.quantity;
+			}
+
+			return quantity;
+		}
+		
+		public int GetQuantity(BaseItem item)
+		{
+			return GetQuantity(item.ID, item.category);
+		}
+		public void RemoveItem(SlotInventory slot, int quantity)
+		{
+			var itemConfig = slot.GetItem();
+			if (Owner != null)
+			{
+				if (itemConfig is IEquipAble)
+				{
+					for (int i = 0; i < quantity; ++i)
+					{
+						Owner.EquipBehavior.UnEquipItem(slot);
+					}
+				}
+			}
+ 
+
+			var oldQuantity = slot.quantity;
+			slot.quantity -= quantity;
+			if (slot.quantity == 0)
+			{
+				slots.Remove(slot);
+			}
+
+			onInventoryChangeEvent?.Invoke(new BehaviorInventoryEvent()
+			{
+				inventory = this,
+				previousQuantity = oldQuantity,
+				currentSlot = slot
+			});
+		}
+
+		// public int GetQuantity(BaseItem item)
+		// {
+		// 	return GetQuantity(item.ID, item.categoryItem);
+		// }
+
 	}
 	
 	

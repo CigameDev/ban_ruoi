@@ -33,6 +33,7 @@ namespace Postica.BindingSystem
 
         private static void RegisterConverters()
         {
+            ConvertersFactory.RegisterTemplate<SpaceShip.Binding.StringFormatTemplate>();
             ConvertersFactory.RegisterTemplate<SpaceShip.Binding.ReadValueStats>();
             ConvertersFactory.RegisterTemplate<Postica.BindingSystem.Examples.HexColorConverter>();
             ConvertersFactory.RegisterTemplate<Postica.BindingSystem.Examples.StringToColorConverter>();
