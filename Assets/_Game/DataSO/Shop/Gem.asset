@@ -1,0 +1,193 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c952cc67ddb8a5a4599551032101f3a8, type: 3}
+  m_Name: Gem
+  m_EditorClassIdentifier: 
+  _value:
+    packs:
+    - simpleRewards:
+      - advancedOptions: 0
+        sprite: {fileID: 21300000, guid: 57d03b8d2f339344dbdc3772bbfab465, type: 3}
+        amount: 100
+        name: Some Gem
+      requirementOptions:
+        rid: 5516518710347300927
+    - simpleRewards:
+      - advancedOptions: 0
+        sprite: {fileID: 0}
+        amount: 625
+        name: Pile Of Gem
+      requirementOptions:
+        rid: 5516518710347300875
+    - simpleRewards:
+      - advancedOptions: 0
+        sprite: {fileID: 21300000, guid: 57d03b8d2f339344dbdc3772bbfab465, type: 3}
+        amount: 1500
+        name: Heap Of Gem
+      requirementOptions:
+        rid: 5516518710347300930
+    - simpleRewards:
+      - advancedOptions: 0
+        sprite: {fileID: 21300000, guid: f214a0442babb084c87428aac562ad8a, type: 3}
+        amount: 3200
+        name: Bag Of Gem
+      requirementOptions:
+        rid: 5516518710347300948
+    - simpleRewards:
+      - advancedOptions: 0
+        sprite: {fileID: 21300000, guid: 57d03b8d2f339344dbdc3772bbfab465, type: 3}
+        amount: 8500
+        name: Bucket Of Gem
+      requirementOptions:
+        rid: 5516518710347300950
+    - simpleRewards:
+      - advancedOptions: 0
+        sprite: {fileID: 21300000, guid: 57d03b8d2f339344dbdc3772bbfab465, type: 3}
+        amount: 18000
+        name: Chest Of Gem
+      requirementOptions:
+        rid: 5516518710347300952
+  _readOnly: 0
+  _raiseWarning: 1
+  _isClamped: 0
+  _minClampedValue:
+    packs: []
+  _maxClampedValue:
+    packs: []
+  _event:
+    m_PersistentCalls:
+      m_Calls: []
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 5516518710347300875
+      type: {class: RequirementOptions, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        isNotify: 0
+        controlRequirementDisplay:
+          rid: -2
+        availableControl:
+          rid: -2
+        requirements:
+        - rid: 5516518710347300929
+    - rid: 5516518710347300927
+      type: {class: RequirementOptions, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        isNotify: 0
+        controlRequirementDisplay:
+          rid: -2
+        availableControl:
+          rid: -2
+        requirements:
+        - rid: 5516518710347300928
+    - rid: 5516518710347300928
+      type: {class: ItemInventoryRequirement, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        isNotify: 0
+        controlRequirementDisplay:
+          rid: -2
+        availableControl:
+          rid: -2
+        item: {fileID: 0}
+        amount: 0
+    - rid: 5516518710347300929
+      type: {class: ItemInventoryRequirement, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        isNotify: 0
+        controlRequirementDisplay:
+          rid: -2
+        availableControl:
+          rid: -2
+        item: {fileID: 0}
+        amount: 0
+    - rid: 5516518710347300930
+      type: {class: RequirementOptions, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        isNotify: 0
+        controlRequirementDisplay:
+          rid: -2
+        availableControl:
+          rid: -2
+        requirements:
+        - rid: 5516518710347300931
+    - rid: 5516518710347300931
+      type: {class: ItemInventoryRequirement, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        isNotify: 0
+        controlRequirementDisplay:
+          rid: -2
+        availableControl:
+          rid: -2
+        item: {fileID: 0}
+        amount: 0
+    - rid: 5516518710347300948
+      type: {class: RequirementOptions, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        isNotify: 0
+        controlRequirementDisplay:
+          rid: -2
+        availableControl:
+          rid: -2
+        requirements:
+        - rid: 5516518710347300949
+    - rid: 5516518710347300949
+      type: {class: ItemInventoryRequirement, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        isNotify: 0
+        controlRequirementDisplay:
+          rid: -2
+        availableControl:
+          rid: -2
+        item: {fileID: 0}
+        amount: 0
+    - rid: 5516518710347300950
+      type: {class: RequirementOptions, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        isNotify: 0
+        controlRequirementDisplay:
+          rid: -2
+        availableControl:
+          rid: -2
+        requirements:
+        - rid: 5516518710347300951
+    - rid: 5516518710347300951
+      type: {class: ItemInventoryRequirement, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        isNotify: 0
+        controlRequirementDisplay:
+          rid: -2
+        availableControl:
+          rid: -2
+        item: {fileID: 0}
+        amount: 0
+    - rid: 5516518710347300952
+      type: {class: RequirementOptions, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        isNotify: 0
+        controlRequirementDisplay:
+          rid: -2
+        availableControl:
+          rid: -2
+        requirements:
+        - rid: 5516518710347300953
+    - rid: 5516518710347300953
+      type: {class: ItemInventoryRequirement, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        isNotify: 0
+        controlRequirementDisplay:
+          rid: -2
+        availableControl:
+          rid: -2
+        item: {fileID: 0}
+        amount: 0
