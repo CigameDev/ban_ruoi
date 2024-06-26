@@ -24,7 +24,7 @@ public static class DataPlayer
                 hasMusic = true,
                 hasSoundEffect = true,
                 hasVibration = true,
-                moveMode = 0,
+                moveMode = 1,
                 firstWin = false,
                 hasRequestedRate = false,
         };
