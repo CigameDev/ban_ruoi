@@ -340,7 +340,7 @@ namespace SpaceShip.Core
 
                 foreach (var e in extract)
                 {
-                    var key = e.item.ID + "_" + e.rank;
+                    var key = e.item.ID + "_" + e.rarityID;
                     memoryItems.Add(e.item);
                     if (!groupDict.Keys.Contains(key))
                     {
@@ -408,7 +408,7 @@ namespace SpaceShip.Core
                             {
                                 var equipReward = newItemReward as ItemInventoryReward;
                                 equipReward.extendData = new ItemInstance();
-                                equipReward.extendData.Rank = Convert.ToInt32(r.Key.Split("_")[1]);
+                                equipReward.extendData.Rarity = r.Key.Split("_")[1];
                             }
 
                             extractRewards.Add(newItemReward);
