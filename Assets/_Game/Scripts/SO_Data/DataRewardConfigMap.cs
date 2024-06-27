@@ -17,13 +17,13 @@ namespace SpaceShip.SO_Data
 		public float goldLose = 1f;
 		public float fragmentLose = 1f;
 
-		public int RandomGold(int index,bool isWin)
+		public int RandomGoldPerWave(int indexMap,bool isWin)
 		{
-			if(index >= rewardPerMaps.Count)
+			if(indexMap >= rewardPerMaps.Count)
 			{
-				Debug.LogError("Vuot qua day,xem lai code");
+				indexMap = rewardPerMaps.Count - 1;
 			}	
-			int randomGold = Random.Range(rewardPerMaps[index].goldMin, rewardPerMaps[index].goldMax+1);
+			int randomGold = Random.Range(rewardPerMaps[indexMap].goldMin, rewardPerMaps[indexMap].goldMax+1);
 			int result;
 			if(isWin)
 			{
@@ -36,13 +36,13 @@ namespace SpaceShip.SO_Data
 			return result;
 		}	
 
-		public int RandomFragment(int index,bool isWin)
+		public int RandomFragmentPerWave(int indexMap,bool isWin)
 		{
-            if (index >= rewardPerMaps.Count)
+            if (indexMap >= rewardPerMaps.Count)
             {
-                Debug.LogError("Ngoai day,xem lai code");
+				indexMap = rewardPerMaps.Count - 1;
             }
-			int randomFragment = Random.Range(rewardPerMaps[index].fragmentMin, rewardPerMaps[index].fragmentMax+1);
+			int randomFragment = Random.Range(rewardPerMaps[indexMap].fragmentMin, rewardPerMaps[indexMap].fragmentMax+1);
 			int result;
             if (isWin)
             {
@@ -55,24 +55,26 @@ namespace SpaceShip.SO_Data
             return result;
         }
 
-		public int GetExpReward(int index,bool isWin)
+		public int GetExpRewardPerWave(int indexMap,bool isWin)
 		{
-			if(index >= rewardPerMaps.Count)
+			if(indexMap >= rewardPerMaps.Count)
 			{
-				index = rewardPerMaps.Count - 1;
+				indexMap = rewardPerMaps.Count - 1;
 				Debug.Log("dung tam ,dang bi thieu du lieu");
 			}	
 			int result;
             if (isWin)
             {
-                result = (int)Mathf.Round(rewardPerMaps[index].exp * expWin);
+                result = (int)Mathf.Round(rewardPerMaps[indexMap].exp * expWin);
             }
             else
             {
-                result = (int)Mathf.Round(rewardPerMaps[index].exp * expLose);
+                result = (int)Mathf.Round(rewardPerMaps[indexMap].exp * expLose);
             }
             return result;
 		}	
+
+		
 	}
 
 	[System.Serializable]

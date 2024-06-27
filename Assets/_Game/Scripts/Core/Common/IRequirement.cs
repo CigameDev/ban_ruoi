@@ -7,6 +7,7 @@ using BehaviorDesigner.Runtime;
 using MoreMountains.Tools;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using static Spine.Unity.Examples.SpineboyFootplanter;
 
 namespace SpaceShip.Core
 {

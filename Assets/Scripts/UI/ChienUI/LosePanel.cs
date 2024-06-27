@@ -16,6 +16,8 @@ using Spine;
 using AudioManager;
 using SpaceShip.Audio;
 using EazyEngine.UI;
+using JetBrains.Annotations;
+using System.Linq;
 
 public class LosePanel : UIElement
 {
@@ -34,11 +36,19 @@ public class LosePanel : UIElement
     private Spine.AnimationState skeState;
     private SaveLevelData _saveData;
 
+    private BaseItem goldItem;
+    private BaseItem expItem;
+    private BaseItem[] equipmentMaterials;
+
+
     private void Awake()
     {
         skeAnim = GetComponentInChildren<SkeletonGraphic>();
         skeState = skeAnim.AnimationState;
 
+        goldItem = GameDatabase.Instance.goldItem;
+        expItem = GameDatabase.Instance.expItem;
+        equipmentMaterials = GameDatabase.Instance.equipmentMaterials;
     }
     private void OnEnable()
     {
@@ -64,7 +74,10 @@ public class LosePanel : UIElement
     private void Start()
     {
         continueButton.onClick.AddListener(ClickContinueButton);
-
+        ClaimGoldReward();
+        ClaimExpReward();
+        ClaimEquimatReward();
+        GameDatabase.Instance.playerDataVariable.Raise();
     }
     private void OnDestroy()
     {
@@ -75,6 +88,34 @@ public class LosePanel : UIElement
         GameServiceManager.Instance.isPlaying = false;
         Time.timeScale = 1f;
         SceneManager.LoadScene(GameConst.HOMESCENE);
+    }
+    private void ClaimGoldReward()
+    {
+        ItemInventoryReward goldReward = new ItemInventoryReward();
+        goldReward.item = goldItem;
+        goldReward.amount = GetGoldRewardLose();
+        goldReward.ClaimReward();
+    }
+
+    private void ClaimExpReward()
+    {
+        ItemInventoryReward expReward = new ItemInventoryReward();
+        expReward.item = expItem;
+        expReward.amount = GetExpRewardLose();
+        Debug.Log("nhan thuong exp "+expReward.amount);
+        expReward.ClaimReward();
+    }
+
+    private void ClaimEquimatReward()
+    {
+        List<int> mats = GetFragmentReward();
+        for(int i = 0;i< equipmentMaterials.Length;i++)
+        {
+            ItemInventoryReward matReward = new ItemInventoryReward();
+            matReward.item = equipmentMaterials[i];
+            matReward.amount = mats[i];
+            matReward.ClaimReward();
+        }
     }
 
     private void SetLevelText()
@@ -95,8 +136,8 @@ public class LosePanel : UIElement
             expNeed = 5000;
         }
         fillImageLevel.fillAmount = expCur * 1f / expNeed;
-        Debug.Log(Manager.Instance.saveData.waveId + "hahaha");
-        expCur += Manager.Instance.saveData.waveId * GameDatabase.Instance.rewardConfigMap.GetExpReward(GameManager.Instance.mapPlay - 1, false);
+        //expCur += Manager.Instance.saveData.waveId * GameDatabase.Instance.rewardConfigMap.GetExpRewardPerWave(GameManager.Instance.mapPlay - 1, false);
+        expCur += Manager.Instance.saveData.waveId * GameDatabase.Instance.GetExpRewardPerWave(GameManager.Instance.mapPlay - 1, false);
         fillImageLevel.DOFillAmount(expCur*1f/expNeed, 2f).SetEase(Ease.Linear).OnComplete(() =>
         {
             DataManager.Instance.currency.expCurrent = expCur;
@@ -107,8 +148,41 @@ public class LosePanel : UIElement
 
     }
 
+    public int GetGoldRewardLose()
+    {
+        int result =0;
+        int indexMap = GameManager.Instance.mapPlay - 1;
+        for (int i =0;i < Manager.Instance.saveData.waveId;i++)
+        {
+            result += GameDatabase.Instance.GetGoldRewardPerWave(indexMap, false);
+        }    
+        return result;
+    }    
+   
 
-     
+    public List<int>GetFragmentReward()
+    {
+        int indexMap = GameManager.Instance.mapPlay - 1;
+        int countMat = equipmentMaterials.Length;
+        List<int>result = Enumerable.Repeat(0,countMat).ToList();
+        for(int i =0;i < Manager.Instance.saveData.waveId;i++)
+        {
+            int r = UnityEngine.Random.Range(0, countMat);
+            result[r]+= GameDatabase.Instance.GetFragmentRewardPerWave(indexMap, false);
+        }
+        return result;
+    }
+    public int GetExpRewardLose()
+    {
+        int result = 0;
+        int indexMap = GameManager.Instance.mapPlay - 1;
+        for (int i = 0; i < Manager.Instance.saveData.waveId; i++)
+        {
+            result += GameDatabase.Instance.GetExpRewardPerWave(indexMap, false);
+        }
+        return result;
+    }
+
     private void SetWavetext()
     {
         //waveText.text = $"Wave\n{Manager.Instance.saveData.waveId}";

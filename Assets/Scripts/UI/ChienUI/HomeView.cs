@@ -295,8 +295,8 @@ public class HomeView : MonoBehaviour
 
     private void ClickShopBtn()
     {
-        ShowComingSoon();
-        return;
+        //ShowComingSoon();
+        //return;
 
         if (curScreenChangeButton == shopScreenChange) return;
 

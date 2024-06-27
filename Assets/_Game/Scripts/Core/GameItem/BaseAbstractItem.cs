@@ -99,7 +99,7 @@ namespace SpaceShip.Core
 			return o;
 		}
 	}
-	[System.Serializable] public abstract class DictionaryObject<T>
+	[System.Serializable] public abstract class DictionaryObject<T> 
 	{
 		[LabelWidth(100)] public string state;
 		[LabelWidth(100)] public T value;
