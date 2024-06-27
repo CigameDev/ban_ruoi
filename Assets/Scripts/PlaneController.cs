@@ -767,6 +767,7 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
 
 	public void Die()
 	{
+        this.gameObject.SetActive(false);
 		UnityEngine.Object.Instantiate(_ExplosionPrefab, base.transform.position, Quaternion.identity);
 		GameManager.Instance.ChangeTimeScaleRealtime(Manager.Instance.commonConfigSO.timeScalePlayerDie, Manager.Instance.commonConfigSO.timeDelayPlayerDie, actionPlaneDie);
 
