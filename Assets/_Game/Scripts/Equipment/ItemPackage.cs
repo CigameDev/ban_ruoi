@@ -9,7 +9,7 @@ using Random = UnityEngine.Random;
 
 namespace SpaceShip.Equipment
 {
-	public static partial class RPGUltis
+    public static partial class RPGUltis
     {
         public static T1 RandomWithWeight<T1>(this T1[] array) where T1 : RandomWeightConfig
         {
@@ -51,15 +51,111 @@ namespace SpaceShip.Equipment
     {
     }
 
+    [Serializable]
+    public class ItemRandomConfig : RandomConfig<BaseItem>
+    {
+    }
+
+    [Serializable]
+    public class ItemTierRandomConfig : RandomConfig<ItemTier>
+    {
+    }
+
+    [Serializable]
+    public class RarityTierRandomConfig : RandomConfig<ItemRarityTier>
+    {
+    }
+
+    [Serializable]
+    public class RarityRandomConfig : RandomConfig<ItemRarity>
+    {
+    }
+
     [System.Serializable]
-    public class ItemExtractConfig : RandomConfig<BaseItem>
+    public abstract class ItemExtractConfig : RandomConfig<BaseItem>
+    {
+        public abstract ItemTreasureInfo ExtractData();
+    }
+
+    [System.Serializable]
+    public class CategoryExtractConfig : ItemExtractConfig
+    {
+        public CategoryItem categoryItem;
+        public ItemTierRandomConfig[] itemTier;
+        public RarityTierRandomConfig[] rarityTier;
+        [SerializeReference]
+        public IControlExtract[] iControlExtract;
+        public override ItemTreasureInfo ExtractData()
+        {
+            ItemTreasureInfo result = ExtractCharacterEquip();
+            if (iControlExtract != null && iControlExtract.Length>0)
+            {
+                foreach (var icontrol in iControlExtract)
+                {
+                    result = icontrol.ExtractData(this,result);
+                }
+            }
+            return result;
+        }
+
+        private ItemTreasureInfo ExtractCharacterEquip()
+        {
+            var itemTierSelected = (itemTier == null || itemTier.Length == 0) ? null : itemTier.RandomWithWeight();
+            ItemRarityTier rarityTierSelected = null;
+            if (rarityTier == null || rarityTier.Length == 0)
+            {
+                var allRarityTier = GameDatabase.Instance.GetItems<ItemRarityTier>();
+                allRarityTier.Shuffle();
+                rarityTierSelected = allRarityTier.FirstOrDefault();
+            }
+            else
+            {
+                rarityTierSelected = rarityTier.RandomWithWeight().value;
+            }
+
+            var allItem = GameDatabase.Instance.GetItems<CharacterEquipmentItem>(categoryItem.ID);
+            var poolItem = allItem.Where(x =>
+                (itemTierSelected == null || x.equipmentSet.itemTier == itemTierSelected.value)
+            ).ToList();
+            var itemSelect = new ItemTreasureInfo()
+            {
+                item = poolItem[Random.Range(0, poolItem.Count())],
+                quantity = 1,
+                rarityID = GameDatabase.Instance.GetItems<ItemRarity>().Where(x=> x.itemRarityTier == rarityTierSelected).OrderBy(x => x.level).FirstOrDefault()?.ID
+            };
+            
+            return itemSelect;
+        }
+    }
+
+    [System.Serializable]
+    public class ItemMinMaxExtractConfig : ItemExtractConfig
+    {
+        public BaseItem item;
+        public int min;
+        public int max;
+
+        public override ItemTreasureInfo ExtractData()
+        {
+            var result = new ItemTreasureInfo()
+            {
+                item = item
+            };
+            result.quantity = Random.Range(min, max);
+            return result;
+        }
+    }
+
+
+    /*[System.Serializable]
+    public class ItemAndRankExtractConfig : ItemExtractConfig
     {
         public int quantity = 1;
         public IntRandomConfig[] quantityConfig;
-        public int rank = 0;
+        public string rarity;
         public IntRandomConfig[] rankConfig;
 
-        public virtual ItemTreasureInfo ExtractData()
+        public override ItemTreasureInfo ExtractData()
         {
             var result = new ItemTreasureInfo
             {
@@ -101,71 +197,179 @@ namespace SpaceShip.Equipment
 
             return result;
         }
+    }*/
+
+
+    [CreateAssetMenu(menuName = "Game Item SO/ItemPackage", fileName = "ItemPackage.asset")]
+    public class ItemPackage : BaseItem
+    {
+        [SerializeReference] public ItemExtractConfig[] items;
+
+        public ItemTreasureInfo[] Extract()
+        {
+            List<ItemTreasureInfo> results = new List<ItemTreasureInfo>();
+            foreach (var item in items.Where(x => x.weight == 0))
+            {
+                results.Add(item.ExtractData());
+            }
+
+            var result = items.Where(x => x.weight > 0).ToArray().RandomWithWeight();
+            if (result != null)
+            {
+                results.Add(result.ExtractData());
+                // return new ItemTreasureInfo[] { result.ExtractData() };
+            }
+
+            return results.ToArray();
+            // return Array.Empty<ItemTreasureInfo>();
+        }
+
+        public ItemTreasureInfo[] ExtractWithRank(int rank)
+        {
+            var result = items.RandomWithWeight();
+            if (result != null)
+                return new ItemTreasureInfo[] { result.ExtractData() };
+            return Array.Empty<ItemTreasureInfo>();
+        }
+
+        #if UNITY_EDITOR
+        [Button]
+        private void TestExtract(int time)
+        {
+            for (int i = 0; i < time; i++)
+            {
+                Debug.Log($"Extract Time {time}");
+                for (int j = 0; j < items.Length; j++)
+                {
+                    Debug.Log($"{JsonUtility.ToJson(items[j].ExtractData())}");
+                }
+            }
+        }
+        #endif
+
+        //Assign Item
+        /*public BaseItem[] itemPool;
+        public List<Vector2Int> rate;
+
+        [Button]
+        public void Assign()
+        {
+            var list = new List<ItemExtractConfig>();
+            for (int i = 0; i < itemPool.Length; ++i)
+            {
+                list.Add(new ItemExtractConfig()
+                {
+                    value = itemPool[i],
+                    weight = rate.Find(x => x.x == itemPool[i].rank).y
+                });
+            }
+
+            list.RemoveAll(x => x.weight == 0);
+            items = list.ToArray();
+        }*/
+    }
+
+    public interface IControlExtract
+    {
+        ItemTreasureInfo Modify(ItemTreasureInfo result,
+            CategoryExtractConfig characterEquipmentExtractConfig);
+
+        ItemTreasureInfo ExtractData(CategoryExtractConfig characterEquipmentExtractConfig,
+            ItemTreasureInfo itemTreasureInfo);
+    }
+
+    [System.Serializable]
+    public class ItemTreasureInfo
+    {
+        public BaseItem item;
+        public int quantity;
+        public string rarityID;
+    }
+
+
+    [Serializable]
+    public class EquipmentTreasureInfo : ItemTreasureInfo
+    {
+        public ItemRarity rarity;
+
+        public ItemRarity Rarity
+        {
+            get
+            {
+                if (rarity == null && !string.IsNullOrWhiteSpace(rarityID))
+                {
+                    rarity = GameDatabase.Instance.GetItem<ItemRarity>(rarityID);
+                }
+
+                return rarity;
+            }
+        }
     }
     
-	[CreateAssetMenu(menuName = "Game Item SO/ItemPackage",fileName = "ItemPackage.asset")]
-	public class ItemPackage : BaseItem
-	{
-		[SerializeReference] public ItemExtractConfig[] items;
+    
+    [System.Serializable]
+    public class ModifyRankEquipmentItemNumberTime : IControlExtract
+    {
+        public string saveKey;
+        public int time = 1;
+        public ItemRarity rarityAlter;
 
-		public ItemTreasureInfo[] Extract()
-		{
-			List<ItemTreasureInfo> results = new List<ItemTreasureInfo>();
-			foreach (var item in items.Where(x => x.weight == 0))
-			{
-				results.Add(item.ExtractData());
-			}
+        private int current = -1;
 
-			var result = items.Where(x => x.weight > 0).ToArray().RandomWithWeight();
-			if (result != null)
-			{
-				results.Add(result.ExtractData());
-				// return new ItemTreasureInfo[] { result.ExtractData() };
-			}
+        public int Current
+        {
+            get
+            {
+                if (current == -1)
+                {
+                    current = GameDatabase.Instance.LoadData(saveKey, 0);
+                    if (current < 0) current = 0;
+                }
 
-			return results.ToArray();
-			// return Array.Empty<ItemTreasureInfo>();
-		}
+                return current;
+            }
+            set { current = value; }
+        }
 
-		public ItemTreasureInfo[] ExtractWithRank(int rank)
-		{
-			var result = items.RandomWithWeight();
-			if (result != null)
-				return new ItemTreasureInfo[] { result.ExtractData() };
-			return Array.Empty<ItemTreasureInfo>();
-		}
 
-		//Assign Item
-		public BaseItem[] itemTool;
-		public List<Vector2Int> rate;
+        public ItemTreasureInfo Modify(ItemTreasureInfo result,
+            CategoryExtractConfig characterEquipmentExtractConfig)
+        {
+            return null;
+        }
 
-		[Button]
-		public void Assign()
-		{
-			var list = new List<ItemExtractConfig>();
-			for (int i = 0; i < itemTool.Length; ++i)
-			{
-				list.Add(new ItemExtractConfig()
-				{
-					value = itemTool[i],
-					weight = rate.Find(x => x.x == itemTool[i].rank).y
-				});
-			}
+        public ItemTreasureInfo ExtractData(CategoryExtractConfig characterEquipmentExtractConfig,
+            ItemTreasureInfo itemTreasureInfo)
+        {
+            Current++;
+            if (Current == time)
+            {
+                itemTreasureInfo.rarityID = rarityAlter.ID;
+            }
 
-			list.RemoveAll(x => x.weight == 0);
-			items = list.ToArray();
-		}
-	}
-	
-	public interface IControlExtract
-	{
-	}
+            if (itemTreasureInfo.rarityID == rarityAlter.ID)
+            {
+                Current = 0;
+            }
 
-	[System.Serializable]
-	public class ItemTreasureInfo
-	{
-		public BaseItem item;
-		public int quantity;
-		public int rank;
-	}
+            GameDatabase.Instance.SaveData(saveKey, Current);
+
+            return itemTreasureInfo;
+        }
+    }
+
+    [System.Serializable]
+    public class AddControlExtractSO : IControlExtract
+    {
+        public ControlExtractSO controlExtractSo;
+        public ItemTreasureInfo Modify(ItemTreasureInfo result, CategoryExtractConfig characterEquipmentExtractConfig)
+        {
+           return controlExtractSo.Modify(result,characterEquipmentExtractConfig);
+        }
+
+        public ItemTreasureInfo ExtractData(CategoryExtractConfig characterEquipmentExtractConfig, ItemTreasureInfo itemTreasureInfo)
+        {
+            return controlExtractSo.ExtractData(characterEquipmentExtractConfig,itemTreasureInfo);
+        }
+    }
 }
