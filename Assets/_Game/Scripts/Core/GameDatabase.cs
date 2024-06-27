@@ -100,6 +100,23 @@ namespace SpaceShip.Core
             return (T)(items.FirstOrDefault(x => x.ID == item && x is T));
         }
         
+        public T[] GetItems<T>(string category = "") where T : BaseAbstractItem
+        {
+            if (!string.IsNullOrWhiteSpace(category))
+            {
+                for (int i = 0; i < categories.Count; i++)
+                {
+                    if (categories[i].ID == category)
+                    {
+                        var result = categoryAndItems[i].items.Where(x => x is T)?.Cast<T>().ToArray();
+                        return result as T[];
+                    }
+                }
+            }
+
+            return (items.Where(x => x is T)?.Cast<T>().ToArray());
+        }
+        
         #region sub es 3
         [BoxGroup("App Config")]
         public ES3Defaults subSettings;

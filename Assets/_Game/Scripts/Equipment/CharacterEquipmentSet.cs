@@ -9,7 +9,7 @@ namespace SpaceShip.Equipment
 	[CreateAssetMenu(menuName = "Game Item SO/CharacterEquipmentSet",fileName = "CharacterEquipmentSet.asset")]
 	public class CharacterEquipmentSet : BaseAbstractItem
 	{
-		public bool isSpecial;
+		public ItemTier itemTier;
 	}
 	
 }
