@@ -497,6 +497,7 @@ namespace SpaceShip.Core
 
         public List<IRequirement> GetAllRequirements()
         {
+
             return requirements;
         }
     }
@@ -617,7 +618,6 @@ namespace SpaceShip.Core
             return new List<IRequirement>() { mainRequirement, alterRequirement };
         }
     }
-
 
     [System.Serializable]
     public class RequirementCheck

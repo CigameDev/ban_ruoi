@@ -21,24 +21,4 @@ namespace SpaceShip.UI
     {
         public List<Pack> packs;
     }
-    public enum PackType
-    {
-        Chapterpack,
-        DailyShop,
-        DrawEvent,
-        SupplyBox,
-        Gold,
-        Gem,
-    }
-    public enum ClaimType
-    {
-        Free,
-        Ads,
-        Gold,
-        Gem,
-        NormalKey,
-        Epickey,
-        Money
-    }
-
 }

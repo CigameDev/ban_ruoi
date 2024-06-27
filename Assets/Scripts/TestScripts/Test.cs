@@ -6,6 +6,8 @@ using I2.Loc;
 using Unity.VisualScripting;
 using DG.Tweening;
 using System;
+using ScriptableObjectArchitecture;
+using SpaceShip.Core;
 
 public class Test : MonoBehaviour, ILocalizationParamsManager
 {
@@ -13,6 +15,9 @@ public class Test : MonoBehaviour, ILocalizationParamsManager
     [SerializeField] Localize localize;
     [SerializeField] Transform tf;
     [SerializeField] Button btn;
+    [SerializeField] ListPackVariable goldPurchase;
+
+    IRequirement requirement;
     private void OnEnable()
     {
         localize.SetTerm("Test2");
@@ -24,6 +29,8 @@ public class Test : MonoBehaviour, ILocalizationParamsManager
         //localizationParamsManager.SetParameterValue("WINNER","HAHAHA");
         localizationParamsManager.SetParameterValue("Value","HAHAHA");
         btn.onClick.AddListener(OnclickBtn);
+
+        Debug.Log("So pack " + goldPurchase.Value.packs.Count);
     }
 
     private void OnclickBtn()
@@ -69,6 +76,40 @@ public class Test : MonoBehaviour, ILocalizationParamsManager
         //{
         //    btn.interactable = true;
         //}
+        if(Input.GetMouseButtonDown(0))
+        {
+            RequiredOne();
+        }
+
     }
+
+    private void RequiredOne()
+    {
+        IRequirement requirement = goldPurchase.Value.packs[0].requirementOptions.GetActiveRequirement();
+        //IRequirement requirement = goldPurchase.Value.packs[0].requirementOptions.GetActiveRequirement(0 ,));
+        if (requirement != null)
+        {
+            Debug.Log(requirement.ToString());
+            requirement.FillRequirement(null,success =>
+            {
+                if(success)
+                {
+                    Debug.Log("Nhan thuong thanh cong");
+                }    
+                else
+                {
+                    Debug.Log("Nhan thuong that bai");
+                }
+            }, () =>
+            {
+                Debug.Log("Nhan thuong that bai");
+            }
+                );
+        }
+        else
+        {
+            Debug.Log("Khong co Required nao hoat dong");
+        }    
+    }    
 
 }
