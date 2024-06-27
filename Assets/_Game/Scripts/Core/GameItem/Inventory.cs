@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Sirenix.OdinInspector;
+using SpaceShip.Equipment;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -245,7 +246,7 @@ namespace SpaceShip.Core
 		public int GetRank()
 		{
 			if (Empty) return -1;
-			if (dataExtend != null) return dataExtend.Rank;
+			if (dataExtend != null) return GameDatabase.Instance.GetItem<ItemRarity>(dataExtend.Rarity).level;
 			return GetItem().rank;
 		}
 	}
@@ -255,7 +256,7 @@ namespace SpaceShip.Core
 	{
 		int IndexSlot { get; set; }
 		int Level { get; set; }
-		int Rank { get; set; }
+		string Rarity { get; set; }
 		bool IsEquip  { get; set; }
 	}
 	
@@ -270,6 +271,8 @@ namespace SpaceShip.Core
 	public interface IEquipAble
 	{
 	}
+	
+	
 
 	[System.Serializable]
 	public class ItemInstance : IExtendData
@@ -277,7 +280,7 @@ namespace SpaceShip.Core
 		public int levelItem = 1;
 		public int priceHistory;
 		public int indexSlot = 0;
-		public int rank = 0;
+		public string rarity;
 		public bool isEquip = false;
 		public int Price
 		{
@@ -297,10 +300,10 @@ namespace SpaceShip.Core
 			set => levelItem = value;
 		}
 
-		public int Rank
+		public string Rarity
 		{
-			get => rank;
-			set => rank = value;
+			get => rarity;
+			set => rarity = value;
 		}
 
 		public bool IsEquip
