@@ -328,6 +328,7 @@ namespace SpaceShip.Core
             return $"x{StringUtils.convertMoneyAndAddText(Amount)}";
         }
 
+        private const string KEY_APPEND_CHAR = "+";
         public List<IReward> ExtractRewards()
         {
             if (IsLockReward && extractRewards.Count > 0) return extractRewards;
@@ -340,7 +341,7 @@ namespace SpaceShip.Core
 
                 foreach (var e in extract)
                 {
-                    var key = e.item.ID + "_" + e.rarityID;
+                    var key = e.item.ID + KEY_APPEND_CHAR + e.rarityID;
                     memoryItems.Add(e.item);
                     if (!groupDict.Keys.Contains(key))
                     {
@@ -373,7 +374,7 @@ namespace SpaceShip.Core
             int countPackage = 0;
             foreach (var r in groupDict)
             {
-                var itemData = memoryItems.FirstOrDefault(x => x.ID == r.Key.Split("_")[0]);
+                var itemData = memoryItems.FirstOrDefault(x => x.ID == r.Key.Split(KEY_APPEND_CHAR)[0]);
                 IReward newItemReward = null;
                 switch (itemData)
                 {
@@ -408,7 +409,7 @@ namespace SpaceShip.Core
                             {
                                 var equipReward = newItemReward as ItemInventoryReward;
                                 equipReward.extendData = new ItemInstance();
-                                equipReward.extendData.Rarity = r.Key.Split("_")[1];
+                                equipReward.extendData.Rarity = r.Key.Split(KEY_APPEND_CHAR)[1];
                             }
 
                             extractRewards.Add(newItemReward);

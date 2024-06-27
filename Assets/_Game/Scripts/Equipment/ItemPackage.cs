@@ -357,4 +357,19 @@ namespace SpaceShip.Equipment
             return itemTreasureInfo;
         }
     }
+
+    [System.Serializable]
+    public class AddControlExtractSO : IControlExtract
+    {
+        public ControlExtractSO controlExtractSo;
+        public ItemTreasureInfo Modify(ItemTreasureInfo result, CategoryExtractConfig characterEquipmentExtractConfig)
+        {
+           return controlExtractSo.Modify(result,characterEquipmentExtractConfig);
+        }
+
+        public ItemTreasureInfo ExtractData(CategoryExtractConfig characterEquipmentExtractConfig, ItemTreasureInfo itemTreasureInfo)
+        {
+            return controlExtractSo.ExtractData(characterEquipmentExtractConfig,itemTreasureInfo);
+        }
+    }
 }
