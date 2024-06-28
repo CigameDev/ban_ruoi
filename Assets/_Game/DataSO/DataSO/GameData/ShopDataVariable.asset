@@ -16,157 +16,47 @@ MonoBehaviour:
     shopDatas:
     - id: 0
       title: CHAPTER PACK
-      packInfos:
-      - ticketType: 0
-        rewards: []
-        packName: CHAPTER PACK 01
-        packDes: 
-        priceReal: 0
-        priceSale: 0
-        discount: 0
-      - ticketType: 0
-        rewards: []
-        packName: CHAPTER PACK 02
-        packDes: 
-        priceReal: 0
-        priceSale: 0
-        discount: 0
-      - ticketType: 0
-        rewards: []
-        packName: CHAPTER PACK 03
-        packDes: 
-        priceReal: 0
-        priceSale: 0
-        discount: 0
-      - ticketType: 0
-        rewards: []
-        packName: CHAPTER PACK 04
-        packDes: 
-        priceReal: 0
-        priceSale: 0
-        discount: 0
-      - ticketType: 0
-        rewards: []
-        packName: CHAPTER PACK 05
-        packDes: 
-        priceReal: 0
-        priceSale: 0
-        discount: 0
-      - ticketType: 0
-        rewards: []
-        packName: CHAPTER PACK 06
-        packDes: 
-        priceReal: 0
-        priceSale: 0
-        discount: 0
+      packs: []
     - id: 1
       title: DAILY SHOP
-      packInfos: []
+      packs: []
     - id: 2
       title: DRAW EVENT
-      packInfos:
-      - ticketType: 3
-        rewards:
-        - advancedOptions: 0
-          sprite: {fileID: 0}
-          amount: 1
-          name: Equipment
-        packName: Openx1
-        packDes: 
-        priceReal: 0
-        priceSale: 300
-        discount: 0
-      - ticketType: 0
-        rewards:
-        - advancedOptions: 0
-          sprite: {fileID: 0}
-          amount: 0
-          name: 
-        packName: Openx10
-        packDes: 
-        priceReal: 0
-        priceSale: 2700
-        discount: 0
+      packs: []
     - id: 3
       title: SUPPLY BOX
-      packInfos: []
+      packs:
+      - packName: NORMAL BOX
+        rewards:
+          rid: -2
+        requirement:
+          rid: 5516518729898000843
+      - packName: EPIC BOX
+        rewards:
+          rid: -2
+        requirement:
+          rid: 5516518729898000844
     - id: 4
       title: GOLD
-      packInfos:
-      - ticketType: 0
-        rewards: []
-        packName: 
-        packDes: 
-        priceReal: 0
-        priceSale: 0
-        discount: 0
-      - ticketType: 0
-        rewards: []
-        packName: 
-        packDes: 
-        priceReal: 0
-        priceSale: 0
-        discount: 0
-      - ticketType: 0
-        rewards: []
-        packName: 
-        packDes: 
-        priceReal: 0
-        priceSale: 0
-        discount: 0
-      - ticketType: 0
-        rewards: []
-        packName: 
-        packDes: 
-        priceReal: 0
-        priceSale: 0
-        discount: 0
-      - ticketType: 0
-        rewards: []
-        packName: 
-        packDes: 
-        priceReal: 0
-        priceSale: 0
-        discount: 0
-      - ticketType: 0
-        rewards: []
-        packName: 
-        packDes: 
-        priceReal: 0
-        priceSale: 0
-        discount: 0
+      packs:
+      - packName: ' 2 hour patrol'
+        rewards:
+          rid: -2
+        requirement:
+          rid: 5516518729898000847
+      - packName: 6 hour patrol
+        rewards:
+          rid: -2
+        requirement:
+          rid: 5516518729898000845
+      - packName: 24 hour patrol
+        rewards:
+          rid: -2
+        requirement:
+          rid: 5516518729898000846
     - id: 5
       title: GEMS
-      packInfos:
-      - ticketType: 6
-        rewards:
-        - advancedOptions: 0
-          sprite: {fileID: 0}
-          amount: 100
-          name: Gem
-        packName: Some Gem
-        packDes: 
-        priceReal: 0
-        priceSale: 0.99
-        discount: 0
-      - ticketType: 0
-        rewards:
-        - advancedOptions: 0
-          sprite: {fileID: 0}
-          amount: 625
-          name: Gem
-        packName: Pile Of Gem
-        packDes: 
-        priceReal: 0
-        priceSale: 4.99
-        discount: 0
-      - ticketType: 0
-        rewards: []
-        packName: 
-        packDes: 
-        priceReal: 0
-        priceSale: 0
-        discount: 0
+      packs: []
   _readOnly: 0
   _raiseWarning: 1
   _isClamped: 0
@@ -177,3 +67,144 @@ MonoBehaviour:
   _event:
     m_PersistentCalls:
       m_Calls: []
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 5516518729898000843
+      type: {class: RequirementOptions, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        isNotify: 0
+        controlRequirementDisplay:
+          rid: -2
+        availableControl:
+          rid: -2
+        requirements:
+        - rid: 5516518729898000848
+        - rid: 5516518729898000849
+    - rid: 5516518729898000844
+      type: {class: RequirementOptions, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        isNotify: 0
+        controlRequirementDisplay:
+          rid: -2
+        availableControl:
+          rid: -2
+        requirements:
+        - rid: 5516518729898000852
+        - rid: 5516518729898000853
+    - rid: 5516518729898000845
+      type: {class: ItemInventoryRequirement, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        isNotify: 0
+        controlRequirementDisplay:
+          rid: -2
+        availableControl:
+          rid: -2
+        item: {fileID: 11400000, guid: a25e1b1d473007144a2b2f1b04f03a17, type: 2}
+        amount: 80
+    - rid: 5516518729898000846
+      type: {class: ItemInventoryRequirement, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        isNotify: 0
+        controlRequirementDisplay:
+          rid: -2
+        availableControl:
+          rid: -2
+        item: {fileID: 11400000, guid: a25e1b1d473007144a2b2f1b04f03a17, type: 2}
+        amount: 288
+    - rid: 5516518729898000847
+      type: {class: ItemInventoryRequirement, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        isNotify: 0
+        controlRequirementDisplay:
+          rid: -2
+        availableControl:
+          rid: -2
+        item: {fileID: 11400000, guid: a25e1b1d473007144a2b2f1b04f03a17, type: 2}
+        amount: 30
+    - rid: 5516518729898000848
+      type: {class: RewardAdsRequirement, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        isNotify: 0
+        controlRequirementDisplay:
+          rid: -2
+        availableControl:
+          rid: -2
+        numberRequirement: 1
+        accumNumber: 0
+    - rid: 5516518729898000849
+      type: {class: AlterRequirement, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        isNotify: 0
+        controlRequirementDisplay:
+          rid: -2
+        availableControl:
+          rid: -2
+        mainRequirement:
+          rid: 5516518729898000850
+        alterRequirement:
+          rid: 5516518729898000851
+    - rid: 5516518729898000850
+      type: {class: ItemInventoryRequirement, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        isNotify: 0
+        controlRequirementDisplay:
+          rid: -2
+        availableControl:
+          rid: -2
+        item: {fileID: 11400000, guid: 92153709de02d8f46aefb5514088184c, type: 2}
+        amount: 1
+    - rid: 5516518729898000851
+      type: {class: ItemInventoryRequirement, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        isNotify: 0
+        controlRequirementDisplay:
+          rid: -2
+        availableControl:
+          rid: -2
+        item: {fileID: 11400000, guid: a25e1b1d473007144a2b2f1b04f03a17, type: 2}
+        amount: 80
+    - rid: 5516518729898000852
+      type: {class: RewardAdsRequirement, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        isNotify: 0
+        controlRequirementDisplay:
+          rid: -2
+        availableControl:
+          rid: -2
+        numberRequirement: 1
+        accumNumber: 0
+    - rid: 5516518729898000853
+      type: {class: AlterRequirement, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        isNotify: 0
+        controlRequirementDisplay:
+          rid: -2
+        availableControl:
+          rid: -2
+        mainRequirement:
+          rid: 5516518729898000854
+        alterRequirement:
+          rid: 5516518729898000855
+    - rid: 5516518729898000854
+      type: {class: ItemInventoryRequirement, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        isNotify: 0
+        controlRequirementDisplay:
+          rid: -2
+        availableControl:
+          rid: -2
+        item: {fileID: 11400000, guid: 3a5446e1527d94344bd40e5f24e37df6, type: 2}
+        amount: 1
+    - rid: 5516518729898000855
+      type: {class: ItemInventoryRequirement, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        isNotify: 0
+        controlRequirementDisplay:
+          rid: -2
+        availableControl:
+          rid: -2
+        item: {fileID: 11400000, guid: a25e1b1d473007144a2b2f1b04f03a17, type: 2}
+        amount: 300

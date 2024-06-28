@@ -6,6 +6,8 @@ using I2.Loc;
 using Unity.VisualScripting;
 using DG.Tweening;
 using System;
+using ScriptableObjectArchitecture;
+using SpaceShip.Core;
 
 public class Test : MonoBehaviour, ILocalizationParamsManager
 {
@@ -13,6 +15,10 @@ public class Test : MonoBehaviour, ILocalizationParamsManager
     [SerializeField] Localize localize;
     [SerializeField] Transform tf;
     [SerializeField] Button btn;
+
+    IRequirement requirement;
+
+    [SerializeField] ShopDataVariable shopDataVariable;
     private void OnEnable()
     {
         localize.SetTerm("Test2");
@@ -24,8 +30,13 @@ public class Test : MonoBehaviour, ILocalizationParamsManager
         //localizationParamsManager.SetParameterValue("WINNER","HAHAHA");
         localizationParamsManager.SetParameterValue("Value","HAHAHA");
         btn.onClick.AddListener(OnclickBtn);
+
     }
 
+    private void Start()
+    {
+
+    }
     private void OnclickBtn()
     {
         Debug.Log("Click Button");
@@ -69,6 +80,12 @@ public class Test : MonoBehaviour, ILocalizationParamsManager
         //{
         //    btn.interactable = true;
         //}
+        if(Input.GetMouseButtonDown(0))
+        {
+        }
+
     }
+
+   
 
 }

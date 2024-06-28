@@ -102,7 +102,10 @@ namespace SpaceShip.Core
 
             return slot;
         }
-		
+		public SlotInventory RemoveItem(BaseItem item, int quantity, IExtendData data = null)
+		{
+			return AddItem(item,-quantity, data);
+		}
 		
 		public SlotInventory AddItem(string itemID, CategoryItem categoryItem, int quantity, IExtendData data = null)
 		{
