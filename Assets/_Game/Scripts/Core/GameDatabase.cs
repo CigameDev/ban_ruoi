@@ -5,8 +5,8 @@ using EazyEngine.Core;
 using ScriptableObjectArchitecture;
 using SdkService.Runtime;
 using SpaceShip.SO_Data;
-#if UNITY_EDITOR
 using Sirenix.OdinInspector;
+#if UNITY_EDITOR
 using UnityEditor;
 #endif
 using UnityEngine;
