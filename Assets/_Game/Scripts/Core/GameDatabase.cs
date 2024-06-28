@@ -29,6 +29,8 @@ namespace SpaceShip.Core
         public CheatSO cheatSO;
 
         public BaseItem goldItem;
+        public BaseItem gemItem;
+        public BaseItem energyItem;
         public BaseItem expItem;
         public BaseItem[] equipmentMaterials;
 

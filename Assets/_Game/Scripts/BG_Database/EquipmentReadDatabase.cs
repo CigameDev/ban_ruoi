@@ -1,0 +1,93 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using ScriptableObjectArchitecture;
+using Sirenix.OdinInspector;
+using SpaceShip.Equipment;
+using UnityEditor;
+using UnityEngine;
+
+namespace SpaceShip.BG_Database
+{
+    [CreateAssetMenu(
+        fileName = "EquipmentReadDatabase.asset",
+        menuName = "Database Load Data Handler/EquipmentReadDatabase",
+        order = 120)]
+    public class EquipmentReadDatabase : SerializedScriptableObject
+    {
+        public EquipmentBaseStatsConfigVariable equipmentBaseStatsConfigVariable;
+        public EquipmentUpgradeConfigVariable equipmentUpgradeConfigVariable;
+        public Dictionary<string, CharacterEquipmentSlot> slotKeyConfig;
+        public Dictionary<string, StatType> statTypeKeyConfig;
+        public Dictionary<string, ItemTier> itemTierKeyConfig;
+        public Dictionary<string, ItemRarity> rarityTierConfig;
+
+        #if UNITY_EDITOR
+        [Button]
+        public void LoadData()
+        {
+            LoadDataBaseStats();
+            LoadDatabaseIncreaseLevel();
+        }
+
+        [Button]
+        private void LoadDataBaseStats()
+        {
+            Debug.Log("<color=yellow>Start Load Equipment Stat Base</color>");
+            var config = new EquipmentBaseStatsConfig();
+            config.equipmentBaseStatsList = new();
+            var lst = config.equipmentBaseStatsList;
+            Bgdb_EquipmentBaseStats.ForEachEntity(x =>
+            {
+                lst.Add(new EquipmentBaseStats()
+                {
+                    characterEquipmentSlot = slotKeyConfig[x.Bgdb_EquipmentType.ToLower()],
+                    statModifier = new StatModifier(x.Bgdb_StatValue, StatModType.Flat,
+                        statTypeKeyConfig[x.Bgdb_StatType.ToLower()], null),
+                    itemTier = itemTierKeyConfig[(x.Bgdb_ItemTier ?? string.Empty).ToLower()]
+                });
+            });
+            equipmentBaseStatsConfigVariable.Value = config;
+            EditorUtility.SetDirty(equipmentBaseStatsConfigVariable);
+            AssetDatabase.SaveAssetIfDirty(equipmentBaseStatsConfigVariable);
+            Debug.Log("<color=green>Start Load Equipment Stat Base Done</color>");
+        }
+
+        [Button]
+        private void LoadDatabaseIncreaseLevel()
+        {
+            Debug.Log("<color=yellow>Start Load Equipment Stat Increase</color>");
+            var config = new EquipmentUpgradeConfig();
+            config.equipmentUpgradeByRarities = new();
+            var lst = config.equipmentUpgradeByRarities;
+            var normalTier = itemTierKeyConfig.Values.ToList()[0];
+            var sTier = itemTierKeyConfig.Values.ToList()[1];
+            Bgdb_EquipmentUpgradeInfo.ForEachEntity(x =>
+            {
+                lst.Add(new EquipmentUpgradeByRarity()
+                {
+                    itemTier = normalTier,
+                    baseStatIncrease = x.Bgdb_baseStat/100f,
+                    levelIncrease = x.Bgdb_StatPerLevel,
+                    numberOption = x.Bgdb_NumberStatsOption,
+                    maxLevel = x.Bgdb_MaxLevel,
+                    rarity = rarityTierConfig[x.Bgdb_Rarity]
+                });
+                lst.Add(new EquipmentUpgradeByRarity()
+                {
+                    itemTier = sTier,
+                    baseStatIncrease = x.Bgdb_baseStatIncrease_S/100f,
+                    levelIncrease = x.Bgdb_StatPerLevel_S,
+                    numberOption = x.Bgdb_NumberStatsOption,
+                    maxLevel = x.Bgdb_MaxLevel,
+                    rarity = rarityTierConfig[x.Bgdb_Rarity]
+                });
+            });
+            equipmentUpgradeConfigVariable.Value = config;
+            EditorUtility.SetDirty(equipmentUpgradeConfigVariable);
+            AssetDatabase.SaveAssetIfDirty(equipmentUpgradeConfigVariable);
+            Debug.Log("<color=green>Start Load Equipment Stat Increase Done</color>");
+        }
+        #endif
+    }
+}
