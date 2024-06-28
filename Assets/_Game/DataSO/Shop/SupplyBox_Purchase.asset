@@ -10,22 +10,20 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c952cc67ddb8a5a4599551032101f3a8, type: 3}
-  m_Name: SupplyBox
+  m_Name: SupplyBox_Purchase
   m_EditorClassIdentifier: 
   _value:
     packs:
-    - packName: NormalBox
+    - packName: Normal Box
       simpleRewards:
       - advancedOptions: 0
         sprite: {fileID: 0}
         amount: 1
         name: Equipment
-      priceSale: 1
       requirementOptions:
         rid: 5516518710347300879
-    - packName: EpicBox
+    - packName: Epic Box
       simpleRewards: []
-      priceSale: 1
       requirementOptions:
         rid: 5516518710347300875
   _readOnly: 0
@@ -53,8 +51,7 @@ MonoBehaviour:
           rid: -2
         requirements:
         - rid: 5516518710347300877
-        - rid: 5516518710347300886
-        - rid: 5516518710347300885
+        - rid: 5516518729898000387
     - rid: 5516518710347300877
       type: {class: RewardAdsRequirement, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
@@ -75,8 +72,7 @@ MonoBehaviour:
           rid: -2
         requirements:
         - rid: 5516518710347300881
-        - rid: 5516518710347300883
-        - rid: 5516518710347300884
+        - rid: 5516518729898000384
     - rid: 5516518710347300881
       type: {class: RewardAdsRequirement, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
@@ -87,7 +83,18 @@ MonoBehaviour:
           rid: -2
         numberRequirement: 1
         accumNumber: 0
-    - rid: 5516518710347300883
+    - rid: 5516518729898000384
+      type: {class: RequirementOptions, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        isNotify: 0
+        controlRequirementDisplay:
+          rid: -2
+        availableControl:
+          rid: -2
+        requirements:
+        - rid: 5516518729898000385
+        - rid: 5516518729898000386
+    - rid: 5516518729898000385
       type: {class: ItemInventoryRequirement, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         isNotify: 0
@@ -97,17 +104,7 @@ MonoBehaviour:
           rid: -2
         item: {fileID: 11400000, guid: 92153709de02d8f46aefb5514088184c, type: 2}
         amount: 1
-    - rid: 5516518710347300884
-      type: {class: ItemInventoryRequirement, ns: SpaceShip.Core, asm: Assembly-CSharp}
-      data:
-        isNotify: 0
-        controlRequirementDisplay:
-          rid: -2
-        availableControl:
-          rid: -2
-        item: {fileID: 11400000, guid: a25e1b1d473007144a2b2f1b04f03a17, type: 2}
-        amount: 30
-    - rid: 5516518710347300885
+    - rid: 5516518729898000386
       type: {class: ItemInventoryRequirement, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         isNotify: 0
@@ -117,7 +114,18 @@ MonoBehaviour:
           rid: -2
         item: {fileID: 11400000, guid: a25e1b1d473007144a2b2f1b04f03a17, type: 2}
         amount: 80
-    - rid: 5516518710347300886
+    - rid: 5516518729898000387
+      type: {class: RequirementOptions, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        isNotify: 0
+        controlRequirementDisplay:
+          rid: -2
+        availableControl:
+          rid: -2
+        requirements:
+        - rid: 5516518729898000388
+        - rid: 5516518729898000389
+    - rid: 5516518729898000388
       type: {class: ItemInventoryRequirement, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         isNotify: 0
@@ -127,3 +135,13 @@ MonoBehaviour:
           rid: -2
         item: {fileID: 11400000, guid: 3a5446e1527d94344bd40e5f24e37df6, type: 2}
         amount: 1
+    - rid: 5516518729898000389
+      type: {class: ItemInventoryRequirement, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        isNotify: 0
+        controlRequirementDisplay:
+          rid: -2
+        availableControl:
+          rid: -2
+        item: {fileID: 11400000, guid: a25e1b1d473007144a2b2f1b04f03a17, type: 2}
+        amount: 300

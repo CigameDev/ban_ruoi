@@ -28,9 +28,13 @@ namespace SpaceShip.Core
         public GameStateVariable gameStateVariable;
         public CheatSO cheatSO;
 
+        public BaseItem goldItem;
+        public BaseItem expItem;
+        public BaseItem[] equipmentMaterials;
+
+        [SerializeField] private IntVariable goldVariable;
         private void OnEnable()
         {
-
 #if UNITY_EDITOR
             ReloadData();
 #endif
@@ -181,6 +185,29 @@ namespace SpaceShip.Core
         }
         
         #endregion
+
+        public int GetGoldRewardPerWave(int mapIndex,bool isWin)//mapIndex => 0 1 2
+        {
+            return dataRewardConfigMap.RandomGoldPerWave(mapIndex, isWin);
+        }    
+        public int GetFragmentRewardPerWave(int mapIndex,bool isWin)
+        {
+            return dataRewardConfigMap.RandomFragmentPerWave(mapIndex, isWin);
+        }    
+
+        public int GetExpRewardPerWave(int mapIndex,bool isWin)
+        {
+            return dataRewardConfigMap.GetExpRewardPerWave(mapIndex,isWin);
+        }    
+
+        public void ClaimGold(int quantity)
+        {
+            ItemInventoryReward goldReward = new ItemInventoryReward();
+            goldReward.item = goldItem;
+            goldReward.amount = quantity;
+            goldReward.ClaimReward();
+            
+        }    
     }
 
     [Serializable]
@@ -189,4 +216,6 @@ namespace SpaceShip.Core
         public BaseAbstractItem categoryItems;
         public List<BaseAbstractItem> items;
     }
+
+    
 }

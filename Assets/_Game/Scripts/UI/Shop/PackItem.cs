@@ -1,3 +1,6 @@
+using ScriptableObjectArchitecture;
+using SpaceShip.Core;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -13,23 +16,70 @@ namespace SpaceShip.UI
 		[SerializeField]protected List<TextMeshProUGUI> valueTexts;
 		[SerializeField]protected TextMeshProUGUI priceText;
         [SerializeField]protected TextMeshProUGUI packName;
-        //chapter pack mua bang tien
-        //dailyshop mua bang gem free hoac xem ads,mua item bang gem
-        //draw event 300 gem mua duoc 1 item,2600 gem mua duoc 10 item
-        //normalbox mua bang gem,normalkey,ads.EpicBox mua bang EpicKey,ads(4 ngay 1 lan)
-        //gold mua bang gem
-        //gems mua bang tien
         [SerializeField] Button purchaseBtn;
-        private PackInfos packInfos;
+        [SerializeField] Button purchaseBtn2;
+        [SerializeField] bool isMultiRequirement;
+        private IRequirement requirement;
+        private Pack pack;
+        private IReward reward;
 
-        private void OnEnable()
+        private void Awake()
         {
             
         }
-        public void VisualPack(PackInfos packInfos)
+        private void Start()
         {
-            if (packInfos == null) return;
-            packName.text = packInfos.packName;
+           
+
+            if(isMultiRequirement)
+            {
+
+            }    
+            else
+            {
+                purchaseBtn.onClick.AddListener(OnClickPurchaseBtn);
+            }
+        }
+
+        private void OnClickPurchaseBtn()
+        {
+            if(isMultiRequirement)
+            {
+
+            }   
+            else
+            {
+                //Debug.Log()
+            }    
+        }
+
+        private void OnclickPurchaseBtn_2()
+        {
+            purchaseBtn.onClick.RemoveListener(OnClickPurchaseBtn);
+            if (isMultiRequirement)
+            {
+                purchaseBtn2.onClick.RemoveListener(OnclickPurchaseBtn_2);
+            }
+        }
+
+        private void OnDestroy()
+        {
+            if (isMultiRequirement)
+            {
+
+            }
+            else
+            {
+                purchaseBtn.onClick.RemoveListener(OnClickPurchaseBtn);
+            }
+        }
+        public void VisualPack(Pack pack)
+        {
+            if(pack == null) return;
+            packName.text = pack.packName;
+            this.pack = pack;
+            this.reward = pack.rewards;
+            requirement = this.pack.requirement;
         }    
     }
 	

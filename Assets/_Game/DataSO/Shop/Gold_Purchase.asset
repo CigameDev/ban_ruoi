@@ -1,0 +1,135 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c952cc67ddb8a5a4599551032101f3a8, type: 3}
+  m_Name: Gold_Purchase
+  m_EditorClassIdentifier: 
+  _value:
+    packs:
+    - packName: 2 hour patrol gold
+      simpleRewards:
+      - advancedOptions: 0
+        sprite: {fileID: 21300000, guid: 8448ca4bb4921094f82b03a2e181c942, type: 3}
+        amount: 3360
+        name: 2 hour patrol gold
+      requirementOptions:
+        rid: 5516518710347300927
+    - packName: 6 hour patrol gold
+      simpleRewards:
+      - advancedOptions: 0
+        sprite: {fileID: 21300000, guid: 8448ca4bb4921094f82b03a2e181c942, type: 3}
+        amount: 10080
+        name: 6 hour patrol gold
+      requirementOptions:
+        rid: 5516518710347300930
+    - packName: 24 hour patrol gold
+      simpleRewards:
+      - advancedOptions: 0
+        sprite: {fileID: 21300000, guid: 8448ca4bb4921094f82b03a2e181c942, type: 3}
+        amount: 30240
+        name: 24 hour patrol gold
+      requirementOptions:
+        rid: 5516518710347300948
+  _readOnly: 0
+  _raiseWarning: 1
+  _isClamped: 0
+  _minClampedValue:
+    packs: []
+  _maxClampedValue:
+    packs: []
+  _event:
+    m_PersistentCalls:
+      m_Calls: []
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 5516518710347300927
+      type: {class: RequirementOptions, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        isNotify: 0
+        controlRequirementDisplay:
+          rid: -2
+        availableControl:
+          rid: -2
+        requirements:
+        - rid: 5516518710347300988
+        - rid: 5516518710347300989
+        - rid: 5516518710347300990
+    - rid: 5516518710347300930
+      type: {class: RequirementOptions, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        isNotify: 0
+        controlRequirementDisplay:
+          rid: -2
+        availableControl:
+          rid: -2
+        requirements:
+        - rid: 5516518710347300931
+    - rid: 5516518710347300931
+      type: {class: ItemInventoryRequirement, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        isNotify: 0
+        controlRequirementDisplay:
+          rid: -2
+        availableControl:
+          rid: -2
+        item: {fileID: 11400000, guid: a25e1b1d473007144a2b2f1b04f03a17, type: 2}
+        amount: 80
+    - rid: 5516518710347300948
+      type: {class: RequirementOptions, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        isNotify: 0
+        controlRequirementDisplay:
+          rid: -2
+        availableControl:
+          rid: -2
+        requirements:
+        - rid: 5516518710347300987
+    - rid: 5516518710347300987
+      type: {class: ItemInventoryRequirement, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        isNotify: 0
+        controlRequirementDisplay:
+          rid: -2
+        availableControl:
+          rid: -2
+        item: {fileID: 11400000, guid: a25e1b1d473007144a2b2f1b04f03a17, type: 2}
+        amount: 288
+    - rid: 5516518710347300988
+      type: {class: FreeRequirement, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        isNotify: 0
+        controlRequirementDisplay:
+          rid: -2
+        availableControl:
+          rid: -2
+    - rid: 5516518710347300989
+      type: {class: RewardAdsRequirement, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        isNotify: 0
+        controlRequirementDisplay:
+          rid: -2
+        availableControl:
+          rid: -2
+        numberRequirement: 2
+        accumNumber: 0
+    - rid: 5516518710347300990
+      type: {class: ItemInventoryRequirement, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        isNotify: 0
+        controlRequirementDisplay:
+          rid: -2
+        availableControl:
+          rid: -2
+        item: {fileID: 11400000, guid: a25e1b1d473007144a2b2f1b04f03a17, type: 2}
+        amount: 30

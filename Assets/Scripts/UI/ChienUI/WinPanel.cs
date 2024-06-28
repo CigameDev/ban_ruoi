@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using DG.Tweening;
 using EazyEngine.UI;
 using MoreMountains.Tools;
@@ -31,10 +32,18 @@ public class WinPanel : UIElement
     private Spine.AnimationState skeState;
     private SaveLevelData _saveData;
 
+    private BaseItem goldItem;
+    private BaseItem expItem;
+    private BaseItem[] equipmentMaterials;
+
     private void Awake()
     {
         skeAnim = GetComponentInChildren<SkeletonGraphic>();
         skeState = skeAnim.AnimationState;
+
+        goldItem = GameDatabase.Instance.goldItem;
+        expItem = GameDatabase.Instance.expItem;
+        equipmentMaterials = GameDatabase.Instance.equipmentMaterials;
 
     }
     private void OnEnable()
@@ -66,6 +75,40 @@ public class WinPanel : UIElement
     private void Start()
     {
         continueButton.onClick.AddListener(ClickContinueButton);
+
+        ClaimGoldReward();
+        ClaimExpReward();
+        ClaimEquimatReward();
+        GameDatabase.Instance.playerDataVariable.Raise();
+
+    }
+
+    private void ClaimGoldReward()
+    {
+        ItemInventoryReward goldReward = new ItemInventoryReward();
+        goldReward.item = goldItem;
+        goldReward.amount = GetGoldRewardWin();
+        goldReward.ClaimReward();
+    }
+
+    private void ClaimExpReward()
+    {
+        ItemInventoryReward expReward = new ItemInventoryReward();
+        expReward.item = expItem;
+        expReward.amount = GetExpReward();
+        expReward.ClaimReward();
+    }
+
+    private void ClaimEquimatReward()
+    {
+        List<int> mats = GetFragmentReward();
+        for (int i = 0; i < equipmentMaterials.Length; i++)
+        {
+            ItemInventoryReward matReward = new ItemInventoryReward();
+            matReward.item = equipmentMaterials[i];
+            matReward.amount = mats[i];
+            matReward.ClaimReward();
+        }
     }
     private void OnDestroy()
     {
@@ -96,7 +139,7 @@ public class WinPanel : UIElement
             expNeed = 5000;
         }
         fillImageLevel.fillAmount = expCur * 1f / expNeed;
-        expCur += Manager.Instance.saveData.waveId * GameDatabase.Instance.rewardConfigMap.GetExpReward(GameManager.Instance.mapPlay - 1, true);
+        expCur += Manager.Instance.saveData.waveId * GameDatabase.Instance.rewardConfigMap.GetExpRewardPerWave(GameManager.Instance.mapPlay - 1, true);
         fillImageLevel.DOFillAmount(expCur * 1f / expNeed, 2f).SetEase(Ease.Linear).OnComplete(() =>
         {
             DataManager.Instance.currency.expCurrent = expCur;
@@ -105,8 +148,39 @@ public class WinPanel : UIElement
             gContinue.SetActive(true);
         });
     }
-   
 
+    public int GetGoldRewardWin()
+    {
+        int result = 0;
+        int indexMap = GameManager.Instance.mapPlay - 1;
+        for (int i = 0; i < Manager.Instance.saveData.waveId; i++)
+        {
+            result += GameDatabase.Instance.GetGoldRewardPerWave(indexMap, true);
+        }
+        return result;
+    }
+    public List<int> GetFragmentReward()
+    {
+        int indexMap = GameManager.Instance.mapPlay - 1;
+        int countMat = equipmentMaterials.Length;
+        List<int> result = Enumerable.Repeat(0, countMat).ToList();
+        for (int i = 0; i < Manager.Instance.saveData.waveId; i++)
+        {
+            int r = UnityEngine.Random.Range(0, countMat);
+            result[r] += GameDatabase.Instance.GetFragmentRewardPerWave(indexMap, true);
+        }
+        return result;
+    }
+    public int GetExpReward()
+    {
+        int result = 0;
+        int indexMap = GameManager.Instance.mapPlay - 1;
+        for (int i = 0; i < Manager.Instance.saveData.waveId; i++)
+        {
+            result += GameDatabase.Instance.GetExpRewardPerWave(indexMap, true);
+        }
+        return result;
+    }
     public void PlayAnimIdle()
     {
         skeState.ClearTrack(0);

@@ -10,10 +10,11 @@ namespace SpaceShip.UI
 	[System.Serializable]
 	public class Pack
 	{
-		public SimpleReward[] simpleRewards;
-        [BoxGroup("RequirementOptions")]
+        public string packName;
         [SerializeReference]
-        public RequirementOptions requirementOptions;
+        public IReward rewards;
+        [SerializeReference]
+        public IRequirement requirement;
     }
 
     [System.Serializable]
@@ -21,24 +22,4 @@ namespace SpaceShip.UI
     {
         public List<Pack> packs;
     }
-    public enum PackType
-    {
-        Chapterpack,
-        DailyShop,
-        DrawEvent,
-        SupplyBox,
-        Gold,
-        Gem,
-    }
-    public enum ClaimType
-    {
-        Free,
-        Ads,
-        Gold,
-        Gem,
-        NormalKey,
-        Epickey,
-        Money
-    }
-
 }
