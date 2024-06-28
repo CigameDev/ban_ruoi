@@ -36,6 +36,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
     [SerializeField] GameObject hideObject;
     [SerializeField] CanvasGroup sliderCanvasGroup, fillExpCanvasGroup, levelTextCanvasGroup;
     [SerializeField] Button cheatButton;
+    [SerializeField] IntVariable allGoldVariable;
     private float expIncreaseTime = 1f;
 
     private List<ExpConfig> listExps;
@@ -438,6 +439,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         txtGold.text = _goldValue.ToString();
         Manager.Instance.saveData.pickedGold = _goldValue;
         DataManager.Instance.currency.goldNumber += pickGold;
+        //GameDatabase.Instance.ClaimGold((int)pickGold);
         // DataManager.Instance.SaveData();
     }
 

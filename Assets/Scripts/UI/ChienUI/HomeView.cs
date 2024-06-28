@@ -79,6 +79,7 @@ public class HomeView : MonoBehaviour
     [HideInInspector] public int gemAmount;
     [HideInInspector] public int energyAmount;
 
+    [SerializeField] IntVariable goldVariable,gemVariable,expVariable;
 
     private void Awake()
     {
@@ -596,7 +597,8 @@ public class HomeView : MonoBehaviour
 
     public void SetGoldText()
     {
-        goldText.text = $"{goldAmount}";
+        //goldText.text = $"{goldAmount}";
+        goldText.text = $"{goldVariable.Value}";
     }
     public void SetGemText()
     {

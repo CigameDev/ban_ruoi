@@ -32,6 +32,7 @@ namespace SpaceShip.Core
         public BaseItem expItem;
         public BaseItem[] equipmentMaterials;
 
+        [SerializeField] private IntVariable goldVariable;
         private void OnEnable()
         {
 #if UNITY_EDITOR
@@ -197,6 +198,15 @@ namespace SpaceShip.Core
         public int GetExpRewardPerWave(int mapIndex,bool isWin)
         {
             return dataRewardConfigMap.GetExpRewardPerWave(mapIndex,isWin);
+        }    
+
+        public void ClaimGold(int quantity)
+        {
+            ItemInventoryReward goldReward = new ItemInventoryReward();
+            goldReward.item = goldItem;
+            goldReward.amount = quantity;
+            goldReward.ClaimReward();
+            
         }    
     }
 
