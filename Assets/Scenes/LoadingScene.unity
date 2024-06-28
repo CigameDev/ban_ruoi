@@ -2957,6 +2957,7 @@ MonoBehaviour:
   EditorPlayResolutionIndex: 5
   EditorWaveResolutionIndex: 8
   isPlaying: 0
+  isGameplayLoaded: 0
 --- !u!224 &1964720927
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3497,17 +3498,33 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1897596780343960733, guid: fdffa4f97d0e9814dba0b2cc354894e4, type: 3}
+      propertyPath: m_WrapMode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1897596780343960733, guid: fdffa4f97d0e9814dba0b2cc354894e4, type: 3}
+      propertyPath: m_InitialTime
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1897596780343960928, guid: fdffa4f97d0e9814dba0b2cc354894e4, type: 3}
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1897596780674354440, guid: fdffa4f97d0e9814dba0b2cc354894e4, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4282965995084279372, guid: fdffa4f97d0e9814dba0b2cc354894e4, type: 3}
+      propertyPath: m_Events.m_Events.Array.data[0].m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 4864314000162025133, guid: fdffa4f97d0e9814dba0b2cc354894e4, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5228860445352591807, guid: fdffa4f97d0e9814dba0b2cc354894e4, type: 3}
+      propertyPath: floatVariable.mValue
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7592240468893583376, guid: fdffa4f97d0e9814dba0b2cc354894e4, type: 3}
       propertyPath: m_Pivot.x
@@ -3597,7 +3614,9 @@ PrefabInstance:
       propertyPath: m_Name
       value: CanvasGlobal
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 6174331484971473645, guid: fdffa4f97d0e9814dba0b2cc354894e4, type: 3}
+    - {fileID: 5247173464896899981, guid: fdffa4f97d0e9814dba0b2cc354894e4, type: 3}
   m_SourcePrefab: {fileID: 100100000, guid: fdffa4f97d0e9814dba0b2cc354894e4, type: 3}
 --- !u!1 &8654204001248873339
 GameObject:

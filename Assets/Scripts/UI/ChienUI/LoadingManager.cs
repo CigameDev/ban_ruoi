@@ -120,7 +120,8 @@ public class LoadingManager : MonoBehaviour
         int curMapId = _maps.maps[0].id;
         MapManager.Instance.SetCurMap(curMapId);
         yield return new WaitForSeconds(0.5f);
-        SceneManager.LoadScene(GameConst.GAMEPLAY);
+        //SceneManager.LoadScene(GameConst.GAMEPLAY);
+        StartCoroutine(LoadAsyncGamePlay());
     }
     private void FirstTimeEnterGame()
     {
@@ -137,12 +138,16 @@ public class LoadingManager : MonoBehaviour
     {
         AsyncOperation asyncOperation = SceneManager.LoadSceneAsync(GameConst.GAMEPLAY);
         asyncOperation.allowSceneActivation = false;
-
+        GameServiceManager.Instance.isGameplayLoaded = false;
         while (!asyncOperation.isDone)
         {
             if (asyncOperation.progress >= 0.9f)
             {
                 asyncOperation.allowSceneActivation = true;
+            }
+            if(asyncOperation.progress >= 1f)
+            {
+                GameServiceManager.Instance.isGameplayLoaded = true;
             }
             yield return null;
         }
