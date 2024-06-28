@@ -28,6 +28,7 @@ public class LuckyWheelPanel : PopupBase
     [SerializeField][Range(0,1)] private float lowRewardRate;
     [SerializeField] [Range(0, 1)] private float midRewardRate;
     [SerializeField] [Range(0, 1)] private float highRewardRate;
+    [SerializeField] private LWRewardNumberRateSO rateSO;
 
     private List<RewardItem> rewardItems = new List<RewardItem>();
     private List<UsedSlot> listUsedSlot;
@@ -56,11 +57,9 @@ public class LuckyWheelPanel : PopupBase
 
     private void SetRewardNumbRate()
     {
-        var entities = Bgdb_LuckyWheelRewardNumb.FindEntities(entity => !string.IsNullOrEmpty(entity.Bgdb_name));
-        if (entities[0] == null) return;
-        lowRewardRate = entities[0].Bgdb_one_reward;
-        midRewardRate = entities[0].Bgdb_three_rewards;
-        highRewardRate = entities[0].Bgdb_five_rewards;
+        lowRewardRate = rateSO.lowRewardRate;
+        midRewardRate = rateSO.midRewardRate;
+        highRewardRate = rateSO.highRewardRate;
     }
     protected override void OnCompleteShow()
     {
