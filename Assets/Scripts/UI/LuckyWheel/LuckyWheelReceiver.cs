@@ -39,6 +39,8 @@ public class LuckyWheelReceiver : ReceiveEffect
 
             if (isStack)
             {
+                var dropItemExistsController = (EffectDropItem)effExists.effectController;
+                dropItemExistsController.dropItemConfig = rewardItem.itemConfig;
                 effExists.effectController.ApplyEffectData(target);
                 return;
             }
