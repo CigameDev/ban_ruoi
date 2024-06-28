@@ -20,12 +20,16 @@ public class TalentTreePanel : MonoBehaviour, IPointerClickHandler
     [SerializeField] Material greyScaleMaterial;
     [SerializeField] TextMeshProUGUI skillPointText, evolutionPointText;
     [SerializeField] TalentsSO talentsSO;
+    [SerializeField] BaseItem skillPointItem, evoPointItem;
     private int lastIDLearnedNormal;
     private int idUnlocked ;
     private int totalLevel;
     private ScrollRect scrollRect;
     private List<TalentTreeItem> listTalentItems = new();
 
+    public Inventory inventory;
+    public BaseItem SkillPointItem => skillPointItem;
+    public BaseItem EvoPointItem => evoPointItem;
     public List<int> listIDLearned { get; set; } = new();
     [HideInInspector] public UIElement curPopupBase;
     [HideInInspector]public  int skillPoint, evolutionPoint;
@@ -37,14 +41,17 @@ public class TalentTreePanel : MonoBehaviour, IPointerClickHandler
     {
         scrollRect = GetComponentInChildren<ScrollRect>();
         totalLevel = talentsSO.allTalents.Count;
-      
+
+        inventory = GameDatabase.Instance.playerDataVariable.Value.inventory;
        
     }
 
     private void OnEnable()
     {
-        skillPoint = DataManager.Instance.currency.skillPointNumber;
-        evolutionPoint = DataManager.Instance.currency.evolutionPointNumber;
+        //skillPoint = DataManager.Instance.currency.skillPointNumber;
+        //evolutionPoint = DataManager.Instance.currency.evolutionPointNumber;
+        skillPoint = inventory.GetQuantity(skillPointItem);
+        evolutionPoint = inventory.GetQuantity(evoPointItem);
         SetSkillPointText();
         SetEvolutionpointText();
     }
@@ -244,24 +251,24 @@ public class TalentTreePanel : MonoBehaviour, IPointerClickHandler
         listTalentItems[index].ShowProcessObject(false);
     }
 
-    public bool EnoughGold(TalentTreeItem talentTreeItem)
-    {
-        if (DataManager.Instance.currency.goldNumber < talentTreeItem.costGold) return false;
-        return true;
-    }
+    //public bool EnoughGold(TalentTreeItem talentTreeItem)
+    //{
+    //    if (DataManager.Instance.currency.goldNumber < talentTreeItem.costGold) return false;
+    //    return true;
+    //}
 
-    public bool EnoughPoint(TalentTreeItem talentTreeItem)
-    {
-        if (talentTreeItem.isSpecial)
-        {
-            if (DataManager.Instance.currency.evolutionPointNumber < talentTreeItem.costPoint) return false;
-        }
-        else
-        {
-            if (DataManager.Instance.currency.skillPointNumber < talentTreeItem.costPoint) return false;
-        }
-        return true;
-    }
+    //public bool EnoughPoint(TalentTreeItem talentTreeItem)
+    //{
+    //    if (talentTreeItem.isSpecial)
+    //    {
+    //        if (DataManager.Instance.currency.evolutionPointNumber < talentTreeItem.costPoint) return false;
+    //    }
+    //    else
+    //    {
+    //        if (DataManager.Instance.currency.skillPointNumber < talentTreeItem.costPoint) return false;
+    //    }
+    //    return true;
+    //}
     private void OnClickCheatButton()
     {
 #if ENABLE_CHEAT
@@ -273,4 +280,13 @@ public class TalentTreePanel : MonoBehaviour, IPointerClickHandler
         cheatButton.onClick.RemoveListener(OnClickCheatButton);
 
     }
+
+    public int GetQuantitySkillPoint()
+    {
+        return inventory.GetQuantity(skillPointItem);
+    }  
+    public int GetQuantityEvoPoint()
+    {
+        return inventory.GetQuantity(evoPointItem);
+    }    
 }

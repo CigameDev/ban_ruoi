@@ -20,6 +20,9 @@ namespace SpaceShip.UI
         [SerializeField] UIElement unlockedPopup, lockedPopup, learnedPopup;
 		private TalentTreePanel talentTreePanel;
         private bool show = true;
+        private Inventory inventory;
+        private BaseItem goldItem;
+        private BaseItem skillPointItem,evoPointItem;
         public TalentStatus talentStatus { get; set; }
         public string nameCodeI2 { get; set; }
         
@@ -40,6 +43,10 @@ namespace SpaceShip.UI
         private void Awake()
         {
             talentTreePanel = GetComponentInParent<TalentTreePanel>();
+            inventory = GameDatabase.Instance.playerDataVariable.Value.Inventory;
+            goldItem = GameDatabase.Instance.goldItem;
+            skillPointItem = talentTreePanel.SkillPointItem;
+            evoPointItem = talentTreePanel.EvoPointItem;
         }
 
         private void Start()
@@ -94,9 +101,10 @@ namespace SpaceShip.UI
             talentTreePanel.curPopupBase?.close();
             talentTreePanel.curPopupBase = null;
             talentStatus = TalentStatus.Learned;
-            HomeCanVas.Instance.HomeView.goldAmount -= costGold;
-            DataManager.Instance.currency.goldNumber -= costGold;
-            HomeCanVas.Instance.HomeView.SetGoldText();
+            //HomeCanVas.Instance.HomeView.goldAmount -= costGold;
+            //DataManager.Instance.currency.goldNumber -= costGold;
+            inventory.RemoveItem(goldItem, costGold);
+            //HomeCanVas.Instance.HomeView.SetGoldText();
             if (!isSpecial)
             {
                 if(id > DataManager.Instance.talentTree.lastIDLearnedNormal)
@@ -108,7 +116,8 @@ namespace SpaceShip.UI
                     DataManager.Instance.talentTree.lastIDLearnedNormal = id;
                     ShowProcessObject(true);
                 }    
-                talentTreePanel.skillPoint -= costPoint;
+                //talentTreePanel.skillPoint -= costPoint;
+                inventory.RemoveItem(skillPointItem, costPoint);
                 DataManager.Instance.currency.skillPointNumber = talentTreePanel.skillPoint;
 
                 talentTreePanel.SetSkillPointText();
@@ -118,7 +127,8 @@ namespace SpaceShip.UI
             else
             {
                 talentTreePanel.evolutionPoint -= costPoint;
-                DataManager.Instance.currency.evolutionPointNumber = talentTreePanel.evolutionPoint;
+                //DataManager.Instance.currency.evolutionPointNumber = talentTreePanel.evolutionPoint;
+                //inventory
                 talentTreePanel.SetEvolutionpointText();
             }    
             talentTreePanel.AddIdLearned(id);
@@ -204,6 +214,19 @@ namespace SpaceShip.UI
                 process_Object.SetActive(isShow);
             }
         }
+
+        public long GetQuantityGold()
+        {
+            return inventory.GetQuantity(goldItem);
+        }   
+        public int GetQuantityEvoPoint()
+        {
+            return inventory.GetQuantity(evoPointItem);
+        }    
+        public int GetQuantitySkillPoint()
+        {
+            return inventory.GetQuantity(skillPointItem);
+        }    
     }
 
     public enum TalentStatus

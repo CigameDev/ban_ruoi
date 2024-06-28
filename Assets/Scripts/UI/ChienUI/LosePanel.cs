@@ -39,7 +39,7 @@ public class LosePanel : UIElement
     private BaseItem goldItem;
     private BaseItem expItem;
     private BaseItem[] equipmentMaterials;
-
+    private Inventory inventory;
 
     private void Awake()
     {
@@ -49,6 +49,7 @@ public class LosePanel : UIElement
         goldItem = GameDatabase.Instance.goldItem;
         expItem = GameDatabase.Instance.expItem;
         equipmentMaterials = GameDatabase.Instance.equipmentMaterials;
+        inventory = GameDatabase.instance.playerDataVariable.Value.inventory;
     }
     private void OnEnable()
     {
@@ -91,30 +92,23 @@ public class LosePanel : UIElement
     }
     private void ClaimGoldReward()
     {
-        ItemInventoryReward goldReward = new ItemInventoryReward();
-        goldReward.item = goldItem;
-        goldReward.amount = GetGoldRewardLose();
-        goldReward.ClaimReward();
+        int quantity = GetGoldRewardLose();
+        inventory.AddItem(goldItem, quantity);
     }
 
     private void ClaimExpReward()
     {
-        ItemInventoryReward expReward = new ItemInventoryReward();
-        expReward.item = expItem;
-        expReward.amount = GetExpRewardLose();
-        Debug.Log("nhan thuong exp "+expReward.amount);
-        expReward.ClaimReward();
+        int quantity = GetExpRewardLose();
+        inventory.AddItem(expItem, quantity);
     }
 
     private void ClaimEquimatReward()
     {
         List<int> mats = GetFragmentReward();
-        for(int i = 0;i< equipmentMaterials.Length;i++)
+        for (int i = 0; i < equipmentMaterials.Length; i++)
         {
-            ItemInventoryReward matReward = new ItemInventoryReward();
-            matReward.item = equipmentMaterials[i];
-            matReward.amount = mats[i];
-            matReward.ClaimReward();
+            int quantity = mats[i];
+            inventory.AddItem(equipmentMaterials[i], quantity);
         }
     }
 

@@ -56,7 +56,8 @@ public class HomeView : MonoBehaviour
     public EnergySO energySO;
     public PlaneDataVariable planeDataVariable;
 
-
+    private Inventory inventory;
+    private BaseItem goldItem;
     private ScreenChangeButton shopScreenChange, inventoryScreenChange, battleScreenChange, specialModeScreenChange, talentTreeScreenChange, curScreenChangeButton;
 
     public int mapSelected { get; set; }//map hien tai ,se choi
@@ -79,7 +80,8 @@ public class HomeView : MonoBehaviour
     [HideInInspector] public int gemAmount;
     [HideInInspector] public int energyAmount;
 
-    [SerializeField] IntVariable goldVariable,gemVariable,expVariable;
+    [SerializeField] LongVariable goldVariable, gemVariable;
+    [SerializeField] IntVariable energyVariable;
 
     private void Awake()
     {
@@ -161,6 +163,8 @@ public class HomeView : MonoBehaviour
         SetMapPlay(mapSelected);
         SetWaveCompletedText(mapSelected);
 
+        goldItem = GameDatabase.Instance.goldItem;
+        inventory = GameDatabase.Instance.playerDataVariable.Value.inventory;
 
         SetGoldText();
         SetGemText();
@@ -597,7 +601,8 @@ public class HomeView : MonoBehaviour
 
     public void SetGoldText()
     {
-        //goldText.text = $"{goldAmount}";
+        //int quantity = inventory.GetQuantity(goldItem);
+        //goldText.text = $"{quantity}";
         goldText.text = $"{goldVariable.Value}";
     }
     public void SetGemText()

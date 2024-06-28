@@ -35,12 +35,13 @@ public class WinPanel : UIElement
     private BaseItem goldItem;
     private BaseItem expItem;
     private BaseItem[] equipmentMaterials;
+    private Inventory inventory;
 
     private void Awake()
     {
         skeAnim = GetComponentInChildren<SkeletonGraphic>();
         skeState = skeAnim.AnimationState;
-
+        inventory = GameDatabase.Instance.playerDataVariable.Value.inventory;
         goldItem = GameDatabase.Instance.goldItem;
         expItem = GameDatabase.Instance.expItem;
         equipmentMaterials = GameDatabase.Instance.equipmentMaterials;
@@ -85,18 +86,19 @@ public class WinPanel : UIElement
 
     private void ClaimGoldReward()
     {
-        ItemInventoryReward goldReward = new ItemInventoryReward();
-        goldReward.item = goldItem;
-        goldReward.amount = GetGoldRewardWin();
-        goldReward.ClaimReward();
+        int quantity = GetGoldRewardWin();
+        inventory.AddItem(goldItem, quantity);
     }
 
     private void ClaimExpReward()
     {
-        ItemInventoryReward expReward = new ItemInventoryReward();
-        expReward.item = expItem;
-        expReward.amount = GetExpReward();
-        expReward.ClaimReward();
+        //ItemInventoryReward expReward = new ItemInventoryReward();
+        //expReward.item = expItem;
+        //expReward.amount = GetExpReward();
+        //expReward.ClaimReward();
+
+        int quantity = GetExpReward();
+        inventory.AddItem(expItem, quantity);
     }
 
     private void ClaimEquimatReward()
@@ -104,10 +106,8 @@ public class WinPanel : UIElement
         List<int> mats = GetFragmentReward();
         for (int i = 0; i < equipmentMaterials.Length; i++)
         {
-            ItemInventoryReward matReward = new ItemInventoryReward();
-            matReward.item = equipmentMaterials[i];
-            matReward.amount = mats[i];
-            matReward.ClaimReward();
+            int quantity = mats[i];
+            inventory.AddItem(equipmentMaterials[i], quantity);
         }
     }
     private void OnDestroy()

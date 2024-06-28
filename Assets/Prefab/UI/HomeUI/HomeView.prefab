@@ -2817,6 +2817,7 @@ GameObject:
   - component: {fileID: 4317799299403179836}
   - component: {fileID: 4317799299403179835}
   - component: {fileID: 649563756995356269}
+  - component: {fileID: 8213080264815947606}
   m_Layer: 5
   m_Name: HomeView
   m_TagString: Untagged
@@ -2946,9 +2947,9 @@ MonoBehaviour:
   goldAmount: 0
   gemAmount: 0
   energyAmount: 0
-  goldVariable: {fileID: 11400000, guid: 0e9ecf22f6be1084ba9026b3d3c23c76, type: 2}
-  gemVariable: {fileID: 11400000, guid: 926b58b00b465544998c5a888ceb5e15, type: 2}
-  expVariable: {fileID: 11400000, guid: 524ef951f9758be47a29eca1a7fe53ed, type: 2}
+  goldVariable: {fileID: 11400000, guid: f4778a7284eb5994f9f443a95e60fc1c, type: 2}
+  gemVariable: {fileID: 11400000, guid: cbd6cedcdbef47148b64f3f6d0684501, type: 2}
+  energyVariable: {fileID: 11400000, guid: 10a5cfe0c98e3c74d8ca37abee3972fe, type: 2}
 --- !u!114 &4317799299403179835
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2994,6 +2995,38 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   gameObjectAddress: {fileID: 11400000, guid: a9aaa4a76580bf04bb699e81feaf1bbe, type: 2}
+--- !u!114 &8213080264815947606
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4317799299403179824}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5758ca93461aeeb4589456a052b07d74, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _showDebugFields: 0
+  _enableGizmoDebugging: 1
+  _debugColor: {r: 0, g: 1, b: 1, a: 1}
+  _previouslyRegisteredEvent: {fileID: 11400000, guid: f4778a7284eb5994f9f443a95e60fc1c, type: 2}
+  _event: {fileID: 11400000, guid: f4778a7284eb5994f9f443a95e60fc1c, type: 2}
+  _response:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 4317799299403179836}
+        m_TargetAssemblyTypeName: HomeView, Assembly-CSharp
+        m_MethodName: SetGoldText
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &4317799299437407662
 GameObject:
   m_ObjectHideFlags: 0
@@ -9464,6 +9497,18 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 4317799299403179839}
     m_Modifications:
+    - target: {fileID: 583480207512083472, guid: 14b6c12b8cbfa3d40ba236c3a8f6297a, type: 3}
+      propertyPath: mLocalizeTarget
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 708784126408442264, guid: 14b6c12b8cbfa3d40ba236c3a8f6297a, type: 3}
+      propertyPath: mLocalizeTarget
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3347023018692797211, guid: 14b6c12b8cbfa3d40ba236c3a8f6297a, type: 3}
+      propertyPath: mLocalizeTarget
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 4771023869240318440, guid: 14b6c12b8cbfa3d40ba236c3a8f6297a, type: 3}
       propertyPath: m_Name
       value: ResumePopup
@@ -9556,9 +9601,17 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5965098942491749151, guid: 14b6c12b8cbfa3d40ba236c3a8f6297a, type: 3}
+      propertyPath: mLocalizeTarget
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 6290778744439900581, guid: 14b6c12b8cbfa3d40ba236c3a8f6297a, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: -176
+      objectReference: {fileID: 0}
+    - target: {fileID: 7761353127081995007, guid: 14b6c12b8cbfa3d40ba236c3a8f6297a, type: 3}
+      propertyPath: mLocalizeTarget
+      value: 
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 14b6c12b8cbfa3d40ba236c3a8f6297a, type: 3}

@@ -62,11 +62,14 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
     public List<EffectInstance> effectInstances = new();
     public CharacterStatComponent target;
 
+    private Inventory inventory;
+    private BaseItem goldItem;
     private void Start()
     {
         currentWave = Manager.Instance.saveData.waveId + 1;
         _goldValue = Manager.Instance.saveData.pickedGold;
-
+        inventory = GameDatabase.instance.playerDataVariable.Value.inventory;
+        goldItem = GameDatabase.instance.goldItem;
         StartCoroutine(IELoadMap());
 
         MMEventManager.TriggerEvent(new LoadNewSceneEvent());
@@ -439,6 +442,9 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         txtGold.text = _goldValue.ToString();
         Manager.Instance.saveData.pickedGold = _goldValue;
         DataManager.Instance.currency.goldNumber += pickGold;
+
+        inventory.AddItem(goldItem, (int)pickGold);
+        GameDatabase.instance.playerDataVariable.Raise();
         //GameDatabase.Instance.ClaimGold((int)pickGold);
         // DataManager.Instance.SaveData();
     }
@@ -471,7 +477,6 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
     {
         pauseButton.gameObject.SetActive(isShow);
     }
-
 }
 
 

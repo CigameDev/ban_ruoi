@@ -62,6 +62,8 @@ namespace SpaceShip.UI
             }
 
             gold.text = $"{DataManager.Instance.currency.goldNumber}/{talentTreeItem.costGold}";
+            //StringUtils.convertMoneyAndAddDot(109448);
+
 
             if (EnoughGold())
             {
