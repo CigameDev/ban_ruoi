@@ -22,6 +22,7 @@ namespace SpaceShip.BG_Database
         public Dictionary<string, ItemTier> itemTierKeyConfig;
         public Dictionary<string, ItemRarity> rarityTierConfig;
 
+        #if UNITY_EDITOR
         [Button]
         public void LoadData()
         {
@@ -87,5 +88,6 @@ namespace SpaceShip.BG_Database
             AssetDatabase.SaveAssetIfDirty(equipmentUpgradeConfigVariable);
             Debug.Log("<color=green>Start Load Equipment Stat Increase Done</color>");
         }
+        #endif
     }
 }
