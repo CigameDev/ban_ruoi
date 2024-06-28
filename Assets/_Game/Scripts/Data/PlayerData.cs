@@ -17,8 +17,9 @@ namespace SpaceShip.Data
 		public DataCurrency dataCurrency;
 
         public SaveLevelData saveLevelData;
+        public Inventory Inventory => inventory;
 
-		internal bool IsHasLastSaved()
+        internal bool IsHasLastSaved()
 		{
             return !(saveLevelData == null || saveLevelData.mapId <= 0 || saveLevelData.isRevivePopup);
 		}

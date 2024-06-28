@@ -1,5 +1,8 @@
 using System;
+using BehaviorDesigner.Runtime;
+using Sirenix.OdinInspector;
 using Sirenix.Serialization;
+using SpaceShip.Core;
 using SpaceShip.Data;
 using UnityEngine;
 using UnityEngine.Events;
@@ -17,6 +20,11 @@ namespace ScriptableObjectArchitecture
         order = 120)]
     public class PlayerDataVariable : BaseVariable<PlayerData, PlayerDataEvent>
     {
+        public LongVariable gemVariable;
+        public LongVariable coinVariable;
+        public IntVariable energyVariable;
+        
+        
         public void ClearSaveGame()
         {
             if(GameServiceManager.Instance != null) GameServiceManager.Instance.isResumeGame = false;
@@ -30,15 +38,123 @@ namespace ScriptableObjectArchitecture
             Raise();
         }
 
+        
+
         public override void Raise()
         {
+            LoadVariableValue();
             base.Raise();
         }
 
+        [Button]
+        public void SaveIfDirty()
+        {
+            if (isDirty)
+            {
+                Raise();
+                isDirty = false;
+            }
+        }
+
+        private bool isDirty;
+
+        public bool IsDirty
+        {
+            get { return isDirty; }
+            set { isDirty = value; }
+        }
+
+        public void MarkDirty()
+        {
+            isDirty = true;
+        }
 
         public SaveLevelData LoadBattleData()
         {
             return (SaveLevelData)SerializationUtility.CreateCopy(Value.saveLevelData);
+        }
+        
+        private void OnEnable()
+        {
+            Inventory.onInventoryChangeEvent += OnInventoryChanged;
+            LoadVariableValue();
+        }
+
+        private void OnDisable()
+        {
+            Inventory.onInventoryChangeEvent -= OnInventoryChanged;
+        }
+        
+        private void LoadVariableValue()
+        {
+            if (coinVariable != null)
+            {
+                coinVariable.Value = Value.Inventory.GetQuantity(GameDatabase.Instance.goldItem);
+            }
+
+            if (gemVariable != null)
+            {
+                gemVariable.Value = Value.Inventory.GetQuantity(GameDatabase.Instance.gemItem);
+            }
+
+            if (energyVariable != null)
+            {
+                energyVariable.Value = Value.Inventory.GetQuantity(GameDatabase.Instance.energyItem);
+            }
+        }
+
+        private void OnInventoryChanged(BehaviorInventoryEvent info)
+        {
+            if (info.inventory == Value.Inventory)
+            {
+                if (info.currentSlot.GetItem() == GameDatabase.Instance.energyItem)
+                {
+                    // if (info.previousQuantity == GameDatabase.Instance.energyMax)
+                    // {
+                    //     //when deduct memory time to start calculate
+                    //     Debug.Log($"Calculate Energy OnInventoryChanged ");
+                    //     Value.energyMemoryTime = TimeManager.UtcNow;
+                    // }
+
+                    energyVariable.Value = Value.Inventory.GetQuantity(GameDatabase.instance.energyItem);
+                }
+                else if (info.currentSlot.GetItem() == GameDatabase.Instance.goldItem)
+                {
+                    // var dif = info.currentSlot.quantity - info.previousQuantity;
+                    // if (dif > 0)
+                    // {
+                    //     Value.coinEarn += dif;
+                    // }else if (dif < 0)
+                    // {
+                    //     Value.coinSpent -= dif;
+                    // }
+                    coinVariable.Value = Value.Inventory.GetQuantity(GameDatabase.instance.goldItem);
+                }
+                else if (info.currentSlot.GetItem() == GameDatabase.Instance.gemItem)
+                {
+                    gemVariable.Value = Value.Inventory.GetQuantity(GameDatabase.instance.gemItem);
+                }
+            }
+        }
+        
+        public long AddCoin(int amount)
+        {
+            Value.Inventory.AddItem(GameDatabase.Instance.goldItem, amount);
+            IsDirty = true;
+            return coinVariable.Value;
+        }
+
+        public long AddGem(int amount)
+        {
+            Value.Inventory.AddItem(GameDatabase.Instance.gemItem, amount);
+            IsDirty = true;
+            return gemVariable.Value;
+        }
+
+        public long AddEnergy(int amountEnergy)
+        {
+            Value.Inventory.AddItem(GameDatabase.Instance.energyItem, amountEnergy);
+            return energyVariable.Value;
         }
     }
 }
