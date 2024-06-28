@@ -607,7 +607,8 @@ public class HomeView : MonoBehaviour
     }
     public void SetGemText()
     {
-        gemText.text = $"{gemAmount}";
+        //gemText.text = $"{gemAmount}";
+        gemText.text = $"{gemVariable.Value}";
     }
 
 

@@ -32,7 +32,7 @@ public class TalentTreePanel : MonoBehaviour, IPointerClickHandler
     public BaseItem EvoPointItem => evoPointItem;
     public List<int> listIDLearned { get; set; } = new();
     [HideInInspector] public UIElement curPopupBase;
-    [HideInInspector]public  int skillPoint, evolutionPoint;
+    [HideInInspector]public  int skillPoint, evolutionPoint,goldPoint;
 
     [SerializeField] Button cheatButton;
     [SerializeField] GameObject cheatObject;
@@ -48,8 +48,6 @@ public class TalentTreePanel : MonoBehaviour, IPointerClickHandler
 
     private void OnEnable()
     {
-        //skillPoint = DataManager.Instance.currency.skillPointNumber;
-        //evolutionPoint = DataManager.Instance.currency.evolutionPointNumber;
         skillPoint = inventory.GetQuantity(skillPointItem);
         evolutionPoint = inventory.GetQuantity(evoPointItem);
         SetSkillPointText();
