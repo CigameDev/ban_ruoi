@@ -24,14 +24,18 @@ public class RevivePanel : UIElement
     [SerializeField] TextMeshProUGUI gemText;
     [SerializeField] Image fillImage;
     [SerializeField] TMP_FontAsset blackFont, yellowFont;
-
+    [SerializeField] BaseItem gemItem;
     private int gemValue = 0;
     private DataCurrency currency;
     private Coroutine _ieCooldown;
+    private Inventory inventory;
+
     private void Awake()
     {
         currency = DataManager.Instance.currency;
         gemValue = currency.gem;
+        inventory = GameDatabase.instance.playerDataVariable.Value.inventory;
+        gemValue = inventory.GetQuantity(gemItem);
     }
 
     private void OnEnable()
@@ -40,7 +44,7 @@ public class RevivePanel : UIElement
         Time.timeScale = 1f;
         fillImage.fillAmount = 1f;
         _ieCooldown = StartCoroutine(IECoolDown());
-        gemValue = currency.gem;
+        //gemValue = currency.gem;
         gemText.text = gemValue.ToString();
         timeCount.font = blackFont;
 
@@ -74,6 +78,7 @@ public class RevivePanel : UIElement
         {
             gemValue -= 30;
             gemText.text = gemValue.ToString();
+            inventory.RemoveItem(gemItem, 30);
             ReceiReward();
         }
         else
