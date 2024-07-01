@@ -18,6 +18,7 @@ using SpaceShip.Audio;
 using EazyEngine.UI;
 using JetBrains.Annotations;
 using System.Linq;
+using SpaceShip.SO_Data;
 
 public class LosePanel : UIElement
 {
@@ -30,6 +31,7 @@ public class LosePanel : UIElement
     [SerializeField] GameObject levelContainer;
     
     [SerializeField] PlayerDataVariable playerDataVariable;
+    [SerializeField] DataRewardConfigMap rewardConfigMap;
     [SpineAnimation] public string appear;
     [SpineAnimation] public string idle;
     private SkeletonGraphic skeAnim;
@@ -92,8 +94,9 @@ public class LosePanel : UIElement
     }
     private void ClaimGoldReward()
     {
-        int quantity = GetGoldRewardLose();
-        inventory.AddItem(goldItem, quantity);
+        int amountGoldLose = GetGoldRewardLose();//gold nhan theo cac wave
+        int amountGoldDrop = (int)Manager.Instance.saveData.pickedGold;//gold drop bi roi trong gameplay
+        inventory.AddItem(goldItem, amountGoldLose +amountGoldDrop);
     }
 
     private void ClaimExpReward()
@@ -104,7 +107,7 @@ public class LosePanel : UIElement
 
     private void ClaimEquimatReward()
     {
-        List<int> mats = GetFragmentReward();
+        List<int> mats = GetFragmentRewardLose();
         for (int i = 0; i < equipmentMaterials.Length; i++)
         {
             int quantity = mats[i];
@@ -115,7 +118,6 @@ public class LosePanel : UIElement
     private void SetLevelText()
     {
         levelContainer.SetActive(true);
-
         int levelCur = DataManager.Instance.currency.playerLevel;
 
         levelText.text = $"{levelCur}";
@@ -130,8 +132,7 @@ public class LosePanel : UIElement
             expNeed = 5000;
         }
         fillImageLevel.fillAmount = expCur * 1f / expNeed;
-        //expCur += Manager.Instance.saveData.waveId * GameDatabase.Instance.rewardConfigMap.GetExpRewardPerWave(GameManager.Instance.mapPlay - 1, false);
-        expCur += Manager.Instance.saveData.waveId * GameDatabase.Instance.GetExpRewardPerWave(GameManager.Instance.mapPlay - 1, false);
+        expCur += GetExpRewardLose();
         fillImageLevel.DOFillAmount(expCur*1f/expNeed, 2f).SetEase(Ease.Linear).OnComplete(() =>
         {
             DataManager.Instance.currency.expCurrent = expCur;
@@ -148,13 +149,13 @@ public class LosePanel : UIElement
         int indexMap = GameManager.Instance.mapPlay - 1;
         for (int i =0;i < Manager.Instance.saveData.waveId;i++)
         {
-            result += GameDatabase.Instance.GetGoldRewardPerWave(indexMap, false);
+            result += rewardConfigMap.RandomGoldPerWave(indexMap, false);
         }    
         return result;
     }    
    
 
-    public List<int>GetFragmentReward()
+    public List<int>GetFragmentRewardLose()
     {
         int indexMap = GameManager.Instance.mapPlay - 1;
         int countMat = equipmentMaterials.Length;
@@ -162,7 +163,7 @@ public class LosePanel : UIElement
         for(int i =0;i < Manager.Instance.saveData.waveId;i++)
         {
             int r = UnityEngine.Random.Range(0, countMat);
-            result[r]+= GameDatabase.Instance.GetFragmentRewardPerWave(indexMap, false);
+            result[r]+= rewardConfigMap.RandomFragmentPerWave(indexMap, false);
         }
         return result;
     }
@@ -172,7 +173,7 @@ public class LosePanel : UIElement
         int indexMap = GameManager.Instance.mapPlay - 1;
         for (int i = 0; i < Manager.Instance.saveData.waveId; i++)
         {
-            result += GameDatabase.Instance.GetExpRewardPerWave(indexMap, false);
+            result += rewardConfigMap.GetExpRewardPerWave(indexMap, false);
         }
         return result;
     }
