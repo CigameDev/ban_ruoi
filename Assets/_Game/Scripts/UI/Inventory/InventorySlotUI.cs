@@ -1,0 +1,99 @@
+using System.Collections;
+using System.Collections.Generic;
+using EazyEngine.Core;
+using MoreMountains.Tools;
+using SpaceShip.Core;
+using SpaceShip.Equipment;
+using TMPro;
+using UIWidgets;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace SpaceShip.UI
+{
+    public interface IMergeData
+    {
+        public int LevelMerge { get; set; }
+    }
+
+    public class InventorySlotUI :  ListViewItem,IViewData<SlotInventory>
+    {
+        public GameObject content;
+        public Image icon;
+        public ImageSpritePicker[] ranks;
+        public TMP_Text levelText, levelMerge, quantityText;
+        public GameObject objNotice;
+        public Image iconSlotType;
+        public GameObject equipped;
+        
+        public Image imgEmpty;
+        public SlotInventory Data { get; set; }
+        public  void SetData(SlotInventory data)
+        {
+           // base.setData(data);
+           Data = data;
+            content.gameObject.SetActive(!data.Empty);
+            if(imgEmpty!=null) imgEmpty.enabled = data.Empty;
+            if (data.Empty)
+            {
+                return;
+            }
+
+            var mainItem = data.GetItem();
+            if (mainItem != null)
+            {
+                if (iconSlotType)
+                {
+                    if (mainItem is CharacterEquipmentItem itemE)
+                    {
+                        iconSlotType.sprite = itemE.characterEquipmentSlot.Icon;
+                    }
+                }
+
+                if (equipped)
+                {
+                    equipped.gameObject.SetActive(data.dataExtend?.IsEquip ?? false);
+                }
+         
+
+                icon.sprite = mainItem.Icon;
+                quantityText.text = data.quantity.ToString();
+                quantityText.gameObject.SetActive(mainItem.weightInventory < 0.5f);
+                levelMerge.transform.parent.gameObject.SetActive(false);
+                if (data.dataExtend != null)
+                {
+                    if (data.dataExtend is IMergeData)
+                    {
+                        levelMerge.transform.parent.gameObject.SetActive(true);
+                        levelMerge.text = data.dataExtend.Level.ToString();
+                    }
+
+                    levelText.transform.parent.gameObject.SetActive(data.dataExtend.Level >= 1);
+                    levelText.text = $"Lv.{data.dataExtend.Level}";
+                }
+
+                //Todo Inv: Inventory Rank
+                // foreach (var rank in ranks)
+                // {
+                //     rank.setFrameIndex(Mathf.Max(data.dataExtend?.Rank ?? 0, mainItem.rank));
+                // }
+             
+                objNotice.SetActive(false);
+            }
+        }
+
+        public void UpdateView(bool showNotice)
+        {
+            objNotice.SetActive(showNotice);
+        }
+
+    
+        public void SelectItem()
+        {
+            MMEventManager.TriggerEvent(new ShowItemDetailEvent()
+            {
+                slot = Data
+            });
+        }
+    }
+}

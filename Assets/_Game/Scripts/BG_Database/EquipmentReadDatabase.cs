@@ -88,6 +88,19 @@ namespace SpaceShip.BG_Database
             AssetDatabase.SaveAssetIfDirty(equipmentUpgradeConfigVariable);
             Debug.Log("<color=green>Start Load Equipment Stat Increase Done</color>");
         }
+
+        [Button]
+        private void LoadDatabaseEquipment()
+        {
+            Dictionary<string, Bgdb_EquipmentList> dictEquip = new Dictionary<string, Bgdb_EquipmentList>();
+            var data = Bgdb_EquipmentList.FindEntities(x => true);
+            foreach (var d in data)
+            {
+                dictEquip.Add(d.Bgdb_equipId, d);
+            }
+            
+            
+        }
         #endif
     }
 }

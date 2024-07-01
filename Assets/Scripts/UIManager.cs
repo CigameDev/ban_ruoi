@@ -158,6 +158,7 @@ public class UIManager : MonoBehaviour
 		}
 
 		planeData.SetStartGame();
+		planeDataVariable.ApplyEquipmentEquip(planeData);
 		ApplyTalentTreeStartGame();
 		planeDataVariable.Value = planeData;
 		// player.OnStart();
