@@ -32,8 +32,6 @@ public class RevivePanel : UIElement
 
     private void Awake()
     {
-        currency = DataManager.Instance.currency;
-        gemValue = currency.gem;
         inventory = GameDatabase.instance.playerDataVariable.Value.inventory;
         gemValue = inventory.GetQuantity(gemItem);
     }
@@ -76,6 +74,10 @@ public class RevivePanel : UIElement
     {
         if (gemValue >= 30)
         {
+            if (_ieCooldown != null)
+            {
+                StopCoroutine(_ieCooldown);
+            }
             gemValue -= 30;
             gemText.text = gemValue.ToString();
             inventory.RemoveItem(gemItem, 30);

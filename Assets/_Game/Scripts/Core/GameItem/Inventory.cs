@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -26,6 +27,7 @@ namespace SpaceShip.Core
 	public class Inventory
 	{
 		public List<SlotInventory> slots = new List<SlotInventory>();
+		[NonSerialized]
 		
 		public static System.Action<BehaviorInventoryEvent> onInventoryChangeEvent;
         public IOwnerInventory Owner { get; set; }
@@ -79,15 +81,16 @@ namespace SpaceShip.Core
                     slots.Remove(slot);
                 }
 
+
                 if (oldQuantity != slot.quantity)
                 {
-                    onInventoryChangeEvent?.Invoke(new BehaviorInventoryEvent()
-                    {
-                        inventory = this,
-                        previousQuantity = oldQuantity,
-                        currentSlot = slot
-                    });
-                }
+					onInventoryChangeEvent?.Invoke(new BehaviorInventoryEvent()
+					{
+						inventory = this,
+						previousQuantity = oldQuantity,
+						currentSlot = slot
+					});
+				}
             }
 
             if (quantityCanAdd > 0 && quantity > quantityCanAdd)
