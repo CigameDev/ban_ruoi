@@ -19,6 +19,7 @@ using EazyEngine.UI;
 using JetBrains.Annotations;
 using System.Linq;
 using SpaceShip.SO_Data;
+using Sirenix.Serialization;
 
 public class LosePanel : UIElement
 {
@@ -42,6 +43,12 @@ public class LosePanel : UIElement
     private BaseItem expItem;
     private BaseItem[] equipmentMaterials;
     private Inventory inventory;
+    [SerializeReference]
+    public List<IReward> rewardDrop;
+
+    private List<IReward> reward = new();
+    [SerializeField] GameObject visualItemPrefab;
+    [SerializeField] Transform content;
 
     private void Awake()
     {
@@ -77,9 +84,13 @@ public class LosePanel : UIElement
     private void Start()
     {
         continueButton.onClick.AddListener(ClickContinueButton);
-        ClaimGoldReward();
-        ClaimExpReward();
-        ClaimEquimatReward();
+        //ClaimGoldReward();
+        //ClaimExpReward();
+        //ClaimEquimatReward();
+        SetReward();
+        ClaimReward();
+        ShowReward();
+        
         GameDatabase.Instance.playerDataVariable.Raise();
     }
     private void OnDestroy()
@@ -151,6 +162,8 @@ public class LosePanel : UIElement
         {
             result += rewardConfigMap.RandomGoldPerWave(indexMap, false);
         }    
+
+        result += (int)Manager.Instance.saveData.pickedGold;
         return result;
     }    
    
@@ -207,5 +220,71 @@ public class LosePanel : UIElement
         PlayAnimIdle();
         SetLevelText();
     }
+    private void SetReward()
+    {
+        ItemInventoryReward expReward = new ItemInventoryReward()
+        {
+            item = expItem,
+            amount = GetExpRewardLose(),
+        };
+        reward.Add(expReward);
+
+        ItemInventoryReward goldReward = new ItemInventoryReward()
+        {
+            item = goldItem,
+            amount = GetGoldRewardLose(),
+        };
+        reward.Add(goldReward);
+
+        List<int> mats = GetFragmentRewardLose();
+        for (int i = 0; i < equipmentMaterials.Length; i++)
+        {
+            if (mats[i]>0)
+            {
+                ItemInventoryReward fragmentReward = new ItemInventoryReward()
+                {
+                    item = equipmentMaterials[i],
+                    amount = mats[i],
+                };
+                reward.Add(fragmentReward);
+            }    
+        }
+
+        for(int i =0;i < rewardDrop.Count;i++)
+        {
+            reward.Add(rewardDrop[i]);
+        }
+    }    
+
+    private void ClaimReward()
+    {
+        for(int i=0;i < reward.Count;i++)
+        {
+            reward[i].Claim();
+        }
+    }    
+    private void ShowReward()
+    {
+        for(int i =0;i< reward.Count; i++)
+        {
+            var obj = Instantiate(visualItemPrefab, content);
+            obj.SetActive(true);
+            VisualItem visualItem = obj.GetComponent<VisualItem>();
+            if (reward[i] is ItemInventoryReward _reward)
+            {
+                visualItem.ShowAmountText(true, _reward.amount);
+                Sprite icon = _reward.item.GetIcon(0);
+                if(icon != null )
+                {
+                    visualItem.SetIconItem(icon);
+                }
+                Sprite bgIcon = _reward.item.GetIcon(1);
+                if(bgIcon != null )
+                {
+                    visualItem.SetBgItem(bgIcon);
+                }
+            }    
+        }
+    }    
 
 }
