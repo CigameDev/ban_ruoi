@@ -19,7 +19,7 @@ namespace SpaceShip.UI
     public class InventorySlotUI :  ListViewItem,IViewData<SlotInventory>
     {
         public GameObject content;
-        public Image icon;
+        public List<Image> icons;
         public ImageSpritePicker[] ranks;
         public TMP_Text levelText, levelMerge, quantityText;
         public GameObject objNotice;
@@ -28,11 +28,22 @@ namespace SpaceShip.UI
         
         public Image imgEmpty;
         public SlotInventory Data { get; set; }
+        public EquipmentUIShow equipmentUIShow;
         public  void SetData(SlotInventory data)
         {
            // base.setData(data);
            Data = data;
-            content.gameObject.SetActive(!data.Empty);
+           var itemData = (data.dataExtend as ItemInstance);
+           equipmentUIShow?.SetData(new EquipmentInfoUI()
+           {
+               equipmentItem = Data.GetItem() as CharacterEquipmentItem,
+               level = itemData?.Level ?? 0,
+               mode = EquipmentInfoShowMode.Inventory,
+               isEquip = itemData?.IsEquip ?? false,
+               rarity = itemData?.ItemRarity,
+               empty = Data.Empty,
+           });
+            /*content.gameObject.SetActive(!data.Empty);
             if(imgEmpty!=null) imgEmpty.enabled = data.Empty;
             if (data.Empty)
             {
@@ -56,7 +67,10 @@ namespace SpaceShip.UI
                 }
          
 
-                icon.sprite = mainItem.Icon;
+                foreach (var icon in icons)
+                {
+                    icon.sprite = mainItem.Icon;
+                }
                 quantityText.text = data.quantity.ToString();
                 quantityText.gameObject.SetActive(mainItem.weightInventory < 0.5f);
                 levelMerge.transform.parent.gameObject.SetActive(false);
@@ -79,7 +93,7 @@ namespace SpaceShip.UI
                 // }
              
                 objNotice.SetActive(false);
-            }
+            }*/
         }
 
         public void UpdateView(bool showNotice)

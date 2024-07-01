@@ -28,14 +28,20 @@ namespace SpaceShip.UI
         public int TabIndex { get; set; }
 
         public int reverseSlot = 5;
-        
+
         public virtual void ChooseCategory(int tabIndex)
         {
-            var categoryInfo = categoryPanel.GetItemsActive()[tabIndex].Data;
+            var categoryInfo = categoryPanel == null
+                ? new CategoryInfo() { IsAll = true }
+                : categoryPanel.GetItemsActive()[tabIndex].Data;
             var slots = GameDatabase.Instance.playerDataVariable.Value.inventory.slots.FindAll(x =>
-                (categoryInfo.IsAll || x.category.ToString() == categoryInfo.categoryItem.ID)  &&
+                (categoryInfo.IsAll || x.category.ToString() == categoryInfo.categoryItem.ID) &&
                 x.dataExtend is { IsEquip: false } &&
-                x.GetItem() != null && x.GetItem() is CharacterEquipmentItem equipt && Array.Find(displayCategory,y=>y.categoryItem.ID == equipt.category.ID) != null);
+                x.GetItem() != null && x.GetItem() is CharacterEquipmentItem equipt &&
+                (
+                    (displayCategory?.Length ?? 0) == 0 ||
+                    Array.Find(displayCategory, y => y.categoryItem.ID == equipt.category.ID) != null)
+                );
             //    var slots = new List<SlotInventory>();
             if (slots.Count < reverseSlot)
             {
@@ -48,8 +54,8 @@ namespace SpaceShip.UI
 
 
             DataSource = slots.ToObservableList();
-            DataSource.Comparison =Comparison;
-           // UpdateSlot();
+            DataSource.Comparison = Comparison;
+            // UpdateSlot();
             TabIndex = tabIndex;
         }
 
@@ -57,6 +63,7 @@ namespace SpaceShip.UI
         {
             Reload();
         }
+
         protected int Comparison(SlotInventory x, SlotInventory y)
         {
             var rank1 = y.GetRank();
@@ -91,11 +98,12 @@ namespace SpaceShip.UI
                 return y.GetRank().CompareTo(x.GetRank());
             }
         }
+
         public virtual void Reload()
         {
             ChooseCategory(TabIndex);
         }
-        
+
         protected override void OnEnable()
         {
             base.OnEnable();
@@ -111,20 +119,21 @@ namespace SpaceShip.UI
                 listCategories.Add(displayCategory[i]);
             }
 
-            categoryPanel.DataSource = listCategories;
-            var tabs = categoryPanel.GetComponent<EazyGroupTabNGUI>();
-            tabs.GroupTab.Clear();
-            var activeItems = categoryPanel.GetItemsActive();
-            for (var i = 0; i < activeItems.Count; ++i)
+            if (categoryPanel != null)
             {
-                tabs.GroupTab.Add(activeItems[i].GetComponent<EazyTabNGUI>());
+                categoryPanel.DataSource = listCategories;
+                var tabs = categoryPanel.GetComponent<EazyGroupTabNGUI>();
+                tabs.GroupTab.Clear();
+                var activeItems = categoryPanel.GetItemsActive();
+                for (var i = 0; i < activeItems.Count; ++i)
+                {
+                    tabs.GroupTab.Add(activeItems[i].GetComponent<EazyTabNGUI>());
+                }
+
+                OnChangeTab(tabs);
             }
 
-            OnChangeTab(tabs);
-
             MMEventManager.AddListener(this);
-
- 
         }
 
         protected override void OnDisable()
@@ -144,7 +153,7 @@ namespace SpaceShip.UI
     {
         [BoxGroup("Data")] [SerializeField] protected TMP_Text txtLevelCharacter, txtCharacterName;
 
-   
+
         [BoxGroup("Model")] public GameObject attachmentModel;
 
         public int maxColum = 5;
@@ -152,20 +161,24 @@ namespace SpaceShip.UI
         [BoxGroup("Data")] public StringVariable selectCharacter;
         public TMP_Text statAttack, statArmor;
         public Button arrowAnimAttack, arrowAnimArmor;
-    
+
         [ReadOnly] public List<CharacterItem> CharacterItems { get; set; } = new List<CharacterItem>();
         public List<CharacterEquipmentSlotUI> listEquipmentSlot = new List<CharacterEquipmentSlotUI>();
         private CharacterItem _currentCharacter;
+
         public GameEvent onShowNotice;
+
         // public BoxModifyStatUI boxModifyPrefab;
         private static readonly int ViewDir = Shader.PropertyToID("_ViewDir");
 
         protected GameObject currentModel;
+
         public override void ChooseCategory(int tabIndex)
         {
             base.ChooseCategory(tabIndex);
             UpdateSlot();
         }
+
         void UpdateWeaponView()
         {
             /*if (!currentModel) return;
@@ -191,8 +204,10 @@ namespace SpaceShip.UI
             var listUnEquip = listEquipmentSlot.FindAll(x => x.SlotInventory == null);
 
             foreach (var item in listUnEquip
-                         .SelectMany(equipmentSlot => Items.FindAll(x =>x is InventorySlotUI slot &&
-                                                                        slot.Data != null && slot.Data.category.ToString().Equals(equipmentSlot.categoryItem.ID))))
+                         .SelectMany(equipmentSlot => Items.FindAll(x => x is InventorySlotUI slot &&
+                                                                         slot.Data != null &&
+                                                                         slot.Data.category.ToString()
+                                                                             .Equals(equipmentSlot.categoryItem.ID))))
             {
                 (item as InventorySlotUI).UpdateView(true);
             }
@@ -200,7 +215,6 @@ namespace SpaceShip.UI
             UpdateStat();
         }
 
-   
 
         protected bool enableState = false;
 
@@ -209,10 +223,13 @@ namespace SpaceShip.UI
         {
             enableState = true;
             base.OnEnable();
-          
-            chooseCharacter.Value = selectCharacter.Value;
-            selectCharacter.AddListener(OnChooseCharacter);
-            OnChooseCharacter();
+
+            if (chooseCharacter != null)
+            {
+                chooseCharacter.Value = selectCharacter.Value;
+                selectCharacter.AddListener(OnChooseCharacter);
+                OnChooseCharacter();
+            }
         }
 
         private void LateUpdate()
@@ -301,7 +318,6 @@ namespace SpaceShip.UI
             }*/
         }
 
-   
 
         private void OnChooseCharacter()
         {
@@ -324,7 +340,7 @@ namespace SpaceShip.UI
         public override void OnMMEvent(BehaviorInventoryEvent eventType)
         {
             base.OnMMEvent(eventType);
-     
+
             UpdateStat();
             onShowNotice.Raise();
             if (eventType.behaviorType == BehaviorType.Equip || eventType.behaviorType == BehaviorType.UnEquip)
@@ -485,6 +501,5 @@ namespace SpaceShip.UI
             var level = levelUpgrade?.levelCharacter ?? 1;
             txtLevelCharacter.text = $"{level}";*/
         }
-
     }
 }
