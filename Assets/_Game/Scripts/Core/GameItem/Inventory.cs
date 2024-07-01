@@ -272,6 +272,14 @@ namespace SpaceShip.Core
 		public Inventory inventory;
 		public int previousQuantity;
 		public SlotInventory currentSlot;
+		public BehaviorType behaviorType;
+	}
+	
+	
+	public enum BehaviorType
+	{
+		Normal,
+		Equip,UnEquip
 	}
 	
 	public interface IEquipAble
@@ -288,6 +296,20 @@ namespace SpaceShip.Core
 		public int indexSlot = 0;
 		public string rarity;
 		public bool isEquip = false;
+		private ItemRarity _itemRarity;
+
+		public ItemRarity ItemRarity
+		{
+			get
+			{
+				if (_itemRarity == null)
+				{
+					_itemRarity = GameDatabase.Instance.GetItem<ItemRarity>(rarity);
+				}
+
+				return _itemRarity;
+			}
+		}
 		public int Price
 		{
 			get => priceHistory;

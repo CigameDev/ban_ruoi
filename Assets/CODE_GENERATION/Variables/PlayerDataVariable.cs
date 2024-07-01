@@ -1,11 +1,16 @@
 using System;
-using BehaviorDesigner.Runtime;
+using System.Collections;
+using System.Linq;
 using Sirenix.OdinInspector;
-using Sirenix.Serialization;
 using SpaceShip.Core;
 using SpaceShip.Data;
+using SpaceShip.Equipment;
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
 using UnityEngine;
 using UnityEngine.Events;
+using SerializationUtility = Sirenix.Serialization.SerializationUtility;
 
 namespace ScriptableObjectArchitecture
 {
@@ -156,5 +161,82 @@ namespace ScriptableObjectArchitecture
             Value.Inventory.AddItem(GameDatabase.Instance.energyItem, amountEnergy);
             return energyVariable.Value;
         }
+        
+        
+        
+#if UNITY_EDITOR
+        [ValueDropdown("GetAllItems")] [FoldoutGroup("dev")]
+        public string itemAdd;
+
+        private static IEnumerable GetAllItems()
+        {
+            return GameDatabase.Instance.items.Select(x => new ValueDropdownItem(x.ID, x.ID));
+        }
+
+        [Button]
+        [FoldoutGroup("dev")]
+        private void AddItem()
+        {
+            if (string.IsNullOrWhiteSpace(itemAdd)) return;
+            var item = GameDatabase.Instance.GetItem<BaseItem>(itemAdd);
+            if (item != null)
+            {
+                Value.Inventory.AddItem(item, 1);
+            }
+        }
+
+        [FoldoutGroup("dev")] [BoxGroup("dev/Equipment")]
+        [ES3NonSerializable]
+        public CharacterEquipmentItem equipmentItemAdd;
+
+        [FoldoutGroup("dev")] [BoxGroup("dev/Equipment")]
+        [ES3NonSerializable]
+        public ItemRarity equipmentRarity;
+
+        [FoldoutGroup("dev")] [BoxGroup("dev/Equipment")] [MinValue(1)] [MaxValue(160)]
+        [ES3NonSerializable]
+        public int level = 1;
+
+        [FoldoutGroup("dev")] [BoxGroup("dev/Equipment")]
+        [ES3NonSerializable]
+        public bool isEquip;
+
+        [FoldoutGroup("dev")]
+        [BoxGroup("dev/Equipment")]
+        [Button]
+        private void AddEquipment()
+        {
+            if (equipmentItemAdd == null || equipmentRarity == null)
+            {
+                EditorUtility.DisplayDialog("Add Equipment Failed",
+                    $"Field Required missing", "OK");
+                return;
+            }
+
+            if (isEquip)
+            {
+                foreach (var slot in Value.Inventory.GetItems<CharacterEquipmentItem>())
+                {
+                    if ((slot.GetItem() as CharacterEquipmentItem)?.characterEquipmentSlot ==
+                        equipmentItemAdd.characterEquipmentSlot)
+                    {
+                        if ((slot.dataExtend is ItemInstance data) && data.isEquip)
+                        {
+                            data.isEquip = false;
+                        }
+                    }
+                }
+            }
+
+            Value.Inventory.AddItem(equipmentItemAdd, 1, new ItemInstance()
+            {
+                rarity = equipmentRarity.ID,
+                isEquip = isEquip,
+                levelItem = level
+            });
+            EditorUtility.DisplayDialog("Add Equipment Success",
+                $"Add Equipment: {equipmentItemAdd.ID}\r\nRarity: {equipmentRarity.ID}:\r\nEquip: {isEquip}", "OK");
+        }
+#endif
     }
 }
