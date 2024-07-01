@@ -541,8 +541,9 @@ namespace SpaceShip.Core
 
         public override void ApplyEffectBehaviour(CharacterStatComponent source, CharacterStatComponent target)
         {
-            Manager.Instance.PowerUpAtkPartern(1);
+            Manager.Instance.PowerUpAtkPartern(11);
             base.ApplyEffectBehaviour(source, target);
+            Manager.Instance.playerDataVariable.SaveBattleData(Manager.Instance.saveData);
         }
 
 
@@ -584,6 +585,7 @@ namespace SpaceShip.Core
                 amount = amountExp
             });
             base.ApplyEffectBehaviour(source, target);
+            Manager.Instance.playerDataVariable.SaveBattleData(Manager.Instance.saveData);
         }
 
 

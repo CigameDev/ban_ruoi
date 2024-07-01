@@ -204,12 +204,20 @@ namespace SpaceShip.Core
 
         public void ClaimGold(int quantity)
         {
-            ItemInventoryReward goldReward = new ItemInventoryReward();
-            goldReward.item = goldItem;
-            goldReward.amount = quantity;
-            goldReward.ClaimReward();
-            
+            playerDataVariable.Value.inventory.AddItem(goldItem, quantity);
         }    
+        public void ClaimGem(int quantity)
+        {
+            playerDataVariable.Value.inventory.AddItem(gemItem, quantity);
+        }  
+        public void ClaimFragment(int quantity,int index)
+        {
+            if (index >= 0 && index < equipmentMaterials.Length)
+            {
+                playerDataVariable.Value.inventory.AddItem(equipmentMaterials[index], quantity);
+            }    
+        }    
+            
     }
 
     [Serializable]
