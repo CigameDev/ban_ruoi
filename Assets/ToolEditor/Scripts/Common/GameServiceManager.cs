@@ -67,6 +67,8 @@ public class GameServiceManager : MonoBehaviour
 
     public bool isPlaying;
 
+    public bool isGameplayLoaded;
+
     private void Awake()
     {
         if (Instance != null)
