@@ -1,0 +1,490 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using BehaviorDesigner.Runtime;
+using CogentWhir.Participle.Utilities;
+using DG.Tweening;
+using EazyEngine.UI;
+using MoreMountains.Tools;
+using ScriptableObjectArchitecture;
+using Sirenix.OdinInspector;
+using SpaceShip.Core;
+using SpaceShip.Equipment;
+using TMPro;
+using UIWidgets;
+using UIWidgets.Extensions;
+using Unity.VisualScripting;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace SpaceShip.UI
+{
+    public abstract class BaseInventoryPanel : ListViewCustom<InventorySlotUI, SlotInventory>,
+        MMEventListener<BehaviorInventoryEvent>
+    {
+        public CategoryPanel categoryPanel;
+        public CategoryInfo[] displayCategory;
+        public int TabIndex { get; set; }
+
+        public int reverseSlot = 5;
+        
+        public virtual void ChooseCategory(int tabIndex)
+        {
+            var categoryInfo = categoryPanel.GetItemsActive()[tabIndex].Data;
+            var slots = GameDatabase.Instance.playerDataVariable.Value.inventory.slots.FindAll(x =>
+                (categoryInfo.IsAll || x.category.ToString() == categoryInfo.categoryItem.ID)  &&
+                x.dataExtend is { IsEquip: false } &&
+                x.GetItem() != null && x.GetItem() is CharacterEquipmentItem equipt && Array.Find(displayCategory,y=>y.categoryItem.ID == equipt.category.ID) != null);
+            //    var slots = new List<SlotInventory>();
+            if (slots.Count < reverseSlot)
+            {
+                var step = reverseSlot - slots.Count;
+                for (var i = 0; i < step; i++)
+                {
+                    slots.Add(new SlotInventory() { Empty = true, category = "" });
+                }
+            }
+
+
+            DataSource = slots.ToObservableList();
+            DataSource.Comparison =Comparison;
+           // UpdateSlot();
+            TabIndex = tabIndex;
+        }
+
+        public virtual void OnMMEvent(BehaviorInventoryEvent eventType)
+        {
+            Reload();
+        }
+        protected int Comparison(SlotInventory x, SlotInventory y)
+        {
+            var rank1 = y.GetRank();
+            var rank2 = x.GetRank();
+            if (rank1 == rank2)
+            {
+                if (x.GetItem() is CharacterEquipmentItem equip1 && y.GetItem() is CharacterEquipmentItem equip2)
+                {
+                    var compareCate = equip1.category.GetHashCode().CompareTo(equip2.category.GetHashCode());
+                    if (compareCate == 0)
+                    {
+                        return String.Compare(x.item, y.item, StringComparison.Ordinal); //for performance
+                        // var index1 = GameDatabase.Instance.items.FindIndex(a => a == x.GetItem());
+                        // var index2 = GameDatabase.Instance.items.FindIndex(a => a == y.GetItem());
+                        // return index1.CompareTo(index2);
+                    }
+                    else
+                    {
+                        return compareCate;
+                    }
+                }
+                else
+                {
+                    return String.Compare(x.item, y.item, StringComparison.Ordinal);
+                    // var index1 = GameDatabase.Instance.items.FindIndex(a => a == x.GetItem());
+                    // var index2 = GameDatabase.Instance.items.FindIndex(a => a == y.GetItem());
+                    // return index1.CompareTo(index2);
+                }
+            }
+            else
+            {
+                return y.GetRank().CompareTo(x.GetRank());
+            }
+        }
+        public virtual void Reload()
+        {
+            ChooseCategory(TabIndex);
+        }
+        
+        protected override void OnEnable()
+        {
+            base.OnEnable();
+            var listCategories = new List<CategoryInfo>
+            {
+                new CategoryInfo()
+                {
+                    IsAll = true
+                }
+            };
+            for (var i = 0; i < displayCategory.Length; ++i)
+            {
+                listCategories.Add(displayCategory[i]);
+            }
+
+            categoryPanel.DataSource = listCategories;
+            var tabs = categoryPanel.GetComponent<EazyGroupTabNGUI>();
+            tabs.GroupTab.Clear();
+            var activeItems = categoryPanel.GetItemsActive();
+            for (var i = 0; i < activeItems.Count; ++i)
+            {
+                tabs.GroupTab.Add(activeItems[i].GetComponent<EazyTabNGUI>());
+            }
+
+            OnChangeTab(tabs);
+
+            MMEventManager.AddListener(this);
+
+ 
+        }
+
+        protected override void OnDisable()
+        {
+            base.OnDisable();
+            MMEventManager.RemoveListener(this);
+        }
+
+        private async void OnChangeTab(EazyGroupTabNGUI tabs)
+        {
+            await Task.Delay(0);
+            tabs.changeTab(0);
+        }
+    }
+
+    public class InventoryPanel : BaseInventoryPanel
+    {
+        [BoxGroup("Data")] [SerializeField] protected TMP_Text txtLevelCharacter, txtCharacterName;
+
+   
+        [BoxGroup("Model")] public GameObject attachmentModel;
+
+        public int maxColum = 5;
+        [BoxGroup("Data")] public StringVariable chooseCharacter;
+        [BoxGroup("Data")] public StringVariable selectCharacter;
+        public TMP_Text statAttack, statArmor;
+        public Button arrowAnimAttack, arrowAnimArmor;
+    
+        [ReadOnly] public List<CharacterItem> CharacterItems { get; set; } = new List<CharacterItem>();
+        public List<CharacterEquipmentSlotUI> listEquipmentSlot = new List<CharacterEquipmentSlotUI>();
+        private CharacterItem _currentCharacter;
+        public GameEvent onShowNotice;
+        // public BoxModifyStatUI boxModifyPrefab;
+        private static readonly int ViewDir = Shader.PropertyToID("_ViewDir");
+
+        protected GameObject currentModel;
+        public override void ChooseCategory(int tabIndex)
+        {
+            base.ChooseCategory(tabIndex);
+            UpdateSlot();
+        }
+        void UpdateWeaponView()
+        {
+            /*if (!currentModel) return;
+            var weaponEquip = GameDatabase.Instance.playerDataVariable.Value.inventory.slots.FirstOrDefault(x =>
+                x.dataExtend != null && x.dataExtend.IsEquip &&
+                x.GetItem<CharacterEquipmentItem>().category.ID.Contains("MainWeapon"));
+            if (weaponEquip != null)
+            {
+                var hand = currentModel.transform.FindDeepChild(weaponEquip.GetItem<CharacterEquipmentItem>().boneEquip);
+                hand.gameObject.DestroyAllChildren();
+                Instantiate(weaponEquip.GetItem().Model, hand.transform);
+            }
+            else
+            {
+                var hand = currentModel.transform.FindDeepChild("HandWeapon");
+                hand.gameObject.DestroyAllChildren();
+            }*/
+        }
+
+        private void UpdateSlot()
+        {
+            //     await Task.Delay(100);
+            var listUnEquip = listEquipmentSlot.FindAll(x => x.SlotInventory == null);
+
+            foreach (var item in listUnEquip
+                         .SelectMany(equipmentSlot => Items.FindAll(x =>x is InventorySlotUI slot &&
+                                                                        slot.Data != null && slot.Data.category.ToString().Equals(equipmentSlot.categoryItem.ID))))
+            {
+                (item as InventorySlotUI).UpdateView(true);
+            }
+
+            UpdateStat();
+        }
+
+   
+
+        protected bool enableState = false;
+
+
+        protected override void OnEnable()
+        {
+            enableState = true;
+            base.OnEnable();
+          
+            chooseCharacter.Value = selectCharacter.Value;
+            selectCharacter.AddListener(OnChooseCharacter);
+            OnChooseCharacter();
+        }
+
+        private void LateUpdate()
+        {
+            /*if (enableState)
+            {
+                enableState = false;
+            }
+
+            if (Math.Abs(finalValueArmor - tempArmor) > float.Epsilon)
+            {
+                arrowAnimArmor.interactable = finalValueArmor < tempArmor;
+
+                if (tweenArmor.duration != 0)
+                {
+                    tweenArmor.Stop();
+                }
+
+                tweenArmor = Tween.Custom((float)finalValueArmor, (float)tempArmor, duration: 1,
+                        onValueChange: newVal => statArmor.text = StringUtils.convertMoneyAndAddText((long)newVal))
+                    .OnComplete(
+                        () =>
+                        {
+                            arrowAnimArmor.gameObject.SetActive(false);
+                            tweenArmor = default;
+                        });
+
+                arrowAnimArmor.gameObject.SetActive(true);
+            }
+
+            if (Math.Abs(finalValueAttack - tempAttack) > float.Epsilon)
+            {
+                arrowAnimAttack.interactable = finalValueAttack < tempAttack;
+                if (tweenAttack.duration != 0)
+                {
+                    tweenArmor.Stop();
+                }
+
+                tweenAttack = Tween.Custom((float)finalValueAttack, (float)tempAttack, duration: 1,
+                        onValueChange: newVal => statAttack.text = StringUtils.convertMoneyAndAddText((long)newVal))
+                    .OnComplete(
+                        () =>
+                        {
+                            arrowAnimAttack.gameObject.SetActive(false);
+                            tweenAttack = default;
+                        });
+                arrowAnimAttack.gameObject.SetActive(true);
+            }
+
+            finalValueArmor = tempArmor;
+            finalValueAttack = tempAttack;
+
+
+            if (observeStat.Count > 0)
+            {
+                List<StatModifyInfo> modify = new List<StatModifyInfo>();
+                int loop = 0;
+                while (observeStat.Count > 0 && loop < 1000)
+                {
+                    loop++;
+                    var modfiers = observeStat.FindAll(x => x.modifier.StatID == observeStat[0].modifier.StatID);
+                    double value = 0;
+                    foreach (var modifer in modfiers)
+                    {
+                        value += modifer.modifier.stat.valueConfig.GetValueLevel(modifer.slot.dataExtend.Level) *
+                                 (modifer.BehaviorType == BehaviorType.Equip ? 1 : -1);
+                    }
+
+                    if (value != 0)
+                    {
+                        modify.Add(new StatModifyInfo()
+                        {
+                            stat = observeStat[0].modifier.StatItem,
+                            changeValue = (float)value
+                        });
+                    }
+
+                    var statID = observeStat[0].modifier.StatID;
+
+                    observeStat.RemoveAll(x => x.modifier.StatID == statID);
+                }
+
+                var boxModifyStatUI = Instantiate(boxModifyPrefab, FindObjectOfType<ItemDetailMainPanel>().transform);
+                boxModifyStatUI.DataSource = modify;
+                observeStat.Clear();
+            }*/
+        }
+
+   
+
+        private void OnChooseCharacter()
+        {
+            /*CharacterItems = CharacterCollection.Instance.GetItems();
+            _currentCharacter = CharacterItems.Find(x => x.ID == selectCharacter.Value);
+            AddCharacterModel(_currentCharacter);
+            UpdateStat();
+            UpdateWeaponView();*/
+        }
+
+        protected override void OnDisable()
+        {
+            selectCharacter.RemoveListener(OnChooseCharacter);
+            base.OnDisable();
+            attachmentModel.SetActive(false);
+            categoryPanel.DataSource.Clear();
+        }
+
+
+        public override void OnMMEvent(BehaviorInventoryEvent eventType)
+        {
+            base.OnMMEvent(eventType);
+     
+            UpdateStat();
+            onShowNotice.Raise();
+            if (eventType.behaviorType == BehaviorType.Equip || eventType.behaviorType == BehaviorType.UnEquip)
+            {
+                if (eventType.currentSlot.GetItem() is CharacterEquipmentItem equip)
+                {
+                    /*var boosters = equip.GetBoosters(eventType.currentSlot.GetRank());
+                    foreach (var booster in boosters)
+                    {
+                        observeStat.Add(new StatModiferBehavior()
+                        {
+                            BehaviorType = eventType.behaviorType,
+                            modifier = booster,
+                            slot = eventType.currentSlot
+                        });
+                    }*/
+                }
+
+                UpdateWeaponView();
+            }
+        }
+
+        public class StatModiferBehavior
+        {
+            public StatModiferConfig modifier;
+            public BehaviorType BehaviorType;
+            public SlotInventory slot;
+        }
+
+
+        protected List<StatModiferBehavior> observeStat = new List<StatModiferBehavior>();
+
+        protected double finalValueAttack, finalValueArmor;
+        protected double tempAttack, tempArmor;
+        protected Tween tweenAttack, tweenArmor;
+
+        private void UpdateStat()
+        {
+            var equipSlot = GameDatabase.Instance.playerDataVariable.Value.inventory.slots.FindAll(x =>
+                x.dataExtend != null &&
+                x.dataExtend.IsEquip && x.GetItem<CharacterEquipmentItem>());
+            /*var characterChoosed = CharacterCollection.Instance.GetItems().Find(x => x.ID == chooseCharacter.Value);
+            var characterData =
+                GameDatabase.Instance.playerDataVariable.Value.characterInventory.Find(x =>
+                    x.characterID == characterChoosed.ID);
+            var level = characterData?.levelCharacter ?? 0;
+            var baseAtk = characterChoosed.stats
+                .Find(x => x.StatID == "atk").GetValueAtLevel(level);
+            var baseArmor = characterChoosed.stats
+                .Find(x => x.StatID == "hp").GetValueAtLevel(level);
+            List<StatModiferConfig> modifierAtk = new List<StatModiferConfig>();
+            List<StatModiferConfig> modifierHp = new List<StatModiferConfig>();
+            foreach (var slot in equipSlot)
+            {
+                var equipItem = slot.GetItem<CharacterEquipmentItem>();
+                var boosters = equipItem.GetBoosters(slot.GetRank());
+                foreach (var booster in boosters)
+                {
+                    booster.Level = slot.dataExtend.Level;
+                    if (booster.StatID == "atk")
+                    {
+                        modifierAtk.Add(booster);
+                    }
+                    else if (booster.StatID == "hp")
+                    {
+                        modifierHp.Add(booster);
+                    }
+                }
+            }*/
+
+
+            /*if (enableState)
+            {
+                finalValueAttack = CalculateFinalValue(modifierAtk, baseAtk);
+                finalValueArmor = CalculateFinalValue(modifierHp, baseArmor);
+                tempArmor = finalValueArmor;
+                tempAttack = finalValueAttack;
+                statAttack.text = StringUtils.convertMoneyAndAddText((long)finalValueAttack);
+                statArmor.text = StringUtils.convertMoneyAndAddText((long)finalValueArmor);
+                arrowAnimArmor.gameObject.SetActive(false);
+                arrowAnimAttack.gameObject.SetActive(false);
+            }
+            else
+            {
+                tempAttack = CalculateFinalValue(modifierAtk, baseAtk);
+                tempArmor = CalculateFinalValue(modifierHp, baseArmor);
+            }*/
+        }
+
+
+        protected virtual double CalculateFinalValue(List<StatModiferConfig> boosterStats, double baseValue)
+        {
+            /*double finalValue = baseValue;
+            double sumPercentAdd = 0; // This will hold the sum of our "PercentAdd" modifiers
+
+            for (int i = 0; i < boosterStats.Count; i++)
+            {
+                var mod = boosterStats[i];
+
+                if (mod.statModType == StatModType.Flat)
+                {
+                    finalValue += mod.stat.GetValueAtLevel(mod.Level);
+                }
+                else if (mod.statModType == StatModType.PercentAdd) // When we encounter a "PercentAdd" modifier
+                {
+                    sumPercentAdd +=
+                        mod.stat.GetValueAtLevel(mod.Level); // Start adding together all modifiers of this type
+
+                    // If we're at the end of the list OR the next modifer isn't of this type
+                    if (i + 1 >= boosterStats.Count || boosterStats[i + 1].statModType != StatModType.PercentAdd)
+                    {
+                        finalValue *=
+                            1 + sumPercentAdd; // Multiply the sum with the "finalValue", like we do for "PercentMult" modifiers
+                        sumPercentAdd = 0; // Reset the sum back to 0
+                    }
+                }
+                else if (mod.statModType == StatModType.PercentMult) // Percent renamed to PercentMult
+                {
+                    finalValue *= 1 + mod.stat.GetValueAtLevel(mod.Level);
+                }
+            }
+
+            return Math.Round(finalValue, 4);*/
+            return 0f;
+        }
+
+        private void AddCharacterModel(CharacterItem characterItem)
+        {
+            if (attachmentModel != null)
+            {
+                attachmentModel.SetActive(true);
+                attachmentModel.DestroyAllChildren();
+                var model = Instantiate(characterItem.GetModel("UI"), attachmentModel.transform);
+                currentModel = model;
+                model.SetLayerRecursively(LayerMask.NameToLayer("UI"));
+                SetCharacterName(characterItem);
+                var block = new MaterialPropertyBlock();
+                var renders = model.GetComponentsInChildren<Renderer>();
+                block.SetInt(ViewDir, 1);
+                foreach (var render in renders)
+                {
+                    render.SetPropertyBlock(block);
+                }
+                // var currentLevelUpgrade = VariablesAndEventsRegister.Instance.mainGameSaveData.Value.listCharacter
+                //     .Find(x => x.characterId.Equals(characterItem.ID))
+                //     .characterLevelUpgrade;
+                // var inventory = AddInventory(characterItem, out var statInstances);
+                // AddStatsInfo(characterItem, statInstances);
+                // AddCharacter(inventory, statInstances, currentLevelUpgrade);
+            }
+        }
+
+        private void SetCharacterName(CharacterItem characterItem)
+        {
+            /*txtCharacterName.text = characterItem.Name;
+            var levelUpgrade = GameDatabase.Instance.playerDataVariable.Value.characterInventory.Find(x =>
+                x.characterID.Equals(characterItem.ID));
+            var level = levelUpgrade?.levelCharacter ?? 1;
+            txtLevelCharacter.text = $"{level}";*/
+        }
+
+    }
+}
