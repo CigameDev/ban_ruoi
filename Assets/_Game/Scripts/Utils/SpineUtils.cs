@@ -318,4 +318,30 @@ namespace SpaceShip.Utils
             objectTransform.SetEulerAnglesZ(objectTransform.position.x < 0?-90f:90f);
         }
     }
+
+    [FeedbackPath("Archer/MMF_AddToListEnemies")]
+    [System.Serializable]
+    public class MMF_AddToListEnemies : MMF_Feedback
+    {
+        [MMFInspectorGroup("Info", true, 16)]
+        public EnemyController enemyController;
+
+        protected override void CustomPlayFeedback(Vector3 position, float feedbacksIntensity = 1)
+        {
+            GenEnemy.Instance?.AddToListEnemy(enemyController);
+        }
+    }
+
+    [FeedbackPath("Archer/MMF_RemoveFromListEnemies")]
+    [System.Serializable]
+    public class MMF_RemoveFromListEnemies : MMF_Feedback
+    {
+        [MMFInspectorGroup("Info", true, 16)]
+        public EnemyController enemyController;
+
+        protected override void CustomPlayFeedback(Vector3 position, float feedbacksIntensity = 1)
+        {
+            GenEnemy.Instance?.RemoveFromListEnemies(enemyController);
+        }
+    }
 }
