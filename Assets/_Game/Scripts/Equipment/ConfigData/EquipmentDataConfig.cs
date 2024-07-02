@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using SpaceShip.Core;
 using UnityEngine;
 
@@ -14,6 +15,11 @@ namespace SpaceShip.Equipment
 	public class EquipmentStatsDataConfig
 	{
 		public List<EquipmentStatsData> equipmentStatsData;
+
+		public List<EquipmentStatsData> FindStatsData(CharacterEquipmentItem getItem, ItemRarity itemInstanceItemRarity)
+		{
+			return equipmentStatsData?.Where(x => x.characterEquipmentItem == getItem && x.rarityTier.level<= itemInstanceItemRarity.level).ToList();
+		}
 	}
 
 	[System.Serializable]

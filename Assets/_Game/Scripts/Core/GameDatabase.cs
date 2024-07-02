@@ -5,8 +5,8 @@ using EazyEngine.Core;
 using ScriptableObjectArchitecture;
 using SdkService.Runtime;
 using SpaceShip.SO_Data;
-#if UNITY_EDITOR
 using Sirenix.OdinInspector;
+#if UNITY_EDITOR
 using UnityEditor;
 #endif
 using UnityEngine;
@@ -34,7 +34,6 @@ namespace SpaceShip.Core
         public BaseItem expItem;
         public BaseItem[] equipmentMaterials;
 
-        [SerializeField] private IntVariable goldVariable;
         private void OnEnable()
         {
 #if UNITY_EDITOR
@@ -188,19 +187,8 @@ namespace SpaceShip.Core
         
         #endregion
 
-        public int GetGoldRewardPerWave(int mapIndex,bool isWin)//mapIndex => 0 1 2
-        {
-            return dataRewardConfigMap.RandomGoldPerWave(mapIndex, isWin);
-        }    
-        public int GetFragmentRewardPerWave(int mapIndex,bool isWin)
-        {
-            return dataRewardConfigMap.RandomFragmentPerWave(mapIndex, isWin);
-        }    
-
-        public int GetExpRewardPerWave(int mapIndex,bool isWin)
-        {
-            return dataRewardConfigMap.GetExpRewardPerWave(mapIndex,isWin);
-        }    
+        
+        
 
         public void ClaimGold(int quantity)
         {

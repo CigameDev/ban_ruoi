@@ -1,14 +1,80 @@
 using System.Collections;
 using System.Collections.Generic;
+using SpaceShip.Core;
 using UnityEngine;
 
 namespace SpaceShip.Equipment
 {
+	
 	[CreateAssetMenu(menuName = "Game Item SO/CharacterEquipmentItem",fileName = "CharacterEquipmentItem.asset")]
 	public class CharacterEquipmentItem : BaseEquipmentItem
 	{
 		public CharacterEquipmentSlot characterEquipmentSlot;
 		public CharacterEquipmentSet equipmentSet;
+		public RankBoosterConfig[] rankBoosterConfig;
+		public List<BaseItem> attachItems;
+      
+		/*public StatModiferConfig[] GetBoosters(int rankValue)
+		{
+			var currentRank = Mathf.Max(rank, rankValue);
+			var boosterConfig = rankBoosterConfig.Find(x => x.rank == currentRank) ??
+			                    rankBoosterConfig.Find(x => x.rank <= currentRank);
+			List<StatModiferConfig> statModifiers = new List<StatModiferConfig>();
+			if (boosterConfig != null)
+			{
+				statModifiers.AddRange( boosterConfig.boosters.Select(x => x.booster.ToStatModiferConfig()).ToArray());
+				statModifiers.Add( boosterConfig.mainBooster.booster.ToStatModiferConfig());
+			}
+     
+     
+			return statModifiers.ToArray();
+		}*/
 	}
 	
+	
+	
+	[System.Serializable]
+	public struct BoosterConfig
+	{
+		public string textDescription;
+		public StatSelectorModifer booster;
+	}
+
+	public class StatSelectorModifer
+	{
+	}
+
+	[System.Serializable]
+	public class RankBoosterConfig
+	{
+		public int rank;
+		public BoosterConfig mainBooster;
+		public PriceConfig[] priceUpLevelProgress;
+		public BoosterConfig[] boosters;
+	}
+
+	[System.Serializable]
+	public class PriceConfig
+	{
+		public BaseItem item;
+		public DoubleValueLevel value;
+
+		public PriceInfo GetDisplayItemInfoAtLevel(int level)
+		{
+			return new PriceInfo()
+			{
+				item = item,
+				quantity = (float)value.GetValueLevel(level)
+			};
+		}
+	}
+	
+	
+    [System.Serializable]
+    public class PriceInfo
+    {
+        public BaseItem item;
+        public double quantity;
+        public double existItem;
+    }
 }

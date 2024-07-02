@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using ScriptableObjectArchitecture;
 using UnityEngine;
 
@@ -10,6 +11,14 @@ namespace SpaceShip.Equipment
 	{
 		public EquipmentBaseStatsConfigVariable baseStatsConfigVariable;
 		public List<EquipmentUpgradeByRarity> equipmentUpgradeByRarities;
+
+		public EquipmentUpgradeByRarity FindStatsData(CharacterEquipmentItem getItem, ItemRarity itemInfoItemRarity)
+		{
+			return equipmentUpgradeByRarities.Where(x => x.itemTier == getItem
+				.equipmentSet.itemTier
+			&& x.rarity.level <= itemInfoItemRarity.level
+			).OrderBy(x => x.rarity.level).Last();
+		}
 	}
 	
 
