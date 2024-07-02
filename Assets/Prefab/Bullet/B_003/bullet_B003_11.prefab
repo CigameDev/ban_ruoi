@@ -76,6 +76,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6da43522623d4704e979466dc7650b65, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  Target: {fileID: 0}
   Feedbacks: []
   InitializationMode: 2
   SafeMode: 3
@@ -155,6 +156,7 @@ MonoBehaviour:
   FeedbacksList:
   - rid: 2945143675910094851
   - rid: 2945143675910094854
+  - rid: 4616429358829273294
   - rid: 1749719460340563969
   - rid: 4101605507485138944
   AllowPlayWhenOwnerNotActive: 0
@@ -613,6 +615,75 @@ MonoBehaviour:
         skeletonAnimation: {fileID: 9108576016719776817}
         lookUpTransform: {fileID: 0}
         forceCleanStart: 0
+    - rid: 4616429358829273294
+      type: {class: MMF_RemoveFromListEnemies, ns: SpaceShip.Utils, asm: Assembly-CSharp}
+      data:
+        Active: 1
+        UniqueID: 1806249300
+        Label: MMF_RemoveFromListEnemies
+        ChannelMode: 0
+        Channel: 0
+        MMChannelDefinition: {fileID: 0}
+        Chance: 100
+        DisplayColor: {r: 0, g: 0, b: 0, a: 1}
+        Timing:
+          TimescaleMode: 0
+          ExcludeFromHoldingPauses: 0
+          ContributeToTotalDuration: 1
+          InitialDelay: 0
+          CooldownDuration: 0
+          InterruptsOnStop: 1
+          NumberOfRepeats: 0
+          RepeatForever: 0
+          DelayBetweenRepeats: 1
+          MMFeedbacksDirectionCondition: 0
+          PlayDirection: 0
+          ConstantIntensity: 0
+          UseIntensityInterval: 0
+          IntensityIntervalMin: 0
+          IntensityIntervalMax: 0
+          Sequence: {fileID: 0}
+          TrackID: 0
+          Quantized: 0
+          TargetBPM: 120
+        AutomatedTargetAcquisition:
+          Mode: 0
+          ChildIndex: 0
+        RandomizeOutput: 0
+        RandomMultiplier: {x: 0.8, y: 1}
+        RandomizeDuration: 0
+        RandomDurationMultiplier: {x: 0.5, y: 2}
+        UseRange: 0
+        RangeDistance: 5
+        UseRangeFalloff: 0
+        RangeFalloff:
+          serializedVersion: 2
+          m_Curve:
+          - serializedVersion: 3
+            time: 0
+            value: 1
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          - serializedVersion: 3
+            time: 1
+            value: 0
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        RemapRangeFalloff: {x: 0, y: 1}
+        Owner: {fileID: 7290092364692740777}
+        DebugActive: 0
+        enemyController: {fileID: 7883195050112385043}
 --- !u!1 &1244548374292869099
 GameObject:
   m_ObjectHideFlags: 0
@@ -780,7 +851,7 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 66940185
-  m_SortingLayer: 1
+  m_SortingLayer: 4
   m_SortingOrder: 10
   m_Sprite: {fileID: 21300000, guid: bd7420a29f4524cbaac1f52724343889, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -853,6 +924,7 @@ MonoBehaviour:
   owner: {fileID: 0}
   bulletLife: 20
   noLife: 0
+  noRecycleLifeZero: 0
   stateMachine: {fileID: 0}
   isDamageOverTime: 0
   dotDamageDelay: 0.5
@@ -930,6 +1002,7 @@ MonoBehaviour:
   fbArrived: {fileID: 5385301861237801229}
   fbOnDeath: {fileID: 0}
   fbOnAttack: {fileID: 0}
+  fbOnLifeBelowZero: {fileID: 0}
 --- !u!114 &7883195050112385043
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1037,7 +1110,7 @@ MonoBehaviour:
     listTraps: []
   inFormation: 0
   isAttaking: 0
-  skeletonAnimation: {fileID: 6446707123387262356, guid: 7156a006e201e964e83f2a947d978328, type: 3}
+  skeletonAnimation: {fileID: 9108576016719776817}
   enemyAnimator: {fileID: 0}
   enemyCollider: {fileID: 0}
   isReinforcement: 0
@@ -1047,17 +1120,6 @@ MonoBehaviour:
   characterStats: {fileID: -5829863639513915742}
   healthManager: {fileID: -4339608211040120130}
   isDying: 0
-  enemyData:
-    id: 0
-    name: 
-    prefab: {fileID: 0}
-    avatar: {fileID: 0}
-    isBoss: 0
-    hp: 0
-    damage: 0
-    stats: {fileID: 0}
-    enemyType: 0
-    enemyRank: 0
   fbOnDead: {fileID: 0}
   StartCharge:
     m_PersistentCalls:
@@ -1065,6 +1127,7 @@ MonoBehaviour:
   EndCharge:
     m_PersistentCalls:
       m_Calls: []
+  _cannotMarkTarget: 0
   centerBody: {fileID: 0}
 --- !u!114 &-5786315731962649805
 MonoBehaviour:
@@ -1109,6 +1172,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   statSettings: {fileID: 11400000, guid: 13c5389d1d1efee42a9a6a2ec9e5d73a, type: 2}
+  statModifiers: []
   raiseEndLife: 0
   id: 
   alignment:
@@ -1279,6 +1343,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 841b72de2996c5c40bfb394f3d0e0a98, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  Target: {fileID: 0}
   Feedbacks:
   - {fileID: 7373710847833427762}
   InitializationMode: 2
@@ -1461,6 +1526,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6da43522623d4704e979466dc7650b65, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  Target: {fileID: 0}
   Feedbacks: []
   InitializationMode: 2
   SafeMode: 3
@@ -2066,6 +2132,7 @@ MonoBehaviour:
   OnStartShotSession:
     m_PersistentCalls:
       m_Calls: []
+  expectCooldown: 0
   _AxisMove: 0
   _StartOnAwake: 0
   _StartOnAwakeDelay: 0
@@ -2076,7 +2143,6 @@ MonoBehaviour:
     _AfterDelay: 1.5
     isEnable: 1
     contributeTimeShot: 0
-    contributeTimeTotal: 0
   weight: 0
   phase: 0
   atkParternId: 0
@@ -2183,6 +2249,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 841b72de2996c5c40bfb394f3d0e0a98, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  Target: {fileID: 0}
   Feedbacks:
   - {fileID: 2008259723959976244}
   InitializationMode: 1
@@ -2365,6 +2432,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6da43522623d4704e979466dc7650b65, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  Target: {fileID: 0}
   Feedbacks: []
   InitializationMode: 1
   SafeMode: 3
@@ -2969,7 +3037,7 @@ GameObject:
   - component: {fileID: 3375567412698304931}
   - component: {fileID: 9108576016719776817}
   m_Layer: 0
-  m_Name: Spine GameObject (MB_004_Bullet)
+  m_Name: Spine GameObject (B_003_Bullet)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3039,7 +3107,7 @@ MeshRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 510796049
-  m_SortingLayer: -4
+  m_SortingLayer: -1
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!114 &9108576016719776817
@@ -3128,6 +3196,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 841b72de2996c5c40bfb394f3d0e0a98, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  Target: {fileID: 0}
   Feedbacks:
   - {fileID: 3751503063582400878}
   - {fileID: 3038358020254423082}
@@ -8386,6 +8455,7 @@ MonoBehaviour:
   owner: {fileID: 0}
   bulletLife: 1
   noLife: 0
+  noRecycleLifeZero: 0
   stateMachine: {fileID: 0}
   isDamageOverTime: 0
   dotDamageDelay: 0.5
@@ -8454,6 +8524,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6da43522623d4704e979466dc7650b65, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  Target: {fileID: 0}
   Feedbacks: []
   InitializationMode: 2
   SafeMode: 3
@@ -8533,6 +8604,7 @@ MonoBehaviour:
   FeedbacksList:
   - rid: 2945143675910094848
   - rid: 3804253520863428609
+  - rid: 4616429358829273214
   - rid: 2945143675910094852
   - rid: 4101605507485138945
   AllowPlayWhenOwnerNotActive: 0
@@ -8735,6 +8807,18 @@ MonoBehaviour:
             - m_Target: {fileID: 3010979995867735098}
               m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
               m_MethodName: SetActive
+              m_Mode: 6
+              m_Arguments:
+                m_ObjectArgument: {fileID: 0}
+                m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+                m_IntArgument: 0
+                m_FloatArgument: 0
+                m_StringArgument: 
+                m_BoolArgument: 0
+              m_CallState: 2
+            - m_Target: {fileID: 7883195050112385043}
+              m_TargetAssemblyTypeName: EnemyController, Assembly-CSharp
+              m_MethodName: SetIsDying
               m_Mode: 6
               m_Arguments:
                 m_ObjectArgument: {fileID: 0}
@@ -9071,6 +9155,75 @@ MonoBehaviour:
           m_PreInfinity: 2
           m_PostInfinity: 2
           m_RotationOrder: 4
+    - rid: 4616429358829273214
+      type: {class: MMF_AddToListEnemies, ns: SpaceShip.Utils, asm: Assembly-CSharp}
+      data:
+        Active: 1
+        UniqueID: -891959681
+        Label: MMF_AddToListEnemies
+        ChannelMode: 0
+        Channel: 0
+        MMChannelDefinition: {fileID: 0}
+        Chance: 100
+        DisplayColor: {r: 0, g: 0, b: 0, a: 1}
+        Timing:
+          TimescaleMode: 0
+          ExcludeFromHoldingPauses: 0
+          ContributeToTotalDuration: 1
+          InitialDelay: 0
+          CooldownDuration: 0
+          InterruptsOnStop: 1
+          NumberOfRepeats: 0
+          RepeatForever: 0
+          DelayBetweenRepeats: 1
+          MMFeedbacksDirectionCondition: 0
+          PlayDirection: 0
+          ConstantIntensity: 0
+          UseIntensityInterval: 0
+          IntensityIntervalMin: 0
+          IntensityIntervalMax: 0
+          Sequence: {fileID: 0}
+          TrackID: 0
+          Quantized: 0
+          TargetBPM: 120
+        AutomatedTargetAcquisition:
+          Mode: 0
+          ChildIndex: 0
+        RandomizeOutput: 0
+        RandomMultiplier: {x: 0.8, y: 1}
+        RandomizeDuration: 0
+        RandomDurationMultiplier: {x: 0.5, y: 2}
+        UseRange: 0
+        RangeDistance: 5
+        UseRangeFalloff: 0
+        RangeFalloff:
+          serializedVersion: 2
+          m_Curve:
+          - serializedVersion: 3
+            time: 0
+            value: 1
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          - serializedVersion: 3
+            time: 1
+            value: 0
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        RemapRangeFalloff: {x: 0, y: 1}
+        Owner: {fileID: 6561548572307260546}
+        DebugActive: 0
+        enemyController: {fileID: 7883195050112385043}
 --- !u!1 &6242444583982545553
 GameObject:
   m_ObjectHideFlags: 0
@@ -9121,6 +9274,7 @@ MonoBehaviour:
   _repeat: 5
   _BulletNum: 8
   _BulletSpeed: 4
+  bulletSpeedDependStat: 1
   _AccelerationSpeed: 0
   _AccelerationTurn: 0
   _UsePauseAndResume: 0
@@ -9300,14 +9454,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   statSettings: {fileID: 11400000, guid: 43e5523363e7368458da3d6dfa2843e5, type: 2}
-  raiseEndLife: 0
-  id: 
-  alignment:
-    unityObjectReference: {fileID: 0}
   statModifiers:
   - statType: 10
     Value: 1.1
     Type: 300
+    priority: 0
+  raiseEndLife: 0
+  id: 
+  alignment:
+    unityObjectReference: {fileID: 0}
+  customHandleStat: []
+  parentCharacterStatComponent: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
 --- !u!1001 &3381644343605767755
 PrefabInstance:
   m_ObjectHideFlags: 0
