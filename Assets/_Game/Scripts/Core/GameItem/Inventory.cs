@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Sirenix.OdinInspector;
 using SpaceShip.Equipment;
+using SpaceShip.UI;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -258,7 +259,7 @@ namespace SpaceShip.Core
 	}
 	
 	
-	public interface IExtendData
+	public interface IExtendData : IEquipData
 	{
 		int IndexSlot { get; set; }
 		int Level { get; set; }
@@ -294,6 +295,27 @@ namespace SpaceShip.Core
 		public int levelItem = 1;
 		public int priceHistory;
 		public int indexSlot = 0;
+		
+#if UNITY_EDITOR
+		private IEnumerable TreeStatViewRarity
+		{
+			get
+			{
+				var stats = new ValueDropdownList<string>();
+				foreach (var stat in GameDatabase.Instance.GetItems<ItemRarity>())
+				{
+					stats.Add(new ValueDropdownItem<string>()
+					{
+						Text = stat.ID,
+						Value = stat.ID
+					});
+				}
+
+				return stats;
+			}
+		}
+#endif
+		[FormerlySerializedAs("rarity")] [ValueDropdown("TreeStatViewRarity")]
 		public string rarity;
 		public bool isEquip = false;
 		private ItemRarity _itemRarity;
