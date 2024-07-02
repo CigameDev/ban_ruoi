@@ -51,8 +51,8 @@ namespace SpaceShip.Equipment
                     .OrderBy(x => x.baseLevel).Last();
                 stateMachine.ForceEnterState(string.Format(rarityStateConfig.stateNameFormat,
                     rarityStateConfig.baseLevel));
-                rankText.text = rarityStateConfig.GetActualLevel().ToString();
-                rankText.gameObject.SetActive(rarityStateConfig.GetActualLevel() > 0);
+                rankText.text = rarityStateConfig.GetActualLevel(data.rarity).ToString();
+                rankText.gameObject.SetActive(rarityStateConfig.GetActualLevel(data.rarity) > 0);
 
                 foreach (var imgPicker in rankTierImgPicker)
                 {
@@ -115,9 +115,9 @@ namespace SpaceShip.Equipment
         public int baseLevel;
         public string stateNameFormat;
 
-        public int GetActualLevel()
+        public int GetActualLevel(ItemRarity rarityActual)
         {
-            return itemRarity.level % baseLevel;
+            return rarityActual.level % baseLevel;
         }
     }
 }

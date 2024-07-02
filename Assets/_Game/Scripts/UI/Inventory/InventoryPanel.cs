@@ -28,6 +28,7 @@ namespace SpaceShip.UI
         public int TabIndex { get; set; }
 
         public int reverseSlot = 5;
+        public GameObject inventoryPanel;
 
         public virtual void ChooseCategory(int tabIndex)
         {
@@ -38,9 +39,7 @@ namespace SpaceShip.UI
                 (categoryInfo.IsAll || x.category.ToString() == categoryInfo.categoryItem.ID) &&
                 x.dataExtend is { IsEquip: false } &&
                 x.GetItem() != null && x.GetItem() is CharacterEquipmentItem equipt &&
-                (
-                    (displayCategory?.Length ?? 0) == 0 ||
-                    Array.Find(displayCategory, y => y.categoryItem.ID == equipt.category.ID) != null)
+                    Array.Find(displayCategory, y => y.categoryItem.ID == equipt.characterEquipmentSlot.ID) != null
                 );
             //    var slots = new List<SlotInventory>();
             if (slots.Count < reverseSlot)
@@ -52,11 +51,11 @@ namespace SpaceShip.UI
                 }
             }
 
-
             DataSource = slots.ToObservableList();
             DataSource.Comparison = Comparison;
             // UpdateSlot();
             TabIndex = tabIndex;
+            inventoryPanel.SetActive(true);
         }
 
         public virtual void OnMMEvent(BehaviorInventoryEvent eventType)
@@ -330,9 +329,13 @@ namespace SpaceShip.UI
 
         protected override void OnDisable()
         {
-            selectCharacter.RemoveListener(OnChooseCharacter);
+            if (chooseCharacter != null)
+            {
+                selectCharacter.RemoveListener(OnChooseCharacter);
+                attachmentModel.SetActive(false);
+            }
+
             base.OnDisable();
-            attachmentModel.SetActive(false);
             categoryPanel.DataSource.Clear();
         }
 
