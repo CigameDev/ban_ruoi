@@ -673,7 +673,7 @@ namespace SpaceShip.Core
         bool IsAvaiable(string idIap);
     }
 
-    /*[System.Serializable]
+    [System.Serializable]
     public class NumberTimeAvaiable : IAvailableControl
     {
         public int numberTime = 1;
@@ -688,7 +688,7 @@ namespace SpaceShip.Core
             {
                 if (currentTime == -1)
                 {
-                    currentTime = GlobalVariables.Instance.LoadData(idSave + "_number", 0);
+                    currentTime = GameDatabase.Instance.LoadData(idSave + "_number", 0);
                     if (availableControl != null && availableControl.IsAvailableCurrent())
                     {
                         currentTime = 0;
@@ -700,9 +700,9 @@ namespace SpaceShip.Core
             set { currentTime = value; }
         }
 
-        public void OnProductInit(ProductInfo product)
-        {
-        }
+        //public void OnProductInit(ProductInfo product)
+        //{
+        //}
 
         public bool IsAvailableCurrent()
         {
@@ -717,8 +717,8 @@ namespace SpaceShip.Core
                 availableControl?.OnBeforeClaimProduct();
             }
 
-            GlobalVariables.Instance.SaveData(idSave + "_number", CurrentTime);
-            // ES3.Save(idSave + "_number", CurrentTime);
+            GameDatabase.Instance.SaveData(idSave + "_number", CurrentTime);
+             ES3.Save(idSave + "_number", CurrentTime);
         }
 
         public void OnAfterClaimedProduct()
@@ -736,7 +736,7 @@ namespace SpaceShip.Core
         }
     }
 
-    [System.Serializable]
+    /*[System.Serializable]
     public class LocalItemAvailableControl : IAvailableControl
     {
         public float timePeriod; //<0 indicate one time only
