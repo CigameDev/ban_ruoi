@@ -4,8 +4,10 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using BehaviorDesigner.Runtime;
+using MoreMountains.Feedbacks;
 using MoreMountains.Tools;
 using Sirenix.OdinInspector;
+using SpaceShip.Utilities;
 using UnityEngine;
 using static Spine.Unity.Examples.SpineboyFootplanter;
 
@@ -633,33 +635,33 @@ namespace SpaceShip.Core
         Sprite GetIcon(BaseRequirement requirement);
         string GetTextCost(BaseRequirement requirement);
     }
+   
+    //[System.Serializable]
+    //public class ItemRequirementCountDisplay : IControlRequirementDisplay, ICtrlBtnDisplay
+    //{
+    //    public Sprite GetIcon(BaseRequirement requirement)
+    //    {
+    //        return requirement.GetIconRequirement();
+    //    }
 
-    /*[System.Serializable]
-    public class ItemRequirementCountDisplay : IControlRequirementDisplay, ICtrlBtnDisplay
-    {
-        public Sprite GetIcon(BaseRequirement requirement)
-        {
-            return requirement.GetIconRequirement();
-        }
+    //    public string GetTextCost(BaseRequirement requirement)
+    //    {
+    //        if (requirement is ItemInventoryRequirement itemReq)
+    //        {
+    //            var curQty = UIConstants
+    //                .FindSlotInventory(GlobalVariables.Instance.playerDataVariable.Value.Inventory, itemReq.item)
+    //                ?.quantity ?? 0;
+    //            return $"{curQty}/{itemReq.amount}";
+    //        }
 
-        public string GetTextCost(BaseRequirement requirement)
-        {
-            if (requirement is ItemInventoryRequirement itemReq)
-            {
-                var curQty = UIConstants
-                    .FindSlotInventory(GlobalVariables.Instance.playerDataVariable.Value.Inventory, itemReq.item)
-                    ?.quantity ?? 0;
-                return $"{curQty}/{itemReq.amount}";
-            }
+    //        return requirement.GetTextCost();
+    //    }
 
-            return requirement.GetTextCost();
-        }
-
-        public void OnDisplay(RequirementBtn btn)
-        {
-            btn.txtRequirement.alignment = TextAlignmentOptions.Center;
-        }
-    }*/
+    //    public void OnDisplay(RequirementBtn btn)
+    //    {
+    //        btn.txtRequirement.alignment = TextAlignmentOptions.Center;
+    //    }
+    //}
     
     public interface IAvailableControl
     {
@@ -733,6 +735,67 @@ namespace SpaceShip.Core
         public bool IsAvaiable(string idIap)
         {
             return IsAvailableCurrent();
+        }
+    }
+
+    [System.Serializable]
+    public class LocalDailyAvailableControl : IAvailableControl
+    {
+        public int numberDay = 1;
+        public string idSave;
+
+        //public void OnProductInit(ProductInfo product)
+        //{
+        //}
+
+        public bool IsAvailableCurrent()
+        {
+            return GetRemainTime() <= 0;
+            // var transitionInfo = ES3.LoadString(idSave + "_lastTimePurchase", string.Empty);
+            // DateTime dateTime = DateTime.MinValue;
+            // DateTime.TryParse(transitionInfo, out dateTime);
+            // if (dateTime == DateTime.MinValue ||
+            //     GetPureDate(dateTime).AddDays(numberDay) < TimeManager.UtcNow)
+            // {
+            //     return true;
+            // }
+            //
+            // return false;
+        }
+
+        private DateTime GetPureDate(DateTime origin)
+        {
+            return DateTime.ParseExact(origin.ToString("MM:dd:yyyy"), "MM:dd:yyyy", null);
+        }
+
+        public void OnBeforeClaimProduct()
+        {
+            //GameDatabase.Instance.SaveData(idSave + "_lastTimePurchase",
+            //    TimeManager.UtcNow.ToString(CultureInfo.InvariantCulture));
+
+            GameDatabase.Instance.SaveData(idSave + "_lastTimePurchase",
+                WorldTimeAPI.Instance.GetTimeNow().ToString(CultureInfo.InvariantCulture));
+        }
+
+        public void OnAfterClaimedProduct()
+        {
+        }
+
+        public float GetRemainTime()
+        {
+            var transitionInfo = GameDatabase.Instance.LoadString(idSave + "_lastTimePurchase", string.Empty);
+            DateTime dateTime = DateTime.MinValue;
+            DateTime.TryParse(transitionInfo, out dateTime);
+            if (dateTime == DateTime.MinValue) return 0;
+
+            //double distanceTime = (GetPureDate(dateTime).AddDays(numberDay) - TimeManager.UtcNow).TotalSeconds;
+            double distanceTime = (GetPureDate(dateTime).AddDays(numberDay) - WorldTimeAPI.Instance.GetTimeNow()).TotalSeconds;
+            return (float)distanceTime;
+        }
+
+        public bool IsAvaiable(string idIap)
+        {
+            return GetRemainTime() <= 0;
         }
     }
 

@@ -89,6 +89,16 @@ public class WorldTimeAPI : MonoBehaviour
 
         return DateTime.Parse(string.Format("{0} {1}", date, time));
     }
+
+    public DateTime GetTimeNow()
+    {
+        DateTime now = DateTime.Now;
+        if (IsTimeLodaed)
+        {
+            now = WorldTimeAPI.Instance.GetCurrentDateTime();
+        }
+        return new DateTime(now.Year, now.Month, now.Day, now.Hour, now.Minute, now.Second);
+    }    
 }
 
 

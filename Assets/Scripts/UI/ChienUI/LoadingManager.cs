@@ -161,13 +161,8 @@ public class LoadingManager : MonoBehaviour
         DataManager.Instance.currency.remainAdsEnergy = energySO.maxRemainAdsEnergy;
         DataManager.Instance.currency.remainGemEnergy = energySO.maxRemainGemEnergy;
 
-        DateTime timeNow = DateTime.Now;
-        if (WorldTimeAPI.Instance.IsTimeLodaed)
-        {
-            timeNow = WorldTimeAPI.Instance.GetCurrentDateTime();
-        }
-        DateTime newTime = new DateTime(timeNow.Year, timeNow.Month, timeNow.Day, timeNow.Hour, timeNow.Minute, timeNow.Second);
-        string timeString = newTime.ToString(CultureInfo.InvariantCulture);
+        DateTime timeNow = WorldTimeAPI.Instance.GetTimeNow();
+        string timeString = timeNow.ToString(CultureInfo.InvariantCulture);
         DataManager.Instance.currency.lastTimeIncreaseEnergy = timeString;
         DataManager.Instance.SaveData();
     }
