@@ -15,6 +15,7 @@ namespace SpaceShip.UI
 		[SerializeField] Image equipmentTypeIcon;
 		[SerializeField] TextMeshProUGUI amountText;
 		[SerializeField] GameObject tier;
+		[SerializeField] RectTransform bgRect;
 
 		public void SetIconItem(Sprite sprite)
 		{
