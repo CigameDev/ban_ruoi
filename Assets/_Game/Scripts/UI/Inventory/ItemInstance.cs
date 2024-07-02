@@ -21,6 +21,7 @@ namespace SpaceShip.UI
 		bool IsEquip { get; set; }
 	}
 
+	/*
 	[System.Serializable]
 	public class ItemInstance : IExtendData, ISellItem, IEquipData
 	{
@@ -58,5 +59,5 @@ namespace SpaceShip.UI
 			get => isEquip;
 			set => isEquip = value;
 		}
-	}
+	}*/
 }

@@ -20,6 +20,7 @@ using JetBrains.Annotations;
 using System.Linq;
 using SpaceShip.SO_Data;
 using Sirenix.Serialization;
+using Sirenix.OdinInspector.Editor.Drawers;
 
 public class LosePanel : UIElement
 {
@@ -263,6 +264,7 @@ public class LosePanel : UIElement
             reward[i].Claim();
         }
     }    
+    private List<VisualItem> visualItems = new List<VisualItem>();
     private void ShowReward()
     {
         for(int i =0;i< reward.Count; i++)
@@ -270,6 +272,7 @@ public class LosePanel : UIElement
             var obj = Instantiate(visualItemPrefab, content);
             obj.SetActive(true);
             VisualItem visualItem = obj.GetComponent<VisualItem>();
+            visualItems.Add(visualItem);
             if (reward[i] is ItemInventoryReward _reward)
             {
                 visualItem.ShowAmountText(true, _reward.amount);
@@ -284,6 +287,17 @@ public class LosePanel : UIElement
                     visualItem.SetBgItem(bgIcon);
                 }
             }    
+        }
+
+        StartCoroutine(IEShow());
+    }    
+
+    private IEnumerator IEShow()
+    {
+        for(int i =0;i< visualItems.Count;i++)
+        {
+            yield return new WaitForSeconds(0.25f);
+            visualItems[i].show();
         }
     }    
 

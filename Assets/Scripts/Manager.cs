@@ -115,6 +115,8 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
     public float timeCooldownShield { get; set; } = 6f;
     public bool planeHasShield {  get; set; } = false;
 
+    public List<IReward> rewardDrop;
+
     #endregion
 
 

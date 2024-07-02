@@ -13,7 +13,7 @@ public class UnityEventInt : UnityEvent<int>
 //[ExecuteInEditMode]
 public class EazyTabNGUI : MonoBehaviour
 {
-    Button _button;
+    public Button _button;
     Image _image;
     bool _pressed = false;
     public bool colorActive = true;
