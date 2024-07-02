@@ -6,8 +6,8 @@ using UnityEngine;
 namespace SpaceShip.SO_Data
 {
 
-    [CreateAssetMenu(fileName = "LevelUpgradeSO", menuName = "ScriptableObjects/LevelUpgradeSO")]
-    public class LevelUpgradeSO : ScriptableObject
+	[CreateAssetMenu(fileName = "LevelUpgradeSO", menuName = "ScriptableObjects/LevelUpgradeSO")]
+	public class LevelUpgradeSO : ScriptableObject
 	{
 		public List<LevelUpgradeConfig> listLevelUpgrade;
 	}
@@ -18,34 +18,7 @@ namespace SpaceShip.SO_Data
 		public int level;
 		public int expNeed;
 		[SerializeReference]
-        public List<IReward> rewardis;
-        public List<Reward> rewards;
+		public List<IReward> rewards;
 		public string unlock;
 	}
-
-
-    [System.Serializable]
-    public class Reward
-	{
-		public RewardType type;
-		public int value;
-	}
-	public enum RewardType
-	{
-		Energy,
-		EquipmentCommon,
-		EquipmentRare,
-		EquipmentEpic,
-		Gold,
-		Gem,
-		SkillPoint,
-		EvolutionPoint,
-		GoldKey,
-		SilverKey
-	}
-
-
-
-
-	
 }

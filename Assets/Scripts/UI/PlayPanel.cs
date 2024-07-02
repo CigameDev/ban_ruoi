@@ -441,7 +441,8 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         _goldValue += pickGold;
         txtGold.text = _goldValue.ToString();
         Manager.Instance.saveData.pickedGold = _goldValue;
-        DataManager.Instance.currency.goldNumber += pickGold;
+
+        //DataManager.Instance.currency.goldNumber += pickGold;
 
         //inventory.AddItem(goldItem, (int)pickGold);
         //GameDatabase.instance.playerDataVariable.Raise();

@@ -8,6 +8,7 @@ using MoreMountains.Tools;
 using ScriptableObjectArchitecture;
 using SpaceShip.Core;
 using SpaceShip.Data;
+using SpaceShip.SO_Data;
 using SpaceShip.UI;
 using Spine;
 using Spine.Unity;
@@ -25,6 +26,7 @@ public class WinPanel : UIElement
     [SerializeField] Image fillImageLevel;
     [SerializeField] PlayerDataVariable playerDataVariable;
     [SerializeField] GameObject levelContainer;
+    [SerializeField] DataRewardConfigMap rewardConfigMap;
 
     [SpineAnimation] public string appear;
     [SpineAnimation] public string idle;
@@ -36,6 +38,9 @@ public class WinPanel : UIElement
     private BaseItem expItem;
     private BaseItem[] equipmentMaterials;
     private Inventory inventory;
+
+    public GameObject prefabIcon;
+    public Inventory inventoryIngame;
 
     private void Awake()
     {
@@ -53,7 +58,8 @@ public class WinPanel : UIElement
 
         SetChapterText();
         _saveData = Manager.Instance.saveData;
-        MMEventManager.TriggerEvent(new ResultWinEvent(){
+        MMEventManager.TriggerEvent(new ResultWinEvent()
+        {
             stage = _saveData.mapId,
             wave = _saveData.waveId
         });
@@ -66,11 +72,11 @@ public class WinPanel : UIElement
             Manager.Instance.saveData.canRevive = true;
         }
 
-        if(DataPlayer.alldata.firstWin == false)
+        if (DataPlayer.alldata.firstWin == false)
         {
             DataPlayer.alldata.firstWin = true;
             DataPlayer.SaveData();
-        }    
+        }
 
     }
     private void Start()
@@ -97,13 +103,14 @@ public class WinPanel : UIElement
         //expReward.amount = GetExpReward();
         //expReward.ClaimReward();
 
-        int quantity = GetExpReward();
-        inventory.AddItem(expItem, quantity);
+        int amountGoldWin = GetExpRewardWin();
+        int amountGoldDrop = (int)Manager.Instance.saveData.pickedGold;
+        inventory.AddItem(expItem, amountGoldWin + amountGoldDrop);
     }
 
     private void ClaimEquimatReward()
     {
-        List<int> mats = GetFragmentReward();
+        List<int> mats = GetFragmentRewardWin();
         for (int i = 0; i < equipmentMaterials.Length; i++)
         {
             int quantity = mats[i];
@@ -139,7 +146,7 @@ public class WinPanel : UIElement
             expNeed = 5000;
         }
         fillImageLevel.fillAmount = expCur * 1f / expNeed;
-        expCur += Manager.Instance.saveData.waveId * GameDatabase.Instance.rewardConfigMap.GetExpRewardPerWave(GameManager.Instance.mapPlay - 1, true);
+        expCur += GetExpRewardWin();
         fillImageLevel.DOFillAmount(expCur * 1f / expNeed, 2f).SetEase(Ease.Linear).OnComplete(() =>
         {
             DataManager.Instance.currency.expCurrent = expCur;
@@ -155,11 +162,11 @@ public class WinPanel : UIElement
         int indexMap = GameManager.Instance.mapPlay - 1;
         for (int i = 0; i < Manager.Instance.saveData.waveId; i++)
         {
-            result += GameDatabase.Instance.GetGoldRewardPerWave(indexMap, true);
+            result += rewardConfigMap.RandomGoldPerWave(indexMap, true);
         }
         return result;
     }
-    public List<int> GetFragmentReward()
+    public List<int> GetFragmentRewardWin()
     {
         int indexMap = GameManager.Instance.mapPlay - 1;
         int countMat = equipmentMaterials.Length;
@@ -167,17 +174,17 @@ public class WinPanel : UIElement
         for (int i = 0; i < Manager.Instance.saveData.waveId; i++)
         {
             int r = UnityEngine.Random.Range(0, countMat);
-            result[r] += GameDatabase.Instance.GetFragmentRewardPerWave(indexMap, true);
+            result[r] += rewardConfigMap.RandomFragmentPerWave(indexMap, true);
         }
         return result;
     }
-    public int GetExpReward()
+    public int GetExpRewardWin()
     {
         int result = 0;
         int indexMap = GameManager.Instance.mapPlay - 1;
         for (int i = 0; i < Manager.Instance.saveData.waveId; i++)
         {
-            result += GameDatabase.Instance.GetExpRewardPerWave(indexMap, true);
+            result += rewardConfigMap.GetExpRewardPerWave(indexMap,true);
         }
         return result;
     }
@@ -185,7 +192,7 @@ public class WinPanel : UIElement
     {
         skeState.ClearTrack(0);
         var trackEntry = skeState.SetAnimation(0, idle, true);
-    }    
+    }
     private void PlayAnimAppear()
     {
         skeState.ClearTrack(0);
@@ -201,5 +208,14 @@ public class WinPanel : UIElement
     private void SetChapterText()
     {
         chapterText.text = $"Chapter {GameManager.Instance.mapPlay}";
+    }
+
+    public void AddSlotInventory()
+    {
+        //if(Get)
+    }    
+    private void ShowReward()
+    {
+        
     }    
 }
