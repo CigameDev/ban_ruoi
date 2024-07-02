@@ -529,7 +529,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 				} else
                 {
 					base.gameObject.Recycle();
-					
+					isDying = false;
 				}
 		} else if (enemyAnimator != null) {
 				enemyAnimator.SetTrigger("destroy");
@@ -1656,6 +1656,11 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 			(isBoss?
 			GetCollider().bounds.size.y/2f : 0f); //if boss, center should 1/2 height from bottom, skeleton animation pivot at bottom center
 	}
+
+	public void SetIsDying(bool value)
+    {
+		isDying = value;
+    }
 }
 
 
