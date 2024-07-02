@@ -1,0 +1,123 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using EazyEngine.Core;
+using Ilumisoft.VisualStateMachine;
+using Sirenix.OdinInspector;
+using SpaceShip.UI;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace SpaceShip.Equipment
+{
+    public class EquipmentUIShow : MonoBehaviour
+    {
+        public StateMachine stateMachine;
+        public EquipmentInfoUI data;
+
+        public GameObject content;
+        public List<Image> icons;
+        public ImageSpritePicker[] rankTierImgPicker;
+        public TMP_Text levelText, rankText;
+        public Image iconSlotType;
+        public GameObject equipped;
+        public Image imgEmpty;
+
+        public ItemTier sTier;
+        public List<ItemRarityLevelConfig> rarityLevelConfigs;
+
+        [Button]
+        private void ShowCurrentData()
+        {
+            SetData(data);
+        }
+
+        public void SetData(EquipmentInfoUI _data)
+        {
+            data = _data;
+            content.gameObject.SetActive(!data.empty);
+            if (imgEmpty != null) imgEmpty.enabled = data.empty;
+            if (data.empty)
+            {
+                return;
+            }
+
+            var mainItem = data.equipmentItem;
+            if (mainItem != null)
+            {
+                stateMachine.ForceEnterState(data.equipmentItem.equipmentSet.itemTier == sTier ? "tier_s" : "tier_a");
+                var rarityStateConfig = rarityLevelConfigs.Where(x => x.itemRarity.level <= data.rarity.level)
+                    .OrderBy(x => x.baseLevel).Last();
+                stateMachine.ForceEnterState(string.Format(rarityStateConfig.stateNameFormat,
+                    rarityStateConfig.baseLevel));
+                rankText.text = rarityStateConfig.GetActualLevel(data.rarity).ToString();
+                rankText.gameObject.SetActive(rarityStateConfig.GetActualLevel(data.rarity) > 0);
+
+                foreach (var imgPicker in rankTierImgPicker)
+                {
+                    imgPicker.setFrameIndex(data.rarity.itemRarityTier.level - 1);
+                }
+
+                if (iconSlotType)
+                {
+                    if (mainItem is CharacterEquipmentItem itemE)
+                    {
+                        iconSlotType.sprite = itemE.characterEquipmentSlot.Icon;
+                    }
+                }
+
+                if (equipped)
+                {
+                    equipped.gameObject.SetActive(data.isEquip);
+                }
+
+
+                foreach (var icon in icons)
+                {
+                    icon.sprite = mainItem.Icon;
+                }
+
+                levelText.text = $"Lv.{data.level}";
+                // quantityText.text = data.quantity.ToString();
+                // quantityText.gameObject.SetActive(mainItem.weightInventory < 0.5f);
+                // levelMerge.transform.parent.gameObject.SetActive(false);
+
+                //Todo Inv: Inventory Rank
+                // foreach (var rank in ranks)
+                // {
+                //     rank.setFrameIndex(Mathf.Max(data.dataExtend?.Rank ?? 0, mainItem.rank));
+                // }
+            }
+        }
+    }
+
+    [System.Serializable]
+    public class EquipmentInfoUI
+    {
+        public CharacterEquipmentItem equipmentItem;
+        public ItemRarity rarity;
+        public EquipmentInfoShowMode mode = EquipmentInfoShowMode.Inventory;
+        public bool empty;
+        public bool isEquip;
+        public int level = 1;
+    }
+
+    public enum EquipmentInfoShowMode
+    {
+        Inventory
+    }
+
+    [System.Serializable]
+    public class ItemRarityLevelConfig
+    {
+        public ItemRarity itemRarity;
+        public int baseLevel;
+        public string stateNameFormat;
+
+        public int GetActualLevel(ItemRarity rarityActual)
+        {
+            return rarityActual.level % baseLevel;
+        }
+    }
+}

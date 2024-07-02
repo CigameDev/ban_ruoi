@@ -27,7 +27,7 @@ namespace SpaceShip.BG_Database
         public void LoadData()
         {
             LoadDataBaseStats();
-            LoadDatabaseIncreaseLevel();
+            LoadDatabaseBaseStatIncreaseLevel();
         }
 
         [Button]
@@ -54,7 +54,7 @@ namespace SpaceShip.BG_Database
         }
 
         [Button]
-        private void LoadDatabaseIncreaseLevel()
+        private void LoadDatabaseBaseStatIncreaseLevel()
         {
             Debug.Log("<color=yellow>Start Load Equipment Stat Increase</color>");
             var config = new EquipmentUpgradeConfig();
