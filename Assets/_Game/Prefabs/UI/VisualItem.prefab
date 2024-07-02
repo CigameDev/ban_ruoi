@@ -146,7 +146,8 @@ GameObject:
   - component: {fileID: 2590509313127995837}
   - component: {fileID: 5252100486888382974}
   - component: {fileID: 330631379661757850}
-  - component: {fileID: 4825394179902390911}
+  - component: {fileID: 5984904169439743394}
+  - component: {fileID: 2279093981055989425}
   m_Layer: 5
   m_Name: BG_Item
   m_TagString: Untagged
@@ -216,7 +217,7 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &4825394179902390911
+--- !u!114 &5984904169439743394
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -225,16 +226,97 @@ MonoBehaviour:
   m_GameObject: {fileID: 719373811167335185}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0962f8a561594e54b826abb6784d8c64, type: 3}
+  m_Script: {fileID: 11500000, guid: 2f604e3b3b571f74181294b32be952ee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  iconItem: {fileID: 2629220776813492413}
-  bgItem: {fileID: 330631379661757850}
-  equipmentTypeBg: {fileID: 6587448117758831266}
-  equipmentTypeIcon: {fileID: 4076831903418519065}
-  amountText: {fileID: 1632981045162637997}
-  tier: {fileID: 6619822724501715570}
-  bgRect: {fileID: 2590509313127995837}
+--- !u!114 &2279093981055989425
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 719373811167335185}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0fdc95d9dfe9cf54398eecb6868b0335, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _updateMode: 0
+  _id: 
+  _foldoutControl: 1
+  _foldoutEvents: 0
+  _duration: 0.35
+  timeMode: 1
+  wrapMode: 0
+  arrivedAction: 3
+  sampleOnAwake: 0
+  runOnEnable: 0
+  _onForwardArrived:
+    m_PersistentCalls:
+      m_Calls: []
+  _onBackArrived:
+    m_PersistentCalls:
+      m_Calls: []
+  _animations:
+  - rid: 5483703239205191861
+  references:
+    version: 2
+    RefIds:
+    - rid: 5483703239205191861
+      type: {class: TweenTransformScale, ns: UnityExtensions.Tween, asm: Assembly-CSharp}
+      data:
+        enabled: 1
+        _minNormalizedTime: 0
+        _maxNormalizedTime: 1
+        _holdBeforeStart: 1
+        _holdAfterEnd: 1
+        _interpolator:
+          type: -1
+          strength: 0.5
+          customCurve:
+            serializedVersion: 2
+            m_Curve:
+            - serializedVersion: 3
+              time: 0
+              value: 0
+              inSlope: 1.9684879
+              outSlope: 1.9684879
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0.12655877
+            - serializedVersion: 3
+              time: 0.6361386
+              value: 1.0662535
+              inSlope: 0.2522885
+              outSlope: 0.2522885
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0.33333334
+              outWeight: 0.63296485
+            - serializedVersion: 3
+              time: 1
+              value: 1
+              inSlope: 0.17412487
+              outSlope: 0.17412487
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 1
+              outWeight: 0
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+        _foldout: 1
+        _comment: 
+        runtimeFrom: 0
+        from: {x: 0, y: 0, z: 1}
+        to: {x: 1.1, y: 1.1, z: 1}
+        relative: 0
+        target: {fileID: 2590509313127995837}
+        toggle:
+          x: 1
+          y: 1
+          z: 0
 --- !u!1 &1699236963878056901
 GameObject:
   m_ObjectHideFlags: 0
@@ -361,13 +443,30 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0962f8a561594e54b826abb6784d8c64, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  tweenShow: {fileID: 0}
+  tweenClose: {fileID: 0}
+  tweenActive: {fileID: 0}
+  onStartCloseEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  onStartShow:
+    m_PersistentCalls:
+      m_Calls: []
+  onCompleteShow:
+    m_PersistentCalls:
+      m_Calls: []
+  localTweenShow: {fileID: 2279093981055989425}
+  localTweenHide: {fileID: 0}
+  isSoundPopupFx: 0
+  RegisterOnBack: 0
+  indexLayer: 0
   iconItem: {fileID: 2629220776813492413}
   bgItem: {fileID: 330631379661757850}
   equipmentTypeBg: {fileID: 6587448117758831266}
   equipmentTypeIcon: {fileID: 4076831903418519065}
   amountText: {fileID: 1632981045162637997}
   tier: {fileID: 6619822724501715570}
-  bgRect: {fileID: 0}
+  bgRect: {fileID: 2590509313127995837}
 --- !u!1 &6619822724501715570
 GameObject:
   m_ObjectHideFlags: 0

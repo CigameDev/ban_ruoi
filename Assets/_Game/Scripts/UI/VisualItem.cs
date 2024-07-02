@@ -1,3 +1,4 @@
+using EazyEngine.UI;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -7,7 +8,7 @@ using UnityEngine.UI;
 namespace SpaceShip.UI
 {
 	
-	public class VisualItem : MonoBehaviour
+	public class VisualItem : UIElement
 	{
 		[SerializeField] Image iconItem;
 		[SerializeField] Image bgItem;
@@ -17,7 +18,16 @@ namespace SpaceShip.UI
 		[SerializeField] GameObject tier;
 		[SerializeField] RectTransform bgRect;
 
-		public void SetIconItem(Sprite sprite)
+        private void OnEnable()
+        {
+           
+        }
+
+        private void Start()
+        {
+			//bgRect.localScale = Vector2.zero;
+        }
+        public void SetIconItem(Sprite sprite)
 		{
 			if(iconItem)
 			{
@@ -66,7 +76,6 @@ namespace SpaceShip.UI
 				amountText.text = $"x{value}";
             }
         }	
-
 	}
 	
 }
