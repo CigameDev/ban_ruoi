@@ -57,7 +57,7 @@ public class HomeView : MonoBehaviour
     public PlaneDataVariable planeDataVariable;
 
     private Inventory inventory;
-    private BaseItem goldItem;
+    private BaseItem goldItem, expItem;
     private ScreenChangeButton shopScreenChange, inventoryScreenChange, battleScreenChange, specialModeScreenChange, talentTreeScreenChange, curScreenChangeButton;
 
     public int mapSelected { get; set; }//map hien tai ,se choi

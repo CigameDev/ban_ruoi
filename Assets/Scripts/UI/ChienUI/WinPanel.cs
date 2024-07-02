@@ -16,6 +16,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using static MaxSdkBase;
 
 public class WinPanel : UIElement
 {
@@ -26,22 +27,24 @@ public class WinPanel : UIElement
     [SerializeField] Image fillImageLevel;
     [SerializeField] PlayerDataVariable playerDataVariable;
     [SerializeField] GameObject levelContainer;
+    [SerializeField] GameObject lootObject;
     [SerializeField] DataRewardConfigMap rewardConfigMap;
-
     [SpineAnimation] public string appear;
     [SpineAnimation] public string idle;
     private SkeletonGraphic skeAnim;
     private Spine.AnimationState skeState;
     private SaveLevelData _saveData;
-
+    private int expCur;
     private BaseItem goldItem;
     private BaseItem expItem;
     private BaseItem[] equipmentMaterials;
     private Inventory inventory;
+    private List<VisualItem> visualItems = new List<VisualItem>();
 
-    public GameObject prefabIcon;
-    public Inventory inventoryIngame;
-
+    [SerializeReference]
+    private List<IReward> reward = new List<IReward>();
+    [SerializeField] GameObject visualItemPrefab;
+    [SerializeField] Transform content;
     private void Awake()
     {
         skeAnim = GetComponentInChildren<SkeletonGraphic>();
@@ -50,6 +53,7 @@ public class WinPanel : UIElement
         goldItem = GameDatabase.Instance.goldItem;
         expItem = GameDatabase.Instance.expItem;
         equipmentMaterials = GameDatabase.Instance.equipmentMaterials;
+        expCur = inventory.GetQuantity(expItem);
 
     }
     private void OnEnable()
@@ -83,40 +87,13 @@ public class WinPanel : UIElement
     {
         continueButton.onClick.AddListener(ClickContinueButton);
 
-        ClaimGoldReward();
-        ClaimExpReward();
-        ClaimEquimatReward();
+        SetReward();
+        ClaimReward();
+        ShowReward();
         GameDatabase.Instance.playerDataVariable.Raise();
 
     }
 
-    private void ClaimGoldReward()
-    {
-        int quantity = GetGoldRewardWin();
-        inventory.AddItem(goldItem, quantity);
-    }
-
-    private void ClaimExpReward()
-    {
-        //ItemInventoryReward expReward = new ItemInventoryReward();
-        //expReward.item = expItem;
-        //expReward.amount = GetExpReward();
-        //expReward.ClaimReward();
-
-        int amountGoldWin = GetExpRewardWin();
-        int amountGoldDrop = (int)Manager.Instance.saveData.pickedGold;
-        inventory.AddItem(expItem, amountGoldWin + amountGoldDrop);
-    }
-
-    private void ClaimEquimatReward()
-    {
-        List<int> mats = GetFragmentRewardWin();
-        for (int i = 0; i < equipmentMaterials.Length; i++)
-        {
-            int quantity = mats[i];
-            inventory.AddItem(equipmentMaterials[i], quantity);
-        }
-    }
     private void OnDestroy()
     {
         continueButton.onClick.RemoveListener(ClickContinueButton);
@@ -129,31 +106,67 @@ public class WinPanel : UIElement
 
     private void SetLevelText()
     {
-        levelContainer.SetActive(true);
+        //levelContainer.SetActive(true);
 
+        //int levelCur = DataManager.Instance.currency.playerLevel;
+
+
+        //levelText.text = $"{levelCur}";
+        //int expCur = DataManager.Instance.currency.expCurrent;
+        //int expNeed;
+        //if (levelCur < GameDatabase.Instance.upgradeLevelConfig.listLevelUpgrade.Count)
+        //{
+        //    expNeed = GameDatabase.Instance.upgradeLevelConfig.listLevelUpgrade[levelCur].expNeed;
+        //}
+        //else
+        //{
+        //    expNeed = 5000;
+        //}
+        //fillImageLevel.fillAmount = expCur * 1f / expNeed;
+        //expCur += GetExpRewardWin();
+        //fillImageLevel.DOFillAmount(expCur * 1f / expNeed, 2f).SetEase(Ease.Linear).OnComplete(() =>
+        //{
+        //    DataManager.Instance.currency.expCurrent = expCur;
+        //    DataManager.Instance.SaveData();
+        //    //continueButton.gameObject.SetActive(true);
+        //    gContinue.SetActive(true);
+        //});
+
+
+        levelContainer.SetActive(true);
         int levelCur = DataManager.Instance.currency.playerLevel;
 
-
         levelText.text = $"{levelCur}";
-        int expCur = DataManager.Instance.currency.expCurrent;
-        int expNeed;
-        if (levelCur < GameDatabase.Instance.upgradeLevelConfig.listLevelUpgrade.Count)
+        int expNextLevel = GameDatabase.Instance.upgradeLevelConfig.GetRequireExpNextLevel(levelCur);
+        int expPrevLevel = GameDatabase.Instance.upgradeLevelConfig.GetRequireExpPreLevel(levelCur);
+        fillImageLevel.fillAmount = (expCur - expPrevLevel) * 1f / (expNextLevel - expPrevLevel);
+        int rewardExp = GetExpRewardWin();
+        expCur += rewardExp;
+
+        if (expCur < expNextLevel)
         {
-            expNeed = GameDatabase.Instance.upgradeLevelConfig.listLevelUpgrade[levelCur].expNeed;
+            fillImageLevel.DOFillAmount((expCur - expPrevLevel) * 1f / (expNextLevel - expPrevLevel), 2f).SetEase(Ease.Linear).OnComplete(() =>
+            {
+                StartCoroutine(IEShowReward());
+            });
         }
         else
         {
-            expNeed = 5000;
-        }
-        fillImageLevel.fillAmount = expCur * 1f / expNeed;
-        expCur += GetExpRewardWin();
-        fillImageLevel.DOFillAmount(expCur * 1f / expNeed, 2f).SetEase(Ease.Linear).OnComplete(() =>
-        {
-            DataManager.Instance.currency.expCurrent = expCur;
+            expPrevLevel = expNextLevel;
+            expNextLevel = GameDatabase.Instance.upgradeLevelConfig.GetRequireExpNextLevel(levelCur);
+            levelCur++;
+            DataManager.Instance.currency.playerLevel++;
             DataManager.Instance.SaveData();
-            //continueButton.gameObject.SetActive(true);
-            gContinue.SetActive(true);
-        });
+            fillImageLevel.DOFillAmount(1f, 1f).SetEase(Ease.Linear).OnComplete(() =>
+            {
+                levelText.text = $"{levelCur}";
+                fillImageLevel.fillAmount = 0f;
+                fillImageLevel.DOFillAmount((expCur - expPrevLevel) * 1.0f / (expNextLevel - expPrevLevel), 1f).SetEase(Ease.Linear).OnComplete(() =>
+                {
+                    StartCoroutine(IEShowReward());
+                });
+            });
+        }
     }
 
     public int GetGoldRewardWin()
@@ -210,12 +223,84 @@ public class WinPanel : UIElement
         chapterText.text = $"Chapter {GameManager.Instance.mapPlay}";
     }
 
-    public void AddSlotInventory()
+    private void SetReward()
     {
-        //if(Get)
-    }    
+        ItemInventoryReward expReward = new ItemInventoryReward()
+        {
+            item = expItem,
+            amount = GetExpRewardWin(),
+        };
+        reward.Add(expReward);
+
+        ItemInventoryReward goldReward = new ItemInventoryReward()
+        {
+            item = goldItem,
+            amount = GetGoldRewardWin(),
+        };
+        reward.Add(goldReward);
+
+        List<int> mats = GetFragmentRewardWin();
+        for (int i = 0; i < equipmentMaterials.Length; i++)
+        {
+            if (mats[i] > 0)
+            {
+                ItemInventoryReward fragmentReward = new ItemInventoryReward()
+                {
+                    item = equipmentMaterials[i],
+                    amount = mats[i],
+                };
+                reward.Add(fragmentReward);
+            }
+        }
+
+        foreach(var rw in Manager.Instance.rewardDrop)
+        {
+            reward.Add(rw);
+        }
+    }
+
+    private void ClaimReward()
+    {
+        for (int i = 0; i < reward.Count; i++)
+        {
+            reward[i].Claim();
+        }
+    }
     private void ShowReward()
     {
-        
-    }    
+        for (int i = 0; i < reward.Count; i++)
+        {
+            var obj = Instantiate(visualItemPrefab, content);
+            obj.SetActive(true);
+            VisualItem visualItem = obj.GetComponent<VisualItem>();
+            visualItems.Add(visualItem);
+            if (reward[i] is ItemInventoryReward _reward)
+            {
+                visualItem.ShowAmountText(true, _reward.amount);
+                Sprite icon = _reward.item.GetIcon(0);
+                if (icon != null)
+                {
+                    visualItem.SetIconItem(icon);
+                }
+                Sprite bgIcon = _reward.item.GetIcon(1);
+                if (bgIcon != null)
+                {
+                    visualItem.SetBgItem(bgIcon);
+                }
+            }
+        }
+    }
+
+    private IEnumerator IEShowReward()
+    {
+        lootObject.SetActive(true);
+        yield return new WaitForSeconds(0.25f);
+
+        for (int i = 0; i < visualItems.Count; i++)
+        {
+            visualItems[i].show();
+            yield return new WaitForSeconds(0.25f);
+        }
+        gContinue.SetActive(true);
+    }
 }

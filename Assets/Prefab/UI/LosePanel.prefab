@@ -681,8 +681,7 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 8501063268789745480}
+  m_Children: []
   m_Father: {fileID: 7908150688701244465}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1190,13 +1189,14 @@ GameObject:
   - component: {fileID: 7856309223326485317}
   - component: {fileID: 7856309223326485315}
   - component: {fileID: 7856309223326485314}
+  - component: {fileID: 2887267938164130005}
   m_Layer: 5
   m_Name: LootImage
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &7856309223326485317
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1256,6 +1256,94 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &2887267938164130005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7856309223326485316}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0fdc95d9dfe9cf54398eecb6868b0335, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _updateMode: 0
+  _id: 
+  _foldoutControl: 1
+  _foldoutEvents: 0
+  _duration: 0.35
+  timeMode: 1
+  wrapMode: 0
+  arrivedAction: 3
+  sampleOnAwake: 0
+  runOnEnable: 1
+  _onForwardArrived:
+    m_PersistentCalls:
+      m_Calls: []
+  _onBackArrived:
+    m_PersistentCalls:
+      m_Calls: []
+  _animations:
+  - rid: 5483703239205192036
+  references:
+    version: 2
+    RefIds:
+    - rid: 5483703239205192036
+      type: {class: TweenTransformScale, ns: UnityExtensions.Tween, asm: Assembly-CSharp}
+      data:
+        enabled: 1
+        _minNormalizedTime: 0
+        _maxNormalizedTime: 1
+        _holdBeforeStart: 1
+        _holdAfterEnd: 1
+        _interpolator:
+          type: -1
+          strength: 0.5
+          customCurve:
+            serializedVersion: 2
+            m_Curve:
+            - serializedVersion: 3
+              time: 0
+              value: 0
+              inSlope: 2
+              outSlope: 2
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            - serializedVersion: 3
+              time: 0.73720044
+              value: 1.1077694
+              inSlope: 0.5255995
+              outSlope: 0.5255995
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0.33333334
+              outWeight: 0.33333334
+            - serializedVersion: 3
+              time: 1
+              value: 1
+              inSlope: 0
+              outSlope: 0
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+        _foldout: 1
+        _comment: 
+        runtimeFrom: 0
+        from: {x: 0, y: 0, z: 1}
+        to: {x: 1, y: 1, z: 1}
+        relative: 0
+        target: {fileID: 7856309223326485317}
+        toggle:
+          x: 1
+          y: 1
+          z: 0
 --- !u!1 &7856309223359427589
 GameObject:
   m_ObjectHideFlags: 0
@@ -1304,6 +1392,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7856309223391677174}
+  - component: {fileID: 8627968662326249328}
+  - component: {fileID: 140714109541869021}
   m_Layer: 5
   m_Name: LevelContainer
   m_TagString: Untagged
@@ -1333,6 +1423,103 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: -157}
   m_SizeDelta: {x: 576, y: 108}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &8627968662326249328
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7856309223391677129}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0fdc95d9dfe9cf54398eecb6868b0335, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _updateMode: 0
+  _id: 
+  _foldoutControl: 1
+  _foldoutEvents: 0
+  _duration: 0.2
+  timeMode: 1
+  wrapMode: 0
+  arrivedAction: 3
+  sampleOnAwake: 0
+  runOnEnable: 1
+  _onForwardArrived:
+    m_PersistentCalls:
+      m_Calls: []
+  _onBackArrived:
+    m_PersistentCalls:
+      m_Calls: []
+  _animations:
+  - rid: 5483703239205191956
+  - rid: 5483703239205191957
+  references:
+    version: 2
+    RefIds:
+    - rid: 5483703239205191956
+      type: {class: TweenRectTransformAnchoredPosition, ns: UnityExtensions.Tween, asm: Assembly-CSharp}
+      data:
+        enabled: 1
+        _minNormalizedTime: 0
+        _maxNormalizedTime: 1
+        _holdBeforeStart: 1
+        _holdAfterEnd: 1
+        _interpolator:
+          type: 2
+          strength: 0.5
+          customCurve:
+            serializedVersion: 2
+            m_Curve: []
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+        _foldout: 1
+        _comment: 
+        runtimeFrom: 0
+        from: {x: 0, y: -550}
+        to: {x: 0, y: -157}
+        relative: 0
+        target: {fileID: 7856309223391677174}
+        toggle:
+          x: 0
+          y: 1
+    - rid: 5483703239205191957
+      type: {class: TweenCanvasGroupAlpha, ns: UnityExtensions.Tween, asm: Assembly-CSharp}
+      data:
+        enabled: 1
+        _minNormalizedTime: 0
+        _maxNormalizedTime: 1
+        _holdBeforeStart: 1
+        _holdAfterEnd: 1
+        _interpolator:
+          type: 0
+          strength: 0
+          customCurve:
+            serializedVersion: 2
+            m_Curve: []
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+        _foldout: 1
+        _comment: 
+        runtimeFrom: 0
+        from: 0
+        to: 1
+        relative: 0
+        target: {fileID: 140714109541869021}
+--- !u!225 &140714109541869021
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7856309223391677129}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &7856309223457409109
 GameObject:
   m_ObjectHideFlags: 0
@@ -1612,29 +1799,17 @@ MonoBehaviour:
   levelText: {fileID: 7856309223950831236}
   fillImageLevel: {fileID: 7856309224066847086}
   levelContainer: {fileID: 7856309223391677129}
+  lootObject: {fileID: 7856309223326485316}
   playerDataVariable: {fileID: 11400000, guid: a982298f18ce90142be6b1f3fcd8aafc, type: 2}
   rewardConfigMap: {fileID: 11400000, guid: dd963434f7c8b0747970a881b4705a36, type: 2}
   appear: Appear
   idle: Idle
-  rewardDrop:
-  - rid: 5483703218880119288
+  reward: []
   visualItemPrefab: {fileID: 4998321676767561182, guid: 1361577570d9ffb429af80cfc48293b8, type: 3}
   content: {fileID: 7663301572834347163}
   references:
     version: 2
-    RefIds:
-    - rid: -2
-      type: {class: , ns: , asm: }
-    - rid: 5483703218880119288
-      type: {class: ItemInventoryReward, ns: SpaceShip.Core, asm: Assembly-CSharp}
-      data:
-        advancedOptions: 0
-        item: {fileID: 11400000, guid: a25e1b1d473007144a2b2f1b04f03a17, type: 2}
-        amount: 2
-        extendData:
-          rid: -2
-        modifyReward:
-          rid: -2
+    RefIds: []
 --- !u!225 &4760286522135800371
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -2610,109 +2785,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 27aed1aafb2d1064ebc7d29ee2b2a133, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!1001 &2893015570614503756
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    m_TransformParent: {fileID: 7663301572834347163}
-    m_Modifications:
-    - target: {fileID: 4998321676767561182, guid: 1361577570d9ffb429af80cfc48293b8, type: 3}
-      propertyPath: m_Name
-      value: VisualItem
-      objectReference: {fileID: 0}
-    - target: {fileID: 4998321676767561182, guid: 1361577570d9ffb429af80cfc48293b8, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6764360830012341764, guid: 1361577570d9ffb429af80cfc48293b8, type: 3}
-      propertyPath: m_Pivot.x
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 6764360830012341764, guid: 1361577570d9ffb429af80cfc48293b8, type: 3}
-      propertyPath: m_Pivot.y
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 6764360830012341764, guid: 1361577570d9ffb429af80cfc48293b8, type: 3}
-      propertyPath: m_RootOrder
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6764360830012341764, guid: 1361577570d9ffb429af80cfc48293b8, type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6764360830012341764, guid: 1361577570d9ffb429af80cfc48293b8, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6764360830012341764, guid: 1361577570d9ffb429af80cfc48293b8, type: 3}
-      propertyPath: m_AnchorMin.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6764360830012341764, guid: 1361577570d9ffb429af80cfc48293b8, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6764360830012341764, guid: 1361577570d9ffb429af80cfc48293b8, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 176
-      objectReference: {fileID: 0}
-    - target: {fileID: 6764360830012341764, guid: 1361577570d9ffb429af80cfc48293b8, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 183
-      objectReference: {fileID: 0}
-    - target: {fileID: 6764360830012341764, guid: 1361577570d9ffb429af80cfc48293b8, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6764360830012341764, guid: 1361577570d9ffb429af80cfc48293b8, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6764360830012341764, guid: 1361577570d9ffb429af80cfc48293b8, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6764360830012341764, guid: 1361577570d9ffb429af80cfc48293b8, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6764360830012341764, guid: 1361577570d9ffb429af80cfc48293b8, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6764360830012341764, guid: 1361577570d9ffb429af80cfc48293b8, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6764360830012341764, guid: 1361577570d9ffb429af80cfc48293b8, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6764360830012341764, guid: 1361577570d9ffb429af80cfc48293b8, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 178
-      objectReference: {fileID: 0}
-    - target: {fileID: 6764360830012341764, guid: 1361577570d9ffb429af80cfc48293b8, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: -141.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 6764360830012341764, guid: 1361577570d9ffb429af80cfc48293b8, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6764360830012341764, guid: 1361577570d9ffb429af80cfc48293b8, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6764360830012341764, guid: 1361577570d9ffb429af80cfc48293b8, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 1361577570d9ffb429af80cfc48293b8, type: 3}
---- !u!224 &8501063268789745480 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 6764360830012341764, guid: 1361577570d9ffb429af80cfc48293b8, type: 3}
-  m_PrefabInstance: {fileID: 2893015570614503756}
-  m_PrefabAsset: {fileID: 0}
