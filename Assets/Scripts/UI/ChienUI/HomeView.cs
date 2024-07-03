@@ -57,7 +57,7 @@ public class HomeView : MonoBehaviour
     public PlaneDataVariable planeDataVariable;
 
     private Inventory inventory;
-    private BaseItem goldItem;
+    private BaseItem goldItem, expItem;
     private ScreenChangeButton shopScreenChange, inventoryScreenChange, battleScreenChange, specialModeScreenChange, talentTreeScreenChange, curScreenChangeButton;
 
     public int mapSelected { get; set; }//map hien tai ,se choi
@@ -495,7 +495,7 @@ public class HomeView : MonoBehaviour
     }
     private String StringTimeNow()
     {
-        DateTime timeNow = GetTimeNow();
+        DateTime timeNow = WorldTimeAPI.Instance.GetTimeNow();
         return StringDateTime(timeNow);
     }
     private DateTime GetLastTimeIncreaseEnergy()
@@ -507,7 +507,7 @@ public class HomeView : MonoBehaviour
     private void SetEnergyStart()
     {
         lastTimeIncreaseEnergy = GetLastTimeIncreaseEnergy();
-        DateTime timeNow = GetTimeNow();
+        DateTime timeNow = WorldTimeAPI.Instance.GetTimeNow();
         TimeSpan durationTime = timeNow - lastTimeIncreaseEnergy;
         if (new DateTime(timeNow.Year, timeNow.Month, timeNow.Day, 0, 0, 0) > lastTimeIncreaseEnergy)
         {
@@ -555,15 +555,6 @@ public class HomeView : MonoBehaviour
         DataManager.Instance.SaveData();
     }
 
-    private DateTime GetTimeNow()
-    {
-        DateTime now = DateTime.Now;
-        if (WorldTimeAPI.Instance.IsTimeLodaed)
-        {
-            now = WorldTimeAPI.Instance.GetCurrentDateTime();
-        }
-        return new DateTime(now.Year, now.Month, now.Day, now.Hour, now.Minute, now.Second);
-    }
     #endregion
     private void OnClickSetting()
     {

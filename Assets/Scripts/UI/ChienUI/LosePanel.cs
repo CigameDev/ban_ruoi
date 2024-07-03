@@ -20,6 +20,7 @@ using JetBrains.Annotations;
 using System.Linq;
 using SpaceShip.SO_Data;
 using Sirenix.Serialization;
+using Sirenix.OdinInspector.Editor.Drawers;
 
 public class LosePanel : UIElement
 {
@@ -30,7 +31,8 @@ public class LosePanel : UIElement
     [SerializeField] TextMeshProUGUI levelText;
     [SerializeField] Image fillImageLevel;
     [SerializeField] GameObject levelContainer;
-    
+    [SerializeField] GameObject lootObject;
+
     [SerializeField] PlayerDataVariable playerDataVariable;
     [SerializeField] DataRewardConfigMap rewardConfigMap;
     [SpineAnimation] public string appear;
@@ -38,14 +40,14 @@ public class LosePanel : UIElement
     private SkeletonGraphic skeAnim;
     private Spine.AnimationState skeState;
     private SaveLevelData _saveData;
-
+    private int expCur;
     private BaseItem goldItem;
     private BaseItem expItem;
     private BaseItem[] equipmentMaterials;
     private Inventory inventory;
-    [SerializeReference]
-    public List<IReward> rewardDrop;
+    private List<VisualItem> visualItems = new List<VisualItem>();
 
+    [SerializeReference]
     private List<IReward> reward = new();
     [SerializeField] GameObject visualItemPrefab;
     [SerializeField] Transform content;
@@ -59,13 +61,15 @@ public class LosePanel : UIElement
         expItem = GameDatabase.Instance.expItem;
         equipmentMaterials = GameDatabase.Instance.equipmentMaterials;
         inventory = GameDatabase.instance.playerDataVariable.Value.inventory;
+        expCur = inventory.GetQuantity(expItem);
     }
     private void OnEnable()
     {
         GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.GameLose);
         SoundManager.FastPlaySound(AudioConstant.LOSE_SFX);
         _saveData = Manager.Instance.saveData;
-        MMEventManager.TriggerEvent(new ResultLoseEvent(){
+        MMEventManager.TriggerEvent(new ResultLoseEvent()
+        {
             stage = _saveData.mapId,
             wave = _saveData.waveId
         });
@@ -76,7 +80,7 @@ public class LosePanel : UIElement
         PlayAnimAppear();
         UIManager.Instance.SetPlayerControll(false);
 
-        if(Manager.Instance.saveData.canRevive == false)
+        if (Manager.Instance.saveData.canRevive == false)
         {
             Manager.Instance.saveData.canRevive = true;
         }
@@ -84,13 +88,10 @@ public class LosePanel : UIElement
     private void Start()
     {
         continueButton.onClick.AddListener(ClickContinueButton);
-        //ClaimGoldReward();
-        //ClaimExpReward();
-        //ClaimEquimatReward();
         SetReward();
         ClaimReward();
         ShowReward();
-        
+
         GameDatabase.Instance.playerDataVariable.Raise();
     }
     private void OnDestroy()
@@ -103,80 +104,67 @@ public class LosePanel : UIElement
         Time.timeScale = 1f;
         SceneManager.LoadScene(GameConst.HOMESCENE);
     }
-    private void ClaimGoldReward()
-    {
-        int amountGoldLose = GetGoldRewardLose();//gold nhan theo cac wave
-        int amountGoldDrop = (int)Manager.Instance.saveData.pickedGold;//gold drop bi roi trong gameplay
-        inventory.AddItem(goldItem, amountGoldLose +amountGoldDrop);
-    }
-
-    private void ClaimExpReward()
-    {
-        int quantity = GetExpRewardLose();
-        inventory.AddItem(expItem, quantity);
-    }
-
-    private void ClaimEquimatReward()
-    {
-        List<int> mats = GetFragmentRewardLose();
-        for (int i = 0; i < equipmentMaterials.Length; i++)
-        {
-            int quantity = mats[i];
-            inventory.AddItem(equipmentMaterials[i], quantity);
-        }
-    }
-
     private void SetLevelText()
     {
         levelContainer.SetActive(true);
         int levelCur = DataManager.Instance.currency.playerLevel;
 
         levelText.text = $"{levelCur}";
-        int expCur = DataManager.Instance.currency.expCurrent;
-        int expNeed;
-        if (levelCur < GameDatabase.Instance.upgradeLevelConfig.listLevelUpgrade.Count)
+        int expNextLevel = GameDatabase.Instance.upgradeLevelConfig.GetRequireExpNextLevel(levelCur);
+        int expPrevLevel = GameDatabase.Instance.upgradeLevelConfig.GetRequireExpPreLevel(levelCur);
+        fillImageLevel.fillAmount = (expCur - expPrevLevel) * 1f / (expNextLevel - expPrevLevel);
+        int rewardExp = GetExpRewardLose();
+        expCur += rewardExp;
+        Debug.Log("Expcur = " + expCur);
+
+        if (expCur < expNextLevel)
         {
-            expNeed = GameDatabase.Instance.upgradeLevelConfig.listLevelUpgrade[levelCur].expNeed;
+            fillImageLevel.DOFillAmount((expCur - expPrevLevel) * 1f / (expNextLevel - expPrevLevel), 2f).SetEase(Ease.Linear).OnComplete(() =>
+            {
+                StartCoroutine(IEShowReward());
+            });
         }
         else
         {
-            expNeed = 5000;
-        }
-        fillImageLevel.fillAmount = expCur * 1f / expNeed;
-        expCur += GetExpRewardLose();
-        fillImageLevel.DOFillAmount(expCur*1f/expNeed, 2f).SetEase(Ease.Linear).OnComplete(() =>
-        {
-            DataManager.Instance.currency.expCurrent = expCur;
+            expPrevLevel = expNextLevel;
+            expNextLevel = GameDatabase.Instance.upgradeLevelConfig.GetRequireExpNextLevel(levelCur);
+            levelCur++;
+            DataManager.Instance.currency.playerLevel++;
             DataManager.Instance.SaveData();
-            //continueButton.gameObject.SetActive(true);
-            gContinue.SetActive(true);
-        });
-
+            fillImageLevel.DOFillAmount(1f, 1f).SetEase(Ease.Linear).OnComplete(() =>
+            {
+                levelText.text = $"{levelCur}";
+                fillImageLevel.fillAmount = 0f;
+                fillImageLevel.DOFillAmount((expCur - expPrevLevel) * 1.0f / (expNextLevel - expPrevLevel), 1f).SetEase(Ease.Linear).OnComplete(() =>
+                {
+                    StartCoroutine(IEShowReward());
+                });
+            });
+        }
     }
-
     public int GetGoldRewardLose()
     {
-        int result =0;
+        int result = 0;
         int indexMap = GameManager.Instance.mapPlay - 1;
-        for (int i =0;i < Manager.Instance.saveData.waveId;i++)
+        for (int i = 0; i < Manager.Instance.saveData.waveId; i++)
         {
             result += rewardConfigMap.RandomGoldPerWave(indexMap, false);
-        }    
+        }
 
         result += (int)Manager.Instance.saveData.pickedGold;
         return result;
-    }    
-   
+    }
 
-    public List<int>GetFragmentRewardLose()
+
+    public List<int> GetFragmentRewardLose()
     {
         int indexMap = GameManager.Instance.mapPlay - 1;
         int countMat = equipmentMaterials.Length;
-        List<int>result = Enumerable.Repeat(0,countMat).ToList();
-        for(int i =0;i < Manager.Instance.saveData.waveId;i++)
+        List<int> result = Enumerable.Repeat(0, countMat).ToList();
+        for (int i = 0; i < Manager.Instance.saveData.waveId; i++)
         {
             int r = UnityEngine.Random.Range(0, countMat);
-            result[r]+= rewardConfigMap.RandomFragmentPerWave(indexMap, false);
+            result[r] += rewardConfigMap.RandomFragmentPerWave(indexMap, false);
         }
         return result;
     }
@@ -193,13 +181,11 @@ public class LosePanel : UIElement
 
     private void SetWavetext()
     {
-        //waveText.text = $"Wave\n{Manager.Instance.saveData.waveId}";
         waveText.text = $"{Manager.Instance.saveData.waveId}";
-    }    
+    }
 
     private void SetChapterText()
     {
-        //chapterText.text = $"CHAPTER {DataPlayer.alldata.mapCurrent}";
         chapterText.text = $"CHAPTER {GameManager.Instance.mapPlay}";
     }
 
@@ -239,7 +225,7 @@ public class LosePanel : UIElement
         List<int> mats = GetFragmentRewardLose();
         for (int i = 0; i < equipmentMaterials.Length; i++)
         {
-            if (mats[i]>0)
+            if (mats[i] > 0)
             {
                 ItemInventoryReward fragmentReward = new ItemInventoryReward()
                 {
@@ -247,44 +233,58 @@ public class LosePanel : UIElement
                     amount = mats[i],
                 };
                 reward.Add(fragmentReward);
-            }    
+            }
         }
 
-        for(int i =0;i < rewardDrop.Count;i++)
+        foreach (var rw in Manager.Instance.rewardDrop)
         {
-            reward.Add(rewardDrop[i]);
+            reward.Add(rw);
         }
-    }    
+    }
 
     private void ClaimReward()
     {
-        for(int i=0;i < reward.Count;i++)
+        for (int i = 0; i < reward.Count; i++)
         {
             reward[i].Claim();
         }
-    }    
+    }
     private void ShowReward()
     {
-        for(int i =0;i< reward.Count; i++)
+        for (int i = 0; i < reward.Count; i++)
         {
             var obj = Instantiate(visualItemPrefab, content);
             obj.SetActive(true);
             VisualItem visualItem = obj.GetComponent<VisualItem>();
+            visualItems.Add(visualItem);
             if (reward[i] is ItemInventoryReward _reward)
             {
                 visualItem.ShowAmountText(true, _reward.amount);
                 Sprite icon = _reward.item.GetIcon(0);
-                if(icon != null )
+                if (icon != null)
                 {
                     visualItem.SetIconItem(icon);
                 }
                 Sprite bgIcon = _reward.item.GetIcon(1);
-                if(bgIcon != null )
+                if (bgIcon != null)
                 {
                     visualItem.SetBgItem(bgIcon);
                 }
-            }    
+            }
         }
-    }    
+    }
+
+    private IEnumerator IEShowReward()
+    {
+        lootObject.SetActive(true);
+        yield return new WaitForSeconds(0.25f);
+
+        for (int i = 0; i < visualItems.Count; i++)
+        {
+            visualItems[i].show();
+            yield return new WaitForSeconds(0.25f);
+        }
+        gContinue.SetActive(true);
+    }
 
 }

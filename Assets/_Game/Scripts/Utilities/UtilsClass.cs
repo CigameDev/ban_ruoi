@@ -10,10 +10,10 @@ namespace SpaceShip.Utilities
 	    public static  DateTime GetTimeNow()
 		{
             DateTime now = DateTime.Now;
-            if (WorldTimeAPI.Instance.IsTimeLodaed)
-            {
-                now = WorldTimeAPI.Instance.GetCurrentDateTime();
-            }
+            //if (WorldTimeAPI.Instance.IsTimeLodaed)
+            //{
+            //    now = WorldTimeAPI.Instance.GetCurrentDateTime();
+            //}
             return new DateTime(now.Year, now.Month, now.Day, now.Hour, now.Minute, now.Second);
         }
 

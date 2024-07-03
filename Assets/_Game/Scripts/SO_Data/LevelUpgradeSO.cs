@@ -10,6 +10,40 @@ namespace SpaceShip.SO_Data
 	public class LevelUpgradeSO : ScriptableObject
 	{
 		public List<LevelUpgradeConfig> listLevelUpgrade;
+
+		public int GetRequireExpNextLevel(int level)
+		{
+			int result =0;
+			for(int i = 0; i < level; i++)
+			{
+				if(level <  listLevelUpgrade.Count)
+				{
+					result += listLevelUpgrade[i].expNeed;
+				}	
+				else
+				{
+					result += 5000;
+				}	
+			}	
+			return result;
+		}	
+
+		public int GetRequireExpPreLevel(int level)
+		{
+            int result = 0;
+            for (int i = 0; i < level -1; i++)
+            {
+                if (level < listLevelUpgrade.Count)
+                {
+                    result += listLevelUpgrade[i].expNeed;
+                }
+                else
+                {
+                    result += 5000;
+                }
+            }
+            return result;
+        }	
 	}
 
 	[System.Serializable]

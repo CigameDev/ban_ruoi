@@ -21,6 +21,7 @@ namespace SpaceShip.Core
         public bool centerPlayer = false;
         [Header("If Vector zero inherit shot rotation")]
         public Vector3 bulletRotation = Vector2.up;
+        public bool exactTarget;
 
         protected override void Awake()
         {
@@ -90,12 +91,15 @@ namespace SpaceShip.Core
                         ? (Vector2)_TargetTransform.transform.position
                         : (new Vector2(-dimWidthHalf, -dimHeightHalf) + new Vector2(normalizePos.x * 2 * dimWidthHalf,
                             normalizePos.y * 2 * dimHeightHalf));
-
+                    
                     spawnPoint = spawnPoint + new Vector2(
                         Random.Range(-ratioSceneWidthSize * dimWidthHalf,ratioSceneWidthSize * dimWidthHalf),
                         Random.Range(-ratioSceneHeightSize * dimHeightHalf,ratioSceneHeightSize * dimHeightHalf)
                         );
-
+                    if(i == 0 && exactTarget)
+                    {
+                        spawnPoint = (Vector2)_TargetTransform.transform.position;
+                    }
                     var rotation = bulletRotation;
                     if (rotation == Vector3.zero)
                     {

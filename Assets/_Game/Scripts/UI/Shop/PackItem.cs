@@ -20,6 +20,7 @@ namespace SpaceShip.UI
         [SerializeField] Button purchaseBtn2;
         [SerializeField] bool isMultiRequirement;
         private IRequirement requirement;
+        private IRequirement requirement2;
         private Pack pack;
         private IReward reward;
 
@@ -29,16 +30,28 @@ namespace SpaceShip.UI
         }
         private void Start()
         {
-           
 
-            if(isMultiRequirement)
+            if(!isMultiRequirement)
+            {
+                
+            }    
+            else
+            {
+                
+            }
+            if(requirement is AlterRequirement alter)
+            {
+
+            }   
+            else if(requirement is RequirementOptions requirementOptions)
             {
 
             }    
             else
             {
-                purchaseBtn.onClick.AddListener(OnClickPurchaseBtn);
-            }
+                requirement = pack.requirement;
+            }    
+
         }
 
         private void OnClickPurchaseBtn()

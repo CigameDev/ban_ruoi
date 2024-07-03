@@ -50,6 +50,14 @@ MonoBehaviour:
   findTargetShot:
     rid: -2
   statSpeedDepend: 35
+  statAffectAtEnd: 0
+  OnStartShotShooter:
+    m_PersistentCalls:
+      m_Calls: []
+  OnStartShotSession:
+    m_PersistentCalls:
+      m_Calls: []
+  expectCooldown: 0
   _AxisMove: 0
   _StartOnAwake: 0
   _StartOnAwakeDelay: 0
@@ -60,10 +68,9 @@ MonoBehaviour:
     _AfterDelay: 0.1
     isEnable: 1
     contributeTimeShot: 0
-    contributeTimeTotal: 0
   weight: 0
-  phase: 0
-  atkParternId: 2
+  phase: 1
+  atkParternId: 3
   bossAtkPartern:
     id: 0
     parternName: 
@@ -226,8 +233,9 @@ MonoBehaviour:
     rid: -2
   _BulletPrefab: {fileID: 1790484075533382524, guid: 9ff554311173fec4bab5bdf63ff3e15f, type: 3}
   _repeat: 0
-  _BulletNum: 1
+  _BulletNum: 5
   _BulletSpeed: 2
+  bulletSpeedDependStat: 1
   _AccelerationSpeed: 0
   _AccelerationTurn: 0
   _UsePauseAndResume: 0
@@ -282,9 +290,10 @@ MonoBehaviour:
   _TargetTransform: {fileID: 0}
   ratioSceneWidthSize: 1
   ratioSceneHeightSize: 0.7
-  normalizePos: {x: 0.5, y: 0.35}
-  centerPlayer: 0
+  normalizePos: {x: 1, y: 0.65}
+  centerPlayer: 1
   bulletRotation: {x: 0, y: 0, z: 0}
+  exactTarget: 1
   references:
     version: 2
     RefIds:
