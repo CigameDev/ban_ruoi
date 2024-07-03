@@ -278,8 +278,8 @@ public class HomeView : MonoBehaviour
 
     private void ClickInventoryBtn()
     {
-        ShowComingSoon();
-        return;
+        // ShowComingSoon();
+        // return;
 
         if (curScreenChangeButton == inventoryScreenChange) return;
 

@@ -4,9 +4,9 @@ using System.Linq;
 using System.Threading.Tasks;
 using BehaviorDesigner.Runtime;
 using CogentWhir.Participle.Utilities;
-using DG.Tweening;
 using EazyEngine.UI;
 using MoreMountains.Tools;
+using PrimeTween;
 using ScriptableObjectArchitecture;
 using Sirenix.OdinInspector;
 using SpaceShip.Core;
@@ -37,7 +37,7 @@ namespace SpaceShip.UI
                 : categoryPanel.GetItemsActive()[tabIndex].Data;
             var slots = GameDatabase.Instance.playerDataVariable.Value.inventory.slots.FindAll(x =>
                 (categoryInfo.IsAll || x.category.ToString() == categoryInfo.categoryItem.ID) &&
-                x.dataExtend is { IsEquip: false } &&
+                // x.dataExtend is { IsEquip: false } &&
                 x.GetItem() != null && x.GetItem() is CharacterEquipmentItem equipt &&
                     Array.Find(displayCategory, y => y.categoryItem.ID == equipt.characterEquipmentSlot.ID) != null
                 );
@@ -233,7 +233,7 @@ namespace SpaceShip.UI
 
         private void LateUpdate()
         {
-            /*if (enableState)
+            if (enableState)
             {
                 enableState = false;
             }
@@ -284,7 +284,7 @@ namespace SpaceShip.UI
 
             if (observeStat.Count > 0)
             {
-                List<StatModifyInfo> modify = new List<StatModifyInfo>();
+                /*List<StatModifyInfo> modify = new List<StatModifyInfo>();
                 int loop = 0;
                 while (observeStat.Count > 0 && loop < 1000)
                 {
@@ -313,8 +313,8 @@ namespace SpaceShip.UI
 
                 var boxModifyStatUI = Instantiate(boxModifyPrefab, FindObjectOfType<ItemDetailMainPanel>().transform);
                 boxModifyStatUI.DataSource = modify;
-                observeStat.Clear();
-            }*/
+                observeStat.Clear();*/
+            }
         }
 
 

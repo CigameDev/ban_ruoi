@@ -39,18 +39,19 @@ namespace SpaceShip.UI
         public MMF_Player equipPlayerFb;
         public MMF_Player unEquipPlayerFb;
         public MMF_Player switchEquipPlayerFb;
+        public EquipmentUIShow equipmentUIShow;
 
         protected string cacheLevelFormat;
 
         private void Awake()
         {
-            cacheLevelFormat = levelText.text;
+            // cacheLevelFormat = levelText.text;
         }
 
         public override void SetData(SlotInventory slot)
         {
             base.SetData(slot);
-            var categorySlot = (slot.GetItem() as CharacterEquipmentItem).category.ID.ToString();
+            var categorySlot = (slot.GetItem() as CharacterEquipmentItem).characterEquipmentSlot.ID.ToString();
 
             slotEmpty = EquipmentSlot.equipmentSlot.Find(x =>
                 x.SlotInventory == null && x.categoryItem.ID == categorySlot);
@@ -59,6 +60,16 @@ namespace SpaceShip.UI
                 slotEmpty = EquipmentSlot.equipmentSlot.Find(x => x.categoryItem.ID == categorySlot);
             }
 
+            var itemData = (slot.dataExtend as ItemInstance);
+            equipmentUIShow?.SetData(new EquipmentInfoUI()
+            {
+                equipmentItem = slot.GetItem() as CharacterEquipmentItem,
+                level = itemData?.Level ?? 0,
+                mode = EquipmentInfoShowMode.Inventory,
+                isEquip = itemData?.IsEquip ?? false,
+                rarity = itemData?.ItemRarity,
+                empty = slot.Empty,
+            });
 
             btnEquipment.interactable = slot.dataExtend.Level > 0;
             var textEquip = btnEquipment.GetComponentInChildren<TMP_Text>(true);
