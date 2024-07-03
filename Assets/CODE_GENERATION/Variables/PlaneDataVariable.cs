@@ -28,6 +28,7 @@ namespace ScriptableObjectArchitecture
                 var item = equip.GetItem() as CharacterEquipmentItem;
                 if (item == null) continue;
                 var itemInfo = equip.dataExtend as ItemInstance;
+                if(!itemInfo.isEquip) continue;
                 //tính chỉ số gốc theo item tier(A,SSS) và loại item
                 var baseStatData = dataBaseStats.Value.GetBaseStatMod(item);
                 if (baseStatData != null && baseStatData.statModifier != null)

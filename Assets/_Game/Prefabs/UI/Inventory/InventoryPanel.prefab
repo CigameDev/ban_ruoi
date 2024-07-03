@@ -208,6 +208,7 @@ GameObject:
   - component: {fileID: 3742937828945563663}
   - component: {fileID: 8756765000310262165}
   - component: {fileID: 6836055067521458779}
+  - component: {fileID: -2801207867514766890}
   m_Layer: 5
   m_Name: InventoryPanel
   m_TagString: Untagged
@@ -438,15 +439,35 @@ MonoBehaviour:
   maxColum: 5
   chooseCharacter: {fileID: 0}
   selectCharacter: {fileID: 0}
-  statAttack: {fileID: 0}
-  statArmor: {fileID: 0}
-  arrowAnimAttack: {fileID: 0}
-  arrowAnimArmor: {fileID: 0}
+  statAttack: {fileID: 8435653152890574961}
+  statArmor: {fileID: 4684326213980682463}
+  arrowAnimAttack: {fileID: 171197814908980922}
+  arrowAnimArmor: {fileID: 3923571540357361172}
   listEquipmentSlot: []
   onShowNotice: {fileID: 0}
+  boxModifyPrefab: {fileID: 0}
+  characterStatsSO: {fileID: 11400000, guid: a87c247d684b7f34ca2140922fa3eb05, type: 2}
+  planeDataVariable: {fileID: 11400000, guid: 812e4ee812b5114469c05bdc2a25ff9b, type: 2}
   references:
     version: 2
     RefIds: []
+--- !u!114 &-2801207867514766890
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4699835869672192059}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2f7ba05bad9c414f8526a0935b42cf9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  localizationParamsManager: {fileID: 0}
+  localize: {fileID: 0}
+  tf: {fileID: 0}
+  btn: {fileID: 0}
+  shopDataVariable: {fileID: 0}
 --- !u!1 &5225644789251283884
 GameObject:
   m_ObjectHideFlags: 0
@@ -2246,6 +2267,28 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d4335f2335592dc49861f6b3609978fa, type: 3}
+--- !u!114 &3923571540357361172 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8397153801332958731, guid: d4335f2335592dc49861f6b3609978fa, type: 3}
+  m_PrefabInstance: {fileID: 4826730028459919391}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 266537010df2f7d42a0c51583f328c0e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &4684326213980682463 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 286520344474218688, guid: d4335f2335592dc49861f6b3609978fa, type: 3}
+  m_PrefabInstance: {fileID: 4826730028459919391}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!224 &7978629165343652842 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 3189170410129306613, guid: d4335f2335592dc49861f6b3609978fa, type: 3}
@@ -2580,8 +2623,30 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d4335f2335592dc49861f6b3609978fa, type: 3}
+--- !u!114 &171197814908980922 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8397153801332958731, guid: d4335f2335592dc49861f6b3609978fa, type: 3}
+  m_PrefabInstance: {fileID: 8568266950197422257}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 266537010df2f7d42a0c51583f328c0e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!224 &6533224366124899140 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 3189170410129306613, guid: d4335f2335592dc49861f6b3609978fa, type: 3}
   m_PrefabInstance: {fileID: 8568266950197422257}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &8435653152890574961 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 286520344474218688, guid: d4335f2335592dc49861f6b3609978fa, type: 3}
+  m_PrefabInstance: {fileID: 8568266950197422257}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

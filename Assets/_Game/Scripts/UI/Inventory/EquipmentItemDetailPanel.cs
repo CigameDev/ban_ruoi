@@ -39,6 +39,8 @@ namespace SpaceShip.UI
         public MMF_Player equipPlayerFb;
         public MMF_Player unEquipPlayerFb;
         public MMF_Player switchEquipPlayerFb;
+        public CharacterEquipmentUpgradeCostConfigVariable upgradeCostConfigVariable;
+        public EquipmentUpgradeConfigVariable upgradeByRarityInfo;
 
         protected string cacheLevelFormat;
 
@@ -65,23 +67,30 @@ namespace SpaceShip.UI
             var textEquipTranslate = "Equip";
             var textUnEquipTranslate = "UnEquip";
             textEquip.text = ((ItemInstance)slot.dataExtend).isEquip ? textUnEquipTranslate : textEquipTranslate;
-            /*var currentRank = Mathf.Max(BaseItem.rank, slot.dataExtend.Rank);
-            var limitLevel = GameDatabase.Instance.limitUpgradeRankEquipment[currentRank];
-            var currentLevel = slot.dataExtend.Level;
+            
+            
+            
+            var limitLevel = GetLimitLevel();
+            var currentLevel = GetCurrentLevel();
+            var currentRank = (slot.dataExtend as ItemInstance).ItemRarity.itemRarityTier.level;
             var characterEquipmentItem = BaseItem as CharacterEquipmentItem;
             if (characterEquipmentItem != null)
             {
+                
+                foreach (var rank in rankGraphic)
+                {
+                    rank.setFrameIndex(currentRank - 1);
+                }
+                
                 var rankConfig = characterEquipmentItem.rankBoosterConfig.Find(x => x.rank == currentRank) ??
                                  characterEquipmentItem.rankBoosterConfig.Find(x => x.rank <= currentRank);
 
-                foreach (var rank in rankGraphic)
-                {
-                    rank.setFrameIndex(currentRank);
-                }
 
-                textRankItem.text = SurvivalUtility.GetString(currentRank);
-                textRankItem.color = SurvivalUtility.GetColor(currentRank);
-                var maxConfig = characterEquipmentItem.rankBoosterConfig.Find(x => x.rank == 4);
+                // textRankItem.text = SurvivalUtility.GetString(currentRank);
+                // textRankItem.color = SurvivalUtility.GetColor(currentRank);
+                
+                //todo: show stat modified
+                /*var maxConfig = characterEquipmentItem.rankBoosterConfig.Find(x => x.rank == 4);
                 var boosters = new List<BoosterConfig>();
                 for (int i = 1; i < characterEquipmentItem.rankBoosterConfig.Length; ++i)
                 {
@@ -96,10 +105,49 @@ namespace SpaceShip.UI
                 }
 
                 if (maxConfig != null)
-                    boxDisplayBooster.ShowData(boosters, slot);
+                    boxDisplayBooster.ShowData(boosters, slot);*/
 
+                int countPrice = 0;
+                foreach (var price in upgradeCostConfigVariable.GetListPrice(characterEquipmentItem,currentRank))
+                {
+                    countPrice++;
+                    price1.gameObject.SetActive(countPrice > 0);
+                    price2.gameObject.SetActive(countPrice > 1);
+                    var amount = price.amount;
+                    GameDatabase.Instance.playerDataVariable.Value.inventory.AddItem(price.item,
+                        (int)-amount);
+                    
+                    if (price1.gameObject.activeSelf)
+                    {
+                        var priceInfo1 = new PriceInfo()
+                        {
+                            item = price.item,
+                            quantity = amount,
+                        };
+                        /*var priceInfo1 = rankConfig.priceUpLevelProgress[0]
+                            .GetDisplayItemInfoAtLevel(slot.dataExtend.Level);*/
+                        priceInfo1.existItem =
+                            GameDatabase.Instance.playerDataVariable.Value.inventory.GetQuantity(price.item.ID,
+                                priceInfo1.item.category);
+                        price1.setData(priceInfo1);
+                    }
 
-                if (rankConfig != null)
+                    if (price2.gameObject.activeSelf)
+                    {
+                        var priceInfo2 = new PriceInfo()
+                        {
+                            item = price.item,
+                            quantity = amount,
+                        };
+                        /*var priceInfo1 = rankConfig.priceUpLevelProgress[0]
+                            .GetDisplayItemInfoAtLevel(slot.dataExtend.Level);*/
+                        priceInfo2.existItem =
+                            GameDatabase.Instance.playerDataVariable.Value.inventory.GetQuantity(price.item.ID,
+                                priceInfo2.item.category);
+                        price2.setData(priceInfo2);
+                    }
+                }
+                /*if (rankConfig != null)
                 {
                     mainStat.setData(new BoosterInfo()
                     {
@@ -110,29 +158,9 @@ namespace SpaceShip.UI
                     mainStat.GetComponentInChildren<TypewriterCore>().StartShowingText();
                     mainStat.GetComponentInChildren<TypewriterCore>().SkipTypewriter();
 
-                    price1.gameObject.SetActive(rankConfig.priceUpLevelProgress.Length > 0);
-                    price2.gameObject.SetActive(rankConfig.priceUpLevelProgress.Length > 1);
-                    if (price1.gameObject.activeSelf)
-                    {
-                        var priceInfo1 = rankConfig.priceUpLevelProgress[0]
-                            .GetDisplayItemInfoAtLevel(slot.dataExtend.Level);
-                        priceInfo1.existItem =
-                            GameDatabase.Instance.playerDataVariable.Value.inventory.GetQuantity(priceInfo1.item.ID,
-                                priceInfo1.item.categoryItem);
-                        price1.setData(priceInfo1);
-                    }
-
-                    if (price2.gameObject.activeSelf)
-                    {
-                        var priceInfo2 = rankConfig.priceUpLevelProgress[1]
-                            .GetDisplayItemInfoAtLevel(slot.dataExtend.Level);
-                        priceInfo2.existItem =
-                            GameDatabase.Instance.playerDataVariable.Value.inventory.GetQuantity(priceInfo2.item.ID,
-                                priceInfo2.item.categoryItem);
-                        price2.setData(priceInfo2);
-                    }
-                }
-            }*/
+                    
+                }*/
+            }
 
             if (!price1.gameObject.activeSelf)
             {
@@ -140,30 +168,49 @@ namespace SpaceShip.UI
                 return;
             }
 
-            /*btnUpgrade.interactable = price1.Data.existItem >= price1.Data.quantity &&
+            btnUpgrade.interactable = price1.Data.existItem >= price1.Data.quantity &&
                                       (!price2.gameObject.activeSelf ||
                                        price2.Data.existItem >= price2.Data.quantity) && currentLevel < limitLevel;
             limitLevelLayer.gameObject.SetActive(currentLevel >= limitLevel);
             levelText.text = string.Format(cacheLevelFormat, currentLevel, limitLevel);
-            fillLevel.fillAmount = (float)currentLevel / (float)limitLevel;
-            descriptionEquip.text = characterEquipmentItem.Description;*/
+            if (fillLevel != null)
+            {
+                fillLevel.fillAmount = (float)currentLevel / (float)limitLevel;
+            }
+            descriptionEquip.text = characterEquipmentItem.Description;
         }
 
+        private int GetCurrentLevel()
+        {
+            return Mathf.Min(GetLimitLevel(), MainSlot.dataExtend.Level);
+        }
+        
+        private int GetLimitLevel()
+        {
+            var itemInfo = (MainSlot.dataExtend as ItemInstance);
+            var dataStats = upgradeByRarityInfo.Value.FindStatsData(BaseItem as CharacterEquipmentItem
+                , itemInfo.ItemRarity);
+            return dataStats.maxLevel;
+        }
+        private bool IsMaxLevel()
+        {
+            return GetLimitLevel() <= MainSlot.dataExtend.Level;
+        }
         public void Upgrade()
         {
             var characterEquipmentItem = BaseItem as CharacterEquipmentItem;
-            /*var currentRank = Mathf.Max(BaseItem.rank, MainSlot.dataExtend.Rank);
             if (characterEquipmentItem != null)
             {
-                var rankConfig = characterEquipmentItem.rankBoosterConfig.Find(x => x.rank == currentRank) ??
-                                 characterEquipmentItem.rankBoosterConfig.Find(x => x.rank <= currentRank);
-                foreach (var price in rankConfig.priceUpLevelProgress)
+                var currentRank = GetCurrentLevel();
+                
+                
+                foreach (var price in upgradeCostConfigVariable.GetListPrice(characterEquipmentItem,currentRank))
                 {
-                    var amount = (int)price.value.GetValueLevel(MainSlot.dataExtend.Level);
+                    var amount = price.amount;
                     GameDatabase.Instance.playerDataVariable.Value.inventory.AddItem(price.item,
-                        -amount);
+                        (int)-amount);
                 }
-            }*/
+            }
 
             MainSlot.dataExtend.Level++;
             SetData(MainSlot);
