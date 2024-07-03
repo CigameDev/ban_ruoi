@@ -29,5 +29,41 @@ namespace ScriptableObjectArchitecture
                 { item = equipmentItem.characterEquipmentSlot.upgradeMaterial, amount = upgradeConfig.chipsetRequired });
             return lst;
         }
+
+        public int GetMaxLevelCanUpgrade(CharacterEquipmentItem characterEquipmentItem, int currentLevel, int maxLevel)
+        {
+            var currentCost = GetListPrice(characterEquipmentItem,currentLevel);
+            int goldBalance = GameDatabase.Instance.playerDataVariable.Value.Inventory.GetQuantity(currentCost[0].item);
+            int chipsetBalance = GameDatabase.Instance.playerDataVariable.Value.Inventory.GetQuantity(currentCost[1].item);
+            
+            
+            var lstCostItem = Value.lstCost.Where(x => x.level >= currentLevel).ToList();
+
+            int costGold = currentCost[0].amount;
+            int costChipset = currentCost[1].amount;
+            
+            
+
+            int levelUpgrade = currentLevel;
+            int costLevel = 0;
+            for (int i = currentLevel; i < maxLevel; i++)
+            {
+                if (lstCostItem.Count > costLevel)
+                {
+                    costGold = lstCostItem[costLevel].goldRequired;
+                    costChipset = lstCostItem[costLevel].chipsetRequired;
+                    costLevel++;
+                }
+                goldBalance -= costGold;
+                chipsetBalance -= costChipset;
+                levelUpgrade++;
+                if (goldBalance < 0 || chipsetBalance < 0 || levelUpgrade >= maxLevel)
+                {
+                    break;
+                }
+            }
+
+            return (levelUpgrade -1);
+        }
     }
 }

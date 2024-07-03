@@ -314,8 +314,8 @@ namespace SpaceShip.UI
 
                 var boxModifyStatUI = Instantiate(boxModifyPrefab, FindObjectOfType<ItemDetailMainPanel>().transform);
                 boxModifyStatUI.DataSource = modify;
-                observeStat.Clear();*/
-            }
+                observeStat.Clear();
+            }*/
         }
 
 

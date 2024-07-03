@@ -115,11 +115,13 @@ namespace SpaceShip.BG_Database
                 lstCost.Add(new CharacterEquipmentUpgradeCost()
                 {
                     level = x.Bgdb_level,
-                    goldRequired = x.Bgdb_goldCost,
-                    chipsetRequired = x.Bgdb_chipsetCost
+                    goldRequired = (int)x.Bgdb_goldCost,
+                    chipsetRequired = (int)x.Bgdb_chipsetCost
                 });
             });
             upgradeCostVariable.Value.lstCost = lstCost.OrderBy(x=>x.level).ToList();
+            EditorUtility.SetDirty(upgradeCostVariable);
+            AssetDatabase.SaveAssetIfDirty(upgradeCostVariable);
 
         }
         #endif

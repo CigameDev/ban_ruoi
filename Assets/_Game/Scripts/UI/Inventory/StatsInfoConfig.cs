@@ -4,20 +4,19 @@ using UnityEngine;
 
 namespace SpaceShip.UI
 {
-	
-	public class StatsInfoConfig : MonoBehaviour
+	[System.Serializable]
+	public class StatsInfoConfig
 	{
-	    // Start is called before the first frame update
-	    void Start()
-	    {
-	        
-	    }
-	
-	    // Update is called once per frame
-	    void Update()
-	    {
-	        
-	    }
+		public List<StatExtraInfo> statExtraInfos;
+	}
+
+	[System.Serializable]
+	public class StatExtraInfo
+	{
+		public Sprite icon;
+		public StatType statType;
+		public string statName;
+		public string statDescription;
 	}
 	
 }

@@ -55,8 +55,8 @@ namespace SpaceShip.Equipment
 	public class CharacterEquipmentUpgradeCost
 	{
 		public int level;
-		public long goldRequired;
-		public long chipsetRequired;
+		public int goldRequired;
+		public int chipsetRequired;
 		// public CharacterEquipmentSlot equipmentSlotType;
 		// public List<ItemAndQuantity> priceCost;
 	}
@@ -65,6 +65,6 @@ namespace SpaceShip.Equipment
 	public class ItemAndQuantity
 	{
 		public BaseItem item;
-		public long amount;
+		public int amount;
 	}
 }
