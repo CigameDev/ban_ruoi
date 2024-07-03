@@ -20,6 +20,27 @@ namespace ScriptableObjectArchitecture
         public EquipmentUpgradeConfigVariable dataStatsByRarity;
         public EquipmentBaseStatsConfigVariable dataBaseStats;
 
+        public StatModifier CalculateEquipmentStat(CharacterEquipmentItem item,ItemInstance itemInfo)
+        {
+            //tính chỉ số gốc theo item tier(A,SSS) và loại item
+            var baseStatData = dataBaseStats.Value.GetBaseStatMod(item);
+            if (baseStatData != null && baseStatData.statModifier != null)
+            {
+                var modBase = baseStatData.statModifier.Clone();
+                var dataStats = dataStatsByRarity.Value.FindStatsData(item
+                    , itemInfo.ItemRarity);
+                if (dataStats != null)
+                {
+                    modBase.Value = Mathf.CeilToInt(modBase.Value * dataStats.baseStatIncrease);
+                    var level = Mathf.Min(dataStats.maxLevel, itemInfo.levelItem);
+                    modBase.Value += Mathf.CeilToInt(((level - 1) * dataStats.levelIncrease) * modBase.Value);
+                }
+
+                return modBase;
+            }
+
+            return null;
+        }
         public void ApplyEquipmentEquip(PlaneData planeData)
         {
             //lấy tất cả item equip
@@ -28,7 +49,14 @@ namespace ScriptableObjectArchitecture
                 var item = equip.GetItem() as CharacterEquipmentItem;
                 if (item == null) continue;
                 var itemInfo = equip.dataExtend as ItemInstance;
-                //tính chỉ số gốc theo item tier(A,SSS) và loại item
+                if(!itemInfo.isEquip) continue;
+
+                var modStat = CalculateEquipmentStat(item,itemInfo);
+                if (modStat != null)
+                {
+                    planeData.statModifiers.Add(modStat);
+                }
+                /*//tính chỉ số gốc theo item tier(A,SSS) và loại item
                 var baseStatData = dataBaseStats.Value.GetBaseStatMod(item);
                 if (baseStatData != null && baseStatData.statModifier != null)
                 {
@@ -43,7 +71,7 @@ namespace ScriptableObjectArchitecture
                     }
 
                     planeData.statModifiers.Add(modBase);
-                }
+                }*/
 
                 //tính chỉ số scale theo level(cáp max theo config rarity)
                 /*if (equip.dataExtend is ItemInstance itemInstance && itemInstance.isEquip)

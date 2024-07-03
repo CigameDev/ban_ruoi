@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using EazyEngine.Core;
 using Ilumisoft.VisualStateMachine;
+using ScriptableObjectArchitecture;
 using Sirenix.OdinInspector;
 using SpaceShip.UI;
 using TMPro;
@@ -20,12 +21,13 @@ namespace SpaceShip.Equipment
         public List<Image> icons;
         public ImageSpritePicker[] rankTierImgPicker;
         public TMP_Text levelText, rankText;
+        public GameObject rankLevel;
         public Image iconSlotType;
         public GameObject equipped;
         public Image imgEmpty;
 
         public ItemTier sTier;
-        public List<ItemRarityLevelConfig> rarityLevelConfigs;
+        public ItemRarityLevelUIConfigVariable rarityLevelInfos;
 
         [Button]
         private void ShowCurrentData()
@@ -47,12 +49,11 @@ namespace SpaceShip.Equipment
             if (mainItem != null)
             {
                 stateMachine.ForceEnterState(data.equipmentItem.equipmentSet.itemTier == sTier ? "tier_s" : "tier_a");
-                var rarityStateConfig = rarityLevelConfigs.Where(x => x.itemRarity.level <= data.rarity.level)
-                    .OrderBy(x => x.baseLevel).Last();
+                var rarityStateConfig = rarityLevelInfos.Value.FindConfigRarityLevel(data.rarity);
                 stateMachine.ForceEnterState(string.Format(rarityStateConfig.stateNameFormat,
                     rarityStateConfig.baseLevel));
                 rankText.text = rarityStateConfig.GetActualLevel(data.rarity).ToString();
-                rankText.gameObject.SetActive(rarityStateConfig.GetActualLevel(data.rarity) > 0);
+                rankLevel.gameObject.SetActive(rarityStateConfig.GetActualLevel(data.rarity) > 0);
 
                 foreach (var imgPicker in rankTierImgPicker)
                 {

@@ -25,6 +25,7 @@ namespace SpaceShip.UI
         public Image iconEquipment;
         public TMP_Text levelText;
         public MMF_Player onEquipPlayer;
+        public EquipmentUIShow equipmentUIShow;
         [ShowInInspector, ReadOnly] public SlotInventory SlotInventory { get; set; }
 
         private void OnEnable()
@@ -39,7 +40,7 @@ namespace SpaceShip.UI
         private void FindEquipInSlot()
         {
             var slotEquip = GameDatabase.Instance.playerDataVariable.Value.inventory.slots.Find(x =>
-                x.dataExtend != null && x.GetItem() is CharacterEquipmentItem && (x.GetItem() as CharacterEquipmentItem)?.category.ID. ToString() == categoryItem.ID && x.dataExtend is IEquipData && x.dataExtend.IsEquip);
+                x.dataExtend != null && x.GetItem() is CharacterEquipmentItem && (x.GetItem() as CharacterEquipmentItem)?.characterEquipmentSlot.ID. ToString() == categoryItem.ID && x.dataExtend is IEquipData && x.dataExtend.IsEquip);
             slot.ShowBool(slotEquip != null);
             if (slotEquip != null)
                 SetData(slotEquip);
@@ -79,11 +80,22 @@ namespace SpaceShip.UI
         public void SetData(SlotInventory slot)
         {
             SlotInventory = slot;
+            
+            var itemData = (SlotInventory.dataExtend as ItemInstance);
+            equipmentUIShow?.SetData(new EquipmentInfoUI()
+            {
+                equipmentItem = SlotInventory.GetItem() as CharacterEquipmentItem,
+                level = itemData?.Level ?? 0,
+                mode = EquipmentInfoShowMode.Inventory,
+                isEquip = false, //just hide equipped icon
+                rarity = itemData?.ItemRarity,
+                empty = false,
+            });
+            
             this.slot.show();
             if (slot is not { dataExtend: not null }) return;
-            var item = (CharacterEquipmentItem)slot.GetItem();
-            iconEquipment.sprite = item.Icon;
-            levelText.text = $"Lv.{slot.dataExtend.Level}";
+            // iconEquipment.sprite = item.Icon;
+            // levelText.text = $"Lv.{slot.dataExtend.Level}";
             /*if (slot.dataExtend.Rank < rankPlayer.Length)
                 rankPlayer[slot.dataExtend.Rank]?.PlayFeedbacks();
             foreach (var frame in frameRank)
@@ -94,7 +106,7 @@ namespace SpaceShip.UI
             {
                 if (!slot.Empty  && slot.GetItem() is CharacterEquipmentItem itemE)
                 {
-                    iconClass.sprite = itemE.category.Icon;
+                    iconClass.sprite = itemE.categorySlot.Icon;
                 }
             }*/
 

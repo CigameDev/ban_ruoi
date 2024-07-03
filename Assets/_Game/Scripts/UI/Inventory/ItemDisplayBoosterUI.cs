@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using EazyEngine.Core;
 using EazyEngine.UI;
+using ScriptableObjectArchitecture;
 using SpaceShip.Equipment;
 using TMPro;
 using UnityEngine;
@@ -15,6 +16,7 @@ namespace SpaceShip.UI
         public BoosterConfig config;
         public int level;
         public int  rank;
+        public ItemRarity itemRarity;
     }
 
     public class ItemDisplayBoosterUI : BaseItem<BoosterInfo>
@@ -25,6 +27,7 @@ namespace SpaceShip.UI
         public ImageSpritePicker[] rankFrame;
         public GameObject lockIcon,rankIcon;
         public Button toggle;
+        public ItemRarityLevelUIConfigVariable rarityLevelInfos;
         public override void setData(BoosterInfo data)
         {
             base.setData(data);
@@ -36,18 +39,20 @@ namespace SpaceShip.UI
                 ? $"+{data.config.booster._modifer.value.GetValueLevel(data.level)*100}{percentText}% {(!statLabel ? GetStatName(data.config.booster.StatID) : string.Empty ) }"
                 : $"+{data.config.booster._modifer.value.GetValueLevel(data.level)*  (data.config.booster.statItem.percent?100 : 1)}{percentText} {(!statLabel ? GetStatName(data.config.booster.StatID) : string.Empty ) }";
             // descriptionText.text = string.Format(data.config.textDescription, data.config.booster.stat.GetValueAtLevel(data.level));
-            descriptionText.text = des;
-            
+            descriptionText.text = des;*/
+            var statRarity= data.config.itemRarity;
+            var rarityStateConfig = rarityLevelInfos.Value.FindConfigRarityLevel(statRarity);
+            var rarityLevel = rarityStateConfig.GetActualLevel(data.itemRarity);
             if(lockIcon)
-               lockIcon.gameObject.SetActive(Index >= data.rank);
+               lockIcon.gameObject.SetActive(statRarity.level > data.itemRarity.level);
             if(rankIcon)
-               rankIcon.gameObject.SetActive(Index < data.rank);
+               rankIcon.gameObject.SetActive(statRarity.level <= data.itemRarity.level);
             foreach (var rank in rankFrame)
             {
-                rank.setFrameIndex(Index);
+                rank.setFrameIndex(rarityLevel - 1);
             }
             if(toggle)
-             toggle.interactable = !lockIcon.gameObject.activeSelf;*/
+             toggle.interactable = !lockIcon.gameObject.activeSelf;
         }
 
         private string GetStatName(string statId)

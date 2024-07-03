@@ -36,6 +36,7 @@ namespace SpaceShip.Equipment
 	[System.Serializable]
 	public struct BoosterConfig
 	{
+		public ItemRarity itemRarity;
 		public string textDescription;
 		public StatSelectorModifer booster;
 	}
