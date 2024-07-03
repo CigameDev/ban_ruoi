@@ -10,6 +10,7 @@ using PrimeTween;
 using ScriptableObjectArchitecture;
 using Sirenix.OdinInspector;
 using SpaceShip.Core;
+using SpaceShip.Data;
 using SpaceShip.Equipment;
 using TMPro;
 using UIWidgets;
@@ -167,7 +168,7 @@ namespace SpaceShip.UI
 
         public GameEvent onShowNotice;
 
-        // public BoxModifyStatUI boxModifyPrefab;
+        public BoxModifyStatUI boxModifyPrefab;
         private static readonly int ViewDir = Shader.PropertyToID("_ViewDir");
 
         protected GameObject currentModel;
@@ -282,7 +283,7 @@ namespace SpaceShip.UI
             finalValueAttack = tempAttack;
 
 
-            if (observeStat.Count > 0)
+            /*if (observeStat.Count > 0)
             {
                 /*List<StatModifyInfo> modify = new List<StatModifyInfo>();
                 int loop = 0;
@@ -350,6 +351,7 @@ namespace SpaceShip.UI
             {
                 if (eventType.currentSlot.GetItem() is CharacterEquipmentItem equip)
                 {
+                    UpdateStat();
                     /*var boosters = equip.GetBoosters(eventType.currentSlot.GetRank());
                     foreach (var booster in boosters)
                     {
@@ -380,45 +382,30 @@ namespace SpaceShip.UI
         protected double tempAttack, tempArmor;
         protected Tween tweenAttack, tweenArmor;
 
-        private void UpdateStat()
+        public StatSO characterStatsSO;
+        public PlaneDataVariable planeDataVariable;
+        
+        
+        [Button]
+        public void UpdateStat()
         {
             var equipSlot = GameDatabase.Instance.playerDataVariable.Value.inventory.slots.FindAll(x =>
                 x.dataExtend != null &&
                 x.dataExtend.IsEquip && x.GetItem<CharacterEquipmentItem>());
-            /*var characterChoosed = CharacterCollection.Instance.GetItems().Find(x => x.ID == chooseCharacter.Value);
-            var characterData =
-                GameDatabase.Instance.playerDataVariable.Value.characterInventory.Find(x =>
-                    x.characterID == characterChoosed.ID);
-            var level = characterData?.levelCharacter ?? 0;
-            var baseAtk = characterChoosed.stats
-                .Find(x => x.StatID == "atk").GetValueAtLevel(level);
-            var baseArmor = characterChoosed.stats
-                .Find(x => x.StatID == "hp").GetValueAtLevel(level);
-            List<StatModiferConfig> modifierAtk = new List<StatModiferConfig>();
-            List<StatModiferConfig> modifierHp = new List<StatModiferConfig>();
-            foreach (var slot in equipSlot)
-            {
-                var equipItem = slot.GetItem<CharacterEquipmentItem>();
-                var boosters = equipItem.GetBoosters(slot.GetRank());
-                foreach (var booster in boosters)
-                {
-                    booster.Level = slot.dataExtend.Level;
-                    if (booster.StatID == "atk")
-                    {
-                        modifierAtk.Add(booster);
-                    }
-                    else if (booster.StatID == "hp")
-                    {
-                        modifierHp.Add(booster);
-                    }
-                }
-            }*/
 
-
-            /*if (enableState)
+            var baseAtk = characterStatsSO.listStats.Find(x => x.statType == StatType.damage);
+            var baseArmor = characterStatsSO.listStats.Find(x => x.statType == StatType.maxHp);
+            List<StatModifier> modifierAtk = new List<StatModifier>();
+            List<StatModifier> modifierHp = new List<StatModifier>();
+            
+            var planeData = new PlaneData();
+            planeData.statSo = characterStatsSO;
+            planeDataVariable.ApplyEquipmentEquip(planeData);
+            
+            if (enableState)
             {
-                finalValueAttack = CalculateFinalValue(modifierAtk, baseAtk);
-                finalValueArmor = CalculateFinalValue(modifierHp, baseArmor);
+                finalValueAttack = planeData.GetFinalValueStat(StatType.damage);
+                finalValueArmor = planeData.GetFinalValueStat(StatType.maxHp);
                 tempArmor = finalValueArmor;
                 tempAttack = finalValueAttack;
                 statAttack.text = StringUtils.convertMoneyAndAddText((long)finalValueAttack);
@@ -428,9 +415,9 @@ namespace SpaceShip.UI
             }
             else
             {
-                tempAttack = CalculateFinalValue(modifierAtk, baseAtk);
-                tempArmor = CalculateFinalValue(modifierHp, baseArmor);
-            }*/
+                tempAttack = planeData.GetFinalValueStat(StatType.damage);
+                tempArmor = planeData.GetFinalValueStat(StatType.maxHp);
+            }
         }
 
 

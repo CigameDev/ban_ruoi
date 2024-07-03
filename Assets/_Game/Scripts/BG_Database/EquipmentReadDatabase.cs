@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using ScriptableObjectArchitecture;
 using Sirenix.OdinInspector;
+using SpaceShip.Core;
 using SpaceShip.Equipment;
 using UnityEditor;
 using UnityEngine;
@@ -17,10 +18,12 @@ namespace SpaceShip.BG_Database
     {
         public EquipmentBaseStatsConfigVariable equipmentBaseStatsConfigVariable;
         public EquipmentUpgradeConfigVariable equipmentUpgradeConfigVariable;
+        public CharacterEquipmentUpgradeCostConfigVariable upgradeCostVariable;
         public Dictionary<string, CharacterEquipmentSlot> slotKeyConfig;
         public Dictionary<string, StatType> statTypeKeyConfig;
         public Dictionary<string, ItemTier> itemTierKeyConfig;
         public Dictionary<string, ItemRarity> rarityTierConfig;
+
 
         #if UNITY_EDITOR
         [Button]
@@ -100,6 +103,24 @@ namespace SpaceShip.BG_Database
             }
             
             
+        }
+        
+        [Button]
+        private void LoadDatabaseUpgradeCost()
+        {
+            var lstCost = new List<CharacterEquipmentUpgradeCost>();
+                
+            Bgdb_EquipmentUpgradeCost.ForEachEntity(x =>
+            {
+                lstCost.Add(new CharacterEquipmentUpgradeCost()
+                {
+                    level = x.Bgdb_level,
+                    goldRequired = x.Bgdb_goldCost,
+                    chipsetRequired = x.Bgdb_chipsetCost
+                });
+            });
+            upgradeCostVariable.Value.lstCost = lstCost.OrderBy(x=>x.level).ToList();
+
         }
         #endif
     }
