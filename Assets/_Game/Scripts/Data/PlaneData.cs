@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using ScriptableObjectArchitecture;
 using SpaceShip.Core;
 using SpaceShip.Equipment;
@@ -26,5 +27,26 @@ namespace SpaceShip.Data
         public StatSO statSo;
         public List<StatModifier> statModifiers = new List<StatModifier>();
 
+        
+        public double GetFinalValueStat(StatType statType)
+        {
+            var originStats = statSo.listStats.FirstOrDefault(x => x.statType == statType);
+            CharacterStat charStats = new CharacterStat();
+            if (originStats != null)
+            {
+                charStats.baseValue = originStats.baseValue;
+                charStats.maxValue = originStats.maxValue;
+            }
+            charStats
+                .AddModifiers(
+                    statSo.statModifiers.Where(x =>
+                        x.statType == statType)); //read mod default from so settings
+            
+            charStats
+                .AddModifiers(
+                    statModifiers.Where(x =>
+                        x.statType == statType));
+            return charStats.Value;
+        }
     }
 }

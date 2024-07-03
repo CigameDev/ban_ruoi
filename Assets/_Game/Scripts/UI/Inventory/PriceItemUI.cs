@@ -19,7 +19,9 @@ namespace SpaceShip.UI
 		{
 			base.setData(data);
 			icon.sprite = data.item.Icon;
-			price.text = $"{((int)data.existItem).convertMoneyAndAddDot()}/{((int)data.quantity).convertMoneyAndAddDot()}" ;
+			
+			// price.text = $"{((int)data.existItem).convertMoneyAndAddDot()}/{((int)data.quantity).convertMoneyAndAddDot()}" ;
+			price.text = $"{StringUtils.convertMoneyAndAddText((int)data.existItem)}/{StringUtils.convertMoneyAndAddText((int)data.quantity)}" ;
 			price.color = data.existItem >= data.quantity ? normalColor : notEnoughMoney;
 		}
 	}

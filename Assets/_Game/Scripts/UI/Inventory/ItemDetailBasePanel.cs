@@ -26,14 +26,10 @@ namespace SpaceShip.UI
 			MainSlot = slot;
 			var mainItem = slot.GetItem();
 			BaseItem = mainItem;
-			nameItemText.text = mainItem.Name;
-			descriptionText.text = mainItem.Description;
-			icon.sprite = mainItem.Icon;
-			if (mainItem is CharacterEquipmentItem itemE)
-			{
-				iconClass.sprite = itemE.characterEquipmentSlot.Icon;
-			}
-			categoryText.text = mainItem.Name;
+			if(nameItemText) nameItemText.text = mainItem.Name;
+			if(descriptionText) descriptionText.text = mainItem.Description;
+			if(icon) icon.sprite = mainItem.Icon;
+			// categoryText.text = mainItem.Name;
 		}
 
 
@@ -41,9 +37,9 @@ namespace SpaceShip.UI
 		public virtual void SetData(BaseAbstractItem mainItem)
 		{
 			BaseAbstractItem = mainItem;
-			nameItemText.text = mainItem.Name;
-			descriptionText.text = mainItem.Description;
-			icon.sprite = mainItem.Icon;
+			if(nameItemText) nameItemText.text = mainItem.Name;
+			if(descriptionText) descriptionText.text = mainItem.Description;
+			if(icon) icon.sprite = mainItem.Icon;
 		}
 	}
 }

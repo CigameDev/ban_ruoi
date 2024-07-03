@@ -8,6 +8,7 @@ namespace SpaceShip.Equipment
 	[CreateAssetMenu(menuName = "Game Item SO/CharacterEquipmentSlot",fileName = "CharacterEquipmentSlot.asset")]
 	public class CharacterEquipmentSlot : BaseAbstractItem
 	{
+		public BaseItem upgradeMaterial;
 	}
 	
 }
