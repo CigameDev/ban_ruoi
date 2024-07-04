@@ -321,7 +321,8 @@ namespace SpaceShip.Core
 
         public override string GetTextCostRequirement()
         {
-            return "Free";
+            //return "Free";
+            return "Watch Ads";
         }
 
         public override void Reset()
@@ -432,11 +433,20 @@ namespace SpaceShip.Core
         {
             get
             {
-                if (activeRequirement == null)
-                {
-                    activeRequirement = requirements[0];
-                }
+                //if (activeRequirement == null)
+                //{
+                //    activeRequirement = requirements[0];
+                //}
 
+                //Chien hm
+                if(activeRequirement == null)
+                {
+                    activeRequirement = requirements.FirstOrDefault(x=>x.IsMeetRequirement(null));
+                }
+                if(activeRequirement == null && requirements.Any())
+                {
+                    activeRequirement = requirements.Last();
+                }
                 return activeRequirement;
             }
         }
@@ -549,7 +559,8 @@ namespace SpaceShip.Core
                 }
                 else
                 {
-                    activeRequirement = mainRequirement;
+                    //activeRequirement = mainRequirement;
+                    activeRequirement = alterRequirement;//chienhm
                 }
 
                 return activeRequirement;
