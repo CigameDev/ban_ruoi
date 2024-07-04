@@ -687,6 +687,12 @@ namespace SpaceShip.UI
             {
                 return result;
             }
+            
+            
+            if (DoComparisonSlot(out result))
+            {
+                return result;
+            }
 
             DoComparisonID(out result);
             return result;
@@ -709,6 +715,12 @@ namespace SpaceShip.UI
 
 
             if (DoComparisonLevel(out result))
+            {
+                return result;
+            }
+            
+            
+            if (DoComparisonSlot(out result))
             {
                 return result;
             }
