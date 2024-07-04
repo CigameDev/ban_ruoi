@@ -38,7 +38,7 @@ namespace SpaceShip.UI
             {
                 if (Data.packs.Count > i)
                 {
-                    packItems[i].VisualPack(Data.packs[i]);
+                    packItems[i].SetPack(Data.packs[i]);
                 }
             }
         }
@@ -55,6 +55,17 @@ namespace SpaceShip.UI
     {
         public int id;
         public string title;
+        public ShopGroupType type;
         public List<Pack> packs;
+    }
+
+    public enum ShopGroupType
+    {
+        ChapterPack,
+        DailyShop,
+        DrawEvent,
+        SupplyBox,
+        Gem,
+        Gold
     }
 }

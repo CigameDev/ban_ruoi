@@ -1,3 +1,4 @@
+using Facebook.Unity;
 using ScriptableObjectArchitecture;
 using SpaceShip.Core;
 using System;
@@ -16,84 +17,73 @@ namespace SpaceShip.UI
 		[SerializeField]protected List<TextMeshProUGUI> valueTexts;
 		[SerializeField]protected TextMeshProUGUI priceText;
         [SerializeField]protected TextMeshProUGUI packName;
-        [SerializeField] Button purchaseBtn;
-        [SerializeField] Button purchaseBtn2;
-        [SerializeField] bool isMultiRequirement;
-        private IRequirement requirement;
-        private IRequirement requirement2;
+        [SerializeField]protected bool isMultiRequirement;
+        [SerializeField] protected RequirementObject requi_1, requi_2;
+        public IRequirement requirement;
         private Pack pack;
         private IReward reward;
 
-        private void Awake()
-        {
-            
-        }
         private void Start()
         {
 
-            if(!isMultiRequirement)
-            {
-                
-            }    
-            else
-            {
-                
-            }
-            if(requirement is AlterRequirement alter)
-            {
-
-            }   
-            else if(requirement is RequirementOptions requirementOptions)
-            {
-
-            }    
-            else
-            {
-                requirement = pack.requirement;
-            }    
-
-        }
-
-        private void OnClickPurchaseBtn()
-        {
-            if(isMultiRequirement)
-            {
-
-            }   
-            else
-            {
-                //Debug.Log()
-            }    
-        }
-
-        private void OnclickPurchaseBtn_2()
-        {
-            purchaseBtn.onClick.RemoveListener(OnClickPurchaseBtn);
-            if (isMultiRequirement)
-            {
-                purchaseBtn2.onClick.RemoveListener(OnclickPurchaseBtn_2);
-            }
         }
 
         private void OnDestroy()
         {
-            if (isMultiRequirement)
-            {
-
-            }
-            else
-            {
-                purchaseBtn.onClick.RemoveListener(OnClickPurchaseBtn);
-            }
+           
         }
-        public void VisualPack(Pack pack)
+        public void SetPack(Pack pack)
         {
             if(pack == null) return;
             packName.text = pack.packName;
             this.pack = pack;
             this.reward = pack.rewards;
             requirement = this.pack.requirement;
+
+            SetRequirement();
         }    
+
+        private void SetRequirement()
+        {
+            if (!isMultiRequirement)
+            {
+                if (requi_2)
+                {
+                    requi_2.gameObject.SetActive(false);
+                }
+                requi_1.SetRequirement(requirement);
+            }
+            else
+            {
+                if (requi_2)
+                {
+                    requi_2.gameObject.SetActive(true);
+                }
+                List<IRequirement> listRq = new List<IRequirement>();
+                if(requirement is RequirementOptions option)
+                {
+                    listRq = option.GetAllRequirements();
+                    if(listRq.Count >= 2)
+                    {
+                        requi_1.SetRequirement(listRq[0]);
+                        requi_2.SetRequirement(listRq[1]);
+                    }
+                    else
+                    {
+                        Debug.Log("Setup bi sai ,can 2 phan tu requirement");
+                    }
+                }
+                else if(requirement is AlterRequirement alter)
+                {
+                    requi_1.SetRequirement(alter.mainRequirement);
+                    requi_2.SetRequirement(alter.alterRequirement);
+                }
+                else
+                {
+                    Debug.LogError("Requirement phai la dang Requirement option hoac alter Requirement");
+                }
+            }
+        }
     }
 	
 }
