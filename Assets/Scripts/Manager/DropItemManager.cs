@@ -107,8 +107,8 @@ public class DropItemManager : MonoBehaviour
             var itemObj = itemDropPrefab.Spawn(null, position);
             if (itemObj.TryGetComponent(out ItemDrop itemDrop))
             {
-                itemDrop.UpdateItemData(item);
-                itemDrop.UpdateIcon(icon);
+                itemDrop.UpdateItemData(item, itemConfig);
+                //itemDrop.UpdateIcon(icon);
                 itemDrop.dropItemConfig = itemConfig;
                 itemDrop.UpdatePosition();
             }

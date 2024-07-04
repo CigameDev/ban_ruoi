@@ -344,6 +344,7 @@ public class DropItemConfig
     public int numberEnemyFirstDrop;
     public int numberEnemyMustDrop;
     public int numberEnemyReDrop;
+    public string rarityRate;
     public ReDropCounterVariable redropCounter;
 
     [SerializeReference] [ListDrawerSettings(ShowIndexLabels = true)]
