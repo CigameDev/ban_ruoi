@@ -22,7 +22,6 @@ using SpaceShip.SDK;
 using SpaceShip.SO_Data;
 using EazyEngine.UI;
 using static BansheeGz.BGDatabase.BGSyncNameMapConfig;
-using SpaceShip.UI;
 
 public class HomeView : MonoBehaviour
 {
@@ -43,7 +42,6 @@ public class HomeView : MonoBehaviour
     [SerializeField] Localize i2NameMap;
     public GameObjectVariable homeUIAddress;
 
-    [SerializeField] SupplyBoxPanel supplyBoxPanel;
     [SerializeField] Sprite selectSprite, defaultSprite;
     [SerializeField] Button shopBtn, inventoryBtn, battleBtn, specialModeBtn, talentTreeBtn;
     [SerializeField] SkeletonGraphic skeMap;
@@ -280,8 +278,8 @@ public class HomeView : MonoBehaviour
 
     private void ClickInventoryBtn()
     {
-        //ShowComingSoon();
-        //return;
+        // ShowComingSoon();
+        // return;
 
         if (curScreenChangeButton == inventoryScreenChange) return;
 
@@ -691,10 +689,4 @@ public class HomeView : MonoBehaviour
         }
 #endif
     }
-
-    public void ShowSupplyBoxPanel(bool isEpic)
-    {
-        //supplyBoxPanel.gameObject.SetActive(true);
-        supplyBoxPanel.ShowSupplyBox(isEpic);
-    }    
 }
