@@ -21,6 +21,7 @@ namespace SpaceShip.UI
     public abstract class BaseInventoryPanel : ListViewCustom<InventorySlotUI, SlotInventory>,
         MMEventListener<BehaviorInventoryEvent>
     {
+        public static bool skipReload = false;
         public CategoryPanel categoryPanel;
         public CategoryInfo[] displayCategory;
         public int TabIndex { get; set; }
@@ -102,6 +103,7 @@ namespace SpaceShip.UI
 
         public virtual void OnMMEvent(BehaviorInventoryEvent eventType)
         {
+            if(!skipReload)
             Reload();
         }
 
@@ -739,17 +741,18 @@ namespace SpaceShip.UI
             {
                 return result;
             }
+            
+
+            if (DoComparisonItemTier(out result))
+            {
+                return result;
+            }
 
             if (DoComparisonRarity(out result))
             {
                 return result;
             }
 
-
-            if (DoComparisonItemTier(out result))
-            {
-                return result;
-            }
 
 
             if (DoComparisonLevel(out result))

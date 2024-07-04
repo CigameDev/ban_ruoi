@@ -78,12 +78,14 @@ namespace SpaceShip.UI
                 empty = slot.Empty,
             });
 
-            btnEquipment.interactable = slot.dataExtend.Level > 0;
-            var textEquip = btnEquipment.GetComponentInChildren<TMP_Text>(true);
-            var textEquipTranslate = "Equip";
-            var textUnEquipTranslate = "UnEquip";
-            textEquip.text = ((ItemInstance)slot.dataExtend).isEquip ? textUnEquipTranslate : textEquipTranslate;
-
+            // btnEquipment.interactable = slot.dataExtend.Level > 0;
+            // var textEquip = btnEquipment.GetComponentInChildren<TMP_Text>(true);
+            // var textEquipTranslate = "Equip";
+            // var textUnEquipTranslate = "UnEquip";
+            // textEquip.text = ((ItemInstance)slot.dataExtend).isEquip ? textUnEquipTranslate : textEquipTranslate;
+            
+            
+            stateMachine.ForceEnterState((itemData?.IsEquip ?? false) ? "equipped" : "no_equip");
 
             var limitLevel = GetLimitLevel();
             var currentLevel = GetCurrentLevel();
@@ -194,7 +196,7 @@ namespace SpaceShip.UI
         private int GetMaxLevelPotential()
         {
             var itemInfo = (MainSlot.dataExtend as ItemInstance);
-            var dataStats = upgradeByRarityInfo.Value.FindMaxStatsData(BaseItem as CharacterEquipmentItem);
+            var dataStats = upgradeByRarityInfo.Value.FindMaxStatsData(BaseItem as CharacterEquipmentItem,itemInfo.ItemRarity);
             return dataStats.maxLevel;
         }
 
@@ -222,12 +224,19 @@ namespace SpaceShip.UI
                 var maxLevel = GetMaxLevelPotential();
 
                 int levelUpgradeMax = upgradeCostConfigVariable.GetMaxLevelCanUpgrade(characterEquipmentItem,currentLevel,maxLevel);
-
-                for (int i = currentLevel; i < levelUpgradeMax; i++)
+                BaseInventoryPanel.skipReload = true;
+                for (int i = currentLevel; i <= levelUpgradeMax; i++)
                 {
                     var requiredItems = upgradeCostConfigVariable.GetListPrice(characterEquipmentItem, i);
                     DoUpgrade(requiredItems,true);
                 }
+                BaseInventoryPanel.skipReload = false;
+                MMEventManager.TriggerEvent(new BehaviorInventoryEvent()
+                {
+                    inventory = MainSlot.MainInventory,
+                    currentSlot = MainSlot,
+                    behaviorType = BehaviorType.Reload
+                });
                 GameDatabase.Instance.playerDataVariable.ForceRaise();
                 playerUpgrade?.PlayFeedbacks();
             }

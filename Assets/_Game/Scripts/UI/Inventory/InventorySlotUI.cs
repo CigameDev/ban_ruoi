@@ -104,6 +104,7 @@ namespace SpaceShip.UI
     
         public void SelectItem()
         {
+            if(Data.Empty) return;
             MMEventManager.TriggerEvent(new ShowItemDetailEvent()
             {
                 slot = Data

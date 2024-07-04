@@ -46,7 +46,8 @@ namespace ScriptableObjectArchitecture
 
             int levelUpgrade = currentLevel;
             int costLevel = 0;
-            for (int i = currentLevel; i < maxLevel; i++)
+            bool isFailed = false;
+            for (int i = currentLevel; i <= maxLevel; i++)
             {
                 if (lstCostItem.Count > costLevel)
                 {
@@ -59,11 +60,12 @@ namespace ScriptableObjectArchitecture
                 levelUpgrade++;
                 if (goldBalance < 0 || chipsetBalance < 0 || levelUpgrade >= maxLevel)
                 {
+                    isFailed = true;
                     break;
                 }
             }
 
-            return (levelUpgrade -1);
+            return (isFailed ? (levelUpgrade - 1) : levelUpgrade);
         }
     }
 }
