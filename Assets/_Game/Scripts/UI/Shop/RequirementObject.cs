@@ -33,6 +33,7 @@ namespace SpaceShip.UI
             Debug.Log("Click Requirement" + "   " + requirement.GetTextCost());
             if (requirement.IsMeetRequirement(null))
             {
+                Debug.Log("Claim");
                 //claim
                 if(reward != null)
                 {

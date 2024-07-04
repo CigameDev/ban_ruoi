@@ -22,6 +22,7 @@ using SpaceShip.SDK;
 using SpaceShip.SO_Data;
 using EazyEngine.UI;
 using static BansheeGz.BGDatabase.BGSyncNameMapConfig;
+using SpaceShip.UI;
 
 public class HomeView : MonoBehaviour
 {
@@ -40,6 +41,7 @@ public class HomeView : MonoBehaviour
     [SerializeField] GameEvent eventCommandShowBlockInput, eventShowLoadingScreen;
     [SerializeField] ListSkeletonDataMap listSkeDataMap;
     [SerializeField] Localize i2NameMap;
+    [SerializeField] SupplyBoxPanel supplyBoxPanel;
     public GameObjectVariable homeUIAddress;
 
     [SerializeField] Sprite selectSprite, defaultSprite;
@@ -688,5 +690,9 @@ public class HomeView : MonoBehaviour
             DataPlayer.SaveData();
         }
 #endif
+    }
+    public void ShowSupplyBoxPanel(bool isEpic)
+    {
+        supplyBoxPanel.ShowSupplyBox(isEpic);
     }
 }
