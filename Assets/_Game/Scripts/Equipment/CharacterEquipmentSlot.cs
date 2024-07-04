@@ -9,6 +9,7 @@ namespace SpaceShip.Equipment
 	public class CharacterEquipmentSlot : BaseAbstractItem
 	{
 		public BaseItem upgradeMaterial;
+		public int priority;
 	}
 	
 }
