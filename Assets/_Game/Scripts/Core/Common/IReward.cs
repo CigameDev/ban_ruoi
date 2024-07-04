@@ -317,7 +317,7 @@ namespace SpaceShip.Core
 
             return true;
         }
-
+      
         public override Sprite GetIcon()
         {
             return item.Icon;

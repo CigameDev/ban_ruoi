@@ -13,12 +13,9 @@ namespace SpaceShip.UI
 	
 	public class PackItem : MonoBehaviour
 	{
-		[SerializeField]protected List<Image> icons;
-		[SerializeField]protected List<TextMeshProUGUI> valueTexts;
-		[SerializeField]protected TextMeshProUGUI priceText;
         [SerializeField]protected TextMeshProUGUI packName;
         [SerializeField]protected bool isMultiRequirement;
-        [SerializeField] protected RequirementObject requi_1, requi_2;
+        [SerializeField] protected RewardClaimer rewardClaimer_1,rewardClaimer_2;
         public IRequirement requirement;
         private Pack pack;
         private IReward reward;
@@ -40,43 +37,47 @@ namespace SpaceShip.UI
             this.reward = pack.rewards;
             requirement = this.pack.requirement;
 
-            SetRequirement();
+            SetRewardClaimer();
         }    
 
-        private void SetRequirement()
+        private void SetRewardClaimer()
         {
+
+            rewardClaimer_1.SetReward(reward);
+
             if (!isMultiRequirement)
             {
-                if (requi_2)
+                if (rewardClaimer_2)
                 {
-                    requi_2.gameObject.SetActive(false);
+                    rewardClaimer_2.gameObject.SetActive(false);
                 }
-                requi_1.SetRequirement(requirement);
+                rewardClaimer_1.SetRequirement(requirement);
             }
             else
             {
-                if (requi_2)
+                rewardClaimer_2.SetReward(reward);
+                if (rewardClaimer_2)
                 {
-                    requi_2.gameObject.SetActive(true);
+                    rewardClaimer_2.gameObject.SetActive(true);
                 }
                 List<IRequirement> listRq = new List<IRequirement>();
-                if(requirement is RequirementOptions option)
+                if (requirement is RequirementOptions option)
                 {
                     listRq = option.GetAllRequirements();
-                    if(listRq.Count >= 2)
+                    if (listRq.Count >= 2)
                     {
-                        requi_1.SetRequirement(listRq[0]);
-                        requi_2.SetRequirement(listRq[1]);
+                        rewardClaimer_1.SetRequirement(listRq[0]);
+                        rewardClaimer_2.SetRequirement(listRq[1]);
                     }
                     else
                     {
                         Debug.Log("Setup bi sai ,can 2 phan tu requirement");
                     }
                 }
-                else if(requirement is AlterRequirement alter)
+                else if (requirement is AlterRequirement alter)
                 {
-                    requi_1.SetRequirement(alter.mainRequirement);
-                    requi_2.SetRequirement(alter.alterRequirement);
+                    rewardClaimer_1.SetRequirement(alter.mainRequirement);
+                    rewardClaimer_2.SetRequirement(alter.alterRequirement);
                 }
                 else
                 {

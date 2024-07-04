@@ -1,3 +1,5 @@
+using SpaceShip.Core;
+using SpaceShip.Equipment;
 using Spine.Unity;
 using System.Collections;
 using System.Collections.Generic;
@@ -6,12 +8,14 @@ using UnityEngine.UI;
 
 namespace SpaceShip.UI
 {
-	
-	public class SupplyBoxPanel : MonoBehaviour
-	{
-		[SerializeField] private SkeletonGraphic ske;
+
+    public class SupplyBoxPanel : MonoBehaviour
+    {
+        [SerializeField] private SkeletonGraphic ske;
         [SerializeField] Button claimButton;
         [SerializeField] GameObject equipmentItem;
+        [SerializeField] ItemRarityTier commonItem, unCommonItem, rareItem, epicItem;
+        [SerializeField] EquipmentUIShow equipmentUIShow;
         private Spine.AnimationState skeState;
 
         public SkeletonDataAsset normalBox;
@@ -19,6 +23,8 @@ namespace SpaceShip.UI
 
         [SpineAnimation] public string idle;
         [SpineAnimation] public string attack;
+
+        [SpineSkin] public string common, uncommon, rare, epic;
         private void Awake()
         {
             ske = GetComponentInChildren<SkeletonGraphic>();
@@ -31,18 +37,26 @@ namespace SpaceShip.UI
             //ske.Initialize(true);
             //skeState = ske.AnimationState;
             //PlayAnim();
+
+            //int r = UnityEngine.Random.Range(0, l.Count);
+            //SetSkin(l[r]);
         }
 
         private void Start()
         {
             claimButton.onClick.AddListener(OnClickClaimButton);
+
+            equipmentUIShow?.SetData(new EquipmentInfoUI()
+            {
+
+            });
         }
 
         public void PlayAnim()
         {
             skeState.ClearTrack(0);
             var trackEntry = skeState.SetAnimation(0, idle, false);
-            skeState.AddAnimation(0, attack, false,0f);
+            skeState.AddAnimation(0, attack, false, 0f);
 
             Invoke(nameof(ShowEquipment), 3f);
             Invoke(nameof(ShowClaimButton), 3.5f);
@@ -52,11 +66,11 @@ namespace SpaceShip.UI
         {
             Debug.Log("Show Equipment");
             equipmentItem.SetActive(true);
-        }    
+        }
         private void OnClickClaimButton()
         {
             this.gameObject.SetActive(false);
-        }    
+        }
         private void OnDisable()
         {
             claimButton.gameObject.SetActive(false);
@@ -66,28 +80,65 @@ namespace SpaceShip.UI
         private void ShowClaimButton()
         {
             claimButton.gameObject.SetActive(true);
-        }    
+        }
         private void OnDestroy()
         {
             claimButton.onClick.RemoveListener(OnClickClaimButton);
         }
-        public void ShowSupplyBox(bool isEpic)
+        public void ShowSupplyBox(bool isEpic, ItemRarityTier item = null)
         {
             this.gameObject.SetActive(true);
-            if(isEpic)
+            if (isEpic)
             {
                 ske.skeletonDataAsset = epicBox;
-            }    
+            }
             else
             {
                 ske.skeletonDataAsset = normalBox;
             }
 
+
             ske.Initialize(true);
             skeState = ske.AnimationState;
+
+            if (item == commonItem)
+            {
+                SetSkin(common);
+            }
+            else if (item == unCommonItem)
+            {
+                SetSkin(uncommon);
+            }
+            else if (item == rareItem)
+            {
+                SetSkin(rare);
+            }
+            else
+            {
+                SetSkin(epic);
+            }
+
             PlayAnim();
 
         }
+
+        private void SetSkin(string skinName)
+        {
+            ske.Skeleton.SetSkin(skinName);
+            ske.Skeleton.SetSlotsToSetupPose();
+            ske.AnimationState.Apply(ske.Skeleton);
+
+
+        }
+
+        private void ShowEquipment(IExtendData data)
+        {
+            equipmentUIShow?.SetData(new EquipmentInfoUI()
+            {
+                level = data?.Level ?? 0,
+                //rarity = data?.ItemRarity,
+            });
+        }
     }
-	
+
 }
