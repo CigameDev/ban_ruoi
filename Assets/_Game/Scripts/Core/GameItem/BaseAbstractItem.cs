@@ -40,6 +40,14 @@ namespace SpaceShip.Core
 				state = "Default"
 			}
 		};
+		
+		[TableList] public DictionaryColor[] Colors = new DictionaryColor[1]
+		{
+			new DictionaryColor()
+			{
+				state = "Default"
+			}
+		};
 
 		public CategoryItem category;
 		
@@ -50,6 +58,7 @@ namespace SpaceShip.Core
 		public string Name =>Names != null && Names.Length > 0 ? Names[0].Value : "null";
 
 		public string Description => Descriptions.Length > 0 ? Descriptions[0].Value : "";
+		public Color Color => Colors.Length > 0 ? Colors[0].Value : Color.white;
 
 
 		public Sprite GetIcon(int _index = 0)
@@ -142,6 +151,10 @@ namespace SpaceShip.Core
 
 
 	[System.Serializable] public class DictionaryString : DictionaryObject<string>
+	{
+	}
+	
+	[System.Serializable] public class DictionaryColor : DictionaryObject<Color>
 	{
 	}
 }
