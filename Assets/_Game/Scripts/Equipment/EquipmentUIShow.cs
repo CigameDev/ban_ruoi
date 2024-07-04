@@ -21,7 +21,6 @@ namespace SpaceShip.Equipment
         public List<Image> icons;
         public ImageSpritePicker[] rankTierImgPicker;
         public TMP_Text levelText, rankText;
-        public GameObject rankLevel;
         public Image iconSlotType;
         public GameObject equipped;
         public Image imgEmpty;
@@ -53,7 +52,8 @@ namespace SpaceShip.Equipment
                 stateMachine.ForceEnterState(string.Format(rarityStateConfig.stateNameFormat,
                     rarityStateConfig.baseLevel));
                 rankText.text = rarityStateConfig.GetActualLevel(data.rarity).ToString();
-                rankLevel.gameObject.SetActive(rarityStateConfig.GetActualLevel(data.rarity) > 0);
+
+                stateMachine.ForceEnterState(rarityStateConfig.GetActualLevel(data.rarity) > 0 ? "rank_plus" : "rank_non_plus");
 
                 foreach (var imgPicker in rankTierImgPicker)
                 {

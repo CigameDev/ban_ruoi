@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using SpaceShip.Core;
@@ -13,7 +14,19 @@ namespace SpaceShip.Equipment
 		public CharacterEquipmentSet equipmentSet;
 		public RankBoosterConfig[] rankBoosterConfig;
 		public List<BaseItem> attachItems;
-      
+
+		public int Code
+		{
+			get
+			{
+				if (Int32.TryParse(ID,out var result))
+				{
+					return result;
+				}
+				return 0;
+			}
+		}
+
 		/*public StatModiferConfig[] GetBoosters(int rankValue)
 		{
 			var currentRank = Mathf.Max(rank, rankValue);

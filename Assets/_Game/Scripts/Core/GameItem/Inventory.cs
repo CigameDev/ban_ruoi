@@ -280,7 +280,7 @@ namespace SpaceShip.Core
 	public enum BehaviorType
 	{
 		Normal,
-		Equip,UnEquip
+		Equip,UnEquip,Reload
 	}
 	
 	public interface IEquipAble
