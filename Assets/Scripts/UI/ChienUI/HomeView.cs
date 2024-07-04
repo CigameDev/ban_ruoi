@@ -23,6 +23,7 @@ using SpaceShip.SO_Data;
 using EazyEngine.UI;
 using static BansheeGz.BGDatabase.BGSyncNameMapConfig;
 using SpaceShip.UI;
+using SpaceShip.Equipment;
 
 public class HomeView : MonoBehaviour
 {
@@ -691,8 +692,8 @@ public class HomeView : MonoBehaviour
         }
 #endif
     }
-    public void ShowSupplyBoxPanel(bool isEpic)
+    public void ShowSupplyBoxPanel(bool isEpic, ItemInstance itemInstance  = null)
     {
-        supplyBoxPanel.ShowSupplyBox(isEpic);
+        supplyBoxPanel.ShowSupplyBox(isEpic, itemInstance);
     }
 }

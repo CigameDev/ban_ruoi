@@ -1,5 +1,6 @@
 ﻿using BansheeGz.BGDatabase;
 using SpaceShip.Core;
+using SpaceShip.Equipment;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -14,6 +15,7 @@ namespace SpaceShip.UI
         public IRequirement requirement;
         public IReward reward;
 
+        protected List<IReward> rewardsExtract;
 
         protected Button btnRequire;
         [SerializeField] protected Image iconItem;
@@ -41,14 +43,7 @@ namespace SpaceShip.UI
         {
             if(reward is PackageReward packageReward)
             {
-                var listReward = packageReward.ExtractRewards();
-                Debug.Log("List Reward "+listReward.Count);
-                if (listReward[0] is ItemInventoryReward itemInven)
-                {
-                    Debug.Log(itemInven.GetType() + "   " + itemInven.extendData.Level);
-                    var x = (itemInven.extendData as ItemInstance).ItemRarity.itemRarityTier;
-                    Debug.Log(x + " rarity");
-                }    
+                rewardsExtract = packageReward.ExtractRewards();
             }
             requirement.FillRequirement(null, VisualAfterPurchase, null);
             //PerformRewardAction();//test khong mat curency

@@ -1,4 +1,5 @@
 using SpaceShip.Core;
+using SpaceShip.Equipment;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -10,16 +11,25 @@ namespace SpaceShip.UI
     {
         public bool isEpicBox;
         [SerializeField] BaseItem gem;
-       
+
+        private ItemRarityTier itemRarityTier;
+        private ItemInstance itemInstance;
         public override void PerformRewardAction()
         {
+            if(rewardsExtract != null && rewardsExtract.Count > 0)
+            {
+                if (rewardsExtract[0] is ItemInventoryReward itemInven)
+                {
+                    itemInstance = itemInven.extendData as ItemInstance;
+                }
+            }
             if(isEpicBox)
             {
-                HomeView.Instance.ShowSupplyBoxPanel(true);
+                HomeView.Instance.ShowSupplyBoxPanel(true, itemInstance);
             }
             else
             {
-                HomeView.Instance.ShowSupplyBoxPanel(false);
+                HomeView.Instance.ShowSupplyBoxPanel(false, itemInstance);
             }    
         }
 

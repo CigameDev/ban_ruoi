@@ -16,6 +16,7 @@ namespace SpaceShip.UI
         [SerializeField] GameObject equipmentItem;
         [SerializeField] ItemRarityTier commonItem, unCommonItem, rareItem, epicItem;
         [SerializeField] EquipmentUIShow equipmentUIShow;
+        private ItemInstance itemInstance;
         private Spine.AnimationState skeState;
 
         public SkeletonDataAsset normalBox;
@@ -45,11 +46,6 @@ namespace SpaceShip.UI
         private void Start()
         {
             claimButton.onClick.AddListener(OnClickClaimButton);
-
-            equipmentUIShow?.SetData(new EquipmentInfoUI()
-            {
-
-            });
         }
 
         public void PlayAnim()
@@ -66,6 +62,7 @@ namespace SpaceShip.UI
         {
             Debug.Log("Show Equipment");
             equipmentItem.SetActive(true);
+            ShowInfoEquipment();
         }
         private void OnClickClaimButton()
         {
@@ -85,9 +82,11 @@ namespace SpaceShip.UI
         {
             claimButton.onClick.RemoveListener(OnClickClaimButton);
         }
-        public void ShowSupplyBox(bool isEpic, ItemRarityTier item = null)
+        public void ShowSupplyBox(bool isEpic, ItemInstance itemInstance = null)
         {
             this.gameObject.SetActive(true);
+            this.itemInstance = itemInstance;
+
             if (isEpic)
             {
                 ske.skeletonDataAsset = epicBox;
@@ -101,15 +100,20 @@ namespace SpaceShip.UI
             ske.Initialize(true);
             skeState = ske.AnimationState;
 
-            if (item == commonItem)
+            ItemRarityTier itemRarityTier = null;
+            if(itemInstance != null)
+            {
+                itemRarityTier = itemInstance.ItemRarity.itemRarityTier;
+            }
+            if (itemRarityTier == commonItem)
             {
                 SetSkin(common);
             }
-            else if (item == unCommonItem)
+            else if (itemRarityTier == unCommonItem)
             {
                 SetSkin(uncommon);
             }
-            else if (item == rareItem)
+            else if (itemRarityTier == rareItem)
             {
                 SetSkin(rare);
             }
@@ -130,14 +134,18 @@ namespace SpaceShip.UI
 
 
         }
-
-        private void ShowEquipment(IExtendData data)
+        private void ShowInfoEquipment()
         {
+            if (itemInstance == null) return;
+           
             equipmentUIShow?.SetData(new EquipmentInfoUI()
             {
-                level = data?.Level ?? 0,
-                //rarity = data?.ItemRarity,
-            });
+                level = itemInstance?.Level ?? 0,
+                mode = EquipmentInfoShowMode.Inventory,
+                isEquip = itemInstance?.IsEquip ?? false,
+                rarity = itemInstance?.ItemRarity,
+            }) ;
+            
         }
     }
 
