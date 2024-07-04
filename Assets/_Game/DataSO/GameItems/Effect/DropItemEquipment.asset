@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f891a79bd2241848b313fc0bc3566af, type: 3}
+  m_Name: DropItemEquipment
+  m_EditorClassIdentifier: 
+  ID: drop_item_equipment
+  Names:
+  - state: Default
+    value: Gold
+  Descriptions:
+  - state: Default
+    value: Restore alot HP
+  Icons:
+  - state: Default
+    value: {fileID: 21300000, guid: 23d2083423192cd4796586331f66a124, type: 3}
+  Models:
+  - state: Default
+    value: {fileID: 0}
+  category: {fileID: 11400000, guid: d9438cfc4a2516e4a9c8669bb3fe56a9, type: 2}
+  singleton: 0
+  isStackable: 0
+  autoStop: 0
+  durationExists: 0
+  dropType: 6
+  effectController:
+    rid: 745296716395971115
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 745296716395971115
+      type: {class: EffectDropItem, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        feedback:
+          rid: -2
+        effect: 0
+        channel: 5
+        duration: 0
+        statModifiers: []
+        dropItemPrefab: {fileID: 4046148596844262718, guid: bccf2f85cd5a68243b631a2469f286ba, type: 3}
+        dropItemConfig:
+          key: 
+          item: {fileID: 0}
+          rate: 0
+          amountMin: 0
+          amountMax: 0
+          basisAmount: 0
+          numberEnemyFirstDrop: 0
+          numberEnemyMustDrop: 0
+          numberEnemyReDrop: 0
+          rarityRate: 
+          redropCounter: {fileID: 0}
+          dropItemCondition:
+            rid: -2
+        equipmentItemData:
+          item: {fileID: 0}
+          rarity: {fileID: 0}
+        doNotStack: 1
+        abilityId: 0

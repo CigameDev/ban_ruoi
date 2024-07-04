@@ -1,4 +1,5 @@
 using com.ootii.Messages;
+using SpaceShip.Equipment;
 using Spine.Unity;
 using System;
 using System.Collections;
@@ -19,11 +20,16 @@ namespace SpaceShip.Core
 
         public SpriteRenderer icon;
 
+        public MeshRenderer renderer;
+
         public EffectItem item;
+        public DropItemConfig itemConfig;
 
         public DropItemConfig dropItemConfig;
 
         public LayerMask layerPlayer;
+
+        public DropEquipmentSO dropEquipmentSO;
 
         private bool isEndWave;
 
@@ -32,6 +38,8 @@ namespace SpaceShip.Core
         [SpineSkin] public string hpSkin;
         [SpineSkin] public string missleSkin;
         [SpineSkin] public string powerUpSkin;
+
+        public List<GameObject> rarityGlows;
 
         private void Awake()
         {
@@ -90,10 +98,13 @@ namespace SpaceShip.Core
             }
         }
 
-        public void UpdateItemData(EffectItem _item)
+        public void UpdateItemData(EffectItem _item, DropItemConfig _itemConfig)
         {
             item = _item;
-            if(item.dropType == ItemDropType.Gold)
+            itemConfig = _itemConfig;
+            renderer.enabled = true;
+            iconParent.gameObject.SetActive(false);
+            if (item.dropType == ItemDropType.Gold)
             {
                 SetSkin(goldSkin);
             }    
@@ -108,15 +119,54 @@ namespace SpaceShip.Core
             else if(item.dropType == ItemDropType.PowerUp)
             {
                 SetSkin(powerUpSkin);
+            } else if (item.dropType == ItemDropType.Equipment)
+            {
+                var rates = GetRarityRate();
+                var equipmentData = dropEquipmentSO.GetItemEquipment(rates);
+                var dropEquipmentItem = (EffectDropItem)_item.effectController;
+                dropEquipmentItem.equipmentItemData = equipmentData;
+                UpdateIcon(equipmentData.item.Icon, equipmentData.rarity.ID);
             }
         }
 
-        public void UpdateIcon(Sprite _icon)
+        private Dictionary<string, float> GetRarityRate()
         {
+            string[] rates = itemConfig.rarityRate.Split("|");
+            Dictionary<string, float> rarityRates = new();
+            foreach(string rate in rates)
+            {
+                string[] keyVal = rate.Split(";");
+                rarityRates[keyVal[0]] = float.Parse(keyVal[1]);
+            }
+            return rarityRates;
+        }
+
+        public void UpdateIcon(Sprite _icon, string rarity = "")
+        {
+            renderer.enabled = false;
+            iconParent.gameObject.SetActive(true);
             icon.sprite = _icon;
             var parent = (iconParent as RectTransform);
             if (parent == null) return;
-            icon.transform.localScale = parent.rect.size / _icon.rect.size * _icon.pixelsPerUnit - new Vector2(0.3f, 0.3f);
+            //icon.transform.localScale = parent.rect.size / _icon.rect.size * _icon.pixelsPerUnit - new Vector2(0.3f, 0.3f);
+            for (var i = 0; i < rarityGlows.Count; i++)
+            {
+                rarityGlows[i].SetActive(false);
+            }
+            rarityGlows[1].SetActive(true);
+            if (!string.IsNullOrEmpty(rarity))
+            {
+                
+                switch (rarity)
+                {
+                    case "r_common":
+                        rarityGlows[1].SetActive(true);
+                        break;
+                    default:
+                        rarityGlows[2].SetActive(true);
+                        break;
+                }
+            }
         }
 
         public void UpdatePosition()
