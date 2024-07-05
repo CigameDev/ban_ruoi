@@ -153,6 +153,7 @@ namespace SpaceShip.UI
         private void ShowTitleReward()
         {
             titleReward.SetActive(true);
+            equipmentName.text = slot.GetItem().Name;
         }    
     }
 

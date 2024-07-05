@@ -1,3 +1,6 @@
+using Facebook.Unity;
+using ScriptableObjectArchitecture;
+using SpaceShip.Equipment;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -9,17 +12,32 @@ namespace SpaceShip.UI
 	public class SupplyBox : MonoBehaviour
 	{
 		[SerializeField] TextMeshProUGUI freeTime;
-		[SerializeField] RectTransform  claimer_Alter;
+		[SerializeField] TextMeshProUGUI insuranceText;
+        [SerializeField] RectTransform  claimer_Alter;
 		[SerializeField] GameObject buttonAds;
 		[HideInInspector] public bool isShowAds;
 		[HideInInspector]public double cooldown;
+		[SerializeField] IntVariable epicBoxRemainPity;
+		[SerializeField]
+		ModifyRankExtractSO modifyRankExtractSO;
 
+
+        [SerializeField] bool isEpic;
 		private Vector2 hideAds = new Vector2(0, 0);
 		private Vector2 showAds = new Vector2(84, 0);
 		
 		private void Start ()
 		{
-
+			if(isEpic)
+			{
+				insuranceText.gameObject.SetActive(true);
+				int value = modifyRankExtractSO.Current;
+                insuranceText.text = $"Get Epic equipment in {value} opens";
+            }
+            else
+			{
+				insuranceText.gameObject.SetActive(false)
+;			}	
 		}
 
         private void Update()
@@ -35,17 +53,13 @@ namespace SpaceShip.UI
 			cooldown -= Time.deltaTime;
 			int hour = (int)(cooldown / 3600);
             int minutes = (int)((cooldown % 3600) / 60);
-			freeTime.text = $"Free Timer:{hour}h{minutes}m";
+			freeTime.text = $"Free Timer : {hour}h {minutes}m";
 
 			if(cooldown <=0)
 			{
 				ShowAdsIcon(true);
 			}	
         }	
-		public void ShowFreeTime(bool isShow)
-		{
-			freeTime.gameObject.SetActive(isShow);
-		}	
 		public void ShowAdsIcon(bool isShow)
 		{
 			isShowAds = isShow;
@@ -61,7 +75,14 @@ namespace SpaceShip.UI
                 freeTime.gameObject.SetActive(true);
                 claimer_Alter.anchoredPosition = hideAds;
             }	
-		}	
+		}
+        public void InsuranceText()
+		{
+			if(isEpic)
+			{
+                insuranceText.text = $"Get Epic equipment in {epicBoxRemainPity.Value} opens";
+            }
+		}
     }
 	
 }

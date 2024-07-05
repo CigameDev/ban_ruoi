@@ -65,13 +65,11 @@ namespace SpaceShip.UI
                 {
                     supplyBox.cooldown = reward.GetTimeRemainAvailable();
                     supplyBox?.ShowAdsIcon(true);
-                    Debug.Log("True");
                 }
                 else
                 {
                     supplyBox?.ShowAdsIcon(false);
                     supplyBox.cooldown = reward.GetTimeRemainAvailable();
-                    Debug.Log("False");
                 }
             }
         }
