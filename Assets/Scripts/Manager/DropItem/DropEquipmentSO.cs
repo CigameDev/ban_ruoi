@@ -1,3 +1,4 @@
+using Sirenix.Serialization;
 using SpaceShip.Equipment;
 using System.Collections;
 using System.Collections.Generic;
@@ -26,9 +27,13 @@ public class DropEquipmentSO : ScriptableObject
                 break;
             }
         }
-        itemEquipment.rarity = listRarity.FirstOrDefault(r => r.ID == rarityName);
+        var rarity = listRarity.FirstOrDefault(r => r.ID == rarityName);
+        //itemEquipment.rarity = (ItemRarity)SerializationUtility.CreateCopy(rarity);
+        itemEquipment.rarity = Instantiate(rarity);
         System.Random randomItem = new();
-        itemEquipment.item = listEquipments.OrderBy(x => randomItem.Next()).FirstOrDefault();
+        var item = listEquipments.OrderBy(x => randomItem.Next()).FirstOrDefault();
+        //itemEquipment.item = (CharacterEquipmentItem)SerializationUtility.CreateCopy(item);
+        itemEquipment.item = Instantiate(item);
         return itemEquipment;
     }
 }
