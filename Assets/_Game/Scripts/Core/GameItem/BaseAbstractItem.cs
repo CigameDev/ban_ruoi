@@ -60,7 +60,7 @@ namespace SpaceShip.Core
 		public string Description => Descriptions.Length > 0 ? Descriptions[0].Value : "";
 		public Color Color => Colors.Length > 0 ? Colors[0].Value : Color.white;
 
-
+		public string databaseID;
 		public Sprite GetIcon(int _index = 0)
 		{
 			if (_index < 0 && _index >= Icons.Length)
