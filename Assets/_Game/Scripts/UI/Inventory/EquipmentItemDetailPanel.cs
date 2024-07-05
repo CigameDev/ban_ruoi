@@ -35,6 +35,7 @@ namespace SpaceShip.UI
         public ItemDisplayBoosterUI mainStat;
         public PriceItemUI[] priceInfoUI;
         public ImageSpritePicker[] rankGraphic;
+        public TMP_Text[] txtColorRank;
         public TMP_Text textRankItem, descriptionEquip;
         public GameEvent showCombine;
         public SlotInventoryVariable slotSelect;
@@ -86,6 +87,7 @@ namespace SpaceShip.UI
             
             
             stateMachine.ForceEnterState((itemData?.IsEquip ?? false) ? "equipped" : "no_equip");
+            
 
             var limitLevel = GetLimitLevel();
             var currentLevel = GetCurrentLevel();
@@ -98,6 +100,12 @@ namespace SpaceShip.UI
                 foreach (var rank in rankGraphic)
                 {
                     rank.setFrameIndex(currentRank - 1);
+                }
+
+                foreach (var txt in txtColorRank)
+                {
+                    txt.color = (slot.dataExtend as ItemInstance).ItemRarity.Color;
+                    txt.text = (slot.dataExtend as ItemInstance).ItemRarity.Name;
                 }
 
 

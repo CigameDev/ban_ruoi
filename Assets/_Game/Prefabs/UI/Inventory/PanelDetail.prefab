@@ -153,6 +153,7 @@ GameObject:
   - component: {fileID: 396887253307446633}
   - component: {fileID: 396887253307446635}
   - component: {fileID: 396887253307446634}
+  - component: {fileID: 4430570325446072424}
   m_Layer: 5
   m_Name: Title
   m_TagString: Untagged
@@ -219,6 +220,26 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &4430570325446072424
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 396887253307446632}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9444626714602c14681e7540e3926834, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  frames:
+  - {fileID: 21300000, guid: 9f18ae12cbcb1424ebc0333253161b0b, type: 3}
+  - {fileID: 21300000, guid: bdba3cbadea44dd49967de736626fdd0, type: 3}
+  - {fileID: 21300000, guid: bdba3cbadea44dd49967de736626fdd0, type: 3}
+  - {fileID: 21300000, guid: d9e4f448fba287f4097b30c4b31c6a38, type: 3}
+  - {fileID: 21300000, guid: ee20cad89ef77ed4d8f0ad38ff52d8c1, type: 3}
+  - {fileID: 21300000, guid: 7f0575dbea309f14692278d5ea6e7688, type: 3}
+  isPixelPerfect: 0
 --- !u!1 &396887253323617919
 GameObject:
   m_ObjectHideFlags: 0
@@ -510,7 +531,10 @@ MonoBehaviour:
   priceInfoUI:
   - {fileID: 375931338764124055}
   - {fileID: 2583488248052993936}
-  rankGraphic: []
+  rankGraphic:
+  - {fileID: 4430570325446072424}
+  txtColorRank:
+  - {fileID: 396887253323617889}
   textRankItem: {fileID: 396887253323617889}
   descriptionEquip: {fileID: 2442051017325221017}
   showCombine: {fileID: 0}

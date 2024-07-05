@@ -302,6 +302,7 @@ public static class StringUtils
             newStrMoney = "." + money.Substring(pIndex - 3, 3) + newStrMoney;
             pCounterDot--;
             pIndex -= 3;
+            break; //only take 1 number
         }
         newStrMoney = money.Substring(0, pIndex) + newStrMoney;
         return newStrMoney;
@@ -328,7 +329,11 @@ public static class StringUtils
         if (intExcess >= 10)
         {
             string stringExecess = ((long)(intExcess / 10)).ToString();
-            newString += "." + (stringExecess.Length == 1 ? "0" + stringExecess : stringExecess);
+            if (stringExecess.Length > 1)
+            {
+                newString += "." + stringExecess[0];
+            }
+            // newString += "." + (stringExecess.Length == 1 ? "0" + stringExecess : stringExecess);
         }
         switch (level)
         {
