@@ -153,17 +153,21 @@ namespace SpaceShip.Core
             {
                 rarityGlows[i].SetActive(false);
             }
-            rarityGlows[1].SetActive(true);
             if (!string.IsNullOrEmpty(rarity))
             {
-                
                 switch (rarity)
                 {
                     case "r_common":
+                        rarityGlows[0].SetActive(true);
+                        break;
+                    case "r_uncommon":
                         rarityGlows[1].SetActive(true);
                         break;
-                    default:
+                    case "r_rare":
                         rarityGlows[2].SetActive(true);
+                        break;
+                    default:
+                        rarityGlows[0].SetActive(true);
                         break;
                 }
             }
