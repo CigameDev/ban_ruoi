@@ -45,6 +45,8 @@ public class WinPanel : UIElement
     private List<IReward> reward = new List<IReward>();
     [SerializeField] GameObject visualItemPrefab;
     [SerializeField] Transform content;
+    [SerializeField] BaseItem category_Currency;
+    [SerializeField] BaseItem category_Equipment;
     private void Awake()
     {
         skeAnim = GetComponentInChildren<SkeletonGraphic>();
