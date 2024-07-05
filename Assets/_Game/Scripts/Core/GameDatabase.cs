@@ -37,16 +37,54 @@ namespace SpaceShip.Core
         private void OnEnable()
         {
 #if UNITY_EDITOR
-            ReloadData();
+            CheckAndReloadData();
 #endif
         }
-
         public List<BaseAbstractItem> categories;
         public List<BaseAbstractItem> items;
         public List<CategoryAndItems> categoryAndItems;
         public SdkSetting sdkSettings;
 
 #if UNITY_EDITOR
+
+        private void CheckAndReloadData()
+        {
+            string[] guids = AssetDatabase.FindAssets("t:" + typeof(BaseAbstractItem).Name);
+            items.RemoveAll(x => x == null);
+            var existsGuids = items.Select(GetGuid).ToList();
+            foreach (var g in guids)
+            {
+                if (existsGuids.FirstOrDefault(x => Equals(x, g)) == null)
+                {
+                    bool userClickOk = EditorUtility.DisplayDialog(
+                        "My Dialog Title",
+                        "Would you like to perform this action?",
+                        "Yes",
+                        "No"
+                    );
+
+                    if (userClickOk)
+                    {
+                        // Code to execute if user clicked "Yes"
+                        Debug.Log("User clicked Yes");
+                    }
+                    else
+                    {
+                        // Code to execute if user clicked "No"
+                        Debug.Log("User clicked No");
+                    }
+                    break;
+                }
+            }
+        }
+
+        private string GetGuid(BaseAbstractItem obj)
+        {
+            string assetPath = AssetDatabase.GetAssetPath(obj);
+            string guid = AssetDatabase.AssetPathToGUID(assetPath);
+            return guid;
+        }
+
         [Button]
         public void ReloadData()
         {

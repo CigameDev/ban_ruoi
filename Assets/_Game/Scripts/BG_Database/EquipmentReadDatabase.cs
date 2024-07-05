@@ -1,5 +1,7 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using ScriptableObjectArchitecture;
 using Sirenix.OdinInspector;
@@ -25,7 +27,7 @@ namespace SpaceShip.BG_Database
         public Dictionary<string, ItemRarity> rarityTierConfig;
 
 
-        #if UNITY_EDITOR
+#if UNITY_EDITOR
         [Button]
         public void LoadData()
         {
@@ -53,7 +55,7 @@ namespace SpaceShip.BG_Database
             equipmentBaseStatsConfigVariable.Value = config;
             EditorUtility.SetDirty(equipmentBaseStatsConfigVariable);
             AssetDatabase.SaveAssetIfDirty(equipmentBaseStatsConfigVariable);
-            Debug.Log("<color=green>Start Load Equipment Stat Base Done</color>");
+            Debug.Log("<color=green>Load Equipment Stat Base Done</color>");
         }
 
         [Button]
@@ -70,7 +72,7 @@ namespace SpaceShip.BG_Database
                 lst.Add(new EquipmentUpgradeByRarity()
                 {
                     itemTier = normalTier,
-                    baseStatIncrease = x.Bgdb_baseStat/100f,
+                    baseStatIncrease = x.Bgdb_baseStat / 100f,
                     levelIncrease = x.Bgdb_StatPerLevel,
                     numberOption = x.Bgdb_NumberStatsOption,
                     maxLevel = x.Bgdb_MaxLevel,
@@ -79,7 +81,7 @@ namespace SpaceShip.BG_Database
                 lst.Add(new EquipmentUpgradeByRarity()
                 {
                     itemTier = sTier,
-                    baseStatIncrease = x.Bgdb_baseStatIncrease_S/100f,
+                    baseStatIncrease = x.Bgdb_baseStatIncrease_S / 100f,
                     levelIncrease = x.Bgdb_StatPerLevel_S,
                     numberOption = x.Bgdb_NumberStatsOption,
                     maxLevel = x.Bgdb_MaxLevel,
@@ -89,27 +91,15 @@ namespace SpaceShip.BG_Database
             equipmentUpgradeConfigVariable.Value = config;
             EditorUtility.SetDirty(equipmentUpgradeConfigVariable);
             AssetDatabase.SaveAssetIfDirty(equipmentUpgradeConfigVariable);
-            Debug.Log("<color=green>Start Load Equipment Stat Increase Done</color>");
+            Debug.Log("<color=green>Load Equipment Stat Increase Done</color>");
         }
 
-        [Button]
-        private void LoadDatabaseEquipment()
-        {
-            Dictionary<string, Bgdb_EquipmentList> dictEquip = new Dictionary<string, Bgdb_EquipmentList>();
-            var data = Bgdb_EquipmentList.FindEntities(x => true);
-            foreach (var d in data)
-            {
-                dictEquip.Add(d.Bgdb_equipId, d);
-            }
-            
-            
-        }
-        
+
         [Button]
         private void LoadDatabaseUpgradeCost()
         {
             var lstCost = new List<CharacterEquipmentUpgradeCost>();
-                
+
             Bgdb_EquipmentUpgradeCost.ForEachEntity(x =>
             {
                 lstCost.Add(new CharacterEquipmentUpgradeCost()
@@ -119,11 +109,123 @@ namespace SpaceShip.BG_Database
                     chipsetRequired = (int)x.Bgdb_chipsetCost
                 });
             });
-            upgradeCostVariable.Value.lstCost = lstCost.OrderBy(x=>x.level).ToList();
+            upgradeCostVariable.Value.lstCost = lstCost.OrderBy(x => x.level).ToList();
             EditorUtility.SetDirty(upgradeCostVariable);
             AssetDatabase.SaveAssetIfDirty(upgradeCostVariable);
-
         }
-        #endif
+#endif
+
+
+        [BoxGroup("Equipment List")] public string folderIconEquipment;
+        [BoxGroup("Equipment List")] public bool autoCreate = false;
+
+        [BoxGroup("Equipment List")] [ShowIf("autoCreate")]
+        public string folderSOEquipment;
+
+        [BoxGroup("Equipment List")]
+        [Button]
+        private void LoadDatabaseEquipment()
+        {
+            Debug.Log("<color=yellow>Start Load Equipment Database</color>");
+            Dictionary<string, Bgdb_EquipmentList> dictEquip = new Dictionary<string, Bgdb_EquipmentList>();
+            var data = Bgdb_EquipmentList.FindEntities(x => true);
+            foreach (var d in data)
+            {
+                dictEquip.Add(d.Bgdb_equipId, d);
+            }
+
+            GameDatabase.Instance.ReloadData();
+            var equipLst = GameDatabase.Instance.GetItems<CharacterEquipmentItem>();
+            var allTier = GameDatabase.Instance.GetItems<ItemTier>().OrderBy(x => x.level).ToList();
+            foreach (var u in dictEquip)
+            {
+                var equip = u.Value;
+                var findEquip = equipLst.FirstOrDefault(x => x.ID == equip.Bgdb_inGameID);
+                if (findEquip == null)
+                {
+                    if (!autoCreate) continue;
+                    findEquip = ScriptableObject.CreateInstance<CharacterEquipmentItem>();
+                    findEquip.ID = equip.Bgdb_inGameID;
+                    var path = $"{folderSOEquipment}/{equip.Bgdb_inGameID}.asset";
+
+                    if (!File.Exists(path))
+                    {
+                        AssetDatabase.CreateAsset(findEquip, path);
+                        AssetDatabase.SaveAssets();
+                        AssetDatabase.Refresh();
+                        GameDatabase.Instance.items.Add(findEquip);
+                    }
+                }
+
+                findEquip.databaseID = equip.Bgdb_equipId;
+                var findSet = GameDatabase.Instance.GetItems<CharacterEquipmentSet>()
+                    .FirstOrDefault(x => x.ID == equip.Bgdb_setId);
+                
+                if (findSet == null)
+                {
+                    if (autoCreate)
+                    {
+                        findSet = ScriptableObject.CreateInstance<CharacterEquipmentSet>();
+                        var path = $"{folderSOEquipment}/{equip.Bgdb_setId}.asset";
+                        findSet.ID = equip.Bgdb_setId;
+
+                        if (!File.Exists(path))
+                        {
+                            AssetDatabase.CreateAsset(findSet, path);
+                            AssetDatabase.SaveAssets();
+                            AssetDatabase.Refresh();
+                            GameDatabase.Instance.items.Add(findSet);
+                        }
+                    }
+                    else
+                    {
+                        Debug.LogWarning($"Define equip {equip.Bgdb_setId} but not found");
+                    }
+                }
+                if (findSet != null)
+                {
+                    findSet.itemTier =
+                        (!string.IsNullOrWhiteSpace(equip.Bgdb_setTier) ? allTier.Last() : allTier[0]);
+                    EditorUtility.SetDirty(findSet);
+                }
+
+                findEquip.Names[0].Value = equip.Bgdb_equipName;
+                findEquip.Descriptions[0].Value = equip.Bgdb_equipDes;
+                if (!string.IsNullOrWhiteSpace(equip.Bgdb_equipImgPath))
+                {
+                    var pathIcon = $"{folderIconEquipment}/{equip.Bgdb_equipImgPath}";
+                    try
+                    {
+                        var assetImg = AssetDatabase.LoadAssetAtPath<Sprite>(pathIcon);
+                        if (assetImg != null)
+                        {
+                            findEquip.Icons[0].Value = assetImg;
+                        }
+                        else
+                        {
+                            Debug.LogWarning($"Not Found Icon for equipment at path {pathIcon}");
+                        }
+                    }
+                    catch (Exception)
+                    {
+                        Debug.LogWarning($"Process Icon failed for equipment at path {pathIcon}");
+                    }
+                }
+
+                if (slotKeyConfig.TryGetValue(equip.Bgdb_equipSlotType, out var slotType))
+                {
+                    findEquip.characterEquipmentSlot = slotType;
+                }
+                else
+                {
+                    Debug.LogError($"Define slot {equip.Bgdb_equipSlotType} Not Found");
+                }
+
+                EditorUtility.SetDirty(findEquip);
+            }
+
+            AssetDatabase.SaveAssets();
+            Debug.Log("<color=green>Load Equipment Database Done</color>");
+        }
     }
 }
