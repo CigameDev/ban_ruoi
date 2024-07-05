@@ -3,6 +3,7 @@ using SpaceShip.Equipment;
 using Spine.Unity;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -16,9 +17,10 @@ namespace SpaceShip.UI
         [SerializeField] GameObject equipmentItem;
         [SerializeField] ItemRarityTier commonItem, unCommonItem, rareItem, epicItem;
         [SerializeField] EquipmentUIShow equipmentUIShow;
-        private ItemInstance itemInstance;
+        [SerializeField] TextMeshProUGUI equipmentName;
+        [SerializeField] GameObject titleReward;
         private Spine.AnimationState skeState;
-
+        private SlotInventory slot;
         public SkeletonDataAsset normalBox;
         public SkeletonDataAsset epicBox;
 
@@ -56,11 +58,11 @@ namespace SpaceShip.UI
 
             Invoke(nameof(ShowEquipment), 3f);
             Invoke(nameof(ShowClaimButton), 3.5f);
+            Invoke(nameof(ShowTitleReward), 3.5f);
         }
 
         public void ShowEquipment()
         {
-            Debug.Log("Show Equipment");
             equipmentItem.SetActive(true);
             ShowInfoEquipment();
         }
@@ -70,6 +72,7 @@ namespace SpaceShip.UI
         }
         private void OnDisable()
         {
+            titleReward.SetActive(false);
             claimButton.gameObject.SetActive(false);
             equipmentItem.SetActive(false);
             skeState.ClearTrack(0);
@@ -78,15 +81,15 @@ namespace SpaceShip.UI
         {
             claimButton.gameObject.SetActive(true);
         }
+       
         private void OnDestroy()
         {
             claimButton.onClick.RemoveListener(OnClickClaimButton);
         }
-        public void ShowSupplyBox(bool isEpic, ItemInstance itemInstance = null)
+        public void ShowSupplyBox(bool isEpic, SlotInventory slotInventory = null)
         {
             this.gameObject.SetActive(true);
-            this.itemInstance = itemInstance;
-
+            this.slot = slotInventory;
             if (isEpic)
             {
                 ske.skeletonDataAsset = epicBox;
@@ -101,9 +104,10 @@ namespace SpaceShip.UI
             skeState = ske.AnimationState;
 
             ItemRarityTier itemRarityTier = null;
-            if(itemInstance != null)
+            if (slotInventory != null)
             {
-                itemRarityTier = itemInstance.ItemRarity.itemRarityTier;
+                ItemInstance i = slotInventory.dataExtend as ItemInstance;
+                itemRarityTier = i.ItemRarity.itemRarityTier;
             }
             if (itemRarityTier == commonItem)
             {
@@ -125,28 +129,31 @@ namespace SpaceShip.UI
             PlayAnim();
 
         }
-
         private void SetSkin(string skinName)
         {
             ske.Skeleton.SetSkin(skinName);
             ske.Skeleton.SetSlotsToSetupPose();
             ske.AnimationState.Apply(ske.Skeleton);
-
-
         }
         private void ShowInfoEquipment()
         {
-            if (itemInstance == null) return;
-           
+            if (slot == null) return;
+            var itemData = (slot.dataExtend as ItemInstance);
             equipmentUIShow?.SetData(new EquipmentInfoUI()
             {
-                level = itemInstance?.Level ?? 0,
-                mode = EquipmentInfoShowMode.Inventory,
-                isEquip = itemInstance?.IsEquip ?? false,
-                rarity = itemInstance?.ItemRarity,
-            }) ;
-            
+               equipmentItem =slot.GetItem()as CharacterEquipmentItem,
+               level = itemData?.Level ?? 0,
+               mode = EquipmentInfoShowMode.Inventory,
+               isEquip = itemData?.IsEquip ?? false,
+               rarity = itemData?.ItemRarity,
+               empty = false,
+            });
         }
+
+        private void ShowTitleReward()
+        {
+            titleReward.SetActive(true);
+        }    
     }
 
 }

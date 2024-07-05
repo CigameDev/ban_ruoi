@@ -1,7 +1,9 @@
+using NSubstitute.ReceivedExtensions;
 using SpaceShip.Core;
 using SpaceShip.Equipment;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 namespace SpaceShip.UI
@@ -11,33 +13,68 @@ namespace SpaceShip.UI
     {
         public bool isEpicBox;
         [SerializeField] BaseItem gem;
+        [SerializeField] private SupplyBox supplyBox;
 
-        private ItemRarityTier itemRarityTier;
-        private ItemInstance itemInstance;
+        protected override void Start()
+        {
+            base.Start();
+            if (supplyBox == null)
+            {
+                supplyBox = GetComponentInParent<SupplyBox>();
+            }
+        }
         public override void PerformRewardAction()
         {
-            if(rewardsExtract != null && rewardsExtract.Count > 0)
+            SlotInventory slot = new SlotInventory();
+            if (rewardsExtract != null && rewardsExtract.Count > 0)
             {
-                if (rewardsExtract[0] is ItemInventoryReward itemInven)
+                ItemInventoryReward rw = rewardsExtract[0] as ItemInventoryReward;
+                SlotInventory slotInventory = new SlotInventory()
                 {
-                    itemInstance = itemInven.extendData as ItemInstance;
-                }
+                    item = rw.item.ID,
+                    category = rw.item.category.ID,
+                    dataExtend = rw.extendData,
+                    quantity = 1,
+                    Empty = true,
+                };
+                slot = slotInventory;
             }
             if(isEpicBox)
             {
-                HomeView.Instance.ShowSupplyBoxPanel(true, itemInstance);
+                HomeView.Instance.ShowSupplyBoxPanel(true, slot);
             }
             else
             {
-                HomeView.Instance.ShowSupplyBoxPanel(false, itemInstance);
+                HomeView.Instance.ShowSupplyBoxPanel(false, slot);
             }    
         }
 
         public override void ShowVisualRequirement()
         {
             base.ShowVisualRequirement();
-        }
 
+            IRequirement rq = GetActiveRequirement(requirement);
+
+            if (rq is RewardAdsRequirement reward)
+            {
+                if(supplyBox == null)
+                {
+                    supplyBox = GetComponentInParent<SupplyBox>();
+                }
+                if (reward.IsMeetRequirement(null))
+                {
+                    supplyBox.cooldown = reward.GetTimeRemainAvailable();
+                    supplyBox?.ShowAdsIcon(true);
+                    Debug.Log("True");
+                }
+                else
+                {
+                    supplyBox?.ShowAdsIcon(false);
+                    supplyBox.cooldown = reward.GetTimeRemainAvailable();
+                    Debug.Log("False");
+                }
+            }
+        }
         protected override void SetTextIcon()
         {
             IRequirement rq = GetActiveRequirement(requirement);

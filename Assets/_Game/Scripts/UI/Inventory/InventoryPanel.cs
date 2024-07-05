@@ -53,7 +53,7 @@ namespace SpaceShip.UI
             {
                 if (_sortMethod == null)
                 {
-                    _sortMethod = new InventorySortSlot();
+                    _sortMethod = new InventorySortRarity();
                 }
 
                 return _sortMethod;
@@ -615,8 +615,6 @@ namespace SpaceShip.UI
             _item1 = x.GetItem<CharacterEquipmentItem>();
             _item2 = y.GetItem<CharacterEquipmentItem>();
 
-            _xPriority = _item1.characterEquipmentSlot.priority;
-            _yPriority = _item2.characterEquipmentSlot.priority;
             info1 = x.dataExtend as ItemInstance;
             info2 = y.dataExtend as ItemInstance;
             return DoComparison(x, y);

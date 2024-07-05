@@ -17,14 +17,13 @@ namespace SpaceShip.UI
 
         protected List<IReward> rewardsExtract;
 
-        protected Button btnRequire;
+        [SerializeField] protected Button btnRequire;
         [SerializeField] protected Image iconItem;
         [SerializeField] protected TextMeshProUGUI itemText;
         [SerializeField] protected TextMeshProUGUI actionText;
 
-        protected void Start()
+        protected  virtual void Start()
         {
-            btnRequire = GetComponent<Button>();
             btnRequire.onClick.AddListener(OnClickButtonRequire);
         }
 

@@ -692,8 +692,8 @@ public class HomeView : MonoBehaviour
         }
 #endif
     }
-    public void ShowSupplyBoxPanel(bool isEpic, ItemInstance itemInstance  = null)
+    public void ShowSupplyBoxPanel(bool isEpic, SlotInventory slot  = null)
     {
-        supplyBoxPanel.ShowSupplyBox(isEpic, itemInstance);
+        supplyBoxPanel.ShowSupplyBox(isEpic, slot);
     }
 }

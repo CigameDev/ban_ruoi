@@ -210,19 +210,28 @@ public class LosePanel : UIElement
     }
     private void SetReward()
     {
+        int amountExp = GetExpRewardLose();
+        
         ItemInventoryReward expReward = new ItemInventoryReward()
         {
             item = expItem,
-            amount = GetExpRewardLose(),
+            amount = amountExp,
         };
-        reward.Add(expReward);
+        if(amountExp > 0 )
+        {
+            reward.Add(expReward);
+        }
 
+        int amountGold = GetGoldRewardLose();
         ItemInventoryReward goldReward = new ItemInventoryReward()
         {
             item = goldItem,
-            amount = GetGoldRewardLose(),
+            amount = amountGold,
         };
-        reward.Add(goldReward);
+        if( amountGold > 0 )
+        {
+            reward.Add(goldReward);
+        }
 
         List<int> mats = GetFragmentRewardLose();
         for (int i = 0; i < equipmentMaterials.Length; i++)
