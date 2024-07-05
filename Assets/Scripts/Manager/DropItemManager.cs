@@ -83,14 +83,16 @@ public class DropItemManager : MonoBehaviour
             ApplyDropItem(dropItembyLevel, dropItemObj.item, position);
             if (randomRate <= rate || (dropItembyLevel.numberEnemyMustDrop != 0 && Manager.Instance.currentEnemyDie % dropItembyLevel.numberEnemyMustDrop == 0) || (dropItembyLevel.numberEnemyFirstDrop > 0 && Manager.Instance.currentEnemyDie == dropItembyLevel.numberEnemyFirstDrop))
             {
-                SpawnObj(dropItembyLevel, dropItemObj.item, position);
+                var cloneEffectItem = Instantiate( dropItemObj.item);
+                SpawnObj(dropItembyLevel, cloneEffectItem, position);
             }
             if(dropItembyLevel.redropCounter != null)
             {
                 dropItembyLevel.redropCounter.UpdateCounter();
                 if(dropItembyLevel.redropCounter.GetAllowCounter() && dropItembyLevel.redropCounter.GetCounter() % dropItembyLevel.numberEnemyReDrop == 0)
                 {
-                    SpawnObj(dropItembyLevel, dropItemObj.item, position); 
+                    var cloneEffectItem = Instantiate(dropItemObj.item);
+                    SpawnObj(dropItembyLevel, cloneEffectItem, position); 
                     dropItembyLevel.redropCounter.ResetCounter();
                 }
             }
