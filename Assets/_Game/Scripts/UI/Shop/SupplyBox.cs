@@ -18,6 +18,7 @@ namespace SpaceShip.UI
 		[HideInInspector] public bool isShowAds;
 		[HideInInspector]public double cooldown;
 		[SerializeField] IntVariable epicBoxRemainPity;
+		[SerializeField] IntVariable keyVariable;
 		[SerializeField]
 		ModifyRankExtractSO modifyRankExtractSO;
 
@@ -83,6 +84,8 @@ namespace SpaceShip.UI
                 insuranceText.text = $"Get Epic equipment in {epicBoxRemainPity.Value} opens";
             }
 		}
+
+		
     }
 	
 }

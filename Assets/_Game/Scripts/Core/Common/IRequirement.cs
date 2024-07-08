@@ -810,16 +810,16 @@ namespace SpaceShip.Core
         }
     }
 
-    /*[System.Serializable]
+    [System.Serializable]
     public class LocalItemAvailableControl : IAvailableControl
     {
         public float timePeriod; //<0 indicate one time only
         public string idSave;
         private DateTime _lastTime = DateTime.MinValue;
 
-        public void OnProductInit(ProductInfo product)
-        {
-        }
+        //public void OnProductInit(ProductInfo product)
+        //{
+        //}
 
         public bool IsAvailableCurrent()
         {
@@ -842,8 +842,8 @@ namespace SpaceShip.Core
 
         public void OnBeforeClaimProduct()
         {
-            GlobalVariables.Instance.SaveData(idSave + "_lastTimePurchase",
-                TimeManager.UtcNow.ToString(CultureInfo.InvariantCulture));
+            GameDatabase.Instance.SaveData(idSave + "_lastTimePurchase",
+                 WorldTimeAPI.Instance.GetTimeNow().ToString(CultureInfo.InvariantCulture));
         }
 
         public void OnAfterClaimedProduct()
@@ -852,9 +852,9 @@ namespace SpaceShip.Core
 
         public float GetRemainTime()
         {
-            var transitionInfo = GlobalVariables.Instance.LoadString(idSave + "_lastTimePurchase", string.Empty);
+            var transitionInfo = GameDatabase.Instance.LoadString(idSave + "_lastTimePurchase", string.Empty);
             DateTime.TryParse(transitionInfo, out _lastTime);
-            double distanceTime = (_lastTime.AddSeconds(timePeriod) - TimeManager.UtcNow).TotalSeconds;
+            double distanceTime = (_lastTime.AddSeconds(timePeriod) - WorldTimeAPI.Instance.GetTimeNow()).TotalSeconds;
             if (distanceTime > timePeriod)
             {
                 return -1;
@@ -869,7 +869,7 @@ namespace SpaceShip.Core
         }
     }
 
-    [System.Serializable]
+    /*[System.Serializable]
     public class LocalDailyAvailableControl : IAvailableControl
     {
         public int numberDay = 1;

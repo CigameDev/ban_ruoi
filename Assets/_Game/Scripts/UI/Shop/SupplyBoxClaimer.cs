@@ -25,6 +25,7 @@ namespace SpaceShip.UI
         }
         public override void PerformRewardAction()
         {
+            
             SlotInventory slot = new SlotInventory();
             if (rewardsExtract != null && rewardsExtract.Count > 0)
             {
