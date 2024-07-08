@@ -286,6 +286,7 @@ namespace SpaceShip.Core
 
         public override bool IsMeetRequirement(RequirementCheck target)
         {
+            Debug.Log("Reward Ads " + accumNumber + "   " + numberRequirement);
             return base.IsMeetRequirement(target) && accumNumber < numberRequirement
                 // && GameGlobalManager.IsRewardAdsReady
                 ;
@@ -719,6 +720,7 @@ namespace SpaceShip.Core
 
         public bool IsAvailableCurrent()
         {
+            Debug.Log("NumberTimeAvaiable " + CurrentTime + "   " + numberTime);
             return CurrentTime < numberTime;
         }
 
@@ -827,7 +829,6 @@ namespace SpaceShip.Core
             {
                 return false;
             }
-
             return GetRemainTime() <= 0;
             // var transitionInfo = ES3.LoadString(idSave + "_lastTimePurchase", string.Empty);
             // DateTime dateTime = DateTime.MinValue;
