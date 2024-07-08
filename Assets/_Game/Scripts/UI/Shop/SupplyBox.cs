@@ -32,7 +32,7 @@ namespace SpaceShip.UI
 			if(isEpic)
 			{
 				insuranceText.gameObject.SetActive(true);
-				int value = modifyRankExtractSO.Current;
+				int value = modifyRankExtractSO.Remain;
                 insuranceText.text = $"Get Epic equipment in {value} opens";
             }
             else
@@ -54,7 +54,8 @@ namespace SpaceShip.UI
 			cooldown -= Time.deltaTime;
 			int hour = (int)(cooldown / 3600);
             int minutes = (int)((cooldown % 3600) / 60);
-			freeTime.text = $"Free Timer : {hour}h {minutes}m";
+			int seconds = (int)(cooldown - hour *3600 -minutes *60);
+			freeTime.text = $"Free in {hour}:{minutes}:{seconds}";
 
 			if(cooldown <=0)
 			{
