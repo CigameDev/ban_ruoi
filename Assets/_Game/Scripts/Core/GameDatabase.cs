@@ -57,8 +57,8 @@ namespace SpaceShip.Core
                 if (existsGuids.FirstOrDefault(x => Equals(x, g)) == null)
                 {
                     bool userClickOk = EditorUtility.DisplayDialog(
-                        "My Dialog Title",
-                        "Would you like to perform this action?",
+                        "GameDatabase Changed",
+                        "Thực hiện reload để thay đổi?",
                         "Yes",
                         "No"
                     );
@@ -67,15 +67,17 @@ namespace SpaceShip.Core
                     {
                         // Code to execute if user clicked "Yes"
                         Debug.Log("User clicked Yes");
+                        ReloadData();
                     }
                     else
                     {
                         // Code to execute if user clicked "No"
                         Debug.Log("User clicked No");
                     }
-                    break;
+                    return;
                 }
             }
+            Debug.Log("User clicked CheckAndReloadData");
         }
 
         private string GetGuid(BaseAbstractItem obj)
