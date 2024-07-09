@@ -720,7 +720,12 @@ namespace SpaceShip.Core
 
         public bool IsAvailableCurrent()
         {
-            Debug.Log("NumberTimeAvaiable " + CurrentTime + "   " + numberTime);
+            if (CurrentTime >= numberTime && availableControl != null && availableControl.GetRemainTime() <= 0)
+            {
+                CurrentTime = 0;
+                GameDatabase.Instance.SaveData(idSave + "_number", CurrentTime);
+                ES3.Save(idSave + "_number", CurrentTime);
+            }
             return CurrentTime < numberTime;
         }
 
