@@ -1,3 +1,4 @@
+using SpaceShip.Core;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -63,27 +64,34 @@ public class Shielder : MonoBehaviour
             listEnemies[i].BuffStatModifier(damageReduceModifier);
 
             GameObject shield = VfxManager.instance.SpawnShield(tfEnemy, tfEnemy.position);
-            EnemyRank enemyRank = listEnemies[i].EnemyData.enemyRank;
-            if (enemyRank == EnemyRank.Normal)
+            shield.transform.localScale = Vector3.one;
+            IArea iArea = listEnemies[i].gameObject.GetComponent<IArea>();
+            Collider2D shieldCollider = shield.GetComponent<Collider2D>();
+            if(iArea != null && shieldCollider != null)
             {
-                shield.transform.localScale = Vector3.one * 0.25f;
+                Vector3 center = iArea.GetCenter();
+                Vector3 radius = iArea.GetRadius();
+                Vector3 shieldRadius = shieldCollider.bounds.size;
+                shield.transform.position = center;
+                shield.transform.localScale = (radius.x > radius.y ? radius.x : radius.y) /(shieldRadius.x > shieldRadius.y ? shieldRadius.x : shieldRadius.y) * Vector3.one;
             }
-            else if (enemyRank == EnemyRank.Elite)
-            {
-                shield.transform.localScale = Vector3.one * 0.65f;
-            }
-            else if (enemyRank == EnemyRank.Champion)
-            {
-                shield.transform.localScale = Vector3.one;
-            }
-            else if (enemyRank == EnemyRank.MiniBoss)
-            {
-                shield.transform.localScale = Vector3.one * 2f;
-            }
-            else if (enemyRank == EnemyRank.Boss)
-            {
-                shield.transform.localScale = Vector3.one * 3f;
-            }
+            //else
+            //{
+            //    EnemyRank enemyRank = listEnemies[i].EnemyData.enemyRank;
+            //    if (enemyRank == EnemyRank.Normal)
+            //    {
+            //        shield.transform.localScale = Vector3.one * 0.25f;
+            //    }
+            //    else if (enemyRank == EnemyRank.Elite)
+            //    {
+            //        shield.transform.localScale = Vector3.one * 0.65f;
+            //    }
+            //    else if (enemyRank == EnemyRank.Champion)
+            //    {
+            //        shield.transform.localScale = Vector3.one;
+            //    }
+            //}
+
             listShields.Add(shield);
         }
     }
