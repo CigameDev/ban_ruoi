@@ -16,6 +16,36 @@ namespace SpaceShip.UI
 		public List<RecipeMerge> recipes;
 	}
 
+	[Serializable]
+	public class RecipeController
+	{
+		private SlotInventory _mainSlot;
+		private RecipeMerge _recipeMerge;
+		private SlotInventory[] _materials;
+		private RecipeController(RecipeMerge recipeMerge,SlotInventory slotInventory)
+		{
+			_recipeMerge = recipeMerge;
+			_mainSlot = slotInventory;
+			_materials = new SlotInventory[_recipeMerge.mergeRequirements.Count];
+		}
+
+
+		public static RecipeController BuildRecipeController(SlotInventory mainSlot,EquipmentRecipeConfig availableRecipe)
+		{
+			var item = mainSlot.GetItem() as CharacterEquipmentItem;
+			var itemInfo = mainSlot.dataExtend as ItemInstance;
+			if (item == null || itemInfo == null) return null;
+			var recipeMatch = availableRecipe.recipes.FirstOrDefault(x => x.mainMergeRarity == itemInfo.ItemRarity);
+			if (recipeMatch == null) return null;
+			return new RecipeController(recipeMatch, mainSlot);
+		}
+
+		public bool TryFillRequirement(SlotInventory slotInventory)
+		{
+			return false;
+		}
+	}
+
 
 	[Serializable]
 	public class RecipeMerge
@@ -26,6 +56,7 @@ namespace SpaceShip.UI
 		public ItemRarity resultRarity;
 		public ItemRarity mainMergeRarity;
 		public List<MergeMaterialRequire> mergeRequirements;
+
 	}
 
 	[Serializable]
@@ -36,6 +67,7 @@ namespace SpaceShip.UI
 		public bool requireSameType;
 		[ShowIf("@!requireSameType")]
 		public bool requireSameSlot;
+
 
 		public string GetOption()
 		{

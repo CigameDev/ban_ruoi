@@ -58,7 +58,7 @@ namespace SpaceShip.Core
                 {
                     bool userClickOk = EditorUtility.DisplayDialog(
                         "GameDatabase Changed",
-                        "Thực hiện reload để thay đổi?",
+                        "Thực hiện reload lại scriptable database?",
                         "Yes",
                         "No"
                     );
@@ -68,6 +68,8 @@ namespace SpaceShip.Core
                         // Code to execute if user clicked "Yes"
                         Debug.Log("User clicked Yes");
                         ReloadData();
+                        EditorUtility.SetDirty(this);
+                        AssetDatabase.SaveAssetIfDirty(this);
                     }
                     else
                     {
