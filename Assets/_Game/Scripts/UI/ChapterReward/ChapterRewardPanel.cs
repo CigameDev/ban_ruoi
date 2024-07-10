@@ -2,6 +2,7 @@ using DanielLochner.Assets.SimpleScrollSnap;
 using EazyEngine.UI;
 using ScriptableObjectArchitecture;
 using SpaceShip.BG_Database;
+using Spine.Unity;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -15,7 +16,14 @@ namespace SpaceShip.UI
     {
         [SerializeField] Button backBtn, claimBtn;
         [SerializeField] ChapterRewardConfigVariable chapterRewardConfigVariable;
+        [SerializeField] Image fillProcessImage;
+        [SerializeField] SkeletonGraphic checkpoint_10, checkpoint_20, checkpoint_30;
 
+        public const string OpenedChest = "Action";
+        public const string UnlockableChest = "Idle_Open";
+        public const string LockedChest = "Idle";
+
+        private Spine.AnimationState skeState_10,skeState_20,skeState_30;
         private PlayerDataVariable playerDataVariable;
         private int mapUnlocked;
         private int wavePassed;
@@ -27,7 +35,9 @@ namespace SpaceShip.UI
         {
             simpleScrollSnap = GetComponentInChildren<SimpleScrollSnap>();
             playerDataVariable = chapterRewardConfigVariable.playerDataVariable;
-
+            skeState_10 = checkpoint_10.AnimationState;
+            skeState_20 = checkpoint_20.AnimationState;
+            skeState_30 = checkpoint_30.AnimationState;
         }
         private void OnEnable()
         {
@@ -36,6 +46,7 @@ namespace SpaceShip.UI
             chapterRewardConfigVariable.LoadData();
             chapterRewardSave = chapterRewardConfigVariable.saveDataProcess;
             mapIndex = GetMapIndex();
+            VisualChest();
             Debug.Log("map index "+mapIndex);
         }
         private void Start()
@@ -84,6 +95,10 @@ namespace SpaceShip.UI
             this.gameObject.SetActive(false);
         }
 
+        private void VisualChest()
+        {
+            
+        }    
         private void OnDestroy()
         {
             backBtn.onClick.RemoveListener(OnClickBack);
