@@ -48,7 +48,7 @@ public class HomeView : MonoBehaviour
     [SerializeField] Sprite selectSprite, defaultSprite;
     [SerializeField] Button shopBtn, inventoryBtn, battleBtn, specialModeBtn, talentTreeBtn;
     [SerializeField] SkeletonGraphic skeMap;
-    [SerializeField] GameObject energyPanel;
+    [SerializeField] GameObject energyPanel, chapterRewardPanel;
     [SerializeField] UIElement energyPopup,settingPopup;
     [SerializeField] RectTransform rectFlyEnergy;
     List<MapData> listMapData = new List<MapData>();
@@ -351,7 +351,8 @@ public class HomeView : MonoBehaviour
 
     private void ClickChapterRewardBtn()
     {
-        ShowComingSoon();
+        //ShowComingSoon();
+        chapterRewardPanel.gameObject.SetActive(true);
     }
     private void ClickBattlePassBtn()
     {
