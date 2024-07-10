@@ -24,6 +24,7 @@ namespace SpaceShip.Equipment
         public Image iconSlotType;
         public GameObject equipped;
         public Image imgEmpty;
+        public GameObject mergeSign;
 
         public ItemTier sTier;
         public ItemRarityLevelUIConfigVariable rarityLevelInfos;
@@ -72,7 +73,10 @@ namespace SpaceShip.Equipment
                 {
                     equipped.gameObject.SetActive(data.isEquip);
                 }
-
+                if (mergeSign)
+                {
+                    mergeSign.gameObject.SetActive(data.canMerge);
+                }
 
                 foreach (var icon in icons)
                 {
@@ -102,6 +106,7 @@ namespace SpaceShip.Equipment
         public bool empty;
         public bool isEquip;
         public int level = 1;
+        public bool canMerge;
     }
 
     public enum EquipmentInfoShowMode

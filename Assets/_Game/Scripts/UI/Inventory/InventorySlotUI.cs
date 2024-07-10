@@ -29,6 +29,7 @@ namespace SpaceShip.UI
         public Image imgEmpty;
         public SlotInventory Data { get; set; }
         public EquipmentUIShow equipmentUIShow;
+        public bool mergeMode;
         public  void SetData(SlotInventory data)
         {
            // base.setData(data);
@@ -42,6 +43,7 @@ namespace SpaceShip.UI
                isEquip = itemData?.IsEquip ?? false,
                rarity = itemData?.ItemRarity,
                empty = Data.Empty,
+               canMerge = mergeMode ?  GameDatabase.Instance.combineCacheData.IsCanMerge(data) : false
            });
             /*content.gameObject.SetActive(!data.Empty);
             if(imgEmpty!=null) imgEmpty.enabled = data.Empty;

@@ -32,6 +32,12 @@ namespace EazyEngine.UI
         [SerializeField] protected bool isSoundPopupFx;
 
 
+        protected bool isActive;
+        public bool IsActive
+        {
+            get => isActive;
+            set => isActive = value;
+        }
         public void showRelative()
         {
             show(false);
@@ -63,6 +69,7 @@ namespace EazyEngine.UI
         public void show(bool imediately)
         {
             onStartShow?.Invoke();
+            IsActive = true;
             if (!imediately)
             {
                 var o = gameObject;
@@ -101,6 +108,7 @@ namespace EazyEngine.UI
         public void close()
         {
             onStartCloseEvent.Invoke();
+            IsActive = false;
             if (tweenClose)
             {
                 TweenBehavior.Instance.pushAnimation(

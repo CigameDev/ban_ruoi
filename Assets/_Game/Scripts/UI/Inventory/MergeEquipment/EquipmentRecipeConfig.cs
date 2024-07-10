@@ -14,6 +14,16 @@ namespace SpaceShip.UI
 	{
 		[ListDrawerSettings(ShowIndexLabels = true, ListElementLabelName = "@Label")]
 		public List<RecipeMerge> recipes;
+
+		public RecipeMerge FindRecipeMatch(SlotInventory mainSlot)
+		{
+			var item = mainSlot.GetItem() as CharacterEquipmentItem;
+			var itemInfo = mainSlot.dataExtend as ItemInstance;
+			if (item == null || itemInfo == null) return null;
+			var recipeMatch = recipes.FirstOrDefault(x => x.mainMergeRarity == itemInfo.ItemRarity);
+			if (recipeMatch == null) return null;
+			return recipeMatch;
+		}
 	}
 
 	[Serializable]
@@ -32,10 +42,12 @@ namespace SpaceShip.UI
 
 		public static RecipeController BuildRecipeController(SlotInventory mainSlot,EquipmentRecipeConfig availableRecipe)
 		{
-			var item = mainSlot.GetItem() as CharacterEquipmentItem;
-			var itemInfo = mainSlot.dataExtend as ItemInstance;
-			if (item == null || itemInfo == null) return null;
-			var recipeMatch = availableRecipe.recipes.FirstOrDefault(x => x.mainMergeRarity == itemInfo.ItemRarity);
+			// var item = mainSlot.GetItem() as CharacterEquipmentItem;
+			// var itemInfo = mainSlot.dataExtend as ItemInstance;
+			// if (item == null || itemInfo == null) return null;
+			// var recipeMatch = availableRecipe.recipes.FirstOrDefault(x => x.mainMergeRarity == itemInfo.ItemRarity);
+			// if (recipeMatch == null) return null;
+			var recipeMatch = availableRecipe.FindRecipeMatch(mainSlot);
 			if (recipeMatch == null) return null;
 			return new RecipeController(recipeMatch, mainSlot);
 		}

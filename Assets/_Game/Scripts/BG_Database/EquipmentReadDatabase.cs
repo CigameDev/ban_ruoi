@@ -126,6 +126,8 @@ namespace SpaceShip.BG_Database
         [Button]
         private void LoadDatabaseEquipment()
         {
+            var equipmentTemplate = GameDatabase.Instance.GetItems<CharacterEquipmentItem>().First();
+            var databaseSetTemplate = GameDatabase.Instance.GetItems<CharacterEquipmentSet>().First();
             Debug.Log("<color=yellow>Start Load Equipment Database</color>");
             Dictionary<string, Bgdb_EquipmentList> dictEquip = new Dictionary<string, Bgdb_EquipmentList>();
             var data = Bgdb_EquipmentList.FindEntities(x => true);
@@ -147,6 +149,8 @@ namespace SpaceShip.BG_Database
                     findEquip = ScriptableObject.CreateInstance<CharacterEquipmentItem>();
                     findEquip.ID = equip.Bgdb_inGameID;
                     var path = $"{folderSOEquipment}/{equip.Bgdb_inGameID}.asset";
+                    findEquip.category = equipmentTemplate.category;
+                    findEquip.weightInventory = equipmentTemplate.weightInventory;
 
                     if (!File.Exists(path))
                     {
@@ -168,6 +172,7 @@ namespace SpaceShip.BG_Database
                         findSet = ScriptableObject.CreateInstance<CharacterEquipmentSet>();
                         var path = $"{folderSOEquipment}/{equip.Bgdb_setId}.asset";
                         findSet.ID = equip.Bgdb_setId;
+                        findSet.category = databaseSetTemplate.category;
 
                         if (!File.Exists(path))
                         {
@@ -188,6 +193,8 @@ namespace SpaceShip.BG_Database
                         (!string.IsNullOrWhiteSpace(equip.Bgdb_setTier) ? allTier.Last() : allTier[0]);
                     EditorUtility.SetDirty(findSet);
                 }
+
+                findEquip.equipmentSet = findSet;
 
                 findEquip.Names[0].Value = equip.Bgdb_equipName;
                 findEquip.Descriptions[0].Value = equip.Bgdb_equipDes;

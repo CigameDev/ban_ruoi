@@ -6,6 +6,7 @@ using ScriptableObjectArchitecture;
 using SdkService.Runtime;
 using SpaceShip.SO_Data;
 using Sirenix.OdinInspector;
+using SpaceShip.UI;
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
@@ -33,6 +34,7 @@ namespace SpaceShip.Core
         public BaseItem energyItem;
         public BaseItem expItem;
         public BaseItem[] equipmentMaterials;
+        public CombineCacheData combineCacheData;
 
         private void OnEnable()
         {
