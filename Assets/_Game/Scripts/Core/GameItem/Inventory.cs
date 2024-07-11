@@ -263,6 +263,7 @@ namespace SpaceShip.Core
             if (dataExtend != null) return GameDatabase.Instance.GetItem<ItemRarity>(dataExtend.Rarity).level;
             return GetItem().rank;
         }
+
     }
 
 

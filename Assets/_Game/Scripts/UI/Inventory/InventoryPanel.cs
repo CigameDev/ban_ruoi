@@ -738,6 +738,30 @@ namespace SpaceShip.UI
     [System.Serializable]
     public class InventorySortMergeRarity : InventorySortMethod
     {
+        private RecipeController _recipeController;
+        public static int instanceCount = 0;
+        public int id;
+
+
+        public InventorySortMergeRarity()
+        {
+            id = instanceCount++;
+            Debug.Log($"InventorySortMergeRarity Init {id}");
+        }
+        private bool DoComparisonMergeRecipe(out int result, bool isReverse = true)
+        {
+            result = 0;
+            Debug.Log($"InventorySortMergeRarity Compare {id} {_recipeController != null}");
+            if (_recipeController != null)
+            {
+                _xPriority = _recipeController.IsMaterialMerge(_slotX) ? 1 : 0;
+                _yPriority = _recipeController.IsMaterialMerge(_slotY)  ? 1 : 0;
+                // Debug.Log($"Check Can Merge Recipe {_slotX} {_slotY}");
+                result = isReverse ? _yPriority.CompareTo(_xPriority) : _xPriority.CompareTo(_yPriority);
+            }
+
+            return result != 0;
+        }
         protected bool DoComparisonMerge(out int result, bool isReverse = true)
         {
             _xPriority = GameDatabase.Instance.combineCacheData.IsCanMerge(_slotX) ? 1 : 0;
@@ -750,6 +774,11 @@ namespace SpaceShip.UI
 
         protected override int DoComparison(SlotInventory x, SlotInventory y)
         {
+            if (DoComparisonMergeRecipe(out result))
+            {
+                return result;
+            }
+            
             if (DoComparisonMerge(out result))
             {
                 return result;
@@ -779,6 +808,14 @@ namespace SpaceShip.UI
 
             DoComparisonID(out result);
             return result;
+        }
+
+
+
+        public void SetRecipeMergeCtrl(RecipeController recipeMergeCtrl)
+        {
+            _recipeController = recipeMergeCtrl;
+            Debug.Log($"InventorySortMergeRarity SetRecipe {id} {_recipeController != null}");
         }
     }
 

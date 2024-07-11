@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using EazyEngine.Core;
 using MoreMountains.Tools;
+using ScriptableObjectArchitecture;
 using SpaceShip.Core;
 using SpaceShip.Equipment;
 using TMPro;
@@ -16,8 +17,9 @@ namespace SpaceShip.UI
         public int LevelMerge { get; set; }
     }
 
-    public class InventorySlotUI :  ListViewItem,IViewData<SlotInventory>
+    public class InventorySlotUI : ListViewItem, IViewData<SlotInventory>
     {
+        public SlotInventoryVariable slotSelectVariable;
         public GameObject content;
         public List<Image> icons;
         public ImageSpritePicker[] ranks;
@@ -25,26 +27,29 @@ namespace SpaceShip.UI
         public GameObject objNotice;
         public Image iconSlotType;
         public GameObject equipped;
-        
+
         public Image imgEmpty;
         public SlotInventory Data { get; set; }
         public EquipmentUIShow equipmentUIShow;
         public bool mergeMode;
-        public  void SetData(SlotInventory data)
+        private IValidateInvSlotState _validateSlotState;
+
+        public void SetData(SlotInventory data)
         {
-           // base.setData(data);
-           Data = data;
-           var itemData = (data.dataExtend as ItemInstance);
-           equipmentUIShow?.SetData(new EquipmentInfoUI()
-           {
-               equipmentItem = Data.GetItem() as CharacterEquipmentItem,
-               level = itemData?.Level ?? 0,
-               mode = EquipmentInfoShowMode.Inventory,
-               isEquip = itemData?.IsEquip ?? false,
-               rarity = itemData?.ItemRarity,
-               empty = Data.Empty,
-               canMerge = mergeMode ?  GameDatabase.Instance.combineCacheData.IsCanMerge(data) : false
-           });
+            // base.setData(data);
+            Data = data;
+            var itemData = (data.dataExtend as ItemInstance);
+            equipmentUIShow?.SetData(new EquipmentInfoUI()
+            {
+                equipmentItem = Data.GetItem() as CharacterEquipmentItem,
+                level = itemData?.Level ?? 0,
+                mode = EquipmentInfoShowMode.Inventory,
+                isEquip = itemData?.IsEquip ?? false,
+                rarity = itemData?.ItemRarity,
+                empty = Data.Empty,
+                canMerge = mergeMode ? GameDatabase.Instance.combineCacheData.IsCanMerge(data) : false
+            });
+            ValidateStateItem();
             /*content.gameObject.SetActive(!data.Empty);
             if(imgEmpty!=null) imgEmpty.enabled = data.Empty;
             if (data.Empty)
@@ -67,7 +72,7 @@ namespace SpaceShip.UI
                 {
                     equipped.gameObject.SetActive(data.dataExtend?.IsEquip ?? false);
                 }
-         
+
 
                 foreach (var icon in icons)
                 {
@@ -93,7 +98,7 @@ namespace SpaceShip.UI
                 // {
                 //     rank.setFrameIndex(Mathf.Max(data.dataExtend?.Rank ?? 0, mainItem.rank));
                 // }
-             
+
                 objNotice.SetActive(false);
             }*/
         }
@@ -103,14 +108,54 @@ namespace SpaceShip.UI
             objNotice.SetActive(showNotice);
         }
 
-    
+
         public void SelectItem()
         {
-            if(Data.Empty) return;
-            MMEventManager.TriggerEvent(new ShowItemDetailEvent()
-            {
-                slot = Data
-            });
+            if (Data.Empty || selectedSign.activeInHierarchy || panelDisable.activeInHierarchy) return;
+            if (slotSelectVariable)
+                slotSelectVariable.Value = Data;
         }
+
+        public GameObject selectedSign;
+
+
+        public GameObject panelDisable;
+
+        public void SetValidateSlotState(IValidateInvSlotState validateSlotState)
+        {
+            _validateSlotState = validateSlotState;
+            ValidateStateItem();
+        }
+
+        public void ValidateStateItem()
+        {
+            if (panelDisable)
+            {
+                bool isDisable = false;
+                if (_validateSlotState != null)
+                {
+                    isDisable = isDisable || !_validateSlotState.IsEnable(Data);
+                }
+
+                panelDisable.SetActive(isDisable);
+            }
+
+            if (selectedSign)
+            {
+                bool isSelected = false;
+                if (_validateSlotState != null)
+                {
+                    isSelected = _validateSlotState.IsSelected(Data);
+                }
+
+                selectedSign.SetActive(isSelected);
+            }
+        }
+    }
+
+    public interface IValidateInvSlotState
+    {
+        bool IsEnable(SlotInventory data);
+        bool IsSelected(SlotInventory data);
     }
 }

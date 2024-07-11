@@ -21,10 +21,11 @@ using Random = UnityEngine.Random;
 
 namespace SpaceShip.UI
 {
-    public class PanelCombine : ListViewCustom<InventorySlotUI, SlotInventory>
+    public class PanelCombine : ListViewCustom<InventorySlotUI, SlotInventory>, IValidateInvSlotState
     {
         public bool allWeapon;
         public SlotInventoryVariable slotSelect;
+        public SlotMergeItemUI mainMerge;
         public SlotMergeItemUI[] requireMerge;
         public SlotMergeItemUI resultMerge;
         public Image circleFill;
@@ -35,9 +36,10 @@ namespace SpaceShip.UI
         public UIElement tapToContinue, tapToClose;
 
         public TMP_Dropdown dropdownFilter;
-        
+        private Dictionary<string, List<SlotInventory>> _cacheBySlot;
         private string _sortModeKey;
         private ISortInventory _sortMethod;
+        private RecipeController _recipeController;
 
         public string SortMethodSelect
         {
@@ -70,7 +72,7 @@ namespace SpaceShip.UI
             new Dictionary<string, ISortInventory>()
             {
                 { "", new InventorySortMergeRarity() },
-                { "default", new InventorySortRarity() },
+                { "default", new InventorySortMergeRarity() },
             };
 
         private string _filterItem;
@@ -79,6 +81,7 @@ namespace SpaceShip.UI
         // public ItemDisplayBoosterUpRank mainStat;
         public Button btnAgain;
         private List<CharacterEquipmentSlot> allSlots;
+
         public void ReCombine()
         {
             GetComponent<UIElement>().close(true);
@@ -96,18 +99,20 @@ namespace SpaceShip.UI
             {
                 listOptions.Add(new TMP_Dropdown.OptionData(s.Name));
             }
+
             dropdownFilter.options = listOptions;
             dropdownFilter.RefreshShownValue();
         }
 
         public void OnChangeFilter()
         {
-            _filterItem = dropdownFilter.value == 0 ? string.Empty : allSlots[dropdownFilter.value].ID;
+            _filterItem = dropdownFilter.value == 0 ? string.Empty : allSlots[dropdownFilter.value - 1].ID;
             SelectSlot();
         }
 
         protected override void OnEnable()
         {
+            _cacheBySlot = null;
             base.OnEnable();
             IsEquip = false;
             SelectSlot();
@@ -153,7 +158,7 @@ namespace SpaceShip.UI
                         x.item == slotSelect.Value.item && x.dataExtend != null
                     // && x.dataExtend.Rank == slotSelect.Value.dataExtend.Rank
                 );
-                btnCombine.gameObject.SetActive(false);
+                btnCombine.gameObject.SetActive(_recipeController?.IsReadyMerge() ?? false);
 
                 if (slotSelect.Value.dataExtend.IsEquip)
                 {
@@ -164,14 +169,34 @@ namespace SpaceShip.UI
             }
             else
             {
-                slots = new List<SlotInventory>();
-                BaseInventoryPanel inventoryPanel = FindObjectOfType<InventoryPanel>();
-                for (int i = inventoryPanel.DataSource.Count - 1; i >= 0; --i)
+                if (_cacheBySlot == null)
                 {
-                    slots.Add(inventoryPanel.DataSource[i]);
+                    _cacheBySlot = new Dictionary<string, List<SlotInventory>>();
+                    slots = new List<SlotInventory>();
+                    BaseInventoryPanel inventoryPanel = FindObjectOfType<InventoryPanel>();
+                    for (int i = inventoryPanel.DataSource.Count - 1; i >= 0; --i)
+                    {
+                        var slot = inventoryPanel.DataSource[i];
+                        slots.Add(inventoryPanel.DataSource[i]);
+                        var slotId = slot.GetItem<CharacterEquipmentItem>().characterEquipmentSlot.ID;
+                        _cacheBySlot.TryAdd(slotId,
+                            new List<SlotInventory>());
+                        _cacheBySlot[slotId].Add(slot);
+                    }
+                }
+                else
+                {
+                    if (string.IsNullOrWhiteSpace(_filterItem))
+                    {
+                        slots = _cacheBySlot.SelectMany(pair => pair.Value).ToList();
+                    }
+                    else
+                    {
+                        slots = _cacheBySlot[_filterItem];
+                    }
                 }
 
-                btnCombine.gameObject.SetActive(false);
+                btnCombine.gameObject.SetActive(_recipeController?.IsReadyMerge() ?? false);
             }
 
             // slots.RemoveAll(x => x.dataExtend != null && x.dataExtend.Rank == 4);
@@ -188,6 +213,7 @@ namespace SpaceShip.UI
             // }
             // containerListWeapon.show(true);
             // statPanel.close(true);
+            slots.RemoveAll(x => x == mainSlot);
             DataSource = slots.ToObservableList();
             DataSource.Comparison = Comparison;
             IExtendData upgradeData = null;
@@ -263,43 +289,22 @@ namespace SpaceShip.UI
                 circleFill.material.SetFloat("_DistortAmount", 0);
                 circleFill.material.SetFloat("_Glow", 0);
             }*/
+
+            RegisterHandleStateAllItem();
+        }
+
+        private void RegisterHandleStateAllItem()
+        {
+            foreach (var item in Items)
+            {
+                item.GetComponent<InventorySlotUI>().SetValidateSlotState(this);
+            }
         }
 
 
         private int Comparison(SlotInventory x, SlotInventory y)
         {
             return SortMethod.Comparison(x, y);
-            var rank1 = y.GetRank();
-            var rank2 = x.GetRank();
-            if (rank1 == rank2)
-            {
-                if (x.GetItem() is CharacterEquipmentItem equip1 && y.GetItem() is CharacterEquipmentItem equip2)
-                {
-                    var compareCate = equip1.category.GetHashCode().CompareTo(equip2.category.GetHashCode());
-                    if (compareCate == 0)
-                    {
-                        return String.Compare(x.item, y.item, StringComparison.Ordinal); //for performance
-                        // var index1 = GameDatabase.Instance.items.FindIndex(a => a == x.GetItem());
-                        // var index2 = GameDatabase.Instance.items.FindIndex(a => a == y.GetItem());
-                        // return index1.CompareTo(index2);
-                    }
-                    else
-                    {
-                        return compareCate;
-                    }
-                }
-                else
-                {
-                    return String.Compare(x.item, y.item, StringComparison.Ordinal);
-                    // var index1 = GameDatabase.Instance.items.FindIndex(a => a == x.GetItem());
-                    // var index2 = GameDatabase.Instance.items.FindIndex(a => a == y.GetItem());
-                    // return index1.CompareTo(index2);
-                }
-            }
-            else
-            {
-                return y.GetRank().CompareTo(x.GetRank());
-            }
         }
 
         public override ObservableList<SlotInventory> DataSource
@@ -343,11 +348,43 @@ namespace SpaceShip.UI
         public void UnSelectItem(SlotMergeItemUI slot)
         {
             _unSelectMemory = slot.Data;
+            if (slot.Data.Empty)
+            {
+                return;
+            }
+
             slot.setData(new SlotInventory()
             {
                 Empty = true
             });
-            btnCombine.gameObject.SetActive(false);
+            if (slot == mainMerge)
+            {
+                //remove main
+                foreach (var mat in requireMerge)
+                {
+                    if (mat.Data.Empty) continue;
+                    mat.setData(new SlotInventory()
+                    {
+                        Empty = true
+                    });
+                }
+
+                _recipeController = null;
+                (SortMethod as InventorySortMergeRarity)?.SetRecipeMergeCtrl(null);
+                SelectSlot();
+                ShowResult();
+            }
+            else
+            {
+                _recipeController.UnFillRequirement(slot.Data);
+                //remove material
+                foreach (var item in Items)
+                {
+                    item.GetComponent<InventorySlotUI>().ValidateStateItem();
+                }
+            }
+
+            btnCombine.gameObject.SetActive(_recipeController?.IsReadyMerge() ?? false);
         }
 
         public void OnDoneUnSelectItem(SlotMergeItemUI slot)
@@ -407,25 +444,65 @@ namespace SpaceShip.UI
 
         protected void WrapSelectItem(int index)
         {
+            bool isSelectMain = IsSelectMain;
             SelectItem(GetItemComponent(index));
             SelectedIndices.Remove(index);
             SelectedIndex = -1;
             if (cacheSlotSelect != null)
-                RemoveList(cacheSlotSelect);
+            {
+                if (isSelectMain)
+                {
+                    RemoveList(cacheSlotSelect);
+                }
+                else
+                {
+                }
+            }
             else
             {
-                UpdateAllList();
+                // UpdateAllList();
             }
         }
 
 
         protected SlotInventory cacheSlotSelect;
 
+        private bool IsSelectMain => mainMerge.Data?.Empty ?? true;
+
         public void SelectItem(object item)
         {
             var slotItem = (InventorySlotUI)item;
 
-            var emptySlot = requireMerge.Find(x => x.Data.Empty);
+            bool isMainSelect = IsSelectMain;
+            if (_recipeController != null && !_recipeController.IsMaterialMerge(slotItem.Data))
+            {
+                return;
+            }
+
+            var emptySlot = isMainSelect ? mainMerge : requireMerge.Find(x => x.Data.Empty);
+            if (isMainSelect)
+            {
+                // SelectSlot();
+                _recipeController = GameDatabase.Instance.combineCacheData.GetRecipeCtrl(slotItem.Data);
+                var sortMethod = SortMethod;
+                (sortMethod as InventorySortMergeRarity)?.SetRecipeMergeCtrl(_recipeController);
+                foreach (var uiItem in Items)
+                {
+                    uiItem.GetComponent<InventorySlotUI>().ValidateStateItem();
+                }
+
+                for (int i = 0; i < requireMerge.Length; i++)
+                {
+                    requireMerge[i].gameObject.SetActive(i < _recipeController.TotalMaterial);
+                }
+
+                ShowResult();
+            }
+            else
+            {
+                _recipeController.FillRequirement(slotItem.Data);
+            }
+
             if (emptySlot != null)
             {
                 if (slotItem.Data.dataExtend.IsEquip)
@@ -434,14 +511,17 @@ namespace SpaceShip.UI
                 }
 
                 emptySlot.setData(slotItem.Data);
-                slotItem.content.gameObject.SetActive(false);
+
+                slotItem.ValidateStateItem();
+                // slotItem.content.gameObject.SetActive(false);
                 // Tween.Delay(0.2f).OnComplete(() =>
                 // {
                 //     DataSource.Remove(slotItem.Data);
                 //     DataSource = DataSource;
                 // });
 
-                var countActive = requireMerge.FindAll(x => x.Data != null && !x.Data.Empty).Length;
+                cacheSlotSelect = slotItem.Data;
+                /*var countActive = requireMerge.FindAll(x => x.Data != null && !x.Data.Empty).Length;
                 if (countActive == 1)
                 {
                     cacheSlotSelect = null;
@@ -449,27 +529,18 @@ namespace SpaceShip.UI
                 else
                 {
                     cacheSlotSelect = slotItem.Data;
-                }
+                }*/
 
                 //    circleFill.fillAmount = (float)countActive / (float)requireMerge.Length;
-                Tween.UIFillAmount(circleFill, (float)countActive / (float)requireMerge.Length, 0.3f);
-                if (countActive >= requireMerge.Length)
-                {
-                    circleFill.material.SetFloat("_DistortAmount", 0.05f);
-                    circleFill.material.SetFloat("_Glow", 1);
-                }
-                else
-                {
-                    circleFill.material.SetFloat("_DistortAmount", 0);
-                    circleFill.material.SetFloat("_Glow", 0);
-                }
+            }
+            else
+            {
             }
 
             emptySlot = requireMerge.Find(x => x.Data.Empty);
-            if (!emptySlot)
-            {
-                btnCombine.gameObject.SetActive(true);
-            }
+
+            btnCombine.gameObject.SetActive(_recipeController?.IsReadyMerge() ?? false);
+
 
             // if (requireMerge[0].Data.Empty)
             // {
@@ -480,6 +551,21 @@ namespace SpaceShip.UI
             //     
             // }
             //   Invoke(nameof(UpdateList),0.01f);
+        }
+
+        private void ShowResult()
+        {
+            if (_recipeController == null)
+            {
+                resultMerge.setData(new SlotInventory()
+                {
+                    Empty = true
+                });
+            }
+            else
+            {
+                resultMerge.setData(_recipeController.GetPreviewData());
+            }
         }
 
         void RemoveList(SlotInventory slot)
@@ -527,13 +613,12 @@ namespace SpaceShip.UI
                 DataSource = slots.ToObservableList();
             }
 
-
             UpdateList();
         }
 
         void UpdateList()
         {
-            if (!requireMerge[0].Data.Empty)
+            /*if (!requireMerge[0].Data.Empty)
             {
                 var sorted = requireMerge.ToList().FindAll(x => !x.Data.Empty && x.Data.dataExtend != null)
                     .OrderBy(x => x.Data.dataExtend.Level);
@@ -571,7 +656,7 @@ namespace SpaceShip.UI
             else
             {
                 resultMerge.container.close();
-            }
+            }*/
         }
 
         public void Combine()
@@ -732,6 +817,22 @@ namespace SpaceShip.UI
                 //     message = "Select 3 weapon to merge"
                 // });
             }
+        }
+
+        public bool IsEnable(SlotInventory data)
+        {
+            if (_recipeController == null) return true;
+            return _recipeController.IsMaterialMerge(data);
+        }
+
+        public bool IsSelected(SlotInventory data)
+        {
+            foreach (var mat in requireMerge)
+            {
+                if (mat.Data == data) return true;
+            }
+
+            return false;
         }
     }
 }

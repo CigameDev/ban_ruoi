@@ -27,6 +27,17 @@ namespace SpaceShip.UI
         public override void setData(SlotInventory data)
         {
             base.setData(data);
+            var itemData = (data.dataExtend as ItemInstance);
+            GetComponent<EquipmentUIShow>().SetData(new EquipmentInfoUI()
+            {
+                equipmentItem = Data.GetItem() as CharacterEquipmentItem,
+                level = itemData?.Level ?? 0,
+                mode = EquipmentInfoShowMode.Inventory,
+                isEquip = itemData?.IsEquip ?? false,
+                rarity = itemData?.ItemRarity,
+                empty = Data.Empty,
+                canMerge = false
+            });
             return;
             container.ShowBool(data != null && !data.Empty);
             if (container.IsActive)
@@ -92,6 +103,7 @@ namespace SpaceShip.UI
             sequence.Group(Tween.LocalScale(transform, 0.5f,0.4f));
             sequence.ChainCallback(complete);
         }
+
     }
 	
 }

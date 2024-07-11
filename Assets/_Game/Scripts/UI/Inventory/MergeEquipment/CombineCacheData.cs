@@ -13,6 +13,11 @@ namespace SpaceShip.UI
         public Dictionary<string, int> itemAndRarity;
         public Dictionary<string, int> slotAndRarity;
         public EquipmentRecipeConfigVariable equipmentRecipeConfigVariable;
+        
+        public RecipeMerge GetRecipeMerge(SlotInventory slotInventory)
+        {
+            return equipmentRecipeConfigVariable.Value.FindRecipeMatch(slotInventory);
+        }
 
         [Button]
         public void BuildCache()
@@ -54,7 +59,7 @@ namespace SpaceShip.UI
         public bool IsCanMerge(SlotInventory slotCheck)
         {
             var result = CheckCanMerge(slotCheck);
-            Debug.Log($"Check Can Merge {result} {slotCheck.GetItem().ID}");
+            // Debug.Log($"Check Can Merge {result} {slotCheck.GetItem().ID}");
             return result;
         }   
 
@@ -109,6 +114,11 @@ namespace SpaceShip.UI
             }
 
             return true;
+        }
+
+        public RecipeController GetRecipeCtrl(SlotInventory slotItemData)
+        {
+            return RecipeController.BuildRecipeController(slotItemData, equipmentRecipeConfigVariable.Value);
         }
     }
 }
