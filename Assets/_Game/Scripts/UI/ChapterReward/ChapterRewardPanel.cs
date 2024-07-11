@@ -1,33 +1,36 @@
 using DanielLochner.Assets.SimpleScrollSnap;
 using EazyEngine.UI;
+using Game02ToolEditor;
 using ScriptableObjectArchitecture;
 using SpaceShip.BG_Database;
+using SpaceShip.Data;
 using Spine.Unity;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using static BansheeGz.BGDatabase.BGSyncNameMapConfig;
 
 namespace SpaceShip.UI
 {
 
     public class ChapterRewardPanel : UIElement
     {
+
         [SerializeField] Button backBtn, claimBtn;
         [SerializeField] ChapterRewardConfigVariable chapterRewardConfigVariable;
         [SerializeField] Image fillProcessImage;
-        [SerializeField] SkeletonGraphic checkpoint_10, checkpoint_20, checkpoint_30;
+        [SerializeField] TextMeshProUGUI chapterName;
+        [SerializeField] Transform parrentIconMap;//content
+        [SerializeField] ListSkeletonDataMap listSkeDataMap;
+        [SerializeField] SkeletonGraphic skeMapPrefab;
 
-        public const string OpenedChest = "Action";
-        public const string UnlockableChest = "Idle_Open";
-        public const string LockedChest = "Idle";
+        [SerializeField] ChestReward chestReward_10, chestReward_20, chestReward_30;
 
-        private Spine.AnimationState skeState_10,skeState_20,skeState_30;
-        private PlayerDataVariable playerDataVariable;
-        private int mapUnlocked;
-        private int wavePassed;
         private SimpleScrollSnap simpleScrollSnap;
+        private PlayerDataVariable playerDataVariable;
         private ChapterRewardSave chapterRewardSave;
         private int mapIndex;
 
@@ -35,29 +38,45 @@ namespace SpaceShip.UI
         {
             simpleScrollSnap = GetComponentInChildren<SimpleScrollSnap>();
             playerDataVariable = chapterRewardConfigVariable.playerDataVariable;
-            skeState_10 = checkpoint_10.AnimationState;
-            skeState_20 = checkpoint_20.AnimationState;
-            skeState_30 = checkpoint_30.AnimationState;
+
+            SpawnIconMap();
         }
         private void OnEnable()
         {
-            mapUnlocked = playerDataVariable.Value.dataMap.mapUnlocked;
-            wavePassed = playerDataVariable.Value.dataMap.wavePassed;
             chapterRewardConfigVariable.LoadData();
             chapterRewardSave = chapterRewardConfigVariable.saveDataProcess;
             mapIndex = GetMapIndex();
-            VisualChest();
-            Debug.Log("map index "+mapIndex);
+            VisualChestRewardProgress();
+
+            simpleScrollSnap.StartingPanel = mapIndex - 1;
+            simpleScrollSnap.GoToPanel(mapIndex - 1);
+            SetNameMap(mapIndex);
+            Debug.Log("map index " + mapIndex);
         }
         private void Start()
         {
             backBtn.onClick.AddListener(OnClickBack);
             claimBtn.onClick.AddListener(OnClickClaim);
+
+            VisualChestRewardProgress();
+
         }
+
+        private IEnumerator SetupScrollSnap()
+        {
+            yield return null;
+            simpleScrollSnap.StartingPanel = mapIndex - 1;
+            simpleScrollSnap.GoToPanel(mapIndex - 1);
+        }    
 
         private int GetMapIndex()
         {
             return chapterRewardConfigVariable.Value.chapterRewardSlots[chapterRewardSave.lastClaimedIndex + 1].chapter;
+        }
+        private void SetNameMap(int indexMap)
+        {
+            string name = I2.Loc.LocalizationManager.GetTranslation(GameConst.MAP_NAME + indexMap);
+            chapterName.text = $"{indexMap}.{name}";
         }
         private void OnClickClaim()
         {
@@ -66,27 +85,27 @@ namespace SpaceShip.UI
 
         private void ClaimReward()
         {
-            for (int i = chapterRewardSave.lastClaimedIndex + 1; i < chapterRewardConfigVariable.Value.chapterRewardSlots.Count; i++)
+            int index = chapterRewardSave.lastClaimedIndex + 1;
+            if (chapterRewardConfigVariable.Value.chapterRewardSlots[index].chapter != mapIndex) return;
+            if (index <= chapterRewardSave.lastClaimableIndex)
             {
-                if (chapterRewardConfigVariable.Value.chapterRewardSlots[i].chapter == mapIndex)
+                foreach (var reward in chapterRewardConfigVariable.Value.chapterRewardSlots[index].rewards)
                 {
-                    if (i <= chapterRewardSave.lastClaimableIndex)
-                    {
-                        foreach(var reward in chapterRewardConfigVariable.Value.chapterRewardSlots[i].rewards)
-                        {
-                            reward.Claim();
-                        }
-                        chapterRewardSave.lastClaimedIndex = i;
-                    }
+                    reward.Claim();
                 }
-                else if (chapterRewardConfigVariable.Value.chapterRewardSlots[i].chapter > mapIndex)
+                chapterRewardSave.lastClaimedIndex = index;
+                playerDataVariable.Raise();
+                if (chapterRewardConfigVariable.Value.chapterRewardSlots[index].chapter == mapIndex)
                 {
-                    break;
+                    //van o map do
                 }
+                else
+                {
+                    //chuyen sang map moi
+                    mapIndex++;
+                }
+                VisualChestRewardProgress();
             }
-            playerDataVariable.Raise();
-            //MapIndex ++
-            //Next map
         }
 
         private void OnClickBack()
@@ -95,10 +114,90 @@ namespace SpaceShip.UI
             this.gameObject.SetActive(false);
         }
 
-        private void VisualChest()
+        private void VisualChestRewardProgress()
         {
-            
-        }    
+            int startProcess = (mapIndex - 1) * 3;
+            int lastClaimed = chapterRewardSave.lastClaimedIndex;
+            int lastClaimable = chapterRewardSave.lastClaimableIndex;
+
+            //Chest 10
+            if (startProcess <= lastClaimed)
+            {
+                chestReward_10.ShowChestOpen();
+            }
+            else if (startProcess <= lastClaimable)
+            {
+                //Co the nhan
+                chestReward_10.ShowChestUnlocked();
+            }
+            else
+            {
+                //khong the nhan
+                chestReward_10.ShowChestLocked();
+                fillProcessImage.fillAmount = 0f;
+            }
+
+            //Chest 20
+            if (startProcess + 1 <= lastClaimed)
+            {
+                //Da dc nhan
+                chestReward_20.ShowChestOpen();
+
+            }
+            else if (startProcess + 1 <= lastClaimable)
+            {
+                //Co the nhan
+                chestReward_20.ShowChestUnlocked();
+
+            }
+            else
+            {
+                //khong the nhan
+                chestReward_20.ShowChestLocked();
+
+            }
+
+            //Chest 30
+            if (startProcess + 2 <= lastClaimed)
+            {
+                //Da dc nhan
+                chestReward_30.ShowChestOpen();
+
+            }
+            else if (startProcess + 2 <= lastClaimable)
+            {
+                //Co the nhan
+                chestReward_30.ShowChestUnlocked();
+                fillProcessImage.fillAmount = 1f;
+            }
+            else
+            {
+                //khong the nhan
+                chestReward_30.ShowChestLocked();
+            }
+
+            if(lastClaimed < lastClaimable)
+            {
+                claimBtn.gameObject.SetActive(true);
+            }    
+            else
+            {
+                claimBtn.gameObject.SetActive(false);
+            }    
+
+        }
+
+        private void SpawnIconMap()
+        {
+
+            for (int i = 0; i < MapManager.Instance.NumberMap; i++)
+            {
+                SkeletonGraphic skeMap = Instantiate(skeMapPrefab, parrentIconMap);
+                skeMap.skeletonDataAsset = listSkeDataMap.GetSkeDataIndex(i);
+                skeMap.Initialize(true);
+            }
+        }
+
         private void OnDestroy()
         {
             backBtn.onClick.RemoveListener(OnClickBack);

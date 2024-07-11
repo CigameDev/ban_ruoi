@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using UnityEngine;
 
-public class GameConst 
+public class GameConst
 {
     //int
     public const int ALL_LEVEL = 100;
@@ -35,6 +35,11 @@ public class GameConst
     public const string HOME_LEVEL = "HomeUI/Home_Level";
     public const string ABILITY_DES = "AbilityDes/";
     public const string ABILITY_NAME = "AbilityName/";
+
+    public const string CHEST_OPEN = "Idle_Open";
+    public const string CHEST_UNLOCKED = "Action";
+    public const string CHEST_LOCK = "Idle";
+
 
 
 }

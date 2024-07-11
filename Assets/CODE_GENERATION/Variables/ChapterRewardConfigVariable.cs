@@ -19,7 +19,7 @@ namespace ScriptableObjectArchitecture
         {
             int mapUnlocked = playerDataVariable.Value.dataMap.mapUnlocked;
             int wavePassed = playerDataVariable.Value.dataMap.wavePassed;
-            int claimableIndex = playerDataVariable.Value.ChapterRewardSave.lastClaimableIndex;
+            
             for(int i = Value.chapterRewardSlots.Count -1;i >=0;i--)
             {
                 if (Value.chapterRewardSlots[i].chapter <= mapUnlocked && Value.chapterRewardSlots[i].wave <= wavePassed)
@@ -29,7 +29,6 @@ namespace ScriptableObjectArchitecture
                     break;
                 }    
             }    
-            
             saveDataProcess = playerDataVariable.Value.ChapterRewardSave;
         }
 
