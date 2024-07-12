@@ -14,6 +14,7 @@ public class Shielder : MonoBehaviour
     [SerializeField] private int linkedEnemyCount = 1;
     [SerializeField] private GameObject linePrefab;
 
+
     private void Awake()
     {
         if (lines.Count == 0)

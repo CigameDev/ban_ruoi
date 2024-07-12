@@ -28,6 +28,7 @@ namespace SpaceShip.UI
         [SerializeField] SkeletonGraphic skeMapPrefab;
 
         [SerializeField] ChestReward chestReward_10, chestReward_20, chestReward_30;
+        [SerializeField] GameEvent eventCheckChapterReward;
 
         private SimpleScrollSnap simpleScrollSnap;
         private PlayerDataVariable playerDataVariable;
@@ -105,6 +106,7 @@ namespace SpaceShip.UI
                     mapIndex++;
                 }
                 VisualChestRewardProgress();
+                eventCheckChapterReward.Raise();
             }
         }
 

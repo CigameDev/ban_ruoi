@@ -24,6 +24,7 @@ using EazyEngine.UI;
 using static BansheeGz.BGDatabase.BGSyncNameMapConfig;
 using SpaceShip.UI;
 using SpaceShip.Equipment;
+using SpaceShip.BG_Database;
 
 public class HomeView : MonoBehaviour
 {
@@ -51,6 +52,8 @@ public class HomeView : MonoBehaviour
     [SerializeField] GameObject energyPanel, chapterRewardPanel;
     [SerializeField] UIElement energyPopup,settingPopup;
     [SerializeField] RectTransform rectFlyEnergy;
+    [SerializeField] ChapterRewardConfigVariable chapterRewardConfigVariable;
+    [SerializeField] GameObject notiChapterReward;
     List<MapData> listMapData = new List<MapData>();
 
     float unitTime;
@@ -192,6 +195,7 @@ public class HomeView : MonoBehaviour
         SetEnergyStart();
         unitTime = energySO.recoverTimeEnergy * 60f;
 
+        OnChapterReward();
         CheckForRateRequest();
     }
 
@@ -697,4 +701,24 @@ public class HomeView : MonoBehaviour
     {
         supplyBoxPanel.ShowSupplyBox(isEpic, slot);
     }
+    private void OnChapterReward()
+    {
+        chapterRewardConfigVariable?.LoadData();
+        CheckChapterReward();
+    }    
+    public void CheckChapterReward()
+    {
+        if (chapterRewardConfigVariable == null) return;
+        ChapterRewardSave saveProcess = chapterRewardConfigVariable.saveDataProcess;
+        if(saveProcess.lastClaimedIndex < saveProcess.lastClaimableIndex)
+        {
+            //Show noti
+            notiChapterReward.SetActive(true);
+        }    
+        else
+        {
+            //Hide noti
+            notiChapterReward.SetActive(false);
+        }    
+    }    
 }

@@ -70,7 +70,7 @@ RectTransform:
   m_Children:
   - {fileID: 4669687343196825775}
   m_Father: {fileID: 4317799299347055614}
-  m_RootOrder: 2
+  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -2667,6 +2667,7 @@ RectTransform:
   m_Children:
   - {fileID: 4317799300239204486}
   - {fileID: 4317799300515314505}
+  - {fileID: 8724146973738185360}
   - {fileID: 6656183219964356161}
   m_Father: {fileID: 4317799299580788056}
   m_RootOrder: 6
@@ -2819,6 +2820,7 @@ GameObject:
   - component: {fileID: 649563756995356269}
   - component: {fileID: 8213080264815947606}
   - component: {fileID: 1333118798484741237}
+  - component: {fileID: 2236895606637605750}
   m_Layer: 5
   m_Name: HomeView
   m_TagString: Untagged
@@ -2928,6 +2930,7 @@ MonoBehaviour:
   fillImageLevel: {fileID: 0}
   eventCommandShowBlockInput: {fileID: 11400000, guid: e608723b4c063f34c9b54e84931edd71, type: 2}
   eventShowLoadingScreen: {fileID: 11400000, guid: aa713c88a0f234b4e89c0e18b6b798ed, type: 2}
+  eventCheckChapterReward: {fileID: 11400000, guid: 29aea358585bd0e49a191f30d5a7c6e5, type: 2}
   listSkeDataMap: {fileID: 11400000, guid: ef68e79c7cc351e40acd2fa93c0e92fd, type: 2}
   i2NameMap: {fileID: 4317799301062800396}
   supplyBoxPanel: {fileID: 0}
@@ -2941,9 +2944,12 @@ MonoBehaviour:
   talentTreeBtn: {fileID: 0}
   skeMap: {fileID: 8936656788210101149}
   energyPanel: {fileID: 0}
+  chapterRewardPanel: {fileID: 0}
   energyPopup: {fileID: 0}
   settingPopup: {fileID: 0}
   rectFlyEnergy: {fileID: 1119318466381886425}
+  chapterRewardConfigVariable: {fileID: 11400000, guid: 9037cf30ecda9a14ba2975d82fcbef64, type: 2}
+  notiChapterReward: {fileID: 8863268541711841117}
   energySO: {fileID: 11400000, guid: c384bf3121696f141b7d3cd88cc0a823, type: 2}
   planeDataVariable: {fileID: 11400000, guid: 812e4ee812b5114469c05bdc2a25ff9b, type: 2}
   goldAmount: 0
@@ -3052,6 +3058,38 @@ MonoBehaviour:
       - m_Target: {fileID: 4317799299403179836}
         m_TargetAssemblyTypeName: HomeView, Assembly-CSharp
         m_MethodName: SetGemText
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &2236895606637605750
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4317799299403179824}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5758ca93461aeeb4589456a052b07d74, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _showDebugFields: 0
+  _enableGizmoDebugging: 1
+  _debugColor: {r: 0, g: 1, b: 1, a: 1}
+  _previouslyRegisteredEvent: {fileID: 0}
+  _event: {fileID: 11400000, guid: 29aea358585bd0e49a191f30d5a7c6e5, type: 2}
+  _response:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 4317799299403179836}
+        m_TargetAssemblyTypeName: HomeView, Assembly-CSharp
+        m_MethodName: CheckChapterReward
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -9295,6 +9333,144 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!1 &8863268541711841117
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8724146973738185360}
+  - component: {fileID: 5131311875205237074}
+  - component: {fileID: 6560016187620036660}
+  - component: {fileID: 8918329856035027390}
+  m_Layer: 5
+  m_Name: NotiChapterReward
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &8724146973738185360
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8863268541711841117}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4317799299347055614}
+  m_RootOrder: 2
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 1, y: 1}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: -21.6, y: -17.6}
+  m_SizeDelta: {x: 80, y: 80}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &5131311875205237074
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8863268541711841117}
+  m_CullTransparentMesh: 1
+--- !u!114 &6560016187620036660
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8863268541711841117}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 624582af5b56d0d45977fb42d75cc4b9, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 1
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!114 &8918329856035027390
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8863268541711841117}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0fdc95d9dfe9cf54398eecb6868b0335, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _updateMode: 0
+  _id: 
+  _foldoutControl: 1
+  _foldoutEvents: 0
+  _duration: 1
+  timeMode: 1
+  wrapMode: 2
+  arrivedAction: 3
+  sampleOnAwake: 0
+  runOnEnable: 1
+  _onForwardArrived:
+    m_PersistentCalls:
+      m_Calls: []
+  _onBackArrived:
+    m_PersistentCalls:
+      m_Calls: []
+  _animations:
+  - rid: 5483703465825534258
+  references:
+    version: 2
+    RefIds:
+    - rid: 5483703465825534258
+      type: {class: TweenTransformScale, ns: UnityExtensions.Tween, asm: Assembly-CSharp}
+      data:
+        enabled: 1
+        _minNormalizedTime: 0
+        _maxNormalizedTime: 1
+        _holdBeforeStart: 1
+        _holdAfterEnd: 1
+        _interpolator:
+          type: 1
+          strength: 0.5
+          customCurve:
+            serializedVersion: 2
+            m_Curve: []
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+        _foldout: 1
+        _comment: 
+        runtimeFrom: 0
+        from: {x: 1, y: 1, z: 1}
+        to: {x: 1.1, y: 1.1, z: 1}
+        relative: 0
+        target: {fileID: 8724146973738185360}
+        toggle:
+          x: 1
+          y: 1
+          z: 0
 --- !u!1 &8935201320735023998
 GameObject:
   m_ObjectHideFlags: 0

@@ -14,8 +14,6 @@ public class HitboxNormal : MonoBehaviour
     [SerializeField] int coolDownDuration = 5;
 
     [SerializeField] private Material defaultMaterial;
-    [SerializeField] private Material hitMaterialOne;
-    [SerializeField] private Material hitMaterialTwo;
 
     [SerializeField] Shader hitShader;
     private Material mat1, mat2;
