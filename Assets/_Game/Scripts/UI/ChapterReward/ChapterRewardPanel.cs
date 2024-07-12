@@ -3,11 +3,13 @@ using EazyEngine.UI;
 using Game02ToolEditor;
 using ScriptableObjectArchitecture;
 using SpaceShip.BG_Database;
+using SpaceShip.Core;
 using SpaceShip.Data;
 using Spine.Unity;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -26,7 +28,7 @@ namespace SpaceShip.UI
         [SerializeField] Transform parrentIconMap;//content
         [SerializeField] ListSkeletonDataMap listSkeDataMap;
         [SerializeField] SkeletonGraphic skeMapPrefab;
-
+        [SerializeReference] ShowRewardChapterReward showRewardChapterReward;
         [SerializeField] ChestReward chestReward_10, chestReward_20, chestReward_30;
         [SerializeField] GameEvent eventCheckChapterReward;
 
@@ -34,25 +36,28 @@ namespace SpaceShip.UI
         private PlayerDataVariable playerDataVariable;
         private ChapterRewardSave chapterRewardSave;
         private int mapIndex;
+        public int MapIndex =>mapIndex;
+        private int countReward;
+
+        private List<InfoReward> listInfoReward = new();
 
         private void Awake()
         {
             simpleScrollSnap = GetComponentInChildren<SimpleScrollSnap>();
             playerDataVariable = chapterRewardConfigVariable.playerDataVariable;
-
+            countReward = chapterRewardConfigVariable.Value.chapterRewardSlots.Count;
             SpawnIconMap();
         }
         private void OnEnable()
         {
-            chapterRewardConfigVariable.LoadData();
             chapterRewardSave = chapterRewardConfigVariable.saveDataProcess;
             mapIndex = GetMapIndex();
+            CheckShowClaimBtn();
             VisualChestRewardProgress();
 
             simpleScrollSnap.StartingPanel = mapIndex - 1;
             simpleScrollSnap.GoToPanel(mapIndex - 1);
             SetNameMap(mapIndex);
-            Debug.Log("map index " + mapIndex);
         }
         private void Start()
         {
@@ -61,18 +66,27 @@ namespace SpaceShip.UI
 
             VisualChestRewardProgress();
 
+            simpleScrollSnap.OnPanelCentered.AddListener(OnPanelCentered);
+
+            listInfoReward.Add(chestReward_10.InfoReward);
+            listInfoReward.Add(chestReward_20.InfoReward);
+            listInfoReward.Add(chestReward_30.InfoReward);
+            chestReward_10.chapterRewardPanel = this;
+            chestReward_20.chapterRewardPanel = this;
+            chestReward_30.chapterRewardPanel = this;
         }
 
-        private IEnumerator SetupScrollSnap()
+
+        private void OnPanelCentered(int arg0, int arg1)
         {
-            yield return null;
-            simpleScrollSnap.StartingPanel = mapIndex - 1;
-            simpleScrollSnap.GoToPanel(mapIndex - 1);
-        }    
+            SetNameMap(arg0 +1);// arg0 => map 1
+        }
 
         private int GetMapIndex()
         {
-            return chapterRewardConfigVariable.Value.chapterRewardSlots[chapterRewardSave.lastClaimedIndex + 1].chapter;
+            int chapter = chapterRewardConfigVariable.Value.chapterRewardSlots[chapterRewardSave.lastClaimedIndex + 1].chapter;
+            chapter = chapter > MapManager.Instance.NumberMap ? MapManager.Instance.NumberMap : chapter;
+            return chapter;
         }
         private void SetNameMap(int indexMap)
         {
@@ -96,16 +110,31 @@ namespace SpaceShip.UI
                 }
                 chapterRewardSave.lastClaimedIndex = index;
                 playerDataVariable.Raise();
-                if (chapterRewardConfigVariable.Value.chapterRewardSlots[index].chapter == mapIndex)
+
+                if(index == countReward -1)
                 {
-                    //van o map do
-                }
+                    Debug.Log("Nhan het qua roi");
+                }    
                 else
                 {
-                    //chuyen sang map moi
-                    mapIndex++;
+                    if (chapterRewardConfigVariable.Value.chapterRewardSlots[index + 1].chapter == mapIndex)
+                    {
+                        //van o map do
+                    }
+                    else
+                    {
+                        //chuyen sang map moi
+                        if(mapIndex < MapManager.Instance.NumberMap)
+                        {
+                            mapIndex++;
+                            simpleScrollSnap.GoToPanel(mapIndex - 1);
+                        }
+                    }
                 }
+                showRewardChapterReward.SetReward(chapterRewardConfigVariable.Value.chapterRewardSlots[index].rewards);
+                showRewardChapterReward.gameObject.SetActive(true);
                 VisualChestRewardProgress();
+                CheckShowClaimBtn();
                 eventCheckChapterReward.Raise();
             }
         }
@@ -177,16 +206,6 @@ namespace SpaceShip.UI
                 //khong the nhan
                 chestReward_30.ShowChestLocked();
             }
-
-            if(lastClaimed < lastClaimable)
-            {
-                claimBtn.gameObject.SetActive(true);
-            }    
-            else
-            {
-                claimBtn.gameObject.SetActive(false);
-            }    
-
         }
 
         private void SpawnIconMap()
@@ -200,6 +219,42 @@ namespace SpaceShip.UI
             }
         }
 
+        public void CheckShowClaimBtn()
+        {
+            if (chapterRewardSave.lastClaimedIndex >= chapterRewardSave.lastClaimableIndex)
+            {
+                claimBtn.gameObject.SetActive(false);
+            }
+            else
+            {
+                claimBtn.gameObject.SetActive(true);
+            }
+        }    
+        private void Update()
+        {
+            if(Input.GetMouseButtonDown(0))
+            {
+                HideAllInfoReward();
+            }
+        }
+
+        public void HideAllInfoReward()
+        {
+            for(int i =0;i< listInfoReward.Count;i++)
+            {
+                if (listInfoReward[i].gameObject.activeSelf)
+                {
+                    listInfoReward[i].gameObject.SetActive(false);
+                }
+            }    
+        }    
+        public List<IReward> GetListReward(int index)
+        {
+            List<IReward > listReward = new List<IReward>();
+            int startProcess = (mapIndex - 1) * 3;
+            listReward = chapterRewardConfigVariable.Value.chapterRewardSlots[startProcess + index].rewards.ToList();
+            return listReward;
+        }    
         private void OnDestroy()
         {
             backBtn.onClick.RemoveListener(OnClickBack);

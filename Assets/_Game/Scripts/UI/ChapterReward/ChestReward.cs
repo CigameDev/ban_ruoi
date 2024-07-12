@@ -1,3 +1,4 @@
+using SpaceShip.Core;
 using Spine.Unity;
 using System.Collections;
 using System.Collections.Generic;
@@ -12,9 +13,13 @@ namespace SpaceShip.UI
         [SerializeField] SkeletonGraphic ske;
         [SerializeField] GameObject _light;
         [SerializeField] GameObject received;
-        [SerializeField] GameObject infoReward;
-
+        [SerializeField] InfoReward infoReward;
+        [SerializeField] Button btnShowReward;
+        [SerializeField] int id;
+        [HideInInspector] public ChapterRewardPanel chapterRewardPanel;
         List<string> animNames = new List<string>();
+
+        public InfoReward InfoReward => infoReward;
 
         private void Awake()
         {
@@ -26,6 +31,11 @@ namespace SpaceShip.UI
                     animNames.Add(animation.Name);
                 }
             }
+        }
+
+        private void Start()
+        {
+            btnShowReward.onClick.AddListener(ClickShowReward);
         }
         public void ShowChestOpen()
         {
@@ -55,6 +65,28 @@ namespace SpaceShip.UI
             {
                 ske.AnimationState.SetAnimation(0, GameConst.CHEST_LOCK, true);
             }
+        }
+        private void ClickShowReward()
+        {
+            if(infoReward.gameObject.activeSelf)
+            {
+                infoReward.gameObject.SetActive(false);
+            }    
+            else
+            {
+                SetReward();
+                infoReward.gameObject.SetActive(true);
+            }
+        }    
+
+        private void SetReward()
+        {
+            List<IReward> listReward = chapterRewardPanel.GetListReward(id);
+            infoReward.SetReward(listReward);
+        }    
+        private void OnDestroy()
+        {
+            btnShowReward.onClick.AddListener(ClickShowReward);
 
         }
     }

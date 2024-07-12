@@ -292,7 +292,6 @@ public class LosePanel : UIElement
                     {
                         visualItem.SetIconItem(icon);
                     }
-                    //Sprite bgIcon = _reward.item.GetIcon(1);
                     Sprite bgIcon = _reward.item.GetIcon("BG_1");
                     if (bgIcon != null)
                     {

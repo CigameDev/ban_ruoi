@@ -195,7 +195,7 @@ public class HomeView : MonoBehaviour
         SetEnergyStart();
         unitTime = energySO.recoverTimeEnergy * 60f;
 
-        OnChapterReward();
+        LoadDataChapterReward();
         CheckForRateRequest();
     }
 
@@ -701,12 +701,12 @@ public class HomeView : MonoBehaviour
     {
         supplyBoxPanel.ShowSupplyBox(isEpic, slot);
     }
-    private void OnChapterReward()
+    private void LoadDataChapterReward()
     {
         chapterRewardConfigVariable?.LoadData();
-        CheckChapterReward();
+        CheckShowNotiChapterReward();
     }    
-    public void CheckChapterReward()
+    public void CheckShowNotiChapterReward()
     {
         if (chapterRewardConfigVariable == null) return;
         ChapterRewardSave saveProcess = chapterRewardConfigVariable.saveDataProcess;
