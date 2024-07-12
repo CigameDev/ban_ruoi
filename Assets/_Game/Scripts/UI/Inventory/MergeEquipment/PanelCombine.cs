@@ -40,6 +40,7 @@ namespace SpaceShip.UI
         private string _sortModeKey;
         private ISortInventory _sortMethod;
         private RecipeController _recipeController;
+        public GameObject selectMaterialMode;
 
         public string SortMethodSelect
         {
@@ -353,6 +354,7 @@ namespace SpaceShip.UI
                 return;
             }
 
+            var dataRemove = slot.Data;
             slot.setData(new SlotInventory()
             {
                 Empty = true
@@ -373,15 +375,18 @@ namespace SpaceShip.UI
                 (SortMethod as InventorySortMergeRarity)?.SetRecipeMergeCtrl(null);
                 SelectSlot();
                 ShowResult();
+                if(selectMaterialMode)selectMaterialMode.gameObject.SetActive(false);
             }
             else
             {
-                _recipeController.UnFillRequirement(slot.Data);
-                //remove material
-                foreach (var item in Items)
+                _recipeController.UnFillRequirement(dataRemove);
+                if (dataRemove.GetItem() is EquipmentBlueprintItem)
                 {
-                    item.GetComponent<InventorySlotUI>().ValidateStateItem();
+                    dataRemove.quantity += 1;
                 }
+                //remove material
+                
+                RefreshAllItem();
             }
 
             btnCombine.gameObject.SetActive(_recipeController?.IsReadyMerge() ?? false);
@@ -453,6 +458,12 @@ namespace SpaceShip.UI
                 if (isSelectMain)
                 {
                     RemoveList(cacheSlotSelect);
+                    var blueprint = GameDatabase.Instance.combineCacheData.GetBlueprintMatch(_recipeController);
+                    if (blueprint != null)
+                    {
+                        DataSource.Add(blueprint); // add blueprints
+                    }
+                    if(selectMaterialMode)selectMaterialMode.gameObject.SetActive(true);
                 }
                 else
                 {
@@ -474,9 +485,10 @@ namespace SpaceShip.UI
             var slotItem = (InventorySlotUI)item;
 
             bool isMainSelect = IsSelectMain;
-            if (_recipeController != null && !_recipeController.IsMaterialMerge(slotItem.Data))
+            if (_recipeController != null)
             {
-                return;
+                if(!_recipeController.IsCanUseMerge(slotItem.Data)) return;
+                if(slotItem.Data.GetItem() is CharacterEquipmentItem && IsSelected(slotItem.Data)) return;
             }
 
             var emptySlot = isMainSelect ? mainMerge : requireMerge.Find(x => x.Data.Empty);
@@ -486,10 +498,7 @@ namespace SpaceShip.UI
                 _recipeController = GameDatabase.Instance.combineCacheData.GetRecipeCtrl(slotItem.Data);
                 var sortMethod = SortMethod;
                 (sortMethod as InventorySortMergeRarity)?.SetRecipeMergeCtrl(_recipeController);
-                foreach (var uiItem in Items)
-                {
-                    uiItem.GetComponent<InventorySlotUI>().ValidateStateItem();
-                }
+
 
                 for (int i = 0; i < requireMerge.Length; i++)
                 {
@@ -521,6 +530,13 @@ namespace SpaceShip.UI
                 // });
 
                 cacheSlotSelect = slotItem.Data;
+                if (slotItem.Data.GetItem() is EquipmentBlueprintItem)
+                {
+                    slotItem.Data.quantity -= 1;
+                    slotItem.SetData(slotItem.Data); //refresh
+                }
+
+                RefreshAllItem();
                 /*var countActive = requireMerge.FindAll(x => x.Data != null && !x.Data.Empty).Length;
                 if (countActive == 1)
                 {
@@ -551,6 +567,15 @@ namespace SpaceShip.UI
             //     
             // }
             //   Invoke(nameof(UpdateList),0.01f);
+        }
+
+        private void RefreshAllItem()
+        {
+            foreach (var uiItem in Items)
+            {
+                var invUI = uiItem.GetComponent<InventorySlotUI>();
+                invUI.SetData(invUI.Data);
+            }
         }
 
         private void ShowResult()
@@ -822,7 +847,22 @@ namespace SpaceShip.UI
         public bool IsEnable(SlotInventory data)
         {
             if (_recipeController == null) return true;
-            return _recipeController.IsMaterialMerge(data);
+            if (_recipeController.IsMaterialMerge(data))
+            {
+                if (data.GetItem() is EquipmentBlueprintItem && data.quantity > 0)
+                {
+                    return true;
+                }
+
+                if (!IsSelected(data))
+                {
+                    return true;
+                }
+
+                return false;
+            }
+
+            return false;
         }
 
         public bool IsSelected(SlotInventory data)
@@ -833,6 +873,12 @@ namespace SpaceShip.UI
             }
 
             return false;
+        }
+
+        public bool IsHighlight(SlotInventory data)
+        {
+            if (_recipeController == null) return false;
+            return _recipeController.IsMaterialMerge(data);
         }
     }
 }

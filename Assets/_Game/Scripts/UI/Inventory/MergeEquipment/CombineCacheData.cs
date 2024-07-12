@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using ScriptableObjectArchitecture;
 using Sirenix.OdinInspector;
 using SpaceShip.Core;
@@ -13,6 +14,7 @@ namespace SpaceShip.UI
         public Dictionary<string, int> itemAndRarity;
         public Dictionary<string, int> slotAndRarity;
         public EquipmentRecipeConfigVariable equipmentRecipeConfigVariable;
+        public Dictionary<string, int> blueprints;
         
         public RecipeMerge GetRecipeMerge(SlotInventory slotInventory)
         {
@@ -24,6 +26,7 @@ namespace SpaceShip.UI
         {
             itemAndRarity = new Dictionary<string, int>();
             slotAndRarity = new Dictionary<string, int>();
+            blueprints = new Dictionary<string, int>();
             var data = GameDatabase.Instance.playerDataVariable.Value.Inventory.GetItems<CharacterEquipmentItem>();
             foreach (var d in data)
             {
@@ -39,6 +42,15 @@ namespace SpaceShip.UI
 
                 slotAndRarity[keySlotRarity] += 1;
             }
+
+            var dataBlueprint =
+                GameDatabase.Instance.playerDataVariable.Value.Inventory.GetItems<EquipmentBlueprintItem>();
+            foreach (var b in dataBlueprint)
+            {
+                var key = BuildKeySameSlotBlueprint(b);
+                blueprints.TryAdd(key, 0);
+                blueprints[key] += b.quantity;
+            }
         }
 
         private string BuildKeySameType(SlotInventory slotInventory, ItemRarity rarity = null)
@@ -53,6 +65,12 @@ namespace SpaceShip.UI
                    (rarity?.ID ?? (slotInventory.dataExtend as ItemInstance).ItemRarity.ID);
         }
 
+        private string BuildKeySameSlotBlueprint(SlotInventory slotInventory, ItemRarity rarity = null)
+        {
+            return slotInventory.GetItem<EquipmentBlueprintItem>().characterEquipmentSlot.ID +
+                   slotInventory.GetItem<EquipmentBlueprintItem>().rarity.ID;
+        }
+
         private Dictionary<string, int> _dictCheckType;
         private Dictionary<string, int> _dictCheckSlot;
 
@@ -61,7 +79,7 @@ namespace SpaceShip.UI
             var result = CheckCanMerge(slotCheck);
             // Debug.Log($"Check Can Merge {result} {slotCheck.GetItem().ID}");
             return result;
-        }   
+        }
 
         private bool CheckCanMerge(SlotInventory slotCheck)
         {
@@ -86,6 +104,13 @@ namespace SpaceShip.UI
                     var keySlot = BuildKeySameSlot(slotCheck, matReq.itemRarity);
                     _dictCheckSlot.TryAdd(keySlot, 0);
                     _dictCheckSlot[keySlot] += 1;
+                    if (matReq.allowBlueprint)
+                    {
+                        if (blueprints.TryGetValue(keySlot, out var exists))
+                        {
+                            _dictCheckSlot[keySlot] -= exists;
+                        }
+                    }
                 }
             }
 
@@ -100,7 +125,7 @@ namespace SpaceShip.UI
                     return false;
                 }
             }
-            
+
             foreach (var checkSlot in _dictCheckSlot)
             {
                 if (slotAndRarity.TryGetValue(checkSlot.Key, out var exists))
@@ -119,6 +144,17 @@ namespace SpaceShip.UI
         public RecipeController GetRecipeCtrl(SlotInventory slotItemData)
         {
             return RecipeController.BuildRecipeController(slotItemData, equipmentRecipeConfigVariable.Value);
+        }
+
+        public List<SlotInventory> GetBlueprintInfo()
+        {
+            return GameDatabase.Instance.playerDataVariable.Value.Inventory.GetItems<EquipmentBlueprintItem>().ToList();
+        }
+
+        public SlotInventory GetBlueprintMatch(RecipeController recipeController)
+        {
+            return GameDatabase.Instance.playerDataVariable.Value.Inventory.GetItems<EquipmentBlueprintItem>()
+                .FirstOrDefault(recipeController.IsMaterialMerge);
         }
     }
 }

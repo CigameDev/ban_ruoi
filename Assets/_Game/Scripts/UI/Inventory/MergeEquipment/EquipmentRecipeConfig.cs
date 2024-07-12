@@ -73,6 +73,7 @@ namespace SpaceShip.UI
                     {
                         _materials[i] = slotItemData;
                     }
+
                     return i;
                 }
             }
@@ -128,6 +129,12 @@ namespace SpaceShip.UI
                 }
             }
         }
+
+        public bool IsCanUseMerge(SlotInventory slotItemData)
+        {
+            return IsMaterialMerge(slotItemData) &&
+                   (slotItemData.GetItem() is not EquipmentBlueprintItem || slotItemData.quantity > 0);
+        }
     }
 
 
@@ -161,6 +168,25 @@ namespace SpaceShip.UI
         public bool IsMeetRequirement(SlotInventory slotMain, SlotInventory slotCheck)
         {
             if (slotCheck == null || slotMain == null) return false;
+
+            if (slotCheck.GetItem() is EquipmentBlueprintItem blueprintItem)
+            {
+                if (allowBlueprint)
+                {
+                    if (blueprintItem.characterEquipmentSlot.ID ==
+                        slotMain.GetItem<CharacterEquipmentItem>().characterEquipmentSlot.ID
+                        && blueprintItem.rarity.ID == itemRarity.ID
+                       )
+                    {
+                        return true;
+                    }
+
+                    return false;
+                }
+
+                return false;
+            }
+
             if (requireSameType)
             {
                 if (slotMain.GetItem().ID != slotCheck.GetItem().ID) return false;

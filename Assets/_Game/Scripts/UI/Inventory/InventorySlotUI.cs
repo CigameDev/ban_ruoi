@@ -1,8 +1,10 @@
 using System.Collections;
 using System.Collections.Generic;
 using EazyEngine.Core;
+using Ilumisoft.VisualStateMachine;
 using MoreMountains.Tools;
 using ScriptableObjectArchitecture;
+using Sirenix.OdinInspector;
 using SpaceShip.Core;
 using SpaceShip.Equipment;
 using TMPro;
@@ -31,14 +33,47 @@ namespace SpaceShip.UI
         public Image imgEmpty;
         public SlotInventory Data { get; set; }
         public EquipmentUIShow equipmentUIShow;
+        private IShowItemInfoUI[] _showItemInfoUI;
         public bool mergeMode;
         private IValidateInvSlotState _validateSlotState;
+        private bool _isInit;
+        public string highlightTrigger;
+        public string disableTrigger;
+        public string selectedTrigger;
+        public StateMachine stateMachine;
+
+        protected override void Awake()
+        {
+            base.Awake();
+            Init();
+        }
+
+        private void Init()
+        {
+            if (_isInit) return;
+            _showItemInfoUI = GetComponentsInChildren<IShowItemInfoUI>(true);
+            _isInit = true;
+        }
 
         public void SetData(SlotInventory data)
         {
+            Init();
             // base.setData(data);
             Data = data;
-            var itemData = (data.dataExtend as ItemInstance);
+            foreach (var showInfo in _showItemInfoUI)
+            {
+                if (showInfo.IsCanShowItem(data))
+                {
+                    showInfo.setData(data);
+                    showInfo.Show();
+                }
+                else
+                {
+                    showInfo.Hide();
+                }
+            }
+
+            /*var itemData = (data.dataExtend as ItemInstance);
             equipmentUIShow?.SetData(new EquipmentInfoUI()
             {
                 equipmentItem = Data.GetItem() as CharacterEquipmentItem,
@@ -48,7 +83,7 @@ namespace SpaceShip.UI
                 rarity = itemData?.ItemRarity,
                 empty = Data.Empty,
                 canMerge = mergeMode ? GameDatabase.Instance.combineCacheData.IsCanMerge(data) : false
-            });
+            });*/
             ValidateStateItem();
             /*content.gameObject.SetActive(!data.Empty);
             if(imgEmpty!=null) imgEmpty.enabled = data.Empty;
@@ -111,15 +146,11 @@ namespace SpaceShip.UI
 
         public void SelectItem()
         {
-            if (Data.Empty || selectedSign.activeInHierarchy || panelDisable.activeInHierarchy) return;
+            if (Data.Empty) return;
             if (slotSelectVariable)
                 slotSelectVariable.Value = Data;
         }
 
-        public GameObject selectedSign;
-
-
-        public GameObject panelDisable;
 
         public void SetValidateSlotState(IValidateInvSlotState validateSlotState)
         {
@@ -127,9 +158,23 @@ namespace SpaceShip.UI
             ValidateStateItem();
         }
 
+       [Button]
         public void ValidateStateItem()
         {
-            if (panelDisable)
+            if (!stateMachine) return;
+            if (!string.IsNullOrEmpty(highlightTrigger))
+            {
+                bool isHighlight = false;
+                if (_validateSlotState != null)
+                {
+                    isHighlight = _validateSlotState.IsHighlight(Data);
+                }
+
+                stateMachine.TriggerByLabel((isHighlight ? "" : "off_") + highlightTrigger);
+            }
+            
+            
+            if (!string.IsNullOrEmpty(disableTrigger))
             {
                 bool isDisable = false;
                 if (_validateSlotState != null)
@@ -137,10 +182,10 @@ namespace SpaceShip.UI
                     isDisable = isDisable || !_validateSlotState.IsEnable(Data);
                 }
 
-                panelDisable.SetActive(isDisable);
+                stateMachine.TriggerByLabel((isDisable ? "" : "off_") + disableTrigger);
             }
-
-            if (selectedSign)
+            
+            if (!string.IsNullOrEmpty(selectedTrigger))
             {
                 bool isSelected = false;
                 if (_validateSlotState != null)
@@ -148,8 +193,10 @@ namespace SpaceShip.UI
                     isSelected = _validateSlotState.IsSelected(Data);
                 }
 
-                selectedSign.SetActive(isSelected);
+
+                stateMachine.TriggerByLabel((isSelected ? "" : "off_") + selectedTrigger);
             }
+
         }
     }
 
@@ -157,5 +204,16 @@ namespace SpaceShip.UI
     {
         bool IsEnable(SlotInventory data);
         bool IsSelected(SlotInventory data);
+        bool IsHighlight(SlotInventory data);
+    }
+
+    public interface IShowItemInfoUI
+    {
+        bool IsCanShowItem(BaseItem baseItem);
+        void setData(BaseItem baseItem);
+        bool IsCanShowItem(SlotInventory slotInventory);
+        void setData(SlotInventory slotInventory);
+        void Hide();
+        void Show();
     }
 }

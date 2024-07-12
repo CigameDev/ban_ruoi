@@ -1,9 +1,10 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using SpaceShip.Equipment;
 using UnityEngine;
 
-namespace SpaceShip.Equipment
+namespace SpaceShip.UI
 {
     [System.Serializable]
     public class ItemRarityLevelUIConfig

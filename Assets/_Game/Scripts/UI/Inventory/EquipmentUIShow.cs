@@ -5,14 +5,16 @@ using EazyEngine.Core;
 using Ilumisoft.VisualStateMachine;
 using ScriptableObjectArchitecture;
 using Sirenix.OdinInspector;
+using SpaceShip.Core;
+using SpaceShip.Equipment;
 using SpaceShip.UI;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace SpaceShip.Equipment
+namespace SpaceShip.UI
 {
-    public class EquipmentUIShow : MonoBehaviour
+    public class EquipmentUIShow : MonoBehaviour, IShowItemInfoUI
     {
         public StateMachine stateMachine;
         public EquipmentInfoUI data;
@@ -54,7 +56,9 @@ namespace SpaceShip.Equipment
                     rarityStateConfig.baseLevel));
                 rankText.text = rarityStateConfig.GetActualLevel(data.rarity).ToString();
 
-                stateMachine.ForceEnterState(rarityStateConfig.GetActualLevel(data.rarity) > 0 ? "rank_plus" : "rank_non_plus");
+                stateMachine.ForceEnterState(rarityStateConfig.GetActualLevel(data.rarity) > 0
+                    ? "rank_plus"
+                    : "rank_non_plus");
 
                 foreach (var imgPicker in rankTierImgPicker)
                 {
@@ -73,6 +77,7 @@ namespace SpaceShip.Equipment
                 {
                     equipped.gameObject.SetActive(data.isEquip);
                 }
+
                 if (mergeSign)
                 {
                     mergeSign.gameObject.SetActive(data.canMerge);
@@ -95,6 +100,48 @@ namespace SpaceShip.Equipment
                 // }
             }
         }
+
+        public bool IsCanShowItem(BaseItem baseItem)
+        {
+            return false;
+        }
+
+        public void setData(BaseItem baseItem)
+        {
+        }
+
+        public bool IsCanShowItem(SlotInventory slotInventory)
+        {
+            return slotInventory.Empty || slotInventory.GetItem() is CharacterEquipmentItem;
+        }
+
+        public EquipmentInfoShowMode defaultMode = EquipmentInfoShowMode.Inventory;
+        public bool mergeMode;
+
+        public void setData(SlotInventory data)
+        {
+            var itemData = (data.dataExtend as ItemInstance);
+            SetData(new EquipmentInfoUI()
+            {
+                equipmentItem = data.GetItem() as CharacterEquipmentItem,
+                level = itemData?.Level ?? 0,
+                mode = defaultMode,
+                isEquip = itemData?.IsEquip ?? false,
+                rarity = itemData?.ItemRarity,
+                empty = data.Empty,
+                canMerge = mergeMode ? GameDatabase.Instance.combineCacheData.IsCanMerge(data) : false
+            });
+        }
+
+        public void Hide()
+        {
+            content.SetActive(false);
+        }
+
+        public void Show()
+        {
+            content.SetActive(true);
+        }
     }
 
     [System.Serializable]
@@ -109,10 +156,6 @@ namespace SpaceShip.Equipment
         public bool canMerge;
     }
 
-    public enum EquipmentInfoShowMode
-    {
-        Inventory
-    }
 
     [System.Serializable]
     public class ItemRarityLevelConfig
@@ -125,5 +168,10 @@ namespace SpaceShip.Equipment
         {
             return rarityActual.level % baseLevel;
         }
+    }
+
+    public enum EquipmentInfoShowMode
+    {
+        Inventory
     }
 }
