@@ -6,7 +6,7 @@ namespace SpaceShip.Core
 {
     public class BulletExposeEvents : MonoBehaviour
     {
-        private UbhBullet ubhBullet;
+        public UbhBullet ubhBullet;
         public UbhBullet Bullet
         {
             get

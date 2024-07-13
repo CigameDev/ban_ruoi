@@ -285,7 +285,7 @@ namespace SpaceShip.Core
         public override IBulletMoveCtrl Clone()
         {
             var clone = (BulletMoveToTargetMotion)base.Clone();
-            clone.speed = rotateSpeed;
+            clone.speed = speed;
             clone.rotateSpeed = rotateSpeed;
             clone.isLookAt = isLookAt;
             clone.endMoveRotation = endMoveRotation;

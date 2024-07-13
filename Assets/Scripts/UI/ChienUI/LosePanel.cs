@@ -19,8 +19,6 @@ using EazyEngine.UI;
 using JetBrains.Annotations;
 using System.Linq;
 using SpaceShip.SO_Data;
-using Sirenix.Serialization;
-using Sirenix.OdinInspector.Editor.Drawers;
 using SpaceShip.Equipment;
 
 public class LosePanel : UIElement

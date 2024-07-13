@@ -14,4 +14,6 @@ public class StatSO : SerializedScriptableObject
     public List<StatModifier> statModifiers = new List<StatModifier>();
 
     public Dictionary<string, string> optionValues;
+
+    public List<float> hpThresholds;
 }
