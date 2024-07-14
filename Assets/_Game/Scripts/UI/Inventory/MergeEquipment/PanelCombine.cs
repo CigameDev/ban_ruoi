@@ -23,11 +23,12 @@ namespace SpaceShip.UI
 {
     public class PanelCombine : ListViewCustom<InventorySlotUI, SlotInventory>, IValidateInvSlotState
     {
-        public bool allWeapon;
         public SlotInventoryVariable slotSelect;
         public SlotMergeItemUI mainMerge;
         public SlotMergeItemUI[] requireMerge;
         public SlotMergeItemUI resultMerge;
+        public SlotMergeItemUI successResultMerge;
+        public UIElement successPanel;
         public Image circleFill;
         public Button btnCombine;
         public MMF_Player startAnimationMerge;
@@ -136,6 +137,13 @@ namespace SpaceShip.UI
         protected override void OnDisable()
         {
             base.OnDisable();
+            foreach (var req in requireMerge)
+            {
+                if (req.Data.GetItem() is EquipmentBlueprintItem)
+                {
+                    req.Data.quantity += 1;
+                }
+            }
             slotSelect.RemoveListener(SelectSlot);
             ItemsEvents.PointerClick.RemoveListener(ClickItem);
         }
@@ -147,58 +155,52 @@ namespace SpaceShip.UI
             GetComponent<UIElement>().show(true);
         }
 
+        private void RemoveCache(SlotInventory slotRemove)
+        {
+            var slotId = slotRemove.GetItem<CharacterEquipmentItem>().characterEquipmentSlot.ID;
+            _cacheBySlot[slotId].Remove(slotRemove);
+        }
+
+        private void AddCache(SlotInventory slotAdd)
+        {
+            var slotId = slotAdd.GetItem<CharacterEquipmentItem>().characterEquipmentSlot.ID;
+            _cacheBySlot.TryAdd(slotId,
+                new List<SlotInventory>());
+            _cacheBySlot[slotId].Add(slotAdd);
+        }
+
         [Button]
         public void SelectSlot()
         {
             List<SlotInventory> slots = null;
             SlotInventory mainSlot = null;
-            if (!allWeapon)
+            if (_cacheBySlot == null)
             {
-                mainSlot = slotSelect.Value;
-                slots = GameDatabase.Instance.playerDataVariable.Value.Inventory.slots.FindAll(x =>
-                        x.item == slotSelect.Value.item && x.dataExtend != null
-                    // && x.dataExtend.Rank == slotSelect.Value.dataExtend.Rank
-                );
-                btnCombine.gameObject.SetActive(_recipeController?.IsReadyMerge() ?? false);
-
-                if (slotSelect.Value.dataExtend.IsEquip)
+                _cacheBySlot = new Dictionary<string, List<SlotInventory>>();
+                slots = new List<SlotInventory>();
+                BaseInventoryPanel inventoryPanel = FindObjectOfType<InventoryPanel>();
+                for (int i = inventoryPanel.DataSource.Count - 1; i >= 0; --i)
                 {
-                    IsEquip = true;
-                }
+                    var slot = inventoryPanel.DataSource[i];
 
-                slots.Remove(slotSelect.Value);
+                    AddCache(slot);
+                    slots.Add(inventoryPanel.DataSource[i]);
+                }
             }
             else
             {
-                if (_cacheBySlot == null)
+                if (string.IsNullOrWhiteSpace(_filterItem))
                 {
-                    _cacheBySlot = new Dictionary<string, List<SlotInventory>>();
-                    slots = new List<SlotInventory>();
-                    BaseInventoryPanel inventoryPanel = FindObjectOfType<InventoryPanel>();
-                    for (int i = inventoryPanel.DataSource.Count - 1; i >= 0; --i)
-                    {
-                        var slot = inventoryPanel.DataSource[i];
-                        slots.Add(inventoryPanel.DataSource[i]);
-                        var slotId = slot.GetItem<CharacterEquipmentItem>().characterEquipmentSlot.ID;
-                        _cacheBySlot.TryAdd(slotId,
-                            new List<SlotInventory>());
-                        _cacheBySlot[slotId].Add(slot);
-                    }
+                    slots = _cacheBySlot.SelectMany(pair => pair.Value).ToList();
                 }
                 else
                 {
-                    if (string.IsNullOrWhiteSpace(_filterItem))
-                    {
-                        slots = _cacheBySlot.SelectMany(pair => pair.Value).ToList();
-                    }
-                    else
-                    {
-                        slots = _cacheBySlot[_filterItem];
-                    }
+                    slots = _cacheBySlot[_filterItem];
                 }
-
-                btnCombine.gameObject.SetActive(_recipeController?.IsReadyMerge() ?? false);
             }
+
+            _recipeController = null;
+            btnCombine.gameObject.SetActive(false);
 
             // slots.RemoveAll(x => x.dataExtend != null && x.dataExtend.Rank == 4);
             // if (slots.Count < 4)
@@ -217,15 +219,30 @@ namespace SpaceShip.UI
             slots.RemoveAll(x => x == mainSlot);
             DataSource = slots.ToObservableList();
             DataSource.Comparison = Comparison;
-            IExtendData upgradeData = null;
 
-            if (!allWeapon)
+            resultMerge.setData(new SlotInventory()
             {
-                upgradeData = (IExtendData)SerializationUtility.CreateCopy(mainSlot.dataExtend);
-                // upgradeData.Rank++;
-
-                requireMerge[0].setData(mainSlot);
+                Empty = true,
+            });
+            mainMerge.setData(new SlotInventory()
+            {
+                Empty = true
+            });
+            for (int i = 0; i < requireMerge.Length; ++i)
+            {
+                requireMerge[i].setData(new SlotInventory()
+                {
+                    Empty = true
+                });
             }
+
+            IExtendData upgradeData = null;
+            resultMerge.GetOrAddComponent<CanvasGroup>().alpha = 0.5f;
+            if (selectMaterialMode) selectMaterialMode.gameObject.SetActive(false);
+
+            /*upgradeData = (IExtendData)SerializationUtility.CreateCopy(mainSlot.dataExtend);
+            // upgradeData.Rank++;
+
 
             if (mainSlot != null)
             {
@@ -278,7 +295,7 @@ namespace SpaceShip.UI
                 }
             }
 
-            var countActive = requireMerge.FindAll(x => x.Data != null && !x.Data.Empty).Length;
+            var countActive = requireMerge.FindAll(x => x.Data != null && !x.Data.Empty).Length;*/
             /*circleFill.fillAmount = (float)countActive / (float)requireMerge.Length;
             if (countActive >= requireMerge.Length)
             {
@@ -361,21 +378,7 @@ namespace SpaceShip.UI
             });
             if (slot == mainMerge)
             {
-                //remove main
-                foreach (var mat in requireMerge)
-                {
-                    if (mat.Data.Empty) continue;
-                    mat.setData(new SlotInventory()
-                    {
-                        Empty = true
-                    });
-                }
-
-                _recipeController = null;
-                (SortMethod as InventorySortMergeRarity)?.SetRecipeMergeCtrl(null);
-                SelectSlot();
-                ShowResult();
-                if(selectMaterialMode)selectMaterialMode.gameObject.SetActive(false);
+                ResetSelect();
             }
             else
             {
@@ -385,12 +388,31 @@ namespace SpaceShip.UI
                     dataRemove.quantity += 1;
                 }
                 //remove material
-                
+
                 RefreshAllItem();
             }
 
             btnCombine.gameObject.SetActive(_recipeController?.IsReadyMerge() ?? false);
         }
+
+        private void ResetSelect()
+        {
+            //remove main
+            foreach (var mat in requireMerge)
+            {
+                if (mat.Data.Empty) continue;
+                mat.setData(new SlotInventory()
+                {
+                    Empty = true
+                });
+            }
+
+            _recipeController = null;
+            (SortMethod as InventorySortMergeRarity)?.SetRecipeMergeCtrl(null);
+            SelectSlot();
+            ShowResult();
+        }
+        
 
         public void OnDoneUnSelectItem(SlotMergeItemUI slot)
         {
@@ -433,7 +455,7 @@ namespace SpaceShip.UI
             }
 
             // if(countActive )
-            if (allWeapon)
+            /*if (allWeapon)
             {
                 if (countActive <= 0)
                 {
@@ -443,7 +465,7 @@ namespace SpaceShip.UI
             else
             {
                 Invoke(nameof(UpdateList), 0.01f);
-            }
+            }*/
         }
 
 
@@ -463,7 +485,8 @@ namespace SpaceShip.UI
                     {
                         DataSource.Add(blueprint); // add blueprints
                     }
-                    if(selectMaterialMode)selectMaterialMode.gameObject.SetActive(true);
+
+                    if (selectMaterialMode) selectMaterialMode.gameObject.SetActive(true);
                 }
                 else
                 {
@@ -487,8 +510,8 @@ namespace SpaceShip.UI
             bool isMainSelect = IsSelectMain;
             if (_recipeController != null)
             {
-                if(!_recipeController.IsCanUseMerge(slotItem.Data)) return;
-                if(slotItem.Data.GetItem() is CharacterEquipmentItem && IsSelected(slotItem.Data)) return;
+                if (!_recipeController.IsCanUseMerge(slotItem.Data)) return;
+                if (slotItem.Data.GetItem() is CharacterEquipmentItem && IsSelected(slotItem.Data)) return;
             }
 
             var emptySlot = isMainSelect ? mainMerge : requireMerge.Find(x => x.Data.Empty);
@@ -553,7 +576,6 @@ namespace SpaceShip.UI
             {
             }
 
-            emptySlot = requireMerge.Find(x => x.Data.Empty);
 
             btnCombine.gameObject.SetActive(_recipeController?.IsReadyMerge() ?? false);
 
@@ -686,162 +708,146 @@ namespace SpaceShip.UI
 
         public void Combine()
         {
-            if (requireMerge.FindAll(x => x.Data != null && !x.Data.Empty).Length == requireMerge.Length)
+            startAnimationMerge?.PlayFeedbacks();
+            btnCombine.gameObject.SetActive(false);
+            int countComplete = 0;
+            var slotResult = resultMerge.Data;
+            slotResult.dataExtend.IsEquip = IsEquip;
+            // int levelHighest = requireMerge.Max(x => x.Data.dataExtend.Level);
+            int levelHighest = mainMerge.Data.dataExtend.Level;
+            slotResult.dataExtend.Level = levelHighest;
+            var cacheResult = resultMerge.Data;
+            // containerListWeapon.close();
+            // tapToContinue.GetComponent<Button>().interactable = false;
+            // tapToClose.GetComponent<Button>().interactable = false;
+            var requireMat = _recipeController.TotalMaterial;
+            foreach (var require in requireMerge.Where(x => !x.Data.Empty))
             {
-                startAnimationMerge?.PlayFeedbacks();
-                btnCombine.gameObject.SetActive(false);
-                int countComplete = 0;
-                var slotResult = resultMerge.Data;
-                slotResult.dataExtend.IsEquip = IsEquip;
-                int levelHighest = requireMerge.Max(x => x.Data.dataExtend.Level);
-                slotResult.dataExtend.Level = levelHighest;
-                var cacheResult = resultMerge.Data;
-                resultMerge.setData(new SlotInventory()
+                require.AnimationMerge(mainMerge.transform, () =>
                 {
-                    Empty = true
-                });
-                resultMerge.container.close(true);
-                containerListWeapon.close();
-                tapToContinue.GetComponent<Button>().interactable = false;
-                tapToClose.GetComponent<Button>().interactable = false;
-                foreach (var require in requireMerge)
-                {
-                    require.AnimationMerge(resultMerge.transform, () =>
+                    countComplete++;
+                    if (countComplete == requireMat)
                     {
-                        countComplete++;
-                        if (countComplete == requireMerge.Length)
+                        // tapToContinue.GetComponent<Button>().interactable = true;
+                        // tapToClose.GetComponent<Button>().interactable = true;
+                        // tapToContinue.show();
+                        // tapToClose.close();
+                        // slotSelect.Value.dataExtend.Rank = slotResult.dataExtend.Rank;
+                        // slotSelect.Value.dataExtend.Level = slotResult.dataExtend.Level;
+                        // slotSelect.Value.dataExtend.IsEquip = slotResult.dataExtend.IsEquip;
+                        // slotSelect.Value.dataExtend.IsEquip = IsEquip;
+                        GameDatabase.Instance.playerDataVariable.Value.Inventory.RemoveItem(mainMerge.Data, 1);
+                        RemoveCache(mainMerge.Data);
+                        foreach (var requireSub in requireMerge)
                         {
-                            tapToContinue.GetComponent<Button>().interactable = true;
-                            tapToClose.GetComponent<Button>().interactable = true;
-                            tapToContinue.show();
-                            tapToClose.close();
-                            if (!allWeapon)
+                            if (requireSub.Data.Empty) continue;
+                            if (requireSub.Data.GetItem() is CharacterEquipmentItem)
                             {
-                                // slotSelect.Value.dataExtend.Rank = slotResult.dataExtend.Rank;
-                                slotSelect.Value.dataExtend.Level = slotResult.dataExtend.Level;
-                                slotSelect.Value.dataExtend.IsEquip = slotResult.dataExtend.IsEquip;
-                                // slotSelect.Value.dataExtend.IsEquip = IsEquip;
-                                foreach (var requireSub in requireMerge)
-                                {
-                                    if (requireSub.Data != slotSelect.Value)
-                                        GameDatabase.Instance.playerDataVariable.Value.inventory.RemoveItem(
-                                            requireSub.Data,
-                                            1);
-                                }
-
-                                // var slot = GlobalVariables.instance.playerDataVariable.Value.inventory.AddItem(
-                                //      slotResult.GetItem(), 1, slotResult.dataExtend);
-                                FindObjectOfType<EquipmentItemDetailPanel>()?.SetData(slotSelect.Value);
-                                resultMerge.setData(slotResult);
-
-                                resultMerge.HighLightResult();
+                                RemoveCache(requireSub.Data);
+                                GameDatabase.Instance.playerDataVariable.Value.inventory.RemoveItem(
+                                    requireSub.Data,
+                                    1);
                             }
                             else
                             {
-                                foreach (var requireSub in requireMerge)
-                                {
-                                    GameDatabase.Instance.playerDataVariable.Value.inventory.RemoveItem(
-                                        requireSub.Data,
-                                        1);
-                                }
-
-                                var items = GameDatabase.Instance.GetItems<CharacterEquipmentItem>();
-                                var itemRandom = items[Random.Range(0, items.Count())];
-                                var slot = GameDatabase.Instance.playerDataVariable.Value.inventory.AddItem(itemRandom,
-                                    1, new ItemInstance()
-                                    {
-                                        // rank = cacheResult.dataExtend.Rank,
-                                        Level = cacheResult.dataExtend.Level,
-                                    });
-                                resultMerge.setData(slot);
-
-                                resultMerge.HighLightResult();
+                                requireSub.Data.quantity += 1;
+                                GameDatabase.Instance.playerDataVariable.Value.inventory.RemoveItem(
+                                    requireSub.Data,
+                                    1);
                             }
+                        }
 
-                            foreach (var requireSub in requireMerge)
+                        var slot = GameDatabase.instance.playerDataVariable.Value.inventory.AddItem(
+                            slotResult.GetItem(), 1, slotResult.dataExtend);
+                        AddCache(slot);
+                        // FindObjectOfType<EquipmentItemDetailPanel>()?.SetData(slotSelect.Value);
+                        resultMerge.GetComponent<CanvasGroup>().alpha = 1;
+
+                        mainMerge.setData(new SlotInventory()
+                        {
+                            Empty = true
+                        });
+
+                        foreach (var requireSub in requireMerge)
+                        {
+                            requireSub.setData(new SlotInventory()
                             {
-                                requireSub.setData(new SlotInventory()
-                                {
-                                    Empty = true
-                                });
-                                requireSub.transform.localScale = Vector3.one * 0.8f;
-                                requireSub.gameObject.SetActive(false);
-                            }
+                                Empty = true
+                            });
+                            requireSub.transform.localScale = Vector3.one * 0.8f;
+                            requireSub.gameObject.SetActive(false);
+                        }
 
-                            statPanel.show();
+                        var sequence = Sequence.Create();
+                        sequence.ChainDelay(0.5f).ChainCallback(() =>
+                        {
+                            successResultMerge.setData(slotResult);
+                            successPanel.show();
+                        }).ChainDelay(0.3f).ChainCallback(ResetSelect);
 
-                            var characterEquipmentItem = resultMerge.Data.GetItem<CharacterEquipmentItem>();
-                            var currentRank = Mathf.Max(characterEquipmentItem.rank, resultMerge.Data.GetRank());
-                            if (characterEquipmentItem != null)
+
+                        // statPanel.show();
+
+                        /*var characterEquipmentItem = resultMerge.Data.GetItem<CharacterEquipmentItem>();
+                        var currentRank = Mathf.Max(characterEquipmentItem.rank, resultMerge.Data.GetRank());
+                        if (characterEquipmentItem != null)
+                        {
+                            var rankConfig =
+                                characterEquipmentItem.rankBoosterConfig.Find(x => x.rank == currentRank) ??
+                                characterEquipmentItem.rankBoosterConfig.Find(x => x.rank <= currentRank);
+                            var rankPreviousConfig =
+                                characterEquipmentItem.rankBoosterConfig.Find(x => x.rank == currentRank - 1) ??
+                                characterEquipmentItem.rankBoosterConfig.Find(x => x.rank <= currentRank - 1);
+                            if (rankConfig != null && rankPreviousConfig != null)
                             {
-                                var rankConfig =
-                                    characterEquipmentItem.rankBoosterConfig.Find(x => x.rank == currentRank) ??
-                                    characterEquipmentItem.rankBoosterConfig.Find(x => x.rank <= currentRank);
-                                var rankPreviousConfig =
-                                    characterEquipmentItem.rankBoosterConfig.Find(x => x.rank == currentRank - 1) ??
-                                    characterEquipmentItem.rankBoosterConfig.Find(x => x.rank <= currentRank - 1);
-                                if (rankConfig != null && rankPreviousConfig != null)
+                                var configList = rankConfig.boosters.ToList();
+                                var previousConfigList = rankPreviousConfig.boosters.ToList();
+                                /*var listBooster = new List<BoosterUpRankInfo>();
+                                for (int i = 0; i < configList.Count; ++i)
                                 {
-                                    var configList = rankConfig.boosters.ToList();
-                                    var previousConfigList = rankPreviousConfig.boosters.ToList();
-                                    /*var listBooster = new List<BoosterUpRankInfo>();
-                                    for (int i = 0; i < configList.Count; ++i)
+                                    listBooster.Add(new BoosterUpRankInfo()
                                     {
-                                        listBooster.Add(new BoosterUpRankInfo()
-                                        {
-                                            config = i < configList.Count ? configList[i] : default,
-                                            previousConfig = i < previousConfigList.Count
-                                                ? previousConfigList[i]
-                                                : default,
-                                            level = resultMerge.Data.dataExtend.Level
-                                        });
-                                    }
-
-                                    boxDisplayBooster.DataSource = listBooster;*/
-                                }
-
-
-                                /*if (rankConfig != null && rankPreviousConfig != null)
-                                {
-                                    mainStat.setData(new BoosterUpRankInfo()
-                                    {
-                                        config = rankConfig.mainBooster,
-                                        previousConfig = rankPreviousConfig.mainBooster,
+                                        config = i < configList.Count ? configList[i] : default,
+                                        previousConfig = i < previousConfigList.Count
+                                            ? previousConfigList[i]
+                                            : default,
                                         level = resultMerge.Data.dataExtend.Level
                                     });
                                 }
 
-                                mainStat.GetComponent<TweenPlayer>().restartAndDisable();
-                                mainStat.GetComponent<TweenPlayer>().Play();*/
-
-                                Debug.Log($"Merge rank {currentRank}");
-                                MMEventManager.TriggerEvent(new CombineEquipEvent()
-                                {
-                                    item = characterEquipmentItem.ID,
-                                    newRank = currentRank
-                                });
-                                if (btnAgain)
-                                {
-                                    btnAgain.gameObject.SetActive(true);
-                                }
+                                boxDisplayBooster.DataSource = listBooster;#1#
                             }
-                        }
-                    });
-                }
 
-                resultMerge.GetComponent<CanvasGroup>().alpha = 1;
 
-                //  resultMerge.GetComponent<UIElement>().close(true);
+                            /*if (rankConfig != null && rankPreviousConfig != null)
+                            {
+                                mainStat.setData(new BoosterUpRankInfo()
+                                {
+                                    config = rankConfig.mainBooster,
+                                    previousConfig = rankPreviousConfig.mainBooster,
+                                    level = resultMerge.Data.dataExtend.Level
+                                });
+                            }
+
+                            mainStat.GetComponent<TweenPlayer>().restartAndDisable();
+                            mainStat.GetComponent<TweenPlayer>().Play();#1#
+
+                            MMEventManager.TriggerEvent(new CombineEquipEvent()
+                            {
+                                item = characterEquipmentItem.ID,
+                                newRank = currentRank
+                            });
+                            if (btnAgain)
+                            {
+                                btnAgain.gameObject.SetActive(true);
+                            }
+                        }*/
+                    }
+                });
             }
-            else
-            {
-                // GlobalVariables.Instance.eventShowPopup.Raise(new PopupInfo()
-                // {
-                //     title = "Notice",
-                //     cancelText = "OK",
-                //     message = "Select 3 weapon to merge"
-                // });
-            }
+
+
+            //  resultMerge.GetComponent<UIElement>().close(true);
         }
 
         public bool IsEnable(SlotInventory data)

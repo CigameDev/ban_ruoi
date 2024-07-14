@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using ScriptableObjectArchitecture;
@@ -15,10 +16,48 @@ namespace SpaceShip.UI
         public Dictionary<string, int> slotAndRarity;
         public EquipmentRecipeConfigVariable equipmentRecipeConfigVariable;
         public Dictionary<string, int> blueprints;
-        
+        public GameEvent eventDataReady;
+
         public RecipeMerge GetRecipeMerge(SlotInventory slotInventory)
         {
             return equipmentRecipeConfigVariable.Value.FindRecipeMatch(slotInventory);
+        }
+
+        private void OnEnable()
+        {
+            eventDataReady.AddListener(OnDataReady);
+        }
+
+        private void OnDataReady()
+        {
+            Debug.Log("Combine cache register inventory change");
+            Inventory.onInventoryChangeEvent -= OnInventoryChange;
+            Inventory.onInventoryChangeEvent += OnInventoryChange;
+            BuildCache();
+        }
+
+        private void OnInventoryChange(BehaviorInventoryEvent obj)
+        {
+            if (obj.inventory == GameDatabase.Instance.playerDataVariable.Value.inventory)
+            {
+                var item = obj.currentSlot.GetItem();
+                if (item is CharacterEquipmentItem)
+                {
+                    Debug.Log("Combine cache detect inventory change equipment");
+                    ProcessForCache(obj.currentSlot, obj.currentSlot.quantity - obj.previousQuantity);
+                }else if (item is EquipmentBlueprintItem)
+                {
+                    Debug.Log("Combine cache detect inventory change blueprint");
+                    ProcessForCache(obj.currentSlot, obj.currentSlot.quantity - obj.previousQuantity);
+                }
+            }
+        }
+
+        private void OnDisable()
+        {
+            Debug.Log("Combine cache unregister inventory change");
+            Inventory.onInventoryChangeEvent -= OnInventoryChange;
+            eventDataReady.RemoveListener(OnDataReady);
         }
 
         [Button]
@@ -30,27 +69,37 @@ namespace SpaceShip.UI
             var data = GameDatabase.Instance.playerDataVariable.Value.Inventory.GetItems<CharacterEquipmentItem>();
             foreach (var d in data)
             {
-                var info = d.dataExtend as ItemInstance;
-
-                var keyItemRarity = BuildKeySameType(d);
-                itemAndRarity.TryAdd(keyItemRarity, 0);
-
-                itemAndRarity[keyItemRarity] += 1;
-
-                var keySlotRarity = BuildKeySameSlot(d);
-                slotAndRarity.TryAdd(keySlotRarity, 0);
-
-                slotAndRarity[keySlotRarity] += 1;
+                ProcessForCache(d);
             }
 
             var dataBlueprint =
                 GameDatabase.Instance.playerDataVariable.Value.Inventory.GetItems<EquipmentBlueprintItem>();
             foreach (var b in dataBlueprint)
             {
-                var key = BuildKeySameSlotBlueprint(b);
-                blueprints.TryAdd(key, 0);
-                blueprints[key] += b.quantity;
+                ProcessForCacheBlueprint(b,b.quantity);
             }
+        }
+
+        private void ProcessForCache(SlotInventory d,int quantity = 1)
+        {
+            var info = d.dataExtend as ItemInstance;
+
+            var keyItemRarity = BuildKeySameType(d);
+            itemAndRarity.TryAdd(keyItemRarity, 0);
+
+            itemAndRarity[keyItemRarity] += quantity;
+
+            var keySlotRarity = BuildKeySameSlot(d);
+            slotAndRarity.TryAdd(keySlotRarity, 0);
+
+            slotAndRarity[keySlotRarity] += quantity;
+        }
+        
+        private void ProcessForCacheBlueprint(SlotInventory b,int quantity = 1)
+        {
+            var key = BuildKeySameSlotBlueprint(b);
+            blueprints.TryAdd(key, 0);
+            blueprints[key] += quantity;
         }
 
         private string BuildKeySameType(SlotInventory slotInventory, ItemRarity rarity = null)

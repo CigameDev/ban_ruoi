@@ -174,7 +174,7 @@ namespace SpaceShip.Core
 
             var oldQuantity = slot.quantity;
             slot.quantity -= quantity;
-            if (slot.quantity == 0)
+            if (slot.quantity <= 0)
             {
                 slots.Remove(slot);
             }
