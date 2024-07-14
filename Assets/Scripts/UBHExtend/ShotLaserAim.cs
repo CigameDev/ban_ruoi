@@ -168,6 +168,7 @@ public class ShotLaserAim : UbhLinearShot, ILaserConfig
 				yield return new WaitForSeconds(stopLaser);
 				//laser.Reset();
 				laser.gameObject.SetActive(value: false);
+				bullet.Recycle();
 			}
 			FinishedShot();
 			if (bossAtkPartern != null && bossAtkPartern.offTime > 0)

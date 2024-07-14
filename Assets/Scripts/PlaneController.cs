@@ -18,6 +18,7 @@ using SpaceShip.Utils;
 using AudioManager;
 using Sisus.ComponentNames;
 using SpaceShip.Audio;
+using Ilumisoft.VisualStateMachine;
 
 public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwner
 {
@@ -160,6 +161,8 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
 	public HPPlaneManager hPPlaneManager;
     #endregion
 
+    public StateMachine planeStateMachine;
+    public float blindDuration = 5f;
 
     private float height;
 
@@ -1282,6 +1285,18 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
         }
         SetShoot();
 #endif
+    }
+
+    public void RecoverFromBlind()
+    {
+        if (planeStateMachine.CurrentState == "Blind") return;
+        StartCoroutine(BlindCD());
+    }
+
+    private IEnumerator BlindCD()
+    {
+        yield return new WaitForSeconds(blindDuration);
+        planeStateMachine.ForceEnterState("Normal");
     }
 }
 
