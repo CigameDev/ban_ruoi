@@ -19,6 +19,14 @@ namespace SpaceShip.Core
 		
 		[SerializeReference] [PropertyOrder(102)]
 		public IBaseUseItemController[] useItemControllers = new IBaseUseItemController[0];
+
+		#if UNITY_EDITOR
+		[Button]
+		private void AppendToId(string append)
+		{
+			ID += append;
+		}
+		#endif
 	}
 	
 }

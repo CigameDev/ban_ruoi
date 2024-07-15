@@ -6,7 +6,6 @@ using UnityEngine;
 
 namespace LoogLib
 {
-
     public class LocalStorage : MonoBehaviour
     {
         public List<LocalDataConfig> configs;
@@ -17,10 +16,10 @@ namespace LoogLib
         {
             DontDestroyOnLoad(gameObject);
         }
+
         // Start is called before the first frame update
         void Start()
         {
-
         }
 
         void OnEnable()
@@ -29,13 +28,12 @@ namespace LoogLib
             for (int i = 0; i < configs.Count; i++)
             {
                 var localI = i;
-                Action a = () =>
-                {
-                    OnValueChanged(localI);
-                };
+                Action a = () => { OnValueChanged(localI); };
                 callbackValueChanged.Add(a);
                 configs[i].dataVariable.AddListener(a);
                 configs[i].dataHanlder.Load(configs[i]);
+                if (configs[i].eventLoadDoneFirstTime)
+                    configs[i].eventLoadDoneFirstTime.Raise();
             }
         }
 
@@ -47,7 +45,6 @@ namespace LoogLib
                 configs[i].dataVariable.RemoveListener(a);
                 callbackValueChanged.RemoveAt(i);
             }
-
         }
 
         public void OnValueChanged(int index)
@@ -67,22 +64,25 @@ namespace LoogLib
     {
         public string key;
         public BaseVariable dataVariable;
-        [SerializeReference]
-        public DataHandler dataHanlder;
+        [SerializeReference] public DataHandler dataHanlder;
 
-        [SerializeReference]
-        public ProcessDataAfterLoad[] processAfterLoad;
+        public GameEvent eventLoadDoneFirstTime;
+
+        [SerializeReference] public ProcessDataAfterLoad[] processAfterLoad;
     }
+
     public abstract class DataHandler
     {
         public void OnValueChanged(LocalDataConfig cf)
         {
             OnDataChanged(cf);
         }
+
         public void Save(LocalDataConfig cf)
         {
             SaveData(cf);
         }
+
         public void Load(LocalDataConfig cf)
         {
             LoadData(cf);
@@ -94,15 +94,16 @@ namespace LoogLib
                 }
             }
         }
+
         protected abstract void OnDataChanged(LocalDataConfig cf);
         protected abstract void SaveData(LocalDataConfig cf);
         protected abstract void LoadData(LocalDataConfig cf);
-
     }
 
     public class ES3DataHanlder : DataHandler
     {
         bool skipSave = false;
+
         protected override void OnDataChanged(LocalDataConfig cf)
         {
             Save(cf);
@@ -115,6 +116,7 @@ namespace LoogLib
                 skipSave = false;
                 return;
             }
+
             Debug.Log($"Save Data {cf.dataVariable.name}");
             var cast = cf.dataVariable;
             ES3.Save(cf.key, cf.dataVariable.BaseValue);
@@ -131,6 +133,7 @@ namespace LoogLib
                 cf.dataVariable.BaseValue = data;
                 Debug.Log("Load 2");
             }
+
             Debug.Log("Load 3");
         }
     }

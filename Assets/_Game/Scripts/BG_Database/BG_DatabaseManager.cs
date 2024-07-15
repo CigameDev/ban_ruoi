@@ -1104,6 +1104,11 @@ public partial class Bgdb_EquipmentList : BGEntity
 		get => _Bgdb_equipSlotType[Index];
 		set => _Bgdb_equipSlotType[Index] = value;
 	}
+	public System.String Bgdb_inGameID
+	{
+		get => _Bgdb_inGameID[Index];
+		set => _Bgdb_inGameID[Index] = value;
+	}
 	private static BansheeGz.BGDatabase.BGFieldEntityName _ufle12jhs77_Bgdb_name;
 	public static BansheeGz.BGDatabase.BGFieldEntityName _Bgdb_name => _ufle12jhs77_Bgdb_name ?? (_ufle12jhs77_Bgdb_name = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldEntityName>(MetaDefault, new BGId(5076895069144266857UL, 5281342058014148739UL), () => _ufle12jhs77_Bgdb_name = null));
 	private static BansheeGz.BGDatabase.BGFieldString _ufle12jhs77_Bgdb_equipId;
@@ -1120,6 +1125,8 @@ public partial class Bgdb_EquipmentList : BGEntity
 	public static BansheeGz.BGDatabase.BGFieldString _Bgdb_equipImgPath => _ufle12jhs77_Bgdb_equipImgPath ?? (_ufle12jhs77_Bgdb_equipImgPath = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldString>(MetaDefault, new BGId(4994279062982268410UL, 9017446660591813790UL), () => _ufle12jhs77_Bgdb_equipImgPath = null));
 	private static BansheeGz.BGDatabase.BGFieldString _ufle12jhs77_Bgdb_equipSlotType;
 	public static BansheeGz.BGDatabase.BGFieldString _Bgdb_equipSlotType => _ufle12jhs77_Bgdb_equipSlotType ?? (_ufle12jhs77_Bgdb_equipSlotType = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldString>(MetaDefault, new BGId(5378742107484483414UL, 9664579839686707900UL), () => _ufle12jhs77_Bgdb_equipSlotType = null));
+	private static BansheeGz.BGDatabase.BGFieldString _ufle12jhs77_Bgdb_inGameID;
+	public static BansheeGz.BGDatabase.BGFieldString _Bgdb_inGameID => _ufle12jhs77_Bgdb_inGameID ?? (_ufle12jhs77_Bgdb_inGameID = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldString>(MetaDefault, new BGId(4642570391542789930UL, 13087959687834575513UL), () => _ufle12jhs77_Bgdb_inGameID = null));
 	private static readonly Bgdb_AbilityUpgrade.Factory _factory0_PFS = new Bgdb_AbilityUpgrade.Factory();
 	private static readonly Bgdb_DB_WaveExp.Factory _factory1_PFS = new Bgdb_DB_WaveExp.Factory();
 	private static readonly Bgdb_LuckyWheelReward.Factory _factory2_PFS = new Bgdb_LuckyWheelReward.Factory();

@@ -14,7 +14,7 @@ namespace EazyEngine.UI
         public List<UnityEventObject> onDataAction = new List<UnityEventObject>();
         public List<UnityEventObject> onItemAction = new List<UnityEventObject>();
         public bool Using { get; set; }
-        public T Data { get => _data; set { setData(value);  } }
+        public T Data { get => _data ; set { setData(value);  } }
         public bool Dirty { get; set; }
         public int Index { get; set; }
         public virtual void setData(T data)
