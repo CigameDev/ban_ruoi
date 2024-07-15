@@ -1,4 +1,4 @@
-using DanielLochner.Assets.SimpleScrollSnap;
+﻿using DanielLochner.Assets.SimpleScrollSnap;
 using EazyEngine.UI;
 using Game02ToolEditor;
 using ScriptableObjectArchitecture;
@@ -12,6 +12,7 @@ using System.Collections.Generic;
 using System.Linq;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using static BansheeGz.BGDatabase.BGSyncNameMapConfig;
 
@@ -229,10 +230,10 @@ namespace SpaceShip.UI
             {
                 claimBtn.gameObject.SetActive(true);
             }
-        }    
+        }
         private void Update()
         {
-            if(Input.GetMouseButtonDown(0))
+            if (Input.GetMouseButtonDown(0))
             {
                 HideAllInfoReward();
             }

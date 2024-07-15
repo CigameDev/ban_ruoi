@@ -43,6 +43,10 @@ namespace SpaceShip.UI
                     }
 					//visualItems[i].show();
                 }
+				else
+				{
+					visualItems[i].gameObject.SetActive(false);
+				}	
 			}
 		}
 		private void HideAllVisualReward()

@@ -68,10 +68,10 @@ namespace SpaceShip.UI
         }
         private void ClickShowReward()
         {
-            if(infoReward.gameObject.activeSelf)
+            if (infoReward.gameObject.activeSelf)
             {
                 infoReward.gameObject.SetActive(false);
-            }    
+            }
             else
             {
                 SetReward();

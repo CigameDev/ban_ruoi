@@ -1,3 +1,4 @@
+using Facebook.Unity;
 using SpaceShip.Core;
 using System;
 using System.Collections;
@@ -40,6 +41,7 @@ namespace SpaceShip.UI
         }
         private void SpawnVisualItemReward()
         {
+            Debug.Log(listReward.Count + "List Reward");
             for(int i =0;i < listReward.Count;i++)
             {
                 if (listReward[i] is ItemInventoryReward _reward)
