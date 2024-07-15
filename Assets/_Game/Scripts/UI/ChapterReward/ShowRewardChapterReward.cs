@@ -1,17 +1,13 @@
-using Facebook.Unity;
 using SpaceShip.Core;
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
-using static EasyLayoutNS.EasyLayoutFlexSettings;
-using static MaxSdkBase;
 
 namespace SpaceShip.UI
 {
-	
-	public class ShowRewardChapterReward : MonoBehaviour
+
+    public class ShowRewardChapterReward : MonoBehaviour
 	{
 		private List<IReward> listReward;
         private List<VisualItem> visualItems = new();

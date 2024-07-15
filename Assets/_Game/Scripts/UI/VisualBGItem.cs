@@ -1,11 +1,9 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace SpaceShip.UI
 {
-	
-	public class VisualBGItem : MonoBehaviour
+
+    public class VisualBGItem : MonoBehaviour
 	{
 		private RectTransform rect;
 	    void Start()
