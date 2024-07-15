@@ -1126,7 +1126,7 @@ public partial class Bgdb_EquipmentList : BGEntity
 	private static BansheeGz.BGDatabase.BGFieldString _ufle12jhs77_Bgdb_equipSlotType;
 	public static BansheeGz.BGDatabase.BGFieldString _Bgdb_equipSlotType => _ufle12jhs77_Bgdb_equipSlotType ?? (_ufle12jhs77_Bgdb_equipSlotType = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldString>(MetaDefault, new BGId(5378742107484483414UL, 9664579839686707900UL), () => _ufle12jhs77_Bgdb_equipSlotType = null));
 	private static BansheeGz.BGDatabase.BGFieldString _ufle12jhs77_Bgdb_inGameID;
-	public static BansheeGz.BGDatabase.BGFieldString _Bgdb_inGameID => _ufle12jhs77_Bgdb_inGameID ?? (_ufle12jhs77_Bgdb_inGameID = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldString>(MetaDefault, new BGId(5377204954350129553UL, 13195021826014877835UL), () => _ufle12jhs77_Bgdb_inGameID = null));
+	public static BansheeGz.BGDatabase.BGFieldString _Bgdb_inGameID => _ufle12jhs77_Bgdb_inGameID ?? (_ufle12jhs77_Bgdb_inGameID = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldString>(MetaDefault, new BGId(4642570391542789930UL, 13087959687834575513UL), () => _ufle12jhs77_Bgdb_inGameID = null));
 	private static readonly Bgdb_AbilityUpgrade.Factory _factory0_PFS = new Bgdb_AbilityUpgrade.Factory();
 	private static readonly Bgdb_DB_WaveExp.Factory _factory1_PFS = new Bgdb_DB_WaveExp.Factory();
 	private static readonly Bgdb_LuckyWheelReward.Factory _factory2_PFS = new Bgdb_LuckyWheelReward.Factory();
