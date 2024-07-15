@@ -9,13 +9,13 @@ namespace SpaceShip.UI
 		int Price { get; set; }
 	}
 
-	public interface IExtendData
+	/*public interface IExtendData
 	{
 		int IndexSlot { get; set; }
 		int Level { get; set; }
 		int Rank { get; set; }
 		bool IsEquip  { get; set; }
-	}
+	}*/
 	public interface IEquipData
 	{
 		bool IsEquip { get; set; }

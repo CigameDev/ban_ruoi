@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using EazyEngine.UI;
@@ -31,8 +32,6 @@ namespace SpaceShip.UI
 			if(icon) icon.sprite = mainItem.Icon;
 			// categoryText.text = mainItem.Name;
 		}
-
-
 
 		public virtual void SetData(BaseAbstractItem mainItem)
 		{

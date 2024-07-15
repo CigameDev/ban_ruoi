@@ -69,7 +69,7 @@ namespace SdkService.Components.Tracking
                     Logger.Log(GetType().Name, "ProjectId: " + app.Options.ProjectId);
                     FirebaseAnalytics.SetAnalyticsCollectionEnabled(true);
                     isReady = true;
-                    Crashlytics.ReportUncaughtExceptionsAsFatal = true;
+                    //Crashlytics.ReportUncaughtExceptionsAsFatal = true;
                     PushEventCachedToServer();
                 }
                 else
