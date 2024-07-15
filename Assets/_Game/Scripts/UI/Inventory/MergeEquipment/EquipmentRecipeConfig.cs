@@ -110,7 +110,15 @@ namespace SpaceShip.UI
                 dataExtend = itemInstance,
                 Empty = false,
                 item = item.ID,
+                Preview = true
             };
+        }
+
+        public SlotInventory GetPreviewMaterial(int indexMaterial)
+        {
+            if (indexMaterial >= TotalMaterial) return null;
+            var material = _recipeMerge.mergeRequirements[indexMaterial];
+            return material.GetPreviewData(_mainSlot);
         }
 
         public bool IsReadyMerge()
@@ -134,6 +142,16 @@ namespace SpaceShip.UI
         {
             return IsMaterialMerge(slotItemData) &&
                    (slotItemData.GetItem() is not EquipmentBlueprintItem || slotItemData.quantity > 0);
+        }
+
+        public int GetIndexMaterial(SlotInventory matFind)
+        {
+            for (int i = 0; i < _materials.Length; i++)
+            {
+                if (_materials[i] == matFind) return i;
+            }
+
+            return -1;
         }
     }
 
@@ -205,6 +223,41 @@ namespace SpaceShip.UI
             else return false;
 
             return true;
+        }
+
+        public SlotInventory GetPreviewData(SlotInventory slotMain)
+        {
+            if (allowBlueprint || requireSameSlot)
+            {
+                var blueprint = GameDatabase.Instance
+                    .GetItems<EquipmentBlueprintItem>(GameDatabase.Instance.blueprintCategory.ID).FirstOrDefault(x =>
+                        x.characterEquipmentSlot == slotMain.GetItem<CharacterEquipmentItem>().characterEquipmentSlot
+                        && x.rarity.ID == itemRarity.ID
+                        );
+                if (blueprint == null) return null;
+                return new SlotInventory()
+                {
+                    category = blueprint.category.ID,
+                    dataExtend = null,
+                    Empty = true,
+                    item = blueprint.ID,
+                    Preview = true
+                };
+            }
+            else
+            {
+                return new SlotInventory()
+                {
+                    category = slotMain.category,
+                    dataExtend = new ItemInstance()
+                    {
+                        rarity = itemRarity.ID
+                    },
+                    Empty = true,
+                    item = slotMain.GetItem().ID,
+                    Preview = true
+                };
+            }
         }
     }
 }

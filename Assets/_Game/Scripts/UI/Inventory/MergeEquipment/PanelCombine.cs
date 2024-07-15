@@ -37,6 +37,9 @@ namespace SpaceShip.UI
         public UIElement tapToContinue, tapToClose;
 
         public TMP_Dropdown dropdownFilter;
+        public TMP_Text textSelectedFilter;
+
+        public MyDropdown myDropdownFilter;
         private Dictionary<string, List<SlotInventory>> _cacheBySlot;
         private string _sortModeKey;
         private ISortInventory _sortMethod;
@@ -95,20 +98,31 @@ namespace SpaceShip.UI
         {
             base.Awake();
             var listOptions = new List<TMP_Dropdown.OptionData>();
+            var listOption2 = new List<MyDropdownData>();
             allSlots = GameDatabase.Instance.GetItems<CharacterEquipmentSlot>().ToList();
             listOptions.Add(new TMP_Dropdown.OptionData("All"));
+            listOption2.Add(new MyDropdownData(){selected = true, text = "All"});
             foreach (var s in allSlots)
             {
                 listOptions.Add(new TMP_Dropdown.OptionData(s.Name));
+                listOption2.Add(new MyDropdownData(){selected = false, text = s.Name});
             }
 
             dropdownFilter.options = listOptions;
             dropdownFilter.RefreshShownValue();
+            
+            myDropdownFilter.SetData(listOption2);
         }
 
         public void OnChangeFilter()
         {
             _filterItem = dropdownFilter.value == 0 ? string.Empty : allSlots[dropdownFilter.value - 1].ID;
+            SelectSlot();
+        }
+        
+        public void OnChangeFilter2(int indexFilter)
+        {
+            _filterItem = dropdownFilter.value == 0 ? string.Empty : allSlots[indexFilter].ID;
             SelectSlot();
         }
 
@@ -382,6 +396,7 @@ namespace SpaceShip.UI
             }
             else
             {
+                slot.setData(_recipeController.GetPreviewMaterial(_recipeController.GetIndexMaterial(dataRemove)));
                 _recipeController.UnFillRequirement(dataRemove);
                 if (dataRemove.GetItem() is EquipmentBlueprintItem)
                 {
@@ -526,6 +541,10 @@ namespace SpaceShip.UI
                 for (int i = 0; i < requireMerge.Length; i++)
                 {
                     requireMerge[i].gameObject.SetActive(i < _recipeController.TotalMaterial);
+                    if (i < _recipeController.TotalMaterial)
+                    {
+                        requireMerge[i].setData(_recipeController.GetPreviewMaterial(i));
+                    }
                 }
 
                 ShowResult();

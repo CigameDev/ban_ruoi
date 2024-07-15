@@ -56,12 +56,16 @@ namespace SpaceShip.UI
 
 	    public void setData(SlotInventory slotInventory)
 	    {
-		    content.gameObject.SetActive(!slotInventory.Empty);
-		    if (imgEmpty != null) imgEmpty.enabled = slotInventory.Empty;
-		    if (slotInventory.Empty)
+		    
+		    bool showEmpty = slotInventory.Empty && !slotInventory.Preview;
+            
+		    content.gameObject.SetActive(!showEmpty);
+		    if (imgEmpty != null) imgEmpty.enabled = showEmpty;
+		    if (showEmpty)
 		    {
 			    return;
 		    }
+		    
 		    setData(slotInventory.GetItem());
 		    
 		    if (quantity)
