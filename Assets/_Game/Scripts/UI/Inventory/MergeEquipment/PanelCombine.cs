@@ -45,6 +45,8 @@ namespace SpaceShip.UI
         private ISortInventory _sortMethod;
         private RecipeController _recipeController;
         public GameObject selectMaterialMode;
+        public UIElement materialPanelGroup;
+        public Transform[] materialPanelMode;
 
         public string SortMethodSelect
         {
@@ -101,16 +103,16 @@ namespace SpaceShip.UI
             var listOption2 = new List<MyDropdownData>();
             allSlots = GameDatabase.Instance.GetItems<CharacterEquipmentSlot>().ToList();
             listOptions.Add(new TMP_Dropdown.OptionData("All"));
-            listOption2.Add(new MyDropdownData(){selected = true, text = "All"});
+            listOption2.Add(new MyDropdownData() { selected = true, text = "All" });
             foreach (var s in allSlots)
             {
                 listOptions.Add(new TMP_Dropdown.OptionData(s.Name));
-                listOption2.Add(new MyDropdownData(){selected = false, text = s.Name});
+                listOption2.Add(new MyDropdownData() { selected = false, text = s.Name });
             }
 
             dropdownFilter.options = listOptions;
             dropdownFilter.RefreshShownValue();
-            
+
             myDropdownFilter.SetData(listOption2);
         }
 
@@ -119,10 +121,10 @@ namespace SpaceShip.UI
             _filterItem = dropdownFilter.value == 0 ? string.Empty : allSlots[dropdownFilter.value - 1].ID;
             SelectSlot();
         }
-        
+
         public void OnChangeFilter2(int indexFilter)
         {
-            _filterItem = dropdownFilter.value == 0 ? string.Empty : allSlots[indexFilter].ID;
+            _filterItem = indexFilter == 0 ? string.Empty : allSlots[indexFilter - 1].ID;
             SelectSlot();
         }
 
@@ -158,6 +160,7 @@ namespace SpaceShip.UI
                     req.Data.quantity += 1;
                 }
             }
+
             slotSelect.RemoveListener(SelectSlot);
             ItemsEvents.PointerClick.RemoveListener(ClickItem);
         }
@@ -253,6 +256,8 @@ namespace SpaceShip.UI
             IExtendData upgradeData = null;
             resultMerge.GetOrAddComponent<CanvasGroup>().alpha = 0.5f;
             if (selectMaterialMode) selectMaterialMode.gameObject.SetActive(false);
+            
+            materialPanelGroup.close();
 
             /*upgradeData = (IExtendData)SerializationUtility.CreateCopy(mainSlot.dataExtend);
             // upgradeData.Rank++;
@@ -427,7 +432,7 @@ namespace SpaceShip.UI
             SelectSlot();
             ShowResult();
         }
-        
+
 
         public void OnDoneUnSelectItem(SlotMergeItemUI slot)
         {
@@ -500,8 +505,26 @@ namespace SpaceShip.UI
                     {
                         DataSource.Add(blueprint); // add blueprints
                     }
+                    
+                    var totalMat  = _recipeController.TotalMaterial;
+                    var activeMatPanel = materialPanelMode[totalMat - 1];
+                    requireMerge = activeMatPanel.GetComponentsInChildren<SlotMergeItemUI>();
 
-                    if (selectMaterialMode) selectMaterialMode.gameObject.SetActive(true);
+                    for (int i = 0; i < requireMerge.Length; i++)
+                    {
+                        requireMerge[i].gameObject.SetActive(i < _recipeController.TotalMaterial);
+                        if (i < _recipeController.TotalMaterial)
+                        {
+                            requireMerge[i].setData(_recipeController.GetPreviewMaterial(i));
+                        }
+                    }
+                    foreach (var matTrans in materialPanelMode)
+                    {
+                        matTrans.gameObject.SetActive(matTrans == activeMatPanel);
+                    }
+                    // if (selectMaterialMode) selectMaterialMode.gameObject.SetActive(true);
+                    materialPanelGroup.show();
+                    
                 }
                 else
                 {
@@ -537,15 +560,6 @@ namespace SpaceShip.UI
                 var sortMethod = SortMethod;
                 (sortMethod as InventorySortMergeRarity)?.SetRecipeMergeCtrl(_recipeController);
 
-
-                for (int i = 0; i < requireMerge.Length; i++)
-                {
-                    requireMerge[i].gameObject.SetActive(i < _recipeController.TotalMaterial);
-                    if (i < _recipeController.TotalMaterial)
-                    {
-                        requireMerge[i].setData(_recipeController.GetPreviewMaterial(i));
-                    }
-                }
 
                 ShowResult();
             }

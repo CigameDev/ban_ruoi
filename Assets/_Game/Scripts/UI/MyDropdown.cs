@@ -29,7 +29,8 @@ namespace SpaceShip.UI
                 item.Data.selected = isSelected;
                 item.toggle.SetIsOnWithoutNotify(isSelected);
             }
-            GetComponent<Toggle>().isOn = false;
+            textSelected.text = selectUi.Data.text;
+            dropdownContent.close();
             OnValueChanged?.Invoke(selectUi.Index);
         }
     }
