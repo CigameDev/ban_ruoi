@@ -82,9 +82,10 @@ namespace SpaceShip.UI
 		{
 			if(isEpic)
 			{
-                insuranceText.text = $"Get Epic equipment in {epicBoxRemainPity.Value} opens";
+                insuranceText.text = $"Guaranteed <color=#BA2AAE>Epic</color> Equipment After <color=#FFD700><size=150%>{epicBoxRemainPity.Value}</color>";
+
             }
-		}
+        }
 
 		
     }
