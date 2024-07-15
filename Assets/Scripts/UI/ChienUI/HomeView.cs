@@ -24,6 +24,7 @@ using EazyEngine.UI;
 using static BansheeGz.BGDatabase.BGSyncNameMapConfig;
 using SpaceShip.UI;
 using SpaceShip.Equipment;
+using SpaceShip.BG_Database;
 
 public class HomeView : MonoBehaviour
 {
@@ -48,9 +49,11 @@ public class HomeView : MonoBehaviour
     [SerializeField] Sprite selectSprite, defaultSprite;
     [SerializeField] Button shopBtn, inventoryBtn, battleBtn, specialModeBtn, talentTreeBtn;
     [SerializeField] SkeletonGraphic skeMap;
-    [SerializeField] GameObject energyPanel;
+    [SerializeField] GameObject energyPanel, chapterRewardPanel;
     [SerializeField] UIElement energyPopup,settingPopup;
     [SerializeField] RectTransform rectFlyEnergy;
+    [SerializeField] ChapterRewardConfigVariable chapterRewardConfigVariable;
+    [SerializeField] GameObject notiChapterReward;
     List<MapData> listMapData = new List<MapData>();
 
     float unitTime;
@@ -192,6 +195,7 @@ public class HomeView : MonoBehaviour
         SetEnergyStart();
         unitTime = energySO.recoverTimeEnergy * 60f;
 
+        LoadDataChapterReward();
         CheckForRateRequest();
     }
 
@@ -351,7 +355,8 @@ public class HomeView : MonoBehaviour
 
     private void ClickChapterRewardBtn()
     {
-        ShowComingSoon();
+        //ShowComingSoon();
+        chapterRewardPanel.gameObject.SetActive(true);
     }
     private void ClickBattlePassBtn()
     {
@@ -692,8 +697,28 @@ public class HomeView : MonoBehaviour
         }
 #endif
     }
-    public void ShowSupplyBoxPanel(bool isEpic, ItemInstance itemInstance  = null)
+    public void ShowSupplyBoxPanel(bool isEpic, SlotInventory slot  = null)
     {
-        supplyBoxPanel.ShowSupplyBox(isEpic, itemInstance);
+        supplyBoxPanel.ShowSupplyBox(isEpic, slot);
     }
+    private void LoadDataChapterReward()
+    {
+        chapterRewardConfigVariable?.LoadData();
+        CheckShowNotiChapterReward();
+    }    
+    public void CheckShowNotiChapterReward()
+    {
+        if (chapterRewardConfigVariable == null) return;
+        ChapterRewardSave saveProcess = chapterRewardConfigVariable.saveDataProcess;
+        if(saveProcess.lastClaimedIndex < saveProcess.lastClaimableIndex)
+        {
+            //Show noti
+            notiChapterReward.SetActive(true);
+        }    
+        else
+        {
+            //Hide noti
+            notiChapterReward.SetActive(false);
+        }    
+    }    
 }

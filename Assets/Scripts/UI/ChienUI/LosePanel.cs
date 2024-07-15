@@ -21,6 +21,7 @@ using System.Linq;
 using SpaceShip.SO_Data;
 using Sirenix.Serialization;
 using Sirenix.OdinInspector.Editor.Drawers;
+using SpaceShip.Equipment;
 
 public class LosePanel : UIElement
 {
@@ -46,10 +47,11 @@ public class LosePanel : UIElement
     private BaseItem[] equipmentMaterials;
     private Inventory inventory;
     private List<VisualItem> visualItems = new List<VisualItem>();
-
+    private List<GameObject> equipmentItems = new List<GameObject>();
     [SerializeReference]
     private List<IReward> reward = new();
     [SerializeField] GameObject visualItemPrefab;
+    [SerializeField] GameObject visualEquipmentPrefab;
     [SerializeField] Transform content;
 
     private void Awake()
@@ -208,19 +210,28 @@ public class LosePanel : UIElement
     }
     private void SetReward()
     {
+        int amountExp = GetExpRewardLose();
+        
         ItemInventoryReward expReward = new ItemInventoryReward()
         {
             item = expItem,
-            amount = GetExpRewardLose(),
+            amount = amountExp,
         };
-        reward.Add(expReward);
+        if(amountExp > 0 )
+        {
+            reward.Add(expReward);
+        }
 
+        int amountGold = GetGoldRewardLose();
         ItemInventoryReward goldReward = new ItemInventoryReward()
         {
             item = goldItem,
-            amount = GetGoldRewardLose(),
+            amount = amountGold,
         };
-        reward.Add(goldReward);
+        if( amountGold > 0 )
+        {
+            reward.Add(goldReward);
+        }
 
         List<int> mats = GetFragmentRewardLose();
         for (int i = 0; i < equipmentMaterials.Length; i++)
@@ -253,23 +264,39 @@ public class LosePanel : UIElement
     {
         for (int i = 0; i < reward.Count; i++)
         {
-            var obj = Instantiate(visualItemPrefab, content);
-            obj.SetActive(true);
-            VisualItem visualItem = obj.GetComponent<VisualItem>();
-            visualItems.Add(visualItem);
+            
             if (reward[i] is ItemInventoryReward _reward)
             {
-                visualItem.ShowAmountText(true, _reward.amount);
-                Sprite icon = _reward.item.GetIcon(0);
-                if (icon != null)
+                if (_reward.item is CharacterEquipmentItem item)
                 {
-                    visualItem.SetIconItem(icon);
-                }
-                //Sprite bgIcon = _reward.item.GetIcon(1);
-                Sprite bgIcon = _reward.item.GetIcon("BG_1");
-                if (bgIcon != null)
+                    var obj = Instantiate(visualEquipmentPrefab, content);
+                    obj.SetActive(false);
+                    equipmentItems.Add(obj);
+                    if (obj.TryGetComponent(out EquipmentUIShow itemUI))
+                    {
+                        var data = new EquipmentInfoUI();
+                        data.equipmentItem = (CharacterEquipmentItem) _reward.item;
+                        var itemInstance = (ItemInstance)_reward.extendData;
+                        data.rarity = itemInstance.ItemRarity;
+                        itemUI.SetData(data);
+                    }
+                } else
                 {
-                    visualItem.SetBgItem(bgIcon);
+                    var obj = Instantiate(visualItemPrefab, content);
+                    obj.SetActive(true);
+                    VisualItem visualItem = obj.GetComponent<VisualItem>();
+                    visualItems.Add(visualItem);
+                    visualItem.ShowAmountText(true, _reward.amount);
+                    Sprite icon = _reward.item.GetIcon(0);
+                    if (icon != null)
+                    {
+                        visualItem.SetIconItem(icon);
+                    }
+                    Sprite bgIcon = _reward.item.GetIcon("BG_1");
+                    if (bgIcon != null)
+                    {
+                        visualItem.SetBgItem(bgIcon);
+                    }
                 }
             }
         }
@@ -283,6 +310,11 @@ public class LosePanel : UIElement
         for (int i = 0; i < visualItems.Count; i++)
         {
             visualItems[i].show();
+            yield return new WaitForSeconds(0.25f);
+        }
+        for (int i = 0; i < equipmentItems.Count; i++)
+        {
+            equipmentItems[i].SetActive(true);
             yield return new WaitForSeconds(0.25f);
         }
         gContinue.SetActive(true);

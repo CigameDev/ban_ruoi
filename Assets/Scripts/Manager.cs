@@ -176,6 +176,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
 
         UpdateAtkAbiOwned();
         UpdatePassiveAbiOwned();
+        rewardDrop.Clear();
     }
 
     private void GetMotherShipAbiRepeat()

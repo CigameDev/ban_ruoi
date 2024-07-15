@@ -18,17 +18,25 @@ namespace SpaceShip.Equipment
 
 		private int current = -1;
 
-		public int Current
+		public int Remain
 		{
 			get
 			{
-				if (current == -1)
+				return time - Current;
+			}
+		}
+
+		public int Current
+		{
+			get
+            {
+                if (current == -1)
 				{
+					Debug.Log("ModifyRankExtractSO Current");
 					current = GameDatabase.Instance.LoadData(saveKey, 0);
 					if (current < 0) current = 0;
 					UpdateRemainTimeInfo();
 				}
-
 				return current;
 			}
 			set { current = value; }
@@ -37,9 +45,15 @@ namespace SpaceShip.Equipment
 		public void RefreshData()
 		{
 			UpdateRemainTimeInfo();
-		}
+        }
+        private void OnEnable()
+        {
+			Debug.Log("ModifyRankExtractSO OnEnable");
+            current = -1;
+        }
 
-		public override ItemTreasureInfo Modify(ItemTreasureInfo result,
+
+        public override ItemTreasureInfo Modify(ItemTreasureInfo result,
 			CategoryExtractConfig characterEquipmentExtractConfig)
 		{
 			return null;

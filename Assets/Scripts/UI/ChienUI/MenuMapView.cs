@@ -381,5 +381,5 @@ public class MenuMapView : PopupBase
         {
             wavePassedText.text = $"{content} {dataSaveMap.wavePassed}/{wavesCount}";
         }
-    }    
+    }
 }

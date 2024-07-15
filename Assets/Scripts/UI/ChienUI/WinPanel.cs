@@ -8,6 +8,7 @@ using MoreMountains.Tools;
 using ScriptableObjectArchitecture;
 using SpaceShip.Core;
 using SpaceShip.Data;
+using SpaceShip.Equipment;
 using SpaceShip.SO_Data;
 using SpaceShip.UI;
 using Spine;
@@ -40,11 +41,14 @@ public class WinPanel : UIElement
     private BaseItem[] equipmentMaterials;
     private Inventory inventory;
     private List<VisualItem> visualItems = new List<VisualItem>();
-
+    private List<GameObject> equipmentItems = new List<GameObject>();
     [SerializeReference]
     private List<IReward> reward = new List<IReward>();
     [SerializeField] GameObject visualItemPrefab;
+    [SerializeField] GameObject visualEquipmentPrefab;
     [SerializeField] Transform content;
+    [SerializeField] BaseItem category_Currency;
+    [SerializeField] BaseItem category_Equipment;
     private void Awake()
     {
         skeAnim = GetComponentInChildren<SkeletonGraphic>();
@@ -270,23 +274,40 @@ public class WinPanel : UIElement
     {
         for (int i = 0; i < reward.Count; i++)
         {
-            var obj = Instantiate(visualItemPrefab, content);
-            obj.SetActive(true);
-            VisualItem visualItem = obj.GetComponent<VisualItem>();
-            visualItems.Add(visualItem);
             if (reward[i] is ItemInventoryReward _reward)
             {
-                visualItem.ShowAmountText(true, _reward.amount);
-                Sprite icon = _reward.item.GetIcon(0);
-                if (icon != null)
+                if (_reward.item is CharacterEquipmentItem item)
                 {
-                    visualItem.SetIconItem(icon);
+                    var obj = Instantiate(visualEquipmentPrefab, content);
+                    obj.SetActive(false);
+                    equipmentItems.Add(obj);
+                    if (obj.TryGetComponent(out EquipmentUIShow itemUI))
+                    {
+                        var data = new EquipmentInfoUI();
+                        data.equipmentItem = (CharacterEquipmentItem)_reward.item;
+                        var itemInstance = (ItemInstance)_reward.extendData;
+                        data.rarity = itemInstance.ItemRarity;
+                        itemUI.SetData(data);
+                    }
                 }
-                //Sprite bgIcon = _reward.item.GetIcon(1);
-                Sprite bgIcon = _reward.item.GetIcon("BG_1");
-                if (bgIcon != null)
+                else
                 {
-                    visualItem.SetBgItem(bgIcon);
+                    var obj = Instantiate(visualItemPrefab, content);
+                    obj.SetActive(true);
+                    VisualItem visualItem = obj.GetComponent<VisualItem>();
+                    visualItems.Add(visualItem);
+                    visualItem.ShowAmountText(true, _reward.amount);
+                    Sprite icon = _reward.item.GetIcon(0);
+                    if (icon != null)
+                    {
+                        visualItem.SetIconItem(icon);
+                    }
+                    //Sprite bgIcon = _reward.item.GetIcon(1);
+                    Sprite bgIcon = _reward.item.GetIcon("BG_1");
+                    if (bgIcon != null)
+                    {
+                        visualItem.SetBgItem(bgIcon);
+                    }
                 }
             }
         }
@@ -300,6 +321,11 @@ public class WinPanel : UIElement
         for (int i = 0; i < visualItems.Count; i++)
         {
             visualItems[i].show();
+            yield return new WaitForSeconds(0.25f);
+        }
+        for (int i = 0; i < equipmentItems.Count; i++)
+        {
+            equipmentItems[i].SetActive(true);
             yield return new WaitForSeconds(0.25f);
         }
         gContinue.SetActive(true);
