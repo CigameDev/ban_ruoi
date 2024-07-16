@@ -38,8 +38,8 @@ namespace SpaceShip.UI
         }
         public override void setData(SlotInventory data)
         {
-            
             Init();
+            base.setData(data);
             canvasGroup = gameObject.GetOrAddComponent<CanvasGroup>();
             canvasGroup.alpha = data.Preview ? 0.5f : 1f;
             foreach (var showInfo in _showItemInfoUI)
@@ -47,7 +47,6 @@ namespace SpaceShip.UI
                 if (showInfo.IsCanShowItem(data))
                 {
                     showInfo.setData(data);
-                    showInfo.Show();
                 }
                 else
                 {

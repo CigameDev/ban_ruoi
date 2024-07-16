@@ -51,7 +51,7 @@ namespace SpaceShip.UI
 
 	    public bool IsCanShowItem(SlotInventory slotInventory)
 	    {
-		    return slotInventory.GetItem() is EquipmentBlueprintItem;
+		    return  slotInventory.GetItem() is EquipmentBlueprintItem;
 	    }
 
 	    public void setData(SlotInventory slotInventory)
