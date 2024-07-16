@@ -95,12 +95,7 @@ MonoBehaviour:
         numberTime: 1
         idSave: Ads_Normal_SupplyBox
         availableControl:
-          rid: 5483703239205192636
-    - rid: 5483703239205192636
-      type: {class: LocalDailyAvailableControl, ns: SpaceShip.Core, asm: Assembly-CSharp}
-      data:
-        numberDay: 4
-        idSave: NumberDay_Normal_SupplyBox
+          rid: 5483703375796109412
     - rid: 5483703239205192637
       type: {class: PackageReward, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
@@ -139,12 +134,7 @@ MonoBehaviour:
         numberTime: 1
         idSave: Ads_Normal_SupplyBox
         availableControl:
-          rid: 5483703239205192641
-    - rid: 5483703239205192641
-      type: {class: LocalDailyAvailableControl, ns: SpaceShip.Core, asm: Assembly-CSharp}
-      data:
-        numberDay: 1
-        idSave: NumberDay_Normal_SupplyBox
+          rid: 5483703375796109411
     - rid: 5483703239205192642
       type: {class: AlterRequirement, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
@@ -177,6 +167,16 @@ MonoBehaviour:
           rid: -2
         item: {fileID: 11400000, guid: a25e1b1d473007144a2b2f1b04f03a17, type: 2}
         amount: 60
+    - rid: 5483703375796109411
+      type: {class: LocalItemAvailableControl, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        timePeriod: 60
+        idSave: LocalItemAvailableControl_SupplyBox_Normal
+    - rid: 5483703375796109412
+      type: {class: LocalItemAvailableControl, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        timePeriod: 345600
+        idSave: LocalItemAvailableControl_SupplyBox_Epic
     - rid: 5516518729898000844
       type: {class: RequirementOptions, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:

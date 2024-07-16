@@ -25,6 +25,7 @@ namespace SpaceShip.UI
         }
         public override void PerformRewardAction()
         {
+            
             SlotInventory slot = new SlotInventory();
             if (rewardsExtract != null && rewardsExtract.Count > 0)
             {
@@ -65,13 +66,11 @@ namespace SpaceShip.UI
                 {
                     supplyBox.cooldown = reward.GetTimeRemainAvailable();
                     supplyBox?.ShowAdsIcon(true);
-                    Debug.Log("True");
                 }
                 else
                 {
                     supplyBox?.ShowAdsIcon(false);
                     supplyBox.cooldown = reward.GetTimeRemainAvailable();
-                    Debug.Log("False");
                 }
             }
         }
