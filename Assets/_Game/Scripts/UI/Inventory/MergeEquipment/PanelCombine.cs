@@ -790,7 +790,7 @@ namespace SpaceShip.UI
 
         public void Combine()
         {
-            stateMachine.TriggerByLabel("combine");
+            stateMachine.TriggerByLabel("combine_start");
             startAnimationMerge?.PlayFeedbacks();
             btnCombine.gameObject.Show(false);
             int countComplete = 0;
@@ -811,6 +811,7 @@ namespace SpaceShip.UI
                     countComplete++;
                     if (countComplete == requireMat)
                     {
+                        stateMachine.TriggerByLabel("combine");
                         // tapToContinue.GetComponent<Button>().interactable = true;
                         // tapToClose.GetComponent<Button>().interactable = true;
                         // tapToContinue.show();
@@ -844,13 +845,12 @@ namespace SpaceShip.UI
                             slotResult.GetItem(), 1, slotResult.dataExtend);
                         AddCache(slot);
                         // FindObjectOfType<EquipmentItemDetailPanel>()?.SetData(slotSelect.Value);
-                        resultMerge.GetComponent<CanvasGroup>().alpha = 1;
+                        
 
                         mainMerge.setData(new SlotInventory()
                         {
                             Empty = true
                         });
-
                         foreach (var requireSub in requireMerge)
                         {
                             requireSub.setData(new SlotInventory()
@@ -861,14 +861,17 @@ namespace SpaceShip.UI
                             requireSub.gameObject.SetActive(false);
                         }
 
-                        var sequence = Sequence.Create();
-                        sequence.ChainDelay(0.5f).ChainCallback(() =>
-                        {
-                            slotResult.Preview = false;
-                            slotResult.Empty = false;
-                            successResultMerge.setData(slotResult);
-                            successPanel.show();
-                        }).ChainDelay(0.3f).ChainCallback(ResetSelect);
+
+                        // OnDoneMerge();
+                        // ShowResultPopup();
+                        // var sequence = Sequence.Create();
+                        // sequence.ChainDelay(1.5f).ChainCallback(() =>
+                        // {
+                        //
+                        // })
+                        //     .ChainDelay(0.5f).ChainCallback(() =>
+                        //     {
+                        // }).ChainDelay(0.3f).ChainCallback(ResetSelect);
 
 
                         // statPanel.show();
@@ -935,6 +938,22 @@ namespace SpaceShip.UI
             //  resultMerge.GetComponent<UIElement>().close(true);
         }
 
+        public void ShowResultPopup()
+        {
+            var slotResult  = resultMerge.Data;
+            slotResult.Preview = false;
+            slotResult.Empty = false;
+            successResultMerge.setData(slotResult);
+            successPanel.show();
+        }
+        
+        
+
+        public void OnDoneMerge()
+        {
+            resultMerge.GetComponent<CanvasGroup>().alpha = 1;
+        }
+
         public bool IsEnable(SlotInventory data)
         {
             if (_recipeController == null) return true;
@@ -971,5 +990,6 @@ namespace SpaceShip.UI
             if (_recipeController == null) return false;
             return _recipeController.IsMaterialMerge(data);
         }
+        
     }
 }

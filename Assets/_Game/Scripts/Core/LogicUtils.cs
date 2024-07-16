@@ -19,7 +19,7 @@ namespace SpaceShip.Core
                     uiElement.show();
                 }
                 else
-                {
+                {   
                     uiElement.close();
                 }
             }
