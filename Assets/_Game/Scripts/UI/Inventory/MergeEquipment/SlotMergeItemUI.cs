@@ -24,13 +24,40 @@ namespace SpaceShip.UI
 
         public GameObject randomLayer;
         private CanvasGroup canvasGroup;
-
+        private bool _isInit;
+        private IShowItemInfoUI[] _showItemInfoUI;
+        protected  void Awake()
+        {
+            Init();
+        }
+        private void Init()
+        {
+            if (_isInit) return;
+            _showItemInfoUI = GetComponentsInChildren<IShowItemInfoUI>(true);
+            _isInit = true;
+        }
         public override void setData(SlotInventory data)
         {
-            base.setData(data);
-            var itemData = (data.dataExtend as ItemInstance);
+            
+            Init();
             canvasGroup = gameObject.GetOrAddComponent<CanvasGroup>();
             canvasGroup.alpha = data.Preview ? 0.5f : 1f;
+            foreach (var showInfo in _showItemInfoUI)
+            {
+                if (showInfo.IsCanShowItem(data))
+                {
+                    showInfo.setData(data);
+                    showInfo.Show();
+                }
+                else
+                {
+                    showInfo.Hide();
+                }
+            }
+            
+            
+            /*base.setData(data);
+            var itemData = (data.dataExtend as ItemInstance);
             GetComponent<EquipmentUIShow>().SetData(new EquipmentInfoUI()
             {
                 equipmentItem = Data.GetItem() as CharacterEquipmentItem,
@@ -41,7 +68,7 @@ namespace SpaceShip.UI
                 empty = Data.Empty,
                 canMerge = false,
                 preview = Data.Preview
-            });
+            });*/
             return;
             container.ShowBool(data != null && !data.Empty);
             if (container.IsActive)

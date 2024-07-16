@@ -242,6 +242,11 @@ namespace SpaceShip.UI
                 });
             }
 
+            mainMerge.transform.localScale = Vector3.one;
+            mainMerge.transform.localPosition = Vector3.zero;
+            ResetStateRectTransform(mainMerge.GetComponent<RectTransform>());
+            mainMerge.gameObject.SetActive(true);
+
             IExtendData upgradeData = null;
             resultMerge.GetOrAddComponent<CanvasGroup>().alpha = 0.5f;
 
@@ -404,7 +409,7 @@ namespace SpaceShip.UI
             btnCombine.gameObject.Show(_recipeController?.IsReadyMerge() ?? false);
         }
 
-        private void ResetSelect()
+        public void ResetSelect()
         {
             //remove main
             foreach (var mat in requireMerge)
@@ -504,10 +509,13 @@ namespace SpaceShip.UI
 
                     var totalMat = _recipeController.TotalMaterial;
                     var activeMatPanel = materialPanelMode[totalMat - 1];
-                    requireMerge = activeMatPanel.GetComponentsInChildren<SlotMergeItemUI>();
+                    requireMerge = activeMatPanel.GetComponentsInChildren<SlotMergeItemUI>(true);
 
                     for (int i = 0; i < requireMerge.Length; i++)
                     {
+                        requireMerge[i].transform.localScale = Vector3.one;
+                        requireMerge[i].transform.localPosition = Vector3.zero;
+                        ResetStateRectTransform(requireMerge[i].GetComponent<RectTransform>());
                         requireMerge[i].gameObject.SetActive(i < _recipeController.TotalMaterial);
                         if (i < _recipeController.TotalMaterial)
                         {
@@ -524,6 +532,7 @@ namespace SpaceShip.UI
                     CalculateStatsChange();
                     // if (selectMaterialMode) selectMaterialMode.gameObject.SetActive(true);
                     materialPanelGroup.show();
+                    stateMachine.TriggerByLabel($"result_tier_{(resultMerge.Data.dataExtend as ItemInstance).ItemRarity.itemRarityTier.level}");
                     stateMachine.TriggerByLabel("select");
                 }
                 else
@@ -534,6 +543,18 @@ namespace SpaceShip.UI
             {
                 // UpdateAllList();
             }
+        }
+
+        private void ResetStateRectTransform(RectTransform rectTransform)
+        {
+
+            // Set anchors to stretch in all directions
+            rectTransform.anchorMin = new Vector2(0, 0); // Bottom left corner
+            rectTransform.anchorMax = new Vector2(1, 1); // Top right corner
+
+            // Set offsets to zero
+            rectTransform.offsetMin = new Vector2(0, 0); // Left and bottom offsets
+            rectTransform.offsetMax = new Vector2(0, 0); // Right and top offsets
         }
 
         public PlaneDataVariable planeDataVariable;
@@ -804,9 +825,11 @@ namespace SpaceShip.UI
             // tapToContinue.GetComponent<Button>().interactable = false;
             // tapToClose.GetComponent<Button>().interactable = false;
             var requireMat = _recipeController.TotalMaterial;
-            foreach (var require in requireMerge.Where(x => !x.Data.Empty))
+            var allMat = requireMerge.ToList();
+            allMat.Add(mainMerge);
+            foreach (var require in allMat)
             {
-                require.AnimationMerge(mainMerge.transform, () =>
+                require.AnimationMerge(resultMerge.transform, () =>
                 {
                     countComplete++;
                     if (countComplete == requireMat)
@@ -851,6 +874,7 @@ namespace SpaceShip.UI
                         {
                             Empty = true
                         });
+                        mainMerge.gameObject.SetActive(false);
                         foreach (var requireSub in requireMerge)
                         {
                             requireSub.setData(new SlotInventory()
