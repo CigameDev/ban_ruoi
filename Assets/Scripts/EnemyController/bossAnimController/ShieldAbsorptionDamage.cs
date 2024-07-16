@@ -32,6 +32,10 @@ public class ShieldAbsorptionDamage : MonoBehaviour
             healthManager.hit += Hited;
             healthManager.died += ShieldBreak;
             healthManager.hitVisualized += HitVisualized;
+            var hp = percentHP * parentHealthManager.configuration.maxHealth;
+            SetHPMax(hp);
+            hpElite.gameObject.SetActive(true);
+            hpElite.SetValueHealthBar(hp);
         }
     }
 

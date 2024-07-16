@@ -1,3 +1,4 @@
+using BehaviorDesigner.Runtime;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -7,6 +8,9 @@ public class MB007ReceiveOptions : MonoBehaviour
     public List<string> keys;
     public StatSOListKeyValue options;
     public Transform modelTransform;
+    public BehaviorTree BHTree;
+    public string floatMoveSpeed;
+    public string floatSkillCD;
 
     void Start()
     {
@@ -24,9 +28,21 @@ public class MB007ReceiveOptions : MonoBehaviour
         switch (action)
         {
             case "MoveSpeed":
+                var sharedMoveSpeed = (SharedFloat)BHTree.GetVariable(floatMoveSpeed);
+                if (sharedMoveSpeed != null)
+                {
+                    sharedMoveSpeed.SetValue(value);
+                }
                 break;
             case "Size":
                 modelTransform.localScale *= float.Parse(value);
+                break;
+            case "SkillCD":
+                var sharedSkillCD = (SharedFloat)BHTree.GetVariable(floatSkillCD);
+                if (sharedSkillCD != null)
+                {
+                    sharedSkillCD.SetValue(value);
+                }
                 break;
         }
     }

@@ -16,20 +16,35 @@ public class BossTransformState : BehaviorTreeUpdateFloatShareVar
 
     public string normalStateID;
 
+    public List<GameObject> listModels;
+
+    public GameObject mainModel;
+
     private void Start()
     {
         floatVariable = (SharedFloat)Tree.GetVariable(varName);
         healthManager.configuration.reachedThreshold += OnReachThreshold;
+        healthManager.died += OnDied;
     }
 
     private void OnReachThreshold(float hpThreshold)
     {
-        //stateMachine.ForceEnterState(transformStateID);
+        stateMachine.ForceEnterState(transformStateID);
         SetValue(hpThreshold);
     }
 
     private void OnDisable()
     {
         healthManager.configuration.reachedThreshold -= OnReachThreshold;
+        healthManager.died -= OnDied;
+    }
+
+    private void OnDied(HealthManager manager)
+    {
+        mainModel.SetActive(true);
+        foreach(GameObject model in listModels)
+        {
+            model.SetActive(false);
+        }
     }
 }

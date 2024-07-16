@@ -185,8 +185,9 @@ public class Damageable
 		float dmg = damage;
 		List<float> orderList = listHPThreshold.OrderByDescending(f => f).ToList();
 		float thresholdHP = 1f;
+		if (thresholdIndex >= orderList.Count) return dmg; 
 		thresholdHP = maxHealth * orderList[thresholdIndex];
-        if (currentHealth - damage <= thresholdHP)
+		if (currentHealth - damage <= thresholdHP)
         {
 			dmg = currentHealth - thresholdHP;
 			SafelyDoAction(reachedThreshold, orderList[thresholdIndex]);
