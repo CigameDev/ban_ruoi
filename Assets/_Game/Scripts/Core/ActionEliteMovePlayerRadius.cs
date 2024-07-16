@@ -20,6 +20,7 @@ namespace SpaceShip.Core
         public float radius;
         public Vector2 offsetScreen;
         public SharedBool isFrozen;
+        public SharedFloat moveSpeedMultiply = 1;
         private float _timeMoving = 0f;
         private IEnumerator _ieFindTarget;
 
@@ -42,6 +43,7 @@ namespace SpaceShip.Core
             }
             finishMove = false;
             _timeMoving = 0f;
+            speedMove *= moveSpeedMultiply.Value;
             StartIeFindTarget();
         }
 
@@ -156,8 +158,8 @@ namespace SpaceShip.Core
             bossController.transform.localRotation = Quaternion.RotateTowards(bossController.transform.localRotation,
                 Quaternion.Euler(0f, 0f, 180 + angel),
                 speedTurn * UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime);
-
-            bossController.transform.position += -bossController.transform.up.normalized * speedMove *
+            
+            bossController.transform.position += -bossController.transform.up.normalized * speedMove * 
                                                  UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime;
             // bossController.transform.SetEulerAnglesZ(180 + angel);
 
