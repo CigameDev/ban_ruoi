@@ -10,29 +10,30 @@ using UnityEngine.Serialization;
 
 namespace SpaceShip.Core
 {
-	public interface IOwnerInventory
-	{
-		public IEquipBehavior EquipBehavior { get; }
-		void AddUseItemController(IBaseUseItemController controller);
-	}
+    public interface IOwnerInventory
+    {
+        public IEquipBehavior EquipBehavior { get; }
+        void AddUseItemController(IBaseUseItemController controller);
+    }
 
 
-	public interface IEquipBehavior
-	{
-		void EquipItem(SlotInventory slot);
-		void UnEquipItem(SlotInventory slot);
-		GameObject gameObject { get; }
-	}
-	
-	[System.Serializable]
-	public class Inventory
-	{
-		public List<SlotInventory> slots = new List<SlotInventory>();
-		[NonSerialized]
-		
-		public static System.Action<BehaviorInventoryEvent> onInventoryChangeEvent;
+    public interface IEquipBehavior
+    {
+        void EquipItem(SlotInventory slot);
+        void UnEquipItem(SlotInventory slot);
+        GameObject gameObject { get; }
+    }
+
+    [System.Serializable]
+    public class Inventory
+    {
+        [ListDrawerSettings(ShowIndexLabels = true, ListElementLabelName = "Label")]
+        public List<SlotInventory> slots = new List<SlotInventory>();
+
+        [NonSerialized] public static System.Action<BehaviorInventoryEvent> onInventoryChangeEvent;
         public IOwnerInventory Owner { get; set; }
-		public SlotInventory AddItem(BaseItem item, int quantity, IExtendData data = null)
+
+        public SlotInventory AddItem(BaseItem item, int quantity, IExtendData data = null)
         {
 			Debug.Log($"Item Add {item.ID}");
             SlotInventory slot;
@@ -86,13 +87,13 @@ namespace SpaceShip.Core
 
                 if (oldQuantity != slot.quantity)
                 {
-					onInventoryChangeEvent?.Invoke(new BehaviorInventoryEvent()
-					{
-						inventory = this,
-						previousQuantity = oldQuantity,
-						currentSlot = slot
-					});
-				}
+                    onInventoryChangeEvent?.Invoke(new BehaviorInventoryEvent()
+                    {
+                        inventory = this,
+                        previousQuantity = oldQuantity,
+                        currentSlot = slot
+                    });
+                }
             }
 
             if (quantityCanAdd > 0 && quantity > quantityCanAdd)
@@ -107,265 +108,275 @@ namespace SpaceShip.Core
 
             return slot;
         }
-		public SlotInventory RemoveItem(BaseItem item, int quantity, IExtendData data = null)
-		{
-			return AddItem(item,-quantity, data);
-		}
-		
-		public SlotInventory AddItem(string itemID, CategoryItem categoryItem, int quantity, IExtendData data = null)
-		{
-			var item = GameDatabase.Instance.GetItem<BaseItem>(itemID, categoryItem.ID);
-			if (item)
-			{
-				AddItem(item, quantity, data);
-			}
 
-			return null;
-		}
-		
-		public float GetWeight(SlotInventory slot)
-		{
-			var item = slot.GetItem();
-			return item.weightInventory * slot.quantity;
-		}
+        public SlotInventory RemoveItem(BaseItem item, int quantity, IExtendData data = null)
+        {
+            return AddItem(item, -quantity, data);
+        }
 
-		public IEnumerable<SlotInventory> GetItems<T>()
-		{
-			return slots.Where(x => x.GetItem() is T);
-		}
-		
-		// public int GetQuantity(string itemID, string categoryItem)
-		// {
-		// 	return GetQuantity(itemID, CategoryCollection.Instance.GetItem(categoryItem));
-		// }
+        public SlotInventory AddItem(string itemID, CategoryItem categoryItem, int quantity, IExtendData data = null)
+        {
+            var item = GameDatabase.Instance.GetItem<BaseItem>(itemID, categoryItem.ID);
+            if (item)
+            {
+                AddItem(item, quantity, data);
+            }
 
-		public int GetQuantity(string itemID, CategoryItem categoryItem)
-		{
-			var quantity = 0;
-			foreach (var slot in slots)
-			{
-				if (slot.item != itemID || slot.category != categoryItem.ID) continue;
-				quantity += slot.quantity;
-			}
+            return null;
+        }
 
-			return quantity;
-		}
-		
-		public int GetQuantity(BaseItem item)
-		{
-			return GetQuantity(item.ID, item.category);
-		}
-		public void RemoveItem(SlotInventory slot, int quantity)
-		{
-			var itemConfig = slot.GetItem();
-			if (Owner != null)
-			{
-				if (itemConfig is IEquipAble)
-				{
-					for (int i = 0; i < quantity; ++i)
-					{
-						Owner.EquipBehavior.UnEquipItem(slot);
-					}
-				}
-			}
- 
+        public float GetWeight(SlotInventory slot)
+        {
+            var item = slot.GetItem();
+            return item.weightInventory * slot.quantity;
+        }
 
-			var oldQuantity = slot.quantity;
-			slot.quantity -= quantity;
-			if (slot.quantity == 0)
-			{
-				slots.Remove(slot);
-			}
+        public IEnumerable<SlotInventory> GetItems<T>()
+        {
+            return slots.Where(x => x.GetItem() is T);
+        }
 
-			onInventoryChangeEvent?.Invoke(new BehaviorInventoryEvent()
-			{
-				inventory = this,
-				previousQuantity = oldQuantity,
-				currentSlot = slot
-			});
-		}
+        // public int GetQuantity(string itemID, string categoryItem)
+        // {
+        // 	return GetQuantity(itemID, CategoryCollection.Instance.GetItem(categoryItem));
+        // }
 
-		// public int GetQuantity(BaseItem item)
-		// {
-		// 	return GetQuantity(item.ID, item.categoryItem);
-		// }
+        public int GetQuantity(string itemID, CategoryItem categoryItem)
+        {
+            var quantity = 0;
+            foreach (var slot in slots)
+            {
+                if (slot.item != itemID || slot.category != categoryItem.ID) continue;
+                quantity += slot.quantity;
+            }
 
-	}
-	
-	
-	[System.Serializable]
-	public class SlotInventory
-	{
-		[System.NonSerialized] private Inventory mainInventory;
+            return quantity;
+        }
 
-		private BaseItem _baseItem; //cache item for performance
-		public BaseItem GetItem()
-		{
-			if (_baseItem == null) //item id should not be changed direct
-			{
-				_baseItem = GameDatabase.Instance.GetItem<BaseItem>(item, category);
-			}
-			return _baseItem;
-		}
-		public T GetItem<T>() where T : BaseItem
-		{
-			var itemFound = GetItem();
-			return itemFound is T baseItem ? baseItem : null;
-		}
-		#region Editor
+        public int GetQuantity(BaseItem item)
+        {
+            return GetQuantity(item.ID, item.category);
+        }
+
+        public void RemoveItem(SlotInventory slot, int quantity)
+        {
+            var itemConfig = slot.GetItem();
+            if (Owner != null)
+            {
+                if (itemConfig is IEquipAble)
+                {
+                    for (int i = 0; i < quantity; ++i)
+                    {
+                        Owner.EquipBehavior.UnEquipItem(slot);
+                    }
+                }
+            }
+
+
+            var oldQuantity = slot.quantity;
+            slot.quantity -= quantity;
+            if (slot.quantity <= 0)
+            {
+                slots.Remove(slot);
+            }
+
+            onInventoryChangeEvent?.Invoke(new BehaviorInventoryEvent()
+            {
+                inventory = this,
+                previousQuantity = oldQuantity,
+                currentSlot = slot
+            });
+        }
+
+        // public int GetQuantity(BaseItem item)
+        // {
+        // 	return GetQuantity(item.ID, item.categoryItem);
+        // }
+    }
+
+
+    [System.Serializable]
+    public class SlotInventory
+    {
+        public string Label => item;
+        [System.NonSerialized] private Inventory mainInventory;
+
+        private BaseItem _baseItem; //cache item for performance
+
+        public BaseItem GetItem()
+        {
+            if (_baseItem == null) //item id should not be changed direct
+            {
+                _baseItem = GameDatabase.Instance.GetItem<BaseItem>(item, category);
+            }
+
+            return _baseItem;
+        }
+
+        public T GetItem<T>() where T : BaseItem
+        {
+            var itemFound = GetItem();
+            return itemFound is T baseItem ? baseItem : null;
+        }
+
+        #region Editor
 
 #if UNITY_EDITOR
-		private IEnumerable TreeStatView
-		{
-			get
-			{
-				var stats = new ValueDropdownList<string>();
-				foreach (var stat in GameDatabase.Instance.categories)
-				{
-					stats.Add(new ValueDropdownItem<string>()
-					{
-						Text = stat.ID,
-						Value = stat.ID
-					});
-				}
+        private IEnumerable TreeStatView
+        {
+            get
+            {
+                var stats = new ValueDropdownList<string>();
+                foreach (var stat in GameDatabase.Instance.categories)
+                {
+                    stats.Add(new ValueDropdownItem<string>()
+                    {
+                        Text = stat.ID,
+                        Value = stat.ID
+                    });
+                }
 
-				return stats;
-			}
-		}
+                return stats;
+            }
+        }
 #endif
 
-		#endregion
+        #endregion
 
-		public string item;
+        public string item;
 
-		[FormerlySerializedAs("cateGory")] [ValueDropdown("TreeStatView")]
-		public string category;
+        [FormerlySerializedAs("cateGory")] [ValueDropdown("TreeStatView")]
+        public string category;
 
-		public int quantity;
-		[SerializeReference] public IExtendData dataExtend;
-		public bool Empty { get; set; }
+        public int quantity;
+        [SerializeReference] public IExtendData dataExtend;
+        public bool Empty { get; set; }
 
-		public Inventory MainInventory
-		{
-			get => mainInventory;
-			set => mainInventory = value;
-		}
+        public Inventory MainInventory
+        {
+            get => mainInventory;
+            set => mainInventory = value;
+        }
 
-		public int GetRank()
-		{
-			if (Empty) return -1;
-			if (dataExtend != null) return GameDatabase.Instance.GetItem<ItemRarity>(dataExtend.Rarity).level;
-			return GetItem().rank;
-		}
-	}
-	
-	
-	public interface IExtendData : IEquipData
-	{
-		int IndexSlot { get; set; }
-		int Level { get; set; }
-		string Rarity { get; set; }
-		bool IsEquip  { get; set; }
-	}
-	
-	
-	public struct BehaviorInventoryEvent
-	{
-		public Inventory inventory;
-		public int previousQuantity;
-		public SlotInventory currentSlot;
-		public BehaviorType behaviorType;
-	}
-	
-	
-	public enum BehaviorType
-	{
-		Normal,
-		Equip,UnEquip,Reload
-	}
-	
-	public interface IEquipAble
-	{
-	}
-	
-	
+        public int GetRank()
+        {
+            if (Empty) return -1;
+            if (dataExtend != null) return GameDatabase.Instance.GetItem<ItemRarity>(dataExtend.Rarity).level;
+            return GetItem().rank;
+        }
 
-	[System.Serializable]
-	public class ItemInstance : IExtendData
-	{
-		public int levelItem = 1;
-		public int priceHistory;
-		public int indexSlot = 0;
-		
+    }
+
+
+    public interface IExtendData : IEquipData
+    {
+        int IndexSlot { get; set; }
+        int Level { get; set; }
+        string Rarity { get; set; }
+        bool IsEquip { get; set; }
+    }
+
+
+    public struct BehaviorInventoryEvent
+    {
+        public Inventory inventory;
+        public int previousQuantity;
+        public SlotInventory currentSlot;
+        public BehaviorType behaviorType;
+    }
+
+
+    public enum BehaviorType
+    {
+        Normal,
+        Equip,
+        UnEquip,
+        Reload
+    }
+
+    public interface IEquipAble
+    {
+    }
+
+
+    [System.Serializable]
+    public class ItemInstance : IExtendData
+    {
+        public int levelItem = 1;
+        public int priceHistory;
+        public int indexSlot = 0;
+
 #if UNITY_EDITOR
-		private IEnumerable TreeStatViewRarity
-		{
-			get
-			{
-				var stats = new ValueDropdownList<string>();
-				foreach (var stat in GameDatabase.Instance.GetItems<ItemRarity>())
-				{
-					stats.Add(new ValueDropdownItem<string>()
-					{
-						Text = stat.ID,
-						Value = stat.ID
-					});
-				}
+        private IEnumerable TreeStatViewRarity
+        {
+            get
+            {
+                var stats = new ValueDropdownList<string>();
+                foreach (var stat in GameDatabase.Instance.GetItems<ItemRarity>())
+                {
+                    stats.Add(new ValueDropdownItem<string>()
+                    {
+                        Text = stat.ID,
+                        Value = stat.ID
+                    });
+                }
 
-				return stats;
-			}
-		}
+                return stats;
+            }
+        }
 #endif
-		[FormerlySerializedAs("rarity")] [ValueDropdown("TreeStatViewRarity")]
-		public string rarity;
-		public bool isEquip = false;
-		private ItemRarity _itemRarity;
+        [FormerlySerializedAs("rarity")] [ValueDropdown("TreeStatViewRarity")]
+        public string rarity;
 
-		public ItemRarity ItemRarity
-		{
-			get
-			{
-				if (_itemRarity == null)
-				{
-					_itemRarity = GameDatabase.Instance.GetItem<ItemRarity>(rarity);
-				}
+        public bool isEquip = false;
+        private ItemRarity _itemRarity;
 
-				return _itemRarity;
-			}
-		}
-		public int Price
-		{
-			get => priceHistory;
-			set => priceHistory = value;
-		}
+        public ItemRarity ItemRarity
+        {
+            get
+            {
+                if (_itemRarity == null)
+                {
+                    _itemRarity = GameDatabase.Instance.GetItem<ItemRarity>(rarity);
+                }
 
-		public int IndexSlot
-		{
-			get => indexSlot;
-			set => indexSlot = value;
-		}
+                return _itemRarity;
+            }
+        }
 
-		public int Level
-		{
-			get => levelItem;
-			set => levelItem = value;
-		}
+        public int Price
+        {
+            get => priceHistory;
+            set => priceHistory = value;
+        }
 
-		public string Rarity
-		{
-			get => rarity;
-			set => rarity = value;
-		}
+        public int IndexSlot
+        {
+            get => indexSlot;
+            set => indexSlot = value;
+        }
 
-		public bool IsEquip
-		{
-			get => isEquip;
-			set => isEquip = value;
-		}
-	}
+        public int Level
+        {
+            get => levelItem;
+            set => levelItem = value;
+        }
 
-	public interface IMemoryLocation
-	{
-		void SetLocation(string location);
-	}
+        public string Rarity
+        {
+            get => rarity;
+            set => rarity = value;
+        }
+
+        public bool IsEquip
+        {
+            get => isEquip;
+            set => isEquip = value;
+        }
+    }
+
+    public interface IMemoryLocation
+    {
+        void SetLocation(string location);
+    }
 }

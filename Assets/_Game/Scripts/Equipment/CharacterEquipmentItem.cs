@@ -1,13 +1,12 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
 using SpaceShip.Core;
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace SpaceShip.Equipment
 {
-	
-	[CreateAssetMenu(menuName = "Game Item SO/CharacterEquipmentItem",fileName = "CharacterEquipmentItem.asset")]
+
+    [CreateAssetMenu(menuName = "Game Item SO/CharacterEquipmentItem",fileName = "CharacterEquipmentItem.asset")]
 	public class CharacterEquipmentItem : BaseEquipmentItem
 	{
 		public CharacterEquipmentSlot characterEquipmentSlot;

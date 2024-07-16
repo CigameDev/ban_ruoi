@@ -103,8 +103,8 @@ namespace SpaceShip.UI
 
         public virtual void OnMMEvent(BehaviorInventoryEvent eventType)
         {
-            if(!skipReload)
-            Reload();
+            if (!skipReload)
+                Reload();
         }
 
 
@@ -597,6 +597,8 @@ namespace SpaceShip.UI
     {
         protected int _xPriority;
         protected int _yPriority;
+        protected SlotInventory _slotX;
+        protected SlotInventory _slotY;
         protected CharacterEquipmentItem _item1;
         protected CharacterEquipmentItem _item2;
         protected ItemInstance info1;
@@ -605,6 +607,8 @@ namespace SpaceShip.UI
 
         public int Comparison(SlotInventory x, SlotInventory y)
         {
+            _slotX = x;
+            _slotY = y;
             _xPriority = x.Empty ? 0 : 1;
             _yPriority = y.Empty ? 0 : 1;
             if (x.Empty || y.Empty)
@@ -622,7 +626,7 @@ namespace SpaceShip.UI
 
         protected abstract int DoComparison(SlotInventory x, SlotInventory y);
 
-        protected bool DoComparisonLevel(out int result, bool isReverse = true)
+        protected virtual bool DoComparisonLevel(out int result, bool isReverse = true)
         {
             _xPriority = info1.levelItem;
             _yPriority = info2.levelItem;
@@ -631,7 +635,7 @@ namespace SpaceShip.UI
             return result != 0;
         }
 
-        protected bool DoComparisonRarity(out int result, bool isReverse = true)
+        protected virtual bool DoComparisonRarity(out int result, bool isReverse = true)
         {
             _xPriority = info1.ItemRarity.level;
             _yPriority = info2.ItemRarity.level;
@@ -640,7 +644,7 @@ namespace SpaceShip.UI
             return result != 0;
         }
 
-        protected bool DoComparisonItemTier(out int result, bool isReverse = true)
+        protected virtual bool DoComparisonItemTier(out int result, bool isReverse = true)
         {
             _xPriority = _item1.equipmentSet.itemTier.level;
             _yPriority = _item2.equipmentSet.itemTier.level;
@@ -649,7 +653,7 @@ namespace SpaceShip.UI
             return result != 0;
         }
 
-        protected bool DoComparisonSlot(out int result, bool isReverse = false)
+        protected virtual bool DoComparisonSlot(out int result, bool isReverse = false)
         {
             _xPriority = _item1.characterEquipmentSlot.priority;
             _yPriority = _item2.characterEquipmentSlot.priority;
@@ -658,7 +662,7 @@ namespace SpaceShip.UI
             return result != 0;
         }
 
-        protected bool DoComparisonID(out int result, bool isReverse = false)
+        protected virtual bool DoComparisonID(out int result, bool isReverse = false)
         {
             _xPriority = _item1.Code;
             _yPriority = _item2.Code;
@@ -687,8 +691,8 @@ namespace SpaceShip.UI
             {
                 return result;
             }
-            
-            
+
+
             if (DoComparisonSlot(out result))
             {
                 return result;
@@ -708,6 +712,7 @@ namespace SpaceShip.UI
             {
                 return result;
             }
+
             if (DoComparisonItemTier(out result))
             {
                 return result;
@@ -718,8 +723,8 @@ namespace SpaceShip.UI
             {
                 return result;
             }
-            
-            
+
+
             if (DoComparisonSlot(out result))
             {
                 return result;
@@ -727,6 +732,102 @@ namespace SpaceShip.UI
 
             DoComparisonID(out result);
             return result;
+        }
+    }
+
+    [System.Serializable]
+    public class InventorySortMergeRarity : InventorySortMethod
+    {
+        private RecipeController _recipeController;
+        public static int instanceCount = 0;
+
+
+        private bool DoComparisonMergeRecipe(out int result, bool isReverse = true)
+        {
+            result = 0;
+            if (_recipeController != null)
+            {
+                _xPriority = _recipeController.IsMaterialMerge(_slotX) ? 1 : 0;
+                _yPriority = _recipeController.IsMaterialMerge(_slotY)  ? 1 : 0;
+                // Debug.Log($"Check Can Merge Recipe {_slotX} {_slotY}");
+                result = isReverse ? _yPriority.CompareTo(_xPriority) : _xPriority.CompareTo(_yPriority);
+            }
+
+            return result != 0;
+        }
+        protected bool DoComparisonMerge(out int result, bool isReverse = true)
+        {
+            _xPriority = GameDatabase.Instance.combineCacheData.IsCanMerge(_slotX) ? 1 : 0;
+            _yPriority = GameDatabase.Instance.combineCacheData.IsCanMerge(_slotY) ? 1 : 0;
+            result = isReverse ? _yPriority.CompareTo(_xPriority) : _xPriority.CompareTo(_yPriority);
+
+
+            return result != 0;
+        }
+        
+        protected bool DoComparisonMaterialType(out int result, bool isReverse = false)
+        {
+            _xPriority = _item1 == null ? 0 : 1;
+            _yPriority = _item2 == null ? 0 : 1;
+            if (_xPriority == 0 && _xPriority == _yPriority)
+            {
+                _xPriority = _slotX.GetItem<EquipmentBlueprintItem>().rarity.level;
+                _yPriority = _slotY.GetItem<EquipmentBlueprintItem>().rarity.level;
+            }
+            result = isReverse ? _yPriority.CompareTo(_xPriority) : _xPriority.CompareTo(_yPriority);
+
+
+            return result != 0;
+        }
+
+        protected override int DoComparison(SlotInventory x, SlotInventory y)
+        {
+            if (DoComparisonMaterialType(out result))
+            {
+                return result;
+            }
+            
+            if (DoComparisonMergeRecipe(out result))
+            {
+                return result;
+            }
+            
+            if (DoComparisonMerge(out result))
+            {
+                return result;
+            }
+
+            if (DoComparisonRarity(out result))
+            {
+                return result;
+            }
+
+            if (DoComparisonItemTier(out result))
+            {
+                return result;
+            }
+
+
+            if (DoComparisonLevel(out result))
+            {
+                return result;
+            }
+
+
+            if (DoComparisonSlot(out result))
+            {
+                return result;
+            }
+
+            DoComparisonID(out result);
+            return result;
+        }
+
+
+
+        public void SetRecipeMergeCtrl(RecipeController recipeMergeCtrl)
+        {
+            _recipeController = recipeMergeCtrl;
         }
     }
 
@@ -739,7 +840,7 @@ namespace SpaceShip.UI
             {
                 return result;
             }
-            
+
 
             if (DoComparisonItemTier(out result))
             {
@@ -750,7 +851,6 @@ namespace SpaceShip.UI
             {
                 return result;
             }
-
 
 
             if (DoComparisonLevel(out result))

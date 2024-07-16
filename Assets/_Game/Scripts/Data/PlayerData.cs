@@ -64,6 +64,11 @@ namespace SpaceShip.Data
         [ES3NonSerializable]
         [SerializeField] private string itemAdd;
 
+        [Button]
+        private void CleanAllInvalidQuantity()
+        {
+            Inventory.slots.RemoveAll(x => x.quantity <= 0);
+        }
         private static IEnumerable GetAllItems()
         {
             return GameDatabase.Instance.items.Select(x => new ValueDropdownItem(x.ID, x.ID));

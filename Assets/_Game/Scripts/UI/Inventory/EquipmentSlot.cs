@@ -5,6 +5,7 @@ using EazyEngine.Core;
 using EazyEngine.UI;
 using MoreMountains.Feedbacks;
 using MoreMountains.Tools;
+using ScriptableObjectArchitecture;
 using Sirenix.OdinInspector;
 using SpaceShip.Core;
 using SpaceShip.Equipment;
@@ -26,6 +27,7 @@ namespace SpaceShip.UI
         public TMP_Text levelText;
         public MMF_Player onEquipPlayer;
         public EquipmentUIShow equipmentUIShow;
+        public SlotInventoryVariable slotSelectVariable;
         [ShowInInspector, ReadOnly] public SlotInventory SlotInventory { get; set; }
 
         private void OnEnable()
@@ -122,12 +124,13 @@ namespace SpaceShip.UI
 
         public void Select()
         {
-            if (SlotInventory != null)
+            if (SlotInventory != null && slotSelectVariable != null)
             {
-                MMEventManager.TriggerEvent(new ShowItemDetailEvent()
-                {
-                    slot = SlotInventory
-                });
+                slotSelectVariable.Value = SlotInventory;
+                // MMEventManager.TriggerEvent(new ShowItemDetailEvent()
+                // {
+                //     slot = SlotInventory
+                // });
             }
         }
 
