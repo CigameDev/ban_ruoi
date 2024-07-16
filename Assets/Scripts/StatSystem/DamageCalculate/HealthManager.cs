@@ -85,7 +85,10 @@ public class HealthManager : MonoBehaviour
             configuration.died -= OnConfigurationDied;
             configuration.died += OnConfigurationDied;
         }
-
+        if(characterStats.statSettings != null && characterStats.statSettings.hpThresholds != null && characterStats.statSettings.hpThresholds.Count > 0)
+        {
+            configuration.listHPThreshold = characterStats.statSettings.hpThresholds;
+        }
         _characterStats.OnStatChanged += OnStatsChanged;
         init = true;
     }

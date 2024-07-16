@@ -214,7 +214,10 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
         {
 			enemyCollider = GetComponent<Collider2D>();
 		}
-		enemyCollider.enabled = true;
+		if (enemyCollider != null)
+		{
+			enemyCollider.enabled = true;
+		}
 		genEnemy = UbhUtil.FindInParents<GenEnemy>(gameObject);
 		if (!isChildOfBoss)
 		{
