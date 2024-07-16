@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using EazyEngine.UI;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -8,6 +9,25 @@ namespace SpaceShip.Core
 {
     public static class LogicUtils
     {
+
+        public static void Show(this GameObject go,bool isShow)
+        {
+            if (go.TryGetComponent<UIElement>(out var uiElement))
+            {
+                if (isShow)
+                {
+                    uiElement.show();
+                }
+                else
+                {
+                    uiElement.close();
+                }
+            }
+            else
+            {
+                go.SetActive(isShow);
+            }
+        }
         public static string GetGameObjectPath(GameObject obj)
         {
             string path = "/" + obj.name;

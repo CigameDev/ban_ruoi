@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using com.ootii.Geometry;
 using EazyEngine.UI;
+using Ilumisoft.VisualStateMachine;
 using MoreMountains.Feedbacks;
 using MoreMountains.Tools;
 using PrimeTween;
@@ -33,20 +34,20 @@ namespace SpaceShip.UI
         public Button btnCombine;
         public MMF_Player startAnimationMerge;
         public UIElement containerListWeapon, statPanel;
+        public StateMachine stateMachine;
 
         public UIElement tapToContinue, tapToClose;
+        public TMP_Text[] resultMergeName;
 
-        public TMP_Dropdown dropdownFilter;
-        public TMP_Text textSelectedFilter;
 
         public MyDropdown myDropdownFilter;
         private Dictionary<string, List<SlotInventory>> _cacheBySlot;
         private string _sortModeKey;
         private ISortInventory _sortMethod;
         private RecipeController _recipeController;
-        public GameObject selectMaterialMode;
         public UIElement materialPanelGroup;
         public Transform[] materialPanelMode;
+        public DisplayStatsBox[] displayStatsBoxes;
 
         public string SortMethodSelect
         {
@@ -99,27 +100,15 @@ namespace SpaceShip.UI
         protected override void Awake()
         {
             base.Awake();
-            var listOptions = new List<TMP_Dropdown.OptionData>();
             var listOption2 = new List<MyDropdownData>();
             allSlots = GameDatabase.Instance.GetItems<CharacterEquipmentSlot>().ToList();
-            listOptions.Add(new TMP_Dropdown.OptionData("All"));
             listOption2.Add(new MyDropdownData() { selected = true, text = "All" });
             foreach (var s in allSlots)
             {
-                listOptions.Add(new TMP_Dropdown.OptionData(s.Name));
                 listOption2.Add(new MyDropdownData() { selected = false, text = s.Name });
             }
 
-            dropdownFilter.options = listOptions;
-            dropdownFilter.RefreshShownValue();
-
             myDropdownFilter.SetData(listOption2);
-        }
-
-        public void OnChangeFilter()
-        {
-            _filterItem = dropdownFilter.value == 0 ? string.Empty : allSlots[dropdownFilter.value - 1].ID;
-            SelectSlot();
         }
 
         public void OnChangeFilter2(int indexFilter)
@@ -217,7 +206,7 @@ namespace SpaceShip.UI
             }
 
             _recipeController = null;
-            btnCombine.gameObject.SetActive(false);
+            btnCombine.gameObject.Show(false);
 
             // slots.RemoveAll(x => x.dataExtend != null && x.dataExtend.Rank == 4);
             // if (slots.Count < 4)
@@ -255,9 +244,9 @@ namespace SpaceShip.UI
 
             IExtendData upgradeData = null;
             resultMerge.GetOrAddComponent<CanvasGroup>().alpha = 0.5f;
-            if (selectMaterialMode) selectMaterialMode.gameObject.SetActive(false);
-            
+
             materialPanelGroup.close();
+            stateMachine.TriggerByLabel("default");
 
             /*upgradeData = (IExtendData)SerializationUtility.CreateCopy(mainSlot.dataExtend);
             // upgradeData.Rank++;
@@ -412,7 +401,7 @@ namespace SpaceShip.UI
                 RefreshAllItem();
             }
 
-            btnCombine.gameObject.SetActive(_recipeController?.IsReadyMerge() ?? false);
+            btnCombine.gameObject.Show(_recipeController?.IsReadyMerge() ?? false);
         }
 
         private void ResetSelect()
@@ -500,13 +489,20 @@ namespace SpaceShip.UI
                 if (isSelectMain)
                 {
                     RemoveList(cacheSlotSelect);
+
+                    foreach (var resultNameTxt in resultMergeName)
+                    {
+                        resultNameTxt.text = cacheSlotSelect.GetItem().Name;
+                        // resultNameTxt.color = (cacheSlotSelect.dataExtend as ItemInstance)?.ItemRarity.Color ?? Color.white;
+                    }
+                    
                     var blueprint = GameDatabase.Instance.combineCacheData.GetBlueprintMatch(_recipeController);
                     if (blueprint != null)
                     {
                         DataSource.Add(blueprint); // add blueprints
                     }
-                    
-                    var totalMat  = _recipeController.TotalMaterial;
+
+                    var totalMat = _recipeController.TotalMaterial;
                     var activeMatPanel = materialPanelMode[totalMat - 1];
                     requireMerge = activeMatPanel.GetComponentsInChildren<SlotMergeItemUI>();
 
@@ -518,13 +514,17 @@ namespace SpaceShip.UI
                             requireMerge[i].setData(_recipeController.GetPreviewMaterial(i));
                         }
                     }
+
                     foreach (var matTrans in materialPanelMode)
                     {
                         matTrans.gameObject.SetActive(matTrans == activeMatPanel);
                     }
+
+
+                    CalculateStatsChange();
                     // if (selectMaterialMode) selectMaterialMode.gameObject.SetActive(true);
                     materialPanelGroup.show();
-                    
+                    stateMachine.TriggerByLabel("select");
                 }
                 else
                 {
@@ -534,6 +534,55 @@ namespace SpaceShip.UI
             {
                 // UpdateAllList();
             }
+        }
+
+        public PlaneDataVariable planeDataVariable;
+        public StatsInfoConfigVariable statsInfoConfigVariable;
+        public EquipmentUpgradeConfigVariable upgradeByRarityInfo;
+
+        private void CalculateStatsChange()
+        {
+            var statInfoList = new List<StatItemData>();
+
+            var levelChange = new StatItemData();
+            levelChange.texts.Add($"Max Level");
+            levelChange.texts.Add($"{GetMaxLevelPotential(mainMerge.Data)}");
+            levelChange.texts.Add($"{GetMaxLevelPotential(resultMerge.Data)}");
+            statInfoList.Add(levelChange);
+
+            var statsMaterial = GetStatInfoDisplay(mainMerge.Data);
+            var statsResult = GetStatInfoDisplay(resultMerge.Data);
+            var newStats = new StatItemData();
+            newStats.icons.Add(statsMaterial.icons[0]);
+            newStats.texts.Add(statsMaterial.texts[0]);
+            newStats.texts.Add(statsMaterial.texts[1]);
+            newStats.texts.Add(statsResult.texts[1]);
+            statInfoList.Add(newStats);
+            //show stats preview
+            foreach (var statsBox in displayStatsBoxes)
+            {
+                statsBox.setData(statInfoList);
+            }
+        }
+
+        private int GetMaxLevelPotential(SlotInventory slotInventory)
+        {
+            var itemInfo = (slotInventory.dataExtend as ItemInstance);
+            var dataStats =
+                upgradeByRarityInfo.Value.FindMaxStatsData(slotInventory.GetItem() as CharacterEquipmentItem, itemInfo.ItemRarity);
+            return dataStats.maxLevel;
+        }
+
+        private StatItemData GetStatInfoDisplay(SlotInventory slotInventory)
+        {
+            var statInfo = new StatItemData();
+            var mod = planeDataVariable.CalculateEquipmentStat(slotInventory.GetItem() as CharacterEquipmentItem,
+                slotInventory.dataExtend as ItemInstance);
+            var finalValue = mod?.Value ?? 0f;
+            statInfo.texts.Add(statsInfoConfigVariable.GetInfo(mod).statName);
+            statInfo.texts.Add(StringUtils.convertMoneyAndAddText((long)finalValue));
+            statInfo.icons.Add(statsInfoConfigVariable.GetSpriteStat(mod));
+            return statInfo;
         }
 
 
@@ -610,7 +659,7 @@ namespace SpaceShip.UI
             }
 
 
-            btnCombine.gameObject.SetActive(_recipeController?.IsReadyMerge() ?? false);
+            btnCombine.gameObject.Show(_recipeController?.IsReadyMerge() ?? false);
 
 
             // if (requireMerge[0].Data.Empty)
@@ -741,8 +790,9 @@ namespace SpaceShip.UI
 
         public void Combine()
         {
+            stateMachine.TriggerByLabel("combine");
             startAnimationMerge?.PlayFeedbacks();
-            btnCombine.gameObject.SetActive(false);
+            btnCombine.gameObject.Show(false);
             int countComplete = 0;
             var slotResult = resultMerge.Data;
             slotResult.dataExtend.IsEquip = IsEquip;
@@ -814,6 +864,8 @@ namespace SpaceShip.UI
                         var sequence = Sequence.Create();
                         sequence.ChainDelay(0.5f).ChainCallback(() =>
                         {
+                            slotResult.Preview = false;
+                            slotResult.Empty = false;
                             successResultMerge.setData(slotResult);
                             successPanel.show();
                         }).ChainDelay(0.3f).ChainCallback(ResetSelect);
