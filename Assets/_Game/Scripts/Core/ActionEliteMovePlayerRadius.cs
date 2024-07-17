@@ -25,6 +25,7 @@ namespace SpaceShip.Core
         private IEnumerator _ieFindTarget;
 
         private EnemyController _enemyController;
+        private float speedMoveFinal;
         public override void OnAwake()
         {
             if (bossController == null)
@@ -43,7 +44,7 @@ namespace SpaceShip.Core
             }
             finishMove = false;
             _timeMoving = 0f;
-            speedMove *= moveSpeedMultiply.Value;
+            speedMoveFinal = speedMove * moveSpeedMultiply.Value;
             StartIeFindTarget();
         }
 
@@ -159,7 +160,7 @@ namespace SpaceShip.Core
                 Quaternion.Euler(0f, 0f, 180 + angel),
                 speedTurn * UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime);
             
-            bossController.transform.position += -bossController.transform.up.normalized * speedMove * 
+            bossController.transform.position += -bossController.transform.up.normalized * speedMoveFinal * 
                                                  UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime;
             // bossController.transform.SetEulerAnglesZ(180 + angel);
 

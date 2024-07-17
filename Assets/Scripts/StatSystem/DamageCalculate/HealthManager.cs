@@ -177,6 +177,7 @@ public class HealthManager : MonoBehaviour
     public virtual void TakeDamage(float damageValue, Vector3 damagePoint, IAlignmentProvider alignment,
         DamageCalculator.DamageResult damageResult)
     {
+        if (!CanTakeDamage) return;
         if (shieldPlayer != null && shieldPlayer.shield == true) return;
 
         if (immortalManager != null)
