@@ -23,6 +23,8 @@ namespace SpaceShip.BG_Database
         [Button]
         public void LoadData()
         {
+            dataVariable.Value.chapterRewardSlots.Clear();
+
             var newData = new List<ChapterRewardSlot>();
             var entities = Bgdb_ChapterReward.FindEntities(entity => !string.IsNullOrEmpty(entity.Bgdb_name));
             foreach (var item in entities)

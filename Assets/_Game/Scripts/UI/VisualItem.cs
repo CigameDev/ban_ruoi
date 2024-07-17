@@ -1,14 +1,12 @@
 using EazyEngine.UI;
-using System.Collections;
-using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace SpaceShip.UI
 {
-	
-	public class VisualItem : UIElement
+
+    public class VisualItem : UIElement
 	{
 		[SerializeField] Image iconItem;
 		[SerializeField] Image bgItem;

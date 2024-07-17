@@ -1,9 +1,4 @@
-using NSubstitute.ReceivedExtensions;
 using SpaceShip.Core;
-using SpaceShip.Equipment;
-using System.Collections;
-using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 
 namespace SpaceShip.UI

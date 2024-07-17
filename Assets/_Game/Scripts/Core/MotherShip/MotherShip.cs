@@ -3,15 +3,13 @@ using DG.Tweening;
 using MoreMountains.Tools;
 using Spine;
 using Spine.Unity;
-using System;
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace SpaceShip.Core
 {
-	
-	public class MotherShip : MonoBehaviour,MMEventListener<SelectCardEventData>
+
+    public class MotherShip : MonoBehaviour,MMEventListener<SelectCardEventData>
 	{
         private SkeletonAnimation skeAnim;
         private Spine.AnimationState skeState;

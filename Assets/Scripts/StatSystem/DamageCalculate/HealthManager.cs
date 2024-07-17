@@ -85,7 +85,10 @@ public class HealthManager : MonoBehaviour
             configuration.died -= OnConfigurationDied;
             configuration.died += OnConfigurationDied;
         }
-
+        if(characterStats.statSettings != null && characterStats.statSettings.hpThresholds != null && characterStats.statSettings.hpThresholds.Count > 0)
+        {
+            configuration.listHPThreshold = characterStats.statSettings.hpThresholds;
+        }
         _characterStats.OnStatChanged += OnStatsChanged;
         init = true;
     }
@@ -174,6 +177,7 @@ public class HealthManager : MonoBehaviour
     public virtual void TakeDamage(float damageValue, Vector3 damagePoint, IAlignmentProvider alignment,
         DamageCalculator.DamageResult damageResult)
     {
+        if (!CanTakeDamage) return;
         if (shieldPlayer != null && shieldPlayer.shield == true) return;
 
         if (immortalManager != null)

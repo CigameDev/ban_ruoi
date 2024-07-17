@@ -1,6 +1,4 @@
 using ScriptableObjectArchitecture;
-using System;
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -105,8 +103,6 @@ namespace SpaceShip.Data
         public int skillPointNumber = 0;
         public int evolutionPointNumber = 0;
         public int playerLevel = 0;
-        public int expCurrent = 0;
-        public int gem = 0;
         public int energyPoint = 0;
         public int remainAdsEnergy = 0;
         public int remainGemEnergy = 0;

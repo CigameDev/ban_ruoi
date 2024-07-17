@@ -1,15 +1,12 @@
-using Facebook.Unity;
 using ScriptableObjectArchitecture;
 using SpaceShip.Equipment;
-using System.Collections;
-using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
 namespace SpaceShip.UI
 {
-	
-	public class SupplyBox : MonoBehaviour
+
+    public class SupplyBox : MonoBehaviour
 	{
 		[SerializeField] TextMeshProUGUI freeTime;
 		[SerializeField] TextMeshProUGUI insuranceText;
@@ -82,9 +79,10 @@ namespace SpaceShip.UI
 		{
 			if(isEpic)
 			{
-                insuranceText.text = $"Get Epic equipment in {epicBoxRemainPity.Value} opens";
+                insuranceText.text = $"Guaranteed <color=#BA2AAE>Epic</color> Equipment After <color=#FFD700><size=150%>{epicBoxRemainPity.Value}</color>";
+
             }
-		}
+        }
 
 		
     }
