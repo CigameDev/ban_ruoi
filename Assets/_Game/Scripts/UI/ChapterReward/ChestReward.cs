@@ -2,6 +2,7 @@ using SpaceShip.Core;
 using Spine.Unity;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -15,6 +16,7 @@ namespace SpaceShip.UI
         [SerializeField] GameObject received;
         [SerializeField] InfoReward infoReward;
         [SerializeField] Button btnShowReward;
+        [SerializeField] TextMeshProUGUI rewardMilestoneText;
         [SerializeField] int id;
         [HideInInspector] public ChapterRewardPanel chapterRewardPanel;
         List<string> animNames = new List<string>();
@@ -83,6 +85,11 @@ namespace SpaceShip.UI
         {
             List<IReward> listReward = chapterRewardPanel.GetListReward(id);
             infoReward.SetReward(listReward);
+        }
+
+        public void VisualMilestoneText(int map,int wave)
+        {
+            rewardMilestoneText.text = $"{map}-{wave}";
         }    
         private void OnDestroy()
         {

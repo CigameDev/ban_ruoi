@@ -37,7 +37,7 @@ namespace SpaceShip.UI
         private PlayerDataVariable playerDataVariable;
         private ChapterRewardSave chapterRewardSave;
         private int mapIndex;
-        public int MapIndex =>mapIndex;
+        public int MapIndex => mapIndex;
         private int countReward;
 
         private List<InfoReward> listInfoReward = new();
@@ -80,7 +80,7 @@ namespace SpaceShip.UI
 
         private void OnPanelCentered(int arg0, int arg1)
         {
-            SetNameMap(arg0 +1);// arg0 => map 1
+            SetNameMap(arg0 + 1);// arg0 => map 1
         }
 
         private int GetMapIndex()
@@ -112,10 +112,10 @@ namespace SpaceShip.UI
                 chapterRewardSave.lastClaimedIndex = index;
                 playerDataVariable.Raise();
 
-                if(index == countReward -1)
+                if (index == countReward - 1)
                 {
                     Debug.Log("Nhan het qua roi");
-                }    
+                }
                 else
                 {
                     if (chapterRewardConfigVariable.Value.chapterRewardSlots[index + 1].chapter == mapIndex)
@@ -125,7 +125,7 @@ namespace SpaceShip.UI
                     else
                     {
                         //chuyen sang map moi
-                        if(mapIndex < MapManager.Instance.NumberMap)
+                        if (mapIndex < MapManager.Instance.NumberMap)
                         {
                             mapIndex++;
                             simpleScrollSnap.GoToPanel(mapIndex - 1);
@@ -151,6 +151,12 @@ namespace SpaceShip.UI
             int startProcess = (mapIndex - 1) * 3;
             int lastClaimed = chapterRewardSave.lastClaimedIndex;
             int lastClaimable = chapterRewardSave.lastClaimableIndex;
+            int wave10 = chapterRewardConfigVariable.Value.chapterRewardSlots[startProcess].wave;
+            int wave20 = chapterRewardConfigVariable.Value.chapterRewardSlots[startProcess + 1].wave;
+            int wave30 = chapterRewardConfigVariable.Value.chapterRewardSlots[startProcess + 2].wave;
+            chestReward_10.VisualMilestoneText(mapIndex, wave10);
+            chestReward_20.VisualMilestoneText(mapIndex, wave20);
+            chestReward_30.VisualMilestoneText(mapIndex, wave30);
 
             //Chest 10
             if (startProcess <= lastClaimed)
@@ -241,21 +247,21 @@ namespace SpaceShip.UI
 
         public void HideAllInfoReward()
         {
-            for(int i =0;i< listInfoReward.Count;i++)
+            for (int i = 0; i < listInfoReward.Count; i++)
             {
                 if (listInfoReward[i].gameObject.activeSelf)
                 {
                     listInfoReward[i].gameObject.SetActive(false);
                 }
-            }    
-        }    
+            }
+        }
         public List<IReward> GetListReward(int index)
         {
-            List<IReward > listReward = new List<IReward>();
+            List<IReward> listReward = new List<IReward>();
             int startProcess = (mapIndex - 1) * 3;
             listReward = chapterRewardConfigVariable.Value.chapterRewardSlots[startProcess + index].rewards.ToList();
             return listReward;
-        }    
+        }
         private void OnDestroy()
         {
             backBtn.onClick.RemoveListener(OnClickBack);
