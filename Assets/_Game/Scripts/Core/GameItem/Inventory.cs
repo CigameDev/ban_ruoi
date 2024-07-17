@@ -251,6 +251,7 @@ namespace SpaceShip.Core
         public int quantity;
         [SerializeReference] public IExtendData dataExtend;
         public bool Empty { get; set; }
+        public bool Preview { get; set; }
 
         public Inventory MainInventory
         {

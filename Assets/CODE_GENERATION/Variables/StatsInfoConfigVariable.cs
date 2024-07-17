@@ -21,5 +21,17 @@ namespace ScriptableObjectArchitecture
             if (mod == null) return null;
             return Value.statExtraInfos.FirstOrDefault(x => x.statType == mod.statType)?.icon;
         }
+        
+        public string GetShortNameStat(StatModifier mod)
+        {
+            if (mod == null) return null;
+            return Value.statExtraInfos.FirstOrDefault(x => x.statType == mod.statType)?.shortName;
+        }
+
+        public StatExtraInfo GetInfo(StatModifier mod)
+        {
+            if (mod == null) return null;
+            return Value.statExtraInfos.FirstOrDefault(x => x.statType == mod.statType);
+        }
     }
 }

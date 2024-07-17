@@ -202,8 +202,8 @@ namespace SpaceShip.UI
 
         public SlotInventory GetBlueprintMatch(RecipeController recipeController)
         {
-            return GameDatabase.Instance.playerDataVariable.Value.Inventory.GetItems<EquipmentBlueprintItem>()
-                .FirstOrDefault(recipeController.IsMaterialMerge);
+            var find = GameDatabase.Instance.playerDataVariable.Value.Inventory.GetItems<EquipmentBlueprintItem>();
+               return find?.FirstOrDefault(recipeController.IsMaterialMerge);
         }
     }
 }
