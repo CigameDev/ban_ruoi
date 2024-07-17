@@ -65,7 +65,6 @@ namespace SpaceShip.UI
                 if (showInfo.IsCanShowItem(data))
                 {
                     showInfo.setData(data);
-                    showInfo.Show();
                 }
                 else
                 {

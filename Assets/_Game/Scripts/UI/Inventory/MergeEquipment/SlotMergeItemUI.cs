@@ -12,8 +12,7 @@ using UnityEngine.UI;
 
 namespace SpaceShip.UI
 {
-	
-	public class SlotMergeItemUI : BaseItem<SlotInventory>
+    public class SlotMergeItemUI : BaseItem<SlotInventory>
     {
         public UIElement container;
         public Image icon;
@@ -24,9 +23,39 @@ namespace SpaceShip.UI
         public GameObject equipped;
 
         public GameObject randomLayer;
+        private CanvasGroup canvasGroup;
+        private bool _isInit;
+        private IShowItemInfoUI[] _showItemInfoUI;
+        protected  void Awake()
+        {
+            Init();
+        }
+        private void Init()
+        {
+            if (_isInit) return;
+            _showItemInfoUI = GetComponentsInChildren<IShowItemInfoUI>(true);
+            _isInit = true;
+        }
         public override void setData(SlotInventory data)
         {
+            Init();
             base.setData(data);
+            canvasGroup = gameObject.GetOrAddComponent<CanvasGroup>();
+            canvasGroup.alpha = data.Preview ? 0.5f : 1f;
+            foreach (var showInfo in _showItemInfoUI)
+            {
+                if (showInfo.IsCanShowItem(data))
+                {
+                    showInfo.setData(data);
+                }
+                else
+                {
+                    showInfo.Hide();
+                }
+            }
+            
+            
+            /*base.setData(data);
             var itemData = (data.dataExtend as ItemInstance);
             GetComponent<EquipmentUIShow>().SetData(new EquipmentInfoUI()
             {
@@ -36,8 +65,9 @@ namespace SpaceShip.UI
                 isEquip = itemData?.IsEquip ?? false,
                 rarity = itemData?.ItemRarity,
                 empty = Data.Empty,
-                canMerge = false
-            });
+                canMerge = false,
+                preview = Data.Preview
+            });*/
             return;
             container.ShowBool(data != null && !data.Empty);
             if (container.IsActive)
@@ -53,33 +83,36 @@ namespace SpaceShip.UI
                             iconSlotType.sprite = itemE.characterEquipmentSlot.Icon;
                         }
                     }
+
                     if (equipped)
                     {
                         equipped.gameObject.SetActive(data.dataExtend?.IsEquip ?? false);
                     }
+
                     icon.sprite = item.Icon;
-                    if(randomLayer)
-                    randomLayer?.gameObject.SetActive(false);
+                    if (randomLayer)
+                        randomLayer?.gameObject.SetActive(false);
                     icon.gameObject.SetActive(true);
                 }
                 else
                 {
-                    if(equipped)
-                         equipped.gameObject.SetActive(false);
+                    if (equipped)
+                        equipped.gameObject.SetActive(false);
                     icon.gameObject.SetActive(false);
-                    if(randomLayer)
-                          randomLayer.gameObject.SetActive(true);
-                    if(iconSlotType)
-                          iconSlotType.gameObject.SetActive(false);
+                    if (randomLayer)
+                        randomLayer.gameObject.SetActive(true);
+                    if (iconSlotType)
+                        iconSlotType.gameObject.SetActive(false);
                 }
-     
-          
-                levelWeapon.text = $"Lv.{data.dataExtend.Level.ToString()}" ;
+
+
+                levelWeapon.text = $"Lv.{data.dataExtend.Level.ToString()}";
                 // foreach (var rankGraphic in rankGraphics)
                 // {
                 //     rankGraphic.setFrameIndex(data.dataExtend.Rank);
                 // }
             }
+
             highlightPlayer?.StopFeedbacks();
         }
 
@@ -88,22 +121,23 @@ namespace SpaceShip.UI
             highlightPlayer?.PlayFeedbacks();
         }
 
-        public void AnimationMerge(Transform pos,System.Action complete)
+        public void AnimationMerge(Transform pos, System.Action complete)
         {
             var sequence = Sequence.Create();
             sequence.ChainCallback(() =>
             {
-                Tween.PunchLocalPosition(container.transform, strength: new Vector3(10, 10, 0)*(Random.Range(0,2) == 0 ? -1 : 1), frequency: Random.Range(10, 20),
+                Tween.PunchLocalPosition(container.transform,
+                    strength: new Vector3(10, 10, 0) * (Random.Range(0, 2) == 0 ? -1 : 1),
+                    frequency: Random.Range(10, 20),
                     duration: 1);
-                Tween.PunchLocalRotation(container.transform, new Vector3(0, 0, Random.Range(10, 20))*(Random.Range(0,2) == 0 ? -1 : 1), 1);
+                Tween.PunchLocalRotation(container.transform,
+                    new Vector3(0, 0, Random.Range(10, 20)) * (Random.Range(0, 2) == 0 ? -1 : 1), 1);
             });
             sequence.Chain(Tween.Delay(0.8f));
-     
-            sequence.Chain(Tween.Position(transform, pos.transform.position, 0.5f,Ease.InBack));
-            sequence.Group(Tween.LocalScale(transform, 0.5f,0.4f));
+
+            sequence.Chain(Tween.Position(transform, pos.transform.position, 0.5f, Ease.InBack));
+            sequence.Group(Tween.LocalScale(transform, 0.5f, 0.4f));
             sequence.ChainCallback(complete);
         }
-
     }
-	
 }

@@ -27,6 +27,7 @@ namespace SpaceShip.UI
         public GameObject equipped;
         public Image imgEmpty;
         public GameObject mergeSign;
+        public bool hideEmpty;
 
         public ItemTier sTier;
         public ItemRarityLevelUIConfigVariable rarityLevelInfos;
@@ -40,9 +41,11 @@ namespace SpaceShip.UI
         public void SetData(EquipmentInfoUI _data)
         {
             data = _data;
-            content.gameObject.SetActive(!data.empty);
-            if (imgEmpty != null) imgEmpty.enabled = data.empty;
-            if (data.empty)
+            bool showEmpty =  data.empty && !data.preview;
+            
+            content.gameObject.SetActive(!showEmpty);
+            if (imgEmpty != null) imgEmpty.enabled = showEmpty;
+            if (showEmpty)
             {
                 return;
             }
@@ -112,7 +115,7 @@ namespace SpaceShip.UI
 
         public bool IsCanShowItem(SlotInventory slotInventory)
         {
-            return slotInventory.Empty || slotInventory.GetItem() is CharacterEquipmentItem;
+            return (!hideEmpty && slotInventory.Empty)  || slotInventory.GetItem() is CharacterEquipmentItem;
         }
 
         public EquipmentInfoShowMode defaultMode = EquipmentInfoShowMode.Inventory;
@@ -129,7 +132,8 @@ namespace SpaceShip.UI
                 isEquip = itemData?.IsEquip ?? false,
                 rarity = itemData?.ItemRarity,
                 empty = data.Empty,
-                canMerge = mergeMode ? GameDatabase.Instance.combineCacheData.IsCanMerge(data) : false
+                canMerge = mergeMode ? GameDatabase.Instance.combineCacheData.IsCanMerge(data) : false,
+                preview = data.Preview
             });
         }
 
@@ -154,6 +158,7 @@ namespace SpaceShip.UI
         public bool isEquip;
         public int level = 1;
         public bool canMerge;
+        public bool preview;
     }
 
 
