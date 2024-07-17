@@ -894,6 +894,10 @@ namespace SpaceShip.UI
                                 GameDatabase.Instance.playerDataVariable.Value.inventory.RemoveItem(
                                     requireSub.Data,
                                     1);
+                                if ((requireSub.Data.dataExtend as ItemInstance).Level > 1)
+                                {
+                                    SetupRefund(requireSub);
+                                }
                             }
                             else
                             {
@@ -1005,6 +1009,29 @@ namespace SpaceShip.UI
             //  resultMerge.GetComponent<UIElement>().close(true);
         }
 
+        private List<ItemAndQuantity> _refundMemory;
+
+        private List<ItemAndQuantity> RefundMemory
+        {
+            get
+            {
+                if (_refundMemory == null)
+                {
+                    _refundMemory = new List<ItemAndQuantity>();
+                }
+
+                return _refundMemory;
+            }
+        }
+        private void SetupRefund(SlotMergeItemUI requireSub)
+        {
+            var refund = GetRefundUpgrade(requireSub.Data);
+            if (refund != null)
+            {
+                RefundMemory.AddRange(refund);
+            }
+        }
+
         public void ShowResultPopup()
         {
             var slotResult  = resultMerge.Data;
@@ -1019,6 +1046,28 @@ namespace SpaceShip.UI
         public void OnDoneMerge()
         {
             resultMerge.GetComponent<CanvasGroup>().alpha = 1;
+        }
+
+        public void OnPopupSuccessClose()
+        {
+            if(_refundMemory!=null && _refundMemory.Count > 0)
+            {
+                var lstReward = new List<IReward>();
+                foreach (var itemAndQuantity in _refundMemory)
+                {
+                    lstReward.Add(new ItemInventoryReward()
+                    {
+                        item = itemAndQuantity.item,
+                        amount = itemAndQuantity.amount
+                    });
+                }
+                
+                eventCommandShowRefund.Raise(new PopupInfoRewards()
+                {
+                    rewards = lstReward
+                });
+                _refundMemory.Clear();
+            }
         }
 
         public bool IsEnable(SlotInventory data)
@@ -1056,6 +1105,13 @@ namespace SpaceShip.UI
         {
             if (_recipeController == null) return false;
             return _recipeController.IsMaterialMerge(data);
+        }
+
+        public CharacterEquipmentUpgradeCostConfigVariable upgradeCostConfigVariable;
+        public PopupInfoRewardsGameEvent eventCommandShowRefund;
+        private List<ItemAndQuantity> GetRefundUpgrade(SlotInventory slotInventory)
+        {
+            return upgradeCostConfigVariable.GetListPriceFromAndToLevel(slotInventory.GetItem() as CharacterEquipmentItem, 1, (slotInventory.dataExtend as ItemInstance).Level );
         }
         
     }
