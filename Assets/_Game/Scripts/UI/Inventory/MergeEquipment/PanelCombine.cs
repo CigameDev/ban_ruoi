@@ -33,10 +33,9 @@ namespace SpaceShip.UI
         public Image circleFill;
         public Button btnCombine;
         public MMF_Player startAnimationMerge;
-        public UIElement containerListWeapon, statPanel;
         public StateMachine stateMachine;
 
-        public UIElement tapToContinue, tapToClose;
+        // public UIElement tapToContinue, tapToClose;
         public TMP_Text[] resultMergeName;
 
 
@@ -48,6 +47,22 @@ namespace SpaceShip.UI
         public UIElement materialPanelGroup;
         public Transform[] materialPanelMode;
         public DisplayStatsBox[] displayStatsBoxes;
+
+
+        private ItemRarity maxRarity;
+
+        public ItemRarity MaxRarity
+        {
+            get
+            {
+                if (maxRarity == null)
+                {
+                    maxRarity = GameDatabase.Instance.GetItems<ItemRarity>().OrderBy(x => x.level).Last();
+                }
+
+                return maxRarity;
+            }
+        }
 
         public string SortMethodSelect
         {
@@ -87,7 +102,7 @@ namespace SpaceShip.UI
 
         // public DisplayBoosterStatUpRank boxDisplayBooster;
         // public ItemDisplayBoosterUpRank mainStat;
-        public Button btnAgain;
+        // public Button btnAgain;
         private List<CharacterEquipmentSlot> allSlots;
 
         public void ReCombine()
@@ -123,13 +138,7 @@ namespace SpaceShip.UI
             base.OnEnable();
             IsEquip = false;
             SelectSlot();
-            tapToContinue.close();
-            tapToClose.show();
             slotSelect.AddListener(SelectSlot);
-            if (btnAgain)
-            {
-                btnAgain.gameObject.SetActive(false);
-            }
 
             ItemsEvents.PointerClick.AddListener(ClickItem);
         }
@@ -184,13 +193,20 @@ namespace SpaceShip.UI
             {
                 _cacheBySlot = new Dictionary<string, List<SlotInventory>>();
                 slots = new List<SlotInventory>();
-                BaseInventoryPanel inventoryPanel = FindObjectOfType<InventoryPanel>();
+                InventoryPanel inventoryPanel = FindObjectOfType<InventoryPanel>();
+                var equipmentSlotUis = EquipmentSlot.equipmentSlot;
+                foreach (var slot in equipmentSlotUis)
+                {
+                    if (slot.SlotInventory != null && slot.SlotInventory.dataExtend != null)
+                    {
+                        AddSlotToShow(slot.SlotInventory,slots);
+                    }
+                }
                 for (int i = inventoryPanel.DataSource.Count - 1; i >= 0; --i)
                 {
                     var slot = inventoryPanel.DataSource[i];
 
-                    AddCache(slot);
-                    slots.Add(inventoryPanel.DataSource[i]);
+                    AddSlotToShow(slot,slots);
                 }
             }
             else
@@ -222,7 +238,7 @@ namespace SpaceShip.UI
             // }
             // containerListWeapon.show(true);
             // statPanel.close(true);
-            slots.RemoveAll(x => x == mainSlot);
+            // slots.RemoveAll(x => x == mainSlot);
             DataSource = slots.ToObservableList();
             DataSource.Comparison = Comparison;
 
@@ -322,6 +338,24 @@ namespace SpaceShip.UI
             }*/
 
             RegisterHandleStateAllItem();
+        }
+
+        private void AddSlotToShow(SlotInventory slot, List<SlotInventory> slots)
+        {
+            if(!IsEquipmentValid(slot)) return;
+            AddCache(slot);
+            slots.Add(slot);
+        }
+
+        private bool IsEquipmentValid(SlotInventory slot)
+        {
+            if(slot.GetItem() is CharacterEquipmentItem && (slot.dataExtend as ItemInstance).ItemRarity == MaxRarity)
+            {
+                //max level
+                return false;
+            }
+
+            return true;
         }
 
         private void RegisterHandleStateAllItem()
@@ -615,6 +649,12 @@ namespace SpaceShip.UI
         {
             var slotItem = (InventorySlotUI)item;
 
+            if ((slotItem.Data.dataExtend as ItemInstance)?.IsEquip ?? false)
+            {
+                NotiPanel.instance.SpawnNoti("This item is equipped!");
+                return;
+            }
+
             bool isMainSelect = IsSelectMain;
             if (_recipeController != null)
             {
@@ -866,7 +906,10 @@ namespace SpaceShip.UI
 
                         var slot = GameDatabase.instance.playerDataVariable.Value.inventory.AddItem(
                             slotResult.GetItem(), 1, slotResult.dataExtend);
-                        AddCache(slot);
+                        if (IsEquipmentValid(slot))
+                        {
+                            AddCache(slot);
+                        }
                         // FindObjectOfType<EquipmentItemDetailPanel>()?.SetData(slotSelect.Value);
                         
 
