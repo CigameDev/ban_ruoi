@@ -160,10 +160,8 @@ namespace SpaceShip.UI
         {
             int curExp = inventory.GetQuantity(expItem);
             int levelPlayer = DataManager.Instance.currency.playerLevel;
-            Debug.Log("haha");
             if (curExp >= levelRewardConfigVariable.Value.levelRewardSlots[levelPlayer].expTotal)
             {
-                Debug.Log("Chay ngay di");
                 rewards = levelRewardConfigVariable.Value.levelRewardSlots[levelPlayer].rewards.ToList();
                 SetupReward();
                 DataManager.Instance.currency.playerLevel++;

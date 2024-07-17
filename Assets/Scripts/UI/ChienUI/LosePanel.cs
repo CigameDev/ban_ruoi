@@ -72,7 +72,6 @@ public class LosePanel : UIElement
             wave = _saveData.waveId
         });
         playerDataVariable.ClearSaveGame();
-        //SetLevelText();
         SetWavetext();
         SetChapterText();
         PlayAnimAppear();

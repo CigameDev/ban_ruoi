@@ -1,4 +1,6 @@
 using EazyEngine.UI;
+using ScriptableObjectArchitecture;
+using SpaceShip.Core;
 using SpaceShip.Data;
 using System;
 using System.Collections;
@@ -15,6 +17,8 @@ public class BuyEnergyPanel : UIElement
     [SerializeField] TextMeshProUGUI energyText, coolDownToFull;
     [SerializeField] TextMeshProUGUI remainGemText, remainAdsText;
     [SerializeField] TextMeshProUGUI energyFromAdText, energyFromGemText;
+    private Inventory inventory;
+    private BaseItem gemItem;
     private DataCurrency currency;
 
     private int remainGem;
@@ -22,9 +26,11 @@ public class BuyEnergyPanel : UIElement
     private int energyFromGem = 20;
     private int energyFromAd = 5;
 
-    private  void Awake()
+    private void Awake()
     {
         currency = DataManager.Instance.currency;
+        inventory = GameDatabase.instance.playerDataVariable.Value.inventory;
+        gemItem = GameDatabase.Instance.gemItem;
         remainGem = currency.remainGemEnergy;
         remainAds = currency.remainAdsEnergy;
 
@@ -60,9 +66,9 @@ public class BuyEnergyPanel : UIElement
     private void ClickGemBtn()
     {
         if (remainGem <= 0) return;
-        if (HomeView.Instance.gemAmount >= 100)
+        if (inventory.GetQuantity(gemItem) >= 100)
         {
-            HomeView.Instance.gemAmount -= 100;
+            inventory.RemoveItem(gemItem, 100);
             HomeView.Instance.AddEnergy(energyFromGem);
             SetTextEnergy();
             ReduceRemainGem();

@@ -130,9 +130,9 @@ public class WinPanel : UIElement
         }
         else
         {
-            expPrevLevel = expNextLevel;
-            expNextLevel = GameDatabase.Instance.upgradeLevelConfig.GetRequireExpNextLevel(levelCur);
             levelCur++;
+            expPrevLevel = expNextLevel;
+            expNextLevel = levelRewardConfigVariable.Value.levelRewardSlots[levelCur].expTotal;
             fillImageLevel.DOFillAmount(1f, 1f).SetEase(Ease.Linear).OnComplete(() =>
             {
                 levelText.text = $"{levelCur}";

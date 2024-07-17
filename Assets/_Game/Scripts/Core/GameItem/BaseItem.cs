@@ -1,12 +1,10 @@
-using System.Collections;
-using System.Collections.Generic;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace SpaceShip.Core
 {
-	
-	[CreateAssetMenu(menuName = "Game Item SO/Base Item",fileName = "BaseItem.asset",order = 0)]
+
+    [CreateAssetMenu(menuName = "Game Item SO/Base Item",fileName = "BaseItem.asset",order = 0)]
 	public class BaseItem : BaseAbstractItem
 	{
 		public int rank;

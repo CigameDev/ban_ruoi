@@ -57,7 +57,7 @@ public class HomeView : MonoBehaviour
 
     private LevelRewardConfigVariable levelRewardConfigVariable;
     private Inventory inventory;
-    private BaseItem goldItem, expItem;
+    private BaseItem expItem;
     private ScreenChangeButton shopScreenChange, inventoryScreenChange, battleScreenChange, specialModeScreenChange, talentTreeScreenChange, curScreenChangeButton;
 
     public int mapSelected { get; set; }//map hien tai ,se choi
@@ -73,8 +73,6 @@ public class HomeView : MonoBehaviour
     private bool isRecoverEnergy = false;
     public bool IsRecoverEnergy => isRecoverEnergy;
 
-    [HideInInspector] public float goldAmount;
-    [HideInInspector] public int gemAmount;
     [HideInInspector] public int energyAmount;
 
     [SerializeField] LongVariable goldVariable, gemVariable;
@@ -113,8 +111,6 @@ public class HomeView : MonoBehaviour
         specialModeScreenChange = specialModeBtn.gameObject.GetComponent<ScreenChangeButton>();
         talentTreeScreenChange = talentTreeBtn.gameObject.GetComponent<ScreenChangeButton>();
 
-        goldAmount = currency.goldNumber;
-        gemAmount = currency.gem;
         energyAmount = currency.energyPoint;
 
     }
@@ -150,7 +146,6 @@ public class HomeView : MonoBehaviour
         SetMapPlay(mapSelected);
         SetWaveCompletedText(mapSelected);
 
-        goldItem = GameDatabase.Instance.goldItem;
         expItem = GameDatabase.Instance.expItem;
         inventory = GameDatabase.Instance.playerDataVariable.Value.inventory;
 
