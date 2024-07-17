@@ -92,7 +92,7 @@ public class ActionEliteMoveToPlayer : Action
     {
         if(Vector2.Distance(bossController.transform.position, targetPosition) < 0.1f)
         {
-            bossController.transform.position = targetPosition;
+            //bossController.transform.position = targetPosition;
             finishMove = true;
         }    
     }
