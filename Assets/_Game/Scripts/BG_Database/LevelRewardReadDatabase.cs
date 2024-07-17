@@ -20,6 +20,8 @@ namespace SpaceShip.BG_Database
         private string EquipmentCode = "Equipment";
         public Dictionary<string, BaseItem> baseItemConfig;
         public Dictionary<int, ItemRarity> itemRarityConfig;
+        public Dictionary<int,CharacterEquipmentSlot> characterEquipmentSlotConfig;
+        public List<ItemPackage> equipmmentsRandom;
 
         public LevelRewardConfigVariable levelRewardData;
 
@@ -111,7 +113,19 @@ namespace SpaceShip.BG_Database
             {
                 PackageReward packageReward = new PackageReward();
                 packageReward.amount = 1;
-                packageReward.item = null;
+                ItemPackage itemPackage = null;
+               
+                foreach(var packageItem in equipmmentsRandom)
+                {
+                    if (packageItem.items[0] is ItemRarityExtract itemRarityExtract)
+                    {
+                        if (itemRarityExtract.itemRarity == itemRarityConfig[rarityEquipment] && itemRarityExtract.itemSlot == characterEquipmentSlotConfig[typeEquipment])
+                        {
+                            itemPackage = packageItem;
+                        }
+                    }    
+                }    
+                packageReward.item = itemPackage;
                 return packageReward;
             }
 

@@ -1,17 +1,16 @@
 using ScriptableObjectArchitecture;
 using SpaceShip.Core;
+using SpaceShip.Data;
 using SpaceShip.Equipment;
-using Spine;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using static MaxSdkBase;
 
 namespace SpaceShip.UI
 {
-	
-	public class LevelRewardPanel : MonoBehaviour
+
+    public class LevelRewardPanel : MonoBehaviour
 	{
         [SerializeField] LevelRewardConfigVariable levelRewardConfigVariable;
         [SerializeField] GameObject holder;
@@ -24,20 +23,26 @@ namespace SpaceShip.UI
         [SerializeField] 
 
         private List<IReward> rewards = new List<IReward>();
-        
-        private void OnEnable()
+        private Inventory inventory;
+        private BaseItem expItem;
+        private void Awake()
         {
-            TestReward();
-            SetupReward();
+            inventory = GameDatabase.Instance.playerDataVariable.Value.inventory;
+            expItem = GameDatabase.instance.expItem;
         }
 
-      
+        private void Start()
+        {
+            CheckShowReward();
+        }
+
         private void SetupReward()
         {
             holder.SetActive(true);
             DestroyRewardSlotUI();
 
             List<IReward> newRewards = GetRewardsExtrack();
+            ClaimReward(newRewards);
             for(int i =0;i< newRewards.Count;i++)
             {
                 if (newRewards[i] is ItemInventoryReward inven)
@@ -116,14 +121,10 @@ namespace SpaceShip.UI
             return newRewards;
         }    
         
-        private void TestReward()
-        {
-            int r = UnityEngine.Random.Range(0, levelRewardConfigVariable.Value.levelRewardSlots.Count);
-            rewards = levelRewardConfigVariable.Value.levelRewardSlots[r].rewards.ToList();
-        }    
 
         public void DestroyRewardSlotUI()
         {
+            if (rewardSlotUIs == null || rewardSlotUIs.Count == 0) return;
             for(int i =0; i< rewardSlotUIs.Count;i++)
             {
                 Destroy(rewardSlotUIs[i].gameObject);
@@ -146,6 +147,28 @@ namespace SpaceShip.UI
         private void OnDisable()
         {
             ClickToClose.gameObject.SetActive(false);
+        }
+
+        private void ClaimReward(List<IReward> rewards)
+        {
+            foreach(var reward in rewards)
+            {
+                reward.Claim();
+            }
+        }
+        private void CheckShowReward()
+        {
+            int curExp = inventory.GetQuantity(expItem);
+            int levelPlayer = DataManager.Instance.currency.playerLevel;
+            Debug.Log("haha");
+            if (curExp >= levelRewardConfigVariable.Value.levelRewardSlots[levelPlayer].expTotal)
+            {
+                Debug.Log("Chay ngay di");
+                rewards = levelRewardConfigVariable.Value.levelRewardSlots[levelPlayer].rewards.ToList();
+                SetupReward();
+                DataManager.Instance.currency.playerLevel++;
+                DataManager.Instance.SaveData();
+            }
         }
     }
 	
