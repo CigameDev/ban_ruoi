@@ -99,6 +99,7 @@ public class ActionEliteMoveToPlayer : Action
 
     private void MoveToPlayer()
     {
+        if (float.IsNaN(targetPosition.x)) targetPosition = Vector3.zero;
         bossController.transform.position = Vector2.MoveTowards(bossController.transform.position, targetPosition, speedMove * Time.deltaTime);
     }
 }
