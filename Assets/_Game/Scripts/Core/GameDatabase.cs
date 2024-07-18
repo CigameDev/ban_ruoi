@@ -23,7 +23,7 @@ namespace SpaceShip.Core
         [SerializeField] private DataRewardConfigMap dataRewardConfigMap;
         public DataRewardConfigMap rewardConfigMap => dataRewardConfigMap;
         public LevelRewardConfigVariable levelRewardConfigVariable;
-
+        public EnergySO energySO;
         public GameStateVariable gameStateVariable;
         public CheatSO cheatSO;
 

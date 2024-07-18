@@ -108,6 +108,8 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
 
     private List<int> idsCache = new();//10 15 20
     private List<int> idSpecial = new ();
+    private BaseItem energyItem;
+    private Inventory inventory;
 
     #region Ability Modifiers
     public float rateShield {  get; set; } = 1f;
@@ -125,11 +127,14 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
     {
         Instance = this;
         dataManagerJson = new JsonDB(file);
+        inventory = playerDataVariable.Value.inventory;
+        energyItem = GameDatabase.Instance.energyItem;
     }
 
     private void Start()
     {
         Load();
+
         GameServiceManager.Instance.isPlaying = true;
         StartCoroutine(LoadData());
         StartCoroutine(LoadTalent());
@@ -1179,6 +1184,8 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         {
             Manager.Instance.saveData.mapId = MapManager.Instance.GetCurrentMapId();
             DataManager.Instance.currency.energyPoint -= energySO.energyPerPlay;
+            inventory.RemoveItem(energyItem,energySO.energyPerPlay);
+            playerDataVariable.Raise();
             Save();
             yield break;
         } 

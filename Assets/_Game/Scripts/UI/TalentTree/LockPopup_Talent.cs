@@ -1,5 +1,7 @@
 using EazyEngine.UI;
+using Game02ToolEditor;
 using I2.Loc;
+using SpaceShip.Core;
 using SpaceShip.Data;
 using System.Collections;
 using System.Collections.Generic;
@@ -20,7 +22,6 @@ namespace SpaceShip.UI
         LocalizationParamsManager paramDes;
         [SerializeField] Localize localizeDes;
         [SerializeField] Localize localizeSkillName;
-
         private TalentTreeItem talentTreeItem;
 
         private void Awake()
@@ -41,17 +42,17 @@ namespace SpaceShip.UI
 
             if (talentTreeItem.isSpecial)
             {
-                point.text = $"{DataManager.Instance.currency.evolutionPointNumber}/{talentTreeItem.costPoint}";
+                point.text = $"{talentTreeItem.costPoint}";
                 localizeDes.SetTerm("SpecialTalent/" + talentTreeItem.nameCodeI2);
             }
             else
             {
-                point.text = $"{DataManager.Instance.currency.skillPointNumber}/{talentTreeItem.costPoint}";
+                point.text = $"{talentTreeItem.costPoint}";
                 localizeDes.SetTerm("NormalTalent/" + talentTreeItem.nameCodeI2);
             }
             paramDes.SetParameterValue("Value", talentTreeItem.amount.ToString());
 
-            if (EnoughPoint())
+            if (talentTreeItem.EnoughPoint())
             {
                 point.color = whiteColor;
 
@@ -61,11 +62,11 @@ namespace SpaceShip.UI
                 point.color = redColor;
             }
 
-            gold.text = $"{DataManager.Instance.currency.goldNumber}/{talentTreeItem.costGold}";
+            gold.text = $"{talentTreeItem.costGold}";
             //StringUtils.convertMoneyAndAddDot(109448);
 
 
-            if (EnoughGold())
+            if (talentTreeItem.EnoughGold())
             {
                 gold.color = whiteColor;
             }
@@ -74,25 +75,6 @@ namespace SpaceShip.UI
                 gold.color = redColor;
             }
         }
-        private bool EnoughGold()
-        {
-            if (DataManager.Instance.currency.goldNumber < talentTreeItem.costGold) return false;
-            return true;
-        }
-
-        private bool EnoughPoint()
-        {
-            if (talentTreeItem.isSpecial)
-            {
-                if (DataManager.Instance.currency.evolutionPointNumber < talentTreeItem.costPoint) return false;
-            }
-            else
-            {
-                if (DataManager.Instance.currency.skillPointNumber < talentTreeItem.costPoint) return false;
-            }
-            return true;
-        }
-
         public virtual string GetParameterValue(string Param)
         {
             if (Param == "Value")

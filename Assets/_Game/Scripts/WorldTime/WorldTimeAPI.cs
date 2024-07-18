@@ -99,6 +99,16 @@ public class WorldTimeAPI : MonoBehaviour
         }
         return new DateTime(now.Year, now.Month, now.Day, now.Hour, now.Minute, now.Second);
     }    
+    public long TimeSince1970()
+    {
+        DateTime now = GetTimeNow();
+        return now.Ticks / 10000000 - 62135596800;
+    }    
+    public long TimeSince1970(DateTime datetime)
+    {
+        return datetime.Ticks / 10000000 - 62135596800;
+
+    }
 }
 
 

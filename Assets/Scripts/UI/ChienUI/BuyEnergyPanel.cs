@@ -19,6 +19,7 @@ public class BuyEnergyPanel : UIElement
     [SerializeField] TextMeshProUGUI energyFromAdText, energyFromGemText;
     private Inventory inventory;
     private BaseItem gemItem;
+    private BaseItem energyItem;
     private DataCurrency currency;
 
     private int remainGem;
@@ -31,6 +32,7 @@ public class BuyEnergyPanel : UIElement
         currency = DataManager.Instance.currency;
         inventory = GameDatabase.instance.playerDataVariable.Value.inventory;
         gemItem = GameDatabase.Instance.gemItem;
+        energyItem = GameDatabase.Instance.energyItem;
         remainGem = currency.remainGemEnergy;
         remainAds = currency.remainAdsEnergy;
 
@@ -60,7 +62,6 @@ public class BuyEnergyPanel : UIElement
     {
         if (HomeView.Instance.IsRecoverEnergy == false) return;
         coolDownToFull.text = "(" + TimeSpan.FromSeconds(HomeView.Instance.timeToRecoverEnergy).ToString("mm\\:ss") + ")";
-        SetTextEnergy();
     }
 
     private void ClickGemBtn()
@@ -69,11 +70,10 @@ public class BuyEnergyPanel : UIElement
         if (inventory.GetQuantity(gemItem) >= 100)
         {
             inventory.RemoveItem(gemItem, 100);
-            HomeView.Instance.AddEnergy(energyFromGem);
-            SetTextEnergy();
+            GameDatabase.instance.playerDataVariable.AddEnergy(energyFromGem);
             ReduceRemainGem();
             CheckDisableAdsBtn();
-            if (HomeView.Instance.energyAmount >= HomeView.Instance.energySO.maxEnergy)
+            if (inventory.GetQuantity(energyItem) >= HomeView.Instance.energySO.maxEnergy)
             {
                 coolDownToFull.text = "(00:00)";
             }
@@ -92,10 +92,9 @@ public class BuyEnergyPanel : UIElement
     private void RewardAfterWatchAds()
     {
         HomeView.Instance.AddEnergy(energyFromAd);
-        SetTextEnergy();
         ReduceRemainAds();
         CheckDisableAdsBtn();
-        if (HomeView.Instance.energyAmount >= HomeView.Instance.energySO.maxEnergy)
+        if (inventory.GetQuantity(energyItem) >= HomeView.Instance.energySO.maxEnergy)
         {
             coolDownToFull.text = "(00:00)";
         }
@@ -118,7 +117,8 @@ public class BuyEnergyPanel : UIElement
 
     public void SetTextEnergy()
     {
-        energyText.text = $"{HomeView.Instance.energyAmount}";
+        //energyText.text = $"{HomeView.Instance.energyAmount}";
+        energyText.text = $"{inventory.GetQuantity(energyItem)}";
     }
     private void SetTextRemainGem()
     {
