@@ -317,7 +317,8 @@ public static class StringUtils
         int level = 0;
         if (intOrigin < 10000)
         {
-            return convertMoneyAndAddDot(intOrigin);
+            // return convertMoneyAndAddDot(intOrigin);
+            return intOrigin.ToString();
         }
         while (intOrigin >= 1000)
         {
