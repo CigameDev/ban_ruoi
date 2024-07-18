@@ -1,12 +1,10 @@
-using System.Collections;
-using System.Collections.Generic;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace SpaceShip.Core
 {
-	
-	public abstract class BaseAbstractItem : ScriptableObject
+
+    public abstract class BaseAbstractItem : ScriptableObject
 	{
 		
 		[HorizontalGroup("ID")]

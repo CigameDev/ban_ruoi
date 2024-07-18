@@ -216,7 +216,6 @@ namespace SpaceShip.UI
         public Button arrowAnimAttack, arrowAnimArmor;
 
         [ReadOnly] public List<CharacterItem> CharacterItems { get; set; } = new List<CharacterItem>();
-        public List<CharacterEquipmentSlotUI> listEquipmentSlot = new List<CharacterEquipmentSlotUI>();
         private CharacterItem _currentCharacter;
 
         public GameEvent onShowNotice;
@@ -254,7 +253,7 @@ namespace SpaceShip.UI
         private void UpdateSlot()
         {
             //     await Task.Delay(100);
-            var listUnEquip = listEquipmentSlot.FindAll(x => x.SlotInventory == null);
+            /*var listUnEquip = listEquipmentSlot.FindAll(x => x.SlotInventory == null);
 
             foreach (var item in listUnEquip
                          .SelectMany(equipmentSlot => Items.FindAll(x => x is InventorySlotUI slot &&
@@ -265,7 +264,7 @@ namespace SpaceShip.UI
                 (item as InventorySlotUI).UpdateView(true);
             }
 
-            UpdateStat();
+            UpdateStat();*/
         }
 
 

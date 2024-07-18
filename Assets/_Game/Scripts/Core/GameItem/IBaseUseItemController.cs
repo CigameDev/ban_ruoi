@@ -1,11 +1,9 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace SpaceShip.Core
 {
-	
-	public interface IBaseUseItemController
+
+    public interface IBaseUseItemController
 	{
 		public IFindEffectOwner GetFindOwner();
 		bool IsActive { get; set; }

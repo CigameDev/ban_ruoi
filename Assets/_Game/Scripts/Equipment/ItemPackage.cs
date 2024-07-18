@@ -1,9 +1,8 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Linq;
 using Sirenix.OdinInspector;
 using SpaceShip.Core;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -78,6 +77,45 @@ namespace SpaceShip.Equipment
     }
 
     [System.Serializable]
+    public class ItemRarityExtract : ItemExtractConfig
+    {
+        public ItemRarity itemRarity;
+        public CharacterEquipmentSlot itemSlot;
+        public ItemTier itemTier;
+        public override ItemTreasureInfo ExtractData()
+        {
+            return ExtractCharacterEquip();
+        }
+
+
+        private ItemTreasureInfo ExtractCharacterEquip()
+        {
+            var allData = GameDatabase.Instance.GetItems<CharacterEquipmentItem>();
+
+            var filteredData = allData.Where(x =>
+         (itemTier == null || x.equipmentSet.itemTier == itemTier) &&
+         (itemSlot == null || x.characterEquipmentSlot == itemSlot)).ToList();
+         
+
+            if(filteredData.Count ==0)
+            {
+                return null;
+            }
+            var selectedItem = filteredData[Random.Range(0, filteredData.Count)];
+
+            var itemTreasureInfo = new ItemTreasureInfo()
+            { 
+                item = selectedItem,
+                quantity =1,
+                rarityID = itemRarity?.ID
+            };
+
+
+            return itemTreasureInfo;
+        }
+    }
+
+    [System.Serializable]
     public class CategoryExtractConfig : ItemExtractConfig
     {
         public CategoryItem categoryItem;
@@ -88,11 +126,11 @@ namespace SpaceShip.Equipment
         public override ItemTreasureInfo ExtractData()
         {
             ItemTreasureInfo result = ExtractCharacterEquip();
-            if (iControlExtract != null && iControlExtract.Length>0)
+            if (iControlExtract != null && iControlExtract.Length > 0)
             {
                 foreach (var icontrol in iControlExtract)
                 {
-                    result = icontrol.ExtractData(this,result);
+                    result = icontrol.ExtractData(this, result);
                 }
             }
             return result;
@@ -121,9 +159,9 @@ namespace SpaceShip.Equipment
             {
                 item = poolItem[Random.Range(0, poolItem.Count())],
                 quantity = 1,
-                rarityID = GameDatabase.Instance.GetItems<ItemRarity>().Where(x=> x.itemRarityTier == rarityTierSelected).OrderBy(x => x.level).FirstOrDefault()?.ID
+                rarityID = GameDatabase.Instance.GetItems<ItemRarity>().Where(x => x.itemRarityTier == rarityTierSelected).OrderBy(x => x.level).FirstOrDefault()?.ID
             };
-            
+
             return itemSelect;
         }
     }
@@ -232,7 +270,7 @@ namespace SpaceShip.Equipment
             return Array.Empty<ItemTreasureInfo>();
         }
 
-        #if UNITY_EDITOR
+#if UNITY_EDITOR
         [Button]
         private void TestExtract(int time)
         {
@@ -245,7 +283,7 @@ namespace SpaceShip.Equipment
                 }
             }
         }
-        #endif
+#endif
 
         //Assign Item
         /*public BaseItem[] itemPool;
@@ -305,8 +343,8 @@ namespace SpaceShip.Equipment
             }
         }
     }
-    
-    
+
+
     [System.Serializable]
     public class ModifyRankEquipmentItemNumberTime : IControlExtract
     {
@@ -364,12 +402,12 @@ namespace SpaceShip.Equipment
         public ControlExtractSO controlExtractSo;
         public ItemTreasureInfo Modify(ItemTreasureInfo result, CategoryExtractConfig characterEquipmentExtractConfig)
         {
-           return controlExtractSo.Modify(result,characterEquipmentExtractConfig);
+            return controlExtractSo.Modify(result, characterEquipmentExtractConfig);
         }
 
         public ItemTreasureInfo ExtractData(CategoryExtractConfig characterEquipmentExtractConfig, ItemTreasureInfo itemTreasureInfo)
         {
-            return controlExtractSo.ExtractData(characterEquipmentExtractConfig,itemTreasureInfo);
+            return controlExtractSo.ExtractData(characterEquipmentExtractConfig, itemTreasureInfo);
         }
     }
 }

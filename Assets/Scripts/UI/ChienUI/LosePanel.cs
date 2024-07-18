@@ -1,25 +1,23 @@
+using AudioManager;
+using DG.Tweening;
+using EazyEngine.UI;
+using MoreMountains.Tools;
+using ScriptableObjectArchitecture;
+using SpaceShip.Audio;
+using SpaceShip.Core;
+using SpaceShip.Data;
+using SpaceShip.Equipment;
+using SpaceShip.SO_Data;
+using SpaceShip.UI;
+using Spine;
+using Spine.Unity;
 using System.Collections;
 using System.Collections.Generic;
-using ScriptableObjectArchitecture;
-using SpaceShip.UI;
+using System.Linq;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 using UnityEngine.SceneManagement;
-using SpaceShip.Core;
-using DG.Tweening;
-using Game02ToolEditor;
-using MoreMountains.Tools;
-using SpaceShip.Data;
-using Spine.Unity;
-using Spine;
-using AudioManager;
-using SpaceShip.Audio;
-using EazyEngine.UI;
-using JetBrains.Annotations;
-using System.Linq;
-using SpaceShip.SO_Data;
-using SpaceShip.Equipment;
+using UnityEngine.UI;
 
 public class LosePanel : UIElement
 {
@@ -39,13 +37,13 @@ public class LosePanel : UIElement
     private SkeletonGraphic skeAnim;
     private Spine.AnimationState skeState;
     private SaveLevelData _saveData;
-    private int expCur;
     private BaseItem goldItem;
     private BaseItem expItem;
     private BaseItem[] equipmentMaterials;
     private Inventory inventory;
     private List<VisualItem> visualItems = new List<VisualItem>();
     private List<GameObject> equipmentItems = new List<GameObject>();
+    private LevelRewardConfigVariable levelRewardConfigVariable;
     [SerializeReference]
     private List<IReward> reward = new();
     [SerializeField] GameObject visualItemPrefab;
@@ -61,7 +59,7 @@ public class LosePanel : UIElement
         expItem = GameDatabase.Instance.expItem;
         equipmentMaterials = GameDatabase.Instance.equipmentMaterials;
         inventory = GameDatabase.instance.playerDataVariable.Value.inventory;
-        expCur = inventory.GetQuantity(expItem);
+        levelRewardConfigVariable = GameDatabase.instance.levelRewardConfigVariable;
     }
     private void OnEnable()
     {
@@ -74,7 +72,6 @@ public class LosePanel : UIElement
             wave = _saveData.waveId
         });
         playerDataVariable.ClearSaveGame();
-        //SetLevelText();
         SetWavetext();
         SetChapterText();
         PlayAnimAppear();
@@ -106,16 +103,17 @@ public class LosePanel : UIElement
     }
     private void SetLevelText()
     {
+        int expCur = inventory.GetQuantity(expItem);
         levelContainer.SetActive(true);
         int levelCur = DataManager.Instance.currency.playerLevel;
 
         levelText.text = $"{levelCur}";
-        int expNextLevel = GameDatabase.Instance.upgradeLevelConfig.GetRequireExpNextLevel(levelCur);
-        int expPrevLevel = GameDatabase.Instance.upgradeLevelConfig.GetRequireExpPreLevel(levelCur);
+        int expNextLevel = levelRewardConfigVariable.Value.levelRewardSlots[levelCur].expTotal;
+        int expPrevLevel = levelCur > 0? levelRewardConfigVariable.Value.levelRewardSlots[levelCur -1].expTotal : 0;
         fillImageLevel.fillAmount = (expCur - expPrevLevel) * 1f / (expNextLevel - expPrevLevel);
         int rewardExp = GetExpRewardLose();
         expCur += rewardExp;
-        Debug.Log("Expcur = " + expCur);
+        inventory.AddItem(expItem, rewardExp);
 
         if (expCur < expNextLevel)
         {
@@ -126,11 +124,9 @@ public class LosePanel : UIElement
         }
         else
         {
-            expPrevLevel = expNextLevel;
-            expNextLevel = GameDatabase.Instance.upgradeLevelConfig.GetRequireExpNextLevel(levelCur);
             levelCur++;
-            DataManager.Instance.currency.playerLevel++;
-            DataManager.Instance.SaveData();
+            expPrevLevel = expNextLevel;
+            expNextLevel = levelRewardConfigVariable.Value.levelRewardSlots[levelCur].expTotal;
             fillImageLevel.DOFillAmount(1f, 1f).SetEase(Ease.Linear).OnComplete(() =>
             {
                 levelText.text = $"{levelCur}";

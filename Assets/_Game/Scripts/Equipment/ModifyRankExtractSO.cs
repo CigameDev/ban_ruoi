@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using ScriptableObjectArchitecture;
 using SpaceShip.Core;
 using UnityEngine;
@@ -8,7 +6,7 @@ namespace SpaceShip.Equipment
 {
 
 
-	[CreateAssetMenu(menuName = "Game Item SO/ModifyRankExtractSO", fileName = "ModifyRankExtractSO.asset")]
+    [CreateAssetMenu(menuName = "Game Item SO/ModifyRankExtractSO", fileName = "ModifyRankExtractSO.asset")]
 	public class ModifyRankExtractSO : ControlExtractSO
 	{
 		public string saveKey;

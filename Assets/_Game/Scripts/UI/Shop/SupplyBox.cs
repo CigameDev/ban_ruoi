@@ -1,15 +1,12 @@
-using Facebook.Unity;
 using ScriptableObjectArchitecture;
 using SpaceShip.Equipment;
-using System.Collections;
-using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
 namespace SpaceShip.UI
 {
-	
-	public class SupplyBox : MonoBehaviour
+
+    public class SupplyBox : MonoBehaviour
 	{
 		[SerializeField] TextMeshProUGUI freeTime;
 		[SerializeField] TextMeshProUGUI insuranceText;

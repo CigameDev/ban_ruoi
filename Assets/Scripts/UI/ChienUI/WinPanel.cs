@@ -1,7 +1,3 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Linq;
 using DG.Tweening;
 using EazyEngine.UI;
 using MoreMountains.Tools;
@@ -13,11 +9,13 @@ using SpaceShip.SO_Data;
 using SpaceShip.UI;
 using Spine;
 using Spine.Unity;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
-using static MaxSdkBase;
 
 public class WinPanel : UIElement
 {
@@ -35,13 +33,14 @@ public class WinPanel : UIElement
     private SkeletonGraphic skeAnim;
     private Spine.AnimationState skeState;
     private SaveLevelData _saveData;
-    private int expCur;
     private BaseItem goldItem;
     private BaseItem expItem;
     private BaseItem[] equipmentMaterials;
     private Inventory inventory;
     private List<VisualItem> visualItems = new List<VisualItem>();
     private List<GameObject> equipmentItems = new List<GameObject>();
+    private LevelRewardConfigVariable levelRewardConfigVariable;
+
     [SerializeReference]
     private List<IReward> reward = new List<IReward>();
     [SerializeField] GameObject visualItemPrefab;
@@ -57,7 +56,7 @@ public class WinPanel : UIElement
         goldItem = GameDatabase.Instance.goldItem;
         expItem = GameDatabase.Instance.expItem;
         equipmentMaterials = GameDatabase.Instance.equipmentMaterials;
-        expCur = inventory.GetQuantity(expItem);
+        levelRewardConfigVariable = GameDatabase.instance.levelRewardConfigVariable;
 
     }
     private void OnEnable()
@@ -110,42 +109,17 @@ public class WinPanel : UIElement
 
     private void SetLevelText()
     {
-        //levelContainer.SetActive(true);
-
-        //int levelCur = DataManager.Instance.currency.playerLevel;
-
-
-        //levelText.text = $"{levelCur}";
-        //int expCur = DataManager.Instance.currency.expCurrent;
-        //int expNeed;
-        //if (levelCur < GameDatabase.Instance.upgradeLevelConfig.listLevelUpgrade.Count)
-        //{
-        //    expNeed = GameDatabase.Instance.upgradeLevelConfig.listLevelUpgrade[levelCur].expNeed;
-        //}
-        //else
-        //{
-        //    expNeed = 5000;
-        //}
-        //fillImageLevel.fillAmount = expCur * 1f / expNeed;
-        //expCur += GetExpRewardWin();
-        //fillImageLevel.DOFillAmount(expCur * 1f / expNeed, 2f).SetEase(Ease.Linear).OnComplete(() =>
-        //{
-        //    DataManager.Instance.currency.expCurrent = expCur;
-        //    DataManager.Instance.SaveData();
-        //    //continueButton.gameObject.SetActive(true);
-        //    gContinue.SetActive(true);
-        //});
-
-
         levelContainer.SetActive(true);
+        int expCur = inventory.GetQuantity(expItem);
         int levelCur = DataManager.Instance.currency.playerLevel;
 
         levelText.text = $"{levelCur}";
-        int expNextLevel = GameDatabase.Instance.upgradeLevelConfig.GetRequireExpNextLevel(levelCur);
-        int expPrevLevel = GameDatabase.Instance.upgradeLevelConfig.GetRequireExpPreLevel(levelCur);
+        int expNextLevel = levelRewardConfigVariable.Value.levelRewardSlots[levelCur].expTotal;
+        int expPrevLevel = levelCur > 0 ? levelRewardConfigVariable.Value.levelRewardSlots[levelCur - 1].expTotal : 0;
         fillImageLevel.fillAmount = (expCur - expPrevLevel) * 1f / (expNextLevel - expPrevLevel);
         int rewardExp = GetExpRewardWin();
         expCur += rewardExp;
+        inventory.AddItem(expItem, rewardExp);
 
         if (expCur < expNextLevel)
         {
@@ -156,11 +130,9 @@ public class WinPanel : UIElement
         }
         else
         {
-            expPrevLevel = expNextLevel;
-            expNextLevel = GameDatabase.Instance.upgradeLevelConfig.GetRequireExpNextLevel(levelCur);
             levelCur++;
-            DataManager.Instance.currency.playerLevel++;
-            DataManager.Instance.SaveData();
+            expPrevLevel = expNextLevel;
+            expNextLevel = levelRewardConfigVariable.Value.levelRewardSlots[levelCur].expTotal;
             fillImageLevel.DOFillAmount(1f, 1f).SetEase(Ease.Linear).OnComplete(() =>
             {
                 levelText.text = $"{levelCur}";

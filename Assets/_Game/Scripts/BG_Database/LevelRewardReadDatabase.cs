@@ -7,6 +7,7 @@ using System.Linq;
 using UnityEditor;
 using UnityEngine;
 using static BansheeGz.BGDatabase.BGEntitySheetDataInfo;
+using static Doozy.Runtime.Colors.Models.RGB;
 
 namespace SpaceShip.BG_Database
 {
@@ -16,8 +17,11 @@ namespace SpaceShip.BG_Database
       order = 120)]
     public class LevelRewardReadDatabase : SerializedScriptableObject
     {
+        private string EquipmentCode = "Equipment";
         public Dictionary<string, BaseItem> baseItemConfig;
-        public Dictionary<string, ItemRarity> itemRarityConfig;
+        public Dictionary<int, ItemRarity> itemRarityConfig;
+        public Dictionary<int,CharacterEquipmentSlot> characterEquipmentSlotConfig;
+        public List<ItemPackage> equipmmentsRandom;
 
         public LevelRewardConfigVariable levelRewardData;
 
@@ -46,8 +50,7 @@ namespace SpaceShip.BG_Database
                 string s = item.Bgdb_Rewards;
                 string[] rewardPairs = s.Split('|');
 
-                slot.itemInventoryRewards = new();
-                slot.equipmentReward = new PackageReward();
+                slot.rewards = new();
                 foreach (var pair in rewardPairs)
                 {
                     string[] rewardData = pair.Split(';');
@@ -63,11 +66,17 @@ namespace SpaceShip.BG_Database
                         ItemInventoryReward itemInventoryReward = new ItemInventoryReward();
                         itemInventoryReward.item = baseItem;
                         itemInventoryReward.amount = quantity;
-                        slot.itemInventoryRewards.Add(itemInventoryReward);
+                        slot.rewards.Add(itemInventoryReward);
                     }
+                    else
+                    {
+                        var equiReward = RandomEquipmentFromCode(pair);
+                        if(equiReward != null)
+                        {
+                            slot.rewards.Add(equiReward);
+                        }
+                    }    
                 }    
-
-
                 levelData.Add(slot);
             }
 
@@ -77,6 +86,51 @@ namespace SpaceShip.BG_Database
         }
 #endif
 
+        private IReward RandomEquipmentFromCode(string code)
+        {
+            if (!code.Contains(EquipmentCode)) return null;
+
+            string[]parts = code.Split(';');
+            string numberPart = parts[1];
+            int number = int.Parse(numberPart);
+            int rarityEquipment = number / 1000;
+            int typeEquipment = (number / 100) % 10;
+            int IDEquipemnt = number % 100;
+            string idEquip = numberPart.Substring(numberPart.Length - 2);
+            ItemInventoryReward reward = new ItemInventoryReward();
+            reward.amount = 1;
+            var allData = GameDatabase.Instance.GetItems<CharacterEquipmentItem>();
+            if (IDEquipemnt != 0)
+            {
+                var baseItem = allData.FirstOrDefault(x => x.databaseID == idEquip);
+                reward.item = baseItem;
+                reward.extendData = new ItemInstance();
+                reward.extendData.Level = 1;
+                reward.extendData.Rarity = itemRarityConfig[rarityEquipment].ID;
+
+            }    
+            else
+            {
+                PackageReward packageReward = new PackageReward();
+                packageReward.amount = 1;
+                ItemPackage itemPackage = null;
+               
+                foreach(var packageItem in equipmmentsRandom)
+                {
+                    if (packageItem.items[0] is ItemRarityExtract itemRarityExtract)
+                    {
+                        if (itemRarityExtract.itemRarity == itemRarityConfig[rarityEquipment] && itemRarityExtract.itemSlot == characterEquipmentSlotConfig[typeEquipment])
+                        {
+                            itemPackage = packageItem;
+                        }
+                    }    
+                }    
+                packageReward.item = itemPackage;
+                return packageReward;
+            }
+
+            return reward;
+        }    
     }
     [System.Serializable]
     public class LevelRewardSlot
@@ -85,9 +139,7 @@ namespace SpaceShip.BG_Database
         public int exp;
         public int expTotal;
         [SerializeReference]
-        public List<IReward> itemInventoryRewards;
-        [SerializeReference]
-        public IReward equipmentReward;
+        public List<IReward> rewards;
         public string unlock;
     }
 

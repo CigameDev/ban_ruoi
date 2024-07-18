@@ -17,6 +17,7 @@ namespace SpaceShip.UI
 		public StatType statType;
 		public string statName;
 		public string statDescription;
+		public string shortName; 
 	}
 	
 }

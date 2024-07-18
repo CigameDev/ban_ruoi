@@ -1,11 +1,9 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace SpaceShip.Core
 {
-	
-	public abstract class BaseUseItemController<T> : IBaseUseItemController where T : BaseUseItemController<T>, new()
+
+    public abstract class BaseUseItemController<T> : IBaseUseItemController where T : BaseUseItemController<T>, new()
     {
         public enum DurationType
         {
