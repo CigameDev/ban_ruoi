@@ -1664,6 +1664,15 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
     {
 		isDying = value;
     }
+
+	public void EnableMove(bool enable)
+    {
+		if (tree != null)
+		{
+			var canMove = tree.GetVariable("canMove");
+			canMove.SetValue(enable);
+		}
+	}
 }
 
 

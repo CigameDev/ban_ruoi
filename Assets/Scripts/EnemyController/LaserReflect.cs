@@ -32,17 +32,20 @@ public class LaserReflect : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
+    void FixedUpdate()
     {
         line.SetPosition(0, transform.position);
-        CastRay(transform.position, transform.up);
+        
     }
 
     private void OnEnable()
     {
 
-        reflectCount = 0;
-        startPos = transform.position;
+        /*reflectCount = 0;
+        startPos = transform.position;*/
+        line.positionCount = maxCount + 1;
+        line.SetPosition(0, transform.position);
+        CastRay(transform.position, transform.up);
     }
 
     private void OnDisable()
@@ -79,7 +82,7 @@ public class LaserReflect : MonoBehaviour
             {
                 var hit = hits[hits.Length - 1];
                 pos = hit.point;
-                dir = Vector3.Reflect(dir, hit.normal);
+                dir = Vector3.Reflect(dir, hit.normal).normalized;
                 /*line.SetPosition(i + 1, hit.point);
                 line.startWidth = 1f;
                 line.endWidth = 1f;*/
@@ -96,7 +99,8 @@ public class LaserReflect : MonoBehaviour
     private void CastBeam(Vector3 position, Vector3 dir, int index)
     {
         if (laserBeamPrefab == null) return;
-        var angle = UbhUtil.GetAngleFromTwoPosition(position, dir, UbhUtil.AXIS.X_AND_Y);
+        //var angle = UbhUtil.GetAngleFromTwoPosition(position, dir, UbhUtil.AXIS.X_AND_Y);
+        var angle = Vector2.SignedAngle(Vector2.up, dir);
         Transform beam = null;
         if(index >= listLaserBeams.Count)
         {
@@ -107,9 +111,11 @@ public class LaserReflect : MonoBehaviour
         } else
         {
             beam = listLaserBeams[index];
+            
         }
+
+        beam.SetEulerAnglesZ(angle + 180);
         beam.position = position;
-        beam.SetEulerAnglesZ(180 - angle);
     }
 
     private void CheckHitTarget(Vector3 pos, Vector3 dir)
