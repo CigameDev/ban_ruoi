@@ -28,7 +28,7 @@ namespace ScriptableObjectArchitecture
         public LongVariable gemVariable;
         public LongVariable coinVariable;
         public IntVariable energyVariable;
-
+        public GameEvent eventChangeEnergy;//HomeView
 
         public void ClearSaveGame()
         {
@@ -121,6 +121,8 @@ namespace ScriptableObjectArchitecture
                         Value.energyMemoryTime = WorldTimeAPI.Instance.TimeSince1970();
                     }
                     energyVariable.Value = Value.Inventory.GetQuantity(GameDatabase.instance.energyItem);
+
+                    //INVOKE EVENT TINH TOAN LAI
                 }
                 else if (info.currentSlot.GetItem() == GameDatabase.Instance.goldItem)
                 {
