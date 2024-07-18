@@ -35,7 +35,6 @@ namespace SpaceShip.Core
 
         public SlotInventory AddItem(BaseItem item, int quantity, IExtendData data = null)
         {
-			Debug.Log($"Item Add {item.ID}");
             SlotInventory slot;
             bool newSlot = false;
             var itemID = item.ID;

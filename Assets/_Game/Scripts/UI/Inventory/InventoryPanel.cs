@@ -187,12 +187,34 @@ namespace SpaceShip.UI
             }
 
             MMEventManager.AddListener(this);
+            Inventory.onInventoryChangeEvent -= OnInventoryChanged; 
+            Inventory.onInventoryChangeEvent += OnInventoryChanged; 
+        }
+
+        private void OnInventoryChanged(BehaviorInventoryEvent obj)
+        {
+            if (obj.inventory == GameDatabase.Instance.playerDataVariable.Value.inventory)
+            {
+                var item = obj.currentSlot.GetItem();
+                if (item is CharacterEquipmentItem)
+                {
+                    if (obj.currentSlot.quantity > 0)
+                    {
+                        DataSource.Add(obj.currentSlot);
+                    }
+                    else
+                    {
+                        DataSource.Remove(obj.currentSlot);
+                    }
+                }
+            }
         }
 
         protected override void OnDisable()
         {
-            base.OnDisable();
+            Inventory.onInventoryChangeEvent -= OnInventoryChanged; 
             MMEventManager.RemoveListener(this);
+            base.OnDisable();
         }
 
         private async void OnChangeTab(EazyGroupTabNGUI tabs)
