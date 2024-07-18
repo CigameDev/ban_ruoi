@@ -225,6 +225,7 @@ namespace SpaceShip.UI
             }
 
             _recipeController = null;
+            (SortMethod as InventorySortMergeRarity)?.SetRecipeMergeCtrl(_recipeController);
             btnCombine.gameObject.Show(false);
             stateMachine.TriggerByLabel("merge_unready");
 
@@ -682,7 +683,7 @@ namespace SpaceShip.UI
 
             if ((slotItem.Data.dataExtend as ItemInstance)?.IsEquip ?? false)
             {
-                NotiPanel.instance.SpawnNoti("This item is equipped!");
+                NotiPanel.instance.SpawnNotiI2(I2Constants.MERGE_EQUIPPED_NOTI);
                 return false;
             }
 
