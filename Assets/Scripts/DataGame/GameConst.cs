@@ -40,6 +40,8 @@ public class GameConst
     public const string CHEST_UNLOCKED = "Action";
     public const string CHEST_LOCK = "Idle";
 
+    public const string REACHED_LEVEL = "HomeUI/ReachedLevel";
+
 
 
 }

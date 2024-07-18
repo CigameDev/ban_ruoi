@@ -28,8 +28,8 @@ namespace ScriptableObjectArchitecture
         public LongVariable gemVariable;
         public LongVariable coinVariable;
         public IntVariable energyVariable;
-        
-        
+        public GameEvent eventChangeEnergy;//HomeView
+
         public void ClearSaveGame()
         {
             if(GameServiceManager.Instance != null) GameServiceManager.Instance.isResumeGame = false;
@@ -81,6 +81,8 @@ namespace ScriptableObjectArchitecture
         
         private void OnEnable()
         {
+
+            Inventory.onInventoryChangeEvent -= OnInventoryChanged;
             Inventory.onInventoryChangeEvent += OnInventoryChanged;
             LoadVariableValue();
         }
@@ -114,14 +116,14 @@ namespace ScriptableObjectArchitecture
             {
                 if (info.currentSlot.GetItem() == GameDatabase.Instance.energyItem)
                 {
-                    // if (info.previousQuantity == GameDatabase.Instance.energyMax)
-                    // {
-                    //     //when deduct memory time to start calculate
-                    //     Debug.Log($"Calculate Energy OnInventoryChanged ");
-                    //     Value.energyMemoryTime = TimeManager.UtcNow;
-                    // }
-
+                    if (info.previousQuantity < GameDatabase.Instance.energySO.maxEnergy)
+                    {
+                        Value.energyMemoryTime = WorldTimeAPI.Instance.TimeSince1970();
+                    }
                     energyVariable.Value = Value.Inventory.GetQuantity(GameDatabase.instance.energyItem);
+
+                    //INVOKE EVENT TINH TOAN LAI
+                    eventChangeEnergy?.Raise();
                 }
                 else if (info.currentSlot.GetItem() == GameDatabase.Instance.goldItem)
                 {
@@ -161,8 +163,5 @@ namespace ScriptableObjectArchitecture
             Value.Inventory.AddItem(GameDatabase.Instance.energyItem, amountEnergy);
             return energyVariable.Value;
         }
-        
-        
-       
     }
 }

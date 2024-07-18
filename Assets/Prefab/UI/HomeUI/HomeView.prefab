@@ -2821,6 +2821,8 @@ GameObject:
   - component: {fileID: 8213080264815947606}
   - component: {fileID: 1333118798484741237}
   - component: {fileID: 2236895606637605750}
+  - component: {fileID: 8005268092517863170}
+  - component: {fileID: 7809852943811363848}
   m_Layer: 5
   m_Name: HomeView
   m_TagString: Untagged
@@ -2951,8 +2953,6 @@ MonoBehaviour:
   notiChapterReward: {fileID: 8863268541711841117}
   energySO: {fileID: 11400000, guid: c384bf3121696f141b7d3cd88cc0a823, type: 2}
   planeDataVariable: {fileID: 11400000, guid: 812e4ee812b5114469c05bdc2a25ff9b, type: 2}
-  goldAmount: 0
-  gemAmount: 0
   energyAmount: 0
   goldVariable: {fileID: 11400000, guid: f4778a7284eb5994f9f443a95e60fc1c, type: 2}
   gemVariable: {fileID: 11400000, guid: cbd6cedcdbef47148b64f3f6d0684501, type: 2}
@@ -3093,6 +3093,70 @@ MonoBehaviour:
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &8005268092517863170
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4317799299403179824}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5758ca93461aeeb4589456a052b07d74, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _showDebugFields: 0
+  _enableGizmoDebugging: 1
+  _debugColor: {r: 0, g: 1, b: 1, a: 1}
+  _previouslyRegisteredEvent: {fileID: 11400000, guid: 10a5cfe0c98e3c74d8ca37abee3972fe, type: 2}
+  _event: {fileID: 11400000, guid: 10a5cfe0c98e3c74d8ca37abee3972fe, type: 2}
+  _response:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 4317799299403179836}
+        m_TargetAssemblyTypeName: HomeView, Assembly-CSharp
+        m_MethodName: SetEnergyText
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &7809852943811363848
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4317799299403179824}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5758ca93461aeeb4589456a052b07d74, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _showDebugFields: 0
+  _enableGizmoDebugging: 1
+  _debugColor: {r: 0, g: 1, b: 1, a: 1}
+  _previouslyRegisteredEvent: {fileID: 0}
+  _event: {fileID: 11400000, guid: 930275f24e21f394dbd77334b19cd161, type: 2}
+  _response:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: 
+        m_MethodName: 
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 

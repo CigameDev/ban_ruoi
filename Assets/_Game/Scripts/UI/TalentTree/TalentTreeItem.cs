@@ -101,10 +101,7 @@ namespace SpaceShip.UI
             talentTreePanel.curPopupBase?.close();
             talentTreePanel.curPopupBase = null;
             talentStatus = TalentStatus.Learned;
-            //HomeCanVas.Instance.HomeView.goldAmount -= costGold;
-            //DataManager.Instance.currency.goldNumber -= costGold;
             inventory.RemoveItem(goldItem, costGold);
-            //HomeCanVas.Instance.HomeView.SetGoldText();
             if (!isSpecial)
             {
                 if(id > DataManager.Instance.talentTree.lastIDLearnedNormal)
@@ -116,19 +113,15 @@ namespace SpaceShip.UI
                     DataManager.Instance.talentTree.lastIDLearnedNormal = id;
                     ShowProcessObject(true);
                 }    
-                //talentTreePanel.skillPoint -= costPoint;
                 inventory.RemoveItem(skillPointItem, costPoint);
-                DataManager.Instance.currency.skillPointNumber = talentTreePanel.skillPoint;
-
                 talentTreePanel.SetSkillPointText();
 
 
             }
             else
             {
-                talentTreePanel.evolutionPoint -= costPoint;
-                //DataManager.Instance.currency.evolutionPointNumber = talentTreePanel.evolutionPoint;
-                //inventory
+                inventory.RemoveItem(evoPointItem, costPoint);
+                //talentTreePanel.evolutionPoint -= costPoint;
                 talentTreePanel.SetEvolutionpointText();
             }    
             talentTreePanel.AddIdLearned(id);
@@ -226,6 +219,23 @@ namespace SpaceShip.UI
         public int GetQuantitySkillPoint()
         {
             return inventory.GetQuantity(skillPointItem);
+        }
+
+        public bool EnoughGold()
+        {
+            return inventory.GetQuantity(goldItem) >= costGold;
+        }
+
+        public bool EnoughPoint()
+        {
+            if(isSpecial)
+            {
+                return inventory.GetQuantity(evoPointItem) >= costPoint;
+            }    
+            else
+            {
+                return inventory.GetQuantity(skillPointItem) >= costPoint;
+            }    
         }    
     }
 

@@ -113,7 +113,6 @@ public class LosePanel : UIElement
         fillImageLevel.fillAmount = (expCur - expPrevLevel) * 1f / (expNextLevel - expPrevLevel);
         int rewardExp = GetExpRewardLose();
         expCur += rewardExp;
-        inventory.AddItem(expItem, rewardExp);
 
         if (expCur < expNextLevel)
         {

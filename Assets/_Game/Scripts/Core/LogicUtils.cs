@@ -10,6 +10,10 @@ namespace SpaceShip.Core
     public static class LogicUtils
     {
 
+        public static string ToStringI2(this string key)
+        {
+            return I2.Loc.LocalizationManager.GetTranslation(key);
+        }
         public static void Show(this GameObject go,bool isShow)
         {
             if (go.TryGetComponent<UIElement>(out var uiElement))
