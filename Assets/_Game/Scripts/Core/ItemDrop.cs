@@ -107,6 +107,8 @@ namespace SpaceShip.Core
             if (item.dropType == ItemDropType.Gold)
             {
                 SetSkin(goldSkin);
+                float randomStartTime = UnityEngine.Random.Range(0f, 1f);
+                skeAnim.AnimationState.GetCurrent(0).TrackTime = randomStartTime;
             }    
             else if(item.dropType == ItemDropType.MiniHP || item.dropType == ItemDropType.MinorHP)
             {

@@ -10,7 +10,7 @@ public class ReflectEdge : MonoBehaviour, MMEventListener<CamSizeChanged>
     public float colDepth = 4f;
     private Vector2 screenSize;
     private Vector3 cameraPos;
-    private float offset = 10f;
+    private float offset = 1f;
     [SerializeField] private Transform topEdge;
     [SerializeField] private Transform rightEdge;
     [SerializeField] private Transform bottomEdge;
