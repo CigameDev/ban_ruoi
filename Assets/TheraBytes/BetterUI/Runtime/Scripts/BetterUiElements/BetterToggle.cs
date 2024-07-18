@@ -2,7 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using AudioManager;
+using Sirenix.OdinInspector;
+using SpaceShip.Audio;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace TheraBytes.BetterUi
@@ -98,6 +102,20 @@ namespace TheraBytes.BetterUi
             foreach (var state in stateTransitions)
             {
                 state.SetState(currentSelectionState.ToString(), immediate);
+            }
+        }
+        
+        
+        
+        public bool sfxBtn = true;
+        
+        [ShowIf("sfxBtn")] public string btnSound = AudioConstant.BUTTON_SFX;
+        public override void OnPointerClick(PointerEventData eventData)
+        {
+            base.OnPointerClick(eventData);
+            if (sfxBtn && !SoundManager.Instance.IsDestroyed())
+            {
+                SoundManager.Instance.PlaySound(btnSound);
             }
         }
 

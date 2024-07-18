@@ -110,6 +110,7 @@ public class DropItems_Rate_Level_SO : BaseListGameData<DropItemRateByLevel>
                             break;
                         case "equipment_drop_rate":
                             chance = entity.Bgdb_equipment_drop_rate;
+                            item.rarityRate = entity.Bgdb_equipment_rarity_rate;
                             break;
                     }
                     item.rate = chance;

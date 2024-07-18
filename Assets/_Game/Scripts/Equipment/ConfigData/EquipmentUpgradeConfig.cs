@@ -19,6 +19,13 @@ namespace SpaceShip.Equipment
 			&& x.rarity.level <= itemInfoItemRarity.level
 			).OrderBy(x => x.rarity.level).Last();
 		}
+
+		public EquipmentUpgradeByRarity FindMaxStatsData(CharacterEquipmentItem baseItem, ItemRarity itemInfoItemRarity)
+		{
+			return equipmentUpgradeByRarities.Where(x => x.itemTier == baseItem.equipmentSet.itemTier && x.rarity.level <= itemInfoItemRarity.level)
+                .OrderByDescending(x => x.rarity.level)
+                .FirstOrDefault();
+		}
 	}
 	
 

@@ -438,7 +438,14 @@ public class UIManager : MonoBehaviour
         SoundManager.FastPlaySound(AudioConstant.LEVELUP_SFX);
 
     }
-    public void SpawnLevelUptext(string text)
+
+	public void SpawnDropEquipment(string equipmentName, string rarity)
+	{
+		string des = rarity + " " + equipmentName;
+
+		dropRecover.Spawn(player.transform.position + Vector3.up * 1.5f, des);
+	}
+	public void SpawnLevelUptext(string text)
 	{
         if (levelUpText != null)
         {

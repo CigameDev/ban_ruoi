@@ -6,6 +6,7 @@ using ScriptableObjectArchitecture;
 using SdkService.Runtime;
 using SpaceShip.SO_Data;
 using Sirenix.OdinInspector;
+using SpaceShip.UI;
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
@@ -19,11 +20,9 @@ namespace SpaceShip.Core
         public PlayerDataVariable playerDataVariable;
         public PlayerDataVariable dataPlayer => playerDataVariable;
 
-        [SerializeField] private LevelUpgradeSO levelUpgradeSO;
-        public LevelUpgradeSO upgradeLevelConfig => levelUpgradeSO;
-
         [SerializeField] private DataRewardConfigMap dataRewardConfigMap;
         public DataRewardConfigMap rewardConfigMap => dataRewardConfigMap;
+        public LevelRewardConfigVariable levelRewardConfigVariable;
 
         public GameStateVariable gameStateVariable;
         public CheatSO cheatSO;
@@ -33,20 +32,64 @@ namespace SpaceShip.Core
         public BaseItem energyItem;
         public BaseItem expItem;
         public BaseItem[] equipmentMaterials;
+        public CombineCacheData combineCacheData;
+        public BaseAbstractItem blueprintCategory;
 
         private void OnEnable()
         {
 #if UNITY_EDITOR
-            ReloadData();
+            CheckAndReloadData();
 #endif
         }
-
         public List<BaseAbstractItem> categories;
         public List<BaseAbstractItem> items;
         public List<CategoryAndItems> categoryAndItems;
         public SdkSetting sdkSettings;
 
 #if UNITY_EDITOR
+
+        private void CheckAndReloadData()
+        {
+            string[] guids = AssetDatabase.FindAssets("t:" + typeof(BaseAbstractItem).Name);
+            items.RemoveAll(x => x == null);
+            var existsGuids = items.Select(GetGuid).ToList();
+            foreach (var g in guids)
+            {
+                if (existsGuids.FirstOrDefault(x => Equals(x, g)) == null)
+                {
+                    bool userClickOk = EditorUtility.DisplayDialog(
+                        "GameDatabase Changed",
+                        "Thực hiện reload lại scriptable database?",
+                        "Yes",
+                        "No"
+                    );
+
+                    if (userClickOk)
+                    {
+                        // Code to execute if user clicked "Yes"
+                        Debug.Log("User clicked Yes");
+                        ReloadData();
+                        EditorUtility.SetDirty(this);
+                        AssetDatabase.SaveAssetIfDirty(this);
+                    }
+                    else
+                    {
+                        // Code to execute if user clicked "No"
+                        Debug.Log("User clicked No");
+                    }
+                    return;
+                }
+            }
+            Debug.Log("User clicked CheckAndReloadData");
+        }
+
+        private string GetGuid(BaseAbstractItem obj)
+        {
+            string assetPath = AssetDatabase.GetAssetPath(obj);
+            string guid = AssetDatabase.AssetPathToGUID(assetPath);
+            return guid;
+        }
+
         [Button]
         public void ReloadData()
         {

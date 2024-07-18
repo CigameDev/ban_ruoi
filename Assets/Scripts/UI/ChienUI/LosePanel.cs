@@ -1,26 +1,23 @@
+using AudioManager;
+using DG.Tweening;
+using EazyEngine.UI;
+using MoreMountains.Tools;
+using ScriptableObjectArchitecture;
+using SpaceShip.Audio;
+using SpaceShip.Core;
+using SpaceShip.Data;
+using SpaceShip.Equipment;
+using SpaceShip.SO_Data;
+using SpaceShip.UI;
+using Spine;
+using Spine.Unity;
 using System.Collections;
 using System.Collections.Generic;
-using ScriptableObjectArchitecture;
-using SpaceShip.UI;
+using System.Linq;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 using UnityEngine.SceneManagement;
-using SpaceShip.Core;
-using DG.Tweening;
-using Game02ToolEditor;
-using MoreMountains.Tools;
-using SpaceShip.Data;
-using Spine.Unity;
-using Spine;
-using AudioManager;
-using SpaceShip.Audio;
-using EazyEngine.UI;
-using JetBrains.Annotations;
-using System.Linq;
-using SpaceShip.SO_Data;
-using Sirenix.Serialization;
-using Sirenix.OdinInspector.Editor.Drawers;
+using UnityEngine.UI;
 
 public class LosePanel : UIElement
 {
@@ -40,16 +37,17 @@ public class LosePanel : UIElement
     private SkeletonGraphic skeAnim;
     private Spine.AnimationState skeState;
     private SaveLevelData _saveData;
-    private int expCur;
     private BaseItem goldItem;
     private BaseItem expItem;
     private BaseItem[] equipmentMaterials;
     private Inventory inventory;
     private List<VisualItem> visualItems = new List<VisualItem>();
-
+    private List<GameObject> equipmentItems = new List<GameObject>();
+    private LevelRewardConfigVariable levelRewardConfigVariable;
     [SerializeReference]
     private List<IReward> reward = new();
     [SerializeField] GameObject visualItemPrefab;
+    [SerializeField] GameObject visualEquipmentPrefab;
     [SerializeField] Transform content;
 
     private void Awake()
@@ -61,7 +59,7 @@ public class LosePanel : UIElement
         expItem = GameDatabase.Instance.expItem;
         equipmentMaterials = GameDatabase.Instance.equipmentMaterials;
         inventory = GameDatabase.instance.playerDataVariable.Value.inventory;
-        expCur = inventory.GetQuantity(expItem);
+        levelRewardConfigVariable = GameDatabase.instance.levelRewardConfigVariable;
     }
     private void OnEnable()
     {
@@ -74,7 +72,6 @@ public class LosePanel : UIElement
             wave = _saveData.waveId
         });
         playerDataVariable.ClearSaveGame();
-        //SetLevelText();
         SetWavetext();
         SetChapterText();
         PlayAnimAppear();
@@ -106,16 +103,17 @@ public class LosePanel : UIElement
     }
     private void SetLevelText()
     {
+        int expCur = inventory.GetQuantity(expItem);
         levelContainer.SetActive(true);
         int levelCur = DataManager.Instance.currency.playerLevel;
 
         levelText.text = $"{levelCur}";
-        int expNextLevel = GameDatabase.Instance.upgradeLevelConfig.GetRequireExpNextLevel(levelCur);
-        int expPrevLevel = GameDatabase.Instance.upgradeLevelConfig.GetRequireExpPreLevel(levelCur);
+        int expNextLevel = levelRewardConfigVariable.Value.levelRewardSlots[levelCur].expTotal;
+        int expPrevLevel = levelCur > 0? levelRewardConfigVariable.Value.levelRewardSlots[levelCur -1].expTotal : 0;
         fillImageLevel.fillAmount = (expCur - expPrevLevel) * 1f / (expNextLevel - expPrevLevel);
         int rewardExp = GetExpRewardLose();
         expCur += rewardExp;
-        Debug.Log("Expcur = " + expCur);
+        inventory.AddItem(expItem, rewardExp);
 
         if (expCur < expNextLevel)
         {
@@ -126,11 +124,9 @@ public class LosePanel : UIElement
         }
         else
         {
-            expPrevLevel = expNextLevel;
-            expNextLevel = GameDatabase.Instance.upgradeLevelConfig.GetRequireExpNextLevel(levelCur);
             levelCur++;
-            DataManager.Instance.currency.playerLevel++;
-            DataManager.Instance.SaveData();
+            expPrevLevel = expNextLevel;
+            expNextLevel = levelRewardConfigVariable.Value.levelRewardSlots[levelCur].expTotal;
             fillImageLevel.DOFillAmount(1f, 1f).SetEase(Ease.Linear).OnComplete(() =>
             {
                 levelText.text = $"{levelCur}";
@@ -208,19 +204,28 @@ public class LosePanel : UIElement
     }
     private void SetReward()
     {
+        int amountExp = GetExpRewardLose();
+        
         ItemInventoryReward expReward = new ItemInventoryReward()
         {
             item = expItem,
-            amount = GetExpRewardLose(),
+            amount = amountExp,
         };
-        reward.Add(expReward);
+        if(amountExp > 0 )
+        {
+            reward.Add(expReward);
+        }
 
+        int amountGold = GetGoldRewardLose();
         ItemInventoryReward goldReward = new ItemInventoryReward()
         {
             item = goldItem,
-            amount = GetGoldRewardLose(),
+            amount = amountGold,
         };
-        reward.Add(goldReward);
+        if( amountGold > 0 )
+        {
+            reward.Add(goldReward);
+        }
 
         List<int> mats = GetFragmentRewardLose();
         for (int i = 0; i < equipmentMaterials.Length; i++)
@@ -253,22 +258,39 @@ public class LosePanel : UIElement
     {
         for (int i = 0; i < reward.Count; i++)
         {
-            var obj = Instantiate(visualItemPrefab, content);
-            obj.SetActive(true);
-            VisualItem visualItem = obj.GetComponent<VisualItem>();
-            visualItems.Add(visualItem);
+            
             if (reward[i] is ItemInventoryReward _reward)
             {
-                visualItem.ShowAmountText(true, _reward.amount);
-                Sprite icon = _reward.item.GetIcon(0);
-                if (icon != null)
+                if (_reward.item is CharacterEquipmentItem item)
                 {
-                    visualItem.SetIconItem(icon);
-                }
-                Sprite bgIcon = _reward.item.GetIcon(1);
-                if (bgIcon != null)
+                    var obj = Instantiate(visualEquipmentPrefab, content);
+                    obj.SetActive(false);
+                    equipmentItems.Add(obj);
+                    if (obj.TryGetComponent(out EquipmentUIShow itemUI))
+                    {
+                        var data = new EquipmentInfoUI();
+                        data.equipmentItem = (CharacterEquipmentItem) _reward.item;
+                        var itemInstance = (ItemInstance)_reward.extendData;
+                        data.rarity = itemInstance.ItemRarity;
+                        itemUI.SetData(data);
+                    }
+                } else
                 {
-                    visualItem.SetBgItem(bgIcon);
+                    var obj = Instantiate(visualItemPrefab, content);
+                    obj.SetActive(true);
+                    VisualItem visualItem = obj.GetComponent<VisualItem>();
+                    visualItems.Add(visualItem);
+                    visualItem.ShowAmountText(true, _reward.amount);
+                    Sprite icon = _reward.item.GetIcon(0);
+                    if (icon != null)
+                    {
+                        visualItem.SetIconItem(icon);
+                    }
+                    Sprite bgIcon = _reward.item.GetIcon("BG_1");
+                    if (bgIcon != null)
+                    {
+                        visualItem.SetBgItem(bgIcon);
+                    }
                 }
             }
         }
@@ -282,6 +304,11 @@ public class LosePanel : UIElement
         for (int i = 0; i < visualItems.Count; i++)
         {
             visualItems[i].show();
+            yield return new WaitForSeconds(0.25f);
+        }
+        for (int i = 0; i < equipmentItems.Count; i++)
+        {
+            equipmentItems[i].SetActive(true);
             yield return new WaitForSeconds(0.25f);
         }
         gContinue.SetActive(true);

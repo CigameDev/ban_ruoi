@@ -5,6 +5,7 @@ using System.Security.Permissions;
 using EazyEngine.Core;
 using EazyEngine.UI;
 using MoreMountains.Tools;
+using ScriptableObjectArchitecture;
 using SpaceShip.Core;
 using TMPro;
 using UnityEngine;
@@ -32,32 +33,40 @@ namespace SpaceShip.UI
         public CategoryItemDetail[] panels;
         public BaseItemDetailPanel defaultSlotPanel;
         public AbstractItemDetailPanel defaultAbstractPanel;
+        public SlotInventoryVariable selectViewDetailVariable;
 
         private void OnEnable()
         {
             MMEventManager.AddListener(this);
+            selectViewDetailVariable.AddListener(OnSelectViewDetail);
+        }
+
+        private void OnSelectViewDetail(SlotInventory arg0)
+        {
+            ShowDetail(arg0);                      
         }
 
         private void OnDisable()
         {
             MMEventManager.RemoveListener(this);
+            selectViewDetailVariable.RemoveListener(OnSelectViewDetail);
         }
 
-        public void OnMMEvent(ShowItemDetailEvent eventType)
+        private void ShowDetail(SlotInventory target)
         {
             foreach (var panel in panels)
             {
-                if (eventType.slot != null)
+                if (target != null)
                 {
-                    if (panel.CategoryItem == eventType.slot.GetItem().category)
+                    if (panel.CategoryItem == target.GetItem().category)
                     {
                         panel.itemDetailPanel.container.show();
-                        panel.itemDetailPanel.SetData(eventType.slot);
+                        panel.itemDetailPanel.SetData(target);
                   
                         return;
                     }
                 }
-                else if (eventType.item)
+                /*else if (eventType.item)
                 {
                     if (panel.CategoryItem == eventType.item.category)
                     {
@@ -66,21 +75,26 @@ namespace SpaceShip.UI
                      
                         return;
                     }
-                }
+                }*/
             }
 
-            if (eventType.slot != null)
+            if (target != null)
             {
                 defaultSlotPanel.container.show();
-                defaultSlotPanel.SetData(eventType.slot);
+                defaultSlotPanel.SetData(target);
               
             }
-            else if (eventType.item)
+            /*else if (eventType.item)
             {
                 defaultAbstractPanel.container.show();
                 defaultAbstractPanel.SetData(eventType.item);
         
-            }
+            }*/
+        }
+
+        public void OnMMEvent(ShowItemDetailEvent eventType)
+        {
+            ShowDetail(eventType.slot);            
         }
     }
 }

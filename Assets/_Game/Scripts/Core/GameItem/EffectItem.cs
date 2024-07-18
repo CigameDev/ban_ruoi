@@ -1,12 +1,10 @@
+using com.ootii.Messages;
+using MoreMountains.Feedbacks;
+using MoreMountains.Tools;
 using Sirenix.OdinInspector;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using com.ootii.Messages;
-using MEC;
-using MoreMountains.Feedbacks;
-using MoreMountains.Tools;
-using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
 
@@ -210,11 +208,14 @@ namespace SpaceShip.Core
         public GameObject dropItemPrefab;
         public IDropItemBehaviour dropItemBehaviour;
         public DropItemConfig dropItemConfig;
+        public DropItemEquipmentData equipmentItemData;
+        public bool doNotStack;
         [ValueDropdown("GetAllAbilities")] public int abilityId;
 
         public override bool DoStack(EffectInstance effectInstance, CharacterStatComponent source,
             CharacterStatComponent target)
         {
+            if (doNotStack) return false;
             var eff = (EffectDropItem)effectInstance.effectController;
             if (eff.channel == channel)
             {
@@ -233,6 +234,8 @@ namespace SpaceShip.Core
             clone.dropItemPrefab = dropItemPrefab;
             clone.effect = effect;
             clone.abilityId = abilityId;
+            clone.equipmentItemData = equipmentItemData;
+            clone.doNotStack = doNotStack;
             return clone;
         }
 
@@ -279,7 +282,8 @@ namespace SpaceShip.Core
         MiniHP,
         MinorHP,
         Missile,
-        PowerUp
+        PowerUp,
+        Equipment
     }
 
     [System.Serializable]

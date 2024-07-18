@@ -2,19 +2,17 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using BehaviorDesigner.Runtime;
-using CogentWhir.Participle.Utilities;
-using DG.Tweening;
-using EazyEngine.UI;
+using Ilumisoft.VisualStateMachine;
 using MoreMountains.Tools;
+using PrimeTween;
 using ScriptableObjectArchitecture;
 using Sirenix.OdinInspector;
 using SpaceShip.Core;
+using SpaceShip.Data;
 using SpaceShip.Equipment;
 using TMPro;
 using UIWidgets;
 using UIWidgets.Extensions;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -23,12 +21,55 @@ namespace SpaceShip.UI
     public abstract class BaseInventoryPanel : ListViewCustom<InventorySlotUI, SlotInventory>,
         MMEventListener<BehaviorInventoryEvent>
     {
+        public static bool skipReload = false;
         public CategoryPanel categoryPanel;
         public CategoryInfo[] displayCategory;
         public int TabIndex { get; set; }
 
         public int reverseSlot = 5;
+        private string _sortModeKey;
         public GameObject inventoryPanel;
+        private ISortInventory _sortMethod;
+        public StateMachine[] stateMachines;
+
+        public string SortMethodSelect
+        {
+            set
+            {
+                _sortModeKey = value;
+                if (sortDict.TryGetValue(_sortModeKey, out var selectMethod))
+                {
+                    _sortMethod = selectMethod;
+                }
+
+                DataSource.Comparison = Comparison;
+                SetStateMachine(string.IsNullOrWhiteSpace(_sortModeKey) ? "default" : _sortModeKey);
+            }
+        }
+
+        private ISortInventory SortMethod
+        {
+            get
+            {
+                if (_sortMethod == null)
+                {
+                    _sortMethod = new InventorySortRarity();
+                }
+
+                return _sortMethod;
+            }
+        }
+
+        private Dictionary<string, ISortInventory> sortDict =
+            new Dictionary<string, ISortInventory>()
+            {
+                { "", new InventorySortRarity() },
+                { "default", new InventorySortRarity() },
+                { "level", new InventorySortLevel() },
+                { "rarity", new InventorySortRarity() },
+                { "slot", new InventorySortSlot() },
+            };
+
 
         public virtual void ChooseCategory(int tabIndex)
         {
@@ -39,8 +80,8 @@ namespace SpaceShip.UI
                 (categoryInfo.IsAll || x.category.ToString() == categoryInfo.categoryItem.ID) &&
                 x.dataExtend is { IsEquip: false } &&
                 x.GetItem() != null && x.GetItem() is CharacterEquipmentItem equipt &&
-                    Array.Find(displayCategory, y => y.categoryItem.ID == equipt.characterEquipmentSlot.ID) != null
-                );
+                Array.Find(displayCategory, y => y.categoryItem.ID == equipt.characterEquipmentSlot.ID) != null
+            );
             //    var slots = new List<SlotInventory>();
             if (slots.Count < reverseSlot)
             {
@@ -56,15 +97,28 @@ namespace SpaceShip.UI
             // UpdateSlot();
             TabIndex = tabIndex;
             inventoryPanel.SetActive(true);
+
+            SetStateMachine(string.IsNullOrWhiteSpace(_sortModeKey) ? "default" : _sortModeKey);
         }
 
         public virtual void OnMMEvent(BehaviorInventoryEvent eventType)
         {
-            Reload();
+            if (!skipReload)
+                Reload();
+        }
+
+
+        protected void SetStateMachine(string state)
+        {
+            foreach (var s in stateMachines)
+            {
+                s.TriggerByLabel(state);
+            }
         }
 
         protected int Comparison(SlotInventory x, SlotInventory y)
         {
+            return SortMethod.Comparison(x, y);
             var rank1 = y.GetRank();
             var rank2 = x.GetRank();
             if (rank1 == rank2)
@@ -162,12 +216,11 @@ namespace SpaceShip.UI
         public Button arrowAnimAttack, arrowAnimArmor;
 
         [ReadOnly] public List<CharacterItem> CharacterItems { get; set; } = new List<CharacterItem>();
-        public List<CharacterEquipmentSlotUI> listEquipmentSlot = new List<CharacterEquipmentSlotUI>();
         private CharacterItem _currentCharacter;
 
         public GameEvent onShowNotice;
 
-        // public BoxModifyStatUI boxModifyPrefab;
+        public BoxModifyStatUI boxModifyPrefab;
         private static readonly int ViewDir = Shader.PropertyToID("_ViewDir");
 
         protected GameObject currentModel;
@@ -200,7 +253,7 @@ namespace SpaceShip.UI
         private void UpdateSlot()
         {
             //     await Task.Delay(100);
-            var listUnEquip = listEquipmentSlot.FindAll(x => x.SlotInventory == null);
+            /*var listUnEquip = listEquipmentSlot.FindAll(x => x.SlotInventory == null);
 
             foreach (var item in listUnEquip
                          .SelectMany(equipmentSlot => Items.FindAll(x => x is InventorySlotUI slot &&
@@ -211,7 +264,7 @@ namespace SpaceShip.UI
                 (item as InventorySlotUI).UpdateView(true);
             }
 
-            UpdateStat();
+            UpdateStat();*/
         }
 
 
@@ -233,7 +286,7 @@ namespace SpaceShip.UI
 
         private void LateUpdate()
         {
-            /*if (enableState)
+            if (enableState)
             {
                 enableState = false;
             }
@@ -282,9 +335,9 @@ namespace SpaceShip.UI
             finalValueAttack = tempAttack;
 
 
-            if (observeStat.Count > 0)
+            /*if (observeStat.Count > 0)
             {
-                List<StatModifyInfo> modify = new List<StatModifyInfo>();
+                /*List<StatModifyInfo> modify = new List<StatModifyInfo>();
                 int loop = 0;
                 while (observeStat.Count > 0 && loop < 1000)
                 {
@@ -350,6 +403,7 @@ namespace SpaceShip.UI
             {
                 if (eventType.currentSlot.GetItem() is CharacterEquipmentItem equip)
                 {
+                    UpdateStat();
                     /*var boosters = equip.GetBoosters(eventType.currentSlot.GetRank());
                     foreach (var booster in boosters)
                     {
@@ -380,45 +434,30 @@ namespace SpaceShip.UI
         protected double tempAttack, tempArmor;
         protected Tween tweenAttack, tweenArmor;
 
-        private void UpdateStat()
+        public StatSO characterStatsSO;
+        public PlaneDataVariable planeDataVariable;
+
+
+        [Button]
+        public void UpdateStat()
         {
             var equipSlot = GameDatabase.Instance.playerDataVariable.Value.inventory.slots.FindAll(x =>
                 x.dataExtend != null &&
                 x.dataExtend.IsEquip && x.GetItem<CharacterEquipmentItem>());
-            /*var characterChoosed = CharacterCollection.Instance.GetItems().Find(x => x.ID == chooseCharacter.Value);
-            var characterData =
-                GameDatabase.Instance.playerDataVariable.Value.characterInventory.Find(x =>
-                    x.characterID == characterChoosed.ID);
-            var level = characterData?.levelCharacter ?? 0;
-            var baseAtk = characterChoosed.stats
-                .Find(x => x.StatID == "atk").GetValueAtLevel(level);
-            var baseArmor = characterChoosed.stats
-                .Find(x => x.StatID == "hp").GetValueAtLevel(level);
-            List<StatModiferConfig> modifierAtk = new List<StatModiferConfig>();
-            List<StatModiferConfig> modifierHp = new List<StatModiferConfig>();
-            foreach (var slot in equipSlot)
-            {
-                var equipItem = slot.GetItem<CharacterEquipmentItem>();
-                var boosters = equipItem.GetBoosters(slot.GetRank());
-                foreach (var booster in boosters)
-                {
-                    booster.Level = slot.dataExtend.Level;
-                    if (booster.StatID == "atk")
-                    {
-                        modifierAtk.Add(booster);
-                    }
-                    else if (booster.StatID == "hp")
-                    {
-                        modifierHp.Add(booster);
-                    }
-                }
-            }*/
 
+            var baseAtk = characterStatsSO.listStats.Find(x => x.statType == StatType.damage);
+            var baseArmor = characterStatsSO.listStats.Find(x => x.statType == StatType.maxHp);
+            List<StatModifier> modifierAtk = new List<StatModifier>();
+            List<StatModifier> modifierHp = new List<StatModifier>();
 
-            /*if (enableState)
+            var planeData = new PlaneData();
+            planeData.statSo = characterStatsSO;
+            planeDataVariable.ApplyEquipmentEquip(planeData);
+
+            if (enableState)
             {
-                finalValueAttack = CalculateFinalValue(modifierAtk, baseAtk);
-                finalValueArmor = CalculateFinalValue(modifierHp, baseArmor);
+                finalValueAttack = planeData.GetFinalValueStat(StatType.damage);
+                finalValueArmor = planeData.GetFinalValueStat(StatType.maxHp);
                 tempArmor = finalValueArmor;
                 tempAttack = finalValueAttack;
                 statAttack.text = StringUtils.convertMoneyAndAddText((long)finalValueAttack);
@@ -428,9 +467,9 @@ namespace SpaceShip.UI
             }
             else
             {
-                tempAttack = CalculateFinalValue(modifierAtk, baseAtk);
-                tempArmor = CalculateFinalValue(modifierHp, baseArmor);
-            }*/
+                tempAttack = planeData.GetFinalValueStat(StatType.damage);
+                tempArmor = planeData.GetFinalValueStat(StatType.maxHp);
+            }
         }
 
 
@@ -503,6 +542,356 @@ namespace SpaceShip.UI
                 x.characterID.Equals(characterItem.ID));
             var level = levelUpgrade?.levelCharacter ?? 1;
             txtLevelCharacter.text = $"{level}";*/
+        }
+    }
+
+
+    public interface ISortInventory
+    {
+        public int Comparison(SlotInventory x, SlotInventory y);
+    }
+
+    [System.Serializable]
+    public class InventorySortBasic : ISortInventory
+    {
+        public int Comparison(SlotInventory x, SlotInventory y)
+        {
+            var rank1 = y.GetRank();
+            var rank2 = x.GetRank();
+            if (rank1 == rank2)
+            {
+                if (x.GetItem() is CharacterEquipmentItem equip1 && y.GetItem() is CharacterEquipmentItem equip2)
+                {
+                    var compareCate = equip1.category.GetHashCode().CompareTo(equip2.category.GetHashCode());
+                    if (compareCate == 0)
+                    {
+                        return String.Compare(x.item, y.item, StringComparison.Ordinal); //for performance
+                        // var index1 = GameDatabase.Instance.items.FindIndex(a => a == x.GetItem());
+                        // var index2 = GameDatabase.Instance.items.FindIndex(a => a == y.GetItem());
+                        // return index1.CompareTo(index2);
+                    }
+                    else
+                    {
+                        return compareCate;
+                    }
+                }
+                else
+                {
+                    return String.Compare(x.item, y.item, StringComparison.Ordinal);
+                    // var index1 = GameDatabase.Instance.items.FindIndex(a => a == x.GetItem());
+                    // var index2 = GameDatabase.Instance.items.FindIndex(a => a == y.GetItem());
+                    // return index1.CompareTo(index2);
+                }
+            }
+            else
+            {
+                return y.GetRank().CompareTo(x.GetRank());
+            }
+        }
+    }
+
+
+    [System.Serializable]
+    public abstract class InventorySortMethod : ISortInventory
+    {
+        protected int _xPriority;
+        protected int _yPriority;
+        protected SlotInventory _slotX;
+        protected SlotInventory _slotY;
+        protected CharacterEquipmentItem _item1;
+        protected CharacterEquipmentItem _item2;
+        protected ItemInstance info1;
+        protected ItemInstance info2;
+        protected int result;
+
+        public int Comparison(SlotInventory x, SlotInventory y)
+        {
+            _slotX = x;
+            _slotY = y;
+            _xPriority = x.Empty ? 0 : 1;
+            _yPriority = y.Empty ? 0 : 1;
+            if (x.Empty || y.Empty)
+            {
+                return _yPriority.CompareTo(_xPriority);
+            }
+
+            _item1 = x.GetItem<CharacterEquipmentItem>();
+            _item2 = y.GetItem<CharacterEquipmentItem>();
+
+            info1 = x.dataExtend as ItemInstance;
+            info2 = y.dataExtend as ItemInstance;
+            return DoComparison(x, y);
+        }
+
+        protected abstract int DoComparison(SlotInventory x, SlotInventory y);
+
+        protected virtual bool DoComparisonLevel(out int result, bool isReverse = true)
+        {
+            _xPriority = info1.levelItem;
+            _yPriority = info2.levelItem;
+            result = isReverse ? _yPriority.CompareTo(_xPriority) : _xPriority.CompareTo(_yPriority);
+
+            return result != 0;
+        }
+
+        protected virtual bool DoComparisonRarity(out int result, bool isReverse = true)
+        {
+            _xPriority = info1.ItemRarity.level;
+            _yPriority = info2.ItemRarity.level;
+            result = isReverse ? _yPriority.CompareTo(_xPriority) : _xPriority.CompareTo(_yPriority);
+
+            return result != 0;
+        }
+
+        protected virtual bool DoComparisonItemTier(out int result, bool isReverse = true)
+        {
+            _xPriority = _item1.equipmentSet.itemTier.level;
+            _yPriority = _item2.equipmentSet.itemTier.level;
+            result = isReverse ? _yPriority.CompareTo(_xPriority) : _xPriority.CompareTo(_yPriority);
+
+            return result != 0;
+        }
+
+        protected virtual bool DoComparisonSlot(out int result, bool isReverse = false)
+        {
+            _xPriority = _item1.characterEquipmentSlot.priority;
+            _yPriority = _item2.characterEquipmentSlot.priority;
+            result = isReverse ? _yPriority.CompareTo(_xPriority) : _xPriority.CompareTo(_yPriority);
+
+            return result != 0;
+        }
+
+        protected virtual bool DoComparisonID(out int result, bool isReverse = false)
+        {
+            _xPriority = _item1.Code;
+            _yPriority = _item2.Code;
+            result = isReverse ? _yPriority.CompareTo(_xPriority) : _xPriority.CompareTo(_yPriority);
+
+            return result != 0;
+        }
+    }
+
+    [System.Serializable]
+    public class InventorySortLevel : InventorySortMethod
+    {
+        protected override int DoComparison(SlotInventory x, SlotInventory y)
+        {
+            if (DoComparisonLevel(out result))
+            {
+                return result;
+            }
+
+            if (DoComparisonItemTier(out result))
+            {
+                return result;
+            }
+
+            if (DoComparisonRarity(out result))
+            {
+                return result;
+            }
+
+
+            if (DoComparisonSlot(out result))
+            {
+                return result;
+            }
+
+            DoComparisonID(out result);
+            return result;
+        }
+    }
+
+    [System.Serializable]
+    public class InventorySortRarity : InventorySortMethod
+    {
+        protected override int DoComparison(SlotInventory x, SlotInventory y)
+        {
+            if (DoComparisonRarity(out result))
+            {
+                return result;
+            }
+
+            if (DoComparisonItemTier(out result))
+            {
+                return result;
+            }
+
+
+            if (DoComparisonLevel(out result))
+            {
+                return result;
+            }
+
+
+            if (DoComparisonSlot(out result))
+            {
+                return result;
+            }
+
+            DoComparisonID(out result);
+            return result;
+        }
+    }
+
+    [System.Serializable]
+    public class InventorySortMergeRarity : InventorySortMethod
+    {
+        private RecipeController _recipeController;
+        public static int instanceCount = 0;
+
+
+        private bool DoComparisonMergeRecipe(out int result, bool isReverse = true)
+        {
+            result = 0;
+            if (_recipeController != null)
+            {
+                _xPriority = _recipeController.IsMaterialMerge(_slotX) ? 1 : 0;
+                _yPriority = _recipeController.IsMaterialMerge(_slotY)  ? 1 : 0;
+                // Debug.Log($"Check Can Merge Recipe {_slotX} {_slotY}");
+                result = isReverse ? _yPriority.CompareTo(_xPriority) : _xPriority.CompareTo(_yPriority);
+            }
+
+            return result != 0;
+        }
+        protected bool DoComparisonMerge(out int result, bool isReverse = true)
+        {
+            _xPriority = GameDatabase.Instance.combineCacheData.IsCanMerge(_slotX) ? 1 : 0;
+            _yPriority = GameDatabase.Instance.combineCacheData.IsCanMerge(_slotY) ? 1 : 0;
+            result = isReverse ? _yPriority.CompareTo(_xPriority) : _xPriority.CompareTo(_yPriority);
+
+
+            return result != 0;
+        }
+        
+        protected bool DoComparisonMaterialType(out int result, bool isReverse = false)
+        {
+            _xPriority = _item1 == null ? 0 : 1;
+            _yPriority = _item2 == null ? 0 : 1;
+            if (_xPriority == 0 && _xPriority == _yPriority)
+            {
+                _xPriority = _slotX.GetItem<EquipmentBlueprintItem>().rarity.level;
+                _yPriority = _slotY.GetItem<EquipmentBlueprintItem>().rarity.level;
+            }
+            result = isReverse ? _yPriority.CompareTo(_xPriority) : _xPriority.CompareTo(_yPriority);
+
+
+            return result != 0;
+        }
+
+        protected override int DoComparison(SlotInventory x, SlotInventory y)
+        {
+            if (DoComparisonMaterialType(out result))
+            {
+                return result;
+            }
+            
+            if (DoComparisonMergeRecipe(out result))
+            {
+                return result;
+            }
+            
+            if (DoComparisonMerge(out result))
+            {
+                return result;
+            }
+
+            if (DoComparisonRarity(out result))
+            {
+                return result;
+            }
+
+            if (DoComparisonItemTier(out result))
+            {
+                return result;
+            }
+
+
+            if (DoComparisonLevel(out result))
+            {
+                return result;
+            }
+
+
+            if (DoComparisonSlot(out result))
+            {
+                return result;
+            }
+
+            DoComparisonID(out result);
+            return result;
+        }
+
+
+
+        public void SetRecipeMergeCtrl(RecipeController recipeMergeCtrl)
+        {
+            _recipeController = recipeMergeCtrl;
+        }
+    }
+
+    [System.Serializable]
+    public class InventorySortSlot : InventorySortMethod
+    {
+        protected override int DoComparison(SlotInventory x, SlotInventory y)
+        {
+            if (DoComparisonSlot(out result))
+            {
+                return result;
+            }
+
+
+            if (DoComparisonItemTier(out result))
+            {
+                return result;
+            }
+
+            if (DoComparisonRarity(out result))
+            {
+                return result;
+            }
+
+
+            if (DoComparisonLevel(out result))
+            {
+                return result;
+            }
+
+            DoComparisonID(out result);
+            return result;
+
+            /*//compare slot
+            if (_xPriority !=
+                _yPriority)
+            {
+                return _yPriority.CompareTo(_xPriority);
+            }
+
+            //compare item tier
+            _xPriority = _item1.equipmentSet.itemTier.level;
+            _yPriority = _item2.equipmentSet.itemTier.level;
+            if (_xPriority !=
+                _yPriority)
+            {
+                //high quality before
+                return _xPriority.CompareTo(_yPriority);
+            }
+
+            //compare rarity
+            _xPriority = info1.ItemRarity.level;
+            _yPriority = info2.ItemRarity.level;
+            if (_xPriority !=
+                _yPriority)
+            {
+                //high rarity before
+                return _xPriority.CompareTo(_yPriority);
+            }
+
+            //compare level
+            _xPriority = info1.levelItem;
+            _yPriority = info2.levelItem;
+            //high level before
+            return _xPriority.CompareTo(_yPriority);*/
         }
     }
 }

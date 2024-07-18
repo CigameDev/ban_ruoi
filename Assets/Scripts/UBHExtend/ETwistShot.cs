@@ -71,7 +71,7 @@ public class ETwistShot : UbhBaseShot
 		}
 	}
 
-	public void SetBulletPrefab(GameObject obj)
+	public override void SetBulletPrefab(GameObject obj)
     {
 		prefab = obj;
     }

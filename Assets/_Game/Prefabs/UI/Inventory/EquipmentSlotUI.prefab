@@ -99,6 +99,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5305088729139208129, guid: ebf47087d0fd5bd43977f787b459a2a0, type: 3}
+      propertyPath: m_AspectRatio
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5818392365087393646, guid: ebf47087d0fd5bd43977f787b459a2a0, type: 3}
       propertyPath: m_PreferredWidth
       value: 200
@@ -118,6 +122,65 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 8867554779931970677, guid: ebf47087d0fd5bd43977f787b459a2a0, type: 3}
   m_PrefabInstance: {fileID: 4399151649627903302}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &4149531035929508178
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5044892539200248115}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 266537010df2f7d42a0c51583f328c0e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Navigation:
+    m_Mode: 3
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 7928747069544113598}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 8398112042541583507}
+        m_TargetAssemblyTypeName: SpaceShip.UI.InventorySlotUI, Assembly-CSharp
+        m_MethodName: SelectItem
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  sfxBtn: 1
+  btnSound: Button_Sfx
+  betterTransitions: []
 --- !u!114 &8398112042541583507
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -191,6 +254,7 @@ MonoBehaviour:
   LocalPositionZReset: 0
   GraphicsBackgroundVersion: 1
   GraphicsForegroundVersion: 0
+  slotSelectVariable: {fileID: 11400000, guid: 4709354d3d32e99458e8969ab131c852, type: 2}
   content: {fileID: 7475636083805130843}
   icons: []
   ranks: []
@@ -202,6 +266,7 @@ MonoBehaviour:
   equipped: {fileID: 0}
   imgEmpty: {fileID: 0}
   equipmentUIShow: {fileID: 9158961028386711360}
+  mergeMode: 0
 --- !u!1 &7475636083805130843 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6535328301817857309, guid: ebf47087d0fd5bd43977f787b459a2a0, type: 3}

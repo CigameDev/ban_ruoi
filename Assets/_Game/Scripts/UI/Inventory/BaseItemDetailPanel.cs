@@ -20,7 +20,7 @@ namespace SpaceShip.UI
 		public override void SetData(SlotInventory slot)
 		{
 			base.SetData(slot);
-			levelText.text = $"Lv.{slot.dataExtend.Level}";
+			// levelText.text = $"Lv.{slot.dataExtend.Level}";
 			//Todo Inv: rank
 			// foreach (var frame in rankFrames)
 			// {

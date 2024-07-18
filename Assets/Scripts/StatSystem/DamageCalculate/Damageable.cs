@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using System;
+using System.Linq;
 
 [Serializable]
 public class Damageable
@@ -23,6 +24,11 @@ public class Damageable
 	/// </summary>
 	[SerializeField] public float currentHealth;
 
+	/// <summary>
+	/// Gets the list HP threshold.
+	/// </summary>
+	[SerializeField] public List<float> listHPThreshold;
+	private int thresholdIndex = 0;
 	/// <summary>
 	/// Gets the normalised health.
 	/// </summary>
@@ -71,6 +77,7 @@ public class Damageable
 
 	public event Action<HealthChangeInfo> damaged, healed, died, healthChanged;
 
+	public event Action<float> reachedThreshold;
 	/// <summary>
 	/// Init this instance
 	/// </summary>
@@ -161,6 +168,8 @@ public class Damageable
 			return false;
 		}
 
+		damage = CalculateDamageByHPThreshold(damage);
+
 		ChangeHealth(-damage, output);
 		SafelyDoAction(damaged, output);
 		if (isDead)
@@ -169,6 +178,22 @@ public class Damageable
 		}
 		return true;
 	}
+
+	private float CalculateDamageByHPThreshold(float damage)
+    {
+		if (listHPThreshold == null || listHPThreshold.Count == 0) return damage;
+		float dmg = damage;
+		List<float> orderList = listHPThreshold.OrderByDescending(f => f).ToList();
+		if (thresholdIndex >= orderList.Count) return dmg;
+		float thresholdHP = maxHealth * orderList[thresholdIndex];
+		if (currentHealth - damage <= thresholdHP)
+        {
+			dmg = currentHealth - thresholdHP;
+			SafelyDoAction(reachedThreshold, orderList[thresholdIndex]);
+			thresholdIndex++;
+		}
+		return dmg;
+    }
 
 	/// <summary>
 	/// Logic for increasing the health.
@@ -222,6 +247,19 @@ public class Damageable
 	/// <param name="action">Action to be done</param>
 	/// <param name="info">The HealthChangeInfo to be passed to the Action</param>
 	protected void SafelyDoAction(Action<HealthChangeInfo> action, HealthChangeInfo info)
+	{
+		if (action != null)
+		{
+			action(info);
+		}
+	}
+
+	/// <summary>
+	/// A helper method for null checking actions
+	/// </summary>
+	/// <param name="action">Action to be done</param>
+	/// <param name="info">The interger to be passed to the Action</param>
+	protected void SafelyDoAction(Action<float> action, float info)
 	{
 		if (action != null)
 		{

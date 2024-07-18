@@ -1,10 +1,9 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Linq;
 using Sirenix.OdinInspector;
 using Sirenix.Serialization;
 using SpaceShip.Equipment;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace SpaceShip.Core
@@ -317,7 +316,7 @@ namespace SpaceShip.Core
 
             return true;
         }
-
+      
         public override Sprite GetIcon()
         {
             return item.Icon;

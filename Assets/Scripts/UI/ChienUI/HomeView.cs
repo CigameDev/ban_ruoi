@@ -1,27 +1,23 @@
-﻿using Game02ToolEditor;
+﻿using AudioManager;
+using DG.Tweening;
+using EazyEngine.UI;
+using Game02ToolEditor;
+using I2.Loc;
+using MoreMountains.Tools;
+using ScriptableObjectArchitecture;
+using SpaceShip.BG_Database;
+using SpaceShip.Core;
+using SpaceShip.Data;
+using SpaceShip.UI;
+using Spine.Unity;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Globalization;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 using UnityEngine.SceneManagement;
-using ScriptableObjectArchitecture;
-using I2.Loc;
-using DG.Tweening;
-using SpaceShip.Core;
-using SpaceShip.Data;
-using Spine.Unity;
-using Spine;
-using com.ootii.Messages;
-using AudioManager;
-using SpaceShip.Audio;
-using MoreMountains.Tools;
-using System.Globalization;
-using SpaceShip.SDK;
-using SpaceShip.SO_Data;
-using EazyEngine.UI;
-using static BansheeGz.BGDatabase.BGSyncNameMapConfig;
+using UnityEngine.UI;
 
 public class HomeView : MonoBehaviour
 {
@@ -40,14 +36,17 @@ public class HomeView : MonoBehaviour
     [SerializeField] GameEvent eventCommandShowBlockInput, eventShowLoadingScreen;
     [SerializeField] ListSkeletonDataMap listSkeDataMap;
     [SerializeField] Localize i2NameMap;
+    [SerializeField] SupplyBoxPanel supplyBoxPanel;
     public GameObjectVariable homeUIAddress;
 
     [SerializeField] Sprite selectSprite, defaultSprite;
     [SerializeField] Button shopBtn, inventoryBtn, battleBtn, specialModeBtn, talentTreeBtn;
     [SerializeField] SkeletonGraphic skeMap;
-    [SerializeField] GameObject energyPanel;
-    [SerializeField] UIElement energyPopup,settingPopup;
+    [SerializeField] GameObject energyPanel, chapterRewardPanel;
+    [SerializeField] UIElement energyPopup, settingPopup;
     [SerializeField] RectTransform rectFlyEnergy;
+    [SerializeField] ChapterRewardConfigVariable chapterRewardConfigVariable;
+    [SerializeField] GameObject notiChapterReward;
     List<MapData> listMapData = new List<MapData>();
 
     float unitTime;
@@ -56,15 +55,13 @@ public class HomeView : MonoBehaviour
     public EnergySO energySO;
     public PlaneDataVariable planeDataVariable;
 
+    private LevelRewardConfigVariable levelRewardConfigVariable;
     private Inventory inventory;
-    private BaseItem goldItem, expItem;
+    private BaseItem expItem;
     private ScreenChangeButton shopScreenChange, inventoryScreenChange, battleScreenChange, specialModeScreenChange, talentTreeScreenChange, curScreenChangeButton;
 
     public int mapSelected { get; set; }//map hien tai ,se choi
     private int mapUnlocked;//map da unlock
-    private int playerLevel;
-    private int expCur;
-    private int expNeed;
     private int allMap;
 
     private DataCurrency currency;
@@ -76,8 +73,6 @@ public class HomeView : MonoBehaviour
     private bool isRecoverEnergy = false;
     public bool IsRecoverEnergy => isRecoverEnergy;
 
-    [HideInInspector] public float goldAmount;
-    [HideInInspector] public int gemAmount;
     [HideInInspector] public int energyAmount;
 
     [SerializeField] LongVariable goldVariable, gemVariable;
@@ -89,6 +84,7 @@ public class HomeView : MonoBehaviour
 
         currency = DataManager.Instance.currency;
         dataSaveMap = DataManager.Instance.map;
+        levelRewardConfigVariable = GameDatabase.Instance.levelRewardConfigVariable;
 
         allMap = MapManager.Instance.NumberMap;
         listMapData = MapManager.Instance.GetMaps().maps;
@@ -115,20 +111,7 @@ public class HomeView : MonoBehaviour
         specialModeScreenChange = specialModeBtn.gameObject.GetComponent<ScreenChangeButton>();
         talentTreeScreenChange = talentTreeBtn.gameObject.GetComponent<ScreenChangeButton>();
 
-        goldAmount = currency.goldNumber;
-        gemAmount = currency.gem;
-        playerLevel = currency.playerLevel;
-        expCur = currency.expCurrent;
         energyAmount = currency.energyPoint;
-
-        if (playerLevel < GameDatabase.Instance.upgradeLevelConfig.listLevelUpgrade.Count)
-        {
-            expNeed = GameDatabase.Instance.upgradeLevelConfig.listLevelUpgrade[playerLevel].expNeed;
-        }
-        else
-        {
-            expNeed = 5000;
-        }
 
     }
     private void Start()
@@ -163,32 +146,23 @@ public class HomeView : MonoBehaviour
         SetMapPlay(mapSelected);
         SetWaveCompletedText(mapSelected);
 
-        goldItem = GameDatabase.Instance.goldItem;
+        expItem = GameDatabase.Instance.expItem;
         inventory = GameDatabase.Instance.playerDataVariable.Value.inventory;
 
         SetGoldText();
         SetGemText();
         SetEnergyText();
-        SetVisualLevel(playerLevel);
 
         textEnergyStart.text = $"x{energySO.energyPerPlay}";
         textEnergyReduce.text = $"-{energySO.energyPerPlay}";
 
-        if (expCur >= expNeed)
-        {
-            expCur -= expNeed;
-            playerLevel++;
-
-            currency.playerLevel = playerLevel;
-            currency.expCurrent = expCur;
-            DataManager.Instance.SaveData();
-            SetVisualLevel(playerLevel);
-        }
+        ShowVisualLevelPlayer();
         GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.Home);
 
         SetEnergyStart();
         unitTime = energySO.recoverTimeEnergy * 60f;
 
+        LoadDataChapterReward();
         CheckForRateRequest();
     }
 
@@ -278,8 +252,8 @@ public class HomeView : MonoBehaviour
 
     private void ClickInventoryBtn()
     {
-        ShowComingSoon();
-        return;
+        // ShowComingSoon();
+        // return;
 
         if (curScreenChangeButton == inventoryScreenChange) return;
 
@@ -322,24 +296,24 @@ public class HomeView : MonoBehaviour
         //homeUIAddress.Value
     }
 
-
-    public void SetVisualLevel(int level)
+    public void ShowVisualLevelPlayer()
     {
-        //string text = I2.Loc.LocalizationManager.GetTranslation(GameConst.HOME_LEVEL);
-        //levelText.text = $"{text} {level}";
-        levelText.text = $"Lv.{level}";
+        int level = currency.playerLevel;
+        int expCur = inventory.GetQuantity(expItem);
 
-        int expCur = currency.expCurrent;
-        int expNeed;
-        if (playerLevel < GameDatabase.Instance.upgradeLevelConfig.listLevelUpgrade.Count)
+        if (expCur >= levelRewardConfigVariable.Value.levelRewardSlots[level].expTotal)
         {
-            expNeed = GameDatabase.Instance.upgradeLevelConfig.listLevelUpgrade[playerLevel].expNeed;
+            level++;
+        }
+        levelText.text = levelText.text = $"Lv.{level}";
+        if (level > 0)
+        {
+            fillImageLevel.fillAmount = (expCur - levelRewardConfigVariable.Value.levelRewardSlots[level - 1].expTotal) * 1.0f / levelRewardConfigVariable.Value.levelRewardSlots[level].exp;
         }
         else
         {
-            expNeed = 5000;
+            fillImageLevel.fillAmount = expCur * 1.0f / levelRewardConfigVariable.Value.levelRewardSlots[level].exp;
         }
-        fillImageLevel.fillAmount = 1.0f * expCur / expNeed;
     }
     private void ClickIdleRewardBtn()
     {
@@ -348,7 +322,8 @@ public class HomeView : MonoBehaviour
 
     private void ClickChapterRewardBtn()
     {
-        ShowComingSoon();
+        //ShowComingSoon();
+        chapterRewardPanel.gameObject.SetActive(true);
     }
     private void ClickBattlePassBtn()
     {
@@ -427,7 +402,7 @@ public class HomeView : MonoBehaviour
         var newdata = new PlaneData();
         newdata.statSo = planeDataVariable.Value.statSo;
         planeDataVariable.Value = newdata;
-    }    
+    }
     private IEnumerator LoadAsyncGamePlay()
     {
         AsyncOperation asyncOperation = SceneManager.LoadSceneAsync(GameConst.GAMEPLAY);
@@ -592,13 +567,10 @@ public class HomeView : MonoBehaviour
 
     public void SetGoldText()
     {
-        //int quantity = inventory.GetQuantity(goldItem);
-        //goldText.text = $"{quantity}";
         goldText.text = $"{goldVariable.Value}";
     }
     public void SetGemText()
     {
-        //gemText.text = $"{gemAmount}";
         gemText.text = $"{gemVariable.Value}";
     }
 
@@ -688,5 +660,29 @@ public class HomeView : MonoBehaviour
             DataPlayer.SaveData();
         }
 #endif
+    }
+    public void ShowSupplyBoxPanel(bool isEpic, SlotInventory slot = null)
+    {
+        supplyBoxPanel.ShowSupplyBox(isEpic, slot);
+    }
+    private void LoadDataChapterReward()
+    {
+        chapterRewardConfigVariable?.LoadData();
+        CheckShowNotiChapterReward();
+    }
+    public void CheckShowNotiChapterReward()
+    {
+        if (chapterRewardConfigVariable == null) return;
+        ChapterRewardSave saveProcess = chapterRewardConfigVariable.saveDataProcess;
+        if (saveProcess.lastClaimedIndex < saveProcess.lastClaimableIndex)
+        {
+            //Show noti
+            notiChapterReward.SetActive(true);
+        }
+        else
+        {
+            //Hide noti
+            notiChapterReward.SetActive(false);
+        }
     }
 }

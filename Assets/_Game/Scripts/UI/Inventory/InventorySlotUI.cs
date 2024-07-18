@@ -1,7 +1,10 @@
 using System.Collections;
 using System.Collections.Generic;
 using EazyEngine.Core;
+using Ilumisoft.VisualStateMachine;
 using MoreMountains.Tools;
+using ScriptableObjectArchitecture;
+using Sirenix.OdinInspector;
 using SpaceShip.Core;
 using SpaceShip.Equipment;
 using TMPro;
@@ -16,8 +19,9 @@ namespace SpaceShip.UI
         public int LevelMerge { get; set; }
     }
 
-    public class InventorySlotUI :  ListViewItem,IViewData<SlotInventory>
+    public class InventorySlotUI : ListViewItem, IViewData<SlotInventory>
     {
+        public SlotInventoryVariable slotSelectVariable;
         public GameObject content;
         public List<Image> icons;
         public ImageSpritePicker[] ranks;
@@ -25,24 +29,61 @@ namespace SpaceShip.UI
         public GameObject objNotice;
         public Image iconSlotType;
         public GameObject equipped;
-        
+
         public Image imgEmpty;
         public SlotInventory Data { get; set; }
         public EquipmentUIShow equipmentUIShow;
-        public  void SetData(SlotInventory data)
+        private IShowItemInfoUI[] _showItemInfoUI;
+        public bool mergeMode;
+        private IValidateInvSlotState _validateSlotState;
+        private bool _isInit;
+        public string highlightTrigger;
+        public string disableTrigger;
+        public string selectedTrigger;
+        public StateMachine stateMachine;
+
+        protected override void Awake()
         {
-           // base.setData(data);
-           Data = data;
-           var itemData = (data.dataExtend as ItemInstance);
-           equipmentUIShow?.SetData(new EquipmentInfoUI()
-           {
-               equipmentItem = Data.GetItem() as CharacterEquipmentItem,
-               level = itemData?.Level ?? 0,
-               mode = EquipmentInfoShowMode.Inventory,
-               isEquip = itemData?.IsEquip ?? false,
-               rarity = itemData?.ItemRarity,
-               empty = Data.Empty,
-           });
+            base.Awake();
+            Init();
+        }
+
+        private void Init()
+        {
+            if (_isInit) return;
+            _showItemInfoUI = GetComponentsInChildren<IShowItemInfoUI>(true);
+            _isInit = true;
+        }
+
+        public void SetData(SlotInventory data)
+        {
+            Init();
+            // base.setData(data);
+            Data = data;
+            foreach (var showInfo in _showItemInfoUI)
+            {
+                if (showInfo.IsCanShowItem(data))
+                {
+                    showInfo.setData(data);
+                }
+                else
+                {
+                    showInfo.Hide();
+                }
+            }
+
+            /*var itemData = (data.dataExtend as ItemInstance);
+            equipmentUIShow?.SetData(new EquipmentInfoUI()
+            {
+                equipmentItem = Data.GetItem() as CharacterEquipmentItem,
+                level = itemData?.Level ?? 0,
+                mode = EquipmentInfoShowMode.Inventory,
+                isEquip = itemData?.IsEquip ?? false,
+                rarity = itemData?.ItemRarity,
+                empty = Data.Empty,
+                canMerge = mergeMode ? GameDatabase.Instance.combineCacheData.IsCanMerge(data) : false
+            });*/
+            ValidateStateItem();
             /*content.gameObject.SetActive(!data.Empty);
             if(imgEmpty!=null) imgEmpty.enabled = data.Empty;
             if (data.Empty)
@@ -65,7 +106,7 @@ namespace SpaceShip.UI
                 {
                     equipped.gameObject.SetActive(data.dataExtend?.IsEquip ?? false);
                 }
-         
+
 
                 foreach (var icon in icons)
                 {
@@ -91,7 +132,7 @@ namespace SpaceShip.UI
                 // {
                 //     rank.setFrameIndex(Mathf.Max(data.dataExtend?.Rank ?? 0, mainItem.rank));
                 // }
-             
+
                 objNotice.SetActive(false);
             }*/
         }
@@ -101,13 +142,77 @@ namespace SpaceShip.UI
             objNotice.SetActive(showNotice);
         }
 
-    
+
         public void SelectItem()
         {
-            MMEventManager.TriggerEvent(new ShowItemDetailEvent()
-            {
-                slot = Data
-            });
+            if (Data.Empty) return;
+            if (slotSelectVariable)
+                slotSelectVariable.Value = Data;
         }
+
+
+        public void SetValidateSlotState(IValidateInvSlotState validateSlotState)
+        {
+            _validateSlotState = validateSlotState;
+            ValidateStateItem();
+        }
+
+       [Button]
+        public void ValidateStateItem()
+        {
+            if (!stateMachine) return;
+            if (!string.IsNullOrEmpty(highlightTrigger))
+            {
+                bool isHighlight = false;
+                if (_validateSlotState != null)
+                {
+                    isHighlight = _validateSlotState.IsHighlight(Data);
+                }
+
+                stateMachine.TriggerByLabel((isHighlight ? "" : "off_") + highlightTrigger);
+            }
+            
+            
+            if (!string.IsNullOrEmpty(disableTrigger))
+            {
+                bool isDisable = false;
+                if (_validateSlotState != null)
+                {
+                    isDisable = isDisable || !_validateSlotState.IsEnable(Data);
+                }
+
+                stateMachine.TriggerByLabel((isDisable ? "" : "off_") + disableTrigger);
+            }
+            
+            if (!string.IsNullOrEmpty(selectedTrigger))
+            {
+                bool isSelected = false;
+                if (_validateSlotState != null)
+                {
+                    isSelected = _validateSlotState.IsSelected(Data);
+                }
+
+
+                stateMachine.TriggerByLabel((isSelected ? "" : "off_") + selectedTrigger);
+            }
+
+        }
+    }
+
+    public interface IValidateInvSlotState
+    {
+        bool IsEnable(SlotInventory data);
+        bool IsSelected(SlotInventory data);
+        bool IsHighlight(SlotInventory data);
+    }
+
+    public interface IShowItemInfoUI
+    {
+        bool IsCanShowItem(BaseItem baseItem);
+        void setData(BaseItem baseItem);
+        bool IsCanShowItem(SlotInventory slotInventory);
+        void setData(SlotInventory slotInventory);
+        void Hide();
+        void Show();
     }
 }

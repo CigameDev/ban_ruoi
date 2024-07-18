@@ -13,11 +13,11 @@ public class WaitSharedFloatChange : Action
     {
         if (waitFloatValue.Value == waitFor)
         {
-            Debug.Log("waitFloatValue done");
+            //Debug.Log("waitFloatValue done");
             waitFloatValue.SetValue(0f);
             return TaskStatus.Success;
         }
-        Debug.Log("waitFloatValue Running");
+        //Debug.Log("waitFloatValue Running");
         return TaskStatus.Running;
     }
 }

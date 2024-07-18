@@ -286,6 +286,7 @@ namespace SpaceShip.Core
 
         public override bool IsMeetRequirement(RequirementCheck target)
         {
+            Debug.Log("Reward Ads " + accumNumber + "   " + numberRequirement);
             return base.IsMeetRequirement(target) && accumNumber < numberRequirement
                 // && GameGlobalManager.IsRewardAdsReady
                 ;
@@ -321,7 +322,8 @@ namespace SpaceShip.Core
 
         public override string GetTextCostRequirement()
         {
-            return "Free";
+            //return "Free";
+            return "Watch Ads";
         }
 
         public override void Reset()
@@ -432,11 +434,20 @@ namespace SpaceShip.Core
         {
             get
             {
-                if (activeRequirement == null)
-                {
-                    activeRequirement = requirements[0];
-                }
+                //if (activeRequirement == null)
+                //{
+                //    activeRequirement = requirements[0];
+                //}
 
+                //Chien hm
+                if(activeRequirement == null)
+                {
+                    activeRequirement = requirements.FirstOrDefault(x=>x.IsMeetRequirement(null));
+                }
+                if(activeRequirement == null && requirements.Any())
+                {
+                    activeRequirement = requirements.Last();
+                }
                 return activeRequirement;
             }
         }
@@ -549,7 +560,8 @@ namespace SpaceShip.Core
                 }
                 else
                 {
-                    activeRequirement = mainRequirement;
+                    //activeRequirement = mainRequirement;
+                    activeRequirement = alterRequirement;//chienhm
                 }
 
                 return activeRequirement;
@@ -708,6 +720,12 @@ namespace SpaceShip.Core
 
         public bool IsAvailableCurrent()
         {
+            if (CurrentTime >= numberTime && availableControl != null && availableControl.GetRemainTime() <= 0)
+            {
+                CurrentTime = 0;
+                GameDatabase.Instance.SaveData(idSave + "_number", CurrentTime);
+                ES3.Save(idSave + "_number", CurrentTime);
+            }
             return CurrentTime < numberTime;
         }
 
@@ -799,16 +817,16 @@ namespace SpaceShip.Core
         }
     }
 
-    /*[System.Serializable]
+    [System.Serializable]
     public class LocalItemAvailableControl : IAvailableControl
     {
         public float timePeriod; //<0 indicate one time only
         public string idSave;
         private DateTime _lastTime = DateTime.MinValue;
 
-        public void OnProductInit(ProductInfo product)
-        {
-        }
+        //public void OnProductInit(ProductInfo product)
+        //{
+        //}
 
         public bool IsAvailableCurrent()
         {
@@ -816,7 +834,6 @@ namespace SpaceShip.Core
             {
                 return false;
             }
-
             return GetRemainTime() <= 0;
             // var transitionInfo = ES3.LoadString(idSave + "_lastTimePurchase", string.Empty);
             // DateTime dateTime = DateTime.MinValue;
@@ -831,8 +848,8 @@ namespace SpaceShip.Core
 
         public void OnBeforeClaimProduct()
         {
-            GlobalVariables.Instance.SaveData(idSave + "_lastTimePurchase",
-                TimeManager.UtcNow.ToString(CultureInfo.InvariantCulture));
+            GameDatabase.Instance.SaveData(idSave + "_lastTimePurchase",
+                 WorldTimeAPI.Instance.GetTimeNow().ToString(CultureInfo.InvariantCulture));
         }
 
         public void OnAfterClaimedProduct()
@@ -841,9 +858,9 @@ namespace SpaceShip.Core
 
         public float GetRemainTime()
         {
-            var transitionInfo = GlobalVariables.Instance.LoadString(idSave + "_lastTimePurchase", string.Empty);
+            var transitionInfo = GameDatabase.Instance.LoadString(idSave + "_lastTimePurchase", string.Empty);
             DateTime.TryParse(transitionInfo, out _lastTime);
-            double distanceTime = (_lastTime.AddSeconds(timePeriod) - TimeManager.UtcNow).TotalSeconds;
+            double distanceTime = (_lastTime.AddSeconds(timePeriod) - WorldTimeAPI.Instance.GetTimeNow()).TotalSeconds;
             if (distanceTime > timePeriod)
             {
                 return -1;
@@ -858,7 +875,7 @@ namespace SpaceShip.Core
         }
     }
 
-    [System.Serializable]
+    /*[System.Serializable]
     public class LocalDailyAvailableControl : IAvailableControl
     {
         public int numberDay = 1;

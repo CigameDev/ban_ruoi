@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Linq;
 using Sirenix.OdinInspector;
+using SpaceShip.BG_Database;
 using SpaceShip.Core;
 using SpaceShip.Equipment;
 using UnityEditor;
@@ -17,6 +18,7 @@ namespace SpaceShip.Data
         public DataCurrency dataCurrency;
 
         public SaveLevelData saveLevelData;
+        public ChapterRewardSave chapterRewardSave;
 
         public Inventory Inventory
         {
@@ -39,7 +41,21 @@ namespace SpaceShip.Data
 
         public Inventory inventory;
 
-        
+        public ChapterRewardSave ChapterRewardSave
+        {
+            get
+            {
+                if(chapterRewardSave == null)
+                {
+                    chapterRewardSave = new ChapterRewardSave();
+                }   
+                return chapterRewardSave;
+            }
+            set
+            {
+                chapterRewardSave = value;
+            }
+        }
         
         
          
@@ -48,6 +64,11 @@ namespace SpaceShip.Data
         [ES3NonSerializable]
         [SerializeField] private string itemAdd;
 
+        [Button]
+        private void CleanAllInvalidQuantity()
+        {
+            Inventory.slots.RemoveAll(x => x.quantity <= 0);
+        }
         private static IEnumerable GetAllItems()
         {
             return GameDatabase.Instance.items.Select(x => new ValueDropdownItem(x.ID, x.ID));

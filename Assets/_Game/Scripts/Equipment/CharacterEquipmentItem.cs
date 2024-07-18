@@ -1,19 +1,31 @@
-using System.Collections;
-using System.Collections.Generic;
 using SpaceShip.Core;
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace SpaceShip.Equipment
 {
-	
-	[CreateAssetMenu(menuName = "Game Item SO/CharacterEquipmentItem",fileName = "CharacterEquipmentItem.asset")]
+
+    [CreateAssetMenu(menuName = "Game Item SO/CharacterEquipmentItem",fileName = "CharacterEquipmentItem.asset")]
 	public class CharacterEquipmentItem : BaseEquipmentItem
 	{
 		public CharacterEquipmentSlot characterEquipmentSlot;
 		public CharacterEquipmentSet equipmentSet;
 		public RankBoosterConfig[] rankBoosterConfig;
 		public List<BaseItem> attachItems;
-      
+
+		public int Code
+		{
+			get
+			{
+				if (Int32.TryParse(ID,out var result))
+				{
+					return result;
+				}
+				return 0;
+			}
+		}
+
 		/*public StatModiferConfig[] GetBoosters(int rankValue)
 		{
 			var currentRank = Mathf.Max(rank, rankValue);
@@ -36,6 +48,7 @@ namespace SpaceShip.Equipment
 	[System.Serializable]
 	public struct BoosterConfig
 	{
+		public ItemRarity itemRarity;
 		public string textDescription;
 		public StatSelectorModifer booster;
 	}

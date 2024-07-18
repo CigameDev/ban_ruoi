@@ -1,12 +1,10 @@
-using System.Collections;
-using System.Collections.Generic;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace SpaceShip.Core
 {
-	
-	public abstract class BaseAbstractItem : ScriptableObject
+
+    public abstract class BaseAbstractItem : ScriptableObject
 	{
 		
 		[HorizontalGroup("ID")]
@@ -40,6 +38,14 @@ namespace SpaceShip.Core
 				state = "Default"
 			}
 		};
+		
+		[TableList] public DictionaryColor[] Colors = new DictionaryColor[1]
+		{
+			new DictionaryColor()
+			{
+				state = "Default"
+			}
+		};
 
 		public CategoryItem category;
 		
@@ -50,8 +56,9 @@ namespace SpaceShip.Core
 		public string Name =>Names != null && Names.Length > 0 ? Names[0].Value : "null";
 
 		public string Description => Descriptions.Length > 0 ? Descriptions[0].Value : "";
+		public Color Color => Colors.Length > 0 ? Colors[0].Value : Color.white;
 
-
+		public string databaseID;
 		public Sprite GetIcon(int _index = 0)
 		{
 			if (_index < 0 && _index >= Icons.Length)
@@ -142,6 +149,10 @@ namespace SpaceShip.Core
 
 
 	[System.Serializable] public class DictionaryString : DictionaryObject<string>
+	{
+	}
+	
+	[System.Serializable] public class DictionaryColor : DictionaryObject<Color>
 	{
 	}
 }
