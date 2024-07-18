@@ -39,7 +39,6 @@ namespace SpaceShip.UI
         public TMP_Text textRankItem, descriptionEquip;
         public GameEvent showCombine;
         public SlotInventoryVariable slotSelect;
-        public MMF_Player playerUpgrade;
         public Button closeBtn; //for tutorial
         public StateMachine stateMachine;
         public SlicedFilledImage fillLevel;
@@ -47,6 +46,8 @@ namespace SpaceShip.UI
         public MMF_Player equipPlayerFb;
         public MMF_Player unEquipPlayerFb;
         public MMF_Player switchEquipPlayerFb;
+        public MMF_Player levelUpFb;
+        public MMF_Player levelMaxFb;
         public EquipmentUIShow equipmentUIShow;
         public CharacterEquipmentUpgradeCostConfigVariable upgradeCostConfigVariable;
         public EquipmentUpgradeConfigVariable upgradeByRarityInfo;
@@ -84,10 +85,10 @@ namespace SpaceShip.UI
             // var textEquipTranslate = "Equip";
             // var textUnEquipTranslate = "UnEquip";
             // textEquip.text = ((ItemInstance)slot.dataExtend).isEquip ? textUnEquipTranslate : textEquipTranslate;
-            
-            
+
+
             stateMachine.ForceEnterState((itemData?.IsEquip ?? false) ? "equipped" : "no_equip");
-            
+
 
             var limitLevel = GetLimitLevel();
             var currentLevel = GetCurrentLevel();
@@ -144,7 +145,7 @@ namespace SpaceShip.UI
                             item = priceInfos[j].item,
                             quantity = priceInfos[j].amount,
                         };
-                        
+
                         /*var priceInfo1 = rankConfig.priceUpLevelProgress[0]
                             .GetDisplayItemInfoAtLevel(slot.dataExtend.Level);*/
                         priceInfo1.existItem =
@@ -154,6 +155,7 @@ namespace SpaceShip.UI
                         priceUI.setData(priceInfo1);
                     }
                 }
+
                 /*if (rankConfig != null)
                 {
                     mainStat.setData(new BoosterInfo()
@@ -175,6 +177,7 @@ namespace SpaceShip.UI
             {
                 btn.interactable = isCanUpgrade && currentLevel < limitLevel;
             }
+
             stateMachine?.ForceEnterState("normal");
             if (currentLevel >= limitLevel)
             {
@@ -204,7 +207,8 @@ namespace SpaceShip.UI
         private int GetMaxLevelPotential()
         {
             var itemInfo = (MainSlot.dataExtend as ItemInstance);
-            var dataStats = upgradeByRarityInfo.Value.FindMaxStatsData(BaseItem as CharacterEquipmentItem,itemInfo.ItemRarity);
+            var dataStats =
+                upgradeByRarityInfo.Value.FindMaxStatsData(BaseItem as CharacterEquipmentItem, itemInfo.ItemRarity);
             return dataStats.maxLevel;
         }
 
@@ -221,7 +225,7 @@ namespace SpaceShip.UI
             return GetLimitLevel() <= MainSlot.dataExtend.Level;
         }
 
-        
+
         public void QuickUpgrade()
         {
             var characterEquipmentItem = BaseItem as CharacterEquipmentItem;
@@ -231,13 +235,15 @@ namespace SpaceShip.UI
 
                 var maxLevel = GetMaxLevelPotential();
 
-                int levelUpgradeMax = upgradeCostConfigVariable.GetMaxLevelCanUpgrade(characterEquipmentItem,currentLevel,maxLevel);
+                int levelUpgradeMax =
+                    upgradeCostConfigVariable.GetMaxLevelCanUpgrade(characterEquipmentItem, currentLevel, maxLevel);
                 BaseInventoryPanel.skipReload = true;
                 for (int i = currentLevel; i <= levelUpgradeMax; i++)
                 {
                     var requiredItems = upgradeCostConfigVariable.GetListPrice(characterEquipmentItem, i);
-                    DoUpgrade(requiredItems,true);
+                    DoUpgrade(requiredItems, true);
                 }
+
                 BaseInventoryPanel.skipReload = false;
                 MMEventManager.TriggerEvent(new BehaviorInventoryEvent()
                 {
@@ -246,11 +252,11 @@ namespace SpaceShip.UI
                     behaviorType = BehaviorType.Reload
                 });
                 GameDatabase.Instance.playerDataVariable.ForceRaise();
-                playerUpgrade?.PlayFeedbacks();
+                if (levelMaxFb) levelMaxFb.PlayFeedbacks();
             }
         }
 
-        private void DoUpgrade(List<ItemAndQuantity> requiredItems,bool multi = false)
+        private void DoUpgrade(List<ItemAndQuantity> requiredItems, bool multi = false)
         {
             var characterEquipmentItem = BaseItem as CharacterEquipmentItem;
             foreach (var price in requiredItems)
@@ -259,6 +265,7 @@ namespace SpaceShip.UI
                 GameDatabase.Instance.playerDataVariable.Value.inventory.AddItem(price.item,
                     (int)-amount);
             }
+
             MainSlot.dataExtend.Level++;
             SetData(MainSlot);
 
@@ -276,9 +283,10 @@ namespace SpaceShip.UI
             if (!multi)
             {
                 GameDatabase.Instance.playerDataVariable.ForceRaise();
-                playerUpgrade?.PlayFeedbacks();
+                if (levelUpFb) levelUpFb.PlayFeedbacks();
             }
         }
+
         public void Upgrade()
         {
             var characterEquipmentItem = BaseItem as CharacterEquipmentItem;
@@ -310,7 +318,6 @@ namespace SpaceShip.UI
                 GameDatabase.Instance.playerDataVariable.ForceRaise();
                 playerUpgrade?.PlayFeedbacks();*/
             }
-
         }
 
         public void Equip()
@@ -379,7 +386,7 @@ namespace SpaceShip.UI
             GetComponent<UIElement>().close();
             //   GameManager.Instance.SaveMainData();
         }
-        
+
         protected bool enableState = false;
         private float finalValue;
         private float tempValue;
@@ -389,7 +396,7 @@ namespace SpaceShip.UI
         public Button arrowAnim;
         protected Tween tweenStat;
         public StatsInfoConfigVariable statsInfoConfigVariable;
-        
+
 
         private void OnEnable()
         {
@@ -403,7 +410,7 @@ namespace SpaceShip.UI
             {
                 var mod = planeDataVariable.CalculateEquipmentStat(MainSlot.GetItem() as CharacterEquipmentItem,
                     MainSlot.dataExtend as ItemInstance);
-                finalValue =mod?.Value ?? 0f;
+                finalValue = mod?.Value ?? 0f;
                 tempValue = finalValue;
                 statText.text = StringUtils.convertMoneyAndAddText((long)finalValue);
                 arrowAnim.gameObject.SetActive(false);
@@ -411,11 +418,12 @@ namespace SpaceShip.UI
             }
             else
             {
-                tempValue = planeDataVariable.CalculateEquipmentStat(MainSlot.GetItem() as CharacterEquipmentItem, MainSlot.dataExtend as ItemInstance)?.Value ?? 0f;
+                tempValue = planeDataVariable.CalculateEquipmentStat(MainSlot.GetItem() as CharacterEquipmentItem,
+                    MainSlot.dataExtend as ItemInstance)?.Value ?? 0f;
             }
         }
 
-        
+
         private void LateUpdate()
         {
             if (enableState)
@@ -447,6 +455,7 @@ namespace SpaceShip.UI
 
             finalValue = tempValue;
         }
+
         public void Combine()
         {
             slotSelect.Value = MainSlot;
