@@ -14,6 +14,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -295,10 +296,11 @@ public class HomeView : MonoBehaviour
     {
         int level = currency.playerLevel;
         int expCur = inventory.GetQuantity(expItem);
-
+        
         if (expCur >= levelRewardConfigVariable.Value.levelRewardSlots[level].expTotal)
         {
-            level++;
+            var rewardSlot = levelRewardConfigVariable.Value.levelRewardSlots.FirstOrDefault(x=>x.expTotal <=  expCur);
+            level = rewardSlot.level;
         }
         levelText.text = levelText.text = $"Lv.{level}";
         if (level > 0)

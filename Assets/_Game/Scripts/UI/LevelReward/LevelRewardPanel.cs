@@ -5,6 +5,7 @@ using SpaceShip.Equipment;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using TMPro;
 using UnityEngine;
 
 namespace SpaceShip.UI
@@ -18,6 +19,7 @@ namespace SpaceShip.UI
 
         [SerializeField] GameObject rewardSlotUIPrefab;
         [SerializeField] GameObject ClickToClose;
+        [SerializeField] TextMeshProUGUI levelText, reachedLevelText;
         private List<RewardSlotUI> rewardSlotUIs = new();
 
         [SerializeField] 
@@ -162,7 +164,21 @@ namespace SpaceShip.UI
             int levelPlayer = DataManager.Instance.currency.playerLevel;
             if (curExp >= levelRewardConfigVariable.Value.levelRewardSlots[levelPlayer].expTotal)
             {
-                rewards = levelRewardConfigVariable.Value.levelRewardSlots[levelPlayer].rewards.ToList();
+                var rewardSlot = levelRewardConfigVariable.Value.levelRewardSlots.FirstOrDefault(x =>x.expTotal <= curExp);
+                int level = rewardSlot.level;
+                if(levelText != null)
+                {
+                    levelText.text = level.ToString();
+                }    
+                if(reachedLevelText)
+                {
+                    reachedLevelText.text = $"{I2.Loc.LocalizationManager.GetTranslation(GameConst.REACHED_LEVEL)} {level}";
+                    I2.Loc.LocalizationManager.GetTranslation(GameConst.REACHED_LEVEL);
+                }    
+                for(int i = levelPlayer; i < level; i++)
+                {
+                    rewards.AddRange(levelRewardConfigVariable.Value.levelRewardSlots[i].rewards);
+                }    
                 SetupReward();
                 DataManager.Instance.currency.playerLevel++;
                 DataManager.Instance.SaveData();

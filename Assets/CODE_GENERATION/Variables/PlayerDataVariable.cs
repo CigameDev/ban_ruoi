@@ -123,6 +123,7 @@ namespace ScriptableObjectArchitecture
                     energyVariable.Value = Value.Inventory.GetQuantity(GameDatabase.instance.energyItem);
 
                     //INVOKE EVENT TINH TOAN LAI
+                    eventChangeEnergy?.Raise();
                 }
                 else if (info.currentSlot.GetItem() == GameDatabase.Instance.goldItem)
                 {
