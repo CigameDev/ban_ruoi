@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
+using Sirenix.OdinInspector;
 using SpaceShip.Core;
 using SpaceShip.Equipment;
 using UnityEngine;
@@ -66,6 +68,52 @@ namespace ScriptableObjectArchitecture
             }
 
             return (isFailed ? (levelUpgrade - 1) : levelUpgrade);
+        }
+
+        [Button]
+        public List<ItemAndQuantity> GetListPriceFromAndToLevel(CharacterEquipmentItem characterEquipmentItem, int from, int to)
+        {
+            var upgradeConfig = Value.lstCost.Where(x => x.level >= from && x.level < to).ToList();
+            if (upgradeConfig.Count == 0) return null;
+            int costGold = upgradeConfig[0].goldRequired;
+            int costChipset = upgradeConfig[0].chipsetRequired;
+
+            if (upgradeConfig[0].level > from)
+            {
+                var indexCost = Value.lstCost.IndexOf(upgradeConfig[0]);
+                costGold = Value.lstCost[indexCost - 1].goldRequired;
+                costChipset = Value.lstCost[indexCost - 1].chipsetRequired; 
+            }
+
+            int totalGold = 0;
+            int totalChip = 0;
+            int currentIndexConfig = 0;
+            for (int i = from; i < to; i++)
+            {
+                if (upgradeConfig[currentIndexConfig].level <= i)
+                {
+                    costGold = Value.lstCost[currentIndexConfig].goldRequired;
+                    costChipset = Value.lstCost[currentIndexConfig].chipsetRequired; 
+                    currentIndexConfig++;
+                    if (currentIndexConfig >= upgradeConfig.Count)
+                    {
+                        totalGold += (costGold * (to - i));
+                        totalChip += (costChipset * (to - i));
+                        break;
+                    }
+                }
+                totalGold += costGold;
+                totalChip += costChipset;
+            }
+
+            
+            
+            List<ItemAndQuantity> lst = new List<ItemAndQuantity>();
+            lst.Add(new ItemAndQuantity()
+                { item = GameDatabase.Instance.goldItem, amount = totalGold });
+            lst.Add(new ItemAndQuantity()
+                { item = characterEquipmentItem.characterEquipmentSlot.upgradeMaterial, amount = totalChip });
+            return lst;
         }
     }
 }
