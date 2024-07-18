@@ -119,7 +119,6 @@ public class WinPanel : UIElement
         fillImageLevel.fillAmount = (expCur - expPrevLevel) * 1f / (expNextLevel - expPrevLevel);
         int rewardExp = GetExpRewardWin();
         expCur += rewardExp;
-        inventory.AddItem(expItem, rewardExp);
 
         if (expCur < expNextLevel)
         {

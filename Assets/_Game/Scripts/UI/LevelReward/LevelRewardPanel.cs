@@ -164,7 +164,7 @@ namespace SpaceShip.UI
             int levelPlayer = DataManager.Instance.currency.playerLevel;
             if (curExp >= levelRewardConfigVariable.Value.levelRewardSlots[levelPlayer].expTotal)
             {
-                var rewardSlot = levelRewardConfigVariable.Value.levelRewardSlots.FirstOrDefault(x =>x.expTotal <= curExp);
+                var rewardSlot = levelRewardConfigVariable.Value.levelRewardSlots.LastOrDefault(x =>x.expTotal <= curExp);
                 int level = rewardSlot.level;
                 if(levelText != null)
                 {
@@ -180,7 +180,7 @@ namespace SpaceShip.UI
                     rewards.AddRange(levelRewardConfigVariable.Value.levelRewardSlots[i].rewards);
                 }    
                 SetupReward();
-                DataManager.Instance.currency.playerLevel++;
+                DataManager.Instance.currency.playerLevel =level;
                 DataManager.Instance.SaveData();
             }
         }

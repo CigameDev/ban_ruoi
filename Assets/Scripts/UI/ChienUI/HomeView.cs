@@ -299,7 +299,7 @@ public class HomeView : MonoBehaviour
         
         if (expCur >= levelRewardConfigVariable.Value.levelRewardSlots[level].expTotal)
         {
-            var rewardSlot = levelRewardConfigVariable.Value.levelRewardSlots.FirstOrDefault(x=>x.expTotal <=  expCur);
+            var rewardSlot = levelRewardConfigVariable.Value.levelRewardSlots.LastOrDefault(x=>x.expTotal <=  expCur);
             level = rewardSlot.level;
         }
         levelText.text = levelText.text = $"Lv.{level}";
