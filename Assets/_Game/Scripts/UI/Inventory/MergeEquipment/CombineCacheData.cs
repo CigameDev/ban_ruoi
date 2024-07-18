@@ -30,7 +30,6 @@ namespace SpaceShip.UI
 
         private void OnDataReady()
         {
-            Debug.Log("Combine cache register inventory change");
             Inventory.onInventoryChangeEvent -= OnInventoryChange;
             Inventory.onInventoryChangeEvent += OnInventoryChange;
             BuildCache();
@@ -43,19 +42,16 @@ namespace SpaceShip.UI
                 var item = obj.currentSlot.GetItem();
                 if (item is CharacterEquipmentItem)
                 {
-                    Debug.Log("Combine cache detect inventory change equipment");
                     ProcessForCache(obj.currentSlot, obj.currentSlot.quantity - obj.previousQuantity);
                 }else if (item is EquipmentBlueprintItem)
                 {
-                    Debug.Log("Combine cache detect inventory change blueprint");
-                    ProcessForCache(obj.currentSlot, obj.currentSlot.quantity - obj.previousQuantity);
+                    ProcessForCacheBlueprint(obj.currentSlot, obj.currentSlot.quantity - obj.previousQuantity);
                 }
             }
         }
 
         private void OnDisable()
         {
-            Debug.Log("Combine cache unregister inventory change");
             Inventory.onInventoryChangeEvent -= OnInventoryChange;
             eventDataReady.RemoveListener(OnDataReady);
         }
