@@ -49,9 +49,7 @@ public class ScaleChangeOverTime : MonoBehaviour
 			if (selfTimeCount < totalTime)
 			{
 				baseScale += (endScale - startScale) * UbhSingletonMonoBehavior<UbhTimer>.Instance.DeltaTime / totalTime;
-				Debug.Log($"baseScale {baseScale}");
 				base.transform.localScale = baseLocalScale * baseScale;
-
 			}
 
 			yield return 0;
