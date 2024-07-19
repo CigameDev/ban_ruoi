@@ -20,7 +20,7 @@ public class ETwistShot : UbhBaseShot
 
 	public float _NextLineDelay = 0.1f;
 
-	private GameObject prefab;
+    private GameObject prefab;
 
 	protected override void Awake()
 	{
@@ -48,14 +48,16 @@ public class ETwistShot : UbhBaseShot
 			int wayIndex = 0;
 			for (int i = 0; i < _BulletNum; i++)
 			{
-				/*if (_WayNum <= wayIndex)
+                if (0 < i && 0f < _NextLineDelay)
+                {
+                    yield return StartCoroutine(UbhUtil.WaitForSeconds(_NextLineDelay));
+                }
+                if (_WayNum <= wayIndex)
 				{
 					wayIndex = 0;
-					if (0f < _NextLineDelay)
-					{
-						yield return StartCoroutine(UbhUtil.WaitForSeconds(_NextLineDelay));
-					}
-				}*/
+					 
+				}
+
 				UbhBullet bullet = GetBullet(base.transform.position, base.transform.rotation, false, prefab);
 				if (bullet == null)
 				{
