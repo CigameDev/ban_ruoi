@@ -50,7 +50,7 @@ CircleCollider2D:
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0}
   serializedVersion: 2
-  m_Radius: 0.7
+  m_Radius: 0.46
 --- !u!114 &8278042599631983406
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -234,7 +234,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Target: {fileID: 0}
   Feedbacks: []
-  InitializationMode: 1
+  InitializationMode: 2
   SafeMode: 3
   Direction: 0
   AutoChangeDirectionOnEnd: 0
@@ -429,7 +429,7 @@ MonoBehaviour:
       data:
         Active: 1
         UniqueID: -1755443721
-        Label: Unity Events
+        Label: Unity Events Destroy
         ChannelMode: 0
         Channel: 0
         MMChannelDefinition: {fileID: 0}
@@ -1127,6 +1127,8 @@ GameObject:
   - component: {fileID: 1856398544835310163}
   - component: {fileID: 457369778548570918}
   - component: {fileID: 6253810330061649676}
+  - component: {fileID: 3984561115858701216}
+  - component: {fileID: 4712701059542961253}
   m_Layer: 2
   m_Name: bullet_MB008_11
   m_TagString: EnemyBullet
@@ -1261,6 +1263,51 @@ MonoBehaviour:
   endScale: 2.5
   speed: 3
   originalScale: {x: 1, y: 1, z: 1}
+--- !u!114 &3984561115858701216
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8086005036415801961}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5fa2da6d627d0a41843675d92d1d0ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ubhBullet: {fileID: 0}
+  eventOnShot:
+    m_PersistentCalls:
+      m_Calls: []
+  fbStartTravel: {fileID: 4253290643094050490}
+  fbMoveBegin: {fileID: 0}
+  fbArrived: {fileID: 0}
+  fbOnDeath: {fileID: 0}
+  fbOnAttack: {fileID: 0}
+  fbOnLifeBelowZero: {fileID: 0}
+--- !u!114 &4712701059542961253
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8086005036415801961}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 932fe879a950ff6469349dafd712f35f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  options: {fileID: 11400000, guid: 4efdbb47f975e5f458ce68adffd156c8, type: 2}
+  controller:
+    rid: 4509732035659825268
+  references:
+    version: 2
+    RefIds:
+    - rid: 4509732035659825268
+      type: {class: BindDataToMMFeedbackTime, ns: , asm: Assembly-CSharp}
+      data:
+        player: {fileID: 4253290643094050490}
+        fields: {fileID: 11400000, guid: 3412c25b1f36fe24ea548b679c25b665, type: 2}
 --- !u!1 &8279026853256354094
 GameObject:
   m_ObjectHideFlags: 0
@@ -1310,7 +1357,7 @@ CircleCollider2D:
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0}
   serializedVersion: 2
-  m_Radius: 0.86
+  m_Radius: 0.59
 --- !u!114 &4779069862594446913
 MonoBehaviour:
   m_ObjectHideFlags: 0

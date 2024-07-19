@@ -23,4 +23,14 @@ public class StatSOListKeyValue : SerializedScriptableObject
             optionValues[opts[0]] = opts[1];
         }
     }
+
+    public float GetFloatValue(string key)
+    {
+        var f = 0f;
+        if (optionValues.ContainsKey(key))
+        {
+            f = float.Parse(optionValues[key]);
+        }
+        return f;
+    }
 }

@@ -24,6 +24,7 @@ GameObject:
   - component: {fileID: 8947495929205407274}
   - component: {fileID: 3207688460553996479}
   - component: {fileID: 5879447790207423301}
+  - component: {fileID: 5869276383866476948}
   m_Layer: 2
   m_Name: bullet_MB008_12
   m_TagString: EnemyBullet
@@ -448,6 +449,28 @@ MonoBehaviour:
   fbOnDeath: {fileID: 0}
   fbOnAttack: {fileID: 0}
   fbOnLifeBelowZero: {fileID: 0}
+--- !u!114 &5869276383866476948
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1790484075533382524}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 932fe879a950ff6469349dafd712f35f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  options: {fileID: 11400000, guid: 1513a963c371c894ab4f1f6b1970f4e6, type: 2}
+  controller:
+    rid: 4509732035659825605
+  references:
+    version: 2
+    RefIds:
+    - rid: 4509732035659825605
+      type: {class: BindDataToBlindOverlay, ns: , asm: Assembly-CSharp}
+      data:
+        blindMat: {fileID: 2100000, guid: f894cb4380ed494408791b8251f7c8f5, type: 2}
 --- !u!1 &6055125121510390384
 GameObject:
   m_ObjectHideFlags: 0

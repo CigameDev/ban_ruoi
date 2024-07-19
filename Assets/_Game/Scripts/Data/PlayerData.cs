@@ -139,6 +139,13 @@ namespace SpaceShip.Data
             EditorUtility.DisplayDialog("Add Equipment Success",
                 $"Add Equipment: {equipmentItemAdd.ID}\r\nRarity: {equipmentRarity.ID}:\r\nEquip: {isEquip}", "OK");
         }
+        
+        [Button]
+        private void CountItem(CategoryItem categoryItem)
+        {
+            var count = Inventory.slots.Count(x => x.GetItem().category == categoryItem);
+            Debug.Log($"Count Item: {count}");
+        }
 #endif
     }
 }
