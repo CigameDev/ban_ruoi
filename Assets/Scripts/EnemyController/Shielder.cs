@@ -44,6 +44,8 @@ public class Shielder : MonoBehaviour
             lines[i].gameObject.SetActive(false);
             //listShields[i].Recycle();
             listEnemies[i].RemoveStatModifier(damageReduceModifier);
+
+            GenEnemy.Instance.RemoveShieldedEnemy(listEnemies[i]);
         }
         foreach (var shield in listShields)
         {
@@ -95,6 +97,7 @@ public class Shielder : MonoBehaviour
 
             listShields.Add(shield);
         }
+        GenEnemy.Instance.AddShieldedEnemies(listEnemies);
     }
 
     private void OnDisable()
