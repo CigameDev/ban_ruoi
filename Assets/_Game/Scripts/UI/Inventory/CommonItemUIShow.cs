@@ -17,7 +17,7 @@ namespace SpaceShip.UI
 		public Image imgEmpty;
 
 
-		private EquipmentBlueprintItem _data;
+		private BaseItem _data;
 
 	    public bool IsCanShowItem(BaseItem baseItem)
 	    {
@@ -26,7 +26,7 @@ namespace SpaceShip.UI
 
 	    public void setData(BaseItem baseItem)
 	    {
-		    _data = baseItem as EquipmentBlueprintItem;
+		    _data = baseItem;
 
             var mainItem = _data;
             if (mainItem != null)
@@ -60,7 +60,7 @@ namespace SpaceShip.UI
 		    
 		    if (quantity)
 		    {
-			    quantity.text = $"x{slotInventory.quantity}";
+			    quantity.text = $"x{StringUtils.convertMoneyAndAddText(slotInventory.quantity)}";
 		    }
 	    }
 
