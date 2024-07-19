@@ -304,6 +304,7 @@ namespace SpaceShip.UI
                 selectCharacter.AddListener(OnChooseCharacter);
                 OnChooseCharacter();
             }
+            UpdateStat();
         }
 
         private void LateUpdate()
@@ -412,6 +413,7 @@ namespace SpaceShip.UI
 
             base.OnDisable();
             categoryPanel.DataSource.Clear();
+            GameDatabase.Instance.playerDataVariable.Raise();
         }
 
 
