@@ -55,7 +55,7 @@ public class GenEnemy : MonoBehaviour
 
 	public GenTrapEnemy genTrap;
 
-	private int waveCount = 0;
+    private int waveCount = 0;
 
 	private List<WaveData> _listWaves;
 	private List<WaveData> _listWavesInMap = new();
@@ -74,6 +74,9 @@ public class GenEnemy : MonoBehaviour
 	private int allowCallReinforcement;
 	private Coroutine coroutineSetupEnemyPreview;
 	private bool isTriggerNextWave;
+
+    [HideInInspector] public List<EnemyController> alreadyShieldedEnemies = new();
+
     public static GenEnemy Instance
 	{
 		get;
@@ -1011,7 +1014,7 @@ public class GenEnemy : MonoBehaviour
 
 	public List<EnemyController> RandomEnemiesNotShielder(int number)
 	{
-		List<EnemyController> listNotShielder = listEnemies.Where(enemy => enemy.isShielder == false).ToList();
+		List<EnemyController> listNotShielder = listEnemies.Where(enemy => enemy.isShielder == false && !alreadyShieldedEnemies.Contains(enemy)).ToList();
 		if(listNotShielder.Count <= number) return listNotShielder;
 
 		List<EnemyController> result = new();
@@ -1024,9 +1027,21 @@ public class GenEnemy : MonoBehaviour
 			}	
 		}	
 		return result;
-	}	
+	}
+    public void AddShieldedEnemies(List<EnemyController> shieldedEnemies)
+    {
+        alreadyShieldedEnemies.AddRange(shieldedEnemies);
+    }
 
-	public void AddToListEnemy(EnemyController controller)
+    public void RemoveShieldedEnemy(EnemyController enemy)
+    {
+		if(alreadyShieldedEnemies.Contains(enemy))
+		{
+            alreadyShieldedEnemies.Remove(enemy);
+        }
+    }
+
+    public void AddToListEnemy(EnemyController controller)
     {
 		listEnemies.Add(controller);
     }
