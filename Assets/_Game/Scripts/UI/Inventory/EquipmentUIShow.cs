@@ -32,6 +32,34 @@ namespace SpaceShip.UI
         public ItemTier sTier;
         public ItemRarityLevelUIConfigVariable rarityLevelInfos;
 
+        public const string stateTierS = "tier_s";
+        public const string stateTierA = "tier_a";
+        public const string stateRankPlus = "rank_plus";
+        public const string stateRankNonPlus = "rank_non_plus";
+        public const string stateCanMerge = "canMerge";
+        public const string stateNoMerge = "noMerge";
+        public const string stateEquipped = "equipped";
+        public const string stateNoEquipped = "noEquipped";
+
+        private static List<string> _textLevel = new List<string>();
+
+
+        private static string GetTextLevel(int level)
+        {
+            if (_textLevel.Count == 0)
+            {
+                _textLevel.Clear();
+
+                var maxLevel = GameDatabase.Instance.upgradeByRarityInfo.Value.GetMaxLevelSystem();
+                for (int i = 1; i <= maxLevel; i++)
+                {
+                    _textLevel.Add(string.Format("Lv.{0}", i));
+                }
+            }
+
+            return _textLevel[level - 1];
+        }
+
         [Button]
         private void ShowCurrentData()
         {
@@ -41,8 +69,8 @@ namespace SpaceShip.UI
         public void SetData(EquipmentInfoUI _data)
         {
             data = _data;
-            bool showEmpty =  data.empty && !data.preview;
-            
+            bool showEmpty = data.empty && !data.preview;
+
             content.gameObject.SetActive(!showEmpty);
             if (imgEmpty != null) imgEmpty.enabled = showEmpty;
             if (showEmpty)
@@ -53,15 +81,17 @@ namespace SpaceShip.UI
             var mainItem = data.equipmentItem;
             if (mainItem != null)
             {
-                stateMachine.ForceEnterState(data.equipmentItem.equipmentSet.itemTier == sTier ? "tier_s" : "tier_a");
+                stateMachine.ForceEnterState(
+                    data.equipmentItem.equipmentSet.itemTier == sTier ? stateTierS : stateTierA);
                 var rarityStateConfig = rarityLevelInfos.Value.FindConfigRarityLevel(data.rarity);
-                stateMachine.ForceEnterState(string.Format(rarityStateConfig.stateNameFormat,
-                    rarityStateConfig.baseLevel));
+                // stateMachine.ForceEnterState(string.Format(rarityStateConfig.stateNameFormat,
+                //     rarityStateConfig.baseLevel));
+                stateMachine.ForceEnterState(rarityStateConfig.stateNameFormat);
                 rankText.text = rarityStateConfig.GetActualLevel(data.rarity).ToString();
 
                 stateMachine.ForceEnterState(rarityStateConfig.GetActualLevel(data.rarity) > 0
-                    ? "rank_plus"
-                    : "rank_non_plus");
+                    ? stateRankPlus
+                    : stateRankNonPlus);
 
                 foreach (var imgPicker in rankTierImgPicker)
                 {
@@ -78,12 +108,14 @@ namespace SpaceShip.UI
 
                 if (equipped)
                 {
-                    equipped.gameObject.SetActive(data.isEquip);
+                    // equipped.gameObject.SetActive(data.isEquip);
+                    stateMachine.ForceEnterState(data.isEquip ? stateEquipped : stateNoEquipped);
                 }
 
                 if (mergeSign)
                 {
-                    mergeSign.gameObject.SetActive(data.canMerge);
+                    stateMachine.ForceEnterState(data.canMerge ? stateCanMerge : stateNoMerge);
+                    // mergeSign.gameObject.SetActive(data.canMerge);
                 }
 
                 foreach (var icon in icons)
@@ -91,7 +123,7 @@ namespace SpaceShip.UI
                     icon.sprite = mainItem.Icon;
                 }
 
-                levelText.text = $"Lv.{data.level}";
+                levelText.text = GetTextLevel(data.level);
                 // quantityText.text = data.quantity.ToString();
                 // quantityText.gameObject.SetActive(mainItem.weightInventory < 0.5f);
                 // levelMerge.transform.parent.gameObject.SetActive(false);
@@ -115,7 +147,7 @@ namespace SpaceShip.UI
 
         public bool IsCanShowItem(SlotInventory slotInventory)
         {
-            return (!hideEmpty && slotInventory.Empty)  || slotInventory.GetItem() is CharacterEquipmentItem;
+            return (!hideEmpty && slotInventory.Empty) || slotInventory.GetItem() is CharacterEquipmentItem;
         }
 
         public EquipmentInfoShowMode defaultMode = EquipmentInfoShowMode.Inventory;
