@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class HomeCanVas : MonoBehaviour
 {
@@ -15,13 +16,16 @@ public class HomeCanVas : MonoBehaviour
     public SlidePopup specialModelSlide;
     public SlidePopup talentTreeSlide;
 
+  
+
+
     [HideInInspector] public SlidePopup curSlidePopup,preSlidePopup;
     private void Awake()
     {
         Instance = this;
     }
 
-    
+
     public void ShowMenuMapView()
     {
         menuMapView.Open();
