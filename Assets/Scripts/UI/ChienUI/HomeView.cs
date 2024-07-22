@@ -200,9 +200,12 @@ public class HomeView : MonoBehaviour
         curScreenChangeButton.ZoomOutIcon();
         curScreenChangeButton.ShowLeft(false);
         curScreenChangeButton.ShowRight(false);
+        curScreenChangeButton.ShowText(false);
+
         talentTreeScreenChange.ZoomInIcon();
         talentTreeScreenChange.ShowLeft(true);
         talentTreeScreenChange.ShowRight(false);
+        talentTreeScreenChange.ShowText(true);
 
         curScreenChangeButton = talentTreeScreenChange;
 
@@ -219,9 +222,12 @@ public class HomeView : MonoBehaviour
         curScreenChangeButton.ZoomOutIcon();
         curScreenChangeButton.ShowLeft(false);
         curScreenChangeButton.ShowRight(false);
+        curScreenChangeButton.ShowText(false);
+
         specialModeScreenChange.ZoomInIcon();
         specialModeScreenChange.ShowLeft(true);
         specialModeScreenChange.ShowRight(true);
+        specialModeScreenChange.ShowText(true);
 
         curScreenChangeButton = specialModeScreenChange;
 
@@ -236,9 +242,12 @@ public class HomeView : MonoBehaviour
         curScreenChangeButton.ZoomOutIcon();
         curScreenChangeButton.ShowLeft(false);
         curScreenChangeButton.ShowRight(false);
+        curScreenChangeButton.ShowText(false);
+
         battleScreenChange.ZoomInIcon();
         battleScreenChange.ShowLeft(true);
         battleScreenChange.ShowRight(true);
+        battleScreenChange.ShowText(true);
 
         curScreenChangeButton = battleScreenChange;
 
@@ -256,14 +265,16 @@ public class HomeView : MonoBehaviour
         curScreenChangeButton.ZoomOutIcon();
         curScreenChangeButton.ShowLeft(false);
         curScreenChangeButton.ShowRight(false);
+        curScreenChangeButton.ShowText(false);
+
         inventoryScreenChange.ZoomInIcon();
         inventoryScreenChange.ShowLeft(true);
         inventoryScreenChange.ShowRight(true);
+        inventoryScreenChange.ShowText(true);
 
         curScreenChangeButton = inventoryScreenChange;
 
 
-        //HomeCanVas.Instance.SelectPopupBase(HomeCanVas.Instance.InventoryPanel);
         HomeCanVas.Instance.SelectPopupBase(HomeCanVas.Instance.inventorySlide);
 
     }
@@ -278,9 +289,12 @@ public class HomeView : MonoBehaviour
         curScreenChangeButton.ZoomOutIcon();
         curScreenChangeButton.ShowLeft(false);
         curScreenChangeButton.ShowRight(false);
+        curScreenChangeButton.ShowText(false);
+
         shopScreenChange.ZoomInIcon();
         shopScreenChange.ShowLeft(false);
         shopScreenChange.ShowRight(true);
+        shopScreenChange.ShowText(true);
 
         curScreenChangeButton = shopScreenChange;
 
