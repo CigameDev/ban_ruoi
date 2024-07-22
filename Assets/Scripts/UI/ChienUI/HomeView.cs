@@ -199,6 +199,7 @@ public class HomeView : MonoBehaviour
     {
         //ShowComingSoon();
         //return;
+        SetCanvasGroupVisibility(false);
 
         if (curScreenChangeButton == talentTreeScreenChange) return;
         curScreenChangeButton.ZoomOutIcon();
@@ -222,6 +223,8 @@ public class HomeView : MonoBehaviour
         ShowComingSoon();
         return;
 
+        SetCanvasGroupVisibility(false);
+
         if (curScreenChangeButton == specialModeScreenChange) return;
         curScreenChangeButton.ZoomOutIcon();
         curScreenChangeButton.ShowLeft(false);
@@ -241,6 +244,8 @@ public class HomeView : MonoBehaviour
 
     private void ClickBattleBtn()
     {
+        SetCanvasGroupVisibility(true);
+
         if (curScreenChangeButton == battleScreenChange) return;
 
         curScreenChangeButton.ZoomOutIcon();
@@ -263,6 +268,8 @@ public class HomeView : MonoBehaviour
     {
         // ShowComingSoon();
         // return;
+
+        SetCanvasGroupVisibility(false);
 
         if (curScreenChangeButton == inventoryScreenChange) return;
 
@@ -287,6 +294,8 @@ public class HomeView : MonoBehaviour
     {
         //ShowComingSoon();
         //return;
+
+        SetCanvasGroupVisibility(false);
 
         if (curScreenChangeButton == shopScreenChange) return;
 
@@ -726,7 +735,7 @@ public class HomeView : MonoBehaviour
         }
     }
 
-    public void SetCanvasGroupVisibility(bool isVisible)
+    private void SetCanvasGroupVisibility(bool isVisible)
     {
         canvasGroup.alpha = isVisible ? 1f : 0f;
         canvasGroup.blocksRaycasts = isVisible;
