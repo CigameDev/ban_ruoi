@@ -330,6 +330,8 @@ GameObject:
   - component: {fileID: 3742937828945563663}
   - component: {fileID: 8756765000310262165}
   - component: {fileID: 6836055067521458779}
+  - component: {fileID: 334034804150172731}
+  - component: {fileID: 3578656389903360279}
   m_Layer: 5
   m_Name: InventoryPanel
   m_TagString: Untagged
@@ -574,6 +576,86 @@ MonoBehaviour:
   references:
     version: 2
     RefIds: []
+--- !u!225 &334034804150172731
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4699835869672192059}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
+--- !u!114 &3578656389903360279
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4699835869672192059}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 968d23961da88d247ba3e1a101a0f53c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  eventMonitor:
+  - {fileID: 11400000, guid: 1915e2bb4ee5e25449f7d2064ea1b8e9, type: 2}
+  - {fileID: 11400000, guid: 17fcfae454979a04ba116e4f95943f3c, type: 2}
+  OnEventRaise:
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 334034804150172731}
+        m_TargetAssemblyTypeName: UnityEngine.CanvasGroup, UnityEngine
+        m_MethodName: set_alpha
+        m_Mode: 4
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 6836055067521458779}
+        m_TargetAssemblyTypeName: SpaceShip.UI.InventoryPanel, Assembly-CSharp
+        m_MethodName: PauseListView
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 334034804150172731}
+        m_TargetAssemblyTypeName: UnityEngine.CanvasGroup, UnityEngine
+        m_MethodName: set_alpha
+        m_Mode: 4
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 1
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 6836055067521458779}
+        m_TargetAssemblyTypeName: SpaceShip.UI.InventoryPanel, Assembly-CSharp
+        m_MethodName: ResumeListView
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &5118860937821860441
 GameObject:
   m_ObjectHideFlags: 0

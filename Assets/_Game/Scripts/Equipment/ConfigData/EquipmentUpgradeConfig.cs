@@ -26,6 +26,11 @@ namespace SpaceShip.Equipment
                 .OrderByDescending(x => x.rarity.level)
                 .FirstOrDefault();
 		}
+
+		public int GetMaxLevelSystem()
+		{
+			return equipmentUpgradeByRarities.Last().maxLevel;
+		}
 	}
 	
 

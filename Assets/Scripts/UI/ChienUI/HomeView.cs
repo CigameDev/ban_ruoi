@@ -15,6 +15,9 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+#if !UNITY_EDITOR
+using SpaceShip.SDK;
+#endif
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;

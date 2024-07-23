@@ -27,6 +27,12 @@ namespace SpaceShip.Core
         public GameStateVariable gameStateVariable;
         public CheatSO cheatSO;
 
+        #region inventory equipment
+
+        public EquipmentUpgradeConfigVariable upgradeByRarityInfo;
+
+        #endregion
+
         public BaseItem goldItem;
         public BaseItem gemItem;
         public BaseItem energyItem;
