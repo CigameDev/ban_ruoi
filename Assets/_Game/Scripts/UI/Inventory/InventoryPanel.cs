@@ -567,6 +567,23 @@ namespace SpaceShip.UI
             var level = levelUpgrade?.levelCharacter ?? 1;
             txtLevelCharacter.text = $"{level}";*/
         }
+
+        private bool _isPause = false;
+        protected override void Update()
+        {
+            if(_isPause) return;
+            base.Update();
+        }
+
+        public void PauseListView()
+        {
+            _isPause = true;
+        }
+
+        public void ResumeListView()
+        {
+            _isPause = false;
+        }
     }
 
 

@@ -7,7 +7,9 @@ using ScriptableObjectArchitecture;
 using Sirenix.OdinInspector;
 using SpaceShip.Core;
 using SpaceShip.Equipment;
+#if UNITY_EDITOR
 using UnityEditor;
+#endif
 using UnityEngine;
 
 namespace SpaceShip.BG_Database
@@ -113,8 +115,8 @@ namespace SpaceShip.BG_Database
             EditorUtility.SetDirty(upgradeCostVariable);
             AssetDatabase.SaveAssetIfDirty(upgradeCostVariable);
         }
-#endif
-
+        
+        
 
         [BoxGroup("Equipment List")] public string folderIconEquipment;
         [BoxGroup("Equipment List")] public bool autoCreate = false;
@@ -234,5 +236,7 @@ namespace SpaceShip.BG_Database
             AssetDatabase.SaveAssets();
             Debug.Log("<color=green>Load Equipment Database Done</color>");
         }
+#endif
+
     }
 }
