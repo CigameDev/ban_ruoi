@@ -14,6 +14,7 @@ namespace SpaceShip.UI
 	public class PackItem : MonoBehaviour
 	{
         [SerializeField]protected TextMeshProUGUI packName;
+        [SerializeField] protected TextMeshProUGUI amountReward;
         [SerializeField]protected bool isMultiRequirement;
         [SerializeField] protected RewardClaimer rewardClaimer_1,rewardClaimer_2;
         public IRequirement requirement;
@@ -35,8 +36,11 @@ namespace SpaceShip.UI
             packName.text = pack.packName;
             this.pack = pack;
             this.reward = pack.rewards;
+            if(reward is ItemInventoryReward _reward)
+            {
+                amountReward.text = _reward.GetText();
+            }    
             requirement = this.pack.requirement;
-
             SetRewardClaimer();
         }    
 
