@@ -18,7 +18,7 @@ namespace SpaceShip.UI
         public EquipmentRecipeConfigVariable equipmentRecipeConfigVariable;
         public Dictionary<int, int> blueprints;
         public GameEvent eventDataReady;
-        private StringBuilder _stringBuilder;
+        private static StringBuilder _stringBuilder;
         
         
         public RecipeMerge GetRecipeMerge(SlotInventory slotInventory)
@@ -86,11 +86,13 @@ namespace SpaceShip.UI
 
             var keyItemRarity = BuildKeySameType(d);
             itemAndRarity.TryAdd(keyItemRarity, 0);
+            d.MergeKeyType = keyItemRarity;
 
             itemAndRarity[keyItemRarity] += quantity;
 
             var keySlotRarity = BuildKeySameSlot(d);
             slotAndRarity.TryAdd(keySlotRarity, 0);
+            d.MergeKeySlot = keySlotRarity;
 
             slotAndRarity[keySlotRarity] += quantity;
         }
@@ -100,9 +102,10 @@ namespace SpaceShip.UI
             var key = BuildKeySameSlotBlueprint(b);
             blueprints.TryAdd(key, 0);
             blueprints[key] += quantity;
+            b.MergeKeySlot = key;
         }
 
-        private int BuildKeySameType(SlotInventory slotInventory, ItemRarity rarity = null)
+        public static int BuildKeySameType(SlotInventory slotInventory, ItemRarity rarity = null)
         {
             _stringBuilder.Clear();
             _stringBuilder.Append(slotInventory.GetItem().ID);
@@ -112,7 +115,7 @@ namespace SpaceShip.UI
                    (rarity?.ID ?? (slotInventory.dataExtend as ItemInstance).ItemRarity.ID)).GetHashCode();*/
         }
 
-        private int BuildKeySameSlot(SlotInventory slotInventory, ItemRarity rarity = null)
+        public static int BuildKeySameSlot(SlotInventory slotInventory, ItemRarity rarity = null)
         {
             _stringBuilder.Clear();
             _stringBuilder.Append(slotInventory.GetItem<CharacterEquipmentItem>().characterEquipmentSlot.ID);
@@ -149,8 +152,10 @@ namespace SpaceShip.UI
             if (recipe == null) return false;
             _dictCheckType = new Dictionary<int, int>();
             _dictCheckSlot = new Dictionary<int, int>();
-            _dictCheckType.Add(BuildKeySameType(slotCheck), 1);
-            _dictCheckSlot.Add(BuildKeySameSlot(slotCheck), 1);
+            // _dictCheckType.Add(BuildKeySameType(slotCheck), 1);
+            // _dictCheckSlot.Add(BuildKeySameSlot(slotCheck), 1);
+            _dictCheckType.Add(slotCheck.MergeKeyType,1);
+            _dictCheckSlot.Add(slotCheck.MergeKeySlot,1);
             foreach (var matReq in recipe.mergeRequirements)
             {
                 if (matReq.requireSameType)
