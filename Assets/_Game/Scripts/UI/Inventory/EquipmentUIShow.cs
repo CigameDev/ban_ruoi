@@ -57,6 +57,15 @@ namespace SpaceShip.UI
                 }
             }
 
+            if (level > _textLevel.Count)
+            {
+                int count = _textLevel.Count;
+                for (int i = count + 1; i <= level; i++)
+                {
+                    _textLevel.Add(string.Format("Lv.{0}", i));
+                }
+            }
+
             return _textLevel[level - 1];
         }
 

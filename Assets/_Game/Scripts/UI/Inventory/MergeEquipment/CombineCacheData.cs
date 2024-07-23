@@ -4,7 +4,6 @@ using System.Linq;
 using System.Text;
 using ScriptableObjectArchitecture;
 using Sirenix.OdinInspector;
-using Sirenix.Utilities.Editor;
 using SpaceShip.Core;
 using SpaceShip.Equipment;
 using UnityEngine;
