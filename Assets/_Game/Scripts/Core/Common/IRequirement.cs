@@ -318,6 +318,8 @@ namespace SpaceShip.Core
         {
             // return GlobalVariables.Instance.iconAds;
             return null;
+
+           
         }
 
         public override string GetTextCostRequirement()
