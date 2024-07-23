@@ -265,6 +265,11 @@ namespace SpaceShip.Core
             this.modifyReward = modifyRewardCtrl;
         }
 
+        public IModifyReward GetModifyCtrl()
+        {
+            return modifyReward;
+        }
+
         public void SetLocation(string location)
         {
             LocationCode = location;
@@ -456,6 +461,11 @@ namespace SpaceShip.Core
             this.modifyReward = modifyRewardCtrl;
         }
 
+        public IModifyReward GetModifyCtrl()
+        {
+            return modifyReward;
+        }
+
         private string locationCode;
 
         public void SetLocation(string location)
@@ -588,9 +598,10 @@ namespace SpaceShip.Core
     {
     }
 
-    public interface IRewardCanModify
+    public interface IRewardCanModify : IReward
     {
         public void SetModifyCtrl(IModifyReward modifyRewardCtrl);
+        public IModifyReward GetModifyCtrl();
     }
 
     public interface IModifyReward

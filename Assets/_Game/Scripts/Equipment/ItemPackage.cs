@@ -169,7 +169,6 @@ namespace SpaceShip.Equipment
     [System.Serializable]
     public class ItemMinMaxExtractConfig : ItemExtractConfig
     {
-        public BaseItem item;
         public int min;
         public int max;
 
@@ -177,7 +176,7 @@ namespace SpaceShip.Equipment
         {
             var result = new ItemTreasureInfo()
             {
-                item = item
+                item = value
             };
             result.quantity = Random.Range(min, max);
             return result;
@@ -277,9 +276,10 @@ namespace SpaceShip.Equipment
             for (int i = 0; i < time; i++)
             {
                 Debug.Log($"Extract Time {time}");
-                for (int j = 0; j < items.Length; j++)
+                var tryExtract = Extract();
+                for (int j = 0; j < tryExtract.Length; j++)
                 {
-                    Debug.Log($"{JsonUtility.ToJson(items[j].ExtractData())}");
+                    Debug.Log($"{JsonUtility.ToJson(tryExtract[j])}");
                 }
             }
         }
