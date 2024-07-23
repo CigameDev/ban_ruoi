@@ -44,6 +44,7 @@ public class LosePanel : UIElement
     private List<VisualItem> visualItems = new List<VisualItem>();
     private List<GameObject> equipmentItems = new List<GameObject>();
     private LevelRewardConfigVariable levelRewardConfigVariable;
+    private int expCur;
     [SerializeReference]
     private List<IReward> reward = new();
     [SerializeField] GameObject visualItemPrefab;
@@ -60,6 +61,7 @@ public class LosePanel : UIElement
         equipmentMaterials = GameDatabase.Instance.equipmentMaterials;
         inventory = GameDatabase.instance.playerDataVariable.Value.inventory;
         levelRewardConfigVariable = GameDatabase.instance.levelRewardConfigVariable;
+        expCur = inventory.GetQuantity(expItem);
     }
     private void OnEnable()
     {
@@ -73,8 +75,15 @@ public class LosePanel : UIElement
         });
         playerDataVariable.ClearSaveGame();
         SetWavetext();
+
         SetChapterText();
+
         PlayAnimAppear();
+        SetReward();
+        ClaimReward();
+        ShowReward();
+
+        GameDatabase.Instance.playerDataVariable.Raise();
         UIManager.Instance.SetPlayerControll(false);
 
         if (Manager.Instance.saveData.canRevive == false)
@@ -85,11 +94,7 @@ public class LosePanel : UIElement
     private void Start()
     {
         continueButton.onClick.AddListener(ClickContinueButton);
-        SetReward();
-        ClaimReward();
-        ShowReward();
-
-        GameDatabase.Instance.playerDataVariable.Raise();
+      
     }
     private void OnDestroy()
     {
@@ -101,41 +106,27 @@ public class LosePanel : UIElement
         Time.timeScale = 1f;
         SceneManager.LoadScene(GameConst.HOMESCENE);
     }
-    private void SetLevelText()
+    private IEnumerator AnimateExp()
     {
-        int expCur = inventory.GetQuantity(expItem);
         levelContainer.SetActive(true);
         int levelCur = DataManager.Instance.currency.playerLevel;
-
         levelText.text = $"{levelCur}";
-        int expNextLevel = levelRewardConfigVariable.Value.levelRewardSlots[levelCur].expTotal;
-        int expPrevLevel = levelCur > 0? levelRewardConfigVariable.Value.levelRewardSlots[levelCur -1].expTotal : 0;
-        fillImageLevel.fillAmount = (expCur - expPrevLevel) * 1f / (expNextLevel - expPrevLevel);
+        int expPrevLevel = levelCur > 0 ? levelRewardConfigVariable.Value.levelRewardSlots[levelCur - 1].expTotal : 0;
+        fillImageLevel.fillAmount = (expCur - expPrevLevel) * 1f / levelRewardConfigVariable.Value.levelRewardSlots[levelCur].exp;
         int rewardExp = GetExpRewardLose();
-        expCur += rewardExp;
+        int exptotal = expCur + rewardExp;
 
-        if (expCur < expNextLevel)
+        while (exptotal >= levelRewardConfigVariable.Value.levelRewardSlots[levelCur].expTotal)
         {
-            fillImageLevel.DOFillAmount((expCur - expPrevLevel) * 1f / (expNextLevel - expPrevLevel), 2f).SetEase(Ease.Linear).OnComplete(() =>
-            {
-                StartCoroutine(IEShowReward());
-            });
-        }
-        else
-        {
+            yield return fillImageLevel.DOFillAmount(1f, 1f).SetEase(Ease.Linear).WaitForCompletion();
+            expCur = levelRewardConfigVariable.Value.levelRewardSlots[levelCur].expTotal;
+            expPrevLevel = levelRewardConfigVariable.Value.levelRewardSlots[levelCur].expTotal;
+            fillImageLevel.fillAmount = 0f;
             levelCur++;
-            expPrevLevel = expNextLevel;
-            expNextLevel = levelRewardConfigVariable.Value.levelRewardSlots[levelCur].expTotal;
-            fillImageLevel.DOFillAmount(1f, 1f).SetEase(Ease.Linear).OnComplete(() =>
-            {
-                levelText.text = $"{levelCur}";
-                fillImageLevel.fillAmount = 0f;
-                fillImageLevel.DOFillAmount((expCur - expPrevLevel) * 1.0f / (expNextLevel - expPrevLevel), 1f).SetEase(Ease.Linear).OnComplete(() =>
-                {
-                    StartCoroutine(IEShowReward());
-                });
-            });
+            levelText.text = $"{levelCur}";
         }
+        yield return fillImageLevel.DOFillAmount((exptotal - expPrevLevel) * 1f / levelRewardConfigVariable.Value.levelRewardSlots[levelCur].exp, 1f).SetEase(Ease.Linear).WaitForCompletion();
+        StartCoroutine(IEShowReward());
     }
     public int GetGoldRewardLose()
     {
@@ -199,7 +190,7 @@ public class LosePanel : UIElement
     private void Appear_Complete(TrackEntry trackEntry)
     {
         PlayAnimIdle();
-        SetLevelText();
+        StartCoroutine(AnimateExp());
     }
     private void SetReward()
     {

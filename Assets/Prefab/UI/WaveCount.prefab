@@ -358,7 +358,6 @@ GameObject:
   - component: {fileID: 8571412332681303063}
   - component: {fileID: 8571412332681303057}
   - component: {fileID: 8571412332681303062}
-  - component: {fileID: 5785696179913481948}
   - component: {fileID: 749354264830385006}
   m_Layer: 5
   m_Name: WaveCount
@@ -413,7 +412,7 @@ MonoBehaviour:
   onCompleteShow:
     m_PersistentCalls:
       m_Calls: []
-  localTweenShow: {fileID: 5785696179913481948}
+  localTweenShow: {fileID: 749354264830385006}
   localTweenHide: {fileID: 1933238239505902331}
   isSoundPopupFx: 0
   RegisterOnBack: 0
@@ -431,38 +430,6 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
---- !u!114 &5785696179913481948
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8571412332681303060}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0fdc95d9dfe9cf54398eecb6868b0335, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _updateMode: 0
-  _id: 
-  _foldoutControl: 1
-  _foldoutEvents: 0
-  _duration: 1
-  timeMode: 1
-  wrapMode: 0
-  arrivedAction: 3
-  sampleOnAwake: 0
-  runOnEnable: 0
-  _onForwardArrived:
-    m_PersistentCalls:
-      m_Calls: []
-  _onBackArrived:
-    m_PersistentCalls:
-      m_Calls: []
-  _animations: []
-  references:
-    version: 2
-    RefIds: []
 --- !u!114 &749354264830385006
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -494,8 +461,6 @@ MonoBehaviour:
   _animations:
   - rid: 5516518367826280657
   - rid: 5516518367826280658
-  - rid: 5516518367826280659
-  - rid: 5516518390353625088
   references:
     version: 2
     RefIds:
@@ -508,8 +473,8 @@ MonoBehaviour:
         _holdBeforeStart: 1
         _holdAfterEnd: 1
         _interpolator:
-          type: 0
-          strength: 0
+          type: 5
+          strength: 0.5
           customCurve:
             serializedVersion: 2
             m_Curve: []
@@ -528,11 +493,11 @@ MonoBehaviour:
       data:
         enabled: 1
         _minNormalizedTime: 0
-        _maxNormalizedTime: 0.6666666
+        _maxNormalizedTime: 1
         _holdBeforeStart: 1
         _holdAfterEnd: 0
         _interpolator:
-          type: 1
+          type: 5
           strength: 0.5
           customCurve:
             serializedVersion: 2
@@ -544,62 +509,6 @@ MonoBehaviour:
         _comment: 
         runtimeFrom: 0
         from: {x: 0, y: 0, z: 1}
-        to: {x: 1, y: 1, z: 1}
-        relative: 0
-        target: {fileID: 8571412332681303063}
-        toggle:
-          x: 1
-          y: 1
-          z: 0
-    - rid: 5516518367826280659
-      type: {class: TweenTransformScale, ns: UnityExtensions.Tween, asm: Assembly-CSharp}
-      data:
-        enabled: 1
-        _minNormalizedTime: 0.6666666
-        _maxNormalizedTime: 1
-        _holdBeforeStart: 0
-        _holdAfterEnd: 0
-        _interpolator:
-          type: 2
-          strength: 0.5
-          customCurve:
-            serializedVersion: 2
-            m_Curve: []
-            m_PreInfinity: 2
-            m_PostInfinity: 2
-            m_RotationOrder: 4
-        _foldout: 1
-        _comment: 
-        runtimeFrom: 0
-        from: {x: 1, y: 1, z: 1}
-        to: {x: 1.05, y: 1.05, z: 1}
-        relative: 0
-        target: {fileID: 8571412332681303063}
-        toggle:
-          x: 1
-          y: 1
-          z: 0
-    - rid: 5516518390353625088
-      type: {class: TweenTransformScale, ns: UnityExtensions.Tween, asm: Assembly-CSharp}
-      data:
-        enabled: 1
-        _minNormalizedTime: 0
-        _maxNormalizedTime: 1
-        _holdBeforeStart: 0
-        _holdAfterEnd: 1
-        _interpolator:
-          type: 4
-          strength: 0.5
-          customCurve:
-            serializedVersion: 2
-            m_Curve: []
-            m_PreInfinity: 2
-            m_PostInfinity: 2
-            m_RotationOrder: 4
-        _foldout: 1
-        _comment: 
-        runtimeFrom: 0
-        from: {x: 1.05, y: 1.05, z: 1}
         to: {x: 1, y: 1, z: 1}
         relative: 0
         target: {fileID: 8571412332681303063}

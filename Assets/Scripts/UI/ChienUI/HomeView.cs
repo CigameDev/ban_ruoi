@@ -65,6 +65,7 @@ public class HomeView : MonoBehaviour
     private int mapUnlocked;//map da unlock
     private int allMap;
 
+    private CanvasGroup canvasGroup;
     private DataCurrency currency;
     private DataSaveMap dataSaveMap;
     private Maps _maps;
@@ -83,7 +84,7 @@ public class HomeView : MonoBehaviour
     private void Awake()
     {
         Instance = this;
-
+        canvasGroup = GetComponent<CanvasGroup>();
         currency = DataManager.Instance.currency;
         dataSaveMap = DataManager.Instance.map;
         levelRewardConfigVariable = GameDatabase.Instance.levelRewardConfigVariable;
@@ -121,27 +122,30 @@ public class HomeView : MonoBehaviour
     {
         MMEventManager.TriggerEvent(new LoadNewSceneEvent());
         curScreenChangeButton = battleScreenChange;
-        battlePassBtn.onClick.AddListener(ClickBattlePassBtn);
-        packCardBtn.onClick.AddListener(ClickPackCardBtn);
-        growthPackBtn.onClick.AddListener(ClickGrowthCardBtn);
-        dailyPackBtn.onClick.AddListener(ClickDailyCardBtn);
-        missionPackBtn.onClick.AddListener(ClickMissionCardBtn);
-        dailyRewardBtn.onClick.AddListener(ClickDailyRewardBtn);
-        bagBtn.onClick.AddListener(ClickBagBtn);
-        eventBtn.onClick.AddListener(ClickEventBtn);
-        showMapBtn.onClick.AddListener(ClickShowMapBtn);
-        chapterRewardBtn.onClick.AddListener(ClickChapterRewardBtn);
-        idleRewardBtn.onClick.AddListener(ClickIdleRewardBtn);
-        playBtn.onClick.AddListener(ClickPlayButton);
+
+        //battlePassBtn.onClick.AddListener(ClickBattlePassBtn);
+        //packCardBtn.onClick.AddListener(ClickPackCardBtn);
+        //growthPackBtn.onClick.AddListener(ClickGrowthCardBtn);
+        //dailyPackBtn.onClick.AddListener(ClickDailyCardBtn);
+        //missionPackBtn.onClick.AddListener(ClickMissionCardBtn);
+        //dailyRewardBtn.onClick.AddListener(ClickDailyRewardBtn);
+        //bagBtn.onClick.AddListener(ClickBagBtn);
+        //eventBtn.onClick.AddListener(ClickEventBtn);
+        //showMapBtn.onClick.AddListener(ClickShowMapBtn);
+        //chapterRewardBtn.onClick.AddListener(ClickChapterRewardBtn);
+        //idleRewardBtn.onClick.AddListener(ClickIdleRewardBtn);
+        //playBtn.onClick.AddListener(ClickPlayButton);
+        AddAllListener();
+        
 
         shopBtn.onClick.AddListener(ClickShopBtn);
         inventoryBtn.onClick.AddListener(ClickInventoryBtn);
         battleBtn.onClick.AddListener(ClickBattleBtn);
         specialModeBtn.onClick.AddListener(ClickSpecialModeBtn);
         talentTreeBtn.onClick.AddListener(ClickTalentTreeBtn);
-
         settingBtn.onClick.AddListener(OnClickSetting);
         energyButton.onClick.AddListener(OnClickEnergyBtn);
+
         _maps = MapManager.Instance.GetMaps();
 
         ChangeSkeletonData(listSkeDataMap.GetSkeDataIndex(this.mapSelected - 1));
@@ -195,14 +199,18 @@ public class HomeView : MonoBehaviour
     {
         //ShowComingSoon();
         //return;
+        SetCanvasGroupVisibility(false);
 
         if (curScreenChangeButton == talentTreeScreenChange) return;
         curScreenChangeButton.ZoomOutIcon();
         curScreenChangeButton.ShowLeft(false);
         curScreenChangeButton.ShowRight(false);
+        curScreenChangeButton.ShowText(false);
+
         talentTreeScreenChange.ZoomInIcon();
         talentTreeScreenChange.ShowLeft(true);
         talentTreeScreenChange.ShowRight(false);
+        talentTreeScreenChange.ShowText(true);
 
         curScreenChangeButton = talentTreeScreenChange;
 
@@ -215,13 +223,18 @@ public class HomeView : MonoBehaviour
         ShowComingSoon();
         return;
 
+        SetCanvasGroupVisibility(false);
+
         if (curScreenChangeButton == specialModeScreenChange) return;
         curScreenChangeButton.ZoomOutIcon();
         curScreenChangeButton.ShowLeft(false);
         curScreenChangeButton.ShowRight(false);
+        curScreenChangeButton.ShowText(false);
+
         specialModeScreenChange.ZoomInIcon();
         specialModeScreenChange.ShowLeft(true);
         specialModeScreenChange.ShowRight(true);
+        specialModeScreenChange.ShowText(true);
 
         curScreenChangeButton = specialModeScreenChange;
 
@@ -231,14 +244,19 @@ public class HomeView : MonoBehaviour
 
     private void ClickBattleBtn()
     {
+        SetCanvasGroupVisibility(true);
+
         if (curScreenChangeButton == battleScreenChange) return;
 
         curScreenChangeButton.ZoomOutIcon();
         curScreenChangeButton.ShowLeft(false);
         curScreenChangeButton.ShowRight(false);
+        curScreenChangeButton.ShowText(false);
+
         battleScreenChange.ZoomInIcon();
         battleScreenChange.ShowLeft(true);
         battleScreenChange.ShowRight(true);
+        battleScreenChange.ShowText(true);
 
         curScreenChangeButton = battleScreenChange;
 
@@ -251,19 +269,23 @@ public class HomeView : MonoBehaviour
         // ShowComingSoon();
         // return;
 
+        SetCanvasGroupVisibility(false);
+
         if (curScreenChangeButton == inventoryScreenChange) return;
 
         curScreenChangeButton.ZoomOutIcon();
         curScreenChangeButton.ShowLeft(false);
         curScreenChangeButton.ShowRight(false);
+        curScreenChangeButton.ShowText(false);
+
         inventoryScreenChange.ZoomInIcon();
         inventoryScreenChange.ShowLeft(true);
         inventoryScreenChange.ShowRight(true);
+        inventoryScreenChange.ShowText(true);
 
         curScreenChangeButton = inventoryScreenChange;
 
 
-        //HomeCanVas.Instance.SelectPopupBase(HomeCanVas.Instance.InventoryPanel);
         HomeCanVas.Instance.SelectPopupBase(HomeCanVas.Instance.inventorySlide);
 
     }
@@ -273,14 +295,19 @@ public class HomeView : MonoBehaviour
         //ShowComingSoon();
         //return;
 
+        SetCanvasGroupVisibility(false);
+
         if (curScreenChangeButton == shopScreenChange) return;
 
         curScreenChangeButton.ZoomOutIcon();
         curScreenChangeButton.ShowLeft(false);
         curScreenChangeButton.ShowRight(false);
+        curScreenChangeButton.ShowText(false);
+
         shopScreenChange.ZoomInIcon();
         shopScreenChange.ShowLeft(false);
         shopScreenChange.ShowRight(true);
+        shopScreenChange.ShowText(true);
 
         curScreenChangeButton = shopScreenChange;
 
@@ -424,7 +451,24 @@ public class HomeView : MonoBehaviour
         //SceneManager.LoadScene(GameConst.GAMEPLAY);
         StartCoroutine(LoadAsyncGamePlay());
     }
-    private void OnDestroy()
+
+    private void AddAllListener()
+    {
+        battlePassBtn.onClick.AddListener(ClickBattlePassBtn);
+        packCardBtn.onClick.AddListener(ClickPackCardBtn);
+        growthPackBtn.onClick.AddListener(ClickGrowthCardBtn);
+        dailyPackBtn.onClick.AddListener(ClickDailyCardBtn);
+        missionPackBtn.onClick.AddListener(ClickMissionCardBtn);
+        dailyRewardBtn.onClick.AddListener(ClickDailyRewardBtn);
+        bagBtn.onClick.AddListener(ClickBagBtn);
+        eventBtn.onClick.AddListener(ClickEventBtn);
+        showMapBtn.onClick.AddListener(ClickShowMapBtn);
+        chapterRewardBtn.onClick.AddListener(ClickChapterRewardBtn);
+        idleRewardBtn.onClick.AddListener(ClickIdleRewardBtn);
+        playBtn.onClick.AddListener(ClickPlayButton);
+    }    
+
+    private void RemoveAllListener()
     {
         battlePassBtn.onClick.RemoveListener(ClickBattlePassBtn);
         packCardBtn.onClick.RemoveListener(ClickPackCardBtn);
@@ -439,14 +483,30 @@ public class HomeView : MonoBehaviour
         idleRewardBtn.onClick.RemoveListener(ClickIdleRewardBtn);
         playBtn.onClick.RemoveListener(ClickPlayButton);
 
-        shopBtn.onClick.RemoveListener(ClickShopBtn);
-        inventoryBtn.onClick.RemoveListener(ClickInventoryBtn);
-        battleBtn.onClick.RemoveListener(ClickBattleBtn);
-        specialModeBtn.onClick.RemoveListener(ClickSpecialModeBtn);
-        talentTreeBtn.onClick.RemoveListener(ClickTalentTreeBtn);
+    }    
+    private void OnDestroy()
+    {
+        //battlePassBtn.onClick.RemoveListener(ClickBattlePassBtn);
+        //packCardBtn.onClick.RemoveListener(ClickPackCardBtn);
+        //growthPackBtn.onClick.RemoveListener(ClickGrowthCardBtn);
+        //dailyPackBtn.onClick.RemoveListener(ClickDailyCardBtn);
+        //missionPackBtn.onClick.RemoveListener(ClickMissionCardBtn);
+        //dailyRewardBtn.onClick.RemoveListener(ClickDailyRewardBtn);
+        //bagBtn.onClick.RemoveListener(ClickBagBtn);
+        //eventBtn.onClick.RemoveListener(ClickEventBtn);
+        //showMapBtn.onClick.RemoveListener(ClickShowMapBtn);
+        //chapterRewardBtn.onClick.RemoveListener(ClickChapterRewardBtn);
+        //idleRewardBtn.onClick.RemoveListener(ClickIdleRewardBtn);
+        //playBtn.onClick.RemoveListener(ClickPlayButton);
 
-        settingBtn.onClick.RemoveListener(OnClickSetting);
+        //shopBtn.onClick.RemoveListener(ClickShopBtn);
+        //inventoryBtn.onClick.RemoveListener(ClickInventoryBtn);
+        //battleBtn.onClick.RemoveListener(ClickBattleBtn);
+        //specialModeBtn.onClick.RemoveListener(ClickSpecialModeBtn);
+        //talentTreeBtn.onClick.RemoveListener(ClickTalentTreeBtn);
+        //energyButton.onClick.RemoveListener(OnClickEnergyBtn);
 
+        RemoveAllListener();
     }
 
     #region EnergyGroup
@@ -673,5 +733,22 @@ public class HomeView : MonoBehaviour
             //Hide noti
             notiChapterReward.SetActive(false);
         }
+    }
+
+    private void SetCanvasGroupVisibility(bool isVisible)
+    {
+        canvasGroup.alpha = isVisible ? 1f : 0f;
+        canvasGroup.blocksRaycasts = isVisible;
+        canvasGroup.interactable = isVisible;
+
+        if(isVisible)
+        {
+            AddAllListener();
+        }    
+        else
+        {
+            RemoveAllListener();
+        }    
+
     }
 }

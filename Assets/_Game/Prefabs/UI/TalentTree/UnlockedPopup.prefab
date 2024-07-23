@@ -454,7 +454,7 @@ MonoBehaviour:
   _id: 
   _foldoutControl: 1
   _foldoutEvents: 1
-  _duration: 0.15
+  _duration: 0.25
   timeMode: 1
   wrapMode: 0
   arrivedAction: 3
@@ -492,8 +492,8 @@ MonoBehaviour:
         _holdBeforeStart: 1
         _holdAfterEnd: 1
         _interpolator:
-          type: 0
-          strength: 0
+          type: 2
+          strength: 0.5
           customCurve:
             serializedVersion: 2
             m_Curve: []
@@ -857,7 +857,7 @@ MonoBehaviour:
   _id: 
   _foldoutControl: 1
   _foldoutEvents: 0
-  _duration: 0.15
+  _duration: 0.25
   timeMode: 1
   wrapMode: 0
   arrivedAction: 3
@@ -883,8 +883,8 @@ MonoBehaviour:
         _holdBeforeStart: 1
         _holdAfterEnd: 1
         _interpolator:
-          type: 0
-          strength: 0
+          type: 5
+          strength: 0.5
           customCurve:
             serializedVersion: 2
             m_Curve: []
@@ -1416,7 +1416,6 @@ GameObject:
   m_Component:
   - component: {fileID: 3315249313916083030}
   - component: {fileID: 6879875415258492658}
-  - component: {fileID: 6225532194568878693}
   m_Layer: 5
   m_Name: CostImage
   m_TagString: Untagged
@@ -1454,36 +1453,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8366075700994911618}
   m_CullTransparentMesh: 1
---- !u!114 &6225532194568878693
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8366075700994911618}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: c06941b5d8345644c9b54c513740cf6d, type: 3}
-  m_Type: 0
-  m_PreserveAspect: 1
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &8871981504347304011
 GameObject:
   m_ObjectHideFlags: 0
