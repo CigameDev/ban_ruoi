@@ -317,6 +317,10 @@ namespace SpaceShip.Core
         public override Sprite GetIconRequirement()
         {
             // return GlobalVariables.Instance.iconAds;
+            if(controlRequirementDisplay != null)
+            {
+                return controlRequirementDisplay.GetIcon(this);
+            }    
             return null;
 
            
@@ -442,10 +446,7 @@ namespace SpaceShip.Core
                 //}
 
                 //Chien hm
-                if(activeRequirement == null)
-                {
-                    activeRequirement = requirements.FirstOrDefault(x=>x.IsMeetRequirement(null));
-                }
+                activeRequirement = requirements.FirstOrDefault(x => x.IsMeetRequirement(null));
                 if(activeRequirement == null && requirements.Any())
                 {
                     activeRequirement = requirements.Last();
@@ -698,7 +699,7 @@ namespace SpaceShip.Core
         [SerializeReference]
         public IAvailableControl availableControl;
 
-        private int CurrentTime
+        public int CurrentTime
         {
             get
             {
@@ -713,7 +714,7 @@ namespace SpaceShip.Core
 
                 return currentTime;
             }
-            set { currentTime = value; }
+            private set { currentTime = value; }
         }
 
         //public void OnProductInit(ProductInfo product)

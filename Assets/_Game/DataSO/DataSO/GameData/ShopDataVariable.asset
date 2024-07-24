@@ -62,7 +62,37 @@ MonoBehaviour:
     - id: 5
       title: GEM SHOP
       type: 4
-      packs: []
+      packs:
+      - packName: Some Gem
+        rewards:
+          rid: 5483703740800434649
+        requirement:
+          rid: -2
+      - packName: Pile Of Gem
+        rewards:
+          rid: 5483703740800434650
+        requirement:
+          rid: -2
+      - packName: Heap Of Gem
+        rewards:
+          rid: 5483703740800434651
+        requirement:
+          rid: -2
+      - packName: Bag Of Gem
+        rewards:
+          rid: 5483703740800434652
+        requirement:
+          rid: -2
+      - packName: Bucket Of Gem
+        rewards:
+          rid: 5483703740800434653
+        requirement:
+          rid: -2
+      - packName: Chest Of Gem
+        rewards:
+          rid: 5483703740800434654
+        requirement:
+          rid: -2
   _readOnly: 0
   _raiseWarning: 1
   _isClamped: 0
@@ -170,7 +200,7 @@ MonoBehaviour:
     - rid: 5483703375796109411
       type: {class: LocalItemAvailableControl, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
-        timePeriod: 86400
+        timePeriod: 60
         idSave: LocalItemAvailableControl_SupplyBox_Normal
     - rid: 5483703375796109412
       type: {class: LocalItemAvailableControl, ns: SpaceShip.Core, asm: Assembly-CSharp}
@@ -232,7 +262,7 @@ MonoBehaviour:
       data:
         isNotify: 0
         controlRequirementDisplay:
-          rid: -2
+          rid: 5483703746247000214
         availableControl:
           rid: 5483703718405997254
         numberRequirement: 1
@@ -261,6 +291,70 @@ MonoBehaviour:
         idSave: NumberTimeAvaiable_AdsGoldShop
         availableControl:
           rid: -2
+    - rid: 5483703740800434649
+      type: {class: ItemInventoryReward, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        advancedOptions: 0
+        item: {fileID: 11400000, guid: a25e1b1d473007144a2b2f1b04f03a17, type: 2}
+        amount: 100
+        extendData:
+          rid: -2
+        modifyReward:
+          rid: -2
+    - rid: 5483703740800434650
+      type: {class: ItemInventoryReward, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        advancedOptions: 0
+        item: {fileID: 11400000, guid: a25e1b1d473007144a2b2f1b04f03a17, type: 2}
+        amount: 625
+        extendData:
+          rid: -2
+        modifyReward:
+          rid: -2
+    - rid: 5483703740800434651
+      type: {class: ItemInventoryReward, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        advancedOptions: 0
+        item: {fileID: 11400000, guid: a25e1b1d473007144a2b2f1b04f03a17, type: 2}
+        amount: 1500
+        extendData:
+          rid: -2
+        modifyReward:
+          rid: -2
+    - rid: 5483703740800434652
+      type: {class: ItemInventoryReward, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        advancedOptions: 0
+        item: {fileID: 11400000, guid: a25e1b1d473007144a2b2f1b04f03a17, type: 2}
+        amount: 3200
+        extendData:
+          rid: -2
+        modifyReward:
+          rid: -2
+    - rid: 5483703740800434653
+      type: {class: ItemInventoryReward, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        advancedOptions: 0
+        item: {fileID: 11400000, guid: a25e1b1d473007144a2b2f1b04f03a17, type: 2}
+        amount: 8500
+        extendData:
+          rid: -2
+        modifyReward:
+          rid: -2
+    - rid: 5483703740800434654
+      type: {class: ItemInventoryReward, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        advancedOptions: 0
+        item: {fileID: 11400000, guid: a25e1b1d473007144a2b2f1b04f03a17, type: 2}
+        amount: 18000
+        extendData:
+          rid: -2
+        modifyReward:
+          rid: -2
+    - rid: 5483703746247000214
+      type: {class: GoldShopControlRequirementDisplay, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        item: {fileID: 11400000, guid: a521d4f44ec8a5c4fb1e64e8fd5360f7, type: 2}
     - rid: 5516518729898000844
       type: {class: RequirementOptions, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:

@@ -19,7 +19,7 @@ namespace SpaceShip.UI
         }
         public override void PerformRewardAction()
         {
-            
+
             SlotInventory slot = new SlotInventory();
             if (rewardsExtract != null && rewardsExtract.Count > 0)
             {
@@ -34,14 +34,14 @@ namespace SpaceShip.UI
                 };
                 slot = slotInventory;
             }
-            if(isEpicBox)
+            if (isEpicBox)
             {
                 HomeView.Instance.ShowSupplyBoxPanel(true, slot);
             }
             else
             {
                 HomeView.Instance.ShowSupplyBoxPanel(false, slot);
-            }    
+            }
         }
 
         public override void ShowVisualRequirement()
@@ -52,7 +52,7 @@ namespace SpaceShip.UI
 
             if (rq is RewardAdsRequirement reward)
             {
-                if(supplyBox == null)
+                if (supplyBox == null)
                 {
                     supplyBox = GetComponentInParent<SupplyBox>();
                 }
@@ -66,12 +66,13 @@ namespace SpaceShip.UI
                     supplyBox?.ShowAdsIcon(false);
                     supplyBox.cooldown = reward.GetTimeRemainAvailable();
                 }
+                actionText?.gameObject.SetActive(false);
             }
         }
         protected override void SetTextIcon()
         {
             IRequirement rq = GetActiveRequirement(requirement);
-            if(rq is ItemInventoryRequirement item)
+            if (rq is ItemInventoryRequirement item)
             {
                 if (item.item.ID == gem.ID)
                 {
@@ -82,7 +83,7 @@ namespace SpaceShip.UI
                     int itemValue = GameDatabase.Instance.playerDataVariable.Value.Inventory.GetQuantity(item.item);
                     itemText.text = $"{itemValue}/{item.amount}";
                 }
-            }    
+            }
         }
     }
 }
