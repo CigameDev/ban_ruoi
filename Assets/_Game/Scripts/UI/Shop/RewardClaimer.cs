@@ -27,8 +27,14 @@ namespace SpaceShip.UI
             btnRequire.onClick.AddListener(OnClickButtonRequire);
         }
 
-        private void OnClickButtonRequire()
+        protected void OnClickButtonRequire()
         {
+            Debug.Log("Click Requirement");
+            if(requirement == null)
+            {
+                Debug.Log("Requirement Null ");
+                return;
+            }    
             if (requirement.IsMeetRequirement(null))
             {
                 ClaimReward();
@@ -45,7 +51,6 @@ namespace SpaceShip.UI
                 rewardsExtract = packageReward.ExtractRewards();
             }
             requirement.FillRequirement(null, VisualAfterPurchase, null);
-            //PerformRewardAction();//test khong mat curency
         }
 
         public void SetRequirement(IRequirement rq)
@@ -78,7 +83,6 @@ namespace SpaceShip.UI
             PerformRewardAction();
         }
 
-
         protected virtual void SetIconIem()
         {
             if (iconItem != null)
@@ -106,28 +110,26 @@ namespace SpaceShip.UI
             }
         }
 
-        protected void VisualByRequirement()
+        protected virtual void VisualByRequirement()
         {
-            
-
             IRequirement rq = GetActiveRequirement(this.requirement);
             if(rq is FreeRequirement)
             {
-                iconItem.gameObject.SetActive(false);
-                itemText.gameObject.SetActive(false);
-                actionText.gameObject.SetActive(true);
+                iconItem?.gameObject.SetActive(false);
+                itemText?.gameObject.SetActive(false);
+                actionText?.gameObject.SetActive(true);
             }
             else if(rq is RewardAdsRequirement)
             {
-                iconItem.gameObject.SetActive(false);
-                itemText.gameObject.SetActive(false);
-                actionText.gameObject.SetActive(false);
+                iconItem?.gameObject.SetActive(false);
+                itemText?.gameObject.SetActive(false);
+                actionText?.gameObject.SetActive(false);
             }   
             else if(rq is ItemInventoryRequirement)
             {
-                iconItem.gameObject.SetActive(true);
-                itemText.gameObject.SetActive(true);
-                actionText.gameObject.SetActive(false);
+                iconItem?.gameObject.SetActive(true);
+                itemText?.gameObject.SetActive(true);
+                actionText?.gameObject.SetActive(false);
             }
         }
 

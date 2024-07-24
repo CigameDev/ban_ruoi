@@ -3,7 +3,6 @@ using UnityEngine;
 
 namespace SpaceShip.UI
 {
-
     public class SupplyBoxClaimer : RewardClaimer
     {
         public bool isEpicBox;
