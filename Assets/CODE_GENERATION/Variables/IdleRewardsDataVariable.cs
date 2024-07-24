@@ -24,8 +24,11 @@ namespace ScriptableObjectArchitecture
         menuName = SOArchitecture_Utility.VARIABLE_SUBMENU + "IdleRewardsData",
         order = 120)]
     public class IdleRewardsDataVariable : BaseVariable<IdleRewardsData, IdleRewardsDataEvent>
+        , MMEventListener<FeatureUnLock>
+        , MMEventListener<ResultWinEvent>
     {
-        // public SimpleLockFeature simpleLockFeature;
+        public GameEvent eventDataReady;
+        public SimpleLockFeature simpleLockFeature;
         public float testSpeed = 1;
         public PlayerDataVariable playerDataVariable;
         public PlayerData PlayerData => playerDataVariable.Value;
@@ -37,13 +40,40 @@ namespace ScriptableObjectArchitecture
         private DateTime timeHasReward = DateTime.MaxValue;
         public DateTime TimeHasReward => timeHasReward;
 
+        public float MaxIdleTime => Value.idleSecondsMax / testSpeed;
+
         private void OnEnable()
         {
-            saveData = null;
+            eventDataReady.AddListener(OnDataReady);
         }
 
-        private DateTime TimeNow => WorldTimeAPI.Instance.GetTimeNow();
 
+        private void OnDisable()
+        {
+            eventDataReady.RemoveListener(OnDataReady);
+            MMEventManager.RemoveListener<FeatureUnLock>(this);
+            MMEventManager.RemoveListener<ResultWinEvent>(this);
+        }
+
+        private void OnDataReady()
+        {
+            saveData = null;
+            MMEventManager.AddListener<FeatureUnLock>(this);
+            MMEventManager.AddListener<ResultWinEvent>(this);
+            LoadData();
+        }
+
+        private DateTime TimeNow => WorldTimeAPI.Now;
+
+        private IdleRewardsConfig GetCurrentIdleRewardConfig()
+        {
+            var bestClearChapter = PlayerData.dataMap.mapUnlocked;
+            bestClearChapter = Mathf.Max(1, bestClearChapter);
+            var rewardsConfig = Value.idleRewardsConfigs?.LastOrDefault(x => x.chapter <= bestClearChapter);
+            return rewardsConfig;
+        }
+
+        [Button]
         public void LoadData()
         {
             Debug.Log("IdleRewardsDataVariable Load");
@@ -55,15 +85,14 @@ namespace ScriptableObjectArchitecture
                 PlayerData.idleRewards = saveData;
             }
 
-            // if (simpleLockFeature != null && !simpleLockFeature.IsAvailable())
-            // {
-            //     return;
-            // }
+            if (simpleLockFeature != null && !simpleLockFeature.IsAvailable())
+            {
+                return;
+            }
 
 
             // var bestClearChapter = PlayerData.ZoneInfoSave.GetBestZoneIndex();
-            var bestClearChapter = 1;
-            var rewardsConfig = Value.idleRewardsConfigs?.FirstOrDefault(x => x.chapter > bestClearChapter);
+            var rewardsConfig = GetCurrentIdleRewardConfig();
             if (rewardsConfig == null)
             {
                 rewardsConfig = Value.idleRewardsConfigs[^1];
@@ -73,15 +102,18 @@ namespace ScriptableObjectArchitecture
             int count = 0;
             foreach (var r in rewardsConfig.idleProduceRewards)
             {
-                var saveInfo = saveData.claimInfo.Count > count? saveData.claimInfo[count]: new IdleRewardClaimInfo();
-                var timeIdle = TimeNow
+                var saveInfo = saveData.claimInfo.Count > count ? saveData.claimInfo[count] : new IdleRewardClaimInfo();
+                var lastTimeCalculate = saveInfo.lastDateTimeCalculate == DateTime.MinValue
+                    ? TimeNow
+                    : saveInfo.lastDateTimeCalculate;
+                var timeIdle = lastTimeCalculate
                     .Subtract(saveInfo.timeStartIdle == DateTime.MinValue ? TimeNow : saveInfo.timeStartIdle)
                     .TotalSeconds;
                 var newMod = new IdleRewardCalculate()
                 {
                     rateOnSecond = r.rateOnSecond * testSpeed,
-                    lastDateTime = saveInfo.lastDateTimeCalculate == DateTime.MinValue ? TimeNow : saveInfo.lastDateTimeCalculate,
-                    maxTimeCalculate = Mathf.Min(Value.idleSecondsMax,(float)timeIdle),
+                    lastDateTime = lastTimeCalculate,
+                    maxTimeCalculate = Mathf.Max(0, (float)(MaxIdleTime - timeIdle)),
                     // extraTime = saveData.canClaimAmount.Count() > count ? saveData.canClaimAmount[count] : 0f
                     existsAmount = saveInfo.canClaimAmount
                 };
@@ -111,6 +143,19 @@ namespace ScriptableObjectArchitecture
         {
             saveData = new IdleRewardDataSave();
             PlayerData.idleRewards = saveData;
+            saveData.claimInfo = new List<IdleRewardClaimInfo>();
+            var currentConfig = GetCurrentIdleRewardConfig();
+            foreach (var r in currentConfig.idleProduceRewards)
+            {
+                saveData.claimInfo.Add(new IdleRewardClaimInfo()
+                {
+                    timeStartIdle = TimeNow,
+                    lastDateTimeCalculate = TimeNow
+                });
+            }
+
+            LoadData();
+            Debug.Log($"{_rewardsList.Count}");
         }
 
         [Button]
@@ -134,19 +179,20 @@ namespace ScriptableObjectArchitecture
             saveData.claimInfo.Clear();
             foreach (var r in _rewardsList)
             {
-                r.GetText();
+                r.GetText(); //trigger calculate
                 var mod = ((IdleRewardCalculate)r.GetModifyCtrl());
-                var oddTime =mod.OddProduct;
+                var oddTime = mod.OddProduct;
                 saveData.claimInfo.Add(new IdleRewardClaimInfo()
                 {
                     canClaimAmount = oddTime,
-                    timeStartIdle = TimeNow.AddSeconds(oddTime * mod.rateOnSecond), //convert odd product to time
+                    // timeStartIdle = TimeNow.AddSeconds(oddTime * mod.rateOnSecond), //convert odd product to time
+                    timeStartIdle = TimeNow, //convert odd product to time
                     lastDateTimeCalculate = TimeNow
                 });
                 Debug.Log($"Idle Reward Current {r.GetName()} : {r.GetText()} OddProduct :{oddTime}");
             }
 
-            LoadData();
+            LoadData(); //recalculate time to has reward
         }
 
         //calculate reward for claim and lock data
@@ -181,25 +227,78 @@ namespace ScriptableObjectArchitecture
             timeHasReward = TimeNow.AddSeconds(minRemainTime);
 
             saveData.lastDateTimeCalculate = TimeNow;
-            LoadData(); //reload with new time 
+            LoadData(); //reload with new time
             return rewardLst;
         }*/
 
         [Button]
         private void DoUnlockIdleRewardsFeature()
         {
-            // MMEventManager.TriggerEvent(new DoUnlockFeature()
-            // {
-            //     idFeature = simpleLockFeature.idFeature
-            // });
+            MMEventManager.TriggerEvent(new FeatureUnLock()
+            {
+                idFeature = simpleLockFeature.idFeature
+            });
         }
 
+        [Button]
+        private void DoUnlockChapter()
+        {
+            if (!simpleLockFeature.IsAvailable()) return;
+            PlayerData.dataMap.mapUnlocked += 1;
+
+
+            for (int i = 0; i < _rewardsList.Count; i++)
+            {
+                var r = _rewardsList[i];
+                r.GetText(); //trigger calculate
+                var mod = ((IdleRewardCalculate)r.GetModifyCtrl());
+                var oddTime = mod.OddProduct;
+
+                saveData.claimInfo[i].canClaimAmount = mod.GetAmount(-1) + oddTime;
+                saveData.claimInfo[i].lastDateTimeCalculate = TimeNow;
+                Debug.Log($"Idle Reward Current {r.GetName()} : {r.GetText()} OddProduct :{oddTime}");
+            }
+
+            var currentConfig = GetCurrentIdleRewardConfig();
+
+            for (int i = 0; i < currentConfig.idleProduceRewards.Count; i++)
+            {
+                var r = currentConfig.idleProduceRewards[i];
+                var currentData = PlayerData.idleRewards.claimInfo.Count > i
+                    ? PlayerData.idleRewards.claimInfo[i]
+                    : null;
+                if (currentData == null)
+                {
+                    currentData = new IdleRewardClaimInfo()
+                    {
+                        timeStartIdle = TimeNow,
+                        lastDateTimeCalculate = TimeNow
+                    };
+                    saveData.claimInfo.Add(currentData);
+                }
+            }
+
+            LoadData(); //trigger reload reward list
+        }
+
+        public void OnMMEvent(FeatureUnLock eventType)
+        {
+            if (eventType.idFeature == simpleLockFeature.idFeature)
+            {
+                simpleLockFeature.ProcessUnlock();
+                UnlockIdleFeature();
+            }
+        }
+
+        public void OnMMEvent(ResultWinEvent eventType)
+        {
+        }
 #if UNITY_EDITOR
 
         #region database
 
-        [FoldoutGroup("Database Import")]
-        [SerializeReference] public List<IRewardCanModify> templatesRewards;
+        [FoldoutGroup("Database Import")] [SerializeReference]
+        public List<IRewardCanModify> templatesRewards;
 
         [FoldoutGroup("Database Import")]
         [Button]
@@ -265,7 +364,7 @@ namespace ScriptableObjectArchitecture
 
         private bool IsCanProduce(float rate)
         {
-            return rate > 0 && (Value.idleSecondsMax * rate > 1);
+            return rate > 0 && (MaxIdleTime * rate > 1);
         }
 
         #endregion

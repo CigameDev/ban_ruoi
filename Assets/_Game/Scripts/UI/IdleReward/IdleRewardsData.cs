@@ -38,7 +38,7 @@ namespace SpaceShip.UI
         public DateTime timeCalculate = DateTime.MinValue;
 
         public DateTime TimeCalculate =>
-            timeCalculate == DateTime.MinValue ? WorldTimeAPI.Instance.GetTimeNow() : timeCalculate;
+            timeCalculate == DateTime.MinValue ?  WorldTimeAPI.Now : timeCalculate;
 
         public float extraTime;
         public float existsAmount;
@@ -65,8 +65,12 @@ namespace SpaceShip.UI
             return new IdleRewardCalculate()
             {
                 rateOnSecond = rateOnSecond,
+                maxTimeCalculate = maxTimeCalculate,
                 lastDateTime = lastDateTime,
                 extraTime = extraTime,
+                existsAmount = existsAmount,
+                oddTime = oddTime,
+                oddProduct = oddProduct,
                 timeCalculate = timeCalculate
             };
         }

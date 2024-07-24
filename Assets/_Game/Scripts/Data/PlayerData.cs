@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.Linq;
 using Sirenix.OdinInspector;
 using SpaceShip.BG_Database;
@@ -57,6 +58,36 @@ namespace SpaceShip.Data
             set
             {
                 chapterRewardSave = value;
+            }
+        }
+        
+        public List<string> unlockedFeatures;
+
+        public List<string> UnlockedFeatures
+        {
+            get
+            {
+                if (unlockedFeatures == null)
+                {
+                    unlockedFeatures = new List<string>();
+                }
+
+                return unlockedFeatures;
+            }
+        }
+
+        public List<string> doneTuts;
+
+        public List<string> DoneTuts
+        {
+            get
+            {
+                if (doneTuts == null)
+                {
+                    doneTuts = new List<string>();
+                }
+
+                return doneTuts;
             }
         }
         
