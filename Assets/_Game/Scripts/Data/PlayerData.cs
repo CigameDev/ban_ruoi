@@ -1,10 +1,12 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.Linq;
 using Sirenix.OdinInspector;
 using SpaceShip.BG_Database;
 using SpaceShip.Core;
 using SpaceShip.Equipment;
+using SpaceShip.UI;
 using UnityEditor;
 using UnityEngine;
 
@@ -21,6 +23,7 @@ namespace SpaceShip.Data
         public ChapterRewardSave chapterRewardSave;
         public long energyMemoryTime;
 
+        public IdleRewardDataSave idleRewards;
         public Inventory Inventory
         {
             get
@@ -55,6 +58,36 @@ namespace SpaceShip.Data
             set
             {
                 chapterRewardSave = value;
+            }
+        }
+        
+        public List<string> unlockedFeatures;
+
+        public List<string> UnlockedFeatures
+        {
+            get
+            {
+                if (unlockedFeatures == null)
+                {
+                    unlockedFeatures = new List<string>();
+                }
+
+                return unlockedFeatures;
+            }
+        }
+
+        public List<string> doneTuts;
+
+        public List<string> DoneTuts
+        {
+            get
+            {
+                if (doneTuts == null)
+                {
+                    doneTuts = new List<string>();
+                }
+
+                return doneTuts;
             }
         }
         
@@ -102,6 +135,7 @@ namespace SpaceShip.Data
         [FoldoutGroup("dev")] [BoxGroup("dev/Equipment")]
         [ES3NonSerializable]
         [SerializeField] private   bool isEquip;
+
 
         [FoldoutGroup("dev")]
         [BoxGroup("dev/Equipment")]
