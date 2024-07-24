@@ -617,11 +617,11 @@ public class HomeView : MonoBehaviour
 
     public void SetGoldText()
     {
-        goldText.text = $"{goldVariable.Value}";
+        goldText.text = $"{StringUtils.convertMoneyAndAddText(goldVariable.Value)}";
     }
     public void SetGemText()
     {
-        gemText.text = $"{gemVariable.Value}";
+        gemText.text = $"{StringUtils.convertMoneyAndAddText(gemVariable.Value)}";
     }
 
 
