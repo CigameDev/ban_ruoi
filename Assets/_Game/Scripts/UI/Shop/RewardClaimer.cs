@@ -16,7 +16,7 @@ namespace SpaceShip.UI
         public IReward reward;
 
         protected List<IReward> rewardsExtract;
-
+        
         [SerializeField] protected Button btnRequire;
         [SerializeField] protected Image iconItem;
         [SerializeField] protected TextMeshProUGUI itemText;
@@ -79,8 +79,16 @@ namespace SpaceShip.UI
         public void VisualAfterPurchase(bool value)
         {
             ShowVisualRequirement();
-            reward.Claim();
+            //reward.Claim();
             PerformRewardAction();
+
+            PopupInfoRewards popupInfo = new PopupInfoRewards
+            {
+                rewards = new List<IReward> { reward },
+                canMulti = true,
+                saveType = RewardClaimTiming.Immediate
+            };
+            GameDatabase.Instance.popupInfoRewardsGameEvent.Raise(popupInfo);
         }
 
         protected virtual void SetTextAction()

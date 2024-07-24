@@ -1,17 +1,11 @@
-using Facebook.Unity;
-using ScriptableObjectArchitecture;
 using SpaceShip.Core;
-using System;
-using System.Collections;
-using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace SpaceShip.UI
 {
-	
-	public class PackItem : MonoBehaviour
+
+    public class PackItem : MonoBehaviour
 	{
         [SerializeField]protected TextMeshProUGUI packName;
         [SerializeField] protected TextMeshProUGUI amountReward;
