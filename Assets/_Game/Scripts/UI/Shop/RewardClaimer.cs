@@ -1,4 +1,5 @@
 ﻿using BansheeGz.BGDatabase;
+using Facebook.Unity;
 using SpaceShip.Core;
 using SpaceShip.Equipment;
 using System;
@@ -82,9 +83,20 @@ namespace SpaceShip.UI
             //reward.Claim();
             PerformRewardAction();
 
+            List<IReward> listReward = new List<IReward>();
+            if(reward is PackageReward packageReward)
+            {
+                listReward = packageReward.ExtractRewards();
+            }
+            else
+            {
+                listReward.Add(reward);
+            }
             PopupInfoRewards popupInfo = new PopupInfoRewards
             {
-                rewards = new List<IReward> { reward },
+                
+                //rewards = new List<IReward> { reward },
+                rewards = listReward,
                 canMulti = true,
                 saveType = RewardClaimTiming.Immediate
             };
