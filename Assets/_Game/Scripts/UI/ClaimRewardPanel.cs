@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using EazyEngine.UI;
@@ -27,6 +27,7 @@ namespace SpaceShip.UI
 		{
 			foreach (var r in _rewards)
 			{
+				Debug.Log("Claim Rewarddddddđ");
 				r.Claim();
 			}
 		}

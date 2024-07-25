@@ -6,8 +6,6 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
 using UnityEngine;
-using static BansheeGz.BGDatabase.BGEntitySheetDataInfo;
-using static Doozy.Runtime.Colors.Models.RGB;
 
 namespace SpaceShip.BG_Database
 {

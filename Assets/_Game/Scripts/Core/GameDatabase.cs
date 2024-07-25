@@ -27,6 +27,8 @@ namespace SpaceShip.Core
         public GameStateVariable gameStateVariable;
         public CheatSO cheatSO;
 
+        public PopupInfoRewardsGameEvent popupInfoRewardsGameEvent;
+
         #region inventory equipment
 
         public EquipmentUpgradeConfigVariable upgradeByRarityInfo;
