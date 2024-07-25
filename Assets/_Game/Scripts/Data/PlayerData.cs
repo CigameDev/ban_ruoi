@@ -103,6 +103,14 @@ namespace SpaceShip.Data
         {
             Inventory.slots.RemoveAll(x => x.quantity <= 0);
         }
+        
+        [Button]
+        private void CleanAllInvalidEquipment()
+        {
+            Inventory.slots.RemoveAll(x => x.GetItem() is CharacterEquipmentItem 
+                                           && (x.dataExtend == null || string.IsNullOrWhiteSpace(x.dataExtend.Rarity))
+                                           );
+        }
         private static IEnumerable GetAllItems()
         {
             return GameDatabase.Instance.items.Select(x => new ValueDropdownItem(x.ID, x.ID));
