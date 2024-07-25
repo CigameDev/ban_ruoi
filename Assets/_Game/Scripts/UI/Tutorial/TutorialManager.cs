@@ -56,7 +56,7 @@ namespace SpaceShip.UI
 
         public void Awake()
         {
-            if (!ES3.KeyExists(UIConstants.KEY_TUT_IN_GAME_DONE))
+            /*if (!ES3.KeyExists(UIConstants.KEY_TUT_IN_GAME_DONE))
             {
                 gameObject.SetActive(false);
                 return;
@@ -68,7 +68,7 @@ namespace SpaceShip.UI
             IsTutPlaying = false;
             tutorials.RemoveAll(x => x.IsTutDone());
             isHaveTut = tutorials.Count > 0;
-            InitAllTut();
+            InitAllTut();*/
         }
 
         private void OnEnable()
