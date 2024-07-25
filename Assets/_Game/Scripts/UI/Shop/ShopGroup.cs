@@ -53,6 +53,7 @@ namespace SpaceShip.UI
     [System.Serializable]
     public class ShopGroupData
     {
+        public string idShopGroupData;
         public int id;
         public string title;
         public ShopGroupType type;
