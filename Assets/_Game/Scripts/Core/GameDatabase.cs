@@ -49,6 +49,7 @@ namespace SpaceShip.Core
             CheckAndReloadData();
 #endif
         }
+
         public List<BaseAbstractItem> categories;
         public List<BaseAbstractItem> items;
         public List<CategoryAndItems> categoryAndItems;
@@ -85,9 +86,11 @@ namespace SpaceShip.Core
                         // Code to execute if user clicked "No"
                         Debug.Log("User clicked No");
                     }
+
                     return;
                 }
             }
+
             Debug.Log("User clicked CheckAndReloadData");
         }
 
@@ -111,7 +114,6 @@ namespace SpaceShip.Core
 
             foreach (string guid in guids)
             {
-            
                 string assetPath = AssetDatabase.GUIDToAssetPath(guid);
                 BaseAbstractItem scriptableObject = AssetDatabase.LoadAssetAtPath<BaseAbstractItem>(assetPath);
 
@@ -119,14 +121,14 @@ namespace SpaceShip.Core
                 {
                     // Do something with the found ScriptableObject, or simply log its name/path
                     // Debug.Log("Found MyScriptableObject: " + scriptableObject.name + " at path: " + assetPath);
-                    if(!items.Contains(scriptableObject))
+                    if (!items.Contains(scriptableObject))
                         items.Add(scriptableObject);
                 }
             }
 
             SplitToCategory();
         }
-    
+
 #endif
         private void SplitToCategory()
         {
@@ -138,9 +140,10 @@ namespace SpaceShip.Core
                 {
                     categoryItems = cat,
                     items = items.Where(x => x.category == cat).ToList()
-                });   
+                });
             }
         }
+
         public T GetItem<T>(string item, string category = "") where T : BaseAbstractItem
         {
             if (!string.IsNullOrWhiteSpace(category))
@@ -149,13 +152,14 @@ namespace SpaceShip.Core
                 {
                     if (categories[i].ID == category)
                     {
-                        return (T) categoryAndItems[i].items.FirstOrDefault(x => x is T && x.ID == item);
+                        return (T)categoryAndItems[i].items.FirstOrDefault(x => x is T && x.ID == item);
                     }
                 }
             }
+
             return (T)(items.FirstOrDefault(x => x.ID == item && x is T));
         }
-        
+
         public T[] GetItems<T>(string category = "") where T : BaseAbstractItem
         {
             if (!string.IsNullOrWhiteSpace(category))
@@ -172,10 +176,10 @@ namespace SpaceShip.Core
 
             return (items.Where(x => x is T)?.Cast<T>().ToArray());
         }
-        
+
         #region sub es 3
-        [BoxGroup("App Config")]
-        public ES3Defaults subSettings;
+
+        [BoxGroup("App Config")] public ES3Defaults subSettings;
 
 
         private Dictionary<string, object> cacheData;
@@ -192,10 +196,12 @@ namespace SpaceShip.Core
                 return cacheData;
             }
         }
+
         public bool IsStoreDataExistsKey(string key)
         {
             return CacheData.ContainsKey(key) || ES3.KeyExists(key, subSettings.settings);
         }
+
         public T LoadData<T>(string key, T data)
         {
             if (!CacheData.ContainsKey(key))
@@ -235,28 +241,89 @@ namespace SpaceShip.Core
 
             return (string)CacheData[key];
         }
-        
+
         #endregion
 
-        
-        
 
         public void ClaimGold(int quantity)
         {
             playerDataVariable.Value.inventory.AddItem(goldItem, quantity);
-        }    
+        }
+
         public void ClaimGem(int quantity)
         {
             playerDataVariable.Value.inventory.AddItem(gemItem, quantity);
-        }  
-        public void ClaimFragment(int quantity,int index)
+        }
+
+        public void ClaimFragment(int quantity, int index)
         {
             if (index >= 0 && index < equipmentMaterials.Length)
             {
                 playerDataVariable.Value.inventory.AddItem(equipmentMaterials[index], quantity);
-            }    
-        }    
-            
+            }
+        }
+
+
+        #region bansheed database load
+
+#if UNITY_EDITOR
+        [BoxGroup("Import Database")] string folderPath = "Assets/_Game";
+        [BoxGroup("Import Database")] public List<DatabaseImportOption> databaseImportOption;
+
+        [BoxGroup("Import Database")]
+        [Button]
+        private void ScanDatabaseImport()
+        {
+            var oldOptions = databaseImportOption;
+            string[] guids = AssetDatabase.FindAssets("t:" + typeof(ScriptableObject).Name, new[] { folderPath });
+            databaseImportOption = new List<DatabaseImportOption>();
+            foreach (string guid in guids)
+            {
+                string assetPath = AssetDatabase.GUIDToAssetPath(guid);
+                ScriptableObject scriptableObject = AssetDatabase.LoadAssetAtPath<ScriptableObject>(assetPath);
+
+                if (scriptableObject is not IDatabaseLoad databaseLoad) continue;
+                var newOption = new DatabaseImportOption();
+                newOption.owner = databaseLoad;
+                var prevConfig = oldOptions.FirstOrDefault(x => x.owner == newOption.owner);
+                var allFeatures = databaseLoad.GetFeatures();
+                var allFeatureDes = databaseLoad.GetDesFeatures();
+                int count = 0;
+                foreach (var f in databaseLoad.GetFeatures())
+                {
+                    var prev = prevConfig?.features.FirstOrDefault(x => x.feature == f);
+                    newOption.features.Add(new DatabaseImportFeature()
+                    {
+                        feature = f,
+                        description = (allFeatureDes?.Count ?? 0) >  count ? allFeatureDes[count] : "",
+                        isImport = prev?.isImport ?? true
+                    });
+                    count++;
+                }
+
+                databaseImportOption.Add(newOption);
+            }
+        }
+
+        [BoxGroup("Import Database")]
+        [Button]
+        private void PerformDatabaseImport()
+        {
+            foreach (var option in databaseImportOption)
+            {
+                foreach (var feature in option.features)
+                {
+                    if (feature.isImport)
+                    {
+                        option.owner.LoadDatabase(feature.feature);
+                    }
+                }
+            }
+        }
+
+#endif
+
+        #endregion
     }
 
     [Serializable]
@@ -266,5 +333,37 @@ namespace SpaceShip.Core
         public List<BaseAbstractItem> items;
     }
 
-    
+    [System.Serializable]
+    public class DatabaseImportOption
+    {
+        public IDatabaseLoad owner;
+
+        [ListDrawerSettings(Expanded = true, ShowIndexLabels = true, ListElementLabelName = "Label")]
+        public List<DatabaseImportFeature> features = new();
+    }
+
+    [System.Serializable]
+    public class DatabaseImportFeature
+    {
+        public string Label => feature + (isImport ? " (Import)" : " (Skip)");
+        
+        [InfoBox("@GetInfoText()",InfoMessageType = InfoMessageType.Info,VisibleIf = "@IsShowTooltip")]
+        [ReadOnly] public string feature;
+        public bool isImport = true;
+        [HideInInspector]
+        public string description;
+
+        public bool IsShowTooltip => !string.IsNullOrWhiteSpace(description);
+        public string GetInfoText()
+        {
+            return description;
+        }
+    }
+
+    public interface IDatabaseLoad
+    {
+        public List<string> GetFeatures();
+        public List<string> GetDesFeatures();
+        public void LoadDatabase(string feature);
+    }
 }
