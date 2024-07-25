@@ -13,7 +13,7 @@ namespace SpaceShip.BG_Database
        fileName = "ChapterRewardReadDatabase.asset",
        menuName = "Database Load Data Handler/ChapterRewardReadDatabase",
        order = 120)]
-    public class ChapterRewardReadDatabase : SerializedScriptableObject
+    public class ChapterRewardReadDatabase : SerializedScriptableObject,IDatabaseLoad
     {
         public Dictionary<string, BaseItem> baseItemConfig;
 
@@ -58,6 +58,36 @@ namespace SpaceShip.BG_Database
         }
 #endif
 
+        public List<string> GetFeatures()
+        {
+            return new List<string>()
+            {
+                "Chapter Reward"
+            };
+        }
+
+        public List<string> GetDesFeatures()
+        {
+            return new List<string>()
+            {
+                "Chapter Reward"
+            };
+        }
+
+        public void LoadDatabase(string feature)
+        {
+            #region UNITY_EDITOR
+
+            switch (feature)
+            {
+                case "Chapter Reward":
+                    LoadData();
+                    break;
+                default: break;
+            }
+
+            #endregion
+        }
     }
 
     [System.Serializable]

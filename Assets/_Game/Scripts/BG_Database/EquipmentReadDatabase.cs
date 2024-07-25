@@ -18,7 +18,7 @@ namespace SpaceShip.BG_Database
         fileName = "EquipmentReadDatabase.asset",
         menuName = "Database Load Data Handler/EquipmentReadDatabase",
         order = 120)]
-    public class EquipmentReadDatabase : SerializedScriptableObject
+    public class EquipmentReadDatabase : SerializedScriptableObject,IDatabaseLoad
     {
         public EquipmentBaseStatsConfigVariable equipmentBaseStatsConfigVariable;
         public EquipmentUpgradeConfigVariable equipmentUpgradeConfigVariable;
@@ -238,5 +238,47 @@ namespace SpaceShip.BG_Database
         }
 #endif
 
+        public List<string> GetFeatures()
+        {
+            return new List<string>()
+            {
+                "EquipmentBaseStats",
+                "LoadDatabaseBaseStatIncreaseLevel",
+                "LoadDatabaseUpgradeCost",
+                "LoadDatabaseEquipment"
+            };
+        }
+
+        public List<string> GetDesFeatures()
+        {
+            return new List<string>()
+            {
+                "Import Equipment Base Stats",
+                "Import Equipment Base Stat Increase Level"
+            };
+        }
+
+        public void LoadDatabase(string feature)
+        {
+            #if UNITY_EDITOR
+            switch (feature)
+            {
+                case "EquipmentBaseStats":
+                    LoadDataBaseStats();
+                    break;
+                case "LoadDatabaseBaseStatIncreaseLevel":
+                    LoadDatabaseBaseStatIncreaseLevel();
+                    break;
+                case "LoadDatabaseUpgradeCost":
+                    LoadDatabaseUpgradeCost();
+                    break;
+                case "LoadDatabaseEquipment":
+                    LoadDatabaseEquipment();
+                    break;
+                default:
+                    break;
+            }
+            #endif
+        }
     }
 }

@@ -205,11 +205,13 @@ namespace SpaceShip.UI
                     }
                 }
 
-                for (int i = inventoryPanel.DataSource.Count - 1; i >= 0; --i)
-                {
-                    var slot = inventoryPanel.DataSource[i];
+                var allItems = inventoryPanel.DataSource.Where(x => !x.Empty);
 
-                    AddSlotToShow(slot, slots);
+                foreach (var item in allItems)
+                {
+                    // var slot = inventoryPanel.DataSource[i];
+
+                    AddSlotToShow(item, slots);
                 }
             }
             else

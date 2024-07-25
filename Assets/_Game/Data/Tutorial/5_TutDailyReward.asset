@@ -1,0 +1,106 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3af9c9a2dab149040890586b693dfd0b, type: 3}
+  m_Name: 5_TutDailyReward
+  m_EditorClassIdentifier: 
+  order: 6
+  conditionActive:
+    rid: 2167700852519994245
+  tutId: daily
+  playerDataVariable: {fileID: 11400000, guid: a191d7e2767117e45a3989d8bd3da13a, type: 2}
+  _tutorialSteps:
+  - rid: 2167700874227090130
+  - rid: 2167700852519993733
+  - rid: 2167700847560229829
+  - rid: 2167700847560229834
+  - rid: 2167700848401973435
+  - rid: 2167700848401973678
+  - rid: 2167700869853741575
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 2167700847560229829
+      type: {class: TutUnlockFeature, ns: Survival.UI, asm: Assembly-CSharp}
+      data:
+        conditionStep:
+          rid: -2
+        featureId: daily
+    - rid: 2167700847560229834
+      type: {class: ShowHandPressButton, ns: Survival.UI, asm: Assembly-CSharp}
+      data:
+        conditionStep:
+          rid: -2
+        targetContentAddress: {fileID: 11400000, guid: 489622fb6e2a1724b99e30c3f55b3c3b,
+          type: 2}
+        searchIncludeHolder: 1
+        delayFindBtn: 0
+        findButton:
+          rid: -2
+    - rid: 2167700848401973435
+      type: {class: ShowHandPressButton, ns: Survival.UI, asm: Assembly-CSharp}
+      data:
+        conditionStep:
+          rid: -2
+        targetContentAddress: {fileID: 11400000, guid: 5a8f4e9d2a23f75449fc2954b389842d,
+          type: 2}
+        searchIncludeHolder: 1
+        delayFindBtn: 0
+        findButton:
+          rid: 2167700848401973516
+    - rid: 2167700848401973516
+      type: {class: FindFirstDayReward, ns: Survival.UI, asm: Assembly-CSharp}
+      data: 
+    - rid: 2167700848401973678
+      type: {class: TutSaveDone, ns: Survival.UI, asm: Assembly-CSharp}
+      data:
+        conditionStep:
+          rid: -2
+    - rid: 2167700852519993733
+      type: {class: ShowHandAtGoAddress, ns: Survival.UI, asm: Assembly-CSharp}
+      data:
+        conditionStep:
+          rid: 2167700852519993734
+        touchActions:
+        - rid: 2167700852519993735
+        isPlayStart: 0
+        targetAddress: {fileID: 11400000, guid: d20d28197f5875e4ebeb2bf9d5ad6704,
+          type: 2}
+    - rid: 2167700852519993734
+      type: {class: CheckMenuBarOpen, ns: Survival.UI, asm: Assembly-CSharp}
+      data:
+        menuBtnAddress: {fileID: 11400000, guid: d20d28197f5875e4ebeb2bf9d5ad6704,
+          type: 2}
+    - rid: 2167700852519993735
+      type: {class: OpenHomeMenu, ns: Survival.UI, asm: Assembly-CSharp}
+      data:
+        menuBtnAddress: {fileID: 11400000, guid: d20d28197f5875e4ebeb2bf9d5ad6704,
+          type: 2}
+    - rid: 2167700852519994245
+      type: {class: ConditionAfterTutDone, ns: Survival.UI, asm: Assembly-CSharp}
+      data:
+        targetTutId: playgame
+    - rid: 2167700869853741575
+      type: {class: WaitAllPopupCloseClose, ns: Survival.UI, asm: Assembly-CSharp}
+      data:
+        conditionStep:
+          rid: -2
+        popupCollection: {fileID: 11400000, guid: 83c2c9f222ba75841bd58df1f6e44984,
+          type: 2}
+    - rid: 2167700874227090130
+      type: {class: WaitAllPopupCloseClose, ns: Survival.UI, asm: Assembly-CSharp}
+      data:
+        conditionStep:
+          rid: -2
+        popupCollection: {fileID: 11400000, guid: 83c2c9f222ba75841bd58df1f6e44984,
+          type: 2}
