@@ -444,7 +444,7 @@ namespace SpaceShip.Core
         public void CancelWaitResponse()
         {
             //IAPConfig.Instance.CancelWaitResponse(idIap, this);
-            //IAPManager.Instance.CancelWaitResponse(idIap, this);
+            IAPManager.instance.CancelWaitResponse(idIap, this);
         }
     }
 

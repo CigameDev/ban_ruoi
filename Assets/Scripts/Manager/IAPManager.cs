@@ -9,6 +9,7 @@ using SpaceShip.Core;
 using SpaceShip.SO_Data;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.Purchasing;
 using UnityEngine.Rendering.UI;
@@ -29,6 +30,7 @@ namespace ZUnityIAP
         public static IAPManager instance;
         [SerializeField] CheatSO cheatSO;
         [SerializeField] ListIAPItemVariable listIAPItemVariable;
+
         private void Awake()
         {
             if (instance == null)
@@ -535,6 +537,20 @@ namespace ZUnityIAP
         
         public string GetPriceStringById(string id)
         {
+            //Neu test thi lay gia config tren scriptable
+            if(isTestIAP && listIAPItemVariable)
+            {
+                var iapItem = listIAPItemVariable.Value.items.FirstOrDefault(x => x.IdProduct == id);
+                if(iapItem != null)
+                {
+                    return $"{iapItem.price}$";
+                }
+                else
+                {
+                    return "";
+                }
+            }    
+
             try
             {
                 if (id.Length == 0)
@@ -623,28 +639,17 @@ namespace ZUnityIAP
         public bool IsMeetRequired(string idIap)
         {
             // Kiểm tra xem sản phẩm có tồn tại không
-            return false;
+            return (consumableProducts.Contains(idIap) || nonConsumableProducts.Contains(idIap));
         }
 
         public bool IsPermanentCannotPurchase(string idIap)
         {
-            // Xác định nếu sản phẩm không thể mua được vĩnh viễn
             return !IsMeetRequired(idIap);
         }
 
         public void CancelWaitResponse(string idIap, IapRequirement requirement)
         {
             // Hủy yêu cầu đang chờ phản hồi cho sản phẩm cụ thể
-        }
-
-        public bool Buy(string idIap, Action<bool, string> onSuccess, Action onFailed)
-        {
-            // Thực hiện mua hàng và gọi callback với kết quả
-            // Giả định rằng kết quả là thành công
-            bool isSuccess = true;
-            string message = "Purchase successful";
-            onSuccess?.Invoke(isSuccess, message);
-            return isSuccess;
         }
 
     }

@@ -589,7 +589,6 @@ public class HomeView : MonoBehaviour
     private void OnClickEnergyBtn()
     {
         energyPopup.show();
-
         IAPManager.instance.Buy("Some Gem", (success, errorMessage) =>
         {
             if (success)
