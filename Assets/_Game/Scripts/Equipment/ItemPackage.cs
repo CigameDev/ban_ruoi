@@ -240,10 +240,12 @@ namespace SpaceShip.Equipment
     [CreateAssetMenu(menuName = "Game Item SO/ItemPackage", fileName = "ItemPackage.asset")]
     public class ItemPackage : BaseItem
     {
+        [NonSerialized]
+        public static IPackageExtract alterExtract; //use intercept extract
         [SerializeReference] public ItemExtractConfig[] items;
-
         public ItemTreasureInfo[] Extract()
         {
+            if (alterExtract != null) return alterExtract.Extract();
             List<ItemTreasureInfo> results = new List<ItemTreasureInfo>();
             foreach (var item in items.Where(x => x.weight == 0))
             {
@@ -307,6 +309,10 @@ namespace SpaceShip.Equipment
         }*/
     }
 
+    public interface IPackageExtract
+    {
+        ItemTreasureInfo[] Extract();
+    }
     public interface IControlExtract
     {
         ItemTreasureInfo Modify(ItemTreasureInfo result,

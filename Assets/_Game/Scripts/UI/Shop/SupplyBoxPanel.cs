@@ -3,6 +3,7 @@ using SpaceShip.Equipment;
 using Spine.Unity;
 using System.Collections;
 using System.Collections.Generic;
+using Sirenix.OdinInspector;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -26,6 +27,7 @@ namespace SpaceShip.UI
             claimButton.onClick.AddListener(OnClickClaimButton);
         }
 
+        [Button]
         public void PlayAnim()
         {
             Invoke(nameof(ShowEquipment), 4f);

@@ -14,6 +14,7 @@ using AssetKits.ParticleImage.Enumerations;
 using Unity.Collections;
 using UnityEngine.Rendering;
 using UnityEngine.Serialization;
+using UnityEngine.Sprites;
 using PlayMode = AssetKits.ParticleImage.Enumerations.PlayMode;
 
 #if PARTICLE_IMAGE_JOBS
@@ -630,11 +631,7 @@ namespace AssetKits.ParticleImage
         public Vector2Int textureTile
         {
             get => _textureTile;
-            set
-            {
-                _textureTile = value;
-                UpdateSheets();
-            }
+            set => _textureTile = value;
         }
 
         [SerializeField]
@@ -642,36 +639,17 @@ namespace AssetKits.ParticleImage
         public SheetType textureSheetType
         {
             get => _sheetType;
-            set
-            {
-                _sheetType = value;
-                UpdateSheets();
-            }
+            set => _sheetType = value;
         }
 
-        private NativeArray<SpriteSheet> _sheetsArray;
-        
-        public NativeArray<SpriteSheet> sheetsArray
-        {
-            get
-            {
-                if(_sheetsArray.IsCreated == false)
-                    UpdateSheets();
-                
-                return _sheetsArray;
-            }
-        }
+        public NativeArray<SpriteSheet> sheetsArray;
 
         [SerializeField]
         private ParticleSystem.MinMaxCurve _frameOverTime;
         public ParticleSystem.MinMaxCurve textureSheetFrameOverTime
         {
             get => _frameOverTime;
-            set
-            {
-                _frameOverTime = value;
-                UpdateSheets();
-            }
+            set => _frameOverTime = value;
         }
 
         [SerializeField]
@@ -679,11 +657,7 @@ namespace AssetKits.ParticleImage
         public ParticleSystem.MinMaxCurve textureSheetStartFrame
         {
             get => _startFrame;
-            set
-            {
-                _startFrame = value;
-                UpdateSheets();
-            }
+            set => _startFrame = value;
         }
 
         [SerializeField]
@@ -691,11 +665,7 @@ namespace AssetKits.ParticleImage
         public SpeedRange textureSheetFrameSpeedRange
         {
             get => _frameSpeedRange;
-            set
-            {
-                _frameSpeedRange = value;
-                UpdateSheets();
-            }
+            set => _frameSpeedRange = value;
         }
 
         [SerializeField]
@@ -703,11 +673,7 @@ namespace AssetKits.ParticleImage
         public int textureSheetFPS
         {
             get => _textureSheetFPS;
-            set
-            {
-                _textureSheetFPS = value;
-                UpdateSheets();
-            }
+            set => _textureSheetFPS = value;
         }
 
         [SerializeField]
@@ -715,11 +681,7 @@ namespace AssetKits.ParticleImage
         public int textureSheetCycles
         {
             get => _textureSheetCycles;
-            set
-            {
-                _textureSheetCycles = value;
-                UpdateSheets();
-            }
+            set => _textureSheetCycles = value;
         }
 
         private List<Particle> _particles = new List<Particle>(128);
@@ -737,7 +699,7 @@ namespace AssetKits.ParticleImage
             {
                 if (_pool == null)
                 {
-                    _pool = new ParticlePool(128,this);
+                    _pool = new ParticlePool((int)(_rate + _rateOverLifetime + _rateOverDistance),this);
                 }
 
                 return _pool;
@@ -1228,13 +1190,8 @@ namespace AssetKits.ParticleImage
                 canvasRect = canvas.gameObject.GetComponent<RectTransform>();
             }
             
-            UpdateSheets();
-            
             RecalculateMasking();
             RecalculateClipping();
-            
-            _noise.SetNoiseType(Noise.NoiseType.OpenSimplex2);
-            _noise.SetFrequency(_noiseFrequency / 100f);
             
             Clear();
             if (PlayMode == PlayMode.OnAwake && Application.isPlaying)
@@ -1271,8 +1228,9 @@ namespace AssetKits.ParticleImage
                 canvasRect = canvas.gameObject.GetComponent<RectTransform>();
             }
             
-            UpdateSheets();
-
+            _noise.SetNoiseType(Noise.NoiseType.OpenSimplex2);
+            _noise.SetFrequency(_noiseFrequency / 100f);
+            
             if (PlayMode == PlayMode.OnEnable && Application.isPlaying)
             {
                 Stop(true);
@@ -1289,38 +1247,12 @@ namespace AssetKits.ParticleImage
             base.OnDisable();
             
 #if PARTICLE_IMAGE_JOBS
-            if(JobParticles.IsCreated)
-                JobParticles.Dispose();
+            if(jobParticles.IsCreated)
+                jobParticles.Dispose();
                 
-            if(TrailData.IsCreated)
-                TrailData.Dispose();
+            if(trailData.IsCreated)
+                trailData.Dispose();
 #endif
-            
-            if(_sheetsArray.IsCreated)
-                _sheetsArray.Dispose();
-        }
-
-        public void UpdateSheets()
-        { 
-            if(_sheetsArray.IsCreated)
-                _sheetsArray.Dispose();
-            _sheetsArray = new NativeArray<SpriteSheet>(textureTile.x * textureTile.y, Allocator.Persistent);
-            
-            if (textureSheetEnabled)
-            {
-                for (int i = textureTile.y-1; i > -1; i--)
-                {
-                    for (int j = 0; j < textureTile.x; j++)
-                    {
-                        
-                        _sheetsArray[i * textureTile.x + j] = new SpriteSheet(new Vector2(1f/textureTile.x * (j+1),1f/textureTile.y * (i+1)), new Vector2(1f/textureTile.x * j,1f/textureTile.y * i));
-                    }
-                }
-            }
-            else
-            {
-                _sheetsArray[0] = new SpriteSheet(new Vector2(1f,1f), new Vector2(0f,0f));
-            }
         }
 
         public ParticleImage GetMain()
@@ -1361,13 +1293,7 @@ namespace AssetKits.ParticleImage
             main = GetMain();
             if(isMain)
                 children = GetChildren();
-
-#if UNITY_EDITOR
-            Stop(true);
-            Clear();
-            Play();
-#endif
-            }
+        }
 
         protected override void OnTransformParentChanged()
         {
@@ -1375,12 +1301,6 @@ namespace AssetKits.ParticleImage
             main = GetMain();
             if(isMain)
                 children = GetChildren();
-            
-#if UNITY_EDITOR
-            Stop(true);
-            Clear();
-            Play();
-#endif
         }
 
         /// <summary>
@@ -1418,7 +1338,7 @@ namespace AssetKits.ParticleImage
                 Prewarm();
             }
             
-            Simulate(_timeScale == TimeScale.Normal ? Time.deltaTime : Time.unscaledDeltaTime, true);
+            Simulate(_timeScale == TimeScale.Normal ? Time.deltaTime : Time.unscaledDeltaTime, prewarm);
 
             OnParticleStart();
         }
@@ -1535,7 +1455,7 @@ namespace AssetKits.ParticleImage
             if (multithreadEnabled)
             {
                 if(jobParticles.IsCreated)
-                    jobParticles.Dispose();
+                    jobParticles.Dispose(); 
                 if(trailData.IsCreated)
                     trailData.Dispose();
             }
@@ -1608,6 +1528,33 @@ namespace AssetKits.ParticleImage
         private Vector3 RotatePointAroundCenter(Vector3 point, Vector3 angles)
         {
             return Quaternion.Euler(angles) * (point);
+        }
+
+        private void UpdateSheets()
+        {
+            sheetsArray = new NativeArray<SpriteSheet>(textureTile.x * textureTile.y, multithreadEnabled ? Allocator.TempJob : Allocator.Temp);
+            
+            if (textureSheetEnabled)
+            {
+                for (int i = textureTile.y-1; i > -1; i--)
+                {
+                    for (int j = 0; j < textureTile.x; j++)
+                    {
+                        
+                        sheetsArray[(textureTile.y - 1 - i) * textureTile.x + j] = new SpriteSheet(new Vector2(1f/textureTile.x * (j+1),1f/textureTile.y * (i+1)), new Vector2(1f/textureTile.x * j,1f/textureTile.y * i));
+                    }
+                }
+            }
+            else
+            {
+                if (sprite != null)
+                {
+                    var rect = DataUtility.GetOuterUV(sprite);
+                    sheetsArray[0] = new SpriteSheet(new Vector2(rect[2],rect[3]), new Vector2(rect[0],rect[1]));
+                }
+                else
+                    sheetsArray[0] = new SpriteSheet(new Vector2(1f,1f), new Vector2(0f,0f));
+            }
         }
 
         private void Prewarm()
@@ -1816,6 +1763,8 @@ namespace AssetKits.ParticleImage
                 _loopTimer += deltaTime;
                 _burstTimer += deltaTime;
                 
+                UpdateSheets();
+                
 #if PARTICLE_IMAGE_JOBS
 
                 #region Jobs
@@ -1945,6 +1894,8 @@ namespace AssetKits.ParticleImage
                     _particleJobHandle = _particleJob.Schedule(JobParticles.Length, 16);
                     
                     _particleJobHandle.Complete();
+                    
+                    sheetsArray.Dispose();
                     
                     //Trail data
                     var totalTrailPoints = 0;
@@ -2629,9 +2580,29 @@ namespace AssetKits.ParticleImage
             }
         }
 
-        [SerializeField]
+        [SerializeField] private Sprite m_Sprite;
+        
+        public Sprite sprite
+        {
+            get
+            {
+                return m_Sprite;
+            }
+            set
+            {
+                if (m_Sprite == value)
+                {
+                    return;
+                }
+                m_Sprite = value;
+                SetMaterialDirty();
+            }
+        }
+
+        [SerializeField][Obsolete("Use sprite instead")]
         private Texture m_Texture;
 
+        [Obsolete("Use sprite instead")]
         public Texture texture
         {
             get
@@ -2712,6 +2683,9 @@ namespace AssetKits.ParticleImage
         {
             get
             {
+                if(sprite != null)
+                    return sprite.texture;
+                
                 return m_Texture == null ? s_WhiteTexture : m_Texture;
             }
         }
@@ -2927,6 +2901,18 @@ namespace AssetKits.ParticleImage
     public static class Extensions {
         public static float Remap (this float value, float from1, float to1, float from2, float to2) {
             float v = (value - from1) / (to1 - from1) * (to2 - from2) + from2;
+#if PARTICLE_IMAGE_JOBS
+            //Mathf.Approximately alternative for Burst compiler
+            if (math.abs(to1 - from1) < math.max(0.000001f *  math.max(math.abs(from1), math.abs(to1)), math.EPSILON * 8))
+            {
+                return to1;
+            }
+#else
+            if (Mathf.Approximately(from1, to1))
+            {
+                return to1;
+            }
+#endif
             return v;
         }
     }

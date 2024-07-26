@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using JetBrains.Annotations;
 using MEC;
 using MoreMountains.Tools;
 using ScriptableObjectArchitecture;
@@ -11,6 +12,7 @@ using UnityEngine;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
 using LogicUtils = LoogLib.Utils.LogicUtils;
+using Random = UnityEngine.Random;
 
 namespace SpaceShip.UI
 {
@@ -22,12 +24,11 @@ namespace SpaceShip.UI
     public class WaitEventRaise : BaseTutStep
     {
         public GameEvent eventWait;
-        
+
         public override void Play(Tutorial tutorial)
         {
             base.Play(tutorial);
             eventWait.AddListener(OnEventRaise);
-
         }
 
         private void OnEventRaise()
@@ -38,7 +39,6 @@ namespace SpaceShip.UI
 
         public override void Reset(Tutorial tutorial)
         {
-            
         }
 
         public override void Stop()
@@ -129,7 +129,7 @@ namespace SpaceShip.UI
 
     [System.Serializable]
     public class ShowHandAtBigChestPack : BaseTutStep
-        ,IModifyGachaRate
+        , IPackageExtract
     {
         public GameObjectVariable shopAddress;
         public GameObjectVariable packAddress;
@@ -141,6 +141,9 @@ namespace SpaceShip.UI
         public float timePreventBlock = 10f;
         private Coroutine _corouPreventBlock;
         private int step;
+        public List<CharacterEquipmentSlot> slotTypeAllow;
+        public List<ItemTier> itemTierAllow;
+        public List<ItemRarity> rarityAllow;
 
         public override void Play(Tutorial tutorial)
         {
@@ -149,9 +152,11 @@ namespace SpaceShip.UI
             CheckInventory();
             // ModifyCharacterEquipmentItem.modifyGachaRateTemp = this;
             step = 0;
-            if(timePreventBlock> 0){
+            if (timePreventBlock > 0)
+            {
                 _corouPreventBlock = TutorialManager.StartCoroutine(StartPreventBlock());
             }
+
             if (LogicUtils.IsScriptAddressNull(shopAddress) || LogicUtils.IsScriptAddressNull(packAddress))
             {
                 shopAddress.AddListener(OnValueChanged);
@@ -224,20 +229,31 @@ namespace SpaceShip.UI
             {
                 TutorialManager.StopCoroutine(_corouPreventBlock);
             }
+
             step = 4;
+            ItemPackage.alterExtract = this;
             targetBtn.onClick.Invoke();
+            ItemPackage.alterExtract = null;
             EndTut();
         }
 
-        public List<ItemWidthWeight> overrideRate;
-        public List<ItemWidthWeight> ModifyRate(List<ItemWidthWeight> originRate)
+
+        public ItemTreasureInfo[] Extract()
         {
-            // ModifyCharacterEquipmentItem.modifyGachaRateTemp = null;
-            if (overrideRate != null && overrideRate.Count > 0)
+            var pool = GameDatabase.Instance.GetItems<CharacterEquipmentItem>().Where(x =>
+                (slotTypeAllow.Count == 0 || slotTypeAllow.Contains(x.characterEquipmentSlot))
+                && (itemTierAllow.Count == 0 || itemTierAllow.Contains(x.equipmentSet.itemTier))
+            ).ToList();
+
+            return new ItemTreasureInfo[]
             {
-                return overrideRate;
-            }
-            return originRate;
+                new ItemTreasureInfo()
+                {
+                    item = pool[Random.Range(0, pool.Count)],
+                    quantity = 1,
+                    rarityID = rarityAllow[Random.Range(0, rarityAllow.Count)].ID
+                }
+            };
         }
     }
 
@@ -449,7 +465,8 @@ namespace SpaceShip.UI
                 TutorialManager.HideBlockInput();
                 _inventoryPanel = inventoryPanelAddress.Value
                     .GetComponentInChildren<InventoryPanel>();
-                _equipSlot = _inventoryPanel.Items.FirstOrDefault(x => x is InventorySlotUI slot &&  slot.Data.GetItem() is CharacterEquipmentItem) as InventorySlotUI;
+                _equipSlot = _inventoryPanel.Items.FirstOrDefault(x =>
+                    x is InventorySlotUI slot && slot.Data.GetItem() is CharacterEquipmentItem) as InventorySlotUI;
 
                 // var slotRectTransform = _equipSlot.GetComponent<RectTransform>();
                 // var targetHandPos = slotRectTransform.TransformPoint(slotRectTransform.rect.center);
@@ -646,7 +663,7 @@ namespace SpaceShip.UI
             }
 
             if (wave == -1 && chapter < bestMap) return true;
-            var bestWave =  GameDatabase.Instance.playerDataVariable.Value.dataMap.wavePassed;
+            var bestWave = GameDatabase.Instance.playerDataVariable.Value.dataMap.wavePassed;
             if (wave >= 1 && bestWave >= wave)
             {
                 return true;

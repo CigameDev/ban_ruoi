@@ -27,6 +27,8 @@ namespace SpaceShip.UI
         private Tutorial _activeTut;
         public IntVariable loadingSceneStatus;
         private List<Tutorial> tutPlayed;
+        public DialogueCtrl dialogueCtrl;
+        public FloatPopupCtrl floatPopupCtrl;
 
         private Button HandPointBtn
         {
