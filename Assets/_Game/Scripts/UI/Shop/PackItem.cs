@@ -1,5 +1,6 @@
 using I2.Loc;
 using SpaceShip.Core;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
@@ -11,6 +12,7 @@ namespace SpaceShip.UI
         [SerializeField]protected TextMeshProUGUI packName;
         [SerializeField] protected TextMeshProUGUI amountReward;
         [SerializeField] protected RewardClaimer rewardClaimer_1;
+        [SerializeField] protected List<RewardSlotUI> rewardSlotUIs;
         public IRequirement requirement;
         private Pack pack;
         protected IReward reward;
@@ -39,9 +41,32 @@ namespace SpaceShip.UI
 
             this.pack = pack;
             this.reward = pack.rewards;
-            if(reward is ItemInventoryReward _reward)
+            if (reward is ItemInventoryReward _reward)
             {
                 amountReward.text = _reward.GetText();
+            }
+            else if (reward is ListReward listReward && rewardSlotUIs != null)
+            {
+                for(int i =0; i< rewardSlotUIs.Count; i++)
+                {
+                    if(i < listReward.rewards.Count)
+                    {
+                        rewardSlotUIs[i].gameObject.SetActive(true);
+                        if (listReward.rewards[i] is ItemInventoryReward itemInventoryReward)
+                        {
+                            rewardSlotUIs[i].ShowBaseItem(itemInventoryReward);
+                        }
+                        else
+                        {
+
+                        }
+
+                    }
+                    else
+                    {
+                        rewardSlotUIs[i].gameObject.SetActive(false);
+                    }    
+                }
             }    
             requirement = this.pack.requirement;
             SetRewardClaimer();

@@ -19,6 +19,8 @@ namespace SpaceShip.UI
             if (slot != null)
             {
                 Debug.Log("Slotttttttttt");
+                visualItem.gameObject.SetActive(false);
+                equipmentUIShow.gameObject.SetActive(true);
                 var itemData = (slot.dataExtend as ItemInstance);
                 equipmentUIShow?.SetData(new EquipmentInfoUI()
                 {
@@ -37,6 +39,8 @@ namespace SpaceShip.UI
             if(itemInven != null && visualItem != null)
             {
                 Debug.Log("Chay vao day");
+                visualItem.gameObject.SetActive(true);
+                equipmentUIShow.gameObject.SetActive(false);
                 visualItem.ShowAmountText(true, itemInven.amount);
                 Sprite icon = itemInven.item.GetIcon("Default");
                 if (icon != null)
