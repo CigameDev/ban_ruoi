@@ -53,7 +53,7 @@ namespace SpaceShip.UI
             rewardClaimer_1.SetRequirement(requirement);
         }
 
-        private void UpdateText()
+        protected void UpdateText()
         {
             if(this.pack == null) return;
             string namePack = I2.Loc.LocalizationManager.GetTranslation("Shop/" + this.pack.idPack);
