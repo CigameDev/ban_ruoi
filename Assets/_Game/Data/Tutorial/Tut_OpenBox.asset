@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3af9c9a2dab149040890586b693dfd0b, type: 3}
+  m_Name: Tut_OpenBox
+  m_EditorClassIdentifier: 
+  order: 10
+  conditionActive:
+    rid: 2167700869259985250
+  tutId: treasure
+  playerDataVariable: {fileID: 11400000, guid: a982298f18ce90142be6b1f3fcd8aafc, type: 2}
+  _tutorialSteps:
+  - rid: 7184520719020589408
+  - rid: 7184520719020589409
+  - rid: 7184520719020589499
+  - rid: 7184520719020589589
+  - rid: 7184520719020589590
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 2167700869259985250
+      type: {class: ConditionTreasureCanClaim, ns: Survival.UI, asm: Assembly-CSharp}
+      data:
+        dataTreasure: {fileID: 11400000, guid: 348d6d7679190a74aba68ad12a7ed7fc, type: 2}
+    - rid: 7184520719020589408
+      type: {class: WaitEventRaise, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        conditionStep:
+          rid: -2
+        eventWait: {fileID: 11400000, guid: 15c853f9c79da114d8c25417e5683d85, type: 2}
+    - rid: 7184520719020589409
+      type: {class: ShowHandAtGoAddress, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        conditionStep:
+          rid: -2
+        touchActions:
+        - rid: 7184520719020589410
+        isPlayStart: 0
+        targetAddress: {fileID: 11400000, guid: 68a4b965ce4985a4bae141baba17a017, type: 2}
+    - rid: 7184520719020589410
+      type: {class: OpenHomeMenu, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        menuBtnAddress: {fileID: 11400000, guid: 68a4b965ce4985a4bae141baba17a017, type: 2}
+    - rid: 7184520719020589499
+      type: {class: ShowHandAtBigChestPack, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        conditionStep:
+          rid: -2
+        shopAddress: {fileID: 11400000, guid: 89ce3bd9436b34d4a927edf3d90f8735, type: 2}
+        packAddress: {fileID: 11400000, guid: 3f211b3fcf1d4274d87f21ce15698d27, type: 2}
+        packBuyBtnAddress: {fileID: 11400000, guid: da3a4174f854fed4a87276e17d32101e, type: 2}
+        delay: 1
+        itemRequired: {fileID: 11400000, guid: 3a5446e1527d94344bd40e5f24e37df6, type: 2}
+        timePreventBlock: -1
+        overrideRate:
+        - categorySlot: {fileID: 11400000, guid: 2e452e7dc37ccfc419d9f19183b3f3d1, type: 2}
+          weight: 1
+    - rid: 7184520719020589589
+      type: {class: WaitStep, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        conditionStep:
+          rid: -2
+        timeWait: 0
+    - rid: 7184520719020589590
+      type: {class: WaitAllPopupCloseClose, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        conditionStep:
+          rid: -2
+        popupCollection: {fileID: 11400000, guid: 4df5dd6cdd7ebeb43982891603afc9e2, type: 2}

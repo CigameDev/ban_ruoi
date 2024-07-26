@@ -60,7 +60,7 @@ namespace SpaceShip.UI
             {
                 gameObject.SetActive(false);
                 return;
-            }
+            }*/
 
             tutPlayed = new List<Tutorial>();
             parentHandPoint = handPointClick.parent.GetComponent<RectTransform>();
@@ -68,7 +68,7 @@ namespace SpaceShip.UI
             IsTutPlaying = false;
             tutorials.RemoveAll(x => x.IsTutDone());
             isHaveTut = tutorials.Count > 0;
-            InitAllTut();*/
+            InitAllTut();
         }
 
         private void OnEnable()

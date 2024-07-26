@@ -398,7 +398,7 @@ namespace SpaceShip.UI
 
         public void Action(ITutorialStep tutorialStep)
         {
-            menuBtnAddress.Value.GetComponent<EazyTabNGUI>().performClick();
+            menuBtnAddress.Value.GetComponent<Button>().onClick.Invoke();
             ((TutActions)tutorialStep).OnNextAction();
         }
 

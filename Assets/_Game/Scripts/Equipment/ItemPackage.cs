@@ -410,4 +410,18 @@ namespace SpaceShip.Equipment
             return controlExtractSo.ExtractData(characterEquipmentExtractConfig, itemTreasureInfo);
         }
     }
+    
+    
+    public interface IModifyGachaRate
+    {
+        List<ItemWidthWeight> ModifyRate(List<ItemWidthWeight> originRate);
+    }
+    
+    
+    [System.Serializable]
+    public class ItemWidthWeight
+    {
+        public CharacterEquipmentSlot categorySlot;
+        public float weight;
+    }
 }
