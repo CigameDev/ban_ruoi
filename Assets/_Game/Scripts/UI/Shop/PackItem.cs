@@ -1,3 +1,4 @@
+using I2.Loc;
 using SpaceShip.Core;
 using TMPro;
 using UnityEngine;
@@ -16,17 +17,26 @@ namespace SpaceShip.UI
 
         private void Start()
         {
-
+            LocalizationManager.OnLocalizeEvent += UpdateText;
         }
 
         private void OnDestroy()
         {
-           
+            LocalizationManager.OnLocalizeEvent -= UpdateText;
         }
         public void SetPack(Pack pack)
         {
             if(pack == null) return;
-            packName.text = pack.packName;
+            string namePack = I2.Loc.LocalizationManager.GetTranslation("Shop/" + pack.idPack);
+            if (namePack == "")
+            {
+                packName.text = pack.packName;
+            }
+            else
+            {
+                packName.text = namePack;
+            }    
+
             this.pack = pack;
             this.reward = pack.rewards;
             if(reward is ItemInventoryReward _reward)
@@ -42,6 +52,20 @@ namespace SpaceShip.UI
             rewardClaimer_1.SetReward(reward);
             rewardClaimer_1.SetRequirement(requirement);
         }
+
+        private void UpdateText()
+        {
+            if(this.pack == null) return;
+            string namePack = I2.Loc.LocalizationManager.GetTranslation("Shop/" + this.pack.idPack);
+            if (namePack == "")
+            {
+                packName.text = this.pack.packName;
+            }
+            else
+            {
+                packName.text = namePack;
+            }
+        }    
     }
 	
 }

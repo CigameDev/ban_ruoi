@@ -600,6 +600,7 @@ public class HomeView : MonoBehaviour
                 Debug.LogError("Mua hàng thất bại: " + errorMessage);
             }
         });
+
     }
     public void SetCurrentMap(int currentMap)
     {

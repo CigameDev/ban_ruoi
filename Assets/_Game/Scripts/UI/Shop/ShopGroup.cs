@@ -56,17 +56,6 @@ namespace SpaceShip.UI
         public string idShopGroupData;
         public int id;
         public string title;
-        public ShopGroupType type;
         public List<Pack> packs;
-    }
-
-    public enum ShopGroupType
-    {
-        ChapterPack,
-        DailyShop,
-        DrawEvent,
-        SupplyBox,
-        Gem,
-        Gold
     }
 }
