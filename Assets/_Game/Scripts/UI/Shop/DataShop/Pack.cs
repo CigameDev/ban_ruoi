@@ -10,6 +10,7 @@ namespace SpaceShip.UI
 	[System.Serializable]
 	public class Pack
 	{
+        public string idPack;
         public string packName;
         [SerializeReference]
         public IReward rewards;

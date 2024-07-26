@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using UnityEngine;
 
 public class UbhETwistLockOnShot : ETwistShot
@@ -106,4 +106,6 @@ public class UbhETwistLockOnShot : ETwistShot
 
     //    FinishedShot();
     //}
+
+
 }

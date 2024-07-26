@@ -39,13 +39,6 @@ public class CheatResources : MonoBehaviour
 
     private void OnClickEvoPoint()
     {
-        //DataManager.Instance.currency.evolutionPointNumber += 100;
-        //DataManager.Instance.SaveData();
-        //if(evoPointText != null)
-        //{
-        //    evoPointText.text = DataManager.Instance.currency.evolutionPointNumber.ToString();
-        //}    
-
         inventory.AddItem(evoPointItem, 100);
         if (evoPointText != null)
         {
@@ -56,13 +49,6 @@ public class CheatResources : MonoBehaviour
 
     private void OnClickSkillPoint()
     {
-        //DataManager.Instance.currency.skillPointNumber += 100;
-        //DataManager.Instance.SaveData();
-        //if(skillPointText != null)
-        //{
-        //    skillPointText.text = DataManager.Instance.currency.skillPointNumber.ToString();
-        //}
-
         inventory.AddItem(skillPointItem, 100);
         if (evoPointText != null)
         {
@@ -74,13 +60,6 @@ public class CheatResources : MonoBehaviour
 
     private void OnclickGem()
     {
-        //DataManager.Instance.currency.gem += 100;
-        //DataManager.Instance.SaveData();
-        //if(gemText != null)
-        //{
-        //    gemText.text = DataManager.Instance.currency.gem.ToString();
-        //}
-
         inventory.AddItem(gemItem, 100);
         if (gemText != null)
         {
@@ -92,18 +71,8 @@ public class CheatResources : MonoBehaviour
 
     private void OnclickGold()
     {
-        //DataManager.Instance.currency.goldNumber += 100;
-        //DataManager.Instance.SaveData();
-        //if (goldText != null)
-        //{
-        //    goldText.text = DataManager.Instance.currency.goldNumber.ToString();
-        //}
 
         inventory.AddItem(goldItem, 100);
-        //if (goldText != null)
-        //{
-        //    goldText.text = inventory.GetQuantity(goldItem).ToString();
-        //}
         GameDatabase.instance.playerDataVariable.Raise();
 
 

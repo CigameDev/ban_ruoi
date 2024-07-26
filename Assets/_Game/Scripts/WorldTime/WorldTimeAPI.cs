@@ -98,7 +98,30 @@ public class WorldTimeAPI : MonoBehaviour
             now = WorldTimeAPI.Instance.GetCurrentDateTime();
         }
         return new DateTime(now.Year, now.Month, now.Day, now.Hour, now.Minute, now.Second);
+    }
+
+    public static DateTime Now
+    {
+        get
+        {
+            if (Instance == null)
+            {
+                return DateTime.Now;
+            }
+
+            return Instance.GetTimeNow();
+        }
+    }
+    public long TimeSince1970()
+    {
+        DateTime now = GetTimeNow();
+        return now.Ticks / 10000000 - 62135596800;
     }    
+    public long TimeSince1970(DateTime datetime)
+    {
+        return datetime.Ticks / 10000000 - 62135596800;
+
+    }
 }
 
 

@@ -236,12 +236,13 @@ public class TalentTreePanel : MonoBehaviour, IPointerClickHandler
 
     public void SetSkillPointText()
     {
-        skillPointText.text = skillPoint.ToString();
+        skillPointText.text = $"{inventory.GetQuantity(skillPointItem)}";
     }    
 
     public void SetEvolutionpointText()
     {
-        evolutionPointText.text = evolutionPoint.ToString();
+        //evolutionPointText.text = evolutionPoint.ToString();
+        evolutionPointText.text = $"{inventory.GetQuantity(evoPointItem)}";
     }    
 
     public void HideProcessObjectIndex(int  index)

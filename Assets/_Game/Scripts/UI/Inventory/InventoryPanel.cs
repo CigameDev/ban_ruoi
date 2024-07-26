@@ -187,12 +187,34 @@ namespace SpaceShip.UI
             }
 
             MMEventManager.AddListener(this);
+            Inventory.onInventoryChangeEvent -= OnInventoryChanged; 
+            Inventory.onInventoryChangeEvent += OnInventoryChanged; 
+        }
+
+        private void OnInventoryChanged(BehaviorInventoryEvent obj)
+        {
+            if (obj.inventory == GameDatabase.Instance.playerDataVariable.Value.inventory)
+            {
+                var item = obj.currentSlot.GetItem();
+                if (item is CharacterEquipmentItem)
+                {
+                    if (obj.currentSlot.quantity > 0)
+                    {
+                        DataSource.Add(obj.currentSlot);
+                    }
+                    else
+                    {
+                        DataSource.Remove(obj.currentSlot);
+                    }
+                }
+            }
         }
 
         protected override void OnDisable()
         {
-            base.OnDisable();
+            Inventory.onInventoryChangeEvent -= OnInventoryChanged; 
             MMEventManager.RemoveListener(this);
+            base.OnDisable();
         }
 
         private async void OnChangeTab(EazyGroupTabNGUI tabs)
@@ -282,6 +304,7 @@ namespace SpaceShip.UI
                 selectCharacter.AddListener(OnChooseCharacter);
                 OnChooseCharacter();
             }
+            UpdateStat();
         }
 
         private void LateUpdate()
@@ -390,6 +413,7 @@ namespace SpaceShip.UI
 
             base.OnDisable();
             categoryPanel.DataSource.Clear();
+            GameDatabase.Instance.playerDataVariable.Raise();
         }
 
 
@@ -542,6 +566,23 @@ namespace SpaceShip.UI
                 x.characterID.Equals(characterItem.ID));
             var level = levelUpgrade?.levelCharacter ?? 1;
             txtLevelCharacter.text = $"{level}";*/
+        }
+
+        private bool _isPause = false;
+        protected override void Update()
+        {
+            if(_isPause) return;
+            base.Update();
+        }
+
+        public void PauseListView()
+        {
+            _isPause = true;
+        }
+
+        public void ResumeListView()
+        {
+            _isPause = false;
         }
     }
 

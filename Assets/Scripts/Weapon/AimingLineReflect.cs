@@ -38,7 +38,7 @@ public class AimingLineReflect : MonoBehaviour
             if (hits.Length > 0 ) {
                 var hit = hits[hits.Length - 1];
                 pos = hit.point;
-                dir = Vector3.Reflect(dir, hit.normal);
+                dir = Vector3.Reflect(dir, hit.normal).normalized;
                 line.SetPosition(i + 1, hit.point);
                 
             } else

@@ -35,7 +35,6 @@ namespace SpaceShip.Core
 
         public SlotInventory AddItem(BaseItem item, int quantity, IExtendData data = null)
         {
-			Debug.Log($"Item Add {item.ID}");
             SlotInventory slot;
             bool newSlot = false;
             var itemID = item.ID;
@@ -258,6 +257,39 @@ namespace SpaceShip.Core
             get => mainInventory;
             set => mainInventory = value;
         }
+
+        [NonSerialized]
+        private int _mergeKeyType;
+
+        public int MergeKeyType
+        {
+            get
+            {
+                if (_mergeKeyType == 0)
+                {
+                    _mergeKeyType = CombineCacheData.BuildKeySameType(this);
+                }
+
+                return _mergeKeyType;
+            }
+            set => _mergeKeyType = value;
+        }
+        [NonSerialized]
+        private int _mergeKeySlot;
+        public int MergeKeySlot 
+        {
+            get
+            {
+                if (_mergeKeySlot == 0)
+                {
+                    _mergeKeySlot = CombineCacheData.BuildKeySameSlot(this);
+                }
+
+                return _mergeKeySlot;
+            }
+            set => _mergeKeySlot = value;
+        }
+        public RecipeMerge RecipeMerge { get; set; }
 
         public int GetRank()
         {

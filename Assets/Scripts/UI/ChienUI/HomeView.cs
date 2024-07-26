@@ -14,6 +14,10 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
+#if !UNITY_EDITOR
+using SpaceShip.SDK;
+#endif
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -48,27 +52,28 @@ public class HomeView : MonoBehaviour
     [SerializeField] ChapterRewardConfigVariable chapterRewardConfigVariable;
     [SerializeField] GameObject notiChapterReward;
     List<MapData> listMapData = new List<MapData>();
+    Coroutine coroutineCooldown;
 
     float unitTime;
-    int energyToFull;
     public float timeToRecoverEnergy { get; private set; }
     public EnergySO energySO;
     public PlaneDataVariable planeDataVariable;
 
     private LevelRewardConfigVariable levelRewardConfigVariable;
     private Inventory inventory;
-    private BaseItem expItem;
+    private BaseItem expItem,energyItem;
     private ScreenChangeButton shopScreenChange, inventoryScreenChange, battleScreenChange, specialModeScreenChange, talentTreeScreenChange, curScreenChangeButton;
 
     public int mapSelected { get; set; }//map hien tai ,se choi
     private int mapUnlocked;//map da unlock
     private int allMap;
 
+    private CanvasGroup canvasGroup;
     private DataCurrency currency;
     private DataSaveMap dataSaveMap;
     private Maps _maps;
 
-    private DateTime lastTimeIncreaseEnergy;
+    private PlayerDataVariable playerDataVariable;
     private float timeToFullEnergy;
     private bool isRecoverEnergy = false;
     public bool IsRecoverEnergy => isRecoverEnergy;
@@ -77,14 +82,16 @@ public class HomeView : MonoBehaviour
 
     [SerializeField] LongVariable goldVariable, gemVariable;
     [SerializeField] IntVariable energyVariable;
+      
 
     private void Awake()
     {
         Instance = this;
-
+        canvasGroup = GetComponent<CanvasGroup>();
         currency = DataManager.Instance.currency;
         dataSaveMap = DataManager.Instance.map;
         levelRewardConfigVariable = GameDatabase.Instance.levelRewardConfigVariable;
+        playerDataVariable = GameDatabase.Instance.playerDataVariable;
 
         allMap = MapManager.Instance.NumberMap;
         listMapData = MapManager.Instance.GetMaps().maps;
@@ -118,27 +125,30 @@ public class HomeView : MonoBehaviour
     {
         MMEventManager.TriggerEvent(new LoadNewSceneEvent());
         curScreenChangeButton = battleScreenChange;
-        battlePassBtn.onClick.AddListener(ClickBattlePassBtn);
-        packCardBtn.onClick.AddListener(ClickPackCardBtn);
-        growthPackBtn.onClick.AddListener(ClickGrowthCardBtn);
-        dailyPackBtn.onClick.AddListener(ClickDailyCardBtn);
-        missionPackBtn.onClick.AddListener(ClickMissionCardBtn);
-        dailyRewardBtn.onClick.AddListener(ClickDailyRewardBtn);
-        bagBtn.onClick.AddListener(ClickBagBtn);
-        eventBtn.onClick.AddListener(ClickEventBtn);
-        showMapBtn.onClick.AddListener(ClickShowMapBtn);
-        chapterRewardBtn.onClick.AddListener(ClickChapterRewardBtn);
-        idleRewardBtn.onClick.AddListener(ClickIdleRewardBtn);
-        playBtn.onClick.AddListener(ClickPlayButton);
+
+        //battlePassBtn.onClick.AddListener(ClickBattlePassBtn);
+        //packCardBtn.onClick.AddListener(ClickPackCardBtn);
+        //growthPackBtn.onClick.AddListener(ClickGrowthCardBtn);
+        //dailyPackBtn.onClick.AddListener(ClickDailyCardBtn);
+        //missionPackBtn.onClick.AddListener(ClickMissionCardBtn);
+        //dailyRewardBtn.onClick.AddListener(ClickDailyRewardBtn);
+        //bagBtn.onClick.AddListener(ClickBagBtn);
+        //eventBtn.onClick.AddListener(ClickEventBtn);
+        //showMapBtn.onClick.AddListener(ClickShowMapBtn);
+        //chapterRewardBtn.onClick.AddListener(ClickChapterRewardBtn);
+        //idleRewardBtn.onClick.AddListener(ClickIdleRewardBtn);
+        //playBtn.onClick.AddListener(ClickPlayButton);
+        AddAllListener();
+        
 
         shopBtn.onClick.AddListener(ClickShopBtn);
         inventoryBtn.onClick.AddListener(ClickInventoryBtn);
         battleBtn.onClick.AddListener(ClickBattleBtn);
         specialModeBtn.onClick.AddListener(ClickSpecialModeBtn);
         talentTreeBtn.onClick.AddListener(ClickTalentTreeBtn);
-
         settingBtn.onClick.AddListener(OnClickSetting);
         energyButton.onClick.AddListener(OnClickEnergyBtn);
+
         _maps = MapManager.Instance.GetMaps();
 
         ChangeSkeletonData(listSkeDataMap.GetSkeDataIndex(this.mapSelected - 1));
@@ -147,6 +157,7 @@ public class HomeView : MonoBehaviour
         SetWaveCompletedText(mapSelected);
 
         expItem = GameDatabase.Instance.expItem;
+        energyItem = GameDatabase.Instance.energyItem;
         inventory = GameDatabase.Instance.playerDataVariable.Value.inventory;
 
         SetGoldText();
@@ -159,7 +170,8 @@ public class HomeView : MonoBehaviour
         ShowVisualLevelPlayer();
         GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.Home);
 
-        SetEnergyStart();
+        //SetEnergyStart();
+        UpdateStartEnergy();
         unitTime = energySO.recoverTimeEnergy * 60f;
 
         LoadDataChapterReward();
@@ -169,27 +181,18 @@ public class HomeView : MonoBehaviour
     private void Update()
     {
 
-        if (!isRecoverEnergy) return;
+        if (!isRecoverEnergy || energyVariable.Value >= energySO.maxEnergy) return;
 
         timeToFullEnergy -= Time.deltaTime;
-        timeToRecoverEnergy = timeToFullEnergy - (energyToFull - 1) * unitTime;
-        if (timeToFullEnergy <= (energyToFull - 1) * unitTime)
+        timeToRecoverEnergy = timeToFullEnergy - (energySO.maxEnergy - energyVariable.Value - 1) * unitTime;
+        if (timeToFullEnergy <= (energySO.maxEnergy - energyVariable.Value - 1) * unitTime)
         {
-            energyAmount++;
-            energyToFull--;
-            currency.lastTimeIncreaseEnergy = StringTimeNow();
-            SetEnergyText();
+            playerDataVariable.AddEnergy(1);
         }
         if (timeToFullEnergy <= 0f)
         {
             timeCoolDown.text = "00:00:00";
             isRecoverEnergy = false;
-            if (energyAmount < energySO.maxEnergy)
-            {
-                energyAmount = energySO.maxEnergy;
-            }
-            SetEnergyText();
-            energyPanel.GetComponent<BuyEnergyPanel>().SetTextEnergy();
             return;
         }
         timeCoolDown.text = TimeSpan.FromSeconds(timeToFullEnergy).ToString("hh\\:mm\\:ss");
@@ -199,14 +202,18 @@ public class HomeView : MonoBehaviour
     {
         //ShowComingSoon();
         //return;
+        SetCanvasGroupVisibility(false);
 
         if (curScreenChangeButton == talentTreeScreenChange) return;
         curScreenChangeButton.ZoomOutIcon();
         curScreenChangeButton.ShowLeft(false);
         curScreenChangeButton.ShowRight(false);
+        curScreenChangeButton.ShowText(false);
+
         talentTreeScreenChange.ZoomInIcon();
         talentTreeScreenChange.ShowLeft(true);
         talentTreeScreenChange.ShowRight(false);
+        talentTreeScreenChange.ShowText(true);
 
         curScreenChangeButton = talentTreeScreenChange;
 
@@ -219,13 +226,18 @@ public class HomeView : MonoBehaviour
         ShowComingSoon();
         return;
 
+        SetCanvasGroupVisibility(false);
+
         if (curScreenChangeButton == specialModeScreenChange) return;
         curScreenChangeButton.ZoomOutIcon();
         curScreenChangeButton.ShowLeft(false);
         curScreenChangeButton.ShowRight(false);
+        curScreenChangeButton.ShowText(false);
+
         specialModeScreenChange.ZoomInIcon();
         specialModeScreenChange.ShowLeft(true);
         specialModeScreenChange.ShowRight(true);
+        specialModeScreenChange.ShowText(true);
 
         curScreenChangeButton = specialModeScreenChange;
 
@@ -235,14 +247,19 @@ public class HomeView : MonoBehaviour
 
     private void ClickBattleBtn()
     {
+        SetCanvasGroupVisibility(true);
+
         if (curScreenChangeButton == battleScreenChange) return;
 
         curScreenChangeButton.ZoomOutIcon();
         curScreenChangeButton.ShowLeft(false);
         curScreenChangeButton.ShowRight(false);
+        curScreenChangeButton.ShowText(false);
+
         battleScreenChange.ZoomInIcon();
         battleScreenChange.ShowLeft(true);
         battleScreenChange.ShowRight(true);
+        battleScreenChange.ShowText(true);
 
         curScreenChangeButton = battleScreenChange;
 
@@ -255,19 +272,23 @@ public class HomeView : MonoBehaviour
         // ShowComingSoon();
         // return;
 
+        SetCanvasGroupVisibility(false);
+
         if (curScreenChangeButton == inventoryScreenChange) return;
 
         curScreenChangeButton.ZoomOutIcon();
         curScreenChangeButton.ShowLeft(false);
         curScreenChangeButton.ShowRight(false);
+        curScreenChangeButton.ShowText(false);
+
         inventoryScreenChange.ZoomInIcon();
         inventoryScreenChange.ShowLeft(true);
         inventoryScreenChange.ShowRight(true);
+        inventoryScreenChange.ShowText(true);
 
         curScreenChangeButton = inventoryScreenChange;
 
 
-        //HomeCanVas.Instance.SelectPopupBase(HomeCanVas.Instance.InventoryPanel);
         HomeCanVas.Instance.SelectPopupBase(HomeCanVas.Instance.inventorySlide);
 
     }
@@ -277,14 +298,19 @@ public class HomeView : MonoBehaviour
         //ShowComingSoon();
         //return;
 
+        SetCanvasGroupVisibility(false);
+
         if (curScreenChangeButton == shopScreenChange) return;
 
         curScreenChangeButton.ZoomOutIcon();
         curScreenChangeButton.ShowLeft(false);
         curScreenChangeButton.ShowRight(false);
+        curScreenChangeButton.ShowText(false);
+
         shopScreenChange.ZoomInIcon();
         shopScreenChange.ShowLeft(false);
         shopScreenChange.ShowRight(true);
+        shopScreenChange.ShowText(true);
 
         curScreenChangeButton = shopScreenChange;
 
@@ -300,10 +326,11 @@ public class HomeView : MonoBehaviour
     {
         int level = currency.playerLevel;
         int expCur = inventory.GetQuantity(expItem);
-
+        
         if (expCur >= levelRewardConfigVariable.Value.levelRewardSlots[level].expTotal)
         {
-            level++;
+            var rewardSlot = levelRewardConfigVariable.Value.levelRewardSlots.LastOrDefault(x=>x.expTotal <=  expCur);
+            level = rewardSlot.level;
         }
         levelText.text = levelText.text = $"Lv.{level}";
         if (level > 0)
@@ -377,11 +404,12 @@ public class HomeView : MonoBehaviour
 
     private void ClickPlayButton()
     {
-        if (energyAmount >= energySO.energyPerPlay)
+        //if (energyAmount >= energySO.energyPerPlay)
+        if (energyVariable.Value >= energySO.energyPerPlay)
         {
             //energyAmount -= energySO.energyPerPlay;
-            energyText.text = $"{energyAmount - energySO.energyPerPlay}/{energySO.maxEnergy}";
-
+            //inventory.RemoveItem(energyItem,energySO.energyPerPlay);
+            energyText.text = $"{energyVariable.Value - energySO.energyPerPlay}/{energySO.maxEnergy}";
             rectFlyEnergy.gameObject.SetActive(true);
             playBtn.interactable = false;
             FlyReduceEnergy();
@@ -391,6 +419,7 @@ public class HomeView : MonoBehaviour
         {
             string content = I2.Loc.LocalizationManager.GetTranslation("HomeUI/Not_Enough_Energy");
             NotiPanel.instance.SpawnNoti(content);
+            OnClickEnergyBtn();
         }
 
         dataSaveMap.mapCurrent = mapSelected;
@@ -425,7 +454,24 @@ public class HomeView : MonoBehaviour
         //SceneManager.LoadScene(GameConst.GAMEPLAY);
         StartCoroutine(LoadAsyncGamePlay());
     }
-    private void OnDestroy()
+
+    private void AddAllListener()
+    {
+        battlePassBtn.onClick.AddListener(ClickBattlePassBtn);
+        packCardBtn.onClick.AddListener(ClickPackCardBtn);
+        growthPackBtn.onClick.AddListener(ClickGrowthCardBtn);
+        dailyPackBtn.onClick.AddListener(ClickDailyCardBtn);
+        missionPackBtn.onClick.AddListener(ClickMissionCardBtn);
+        dailyRewardBtn.onClick.AddListener(ClickDailyRewardBtn);
+        bagBtn.onClick.AddListener(ClickBagBtn);
+        eventBtn.onClick.AddListener(ClickEventBtn);
+        showMapBtn.onClick.AddListener(ClickShowMapBtn);
+        chapterRewardBtn.onClick.AddListener(ClickChapterRewardBtn);
+        idleRewardBtn.onClick.AddListener(ClickIdleRewardBtn);
+        playBtn.onClick.AddListener(ClickPlayButton);
+    }    
+
+    private void RemoveAllListener()
     {
         battlePassBtn.onClick.RemoveListener(ClickBattlePassBtn);
         packCardBtn.onClick.RemoveListener(ClickPackCardBtn);
@@ -440,26 +486,31 @@ public class HomeView : MonoBehaviour
         idleRewardBtn.onClick.RemoveListener(ClickIdleRewardBtn);
         playBtn.onClick.RemoveListener(ClickPlayButton);
 
-        shopBtn.onClick.RemoveListener(ClickShopBtn);
-        inventoryBtn.onClick.RemoveListener(ClickInventoryBtn);
-        battleBtn.onClick.RemoveListener(ClickBattleBtn);
-        specialModeBtn.onClick.RemoveListener(ClickSpecialModeBtn);
-        talentTreeBtn.onClick.RemoveListener(ClickTalentTreeBtn);
-
-        settingBtn.onClick.RemoveListener(OnClickSetting);
-
-        SaveLastTime();
-    }
-    private void SaveLastTime()
+    }    
+    private void OnDestroy()
     {
-        if (energyAmount - energySO.energyPerPlay >= energySO.maxEnergy)
-        {
-            currency.lastTimeIncreaseEnergy = StringTimeNow();
-        }
-        currency.energyPoint = energyAmount;
-        DataManager.Instance.SaveData();
-    }
+        //battlePassBtn.onClick.RemoveListener(ClickBattlePassBtn);
+        //packCardBtn.onClick.RemoveListener(ClickPackCardBtn);
+        //growthPackBtn.onClick.RemoveListener(ClickGrowthCardBtn);
+        //dailyPackBtn.onClick.RemoveListener(ClickDailyCardBtn);
+        //missionPackBtn.onClick.RemoveListener(ClickMissionCardBtn);
+        //dailyRewardBtn.onClick.RemoveListener(ClickDailyRewardBtn);
+        //bagBtn.onClick.RemoveListener(ClickBagBtn);
+        //eventBtn.onClick.RemoveListener(ClickEventBtn);
+        //showMapBtn.onClick.RemoveListener(ClickShowMapBtn);
+        //chapterRewardBtn.onClick.RemoveListener(ClickChapterRewardBtn);
+        //idleRewardBtn.onClick.RemoveListener(ClickIdleRewardBtn);
+        //playBtn.onClick.RemoveListener(ClickPlayButton);
 
+        //shopBtn.onClick.RemoveListener(ClickShopBtn);
+        //inventoryBtn.onClick.RemoveListener(ClickInventoryBtn);
+        //battleBtn.onClick.RemoveListener(ClickBattleBtn);
+        //specialModeBtn.onClick.RemoveListener(ClickSpecialModeBtn);
+        //talentTreeBtn.onClick.RemoveListener(ClickTalentTreeBtn);
+        //energyButton.onClick.RemoveListener(OnClickEnergyBtn);
+
+        RemoveAllListener();
+    }
 
     #region EnergyGroup
     private String StringDateTime(DateTime dateTime)
@@ -473,55 +524,54 @@ public class HomeView : MonoBehaviour
         DateTime timeNow = WorldTimeAPI.Instance.GetTimeNow();
         return StringDateTime(timeNow);
     }
-    private DateTime GetLastTimeIncreaseEnergy()
+
+    private void UpdateStartEnergy()
     {
-        string timeString = currency.lastTimeIncreaseEnergy;
-        DateTime lastTime = DateTime.Parse(timeString, CultureInfo.InvariantCulture);
-        return lastTime;
-    }
-    private void SetEnergyStart()
-    {
-        lastTimeIncreaseEnergy = GetLastTimeIncreaseEnergy();
-        DateTime timeNow = WorldTimeAPI.Instance.GetTimeNow();
-        TimeSpan durationTime = timeNow - lastTimeIncreaseEnergy;
-        if (new DateTime(timeNow.Year, timeNow.Month, timeNow.Day, 0, 0, 0) > lastTimeIncreaseEnergy)
+        DateTime now = WorldTimeAPI.Instance.GetTimeNow();
+        if(WorldTimeAPI.Instance.TimeSince1970(new DateTime(now.Year,now.Month,now.Day,0,0,0)) > playerDataVariable.Value.energyMemoryTime)
         {
             ResetRemainGemAds();
-        }
-        float timeOffDuration = (float)durationTime.TotalSeconds;
+            //Sang ngay moi thi Reset
+        }    
+        long deltaTime = WorldTimeAPI.Instance.TimeSince1970(now) - playerDataVariable.Value.energyMemoryTime;
 
-
-        if (energyAmount >= energySO.maxEnergy)
+        if (energyVariable.Value >= energySO.maxEnergy)
         {
-            timeToFullEnergy = 0;
-            currency.lastTimeIncreaseEnergy = StringTimeNow();
+            //Khong can xu ly hien thi
+            timeToFullEnergy = 0f;
             isRecoverEnergy = false;
+            timeCoolDown.text = "00:00:00";
+
         }
         else
         {
-            int numberEnergyIncrease = (int)Math.Floor(timeOffDuration / (energySO.recoverTimeEnergy * 60f));
-            if (energyAmount + numberEnergyIncrease >= energySO.maxEnergy)
+            int addEnergy = (int)(deltaTime * 1f / (energySO.recoverTimeEnergy * 60f));
+            int distanceToMaxEnergy = energySO.maxEnergy - energyVariable.Value;
+            if(addEnergy >= distanceToMaxEnergy)
             {
-                energyAmount = energySO.maxEnergy;
-                timeToFullEnergy = 0;
-                currency.lastTimeIncreaseEnergy = StringTimeNow();
+                //khong can xu ly hien thi
+                timeToFullEnergy = 0f;
+                playerDataVariable.AddEnergy(distanceToMaxEnergy);
                 isRecoverEnergy = false;
+                timeCoolDown.text = "00:00:00";
+
             }
             else
             {
-                timeToFullEnergy = (energySO.maxEnergy - energyAmount) * energySO.recoverTimeEnergy * 60f - timeOffDuration;
-                energyAmount += numberEnergyIncrease;
-                TimeSpan newTimeSpan = TimeSpan.FromSeconds(numberEnergyIncrease * energySO.recoverTimeEnergy * 60f);
-                currency.lastTimeIncreaseEnergy = StringDateTime(lastTimeIncreaseEnergy + newTimeSpan);
+                timeToFullEnergy = (energySO.maxEnergy - energyVariable.Value) * energySO.recoverTimeEnergy * 60f - deltaTime;
+                playerDataVariable.AddEnergy(addEnergy);
                 isRecoverEnergy = true;
+                //xu ly hien thi
+                //StartCoroutine
             }
+            playerDataVariable.Raise();
+
         }
-        energyToFull = energySO.maxEnergy - energyAmount;
         SetEnergyText();
-    }
+    }    
     public void SetEnergyText()
     {
-        energyText.text = $"{energyAmount}/{energySO.maxEnergy}";
+        energyText.text = $"{energyVariable.Value}/{energySO.maxEnergy}";
     }
     private void ResetRemainGemAds()
     {
@@ -567,11 +617,11 @@ public class HomeView : MonoBehaviour
 
     public void SetGoldText()
     {
-        goldText.text = $"{goldVariable.Value}";
+        goldText.text = $"{StringUtils.convertMoneyAndAddText(goldVariable.Value)}";
     }
     public void SetGemText()
     {
-        gemText.text = $"{gemVariable.Value}";
+        gemText.text = $"{StringUtils.convertMoneyAndAddText(gemVariable.Value)}";
     }
 
 
@@ -620,6 +670,8 @@ public class HomeView : MonoBehaviour
 
     public void AddEnergy(int energy)
     {
+        inventory.AddItem(energyItem, energy);
+        planeDataVariable.Raise();
         energyAmount += energy;
         currency.energyPoint = energyAmount;
         DataManager.Instance.SaveData();
@@ -684,5 +736,22 @@ public class HomeView : MonoBehaviour
             //Hide noti
             notiChapterReward.SetActive(false);
         }
+    }
+
+    private void SetCanvasGroupVisibility(bool isVisible)
+    {
+        canvasGroup.alpha = isVisible ? 1f : 0f;
+        canvasGroup.blocksRaycasts = isVisible;
+        canvasGroup.interactable = isVisible;
+
+        if(isVisible)
+        {
+            AddAllListener();
+        }    
+        else
+        {
+            RemoveAllListener();
+        }    
+
     }
 }

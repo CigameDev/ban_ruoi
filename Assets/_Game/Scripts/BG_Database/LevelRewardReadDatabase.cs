@@ -6,8 +6,6 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
 using UnityEngine;
-using static BansheeGz.BGDatabase.BGEntitySheetDataInfo;
-using static Doozy.Runtime.Colors.Models.RGB;
 
 namespace SpaceShip.BG_Database
 {
@@ -15,7 +13,7 @@ namespace SpaceShip.BG_Database
       fileName = "LevelRewardReadDatabase.asset",
       menuName = "Database Load Data Handler/LevelRewardReadDatabase",
       order = 120)]
-    public class LevelRewardReadDatabase : SerializedScriptableObject
+    public class LevelRewardReadDatabase : SerializedScriptableObject,IDatabaseLoad
     {
         private string EquipmentCode = "Equipment";
         public Dictionary<string, BaseItem> baseItemConfig;
@@ -131,6 +129,38 @@ namespace SpaceShip.BG_Database
 
             return reward;
         }    
+        
+        
+        public List<string> GetFeatures()
+        {
+            return new List<string>()
+            {
+                "Level Reward"
+            };
+        }
+
+        public List<string> GetDesFeatures()
+        {
+            return new List<string>()
+            {
+                "Level Reward"
+            };
+        }
+
+        public void LoadDatabase(string feature)
+        {
+            #region UNITY_EDITOR
+
+            switch (feature)
+            {
+                case "Level Reward":
+                    LoadData();
+                    break;
+                default: break;
+            }
+
+            #endregion
+        }
     }
     [System.Serializable]
     public class LevelRewardSlot

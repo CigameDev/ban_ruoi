@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using MoreMountains.Tools;
 using ScriptableObjectArchitecture;
 using UnityEngine;
 using UnityEngine.Events;
@@ -8,7 +9,7 @@ using UnityEngine.Events;
 namespace SpaceShip.UI
 {
 	
-	public class BlockInputManager : MonoBehaviour
+	public class BlockInputManager : MonoBehaviour,MMEventListener<BlockInputData>
 	{
         public GameEvent[] eventOpenBlock;
         public GameEvent[] eventCloseBlock;
@@ -34,11 +35,14 @@ namespace SpaceShip.UI
                 var evt = eventCloseBlock[i];
                 evt?.AddListener(HideBlock);
             }
+            
+            MMEventManager.AddListener(this);
         }
 
 
         private void OnDisable()
         {
+            MMEventManager.RemoveListener(this);
             for (int i = 0; i < eventOpenBlock.Length; i++)
             {
                 var evt = eventOpenBlock[i];
@@ -109,6 +113,23 @@ namespace SpaceShip.UI
             }
         }
 
-	}
-	
+        public void OnMMEvent(BlockInputData eventType)
+        {
+            if (eventType.show)
+            {
+                ShowBlock();
+            }
+            else
+            {
+                HideBlock();
+            }
+        }
+    }
+
+
+    [Serializable]
+    public struct BlockInputData
+    {
+        public bool show;
+    }
 }

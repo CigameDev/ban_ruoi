@@ -1,4 +1,5 @@
 ﻿using BansheeGz.BGDatabase;
+using Facebook.Unity;
 using SpaceShip.Core;
 using SpaceShip.Equipment;
 using System;
@@ -16,19 +17,28 @@ namespace SpaceShip.UI
         public IReward reward;
 
         protected List<IReward> rewardsExtract;
-
+        
         [SerializeField] protected Button btnRequire;
         [SerializeField] protected Image iconItem;
         [SerializeField] protected TextMeshProUGUI itemText;
         [SerializeField] protected TextMeshProUGUI actionText;
 
-        protected  virtual void Start()
+        protected void OnEnable()
+        {
+            
+        }
+        protected virtual void Start()
         {
             btnRequire.onClick.AddListener(OnClickButtonRequire);
         }
 
-        private void OnClickButtonRequire()
+        protected void OnClickButtonRequire()
         {
+            if (requirement == null)
+            {
+                Debug.Log("Requirement Null ");
+                return;
+            }
             if (requirement.IsMeetRequirement(null))
             {
                 ClaimReward();
@@ -40,17 +50,17 @@ namespace SpaceShip.UI
         }
         public void ClaimReward()
         {
-            if(reward is PackageReward packageReward)
+            if (reward is PackageReward packageReward)
             {
                 rewardsExtract = packageReward.ExtractRewards();
             }
             requirement.FillRequirement(null, VisualAfterPurchase, null);
-            //PerformRewardAction();//test khong mat curency
         }
 
         public void SetRequirement(IRequirement rq)
         {
             this.requirement = rq;
+            this.requirement?.RegisterMeetRequireChanged(ShowVisualRequirement);
             ShowVisualRequirement();
         }
 
@@ -61,10 +71,6 @@ namespace SpaceShip.UI
 
         public virtual void ShowVisualRequirement()
         {
-            SetTextAction();
-            SetTextIcon();
-            SetIconIem();
-
             VisualByRequirement();
         }
         public virtual void PerformRewardAction()
@@ -74,79 +80,102 @@ namespace SpaceShip.UI
         public void VisualAfterPurchase(bool value)
         {
             ShowVisualRequirement();
-            reward.Claim();
+            //reward.Claim();
             PerformRewardAction();
-        }
 
-
-        protected virtual void SetIconIem()
-        {
-            if (iconItem != null)
+            List<IReward> listReward = new List<IReward>();
+            if(reward is PackageReward packageReward)
             {
-                Sprite sp = requirement.GetIcon();
-                if (sp != null)
-                {
-                    iconItem.sprite = sp;
-                }
+                listReward = packageReward.ExtractRewards();
             }
+            else
+            {
+                listReward.Add(reward);
+            }
+            PopupInfoRewards popupInfo = new PopupInfoRewards
+            {
+                
+                //rewards = new List<IReward> { reward },
+                rewards = listReward,
+                canMulti = true,
+                saveType = RewardClaimTiming.Immediate
+            };
+            GameDatabase.Instance.popupInfoRewardsGameEvent.Raise(popupInfo);
         }
 
         protected virtual void SetTextAction()
         {
-            if (actionText != null)
+            if (actionText != null && requirement != null)
             {
                 actionText.text = requirement.GetTextCost();
             }
         }
         protected virtual void SetTextIcon()
         {
-            if (itemText != null)
+            if (itemText != null && requirement != null)
             {
                 itemText.text = requirement.GetTextCost();
             }
         }
 
-        protected void VisualByRequirement()
+        protected virtual void VisualByRequirement()
         {
-            
-
             IRequirement rq = GetActiveRequirement(this.requirement);
-            if(rq is FreeRequirement)
+            Sprite spriteItem = null;
+            if(rq != null)
             {
-                iconItem.gameObject.SetActive(false);
-                itemText.gameObject.SetActive(false);
-                actionText.gameObject.SetActive(true);
+                spriteItem = requirement.GetIcon();
             }
-            else if(rq is RewardAdsRequirement)
+
+            if (spriteItem != null)
             {
-                iconItem.gameObject.SetActive(false);
-                itemText.gameObject.SetActive(false);
-                actionText.gameObject.SetActive(false);
-            }   
-            else if(rq is ItemInventoryRequirement)
+                if (iconItem != null)
+                {
+                    iconItem.gameObject.SetActive(true);
+                    iconItem.sprite = spriteItem;
+                }
+                if (itemText != null)
+                {
+                    itemText.gameObject.SetActive(true);
+                    SetTextIcon();
+                }
+                actionText?.gameObject.SetActive(false);
+            }
+            else
             {
-                iconItem.gameObject.SetActive(true);
-                itemText.gameObject.SetActive(true);
-                actionText.gameObject.SetActive(false);
+                iconItem?.gameObject.SetActive(false);
+                itemText?.gameObject.SetActive(false);
+                if(actionText != null)
+                {
+                    actionText.gameObject.SetActive(true);
+                    SetTextAction();
+                }
+
             }
         }
 
         protected IRequirement GetActiveRequirement(IRequirement _requirement)
         {
-            if(_requirement is FreeRequirement || _requirement is RewardAdsRequirement || _requirement is ItemInventoryRequirement)return _requirement;
+            if (_requirement is FreeRequirement || _requirement is RewardAdsRequirement || _requirement is ItemInventoryRequirement) return _requirement;
 
-            if(_requirement is AlterRequirement alter)
+            if (_requirement is AlterRequirement alter)
             {
                 return GetActiveRequirement(alter.GetActiveRequirement());
-            }    
-            else if(_requirement is RequirementOptions options)
+            }
+            else if (_requirement is RequirementOptions options)
             {
                 return GetActiveRequirement(options.GetActiveRequirement());
             }
             return null;
-        }    
+        }
+
+        protected void OnDisable()
+        {
+
+        }
         protected void OnDestroy()
         {
+            requirement?.UnRegisterMeetRequireChanged(ShowVisualRequirement);
             btnRequire.onClick.RemoveListener(OnClickButtonRequire);
         }
     }

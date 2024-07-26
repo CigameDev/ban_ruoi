@@ -105,6 +105,14 @@ namespace EazyEngine.UI
             }
         }
 
+        public void closeIfOpen()
+        {   
+            if (gameObject.activeSelf)
+            {
+                close();
+            }
+        }
+
         public void close()
         {
             onStartCloseEvent.Invoke();

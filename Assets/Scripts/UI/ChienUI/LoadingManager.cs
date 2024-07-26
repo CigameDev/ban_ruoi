@@ -1,6 +1,7 @@
 ﻿using DG.Tweening;
 using Game02ToolEditor;
 using ScriptableObjectArchitecture;
+using SpaceShip.Core;
 using SpaceShip.Data;
 using SpaceShip.SO_Data;
 using System;
@@ -20,7 +21,8 @@ public class LoadingManager : MonoBehaviour
     [SerializeField] EnergySO energySO;
     [SerializeField] GameEvent eventShowLoadingScreen;
     private string[]textString = new string[] {"Loading","Loading.","Loading..","Loading..."};
-
+    private Inventory inventory;
+    private BaseItem energyItem;
     private void Awake()
     {
         fillLoadingImage.fillAmount = 0;
@@ -154,6 +156,10 @@ public class LoadingManager : MonoBehaviour
     }
     private void SaveLastTime()
     {
+        Inventory inventory = GameDatabase.instance.playerDataVariable.Value.inventory;
+        BaseItem energyItem = GameDatabase.instance.energyItem;
+        inventory.AddItem(energyItem, energySO.maxEnergy);
+
         DataPlayer.alldata.firstTimeEnterGame = false;
         DataPlayer.SaveData();
 

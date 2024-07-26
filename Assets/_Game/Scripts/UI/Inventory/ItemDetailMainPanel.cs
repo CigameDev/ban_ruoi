@@ -41,9 +41,9 @@ namespace SpaceShip.UI
             selectViewDetailVariable.AddListener(OnSelectViewDetail);
         }
 
-        private void OnSelectViewDetail(SlotInventory arg0)
+        private void OnSelectViewDetail()
         {
-            ShowDetail(arg0);                      
+            ShowDetail(selectViewDetailVariable.Value);                      
         }
 
         private void OnDisable()
