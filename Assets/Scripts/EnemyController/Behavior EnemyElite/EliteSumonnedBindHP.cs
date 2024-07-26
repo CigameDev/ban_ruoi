@@ -1,0 +1,34 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class EliteSumonnedBindHP : MonoBehaviour
+{
+    //[SerializeField] private StatSO baseStats;
+    [SerializeField] private StatSOListKeyValue options;
+    [SerializeField] private EnemyController enemyController;
+    public string enemyName;
+    public float initialPercent;
+
+    public void UpdateEnemyData(string name) {
+        var settings = GameServiceManager.Instance.s_ListEnemies;
+        var enemyData = settings.enemies.Find(b => b.name == name);
+        if (enemyData != null)
+        {
+            enemyController.EnemyData = enemyData;
+        }
+    }
+
+    public void UpdateHPMax(StatSO baseStats)
+    {
+        if (options != null && options.optionValues.ContainsKey("summonedHp"))
+        {
+            initialPercent = float.Parse(options.optionValues["summonedHp"]);
+        }
+        if (baseStats == null) return;
+        StatSO stats = (StatSO) Instantiate(baseStats);
+        var baseHp = stats.listStats.Find(md => md.statType == StatType.maxHp);
+        enemyController.UpdateHP(baseHp.maxValue*initialPercent);
+    }
+
+}

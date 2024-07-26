@@ -1077,4 +1077,15 @@ public class GenEnemy : MonoBehaviour
         }
 		return count;
 	}
+
+	public Transform GetBossTransform()
+    {
+		Transform bossTransform = null;
+		var boss = listEnemies.FirstOrDefault(e => e.isBoss);
+		if(boss != null)
+        {
+			bossTransform = boss.transform;
+        }
+		return bossTransform;
+    }
 }

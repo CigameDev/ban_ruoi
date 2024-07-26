@@ -1673,6 +1673,18 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 			canMove.SetValue(enable);
 		}
 	}
+
+	public void SetHPMax(StatSO baseStats) // minions and meteor, relative enemy
+	{
+		if (healthManager != null)
+		{
+			var baseHp = baseStats.statModifiers.Find(md => md.statType == StatType.maxHp);
+			if (baseHp == null) return;
+			healthManager.Init(characterStats);
+			//healthManager.SetMaxHp(baseHp.Value * hpPercent);
+			healthManager.configuration.Init();
+		}
+	}
 }
 
 
