@@ -7,9 +7,9 @@ using UnityEngine;
 public class BehaviourTreeUpdateSkillCD : BehaviorTreeUpdateFloatShareVar
 {
     public float timeCD;
-    public void UpdateFloatCD(string variableName)
+    public void UpdateFloatCD()
     {
-        var fVariable = (SharedFloat)Tree.GetVariable(variableName);
+        var fVariable = (SharedFloat)Tree.GetVariable(varName);
         if(fVariable != null)
         {
             fVariable.SetValue(timeCD);
