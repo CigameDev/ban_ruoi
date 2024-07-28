@@ -238,7 +238,7 @@ namespace SpaceShip.Equipment
 
 
     [CreateAssetMenu(menuName = "Game Item SO/ItemPackage", fileName = "ItemPackage.asset")]
-    public class ItemPackage : BaseItem
+    public class ItemPackage : BaseItem 
     {
         [SerializeReference] public ItemExtractConfig[] items;
 
@@ -256,7 +256,7 @@ namespace SpaceShip.Equipment
                 results.Add(result.ExtractData());
                 // return new ItemTreasureInfo[] { result.ExtractData() };
             }
-
+            Debug.Log(results[0].item.name +"nameeeeeeeeeeeeeeeeeee");
             return results.ToArray();
             // return Array.Empty<ItemTreasureInfo>();
         }

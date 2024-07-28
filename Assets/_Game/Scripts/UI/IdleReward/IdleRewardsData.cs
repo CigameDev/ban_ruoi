@@ -92,10 +92,22 @@ namespace SpaceShip.UI
         public List<IdleRewardClaimInfo> claimInfo = new();
     }
 
+
     public class IdleRewardClaimInfo
     {
         public DateTime timeStartIdle = DateTime.MinValue;
         public DateTime lastDateTimeCalculate = DateTime.MinValue;
         public float canClaimAmount;
     }
+
+    [System.Serializable]
+    public class ChapterRewardDataSave
+    {
+        public List<ChapterRewardClaimInfo> claimInfo = new();
+    }    
+
+    public class ChapterRewardClaimInfo
+    {
+        public string ChapterRewardID;
+    }    
 }

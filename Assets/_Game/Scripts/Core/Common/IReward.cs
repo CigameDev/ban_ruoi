@@ -424,7 +424,6 @@ namespace SpaceShip.Core
             }
 
             SetLocationRewards();
-
             return extractRewards;
         }
 

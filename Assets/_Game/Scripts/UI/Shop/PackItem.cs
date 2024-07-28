@@ -56,10 +56,15 @@ namespace SpaceShip.UI
                         {
                             rewardSlotUIs[i].ShowBaseItem(itemInventoryReward);
                         }
+                        else if(listReward.rewards[i] is PackageReward packageReward)
+                        {
+                            rewardSlotUIs[i].ShowPackageItem(packageReward);
+
+                        }
                         else
                         {
 
-                        }
+                        }    
 
                     }
                     else
