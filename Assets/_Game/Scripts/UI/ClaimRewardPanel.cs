@@ -27,7 +27,6 @@ namespace SpaceShip.UI
 		{
 			foreach (var r in _rewards)
 			{
-				Debug.Log("Claim Rewarddddddđ");
 				r.Claim();
 			}
 		}

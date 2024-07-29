@@ -719,7 +719,8 @@ public class HomeView : MonoBehaviour
     {
 #if !UNITY_EDITOR
 
-        if (DataPlayer.alldata.firstWin && DataPlayer.alldata.hasRequestedRate == false && !GameDatabase.Instance.cheatSO.disableRate)
+        //if (DataPlayer.alldata.firstWin && DataPlayer.alldata.hasRequestedRate == false && !GameDatabase.Instance.cheatSO.disableRate)
+        if (DataPlayer.alldata.firstWin && DataPlayer.alldata.hasRequestedRate == false && !GameDatabase.Instance.gameSettingSO.disableRate)
         {
             RateManager.instance.RequestReview();
             DataPlayer.alldata.hasRequestedRate = true;

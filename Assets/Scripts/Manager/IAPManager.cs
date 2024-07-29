@@ -12,6 +12,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.Purchasing;
+using UnityEngine.Purchasing.Security;
 using UnityEngine.Rendering.UI;
 
 #if RECEIPT_VALIDATION
@@ -347,6 +348,7 @@ namespace ZUnityIAP
             }
             InvokeCallbackInitIAP(false);
             isWaitForInit = false;
+
         }
 
         public PurchaseProcessingResult ProcessPurchase(PurchaseEventArgs args)
@@ -354,6 +356,7 @@ namespace ZUnityIAP
             // Presume valid for platforms with no R.V.
             bool validPurchase = true;
             m_PurchaseInProgress = false;
+
 
 #if (UNITY_ANDROID || UNITY_IOS) && RECEIPT_VALIDATION
             bool isSandboxPurchase = false;
