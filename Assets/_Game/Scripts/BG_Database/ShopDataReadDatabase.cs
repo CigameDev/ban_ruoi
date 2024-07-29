@@ -17,6 +17,7 @@ namespace SpaceShip.BG_Database
     {
         private const string FreeRequirement = "Free";
         private const string AdsRequirement = "Ads";
+        private const string IAPRequirement = "IAP";
         public Dictionary<string, BaseItem> baseItemConfig;
 
         public ShopDataVariable shopDataVariable;
@@ -40,7 +41,7 @@ namespace SpaceShip.BG_Database
                         shopGroupData.packs.Add(pack);
                     }
                     pack.packName = item.Bgdb_PackName;
-
+                    string idIAP = item.Bgdb_productId;
                     string rewardDataString = item.Bgdb_Rewards;
                     if (!string.IsNullOrEmpty(rewardDataString))
                     {
@@ -56,7 +57,7 @@ namespace SpaceShip.BG_Database
                             string[] requirementPairs = requirementDataString.Split('|');
                             if(requirementPairs.Length == 1)
                             {
-                                UpdateSingleRequirement(requirementPairs[0], pack.requirement);
+                                UpdateSingleRequirement(requirementPairs[0], pack.requirement,idIAP);
                             }
                             else if(pack.requirement is RequirementOptions requirementOptions)
                             {
@@ -108,13 +109,17 @@ namespace SpaceShip.BG_Database
             return null;
         }
 
-        private void UpdateSingleRequirement(string requirementData, IRequirement requirement)
+        private void UpdateSingleRequirement(string requirementData, IRequirement requirement,string idIAP)
         {
             if (requirement == null) return;
 
             string[] rqData = requirementData.Split(';');
             string requirementType = rqData[0];
-            int requirementValue = int.Parse(rqData[1]);
+            int requirementValue = 0;
+            if (rqData.Length > 1)
+            {
+                requirementValue = int.Parse(rqData[1]);
+            }
 
             switch (requirementType)
             {
@@ -128,6 +133,12 @@ namespace SpaceShip.BG_Database
                     if (requirement is RewardAdsRequirement rewardAdsRequirement)
                     {
                         SetNumberTimeAvailable(rewardAdsRequirement.availableControl, requirementValue);
+                    }
+                    break;
+                case IAPRequirement:
+                    if (requirement is IapRequirement iapRequirement)
+                    {
+                        iapRequirement.idIap = idIAP;
                     }
                     break;
                 default:
@@ -154,7 +165,7 @@ namespace SpaceShip.BG_Database
             for(int i =0;i < requirementOptions.requirements.Count;i++)
             {
                 if (i >= requirementPairs.Length) break;
-                UpdateSingleRequirement(requirementPairs[i], requirementOptions.requirements[i]);
+                UpdateSingleRequirement(requirementPairs[i], requirementOptions.requirements[i],"");
             }
         }
     }

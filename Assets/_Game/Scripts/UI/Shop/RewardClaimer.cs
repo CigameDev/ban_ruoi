@@ -1,9 +1,4 @@
-﻿using BansheeGz.BGDatabase;
-
-using SpaceShip.Core;
-using SpaceShip.Equipment;
-using System;
-using System.Collections;
+﻿using SpaceShip.Core;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;

@@ -22,6 +22,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using ZUnityIAP;
 
 public class HomeView : MonoBehaviour
 {
@@ -588,6 +589,18 @@ public class HomeView : MonoBehaviour
     private void OnClickEnergyBtn()
     {
         energyPopup.show();
+        IAPManager.instance.Buy("Some Gem", (success, errorMessage) =>
+        {
+            if (success)
+            {
+                Debug.Log("Mua hàng thành công!");
+            }
+            else
+            {
+                Debug.LogError("Mua hàng thất bại: " + errorMessage);
+            }
+        });
+
     }
     public void SetCurrentMap(int currentMap)
     {

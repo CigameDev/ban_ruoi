@@ -33,12 +33,19 @@ namespace Postica.BindingSystem
 
         private static void RegisterConverters()
         {
-            // No user defined converters detected, please implement at least one IConverter
+            ConvertersFactory.RegisterTemplate<SpaceShip.Binding.StringFormatTemplate>();
+            ConvertersFactory.RegisterTemplate<SpaceShip.Binding.ReadValueStats>();
+            ConvertersFactory.RegisterTemplate<Postica.BindingSystem.Examples.HexColorConverter>();
+            ConvertersFactory.RegisterTemplate<Postica.BindingSystem.Examples.StringToColorConverter>();
+
         }
 
         private static void RegisterModifiers()
         {
-            // No user defined modifiers detected, please implement at least one IModifier
+            ModifiersFactory.Register<Postica.BindingSystem.Examples.ColorModifier>();
+            ModifiersFactory.Register<Postica.BindingSystem.Examples.PropagateBoolModifier>();
+            ModifiersFactory.Register<Postica.BindingSystem.Examples.PropagateModifier>();
+
         }
 
         private static void RegisterProviders()
