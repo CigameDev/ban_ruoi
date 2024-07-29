@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 3423209055323680209}
   - component: {fileID: 7550366534343221746}
   - component: {fileID: 350449996859070329}
+  - component: {fileID: 6684304907596078882}
   m_Layer: 5
   m_Name: Shop
   m_TagString: Untagged
@@ -148,6 +149,11 @@ MonoBehaviour:
   - {fileID: 2913641292194252222}
   - {fileID: 4888983962455456326}
   shopDataVariable: {fileID: 11400000, guid: 3bc852e8b38dab440b912a0831410190, type: 2}
+  scrollView: {fileID: 3423209055323680209}
+  content: {fileID: 5303099464499746463}
+  targetElement: {fileID: 0}
+  scrollSpeed: 1
+  offset: 0.5
   references:
     version: 2
     RefIds: []
@@ -167,6 +173,19 @@ MonoBehaviour:
   exitMode: 0
   isSoundFx: 0
   id: 0
+--- !u!114 &6684304907596078882
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4853457913922438557}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 256fd3d6203cb9845b072a6ca491f7dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  gameObjectAddress: {fileID: 11400000, guid: 89ce3bd9436b34d4a927edf3d90f8735, type: 2}
 --- !u!1 &5303099464158053158
 GameObject:
   m_ObjectHideFlags: 0

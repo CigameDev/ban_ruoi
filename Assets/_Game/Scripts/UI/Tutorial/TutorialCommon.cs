@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -40,6 +41,11 @@ namespace SpaceShip.UI
     [System.Serializable]
     public abstract class BaseTutStep : ITutorialStep
     {
+        public bool hasAction;
+
+        [SerializeReference] [ShowIf("hasAction")]
+        public ITuTAction[] actions;
+
         [SerializeReference] public IConditionStep conditionStep;
         protected Tutorial _tutorial;
         protected TutorialManager TutorialManager => _tutorial.TutorialManager;
@@ -48,6 +54,13 @@ namespace SpaceShip.UI
         public virtual void Play(Tutorial tutorial)
         {
             _tutorial = tutorial;
+            if (hasAction)
+            {
+                foreach (var a in actions)
+                {
+                    a.Action(null);
+                }
+            }
         }
 
         public abstract void Reset(Tutorial tutorial);
@@ -61,6 +74,14 @@ namespace SpaceShip.UI
 
         protected virtual void EndTut()
         {
+            if (hasAction)
+            {
+                foreach (var a in actions)
+                {
+                    a.StopAction(null);
+                }
+            }
+
             TutorialManager.HideHand();
             _tutorial.PlayNextStep();
         }
@@ -173,6 +194,7 @@ namespace SpaceShip.UI
         private Button targetBtn;
         public bool searchIncludeHolder = false;
         public float delayFindBtn = 0.5f;
+        public string floatDialogMessage;
         [SerializeReference] private IFindButton findButton;
 
         public override void Play(Tutorial tutorial)
@@ -236,21 +258,47 @@ namespace SpaceShip.UI
                 Debug.LogError("Tut Step ShowHandPressButton not found button");
             }
 
+            if (!string.IsNullOrEmpty(floatDialogMessage))
+            {
+                TutorialManager.floatPopupCtrl.ShowData(floatDialogMessage, targetBtn.transform.position);
+            }
+
             TutorialManager.ShowHandAtTarget(targetBtn.gameObject, () => { OnPress(); });
         }
 
         private void OnPress()
         {
             targetBtn.onClick.Invoke();
+            TutorialManager.floatPopupCtrl.Hide();
             EndTut();
         }
     }
 
-    public interface IFindButton
+    public interface IFindButton : IFindUITarget
     {
         Button Find(GameObject goRoot);
     }
 
+    [Serializable]
+    public class FindButtonCommon : IFindButton
+    {
+        public GameObjectVariable rootAddress;
+
+        public GameObject Find()
+        {
+            return Find(rootAddress.Value).gameObject;
+        }
+
+        public Button Find(GameObject goRoot)
+        {
+            return goRoot.GetComponentInChildren<Button>();
+        }
+    }
+
+    public interface IFindUITarget
+    {
+        GameObject Find();
+    }
 
     [System.Serializable]
     public class TutSaveDone : BaseTutStep
@@ -269,7 +317,6 @@ namespace SpaceShip.UI
 
         public override void Stop()
         {
-            
         }
     }
 
@@ -322,6 +369,7 @@ namespace SpaceShip.UI
     {
         public float timeWait;
         private Coroutine _corouWait;
+
         public override void Play(Tutorial tutorial)
         {
             base.Play(tutorial);
@@ -341,6 +389,7 @@ namespace SpaceShip.UI
             _corouWait = null;
             EndTut();
         }
+
         public override void Reset(Tutorial tutorial)
         {
         }
@@ -392,19 +441,32 @@ namespace SpaceShip.UI
     #region custom action
 
     [System.Serializable]
+    public class HideFloatDialog : ITuTAction
+    {
+        public void Action(ITutorialStep tutorialStep)
+        {
+            TutorialManager.Instance.floatPopupCtrl.Hide();
+            ((TutActions)tutorialStep)?.OnNextAction();
+        }
+
+        public void StopAction(TutActions tutActions)
+        {
+        }
+    }
+
+    [System.Serializable]
     public class OpenHomeMenu : ITuTAction
     {
         public GameObjectVariable menuBtnAddress;
 
         public void Action(ITutorialStep tutorialStep)
         {
-            menuBtnAddress.Value.GetComponent<EazyTabNGUI>().performClick();
-            ((TutActions)tutorialStep).OnNextAction();
+            menuBtnAddress.Value.GetComponent<Button>().onClick.Invoke();
+            ((TutActions)tutorialStep)?.OnNextAction();
         }
 
         public void StopAction(TutActions tutActions)
         {
-            
         }
     }
 
@@ -421,12 +483,145 @@ namespace SpaceShip.UI
         {
             chapterVariable.Value = chapter;
             stageVariable.Value = stage;
-            ((TutActions)tutorialStep).OnNextAction();
+            ((TutActions)tutorialStep)?.OnNextAction();
         }
 
         public void StopAction(TutActions tutActions)
         {
-            
+        }
+    }
+
+    [System.Serializable]
+    public class MakeHighlightElements : ITuTAction
+    {
+        public GameObjectVariable[] targetAddress;
+
+
+        public void Action(ITutorialStep tutorialStep)
+        {
+            var targets = targetAddress.Select(x => x.Value).ToArray();
+            TutorialManager.Instance.MakeHighlightElements(targets);
+            ((TutActions)tutorialStep)?.OnNextAction();
+        }
+
+        public void StopAction(TutActions tutActions)
+        {
+        }
+    }
+
+    [System.Serializable]
+    public class MakeHighlightElementsFind : ITuTAction
+    {
+        [SerializeReference] public IFindUITarget[] findUITargets;
+
+
+        public void Action(ITutorialStep tutorialStep)
+        {
+            var targets = findUITargets.Select(x => x.Find()).ToArray();
+            TutorialManager.Instance.MakeHighlightElements(targets);
+            (tutorialStep as TutActions)?.OnNextAction();
+        }
+
+        public void StopAction(TutActions tutActions)
+        {
+        }
+    }
+
+    [System.Serializable]
+    public class ResetAllHighlightElement : ITuTAction
+    {
+        public void Action(ITutorialStep tutorialStep)
+        {
+            TutorialManager.Instance.ResetAllHighlightElement();
+            ((TutActions)tutorialStep)?.OnNextAction();
+        }
+
+        public void StopAction(TutActions tutActions)
+        {
+        }
+    }
+
+    #endregion
+
+    #region girl dialogue
+
+    [Serializable]
+    public class GirlDialogueShow : BaseTutStep
+    {
+        public string[] content;
+
+        public override void Play(Tutorial tutorial)
+        {
+            base.Play(tutorial);
+            TutorialManager.dialogueCtrl.ShowData(content, OnCompleted);
+        }
+
+        private void OnCompleted()
+        {
+            EndTut();
+        }
+
+        public override void Reset(Tutorial tutorial)
+        {
+        }
+
+        public override void Stop()
+        {
+        }
+    }
+
+    #endregion
+
+    #region float dialog
+
+    [Serializable]
+    public class FloatDialogShow : BaseTutStep
+    {
+        public string content;
+        public GameObjectVariable target;
+        public bool hasOffset;
+        [ShowIf("hasOffset")] public Vector2 offset;
+
+        public override void Play(Tutorial tutorial)
+        {
+            base.Play(tutorial);
+            if (hasOffset)
+            {
+                TutorialManager.floatPopupCtrl.ShowData(content, target.Value.transform.position, offset);
+            }
+            else
+            {
+                TutorialManager.floatPopupCtrl.ShowData(content, target.Value.transform.position);
+            }
+
+            EndTut();
+        }
+
+        public override void Reset(Tutorial tutorial)
+        {
+        }
+
+        public override void Stop()
+        {
+        }
+    }
+
+    [Serializable]
+    public class FloatDialogHide : BaseTutStep
+    {
+        public override void Play(Tutorial tutorial)
+        {
+            base.Play(tutorial);
+            TutorialManager.floatPopupCtrl.Hide();
+            EndTut();
+        }
+
+        public override void Reset(Tutorial tutorial)
+        {
+        }
+
+        public override void Stop()
+        {
         }
     }
 
