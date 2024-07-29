@@ -25,6 +25,10 @@ MonoBehaviour:
   - rid: 7184520787017596960
   - rid: 7184520785699013282
   - rid: 7184520785699013284
+  - rid: 3437993206269346354
+  - rid: 3437993206269346410
+  - rid: 3437993206269346511
+  - rid: 3437993207287250952
   references:
     version: 2
     RefIds:
@@ -34,25 +38,108 @@ MonoBehaviour:
       type: {class: ConditionTreasureCanClaim, ns: Survival.UI, asm: Assembly-CSharp}
       data:
         dataTreasure: {fileID: 11400000, guid: 348d6d7679190a74aba68ad12a7ed7fc, type: 2}
+    - rid: 3437993206269345970
+      type: {class: MakeHighlightElements, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        targetAddress:
+        - {fileID: 11400000, guid: d1b24982870b93e4f9573dcd505922fa, type: 2}
+        targetCollection: {fileID: 0}
+    - rid: 3437993206269346196
+      type: {class: ResetAllHighlightElement, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data: 
+    - rid: 3437993206269346250
+      type: {class: MakeHighlightElementsFind, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        findUITargets:
+        - rid: 3437993206269346251
+    - rid: 3437993206269346251
+      type: {class: FindBtnEquipItem, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        rootAddress: {fileID: 11400000, guid: 72d07a10260634643ad3f5b6c46d312b, type: 2}
+    - rid: 3437993206269346354
+      type: {class: TutActions, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        hasAction: 0
+        actions: []
+        conditionStep:
+          rid: -2
+        touchActions:
+        - rid: 3437993206269346409
+        - rid: 3437993206269346721
+        isPlayStart: 1
+    - rid: 3437993206269346409
+      type: {class: MakeHighlightElements, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        targetAddress: []
+        targetCollection: {fileID: 11400000, guid: 6cd86a22f549f384aa4ca33197509eea, type: 2}
+    - rid: 3437993206269346410
+      type: {class: WaitStep, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        hasAction: 0
+        actions: []
+        conditionStep:
+          rid: -2
+        timeWait: 3
+    - rid: 3437993206269346511
+      type: {class: ShowTapToContinue, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        hasAction: 0
+        actions: []
+        conditionStep:
+          rid: -2
+    - rid: 3437993206269346721
+      type: {class: ShowFloatDialog, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        goAddress: {fileID: 0}
+        content: You can equip up to 8 equipment
+        hasOffset: 0
+        offset: {x: 0, y: 0}
+    - rid: 3437993207287250952
+      type: {class: TutActions, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        hasAction: 0
+        actions: []
+        conditionStep:
+          rid: -2
+        touchActions:
+        - rid: 3437993207287250953
+        - rid: 3437993207287251003
+        isPlayStart: 1
+    - rid: 3437993207287250953
+      type: {class: ResetAllHighlightElement, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data: 
+    - rid: 3437993207287251003
+      type: {class: HideFloatDialog, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data: 
     - rid: 7184520785699013277
       type: {class: WaitAllPopupCloseClose, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data:
+        hasAction: 0
+        actions: []
         conditionStep:
           rid: -2
         popupCollection: {fileID: 11400000, guid: 4df5dd6cdd7ebeb43982891603afc9e2, type: 2}
     - rid: 7184520785699013279
       type: {class: FloatDialogShow, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data:
+        hasAction: 0
+        actions: []
         conditionStep:
           rid: -2
         content: Let Equip New Weapon
         target: {fileID: 11400000, guid: d1b24982870b93e4f9573dcd505922fa, type: 2}
+        hasOffset: 0
+        offset: {x: 0, y: 0}
     - rid: 7184520785699013280
       type: {class: ShowHandAtGoAddress, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data:
+        hasAction: 1
+        actions:
+        - rid: 3437993206269345970
         conditionStep:
           rid: -2
         touchActions:
+        - rid: 3437993206269346196
         - rid: 7184520785699013281
         isPlayStart: 0
         targetAddress: {fileID: 11400000, guid: d1b24982870b93e4f9573dcd505922fa, type: 2}
@@ -63,20 +150,29 @@ MonoBehaviour:
     - rid: 7184520785699013282
       type: {class: ShowHandAtEquip, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data:
+        hasAction: 0
+        actions: []
         conditionStep:
           rid: -2
         inventoryPanelAddress: {fileID: 11400000, guid: 37b4ee6f3fb5e644f8d0b8f31ce840f2, type: 2}
         targetSlotType: {fileID: 11400000, guid: 2e452e7dc37ccfc419d9f19183b3f3d1, type: 2}
         delayOpenInvPanel: 0
+        content: Tap To Select
+        offset: {x: 150, y: 200}
     - rid: 7184520785699013283
       type: {class: WaitEventRaise, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data:
+        hasAction: 0
+        actions: []
         conditionStep:
           rid: -2
         eventWait: {fileID: 11400000, guid: 15c853f9c79da114d8c25417e5683d85, type: 2}
     - rid: 7184520785699013284
       type: {class: ShowHandPressButton, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data:
+        hasAction: 1
+        actions:
+        - rid: 3437993206269346250
         conditionStep:
           rid: -2
         targetContentAddress: {fileID: 11400000, guid: 72d07a10260634643ad3f5b6c46d312b, type: 2}
@@ -87,10 +183,13 @@ MonoBehaviour:
           rid: 7184520785699013285
     - rid: 7184520785699013285
       type: {class: FindBtnEquipItem, ns: SpaceShip.UI, asm: Assembly-CSharp}
-      data: 
+      data:
+        rootAddress: {fileID: 0}
     - rid: 7184520787017596960
       type: {class: TutActions, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data:
+        hasAction: 0
+        actions: []
         conditionStep:
           rid: -2
         touchActions:

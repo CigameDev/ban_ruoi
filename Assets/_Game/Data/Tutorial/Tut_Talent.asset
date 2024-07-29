@@ -38,15 +38,6 @@ MonoBehaviour:
       type: {class: ConditionTreasureCanClaim, ns: Survival.UI, asm: Assembly-CSharp}
       data:
         dataTreasure: {fileID: 11400000, guid: 348d6d7679190a74aba68ad12a7ed7fc, type: 2}
-    - rid: 3437993201590600597
-      type: {class: MakeHighlightElementsFind, ns: SpaceShip.UI, asm: Assembly-CSharp}
-      data:
-        findUITargets:
-        - rid: 3437993201841733754
-    - rid: 3437993201841733754
-      type: {class: FindButtonCommon, ns: SpaceShip.UI, asm: Assembly-CSharp}
-      data:
-        rootAddress: {fileID: 11400000, guid: 8a978aa5ddce5784ea097a9fac2ebb89, type: 2}
     - rid: 3437993203268059489
       type: {class: MakeHighlightElements, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data:
@@ -68,6 +59,18 @@ MonoBehaviour:
     - rid: 3437993203933119162
       type: {class: ResetAllHighlightElement, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data: 
+    - rid: 3437993205173321870
+      type: {class: ShowFloatDialog, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        goAddress: {fileID: 11400000, guid: 8a978aa5ddce5784ea097a9fac2ebb89, type: 2}
+        content: Tap To Upgrade Talent
+        hasOffset: 1
+        offset: {x: 0, y: -250}
+    - rid: 3437993205270839929
+      type: {class: MakeHighlightElements, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        targetAddress:
+        - {fileID: 11400000, guid: 10c581d3dd0ea634c862a79f164614a7, type: 2}
     - rid: 7184520785699013277
       type: {class: WaitAllPopupCloseClose, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data:
@@ -137,23 +140,25 @@ MonoBehaviour:
     - rid: 7184520788449165857
       type: {class: ShowHandAtTalent, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data:
-        hasAction: 1
+        hasAction: 0
         actions: []
         conditionStep:
           rid: -2
         talentMapAddress: {fileID: 11400000, guid: 795d535848a037d4fab70fd6d5b0f4c4, type: 2}
+        contentFloatDialog: Tap To Open Talent
     - rid: 7184520788449165858
       type: {class: ShowHandPressButton, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data:
         hasAction: 1
         actions:
-        - rid: 3437993201590600597
+        - rid: 3437993205270839929
+        - rid: 3437993205173321870
         conditionStep:
           rid: -2
         targetContentAddress: {fileID: 11400000, guid: 8a978aa5ddce5784ea097a9fac2ebb89, type: 2}
         searchIncludeHolder: 1
         delayFindBtn: 0.3
-        floatDialogMessage: Tap To Upgrade Talent
+        floatDialogMessage: 
         findButton:
           rid: -2
     - rid: 7184520788449165859

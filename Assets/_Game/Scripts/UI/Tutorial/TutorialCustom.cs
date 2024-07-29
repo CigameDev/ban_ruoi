@@ -54,6 +54,7 @@ namespace SpaceShip.UI
         public GameObjectVariable talentMapAddress;
         private Transform _targetTalent;
         private TalentTreePanel _talentMap;
+        public string contentFloatDialog;
 
         public override void Play(Tutorial tutorial)
         {
@@ -105,6 +106,13 @@ namespace SpaceShip.UI
             var lockedTalent = _talentMap.allTalentItems.LastOrDefault(x => x.talentStatus == TalentStatus.Unlocked);
             _targetTalent = lockedTalent.leafButton.transform;
             TutorialManager.MakeHighlightElement(_targetTalent.gameObject);
+            if(!string.IsNullOrWhiteSpace(contentFloatDialog))
+            {
+                Timing.CallDelayed(0.1f, () =>
+                {
+                    TutorialManager.floatPopupCtrl.ShowData(contentFloatDialog, _targetTalent);
+                });
+            }
 
             TutorialManager.ShowHandAtTarget(_targetTalent.gameObject, () => { OnPress(); });
         }
@@ -113,6 +121,7 @@ namespace SpaceShip.UI
         {
             _targetTalent.GetComponent<Button>().onClick.Invoke();
             TutorialManager.ResetAllHighlightElement();
+            TutorialManager.floatPopupCtrl.Hide();
             EndTut();
         }
     }
@@ -215,8 +224,9 @@ namespace SpaceShip.UI
                 targetBtn = packBuyBtnAddress.Value.GetComponentInChildren<Button>();
                 if (!string.IsNullOrWhiteSpace(messageFloatPopup))
                 {
-                    TutorialManager.floatPopupCtrl.ShowData(messageFloatPopup, targetBtn.transform.position);
+                    TutorialManager.floatPopupCtrl.ShowData(messageFloatPopup, targetBtn.transform);
                 }
+                TutorialManager.MakeHighlightElement(targetBtn.gameObject);
                 TutorialManager.ShowHandAtTarget(targetBtn.gameObject, () => { OnPress(); });
                 step = 3;
             });
@@ -228,6 +238,7 @@ namespace SpaceShip.UI
             {
                 TutorialManager.StopCoroutine(_corouPreventBlock);
             }
+            TutorialManager.ResetAllHighlightElement();
             TutorialManager.floatPopupCtrl.Hide();
             step = 4;
             ItemPackage.alterExtract = this;
@@ -394,7 +405,7 @@ namespace SpaceShip.UI
                 // var targetHandPos = slotRectTransform.TransformPoint(slotRectTransform.rect.center);
                 if (!string.IsNullOrWhiteSpace(message))
                 {
-                    TutorialManager.floatPopupCtrl.ShowData(message, _equipSlot.transform.position);
+                    TutorialManager.floatPopupCtrl.ShowData(message, _equipSlot.transform);
                 }
                 TutorialManager.ShowHandAtTarget(_equipSlot.gameObject, () => { OnPress(); });
             });
@@ -449,6 +460,8 @@ namespace SpaceShip.UI
         public CharacterEquipmentSlot targetSlotType;
         private InventorySlotUI _equipSlot;
         public float delayOpenInvPanel = 0.5f;
+        public string content;
+        public Vector2 offset;
 
         public override void Play(Tutorial tutorial)
         {
@@ -484,7 +497,10 @@ namespace SpaceShip.UI
                     .GetComponentInChildren<InventoryPanel>();
                 _equipSlot = _inventoryPanel.Items.FirstOrDefault(x =>
                     x is InventorySlotUI slot && slot.Data.GetItem() is CharacterEquipmentItem) as InventorySlotUI;
-
+                if (!string.IsNullOrWhiteSpace(content))
+                {
+                    TutorialManager.floatPopupCtrl.ShowData(content, _equipSlot.transform,offset);
+                }
                 // var slotRectTransform = _equipSlot.GetComponent<RectTransform>();
                 // var targetHandPos = slotRectTransform.TransformPoint(slotRectTransform.rect.center);
                 TutorialManager.ShowHandAtTarget(_equipSlot.gameObject, () => { OnPress(); });
@@ -495,6 +511,7 @@ namespace SpaceShip.UI
         private void OnPress()
         {
             _equipSlot.SelectItem();
+            TutorialManager.floatPopupCtrl.Hide();
             EndTut();
         }
     }

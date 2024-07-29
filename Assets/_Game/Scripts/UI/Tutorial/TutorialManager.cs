@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using EazyEngine.UI;
 using MoreMountains.Tools;
 using ScriptableObjectArchitecture;
 using UnityEngine;
@@ -31,6 +32,8 @@ namespace SpaceShip.UI
         private List<Tutorial> tutPlayed;
         public DialogueCtrl dialogueCtrl;
         public FloatPopupCtrl floatPopupCtrl;
+        public UIElement tapToContinueElement;
+        public UnityAction OnTapContinue;
 
         private Button HandPointBtn
         {
@@ -379,6 +382,20 @@ namespace SpaceShip.UI
 
         #endregion
 
+
+        public void ShowTapToContinue(UnityAction callback)
+        {
+            OnTapContinue += callback;
+            tapToContinueElement.close(true);
+            tapToContinueElement.show();
+        }
+        
+        public void OnTapToContinue()
+        {
+            tapToContinueElement.close();
+            OnTapContinue?.Invoke();
+            OnTapContinue = null;
+        }
     }
 
     [Serializable]
