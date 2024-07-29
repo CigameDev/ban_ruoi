@@ -659,6 +659,8 @@ namespace ZUnityIAP
     public class IAPItem
     {
         public string IdProduct;
+        public string key;
+        public string rewards;
         public float price;
         public float priceReal;
         public string typeIAP;

@@ -2296,6 +2296,16 @@ public partial class Bgdb_IAPData : BGEntity
 		get => _Bgdb_PriceReal[Index];
 		set => _Bgdb_PriceReal[Index] = value;
 	}
+	public System.String Bgdb_Key
+	{
+		get => _Bgdb_Key[Index];
+		set => _Bgdb_Key[Index] = value;
+	}
+	public System.String Bgdb_Rewards
+	{
+		get => _Bgdb_Rewards[Index];
+		set => _Bgdb_Rewards[Index] = value;
+	}
 	private static BansheeGz.BGDatabase.BGFieldEntityName _ufle12jhs77_Bgdb_name;
 	public static BansheeGz.BGDatabase.BGFieldEntityName _Bgdb_name => _ufle12jhs77_Bgdb_name ?? (_ufle12jhs77_Bgdb_name = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldEntityName>(MetaDefault, new BGId(5048513122274634333UL, 255334669272613289UL), () => _ufle12jhs77_Bgdb_name = null));
 	private static BansheeGz.BGDatabase.BGFieldString _ufle12jhs77_Bgdb_Idproduct;
@@ -2306,6 +2316,10 @@ public partial class Bgdb_IAPData : BGEntity
 	public static BansheeGz.BGDatabase.BGFieldString _Bgdb_TypeIAP => _ufle12jhs77_Bgdb_TypeIAP ?? (_ufle12jhs77_Bgdb_TypeIAP = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldString>(MetaDefault, new BGId(5610329865915008656UL, 1180651959525799301UL), () => _ufle12jhs77_Bgdb_TypeIAP = null));
 	private static BansheeGz.BGDatabase.BGFieldFloat _ufle12jhs77_Bgdb_PriceReal;
 	public static BansheeGz.BGDatabase.BGFieldFloat _Bgdb_PriceReal => _ufle12jhs77_Bgdb_PriceReal ?? (_ufle12jhs77_Bgdb_PriceReal = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldFloat>(MetaDefault, new BGId(5003968412017800802UL, 5503448090820798895UL), () => _ufle12jhs77_Bgdb_PriceReal = null));
+	private static BansheeGz.BGDatabase.BGFieldString _ufle12jhs77_Bgdb_Key;
+	public static BansheeGz.BGDatabase.BGFieldString _Bgdb_Key => _ufle12jhs77_Bgdb_Key ?? (_ufle12jhs77_Bgdb_Key = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldString>(MetaDefault, new BGId(5121871011053314838UL, 8686747522251722409UL), () => _ufle12jhs77_Bgdb_Key = null));
+	private static BansheeGz.BGDatabase.BGFieldString _ufle12jhs77_Bgdb_Rewards;
+	public static BansheeGz.BGDatabase.BGFieldString _Bgdb_Rewards => _ufle12jhs77_Bgdb_Rewards ?? (_ufle12jhs77_Bgdb_Rewards = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldString>(MetaDefault, new BGId(5238301305689249585UL, 9536172956547270817UL), () => _ufle12jhs77_Bgdb_Rewards = null));
 	private static readonly Bgdb_AbilityUpgrade.Factory _factory0_PFS = new Bgdb_AbilityUpgrade.Factory();
 	private static readonly Bgdb_DB_WaveExp.Factory _factory1_PFS = new Bgdb_DB_WaveExp.Factory();
 	private static readonly Bgdb_LuckyWheelReward.Factory _factory2_PFS = new Bgdb_LuckyWheelReward.Factory();
