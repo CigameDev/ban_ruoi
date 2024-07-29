@@ -28,7 +28,6 @@ namespace ZUnityIAP
     public class IAPManager : MonoBehaviour,IStoreListener
     {
         public static IAPManager instance;
-        [SerializeField] CheatSO cheatSO;
         [SerializeField] ListIAPItemVariable listIAPItemVariable;
 
         private void Awake()
@@ -46,9 +45,9 @@ namespace ZUnityIAP
 
         private void Start()
         {
-            if(cheatSO)
+            if(GameDatabase.Instance.gameSettingSO)
             {
-                SetIsTestIAP(cheatSO.isTestIap);
+                SetIsTestIAP(GameDatabase.Instance.gameSettingSO.isTestIap);
             }    
             if(listIAPItemVariable != null)
             {

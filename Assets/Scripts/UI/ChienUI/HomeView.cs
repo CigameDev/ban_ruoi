@@ -97,7 +97,7 @@ public class HomeView : MonoBehaviour
         allMap = MapManager.Instance.NumberMap;
         listMapData = MapManager.Instance.GetMaps().maps;
 
-        if (GameDatabase.Instance.cheatSO.isOpenAllMap)
+        if (GameDatabase.Instance.gameSettingSO.isOpenAllMap)
         {
             mapUnlocked = allMap + 1;
             dataSaveMap.mapUnlocked = mapUnlocked;

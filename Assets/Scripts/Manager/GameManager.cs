@@ -4,6 +4,7 @@ using SpaceShip.SO_Data;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using TheraBytes.BetterUi;
 using UnityEngine;
 
@@ -25,7 +26,8 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] private int idBg;
 
-    private List<int> listIndexWaveMotherShip = new List<int>() {6,13,21,25,29};
+    //private List<int> listIndexWaveMotherShip = new List<int>() {9,15,19,25,29};
+    private List<int> listIndexWaveMotherShip = new();
 
     private void Awake()
     {
@@ -40,7 +42,9 @@ public class GameManager : MonoBehaviour
         cam = Camera.main;
 
         mapPlay = DataManager.Instance.map.mapCurrent;
+        listIndexWaveMotherShip = GameDatabase.instance.gameSettingSO.wavesWithMotherShip.ToList();
         Debug.Log("map current " + mapPlay);
+        
         int amountBG = listBGSO.listBackGround.Count;
 
         if (mapPlay <= amountBG)

@@ -4,13 +4,15 @@ using UnityEngine;
 
 namespace SpaceShip.SO_Data
 {
-    [CreateAssetMenu(fileName = "CheatSO", menuName = "ScriptableObjects/CheatSO")]
-    public class CheatSO : ScriptableObject
-	{
+    [CreateAssetMenu(fileName = "GameSettingSO", menuName = "ScriptableObjects/GameSettingSO")]
+    public class GameSettingSO : ScriptableObject
+    {
         public bool isSkipSecondAbi;
         public bool isOpenAllMap;
         public bool disableRate;
         public bool isTestIap;
+
+        public List<int> wavesWithMotherShip;
     }
-	
+
 }

@@ -538,7 +538,7 @@ public class CardPanel : PopupBase
         //{
         //    OnClickContinueBtn();
         //}
-        if(GameDatabase.instance.cheatSO.isSkipSecondAbi)
+        if(GameDatabase.instance.gameSettingSO.isSkipSecondAbi)
         {
             OnClickContinueBtn();
         }

@@ -70,32 +70,45 @@ namespace SpaceShip.UI
         }
         public virtual void PerformRewardAction()
         {
-
-        }
-        public void VisualAfterPurchase(bool value)
-        {
-            ShowVisualRequirement();
-            //reward.Claim();
-            PerformRewardAction();
-
-            List<IReward> listReward = new List<IReward>();
-            if(reward is PackageReward packageReward)
+            List<IReward> rewards = new List<IReward>();
+            if (reward is PackageReward packageReward)
             {
-                listReward = packageReward.ExtractRewards();
+                //rewards = packageReward.ExtractRewards();
+                rewards.AddRange(packageReward.ExtractRewards());
             }
+            else if(reward is ListReward listReward)
+            {
+                //foreach()
+                foreach( var r in listReward.rewards)
+                {
+                    if (r is PackageReward nestedPackageReward)
+                    {
+                        rewards.AddRange(nestedPackageReward.ExtractRewards());
+                    }
+                    else
+                    {
+                        rewards.Add(r);
+                    }
+                }    
+            }    
             else
             {
-                listReward.Add(reward);
+                rewards.Add(reward);
             }
             PopupInfoRewards popupInfo = new PopupInfoRewards
             {
-                
+
                 //rewards = new List<IReward> { reward },
-                rewards = listReward,
+                rewards = rewards,
                 canMulti = true,
                 saveType = RewardClaimTiming.Immediate
             };
             GameDatabase.Instance.popupInfoRewardsGameEvent.Raise(popupInfo);
+        }
+        public void VisualAfterPurchase(bool value)
+        {
+            ShowVisualRequirement();
+            PerformRewardAction();
         }
 
         protected virtual void SetTextAction()
