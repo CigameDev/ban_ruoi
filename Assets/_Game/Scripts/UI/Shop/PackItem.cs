@@ -1,4 +1,6 @@
+using I2.Loc;
 using SpaceShip.Core;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
@@ -10,28 +12,66 @@ namespace SpaceShip.UI
         [SerializeField]protected TextMeshProUGUI packName;
         [SerializeField] protected TextMeshProUGUI amountReward;
         [SerializeField] protected RewardClaimer rewardClaimer_1;
+        [SerializeField] protected List<RewardSlotUI> rewardSlotUIs;
         public IRequirement requirement;
         private Pack pack;
         protected IReward reward;
 
         private void Start()
         {
-
+            LocalizationManager.OnLocalizeEvent += UpdateText;
         }
 
         private void OnDestroy()
         {
-           
+            LocalizationManager.OnLocalizeEvent -= UpdateText;
         }
         public void SetPack(Pack pack)
         {
             if(pack == null) return;
-            packName.text = pack.packName;
+            string namePack = I2.Loc.LocalizationManager.GetTranslation("Shop/" + pack.idPack);
+            if (namePack == "")
+            {
+                packName.text = pack.packName;
+            }
+            else
+            {
+                packName.text = namePack;
+            }    
+
             this.pack = pack;
             this.reward = pack.rewards;
-            if(reward is ItemInventoryReward _reward)
+            if (reward is ItemInventoryReward _reward)
             {
                 amountReward.text = _reward.GetText();
+            }
+            else if (reward is ListReward listReward && rewardSlotUIs != null)
+            {
+                for(int i =0; i< rewardSlotUIs.Count; i++)
+                {
+                    if(i < listReward.rewards.Count)
+                    {
+                        rewardSlotUIs[i].gameObject.SetActive(true);
+                        if (listReward.rewards[i] is ItemInventoryReward itemInventoryReward)
+                        {
+                            rewardSlotUIs[i].ShowBaseItem(itemInventoryReward);
+                        }
+                        else if(listReward.rewards[i] is PackageReward packageReward)
+                        {
+                            rewardSlotUIs[i].ShowPackageItem(packageReward);
+
+                        }
+                        else
+                        {
+
+                        }    
+
+                    }
+                    else
+                    {
+                        rewardSlotUIs[i].gameObject.SetActive(false);
+                    }    
+                }
             }    
             requirement = this.pack.requirement;
             SetRewardClaimer();
@@ -42,6 +82,20 @@ namespace SpaceShip.UI
             rewardClaimer_1.SetReward(reward);
             rewardClaimer_1.SetRequirement(requirement);
         }
+
+        protected void UpdateText()
+        {
+            if(this.pack == null) return;
+            string namePack = I2.Loc.LocalizationManager.GetTranslation("Shop/" + this.pack.idPack);
+            if (namePack == "")
+            {
+                packName.text = this.pack.packName;
+            }
+            else
+            {
+                packName.text = namePack;
+            }
+        }    
     }
 	
 }

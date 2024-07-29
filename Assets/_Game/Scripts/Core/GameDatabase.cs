@@ -25,7 +25,7 @@ namespace SpaceShip.Core
         public LevelRewardConfigVariable levelRewardConfigVariable;
         public EnergySO energySO;
         public GameStateVariable gameStateVariable;
-        public CheatSO cheatSO;
+        public GameSettingSO gameSettingSO;
 
         public PopupInfoRewardsGameEvent popupInfoRewardsGameEvent;
 

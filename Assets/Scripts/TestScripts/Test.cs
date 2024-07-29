@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -8,13 +8,15 @@ using DG.Tweening;
 using System;
 using ScriptableObjectArchitecture;
 using SpaceShip.Core;
+using ZUnityIAP;
 
 public class Test : MonoBehaviour, ILocalizationParamsManager
 {
-    [SerializeField]LocalizationParamsManager localizationParamsManager;
+    [SerializeField] LocalizationParamsManager localizationParamsManager;
     [SerializeField] Localize localize;
     [SerializeField] Transform tf;
     [SerializeField] Button btn;
+    [SerializeField] Button btnIAP;
 
     IRequirement requirement;
 
@@ -22,13 +24,13 @@ public class Test : MonoBehaviour, ILocalizationParamsManager
     private void OnEnable()
     {
         localize.SetTerm("Test2");
-        if(!LocalizationManager.ParamManagers.Contains(this))
+        if (!LocalizationManager.ParamManagers.Contains(this))
         {
             LocalizationManager.ParamManagers.Add(this);
             LocalizationManager.LocalizeAll(true);
         }
         //localizationParamsManager.SetParameterValue("WINNER","HAHAHA");
-        localizationParamsManager.SetParameterValue("Value","HAHAHA");
+        localizationParamsManager.SetParameterValue("Value", "HAHAHA");
         btn.onClick.AddListener(OnclickBtn);
 
     }
@@ -40,6 +42,17 @@ public class Test : MonoBehaviour, ILocalizationParamsManager
     private void OnclickBtn()
     {
         Debug.Log("Click Button");
+    }
+    private void OnIAPInitialized(bool success)
+    {
+        if (success)
+        {
+            Debug.Log("IAP initialization successful.");
+        }
+        else
+        {
+            Debug.Log("IAP initialization failed.");
+        }
     }
 
     private void OnDisable()
@@ -54,12 +67,12 @@ public class Test : MonoBehaviour, ILocalizationParamsManager
             return "Javier";
         }
 
-        if(ParamName =="NUM PLAYERS")
+        if (ParamName == "NUM PLAYERS")
         {
             Debug.Log("22222222222222");
             return 5.1.ToString();
         }
-        if(ParamName =="Value")
+        if (ParamName == "Value")
         {
             Debug.Log("3333333333333");
             return "hm";
@@ -80,12 +93,9 @@ public class Test : MonoBehaviour, ILocalizationParamsManager
         //{
         //    btn.interactable = true;
         //}
-        if(Input.GetMouseButtonDown(0))
+        if (Input.GetMouseButtonDown(0))
         {
         }
 
     }
-
-   
-
 }
