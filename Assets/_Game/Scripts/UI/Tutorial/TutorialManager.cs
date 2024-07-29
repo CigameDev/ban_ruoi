@@ -16,6 +16,7 @@ namespace SpaceShip.UI
         public List<Tutorial> tutorials;
         private int indexTut;
         public PlayerDataVariable playerDataVar;
+        public float handRefSize = 0;
         public RectTransform handPointClick;
         private RectTransform parentHandPoint;
 
@@ -282,6 +283,11 @@ namespace SpaceShip.UI
         {
             StopCorouHandTarget();
             targetToPoint = target.GetComponent<RectTransform>();
+            var size = targetToPoint.sizeDelta;
+            if (handRefSize > 0)
+            {
+                handPointClick.transform.localScale = Vector3.one * Mathf.Max(size.x, size.y) / handRefSize;
+            }
             ShowHandAtPos(targetToPoint.TransformPoint(targetToPoint.rect.center), callbackPlayerPress, Vector2.zero);
             ensureHandAtTarget = StartCoroutine(KeepHandAtTarget());
         }
@@ -325,6 +331,54 @@ namespace SpaceShip.UI
         }
 
         #endregion
+
+        #region highlight element
+
+        public List<GameObject> highlightElements = new();
+        public GameObject backgroundHighlight;
+        public void MakeHighlightElements(GameObject[] targets)
+        {
+            foreach (var t in targets)
+            {
+                if (t != null)
+                {
+                    MakeHighlightElement(t);
+                }
+            }
+        }
+
+        public void MakeHighlightElement(GameObject targetTalentGameObject)
+        {
+            SetupHighlightElement(targetTalentGameObject);
+            if (!backgroundHighlight.activeSelf)
+            {
+                backgroundHighlight.SetActive(true);
+            }
+        } 
+        private void SetupHighlightElement(GameObject o)
+        {
+            if (o == null) return;
+            if (highlightElements.Contains(o)) return;
+            highlightElements.Add(o);
+
+            var canvas = o.GetOrAddComponent<Canvas>();
+            canvas.overrideSorting = true;
+            canvas.sortingOrder = 1007;
+        }
+
+        public void ResetAllHighlightElement()
+        {
+            for (int i = highlightElements.Count - 1; i >= 0; i--)
+            {
+                var canvas = highlightElements[i].transform.GetComponent<Canvas>();
+                Destroy(canvas);
+                highlightElements.RemoveAt(i);
+            }
+            backgroundHighlight.SetActive(false);
+        }
+
+        #endregion
+
     }
 
     [Serializable]

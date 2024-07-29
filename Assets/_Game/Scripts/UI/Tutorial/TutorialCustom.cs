@@ -104,6 +104,7 @@ namespace SpaceShip.UI
             TutorialManager.HideBlockInput();
             var lockedTalent = _talentMap.allTalentItems.LastOrDefault(x => x.talentStatus == TalentStatus.Unlocked);
             _targetTalent = lockedTalent.leafButton.transform;
+            TutorialManager.MakeHighlightElement(_targetTalent.gameObject);
 
             TutorialManager.ShowHandAtTarget(_targetTalent.gameObject, () => { OnPress(); });
         }
@@ -111,6 +112,7 @@ namespace SpaceShip.UI
         private void OnPress()
         {
             _targetTalent.GetComponent<Button>().onClick.Invoke();
+            TutorialManager.ResetAllHighlightElement();
             EndTut();
         }
     }
@@ -410,20 +412,32 @@ namespace SpaceShip.UI
     [System.Serializable]
     public class FindBtnUpgradeWeapon : IFindButton
     {
+        public GameObjectVariable rootAddress;
         public Button Find(GameObject goRoot)
         {
             var equipDetailPnl = goRoot.transform.GetComponentInChildren<EquipmentItemDetailPanel>();
             return equipDetailPnl.btnUpgrade[0];
+        }
+
+        public GameObject Find()
+        {
+            return Find(rootAddress.Value).gameObject;
         }
     }
 
     [System.Serializable]
     public class FindBtnCloseItemDetailPnl : IFindButton
     {
+        public GameObjectVariable rootAddress;
         public Button Find(GameObject goRoot)
         {
             var equipDetailPnl = goRoot.transform.GetComponentInChildren<EquipmentItemDetailPanel>();
             return equipDetailPnl.closeBtn;
+        }
+
+        public GameObject Find()
+        {
+            return Find(rootAddress.Value).gameObject;
         }
     }
 
@@ -488,10 +502,16 @@ namespace SpaceShip.UI
     [System.Serializable]
     public class FindBtnEquipItem : IFindButton
     {
+        public GameObjectVariable rootAddress;
         public Button Find(GameObject goRoot)
         {
             var equipDetailPnl = goRoot.transform.GetComponentInChildren<EquipmentItemDetailPanel>();
             return equipDetailPnl.btnEquipment;
+        }
+
+        public GameObject Find()
+        {
+            return Find(rootAddress.Value).gameObject;
         }
     }
 

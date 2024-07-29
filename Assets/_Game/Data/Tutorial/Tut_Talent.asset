@@ -26,6 +26,7 @@ MonoBehaviour:
   - rid: 7184520787017596960
   - rid: 7184520788449165857
   - rid: 7184520788449165858
+  - rid: 3437993203933119160
   - rid: 7184520788449165859
   - rid: 7184520788449165860
   references:
@@ -37,22 +38,61 @@ MonoBehaviour:
       type: {class: ConditionTreasureCanClaim, ns: Survival.UI, asm: Assembly-CSharp}
       data:
         dataTreasure: {fileID: 11400000, guid: 348d6d7679190a74aba68ad12a7ed7fc, type: 2}
+    - rid: 3437993201590600597
+      type: {class: MakeHighlightElementsFind, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        findUITargets:
+        - rid: 3437993201841733754
+    - rid: 3437993201841733754
+      type: {class: FindButtonCommon, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        rootAddress: {fileID: 11400000, guid: 8a978aa5ddce5784ea097a9fac2ebb89, type: 2}
+    - rid: 3437993203268059489
+      type: {class: MakeHighlightElements, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        targetAddress:
+        - {fileID: 11400000, guid: 13f42c3012278834c900f05d7f19f4e8, type: 2}
+    - rid: 3437993203268059490
+      type: {class: ResetAllHighlightElement, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data: 
+    - rid: 3437993203933119160
+      type: {class: TutActions, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        hasAction: 0
+        actions: []
+        conditionStep:
+          rid: -2
+        touchActions:
+        - rid: 3437993203933119162
+        isPlayStart: 1
+    - rid: 3437993203933119162
+      type: {class: ResetAllHighlightElement, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data: 
     - rid: 7184520785699013277
       type: {class: WaitAllPopupCloseClose, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data:
+        hasAction: 0
+        actions: []
         conditionStep:
           rid: -2
         popupCollection: {fileID: 11400000, guid: 4df5dd6cdd7ebeb43982891603afc9e2, type: 2}
     - rid: 7184520785699013279
       type: {class: FloatDialogShow, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data:
+        hasAction: 0
+        actions: []
         conditionStep:
           rid: -2
         content: Tap To Open Talent
         target: {fileID: 11400000, guid: 13f42c3012278834c900f05d7f19f4e8, type: 2}
+        hasOffset: 1
+        offset: {x: -150, y: 200}
     - rid: 7184520785699013280
       type: {class: ShowHandAtGoAddress, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data:
+        hasAction: 1
+        actions:
+        - rid: 3437993203268059489
         conditionStep:
           rid: -2
         touchActions:
@@ -66,16 +106,21 @@ MonoBehaviour:
     - rid: 7184520785699013283
       type: {class: WaitEventRaise, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data:
+        hasAction: 0
+        actions: []
         conditionStep:
           rid: -2
         eventWait: {fileID: 11400000, guid: 15c853f9c79da114d8c25417e5683d85, type: 2}
     - rid: 7184520787017596960
       type: {class: TutActions, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data:
+        hasAction: 0
+        actions: []
         conditionStep:
           rid: -2
         touchActions:
         - rid: 7184520787017596961
+        - rid: 3437993203268059490
         isPlayStart: 1
     - rid: 7184520787017596961
       type: {class: HideFloatDialog, ns: SpaceShip.UI, asm: Assembly-CSharp}
@@ -83,6 +128,8 @@ MonoBehaviour:
     - rid: 7184520787609518391
       type: {class: GirlDialogueShow, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data:
+        hasAction: 0
+        actions: []
         conditionStep:
           rid: -2
         content:
@@ -90,12 +137,17 @@ MonoBehaviour:
     - rid: 7184520788449165857
       type: {class: ShowHandAtTalent, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data:
+        hasAction: 1
+        actions: []
         conditionStep:
           rid: -2
         talentMapAddress: {fileID: 11400000, guid: 795d535848a037d4fab70fd6d5b0f4c4, type: 2}
     - rid: 7184520788449165858
       type: {class: ShowHandPressButton, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data:
+        hasAction: 1
+        actions:
+        - rid: 3437993201590600597
         conditionStep:
           rid: -2
         targetContentAddress: {fileID: 11400000, guid: 8a978aa5ddce5784ea097a9fac2ebb89, type: 2}
@@ -107,12 +159,16 @@ MonoBehaviour:
     - rid: 7184520788449165859
       type: {class: WaitStep, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data:
+        hasAction: 0
+        actions: []
         conditionStep:
           rid: -2
         timeWait: 1
     - rid: 7184520788449165860
       type: {class: GirlDialogueShow, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data:
+        hasAction: 0
+        actions: []
         conditionStep:
           rid: -2
         content:

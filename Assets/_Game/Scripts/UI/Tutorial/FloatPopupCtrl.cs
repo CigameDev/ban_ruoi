@@ -12,16 +12,28 @@ namespace SpaceShip.UI
         public RectTransform mainPopup;
         public TMP_Text text;
         public UIElement popupElement;
+        public Vector2 offsetDefault;
+        private Vector2 _targetPos;
 
-        public Vector2 offset;
-
+        [Button]
+        private void TryShowWithOffset(Vector2 offset)
+        {
+            mainPopup.anchoredPosition = _targetPos + offset;
+            popupElement.show();
+        }
+        
+        public void ShowData(string content, Vector3 position, Vector2 offset)
+        {
+            text.text = content;
+            _targetPos = WorldToCanvasPosition(position, mainPopup.parent.GetComponent<RectTransform>());
+            mainPopup.anchoredPosition = _targetPos + offset;
+                
+            popupElement.show();
+        }
         [Button]
         public void ShowData(string content, Vector2 position)
         {
-            text.text = content;
-            mainPopup.anchoredPosition =
-                WorldToCanvasPosition(position, mainPopup.parent.GetComponent<RectTransform>()) + offset;
-            popupElement.show();
+            ShowData(content,position,offsetDefault);
         }
 
         [Button]
@@ -52,7 +64,7 @@ namespace SpaceShip.UI
             float degree = 0f;
 
             var tryPos = (Vector3)startPos + Quaternion.Euler(0, 0, degree) * (Vector2.up * distance);
-            tryPos += (Vector3)offset;
+            // tryPos += (Vector3)offset;
             mainPopup.anchoredPosition = tryPos;
 
             /*do
@@ -182,5 +194,10 @@ namespace SpaceShip.UI
                 out localPosition);
             return localPosition;
         }
+    }
+
+    public enum FloatPopupDirection
+    {
+        Top,Bottom,Left,Right
     }
 }

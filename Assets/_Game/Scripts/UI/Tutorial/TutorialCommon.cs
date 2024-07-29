@@ -41,6 +41,11 @@ namespace SpaceShip.UI
     [System.Serializable]
     public abstract class BaseTutStep : ITutorialStep
     {
+        public bool hasAction;
+
+        [SerializeReference] [ShowIf("hasAction")]
+        public ITuTAction[] actions;
+
         [SerializeReference] public IConditionStep conditionStep;
         protected Tutorial _tutorial;
         protected TutorialManager TutorialManager => _tutorial.TutorialManager;
@@ -49,6 +54,13 @@ namespace SpaceShip.UI
         public virtual void Play(Tutorial tutorial)
         {
             _tutorial = tutorial;
+            if (hasAction)
+            {
+                foreach (var a in actions)
+                {
+                    a.Action(null);
+                }
+            }
         }
 
         public abstract void Reset(Tutorial tutorial);
@@ -62,6 +74,14 @@ namespace SpaceShip.UI
 
         protected virtual void EndTut()
         {
+            if (hasAction)
+            {
+                foreach (var a in actions)
+                {
+                    a.StopAction(null);
+                }
+            }
+
             TutorialManager.HideHand();
             _tutorial.PlayNextStep();
         }
@@ -254,11 +274,31 @@ namespace SpaceShip.UI
         }
     }
 
-    public interface IFindButton
+    public interface IFindButton : IFindUITarget
     {
         Button Find(GameObject goRoot);
     }
 
+    [Serializable]
+    public class FindButtonCommon : IFindButton
+    {
+        public GameObjectVariable rootAddress;
+
+        public GameObject Find()
+        {
+            return Find(rootAddress.Value).gameObject;
+        }
+
+        public Button Find(GameObject goRoot)
+        {
+            return goRoot.GetComponentInChildren<Button>();
+        }
+    }
+
+    public interface IFindUITarget
+    {
+        GameObject Find();
+    }
 
     [System.Serializable]
     public class TutSaveDone : BaseTutStep
@@ -406,7 +446,7 @@ namespace SpaceShip.UI
         public void Action(ITutorialStep tutorialStep)
         {
             TutorialManager.Instance.floatPopupCtrl.Hide();
-            ((TutActions)tutorialStep).OnNextAction();
+            ((TutActions)tutorialStep)?.OnNextAction();
         }
 
         public void StopAction(TutActions tutActions)
@@ -422,7 +462,7 @@ namespace SpaceShip.UI
         public void Action(ITutorialStep tutorialStep)
         {
             menuBtnAddress.Value.GetComponent<Button>().onClick.Invoke();
-            ((TutActions)tutorialStep).OnNextAction();
+            ((TutActions)tutorialStep)?.OnNextAction();
         }
 
         public void StopAction(TutActions tutActions)
@@ -443,7 +483,57 @@ namespace SpaceShip.UI
         {
             chapterVariable.Value = chapter;
             stageVariable.Value = stage;
-            ((TutActions)tutorialStep).OnNextAction();
+            ((TutActions)tutorialStep)?.OnNextAction();
+        }
+
+        public void StopAction(TutActions tutActions)
+        {
+        }
+    }
+
+    [System.Serializable]
+    public class MakeHighlightElements : ITuTAction
+    {
+        public GameObjectVariable[] targetAddress;
+
+
+        public void Action(ITutorialStep tutorialStep)
+        {
+            var targets = targetAddress.Select(x => x.Value).ToArray();
+            TutorialManager.Instance.MakeHighlightElements(targets);
+            ((TutActions)tutorialStep)?.OnNextAction();
+        }
+
+        public void StopAction(TutActions tutActions)
+        {
+        }
+    }
+
+    [System.Serializable]
+    public class MakeHighlightElementsFind : ITuTAction
+    {
+        [SerializeReference] public IFindUITarget[] findUITargets;
+
+
+        public void Action(ITutorialStep tutorialStep)
+        {
+            var targets = findUITargets.Select(x => x.Find()).ToArray();
+            TutorialManager.Instance.MakeHighlightElements(targets);
+            (tutorialStep as TutActions)?.OnNextAction();
+        }
+
+        public void StopAction(TutActions tutActions)
+        {
+        }
+    }
+
+    [System.Serializable]
+    public class ResetAllHighlightElement : ITuTAction
+    {
+        public void Action(ITutorialStep tutorialStep)
+        {
+            TutorialManager.Instance.ResetAllHighlightElement();
+            ((TutActions)tutorialStep)?.OnNextAction();
         }
 
         public void StopAction(TutActions tutActions)
@@ -489,11 +579,21 @@ namespace SpaceShip.UI
     {
         public string content;
         public GameObjectVariable target;
+        public bool hasOffset;
+        [ShowIf("hasOffset")] public Vector2 offset;
 
         public override void Play(Tutorial tutorial)
         {
             base.Play(tutorial);
-            TutorialManager.floatPopupCtrl.ShowData(content, target.Value.transform.position);
+            if (hasOffset)
+            {
+                TutorialManager.floatPopupCtrl.ShowData(content, target.Value.transform.position, offset);
+            }
+            else
+            {
+                TutorialManager.floatPopupCtrl.ShowData(content, target.Value.transform.position);
+            }
+
             EndTut();
         }
 
