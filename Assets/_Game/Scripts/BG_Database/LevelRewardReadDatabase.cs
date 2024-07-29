@@ -149,7 +149,7 @@ namespace SpaceShip.BG_Database
 
         public void LoadDatabase(string feature)
         {
-            #region UNITY_EDITOR
+            #if UNITY_EDITOR
 
             switch (feature)
             {
@@ -159,7 +159,7 @@ namespace SpaceShip.BG_Database
                 default: break;
             }
 
-            #endregion
+            #endif
         }
     }
     [System.Serializable]

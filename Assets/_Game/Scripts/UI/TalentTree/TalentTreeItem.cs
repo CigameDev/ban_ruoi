@@ -13,7 +13,7 @@ namespace SpaceShip.UI
 	public class TalentTreeItem : MonoBehaviour
 	{
 		[SerializeField] Image trunk, branch, leaf,icon;
-		[SerializeField] Button leafButton;
+		public Button leafButton;
         [SerializeField] GameObject notiGameObject;
         [SerializeField] GameObject trunk_Learned, branch_Learned,leaf_Lock,leaf_Learned,lock_Object,process_Object;
         [SerializeField] GameObject boderUnlocked,leaf_Flicker;

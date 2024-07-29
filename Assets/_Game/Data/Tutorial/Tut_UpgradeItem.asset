@@ -1,0 +1,111 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3af9c9a2dab149040890586b693dfd0b, type: 3}
+  m_Name: Tut_UpgradeItem
+  m_EditorClassIdentifier: 
+  order: 10
+  conditionActive:
+    rid: 2167700869259985250
+  tutId: upgrade
+  playerDataVariable: {fileID: 11400000, guid: a982298f18ce90142be6b1f3fcd8aafc, type: 2}
+  _tutorialSteps:
+  - rid: 7184520785699013283
+  - rid: 7184520785699013277
+  - rid: 7184520787609518391
+  - rid: 7184520785699013279
+  - rid: 7184520785699013280
+  - rid: 7184520787017596960
+  - rid: 7184520787609518392
+  - rid: 7184520787609518502
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 2167700869259985250
+      type: {class: ConditionTreasureCanClaim, ns: Survival.UI, asm: Assembly-CSharp}
+      data:
+        dataTreasure: {fileID: 11400000, guid: 348d6d7679190a74aba68ad12a7ed7fc, type: 2}
+    - rid: 7184520785699013277
+      type: {class: WaitAllPopupCloseClose, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        conditionStep:
+          rid: -2
+        popupCollection: {fileID: 11400000, guid: 4df5dd6cdd7ebeb43982891603afc9e2, type: 2}
+    - rid: 7184520785699013279
+      type: {class: FloatDialogShow, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        conditionStep:
+          rid: -2
+        content: Tap here to open equipment management
+        target: {fileID: 11400000, guid: d1b24982870b93e4f9573dcd505922fa, type: 2}
+    - rid: 7184520785699013280
+      type: {class: ShowHandAtGoAddress, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        conditionStep:
+          rid: -2
+        touchActions:
+        - rid: 7184520785699013281
+        isPlayStart: 0
+        targetAddress: {fileID: 11400000, guid: d1b24982870b93e4f9573dcd505922fa, type: 2}
+    - rid: 7184520785699013281
+      type: {class: OpenHomeMenu, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        menuBtnAddress: {fileID: 11400000, guid: d1b24982870b93e4f9573dcd505922fa, type: 2}
+    - rid: 7184520785699013283
+      type: {class: WaitEventRaise, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        conditionStep:
+          rid: -2
+        eventWait: {fileID: 11400000, guid: 15c853f9c79da114d8c25417e5683d85, type: 2}
+    - rid: 7184520787017596960
+      type: {class: TutActions, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        conditionStep:
+          rid: -2
+        touchActions:
+        - rid: 7184520787017596961
+        isPlayStart: 1
+    - rid: 7184520787017596961
+      type: {class: HideFloatDialog, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data: 
+    - rid: 7184520787609518391
+      type: {class: GirlDialogueShow, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        conditionStep:
+          rid: -2
+        content:
+        - Great, you have easily completed the mission thanks to the new weapon
+        - Let's learn how to upgrade these amazing weapons
+    - rid: 7184520787609518392
+      type: {class: ShowHandAtWeaponSlot, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        conditionStep:
+          rid: -2
+        inventoryPanelAddress: {fileID: 11400000, guid: 37b4ee6f3fb5e644f8d0b8f31ce840f2, type: 2}
+        targetSlotType: {fileID: 11400000, guid: 2e452e7dc37ccfc419d9f19183b3f3d1, type: 2}
+        delayOpenInvPanel: 0
+        message: Tap here to see your equipment
+    - rid: 7184520787609518502
+      type: {class: ShowHandPressButton, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        conditionStep:
+          rid: -2
+        targetContentAddress: {fileID: 11400000, guid: 72d07a10260634643ad3f5b6c46d312b, type: 2}
+        searchIncludeHolder: 0
+        delayFindBtn: 0.3
+        floatDialogMessage: Upgrade your weapon
+        findButton:
+          rid: 7184520787609518503
+    - rid: 7184520787609518503
+      type: {class: FindBtnUpgradeWeapon, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data: 
