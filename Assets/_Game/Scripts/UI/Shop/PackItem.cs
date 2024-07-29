@@ -30,8 +30,8 @@ namespace SpaceShip.UI
         {
             if(pack == null) return;
             string namePack = I2.Loc.LocalizationManager.GetTranslation("Shop/" + pack.idPack);
-            UpdateNamePackI2();
             this.pack = pack;
+            UpdateNamePackI2();
             this.reward = pack.rewards;
             if (reward is ItemInventoryReward _reward)
             {

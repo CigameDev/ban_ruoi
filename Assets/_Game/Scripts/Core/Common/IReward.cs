@@ -235,7 +235,8 @@ namespace SpaceShip.Core
 
         public override string GetText()
         {
-            return $"x{StringUtils.convertMoneyAndAddText(Amount)}";
+            //return $"x{StringUtils.convertMoneyAndAddText(Amount)}";
+            return $"{StringUtils.convertMoneyAndAddText(Amount)}";
         }
 
         public override IReward Clone()
