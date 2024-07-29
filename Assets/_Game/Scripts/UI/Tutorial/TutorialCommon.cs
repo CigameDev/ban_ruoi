@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -173,6 +174,7 @@ namespace SpaceShip.UI
         private Button targetBtn;
         public bool searchIncludeHolder = false;
         public float delayFindBtn = 0.5f;
+        public string floatDialogMessage;
         [SerializeReference] private IFindButton findButton;
 
         public override void Play(Tutorial tutorial)
@@ -236,12 +238,18 @@ namespace SpaceShip.UI
                 Debug.LogError("Tut Step ShowHandPressButton not found button");
             }
 
+            if (!string.IsNullOrEmpty(floatDialogMessage))
+            {
+                TutorialManager.floatPopupCtrl.ShowData(floatDialogMessage, targetBtn.transform.position);
+            }
+
             TutorialManager.ShowHandAtTarget(targetBtn.gameObject, () => { OnPress(); });
         }
 
         private void OnPress()
         {
             targetBtn.onClick.Invoke();
+            TutorialManager.floatPopupCtrl.Hide();
             EndTut();
         }
     }
@@ -269,7 +277,6 @@ namespace SpaceShip.UI
 
         public override void Stop()
         {
-            
         }
     }
 
@@ -322,6 +329,7 @@ namespace SpaceShip.UI
     {
         public float timeWait;
         private Coroutine _corouWait;
+
         public override void Play(Tutorial tutorial)
         {
             base.Play(tutorial);
@@ -341,6 +349,7 @@ namespace SpaceShip.UI
             _corouWait = null;
             EndTut();
         }
+
         public override void Reset(Tutorial tutorial)
         {
         }
@@ -392,6 +401,20 @@ namespace SpaceShip.UI
     #region custom action
 
     [System.Serializable]
+    public class HideFloatDialog : ITuTAction
+    {
+        public void Action(ITutorialStep tutorialStep)
+        {
+            TutorialManager.Instance.floatPopupCtrl.Hide();
+            ((TutActions)tutorialStep).OnNextAction();
+        }
+
+        public void StopAction(TutActions tutActions)
+        {
+        }
+    }
+
+    [System.Serializable]
     public class OpenHomeMenu : ITuTAction
     {
         public GameObjectVariable menuBtnAddress;
@@ -404,7 +427,6 @@ namespace SpaceShip.UI
 
         public void StopAction(TutActions tutActions)
         {
-            
         }
     }
 
@@ -426,7 +448,80 @@ namespace SpaceShip.UI
 
         public void StopAction(TutActions tutActions)
         {
-            
+        }
+    }
+
+    #endregion
+
+    #region girl dialogue
+
+    [Serializable]
+    public class GirlDialogueShow : BaseTutStep
+    {
+        public string[] content;
+
+        public override void Play(Tutorial tutorial)
+        {
+            base.Play(tutorial);
+            TutorialManager.dialogueCtrl.ShowData(content, OnCompleted);
+        }
+
+        private void OnCompleted()
+        {
+            EndTut();
+        }
+
+        public override void Reset(Tutorial tutorial)
+        {
+        }
+
+        public override void Stop()
+        {
+        }
+    }
+
+    #endregion
+
+    #region float dialog
+
+    [Serializable]
+    public class FloatDialogShow : BaseTutStep
+    {
+        public string content;
+        public GameObjectVariable target;
+
+        public override void Play(Tutorial tutorial)
+        {
+            base.Play(tutorial);
+            TutorialManager.floatPopupCtrl.ShowData(content, target.Value.transform.position);
+            EndTut();
+        }
+
+        public override void Reset(Tutorial tutorial)
+        {
+        }
+
+        public override void Stop()
+        {
+        }
+    }
+
+    [Serializable]
+    public class FloatDialogHide : BaseTutStep
+    {
+        public override void Play(Tutorial tutorial)
+        {
+            base.Play(tutorial);
+            TutorialManager.floatPopupCtrl.Hide();
+            EndTut();
+        }
+
+        public override void Reset(Tutorial tutorial)
+        {
+        }
+
+        public override void Stop()
+        {
         }
     }
 

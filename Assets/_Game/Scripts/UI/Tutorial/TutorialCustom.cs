@@ -48,12 +48,12 @@ namespace SpaceShip.UI
 
     #region talent
 
-    /*[System.Serializable]
+    [System.Serializable]
     public class ShowHandAtTalent : BaseTutStep
     {
         public GameObjectVariable talentMapAddress;
         private Transform _targetTalent;
-        private TalentMap _talentMap;
+        private TalentTreePanel _talentMap;
 
         public override void Play(Tutorial tutorial)
         {
@@ -87,8 +87,8 @@ namespace SpaceShip.UI
         private void OnValueChanged()
         {
             talentMapAddress.RemoveListener(OnValueChanged);
-            _talentMap = talentMapAddress.Value.GetComponentInChildren<TalentMap>();
-            if (_talentMap.isDrawDone)
+            _talentMap = talentMapAddress.Value.GetComponentInChildren<TalentTreePanel>();
+            if (_talentMap.IsDrawDone)
             {
                 ShowTut();
             }
@@ -102,26 +102,18 @@ namespace SpaceShip.UI
         {
             _talentMap.OnDrawDone -= ShowTut;
             TutorialManager.HideBlockInput();
-            _targetTalent = _talentMap.currentTalents.First().uiView.transform;
-            int minOrder = 9999;
-            foreach (var talent in _talentMap.currentTalents)
-            {
-                if (minOrder > talent.order)
-                {
-                    minOrder = talent.order;
-                    _targetTalent = talent.uiView.transform;
-                }
-            }
+            var lockedTalent = _talentMap.allTalentItems.LastOrDefault(x => x.talentStatus == TalentStatus.Unlocked);
+            _targetTalent = lockedTalent.leafButton.transform;
 
             TutorialManager.ShowHandAtTarget(_targetTalent.gameObject, () => { OnPress(); });
         }
 
         private void OnPress()
         {
-            _targetTalent.GetComponent<TalentMapUIItem>().OnSelectSkill();
+            _targetTalent.GetComponent<Button>().onClick.Invoke();
             EndTut();
         }
-    }*/
+    }
 
     #endregion
 
@@ -144,6 +136,7 @@ namespace SpaceShip.UI
         public List<CharacterEquipmentSlot> slotTypeAllow;
         public List<ItemTier> itemTierAllow;
         public List<ItemRarity> rarityAllow;
+        public string messageFloatPopup;
 
         public override void Play(Tutorial tutorial)
         {
@@ -218,6 +211,10 @@ namespace SpaceShip.UI
                 _shop.targetElement = packAddress.Value.transform;
                 _shop.ScrollTo(0f);
                 targetBtn = packBuyBtnAddress.Value.GetComponentInChildren<Button>();
+                if (!string.IsNullOrWhiteSpace(messageFloatPopup))
+                {
+                    TutorialManager.floatPopupCtrl.ShowData(messageFloatPopup, targetBtn.transform.position);
+                }
                 TutorialManager.ShowHandAtTarget(targetBtn.gameObject, () => { OnPress(); });
                 step = 3;
             });
@@ -229,7 +226,7 @@ namespace SpaceShip.UI
             {
                 TutorialManager.StopCoroutine(_corouPreventBlock);
             }
-
+            TutorialManager.floatPopupCtrl.Hide();
             step = 4;
             ItemPackage.alterExtract = this;
             targetBtn.onClick.Invoke();
@@ -355,6 +352,7 @@ namespace SpaceShip.UI
         public CharacterEquipmentSlot targetSlotType;
         private EquipmentSlot _equipSlot;
         public float delayOpenInvPanel = 0.5f;
+        public string message;
 
         public override void Play(Tutorial tutorial)
         {
@@ -392,6 +390,10 @@ namespace SpaceShip.UI
                     EquipmentSlot.equipmentSlot.FirstOrDefault(x => x.categoryItem == targetSlotType);
                 // var slotRectTransform = _equipSlot.GetComponent<RectTransform>();
                 // var targetHandPos = slotRectTransform.TransformPoint(slotRectTransform.rect.center);
+                if (!string.IsNullOrWhiteSpace(message))
+                {
+                    TutorialManager.floatPopupCtrl.ShowData(message, _equipSlot.transform.position);
+                }
                 TutorialManager.ShowHandAtTarget(_equipSlot.gameObject, () => { OnPress(); });
             });
         }
@@ -399,6 +401,7 @@ namespace SpaceShip.UI
 
         private void OnPress()
         {
+            TutorialManager.floatPopupCtrl.Hide();
             _equipSlot.Select();
             EndTut();
         }
@@ -578,7 +581,7 @@ namespace SpaceShip.UI
 
         public bool IsNeedPlay(Tutorial tutorial)
         {
-            return !menuBtnAddress.Value.GetComponent<EazyTabNGUI>().Pressed;
+            return HomeView.Instance.CurScreenChangeButton != menuBtnAddress.Value.GetComponentInChildren<ScreenChangeButton>();
         }
     }
 
@@ -591,14 +594,14 @@ namespace SpaceShip.UI
 
         public override bool IsMeetCondition()
         {
-            return !menuBtnTargetAddress.Value.GetComponent<EazyTabNGUI>().Pressed;
+            return HomeView.Instance.CurScreenChangeButton != menuBtnTargetAddress.Value.GetComponentInChildren<ScreenChangeButton>();
         }
 
         protected override void Active()
         {
-            _eazyTabNgui = menuBtnTargetAddress.Value.GetComponent<EazyTabNGUI>();
-            _eazyTabNgui.EventOnPressed.AddListener(OnPress);
-            _eazyTabNgui.EventOnUnPress.AddListener(OnUnPress);
+            // _eazyTabNgui = menuBtnTargetAddress.Value.GetComponent<EazyTabNGUI>();
+            // _eazyTabNgui.EventOnPressed.AddListener(OnPress);
+            // _eazyTabNgui.EventOnUnPress.AddListener(OnUnPress);
         }
 
         private void OnUnPress(int arg0)
@@ -613,8 +616,8 @@ namespace SpaceShip.UI
 
         protected override void DeActive()
         {
-            _eazyTabNgui?.EventOnPressed.RemoveListener(OnPress);
-            _eazyTabNgui?.EventOnUnPress.RemoveListener(OnUnPress);
+            // _eazyTabNgui?.EventOnPressed.RemoveListener(OnPress);
+            // _eazyTabNgui?.EventOnUnPress.RemoveListener(OnUnPress);
         }
     }
 

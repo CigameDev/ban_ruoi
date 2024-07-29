@@ -19,6 +19,7 @@ MonoBehaviour:
   playerDataVariable: {fileID: 11400000, guid: a982298f18ce90142be6b1f3fcd8aafc, type: 2}
   _tutorialSteps:
   - rid: 7184520719020589408
+  - rid: 7184520785699012708
   - rid: 7184520719020589409
   - rid: 7184520719020589499
   - rid: 7184520719020589589
@@ -44,6 +45,7 @@ MonoBehaviour:
         conditionStep:
           rid: -2
         touchActions:
+        - rid: 7184520785699012798
         - rid: 7184520719020589410
         isPlayStart: 0
         targetAddress: {fileID: 11400000, guid: 68a4b965ce4985a4bae141baba17a017, type: 2}
@@ -68,6 +70,7 @@ MonoBehaviour:
         - {fileID: 11400000, guid: 531c874084ee1fe4dbcfa295bc933022, type: 2}
         rarityAllow:
         - {fileID: 11400000, guid: 193fe5c561ea30c479de09d0da9811eb, type: 2}
+        messageFloatPopup: Open to get Equipment
     - rid: 7184520719020589589
       type: {class: WaitStep, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data:
@@ -80,3 +83,13 @@ MonoBehaviour:
         conditionStep:
           rid: -2
         popupCollection: {fileID: 11400000, guid: 4df5dd6cdd7ebeb43982891603afc9e2, type: 2}
+    - rid: 7184520785699012708
+      type: {class: FloatDialogShow, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        conditionStep:
+          rid: -2
+        content: Tap To Open Shop
+        target: {fileID: 11400000, guid: 68a4b965ce4985a4bae141baba17a017, type: 2}
+    - rid: 7184520785699012798
+      type: {class: HideFloatDialog, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data: 

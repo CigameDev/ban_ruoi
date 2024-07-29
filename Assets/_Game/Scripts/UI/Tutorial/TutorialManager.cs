@@ -12,6 +12,7 @@ namespace SpaceShip.UI
 {
     public class TutorialManager : MonoBehaviour
     {
+        public static TutorialManager Instance;
         public List<Tutorial> tutorials;
         private int indexTut;
         public PlayerDataVariable playerDataVar;
@@ -58,6 +59,7 @@ namespace SpaceShip.UI
 
         public void Awake()
         {
+            Instance = this;
             /*if (!ES3.KeyExists(UIConstants.KEY_TUT_IN_GAME_DONE))
             {
                 gameObject.SetActive(false);

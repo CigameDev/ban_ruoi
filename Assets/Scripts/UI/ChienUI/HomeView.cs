@@ -64,6 +64,7 @@ public class HomeView : MonoBehaviour
     private BaseItem expItem,energyItem;
     private ScreenChangeButton shopScreenChange, inventoryScreenChange, battleScreenChange, specialModeScreenChange, talentTreeScreenChange, curScreenChangeButton;
 
+    public ScreenChangeButton CurScreenChangeButton => curScreenChangeButton;
     public int mapSelected { get; set; }//map hien tai ,se choi
     private int mapUnlocked;//map da unlock
     private int allMap;

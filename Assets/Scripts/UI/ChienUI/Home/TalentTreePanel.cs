@@ -6,9 +6,11 @@ using SpaceShip.SO_Data;
 using SpaceShip.UI;
 using System.Collections;
 using System.Collections.Generic;
+using MEC;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
@@ -21,6 +23,7 @@ public class TalentTreePanel : MonoBehaviour, IPointerClickHandler
     [SerializeField] TextMeshProUGUI skillPointText, evolutionPointText;
     [SerializeField] TalentsSO talentsSO;
     [SerializeField] BaseItem skillPointItem, evoPointItem;
+    public List<TalentTreeItem> allTalentItems;
     private int lastIDLearnedNormal;
     private int idUnlocked ;
     private int totalLevel;
@@ -31,11 +34,15 @@ public class TalentTreePanel : MonoBehaviour, IPointerClickHandler
     public BaseItem SkillPointItem => skillPointItem;
     public BaseItem EvoPointItem => evoPointItem;
     public List<int> listIDLearned { get; set; } = new();
+
     [HideInInspector] public UIElement curPopupBase;
     [HideInInspector]public  int skillPoint, evolutionPoint,goldPoint;
 
     [SerializeField] Button cheatButton;
     [SerializeField] GameObject cheatObject;
+    public UnityAction OnDrawDone;
+    private bool _isDrawDone;
+    public bool IsDrawDone => _isDrawDone;
 
     private  void Awake()
     {
@@ -76,6 +83,7 @@ public class TalentTreePanel : MonoBehaviour, IPointerClickHandler
     }    
     private void SpawnItem()
     {
+        allTalentItems = new List<TalentTreeItem>();
         for (int i = talentsSO.allTalents.Count - 1; i >= 0; i--)
         {
             GameObject gameObject;
@@ -93,6 +101,7 @@ public class TalentTreePanel : MonoBehaviour, IPointerClickHandler
             }
 
             TalentTreeItem _item = gameObject.GetComponent<TalentTreeItem>();
+            allTalentItems.Add(_item);
             listTalentItems.Insert(0, _item);
             _item.id = i;
             _item.isSpecial = isSpecial;
@@ -155,7 +164,13 @@ public class TalentTreePanel : MonoBehaviour, IPointerClickHandler
             {
                 VisualTrunkLearned(_item);
             }
-        }    
+        }
+
+        _isDrawDone = true;
+        OnDrawDone?.Invoke();
+        Timing.CallDelayed(1f, () =>
+        {
+        });
     }    
 
     public void AddIdLearned(int id)
