@@ -19,12 +19,12 @@ namespace SpaceShip.UI
 
         private void Start()
         {
-            LocalizationManager.OnLocalizeEvent += UpdateText;
+            LocalizationManager.OnLocalizeEvent += UpdateNamePackI2;
         }
 
         private void OnDestroy()
         {
-            LocalizationManager.OnLocalizeEvent -= UpdateText;
+            LocalizationManager.OnLocalizeEvent -= UpdateNamePackI2;
         }
         public void SetPack(Pack pack)
         {
@@ -37,8 +37,8 @@ namespace SpaceShip.UI
             else
             {
                 packName.text = namePack;
-            }    
-
+            }
+            UpdateNamePackI2();
             this.pack = pack;
             this.reward = pack.rewards;
             if (reward is ItemInventoryReward _reward)
@@ -83,18 +83,14 @@ namespace SpaceShip.UI
             rewardClaimer_1.SetRequirement(requirement);
         }
 
-        protected void UpdateText()
+        protected void UpdateNamePackI2()
         {
             if(this.pack == null) return;
-            string namePack = I2.Loc.LocalizationManager.GetTranslation("Shop/" + this.pack.idPack);
-            if (namePack == "")
+            string namePack = I2.Loc.LocalizationManager.GetTranslation(GameConst.SHOP + this.pack.idPack);
+            if(packName)
             {
-                packName.text = this.pack.packName;
-            }
-            else
-            {
-                packName.text = namePack;
-            }
+                packName.text = !string.IsNullOrEmpty(namePack) ? namePack : this.pack.packName;
+            }    
         }    
     }
 	
