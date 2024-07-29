@@ -21,9 +21,9 @@ public class EliteSumonnedBindHP : MonoBehaviour
 
     public void UpdateHPMax(StatSO baseStats)
     {
-        if (options != null && options.optionValues.ContainsKey("summonedHp"))
+        if (options != null && options.optionValues.ContainsKey("summon_hp_multiply"))
         {
-            initialPercent = float.Parse(options.optionValues["summonedHp"]);
+            initialPercent = float.Parse(options.optionValues["summon_hp_multiply"]);
         }
         if (baseStats == null) return;
         StatSO stats = (StatSO) Instantiate(baseStats);

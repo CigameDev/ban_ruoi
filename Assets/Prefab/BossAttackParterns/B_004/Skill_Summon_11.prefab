@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 63266049141311926}
   - component: {fileID: 4124063941144896340}
+  - component: {fileID: 1179622679903920702}
   m_Layer: 0
   m_Name: summonShot
   m_TagString: 
@@ -46,7 +47,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   findTargetShot:
     rid: -2
-  _BulletPrefab: {fileID: 7996314354437089215, guid: dbbe24490311d314cb656af22ee61bef, type: 3}
+  _BulletPrefab: {fileID: 7996314354437089215, guid: 437398754f24b784194788675b82a5e7, type: 3}
   _repeat: 0
   _BulletNum: 2
   _BulletSpeed: 2
@@ -141,6 +142,28 @@ MonoBehaviour:
         rotateFollow: 0
         accelSpeed: 0
         cachePosition: 1
+--- !u!114 &1179622679903920702
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1263800284173890510}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 932fe879a950ff6469349dafd712f35f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  options: {fileID: 11400000, guid: 1486e57c1b7776f4e82d2b9fbab7e2bf, type: 2}
+  controller:
+    rid: 4509732267077926997
+  references:
+    version: 2
+    RefIds:
+    - rid: 4509732267077926997
+      type: {class: BindDataToBulletCtrlFormations, ns: , asm: Assembly-CSharp}
+      data:
+        baseShot: {fileID: 4124063941144896340}
 --- !u!1 &2285194491878378925
 GameObject:
   m_ObjectHideFlags: 0
@@ -336,7 +359,7 @@ GameObject:
   - component: {fileID: 376313242332011298}
   - component: {fileID: 7881023996687115916}
   m_Layer: 0
-  m_Name: Skill_Summon
+  m_Name: Skill_Summon_11
   m_TagString: PointBullet
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

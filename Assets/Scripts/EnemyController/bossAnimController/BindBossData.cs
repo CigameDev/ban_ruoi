@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using BehaviorDesigner.Runtime;
+using SpaceShip.Core;
 
 public class BindBossData : MonoBehaviour
 {
@@ -39,7 +40,7 @@ public class BindDataToMMFeedbackTime: BindDataController<BindDataToMMFeedbackTi
     {
         foreach (KeyValuePair<string, string> field in fields.optionValues)
         {
-            var feedback = player.Feedbacks.Find(fb => fb.Label == field.Key);
+            var feedback = player.FeedbacksList.Find(fb => fb.Label == field.Key);
             if(feedback != null)
             {
                 feedback.Timing.InitialDelay = options.GetFloatValue(field.Value);
@@ -91,6 +92,103 @@ public class BindDataToBlindOverlay: BindDataController<BindDataToBlindOverlay>
         {
             var value = float.Parse(options.optionValues["blindDuration"]);
             PlaneController.Instance.blindDuration = value;
+        }
+    }
+}
+
+public class BindDataToBulletCtrlFormations: BindDataController<BindDataToBulletCtrlFormations>
+{
+    public AbilityBaseUbhShot baseShot;
+
+    public override void BindData(StatSOListKeyValue options)
+    {
+        List<Vector3> listPos = new();
+        var pos1 = new Vector3();
+        var pos2 = new Vector3();
+        if (options.optionValues.ContainsKey("summon_y"))
+        {
+            var value = float.Parse(options.optionValues["summon_y"]);
+            pos1.y = value;
+            pos2.y = value;
+        }
+
+        if (options.optionValues.ContainsKey("summon_x_1"))
+        {
+            var value = float.Parse(options.optionValues["summon_x_1"]);
+            pos1.x = value;
+        }
+
+        if (options.optionValues.ContainsKey("summon_x_2"))
+        {
+            var value = float.Parse(options.optionValues["summon_x_2"]);
+            pos2.x = value;
+        }
+        listPos.Add(pos1);
+        listPos.Add(pos2);
+
+        if(baseShot.shotBulletCtrl is ShotBulletCtrlFormation)
+        {
+            var shotFormation = (ShotBulletCtrlFormation)baseShot.shotBulletCtrl;
+            shotFormation.UpdateLstPos(listPos);
+        }
+    }
+}
+
+public class BindDataModifiedBaseStat : BindDataController<BindDataModifiedBaseStat>
+{
+    public CharacterStatComponent characterStatComponent;
+    [SerializeReference]
+    public Dictionary<string, StatModifier> listModifiers;
+    public override void BindData(StatSOListKeyValue options)
+    {
+        foreach(KeyValuePair<string, StatModifier> modifier in listModifiers)
+        {
+            if (options.optionValues.ContainsKey(modifier.Key))
+            {
+                var value = float.Parse(options.optionValues[modifier.Key]);
+                StatModifier statModifier = modifier.Value;
+                statModifier.Value = value;
+                characterStatComponent.AddBuff(statModifier);
+            }
+        }
+        
+    }
+}
+
+public class BindDataModifiedDamage : BindDataController<BindDataModifiedDamage>
+{
+    public CharacterStatComponent characterStatComponent;
+    [SerializeReference]
+    private string dataFieldName;
+    public override void BindData(StatSOListKeyValue options)
+    {
+        if (options.optionValues.ContainsKey(dataFieldName))
+        {
+            var value = float.Parse(options.optionValues[dataFieldName]);
+            StatModifier statModifier = new StatModifier(value, StatModType.Fixed, StatType.damage, this);
+            statModifier.priority = 99;
+            characterStatComponent.AddBuff(statModifier);
+        }
+    }
+}
+
+public class BindDataToSharedFloat : BindDataController<BindDataToSharedFloat>
+{
+    public BehaviorTree tree;
+
+    public string varName = "";
+
+    public string dataFieldName = "";
+
+    public SharedFloat floatVariable;
+
+    public override void BindData(StatSOListKeyValue options)
+    {
+        floatVariable = (SharedFloat)tree.GetVariable(varName);
+        if (floatVariable != null && options.optionValues.ContainsKey(dataFieldName))
+        {
+            var value = float.Parse(options.optionValues[dataFieldName]);
+            floatVariable.SetValue(value);
         }
     }
 }

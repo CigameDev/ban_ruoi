@@ -233,6 +233,7 @@ namespace SpaceShip.Core
             clone.speedFollow = speedFollow;
             clone.rotateFollow = rotateFollow;
             clone.accelSpeed = accelSpeed;
+            clone.lstPos = lstPos;
             return clone;
         }
 
@@ -241,6 +242,14 @@ namespace SpaceShip.Core
             
         }
 
+        public void UpdateLstPos(List<Vector3> newList)
+        {
+            var first = formationCollection.First();
+            if (first != null)
+            {
+                first.lstPos = newList;
+            }
+        }
     }
 
     [System.Serializable]
