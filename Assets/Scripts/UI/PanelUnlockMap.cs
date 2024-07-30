@@ -1,7 +1,9 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using EazyEngine.UI;
 using Game02ToolEditor;
+using MoreMountains.Tools;
 using Sirenix.OdinInspector;
 using Spine.Unity;
 using TMPro;
@@ -19,6 +21,8 @@ public class PanelUnlockMap : MonoBehaviour
     [SerializeField] ListSkeletonDataMap listSkeDataMap;
 
     public SkeletonGraphic skeMap;
+
+    private int _unlockMap;
     private void Awake()
     {
         /*var zone = ES3.Load<ZoneInfo>("UnlockZone", defaultValue: null);
@@ -33,8 +37,8 @@ public class PanelUnlockMap : MonoBehaviour
             container.show();
         }*/
         
-        var mapId = PlayerPrefs.GetInt("UnlockMap", 0);
-        if (ShowData(mapId))
+        _unlockMap = PlayerPrefs.GetInt("UnlockMap", 0);
+        if (ShowData(_unlockMap))
         {
             PlayerPrefs.SetInt("UnlockMap", 0);
         }
@@ -43,6 +47,7 @@ public class PanelUnlockMap : MonoBehaviour
     [Button]
     private void Test(int mapId)
     {
+        _unlockMap = mapId;
         ShowData(mapId);
     }
 
@@ -89,4 +94,19 @@ public class PanelUnlockMap : MonoBehaviour
         skeMap.skeletonDataAsset = data;
         skeMap.Initialize(true);
     }
+
+    public void RaiseEventAfterUnlockMap()
+    {
+        MMEventManager.TriggerEvent(new AfterUnlockMapEvent()
+        {
+            map = _unlockMap
+        });
+    }
+    
+}
+
+[Serializable]
+public struct AfterUnlockMapEvent
+{
+    public int map;
 }

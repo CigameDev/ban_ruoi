@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using EazyEngine.UI;
 using MoreMountains.Tools;
 using ScriptableObjectArchitecture;
 using UnityEngine;
@@ -31,6 +32,8 @@ namespace SpaceShip.UI
         private List<Tutorial> tutPlayed;
         public DialogueCtrl dialogueCtrl;
         public FloatPopupCtrl floatPopupCtrl;
+        public UIElement tapToContinueElement;
+        public UnityAction OnTapContinue;
 
         private Button HandPointBtn
         {
@@ -283,11 +286,12 @@ namespace SpaceShip.UI
         {
             StopCorouHandTarget();
             targetToPoint = target.GetComponent<RectTransform>();
-            var size = targetToPoint.sizeDelta;
+            var size = new Vector2(targetToPoint.rect.width, targetToPoint.rect.height);
             if (handRefSize > 0)
             {
                 handPointClick.transform.localScale = Vector3.one * Mathf.Max(size.x, size.y) / handRefSize;
             }
+
             ShowHandAtPos(targetToPoint.TransformPoint(targetToPoint.rect.center), callbackPlayerPress, Vector2.zero);
             ensureHandAtTarget = StartCoroutine(KeepHandAtTarget());
         }
@@ -336,6 +340,7 @@ namespace SpaceShip.UI
 
         public List<GameObject> highlightElements = new();
         public GameObject backgroundHighlight;
+
         public void MakeHighlightElements(GameObject[] targets)
         {
             foreach (var t in targets)
@@ -354,7 +359,8 @@ namespace SpaceShip.UI
             {
                 backgroundHighlight.SetActive(true);
             }
-        } 
+        }
+
         private void SetupHighlightElement(GameObject o)
         {
             if (o == null) return;
@@ -374,11 +380,26 @@ namespace SpaceShip.UI
                 Destroy(canvas);
                 highlightElements.RemoveAt(i);
             }
+
             backgroundHighlight.SetActive(false);
         }
 
         #endregion
 
+
+        public void ShowTapToContinue(UnityAction callback)
+        {
+            OnTapContinue += callback;
+            tapToContinueElement.close(true);
+            tapToContinueElement.show();
+        }
+
+        public void OnTapToContinue()
+        {
+            tapToContinueElement.close();
+            OnTapContinue?.Invoke();
+            OnTapContinue = null;
+        }
     }
 
     [Serializable]

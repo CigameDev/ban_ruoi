@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using EazyEngine.UI;
@@ -14,24 +15,48 @@ namespace SpaceShip.UI
         public UIElement popupElement;
         public Vector2 offsetDefault;
         private Vector2 _targetPos;
+        private Transform _targetToPoint;
+        private Vector2 _offset;
+        private Coroutine _keepDialogAtTarget;
+
+
+        private void OnDisable()
+        {
+            StopCoroutineKeepTarget();
+        }
 
         [Button]
         private void TryShowWithOffset(Vector2 offset)
         {
-            mainPopup.anchoredPosition = _targetPos + offset;
+            _offset = offset;
             popupElement.show();
         }
         
-        public void ShowData(string content, Vector3 position, Vector2 offset)
+        public void ShowData(string content, Transform position, Vector2 offset)
         {
             text.text = content;
-            _targetPos = WorldToCanvasPosition(position, mainPopup.parent.GetComponent<RectTransform>());
+            _targetToPoint = position;
+            _targetPos = WorldToCanvasPosition(position.position, mainPopup.parent.GetComponent<RectTransform>());
             mainPopup.anchoredPosition = _targetPos + offset;
-                
+            _offset = offset;
+            
+            StopCoroutineKeepTarget();
+
+            _keepDialogAtTarget = StartCoroutine(KeepDialogAtTarget());
+            popupElement.close(true);
             popupElement.show();
         }
+        private IEnumerator KeepDialogAtTarget()
+        {
+            do
+            {
+                mainPopup.anchoredPosition =  WorldToCanvasPosition(_targetToPoint.position, mainPopup.parent.GetComponent<RectTransform>()) + _offset;
+                yield return new WaitForSeconds(0.05f);
+            } while (_targetToPoint != null);
+        }
+        
         [Button]
-        public void ShowData(string content, Vector2 position)
+        public void ShowData(string content, Transform position)
         {
             ShowData(content,position,offsetDefault);
         }
@@ -39,9 +64,18 @@ namespace SpaceShip.UI
         [Button]
         public void Hide()
         {
+            StopCoroutineKeepTarget();
             popupElement.close();
         }
 
+        private void StopCoroutineKeepTarget()
+        {
+            if (_keepDialogAtTarget != null)
+            {
+                StopCoroutine(_keepDialogAtTarget);
+                _keepDialogAtTarget = null;
+            }
+        }
 
         private void ShowPopupDetails(RectTransform rectTransTarget)
         {
