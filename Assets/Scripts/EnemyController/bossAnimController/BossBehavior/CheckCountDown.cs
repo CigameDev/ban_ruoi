@@ -7,7 +7,6 @@ using UnityEngine;
 public class CheckCountDown : Conditional
 {
     public SharedFloat countdownTimer;
-
     public override TaskStatus OnUpdate()
     {
         if (countdownTimer.Value <= 0f)
