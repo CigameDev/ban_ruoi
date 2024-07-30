@@ -28,6 +28,7 @@ namespace SpaceShip.UI
 
         public override void setData(ShopGroupData data)
         {
+            Debug.Log("Set Data");
             base.setData(data);
             UpdateTextI2();
             List<PackItem> packItems = GetComponentsInChildren<PackItem>().ToList();
