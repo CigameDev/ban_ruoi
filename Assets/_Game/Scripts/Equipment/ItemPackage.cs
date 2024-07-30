@@ -169,7 +169,6 @@ namespace SpaceShip.Equipment
     [System.Serializable]
     public class ItemMinMaxExtractConfig : ItemExtractConfig
     {
-        public BaseItem item;
         public int min;
         public int max;
 
@@ -177,7 +176,7 @@ namespace SpaceShip.Equipment
         {
             var result = new ItemTreasureInfo()
             {
-                item = item
+                item = value
             };
             result.quantity = Random.Range(min, max);
             return result;
@@ -239,12 +238,14 @@ namespace SpaceShip.Equipment
 
 
     [CreateAssetMenu(menuName = "Game Item SO/ItemPackage", fileName = "ItemPackage.asset")]
-    public class ItemPackage : BaseItem
+    public class ItemPackage : BaseItem 
     {
+        [NonSerialized]
+        public static IPackageExtract alterExtract; //use intercept extract
         [SerializeReference] public ItemExtractConfig[] items;
-
         public ItemTreasureInfo[] Extract()
         {
+            if (alterExtract != null) return alterExtract.Extract();
             List<ItemTreasureInfo> results = new List<ItemTreasureInfo>();
             foreach (var item in items.Where(x => x.weight == 0))
             {
@@ -257,7 +258,7 @@ namespace SpaceShip.Equipment
                 results.Add(result.ExtractData());
                 // return new ItemTreasureInfo[] { result.ExtractData() };
             }
-
+            Debug.Log(results[0].item.name +"nameeeeeeeeeeeeeeeeeee");
             return results.ToArray();
             // return Array.Empty<ItemTreasureInfo>();
         }
@@ -277,9 +278,10 @@ namespace SpaceShip.Equipment
             for (int i = 0; i < time; i++)
             {
                 Debug.Log($"Extract Time {time}");
-                for (int j = 0; j < items.Length; j++)
+                var tryExtract = Extract();
+                for (int j = 0; j < tryExtract.Length; j++)
                 {
-                    Debug.Log($"{JsonUtility.ToJson(items[j].ExtractData())}");
+                    Debug.Log($"{JsonUtility.ToJson(tryExtract[j])}");
                 }
             }
         }
@@ -307,6 +309,10 @@ namespace SpaceShip.Equipment
         }*/
     }
 
+    public interface IPackageExtract
+    {
+        ItemTreasureInfo[] Extract();
+    }
     public interface IControlExtract
     {
         ItemTreasureInfo Modify(ItemTreasureInfo result,
@@ -409,5 +415,19 @@ namespace SpaceShip.Equipment
         {
             return controlExtractSo.ExtractData(characterEquipmentExtractConfig, itemTreasureInfo);
         }
+    }
+    
+    
+    public interface IModifyGachaRate
+    {
+        List<ItemWidthWeight> ModifyRate(List<ItemWidthWeight> originRate);
+    }
+    
+    
+    [System.Serializable]
+    public class ItemWidthWeight
+    {
+        public CharacterEquipmentSlot categorySlot;
+        public float weight;
     }
 }

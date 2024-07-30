@@ -235,7 +235,8 @@ namespace SpaceShip.Core
 
         public override string GetText()
         {
-            return $"x{StringUtils.convertMoneyAndAddText(Amount)}";
+            //return $"x{StringUtils.convertMoneyAndAddText(Amount)}";
+            return $"{StringUtils.convertMoneyAndAddText(Amount)}";
         }
 
         public override IReward Clone()
@@ -263,6 +264,11 @@ namespace SpaceShip.Core
         public void SetModifyCtrl(IModifyReward modifyRewardCtrl)
         {
             this.modifyReward = modifyRewardCtrl;
+        }
+
+        public IModifyReward GetModifyCtrl()
+        {
+            return modifyReward;
         }
 
         public void SetLocation(string location)
@@ -419,7 +425,6 @@ namespace SpaceShip.Core
             }
 
             SetLocationRewards();
-
             return extractRewards;
         }
 
@@ -454,6 +459,11 @@ namespace SpaceShip.Core
         public void SetModifyCtrl(IModifyReward modifyRewardCtrl)
         {
             this.modifyReward = modifyRewardCtrl;
+        }
+
+        public IModifyReward GetModifyCtrl()
+        {
+            return modifyReward;
         }
 
         private string locationCode;
@@ -588,9 +598,10 @@ namespace SpaceShip.Core
     {
     }
 
-    public interface IRewardCanModify
+    public interface IRewardCanModify : IReward
     {
         public void SetModifyCtrl(IModifyReward modifyRewardCtrl);
+        public IModifyReward GetModifyCtrl();
     }
 
     public interface IModifyReward

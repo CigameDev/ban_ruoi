@@ -1,4 +1,5 @@
 using EazyEngine.UI;
+using I2.Loc;
 using ScriptableObjectArchitecture;
 using SpaceShip.Core;
 using System.Collections;
@@ -19,8 +20,7 @@ namespace SpaceShip.UI
 
         void Start()
         {
-
-
+            LocalizationManager.OnLocalizeEvent += UpdateTextI2;
         }
 
         // Update is called once per frame
@@ -32,7 +32,7 @@ namespace SpaceShip.UI
         public override void setData(ShopGroupData data)
         {
             base.setData(data);
-            titleGroup.text = Data.title;
+            UpdateTextI2();
             List<PackItem> packItems = GetComponentsInChildren<PackItem>().ToList();
             for (int i = 0; i < packItems.Count; i++)
             {
@@ -41,6 +41,22 @@ namespace SpaceShip.UI
                     packItems[i].SetPack(Data.packs[i]);
                 }
             }
+        }
+
+        private void UpdateTextI2()
+        {
+            string title = LocalizationManager.GetTranslation(GameConst.SHOP + Data.idShopGroupData);
+            if(titleGroup)
+            {
+                titleGroup.text = !string.IsNullOrEmpty(title) ? title : Data.title;
+            }
+
+        }
+
+        private void OnDestroy()
+        {
+            LocalizationManager.OnLocalizeEvent -= UpdateTextI2;
+
         }
     }
 
@@ -53,19 +69,9 @@ namespace SpaceShip.UI
     [System.Serializable]
     public class ShopGroupData
     {
+        public string idShopGroupData;
         public int id;
         public string title;
-        public ShopGroupType type;
         public List<Pack> packs;
-    }
-
-    public enum ShopGroupType
-    {
-        ChapterPack,
-        DailyShop,
-        DrawEvent,
-        SupplyBox,
-        Gem,
-        Gold
     }
 }

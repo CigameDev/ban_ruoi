@@ -17,11 +17,14 @@ namespace SpaceShip.UI
 
         public RecipeMerge FindRecipeMatch(SlotInventory mainSlot)
         {
+            if (mainSlot.RecipeMerge != null) return mainSlot.RecipeMerge;
             var item = mainSlot.GetItem() as CharacterEquipmentItem;
             var itemInfo = mainSlot.dataExtend as ItemInstance;
             if (item == null || itemInfo == null) return null;
             var recipeMatch = recipes.FirstOrDefault(x => x.mainMergeRarity == itemInfo.ItemRarity);
             if (recipeMatch == null) return null;
+
+            mainSlot.RecipeMerge = recipeMatch;
             return recipeMatch;
         }
     }

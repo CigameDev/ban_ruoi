@@ -18,7 +18,8 @@ namespace SpaceShip.UI
 		{
             if (slot != null)
             {
-                Debug.Log("Slotttttttttt");
+                visualItem.gameObject.SetActive(false);
+                equipmentUIShow.gameObject.SetActive(true);
                 var itemData = (slot.dataExtend as ItemInstance);
                 equipmentUIShow?.SetData(new EquipmentInfoUI()
                 {
@@ -36,7 +37,8 @@ namespace SpaceShip.UI
         {
             if(itemInven != null && visualItem != null)
             {
-                Debug.Log("Chay vao day");
+                visualItem.gameObject.SetActive(true);
+                equipmentUIShow.gameObject.SetActive(false);
                 visualItem.ShowAmountText(true, itemInven.amount);
                 Sprite icon = itemInven.item.GetIcon("Default");
                 if (icon != null)
@@ -49,7 +51,27 @@ namespace SpaceShip.UI
                     visualItem.SetBgItem(bgIcon);
                 }
             }
-        }    
-	}
+        }
+
+        public void ShowPackageItem(PackageReward itemPackage = null)
+        {
+            if (itemPackage != null && visualItem != null)
+            {
+                visualItem.gameObject.SetActive(true);
+                equipmentUIShow.gameObject.SetActive(false);
+                visualItem.ShowAmountText(true, itemPackage.amount);
+                Sprite icon = itemPackage.item.GetIcon("Default");
+                if (icon != null)
+                {
+                    visualItem.SetIconItem(icon);
+                }
+                Sprite bgIcon = itemPackage.item.GetIcon("BG_1");
+                if (bgIcon != null)
+                {
+                    visualItem.SetBgItem(bgIcon);
+                }
+            }
+        }
+    }
 	
 }

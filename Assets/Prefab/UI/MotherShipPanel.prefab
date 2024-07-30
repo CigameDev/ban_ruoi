@@ -1143,7 +1143,7 @@ MonoBehaviour:
   _id: 
   _foldoutControl: 1
   _foldoutEvents: 0
-  _duration: 0.3
+  _duration: 0.25
   timeMode: 1
   wrapMode: 0
   arrivedAction: 3
@@ -1158,8 +1158,6 @@ MonoBehaviour:
   _animations:
   - rid: 5516518367826280657
   - rid: 5516518367826280658
-  - rid: 5516518367826280659
-  - rid: 5516518390353625088
   references:
     version: 2
     RefIds:
@@ -1172,8 +1170,8 @@ MonoBehaviour:
         _holdBeforeStart: 1
         _holdAfterEnd: 1
         _interpolator:
-          type: 0
-          strength: 0
+          type: 5
+          strength: 0.5
           customCurve:
             serializedVersion: 2
             m_Curve: []
@@ -1192,11 +1190,11 @@ MonoBehaviour:
       data:
         enabled: 1
         _minNormalizedTime: 0
-        _maxNormalizedTime: 0.6666666
+        _maxNormalizedTime: 1
         _holdBeforeStart: 1
         _holdAfterEnd: 0
         _interpolator:
-          type: 1
+          type: 5
           strength: 0.5
           customCurve:
             serializedVersion: 2
@@ -1208,62 +1206,6 @@ MonoBehaviour:
         _comment: 
         runtimeFrom: 0
         from: {x: 0, y: 0, z: 1}
-        to: {x: 1, y: 1, z: 1}
-        relative: 0
-        target: {fileID: 426984084651237479}
-        toggle:
-          x: 1
-          y: 1
-          z: 0
-    - rid: 5516518367826280659
-      type: {class: TweenTransformScale, ns: UnityExtensions.Tween, asm: Assembly-CSharp}
-      data:
-        enabled: 1
-        _minNormalizedTime: 0.6666666
-        _maxNormalizedTime: 1
-        _holdBeforeStart: 0
-        _holdAfterEnd: 0
-        _interpolator:
-          type: 2
-          strength: 0.5
-          customCurve:
-            serializedVersion: 2
-            m_Curve: []
-            m_PreInfinity: 2
-            m_PostInfinity: 2
-            m_RotationOrder: 4
-        _foldout: 1
-        _comment: 
-        runtimeFrom: 0
-        from: {x: 1, y: 1, z: 1}
-        to: {x: 1.05, y: 1.05, z: 1}
-        relative: 0
-        target: {fileID: 426984084651237479}
-        toggle:
-          x: 1
-          y: 1
-          z: 0
-    - rid: 5516518390353625088
-      type: {class: TweenTransformScale, ns: UnityExtensions.Tween, asm: Assembly-CSharp}
-      data:
-        enabled: 1
-        _minNormalizedTime: 0
-        _maxNormalizedTime: 1
-        _holdBeforeStart: 0
-        _holdAfterEnd: 1
-        _interpolator:
-          type: 4
-          strength: 0.5
-          customCurve:
-            serializedVersion: 2
-            m_Curve: []
-            m_PreInfinity: 2
-            m_PostInfinity: 2
-            m_RotationOrder: 4
-        _foldout: 1
-        _comment: 
-        runtimeFrom: 0
-        from: {x: 1.05, y: 1.05, z: 1}
         to: {x: 1, y: 1, z: 1}
         relative: 0
         target: {fileID: 426984084651237479}

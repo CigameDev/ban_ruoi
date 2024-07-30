@@ -1,90 +1,89 @@
-using Facebook.Unity;
-using ScriptableObjectArchitecture;
+using I2.Loc;
 using SpaceShip.Core;
-using System;
-using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace SpaceShip.UI
 {
-	
-	public class PackItem : MonoBehaviour
+
+    public class PackItem : MonoBehaviour
 	{
         [SerializeField]protected TextMeshProUGUI packName;
-        [SerializeField]protected bool isMultiRequirement;
-        [SerializeField] protected RewardClaimer rewardClaimer_1,rewardClaimer_2;
+        [SerializeField] protected TextMeshProUGUI amountReward;
+        [SerializeField] protected RewardClaimer rewardClaimer_1;
+        [SerializeField] protected List<RewardSlotUI> rewardSlotUIs;
         public IRequirement requirement;
         private Pack pack;
-        private IReward reward;
+        protected IReward reward;
 
         private void Start()
         {
-
+            LocalizationManager.OnLocalizeEvent += UpdateNamePackI2;
         }
 
         private void OnDestroy()
         {
-           
+            LocalizationManager.OnLocalizeEvent -= UpdateNamePackI2;
         }
         public void SetPack(Pack pack)
         {
             if(pack == null) return;
-            packName.text = pack.packName;
+            string namePack = I2.Loc.LocalizationManager.GetTranslation("Shop/" + pack.idPack);
             this.pack = pack;
+            UpdateNamePackI2();
             this.reward = pack.rewards;
-            requirement = this.pack.requirement;
-
-            SetRewardClaimer();
-        }    
-
-        private void SetRewardClaimer()
-        {
-
-            rewardClaimer_1.SetReward(reward);
-
-            if (!isMultiRequirement)
+            if (reward is ItemInventoryReward _reward)
             {
-                if (rewardClaimer_2)
-                {
-                    rewardClaimer_2.gameObject.SetActive(false);
-                }
-                rewardClaimer_1.SetRequirement(requirement);
+                amountReward.text = _reward.GetText();
             }
-            else
+            else if (reward is ListReward listReward && rewardSlotUIs != null)
             {
-                rewardClaimer_2.SetReward(reward);
-                if (rewardClaimer_2)
+                for(int i =0; i< rewardSlotUIs.Count; i++)
                 {
-                    rewardClaimer_2.gameObject.SetActive(true);
-                }
-                List<IRequirement> listRq = new List<IRequirement>();
-                if (requirement is RequirementOptions option)
-                {
-                    listRq = option.GetAllRequirements();
-                    if (listRq.Count >= 2)
+                    if(i < listReward.rewards.Count)
                     {
-                        rewardClaimer_1.SetRequirement(listRq[0]);
-                        rewardClaimer_2.SetRequirement(listRq[1]);
+                        rewardSlotUIs[i].gameObject.SetActive(true);
+                        if (listReward.rewards[i] is ItemInventoryReward itemInventoryReward)
+                        {
+                            rewardSlotUIs[i].ShowBaseItem(itemInventoryReward);
+                        }
+                        else if(listReward.rewards[i] is PackageReward packageReward)
+                        {
+                            rewardSlotUIs[i].ShowPackageItem(packageReward);
+
+                        }
+                        else
+                        {
+
+                        }    
+
                     }
                     else
                     {
-                        Debug.Log("Setup bi sai ,can 2 phan tu requirement");
-                    }
+                        rewardSlotUIs[i].gameObject.SetActive(false);
+                    }    
                 }
-                else if (requirement is AlterRequirement alter)
-                {
-                    rewardClaimer_1.SetRequirement(alter.mainRequirement);
-                    rewardClaimer_2.SetRequirement(alter.alterRequirement);
-                }
-                else
-                {
-                    Debug.LogError("Requirement phai la dang Requirement option hoac alter Requirement");
-                }
-            }
+            }    
+            requirement = this.pack.requirement;
+            SetRewardClaimer();
+        }    
+
+        protected virtual void SetRewardClaimer()
+        {
+            rewardClaimer_1.SetReward(reward);
+            rewardClaimer_1.SetRequirement(requirement);
         }
+
+        protected void UpdateNamePackI2()
+        {
+            if(this.pack == null) return;
+            string namePack = I2.Loc.LocalizationManager.GetTranslation(GameConst.SHOP + this.pack.idPack);
+            if(packName)
+            {
+                packName.text = !string.IsNullOrEmpty(namePack) ? namePack : this.pack.packName;
+            }    
+        }    
     }
 	
 }

@@ -48,7 +48,7 @@ MonoBehaviour:
     rid: -2
   _BulletPrefab: {fileID: 8553524893512101458, guid: af4b1e6e2a64c5641a668723552f22e6, type: 3}
   _repeat: 0
-  _BulletNum: 1
+  _BulletNum: 3
   _BulletSpeed: 10
   bulletSpeedDependStat: 1
   _AccelerationSpeed: 0
@@ -56,7 +56,7 @@ MonoBehaviour:
   _UsePauseAndResume: 0
   _PauseTime: 0
   _ResumeTime: 0
-  _InitialPooling: 0
+  _InitialPooling: 1
   _UseAutoRelease: 0
   _AutoReleaseTime: 10
   _CallbackMethod: 
@@ -183,8 +183,6 @@ MonoBehaviour:
   hitDuration: 4
   coolDownDuration: 5
   defaultMaterial: {fileID: 2100000, guid: b3ff6b1a21e252242930019d6e8c9bd4, type: 2}
-  hitMaterialOne: {fileID: 2100000, guid: 6413673b2c9e56c43b1d316596a9bc8b, type: 2}
-  hitMaterialTwo: {fileID: 2100000, guid: 64c6379a12d8fc5428f2ead480166acf, type: 2}
   hitShader: {fileID: 0}
 --- !u!114 &6071185685075826927
 MonoBehaviour:
@@ -818,6 +816,7 @@ MonoBehaviour:
     alignment:
       unityObjectReference: {fileID: 0}
     currentHealth: 0
+    listHPThreshold: []
 --- !u!114 &-7882086505752870225
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -898,7 +897,7 @@ MonoBehaviour:
   _AxisMove: 0
   _StartOnAwake: 0
   _StartOnAwakeDelay: 0
-  _Loop: 1
+  _Loop: 0
   _AtRandom: 0
   _ShotList:
   - _ShotObj: {fileID: 3790609244583009917}
@@ -1078,7 +1077,7 @@ MonoBehaviour:
     rid: -2
   _BulletPrefab: {fileID: 6827938057463780115, guid: 83607179885752945ad3aa51443b5934, type: 3}
   _repeat: 0
-  _BulletNum: 1
+  _BulletNum: 3
   _BulletSpeed: 10
   bulletSpeedDependStat: 1
   _AccelerationSpeed: 0
@@ -1086,7 +1085,7 @@ MonoBehaviour:
   _UsePauseAndResume: 0
   _PauseTime: 0
   _ResumeTime: 0
-  _InitialPooling: 0
+  _InitialPooling: 1
   _UseAutoRelease: 0
   _AutoReleaseTime: 10
   _CallbackMethod: 

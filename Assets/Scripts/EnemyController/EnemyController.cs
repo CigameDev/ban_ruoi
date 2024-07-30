@@ -3,21 +3,17 @@ using com.ootii.Messages;
 using DG.Tweening;
 using Game02ToolEditor;
 using Game02ToolEditor.Wave;
-using Newtonsoft.Json;
+using MoreMountains.Feedbacks;
+using MoreMountains.Tools;
+using SpaceShip.Core;
 using Spine;
 using Spine.Unity;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using Doozy.Runtime.UIManager.Components;
-using MoreMountains.Feedbacks;
-using MoreMountains.Tools;
-using SpaceShip.Core;
 using UnityEngine;
 using UnityEngine.Events;
-using UnityEngine.Serialization;
-using Random = UnityEngine.Random;
 using UnityEngine.Playables;
 
 public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,IMarkTarget,IArea

@@ -221,7 +221,7 @@ public class CardItem : MonoBehaviour
         imageTienHoa.SetActive(false);
         ShowImageSelect(true);
         VisualHaloSupreme(false);
-        if (GameDatabase.instance.cheatSO.isSkipSecondAbi)
+        if (GameDatabase.instance.gameSettingSO.isSkipSecondAbi)
         {
             cardPanel.HideAllButtonSelect();
         }
@@ -369,11 +369,11 @@ public class CardItem : MonoBehaviour
             selectCard = _item
         });
 
-        if (cardPanel.numberAbilitySelect == 1 && GameDatabase.instance.cheatSO.isSkipSecondAbi)
+        if (cardPanel.numberAbilitySelect == 1 && GameDatabase.instance.gameSettingSO.isSkipSecondAbi)
         {
             cardPanel.OnClickContinueBtn();
         }
-        else if (cardPanel.numberAbilitySelect == 2 && !GameDatabase.instance.cheatSO.isSkipSecondAbi)
+        else if (cardPanel.numberAbilitySelect == 2 && !GameDatabase.instance.gameSettingSO.isSkipSecondAbi)
         {
             cardPanel.OnClickContinueBtn();
         }

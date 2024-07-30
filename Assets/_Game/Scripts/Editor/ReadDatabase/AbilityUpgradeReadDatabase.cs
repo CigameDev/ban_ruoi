@@ -1,12 +1,10 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Text.RegularExpressions;
 using Sirenix.OdinInspector;
 using SpaceShip.Core;
 using SpaceShip.SO_Data;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text.RegularExpressions;
 using UnityEditor;
 using UnityEngine;
 
@@ -17,7 +15,7 @@ namespace SpaceShip.BG_Database
         menuName = "Database Load Data Handler/AbilityUpgradeReadDatabase",
         order = 120)]
     [System.Serializable]
-    public class AbilityUpgradeReadDatabase : BaseReadDatabase
+    public class AbilityUpgradeReadDatabase : BaseReadDatabase, IDatabaseLoad
     {
         [BoxGroup("Active Ability")] public Dictionary<string, IRewriteConfig> dictRewrite;
         [BoxGroup("Active Ability")] public Dictionary<string, IDatabaseUpdate> configParses;
@@ -195,6 +193,7 @@ namespace SpaceShip.BG_Database
                 EditorUtility.DisplayDialog("No Target Set", "Field [listAbilitiesTarget] is empty", "OK");
                 return;
             }
+
             Dictionary<int, Bgdb_PassiveAbility> dictDataStats = new Dictionary<int, Bgdb_PassiveAbility>();
             var data = Bgdb_PassiveAbility.FindEntities(x => x.Bgdb_inGame_ID != 0);
             foreach (var d in data)
@@ -205,18 +204,22 @@ namespace SpaceShip.BG_Database
             Bgdb_PassiveAbility passiveAbility = null;
             foreach (var abilityItem in listAbilitiesTarget.listAbilities)
             {
-                if (dictDataStats.TryGetValue(abilityItem.id,out passiveAbility) && abilityItem.abilityEffect!=null && abilityItem.abilityEffect is  IConfigValueIncrease configValueIncrease && configValueIncrease.IsCanConfig())
+                if (dictDataStats.TryGetValue(abilityItem.id, out passiveAbility) &&
+                    abilityItem.abilityEffect != null &&
+                    abilityItem.abilityEffect is IConfigValueIncrease configValueIncrease &&
+                    configValueIncrease.IsCanConfig())
                 {
                     abilityItem.name = passiveAbility.Bgdb_name;
                     configValueIncrease.StartValue = passiveAbility.Bgdb_baseValue;
                     configValueIncrease.IncreaseValue = passiveAbility.Bgdb_IncreasePerLevel;
                     abilityItem.passiveMatchingWithAttackIds = string.IsNullOrWhiteSpace(passiveAbility.Bgdb_Synergy)
                         ? new int[0]
-                        : passiveAbility.Bgdb_Synergy.Split(',').Select(x=> Convert.ToInt32(x)).ToArray();
+                        : passiveAbility.Bgdb_Synergy.Split(',').Select(x => Convert.ToInt32(x)).ToArray();
                     configValueIncrease.MarkSave();
                     EditorUtility.SetDirty(listAbilitiesTarget);
                 }
             }
+
             EditorUtility.SetDirty(listAbilitiesTarget);
             AssetDatabase.SaveAssets();
         }
@@ -251,11 +254,45 @@ namespace SpaceShip.BG_Database
 
                 entityEdit.Bgdb_baseValue = configEffect.StartValue;
                 entityEdit.Bgdb_IncreasePerLevel = configEffect.IncreaseValue;
-                entityEdit.Bgdb_Synergy = String.Join(",",abilityItem.passiveMatchingWithAttackIds);
+                entityEdit.Bgdb_Synergy = String.Join(",", abilityItem.passiveMatchingWithAttackIds);
             }
         }
 
         #endregion
+
+        public List<string> GetFeatures()
+        {
+            return new List<string>()
+            {
+                "AbilityUpgrade", "AbilityPassive"
+            };
+        }
+
+        public List<string> GetDesFeatures()
+        {
+            return new List<string>()
+            {
+                "AbilityUpgrade", "AbilityPassive"
+            };
+        }
+
+        public void LoadDatabase(string feature)
+        {
+            #if UNITY_EDITOR
+
+            switch (feature)
+            {
+                case "AbilityUpgrade":
+                    LoadDatabaseAbilityTarget();
+                    break;
+                case "AbilityPassive":
+                    LoadPassiveAbility();
+                    break;
+                default: break;
+            }
+
+            #endif
+        }
     }
 
     [System.Serializable]

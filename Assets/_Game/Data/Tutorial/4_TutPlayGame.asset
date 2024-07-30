@@ -1,0 +1,80 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3af9c9a2dab149040890586b693dfd0b, type: 3}
+  m_Name: 4_TutPlayGame
+  m_EditorClassIdentifier: 
+  order: 5
+  conditionActive:
+    rid: -2
+  tutId: playgame
+  playerDataVariable: {fileID: 11400000, guid: a191d7e2767117e45a3989d8bd3da13a, type: 2}
+  _tutorialSteps:
+  - rid: 2167700869853741574
+  - rid: 2167700846921909108
+  - rid: 2167700846921909190
+  - rid: 2167700847560229505
+  - rid: 2167700874227090129
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 2167700846921909108
+      type: {class: ShowHandAtGoAddress, ns: Survival.UI, asm: Assembly-CSharp}
+      data:
+        conditionStep:
+          rid: 2167700846921909187
+        touchActions:
+        - rid: 2167700846921909109
+        isPlayStart: 0
+        targetAddress: {fileID: 11400000, guid: d20d28197f5875e4ebeb2bf9d5ad6704,
+          type: 2}
+    - rid: 2167700846921909109
+      type: {class: OpenHomeMenu, ns: Survival.UI, asm: Assembly-CSharp}
+      data:
+        menuBtnAddress: {fileID: 11400000, guid: d20d28197f5875e4ebeb2bf9d5ad6704,
+          type: 2}
+    - rid: 2167700846921909187
+      type: {class: CheckMenuBarOpen, ns: Survival.UI, asm: Assembly-CSharp}
+      data:
+        menuBtnAddress: {fileID: 11400000, guid: d20d28197f5875e4ebeb2bf9d5ad6704,
+          type: 2}
+    - rid: 2167700846921909190
+      type: {class: ShowHandPressButton, ns: Survival.UI, asm: Assembly-CSharp}
+      data:
+        conditionStep:
+          rid: -2
+        targetContentAddress: {fileID: 11400000, guid: 0d11835e42fee5542ba108f44edd06f5,
+          type: 2}
+        searchIncludeHolder: 1
+        delayFindBtn: 0
+        findButton:
+          rid: -2
+    - rid: 2167700847560229505
+      type: {class: TutSaveDone, ns: Survival.UI, asm: Assembly-CSharp}
+      data:
+        conditionStep:
+          rid: -2
+    - rid: 2167700869853741574
+      type: {class: WaitAllPopupCloseClose, ns: Survival.UI, asm: Assembly-CSharp}
+      data:
+        conditionStep:
+          rid: -2
+        popupCollection: {fileID: 11400000, guid: 83c2c9f222ba75841bd58df1f6e44984,
+          type: 2}
+    - rid: 2167700874227090129
+      type: {class: WaitAllPopupCloseClose, ns: Survival.UI, asm: Assembly-CSharp}
+      data:
+        conditionStep:
+          rid: -2
+        popupCollection: {fileID: 11400000, guid: 83c2c9f222ba75841bd58df1f6e44984,
+          type: 2}

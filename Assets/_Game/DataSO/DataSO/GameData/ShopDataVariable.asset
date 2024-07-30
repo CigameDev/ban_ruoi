@@ -14,55 +14,132 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _value:
     shopDatas:
-    - id: 0
+    - idShopGroupData: CHAPTER_PACK
+      id: 0
       title: CHAPTER PACK
-      type: 0
-      packs: []
-    - id: 1
-      title: DAILY SHOP
-      type: 1
-      packs: []
-    - id: 2
-      title: DRAW EVENT
-      type: 2
-      packs: []
-    - id: 3
-      title: SUPPLY BOX
-      type: 0
       packs:
-      - packName: NORMAL BOX
+      - idPack: CHAPTER_PACK_1
+        packName: CHAPTER PACK 1
         rewards:
-          rid: 5483703239205192637
+          rid: 194811006475829615
+        requirement:
+          rid: 5483703785119809824
+      - idPack: CHAPTER_PACK_2
+        packName: CHAPTER PACK 2
+        rewards:
+          rid: 194811006475829616
+        requirement:
+          rid: 5483703785119809825
+      - idPack: CHAPTER_PACK_3
+        packName: CHAPTER PACK 3
+        rewards:
+          rid: 194811006475829617
+        requirement:
+          rid: 5483703785119809826
+      - idPack: CHAPTER_PACK_4
+        packName: CHAPTER PACK 4
+        rewards:
+          rid: 194811006475829618
+        requirement:
+          rid: 5483703785119809827
+      - idPack: CHAPTER_PACK_5
+        packName: CHAPTER PACK 5
+        rewards:
+          rid: 194811006475829619
+        requirement:
+          rid: 5483703785119809828
+      - idPack: CHAPTER_PACK_6
+        packName: CHAPTER PACK 6
+        rewards:
+          rid: 194811006475829620
+        requirement:
+          rid: 5483703785119809829
+    - idShopGroupData: DAILY_SHOP
+      id: 1
+      title: DAILY SHOP
+      packs: []
+    - idShopGroupData: DRAW_EVENT
+      id: 2
+      title: DRAW EVENT
+      packs: []
+    - idShopGroupData: SUPPLY_BOX
+      id: 3
+      title: SUPPLY BOX
+      packs:
+      - idPack: SUPPLY_BOX_1
+        packName: NORMAL BOX
+        rewards:
+          rid: 194811006475829621
         requirement:
           rid: 5483703239205192638
-      - packName: EPIC BOX
+      - idPack: SUPPLY_BOX_2
+        packName: EPIC BOX
         rewards:
-          rid: 5483703239205192313
+          rid: 194811006475829622
         requirement:
           rid: 5516518729898000844
-    - id: 4
-      title: GOLD
-      type: 5
+    - idShopGroupData: GOLD_SHOP
+      id: 4
+      title: GOLD SHOP
       packs:
-      - packName: ' 2 hour patrol'
+      - idPack: GOLD_1
+        packName: ' 2 hour patrol'
         rewards:
-          rid: -2
+          rid: 194811006475829623
         requirement:
-          rid: 5516518729898000847
-      - packName: 6 hour patrol
+          rid: 5483703717273272461
+      - idPack: GOLD_2
+        packName: 6 hour patrol
         rewards:
-          rid: -2
+          rid: 194811006475829624
         requirement:
           rid: 5516518729898000845
-      - packName: 24 hour patrol
+      - idPack: GOLD_3
+        packName: 24 hour patrol
         rewards:
-          rid: -2
+          rid: 194811006475829625
         requirement:
           rid: 5516518729898000846
-    - id: 5
-      title: GEMS
-      type: 4
-      packs: []
+    - idShopGroupData: GEM_SHOP
+      id: 5
+      title: GEM SHOP
+      packs:
+      - idPack: GEM_1
+        packName: Some Gem
+        rewards:
+          rid: 194811006475829626
+        requirement:
+          rid: 5483703783334871433
+      - idPack: GEM_2
+        packName: Pile Of Gem
+        rewards:
+          rid: 194811006475829627
+        requirement:
+          rid: 5483703783334871434
+      - idPack: GEM_3
+        packName: Heap Of Gem
+        rewards:
+          rid: 194811006475829628
+        requirement:
+          rid: 5483703783334871435
+      - idPack: GEM_4
+        packName: Bag Of Gem
+        rewards:
+          rid: 194811006475829629
+        requirement:
+          rid: 5483703783334871436
+      - idPack: GEM_5
+        packName: Bucket Of Gem
+        rewards:
+          rid: 194811006475829630
+        requirement:
+          rid: 5483703783334871437
+      - idPack: GEM_6
+        packName: Chest Of Gem
+        rewards:
+          rid: 194811006475829631
+        requirement:
+          rid: 5483703783334871438
   _readOnly: 0
   _raiseWarning: 1
   _isClamped: 0
@@ -78,13 +155,432 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 5483703239205192313
+    - rid: 194811006475829615
+      type: {class: ListReward, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        advancedOptions: 0
+        name: 
+        text: 
+        icon: {fileID: 0}
+        rewards:
+        - rid: 194811006475829632
+        - rid: 194811006475829633
+        - rid: 194811006475829634
+        - rid: 194811006475829635
+    - rid: 194811006475829616
+      type: {class: ListReward, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        advancedOptions: 0
+        name: 
+        text: 
+        icon: {fileID: 0}
+        rewards:
+        - rid: 194811006475829636
+        - rid: 194811006475829637
+        - rid: 194811006475829638
+        - rid: 194811006475829639
+    - rid: 194811006475829617
+      type: {class: ListReward, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        advancedOptions: 0
+        name: 
+        text: 
+        icon: {fileID: 0}
+        rewards:
+        - rid: 194811006475829640
+        - rid: 194811006475829641
+        - rid: 194811006475829642
+        - rid: 194811006475829643
+    - rid: 194811006475829618
+      type: {class: ListReward, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        advancedOptions: 0
+        name: 
+        text: 
+        icon: {fileID: 0}
+        rewards:
+        - rid: 194811006475829644
+        - rid: 194811006475829645
+        - rid: 194811006475829646
+        - rid: 194811006475829647
+    - rid: 194811006475829619
+      type: {class: ListReward, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        advancedOptions: 0
+        name: 
+        text: 
+        icon: {fileID: 0}
+        rewards:
+        - rid: 194811006475829648
+        - rid: 194811006475829649
+        - rid: 194811006475829650
+        - rid: 194811006475829651
+    - rid: 194811006475829620
+      type: {class: ListReward, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        advancedOptions: 0
+        name: 
+        text: 
+        icon: {fileID: 0}
+        rewards:
+        - rid: 194811006475829652
+        - rid: 194811006475829653
+        - rid: 194811006475829654
+        - rid: 194811006475829655
+    - rid: 194811006475829621
+      type: {class: PackageReward, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        advancedOptions: 0
+        item: {fileID: 11400000, guid: f133f0444fb62a44d94bb60846b0389e, type: 2}
+        amount: 1
+        extractByAmount: 0
+        subLevelExtractByAmount: 
+        IsLockReward: 0
+        modifyReward:
+          rid: -2
+    - rid: 194811006475829622
       type: {class: PackageReward, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         advancedOptions: 0
         item: {fileID: 11400000, guid: 1a9f5c7ee68fc234d84c863af8b81915, type: 2}
         amount: 1
         extractByAmount: 0
+        subLevelExtractByAmount: 
+        IsLockReward: 0
+        modifyReward:
+          rid: -2
+    - rid: 194811006475829623
+      type: {class: ItemInventoryReward, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        advancedOptions: 0
+        item: {fileID: 11400000, guid: b12edfd94f853a34c882e7ccd7be1607, type: 2}
+        amount: 3640
+        extendData:
+          rid: -2
+        modifyReward:
+          rid: -2
+    - rid: 194811006475829624
+      type: {class: ItemInventoryReward, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        advancedOptions: 0
+        item: {fileID: 11400000, guid: b12edfd94f853a34c882e7ccd7be1607, type: 2}
+        amount: 10920
+        extendData:
+          rid: -2
+        modifyReward:
+          rid: -2
+    - rid: 194811006475829625
+      type: {class: ItemInventoryReward, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        advancedOptions: 0
+        item: {fileID: 11400000, guid: b12edfd94f853a34c882e7ccd7be1607, type: 2}
+        amount: 43680
+        extendData:
+          rid: -2
+        modifyReward:
+          rid: -2
+    - rid: 194811006475829626
+      type: {class: ItemInventoryReward, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        advancedOptions: 0
+        item: {fileID: 11400000, guid: a25e1b1d473007144a2b2f1b04f03a17, type: 2}
+        amount: 100
+        extendData:
+          rid: -2
+        modifyReward:
+          rid: -2
+    - rid: 194811006475829627
+      type: {class: ItemInventoryReward, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        advancedOptions: 0
+        item: {fileID: 11400000, guid: a25e1b1d473007144a2b2f1b04f03a17, type: 2}
+        amount: 625
+        extendData:
+          rid: -2
+        modifyReward:
+          rid: -2
+    - rid: 194811006475829628
+      type: {class: ItemInventoryReward, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        advancedOptions: 0
+        item: {fileID: 11400000, guid: a25e1b1d473007144a2b2f1b04f03a17, type: 2}
+        amount: 1500
+        extendData:
+          rid: -2
+        modifyReward:
+          rid: -2
+    - rid: 194811006475829629
+      type: {class: ItemInventoryReward, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        advancedOptions: 0
+        item: {fileID: 11400000, guid: a25e1b1d473007144a2b2f1b04f03a17, type: 2}
+        amount: 3200
+        extendData:
+          rid: -2
+        modifyReward:
+          rid: -2
+    - rid: 194811006475829630
+      type: {class: ItemInventoryReward, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        advancedOptions: 0
+        item: {fileID: 11400000, guid: a25e1b1d473007144a2b2f1b04f03a17, type: 2}
+        amount: 8500
+        extendData:
+          rid: -2
+        modifyReward:
+          rid: -2
+    - rid: 194811006475829631
+      type: {class: ItemInventoryReward, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        advancedOptions: 0
+        item: {fileID: 11400000, guid: a25e1b1d473007144a2b2f1b04f03a17, type: 2}
+        amount: 18000
+        extendData:
+          rid: -2
+        modifyReward:
+          rid: -2
+    - rid: 194811006475829632
+      type: {class: ItemInventoryReward, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        advancedOptions: 0
+        item: {fileID: 11400000, guid: a25e1b1d473007144a2b2f1b04f03a17, type: 2}
+        amount: 25
+        extendData:
+          rid: -2
+        modifyReward:
+          rid: -2
+    - rid: 194811006475829633
+      type: {class: ItemInventoryReward, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        advancedOptions: 0
+        item: {fileID: 11400000, guid: b12edfd94f853a34c882e7ccd7be1607, type: 2}
+        amount: 500
+        extendData:
+          rid: -2
+        modifyReward:
+          rid: -2
+    - rid: 194811006475829634
+      type: {class: ItemInventoryReward, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        advancedOptions: 0
+        item: {fileID: 11400000, guid: 92153709de02d8f46aefb5514088184c, type: 2}
+        amount: 1
+        extendData:
+          rid: -2
+        modifyReward:
+          rid: -2
+    - rid: 194811006475829635
+      type: {class: PackageReward, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        advancedOptions: 0
+        item: {fileID: 11400000, guid: a8154aac20e303743a026e80b266cc40, type: 2}
+        amount: 100
+        extractByAmount: 1
+        subLevelExtractByAmount: 
+        IsLockReward: 0
+        modifyReward:
+          rid: -2
+    - rid: 194811006475829636
+      type: {class: ItemInventoryReward, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        advancedOptions: 0
+        item: {fileID: 11400000, guid: a25e1b1d473007144a2b2f1b04f03a17, type: 2}
+        amount: 50
+        extendData:
+          rid: -2
+        modifyReward:
+          rid: -2
+    - rid: 194811006475829637
+      type: {class: ItemInventoryReward, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        advancedOptions: 0
+        item: {fileID: 11400000, guid: b12edfd94f853a34c882e7ccd7be1607, type: 2}
+        amount: 500
+        extendData:
+          rid: -2
+        modifyReward:
+          rid: -2
+    - rid: 194811006475829638
+      type: {class: ItemInventoryReward, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        advancedOptions: 0
+        item: {fileID: 11400000, guid: 92153709de02d8f46aefb5514088184c, type: 2}
+        amount: 1
+        extendData:
+          rid: -2
+        modifyReward:
+          rid: -2
+    - rid: 194811006475829639
+      type: {class: PackageReward, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        advancedOptions: 0
+        item: {fileID: 11400000, guid: a8154aac20e303743a026e80b266cc40, type: 2}
+        amount: 100
+        extractByAmount: 1
+        subLevelExtractByAmount: 
+        IsLockReward: 0
+        modifyReward:
+          rid: -2
+    - rid: 194811006475829640
+      type: {class: ItemInventoryReward, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        advancedOptions: 0
+        item: {fileID: 11400000, guid: a25e1b1d473007144a2b2f1b04f03a17, type: 2}
+        amount: 75
+        extendData:
+          rid: -2
+        modifyReward:
+          rid: -2
+    - rid: 194811006475829641
+      type: {class: ItemInventoryReward, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        advancedOptions: 0
+        item: {fileID: 11400000, guid: b12edfd94f853a34c882e7ccd7be1607, type: 2}
+        amount: 500
+        extendData:
+          rid: -2
+        modifyReward:
+          rid: -2
+    - rid: 194811006475829642
+      type: {class: ItemInventoryReward, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        advancedOptions: 0
+        item: {fileID: 11400000, guid: 3a5446e1527d94344bd40e5f24e37df6, type: 2}
+        amount: 1
+        extendData:
+          rid: -2
+        modifyReward:
+          rid: -2
+    - rid: 194811006475829643
+      type: {class: PackageReward, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        advancedOptions: 0
+        item: {fileID: 11400000, guid: a8154aac20e303743a026e80b266cc40, type: 2}
+        amount: 100
+        extractByAmount: 1
+        subLevelExtractByAmount: 
+        IsLockReward: 0
+        modifyReward:
+          rid: -2
+    - rid: 194811006475829644
+      type: {class: ItemInventoryReward, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        advancedOptions: 0
+        item: {fileID: 11400000, guid: a25e1b1d473007144a2b2f1b04f03a17, type: 2}
+        amount: 100
+        extendData:
+          rid: -2
+        modifyReward:
+          rid: -2
+    - rid: 194811006475829645
+      type: {class: ItemInventoryReward, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        advancedOptions: 0
+        item: {fileID: 11400000, guid: b12edfd94f853a34c882e7ccd7be1607, type: 2}
+        amount: 500
+        extendData:
+          rid: -2
+        modifyReward:
+          rid: -2
+    - rid: 194811006475829646
+      type: {class: ItemInventoryReward, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        advancedOptions: 0
+        item: {fileID: 11400000, guid: 3a5446e1527d94344bd40e5f24e37df6, type: 2}
+        amount: 1
+        extendData:
+          rid: -2
+        modifyReward:
+          rid: -2
+    - rid: 194811006475829647
+      type: {class: PackageReward, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        advancedOptions: 0
+        item: {fileID: 11400000, guid: a8154aac20e303743a026e80b266cc40, type: 2}
+        amount: 100
+        extractByAmount: 1
+        subLevelExtractByAmount: 
+        IsLockReward: 0
+        modifyReward:
+          rid: -2
+    - rid: 194811006475829648
+      type: {class: ItemInventoryReward, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        advancedOptions: 0
+        item: {fileID: 11400000, guid: a25e1b1d473007144a2b2f1b04f03a17, type: 2}
+        amount: 125
+        extendData:
+          rid: -2
+        modifyReward:
+          rid: -2
+    - rid: 194811006475829649
+      type: {class: ItemInventoryReward, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        advancedOptions: 0
+        item: {fileID: 11400000, guid: b12edfd94f853a34c882e7ccd7be1607, type: 2}
+        amount: 500
+        extendData:
+          rid: -2
+        modifyReward:
+          rid: -2
+    - rid: 194811006475829650
+      type: {class: ItemInventoryReward, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        advancedOptions: 0
+        item: {fileID: 11400000, guid: 3a5446e1527d94344bd40e5f24e37df6, type: 2}
+        amount: 1
+        extendData:
+          rid: -2
+        modifyReward:
+          rid: -2
+    - rid: 194811006475829651
+      type: {class: PackageReward, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        advancedOptions: 0
+        item: {fileID: 11400000, guid: a8154aac20e303743a026e80b266cc40, type: 2}
+        amount: 100
+        extractByAmount: 1
+        subLevelExtractByAmount: 
+        IsLockReward: 0
+        modifyReward:
+          rid: -2
+    - rid: 194811006475829652
+      type: {class: ItemInventoryReward, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        advancedOptions: 0
+        item: {fileID: 11400000, guid: a25e1b1d473007144a2b2f1b04f03a17, type: 2}
+        amount: 150
+        extendData:
+          rid: -2
+        modifyReward:
+          rid: -2
+    - rid: 194811006475829653
+      type: {class: ItemInventoryReward, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        advancedOptions: 0
+        item: {fileID: 11400000, guid: b12edfd94f853a34c882e7ccd7be1607, type: 2}
+        amount: 500
+        extendData:
+          rid: -2
+        modifyReward:
+          rid: -2
+    - rid: 194811006475829654
+      type: {class: ItemInventoryReward, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        advancedOptions: 0
+        item: {fileID: 11400000, guid: 3a5446e1527d94344bd40e5f24e37df6, type: 2}
+        amount: 1
+        extendData:
+          rid: -2
+        modifyReward:
+          rid: -2
+    - rid: 194811006475829655
+      type: {class: PackageReward, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        advancedOptions: 0
+        item: {fileID: 11400000, guid: a8154aac20e303743a026e80b266cc40, type: 2}
+        amount: 100
+        extractByAmount: 1
         subLevelExtractByAmount: 
         IsLockReward: 0
         modifyReward:
@@ -96,17 +592,6 @@ MonoBehaviour:
         idSave: Ads_Normal_SupplyBox
         availableControl:
           rid: 5483703375796109412
-    - rid: 5483703239205192637
-      type: {class: PackageReward, ns: SpaceShip.Core, asm: Assembly-CSharp}
-      data:
-        advancedOptions: 0
-        item: {fileID: 11400000, guid: f133f0444fb62a44d94bb60846b0389e, type: 2}
-        amount: 1
-        extractByAmount: 0
-        subLevelExtractByAmount: 
-        IsLockReward: 0
-        modifyReward:
-          rid: -2
     - rid: 5483703239205192638
       type: {class: RequirementOptions, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
@@ -177,6 +662,172 @@ MonoBehaviour:
       data:
         timePeriod: 345600
         idSave: LocalItemAvailableControl_SupplyBox_Epic
+    - rid: 5483703717273272461
+      type: {class: RequirementOptions, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        isNotify: 0
+        controlRequirementDisplay:
+          rid: -2
+        availableControl:
+          rid: -2
+        requirements:
+        - rid: 5483703717273272462
+        - rid: 5483703717273272463
+        - rid: 5483703717273272464
+    - rid: 5483703717273272462
+      type: {class: FreeRequirement, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        isNotify: 0
+        controlRequirementDisplay:
+          rid: -2
+        availableControl:
+          rid: 5483703718405997253
+    - rid: 5483703717273272463
+      type: {class: RewardAdsRequirement, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        isNotify: 0
+        controlRequirementDisplay:
+          rid: 5483703746247000214
+        availableControl:
+          rid: 5483703718405997254
+        numberRequirement: 1
+        accumNumber: 0
+    - rid: 5483703717273272464
+      type: {class: ItemInventoryRequirement, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        isNotify: 0
+        controlRequirementDisplay:
+          rid: -2
+        availableControl:
+          rid: -2
+        item: {fileID: 11400000, guid: a25e1b1d473007144a2b2f1b04f03a17, type: 2}
+        amount: 30
+    - rid: 5483703718405997253
+      type: {class: NumberTimeAvaiable, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        numberTime: 1
+        idSave: NumberTimeAvaiable_FreeGoldShop
+        availableControl:
+          rid: -2
+    - rid: 5483703718405997254
+      type: {class: NumberTimeAvaiable, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        numberTime: 2
+        idSave: NumberTimeAvaiable_AdsGoldShop
+        availableControl:
+          rid: -2
+    - rid: 5483703746247000214
+      type: {class: GoldShopControlRequirementDisplay, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        item: {fileID: 11400000, guid: a521d4f44ec8a5c4fb1e64e8fd5360f7, type: 2}
+    - rid: 5483703783334871433
+      type: {class: IapRequirement, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        isNotify: 0
+        controlRequirementDisplay:
+          rid: -2
+        availableControl:
+          rid: -2
+        idIap: Some Gem
+    - rid: 5483703783334871434
+      type: {class: IapRequirement, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        isNotify: 0
+        controlRequirementDisplay:
+          rid: -2
+        availableControl:
+          rid: -2
+        idIap: Pile Of Gem
+    - rid: 5483703783334871435
+      type: {class: IapRequirement, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        isNotify: 0
+        controlRequirementDisplay:
+          rid: -2
+        availableControl:
+          rid: -2
+        idIap: Heap Of Gem
+    - rid: 5483703783334871436
+      type: {class: IapRequirement, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        isNotify: 0
+        controlRequirementDisplay:
+          rid: -2
+        availableControl:
+          rid: -2
+        idIap: Bag Of Gem
+    - rid: 5483703783334871437
+      type: {class: IapRequirement, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        isNotify: 0
+        controlRequirementDisplay:
+          rid: -2
+        availableControl:
+          rid: -2
+        idIap: Bucket Of Gem
+    - rid: 5483703783334871438
+      type: {class: IapRequirement, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        isNotify: 0
+        controlRequirementDisplay:
+          rid: -2
+        availableControl:
+          rid: -2
+        idIap: Chest Of Gem
+    - rid: 5483703785119809824
+      type: {class: IapRequirement, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        isNotify: 0
+        controlRequirementDisplay:
+          rid: -2
+        availableControl:
+          rid: -2
+        idIap: CHAPTER PACK 1
+    - rid: 5483703785119809825
+      type: {class: IapRequirement, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        isNotify: 0
+        controlRequirementDisplay:
+          rid: -2
+        availableControl:
+          rid: -2
+        idIap: CHAPTER PACK 2
+    - rid: 5483703785119809826
+      type: {class: IapRequirement, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        isNotify: 0
+        controlRequirementDisplay:
+          rid: -2
+        availableControl:
+          rid: -2
+        idIap: CHAPTER PACK 3
+    - rid: 5483703785119809827
+      type: {class: IapRequirement, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        isNotify: 0
+        controlRequirementDisplay:
+          rid: -2
+        availableControl:
+          rid: -2
+        idIap: CHAPTER PACK 4
+    - rid: 5483703785119809828
+      type: {class: IapRequirement, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        isNotify: 0
+        controlRequirementDisplay:
+          rid: -2
+        availableControl:
+          rid: -2
+        idIap: CHAPTER PACK 5
+    - rid: 5483703785119809829
+      type: {class: IapRequirement, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        isNotify: 0
+        controlRequirementDisplay:
+          rid: -2
+        availableControl:
+          rid: -2
+        idIap: CHAPTER PACK 6
     - rid: 5516518729898000844
       type: {class: RequirementOptions, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
@@ -208,16 +859,6 @@ MonoBehaviour:
           rid: -2
         item: {fileID: 11400000, guid: a25e1b1d473007144a2b2f1b04f03a17, type: 2}
         amount: 288
-    - rid: 5516518729898000847
-      type: {class: ItemInventoryRequirement, ns: SpaceShip.Core, asm: Assembly-CSharp}
-      data:
-        isNotify: 0
-        controlRequirementDisplay:
-          rid: -2
-        availableControl:
-          rid: -2
-        item: {fileID: 11400000, guid: a25e1b1d473007144a2b2f1b04f03a17, type: 2}
-        amount: 30
     - rid: 5516518729898000852
       type: {class: RewardAdsRequirement, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:

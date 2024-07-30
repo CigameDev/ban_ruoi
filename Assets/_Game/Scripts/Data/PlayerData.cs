@@ -1,10 +1,12 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.Linq;
 using Sirenix.OdinInspector;
 using SpaceShip.BG_Database;
 using SpaceShip.Core;
 using SpaceShip.Equipment;
+using SpaceShip.UI;
 using UnityEditor;
 using UnityEngine;
 
@@ -21,6 +23,7 @@ namespace SpaceShip.Data
         public ChapterRewardSave chapterRewardSave;
         public long energyMemoryTime;
 
+        public IdleRewardDataSave idleRewards;
         public Inventory Inventory
         {
             get
@@ -58,6 +61,36 @@ namespace SpaceShip.Data
             }
         }
         
+        public List<string> unlockedFeatures;
+
+        public List<string> UnlockedFeatures
+        {
+            get
+            {
+                if (unlockedFeatures == null)
+                {
+                    unlockedFeatures = new List<string>();
+                }
+
+                return unlockedFeatures;
+            }
+        }
+
+        public List<string> doneTuts;
+
+        public List<string> DoneTuts
+        {
+            get
+            {
+                if (doneTuts == null)
+                {
+                    doneTuts = new List<string>();
+                }
+
+                return doneTuts;
+            }
+        }
+        
         
          
 #if UNITY_EDITOR
@@ -69,6 +102,14 @@ namespace SpaceShip.Data
         private void CleanAllInvalidQuantity()
         {
             Inventory.slots.RemoveAll(x => x.quantity <= 0);
+        }
+        
+        [Button]
+        private void CleanAllInvalidEquipment()
+        {
+            Inventory.slots.RemoveAll(x => x.GetItem() is CharacterEquipmentItem 
+                                           && (x.dataExtend == null || string.IsNullOrWhiteSpace(x.dataExtend.Rarity))
+                                           );
         }
         private static IEnumerable GetAllItems()
         {
@@ -102,6 +143,7 @@ namespace SpaceShip.Data
         [FoldoutGroup("dev")] [BoxGroup("dev/Equipment")]
         [ES3NonSerializable]
         [SerializeField] private   bool isEquip;
+
 
         [FoldoutGroup("dev")]
         [BoxGroup("dev/Equipment")]
@@ -138,6 +180,13 @@ namespace SpaceShip.Data
             });
             EditorUtility.DisplayDialog("Add Equipment Success",
                 $"Add Equipment: {equipmentItemAdd.ID}\r\nRarity: {equipmentRarity.ID}:\r\nEquip: {isEquip}", "OK");
+        }
+        
+        [Button]
+        private void CountItem(CategoryItem categoryItem)
+        {
+            var count = Inventory.slots.Count(x => x.GetItem().category == categoryItem);
+            Debug.Log($"Count Item: {count}");
         }
 #endif
     }

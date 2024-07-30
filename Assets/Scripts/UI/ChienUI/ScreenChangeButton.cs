@@ -10,6 +10,7 @@ public class ScreenChangeButton : MonoBehaviour
     [SerializeField] RectTransform rectIcon;
     [SerializeField] Sprite selectSprite, defaultSprite;
     [SerializeField] GameObject left, right;
+    [SerializeField] GameObject text;
     [SerializeField] Ease ease = Ease.InOutSine;
     private float _time = 0.3f;
     private Vector2 smallSize, largeSize;
@@ -45,5 +46,10 @@ public class ScreenChangeButton : MonoBehaviour
     public void ShowRight(bool isShow)
     {
         right.SetActive(isShow);
+    }    
+
+    public void ShowText(bool isShow)
+    {
+        text.SetActive(isShow);
     }    
 }

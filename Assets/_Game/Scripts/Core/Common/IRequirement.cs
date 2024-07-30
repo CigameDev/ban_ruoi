@@ -9,6 +9,7 @@ using MoreMountains.Tools;
 using Sirenix.OdinInspector;
 using SpaceShip.Utilities;
 using UnityEngine;
+using ZUnityIAP;
 using static Spine.Unity.Examples.SpineboyFootplanter;
 
 namespace SpaceShip.Core
@@ -317,7 +318,13 @@ namespace SpaceShip.Core
         public override Sprite GetIconRequirement()
         {
             // return GlobalVariables.Instance.iconAds;
+            if(controlRequirementDisplay != null)
+            {
+                return controlRequirementDisplay.GetIcon(this);
+            }    
             return null;
+
+           
         }
 
         public override string GetTextCostRequirement()
@@ -343,48 +350,64 @@ namespace SpaceShip.Core
         }
     }
 
-    /*[System.Serializable]
+    [System.Serializable]
     public class IapRequirement : BaseRequirement
     {
-        #region Editor
+//        #region Editor
 
-#if UNITY_EDITOR
+//#if UNITY_EDITOR
 
-        private IEnumerable TreeStatView
-        {
-            get
-            {
-                var stats = new ValueDropdownList<string>();
-                foreach (var product in IAPConfig.instance.IapProductsTemplate)
-                {
-                    stats.Add(new ValueDropdownItem<string>()
-                    {
-                        Text = product.inAppId,
-                        Value = product.inAppId
-                    });
-                }
+//        private IEnumerable TreeStatView
+//        {
+//            get
+//            {
+//                var stats = new ValueDropdownList<string>();
+//                foreach (var product in IAPConfig.instance.IapProductsTemplate)
+//                {
+//                    stats.Add(new ValueDropdownItem<string>()
+//                    {
+//                        Text = product.inAppId,
+//                        Value = product.inAppId
+//                    });
+//                }
 
-                return stats;
-            }
-        }
+//                return stats;
+//            }
+//        }
 
-        [ValueDropdown("TreeStatView", NumberOfItemsBeforeEnablingSearch = 5)]
-#endif
+//        [ValueDropdown("TreeStatView", NumberOfItemsBeforeEnablingSearch = 5)]
+//#endif
 
-        #endregion
+//        #endregion
 
         public string idIap;
 
 
         public override bool IsMeetRequirement(RequirementCheck target)
         {
-            return base.IsMeetRequirement(target) && IAPConfig.Instance.IsMeetRequired(idIap);
+            //return base.IsMeetRequirement(target) && IAPConfig.Instance.IsMeetRequired(idIap);
+            return true;
         }
 
         public override bool FillRequirement(RequirementCheck target, Action<bool> onSuccess, Action onFailed)
         {
             OnSuccessRequirement(target);
-            return IAPConfig.Instance.DoPurchase(idIap, onSuccess, onFailed, this);
+            //return IAPConfig.Instance.DoPurchase(idIap, onSuccess, onFailed, this);
+
+            Action<bool, string> purchaseCallback = (success, message) =>
+            {
+                if (success)
+                {
+                    onSuccess?.Invoke(true);
+                }
+                else
+                {
+                    onFailed?.Invoke();
+                }
+            };
+
+            IAPManager.instance.Buy(idIap, purchaseCallback);
+            return true;
         }
 
         public override Sprite GetIconRequirement()
@@ -394,7 +417,7 @@ namespace SpaceShip.Core
 
         public override string GetTextCostRequirement()
         {
-            return IAPConfig.Instance.GetTextCost(idIap);
+            return IAPManager.instance.GetPriceStringById(idIap);
         }
 
         public override void Reset()
@@ -414,14 +437,16 @@ namespace SpaceShip.Core
 
         public bool IsPermanentCannotPurchase()
         {
-            return IAPConfig.Instance.IsPermanentCannotPurchase(idIap);
+            //return IAPConfig.Instance.IsPermanentCannotPurchase(idIap);
+            return IAPManager.instance.IsPermanentCannotPurchase(idIap);
         }
 
         public void CancelWaitResponse()
         {
-            IAPConfig.Instance.CancelWaitResponse(idIap, this);
+            //IAPConfig.Instance.CancelWaitResponse(idIap, this);
+            IAPManager.instance.CancelWaitResponse(idIap, this);
         }
-    }*/
+    }
 
     [System.Serializable]
     public class RequirementOptions : BaseRequirement, IRequireSwitch
@@ -440,10 +465,7 @@ namespace SpaceShip.Core
                 //}
 
                 //Chien hm
-                if(activeRequirement == null)
-                {
-                    activeRequirement = requirements.FirstOrDefault(x=>x.IsMeetRequirement(null));
-                }
+                activeRequirement = requirements.FirstOrDefault(x => x.IsMeetRequirement(null));
                 if(activeRequirement == null && requirements.Any())
                 {
                     activeRequirement = requirements.Last();
@@ -696,7 +718,7 @@ namespace SpaceShip.Core
         [SerializeReference]
         public IAvailableControl availableControl;
 
-        private int CurrentTime
+        public int CurrentTime
         {
             get
             {
@@ -711,7 +733,7 @@ namespace SpaceShip.Core
 
                 return currentTime;
             }
-            set { currentTime = value; }
+            private set { currentTime = value; }
         }
 
         //public void OnProductInit(ProductInfo product)
