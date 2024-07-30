@@ -779,7 +779,7 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
 	{
         base.gameObject.SetActive(value: false);
 
-        if(Manager.Instance.saveData.canRevive)
+        if(Manager.Instance.saveData.canRevive && Manager.Instance.playerDataVariable.Value.allowRevive )
         //if(Manager.Instance.playerDataVariable.Value.saveLevelData.canRevive)
         {
             UIManager.Instance.ShowRevivePanel();

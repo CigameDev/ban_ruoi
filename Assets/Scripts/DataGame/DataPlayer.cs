@@ -67,4 +67,8 @@ public class AllData
     public int moveMode;
     public bool firstWin;
     public bool hasRequestedRate;
+    public int lastBattleResult = 0;
+
+    public bool IsLastResultWin => lastBattleResult == 1;
+    public bool IsLastResultLose => lastBattleResult == -1;
 }

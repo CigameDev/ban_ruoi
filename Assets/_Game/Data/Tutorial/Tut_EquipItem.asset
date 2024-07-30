@@ -12,14 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3af9c9a2dab149040890586b693dfd0b, type: 3}
   m_Name: Tut_EquipItem
   m_EditorClassIdentifier: 
-  order: 10
+  order: 3
   conditionActive:
-    rid: 2167700869259985250
+    rid: 3437993222455690158
   tutId: equip
   playerDataVariable: {fileID: 11400000, guid: a982298f18ce90142be6b1f3fcd8aafc, type: 2}
   _tutorialSteps:
   - rid: 7184520785699013283
   - rid: 7184520785699013277
+  - rid: 3437993223764312329
+  - rid: 3437993226336207529
   - rid: 7184520785699013279
   - rid: 7184520785699013280
   - rid: 7184520787017596960
@@ -29,15 +31,14 @@ MonoBehaviour:
   - rid: 3437993206269346410
   - rid: 3437993206269346511
   - rid: 3437993207287250952
+  - rid: 3437993223764312331
+  - rid: 3437993223764312330
+  - rid: 3437993223764312332
   references:
     version: 2
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 2167700869259985250
-      type: {class: ConditionTreasureCanClaim, ns: Survival.UI, asm: Assembly-CSharp}
-      data:
-        dataTreasure: {fileID: 11400000, guid: 348d6d7679190a74aba68ad12a7ed7fc, type: 2}
     - rid: 3437993206269345970
       type: {class: MakeHighlightElements, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data:
@@ -59,6 +60,7 @@ MonoBehaviour:
     - rid: 3437993206269346354
       type: {class: TutActions, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data:
+        disable: 0
         hasAction: 0
         actions: []
         conditionStep:
@@ -75,6 +77,7 @@ MonoBehaviour:
     - rid: 3437993206269346410
       type: {class: WaitStep, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data:
+        disable: 0
         hasAction: 0
         actions: []
         conditionStep:
@@ -83,6 +86,7 @@ MonoBehaviour:
     - rid: 3437993206269346511
       type: {class: ShowTapToContinue, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data:
+        disable: 0
         hasAction: 0
         actions: []
         conditionStep:
@@ -97,6 +101,7 @@ MonoBehaviour:
     - rid: 3437993207287250952
       type: {class: TutActions, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data:
+        disable: 0
         hasAction: 0
         actions: []
         conditionStep:
@@ -111,9 +116,69 @@ MonoBehaviour:
     - rid: 3437993207287251003
       type: {class: HideFloatDialog, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data: 
+    - rid: 3437993222455690158
+      type: {class: ConditionAfterTutDone, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        targetTutId: shop
+    - rid: 3437993223764312329
+      type: {class: SaveDataEnableDisable, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        disable: 0
+        hasAction: 0
+        actions: []
+        conditionStep:
+          rid: -2
+        isEnable: 0
+    - rid: 3437993223764312330
+      type: {class: SaveDataEnableDisable, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        disable: 1
+        hasAction: 0
+        actions: []
+        conditionStep:
+          rid: -2
+        isEnable: 1
+    - rid: 3437993223764312331
+      type: {class: TutSaveDone, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        disable: 0
+        hasAction: 0
+        actions: []
+        conditionStep:
+          rid: -2
+    - rid: 3437993223764312332
+      type: {class: SavePlayerData, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        disable: 1
+        hasAction: 0
+        actions: []
+        conditionStep:
+          rid: -2
+    - rid: 3437993226336207529
+      type: {class: ShowPanelUnlockFeature, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        disable: 0
+        hasAction: 0
+        actions: []
+        conditionStep:
+          rid: 3437993226336207530
+        featureId: {fileID: 11400000, guid: 6b4b3f8fbd2cfb54b832c29f55030754, type: 2}
+        featureIcon: {fileID: 21300000, guid: 4addf2390e2b65444b2b713fb8a3cb52, type: 3}
+        featureName: Inventory
+    - rid: 3437993226336207530
+      type: {class: CheckFeatureState, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        lockFeature:
+          rid: 3437993226336207531
+        requiredLockState: 1
+    - rid: 3437993226336207531
+      type: {class: SOLockFeature, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        idFeature: {fileID: 11400000, guid: f64c4cf87ec61bd45986de5fcb4d8785, type: 2}
     - rid: 7184520785699013277
       type: {class: WaitAllPopupCloseClose, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data:
+        disable: 0
         hasAction: 0
         actions: []
         conditionStep:
@@ -122,6 +187,7 @@ MonoBehaviour:
     - rid: 7184520785699013279
       type: {class: FloatDialogShow, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data:
+        disable: 0
         hasAction: 0
         actions: []
         conditionStep:
@@ -133,6 +199,7 @@ MonoBehaviour:
     - rid: 7184520785699013280
       type: {class: ShowHandAtGoAddress, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data:
+        disable: 0
         hasAction: 1
         actions:
         - rid: 3437993206269345970
@@ -150,6 +217,7 @@ MonoBehaviour:
     - rid: 7184520785699013282
       type: {class: ShowHandAtEquip, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data:
+        disable: 0
         hasAction: 0
         actions: []
         conditionStep:
@@ -162,6 +230,7 @@ MonoBehaviour:
     - rid: 7184520785699013283
       type: {class: WaitEventRaise, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data:
+        disable: 1
         hasAction: 0
         actions: []
         conditionStep:
@@ -170,6 +239,7 @@ MonoBehaviour:
     - rid: 7184520785699013284
       type: {class: ShowHandPressButton, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data:
+        disable: 0
         hasAction: 1
         actions:
         - rid: 3437993206269346250
@@ -188,6 +258,7 @@ MonoBehaviour:
     - rid: 7184520787017596960
       type: {class: TutActions, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data:
+        disable: 0
         hasAction: 0
         actions: []
         conditionStep:

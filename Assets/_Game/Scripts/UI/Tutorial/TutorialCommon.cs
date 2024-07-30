@@ -19,6 +19,7 @@ namespace SpaceShip.UI
 
     public interface ITutorialStep
     {
+        string Label { get; }
         void Play(Tutorial tutorial);
         void Reset(Tutorial tutorial);
 
@@ -30,7 +31,7 @@ namespace SpaceShip.UI
     {
         bool IsNeedPlay(Tutorial tutorial);
     }
-
+    
 
     public interface ITuTAction
     {
@@ -41,6 +42,7 @@ namespace SpaceShip.UI
     [System.Serializable]
     public abstract class BaseTutStep : ITutorialStep
     {
+        public bool disable;
         public bool hasAction;
 
         [SerializeReference] [ShowIf("hasAction")]
@@ -50,6 +52,8 @@ namespace SpaceShip.UI
         protected Tutorial _tutorial;
         protected TutorialManager TutorialManager => _tutorial.TutorialManager;
 
+
+        public virtual string Label => disable ? "Disabled" :  "";
 
         public virtual void Play(Tutorial tutorial)
         {
@@ -67,7 +71,7 @@ namespace SpaceShip.UI
 
         public bool IsNeedPlay(Tutorial tutorial)
         {
-            return conditionStep == null || conditionStep.IsNeedPlay(tutorial);
+            return !disable && (conditionStep == null || conditionStep.IsNeedPlay(tutorial));
         }
 
         public abstract void Stop();
@@ -674,6 +678,83 @@ namespace SpaceShip.UI
         {
             base.Play(tutorial);
             TutorialManager.floatPopupCtrl.Hide();
+            EndTut();
+        }
+
+        public override void Reset(Tutorial tutorial)
+        {
+        }
+
+        public override void Stop()
+        {
+        }
+    }
+    
+    [Serializable]
+    public class ShowPanelUnlockFeature : BaseTutStep,MMEventListener<PanelUnlockFeature.PanelUnlockFeatureCloseEvent>
+    {
+        public StringVariable featureId;
+        public Sprite featureIcon;
+        public string featureName;
+        public override void Play(Tutorial tutorial)
+        {
+            MMEventManager.AddListener(this);
+            base.Play(tutorial);
+            MMEventManager.TriggerEvent(new DoUnlockFeature()
+            {
+                idFeature = featureId,
+                featureIcon = featureIcon,
+                featureName = this.featureName,
+                usePanelUnlock = true
+            });
+        }
+
+        public override void Reset(Tutorial tutorial)
+        {
+        }
+
+        public override void Stop()
+        {
+        }
+
+        public void OnMMEvent(PanelUnlockFeature.PanelUnlockFeatureCloseEvent eventType)
+        {
+            MMEventManager.RemoveListener(this);
+            EndTut();
+        }
+    }
+
+    #endregion
+
+    #region save control
+
+    [Serializable]
+    public class SaveDataEnableDisable : BaseTutStep
+    {
+        public bool isEnable;
+        public override void Play(Tutorial tutorial)
+        {
+            base.Play(tutorial);
+            PlayerDataVariable.allowSave = isEnable;
+            EndTut();
+        }
+
+        public override void Reset(Tutorial tutorial)
+        {
+        }
+
+        public override void Stop()
+        {
+        }
+    }
+
+    [Serializable]
+    public class SavePlayerData : BaseTutStep
+    {
+        public override void Play(Tutorial tutorial)
+        {
+            base.Play(tutorial);
+            GameDatabase.Instance.playerDataVariable.Raise();
             EndTut();
         }
 
