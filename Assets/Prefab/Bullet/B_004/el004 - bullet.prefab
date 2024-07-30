@@ -1512,6 +1512,7 @@ GameObject:
   - component: {fileID: 4702202104150523298}
   - component: {fileID: 8103649982983758919}
   - component: {fileID: 1680519431453747948}
+  - component: {fileID: 4858351172338523730}
   m_Layer: 10
   m_Name: el004 - bullet
   m_TagString: Enemy
@@ -1778,10 +1779,10 @@ MonoBehaviour:
         Elite Move To Player","Instant":true,"BossControllerbossController":9,"SinglespeedMove":15,"SingleminDistanceMove":5,"SharedVector2targetPlayer":{"Type":"BehaviorDesigner.Runtime.SharedVector2","Name":"TargetPlayer","IsShared":true,"IsDynamic":true,"Vector2mValue":"(0,0)"}},{"Type":"ActionChangeAnim","NodeData":{"Offset":"(575,230)","Comment":"End
         Attack"},"ID":15,"Name":"Action Change Anim","Instant":true,"BossControllerbossController":10,"SkeletonAnimationskeletonAnimation":11,"Booleanloop":true,"StringanimName":"End_Attack","SingletimeScale":1,"SharedIntphaseId":{"Type":"BehaviorDesigner.Runtime.SharedInt","Name":null,"Int32mValue":0}},{"Type":"ActionChangeAnim","NodeData":{"Offset":"(719.2761,234.341858)"},"ID":16,"Name":"Action
         Change Anim","Instant":true,"BossControllerbossController":12,"SkeletonAnimationskeletonAnimation":13,"Booleanloop":true,"StringanimName":"Idle_Attack","SingletimeScale":1,"SharedIntphaseId":{"Type":"BehaviorDesigner.Runtime.SharedInt","Name":null,"Int32mValue":0}},{"Type":"ActionEliteMoveLocal","NodeData":{"Offset":"(897.9669,237.587509)"},"ID":17,"Name":"Action
-        Elite Move Local","Instant":true,"BooleanchangePosition":true,"SinglespeedMove":3,"Vector2targetPosition":"(0,0)","BooleanchangeRotate":false,"SinglespeedRotate":30,"Vector3targetRotate":"(0,0,0)"},{"Type":"ActionReturnRotate","NodeData":{"Offset":"(1088.32336,243.392578)"},"ID":18,"Name":"Action
-        Return Rotate","Instant":true,"SinglerotateDuration":0.5},{"Type":"ActionChangeAnim","NodeData":{"Offset":"(1310.93933,231.993622)","Comment":"Return_Idle"},"ID":19,"Name":"Action
-        Change Anim","Instant":true,"BossControllerbossController":14,"SkeletonAnimationskeletonAnimation":15,"Booleanloop":true,"StringanimName":"Return_Idle","SingletimeScale":1,"SharedIntphaseId":{"Type":"BehaviorDesigner.Runtime.SharedInt","Name":null,"Int32mValue":0}},{"Type":"BehaviorDesigner.Runtime.Tasks.Wait","NodeData":{"Offset":"(1523.59351,227.676071)"},"ID":20,"Name":"Wait","Instant":true,"SharedFloatwaitTime":{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":"AtkCD","IsShared":true,"SinglemValue":0},"SharedBoolrandomWait":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":null,"BooleanmValue":false},"SharedFloatrandomWaitMin":{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":null,"SinglemValue":3},"SharedFloatrandomWaitMax":{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":null,"SinglemValue":5}}]}]},{"Type":"ActionChangeAnim","NodeData":{"Offset":"(240,120)","Comment":"Fly(Idle)"},"ID":21,"Name":"Action
-        Change Anim","Instant":true,"BossControllerbossController":16,"SkeletonAnimationskeletonAnimation":17,"Booleanloop":true,"StringanimName":"Fly","SingletimeScale":1,"SharedIntphaseId":{"Type":"BehaviorDesigner.Runtime.SharedInt","Name":null,"Int32mValue":0}}]}]},"DetachedTasks":[{"Type":"BehaviorDesigner.Runtime.Tasks.Wait","NodeData":{"Offset":"(-340,-9260)"},"ID":22,"Name":"Wait","Instant":true,"SharedFloatwaitTime":{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":null,"SinglemValue":1},"SharedBoolrandomWait":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":null,"BooleanmValue":false},"SharedFloatrandomWaitMin":{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":null,"SinglemValue":1},"SharedFloatrandomWaitMax":{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":null,"SinglemValue":1}}],"Variables":[{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"canMove","IsShared":true,"BooleanmValue":false},{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"isMoving","IsShared":true,"BooleanmValue":false},{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"Dead","IsShared":true,"BooleanmValue":false},{"Type":"BehaviorDesigner.Runtime.SharedVector2","Name":"TargetPlayer","IsShared":true,"IsDynamic":true,"Vector2mValue":"(0,0)"},{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"canAtk","IsShared":true,"BooleanmValue":false},{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":"AtkCD","IsShared":true,"SinglemValue":0}]}'
+        Elite Move Local","Instant":true,"BossControllerbossController":14,"BooleanchangePosition":true,"SinglespeedMove":3,"Vector2targetPosition":"(0,0)","BooleanchangeRotate":false,"SinglespeedRotate":30,"Vector3targetRotate":"(0,0,0)","BooleanuseWorldPosition":true,"SharedVector3worldPosition":{"Type":"BehaviorDesigner.Runtime.SharedVector3","Name":"InitialPos","IsShared":true,"Vector3mValue":"(0,0,0)"}},{"Type":"ActionReturnRotate","NodeData":{"Offset":"(1088.32336,243.392578)"},"ID":18,"Name":"Action
+        Return Rotate","Instant":true,"BossControllerbossController":15,"SinglerotateDuration":0.5},{"Type":"ActionChangeAnim","NodeData":{"Offset":"(1310.93933,231.993622)","Comment":"Return_Idle"},"ID":19,"Name":"Action
+        Change Anim","Instant":true,"BossControllerbossController":16,"SkeletonAnimationskeletonAnimation":17,"Booleanloop":true,"StringanimName":"Return_Idle","SingletimeScale":1,"SharedIntphaseId":{"Type":"BehaviorDesigner.Runtime.SharedInt","Name":null,"Int32mValue":0}},{"Type":"BehaviorDesigner.Runtime.Tasks.Wait","NodeData":{"Offset":"(1523.59351,227.676071)"},"ID":20,"Name":"Wait","Instant":true,"SharedFloatwaitTime":{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":"AtkCD","IsShared":true,"SinglemValue":0},"SharedBoolrandomWait":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":null,"BooleanmValue":false},"SharedFloatrandomWaitMin":{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":null,"SinglemValue":3},"SharedFloatrandomWaitMax":{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":null,"SinglemValue":5}}]}]},{"Type":"ActionChangeAnim","NodeData":{"Offset":"(240,120)","Comment":"Fly(Idle)"},"ID":21,"Name":"Action
+        Change Anim","Instant":true,"BossControllerbossController":18,"SkeletonAnimationskeletonAnimation":19,"Booleanloop":true,"StringanimName":"Fly","SingletimeScale":1,"SharedIntphaseId":{"Type":"BehaviorDesigner.Runtime.SharedInt","Name":null,"Int32mValue":0}}]}]},"DetachedTasks":[{"Type":"BehaviorDesigner.Runtime.Tasks.Wait","NodeData":{"Offset":"(-340,-9260)"},"ID":22,"Name":"Wait","Instant":true,"SharedFloatwaitTime":{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":null,"SinglemValue":1},"SharedBoolrandomWait":{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":null,"BooleanmValue":false},"SharedFloatrandomWaitMin":{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":null,"SinglemValue":1},"SharedFloatrandomWaitMax":{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":null,"SinglemValue":1}}],"Variables":[{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"canMove","IsShared":true,"BooleanmValue":false},{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"isMoving","IsShared":true,"BooleanmValue":false},{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"Dead","IsShared":true,"BooleanmValue":false},{"Type":"BehaviorDesigner.Runtime.SharedVector2","Name":"TargetPlayer","IsShared":true,"IsDynamic":true,"Vector2mValue":"(0,0)"},{"Type":"BehaviorDesigner.Runtime.SharedBool","Name":"canAtk","IsShared":true,"BooleanmValue":false},{"Type":"BehaviorDesigner.Runtime.SharedFloat","Name":"AtkCD","IsShared":true,"SinglemValue":0},{"Type":"BehaviorDesigner.Runtime.SharedVector3","Name":"InitialPos","IsShared":true,"Vector3mValue":"(0,0,0)"}]}'
       fieldSerializationData:
         typeName: []
         fieldNameHash: 
@@ -1802,6 +1803,8 @@ MonoBehaviour:
         - {fileID: 7868170793678749763}
         - {fileID: 7602608465369473942}
         - {fileID: 7868170793678749763}
+        - {fileID: 7602608465369473942}
+        - {fileID: 7602608465369473942}
         - {fileID: 7602608465369473942}
         - {fileID: 7868170793678749763}
         - {fileID: 7602608465369473942}
@@ -2175,6 +2178,38 @@ MonoBehaviour:
       data:
         characterStatComponent: {fileID: 1344651529952478500}
         dataFieldName: summon_atk_multiply
+--- !u!114 &4858351172338523730
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5841977816057891346}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61b631600192bee41837f20c691846a2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  tree: {fileID: 2122043411099545845}
+  varName: InitialPos
+  floatVariable:
+    mIsShared: 0
+    mIsGlobal: 0
+    mIsDynamic: 0
+    mName: 
+    mToolTip: 
+    mPropertyMapping: 
+    mPropertyMappingOwner: {fileID: 0}
+    mValue: 0
+  vector3Variable:
+    mIsShared: 0
+    mIsGlobal: 0
+    mIsDynamic: 0
+    mName: 
+    mToolTip: 
+    mPropertyMapping: 
+    mPropertyMappingOwner: {fileID: 0}
+    mValue: {x: 0, y: 0, z: 0}
 --- !u!1 &6892991635981885096
 GameObject:
   m_ObjectHideFlags: 0

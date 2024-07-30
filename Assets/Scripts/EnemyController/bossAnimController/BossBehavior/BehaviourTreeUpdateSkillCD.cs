@@ -7,10 +7,16 @@ using UnityEngine;
 public class BehaviourTreeUpdateSkillCD : BehaviorTreeUpdateFloatShareVar
 {
     public float timeCD;
+    public StatSOListKeyValue skillOptionData;
+    public string optionKey = "skill_cd";
     public void UpdateFloatCD()
     {
         var fVariable = (SharedFloat)Tree.GetVariable(varName);
-        if(fVariable != null)
+        if (skillOptionData.optionValues.ContainsKey(optionKey))
+        {
+            timeCD = skillOptionData.GetFloatValue(optionKey);
+        }
+        if (fVariable != null)
         {
             fVariable.SetValue(timeCD);
         }
