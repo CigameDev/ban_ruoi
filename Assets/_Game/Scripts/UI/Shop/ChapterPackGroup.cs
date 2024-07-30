@@ -2,6 +2,7 @@
 using Game02ToolEditor;
 using ScriptableObjectArchitecture;
 using SpaceShip.Core;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -14,6 +15,7 @@ namespace SpaceShip.UI
         [SerializeField] Transform content;
         [SerializeField] GameObject packItemPrefab;
         [SerializeField] SimpleScrollSnap scrollSnap;
+        [SerializeField] GameObject preBtn,nextBtn;
 
         [SerializeField] BackGroundChapterPackSO backGroundChapterPackSO;
 
@@ -24,10 +26,35 @@ namespace SpaceShip.UI
         {
             playerDataVariable = GameDatabase.instance.playerDataVariable;
             mapUnlocked = playerDataVariable.Value.dataMap.mapUnlocked;
-            if (mapUnlocked < 2)
+        }
+        protected override void Start()
+        {
+            base.Start();
+            scrollSnap.OnPanelCentered.AddListener(OnPanelCentered);
+        }
+        private void OnPanelCentered(int arg0, int arg1)
+        {
+            if(arg0 ==0 && arg0 == scrollSnap.NumberOfPanels - 1)
             {
-                this.gameObject.SetActive(false);
+                preBtn.SetActive(false);
+                nextBtn.SetActive(false);
+
             }
+            else if(arg0 == 0)
+            {
+                preBtn.SetActive(false);
+                nextBtn.SetActive(true);
+            }
+            else if( arg0 == scrollSnap.NumberOfPanels -1)
+            {
+                preBtn.SetActive(true);
+                nextBtn.SetActive(false);
+            }
+            else
+            {
+                preBtn.SetActive(true);
+                nextBtn.SetActive(true);
+            }    
         }
 
         protected override void InitializePackItems(ShopGroupData data)
@@ -38,20 +65,31 @@ namespace SpaceShip.UI
 
             mapUnlocked = GameDatabase.instance.playerDataVariable.Value.dataMap.mapUnlocked;
 
-            //for (int i = 0; i < mapUnlocked -1; i++)//mapUnlocked bat dau tu 1 
-            for (int i = 0; i < 6; i++)//mapUnlocked bat dau tu 1 
+            playerDataVariable = GameDatabase.instance.playerDataVariable;
+            bool hasChapterpack = false;
+            for (int i = 0; i < mapUnlocked -1; i++)//mapUnlocked bat dau tu 1 
+            //for (int i = 0; i < 6; i++)//mapUnlocked bat dau tu 1 
             {
+                if (playerDataVariable.Value.chapterPackDataSave?.IDsPurchased != null && playerDataVariable.Value.chapterPackDataSave.IDsPurchased.Contains(data.packs[i].idPack)) continue;
                 GameObject packItemObject = Instantiate(packItemPrefab, content);
                 PackItem_ChapterPack packItem = packItemObject.GetComponent<PackItem_ChapterPack>();
                 packItem.SetPack(data.packs[i]);
                 packItem.SetBgImage(backGroundChapterPackSO.backgrounds[i % 5]);
                 packItem.SetRewardHolderImage(backGroundChapterPackSO.rewardHolders[i % 5]);
+                hasChapterpack = true;
 
             }
-            scrollSnap.StartingPanel = 0;
-
-
             isInitialized = true;
+
+            if(!hasChapterpack)
+            {
+                this.gameObject.SetActive(false);
+            }    
+
+            scrollSnap.StartingPanel = 0;
+            scrollSnap.GoToPanel(0);
+
+
         }
 
 
@@ -92,6 +130,21 @@ namespace SpaceShip.UI
             }
         }
 
+        public void NextRreward()
+        {
+            scrollSnap.GoToNextPanel();
+        }    
+        public void PreviousReward()
+        {
+            scrollSnap.GoToPreviousPanel();
+        }
+
+        protected override void OnDestroy()
+        {
+            base.OnDestroy();
+            scrollSnap.OnPanelCentered.RemoveListener(OnPanelCentered);
+
+        }
         private void Update()
         {
             if (Input.GetMouseButtonDown(1))

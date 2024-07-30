@@ -79,12 +79,10 @@ namespace SpaceShip.UI
             List<IReward> rewards = new List<IReward>();
             if (reward is PackageReward packageReward)
             {
-                //rewards = packageReward.ExtractRewards();
                 rewards.AddRange(packageReward.ExtractRewards());
             }
             else if(reward is ListReward listReward)
             {
-                //foreach()
                 foreach( var r in listReward.rewards)
                 {
                     if (r is PackageReward nestedPackageReward)

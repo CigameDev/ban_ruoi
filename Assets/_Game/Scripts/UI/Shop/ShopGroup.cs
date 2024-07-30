@@ -15,12 +15,12 @@ namespace SpaceShip.UI
     {
 
         [SerializeField] protected TextMeshProUGUI titleGroup;
-
+        [SerializeField] protected bool IsDynamic;
         
 
         private ShopGroupData shopGroupData;
 
-        protected void Start()
+        protected virtual void Start()
         {
             LocalizationManager.OnLocalizeEvent += UpdateTextI2;
         }
@@ -28,17 +28,27 @@ namespace SpaceShip.UI
 
         public override void setData(ShopGroupData data)
         {
-            Debug.Log("Set Data");
             base.setData(data);
             UpdateTextI2();
-            List<PackItem> packItems = GetComponentsInChildren<PackItem>().ToList();
-            for (int i = 0; i < packItems.Count; i++)
+            if(!IsDynamic)
             {
-                if (Data.packs.Count > i)
+                List<PackItem> packItems = GetComponentsInChildren<PackItem>().ToList();
+                for (int i = 0; i < packItems.Count; i++)
                 {
-                    packItems[i].SetPack(Data.packs[i]);
+                    if (Data.packs.Count > i)
+                    {
+                        packItems[i].SetPack(Data.packs[i]);
+                    }
                 }
-            }
+            }    
+            //List<PackItem> packItems = GetComponentsInChildren<PackItem>().ToList();
+            //for (int i = 0; i < packItems.Count; i++)
+            //{
+            //    if (Data.packs.Count > i)
+            //    {
+            //        packItems[i].SetPack(Data.packs[i]);
+            //    }
+            //}
 
             InitializePackItems(data);
         }
@@ -58,7 +68,7 @@ namespace SpaceShip.UI
 
         }
 
-        protected void OnDestroy()
+        protected  virtual void OnDestroy()
         {
             LocalizationManager.OnLocalizeEvent -= UpdateTextI2;
 

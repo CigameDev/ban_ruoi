@@ -25,6 +25,7 @@ namespace SpaceShip.Data
         public bool allowRevive;
 
         public IdleRewardDataSave idleRewards;
+        public ChapterPackDataSave chapterPackDataSave;
         public Inventory Inventory
         {
             get
