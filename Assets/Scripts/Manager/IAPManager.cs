@@ -568,7 +568,26 @@ namespace ZUnityIAP
                 return "";
             }
         }
-        
+
+        public string GetPriceRealStringById(string id)
+        {
+            //Neu test thi lay gia config tren scriptable
+            if (isTestIAP && listIAPItemVariable)
+            {
+                var iapItem = listIAPItemVariable.Value.items.FirstOrDefault(x => x.IdProduct == id);
+                if (iapItem != null)
+                {
+                    return $"{iapItem.priceReal}$";
+                }
+                else
+                {
+                    return "";
+                }
+            }
+
+            return "";
+        }
+
         public string ChangeNumberInPriceLocal(string idStore, float multiplier, float priceDolar)
         {
             if (!IsInitialized() || m_StoreController?.products == null)
@@ -659,6 +678,8 @@ namespace ZUnityIAP
     public class IAPItem
     {
         public string IdProduct;
+        public string key;
+        public string rewards;
         public float price;
         public float priceReal;
         public string typeIAP;

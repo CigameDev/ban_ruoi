@@ -1,4 +1,4 @@
-using EazyEngine.UI;
+﻿using EazyEngine.UI;
 using I2.Loc;
 using ScriptableObjectArchitecture;
 using SpaceShip.Core;
@@ -14,23 +14,21 @@ namespace SpaceShip.UI
     public class ShopGroup : BaseItem<ShopGroupData>
     {
 
-        [SerializeField] private TextMeshProUGUI titleGroup;
+        [SerializeField] protected TextMeshProUGUI titleGroup;
+
+        
 
         private ShopGroupData shopGroupData;
 
-        void Start()
+        protected void Start()
         {
             LocalizationManager.OnLocalizeEvent += UpdateTextI2;
         }
 
-        // Update is called once per frame
-        void Update()
-        {
-
-        }
 
         public override void setData(ShopGroupData data)
         {
+            Debug.Log("Set Data");
             base.setData(data);
             UpdateTextI2();
             List<PackItem> packItems = GetComponentsInChildren<PackItem>().ToList();
@@ -41,9 +39,16 @@ namespace SpaceShip.UI
                     packItems[i].SetPack(Data.packs[i]);
                 }
             }
+
+            InitializePackItems(data);
         }
 
-        private void UpdateTextI2()
+        protected virtual void InitializePackItems(ShopGroupData data)
+        {
+            // Logic để khởi tạo các phần tử gói
+        }
+
+        protected void UpdateTextI2()
         {
             string title = LocalizationManager.GetTranslation(GameConst.SHOP + Data.idShopGroupData);
             if(titleGroup)
@@ -53,7 +58,7 @@ namespace SpaceShip.UI
 
         }
 
-        private void OnDestroy()
+        protected void OnDestroy()
         {
             LocalizationManager.OnLocalizeEvent -= UpdateTextI2;
 

@@ -14,7 +14,7 @@ namespace SpaceShip.UI
         [SerializeField] protected RewardClaimer rewardClaimer_1;
         [SerializeField] protected List<RewardSlotUI> rewardSlotUIs;
         public IRequirement requirement;
-        private Pack pack;
+        protected Pack pack;
         protected IReward reward;
 
         private void Start()
