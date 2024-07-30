@@ -22,6 +22,7 @@ namespace SpaceShip.Data
         public SaveLevelData saveLevelData;
         public ChapterRewardSave chapterRewardSave;
         public long energyMemoryTime;
+        public bool allowRevive;
 
         public IdleRewardDataSave idleRewards;
         public Inventory Inventory

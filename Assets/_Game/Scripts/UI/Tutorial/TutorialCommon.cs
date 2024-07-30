@@ -19,6 +19,7 @@ namespace SpaceShip.UI
 
     public interface ITutorialStep
     {
+        string Label { get; }
         void Play(Tutorial tutorial);
         void Reset(Tutorial tutorial);
 
@@ -30,7 +31,7 @@ namespace SpaceShip.UI
     {
         bool IsNeedPlay(Tutorial tutorial);
     }
-
+    
 
     public interface ITuTAction
     {
@@ -41,6 +42,7 @@ namespace SpaceShip.UI
     [System.Serializable]
     public abstract class BaseTutStep : ITutorialStep
     {
+        public bool disable;
         public bool hasAction;
 
         [SerializeReference] [ShowIf("hasAction")]
@@ -50,6 +52,8 @@ namespace SpaceShip.UI
         protected Tutorial _tutorial;
         protected TutorialManager TutorialManager => _tutorial.TutorialManager;
 
+
+        public virtual string Label => disable ? "Disabled" :  "";
 
         public virtual void Play(Tutorial tutorial)
         {
@@ -67,7 +71,7 @@ namespace SpaceShip.UI
 
         public bool IsNeedPlay(Tutorial tutorial)
         {
-            return conditionStep == null || conditionStep.IsNeedPlay(tutorial);
+            return !disable && (conditionStep == null || conditionStep.IsNeedPlay(tutorial));
         }
 
         public abstract void Stop();
@@ -135,6 +139,29 @@ namespace SpaceShip.UI
             {
                 touchActions[indexAction].StopAction(this);
             }
+        }
+    }
+
+    [System.Serializable]
+    public class ShowTapToContinue : BaseTutStep
+    {
+        public override void Play(Tutorial tutorial)
+        {
+            base.Play(tutorial);
+            TutorialManager.ShowTapToContinue(OnTap);
+        }
+
+        private void OnTap()
+        {
+            EndTut();
+        }
+
+        public override void Reset(Tutorial tutorial)
+        {
+        }
+
+        public override void Stop()
+        {
         }
     }
 
@@ -260,7 +287,7 @@ namespace SpaceShip.UI
 
             if (!string.IsNullOrEmpty(floatDialogMessage))
             {
-                TutorialManager.floatPopupCtrl.ShowData(floatDialogMessage, targetBtn.transform.position);
+                TutorialManager.floatPopupCtrl.ShowData(floatDialogMessage, targetBtn.transform);
             }
 
             TutorialManager.ShowHandAtTarget(targetBtn.gameObject, () => { OnPress(); });
@@ -441,6 +468,35 @@ namespace SpaceShip.UI
     #region custom action
 
     [System.Serializable]
+    public class ShowFloatDialog : ITuTAction
+    {
+        public GameObjectVariable goAddress;
+        public string content;
+        public bool hasOffset;
+        [ShowIf("hasOffset")]
+        public Vector2 offset;
+
+        public void Action(ITutorialStep tutorialStep)
+        {
+            var target =  goAddress == null ? TutorialManager.Instance.gameObject : goAddress.Value;
+            if (hasOffset)
+            {
+                TutorialManager.Instance.floatPopupCtrl.ShowData(content,target.transform, offset);
+            }
+            else
+            {
+                TutorialManager.Instance.floatPopupCtrl.ShowData(content, target.transform);
+            }
+
+            ((TutActions)tutorialStep)?.OnNextAction();
+        }
+
+        public void StopAction(TutActions tutActions)
+        {
+        }
+    }
+
+    [System.Serializable]
     public class HideFloatDialog : ITuTAction
     {
         public void Action(ITutorialStep tutorialStep)
@@ -495,12 +551,20 @@ namespace SpaceShip.UI
     public class MakeHighlightElements : ITuTAction
     {
         public GameObjectVariable[] targetAddress;
+        public GameObjectCollection targetCollection;
 
 
         public void Action(ITutorialStep tutorialStep)
         {
-            var targets = targetAddress.Select(x => x.Value).ToArray();
-            TutorialManager.Instance.MakeHighlightElements(targets);
+            if (targetAddress != null)
+            {
+                var targets = targetAddress.Select(x => x.Value).ToArray();
+                TutorialManager.Instance.MakeHighlightElements(targets);
+            }
+            if (targetCollection!=null && targetCollection.Count > 0)
+            {
+                TutorialManager.Instance.MakeHighlightElements(targetCollection.ToArray());
+            }
             ((TutActions)tutorialStep)?.OnNextAction();
         }
 
@@ -508,6 +572,7 @@ namespace SpaceShip.UI
         {
         }
     }
+
 
     [System.Serializable]
     public class MakeHighlightElementsFind : ITuTAction
@@ -587,11 +652,11 @@ namespace SpaceShip.UI
             base.Play(tutorial);
             if (hasOffset)
             {
-                TutorialManager.floatPopupCtrl.ShowData(content, target.Value.transform.position, offset);
+                TutorialManager.floatPopupCtrl.ShowData(content, target.Value.transform, offset);
             }
             else
             {
-                TutorialManager.floatPopupCtrl.ShowData(content, target.Value.transform.position);
+                TutorialManager.floatPopupCtrl.ShowData(content, target.Value.transform);
             }
 
             EndTut();
@@ -613,6 +678,83 @@ namespace SpaceShip.UI
         {
             base.Play(tutorial);
             TutorialManager.floatPopupCtrl.Hide();
+            EndTut();
+        }
+
+        public override void Reset(Tutorial tutorial)
+        {
+        }
+
+        public override void Stop()
+        {
+        }
+    }
+    
+    [Serializable]
+    public class ShowPanelUnlockFeature : BaseTutStep,MMEventListener<PanelUnlockFeature.PanelUnlockFeatureCloseEvent>
+    {
+        public StringVariable featureId;
+        public Sprite featureIcon;
+        public string featureName;
+        public override void Play(Tutorial tutorial)
+        {
+            MMEventManager.AddListener(this);
+            base.Play(tutorial);
+            MMEventManager.TriggerEvent(new DoUnlockFeature()
+            {
+                idFeature = featureId,
+                featureIcon = featureIcon,
+                featureName = this.featureName,
+                usePanelUnlock = true
+            });
+        }
+
+        public override void Reset(Tutorial tutorial)
+        {
+        }
+
+        public override void Stop()
+        {
+        }
+
+        public void OnMMEvent(PanelUnlockFeature.PanelUnlockFeatureCloseEvent eventType)
+        {
+            MMEventManager.RemoveListener(this);
+            EndTut();
+        }
+    }
+
+    #endregion
+
+    #region save control
+
+    [Serializable]
+    public class SaveDataEnableDisable : BaseTutStep
+    {
+        public bool isEnable;
+        public override void Play(Tutorial tutorial)
+        {
+            base.Play(tutorial);
+            PlayerDataVariable.allowSave = isEnable;
+            EndTut();
+        }
+
+        public override void Reset(Tutorial tutorial)
+        {
+        }
+
+        public override void Stop()
+        {
+        }
+    }
+
+    [Serializable]
+    public class SavePlayerData : BaseTutStep
+    {
+        public override void Play(Tutorial tutorial)
+        {
+            base.Play(tutorial);
+            GameDatabase.Instance.playerDataVariable.Raise();
             EndTut();
         }
 

@@ -245,6 +245,9 @@ namespace SpaceShip.Core
             MessageDispatcher.RemoveListener(EventsMessages.WAVE_ENEMY_START, OnNewWaveStart);
             // MessageDispatcher.RemoveListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
             // GameDatabase.Instance.gameStateVariable.RemoveListener(OnGameStateChanged);
+            
+            
+            StopAllCoroutines();
         }
 
         private void OnDestroy()
