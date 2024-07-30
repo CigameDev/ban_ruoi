@@ -72,13 +72,16 @@ GameObject:
   - component: {fileID: 4549164442559775274}
   - component: {fileID: 8701013562968739879}
   - component: {fileID: 9119216716249179872}
+  - component: {fileID: 427729663278869422}
+  - component: {fileID: 5856646326218836043}
+  - component: {fileID: 3460604844696763248}
   m_Layer: 5
   m_Name: Block
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &4549164442559775274
 RectTransform:
   m_ObjectHideFlags: 0
@@ -91,8 +94,8 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 8686213337491693478}
-  m_RootOrder: 1
+  m_Father: {fileID: 8838927537848336729}
+  m_RootOrder: 6
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
@@ -137,6 +140,104 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &427729663278869422
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 398659068582422340}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5d5c40147b769d468c498048cd94d15, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  tweenShow: {fileID: 0}
+  tweenClose: {fileID: 0}
+  tweenActive: {fileID: 0}
+  onStartCloseEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  onStartShow:
+    m_PersistentCalls:
+      m_Calls: []
+  onCompleteShow:
+    m_PersistentCalls:
+      m_Calls: []
+  localTweenShow: {fileID: 5856646326218836043}
+  localTweenHide: {fileID: 0}
+  isSoundPopupFx: 0
+  RegisterOnBack: 0
+  indexLayer: 0
+--- !u!114 &5856646326218836043
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 398659068582422340}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0fdc95d9dfe9cf54398eecb6868b0335, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _updateMode: 0
+  _id: 
+  _foldoutControl: 1
+  _foldoutEvents: 0
+  _duration: 0.3
+  timeMode: 1
+  wrapMode: 0
+  arrivedAction: 3
+  sampleOnAwake: 0
+  runOnEnable: 0
+  _onForwardArrived:
+    m_PersistentCalls:
+      m_Calls: []
+  _onBackArrived:
+    m_PersistentCalls:
+      m_Calls: []
+  _animations:
+  - rid: 7184520832011207019
+  references:
+    version: 2
+    RefIds:
+    - rid: 7184520832011207019
+      type: {class: TweenCanvasGroupAlpha, ns: UnityExtensions.Tween, asm: Assembly-CSharp}
+      data:
+        enabled: 1
+        _minNormalizedTime: 0
+        _maxNormalizedTime: 1
+        _holdBeforeStart: 1
+        _holdAfterEnd: 1
+        _interpolator:
+          type: 0
+          strength: 0
+          customCurve:
+            serializedVersion: 2
+            m_Curve: []
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+        _foldout: 1
+        _comment: 
+        runtimeFrom: 0
+        from: 0
+        to: 1
+        relative: 0
+        target: {fileID: 3460604844696763248}
+--- !u!225 &3460604844696763248
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 398659068582422340}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
 --- !u!1 &400586134042868831
 GameObject:
   m_ObjectHideFlags: 0
@@ -688,7 +789,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8686213337491693478}
-  m_RootOrder: 2
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2533397341126598090
 MonoBehaviour:
@@ -715,7 +816,7 @@ MonoBehaviour:
       onUpdateState:
         m_PersistentCalls:
           m_Calls: []
-    - position: {x: 526, y: 128}
+    - position: {x: 526, y: 129}
       id: shakeLock
       onEnterState:
         m_PersistentCalls:
@@ -765,6 +866,18 @@ MonoBehaviour:
               m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
               m_IntArgument: 0
               m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 1
+            m_CallState: 2
+          - m_Target: {fileID: 5856646326218836043}
+            m_TargetAssemblyTypeName: UnityExtensions.Tween.TweenPlayer, Assembly-CSharp
+            m_MethodName: set_normalizedTime
+            m_Mode: 4
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 1
               m_StringArgument: 
               m_BoolArgument: 0
             m_CallState: 2
@@ -871,7 +984,7 @@ MonoBehaviour:
       onUpdateState:
         m_PersistentCalls:
           m_Calls: []
-    - position: {x: 583, y: 423}
+    - position: {x: 620, y: 380}
       id: unlock
       onEnterState:
         m_PersistentCalls:
@@ -888,9 +1001,104 @@ MonoBehaviour:
               m_StringArgument: 
               m_BoolArgument: 0
             m_CallState: 2
+          - m_Target: {fileID: 2533397341126598090}
+            m_TargetAssemblyTypeName: Ilumisoft.VisualStateMachine.StateMachine,
+              Assembly-CSharp-firstpass
+            m_MethodName: TriggerByLabel
+            m_Mode: 5
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: removeBlock
+              m_BoolArgument: 0
+            m_CallState: 2
+      onExitState:
+        m_PersistentCalls:
+          m_Calls: []
+      onUpdateState:
+        m_PersistentCalls:
+          m_Calls: []
+    - position: {x: 424, y: 398}
+      id: State 1
+      onEnterState:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 427729663278869422}
+            m_TargetAssemblyTypeName: EazyEngine.UI.UIElement, Assembly-CSharp
+            m_MethodName: close
+            m_Mode: 1
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+      onExitState:
+        m_PersistentCalls:
+          m_Calls: []
+      onUpdateState:
+        m_PersistentCalls:
+          m_Calls: []
+    - position: {x: 544, y: 210}
+      id: setup
+      onEnterState:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 3518003199962358069}
+            m_TargetAssemblyTypeName: UnityExtensions.Tween.TweenPlayer, Assembly-CSharp
+            m_MethodName: set_normalizedTime
+            m_Mode: 4
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+          - m_Target: {fileID: 7772017095664028845}
+            m_TargetAssemblyTypeName: UnityExtensions.Tween.TweenPlayer, Assembly-CSharp
+            m_MethodName: set_normalizedTime
+            m_Mode: 4
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
           - m_Target: {fileID: 398659068582422340}
             m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
             m_MethodName: SetActive
+            m_Mode: 6
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 1
+            m_CallState: 2
+          - m_Target: {fileID: 5856646326218836043}
+            m_TargetAssemblyTypeName: UnityExtensions.Tween.TweenPlayer, Assembly-CSharp
+            m_MethodName: set_normalizedTime
+            m_Mode: 4
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 1
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+          - m_Target: {fileID: 8553520823617356712}
+            m_TargetAssemblyTypeName: UnityEngine.UI.Selectable, UnityEngine.UI
+            m_MethodName: set_interactable
             m_Mode: 6
             m_Arguments:
               m_ObjectArgument: {fileID: 0}
@@ -936,6 +1144,18 @@ MonoBehaviour:
       label: unlock
       originID: shake3
       targetID: unlock
+      onEnterTransition:
+        m_PersistentCalls:
+          m_Calls: []
+      onExitTransition:
+        m_PersistentCalls:
+          m_Calls: []
+      duration: 1
+      timeMode: 0
+    - id: Transition 3
+      label: removeBlock
+      originID: unlock
+      targetID: State 1
       onEnterTransition:
         m_PersistentCalls:
           m_Calls: []
@@ -993,6 +1213,7 @@ RectTransform:
   - {fileID: 1510371690246135047}
   - {fileID: 8863015818575911665}
   - {fileID: 7231777605358296261}
+  - {fileID: 4549164442559775274}
   m_Father: {fileID: 8686213337491693478}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1072,16 +1293,16 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-      - m_Target: {fileID: 3518003199962358069}
-        m_TargetAssemblyTypeName: UnityExtensions.Tween.TweenPlayer, Assembly-CSharp
-        m_MethodName: set_normalizedTime
-        m_Mode: 4
+      - m_Target: {fileID: 2533397341126598090}
+        m_TargetAssemblyTypeName: Ilumisoft.VisualStateMachine.StateMachine, Assembly-CSharp-firstpass
+        m_MethodName: ForceEnterState
+        m_Mode: 5
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: 
+          m_StringArgument: setup
           m_BoolArgument: 1
         m_CallState: 2
   onCompleteShow:
@@ -1429,7 +1650,7 @@ MonoBehaviour:
   _id: 
   _foldoutControl: 1
   _foldoutEvents: 1
-  _duration: 0.5
+  _duration: 0.3
   timeMode: 1
   wrapMode: 0
   arrivedAction: 3
@@ -1920,7 +2141,6 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8838927537848336729}
-  - {fileID: 4549164442559775274}
   - {fileID: 8434472584478708309}
   m_Father: {fileID: 0}
   m_RootOrder: 0
