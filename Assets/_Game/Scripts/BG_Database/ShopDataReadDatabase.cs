@@ -22,11 +22,13 @@ namespace SpaceShip.BG_Database
 
         public ShopDataVariable shopDataVariable;
         public ListIAPItemVariable iapConfig;
+        public IAPReadDatabase iapReadDatabase;
 
 #if UNITY_EDITOR
         [Button]
         public void LoadData()
         {
+            iapReadDatabase.LoadData();//Load IAP truoc khi load Shop
 
             var entities = Bgdb_SHOP.FindEntities(entity => !string.IsNullOrEmpty(entity.Bgdb_name));
             foreach (var item in entities)
