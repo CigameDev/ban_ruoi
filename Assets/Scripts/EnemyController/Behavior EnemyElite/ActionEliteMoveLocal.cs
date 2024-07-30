@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using DG.Tweening;
 using Unity.Mathematics;
 using UnityEngine;
+using BehaviorDesigner.Runtime;
 
 public class ActionEliteMoveLocal : Action
 {
@@ -19,6 +20,9 @@ public class ActionEliteMoveLocal : Action
     public Vector3 targetRotate = Vector3.zero;
     public Quaternion TargetQuaternion => Quaternion.Euler(targetRotate.x, targetRotate.y, targetRotate.z);
     private bool finishRotate;
+
+    public bool useWorldPosition;
+    public SharedVector3 worldPosition;
 
     public override void OnAwake()
     {
@@ -64,6 +68,10 @@ public class ActionEliteMoveLocal : Action
     {
         if (changePosition)
         {
+            if (useWorldPosition)
+            {
+                targetPosition = worldPosition.Value;
+            }
             bossController.transform.localPosition = Vector2.MoveTowards(bossController.transform.localPosition,
                 targetPosition, speedMove * Time.deltaTime);
         }

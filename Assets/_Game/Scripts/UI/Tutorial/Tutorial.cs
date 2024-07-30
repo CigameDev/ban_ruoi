@@ -15,6 +15,7 @@ namespace SpaceShip.UI
         private TutorialManager _tutorialManager;
         public PlayerDataVariable playerDataVariable;
         public TutorialManager TutorialManager => _tutorialManager;
+        [ListDrawerSettings(ShowIndexLabels = true,ListElementLabelName = "Label",NumberOfItemsPerPage = 30)]
         [SerializeReference] private List<ITutorialStep> _tutorialSteps;
         private bool _isPlaying;
 
