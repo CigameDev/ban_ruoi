@@ -110,6 +110,8 @@ namespace SpaceShip.UI
                 saveType = RewardClaimTiming.Immediate
             };
             GameDatabase.Instance.popupInfoRewardsGameEvent.Raise(popupInfo);
+
+
         }
         public void VisualAfterPurchase(bool value)
         {

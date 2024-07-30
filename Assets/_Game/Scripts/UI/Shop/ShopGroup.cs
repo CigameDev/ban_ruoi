@@ -14,13 +14,13 @@ namespace SpaceShip.UI
     public class ShopGroup : BaseItem<ShopGroupData>
     {
 
-        [SerializeField] private TextMeshProUGUI titleGroup;
+        [SerializeField] protected TextMeshProUGUI titleGroup;
 
         
 
         private ShopGroupData shopGroupData;
 
-        void Start()
+        protected void Start()
         {
             LocalizationManager.OnLocalizeEvent += UpdateTextI2;
         }
@@ -47,7 +47,7 @@ namespace SpaceShip.UI
             // Logic để khởi tạo các phần tử gói
         }
 
-        private void UpdateTextI2()
+        protected void UpdateTextI2()
         {
             string title = LocalizationManager.GetTranslation(GameConst.SHOP + Data.idShopGroupData);
             if(titleGroup)
@@ -57,7 +57,7 @@ namespace SpaceShip.UI
 
         }
 
-        private void OnDestroy()
+        protected void OnDestroy()
         {
             LocalizationManager.OnLocalizeEvent -= UpdateTextI2;
 
