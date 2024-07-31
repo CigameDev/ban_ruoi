@@ -14,11 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   order: 5
   conditionActive:
-    rid: 3437993222455690209
+    rid: 7184520832667877716
   tutId: upgrade
   playerDataVariable: {fileID: 11400000, guid: a982298f18ce90142be6b1f3fcd8aafc, type: 2}
   _tutorialSteps:
   - rid: 7184520785699013283
+  - rid: 7184520832667877719
   - rid: 7184520785699013277
   - rid: 3437993223764312336
   - rid: 7184520787609518391
@@ -30,16 +31,13 @@ MonoBehaviour:
   - rid: 3437993224346009850
   - rid: 3437993223764312337
   - rid: 3437993223764312338
+  - rid: 7184520832667877828
   - rid: 3437993223764312339
   references:
     version: 2
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 3437993222455690209
-      type: {class: ConditionAfterUnlockMap, ns: SpaceShip.UI, asm: Assembly-CSharp}
-      data:
-        map: 2
     - rid: 3437993223764312336
       type: {class: SaveDataEnableDisable, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data:
@@ -226,3 +224,34 @@ MonoBehaviour:
         content: Upgrade your weapon
         hasOffset: 1
         offset: {x: 0, y: -500}
+    - rid: 7184520832667877716
+      type: {class: ConditionOr, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        conditions:
+        - rid: 7184520832667877717
+        - rid: 7184520832667877718
+    - rid: 7184520832667877717
+      type: {class: ConditionAfterUnlockMap, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        map: 2
+    - rid: 7184520832667877718
+      type: {class: ConditionMemoryPlaying, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data: 
+    - rid: 7184520832667877719
+      type: {class: MemoryTutPlay, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        disable: 0
+        hasAction: 0
+        actions: []
+        conditionStep:
+          rid: -2
+        memory: 1
+    - rid: 7184520832667877828
+      type: {class: MemoryTutPlay, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        disable: 0
+        hasAction: 0
+        actions: []
+        conditionStep:
+          rid: -2
+        memory: 0

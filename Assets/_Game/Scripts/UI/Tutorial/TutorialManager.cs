@@ -28,6 +28,7 @@ namespace SpaceShip.UI
         public bool skipTut;
         public float delayPlayTut = 0.1f;
         private Tutorial _activeTut;
+        public Tutorial ActiveTut => _activeTut;
         public IntVariable loadingSceneStatus;
         private List<Tutorial> tutPlayed;
         public DialogueCtrl dialogueCtrl;
