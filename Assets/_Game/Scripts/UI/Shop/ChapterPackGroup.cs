@@ -80,7 +80,7 @@ namespace SpaceShip.UI
             playerDataVariable = GameDatabase.instance.playerDataVariable;
             bool hasChapterpack = false;
             //for (int i = 0; i < 6; i++)//mapUnlocked bat dau tu 1 
-            for (int i = 0; i < mapUnlocked -1; i++)//mapUnlocked bat dau tu 1 
+            for (int i = 0; i < mapUnlocked ; i++)//mapUnlocked bat dau tu 1 
             {
                 if (playerDataVariable.Value.ChapterPackDataSave.IDsPurchased.Contains(data.packs[i].idPack)) continue;
                 GameObject packItemObject = Instantiate(packItemPrefab, content);

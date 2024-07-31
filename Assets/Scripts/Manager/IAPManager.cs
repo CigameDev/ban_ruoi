@@ -577,6 +577,7 @@ namespace ZUnityIAP
                 var iapItem = listIAPItemVariable.Value.items.FirstOrDefault(x => x.IdProduct == id);
                 if (iapItem != null)
                 {
+                    //return $"{iapItem.priceReal}$";
                     return $"{iapItem.priceReal}$";
                 }
                 else
@@ -681,6 +682,7 @@ namespace ZUnityIAP
         public string key;
         public string rewards;
         public float price;
+        public float discount;
         public float priceReal;
         public string typeIAP;
     }
