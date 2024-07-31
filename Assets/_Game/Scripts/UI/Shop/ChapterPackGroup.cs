@@ -6,6 +6,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using ZUnityIAP;
 
 namespace SpaceShip.UI
 {
@@ -86,6 +87,13 @@ namespace SpaceShip.UI
                 GameObject packItemObject = Instantiate(packItemPrefab, content);
                 PackItem_ChapterPack packItem = packItemObject.GetComponent<PackItem_ChapterPack>();
                 packItem.SetPack(data.packs[i]);
+                packItem.SetDiscountText(IAPManager.instance.GetDiscountbyId(data.packs[i].idPack));
+                var rq = data.packs[i].requirement;
+                if(rq != null && rq is IapRequirement iapRequirement)
+                {
+                    packItem.SetDiscountText(IAPManager.instance.GetDiscountbyId(iapRequirement.idIap));
+
+                }
                 packItem.SetBgImage(backGroundChapterPackSO.backgrounds[i % 5]);
                 packItem.SetRewardHolderImage(backGroundChapterPackSO.rewardHolders[i % 5]);
                 hasChapterpack = true;
