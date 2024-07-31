@@ -134,7 +134,10 @@ namespace SpaceShip.Core
         public void Refresh()
         {
             StopAllCoroutines();
-            StartCoroutine(IERefresh());
+            if (gameObject.activeInHierarchy)
+            {
+                StartCoroutine(IERefresh());
+            }
         }
 
         private IEnumerator IERefresh()
