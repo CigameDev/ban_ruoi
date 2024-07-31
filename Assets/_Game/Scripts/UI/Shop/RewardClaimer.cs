@@ -19,6 +19,7 @@ namespace SpaceShip.UI
         [SerializeField] protected TextMeshProUGUI itemText;
         [SerializeField] protected TextMeshProUGUI actionText;
         [SerializeField] protected TextMeshProUGUI priceRealText;
+        [SerializeField] protected PackItem packItem;
 
         protected void OnEnable()
         {
@@ -109,6 +110,17 @@ namespace SpaceShip.UI
             };
             GameDatabase.Instance.popupInfoRewardsGameEvent.Raise(popupInfo);
 
+            if(packItem != null && packItem is PackItem_ChapterPack packItem_ChapterPack)
+            {
+                ChapterPackGroup chapterPackGroup = this.gameObject.GetComponentInParent<ChapterPackGroup>();
+                if(chapterPackGroup != null)
+                {
+                    chapterPackGroup.RemoveCurrentPackItem();
+                    string packId = packItem.GetPackId();
+                    GameDatabase.Instance.playerDataVariable.Value.ChapterPackDataSave.IDsPurchased.Add(packId);
+                    GameDatabase.Instance.playerDataVariable.Raise();
+                }
+            }    
 
         }
         public void VisualAfterPurchase(bool value)

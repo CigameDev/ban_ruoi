@@ -31,6 +31,10 @@ namespace SpaceShip.UI
         {
             base.Start();
             scrollSnap.OnPanelCentered.AddListener(OnPanelCentered);
+            if(scrollSnap.NumberOfPanels == 0)
+            {
+                this.gameObject.SetActive(false);
+            }    
         }
         private void OnPanelCentered(int arg0, int arg1)
         {
@@ -70,7 +74,6 @@ namespace SpaceShip.UI
             //for (int i = 0; i < 6; i++)//mapUnlocked bat dau tu 1 
             for (int i = 0; i < mapUnlocked -1; i++)//mapUnlocked bat dau tu 1 
             {
-                //if (playerDataVariable.Value.chapterPackDataSave?.IDsPurchased != null && playerDataVariable.Value.chapterPackDataSave.IDsPurchased.Contains(data.packs[i].idPack)) continue;
                 if (playerDataVariable.Value.ChapterPackDataSave.IDsPurchased.Contains(data.packs[i].idPack)) continue;
                 GameObject packItemObject = Instantiate(packItemPrefab, content);
                 PackItem_ChapterPack packItem = packItemObject.GetComponent<PackItem_ChapterPack>();
@@ -85,15 +88,28 @@ namespace SpaceShip.UI
             if(!hasChapterpack)
             {
                 this.gameObject.SetActive(false);
+                return;
             }    
 
             scrollSnap.StartingPanel = 0;
             scrollSnap.GoToPanel(0);
-
+            preBtn.SetActive(false);
+            if(scrollSnap.NumberOfPanels == 1)
+            {
+                nextBtn.SetActive(false);
+            }    
 
         }
 
+        public void RemoveCurrentPackItem()
+        {
+            if(scrollSnap.NumberOfPanels > 0)
+            {
+                int index = scrollSnap.CenteredPanel;
+                RemovePackItem(index);
+            }
 
+        }    
         public void RemovePackItem(int index)
         {
             if (content.childCount > index)
@@ -145,13 +161,6 @@ namespace SpaceShip.UI
             base.OnDestroy();
             scrollSnap.OnPanelCentered.RemoveListener(OnPanelCentered);
 
-        }
-        private void Update()
-        {
-            if (Input.GetMouseButtonDown(1))
-            {
-                RemovePackItem(0);
-            }
         }
     }
 

@@ -41,15 +41,6 @@ namespace SpaceShip.UI
                     }
                 }
             }    
-            //List<PackItem> packItems = GetComponentsInChildren<PackItem>().ToList();
-            //for (int i = 0; i < packItems.Count; i++)
-            //{
-            //    if (Data.packs.Count > i)
-            //    {
-            //        packItems[i].SetPack(Data.packs[i]);
-            //    }
-            //}
-
             InitializePackItems(data);
         }
 

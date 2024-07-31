@@ -84,6 +84,16 @@ namespace SpaceShip.UI
                 packName.text = !string.IsNullOrEmpty(namePack) ? namePack : this.pack.packName;
             }    
         }    
+
+        public string GetPackId()
+        {
+            string result = "";
+            if(pack != null)
+            {
+                result = pack.idPack;
+            }    
+            return result;
+        }    
     }
 	
 }
