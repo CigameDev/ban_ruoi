@@ -34,9 +34,12 @@ namespace SpaceShip.BG_Database
             {
                 IAPItem newIAPItem = new IAPItem();
                 newIAPItem.IdProduct = entity.Bgdb_Idproduct;
+                newIAPItem.key = entity.Bgdb_Key;
+                newIAPItem.rewards = entity.Bgdb_Rewards;
                 newIAPItem.price = entity.Bgdb_Price;
                 newIAPItem.priceReal = entity.Bgdb_PriceReal;
                 newIAPItem.typeIAP = entity.Bgdb_TypeIAP;
+                string key = entity.Bgdb_Key;
                 if(newIAPItem.typeIAP == NonConsumable)
                 {
                     listIAPItemVariable.nonConsumable.Add(newIAPItem.IdProduct);

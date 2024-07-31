@@ -1,4 +1,4 @@
-using EazyEngine.UI;
+﻿using EazyEngine.UI;
 using I2.Loc;
 using ScriptableObjectArchitecture;
 using SpaceShip.Core;
@@ -14,36 +14,51 @@ namespace SpaceShip.UI
     public class ShopGroup : BaseItem<ShopGroupData>
     {
 
-        [SerializeField] private TextMeshProUGUI titleGroup;
+        [SerializeField] protected TextMeshProUGUI titleGroup;
+        [SerializeField] protected bool IsDynamic;
+        
 
         private ShopGroupData shopGroupData;
 
-        void Start()
+        protected virtual void Start()
         {
             LocalizationManager.OnLocalizeEvent += UpdateTextI2;
         }
 
-        // Update is called once per frame
-        void Update()
-        {
-
-        }
 
         public override void setData(ShopGroupData data)
         {
             base.setData(data);
             UpdateTextI2();
-            List<PackItem> packItems = GetComponentsInChildren<PackItem>().ToList();
-            for (int i = 0; i < packItems.Count; i++)
+            if(!IsDynamic)
             {
-                if (Data.packs.Count > i)
+                List<PackItem> packItems = GetComponentsInChildren<PackItem>().ToList();
+                for (int i = 0; i < packItems.Count; i++)
                 {
-                    packItems[i].SetPack(Data.packs[i]);
+                    if (Data.packs.Count > i)
+                    {
+                        packItems[i].SetPack(Data.packs[i]);
+                    }
                 }
-            }
+            }    
+            //List<PackItem> packItems = GetComponentsInChildren<PackItem>().ToList();
+            //for (int i = 0; i < packItems.Count; i++)
+            //{
+            //    if (Data.packs.Count > i)
+            //    {
+            //        packItems[i].SetPack(Data.packs[i]);
+            //    }
+            //}
+
+            InitializePackItems(data);
         }
 
-        private void UpdateTextI2()
+        protected virtual void InitializePackItems(ShopGroupData data)
+        {
+            // Logic để khởi tạo các phần tử gói
+        }
+
+        protected void UpdateTextI2()
         {
             string title = LocalizationManager.GetTranslation(GameConst.SHOP + Data.idShopGroupData);
             if(titleGroup)
@@ -53,7 +68,7 @@ namespace SpaceShip.UI
 
         }
 
-        private void OnDestroy()
+        protected  virtual void OnDestroy()
         {
             LocalizationManager.OnLocalizeEvent -= UpdateTextI2;
 
