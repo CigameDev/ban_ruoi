@@ -89,6 +89,7 @@ public class HomeView : MonoBehaviour
     private void Awake()
     {
         Instance = this;
+        IsPlaying = false;
         canvasGroup = GetComponent<CanvasGroup>();
         currency = DataManager.Instance.currency;
         dataSaveMap = DataManager.Instance.map;
@@ -121,12 +122,11 @@ public class HomeView : MonoBehaviour
         talentTreeScreenChange = talentTreeBtn.gameObject.GetComponent<ScreenChangeButton>();
 
         energyAmount = currency.energyPoint;
-
+        curScreenChangeButton = battleScreenChange;
     }
     private void Start()
     {
         MMEventManager.TriggerEvent(new LoadNewSceneEvent());
-        curScreenChangeButton = battleScreenChange;
 
         //battlePassBtn.onClick.AddListener(ClickBattlePassBtn);
         //packCardBtn.onClick.AddListener(ClickPackCardBtn);
@@ -449,10 +449,14 @@ public class HomeView : MonoBehaviour
             yield return null;
         }
     }
+
+    public static bool IsPlaying = false;
     public void PlayGame()
     {
         eventCommandShowBlockInput?.Raise();
         eventShowLoadingScreen?.Raise();
+        Debug.Log("Game playing");
+        IsPlaying = true;
         //SceneManager.LoadScene(GameConst.GAMEPLAY);
         StartCoroutine(LoadAsyncGamePlay());
     }
@@ -671,6 +675,7 @@ public class HomeView : MonoBehaviour
 
     private void FlyReduceEnergy()
     {
+        IsPlaying = true;
         DG.Tweening.Sequence sequence = DOTween.Sequence();
         sequence.Append(rectFlyEnergy.DOAnchorPosY(110, 1f));
         sequence.AppendInterval(0.5f);

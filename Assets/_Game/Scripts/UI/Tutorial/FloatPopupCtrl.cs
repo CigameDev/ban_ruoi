@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using EazyEngine.UI;
 using Sirenix.OdinInspector;
+using SpaceShip.Core;
 using TMPro;
 using UnityEngine;
 
@@ -34,7 +35,7 @@ namespace SpaceShip.UI
         
         public void ShowData(string content, Transform position, Vector2 offset)
         {
-            text.text = content;
+            text.text = string.Format(GameConst.I2_TUTORIAL,content).ToStringI2();
             _targetToPoint = position;
             _targetPos = WorldToCanvasPosition(position.position, mainPopup.parent.GetComponent<RectTransform>());
             mainPopup.anchoredPosition = _targetPos + offset;
