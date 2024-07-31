@@ -13,6 +13,11 @@ namespace SpaceShip.Core
 		[MinValue(0f)]
 		[MaxValue(1f)]
 		public float rate;
+
+		public void SetInfoCheck(object checkInfo)
+		{
+		}
+
 		public bool IsMeetCondition()
 		{
 			return Random.Range(0f, 1f) <= rate;

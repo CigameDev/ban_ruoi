@@ -55,6 +55,7 @@ namespace SpaceShip.UI
         private Transform _targetTalent;
         private TalentTreePanel _talentMap;
         public string contentFloatDialog;
+        public BaseItem pointItem;
 
         public override void Play(Tutorial tutorial)
         {
@@ -104,6 +105,9 @@ namespace SpaceShip.UI
             _talentMap.OnDrawDone -= ShowTut;
             TutorialManager.HideBlockInput();
             var lockedTalent = _talentMap.allTalentItems.LastOrDefault(x => x.talentStatus == TalentStatus.Unlocked);
+            var inv = GameDatabase.Instance.playerDataVariable.Value.Inventory;
+            inv.AddItem(GameDatabase.Instance.goldItem, lockedTalent.costGold);
+            inv.AddItem(pointItem, lockedTalent.costPoint);
             _targetTalent = lockedTalent.leafButton.transform;
             TutorialManager.MakeHighlightElement(_targetTalent.gameObject);
             if (!string.IsNullOrWhiteSpace(contentFloatDialog))
@@ -479,6 +483,34 @@ namespace SpaceShip.UI
     }
 
     [System.Serializable]
+    public class AddItemToInventory : BaseTutStep
+    {
+        public ItemAndQuantity[] itemAndQuantity;
+
+        public override void Play(Tutorial tutorial)
+        {
+            base.Play(tutorial);
+            foreach (var item in itemAndQuantity)
+            {
+                GameDatabase.Instance.playerDataVariable.Value.Inventory.AddItem(item.item, item.amount);
+            }
+            EndTut();
+        }
+
+        public override void Reset(Tutorial tutorial)
+        {
+            foreach (var item in itemAndQuantity)
+            {
+                GameDatabase.Instance.playerDataVariable.Value.Inventory.RemoveItem(item.item, item.amount);
+            }
+        }
+
+        public override void Stop()
+        {
+        }
+    }
+
+    [System.Serializable]
     public class ShowHandAtEquip : BaseTutStep
     {
         public GameObjectVariable inventoryPanelAddress;
@@ -767,7 +799,24 @@ namespace SpaceShip.UI
             }
         }
     }
+    [System.Serializable]
+    public class ConditionMemoryPlaying : BaseCondition
+    {
 
+        public override bool IsMeetCondition()
+        {
+            var memory = PlayerPrefs.GetString("tut_playing","none");
+            return memory == ((Tutorial)_infoCheck).tutId;
+        }
+
+        protected override void Active()
+        {
+        }
+
+        protected override void DeActive()
+        {
+        }
+    }
 
     [System.Serializable]
     public class ConditionAfterTutDone : BaseCondition
@@ -940,4 +989,5 @@ namespace SpaceShip.UI
     }*/
 
     #endregion
+
 }

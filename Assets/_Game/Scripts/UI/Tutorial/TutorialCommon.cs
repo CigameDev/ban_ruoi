@@ -768,4 +768,37 @@ namespace SpaceShip.UI
     }
 
     #endregion
+    
+    [System.Serializable]
+    public class MemoryTutPlay : BaseTutStep
+    {
+        public bool memory;
+        public override void Play(Tutorial tutorial)
+        {
+            base.Play(tutorial);
+            if (memory)
+            {
+                PlayerPrefs.SetString("tut_playing", tutorial.tutId);
+            }
+            else
+            {
+                PlayerPrefs.SetString("tut_playing", "none");
+            }
+            PlayerPrefs.Save();
+            EndTut();
+            // Timing.CallDelayed(timeWait, Segment.RealtimeUpdate, () =>
+            // {
+            //     TutorialManager.HideBlockInput();
+            //     EndTut();
+            // });
+        }
+
+        public override void Reset(Tutorial tutorial)
+        {
+        }
+
+        public override void Stop()
+        {
+        }
+    }
 }
