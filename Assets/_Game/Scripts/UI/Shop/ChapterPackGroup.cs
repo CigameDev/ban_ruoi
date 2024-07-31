@@ -27,14 +27,22 @@ namespace SpaceShip.UI
             playerDataVariable = GameDatabase.instance.playerDataVariable;
             mapUnlocked = playerDataVariable.Value.dataMap.mapUnlocked;
         }
+
+        protected void OnEnable()
+        {
+            if (scrollSnap.NumberOfPanels == 0)
+            {
+                this.gameObject.SetActive(false);
+            }
+        }
         protected override void Start()
         {
             base.Start();
             scrollSnap.OnPanelCentered.AddListener(OnPanelCentered);
-            if(scrollSnap.NumberOfPanels == 0)
-            {
-                this.gameObject.SetActive(false);
-            }    
+            //if(scrollSnap.NumberOfPanels == 0)
+            //{
+            //    this.gameObject.SetActive(false);
+            //}    
         }
         private void OnPanelCentered(int arg0, int arg1)
         {
