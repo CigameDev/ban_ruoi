@@ -142,11 +142,11 @@ public class LosePanel : UIElement
     }
 
 
-    public List<int> GetFragmentRewardLose()
+    public List<float> GetFragmentRewardLose()
     {
         int indexMap = GameManager.Instance.mapPlay - 1;
         int countMat = equipmentMaterials.Length;
-        List<int> result = Enumerable.Repeat(0, countMat).ToList();
+        List<float> result = Enumerable.Repeat(0f, countMat).ToList();
         for (int i = 0; i < Manager.Instance.saveData.waveId; i++)
         {
             int r = UnityEngine.Random.Range(0, countMat);
@@ -217,15 +217,16 @@ public class LosePanel : UIElement
             reward.Add(goldReward);
         }
 
-        List<int> mats = GetFragmentRewardLose();
+        List<float> mats = GetFragmentRewardLose();
         for (int i = 0; i < equipmentMaterials.Length; i++)
         {
-            if (mats[i] > 0)
+            var amount = Mathf.RoundToInt(mats[i]);
+            if (amount > 0)
             {
                 ItemInventoryReward fragmentReward = new ItemInventoryReward()
                 {
                     item = equipmentMaterials[i],
-                    amount = mats[i],
+                    amount = amount,
                 };
                 reward.Add(fragmentReward);
             }

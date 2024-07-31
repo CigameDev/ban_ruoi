@@ -1275,12 +1275,12 @@ public partial class Bgdb_RewardWinLose : BGEntity
 		get => _Bgdb_GoldMax[Index];
 		set => _Bgdb_GoldMax[Index] = value;
 	}
-	public System.Int32 Bgdb_FragmentMin
+	public System.Single Bgdb_FragmentMin
 	{
 		get => _Bgdb_FragmentMin[Index];
 		set => _Bgdb_FragmentMin[Index] = value;
 	}
-	public System.Int32 Bgdb_FragmentMax
+	public System.Single Bgdb_FragmentMax
 	{
 		get => _Bgdb_FragmentMax[Index];
 		set => _Bgdb_FragmentMax[Index] = value;
@@ -1293,10 +1293,10 @@ public partial class Bgdb_RewardWinLose : BGEntity
 	public static BansheeGz.BGDatabase.BGFieldInt _Bgdb_GoldMin => _ufle12jhs77_Bgdb_GoldMin ?? (_ufle12jhs77_Bgdb_GoldMin = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldInt>(MetaDefault, new BGId(5583810478281377844UL, 3016608804727652254UL), () => _ufle12jhs77_Bgdb_GoldMin = null));
 	private static BansheeGz.BGDatabase.BGFieldInt _ufle12jhs77_Bgdb_GoldMax;
 	public static BansheeGz.BGDatabase.BGFieldInt _Bgdb_GoldMax => _ufle12jhs77_Bgdb_GoldMax ?? (_ufle12jhs77_Bgdb_GoldMax = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldInt>(MetaDefault, new BGId(5666827311962737054UL, 14580380487023575718UL), () => _ufle12jhs77_Bgdb_GoldMax = null));
-	private static BansheeGz.BGDatabase.BGFieldInt _ufle12jhs77_Bgdb_FragmentMin;
-	public static BansheeGz.BGDatabase.BGFieldInt _Bgdb_FragmentMin => _ufle12jhs77_Bgdb_FragmentMin ?? (_ufle12jhs77_Bgdb_FragmentMin = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldInt>(MetaDefault, new BGId(5442129211110793370UL, 11233668013414277033UL), () => _ufle12jhs77_Bgdb_FragmentMin = null));
-	private static BansheeGz.BGDatabase.BGFieldInt _ufle12jhs77_Bgdb_FragmentMax;
-	public static BansheeGz.BGDatabase.BGFieldInt _Bgdb_FragmentMax => _ufle12jhs77_Bgdb_FragmentMax ?? (_ufle12jhs77_Bgdb_FragmentMax = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldInt>(MetaDefault, new BGId(5556113580926784293UL, 5357647668417280695UL), () => _ufle12jhs77_Bgdb_FragmentMax = null));
+	private static BansheeGz.BGDatabase.BGFieldFloat _ufle12jhs77_Bgdb_FragmentMin;
+	public static BansheeGz.BGDatabase.BGFieldFloat _Bgdb_FragmentMin => _ufle12jhs77_Bgdb_FragmentMin ?? (_ufle12jhs77_Bgdb_FragmentMin = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldFloat>(MetaDefault, new BGId(5442129211110793370UL, 11233668013414277033UL), () => _ufle12jhs77_Bgdb_FragmentMin = null));
+	private static BansheeGz.BGDatabase.BGFieldFloat _ufle12jhs77_Bgdb_FragmentMax;
+	public static BansheeGz.BGDatabase.BGFieldFloat _Bgdb_FragmentMax => _ufle12jhs77_Bgdb_FragmentMax ?? (_ufle12jhs77_Bgdb_FragmentMax = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldFloat>(MetaDefault, new BGId(5556113580926784293UL, 5357647668417280695UL), () => _ufle12jhs77_Bgdb_FragmentMax = null));
 	private static readonly Bgdb_AbilityUpgrade.Factory _factory0_PFS = new Bgdb_AbilityUpgrade.Factory();
 	private static readonly Bgdb_DB_WaveExp.Factory _factory1_PFS = new Bgdb_DB_WaveExp.Factory();
 	private static readonly Bgdb_LuckyWheelReward.Factory _factory2_PFS = new Bgdb_LuckyWheelReward.Factory();
