@@ -11,6 +11,7 @@ namespace SpaceShip.UI
 	{
         [SerializeField]protected TextMeshProUGUI packName;
         [SerializeField] protected TextMeshProUGUI amountReward;
+        [SerializeField] protected TextMeshProUGUI bonusAmount;
         [SerializeField] protected RewardClaimer rewardClaimer_1;
         [SerializeField] protected List<RewardSlotUI> rewardSlotUIs;
         public IRequirement requirement;
@@ -36,6 +37,10 @@ namespace SpaceShip.UI
             if (reward is ItemInventoryReward _reward)
             {
                 amountReward.text = _reward.GetText();
+                if(bonusAmount != null)
+                {
+                    bonusAmount.text = $"+{_reward.amount}";
+                }
             }
             else if (reward is ListReward listReward && rewardSlotUIs != null)
             {
