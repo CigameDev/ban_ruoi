@@ -24,7 +24,7 @@ namespace SpaceShip.UI
 
         public void OnMMEvent(DoUnlockFeature eventType)
         {
-            // Debug.Log($"Listen unlock {idFeature}");
+            Debug.Log($"Listen unlock {idFeature} {eventType.idFeature}");
             if (eventType.idFeature == idFeature)
             {
                 ProcessUnlock();
@@ -113,6 +113,7 @@ namespace SpaceShip.UI
         public bool usePanelUnlock;
         public Sprite featureIcon;
         public string featureName;
+        public Transform targetFly;
     }
 
     [System.Serializable]
