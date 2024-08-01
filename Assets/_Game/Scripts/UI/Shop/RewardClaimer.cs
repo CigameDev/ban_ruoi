@@ -102,24 +102,34 @@ namespace SpaceShip.UI
             }
             PopupInfoRewards popupInfo = new PopupInfoRewards
             {
-
-                //rewards = new List<IReward> { reward },
                 rewards = rewards,
                 canMulti = true,
                 saveType = RewardClaimTiming.Immediate
             };
             GameDatabase.Instance.popupInfoRewardsGameEvent.Raise(popupInfo);
 
-            if(packItem != null && packItem is PackItem_ChapterPack packItem_ChapterPack)
+            if(packItem != null)
             {
-                ChapterPackGroup chapterPackGroup = this.gameObject.GetComponentInParent<ChapterPackGroup>();
-                if(chapterPackGroup != null)
+                Debug.Log(packItem.packType + "Typeeeeeeeeeeeee");
+                if(packItem is PackItem_ChapterPack packItem_ChapterPack)
                 {
-                    chapterPackGroup.RemoveCurrentPackItem();
-                    string packId = packItem.GetPackId();
-                    GameDatabase.Instance.playerDataVariable.Value.ChapterPackDataSave.IDsPurchased.Add(packId);
+                    ChapterPackGroup chapterPackGroup = this.gameObject.GetComponentInParent<ChapterPackGroup>();
+                    if (chapterPackGroup != null)
+                    {
+                        chapterPackGroup.RemoveCurrentPackItem();
+                        string packId = packItem.GetPackId();
+                        GameDatabase.Instance.playerDataVariable.Value.ChapterPackDataSave.IDsPurchased.Add(packId);
+                        GameDatabase.Instance.playerDataVariable.Raise();
+                    }
+                }    
+                else if(packItem.packType == PackType.GemStore)
+                {
+                    Debug.Log("11111111111111111");
+                    GameDatabase.Instance.playerDataVariable.Value.GemShopDataSave.AddId(packItem.GetPackId());
                     GameDatabase.Instance.playerDataVariable.Raise();
+
                 }
+
             }    
 
         }

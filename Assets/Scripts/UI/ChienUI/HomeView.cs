@@ -209,11 +209,7 @@ public class HomeView : MonoBehaviour
         if(isShow)
         {
             starterPackBtn.gameObject.SetActive(true);
-            if (playerDataVariable.Value.StarterPackDataSave.autoShow)
-            {
-                Invoke(nameof(ClickStarterPack),1f);
-                //ClickStarterPack();
-            }    
+            Invoke(nameof(ClickStarterPack), 1f);
         }   
         else
         {

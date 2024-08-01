@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using EazyEngine.UI;
 using ScriptableObjectArchitecture;
 using SpaceShip.Core;
+using Unity.VisualScripting;
 using UnityEngine;
 
 namespace SpaceShip.UI
@@ -29,6 +30,7 @@ namespace SpaceShip.UI
 			{
 				r.Claim();
 			}
+			GameDatabase.instance.playerDataVariable.Raise();
 		}
 		private List<IReward> _rewards;
 		private void OnCommandShowRewards(PopupInfoRewards obj)
@@ -43,6 +45,7 @@ namespace SpaceShip.UI
 
 			DataSource = rewardDatas;
 			content.show();
+			ClaimRewards();
 		}
 		
 		public List<IReward> ExtractRewards(List<IReward> rewardList, List<IReward> rewards)

@@ -117,6 +117,13 @@ namespace SpaceShip.Data
 
     }
     [System.Serializable]
+    public class ChapterPackDataSave
+    {
+        public List<string> IDsPurchased = new();
+
+    }
+
+    [System.Serializable]
     public class StarterPackDataSave
     {
         public DateTime timeActive = DateTime.MinValue;
@@ -165,6 +172,25 @@ namespace SpaceShip.Data
             isActive = true;
             timeActive = WorldTimeAPI.Now;
 
+        }    
+    }
+
+    [System.Serializable]
+    public class GemShopDataSave
+    {
+        public List<string> IDsPurchased = new();
+
+        public bool CheckPurchasedById(string id)
+        {
+            //co trong list thi da duoc mua
+            return IDsPurchased.Contains(id);
+        }    
+
+        public void AddId(string id)
+        {
+            if (IDsPurchased.Contains(id)) return;
+            IDsPurchased.Add(id);
+            Debug.Log("22222222222222222");
         }    
     }
 

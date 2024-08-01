@@ -41,11 +41,17 @@ namespace SpaceShip.UI
             
         }
 
+
+        private void OnEnable()
+        {
+            totalSeconds = GameDatabase.Instance.playerDataVariable.Value.StarterPackDataSave.GetSecondsRemain();
+            RemainTime = I2.Loc.LocalizationManager.GetTranslation(GameConst.TIME_REMAIN);
+            isCooldown = totalSeconds > 0f;
+        }
         private void Start()
         {
             GameDatabase.Instance.playerDataVariable.Value.StarterPackDataSave.autoShow = false;
             GameDatabase.Instance.playerDataVariable.Raise();
-            totalSeconds = GameDatabase.Instance.playerDataVariable.Value.StarterPackDataSave.GetSecondsRemain();
 
             SetUpReward_Requirement();
             SetText();
@@ -53,8 +59,7 @@ namespace SpaceShip.UI
             claimButton.onClick.AddListener(OnclickClaim);
             closeButton.onClick.AddListener(OnclickCloseBtn);
 
-            RemainTime = I2.Loc.LocalizationManager.GetTranslation(GameConst.TIME_REMAIN);
-            isCooldown = totalSeconds > 0f;
+           
         }
 
 
