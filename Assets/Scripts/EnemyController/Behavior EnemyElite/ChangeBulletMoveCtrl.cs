@@ -8,6 +8,8 @@ public class ChangeBulletMoveCtrl : MonoBehaviour
 {
     public string eventName;
     [SerializeReference] public IBulletMoveCtrl newBulletMoveCtrl;
+    public StatSOListKeyValue options;
+    public string bulletSpeedOptionKey;
     private UbhBullet ubhBullet;
     public UbhBullet Bullet
     {
@@ -40,7 +42,14 @@ public class ChangeBulletMoveCtrl : MonoBehaviour
 
     private void ChangeBulletMoveEvent(string name)
     {
-        if(eventName == name && Bullet.bulletMoveCtrl is BulletMovePhase)
+        if(newBulletMoveCtrl is BulletMoveToTargetMotion)
+        {
+            BulletMoveToTargetMotion bulletMoveCtrl = (BulletMoveToTargetMotion)newBulletMoveCtrl;
+            bulletMoveCtrl.speed = options.GetFloatValue(bulletSpeedOptionKey);
+            newBulletMoveCtrl = bulletMoveCtrl;
+        }
+        
+        if (eventName == name && Bullet.bulletMoveCtrl is BulletMovePhase)
         {
             var moveCtrl = (BulletMovePhase)Bullet.bulletMoveCtrl;
             moveCtrl.AddBulletMoveCtrl(newBulletMoveCtrl.Clone());
