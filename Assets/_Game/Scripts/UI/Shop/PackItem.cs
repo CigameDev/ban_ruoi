@@ -13,6 +13,7 @@ namespace SpaceShip.UI
         [SerializeField] protected TextMeshProUGUI amountReward;
         [SerializeField] protected TextMeshProUGUI bonusAmount;
         [SerializeField] protected GameObject bonusImage;
+        [SerializeField] protected GameObject noti;
         [SerializeField] protected RewardClaimer rewardClaimer_1;
         [SerializeField] protected List<RewardSlotUI> rewardSlotUIs;
         public PackType packType = PackType.None;
@@ -77,11 +78,18 @@ namespace SpaceShip.UI
                 {
                     if (bonusImage != null &&bonusAmount != null && reward is ItemInventoryReward itemReward)
                     {
-                        bonusImage.SetActive(true);
+                        ShowBonusGemPack(true);
                         bonusAmount.text = $"+{itemReward.amount}";
                     }
                 }    
             }    
+            else if(packType == PackType.GoldStore)
+            {
+                if(requirement is RequirementOptions requirementOptions && requirementOptions.GetActiveRequirement() is FreeRequirement)
+                {
+                    ShowNotiGoldPack(true);
+                }    
+            }
         }    
 
         protected virtual void SetRewardClaimer()
@@ -108,6 +116,22 @@ namespace SpaceShip.UI
                 result = pack.idPack;
             }    
             return result;
+        }    
+
+        public void ShowBonusGemPack(bool isShow)
+        {
+            if(bonusImage!= null)
+            {
+                bonusImage.SetActive(isShow);
+            }
+        }    
+
+        public void ShowNotiGoldPack(bool isShow)
+        {
+            if(noti != null)
+            {
+                noti.SetActive(isShow);
+            }    
         }    
     }
 

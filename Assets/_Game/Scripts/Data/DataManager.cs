@@ -190,7 +190,6 @@ namespace SpaceShip.Data
         {
             if (IDsPurchased.Contains(id)) return;
             IDsPurchased.Add(id);
-            Debug.Log("22222222222222222");
         }    
     }
 
