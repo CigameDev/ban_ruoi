@@ -41,6 +41,7 @@ MonoBehaviour:
         targetAddress:
         - {fileID: 11400000, guid: 68a4b965ce4985a4bae141baba17a017, type: 2}
         targetCollection: {fileID: 0}
+        tweenPlayer: {fileID: 0}
     - rid: 3437993206039708445
       type: {class: ResetAllHighlightElement, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data: 
@@ -101,7 +102,8 @@ MonoBehaviour:
           rid: 3437993226336207527
         featureId: {fileID: 11400000, guid: 6b4b3f8fbd2cfb54b832c29f55030754, type: 2}
         featureIcon: {fileID: 21300000, guid: 1aa931718e7ffb949b994e598380ef6d, type: 3}
-        featureName: Shop
+        featureName: tut_shop_feature_name
+        notUsePanel: 0
     - rid: 3437993226336207527
       type: {class: CheckFeatureState, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data:
@@ -144,14 +146,14 @@ MonoBehaviour:
       type: {class: ShowHandAtBigChestPack, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data:
         disable: 0
-        hasAction: 0
+        hasAction: 1
         actions: []
         conditionStep:
           rid: -2
         shopAddress: {fileID: 11400000, guid: 89ce3bd9436b34d4a927edf3d90f8735, type: 2}
         packAddress: {fileID: 11400000, guid: 3f211b3fcf1d4274d87f21ce15698d27, type: 2}
         packBuyBtnAddress: {fileID: 11400000, guid: da3a4174f854fed4a87276e17d32101e, type: 2}
-        delay: 1
+        delay: 0
         itemRequired: {fileID: 11400000, guid: 92153709de02d8f46aefb5514088184c, type: 2}
         timePreventBlock: -1
         slotTypeAllow:
@@ -160,7 +162,7 @@ MonoBehaviour:
         - {fileID: 11400000, guid: 531c874084ee1fe4dbcfa295bc933022, type: 2}
         rarityAllow:
         - {fileID: 11400000, guid: 193fe5c561ea30c479de09d0da9811eb, type: 2}
-        messageFloatPopup: Open to get Equipment
+        messageFloatPopup: tut_shop_dialog_box
     - rid: 7184520719020589589
       type: {class: WaitStep, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data:
@@ -187,7 +189,7 @@ MonoBehaviour:
         actions: []
         conditionStep:
           rid: -2
-        content: Tap To Open Shop
+        content: tut_shop_dialog_menu
         target: {fileID: 11400000, guid: 68a4b965ce4985a4bae141baba17a017, type: 2}
         hasOffset: 1
         offset: {x: 150, y: 200}

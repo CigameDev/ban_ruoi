@@ -9,7 +9,9 @@ using Sirenix.OdinInspector;
 using SpaceShip.Core;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityExtensions.Tween;
 using LogicUtils = LoogLib.Utils.LogicUtils;
+using Object = UnityEngine.Object;
 
 namespace SpaceShip.UI
 {
@@ -548,22 +550,52 @@ namespace SpaceShip.UI
     }
 
     [System.Serializable]
+    public class ShowBlackCurtain : ITuTAction
+    {
+        public void Action(ITutorialStep tutorialStep)
+        {
+            TutorialManager.Instance.ShowBlackCurtain();
+            ((TutActions)tutorialStep)?.OnNextAction();   
+        }
+
+        public void StopAction(TutActions tutActions)
+        {
+            TutorialManager.Instance.HideBlackCurtain();
+        }
+    }
+    
+    [System.Serializable]
+    public class HideBlackCurtain : ITuTAction
+    {
+        public void Action(ITutorialStep tutorialStep)
+        {
+            TutorialManager.Instance.HideBlackCurtain();
+            ((TutActions)tutorialStep)?.OnNextAction();   
+        }
+
+        public void StopAction(TutActions tutActions)
+        {
+        }
+    }
+
+    [System.Serializable]
     public class MakeHighlightElements : ITuTAction
     {
         public GameObjectVariable[] targetAddress;
         public GameObjectCollection targetCollection;
-
+        public TweenPlayer tweenPlayer;
 
         public void Action(ITutorialStep tutorialStep)
         {
             if (targetAddress != null)
             {
                 var targets = targetAddress.Select(x => x.Value).ToArray();
-                TutorialManager.Instance.MakeHighlightElements(targets);
+                TutorialManager.Instance.MakeHighlightElements(targets,tweenPlayer);
             }
             if (targetCollection!=null && targetCollection.Count > 0)
             {
-                TutorialManager.Instance.MakeHighlightElements(targetCollection.ToArray());
+                var targets = targetCollection.ToArray();
+                TutorialManager.Instance.MakeHighlightElements(targets,tweenPlayer);
             }
             ((TutActions)tutorialStep)?.OnNextAction();
         }
@@ -571,6 +603,7 @@ namespace SpaceShip.UI
         public void StopAction(TutActions tutActions)
         {
         }
+        
     }
 
 
@@ -614,11 +647,12 @@ namespace SpaceShip.UI
     public class GirlDialogueShow : BaseTutStep
     {
         public string[] content;
-
+        public string sequenceContent;
         public override void Play(Tutorial tutorial)
         {
             base.Play(tutorial);
-            TutorialManager.dialogueCtrl.ShowData(content, OnCompleted);
+            var i2 = string.Format(GameConst.I2_TUTORIAL, sequenceContent).ToStringI2();
+            TutorialManager.dialogueCtrl.ShowData(i2.Split("|").ToArray(), OnCompleted);
         }
 
         private void OnCompleted()
@@ -696,17 +730,26 @@ namespace SpaceShip.UI
         public StringVariable featureId;
         public Sprite featureIcon;
         public string featureName;
+        public bool notUsePanel;
         public override void Play(Tutorial tutorial)
         {
-            MMEventManager.AddListener(this);
             base.Play(tutorial);
+            if (!notUsePanel)
+            {
+                MMEventManager.AddListener(this);
+            }
+
             MMEventManager.TriggerEvent(new DoUnlockFeature()
             {
                 idFeature = featureId,
                 featureIcon = featureIcon,
-                featureName = this.featureName,
-                usePanelUnlock = true
+                featureName = string.IsNullOrWhiteSpace(featureName)? featureName : string.Format(GameConst.I2_TUTORIAL,this.featureName).ToStringI2(),
+                usePanelUnlock = !notUsePanel
             });
+            if (notUsePanel)
+            {
+                EndTut();
+            }
         }
 
         public override void Reset(Tutorial tutorial)
@@ -801,4 +844,5 @@ namespace SpaceShip.UI
         {
         }
     }
+    
 }

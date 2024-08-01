@@ -24,7 +24,7 @@ namespace SpaceShip.UI
 
         public void OnMMEvent(DoUnlockFeature eventType)
         {
-            // Debug.Log($"Listen unlock {idFeature}");
+            Debug.Log($"Listen unlock {idFeature} {eventType.idFeature}");
             if (eventType.idFeature == idFeature)
             {
                 ProcessUnlock();

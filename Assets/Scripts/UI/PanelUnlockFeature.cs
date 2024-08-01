@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using EazyEngine.UI;
 using Game02ToolEditor;
+using I2.Loc;
 using MoreMountains.Tools;
 using Sirenix.OdinInspector;
 using SpaceShip.UI;
@@ -24,7 +25,9 @@ public class PanelUnlockFeature : MonoBehaviour, MMEventListener<DoUnlockFeature
 
     private void Awake()
     {
+        nameLabel.GetComponent<Localize>().OnLocalize(true);
         _templateDisplay = nameLabel.text;
+        nameLabel.GetComponent<Localize>().enabled = false;
     }
 
     private void OnEnable()

@@ -223,6 +223,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
         txtClock.text = TimeSpan.FromSeconds(waveTime).ToString("mm\\:ss\\.fff");
     }
 
+    [Button]
     private void WinMap()
     {
         SoundManager.FastPlaySound(AudioConstant.WIN_SFX);
@@ -284,7 +285,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
             TweenRemain(false);
         }
     }
-
+    
     private void OnWaveEnd(IMessage mes)
     {
         countTime = false;
