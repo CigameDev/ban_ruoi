@@ -113,6 +113,7 @@ namespace SpaceShip.UI
         public bool usePanelUnlock;
         public Sprite featureIcon;
         public string featureName;
+        public Transform targetFly;
     }
 
     [System.Serializable]
