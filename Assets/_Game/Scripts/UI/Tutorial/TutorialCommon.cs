@@ -731,6 +731,7 @@ namespace SpaceShip.UI
         public Sprite featureIcon;
         public string featureName;
         public bool notUsePanel;
+        public GameObjectVariable targetAnim;
         public override void Play(Tutorial tutorial)
         {
             base.Play(tutorial);
@@ -744,7 +745,8 @@ namespace SpaceShip.UI
                 idFeature = featureId,
                 featureIcon = featureIcon,
                 featureName = string.IsNullOrWhiteSpace(featureName)? featureName : string.Format(GameConst.I2_TUTORIAL,this.featureName).ToStringI2(),
-                usePanelUnlock = !notUsePanel
+                usePanelUnlock = !notUsePanel,
+                targetFly = LogicUtils.IsScriptAddressNull(targetAnim) ? null : targetAnim.Value.transform
             });
             if (notUsePanel)
             {
