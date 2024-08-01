@@ -37,6 +37,7 @@ namespace ScriptableObjectArchitecture
 
         public IdleRewardDataSave SaveData => saveData;
         private List<IRewardCanModify> _rewardsList;
+        public List<IRewardCanModify> RewardsList => _rewardsList;
         private DateTime timeHasReward = DateTime.MaxValue;
         public DateTime TimeHasReward => timeHasReward;
 
@@ -192,6 +193,7 @@ namespace ScriptableObjectArchitecture
                 Debug.Log($"Idle Reward Current {r.GetName()} : {r.GetText()} OddProduct :{oddTime}");
             }
 
+            saveData.lastDateTimeClaim = TimeNow;
             LoadData(); //recalculate time to has reward
         }
 

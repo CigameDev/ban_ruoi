@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Globalization;
 using SpaceShip.Core;
 using UnityEngine;
 
@@ -57,6 +58,7 @@ namespace SpaceShip.UI
             var roundAmount = Mathf.FloorToInt((float)newAmount);
             oddProduct = (float)(newAmount - roundAmount);
             oddTime = (float)((newAmount - roundAmount) / rateOnSecond);
+            Debug.Log($"Calculate Amount {roundAmount}");
             return roundAmount;
         }
 
@@ -84,11 +86,17 @@ namespace SpaceShip.UI
         {
             return oddProduct;
         }
+
+        public string GetSpeed()
+        {
+            return $"{Math.Round((rateOnSecond/(60f*60f)),2).ToString(CultureInfo.CurrentCulture)}/h";
+        }
     }
 
     [System.Serializable]
     public class IdleRewardDataSave
     {
+        public DateTime lastDateTimeClaim =  DateTime.MinValue;
         public List<IdleRewardClaimInfo> claimInfo = new();
     }
 

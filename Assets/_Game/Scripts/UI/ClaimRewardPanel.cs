@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using EazyEngine.UI;
 using ScriptableObjectArchitecture;
 using SpaceShip.Core;
+using UnityEditor;
 using UnityEngine;
 
 namespace SpaceShip.UI
@@ -29,12 +30,13 @@ namespace SpaceShip.UI
 			{
 				r.Claim();
 			}
+			GameDatabase.Instance.playerDataVariable.Raise();
 		}
 		private List<IReward> _rewards;
 		private void OnCommandShowRewards(PopupInfoRewards obj)
 		{
 			_rewards = new List<IReward>();
-			ExtractRewards(_rewards, obj.rewards);
+			LogicUtils.ExtractRewards(_rewards, obj.rewards);
 			List<RewardData> rewardDatas = new List<RewardData>();
 			foreach (var r in _rewards)
 			{
@@ -43,51 +45,13 @@ namespace SpaceShip.UI
 
 			DataSource = rewardDatas;
 			content.show();
+			if (obj.saveType == RewardClaimTiming.Immediate)
+			{
+				ClaimRewards();
+			}
 		}
 		
-		public List<IReward> ExtractRewards(List<IReward> rewardList, List<IReward> rewards)
-		{
-			foreach (var reward in rewards)
-			{
-				var rewardClone = reward.Clone();
-				switch (rewardClone)
-				{
-					case MultiReward multi:
-						var extract = multi.ExtractRewards();
-						foreach (var extractInfo in extract)
-						{
-							ExtractRewards(rewardList, extractInfo);
-						}
-
-						break;
-					default:
-						rewardList.Add(rewardClone);
-						break;
-				}
-			}
-
-			return rewardList;
-		}
 		
-		public List<IReward> ExtractRewards(List<IReward> rewardList, IReward reward)
-		{
-			switch (reward)
-			{
-				case MultiReward multi:
-					var extract = multi.ExtractRewards();
-					foreach (var extractInfo in extract)
-					{
-						ExtractRewards(rewardList, extractInfo);
-					}
-
-					break;
-				default:
-					rewardList.Add(reward);
-					break;
-			}
-
-			return rewardList;
-		}
 	}
 	
 	[System.Serializable]
