@@ -40,4 +40,11 @@ public class Line : MonoBehaviour
         tfNormal = tf;
         isUpdate = true;
     }    
+
+    public void SetBossTransform()
+    {
+        if (GenEnemy.Instance == null) return;
+        tfNormal = GenEnemy.Instance.GetBossTransform();
+        isUpdate = true;
+    }
 }

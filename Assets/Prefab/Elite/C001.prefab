@@ -433,17 +433,6 @@ MonoBehaviour:
   characterStats: {fileID: 1087634904450388499}
   healthManager: {fileID: 4166288317493726953}
   isDying: 0
-  enemyData:
-    id: 0
-    name: 
-    prefab: {fileID: 0}
-    avatar: {fileID: 0}
-    isBoss: 0
-    hp: 0
-    damage: 0
-    stats: {fileID: 0}
-    enemyType: 0
-    enemyRank: 0
   fbOnDead: {fileID: 0}
   StartCharge:
     m_PersistentCalls:
@@ -628,6 +617,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   statSettings: {fileID: 11400000, guid: addcf28cfcbfac944a9ae72157f37de8, type: 2}
+  statModifiers: []
   raiseEndLife: 0
   id: 
   alignment:
@@ -689,6 +679,7 @@ MonoBehaviour:
     alignment:
       unityObjectReference: {fileID: 0}
     currentHealth: 0
+    listHPThreshold: []
 --- !u!114 &-4983763092678614468
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -872,6 +863,7 @@ MonoBehaviour:
   OnStartShotSession:
     m_PersistentCalls:
       m_Calls: []
+  expectCooldown: 0
   _AxisMove: 0
   _StartOnAwake: 0
   _StartOnAwakeDelay: 0
@@ -882,7 +874,6 @@ MonoBehaviour:
     _AfterDelay: 1.5
     isEnable: 1
     contributeTimeShot: 0
-    contributeTimeTotal: 0
   weight: 0
   phase: 0
   atkParternId: 0
@@ -1066,6 +1057,7 @@ MonoBehaviour:
   _repeat: 0
   _BulletNum: 1
   _BulletSpeed: 10
+  bulletSpeedDependStat: 1
   _AccelerationSpeed: 0
   _AccelerationTurn: 0
   _UsePauseAndResume: 0
@@ -1594,7 +1586,7 @@ PrefabInstance:
     - target: {fileID: 8954434769496907335, guid: ad25011952fc45148ba2acc64dd0b0e8, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: -1068422800418579499, guid: 80e65f50119b2614e8905b20affc07be, type: 3}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ad25011952fc45148ba2acc64dd0b0e8, type: 3}
 --- !u!114 &519438533351274306 stripped

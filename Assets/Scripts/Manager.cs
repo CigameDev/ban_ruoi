@@ -275,9 +275,11 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
                 break;
             case GameState.GameWin:
                 //Not TakeDamage
+                DataPlayer.alldata.lastBattleResult = 1;
                 break;
             case GameState.GameLose:
                 //Enemy Not TakeDamage
+                DataPlayer.alldata.lastBattleResult = -1;
                 break;
 
         }

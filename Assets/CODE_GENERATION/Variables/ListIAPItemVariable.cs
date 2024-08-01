@@ -2,6 +2,10 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 using ZUnityIAP;
+using Sirenix.OdinInspector;
+using ScriptableObjectArchitecture;
+
+
 
 namespace ScriptableObjectArchitecture
 {

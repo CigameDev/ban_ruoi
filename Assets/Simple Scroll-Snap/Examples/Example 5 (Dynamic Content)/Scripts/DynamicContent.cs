@@ -53,6 +53,7 @@ namespace DanielLochner.Assets.SimpleScrollSnap
         {
             if (scrollSnap.NumberOfPanels > 0)
             {
+                Debug.Log(scrollSnap.NumberOfPanels +"Number Scroll Snap");
                 // Pagination
                 DestroyImmediate(scrollSnap.Pagination.transform.GetChild(scrollSnap.NumberOfPanels - 1).gameObject);
                 scrollSnap.Pagination.transform.position += new Vector3(toggleWidth / 2f, 0, 0);

@@ -25,6 +25,7 @@ namespace SpaceShip.SO_Data
             {
                 indexMap = rewardPerMaps.Count - 1;
             }
+
             int randomGold = Random.Range(rewardPerMaps[indexMap].goldMin, rewardPerMaps[indexMap].goldMax + 1);
             int result;
             if (isWin)
@@ -35,25 +36,20 @@ namespace SpaceShip.SO_Data
             {
                 result = (int)Mathf.Round(randomGold * goldLose);
             }
+
             return result;
         }
 
-        public int RandomFragmentPerWave(int indexMap, bool isWin)
+        public float RandomFragmentPerWave(int indexMap, bool isWin)
         {
             if (indexMap >= rewardPerMaps.Count)
             {
                 indexMap = rewardPerMaps.Count - 1;
             }
-            int randomFragment = Random.Range(rewardPerMaps[indexMap].fragmentMin, rewardPerMaps[indexMap].fragmentMax + 1);
-            int result;
-            if (isWin)
-            {
-                result = (int)Mathf.Round(randomFragment * fragmentWin);
-            }
-            else
-            {
-                result = (int)Mathf.Round(randomFragment * fragmentLose);
-            }
+
+            float randomFragment =
+                Random.Range(rewardPerMaps[indexMap].fragmentMin, rewardPerMaps[indexMap].fragmentMax + 1);
+            float result = randomFragment * (isWin ? fragmentWin : fragmentLose);
             return result;
         }
 
@@ -64,6 +60,7 @@ namespace SpaceShip.SO_Data
                 indexMap = rewardPerMaps.Count - 1;
                 Debug.Log("dung tam ,dang bi thieu du lieu");
             }
+
             int result;
             if (isWin)
             {
@@ -73,6 +70,7 @@ namespace SpaceShip.SO_Data
             {
                 result = (int)Mathf.Round(rewardPerMaps[indexMap].exp * expLose);
             }
+
             return result;
         }
 
@@ -94,8 +92,9 @@ namespace SpaceShip.SO_Data
                 rewardPerMaps.Add(rewardPerWave);
             }
 
-            var weightRewardConfig = Bgdb_WeightRewardConfig.FindEntities(entity => !string.IsNullOrEmpty(entity.Bgdb_name));
-            if(weightRewardConfig != null && weightRewardConfig.Count >= 0)
+            var weightRewardConfig =
+                Bgdb_WeightRewardConfig.FindEntities(entity => !string.IsNullOrEmpty(entity.Bgdb_name));
+            if (weightRewardConfig != null && weightRewardConfig.Count >= 0)
             {
                 Bgdb_WeightRewardConfig weight = weightRewardConfig[0];
                 expWin = weight.Bgdb_ExpWin;
@@ -109,10 +108,8 @@ namespace SpaceShip.SO_Data
             EditorUtility.SetDirty(this);
             AssetDatabase.Refresh();
             AssetDatabase.SaveAssets();
-
         }
 #endif
-
     }
 
     [System.Serializable]
@@ -121,8 +118,7 @@ namespace SpaceShip.SO_Data
         public int exp;
         public int goldMin;
         public int goldMax;
-        public int fragmentMin;
-        public int fragmentMax;
+        public float fragmentMin;
+        public float fragmentMax;
     }
-
 }

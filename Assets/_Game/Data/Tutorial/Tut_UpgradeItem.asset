@@ -1,0 +1,257 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3af9c9a2dab149040890586b693dfd0b, type: 3}
+  m_Name: Tut_UpgradeItem
+  m_EditorClassIdentifier: 
+  order: 5
+  conditionActive:
+    rid: 7184520832667877716
+  tutId: upgrade
+  playerDataVariable: {fileID: 11400000, guid: a982298f18ce90142be6b1f3fcd8aafc, type: 2}
+  _tutorialSteps:
+  - rid: 7184520785699013283
+  - rid: 7184520832667877719
+  - rid: 7184520785699013277
+  - rid: 3437993223764312336
+  - rid: 7184520787609518391
+  - rid: 7184520785699013279
+  - rid: 7184520785699013280
+  - rid: 7184520787017596960
+  - rid: 7184520787609518392
+  - rid: 7184520787609518502
+  - rid: 3437993224346009850
+  - rid: 3437993223764312337
+  - rid: 3437993223764312338
+  - rid: 7184520832667877828
+  - rid: 3437993223764312339
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 3437993223764312336
+      type: {class: SaveDataEnableDisable, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        disable: 0
+        hasAction: 0
+        actions: []
+        conditionStep:
+          rid: -2
+        isEnable: 0
+    - rid: 3437993223764312337
+      type: {class: SaveDataEnableDisable, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        disable: 0
+        hasAction: 0
+        actions: []
+        conditionStep:
+          rid: -2
+        isEnable: 1
+    - rid: 3437993223764312338
+      type: {class: TutSaveDone, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        disable: 0
+        hasAction: 0
+        actions: []
+        conditionStep:
+          rid: -2
+    - rid: 3437993223764312339
+      type: {class: SavePlayerData, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        disable: 0
+        hasAction: 0
+        actions: []
+        conditionStep:
+          rid: -2
+    - rid: 3437993224346009850
+      type: {class: TutActions, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        disable: 0
+        hasAction: 0
+        actions: []
+        conditionStep:
+          rid: -2
+        touchActions:
+        - rid: 3437993224346009851
+        isPlayStart: 1
+    - rid: 3437993224346009851
+      type: {class: ResetAllHighlightElement, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data: 
+    - rid: 7184520785699013277
+      type: {class: WaitAllPopupCloseClose, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        disable: 0
+        hasAction: 0
+        actions: []
+        conditionStep:
+          rid: -2
+        popupCollection: {fileID: 11400000, guid: 4df5dd6cdd7ebeb43982891603afc9e2, type: 2}
+    - rid: 7184520785699013279
+      type: {class: FloatDialogShow, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        disable: 0
+        hasAction: 0
+        actions: []
+        conditionStep:
+          rid: -2
+        content: Tap here to open equipment management
+        target: {fileID: 11400000, guid: d1b24982870b93e4f9573dcd505922fa, type: 2}
+        hasOffset: 0
+        offset: {x: 0, y: 0}
+    - rid: 7184520785699013280
+      type: {class: ShowHandAtGoAddress, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        disable: 0
+        hasAction: 1
+        actions:
+        - rid: 7184520809381101929
+        conditionStep:
+          rid: -2
+        touchActions:
+        - rid: 7184520785699013281
+        - rid: 7184520809381101930
+        isPlayStart: 0
+        targetAddress: {fileID: 11400000, guid: d1b24982870b93e4f9573dcd505922fa, type: 2}
+    - rid: 7184520785699013281
+      type: {class: OpenHomeMenu, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        menuBtnAddress: {fileID: 11400000, guid: d1b24982870b93e4f9573dcd505922fa, type: 2}
+    - rid: 7184520785699013283
+      type: {class: WaitEventRaise, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        disable: 1
+        hasAction: 0
+        actions: []
+        conditionStep:
+          rid: -2
+        eventWait: {fileID: 11400000, guid: 15c853f9c79da114d8c25417e5683d85, type: 2}
+    - rid: 7184520787017596960
+      type: {class: TutActions, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        disable: 0
+        hasAction: 0
+        actions: []
+        conditionStep:
+          rid: -2
+        touchActions:
+        - rid: 7184520787017596961
+        isPlayStart: 1
+    - rid: 7184520787017596961
+      type: {class: HideFloatDialog, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data: 
+    - rid: 7184520787609518391
+      type: {class: GirlDialogueShow, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        disable: 0
+        hasAction: 0
+        actions: []
+        conditionStep:
+          rid: -2
+        content:
+        - Great, you have easily completed the mission thanks to the new weapon
+        - Let's learn how to upgrade these amazing weapons
+    - rid: 7184520787609518392
+      type: {class: ShowHandAtWeaponSlot, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        disable: 0
+        hasAction: 0
+        actions: []
+        conditionStep:
+          rid: -2
+        inventoryPanelAddress: {fileID: 11400000, guid: 37b4ee6f3fb5e644f8d0b8f31ce840f2, type: 2}
+        targetSlotType: {fileID: 11400000, guid: 2e452e7dc37ccfc419d9f19183b3f3d1, type: 2}
+        delayOpenInvPanel: 0.5
+        message: Tap here to see your equipment
+        offset: {x: 350, y: 0}
+    - rid: 7184520787609518502
+      type: {class: ShowHandPressButton, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        disable: 0
+        hasAction: 1
+        actions:
+        - rid: 7184520809381102194
+        - rid: 7184520809821503553
+        - rid: 7184520809821503558
+        conditionStep:
+          rid: -2
+        targetContentAddress: {fileID: 11400000, guid: 72d07a10260634643ad3f5b6c46d312b, type: 2}
+        searchIncludeHolder: 0
+        delayFindBtn: 0.3
+        floatDialogMessage: 
+        findButton:
+          rid: 7184520787609518503
+    - rid: 7184520787609518503
+      type: {class: FindBtnUpgradeWeapon, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        rootAddress: {fileID: 0}
+    - rid: 7184520809381101929
+      type: {class: MakeHighlightElements, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        targetAddress:
+        - {fileID: 11400000, guid: d1b24982870b93e4f9573dcd505922fa, type: 2}
+        targetCollection: {fileID: 0}
+    - rid: 7184520809381101930
+      type: {class: ResetAllHighlightElement, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data: 
+    - rid: 7184520809381102194
+      type: {class: MakeHighlightElements, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        targetAddress:
+        - {fileID: 11400000, guid: b0bbbda86d90848418611cb9548fc0a4, type: 2}
+        targetCollection: {fileID: 0}
+    - rid: 7184520809821503553
+      type: {class: MakeHighlightElementsFind, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        findUITargets:
+        - rid: 7184520809821503554
+    - rid: 7184520809821503554
+      type: {class: FindBtnUpgradeWeapon, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        rootAddress: {fileID: 11400000, guid: 72d07a10260634643ad3f5b6c46d312b, type: 2}
+    - rid: 7184520809821503558
+      type: {class: ShowFloatDialog, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        goAddress: {fileID: 11400000, guid: b0bbbda86d90848418611cb9548fc0a4, type: 2}
+        content: Upgrade your weapon
+        hasOffset: 1
+        offset: {x: 0, y: -500}
+    - rid: 7184520832667877716
+      type: {class: ConditionOr, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        conditions:
+        - rid: 7184520832667877717
+        - rid: 7184520832667877718
+    - rid: 7184520832667877717
+      type: {class: ConditionAfterUnlockMap, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        map: 2
+    - rid: 7184520832667877718
+      type: {class: ConditionMemoryPlaying, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data: 
+    - rid: 7184520832667877719
+      type: {class: MemoryTutPlay, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        disable: 0
+        hasAction: 0
+        actions: []
+        conditionStep:
+          rid: -2
+        memory: 1
+    - rid: 7184520832667877828
+      type: {class: MemoryTutPlay, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        disable: 0
+        hasAction: 0
+        actions: []
+        conditionStep:
+          rid: -2
+        memory: 0

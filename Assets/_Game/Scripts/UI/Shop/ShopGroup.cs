@@ -1,4 +1,5 @@
-using EazyEngine.UI;
+﻿using EazyEngine.UI;
+using I2.Loc;
 using ScriptableObjectArchitecture;
 using SpaceShip.Core;
 using System.Collections;
@@ -13,34 +14,55 @@ namespace SpaceShip.UI
     public class ShopGroup : BaseItem<ShopGroupData>
     {
 
-        [SerializeField] private TextMeshProUGUI titleGroup;
+        [SerializeField] protected TextMeshProUGUI titleGroup;
+        [SerializeField] protected bool IsDynamic;
+        
 
         private ShopGroupData shopGroupData;
 
-        void Start()
+        protected virtual void Start()
         {
-
-
+            LocalizationManager.OnLocalizeEvent += UpdateTextI2;
         }
 
-        // Update is called once per frame
-        void Update()
-        {
-
-        }
 
         public override void setData(ShopGroupData data)
         {
             base.setData(data);
-            titleGroup.text = Data.title;
-            List<PackItem> packItems = GetComponentsInChildren<PackItem>().ToList();
-            for (int i = 0; i < packItems.Count; i++)
+            UpdateTextI2();
+            if(!IsDynamic)
             {
-                if (Data.packs.Count > i)
+                List<PackItem> packItems = GetComponentsInChildren<PackItem>().ToList();
+                for (int i = 0; i < packItems.Count; i++)
                 {
-                    packItems[i].SetPack(Data.packs[i]);
+                    if (Data.packs.Count > i)
+                    {
+                        packItems[i].SetPack(Data.packs[i]);
+                    }
                 }
+            }    
+            InitializePackItems(data);
+        }
+
+        protected virtual void InitializePackItems(ShopGroupData data)
+        {
+            // Logic để khởi tạo các phần tử gói
+        }
+
+        protected void UpdateTextI2()
+        {
+            string title = LocalizationManager.GetTranslation(GameConst.SHOP + Data.idShopGroupData);
+            if(titleGroup)
+            {
+                titleGroup.text = !string.IsNullOrEmpty(title) ? title : Data.title;
             }
+
+        }
+
+        protected  virtual void OnDestroy()
+        {
+            LocalizationManager.OnLocalizeEvent -= UpdateTextI2;
+
         }
     }
 

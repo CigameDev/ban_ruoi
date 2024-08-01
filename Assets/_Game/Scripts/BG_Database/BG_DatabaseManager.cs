@@ -1275,12 +1275,12 @@ public partial class Bgdb_RewardWinLose : BGEntity
 		get => _Bgdb_GoldMax[Index];
 		set => _Bgdb_GoldMax[Index] = value;
 	}
-	public System.Int32 Bgdb_FragmentMin
+	public System.Single Bgdb_FragmentMin
 	{
 		get => _Bgdb_FragmentMin[Index];
 		set => _Bgdb_FragmentMin[Index] = value;
 	}
-	public System.Int32 Bgdb_FragmentMax
+	public System.Single Bgdb_FragmentMax
 	{
 		get => _Bgdb_FragmentMax[Index];
 		set => _Bgdb_FragmentMax[Index] = value;
@@ -1293,10 +1293,10 @@ public partial class Bgdb_RewardWinLose : BGEntity
 	public static BansheeGz.BGDatabase.BGFieldInt _Bgdb_GoldMin => _ufle12jhs77_Bgdb_GoldMin ?? (_ufle12jhs77_Bgdb_GoldMin = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldInt>(MetaDefault, new BGId(5583810478281377844UL, 3016608804727652254UL), () => _ufle12jhs77_Bgdb_GoldMin = null));
 	private static BansheeGz.BGDatabase.BGFieldInt _ufle12jhs77_Bgdb_GoldMax;
 	public static BansheeGz.BGDatabase.BGFieldInt _Bgdb_GoldMax => _ufle12jhs77_Bgdb_GoldMax ?? (_ufle12jhs77_Bgdb_GoldMax = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldInt>(MetaDefault, new BGId(5666827311962737054UL, 14580380487023575718UL), () => _ufle12jhs77_Bgdb_GoldMax = null));
-	private static BansheeGz.BGDatabase.BGFieldInt _ufle12jhs77_Bgdb_FragmentMin;
-	public static BansheeGz.BGDatabase.BGFieldInt _Bgdb_FragmentMin => _ufle12jhs77_Bgdb_FragmentMin ?? (_ufle12jhs77_Bgdb_FragmentMin = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldInt>(MetaDefault, new BGId(5442129211110793370UL, 11233668013414277033UL), () => _ufle12jhs77_Bgdb_FragmentMin = null));
-	private static BansheeGz.BGDatabase.BGFieldInt _ufle12jhs77_Bgdb_FragmentMax;
-	public static BansheeGz.BGDatabase.BGFieldInt _Bgdb_FragmentMax => _ufle12jhs77_Bgdb_FragmentMax ?? (_ufle12jhs77_Bgdb_FragmentMax = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldInt>(MetaDefault, new BGId(5556113580926784293UL, 5357647668417280695UL), () => _ufle12jhs77_Bgdb_FragmentMax = null));
+	private static BansheeGz.BGDatabase.BGFieldFloat _ufle12jhs77_Bgdb_FragmentMin;
+	public static BansheeGz.BGDatabase.BGFieldFloat _Bgdb_FragmentMin => _ufle12jhs77_Bgdb_FragmentMin ?? (_ufle12jhs77_Bgdb_FragmentMin = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldFloat>(MetaDefault, new BGId(5442129211110793370UL, 11233668013414277033UL), () => _ufle12jhs77_Bgdb_FragmentMin = null));
+	private static BansheeGz.BGDatabase.BGFieldFloat _ufle12jhs77_Bgdb_FragmentMax;
+	public static BansheeGz.BGDatabase.BGFieldFloat _Bgdb_FragmentMax => _ufle12jhs77_Bgdb_FragmentMax ?? (_ufle12jhs77_Bgdb_FragmentMax = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldFloat>(MetaDefault, new BGId(5556113580926784293UL, 5357647668417280695UL), () => _ufle12jhs77_Bgdb_FragmentMax = null));
 	private static readonly Bgdb_AbilityUpgrade.Factory _factory0_PFS = new Bgdb_AbilityUpgrade.Factory();
 	private static readonly Bgdb_DB_WaveExp.Factory _factory1_PFS = new Bgdb_DB_WaveExp.Factory();
 	private static readonly Bgdb_LuckyWheelReward.Factory _factory2_PFS = new Bgdb_LuckyWheelReward.Factory();
@@ -2296,6 +2296,21 @@ public partial class Bgdb_IAPData : BGEntity
 		get => _Bgdb_PriceReal[Index];
 		set => _Bgdb_PriceReal[Index] = value;
 	}
+	public System.String Bgdb_Key
+	{
+		get => _Bgdb_Key[Index];
+		set => _Bgdb_Key[Index] = value;
+	}
+	public System.String Bgdb_Rewards
+	{
+		get => _Bgdb_Rewards[Index];
+		set => _Bgdb_Rewards[Index] = value;
+	}
+	public System.Single Bgdb_Discount
+	{
+		get => _Bgdb_Discount[Index];
+		set => _Bgdb_Discount[Index] = value;
+	}
 	private static BansheeGz.BGDatabase.BGFieldEntityName _ufle12jhs77_Bgdb_name;
 	public static BansheeGz.BGDatabase.BGFieldEntityName _Bgdb_name => _ufle12jhs77_Bgdb_name ?? (_ufle12jhs77_Bgdb_name = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldEntityName>(MetaDefault, new BGId(5048513122274634333UL, 255334669272613289UL), () => _ufle12jhs77_Bgdb_name = null));
 	private static BansheeGz.BGDatabase.BGFieldString _ufle12jhs77_Bgdb_Idproduct;
@@ -2306,6 +2321,12 @@ public partial class Bgdb_IAPData : BGEntity
 	public static BansheeGz.BGDatabase.BGFieldString _Bgdb_TypeIAP => _ufle12jhs77_Bgdb_TypeIAP ?? (_ufle12jhs77_Bgdb_TypeIAP = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldString>(MetaDefault, new BGId(5610329865915008656UL, 1180651959525799301UL), () => _ufle12jhs77_Bgdb_TypeIAP = null));
 	private static BansheeGz.BGDatabase.BGFieldFloat _ufle12jhs77_Bgdb_PriceReal;
 	public static BansheeGz.BGDatabase.BGFieldFloat _Bgdb_PriceReal => _ufle12jhs77_Bgdb_PriceReal ?? (_ufle12jhs77_Bgdb_PriceReal = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldFloat>(MetaDefault, new BGId(5003968412017800802UL, 5503448090820798895UL), () => _ufle12jhs77_Bgdb_PriceReal = null));
+	private static BansheeGz.BGDatabase.BGFieldString _ufle12jhs77_Bgdb_Key;
+	public static BansheeGz.BGDatabase.BGFieldString _Bgdb_Key => _ufle12jhs77_Bgdb_Key ?? (_ufle12jhs77_Bgdb_Key = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldString>(MetaDefault, new BGId(5121871011053314838UL, 8686747522251722409UL), () => _ufle12jhs77_Bgdb_Key = null));
+	private static BansheeGz.BGDatabase.BGFieldString _ufle12jhs77_Bgdb_Rewards;
+	public static BansheeGz.BGDatabase.BGFieldString _Bgdb_Rewards => _ufle12jhs77_Bgdb_Rewards ?? (_ufle12jhs77_Bgdb_Rewards = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldString>(MetaDefault, new BGId(5238301305689249585UL, 9536172956547270817UL), () => _ufle12jhs77_Bgdb_Rewards = null));
+	private static BansheeGz.BGDatabase.BGFieldFloat _ufle12jhs77_Bgdb_Discount;
+	public static BansheeGz.BGDatabase.BGFieldFloat _Bgdb_Discount => _ufle12jhs77_Bgdb_Discount ?? (_ufle12jhs77_Bgdb_Discount = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldFloat>(MetaDefault, new BGId(5695769056219099057UL, 14842155439144848028UL), () => _ufle12jhs77_Bgdb_Discount = null));
 	private static readonly Bgdb_AbilityUpgrade.Factory _factory0_PFS = new Bgdb_AbilityUpgrade.Factory();
 	private static readonly Bgdb_DB_WaveExp.Factory _factory1_PFS = new Bgdb_DB_WaveExp.Factory();
 	private static readonly Bgdb_LuckyWheelReward.Factory _factory2_PFS = new Bgdb_LuckyWheelReward.Factory();

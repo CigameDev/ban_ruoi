@@ -1222,7 +1222,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
   m_AnchoredPosition: {x: 50, y: 0}
-  m_SizeDelta: {x: 54, y: 56}
+  m_SizeDelta: {x: 67, y: 78}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3418468395236503490
 CanvasRenderer:
@@ -1254,7 +1254,7 @@ MonoBehaviour:
       m_Calls: []
   m_Sprite: {fileID: 21300000, guid: 23992fa9fb2ef024384ffdf494d5dccd, type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -1276,6 +1276,7 @@ GameObject:
   - component: {fileID: 3418468395788955694}
   - component: {fileID: 3418468395788955689}
   - component: {fileID: 3913479395697961470}
+  - component: {fileID: 6654209290725703162}
   m_Layer: 5
   m_Name: TalentTree
   m_TagString: Untagged
@@ -1367,6 +1368,7 @@ MonoBehaviour:
   talentsSO: {fileID: 11400000, guid: c7b1c4941109ea744be48c18e5e5c8c7, type: 2}
   skillPointItem: {fileID: 11400000, guid: 8ece72f4b3c05eb4682aeaadf89226e0, type: 2}
   evoPointItem: {fileID: 11400000, guid: d455352440e435143a0d2c0c956209fa, type: 2}
+  allTalentItems: []
   inventory:
     slots: []
   curPopupBase: {fileID: 0}
@@ -1406,6 +1408,19 @@ MonoBehaviour:
   exitMode: 0
   isSoundFx: 0
   id: 3
+--- !u!114 &6654209290725703162
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3418468395788955698}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 256fd3d6203cb9845b072a6ca491f7dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  gameObjectAddress: {fileID: 11400000, guid: 795d535848a037d4fab70fd6d5b0f4c4, type: 2}
 --- !u!1 &3418468395972934061
 GameObject:
   m_ObjectHideFlags: 0
@@ -1625,7 +1640,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
   m_AnchoredPosition: {x: 50, y: 0}
-  m_SizeDelta: {x: 54, y: 56}
+  m_SizeDelta: {x: 67, y: 77}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3418468396107879537
 CanvasRenderer:
@@ -1657,7 +1672,7 @@ MonoBehaviour:
       m_Calls: []
   m_Sprite: {fileID: 21300000, guid: 8bc94f78d80d53845bffca9a488d3c89, type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1

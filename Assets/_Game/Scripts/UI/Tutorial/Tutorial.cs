@@ -15,6 +15,7 @@ namespace SpaceShip.UI
         private TutorialManager _tutorialManager;
         public PlayerDataVariable playerDataVariable;
         public TutorialManager TutorialManager => _tutorialManager;
+        [ListDrawerSettings(ShowIndexLabels = true,ListElementLabelName = "Label",NumberOfItemsPerPage = 30)]
         [SerializeReference] private List<ITutorialStep> _tutorialSteps;
         private bool _isPlaying;
 
@@ -137,7 +138,11 @@ namespace SpaceShip.UI
         public bool IsCanPlay()
         {
             if (IsTutDone()) return false;
-            if (conditionActive != null) return conditionActive.IsMeetCondition();
+            if (conditionActive != null)
+            {
+                (conditionActive as IConditionInfoCheck)?.SetInfoCheck(this);
+                return conditionActive.IsMeetCondition();
+            }
             return true;
         }
 

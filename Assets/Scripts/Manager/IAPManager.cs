@@ -12,6 +12,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.Purchasing;
+using UnityEngine.Purchasing.Security;
 using UnityEngine.Rendering.UI;
 
 #if RECEIPT_VALIDATION
@@ -347,6 +348,7 @@ namespace ZUnityIAP
             }
             InvokeCallbackInitIAP(false);
             isWaitForInit = false;
+
         }
 
         public PurchaseProcessingResult ProcessPurchase(PurchaseEventArgs args)
@@ -354,6 +356,7 @@ namespace ZUnityIAP
             // Presume valid for platforms with no R.V.
             bool validPurchase = true;
             m_PurchaseInProgress = false;
+
 
 #if (UNITY_ANDROID || UNITY_IOS) && RECEIPT_VALIDATION
             bool isSandboxPurchase = false;
@@ -542,7 +545,9 @@ namespace ZUnityIAP
                 var iapItem = listIAPItemVariable.Value.items.FirstOrDefault(x => x.IdProduct == id);
                 if(iapItem != null)
                 {
-                    return $"{iapItem.price}$";
+                    //return $"{iapItem.price}$";
+                    decimal realPrice = (decimal)iapItem.price;
+                    return $"{realPrice:C}";
                 }
                 else
                 {
@@ -565,7 +570,49 @@ namespace ZUnityIAP
                 return "";
             }
         }
-        
+
+        public float GetDiscountbyId(string id)
+        {
+            var iapItem = listIAPItemVariable.Value.items.FirstOrDefault(x => x.IdProduct == id);
+            if(iapItem != null )
+            {
+                return iapItem.discount;
+            }
+            return 0;
+        }
+        public string GetPriceRealStringById(string id)
+        {
+            var iapItem = listIAPItemVariable.Value.items.FirstOrDefault(x => x.IdProduct == id);
+            if (iapItem == null)
+            {
+                return "";
+            }
+
+            decimal saleFactor = 1 - (decimal)iapItem.discount;
+
+            if (isTestIAP)
+            {
+                decimal realPrice = (decimal)iapItem.price / saleFactor;
+                return $"{realPrice:C}";
+            }
+
+            if (m_StoreController == null)
+            {
+                Debug.LogError("Store controller is not initialized.");
+                return "";
+            }
+
+            Product product = m_StoreController.products.WithID(id);
+            if (product != null && product.metadata != null)
+            {
+                decimal localizedPrice = product.metadata.localizedPrice;
+                decimal realPrice = localizedPrice / saleFactor;
+                return $"{realPrice:C}";
+            }
+
+            return "";
+        }
+
         public string ChangeNumberInPriceLocal(string idStore, float multiplier, float priceDolar)
         {
             if (!IsInitialized() || m_StoreController?.products == null)
@@ -656,7 +703,10 @@ namespace ZUnityIAP
     public class IAPItem
     {
         public string IdProduct;
+        public string key;
+        public string rewards;
         public float price;
+        public float discount;
         public float priceReal;
         public string typeIAP;
     }

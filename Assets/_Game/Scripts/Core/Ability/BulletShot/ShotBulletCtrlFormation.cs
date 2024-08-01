@@ -27,7 +27,10 @@ namespace SpaceShip.Core
         [ShowIf("@isWorld")] public float rotateFollow;
         [ShowIf("@isWorld")] public float accelSpeed;
 
+        public bool cachePosition;
         private Coroutine[] _lstIeFollow ;
+
+        private Dictionary<int, int> cachedBullets = new();
         public override void OnShotEnable(AbilityBaseUbhShot abilityBaseUbhShot)
         {
             if (formationCollection != null)
@@ -56,6 +59,15 @@ namespace SpaceShip.Core
                 else
                 {
                     var indexPos = indexBullet;
+                    if (cachePosition)
+                    {
+                        int instanceID = bullet.GetInstanceID();
+                        if (!cachedBullets.ContainsKey(instanceID))
+                        {
+                            cachedBullets.Add(instanceID, indexBullet);
+                        }
+                        indexPos = cachedBullets[instanceID];
+                    }
                     if (indexPos >= lstPos.Count) indexPos = indexPos % lstPos.Count;
                     bullet.transform.position = shot.transform.position + lstPos[indexPos];
                 }
@@ -221,6 +233,7 @@ namespace SpaceShip.Core
             clone.speedFollow = speedFollow;
             clone.rotateFollow = rotateFollow;
             clone.accelSpeed = accelSpeed;
+            clone.lstPos = lstPos;
             return clone;
         }
 
@@ -229,6 +242,14 @@ namespace SpaceShip.Core
             
         }
 
+        public void UpdateLstPos(List<Vector3> newList)
+        {
+            var first = formationCollection.First();
+            if (first != null)
+            {
+                first.lstPos = newList;
+            }
+        }
     }
 
     [System.Serializable]

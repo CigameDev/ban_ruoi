@@ -20,7 +20,7 @@ public class LoadingManager : MonoBehaviour
     [SerializeField] TextMeshProUGUI loadingText;
     [SerializeField] EnergySO energySO;
     [SerializeField] GameEvent eventShowLoadingScreen;
-    private string[]textString = new string[] {"Loading","Loading.","Loading..","Loading..."};
+    private string[] textString = new string[] {"Loading","Loading.","Loading..","Loading..."};
     private Inventory inventory;
     private BaseItem energyItem;
     private void Awake()
@@ -90,7 +90,6 @@ public class LoadingManager : MonoBehaviour
                 yield return new WaitForSeconds(1f);
                 SceneManager.LoadScene("HomeScene");
             }
-           
         }
     }
 

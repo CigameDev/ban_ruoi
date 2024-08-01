@@ -1,0 +1,170 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3af9c9a2dab149040890586b693dfd0b, type: 3}
+  m_Name: Tut_PlayGame
+  m_EditorClassIdentifier: 
+  order: 4
+  conditionActive:
+    rid: 3437993222455690210
+  tutId: play
+  playerDataVariable: {fileID: 11400000, guid: a982298f18ce90142be6b1f3fcd8aafc, type: 2}
+  _tutorialSteps:
+  - rid: 7184520785699013283
+  - rid: 7184520785699013277
+  - rid: 3437993223764312333
+  - rid: 7184520787017597022
+  - rid: 7184520785699013280
+  - rid: 7184520785699013284
+  - rid: 3437993223764312334
+  - rid: 3437993223764312335
+  - rid: 3437993223764312781
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 3437993222455690210
+      type: {class: ConditionAfterTutDone, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        targetTutId: equip
+    - rid: 3437993223764312333
+      type: {class: SaveDataEnableDisable, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        disable: 1
+        hasAction: 0
+        actions: []
+        conditionStep:
+          rid: -2
+        isEnable: 0
+    - rid: 3437993223764312334
+      type: {class: SaveDataEnableDisable, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        disable: 0
+        hasAction: 0
+        actions: []
+        conditionStep:
+          rid: -2
+        isEnable: 1
+    - rid: 3437993223764312335
+      type: {class: TutSaveDone, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        disable: 0
+        hasAction: 0
+        actions: []
+        conditionStep:
+          rid: -2
+    - rid: 3437993223764312781
+      type: {class: SavePlayerData, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        disable: 1
+        hasAction: 0
+        actions: []
+        conditionStep:
+          rid: -2
+    - rid: 7184520785699013277
+      type: {class: WaitAllPopupCloseClose, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        disable: 0
+        hasAction: 0
+        actions: []
+        conditionStep:
+          rid: -2
+        popupCollection: {fileID: 11400000, guid: 4df5dd6cdd7ebeb43982891603afc9e2, type: 2}
+    - rid: 7184520785699013280
+      type: {class: ShowHandAtGoAddress, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        disable: 0
+        hasAction: 1
+        actions:
+        - rid: 7184520809381101701
+        conditionStep:
+          rid: 7184520787017597021
+        touchActions:
+        - rid: 7184520787017597028
+        - rid: 7184520785699013281
+        - rid: 7184520809381101702
+        isPlayStart: 0
+        targetAddress: {fileID: 11400000, guid: 6f73eb6786c7ba240a29ea2c9e1f1703, type: 2}
+    - rid: 7184520785699013281
+      type: {class: OpenHomeMenu, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        menuBtnAddress: {fileID: 11400000, guid: 6f73eb6786c7ba240a29ea2c9e1f1703, type: 2}
+    - rid: 7184520785699013283
+      type: {class: WaitEventRaise, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        disable: 1
+        hasAction: 0
+        actions: []
+        conditionStep:
+          rid: -2
+        eventWait: {fileID: 11400000, guid: 15c853f9c79da114d8c25417e5683d85, type: 2}
+    - rid: 7184520785699013284
+      type: {class: ShowHandPressButton, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        disable: 0
+        hasAction: 1
+        actions:
+        - rid: 7184520809381101703
+        - rid: 7184520809381101816
+        conditionStep:
+          rid: -2
+        targetContentAddress: {fileID: 11400000, guid: 7c54f47a0bee79a48bd4124d4fd28d50, type: 2}
+        searchIncludeHolder: 1
+        delayFindBtn: 0
+        floatDialogMessage: 
+        findButton:
+          rid: -2
+    - rid: 7184520787017597021
+      type: {class: CheckMenuBarOpen, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        menuBtnAddress: {fileID: 11400000, guid: 6f73eb6786c7ba240a29ea2c9e1f1703, type: 2}
+    - rid: 7184520787017597022
+      type: {class: FloatDialogShow, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        disable: 0
+        hasAction: 0
+        actions: []
+        conditionStep:
+          rid: 7184520787017597026
+        content: Cool! try the power of new weapon
+        target: {fileID: 11400000, guid: 6f73eb6786c7ba240a29ea2c9e1f1703, type: 2}
+        hasOffset: 0
+        offset: {x: 0, y: 0}
+    - rid: 7184520787017597026
+      type: {class: CheckMenuBarOpen, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        menuBtnAddress: {fileID: 11400000, guid: 6f73eb6786c7ba240a29ea2c9e1f1703, type: 2}
+    - rid: 7184520787017597028
+      type: {class: HideFloatDialog, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data: 
+    - rid: 7184520809381101701
+      type: {class: MakeHighlightElements, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        targetAddress:
+        - {fileID: 11400000, guid: 6f73eb6786c7ba240a29ea2c9e1f1703, type: 2}
+        targetCollection: {fileID: 0}
+    - rid: 7184520809381101702
+      type: {class: ResetAllHighlightElement, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data: 
+    - rid: 7184520809381101703
+      type: {class: MakeHighlightElements, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        targetAddress:
+        - {fileID: 11400000, guid: 7c54f47a0bee79a48bd4124d4fd28d50, type: 2}
+        targetCollection: {fileID: 0}
+    - rid: 7184520809381101816
+      type: {class: ShowFloatDialog, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        goAddress: {fileID: 11400000, guid: 7c54f47a0bee79a48bd4124d4fd28d50, type: 2}
+        content: Cool! try the power of new weapon
+        hasOffset: 1
+        offset: {x: 0, y: 500}

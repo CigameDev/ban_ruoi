@@ -65,6 +65,7 @@ public class HomeView : MonoBehaviour
     private BaseItem expItem,energyItem;
     private ScreenChangeButton shopScreenChange, inventoryScreenChange, battleScreenChange, specialModeScreenChange, talentTreeScreenChange, curScreenChangeButton;
 
+    public ScreenChangeButton CurScreenChangeButton => curScreenChangeButton;
     public int mapSelected { get; set; }//map hien tai ,se choi
     private int mapUnlocked;//map da unlock
     private int allMap;
@@ -589,18 +590,6 @@ public class HomeView : MonoBehaviour
     private void OnClickEnergyBtn()
     {
         energyPopup.show();
-        IAPManager.instance.Buy("Some Gem", (success, errorMessage) =>
-        {
-            if (success)
-            {
-                Debug.Log("Mua hàng thành công!");
-            }
-            else
-            {
-                Debug.LogError("Mua hàng thất bại: " + errorMessage);
-            }
-        });
-
     }
     public void SetCurrentMap(int currentMap)
     {
@@ -718,7 +707,8 @@ public class HomeView : MonoBehaviour
     {
 #if !UNITY_EDITOR
 
-        if (DataPlayer.alldata.firstWin && DataPlayer.alldata.hasRequestedRate == false && !GameDatabase.Instance.cheatSO.disableRate)
+        //if (DataPlayer.alldata.firstWin && DataPlayer.alldata.hasRequestedRate == false && !GameDatabase.Instance.cheatSO.disableRate)
+        if (DataPlayer.alldata.firstWin && DataPlayer.alldata.hasRequestedRate == false && !GameDatabase.Instance.gameSettingSO.disableRate)
         {
             RateManager.instance.RequestReview();
             DataPlayer.alldata.hasRequestedRate = true;

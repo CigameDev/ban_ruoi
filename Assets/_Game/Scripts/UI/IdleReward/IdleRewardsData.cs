@@ -101,13 +101,9 @@ namespace SpaceShip.UI
     }
 
     [System.Serializable]
-    public class ChapterRewardDataSave
+    public class ChapterPackDataSave
     {
-        public List<ChapterRewardClaimInfo> claimInfo = new();
-    }    
+        public List<string> IDsPurchased = new();
 
-    public class ChapterRewardClaimInfo
-    {
-        public string ChapterRewardID;
     }    
 }

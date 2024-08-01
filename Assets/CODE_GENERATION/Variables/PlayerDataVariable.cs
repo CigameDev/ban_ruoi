@@ -44,9 +44,10 @@ namespace ScriptableObjectArchitecture
         }
 
         
-
+        public static bool allowSave = true;
         public override void Raise()
         {
+            if(!allowSave) return;
             LoadVariableValue();
             base.Raise();
         }

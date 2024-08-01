@@ -25,6 +25,7 @@ public class GameConst
     public const float TIME_DELAY_NOTI = 2f;
 
     //String
+    #region ChienHoang
     public const string GAMEPLAY = "GamePlay";
     public const string HOMESCENE = "HomeScene";
 
@@ -41,6 +42,8 @@ public class GameConst
     public const string CHEST_LOCK = "Idle";
 
     public const string REACHED_LEVEL = "HomeUI/ReachedLevel";
+    public const string SHOP = "Shop/";
+    #endregion
 
 
 

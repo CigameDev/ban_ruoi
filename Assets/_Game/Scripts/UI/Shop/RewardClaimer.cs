@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using ZUnityIAP;
 
 namespace SpaceShip.UI
 {
@@ -17,6 +18,8 @@ namespace SpaceShip.UI
         [SerializeField] protected Image iconItem;
         [SerializeField] protected TextMeshProUGUI itemText;
         [SerializeField] protected TextMeshProUGUI actionText;
+        [SerializeField] protected TextMeshProUGUI priceRealText;
+        [SerializeField] protected PackItem packItem;
 
         protected void OnEnable()
         {
@@ -31,7 +34,6 @@ namespace SpaceShip.UI
         {
             if (requirement == null)
             {
-                Debug.Log("Requirement Null ");
                 return;
             }
             if (requirement.IsMeetRequirement(null))
@@ -40,7 +42,7 @@ namespace SpaceShip.UI
             }
             else
             {
-                Debug.Log("khong du tai nguyen");
+
             }
         }
         public void ClaimReward()
@@ -57,6 +59,11 @@ namespace SpaceShip.UI
             this.requirement = rq;
             this.requirement?.RegisterMeetRequireChanged(ShowVisualRequirement);
             ShowVisualRequirement();
+
+            if(this.requirement is IapRequirement ap && priceRealText)
+            {
+                priceRealText.text = IAPManager.instance.GetPriceRealStringById(ap.idIap);
+            }
         }
 
         public void SetReward(IReward rw)
@@ -73,12 +80,10 @@ namespace SpaceShip.UI
             List<IReward> rewards = new List<IReward>();
             if (reward is PackageReward packageReward)
             {
-                //rewards = packageReward.ExtractRewards();
                 rewards.AddRange(packageReward.ExtractRewards());
             }
             else if(reward is ListReward listReward)
             {
-                //foreach()
                 foreach( var r in listReward.rewards)
                 {
                     if (r is PackageReward nestedPackageReward)
@@ -104,6 +109,19 @@ namespace SpaceShip.UI
                 saveType = RewardClaimTiming.Immediate
             };
             GameDatabase.Instance.popupInfoRewardsGameEvent.Raise(popupInfo);
+
+            if(packItem != null && packItem is PackItem_ChapterPack packItem_ChapterPack)
+            {
+                ChapterPackGroup chapterPackGroup = this.gameObject.GetComponentInParent<ChapterPackGroup>();
+                if(chapterPackGroup != null)
+                {
+                    chapterPackGroup.RemoveCurrentPackItem();
+                    string packId = packItem.GetPackId();
+                    GameDatabase.Instance.playerDataVariable.Value.ChapterPackDataSave.IDsPurchased.Add(packId);
+                    GameDatabase.Instance.playerDataVariable.Raise();
+                }
+            }    
+
         }
         public void VisualAfterPurchase(bool value)
         {
@@ -158,7 +176,6 @@ namespace SpaceShip.UI
                     actionText.gameObject.SetActive(true);
                     SetTextAction();
                 }
-
             }
         }
 
