@@ -29,16 +29,16 @@ namespace SpaceShip.UI
             Init();
             base.setData(data);
             bool isShow = false;
-            if (data.reward is ItemInventoryReward inventoryReward)
+            BaseItem item = null;
+            if (data.reward is PackageReward packageReward)
             {
                 foreach (var showInfo in _showItemInfoUI)
                 {
-                    if (!isShow && showInfo.IsCanShowItem(inventoryReward.item))
+                    if (!isShow && showInfo.IsCanShowItem(packageReward.item))
                     {
                         showInfo.setData(new SlotInventory()
                         {
-                            item = inventoryReward.item.ID, quantity = inventoryReward.Amount,
-                            dataExtend = inventoryReward.extendData
+                            item = packageReward.item.ID, quantity = packageReward.Amount
                         });
                         isShow = true;
                     }
@@ -48,15 +48,17 @@ namespace SpaceShip.UI
                     }
                 }
             }
-            else if (data.reward is PackageReward packageReward)
+
+            else if (data.reward is ItemInventoryReward inventoryReward)
             {
                 foreach (var showInfo in _showItemInfoUI)
                 {
-                    if (!isShow && showInfo.IsCanShowItem(packageReward.item))
+                    if (!isShow && showInfo.IsCanShowItem(inventoryReward.item))
                     {
                         showInfo.setData(new SlotInventory()
                         {
-                            item = packageReward.item.ID, quantity = packageReward.Amount
+                            item = inventoryReward.item.ID, quantity = inventoryReward.Amount,
+                            dataExtend = inventoryReward.extendData
                         });
                         isShow = true;
                     }

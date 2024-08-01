@@ -289,7 +289,7 @@ namespace SpaceShip.Core
 
         public int GetAmount()
         {
-            return amount;
+            return Amount;
         }
     }
 
@@ -492,7 +492,7 @@ namespace SpaceShip.Core
 
         public int GetAmount()
         {
-            return amount;
+            return Amount;
         }
     }
 

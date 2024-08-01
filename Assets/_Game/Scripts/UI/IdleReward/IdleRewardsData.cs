@@ -58,7 +58,6 @@ namespace SpaceShip.UI
             var roundAmount = Mathf.FloorToInt((float)newAmount);
             oddProduct = (float)(newAmount - roundAmount);
             oddTime = (float)((newAmount - roundAmount) / rateOnSecond);
-            Debug.Log($"Calculate Amount {roundAmount}");
             return roundAmount;
         }
 

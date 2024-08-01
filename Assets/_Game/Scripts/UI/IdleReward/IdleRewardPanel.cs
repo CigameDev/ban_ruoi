@@ -12,7 +12,7 @@ using UnityEngine.UI;
 
 namespace SpaceShip.UI
 {
-    public class IdleRewardPanel : BaseBox<IdleRewardItem, IdleRewardData>
+    public class IdleRewardPanel : BaseBox<RewardItemUI, RewardData>
     {
         public IdleRewardsDataVariable idleRewardsDataVariable;
         public TMP_Text idleTimeTxt;
@@ -22,7 +22,20 @@ namespace SpaceShip.UI
         public GameObject noReward;
         public float minTimeClaim = 30f;
         private List<IdleRewardCalculate> _idleRewardCalculates = new();
+        private TMP_Text _textBtnClaim;
+        private TMP_Text TextBtnClaim
+        {
+            get
+            {
+                if (_textBtnClaim == null)
+                {
+                    _textBtnClaim = btnClaim.GetComponentInChildren<TMP_Text>();
+                }
 
+                return _textBtnClaim;
+            }
+        }
+            
         private void OnEnable()
         {
             idleRewardsDataVariable.LoadData();
@@ -34,7 +47,7 @@ namespace SpaceShip.UI
             StopAllCoroutines();
             _idleRewardCalculates.Clear();
             DataSource = idleRewardsDataVariable.RewardsList.Where(x => (x as IRewardQuantity).GetAmount() > 0).Select(
-                x => new IdleRewardData()
+                x => new RewardData()
                 {
                     reward = x
                 }).ToList();
@@ -50,11 +63,12 @@ namespace SpaceShip.UI
                     var mod = (rewardInfo.GetModifyCtrl() as IdleRewardCalculate);
                     _idleRewardCalculates.Add(mod);
                     spdGroup[i].GetComponentInChildren<TMP_Text>().text = mod.GetSpeed();
-                    spdGroup[i].SetActive(true);
+                    // spdGroup[i].SetActive(true);
                 }
                 else
                 {
-                    spdGroup[i].SetActive(false);
+                    spdGroup[i].GetComponentInChildren<TMP_Text>().text = "0/h";
+                    // spdGroup[i].SetActive(false);
                 }
             }
 
@@ -64,6 +78,18 @@ namespace SpaceShip.UI
             // noReward.gameObject.SetActive(idleTime < minTimeClaim);
 
             btnClaim.interactable = claimAmount > 0;
+            if (claimAmount > 0)
+            {
+                btnClaim.interactable = idleTime >= minTimeClaim;
+                if (idleTime >= minTimeClaim)
+                {
+                    TextBtnClaim.text = $"UI/Claim".ToStringI2();
+                }
+                else
+                {
+                    TextBtnClaim.text = FormatSecondsToHHMMSS((int)(minTimeClaim - idleTime));
+                }
+            }
             viewReward.gameObject.SetActive( claimAmount > 0);
             noReward.gameObject.SetActive( claimAmount <= 0);
 
@@ -106,7 +132,7 @@ namespace SpaceShip.UI
         private void RefreshRewards()
         {
             DataSource = idleRewardsDataVariable.RewardsList.Where(x => (x as IRewardQuantity).GetAmount() > 0).Select(
-                x => new IdleRewardData()
+                x => new RewardData()
                 {
                     reward = x
                 }).ToList();

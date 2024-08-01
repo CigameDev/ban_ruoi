@@ -80,16 +80,15 @@ namespace ScriptableObjectArchitecture
             Debug.Log("IdleRewardsDataVariable Load");
             saveData = PlayerData.idleRewards;
             _rewardsList = new List<IRewardCanModify>();
-            if (saveData == null)
+            if (saveData == null || saveData.claimInfo.Count == 0)
             {
-                saveData = new IdleRewardDataSave();
-                PlayerData.idleRewards = saveData;
+                UnlockIdleFeature();
             }
 
-            if (simpleLockFeature != null && !simpleLockFeature.IsAvailable())
-            {
-                return;
-            }
+            // if (simpleLockFeature != null && !simpleLockFeature.IsAvailable())
+            // {
+            //     return;
+            // }
 
 
             // var bestClearChapter = PlayerData.ZoneInfoSave.GetBestZoneIndex();
@@ -145,6 +144,7 @@ namespace ScriptableObjectArchitecture
             saveData = new IdleRewardDataSave();
             PlayerData.idleRewards = saveData;
             saveData.claimInfo = new List<IdleRewardClaimInfo>();
+            saveData.lastDateTimeClaim = TimeNow;
             var currentConfig = GetCurrentIdleRewardConfig();
             foreach (var r in currentConfig.idleProduceRewards)
             {
@@ -155,7 +155,7 @@ namespace ScriptableObjectArchitecture
                 });
             }
 
-            LoadData();
+            // LoadData();
             Debug.Log($"{_rewardsList.Count}");
         }
 
@@ -245,7 +245,7 @@ namespace ScriptableObjectArchitecture
         [Button]
         private void DoUnlockChapter()
         {
-            if (!simpleLockFeature.IsAvailable()) return;
+            // if (!simpleLockFeature.IsAvailable()) return;
             PlayerData.dataMap.mapUnlocked += 1;
 
 
