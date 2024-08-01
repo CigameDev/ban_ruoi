@@ -209,7 +209,12 @@ public class HomeView : MonoBehaviour
         if(isShow)
         {
             starterPackBtn.gameObject.SetActive(true);
-            Invoke(nameof(ClickStarterPack), 1f);
+            if(GameServiceManager.Instance.hasEnteredHomeFirstTime)
+            {
+                Invoke(nameof(ClickStarterPack), 1f);
+                GameServiceManager.Instance.hasEnteredHomeFirstTime = false;
+
+            }
         }   
         else
         {
