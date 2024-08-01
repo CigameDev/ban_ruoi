@@ -83,6 +83,7 @@ public class LosePanel : UIElement
         ClaimReward();
         ShowReward();
 
+        GameDatabase.Instance.playerDataVariable.Value.StarterPackDataSave.ActiveStarterPack();
         GameDatabase.Instance.playerDataVariable.Raise();
         UIManager.Instance.SetPlayerControll(false);
 

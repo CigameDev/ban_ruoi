@@ -27,6 +27,7 @@ namespace SpaceShip.Data
 
         public IdleRewardDataSave idleRewards;
         public ChapterPackDataSave chapterPackDataSave;
+        public StarterPackDataSave starterPackDataSave;
         public Inventory Inventory
         {
             get
@@ -63,6 +64,22 @@ namespace SpaceShip.Data
                 chapterRewardSave = value;
             }
         }
+
+        public StarterPackDataSave StarterPackDataSave
+        {
+            get
+            {
+                if (starterPackDataSave == null)
+                {
+                    starterPackDataSave = new StarterPackDataSave();
+                }
+                return starterPackDataSave;
+            }
+            set
+            {
+                starterPackDataSave = value;
+            }
+        }    
 
         public List<string> unlockedFeatures;
 

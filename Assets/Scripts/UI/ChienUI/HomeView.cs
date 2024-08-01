@@ -180,6 +180,7 @@ public class HomeView : MonoBehaviour
 
         LoadDataChapterReward();
         CheckForRateRequest();
+        CheckShowStarterPack();
     }
 
     private void Update()
@@ -201,6 +202,24 @@ public class HomeView : MonoBehaviour
         }
         timeCoolDown.text = TimeSpan.FromSeconds(timeToFullEnergy).ToString("hh\\:mm\\:ss");
     }
+
+    private void CheckShowStarterPack()
+    {
+        bool isShow = playerDataVariable.Value.StarterPackDataSave.IsShowStarerPack();
+        if(isShow)
+        {
+            starterPackBtn.gameObject.SetActive(true);
+            if (playerDataVariable.Value.StarterPackDataSave.autoShow)
+            {
+                Invoke(nameof(ClickStarterPack),1f);
+                //ClickStarterPack();
+            }    
+        }   
+        else
+        {
+            starterPackBtn.gameObject.SetActive(false);
+        }    
+    }    
 
     private void ClickTalentTreeBtn()
     {
