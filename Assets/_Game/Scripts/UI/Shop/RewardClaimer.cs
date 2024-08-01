@@ -36,14 +36,7 @@ namespace SpaceShip.UI
             {
                 return;
             }
-            if (requirement.IsMeetRequirement(null))
-            {
-                ClaimReward();
-            }
-            else
-            {
-
-            }
+            ClaimReward();
         }
         public void ClaimReward()
         {
@@ -51,9 +44,19 @@ namespace SpaceShip.UI
             {
                 rewardsExtract = packageReward.ExtractRewards();
             }
-            requirement.FillRequirement(null, VisualAfterPurchase, null);
+            requirement.FillRequirement(null, VisualAfterPurchase, OnFailed);
         }
-
+        private void OnFailed()
+        {
+            if(packItem.packType == PackType.GoldStore)
+            {
+                if(GetActiveRequirement(requirement) is ItemInventoryRequirement inventoryRequirement)
+                {
+                    string content = I2.Loc.LocalizationManager.GetTranslation(GameConst.NOT_ENOUGH_GEM);
+                    NotiPanel.instance.SpawnNoti(content);
+                }
+            }    
+        }
         public void SetRequirement(IRequirement rq)
         {
             this.requirement = rq;

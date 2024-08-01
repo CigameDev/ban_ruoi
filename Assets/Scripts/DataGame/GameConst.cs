@@ -42,6 +42,7 @@ public class GameConst
     public const string CHEST_OPEN = "Idle_Open";
     public const string CHEST_UNLOCKED = "Action";
     public const string CHEST_LOCK = "Idle";
+    public const string NOT_ENOUGH_GEM = "UI/NOT_ENOUGH_GEM";
 
     public const string REACHED_LEVEL = "HomeUI/ReachedLevel";
     public const string SHOP = "Shop/";
