@@ -36,6 +36,7 @@ namespace SpaceShip.UI
         public FloatPopupCtrl floatPopupCtrl;
         public UIElement tapToContinueElement;
         public UnityAction OnTapContinue;
+        public UIElement blackCurtain;
 
         private Button HandPointBtn
         {
@@ -440,6 +441,16 @@ namespace SpaceShip.UI
             tapToContinueElement.close();
             OnTapContinue?.Invoke();
             OnTapContinue = null;
+        }
+        
+        public void ShowBlackCurtain()
+        {
+            blackCurtain.show();
+        }
+        
+        public void HideBlackCurtain()
+        {
+            blackCurtain.close();
         }
     }
 

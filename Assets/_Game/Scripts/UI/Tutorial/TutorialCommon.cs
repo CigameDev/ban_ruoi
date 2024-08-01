@@ -550,6 +550,35 @@ namespace SpaceShip.UI
     }
 
     [System.Serializable]
+    public class ShowBlackCurtain : ITuTAction
+    {
+        public void Action(ITutorialStep tutorialStep)
+        {
+            TutorialManager.Instance.ShowBlackCurtain();
+            ((TutActions)tutorialStep)?.OnNextAction();   
+        }
+
+        public void StopAction(TutActions tutActions)
+        {
+            TutorialManager.Instance.HideBlackCurtain();
+        }
+    }
+    
+    [System.Serializable]
+    public class HideBlackCurtain : ITuTAction
+    {
+        public void Action(ITutorialStep tutorialStep)
+        {
+            TutorialManager.Instance.HideBlackCurtain();
+            ((TutActions)tutorialStep)?.OnNextAction();   
+        }
+
+        public void StopAction(TutActions tutActions)
+        {
+        }
+    }
+
+    [System.Serializable]
     public class MakeHighlightElements : ITuTAction
     {
         public GameObjectVariable[] targetAddress;
@@ -815,4 +844,5 @@ namespace SpaceShip.UI
         {
         }
     }
+    
 }

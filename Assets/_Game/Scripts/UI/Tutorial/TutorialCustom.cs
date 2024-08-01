@@ -228,7 +228,7 @@ namespace SpaceShip.UI
                 {
                     TutorialManager.floatPopupCtrl.ShowData(messageFloatPopup, targetBtn.transform);
                 }
-
+ 
                 TutorialManager.MakeHighlightElement(targetBtn.gameObject);
                 TutorialManager.ShowHandAtTarget(targetBtn.gameObject, () => { OnPress(); });
                 step = 3;
