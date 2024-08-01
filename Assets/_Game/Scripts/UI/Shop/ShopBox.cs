@@ -18,6 +18,10 @@ namespace SpaceShip.UI
         private void OnEnable()
         {
             SetData(shopDataVariable.Value.shopDatas);
+            if(scrollView != null )
+            {
+                scrollView.verticalNormalizedPosition = 1;
+            }    
         }
         public void SetData(List<ShopGroupData> datas)
         {

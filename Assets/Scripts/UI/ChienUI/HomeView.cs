@@ -20,6 +20,7 @@ using SpaceShip.SDK;
 #endif
 using TMPro;
 using UnityEngine;
+using UnityEngine.Rendering.UI;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using ZUnityIAP;
@@ -32,7 +33,7 @@ public class HomeView : MonoBehaviour
     [SerializeField] TextMeshProUGUI chapterName, levelText;
     [SerializeField] TextMeshProUGUI goldText, gemText, energyText, textEnergyStart, textEnergyReduce;
     [SerializeField] TextMeshProUGUI wavesCompletedText;
-    [SerializeField] Button settingBtn;
+    [SerializeField] Button settingBtn,starterPackBtn;
     [SerializeField] Button packCardBtn, growthPackBtn, dailyPackBtn, missionPackBtn, dailyRewardBtn, bagBtn, eventBtn;
     [SerializeField] Button showMapBtn, chapterRewardBtn, idleRewardBtn, playBtn;
     [SerializeField] Button battlePassBtn;
@@ -48,6 +49,7 @@ public class HomeView : MonoBehaviour
     [SerializeField] Button shopBtn, inventoryBtn, battleBtn, specialModeBtn, talentTreeBtn;
     [SerializeField] SkeletonGraphic skeMap;
     [SerializeField] GameObject energyPanel, chapterRewardPanel;
+    [SerializeField] GameObject starterPackPanel;
     [SerializeField] UIElement energyPopup, settingPopup;
     [SerializeField] RectTransform rectFlyEnergy;
     [SerializeField] ChapterRewardConfigVariable chapterRewardConfigVariable;
@@ -427,7 +429,13 @@ public class HomeView : MonoBehaviour
         dataSaveMap.mapCurrent = mapSelected;
 
     }
-
+    private void ClickStarterPack()
+    {
+        if(starterPackPanel)
+        {
+            starterPackPanel.SetActive(true);
+        }
+    }
     public void RefreshPlaneData()
     {
         var newdata = new PlaneData();
@@ -475,6 +483,7 @@ public class HomeView : MonoBehaviour
         chapterRewardBtn.onClick.AddListener(ClickChapterRewardBtn);
         idleRewardBtn.onClick.AddListener(ClickIdleRewardBtn);
         playBtn.onClick.AddListener(ClickPlayButton);
+        starterPackBtn.onClick.AddListener(ClickStarterPack);
     }    
 
     private void RemoveAllListener()
@@ -491,8 +500,10 @@ public class HomeView : MonoBehaviour
         chapterRewardBtn.onClick.RemoveListener(ClickChapterRewardBtn);
         idleRewardBtn.onClick.RemoveListener(ClickIdleRewardBtn);
         playBtn.onClick.RemoveListener(ClickPlayButton);
+        starterPackBtn.onClick.RemoveListener(ClickStarterPack);
 
-    }    
+
+    }
     private void OnDestroy()
     {
         //battlePassBtn.onClick.RemoveListener(ClickBattlePassBtn);
@@ -594,18 +605,6 @@ public class HomeView : MonoBehaviour
     private void OnClickEnergyBtn()
     {
         energyPopup.show();
-        IAPManager.instance.Buy("Some Gem", (success, errorMessage) =>
-        {
-            if (success)
-            {
-                Debug.Log("Mua hàng thành công!");
-            }
-            else
-            {
-                Debug.LogError("Mua hàng thất bại: " + errorMessage);
-            }
-        });
-
     }
     public void SetCurrentMap(int currentMap)
     {

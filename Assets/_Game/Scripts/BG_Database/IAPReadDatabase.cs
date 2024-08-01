@@ -37,6 +37,7 @@ namespace SpaceShip.BG_Database
                 newIAPItem.key = entity.Bgdb_Key;
                 newIAPItem.rewards = entity.Bgdb_Rewards;
                 newIAPItem.price = entity.Bgdb_Price;
+                newIAPItem.discount = entity.Bgdb_Discount;
                 newIAPItem.priceReal = entity.Bgdb_PriceReal;
                 newIAPItem.typeIAP = entity.Bgdb_TypeIAP;
                 string key = entity.Bgdb_Key;

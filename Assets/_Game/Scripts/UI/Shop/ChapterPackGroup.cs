@@ -6,6 +6,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using ZUnityIAP;
 
 namespace SpaceShip.UI
 {
@@ -80,12 +81,19 @@ namespace SpaceShip.UI
             playerDataVariable = GameDatabase.instance.playerDataVariable;
             bool hasChapterpack = false;
             //for (int i = 0; i < 6; i++)//mapUnlocked bat dau tu 1 
-            for (int i = 0; i < mapUnlocked -1; i++)//mapUnlocked bat dau tu 1 
+            for (int i = 0; i < mapUnlocked ; i++)//mapUnlocked bat dau tu 1 
             {
                 if (playerDataVariable.Value.ChapterPackDataSave.IDsPurchased.Contains(data.packs[i].idPack)) continue;
                 GameObject packItemObject = Instantiate(packItemPrefab, content);
                 PackItem_ChapterPack packItem = packItemObject.GetComponent<PackItem_ChapterPack>();
                 packItem.SetPack(data.packs[i]);
+                packItem.SetDiscountText(IAPManager.instance.GetDiscountbyId(data.packs[i].idPack));
+                var rq = data.packs[i].requirement;
+                if(rq != null && rq is IapRequirement iapRequirement)
+                {
+                    packItem.SetDiscountText(IAPManager.instance.GetDiscountbyId(iapRequirement.idIap));
+
+                }
                 packItem.SetBgImage(backGroundChapterPackSO.backgrounds[i % 5]);
                 packItem.SetRewardHolderImage(backGroundChapterPackSO.rewardHolders[i % 5]);
                 hasChapterpack = true;

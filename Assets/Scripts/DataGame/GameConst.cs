@@ -46,6 +46,7 @@ public class GameConst
     public const string REACHED_LEVEL = "HomeUI/ReachedLevel";
     public const string SHOP = "Shop/";
 
+    public const string STARER_PACK = "StarterPack";
     #endregion
 
 
