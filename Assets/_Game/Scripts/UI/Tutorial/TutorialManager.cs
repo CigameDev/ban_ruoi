@@ -12,6 +12,7 @@ using UnityExtensions.Tween;
 
 namespace SpaceShip.UI
 {
+    [DefaultExecutionOrder(100)]
     public class TutorialManager : MonoBehaviour
     {
         public static TutorialManager Instance;
@@ -190,6 +191,7 @@ namespace SpaceShip.UI
 
         private IEnumerator WaitForPlayTut()
         {
+            yield return new WaitForEndOfFrame();
             _waitToTut = true;
             while (!IsCanPlayTut())
             {

@@ -25,6 +25,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using ZUnityIAP;
 
+[DefaultExecutionOrder(-100)]
 public class HomeView : MonoBehaviour
 {
     public static HomeView Instance { get; private set; }
@@ -211,7 +212,8 @@ public class HomeView : MonoBehaviour
             starterPackBtn.gameObject.SetActive(true);
             if(GameServiceManager.Instance.hasEnteredHomeFirstTime)
             {
-                Invoke(nameof(ClickStarterPack), 1f);
+                // Invoke(nameof(ClickStarterPack), 1f);
+                ClickStarterPack();
                 GameServiceManager.Instance.hasEnteredHomeFirstTime = false;
 
             }
