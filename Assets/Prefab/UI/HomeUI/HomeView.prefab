@@ -2871,6 +2871,7 @@ MonoBehaviour:
   skeMap: {fileID: 8936656788210101149}
   energyPanel: {fileID: 0}
   chapterRewardPanel: {fileID: 0}
+  starterPackPanel: {fileID: 0}
   energyPopup: {fileID: 0}
   settingPopup: {fileID: 0}
   rectFlyEnergy: {fileID: 1119318466381886425}
@@ -3807,7 +3808,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &4317799299847349487
 RectTransform:
   m_ObjectHideFlags: 0
@@ -4342,7 +4343,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &4317799300060853151
 RectTransform:
   m_ObjectHideFlags: 0
@@ -5060,7 +5061,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 4317799300308817224}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 11400000, guid: 23f08f0223138e04b9761b6592142ca2, type: 2}
+        m_TargetAssemblyTypeName: ScriptableObjectArchitecture.GameEventBase, ScriptableObject-Architecture
+        m_MethodName: Raise
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   sfxBtn: 1
   btnSound: Button_Sfx
   betterTransitions: []
@@ -8389,7 +8402,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &4853932581604849259
 RectTransform:
   m_ObjectHideFlags: 0

@@ -388,6 +388,7 @@ GameObject:
   - component: {fileID: 4422246135273187726}
   - component: {fileID: 4422246135273187720}
   - component: {fileID: 5115702075006735671}
+  - component: {fileID: 9020952846607958126}
   m_Layer: 5
   m_Name: BG
   m_TagString: Untagged
@@ -473,7 +474,7 @@ MonoBehaviour:
   _id: 
   _foldoutControl: 1
   _foldoutEvents: 1
-  _duration: 1
+  _duration: 0.3
   timeMode: 1
   wrapMode: 0
   arrivedAction: 3
@@ -499,6 +500,7 @@ MonoBehaviour:
         m_CallState: 2
   _animations:
   - rid: 5483703898222100717
+  - rid: 8016340313769509353
   references:
     version: 2
     RefIds:
@@ -507,7 +509,7 @@ MonoBehaviour:
       data:
         enabled: 1
         _minNormalizedTime: 0
-        _maxNormalizedTime: 0.25
+        _maxNormalizedTime: 1
         _holdBeforeStart: 1
         _holdAfterEnd: 1
         _interpolator:
@@ -530,6 +532,30 @@ MonoBehaviour:
           x: 1
           y: 1
           z: 0
+    - rid: 8016340313769509353
+      type: {class: TweenCanvasGroupAlpha, ns: UnityExtensions.Tween, asm: Assembly-CSharp}
+      data:
+        enabled: 1
+        _minNormalizedTime: 0
+        _maxNormalizedTime: 1
+        _holdBeforeStart: 1
+        _holdAfterEnd: 1
+        _interpolator:
+          type: 0
+          strength: 0
+          customCurve:
+            serializedVersion: 2
+            m_Curve: []
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+        _foldout: 1
+        _comment: 
+        runtimeFrom: 0
+        from: 0
+        to: 1
+        relative: 0
+        target: {fileID: 9020952846607958126}
 --- !u!114 &5115702075006735671
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -571,6 +597,18 @@ MonoBehaviour:
   isSoundPopupFx: 0
   RegisterOnBack: 0
   indexLayer: 0
+--- !u!225 &9020952846607958126
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4422246135273187724}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &4422246135377956720
 GameObject:
   m_ObjectHideFlags: 0

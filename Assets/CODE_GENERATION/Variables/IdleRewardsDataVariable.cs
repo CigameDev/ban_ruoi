@@ -40,6 +40,7 @@ namespace ScriptableObjectArchitecture
         public List<IRewardCanModify> RewardsList => _rewardsList;
         private DateTime timeHasReward = DateTime.MaxValue;
         public DateTime TimeHasReward => timeHasReward;
+        private int _currentChapter = 1;
 
         public float MaxIdleTime => Value.idleSecondsMax / testSpeed;
 
@@ -93,6 +94,7 @@ namespace ScriptableObjectArchitecture
 
             // var bestClearChapter = PlayerData.ZoneInfoSave.GetBestZoneIndex();
             var rewardsConfig = GetCurrentIdleRewardConfig();
+            _currentChapter = PlayerData.dataMap.mapUnlocked;
             if (rewardsConfig == null)
             {
                 rewardsConfig = Value.idleRewardsConfigs[^1];
@@ -242,11 +244,20 @@ namespace ScriptableObjectArchitecture
             });
         }
 
+
+        public void OnMMEvent(ResultWinEvent eventType)
+        {
+            if (_currentChapter != PlayerData.dataMap.mapUnlocked)
+            {
+                DoUnlockChapter();
+            }
+        }
+
         [Button]
         private void DoUnlockChapter()
         {
             // if (!simpleLockFeature.IsAvailable()) return;
-            PlayerData.dataMap.mapUnlocked += 1;
+            // PlayerData.dataMap.mapUnlocked += 1;
 
 
             for (int i = 0; i < _rewardsList.Count; i++)
@@ -292,9 +303,6 @@ namespace ScriptableObjectArchitecture
             }
         }
 
-        public void OnMMEvent(ResultWinEvent eventType)
-        {
-        }
 #if UNITY_EDITOR
 
         #region database
