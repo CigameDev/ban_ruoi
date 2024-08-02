@@ -35,5 +35,28 @@ public class StatSO : SerializedScriptableObject
                 }
             }
         }
+        LoadStats();
+    }
+
+    private void LoadStats()
+    {
+        var entities = Bgdb_Enemies.FindEntities(entity => !string.IsNullOrEmpty(entity.Bgdb_name));
+        foreach (Bgdb_Enemies entity in entities)
+        {
+            enemy_id = entity.Bgdb_enemy_id;
+            if(nameCode == entity.Bgdb_name)
+            {
+                var dmgStat = listStats.Find(s => s.statType == StatType.damage);
+                if (dmgStat != null) {
+                    dmgStat.baseValue = entity.Bgdb_enemy_atk;
+                }
+
+                var hpStat = listStats.Find(s => s.statType == StatType.maxHp);
+                if (hpStat != null)
+                {
+                    hpStat.baseValue = entity.Bgdb_enemy_hp;
+                }
+            }
+        }
     }
 }
