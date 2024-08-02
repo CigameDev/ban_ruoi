@@ -18,6 +18,7 @@ namespace SpaceShip.BG_Database
         private const string FreeRequirement = "Free";
         private const string AdsRequirement = "Ads";
         private const string IAPRequirement = "IAP";
+        private List<IRequirement> requirements = new List<IRequirement>();
         public Dictionary<string, BaseItem> baseItemConfig;
 
         public ShopDataVariable shopDataVariable;
@@ -28,6 +29,7 @@ namespace SpaceShip.BG_Database
         [Button]
         public void LoadData()
         {
+            requirements.Clear();
             iapReadDatabase.LoadData();//Load IAP truoc khi load Shop
 
             var entities = Bgdb_SHOP.FindEntities(entity => !string.IsNullOrEmpty(entity.Bgdb_name));
@@ -60,6 +62,8 @@ namespace SpaceShip.BG_Database
                             {
                                 UpdateRequirementOptions(requirementPairs, requirementOptions);
                             }
+
+                            requirements.Add(pack.requirement);
                         }
                         else
                         {
@@ -107,6 +111,21 @@ namespace SpaceShip.BG_Database
                 }
             }
         }
+#endif
+
+#if UNITY_EDITOR
+        [Button]
+        public void ResetShop()
+        {
+            if(requirements!= null && requirements.Count >0)
+            {
+                Debug.Log("Reset Requirement ");
+                foreach(var r in requirements)
+                {
+                    r.Reset();
+                }
+            }    
+        }    
 #endif
 
         private IReward PareReward(string rewardDataString)

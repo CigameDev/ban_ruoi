@@ -1,11 +1,10 @@
-using System;
 using DG.Tweening;
-using Doozy.Runtime.Common.Attributes;
 using EazyEngine.UI;
 using I2.Loc;
 using MoreMountains.Tools;
 using Sirenix.OdinInspector;
 using SpaceShip.UI;
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;

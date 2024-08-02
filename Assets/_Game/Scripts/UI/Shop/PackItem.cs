@@ -1,5 +1,6 @@
 using I2.Loc;
 using SpaceShip.Core;
+using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -33,6 +34,7 @@ namespace SpaceShip.UI
         public void SetPack(Pack pack)
         {
             if(pack == null) return;
+            CheckResetShopGoldDayRequirement(pack.requirement);
             string namePack = I2.Loc.LocalizationManager.GetTranslation("Shop/" + pack.idPack);
             this.pack = pack;
             UpdateNamePackI2();
@@ -132,6 +134,19 @@ namespace SpaceShip.UI
             {
                 noti.SetActive(isShow);
             }    
+        }    
+
+        private void CheckResetShopGoldDayRequirement(IRequirement requirement)
+        {
+            if (packType != PackType.GoldStore) return;
+            if (!(requirement is RequirementOptions)) return;
+            if(GameDatabase.Instance.playerDataVariable.Value.DataResetShop.IsReset())
+            {
+                requirement.Reset();
+                GameDatabase.Instance.playerDataVariable.Raise();
+            }
+
+
         }    
     }
 
