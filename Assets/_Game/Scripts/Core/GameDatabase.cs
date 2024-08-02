@@ -43,6 +43,7 @@ namespace SpaceShip.Core
         public BaseItem[] equipmentMaterials;
         public CombineCacheData combineCacheData;
         public BaseAbstractItem blueprintCategory;
+        public BaseItem missionPoint;
 
         private void OnEnable()
         {

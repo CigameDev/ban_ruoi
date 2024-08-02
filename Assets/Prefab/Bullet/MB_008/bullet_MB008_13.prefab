@@ -551,7 +551,7 @@ Transform:
   - {fileID: 746195957069604731}
   - {fileID: 378951204824109154}
   m_Father: {fileID: 1790484075583714233}
-  m_RootOrder: 7
+  m_RootOrder: 8
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2289109087374607346
 MonoBehaviour:
@@ -641,6 +641,7 @@ Transform:
   - {fileID: 480088445631807158}
   - {fileID: 7617152554916175942}
   - {fileID: 3522126662073555081}
+  - {fileID: 7535303946927309820}
   - {fileID: 4940499999607112337}
   - {fileID: 3579239105781698472}
   - {fileID: 1026081034196570702}
@@ -1004,6 +1005,8 @@ MonoBehaviour:
   eventName: changeBulletMoveTarget
   newBulletMoveCtrl:
     rid: 4616429518019362994
+  options: {fileID: 11400000, guid: 7bfb950b3c795ec42bc0de8a911fc6ff, type: 2}
+  bulletSpeedOptionKey: skill_bullet_speed
   references:
     version: 2
     RefIds:
@@ -1327,7 +1330,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1790484075583714233}
-  m_RootOrder: 6
+  m_RootOrder: 7
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1427929117799997993
 MonoBehaviour:
@@ -2733,6 +2736,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5082578782985159358}
   - component: {fileID: 5385301861237801229}
+  - component: {fileID: 2185689849611963342}
   m_Layer: 2
   m_Name: OnArrived
   m_TagString: Untagged
@@ -3211,7 +3215,7 @@ MonoBehaviour:
       data:
         Active: 1
         UniqueID: -1575609735
-        Label: Unity Events
+        Label: ' EventDisapper'
         ChannelMode: 0
         Channel: 0
         MMChannelDefinition: {fileID: 0}
@@ -3488,6 +3492,29 @@ MonoBehaviour:
         ResetEvents:
           m_PersistentCalls:
             m_Calls: []
+--- !u!114 &2185689849611963342
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4010112325650188588}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 932fe879a950ff6469349dafd712f35f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  options: {fileID: 11400000, guid: 7bfb950b3c795ec42bc0de8a911fc6ff, type: 2}
+  controller:
+    rid: 4509732309036957698
+  references:
+    version: 2
+    RefIds:
+    - rid: 4509732309036957698
+      type: {class: BindDataToMMFeedbackTime, ns: , asm: Assembly-CSharp}
+      data:
+        player: {fileID: 5385301861237801229}
+        fields: {fileID: 11400000, guid: 6c7b103fd528ce747bfbf93fdaf011bd, type: 2}
 --- !u!1 &4013957721269865569
 GameObject:
   m_ObjectHideFlags: 0
@@ -8444,7 +8471,7 @@ Transform:
   m_Children:
   - {fileID: 5825851552468704825}
   m_Father: {fileID: 1790484075583714233}
-  m_RootOrder: 10
+  m_RootOrder: 11
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!320 &3371905216496000901
 PlayableDirector:
@@ -13496,7 +13523,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1790484075583714233}
-  m_RootOrder: 8
+  m_RootOrder: 9
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &4818981207224467373
 MonoBehaviour:
@@ -14251,7 +14278,7 @@ Transform:
   m_Children:
   - {fileID: 7683298271056129318}
   m_Father: {fileID: 1790484075583714233}
-  m_RootOrder: 9
+  m_RootOrder: 10
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5578004801666275940
 GameObject:
@@ -14284,7 +14311,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 4940499999607112337}
-  m_RootOrder: 2
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
 --- !u!198 &4932684941729396417
 ParticleSystem:
@@ -19250,6 +19277,7 @@ GameObject:
   - component: {fileID: 7535303946927309820}
   - component: {fileID: 4334090885013719589}
   - component: {fileID: 1282812303023288127}
+  - component: {fileID: 497280378924192734}
   m_Layer: 2
   m_Name: Explosion
   m_TagString: Enemy
@@ -19266,15 +19294,15 @@ Transform:
   m_GameObject: {fileID: 5989528415598761462}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 3, y: 3, z: 3}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 3396935259753890345}
   - {fileID: 4133882249895085760}
   - {fileID: 7944119204155509923}
   - {fileID: 4424977894825694821}
-  m_Father: {fileID: 4940499999607112337}
-  m_RootOrder: 1
+  m_Father: {fileID: 1790484075583714233}
+  m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!58 &4334090885013719589
 CircleCollider2D:
@@ -19337,6 +19365,29 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
+--- !u!114 &497280378924192734
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5989528415598761462}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 932fe879a950ff6469349dafd712f35f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  options: {fileID: 11400000, guid: 7bfb950b3c795ec42bc0de8a911fc6ff, type: 2}
+  controller:
+    rid: 4509732309036957812
+  references:
+    version: 2
+    RefIds:
+    - rid: 4509732309036957812
+      type: {class: BindDataToChangeScale, ns: , asm: Assembly-CSharp}
+      data:
+        objTransform: {fileID: 7535303946927309820}
+        keyScale: explosionScale
 --- !u!1 &6055125121510390384
 GameObject:
   m_ObjectHideFlags: 0
@@ -20094,6 +20145,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4940499999607112337}
   - component: {fileID: 6059475177474290638}
+  - component: {fileID: 5985810191782562163}
   m_Layer: 2
   m_Name: ExplosionWrapper
   m_TagString: Untagged
@@ -20111,15 +20163,14 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 3, y: 3, z: 3}
-  m_ConstrainProportionsScale: 0
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 7050975829380599162}
-  - {fileID: 7535303946927309820}
   - {fileID: 1083702990284978354}
   - {fileID: 2329532006746341074}
   - {fileID: 7050975829608611550}
   m_Father: {fileID: 1790484075583714233}
-  m_RootOrder: 5
+  m_RootOrder: 6
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &6059475177474290638
 MonoBehaviour:
@@ -20149,6 +20200,29 @@ MonoBehaviour:
   eventOnDisable:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &5985810191782562163
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6915798406664954613}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 932fe879a950ff6469349dafd712f35f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  options: {fileID: 11400000, guid: 7bfb950b3c795ec42bc0de8a911fc6ff, type: 2}
+  controller:
+    rid: 4509732309036957811
+  references:
+    version: 2
+    RefIds:
+    - rid: 4509732309036957811
+      type: {class: BindDataToChangeScale, ns: , asm: Assembly-CSharp}
+      data:
+        objTransform: {fileID: 4940499999607112337}
+        keyScale: warningScale
 --- !u!1 &7050975828594742398
 GameObject:
   m_ObjectHideFlags: 0
@@ -34803,7 +34877,7 @@ Transform:
   - {fileID: 1940813159807790279}
   - {fileID: 7050975828594742399}
   m_Father: {fileID: 4940499999607112337}
-  m_RootOrder: 4
+  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!198 &7050975829608611545
 ParticleSystem:
@@ -39691,7 +39765,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1790484075583714233}
-  m_RootOrder: 11
+  m_RootOrder: 12
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &5358380687047472423
 MonoBehaviour:
@@ -39822,6 +39896,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7957632143029706242}
   - component: {fileID: 3214576276528207126}
+  - component: {fileID: 4971268551496336369}
   m_Layer: 2
   m_Name: OnBeginMove
   m_TagString: Untagged
@@ -40195,7 +40270,7 @@ MonoBehaviour:
       data:
         Active: 1
         UniqueID: -1575609735
-        Label: Unity Events
+        Label: EventExplode
         ChannelMode: 0
         Channel: 0
         MMChannelDefinition: {fileID: 0}
@@ -40373,7 +40448,7 @@ MonoBehaviour:
       data:
         Active: 1
         UniqueID: -819572807
-        Label: Unity Events
+        Label: EventStartExplode
         ChannelMode: 0
         Channel: 0
         MMChannelDefinition: {fileID: 0}
@@ -40460,6 +40535,29 @@ MonoBehaviour:
         ResetEvents:
           m_PersistentCalls:
             m_Calls: []
+--- !u!114 &4971268551496336369
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9074861962999494047}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 932fe879a950ff6469349dafd712f35f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  options: {fileID: 11400000, guid: 7bfb950b3c795ec42bc0de8a911fc6ff, type: 2}
+  controller:
+    rid: 4509732309036957697
+  references:
+    version: 2
+    RefIds:
+    - rid: 4509732309036957697
+      type: {class: BindDataToMMFeedbackTime, ns: , asm: Assembly-CSharp}
+      data:
+        player: {fileID: 3214576276528207126}
+        fields: {fileID: 11400000, guid: 6c7b103fd528ce747bfbf93fdaf011bd, type: 2}
 --- !u!1001 &872082460097804876
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -40625,7 +40723,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 7702843427655348621, guid: 26522875195a57f4594ab92093988784, type: 3}
       propertyPath: m_RootOrder
-      value: 3
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7702843427655348621, guid: 26522875195a57f4594ab92093988784, type: 3}
       propertyPath: m_LocalPosition.x

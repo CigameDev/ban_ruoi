@@ -28,6 +28,7 @@ namespace ScriptableObjectArchitecture
         public LongVariable gemVariable;
         public LongVariable coinVariable;
         public IntVariable energyVariable;
+        public IntVariable missionPointVariable;
         public GameEvent eventChangeEnergy;//HomeView
 
         public void ClearSaveGame()
@@ -108,6 +109,11 @@ namespace ScriptableObjectArchitecture
             if (energyVariable != null)
             {
                 energyVariable.Value = Value.Inventory.GetQuantity(GameDatabase.Instance.energyItem);
+            }
+
+            if (missionPointVariable != null)
+            {
+                missionPointVariable.Value = Value.Inventory.GetQuantity(GameDatabase.Instance.missionPoint);
             }
         }
 
