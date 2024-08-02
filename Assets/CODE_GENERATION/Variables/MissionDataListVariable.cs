@@ -1,0 +1,93 @@
+using Sirenix.OdinInspector;
+using SpaceShip.Core;
+using SpaceShip.Equipment;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+using UnityEngine.Events;
+
+namespace ScriptableObjectArchitecture
+{
+	[System.Serializable]
+	public class MissionDataListEvent : UnityEvent<MissionDataList> { }
+
+	[CreateAssetMenu(
+	    fileName = "MissionDataListVariable.asset",
+	    menuName = SOArchitecture_Utility.VARIABLE_SUBMENU + "MissionDataList",
+	    order = 120)]
+	public class MissionDataListVariable : BaseVariable<MissionDataList, MissionDataListEvent>
+	{
+		public List<MissionData> missions
+        {
+            get
+            {
+				return Value.missionDatas;
+            }
+        }
+
+        [SerializeReference]
+        public Dictionary<string, GameEvent> dictMissionEvents;
+
+        [SerializeReference]
+        public Dictionary<string, BaseItem> baseItemConfig;
+
+        [Button]
+		public void LoadDataFromDB()
+        {
+			var entities = Bgdb_Missions.FindEntities(e => !string.IsNullOrEmpty(e.Bgdb_name));
+			for(var i = 0; i < entities.Count; i++)
+            {
+                var entity = entities[i];
+                var missionData = missions[i];
+                string rewardDataString = entity.Bgdb_Rewards;
+                if (!string.IsNullOrEmpty(rewardDataString))
+                {
+                    missionData.rewards = PareReward(rewardDataString);
+                }
+                missionData.missionRequirement = int.Parse(entity.Bgdb_Requirements);
+                missionData.name = entity.Bgdb_mission_name;
+                missionData.i2CodeName = entity.Bgdb_i2_key;
+                missionData.mission_descripion = entity.Bgdb_mission_description;
+                if (dictMissionEvents.ContainsKey(entity.Bgdb_i2_key))
+                {
+                    missionData.gameEvent = dictMissionEvents[entity.Bgdb_i2_key];
+                }
+            }
+        }
+
+        private IReward PareReward(string rewardDataString)
+        {
+            string[] rewardPairs = rewardDataString.Split('|');
+            if (rewardPairs.Length == 1)
+            {
+                return CreateReward(rewardPairs[0]);
+            }
+            else if (rewardPairs.Length > 0)
+            {
+                ListReward listReward = new ListReward();
+                listReward.rewards = rewardPairs.Select(rp => CreateReward(rp)).Where(reward => reward != null).ToList();
+                return listReward;
+            }
+            return null;
+        }
+
+        private IReward CreateReward(string rewardPair)
+        {
+            string[] rewardData = rewardPair.Split(';');
+            string name = rewardData[0];
+            BaseItem baseItem = baseItemConfig.FirstOrDefault(x => x.Key == name).Value;
+            if (baseItem != null)
+            {
+                if (baseItem is ItemPackage itemPackage)
+                {
+                    return new PackageReward { item = itemPackage, amount = int.Parse(rewardData[1]) };
+                }
+                else
+                {
+                    return new ItemInventoryReward { item = baseItem, amount = int.Parse(rewardData[1]) };
+                }
+            }
+            return null;
+        }
+    }
+}
