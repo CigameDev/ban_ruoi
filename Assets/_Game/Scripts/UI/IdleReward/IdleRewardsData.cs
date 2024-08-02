@@ -39,7 +39,7 @@ namespace SpaceShip.UI
         public DateTime timeCalculate = DateTime.MinValue;
 
         public DateTime TimeCalculate =>
-            timeCalculate == DateTime.MinValue ?  WorldTimeAPI.Now : timeCalculate;
+            timeCalculate == DateTime.MinValue ? WorldTimeAPI.Now : timeCalculate;
 
         public float extraTime;
         public float existsAmount;
@@ -52,12 +52,12 @@ namespace SpaceShip.UI
         {
             var newAmount =
                 (
-                    Mathf.Min(maxTimeCalculate, (float)TimeCalculate.Subtract(lastDateTime).TotalSeconds )
-                     + extraTime) *
-                 rateOnSecond + existsAmount;
+                    Mathf.Min(maxTimeCalculate, (float)TimeCalculate.Subtract(lastDateTime).TotalSeconds)
+                    + extraTime) *
+                rateOnSecond + existsAmount;
             var roundAmount = Mathf.FloorToInt((float)newAmount);
             oddProduct = (float)(newAmount - roundAmount);
-            oddTime = (float)((newAmount - roundAmount) / rateOnSecond);
+            oddTime = rateOnSecond <= 0 ? 0 : ((float)((newAmount - roundAmount) / rateOnSecond));
             return roundAmount;
         }
 
@@ -78,7 +78,7 @@ namespace SpaceShip.UI
 
         public float GetRemainTime()
         {
-            return (1f / rateOnSecond) - OddTime;
+            return rateOnSecond <= 0 ? -1 : (1f / rateOnSecond) - OddTime;
         }
 
         public float GetRemainProduct()
@@ -88,14 +88,14 @@ namespace SpaceShip.UI
 
         public string GetSpeed()
         {
-            return $"{Math.Round((rateOnSecond/(60f*60f)),2).ToString(CultureInfo.CurrentCulture)}/h";
+            return $"{Math.Round((rateOnSecond / (60f * 60f)), 2).ToString(CultureInfo.CurrentCulture)}/h";
         }
     }
 
     [System.Serializable]
     public class IdleRewardDataSave
     {
-        public DateTime lastDateTimeClaim =  DateTime.MinValue;
+        public DateTime lastDateTimeClaim = DateTime.MinValue;
         public List<IdleRewardClaimInfo> claimInfo = new();
     }
 
