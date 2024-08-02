@@ -27,6 +27,9 @@ namespace SpaceShip.Data
 
         public IdleRewardDataSave idleRewards;
         public ChapterPackDataSave chapterPackDataSave;
+        public StarterPackDataSave starterPackDataSave;
+        public GemShopDataSave gemShopDataSave;
+        
         public Inventory Inventory
         {
             get
@@ -64,6 +67,36 @@ namespace SpaceShip.Data
             }
         }
 
+        public StarterPackDataSave StarterPackDataSave
+        {
+            get
+            {
+                if (starterPackDataSave == null)
+                {
+                    starterPackDataSave = new StarterPackDataSave();
+                }
+                return starterPackDataSave;
+            }
+            set
+            {
+                starterPackDataSave = value;
+            }
+        }    
+        public GemShopDataSave GemShopDataSave
+        {
+            get
+            {
+                if(gemShopDataSave == null)
+                {
+                    gemShopDataSave = new GemShopDataSave();
+                }    
+                return gemShopDataSave;
+            }
+            set
+            {
+                gemShopDataSave = value;
+            }
+        }    
         public List<string> unlockedFeatures;
 
         public List<string> UnlockedFeatures

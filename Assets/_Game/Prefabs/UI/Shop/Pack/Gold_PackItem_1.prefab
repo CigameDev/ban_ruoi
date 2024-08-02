@@ -153,7 +153,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &5985879046923190149
 RectTransform:
   m_ObjectHideFlags: 0
@@ -578,9 +578,17 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6571892706746954927, guid: 56fadc14fd3fafc42b7c3681381e522b, type: 3}
+      propertyPath: noti
+      value: 
+      objectReference: {fileID: 1613062375102711092}
+    - target: {fileID: 6571892706746954927, guid: 56fadc14fd3fafc42b7c3681381e522b, type: 3}
       propertyPath: packName
       value: 
       objectReference: {fileID: 7196747048454823006}
+    - target: {fileID: 6571892706746954927, guid: 56fadc14fd3fafc42b7c3681381e522b, type: 3}
+      propertyPath: packType
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 6571892706746954927, guid: 56fadc14fd3fafc42b7c3681381e522b, type: 3}
       propertyPath: amountReward
       value: 
@@ -605,6 +613,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 37.200005
       objectReference: {fileID: 0}
+    - target: {fileID: 7415774635427476320, guid: 56fadc14fd3fafc42b7c3681381e522b, type: 3}
+      propertyPath: packItem
+      value: 
+      objectReference: {fileID: 4628178514418359636}
     - target: {fileID: 7544401803590724551, guid: 56fadc14fd3fafc42b7c3681381e522b, type: 3}
       propertyPath: m_Name
       value: Gold_PackItem_1
@@ -639,6 +651,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 598936065320146154, guid: 56fadc14fd3fafc42b7c3681381e522b, type: 3}
   m_PrefabInstance: {fileID: 1949665351090416123}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &4628178514418359636 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6571892706746954927, guid: 56fadc14fd3fafc42b7c3681381e522b, type: 3}
+  m_PrefabInstance: {fileID: 1949665351090416123}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51b774321e2575f49b8e65f02409a6f4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &7196747048454823006 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8705846212074157477, guid: 56fadc14fd3fafc42b7c3681381e522b, type: 3}

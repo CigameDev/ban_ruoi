@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using EazyEngine.UI;
 using ScriptableObjectArchitecture;
 using SpaceShip.Core;
-using UnityEditor;
 using UnityEngine;
 
 namespace SpaceShip.UI

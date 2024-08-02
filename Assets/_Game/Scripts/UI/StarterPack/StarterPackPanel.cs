@@ -1,4 +1,4 @@
-using EazyEngine.UI;
+﻿using EazyEngine.UI;
 using ScriptableObjectArchitecture;
 using SpaceShip.BG_Database;
 using SpaceShip.Core;
@@ -21,13 +21,18 @@ namespace SpaceShip.UI
 		[SerializeField] private GameObject rewardSlotUI_StarterPack;
 		[SerializeField] private Transform rewardHolder;
         [SerializeField] private TextMeshProUGUI priceText, priceRealText, discountText;
-        [SerializeField] private Button claimButton;
+        [SerializeField] private TextMeshProUGUI cooldownText;
+        [SerializeField] private Button claimButton,closeButton;
         [SerializeField] private ListIAPItemVariable iaps;
         [SerializeField] private BaseItemNameConfig itemNameConfig;
         [SerializeField] private List<RewardSlotUI> rewardSlots;
+        [SerializeField] GameEvent eventHideNotiStarterPackBtn, eventActiveVibrateStarterPackBtn, eventHideStarterPackBtn;
 
         private ListReward reward;
         private IapRequirement requirement;
+        private double totalSeconds =0;
+        private string RemainTime;
+        private bool isCooldown;
 
 
 
@@ -36,14 +41,56 @@ namespace SpaceShip.UI
             
         }
 
+
+        private void OnEnable()
+        {
+            totalSeconds = GameDatabase.Instance.playerDataVariable.Value.StarterPackDataSave.GetSecondsRemain();
+            RemainTime = I2.Loc.LocalizationManager.GetTranslation(GameConst.TIME_REMAIN);
+            isCooldown = totalSeconds > 0f;
+        }
         private void Start()
         {
+            GameDatabase.Instance.playerDataVariable.Value.StarterPackDataSave.autoShow = false;
+            GameDatabase.Instance.playerDataVariable.Raise();
+
             SetUpReward_Requirement();
             SetText();
 
             claimButton.onClick.AddListener(OnclickClaim);
+            closeButton.onClick.AddListener(OnclickCloseBtn);
+
+           
         }
 
+
+        private void Update()
+        {
+            ShowCooldown();
+        }
+
+        private void ShowCooldown()
+        {
+            if (!isCooldown) return;
+            if(totalSeconds <=0)
+            {
+                GameDatabase.instance.playerDataVariable.Value.StarterPackDataSave.isTimeOut = true;
+                GameDatabase.instance.playerDataVariable.Raise();
+                this.gameObject.SetActive(false);
+                isCooldown = false;
+                return;
+            }    
+            else
+            {
+                int hours = (int)(totalSeconds / 3600);
+                int minutes = (int)((totalSeconds % 3600) / 60);
+                int seconds = (int)(totalSeconds % 60);
+
+                string times = string.Format("{0:D2}:{1:D2}:{2:D2}", hours, minutes, seconds);
+                cooldownText.text = $"{RemainTime} {times}";
+                totalSeconds -= Time.deltaTime;
+
+            }    
+        }    
         private void OnclickClaim()
         {
             if (requirement == null)
@@ -63,32 +110,35 @@ namespace SpaceShip.UI
 
         public void ShowRewardAction(bool value)
         {
-            List<IReward> rewards = new List<IReward>();
-            foreach (var r in reward.rewards)
-            {
-                if (r is PackageReward nestedPackageReward)
-                {
-                    rewards.AddRange(nestedPackageReward.ExtractRewards());
-                }
-                else
-                {
-                    rewards.Add(r);
-                }
-            }
-           
-            PopupInfoRewards popupInfo = new PopupInfoRewards
-            {
-
-                rewards = rewards,
-                canMulti = true,
-                saveType = RewardClaimTiming.Immediate
-            };
-            GameDatabase.Instance.popupInfoRewardsGameEvent.Raise(popupInfo);
-
             if(value)
             {
+                List<IReward> rewards = new List<IReward>();
+                foreach (var r in reward.rewards)
+                {
+                    if (r is PackageReward nestedPackageReward)
+                    {
+                        rewards.AddRange(nestedPackageReward.ExtractRewards());
+                    }
+                    else
+                    {
+                        rewards.Add(r);
+                    }
+                }
+
+                PopupInfoRewards popupInfo = new PopupInfoRewards
+                {
+
+                    rewards = rewards,
+                    canMulti = true,
+                    saveType = RewardClaimTiming.Immediate
+                };
+
+                GameDatabase.Instance.popupInfoRewardsGameEvent.Raise(popupInfo);
+                GameDatabase.Instance.playerDataVariable.Value.StarterPackDataSave.IsPurchased = true;
+                GameDatabase.Instance.playerDataVariable.Raise();
+                eventHideStarterPackBtn?.Raise();
                 this.gameObject.SetActive(false);
-            }    
+            }
         }
 
         private void SetUpReward_Requirement()
@@ -164,9 +214,16 @@ namespace SpaceShip.UI
         private void OnDestroy()
         {
             claimButton.onClick.RemoveListener(OnclickClaim);
+            closeButton.onClick.RemoveListener(OnclickCloseBtn);
 
         }
 
+        private void OnclickCloseBtn()
+        {
+            eventHideNotiStarterPackBtn?.Raise();
+            eventActiveVibrateStarterPackBtn?.Raise();
+            this.gameObject.SetActive(false);
+        }
     }
 	
 }

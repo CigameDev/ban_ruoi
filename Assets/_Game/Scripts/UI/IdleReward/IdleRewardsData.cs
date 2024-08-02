@@ -106,11 +106,4 @@ namespace SpaceShip.UI
         public DateTime lastDateTimeCalculate = DateTime.MinValue;
         public float canClaimAmount;
     }
-
-    [System.Serializable]
-    public class ChapterPackDataSave
-    {
-        public List<string> IDsPurchased = new();
-
-    }    
 }

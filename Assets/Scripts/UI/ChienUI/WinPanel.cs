@@ -78,6 +78,8 @@ public class WinPanel : UIElement
         SetReward();
         ClaimReward();
         ShowReward();
+
+        GameDatabase.Instance.playerDataVariable.Value.StarterPackDataSave.ActiveStarterPack();
         GameDatabase.Instance.playerDataVariable.Raise();
 
         if (Manager.Instance.saveData.canRevive == false)
