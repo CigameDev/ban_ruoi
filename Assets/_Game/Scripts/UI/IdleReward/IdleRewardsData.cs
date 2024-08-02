@@ -61,7 +61,7 @@ namespace SpaceShip.UI
         public DateTime timeCalculate = DateTime.MinValue;
 
         public DateTime TimeCalculate =>
-            timeCalculate == DateTime.MinValue ?  WorldTimeAPI.Now : timeCalculate;
+            timeCalculate == DateTime.MinValue ? WorldTimeAPI.Now : timeCalculate;
 
         public float extraTime;
         public float existsAmount;
@@ -74,12 +74,12 @@ namespace SpaceShip.UI
         {
             var newAmount =
                 (
-                    Mathf.Min(maxTimeCalculate, (float)TimeCalculate.Subtract(lastDateTime).TotalSeconds )
-                     + extraTime) *
-                 rateOnSecond + existsAmount;
+                    Mathf.Min(maxTimeCalculate, (float)TimeCalculate.Subtract(lastDateTime).TotalSeconds)
+                    + extraTime) *
+                rateOnSecond + existsAmount;
             var roundAmount = Mathf.FloorToInt((float)newAmount);
             oddProduct = (float)(newAmount - roundAmount);
-            oddTime = (float)((newAmount - roundAmount) / rateOnSecond);
+            oddTime = rateOnSecond <= 0 ? 0 : ((float)((newAmount - roundAmount) / rateOnSecond));
             return roundAmount;
         }
 
@@ -100,7 +100,7 @@ namespace SpaceShip.UI
 
         public float GetRemainTime()
         {
-            return (1f / rateOnSecond) - OddTime;
+            return rateOnSecond <= 0 ? -1 : (1f / rateOnSecond) - OddTime;
         }
 
         public float GetRemainProduct()

@@ -132,9 +132,16 @@ namespace ScriptableObjectArchitecture
                     else
                     {
                         var remain = newMod.GetRemainTime();
-                        if (TimeNow.AddSeconds(remain) < timeHasReward)
+                        if (remain >= 0)
                         {
-                            timeHasReward = TimeNow.AddSeconds(remain);
+                            if (TimeNow.AddSeconds(remain) < timeHasReward)
+                            {
+                                timeHasReward = TimeNow.AddSeconds(remain);
+                            }
+                        }
+                        else
+                        {
+                            timeHasReward = DateTime.MaxValue;
                         }
                     }
                 }
