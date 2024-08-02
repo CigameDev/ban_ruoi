@@ -542,7 +542,7 @@ MonoBehaviour:
   _id: 
   _foldoutControl: 1
   _foldoutEvents: 1
-  _duration: 3
+  _duration: 2.5
   timeMode: 1
   wrapMode: 0
   arrivedAction: 3
@@ -581,7 +581,7 @@ MonoBehaviour:
       data:
         enabled: 1
         _minNormalizedTime: 0
-        _maxNormalizedTime: 0.33333334
+        _maxNormalizedTime: 0.4
         _holdBeforeStart: 1
         _holdAfterEnd: 0
         _interpolator:
@@ -607,8 +607,8 @@ MonoBehaviour:
       type: {class: TweenGraphicColor, ns: UnityExtensions.Tween, asm: Assembly-CSharp}
       data:
         enabled: 1
-        _minNormalizedTime: 0.16666667
-        _maxNormalizedTime: 0.33333334
+        _minNormalizedTime: 0.2
+        _maxNormalizedTime: 0.4
         _holdBeforeStart: 1
         _holdAfterEnd: 0
         _interpolator:
@@ -663,8 +663,8 @@ MonoBehaviour:
       type: {class: TweenTransformScale, ns: UnityExtensions.Tween, asm: Assembly-CSharp}
       data:
         enabled: 1
-        _minNormalizedTime: 0.33333334
-        _maxNormalizedTime: 0.4333333
+        _minNormalizedTime: 0.4
+        _maxNormalizedTime: 0.52
         _holdBeforeStart: 1
         _holdAfterEnd: 1
         _interpolator:
@@ -691,8 +691,8 @@ MonoBehaviour:
       type: {class: TweenCanvasGroupAlpha, ns: UnityExtensions.Tween, asm: Assembly-CSharp}
       data:
         enabled: 1
-        _minNormalizedTime: 0.5
-        _maxNormalizedTime: 0.59999996
+        _minNormalizedTime: 0.6
+        _maxNormalizedTime: 0.71999997
         _holdBeforeStart: 1
         _holdAfterEnd: 0
         _interpolator:
@@ -715,8 +715,8 @@ MonoBehaviour:
       type: {class: TweenSubPlayerNormalizedTime, ns: UnityExtensions.Tween, asm: Assembly-CSharp}
       data:
         enabled: 1
-        _minNormalizedTime: 0.33333334
-        _maxNormalizedTime: 0.5
+        _minNormalizedTime: 0.4
+        _maxNormalizedTime: 0.6
         _holdBeforeStart: 1
         _holdAfterEnd: 1
         _interpolator:
@@ -739,7 +739,7 @@ MonoBehaviour:
       type: {class: TweenCanvasGroupAlpha, ns: UnityExtensions.Tween, asm: Assembly-CSharp}
       data:
         enabled: 1
-        _minNormalizedTime: 0.6666667
+        _minNormalizedTime: 0.8
         _maxNormalizedTime: 1
         _holdBeforeStart: 1
         _holdAfterEnd: 1
@@ -1126,7 +1126,7 @@ MonoBehaviour:
       onExitTransition:
         m_PersistentCalls:
           m_Calls: []
-      duration: 1
+      duration: 0.5
       timeMode: 0
     - id: Transition 1
       label: phase3
@@ -1138,7 +1138,7 @@ MonoBehaviour:
       onExitTransition:
         m_PersistentCalls:
           m_Calls: []
-      duration: 1
+      duration: 0.5
       timeMode: 0
     - id: Transition 2
       label: unlock
@@ -1150,7 +1150,7 @@ MonoBehaviour:
       onExitTransition:
         m_PersistentCalls:
           m_Calls: []
-      duration: 1
+      duration: 0.5
       timeMode: 0
     - id: Transition 3
       label: removeBlock
@@ -1251,6 +1251,7 @@ RectTransform:
   - {fileID: 8863015818575911665}
   - {fileID: 7231777605358296261}
   - {fileID: 4549164442559775274}
+  - {fileID: 375430865508747502}
   m_Father: {fileID: 8686213337491693478}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -2639,6 +2640,306 @@ MonoBehaviour:
   sfxBtn: 1
   btnSound: Button_Sfx
   betterTransitions: []
+--- !u!1 &5813030770961177601
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 375430865508747502}
+  - component: {fileID: 2307060418396519791}
+  - component: {fileID: 188855338353185000}
+  m_Layer: 5
+  m_Name: TweenShowUnlock (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &375430865508747502
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5813030770961177601}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8838927537848336729}
+  m_RootOrder: 7
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &2307060418396519791
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5813030770961177601}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0fdc95d9dfe9cf54398eecb6868b0335, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _updateMode: 0
+  _id: 
+  _foldoutControl: 1
+  _foldoutEvents: 1
+  _duration: 2.5
+  timeMode: 1
+  wrapMode: 0
+  arrivedAction: 3
+  sampleOnAwake: 0
+  runOnEnable: 0
+  _onForwardArrived:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 8553520823617356712}
+        m_TargetAssemblyTypeName: UnityEngine.UI.Selectable, UnityEngine.UI
+        m_MethodName: set_interactable
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+  _onBackArrived:
+    m_PersistentCalls:
+      m_Calls: []
+  _animations:
+  - rid: 3437993228029919360
+  - rid: 3437993228029919361
+  - rid: 3437993228029919362
+  - rid: 3437993228029919363
+  - rid: 3437993229543276744
+  - rid: 3437993229543276797
+  references:
+    version: 2
+    RefIds:
+    - rid: 3437993228029919360
+      type: {class: TweenRectTransformSizeDelta, ns: UnityExtensions.Tween, asm: Assembly-CSharp}
+      data:
+        enabled: 1
+        _minNormalizedTime: 0
+        _maxNormalizedTime: 0.4
+        _holdBeforeStart: 1
+        _holdAfterEnd: 0
+        _interpolator:
+          type: 7
+          strength: 0.5
+          customCurve:
+            serializedVersion: 2
+            m_Curve: []
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+        _foldout: 1
+        _comment: 
+        runtimeFrom: 0
+        from: {x: 0, y: 100}
+        to: {x: 1200, y: 100}
+        relative: 0
+        target: {fileID: 4494413293641731818}
+        toggle:
+          x: 1
+          y: 0
+    - rid: 3437993228029919361
+      type: {class: TweenGraphicColor, ns: UnityExtensions.Tween, asm: Assembly-CSharp}
+      data:
+        enabled: 1
+        _minNormalizedTime: 0.2
+        _maxNormalizedTime: 0.4
+        _holdBeforeStart: 1
+        _holdAfterEnd: 0
+        _interpolator:
+          type: 0
+          strength: 0
+          customCurve:
+            serializedVersion: 2
+            m_Curve: []
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+        _foldout: 1
+        _comment: 
+        runtimeFrom: 0
+        from: {r: 1, g: 1, b: 1, a: 0}
+        to: {r: 1, g: 1, b: 1, a: 1}
+        relative: 0
+        target: {fileID: 2289334094838465304}
+        useGradient: 0
+        gradient:
+          serializedVersion: 2
+          key0: {r: 1, g: 1, b: 1, a: 1}
+          key1: {r: 1, g: 1, b: 1, a: 1}
+          key2: {r: 0, g: 0, b: 0, a: 0}
+          key3: {r: 0, g: 0, b: 0, a: 0}
+          key4: {r: 0, g: 0, b: 0, a: 0}
+          key5: {r: 0, g: 0, b: 0, a: 0}
+          key6: {r: 0, g: 0, b: 0, a: 0}
+          key7: {r: 0, g: 0, b: 0, a: 0}
+          ctime0: 0
+          ctime1: 65535
+          ctime2: 0
+          ctime3: 0
+          ctime4: 0
+          ctime5: 0
+          ctime6: 0
+          ctime7: 0
+          atime0: 0
+          atime1: 65535
+          atime2: 0
+          atime3: 0
+          atime4: 0
+          atime5: 0
+          atime6: 0
+          atime7: 0
+          m_Mode: 0
+          m_NumColorKeys: 2
+          m_NumAlphaKeys: 2
+        toggleRGB: 0
+        toggleAlpha: 1
+    - rid: 3437993228029919362
+      type: {class: TweenTransformScale, ns: UnityExtensions.Tween, asm: Assembly-CSharp}
+      data:
+        enabled: 1
+        _minNormalizedTime: 0.4
+        _maxNormalizedTime: 0.52
+        _holdBeforeStart: 1
+        _holdAfterEnd: 1
+        _interpolator:
+          type: 8
+          strength: 0.5
+          customCurve:
+            serializedVersion: 2
+            m_Curve: []
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+        _foldout: 1
+        _comment: 
+        runtimeFrom: 0
+        from: {x: 1, y: 1, z: 1}
+        to: {x: 1.3, y: 1.3, z: 1}
+        relative: 0
+        target: {fileID: 5596331506586109248}
+        toggle:
+          x: 1
+          y: 1
+          z: 0
+    - rid: 3437993228029919363
+      type: {class: TweenCanvasGroupAlpha, ns: UnityExtensions.Tween, asm: Assembly-CSharp}
+      data:
+        enabled: 1
+        _minNormalizedTime: 0.6
+        _maxNormalizedTime: 0.71999997
+        _holdBeforeStart: 1
+        _holdAfterEnd: 0
+        _interpolator:
+          type: 0
+          strength: 0
+          customCurve:
+            serializedVersion: 2
+            m_Curve: []
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+        _foldout: 1
+        _comment: 
+        runtimeFrom: 0
+        from: 0
+        to: 1
+        relative: 0
+        target: {fileID: 4089576907161649805}
+    - rid: 3437993229543276744
+      type: {class: TweenSubPlayerNormalizedTime, ns: UnityExtensions.Tween, asm: Assembly-CSharp}
+      data:
+        enabled: 1
+        _minNormalizedTime: 0.4
+        _maxNormalizedTime: 0.6
+        _holdBeforeStart: 1
+        _holdAfterEnd: 1
+        _interpolator:
+          type: 0
+          strength: 0
+          customCurve:
+            serializedVersion: 2
+            m_Curve: []
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+        _foldout: 1
+        _comment: 
+        runtimeFrom: 0
+        from: 0
+        to: 1
+        relative: 0
+        target: {fileID: 6683133182562848339}
+    - rid: 3437993229543276797
+      type: {class: TweenCanvasGroupAlpha, ns: UnityExtensions.Tween, asm: Assembly-CSharp}
+      data:
+        enabled: 1
+        _minNormalizedTime: 0.8
+        _maxNormalizedTime: 1
+        _holdBeforeStart: 1
+        _holdAfterEnd: 1
+        _interpolator:
+          type: 0
+          strength: 0
+          customCurve:
+            serializedVersion: 2
+            m_Curve: []
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+        _foldout: 1
+        _comment: 
+        runtimeFrom: 0
+        from: 0
+        to: 1
+        relative: 0
+        target: {fileID: 8458337995352941768}
+--- !u!114 &188855338353185000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5813030770961177601}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5d5c40147b769d468c498048cd94d15, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  tweenShow: {fileID: 0}
+  tweenClose: {fileID: 0}
+  tweenActive: {fileID: 0}
+  onStartCloseEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  onStartShow:
+    m_PersistentCalls:
+      m_Calls: []
+  onCompleteShow:
+    m_PersistentCalls:
+      m_Calls: []
+  localTweenShow: {fileID: 2307060418396519791}
+  localTweenHide: {fileID: 0}
+  isSoundPopupFx: 0
+  RegisterOnBack: 0
+  indexLayer: 0
 --- !u!1 &5964864039554986032
 GameObject:
   m_ObjectHideFlags: 0

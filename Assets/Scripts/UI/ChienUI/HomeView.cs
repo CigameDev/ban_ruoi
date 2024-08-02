@@ -368,7 +368,7 @@ public class HomeView : MonoBehaviour
     }
     private void ClickIdleRewardBtn()
     {
-        ShowComingSoon();
+        // ShowComingSoon();
     }
 
     private void ClickChapterRewardBtn()

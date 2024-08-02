@@ -244,5 +244,24 @@ namespace EazyEngine.UI
                 localTweenShow.onForwardArrived -= OnCompleteShow;
             }
         }
+        
+        
+        [Button]
+        private void ChangeTotalDurationKeepAnimTime(float duration)
+        {
+            var tween = localTweenShow;
+            var currentDuration = tween.duration;
+
+            tween.duration = duration;
+            for (int i = 0; i < tween.animationCount; i++)
+            {
+                var t = tween.GetAnimation(i);
+                var minRange = t.minNormalizedTime * currentDuration;
+                var maxRange = t.maxNormalizedTime * currentDuration;
+                
+                t.minNormalizedTime = minRange / duration;
+                t.maxNormalizedTime = maxRange / duration;
+            }
+        }
     }
 }

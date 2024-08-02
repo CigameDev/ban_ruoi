@@ -184,5 +184,49 @@ namespace SpaceShip.Core
             if (infoConfigs == null || infoConfigs.Length <= 2) return defValue;
             return Convert.ToInt32(infoConfigs[2]);
         }
+        
+        public static List<IReward> ExtractRewards(List<IReward> rewardReceive, List<IReward> rewardExtract)
+        {
+            foreach (var reward in rewardExtract)
+            {
+                var rewardClone = reward.Clone();
+                switch (rewardClone)
+                {
+                    case MultiReward multi:
+                        var extract = multi.ExtractRewards();
+                        foreach (var extractInfo in extract)
+                        {
+                            ExtractRewards(rewardReceive, extractInfo);
+                        }
+
+                        break;
+                    default:
+                        rewardReceive.Add(rewardClone);
+                        break;
+                }
+            }
+
+            return rewardReceive;
+        }
+		
+        public static List<IReward> ExtractRewards(List<IReward> rewardReceive, IReward reward)
+        {
+            switch (reward)
+            {
+                case MultiReward multi:
+                    var extract = multi.ExtractRewards();
+                    foreach (var extractInfo in extract)
+                    {
+                        ExtractRewards(rewardReceive, extractInfo);
+                    }
+
+                    break;
+                default:
+                    rewardReceive.Add(reward);
+                    break;
+            }
+
+            return rewardReceive;
+        }
     }
 }
