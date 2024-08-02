@@ -73,6 +73,7 @@ namespace ScriptableObjectArchitecture
         [Button]
         public List<ItemAndQuantity> GetListPriceFromAndToLevel(CharacterEquipmentItem characterEquipmentItem, int from, int to)
         {
+            from = Mathf.Max(1, from); //cap from always from 1
             var upgradeConfig = Value.lstCost.Where(x => x.level >= from && x.level < to).ToList();
             if (upgradeConfig.Count == 0) return null;
             int costGold = upgradeConfig[0].goldRequired;

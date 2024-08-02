@@ -150,12 +150,12 @@ namespace SpaceShip.UI
             var rewards = new List<IReward>();
 
             LogicUtils.ExtractRewards(rewards, idleRewardsDataVariable.RewardsList.Cast<IReward>().ToList());
+            idleRewardsDataVariable.ClaimRewards();
             GameDatabase.Instance.popupInfoRewardsGameEvent.Raise(new PopupInfoRewards()
             {
                 rewards = rewards,
                 saveType = RewardClaimTiming.Immediate,
             });
-            idleRewardsDataVariable.ClaimRewards();
             Refresh();
         }
 
