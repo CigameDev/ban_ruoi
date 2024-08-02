@@ -81,6 +81,7 @@ namespace SpaceShip.UI
         public virtual void PerformRewardAction()
         {
             List<IReward> rewards = new List<IReward>();
+            List<IReward> rewardsDouble = null;
             if (reward is PackageReward packageReward)
             {
                 rewards.AddRange(packageReward.ExtractRewards());
@@ -122,9 +123,12 @@ namespace SpaceShip.UI
                     packItem.ShowBonusGemPack(false);
                     if(!GameDatabase.Instance.playerDataVariable.Value.GemShopDataSave.CheckPurchasedById(packItem.GetPackId()))
                     {
+                        rewardsDouble = new();
                         foreach(var r in rewards)
                         {
-                            if(r is ItemInventoryReward itemReward)
+                            IReward rewardClone = r.Clone();
+                            rewardsDouble.Add(rewardClone);
+                            if(rewardClone is ItemInventoryReward itemReward)
                             {
                                 itemReward.amount *= 2;
                             }    
@@ -142,12 +146,11 @@ namespace SpaceShip.UI
                     }    
                          
                 }    
-
             }
 
             PopupInfoRewards popupInfo = new PopupInfoRewards
             {
-                rewards = rewards,
+                rewards = rewardsDouble != null? rewardsDouble : rewards,
                 canMulti = true,
                 saveType = RewardClaimTiming.Immediate
             };

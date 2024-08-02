@@ -96,6 +96,7 @@ namespace SpaceShip.UI
                 }
                 packItem.SetBgImage(backGroundChapterPackSO.backgrounds[i % 5]);
                 packItem.SetRewardHolderImage(backGroundChapterPackSO.rewardHolders[i % 5]);
+                packItem.SetBorderImage(backGroundChapterPackSO.borders[i % 5]);
                 hasChapterpack = true;
 
             }
