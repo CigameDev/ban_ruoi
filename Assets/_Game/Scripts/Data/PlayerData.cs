@@ -29,7 +29,8 @@ namespace SpaceShip.Data
         public ChapterPackDataSave chapterPackDataSave;
         public StarterPackDataSave starterPackDataSave;
         public GemShopDataSave gemShopDataSave;
-        
+        public DataResetShop dataResetShop;
+
         public Inventory Inventory
         {
             get
@@ -142,6 +143,19 @@ namespace SpaceShip.Data
                 chapterPackDataSave = value;
             }
         }
+
+        public DataResetShop DataResetShop
+        {
+            get
+            {
+                if(dataResetShop == null)
+                {
+                    dataResetShop = new DataResetShop();
+                }    
+                return dataResetShop;
+            }
+            set { dataResetShop = value; }
+        }    
 
 
 

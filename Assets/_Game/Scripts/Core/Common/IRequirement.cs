@@ -159,6 +159,10 @@ namespace SpaceShip.Core
 
         public override void Reset()
         {
+            if(availableControl != null)
+            {
+                availableControl.Reset();
+            }
         }
 
         public override string GetStateKey()
@@ -223,6 +227,10 @@ namespace SpaceShip.Core
 
         public override void Reset()
         {
+            if (availableControl != null)
+            {
+                availableControl.Reset();
+            }
         }
 
         public override string GetStateKey()
@@ -336,6 +344,10 @@ namespace SpaceShip.Core
         public override void Reset()
         {
             accumNumber = 0;
+            if (availableControl != null)
+            {
+                availableControl.Reset();
+            }
         }
 
         public override string GetStateKey()
@@ -497,6 +509,13 @@ namespace SpaceShip.Core
         public override void Reset()
         {
             activeRequirement = null;
+            foreach(var requirement in requirements)
+            {
+                if(requirement is BaseRequirement baseRequirement)
+                {
+                    baseRequirement.Reset();
+                }    
+            }
         }
 
         public override string GetStateKey()
@@ -707,6 +726,8 @@ namespace SpaceShip.Core
 
         float GetRemainTime();
         bool IsAvaiable(string idIap);
+
+        void Reset();
     }
 
     [System.Serializable]
@@ -776,6 +797,13 @@ namespace SpaceShip.Core
         {
             return IsAvailableCurrent();
         }
+
+        public void Reset()
+        {
+            CurrentTime = 0;
+            GameDatabase.Instance.SaveData(idSave + "_number", CurrentTime);
+            ES3.Save(idSave + "_number", CurrentTime);
+        }
     }
 
     [System.Serializable]
@@ -837,6 +865,11 @@ namespace SpaceShip.Core
         {
             return GetRemainTime() <= 0;
         }
+
+        public void Reset()
+        {
+            
+        }
     }
 
     [System.Serializable]
@@ -894,6 +927,11 @@ namespace SpaceShip.Core
         public bool IsAvaiable(string idIap)
         {
             return IsAvailableCurrent();
+        }
+
+        public void Reset()
+        {
+            
         }
     }
 

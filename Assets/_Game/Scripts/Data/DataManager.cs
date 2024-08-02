@@ -193,4 +193,21 @@ namespace SpaceShip.Data
         }    
     }
 
+    [System.Serializable]
+    public class DataResetShop
+    {
+        public DateTime lastTime = DateTime.MinValue;
+
+        public bool IsReset()
+        {
+            DateTime now = WorldTimeAPI.Now;
+            if(now.Date > lastTime.Date)
+            {
+                lastTime = now;
+                return true;
+            }    
+            return false;
+        }    
+    }
+
 }
