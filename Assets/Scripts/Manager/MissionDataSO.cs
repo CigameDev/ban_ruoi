@@ -9,14 +9,14 @@ using UnityEngine.Events;
 
 [CreateAssetMenu(fileName = "ListMissions", menuName = "Mission/ListMissionSO")]
 
-public class MissionDataSO : ScriptableObject
+public class MissionDataSO : SerializedScriptableObject
 {
     public List<MissionData> missions;
 
-    [SerializeReference]
+    public List<MissionData> missionRewards;
+
     public Dictionary<string, GameEvent> dictMissionEvents;
 
-    [SerializeReference]
     public Dictionary<string, BaseItem> baseItemConfig;
 
     private bool isReset;
@@ -37,13 +37,30 @@ public class MissionDataSO : ScriptableObject
                 missionData.rewards = PareReward(rewardDataString);
             }
             missionData.missionRequirement = int.Parse(entity.Bgdb_Requirements);
-            missionData.name = entity.Bgdb_mission_name;
+            //missionData.name = entity.Bgdb_mission_name;
             missionData.i2CodeName = entity.Bgdb_i2_key;
             missionData.mission_descripion = entity.Bgdb_mission_description;
             if (dictMissionEvents.ContainsKey(entity.Bgdb_i2_key))
             {
                 missionData.gameEvent = dictMissionEvents[entity.Bgdb_i2_key];
             }
+        }
+        LoadMissionRewards();
+    }
+
+    private void LoadMissionRewards()
+    {
+        var entities = Bgdb_MissionRewards.FindEntities(e => !string.IsNullOrEmpty(e.Bgdb_name));
+        for (var i = 0; i < entities.Count; i++)
+        {
+            var entity = entities[i];
+            var missionData = missionRewards[i];
+            string rewardDataString = entity.Bgdb_Rewards;
+            if (!string.IsNullOrEmpty(rewardDataString))
+            {
+                missionData.rewards = PareReward(rewardDataString);
+            }
+            missionData.missionRequirement = int.Parse(entity.Bgdb_Requirements);
         }
     }
 
@@ -118,7 +135,8 @@ public class MissionDataSO : ScriptableObject
 
     private void ResetData()
     {
-        foreach(MissionData mission in missions)
+        GameDatabase.Instance.dataPlayer.Value.inventory.AddItem(GameDatabase.Instance.missionPoint, 0);
+        foreach (MissionData mission in missions)
         {
             mission.Reset();
         }

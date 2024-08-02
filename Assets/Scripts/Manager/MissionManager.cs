@@ -4,6 +4,7 @@ using UnityEngine;
 using System;
 using ScriptableObjectArchitecture;
 using SpaceShip.Core;
+using System.Linq;
 
 public class MissionManager:MonoBehaviour
 {
@@ -49,7 +50,22 @@ public class MissionManager:MonoBehaviour
         }
     }
 
-    public void SetNotification() { }
+    public bool CheckNotification() {
+        bool notificationEnable = false;
+        if (listMission.missions.Find(m => m.canClaim) != null)
+        {
+            notificationEnable = true;
+        }
+        return notificationEnable;
+    }
+
+    public List<MissionData> GetListMission()
+    {
+        List<MissionData> missions = new();
+        missions = listMission.missions;
+        missions.OrderBy(m => m.canClaim);
+        return missions;
+    }
 }
 
 [Serializable]
