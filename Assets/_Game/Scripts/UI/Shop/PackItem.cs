@@ -1,4 +1,5 @@
 using I2.Loc;
+using ScriptableObjectArchitecture;
 using SpaceShip.Core;
 using System;
 using System.Collections.Generic;
@@ -17,6 +18,7 @@ namespace SpaceShip.UI
         [SerializeField] protected GameObject noti;
         [SerializeField] protected RewardClaimer rewardClaimer_1;
         [SerializeField] protected List<RewardSlotUI> rewardSlotUIs;
+        [SerializeField] protected IdleRewardsDataVariable idleRewardsDataVariable;
         public PackType packType = PackType.None;
         public IRequirement requirement;
         protected Pack pack;
@@ -34,7 +36,7 @@ namespace SpaceShip.UI
         public void SetPack(Pack pack)
         {
             if(pack == null) return;
-            CheckResetShopGoldDayRequirement(pack.requirement);
+            SetUpGoldShopEveryDay(pack);
             string namePack = I2.Loc.LocalizationManager.GetTranslation("Shop/" + pack.idPack);
             this.pack = pack;
             UpdateNamePackI2();
@@ -136,18 +138,37 @@ namespace SpaceShip.UI
             }    
         }    
 
-        private void CheckResetShopGoldDayRequirement(IRequirement requirement)
+        private void SetUpGoldShopEveryDay(Pack pack)
         {
             if (packType != PackType.GoldStore) return;
-            if (!(requirement is RequirementOptions)) return;
-            if(GameDatabase.Instance.playerDataVariable.Value.DataResetShop.IsReset())
+            ItemInventoryReward goldReward = pack.rewards as ItemInventoryReward;
+            int goldTwoHours = GameDatabase.instance.idleRewardsDataVariable.Value.GetGoldEveryTwoHours();
+            if(pack.idPack == GameConst.ID_PACK_GOLD_1)
             {
-                requirement.Reset();
-                GameDatabase.Instance.playerDataVariable.Raise();
+                if (GameDatabase.Instance.playerDataVariable.Value.DataResetShop.IsReset())
+                {
+                    pack.requirement.Reset();
+                    GameDatabase.Instance.playerDataVariable.Raise();
+                }
+
+                if(goldReward != null)
+                {
+                    goldReward.amount = goldTwoHours;
+                }
+                
+
+            }    
+            else if(pack.idPack == GameConst.ID_PACK_GOLD_2)
+            {
+                goldReward.amount = 3*goldTwoHours;
+
             }
+            else if(pack.idPack == GameConst.ID_PACK_GOLD_3)
+            {
+                goldReward.amount = 12*goldTwoHours;
 
-
-        }    
+            }
+        }
     }
 
     public enum PackType

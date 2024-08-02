@@ -208,6 +208,11 @@ namespace SpaceShip.Data
             }    
             return false;
         }    
+
+        public void SetLastTime()
+        {
+            lastTime = lastTime.AddDays(-1);
+        }    
     }
 
 }

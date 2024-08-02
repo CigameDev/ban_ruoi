@@ -11,7 +11,7 @@ namespace SpaceShip.UI
 	{
 		[SerializeField] private TextMeshProUGUI priceRealText;
 		[SerializeField] private TextMeshProUGUI discountText;
-		[SerializeField] Image bgImage, rewardHolderImage;
+		[SerializeField] Image bgImage, rewardHolderImage,borderImage;
 		
 
 		public void SetBgImage(Sprite sprite)
@@ -29,6 +29,14 @@ namespace SpaceShip.UI
 				rewardHolderImage.sprite = sprite;
 			}	
 		}	
+
+		public void SetBorderImage(Sprite sprite)
+		{
+			if(borderImage != null && sprite != null)
+			{
+				borderImage.sprite = sprite;
+			}
+		}
 
 		public void SetDiscountText(float discount)
 		{

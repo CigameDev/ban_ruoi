@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using SpaceShip.Core;
 using UnityEngine;
 
@@ -12,6 +13,27 @@ namespace SpaceShip.UI
         public int idleSecondsMax = 8 * 60 * 60;
 
         public List<IdleRewardsConfig> idleRewardsConfigs;
+
+        public int GetGoldEveryTwoHours()
+        {
+            int mapUnlocked = GameDatabase.instance.playerDataVariable.Value.dataMap.mapUnlocked;
+            if(idleRewardsConfigs != null)
+            {
+                IdleRewardsConfig idleRewardsConfig = idleRewardsConfigs.FirstOrDefault(x => x.chapter == mapUnlocked);
+                if (idleRewardsConfig == null)
+                {
+                    idleRewardsConfig = idleRewardsConfigs.Last();
+                }
+                foreach (IdleRewardProduce idleRewardProduce in idleRewardsConfig.idleProduceRewards)
+                {
+                    if (idleRewardProduce.reward is ItemInventoryReward invenReward && invenReward.item == GameDatabase.instance.goldItem)
+                    {
+                        return (int)(idleRewardProduce.rateOnSecond * 7200);
+                    }
+                }
+            }    
+            return 1000;
+        }    
     }
 
 

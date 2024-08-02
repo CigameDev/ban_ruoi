@@ -8,4 +8,5 @@ public class BackGroundChapterPackSO : ScriptableObject
 {
     public List<Sprite> backgrounds;
     public List<Sprite> rewardHolders;
+    public List<Sprite> borders;
 }

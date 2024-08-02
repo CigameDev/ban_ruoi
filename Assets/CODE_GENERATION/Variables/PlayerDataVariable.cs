@@ -164,5 +164,14 @@ namespace ScriptableObjectArchitecture
             Value.Inventory.AddItem(GameDatabase.Instance.energyItem, amountEnergy);
             return energyVariable.Value;
         }
+
+#if UNITY_EDITOR
+        [Button]
+        public void ResetGoldShop()
+        {
+            Value.DataResetShop.SetLastTime();
+        }    
+#endif
+
     }
 }

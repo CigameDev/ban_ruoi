@@ -767,7 +767,6 @@ namespace SpaceShip.Core
             {
                 CurrentTime = 0;
                 GameDatabase.Instance.SaveData(idSave + "_number", CurrentTime);
-                ES3.Save(idSave + "_number", CurrentTime);
             }
             return CurrentTime < numberTime;
         }
@@ -781,7 +780,6 @@ namespace SpaceShip.Core
             }
 
             GameDatabase.Instance.SaveData(idSave + "_number", CurrentTime);
-             ES3.Save(idSave + "_number", CurrentTime);
         }
 
         public void OnAfterClaimedProduct()
@@ -802,7 +800,6 @@ namespace SpaceShip.Core
         {
             CurrentTime = 0;
             GameDatabase.Instance.SaveData(idSave + "_number", CurrentTime);
-            ES3.Save(idSave + "_number", CurrentTime);
         }
     }
 
