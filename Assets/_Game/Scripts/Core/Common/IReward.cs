@@ -516,7 +516,7 @@ namespace SpaceShip.Core
     [System.Serializable]
     public class ListReward : EmptyReward, MultiReward, IMemoryLocation
     {
-        [SerializeReference] public List<IReward> rewards;
+        [SerializeReference] public List<IReward> rewards = new();
 
         public override bool ClaimReward()
         {

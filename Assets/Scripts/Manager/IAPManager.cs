@@ -545,7 +545,9 @@ namespace ZUnityIAP
                 var iapItem = listIAPItemVariable.Value.items.FirstOrDefault(x => x.IdProduct == id);
                 if(iapItem != null)
                 {
-                    return $"{iapItem.price}$";
+                    //return $"{iapItem.price}$";
+                    decimal realPrice = (decimal)iapItem.price;
+                    return $"{realPrice:C}";
                 }
                 else
                 {
@@ -569,20 +571,43 @@ namespace ZUnityIAP
             }
         }
 
+        public float GetDiscountbyId(string id)
+        {
+            var iapItem = listIAPItemVariable.Value.items.FirstOrDefault(x => x.IdProduct == id);
+            if(iapItem != null )
+            {
+                return iapItem.discount;
+            }
+            return 0;
+        }
         public string GetPriceRealStringById(string id)
         {
-            //Neu test thi lay gia config tren scriptable
-            if (isTestIAP && listIAPItemVariable)
+            var iapItem = listIAPItemVariable.Value.items.FirstOrDefault(x => x.IdProduct == id);
+            if (iapItem == null)
             {
-                var iapItem = listIAPItemVariable.Value.items.FirstOrDefault(x => x.IdProduct == id);
-                if (iapItem != null)
-                {
-                    return $"{iapItem.priceReal}$";
-                }
-                else
-                {
-                    return "";
-                }
+                return "";
+            }
+
+            decimal saleFactor = 1 - (decimal)iapItem.discount;
+
+            if (isTestIAP)
+            {
+                decimal realPrice = (decimal)iapItem.price / saleFactor;
+                return $"{realPrice:C}";
+            }
+
+            if (m_StoreController == null)
+            {
+                Debug.LogError("Store controller is not initialized.");
+                return "";
+            }
+
+            Product product = m_StoreController.products.WithID(id);
+            if (product != null && product.metadata != null)
+            {
+                decimal localizedPrice = product.metadata.localizedPrice;
+                decimal realPrice = localizedPrice / saleFactor;
+                return $"{realPrice:C}";
             }
 
             return "";
@@ -681,6 +706,7 @@ namespace ZUnityIAP
         public string key;
         public string rewards;
         public float price;
+        public float discount;
         public float priceReal;
         public string typeIAP;
     }

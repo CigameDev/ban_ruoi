@@ -9,6 +9,7 @@ using SpaceShip.Equipment;
 using SpaceShip.UI;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.Rendering.UI;
 
 namespace SpaceShip.Data
 {
@@ -25,6 +26,10 @@ namespace SpaceShip.Data
         public bool allowRevive;
 
         public IdleRewardDataSave idleRewards;
+        public ChapterPackDataSave chapterPackDataSave;
+        public StarterPackDataSave starterPackDataSave;
+        public GemShopDataSave gemShopDataSave;
+        
         public Inventory Inventory
         {
             get
@@ -50,10 +55,10 @@ namespace SpaceShip.Data
         {
             get
             {
-                if(chapterRewardSave == null)
+                if (chapterRewardSave == null)
                 {
                     chapterRewardSave = new ChapterRewardSave();
-                }   
+                }
                 return chapterRewardSave;
             }
             set
@@ -61,7 +66,37 @@ namespace SpaceShip.Data
                 chapterRewardSave = value;
             }
         }
-        
+
+        public StarterPackDataSave StarterPackDataSave
+        {
+            get
+            {
+                if (starterPackDataSave == null)
+                {
+                    starterPackDataSave = new StarterPackDataSave();
+                }
+                return starterPackDataSave;
+            }
+            set
+            {
+                starterPackDataSave = value;
+            }
+        }    
+        public GemShopDataSave GemShopDataSave
+        {
+            get
+            {
+                if(gemShopDataSave == null)
+                {
+                    gemShopDataSave = new GemShopDataSave();
+                }    
+                return gemShopDataSave;
+            }
+            set
+            {
+                gemShopDataSave = value;
+            }
+        }    
         public List<string> unlockedFeatures;
 
         public List<string> UnlockedFeatures
@@ -91,11 +126,28 @@ namespace SpaceShip.Data
                 return doneTuts;
             }
         }
-        
-        
-         
+
+        public ChapterPackDataSave ChapterPackDataSave
+        {
+            get
+            {
+                if (chapterPackDataSave == null)
+                {
+                    chapterPackDataSave = new ChapterPackDataSave();
+                }
+                return chapterPackDataSave;
+            }
+            set
+            {
+                chapterPackDataSave = value;
+            }
+        }
+
+
+
 #if UNITY_EDITOR
-        [ValueDropdown("GetAllItems")] [FoldoutGroup("dev")]
+        [ValueDropdown("GetAllItems")]
+        [FoldoutGroup("dev")]
         [ES3NonSerializable]
         [SerializeField] private string itemAdd;
 
@@ -104,11 +156,11 @@ namespace SpaceShip.Data
         {
             Inventory.slots.RemoveAll(x => x.quantity <= 0);
         }
-        
+
         [Button]
         private void CleanAllInvalidEquipment()
         {
-            Inventory.slots.RemoveAll(x => x.GetItem() is CharacterEquipmentItem 
+            Inventory.slots.RemoveAll(x => x.GetItem() is CharacterEquipmentItem
                                            && (x.dataExtend == null || string.IsNullOrWhiteSpace(x.dataExtend.Rarity))
                                            );
         }
@@ -129,21 +181,27 @@ namespace SpaceShip.Data
             }
         }
 
-        [FoldoutGroup("dev")] [BoxGroup("dev/Equipment")]
+        [FoldoutGroup("dev")]
+        [BoxGroup("dev/Equipment")]
         [ES3NonSerializable]
-        [SerializeField] private  CharacterEquipmentItem equipmentItemAdd;
+        [SerializeField] private CharacterEquipmentItem equipmentItemAdd;
 
-        [FoldoutGroup("dev")] [BoxGroup("dev/Equipment")]
+        [FoldoutGroup("dev")]
+        [BoxGroup("dev/Equipment")]
         [ES3NonSerializable]
-        [SerializeField] private  ItemRarity equipmentRarity;
+        [SerializeField] private ItemRarity equipmentRarity;
 
-        [FoldoutGroup("dev")] [BoxGroup("dev/Equipment")] [MinValue(1)] [MaxValue(160)]
+        [FoldoutGroup("dev")]
+        [BoxGroup("dev/Equipment")]
+        [MinValue(1)]
+        [MaxValue(160)]
         [ES3NonSerializable]
-        [SerializeField] private  int level = 1;
+        [SerializeField] private int level = 1;
 
-        [FoldoutGroup("dev")] [BoxGroup("dev/Equipment")]
+        [FoldoutGroup("dev")]
+        [BoxGroup("dev/Equipment")]
         [ES3NonSerializable]
-        [SerializeField] private   bool isEquip;
+        [SerializeField] private bool isEquip;
 
 
         [FoldoutGroup("dev")]
@@ -182,7 +240,7 @@ namespace SpaceShip.Data
             EditorUtility.DisplayDialog("Add Equipment Success",
                 $"Add Equipment: {equipmentItemAdd.ID}\r\nRarity: {equipmentRarity.ID}:\r\nEquip: {isEquip}", "OK");
         }
-        
+
         [Button]
         private void CountItem(CategoryItem categoryItem)
         {

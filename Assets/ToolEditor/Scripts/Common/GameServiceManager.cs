@@ -69,6 +69,8 @@ public class GameServiceManager : MonoBehaviour
 
     public bool isGameplayLoaded;
 
+    public bool hasEnteredHomeFirstTime = true;
+
     private void Awake()
     {
         if (Instance != null)

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   order: 1
   conditionActive:
-    rid: 3437993222455690156
+    rid: 3437993249916322036
   tutId: talent
   playerDataVariable: {fileID: 11400000, guid: a982298f18ce90142be6b1f3fcd8aafc, type: 2}
   _tutorialSteps:
@@ -46,6 +46,7 @@ MonoBehaviour:
         targetAddress:
         - {fileID: 11400000, guid: 13f42c3012278834c900f05d7f19f4e8, type: 2}
         targetCollection: {fileID: 0}
+        tweenPlayer: {fileID: 0}
     - rid: 3437993203268059490
       type: {class: ResetAllHighlightElement, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data: 
@@ -67,7 +68,7 @@ MonoBehaviour:
       type: {class: ShowFloatDialog, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data:
         goAddress: {fileID: 11400000, guid: 8a978aa5ddce5784ea097a9fac2ebb89, type: 2}
-        content: Tap To Upgrade Talent
+        content: tut_talent_dialog_upgrade
         hasOffset: 1
         offset: {x: 0, y: -250}
     - rid: 3437993205270839929
@@ -76,6 +77,7 @@ MonoBehaviour:
         targetAddress:
         - {fileID: 11400000, guid: 10c581d3dd0ea634c862a79f164614a7, type: 2}
         targetCollection: {fileID: 0}
+        tweenPlayer: {fileID: 0}
     - rid: 3437993221963121392
       type: {class: CheckFeatureState, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data:
@@ -120,9 +122,6 @@ MonoBehaviour:
         conditionStep:
           rid: -2
         isEnable: 1
-    - rid: 3437993222455690156
-      type: {class: ConditionAfterLose, ns: SpaceShip.UI, asm: Assembly-CSharp}
-      data: 
     - rid: 3437993223764312780
       type: {class: SavePlayerData, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data:
@@ -131,6 +130,20 @@ MonoBehaviour:
         actions: []
         conditionStep:
           rid: -2
+    - rid: 3437993249916322036
+      type: {class: ConditionOr, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        conditions:
+        - rid: 3437993249916322037
+        - rid: 3437993249916322038
+    - rid: 3437993249916322037
+      type: {class: ConditionAfterLose, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data: 
+    - rid: 3437993249916322038
+      type: {class: ConditionClearStage, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        chapter: 1
+        wave: -1
     - rid: 7184520785699013277
       type: {class: WaitAllPopupCloseClose, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data:
@@ -148,7 +161,7 @@ MonoBehaviour:
         actions: []
         conditionStep:
           rid: -2
-        content: Tap To Open Talent
+        content: tut_talent_dialog_menu
         target: {fileID: 11400000, guid: 13f42c3012278834c900f05d7f19f4e8, type: 2}
         hasOffset: 1
         offset: {x: -150, y: 200}
@@ -203,6 +216,7 @@ MonoBehaviour:
           rid: -2
         content:
         - I will show you how to stronger
+        sequenceContent: tut_talent_girl_1
     - rid: 7184520788449165857
       type: {class: ShowHandAtTalent, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data:
@@ -212,7 +226,8 @@ MonoBehaviour:
         conditionStep:
           rid: -2
         talentMapAddress: {fileID: 11400000, guid: 795d535848a037d4fab70fd6d5b0f4c4, type: 2}
-        contentFloatDialog: Tap To Open Talent
+        contentFloatDialog: tut_talent_dialog_talent
+        pointItem: {fileID: 11400000, guid: 8ece72f4b3c05eb4682aeaadf89226e0, type: 2}
     - rid: 7184520788449165858
       type: {class: ShowHandPressButton, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data:
@@ -248,6 +263,7 @@ MonoBehaviour:
           rid: -2
         content:
         - There's still somewhere that needs a hero
+        sequenceContent: tut_talent_girl_2
     - rid: 7184520810114580889
       type: {class: ShowPanelUnlockFeature, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data:
@@ -258,4 +274,6 @@ MonoBehaviour:
           rid: 3437993221963121392
         featureId: {fileID: 11400000, guid: 22fe00faaeb6e9f499ebd829bcea6824, type: 2}
         featureIcon: {fileID: 21300000, guid: 78a758ba7f9eaaf41aa6453ec6020988, type: 3}
-        featureName: Talent Tree
+        featureName: tut_talent_feature_name
+        notUsePanel: 0
+        targetAnim: {fileID: 11400000, guid: 13f42c3012278834c900f05d7f19f4e8, type: 2}

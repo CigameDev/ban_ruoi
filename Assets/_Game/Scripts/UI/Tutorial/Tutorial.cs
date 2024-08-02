@@ -138,7 +138,11 @@ namespace SpaceShip.UI
         public bool IsCanPlay()
         {
             if (IsTutDone()) return false;
-            if (conditionActive != null) return conditionActive.IsMeetCondition();
+            if (conditionActive != null)
+            {
+                (conditionActive as IConditionInfoCheck)?.SetInfoCheck(this);
+                return conditionActive.IsMeetCondition();
+            }
             return true;
         }
 

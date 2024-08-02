@@ -11,8 +11,12 @@ namespace SpaceShip.UI
 	{
         [SerializeField]protected TextMeshProUGUI packName;
         [SerializeField] protected TextMeshProUGUI amountReward;
+        [SerializeField] protected TextMeshProUGUI bonusAmount;
+        [SerializeField] protected GameObject bonusImage;
+        [SerializeField] protected GameObject noti;
         [SerializeField] protected RewardClaimer rewardClaimer_1;
         [SerializeField] protected List<RewardSlotUI> rewardSlotUIs;
+        public PackType packType = PackType.None;
         public IRequirement requirement;
         protected Pack pack;
         protected IReward reward;
@@ -67,6 +71,25 @@ namespace SpaceShip.UI
             }    
             requirement = this.pack.requirement;
             SetRewardClaimer();
+
+            if(packType == PackType.GemStore)
+            {
+                if(!GameDatabase.instance.playerDataVariable.Value.GemShopDataSave.CheckPurchasedById(this.pack.idPack))
+                {
+                    if (bonusImage != null &&bonusAmount != null && reward is ItemInventoryReward itemReward)
+                    {
+                        ShowBonusGemPack(true);
+                        bonusAmount.text = $"+{itemReward.amount}";
+                    }
+                }    
+            }    
+            else if(packType == PackType.GoldStore)
+            {
+                if(requirement is RequirementOptions requirementOptions && requirementOptions.GetActiveRequirement() is FreeRequirement)
+                {
+                    ShowNotiGoldPack(true);
+                }    
+            }
         }    
 
         protected virtual void SetRewardClaimer()
@@ -84,6 +107,43 @@ namespace SpaceShip.UI
                 packName.text = !string.IsNullOrEmpty(namePack) ? namePack : this.pack.packName;
             }    
         }    
+
+        public string GetPackId()
+        {
+            string result = "";
+            if(pack != null)
+            {
+                result = pack.idPack;
+            }    
+            return result;
+        }    
+
+        public void ShowBonusGemPack(bool isShow)
+        {
+            if(bonusImage!= null)
+            {
+                bonusImage.SetActive(isShow);
+            }
+        }    
+
+        public void ShowNotiGoldPack(bool isShow)
+        {
+            if(noti != null)
+            {
+                noti.SetActive(isShow);
+            }    
+        }    
+    }
+
+    public enum PackType
+    {
+        None = 0,
+        ChapterPack,
+        DailyShop,
+        DrawEvent,
+        SupplyBox,
+        GoldStore,
+        GemStore
     }
 	
 }

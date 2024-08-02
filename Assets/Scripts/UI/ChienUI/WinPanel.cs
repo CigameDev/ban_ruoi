@@ -78,6 +78,8 @@ public class WinPanel : UIElement
         SetReward();
         ClaimReward();
         ShowReward();
+
+        GameDatabase.Instance.playerDataVariable.Value.StarterPackDataSave.ActiveStarterPack();
         GameDatabase.Instance.playerDataVariable.Raise();
 
         if (Manager.Instance.saveData.canRevive == false)
@@ -142,11 +144,11 @@ public class WinPanel : UIElement
         }
         return result;
     }
-    public List<int> GetFragmentRewardWin()
+    public List<float> GetFragmentRewardWin()
     {
         int indexMap = GameManager.Instance.mapPlay - 1;
         int countMat = equipmentMaterials.Length;
-        List<int> result = Enumerable.Repeat(0, countMat).ToList();
+        List<float> result = Enumerable.Repeat(0f, countMat).ToList();
         for (int i = 0; i < Manager.Instance.saveData.waveId; i++)
         {
             int r = UnityEngine.Random.Range(0, countMat);
@@ -202,15 +204,16 @@ public class WinPanel : UIElement
         };
         reward.Add(goldReward);
 
-        List<int> mats = GetFragmentRewardWin();
+        List<float> mats = GetFragmentRewardWin();
         for (int i = 0; i < equipmentMaterials.Length; i++)
         {
-            if (mats[i] > 0)
+            var amount = Mathf.RoundToInt(mats[i]);
+            if (amount > 0)
             {
                 ItemInventoryReward fragmentReward = new ItemInventoryReward()
                 {
                     item = equipmentMaterials[i],
-                    amount = mats[i],
+                    amount = amount,
                 };
                 reward.Add(fragmentReward);
             }

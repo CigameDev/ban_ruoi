@@ -1,5 +1,7 @@
 using ScriptableObjectArchitecture;
+using System;
 using System.Collections.Generic;
+using System.Threading;
 using UnityEngine;
 
 namespace SpaceShip.Data
@@ -113,6 +115,82 @@ namespace SpaceShip.Data
         public int lastIDLearnedNormal = -1;
         public List<int> listIDTalentLearned = new();
 
+    }
+    [System.Serializable]
+    public class ChapterPackDataSave
+    {
+        public List<string> IDsPurchased = new();
+
+    }
+
+    [System.Serializable]
+    public class StarterPackDataSave
+    {
+        public DateTime timeActive = DateTime.MinValue;
+        public bool IsPurchased = false;
+        public bool isActive = false;//vuot qua map 1 hoac thua lan dau moi active
+        public bool isTimeOut = false;
+
+        public bool autoShow = true;
+
+        public void Activate()
+        {
+            timeActive = WorldTimeAPI.Now;
+            isActive = true;
+        }
+
+       
+
+        public double GetSecondsRemain()
+        {
+            TimeSpan timeElapsed = WorldTimeAPI.Now - timeActive;
+            double s = timeElapsed.TotalSeconds;
+            double secondsRemaining = 3 * 24 * 3600 - s;
+            return Math.Max(secondsRemaining, 0);
+        }    
+        public bool IsShowStarerPack()
+        {
+            if (!isActive || isTimeOut || IsPurchased)
+            {
+                return false;
+            }
+            if (!isTimeOut)
+            {
+                double seconds = GetSecondsRemain();
+                if (seconds <= 0)
+                {
+                    isTimeOut = true;
+                    return false;
+                }
+            }
+            return true;
+        }    
+
+        public void ActiveStarterPack()
+        {
+            if (isActive) return;
+            isActive = true;
+            timeActive = WorldTimeAPI.Now;
+
+        }    
+    }
+
+    [System.Serializable]
+    public class GemShopDataSave
+    {
+        public List<string> IDsPurchased = new();
+
+        public bool CheckPurchasedById(string id)
+        {
+            //co trong list thi da duoc mua
+            return IDsPurchased.Contains(id);
+        }    
+
+        public void AddId(string id)
+        {
+            if (IDsPurchased.Contains(id)) return;
+            IDsPurchased.Add(id);
+        }    
     }
 
 }

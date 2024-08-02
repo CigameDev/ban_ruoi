@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   order: 5
   conditionActive:
-    rid: 3437993222455690209
+    rid: 3437993249200407374
   tutId: upgrade
   playerDataVariable: {fileID: 11400000, guid: a982298f18ce90142be6b1f3fcd8aafc, type: 2}
   _tutorialSteps:
@@ -22,6 +22,7 @@ MonoBehaviour:
   - rid: 7184520785699013277
   - rid: 3437993223764312336
   - rid: 7184520787609518391
+  - rid: 3437993251054289443
   - rid: 7184520785699013279
   - rid: 7184520785699013280
   - rid: 7184520787017596960
@@ -36,10 +37,6 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 3437993222455690209
-      type: {class: ConditionAfterUnlockMap, ns: SpaceShip.UI, asm: Assembly-CSharp}
-      data:
-        map: 2
     - rid: 3437993223764312336
       type: {class: SaveDataEnableDisable, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data:
@@ -88,6 +85,43 @@ MonoBehaviour:
     - rid: 3437993224346009851
       type: {class: ResetAllHighlightElement, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data: 
+    - rid: 3437993249200407374
+      type: {class: ConditionAnd, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        conditions:
+        - rid: 3437993249200407375
+        - rid: 3437993249200407376
+    - rid: 3437993249200407375
+      type: {class: ConditionClearStage, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        chapter: 1
+        wave: -1
+    - rid: 3437993249200407376
+      type: {class: ConditionAfterTutDone, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        targetTutId: equip
+    - rid: 3437993251054289443
+      type: {class: ShowPanelUnlockFeature, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        disable: 0
+        hasAction: 0
+        actions: []
+        conditionStep:
+          rid: 3437993251054289444
+        featureId: {fileID: 11400000, guid: cced77e3de40e6242bae3e9140b12e34, type: 2}
+        featureIcon: {fileID: 0}
+        featureName: 
+        notUsePanel: 1
+    - rid: 3437993251054289444
+      type: {class: CheckFeatureState, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        lockFeature:
+          rid: 3437993251054289445
+        requiredLockState: 1
+    - rid: 3437993251054289445
+      type: {class: SOLockFeature, ns: SpaceShip.UI, asm: Assembly-CSharp}
+      data:
+        idFeature: {fileID: 11400000, guid: cced77e3de40e6242bae3e9140b12e34, type: 2}
     - rid: 7184520785699013277
       type: {class: WaitAllPopupCloseClose, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data:
@@ -105,10 +139,10 @@ MonoBehaviour:
         actions: []
         conditionStep:
           rid: -2
-        content: Tap here to open equipment management
+        content: tut_upgrade_dialog_menu
         target: {fileID: 11400000, guid: d1b24982870b93e4f9573dcd505922fa, type: 2}
-        hasOffset: 0
-        offset: {x: 0, y: 0}
+        hasOffset: 1
+        offset: {x: 0, y: 200}
     - rid: 7184520785699013280
       type: {class: ShowHandAtGoAddress, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data:
@@ -161,6 +195,7 @@ MonoBehaviour:
         content:
         - Great, you have easily completed the mission thanks to the new weapon
         - Let's learn how to upgrade these amazing weapons
+        sequenceContent: tut_upgrade_girl_1
     - rid: 7184520787609518392
       type: {class: ShowHandAtWeaponSlot, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data:
@@ -172,7 +207,7 @@ MonoBehaviour:
         inventoryPanelAddress: {fileID: 11400000, guid: 37b4ee6f3fb5e644f8d0b8f31ce840f2, type: 2}
         targetSlotType: {fileID: 11400000, guid: 2e452e7dc37ccfc419d9f19183b3f3d1, type: 2}
         delayOpenInvPanel: 0.5
-        message: Tap here to see your equipment
+        message: tut_upgrade_dialog_item
         offset: {x: 350, y: 0}
     - rid: 7184520787609518502
       type: {class: ShowHandPressButton, ns: SpaceShip.UI, asm: Assembly-CSharp}
@@ -194,13 +229,14 @@ MonoBehaviour:
     - rid: 7184520787609518503
       type: {class: FindBtnUpgradeWeapon, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data:
-        rootAddress: {fileID: 0}
+        rootAddress: {fileID: 11400000, guid: 72d07a10260634643ad3f5b6c46d312b, type: 2}
     - rid: 7184520809381101929
       type: {class: MakeHighlightElements, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data:
         targetAddress:
         - {fileID: 11400000, guid: d1b24982870b93e4f9573dcd505922fa, type: 2}
         targetCollection: {fileID: 0}
+        tweenPlayer: {fileID: 0}
     - rid: 7184520809381101930
       type: {class: ResetAllHighlightElement, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data: 
@@ -210,6 +246,7 @@ MonoBehaviour:
         targetAddress:
         - {fileID: 11400000, guid: b0bbbda86d90848418611cb9548fc0a4, type: 2}
         targetCollection: {fileID: 0}
+        tweenPlayer: {fileID: 0}
     - rid: 7184520809821503553
       type: {class: MakeHighlightElementsFind, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data:
@@ -223,6 +260,6 @@ MonoBehaviour:
       type: {class: ShowFloatDialog, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data:
         goAddress: {fileID: 11400000, guid: b0bbbda86d90848418611cb9548fc0a4, type: 2}
-        content: Upgrade your weapon
+        content: tut_upgrade_dialog_upgrade
         hasOffset: 1
         offset: {x: 0, y: -500}
