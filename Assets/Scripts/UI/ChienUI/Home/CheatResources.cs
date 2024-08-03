@@ -1,8 +1,4 @@
 using SpaceShip.Core;
-using SpaceShip.Data;
-using System;
-using System.Collections;
-using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -31,8 +27,7 @@ public class CheatResources : MonoBehaviour
 
     private void OnClickEnergy()
     {
-        HomeView.Instance.AddEnergy(100);
-        //inventory.AddItem(gemItem, 100);
+        GameDatabase.instance.playerDataVariable.AddEnergy(100);
         GameDatabase.instance.playerDataVariable.Raise();
 
     }

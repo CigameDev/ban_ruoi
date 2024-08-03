@@ -1,4 +1,5 @@
 using EazyEngine.UI;
+using NSubstitute.Exceptions;
 using ScriptableObjectArchitecture;
 using SpaceShip.Core;
 using SpaceShip.Data;
@@ -17,10 +18,10 @@ public class BuyEnergyPanel : UIElement
     [SerializeField] TextMeshProUGUI energyText, coolDownToFull;
     [SerializeField] TextMeshProUGUI remainGemText, remainAdsText;
     [SerializeField] TextMeshProUGUI energyFromAdText, energyFromGemText;
+    [SerializeField] IntVariable energyVariable;
     private Inventory inventory;
     private BaseItem gemItem;
     private BaseItem energyItem;
-    private DataCurrency currency;
 
     private int remainGem;
     private int remainAds;
@@ -29,15 +30,16 @@ public class BuyEnergyPanel : UIElement
 
     private void Awake()
     {
-        currency = DataManager.Instance.currency;
         inventory = GameDatabase.instance.playerDataVariable.Value.inventory;
         gemItem = GameDatabase.Instance.gemItem;
         energyItem = GameDatabase.Instance.energyItem;
-        remainGem = currency.remainGemEnergy;
-        remainAds = currency.remainAdsEnergy;
 
-        energyFromAd = HomeView.Instance.energySO.energyFromAd;
-        energyFromGem = HomeView.Instance.energySO.energyFromGem;
+
+        remainAds = GameDatabase.Instance.playerDataVariable.Value.SaveInfoEnergy.remainAds;
+        remainGem = GameDatabase.Instance.playerDataVariable.Value.SaveInfoEnergy.remainGem;
+
+        energyFromAd = GameDatabase.Instance.energySO.energyFromAd;
+        energyFromGem = GameDatabase.Instance.energySO.energyFromGem;
         energyFromAdText.text = $"x{energyFromAd}";
         energyFromGemText.text = $"x{energyFromGem}";
     }
@@ -46,6 +48,11 @@ public class BuyEnergyPanel : UIElement
         SetTextEnergy();
         SetTextRemainGem();
         SetTextRemainAds();
+
+        if (energyVariable.Value >= GameDatabase.Instance.energySO.maxEnergy)
+        {
+            coolDownToFull.text = "00:00";
+        }    
     }
 
     private void Start()
@@ -60,8 +67,8 @@ public class BuyEnergyPanel : UIElement
     }
     private void Update()
     {
-        if (HomeView.Instance.IsRecoverEnergy == false) return;
-        coolDownToFull.text = "(" + TimeSpan.FromSeconds(HomeView.Instance.timeToRecoverEnergy).ToString("mm\\:ss") + ")";
+        if (energyVariable.Value >= GameDatabase.Instance.energySO.maxEnergy) return;
+        coolDownToFull.text = TimeSpan.FromSeconds(HomeView.Instance.timeToNextEnergy).ToString("mm\\:ss");
     }
 
     private void ClickGemBtn()
@@ -73,7 +80,7 @@ public class BuyEnergyPanel : UIElement
             GameDatabase.instance.playerDataVariable.AddEnergy(energyFromGem);
             ReduceRemainGem();
             CheckDisableAdsBtn();
-            if (inventory.GetQuantity(energyItem) >= HomeView.Instance.energySO.maxEnergy)
+            if (inventory.GetQuantity(energyItem) >= GameDatabase.Instance.energySO.maxEnergy)
             {
                 coolDownToFull.text = "(00:00)";
             }
@@ -91,7 +98,7 @@ public class BuyEnergyPanel : UIElement
     }
     private void RewardAfterWatchAds()
     {
-        HomeView.Instance.AddEnergy(energyFromAd);
+        GameDatabase.instance.playerDataVariable.AddEnergy(energyFromAd);
         ReduceRemainAds();
         CheckDisableAdsBtn();
         if (inventory.GetQuantity(energyItem) >= HomeView.Instance.energySO.maxEnergy)
@@ -149,18 +156,25 @@ public class BuyEnergyPanel : UIElement
     private void ReduceRemainAds()
     {
         remainAds--;
-        currency.remainAdsEnergy = remainAds;
-        DataManager.Instance.SaveData();
+        GameDatabase.instance.playerDataVariable.Value.SaveInfoEnergy.remainAds = remainAds;
+        GameDatabase.instance.playerDataVariable.Raise();
         SetTextRemainAds();
     }
     private void ReduceRemainGem()
     {
         remainGem--;
-        currency.remainGemEnergy = remainGem;
-        DataManager.Instance.SaveData();
+        GameDatabase.instance.playerDataVariable.Value.SaveInfoEnergy.remainGem = remainGem;
+        GameDatabase.instance.playerDataVariable.Raise();
         SetTextRemainGem();
     }
 
+
+    private void ResetRemainGemAds()
+    {
+        GameDatabase.Instance.playerDataVariable.Value.SaveInfoEnergy.remainGem = GameDatabase.Instance.energySO.maxRemainGemEnergy;
+        GameDatabase.Instance.playerDataVariable.Value.SaveInfoEnergy.remainAds = GameDatabase.Instance.energySO.maxRemainAdsEnergy;
+        GameDatabase.Instance.playerDataVariable?.Raise();
+    }
     private void OnDestroy()
     {
         gemBtn.onClick.RemoveListener(ClickGemBtn);
