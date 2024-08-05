@@ -217,6 +217,7 @@ namespace SpaceShip.Data
     public class SaveInfoEnergy
     {
         public DateTime lastTimeChangeEnergy = DateTime.MinValue;
+        public DateTime firstTimeLoginEnergyPanel = DateTime.MinValue;
         public int remainAds;
         public int remainGem;
 
@@ -232,10 +233,14 @@ namespace SpaceShip.Data
             }
             else
             {
-                lastTimeChangeEnergy = lastTimeChangeEnergy.AddSeconds(secondsToRecoverEnergy * energyIncrease);
-                if(energyCurrent >= maxEnergy)
+                if (energyCurrent >= maxEnergy)
                 {
                     lastTimeChangeEnergy = WorldTimeAPI.Now;
+                }
+                else if (lastTimeChangeEnergy.AddSeconds(secondsToRecoverEnergy * energyIncrease) < WorldTimeAPI.Now)
+                {
+                    double timeToNextEnergy = GetTimeToNextEnergy();
+                    lastTimeChangeEnergy = WorldTimeAPI.Now.AddSeconds(-timeToNextEnergy);
                 }
             }
         }
@@ -264,15 +269,15 @@ namespace SpaceShip.Data
         public double GetTimeToNextEnergy()
         {
             double secondsToNextEnergy = GameDatabase.instance.energySO.recoverTimeEnergy * 60f - (WorldTimeAPI.Now - lastTimeChangeEnergy).TotalSeconds;
-            return secondsToNextEnergy > 0 ? secondsToNextEnergy : 0;    
+            return secondsToNextEnergy > 0 ? secondsToNextEnergy : GameDatabase.instance.energySO.recoverTimeEnergy * 60f;    
         }
 
         public bool IsResetRemain()
         {
             DateTime now = WorldTimeAPI.Now;
-            if (now.Date > lastTimeChangeEnergy.Date)
+            if (now.Date > firstTimeLoginEnergyPanel.Date)
             {
-                lastTimeChangeEnergy = now;
+                firstTimeLoginEnergyPanel = now;
                 return true;
             }
             return false;

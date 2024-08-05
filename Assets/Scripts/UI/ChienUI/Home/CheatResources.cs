@@ -27,7 +27,7 @@ public class CheatResources : MonoBehaviour
 
     private void OnClickEnergy()
     {
-        GameDatabase.instance.playerDataVariable.AddEnergy(100);
+        GameDatabase.instance.playerDataVariable.AddEnergy(1);
         GameDatabase.instance.playerDataVariable.Raise();
 
     }

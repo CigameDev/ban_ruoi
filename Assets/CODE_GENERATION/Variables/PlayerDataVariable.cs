@@ -126,7 +126,6 @@ namespace ScriptableObjectArchitecture
                     energyVariable.Value = Value.Inventory.GetQuantity(GameDatabase.instance.energyItem);
                     Value.SaveInfoEnergy.UpdateInfo(info.previousQuantity, energyVariable.Value - info.previousQuantity);
                     eventChangeEnergy?.Raise();
-                    Debug.Log("Raise len");
                 }
                 else if (info.currentSlot.GetItem() == GameDatabase.Instance.goldItem)
                 {

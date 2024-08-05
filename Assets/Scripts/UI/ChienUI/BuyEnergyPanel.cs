@@ -57,6 +57,7 @@ public class BuyEnergyPanel : UIElement
 
     private void Start()
     {
+        CheckResetRemainGemAds();
         CheckDisableAdsBtn();
         CheckDisableGemBtn();
 
@@ -79,7 +80,7 @@ public class BuyEnergyPanel : UIElement
             inventory.RemoveItem(gemItem, 100);
             GameDatabase.instance.playerDataVariable.AddEnergy(energyFromGem);
             ReduceRemainGem();
-            CheckDisableAdsBtn();
+            CheckDisableGemBtn();
             if (inventory.GetQuantity(energyItem) >= GameDatabase.Instance.energySO.maxEnergy)
             {
                 coolDownToFull.text = "(00:00)";
@@ -169,8 +170,9 @@ public class BuyEnergyPanel : UIElement
     }
 
 
-    private void ResetRemainGemAds()
+    private void CheckResetRemainGemAds()
     {
+        if (!GameDatabase.Instance.playerDataVariable.Value.SaveInfoEnergy.IsResetRemain()) return;
         GameDatabase.Instance.playerDataVariable.Value.SaveInfoEnergy.remainGem = GameDatabase.Instance.energySO.maxRemainGemEnergy;
         GameDatabase.Instance.playerDataVariable.Value.SaveInfoEnergy.remainAds = GameDatabase.Instance.energySO.maxRemainAdsEnergy;
         GameDatabase.Instance.playerDataVariable?.Raise();
