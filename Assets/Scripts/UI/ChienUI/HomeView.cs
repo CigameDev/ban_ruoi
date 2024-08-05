@@ -190,10 +190,7 @@ public class HomeView : MonoBehaviour
         }
         yield return null;
         long timeNext = (long)playerDataVariable.Value.SaveInfoEnergy.GetTimeToNextEnergy();
-        Debug.Log(energyVariable.Value + " Energy");
-        Debug.Log(playerDataVariable.Value.SaveInfoEnergy.lastTimeChangeEnergy + " last time");
         long timeToFull = (long)((GameDatabase.instance.energySO.maxEnergy - energyVariable.Value - 1) * GameDatabase.instance.energySO.recoverTimeEnergy * 60 + timeNext);
-        Debug.Log("Time To Full " + timeToFull + " TimeNext " + timeNext);
         timeToNextEnergy = timeNext;
         while (timeNext > 0)
         {
