@@ -110,7 +110,7 @@ namespace SpaceShip.UI
 
         public string GetSpeed()
         {
-            return $"{Math.Round((rateOnSecond / (60f * 60f)), 2).ToString(CultureInfo.CurrentCulture)}/h";
+            return $"{Math.Round((rateOnSecond* (60f * 60f)), 2).ToString(CultureInfo.CurrentCulture)}/h";
         }
     }
 
