@@ -240,7 +240,14 @@ namespace SpaceShip.Data
                 else if (lastTimeChangeEnergy.AddSeconds(secondsToRecoverEnergy * energyIncrease) < WorldTimeAPI.Now)
                 {
                     double timeToNextEnergy = GetTimeToNextEnergy();
-                    lastTimeChangeEnergy = WorldTimeAPI.Now.AddSeconds(-timeToNextEnergy);
+                    if(timeToNextEnergy < secondsToRecoverEnergy)
+                    {
+                        lastTimeChangeEnergy = WorldTimeAPI.Now.AddSeconds(-timeToNextEnergy);
+                    }
+                    else
+                    {
+                        lastTimeChangeEnergy = WorldTimeAPI.Now;
+                    }    
                 }
             }
         }
