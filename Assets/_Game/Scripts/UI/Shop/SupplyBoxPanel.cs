@@ -7,6 +7,7 @@ using Sirenix.OdinInspector;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using ScriptableObjectArchitecture;
 
 namespace SpaceShip.UI
 {
@@ -20,6 +21,8 @@ namespace SpaceShip.UI
         [SerializeField] TextMeshProUGUI equipmentName;
         [SerializeField] GameObject titleReward;
         [SerializeField] GameObject normal_common,normal_uncommon,epic_uncommon,epic_rare, epic_epic;
+        public GameEvent eventOpenBoxRare;
+        public GameEvent eventOpenBoxNormal;
         private SlotInventory slot;
 
         private void Start()
@@ -85,7 +88,8 @@ namespace SpaceShip.UI
                 else
                 {
                     epic_epic.SetActive(true);
-                }    
+                }
+                eventOpenBoxRare?.Raise();
             }
             else
             {
@@ -96,7 +100,8 @@ namespace SpaceShip.UI
                 else
                 {
                     normal_uncommon.SetActive(true);
-                }    
+                }
+                eventOpenBoxNormal?.Raise();
             }
             PlayAnim();
 

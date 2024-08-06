@@ -572,7 +572,14 @@ public class GenEnemy : MonoBehaviour
     {
         foreach (EnemyController enemy in listEnemies)
         {
-			Destroy(enemy.gameObject);
+            try
+            {
+				Destroy(enemy.gameObject);
+			}
+            catch(Exception ex)
+            {
+				Debug.Log(ex.Message);
+            }
         }
 		listEnemies.Clear();
 		ClearListPath();
