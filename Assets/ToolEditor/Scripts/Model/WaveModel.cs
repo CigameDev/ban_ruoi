@@ -76,6 +76,7 @@ namespace Game02ToolEditor
             newWave.moveVertical = moveVertical;
             newWave.easing = easing;
             newWave.isTrap = isTrap;
+            newWave.listTraps = listTraps;
         }
     }
 

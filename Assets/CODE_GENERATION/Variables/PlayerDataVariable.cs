@@ -142,6 +142,9 @@ namespace ScriptableObjectArchitecture
                 else if (info.currentSlot.GetItem() == GameDatabase.Instance.gemItem)
                 {
                     gemVariable.Value = Value.Inventory.GetQuantity(GameDatabase.instance.gemItem);
+                } else if (info.currentSlot.GetItem() == GameDatabase.Instance.missionPoint)
+                {
+                    missionPointVariable.Value = Value.Inventory.GetQuantity(GameDatabase.instance.missionPoint);
                 }
             }
         }

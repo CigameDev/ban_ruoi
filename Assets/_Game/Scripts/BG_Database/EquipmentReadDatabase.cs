@@ -18,11 +18,12 @@ namespace SpaceShip.BG_Database
         fileName = "EquipmentReadDatabase.asset",
         menuName = "Database Load Data Handler/EquipmentReadDatabase",
         order = 120)]
-    public class EquipmentReadDatabase : SerializedScriptableObject,IDatabaseLoad
+    public class EquipmentReadDatabase : SerializedScriptableObject, IDatabaseLoad
     {
         public EquipmentBaseStatsConfigVariable equipmentBaseStatsConfigVariable;
         public EquipmentUpgradeConfigVariable equipmentUpgradeConfigVariable;
         public CharacterEquipmentUpgradeCostConfigVariable upgradeCostVariable;
+        public EquipmentStatsDataConfigVariable equipmentStatsDataConfigVariable;
         public Dictionary<string, CharacterEquipmentSlot> slotKeyConfig;
         public Dictionary<string, StatType> statTypeKeyConfig;
         public Dictionary<string, ItemTier> itemTierKeyConfig;
@@ -115,8 +116,7 @@ namespace SpaceShip.BG_Database
             EditorUtility.SetDirty(upgradeCostVariable);
             AssetDatabase.SaveAssetIfDirty(upgradeCostVariable);
         }
-        
-        
+
 
         [BoxGroup("Equipment List")] public string folderIconEquipment;
         [BoxGroup("Equipment List")] public bool autoCreate = false;
@@ -166,7 +166,7 @@ namespace SpaceShip.BG_Database
                 findEquip.databaseID = equip.Bgdb_equipId;
                 var findSet = GameDatabase.Instance.GetItems<CharacterEquipmentSet>()
                     .FirstOrDefault(x => x.ID == equip.Bgdb_setId);
-                
+
                 if (findSet == null)
                 {
                     if (autoCreate)
@@ -189,6 +189,7 @@ namespace SpaceShip.BG_Database
                         Debug.LogWarning($"Define equip {equip.Bgdb_setId} but not found");
                     }
                 }
+
                 if (findSet != null)
                 {
                     findSet.itemTier =
@@ -231,10 +232,71 @@ namespace SpaceShip.BG_Database
                 }
 
                 EditorUtility.SetDirty(findEquip);
+                AssetDatabase.SaveAssetIfDirty(findEquip);
             }
 
-            AssetDatabase.SaveAssets();
             Debug.Log("<color=green>Load Equipment Database Done</color>");
+        }
+
+        [BoxGroup("Equipment Options")] public List<ItemRarityTier> rarityTiers;
+        [BoxGroup("Equipment Options")] public Dictionary<string, StatType> dictStatType;
+        [BoxGroup("Equipment Options")] public Dictionary<string, StatModType> dictStatModType;
+
+        [BoxGroup("Equipment Options")]
+        [Button]
+        private void LoadDatabaseEquipmentOptions()
+        {
+            // var e = equipmentStatsDataConfigVariable.Value.equipmentStatsData;
+            var newData = new List<EquipmentStatsData>();
+            var allOptions = Bgdb_EquipmentOptions.FindEntities(x => true);
+            var allEquip = GameDatabase.Instance.GetItems<CharacterEquipmentItem>();
+            foreach (var options in allOptions)
+            {
+                var equip = allEquip.FirstOrDefault(x => x.databaseID == options.Bgdb_equipmentID);
+                if (equip == null)
+                {
+                    Debug.LogError("Equip not found");
+                    continue;
+                }
+
+
+                AddOptionIndex(rarityTiers[0], options.Bgdb_rareBonus, equip, newData);
+                AddOptionIndex(rarityTiers[1], options.Bgdb_epicBonus, equip, newData);
+                AddOptionIndex(rarityTiers[2], options.Bgdb_legendBonus, equip, newData);
+                AddOptionIndex(rarityTiers[3], options.Bgdb_ancientBonus, equip, newData);
+            }
+
+            equipmentStatsDataConfigVariable.Value.equipmentStatsData = newData;
+            EditorUtility.SetDirty(equipmentStatsDataConfigVariable);
+            AssetDatabase.SaveAssetIfDirty(equipmentStatsDataConfigVariable);
+        }
+
+        private void AddOptionIndex(ItemRarityTier rarityTier, string optionsBgdbRareBonus,
+            CharacterEquipmentItem equip, List<EquipmentStatsData> newData)
+        {
+            
+            var mod = ReadDataStats(optionsBgdbRareBonus);
+            if (mod == null) return;
+            newData.Add(new EquipmentStatsData()
+            {
+                characterEquipmentItem = equip,
+                rarityTier = rarityTier,
+                statModifier = mod,
+                effectItems = null
+            });
+        }
+
+        private StatModifier ReadDataStats(string stringConfig)
+        {
+            if (string.IsNullOrWhiteSpace(stringConfig)) return null;
+            var configs = stringConfig.Split(";");
+            var clone = new StatModifier(
+                Convert.ToInt32(configs[1]),
+                dictStatModType[configs[0].ToLower()],
+                dictStatType[configs[0].ToLower()],
+                null
+            );
+            return clone;
         }
 #endif
 
@@ -245,7 +307,8 @@ namespace SpaceShip.BG_Database
                 "EquipmentBaseStats",
                 "LoadDatabaseBaseStatIncreaseLevel",
                 "LoadDatabaseUpgradeCost",
-                "LoadDatabaseEquipment"
+                "LoadDatabaseEquipment",
+                "LoadDatabaseEquipmentOptions"
             };
         }
 
@@ -254,13 +317,16 @@ namespace SpaceShip.BG_Database
             return new List<string>()
             {
                 "Import Equipment Base Stats",
-                "Import Equipment Base Stat Increase Level"
+                "Import Equipment Base Stat Increase Level",
+                "LoadDatabaseUpgradeCost",
+                "LoadDatabaseEquipment",
+                "LoadDatabaseEquipmentOptions"
             };
         }
 
         public void LoadDatabase(string feature)
         {
-            #if UNITY_EDITOR
+#if UNITY_EDITOR
             switch (feature)
             {
                 case "EquipmentBaseStats":
@@ -275,10 +341,13 @@ namespace SpaceShip.BG_Database
                 case "LoadDatabaseEquipment":
                     LoadDatabaseEquipment();
                     break;
+                case "LoadDatabaseEquipmentOption":
+                    LoadDatabaseEquipmentOptions();
+                    break;
                 default:
                     break;
             }
-            #endif
+#endif
         }
     }
 }

@@ -53,7 +53,6 @@ public class MissionData : ScriptableObject
     {
         if(missionCount >= missionRequirement && !isClaimed)
         {
-            missionManager.SetNotification();
             canClaim = true;
         }
     }
