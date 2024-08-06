@@ -20,6 +20,7 @@ public class LoadingManager : MonoBehaviour
     [SerializeField] TextMeshProUGUI loadingText;
     [SerializeField] EnergySO energySO;
     [SerializeField] GameEvent eventShowLoadingScreen;
+    public GameEvent eventLoginGame;
     private string[] textString = new string[] {"Loading","Loading.","Loading..","Loading..."};
     private Inventory inventory;
     private BaseItem energyItem;
@@ -75,12 +76,14 @@ public class LoadingManager : MonoBehaviour
                 }
                 else
                 {
+                    eventLoginGame?.Raise();
                     SceneManager.LoadScene("HomeScene");
                 }
             });
         }    
         else
         {
+
             if (DataPlayer.alldata.firstTimeEnterGame)
             {
                 StartCoroutine(IEFirstTimeEnterGame());
@@ -88,6 +91,7 @@ public class LoadingManager : MonoBehaviour
             else
             {
                 yield return new WaitForSeconds(1f);
+                eventLoginGame?.Raise();
                 SceneManager.LoadScene("HomeScene");
             }
         }
