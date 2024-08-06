@@ -4,6 +4,7 @@ using System.Linq;
 using ScriptableObjectArchitecture;
 using SpaceShip.Core;
 using SpaceShip.Equipment;
+using SpaceShip.SO_Data;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -16,6 +17,7 @@ namespace SpaceShip.Data
         public bool canController = false;
         public float currentHealth;
         public bool showHealth = false;
+        public AbilityShooterItem startShooter;
 
         public void SetStartGame()
         {

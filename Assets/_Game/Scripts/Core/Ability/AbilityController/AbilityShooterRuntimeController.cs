@@ -136,7 +136,7 @@ namespace SpaceShip.Core
             }
         }
 
-        private IEnumerator IERefresh()
+        protected virtual IEnumerator IERefresh()
         {
             if (delayRefresh)
             {

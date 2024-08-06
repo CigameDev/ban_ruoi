@@ -159,6 +159,18 @@ public class UIManager : MonoBehaviour
 
 		planeData.SetStartGame();
 		planeDataVariable.ApplyEquipmentEquip(planeData);
+		if (planeData.startShooter == null)
+		{
+			planeData.startShooter = planeDataVariable.startShooter;
+		}
+		if (planeDataVariable.Value.startShooter)
+		{
+			var abiItem = Manager.Instance.listAbilities.Find(x => x.id == planeDataVariable.Value.startShooter.idAbility);
+			if (abiItem != null)
+			{
+				Manager.Instance.UpdateSelectedAbilities(abiItem);
+			}
+		}
 		ApplyTalentTreeStartGame();
 		planeDataVariable.Value = planeData;
 		// player.OnStart();

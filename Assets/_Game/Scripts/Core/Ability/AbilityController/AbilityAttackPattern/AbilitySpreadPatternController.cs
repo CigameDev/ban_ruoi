@@ -56,6 +56,12 @@ namespace SpaceShip.Core
 
             switch (level)
             {
+                case 0:
+                    bulletSlot1._ShotList[0]._ShotObj._BulletNum = 1;
+                    bulletSlot1.gameObject.SetActive(true);
+                    bulletSlot2.gameObject.SetActive(false);
+                    bulletSlot1.transform.localPosition = Vector3.zero;
+                    break;
                 case 1:
                     bulletSlot1._ShotList[0]._ShotObj._BulletNum = 2;
                     bulletSlot1.gameObject.SetActive(true);

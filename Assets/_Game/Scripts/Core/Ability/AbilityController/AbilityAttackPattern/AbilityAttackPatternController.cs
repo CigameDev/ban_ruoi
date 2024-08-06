@@ -7,7 +7,7 @@ namespace SpaceShip.Core
 	
 	public class AbilityAttackPatternController : MonoBehaviour
 	{
-		int _currentLevel = 1;
+		int _currentLevel = 0;
 		public void Refresh()
 		{
 			UpdateLevel(_currentLevel);
@@ -21,6 +21,20 @@ namespace SpaceShip.Core
 		public virtual void UpdateLevel(int level)
 		{
 			
+		}
+
+		public int IncreaseLevel(int level)
+		{
+			_currentLevel += level;
+			UpdateLevel(_currentLevel);
+			return _currentLevel;
+		}
+		
+		public int DecreaseLevel(int level)
+		{
+			_currentLevel -= level;
+			UpdateLevel(_currentLevel);
+			return _currentLevel;
 		}
 	}
 	
