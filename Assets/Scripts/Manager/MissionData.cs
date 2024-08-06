@@ -17,6 +17,7 @@ public class MissionData : ScriptableObject
 
     public bool canClaim;
     public bool isClaimed;
+    public bool lockCount;
 
     private MissionManager missionManager;
 
@@ -28,6 +29,7 @@ public class MissionData : ScriptableObject
     public void RegisterEvent() {
         UnregisterEvent();
         gameEvent.AddListener(OnEventRaise);
+        Debug.Log($"RegisterEvent {name}");
     }
 
     public void UnregisterEvent()
@@ -38,6 +40,10 @@ public class MissionData : ScriptableObject
     public void OnEventRaise()
     {
         missionCount++;
+        if (lockCount && missionCount >= missionRequirement)
+        {
+            missionCount = missionRequirement;
+        }
         CheckCondition();
     }
 
@@ -45,8 +51,6 @@ public class MissionData : ScriptableObject
     {
         isClaimed = true;
         canClaim = false;
-
-
     }
 
     public void CheckCondition()
@@ -54,6 +58,9 @@ public class MissionData : ScriptableObject
         if(missionCount >= missionRequirement && !isClaimed)
         {
             canClaim = true;
+        } else
+        {
+            canClaim = false;
         }
     }
 

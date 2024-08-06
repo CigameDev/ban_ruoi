@@ -5,12 +5,16 @@ using System;
 using ScriptableObjectArchitecture;
 using SpaceShip.Core;
 using System.Linq;
+using MoreMountains.Tools;
 
-public class MissionManager:MonoBehaviour
+public class MissionManager:MonoBehaviour, MMEventListener<EnemyDieEvent>
 {
     public static MissionManager Instance;
     public MissionDataSO listMission;
-
+    public GameEvent eventEnemyDie;
+    public GameEvent eventBossDie;
+    public GameEvent eventClaimEnergy;
+    public GameEvent eventShowAds;
     private void Awake()
     {
         if (Instance == null)
@@ -32,6 +36,7 @@ public class MissionManager:MonoBehaviour
             mission.OnInit(this);
             mission.RegisterEvent();
         }
+        SetCurrentPoints();
     }
 
     private void OnEnable()
@@ -40,6 +45,11 @@ public class MissionManager:MonoBehaviour
         {
             mission.RegisterEvent();
         }
+        SetCurrentPoints();
+        MMEventManager.AddListener(this);
+        Inventory.onInventoryChangeEvent -= OnInventoryChanged;
+        Inventory.onInventoryChangeEvent += OnInventoryChanged;
+        GameGlobalManager.Instance.eventCommandHideLoading.AddListener(OnShowAds);
     }
 
     private void OnDisable()
@@ -48,6 +58,9 @@ public class MissionManager:MonoBehaviour
         {
             mission.UnregisterEvent();
         }
+        MMEventManager.RemoveListener(this);
+        Inventory.onInventoryChangeEvent -= OnInventoryChanged;
+        GameGlobalManager.Instance.eventCommandHideLoading.RemoveListener(OnShowAds);
     }
 
     public bool CheckNotification() {
@@ -65,6 +78,57 @@ public class MissionManager:MonoBehaviour
         missions = listMission.missions;
         missions.OrderBy(m => m.canClaim);
         return missions;
+    }
+
+    public void SetCurrentPoints()
+    {
+        var points = GameDatabase.Instance.playerDataVariable.missionPointVariable.Value;
+        GameDatabase.Instance.dataPlayer.Value.inventory.RemoveItem(GameDatabase.Instance.missionPoint, points);
+        var curPoints = 0;
+        foreach(MissionData mission in listMission.missions)
+        {
+            if(!mission.canClaim && mission.isClaimed && mission.rewards is ItemInventoryReward inventoryReward)
+            {
+                curPoints += inventoryReward.amount;
+            }
+        }
+        
+        GameDatabase.Instance.dataPlayer.Value.inventory.AddItem(GameDatabase.Instance.missionPoint, curPoints);
+    }
+
+    public void OnMMEvent(EnemyDieEvent eventType)
+    {
+        var enemy = eventType.enemy;
+        if (enemy.isBoss)
+        {
+            eventBossDie?.Raise();
+        }
+        eventEnemyDie?.Raise();
+    }
+
+    private void OnInventoryChanged(BehaviorInventoryEvent info)
+    {
+        var playerData = GameDatabase.Instance.playerDataVariable.Value;
+        if (info.inventory == GameDatabase.Instance.playerDataVariable.Value.Inventory)
+        {
+            if (info.currentSlot.GetItem() == GameDatabase.Instance.energyItem)
+            {
+                var energyVariable = playerData.Inventory.GetQuantity(GameDatabase.instance.energyItem);
+                if(energyVariable - info.previousQuantity > 1)
+                {
+                    eventClaimEnergy?.Raise();
+                }
+            }
+            else if (info.currentSlot.GetItem() == GameDatabase.Instance.gemItem)
+            {
+                //gemVariable.Value = Value.Inventory.GetQuantity(GameDatabase.instance.gemItem);
+            }
+        }
+    }
+
+    private void OnShowAds()
+    {
+        eventShowAds?.Raise();
     }
 }
 

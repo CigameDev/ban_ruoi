@@ -20,7 +20,13 @@ public class MissionDataSO : SerializedScriptableObject
     public Dictionary<string, BaseItem> baseItemConfig;
 
     private bool isReset;
-    private System.DateTime lastResetDate;
+    [SerializeField]
+    private long dateTimeTicks;
+    public System.DateTime lastResetDate
+    {
+        get => new System.DateTime(dateTimeTicks);
+        set => dateTimeTicks = value.Ticks;
+    }
     private MissionManager missionManager;
 
     [Button]
@@ -109,7 +115,7 @@ public class MissionDataSO : SerializedScriptableObject
     private void CheckAndReset()
     {
         System.DateTime today = System.DateTime.UtcNow.Date;
-
+        ResetData();
         if (lastResetDate != today)
         {
             ResetVariable();
@@ -127,7 +133,7 @@ public class MissionDataSO : SerializedScriptableObject
 
     private void LoadState()
     {
-        if(string.IsNullOrEmpty(lastResetDate.ToString()))
+        if(dateTimeTicks <= 0)
         {
             lastResetDate = System.DateTime.UtcNow.Date;
         }
@@ -135,10 +141,15 @@ public class MissionDataSO : SerializedScriptableObject
 
     private void ResetData()
     {
-        GameDatabase.Instance.dataPlayer.Value.inventory.AddItem(GameDatabase.Instance.missionPoint, 0);
+        var points = GameDatabase.Instance.playerDataVariable.missionPointVariable.Value;
+        GameDatabase.Instance.dataPlayer.Value.inventory.RemoveItem(GameDatabase.Instance.missionPoint, points);
         foreach (MissionData mission in missions)
         {
             mission.Reset();
+        }
+        foreach(MissionData missionReward in missionRewards)
+        {
+            missionReward.isClaimed = false;
         }
     }
 }
