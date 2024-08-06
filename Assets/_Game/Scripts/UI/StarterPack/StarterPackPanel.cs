@@ -149,7 +149,7 @@ namespace SpaceShip.UI
             {
                 string rewardString = iAPItem.rewards;
                 string[] rewardStringList = rewardString.Split('|');
-                //foreach( var rw in rewardStringList )
+
                 for(int i =0; i< rewardStringList.Length; i++)
                 {
                     string[]rwPair = rewardStringList[i].Split(";");
@@ -189,16 +189,12 @@ namespace SpaceShip.UI
                 if(i < reward.rewards.Count)
                 {
                     rewardSlots[i].gameObject.SetActive(true);
-                    
                 }    
                 else
                 {
                     rewardSlots[i].gameObject.SetActive(false);
-
                 }
             }    
-
-
         }    
 
         private void SetText()

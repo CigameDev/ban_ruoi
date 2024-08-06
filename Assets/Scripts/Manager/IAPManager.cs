@@ -6,14 +6,18 @@ using BansheeGz.BGDatabase;
 using Game02ToolEditor;
 using ScriptableObjectArchitecture;
 using SpaceShip.Core;
+using SpaceShip.Data;
+using SpaceShip.Equipment;
 using SpaceShip.SO_Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using UnityEditor.Purchasing;
 using UnityEngine;
 using UnityEngine.Purchasing;
 using UnityEngine.Purchasing.Security;
 using UnityEngine.Rendering.UI;
+using static MaxSdkBase;
 
 #if RECEIPT_VALIDATION
 using UnityEngine.Purchasing.Security;
@@ -30,6 +34,7 @@ namespace ZUnityIAP
     {
         public static IAPManager instance;
         [SerializeField] ListIAPItemVariable listIAPItemVariable;
+        [SerializeField] GameEvent eventShowIAPBlocking, eventHideIAPBlocking;
 
         private void Awake()
         {
@@ -54,10 +59,13 @@ namespace ZUnityIAP
             {
                 Init(listIAPItemVariable.nonConsumable, listIAPItemVariable.consumable, OnIAPInitialized);
             }
+
+            RestorePurchasesReward();
         }
 
         public List<string> productIdRestore = new List<string>();
         public GameEvent eventMakePurchase;
+        public List<string> pendingTransactions = new List<string>();
         
         private static IStoreController m_StoreController; // The Unity Purchasing system.
         private static IExtensionProvider m_StoreExtensionProvider; // The store-specific Purchasing subsystems.
@@ -177,6 +185,8 @@ namespace ZUnityIAP
         {
             try
             {
+                eventShowIAPBlocking?.Raise();
+
                 if (m_PurchaseInProgress == true)
                 {
                     Debug.Log("Please wait, purchase in progress");
@@ -441,6 +451,12 @@ namespace ZUnityIAP
                     {
                         Debug.Log("[IAP] Restore purchase id: " + productId);
                         productIdRestore.Add(productId);
+
+                        PurchaseInfo purchaseInfo = new PurchaseInfo(productId, transactionId);
+                        GameDatabase.Instance.playerDataVariable.Value.DataSaveRestorePurchases.AddID(purchaseInfo);
+                        GameDatabase.Instance.playerDataVariable.Raise();
+                        return PurchaseProcessingResult.Pending;
+
                     }
 
                     Debug.Log(string.Format("[IAP] ProcessPurchase: PASS. Product: '{0}'", productId));
@@ -460,15 +476,15 @@ namespace ZUnityIAP
             catch (Exception e)
             {
                 Debug.LogError(e);
+                eventHideIAPBlocking?.Raise();
                 return PurchaseProcessingResult.Pending;
             }
             // Return a flag indicating whether this product has completely been received, or if the application needs 
             // to be reminded of this purchase at next app launch. Use PurchaseProcessingResult.Pending when still 
             // saving purchased products to the cloud, and when that save is delayed. 
+            eventHideIAPBlocking?.Raise();
             return PurchaseProcessingResult.Complete;
         }
-
-
 
         public void OnPurchaseFailed(Product product, PurchaseFailureReason failureReason)
         {
@@ -477,6 +493,9 @@ namespace ZUnityIAP
                 // A product purchase attempt did not succeed. Check failureReason for more detail. Consider sharing 
                 // this reason with the user to guide their troubleshooting actions.
                 Debug.Log(string.Format("OnPurchaseFailed: FAIL. Product: '{0}', PurchaseFailureReason: {1}", product.definition.storeSpecificId, failureReason));
+
+                eventHideIAPBlocking?.Raise();
+                NotiPanel.instance.SpawnNotiI2(GameConst.PURCHASE_FAIL);
 
                 if(failureReason == PurchaseFailureReason.DuplicateTransaction)
                 {
@@ -701,6 +720,23 @@ namespace ZUnityIAP
             // Hủy yêu cầu đang chờ phản hồi cho sản phẩm cụ thể
         }
 
+        private void RestorePurchasesReward()
+        {
+            List<PurchaseInfo> restorePurchases = GameDatabase.Instance.playerDataVariable.Value.DataSaveRestorePurchases.purchaseInfos.ToList();
+
+            if (restorePurchases == null ||  restorePurchases.Count == 0) { return; }
+
+
+            GameDatabase.Instance.playerDataVariable.Value.DataSaveRestorePurchases.ClearDataPending();
+            GameDatabase.Instance.playerDataVariable.Raise();
+        }
+
+        private IReward GetRewardFromID(string idProduct)
+        {
+            return null;
+        }    
+
+
     }
     [System.Serializable]
     public class IAPItem
@@ -718,6 +754,25 @@ namespace ZUnityIAP
     {
 
         public List<IAPItem> items = new() ;
+
+        public IReward GetRewardIndex(int index)
+        {
+            if (items == null || items.Count <= 0) return null;
+            IAPItem iAPItem = items[index];
+            ListReward listReward = new ListReward();
+            if (iAPItem != null)
+            {
+                string rewardString = iAPItem.rewards;
+                string[] rewardStringList = rewardString.Split('|');
+
+                for (int i = 0; i < rewardStringList.Length; i++)
+                {
+                  
+                }
+            }
+            if(listReward.rewards.Count == 1)return listReward.rewards[0];
+            return listReward;
+        }
         
     }    
 }
