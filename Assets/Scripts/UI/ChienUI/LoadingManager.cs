@@ -155,20 +155,19 @@ public class LoadingManager : MonoBehaviour
     }
     private void SaveLastTime()
     {
+        Debug.Log("Save last time");
+        GameDatabase.Instance.playerDataVariable.Value.SaveInfoEnergy.remainAds = energySO.maxRemainAdsEnergy;
+        GameDatabase.Instance.playerDataVariable.Value.SaveInfoEnergy.remainGem = energySO.maxRemainGemEnergy;
         Inventory inventory = GameDatabase.instance.playerDataVariable.Value.inventory;
         BaseItem energyItem = GameDatabase.instance.energyItem;
         inventory.AddItem(energyItem, energySO.maxEnergy);
+        GameDatabase.Instance.playerDataVariable.Raise();
 
         DataPlayer.alldata.firstTimeEnterGame = false;
         DataPlayer.SaveData();
 
-        DataManager.Instance.currency.energyPoint = energySO.maxEnergy;
-        DataManager.Instance.currency.remainAdsEnergy = energySO.maxRemainAdsEnergy;
-        DataManager.Instance.currency.remainGemEnergy = energySO.maxRemainGemEnergy;
-
-        DateTime timeNow = WorldTimeAPI.Instance.GetTimeNow();
-        string timeString = timeNow.ToString(CultureInfo.InvariantCulture);
-        DataManager.Instance.currency.lastTimeIncreaseEnergy = timeString;
-        DataManager.Instance.SaveData();
+        //DataManager.Instance.currency.remainAdsEnergy = energySO.maxRemainAdsEnergy;
+        //DataManager.Instance.currency.remainGemEnergy = energySO.maxRemainGemEnergy;
+        //DataManager.Instance.SaveData();
     }
 }

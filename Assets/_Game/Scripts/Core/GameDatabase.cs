@@ -25,6 +25,7 @@ namespace SpaceShip.Core
         public LevelRewardConfigVariable levelRewardConfigVariable;
         public EnergySO energySO;
         public GameStateVariable gameStateVariable;
+        public IdleRewardsDataVariable idleRewardsDataVariable;
         public GameSettingSO gameSettingSO;
 
         public PopupInfoRewardsGameEvent popupInfoRewardsGameEvent;
@@ -42,6 +43,7 @@ namespace SpaceShip.Core
         public BaseItem[] equipmentMaterials;
         public CombineCacheData combineCacheData;
         public BaseAbstractItem blueprintCategory;
+        public BaseItem missionPoint;
 
         private void OnEnable()
         {

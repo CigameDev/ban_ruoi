@@ -1,6 +1,8 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
 using SpaceShip.Core;
 using UnityEngine;
 
@@ -12,6 +14,27 @@ namespace SpaceShip.UI
         public int idleSecondsMax = 8 * 60 * 60;
 
         public List<IdleRewardsConfig> idleRewardsConfigs;
+
+        public int GetGoldEveryTwoHours()
+        {
+            int mapUnlocked = GameDatabase.instance.playerDataVariable.Value.dataMap.mapUnlocked;
+            if(idleRewardsConfigs != null)
+            {
+                IdleRewardsConfig idleRewardsConfig = idleRewardsConfigs.FirstOrDefault(x => x.chapter == mapUnlocked);
+                if (idleRewardsConfig == null)
+                {
+                    idleRewardsConfig = idleRewardsConfigs.Last();
+                }
+                foreach (IdleRewardProduce idleRewardProduce in idleRewardsConfig.idleProduceRewards)
+                {
+                    if (idleRewardProduce.reward is ItemInventoryReward invenReward && invenReward.item == GameDatabase.instance.goldItem)
+                    {
+                        return (int)(idleRewardProduce.rateOnSecond * 7200);
+                    }
+                }
+            }    
+            return 2000;
+        }    
     }
 
 
@@ -38,7 +61,7 @@ namespace SpaceShip.UI
         public DateTime timeCalculate = DateTime.MinValue;
 
         public DateTime TimeCalculate =>
-            timeCalculate == DateTime.MinValue ?  WorldTimeAPI.Now : timeCalculate;
+            timeCalculate == DateTime.MinValue ? WorldTimeAPI.Now : timeCalculate;
 
         public float extraTime;
         public float existsAmount;
@@ -51,12 +74,12 @@ namespace SpaceShip.UI
         {
             var newAmount =
                 (
-                    Mathf.Min(maxTimeCalculate, (float)TimeCalculate.Subtract(lastDateTime).TotalSeconds )
-                     + extraTime) *
-                 rateOnSecond + existsAmount;
+                    Mathf.Min(maxTimeCalculate, (float)TimeCalculate.Subtract(lastDateTime).TotalSeconds)
+                    + extraTime) *
+                rateOnSecond + existsAmount;
             var roundAmount = Mathf.FloorToInt((float)newAmount);
             oddProduct = (float)(newAmount - roundAmount);
-            oddTime = (float)((newAmount - roundAmount) / rateOnSecond);
+            oddTime = rateOnSecond <= 0 ? 0 : ((float)((newAmount - roundAmount) / rateOnSecond));
             return roundAmount;
         }
 
@@ -77,19 +100,26 @@ namespace SpaceShip.UI
 
         public float GetRemainTime()
         {
-            return (1f / rateOnSecond) - OddTime;
+            return rateOnSecond <= 0 ? -1 : (1f / rateOnSecond) - OddTime;
         }
 
         public float GetRemainProduct()
         {
             return oddProduct;
         }
+
+        public string GetSpeed()
+        {
+            return $"{Math.Round((rateOnSecond / (60f * 60f)), 2).ToString(CultureInfo.CurrentCulture)}/h";
+        }
     }
 
     [System.Serializable]
     public class IdleRewardDataSave
     {
+        public DateTime lastDateTimeClaim = DateTime.MinValue;
         public List<IdleRewardClaimInfo> claimInfo = new();
+
     }
 
 
@@ -99,11 +129,4 @@ namespace SpaceShip.UI
         public DateTime lastDateTimeCalculate = DateTime.MinValue;
         public float canClaimAmount;
     }
-
-    [System.Serializable]
-    public class ChapterPackDataSave
-    {
-        public List<string> IDsPurchased = new();
-
-    }    
 }

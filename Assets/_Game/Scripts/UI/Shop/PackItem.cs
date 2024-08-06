@@ -1,5 +1,7 @@
 using I2.Loc;
+using ScriptableObjectArchitecture;
 using SpaceShip.Core;
+using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -11,8 +13,12 @@ namespace SpaceShip.UI
 	{
         [SerializeField]protected TextMeshProUGUI packName;
         [SerializeField] protected TextMeshProUGUI amountReward;
+        [SerializeField] protected TextMeshProUGUI bonusAmount;
+        [SerializeField] protected GameObject bonusImage;
+        [SerializeField] protected GameObject noti;
         [SerializeField] protected RewardClaimer rewardClaimer_1;
         [SerializeField] protected List<RewardSlotUI> rewardSlotUIs;
+        public PackType packType = PackType.None;
         public IRequirement requirement;
         protected Pack pack;
         protected IReward reward;
@@ -29,6 +35,7 @@ namespace SpaceShip.UI
         public void SetPack(Pack pack)
         {
             if(pack == null) return;
+            SetUpGoldShopEveryDay(pack);
             string namePack = I2.Loc.LocalizationManager.GetTranslation("Shop/" + pack.idPack);
             this.pack = pack;
             UpdateNamePackI2();
@@ -67,6 +74,25 @@ namespace SpaceShip.UI
             }    
             requirement = this.pack.requirement;
             SetRewardClaimer();
+
+            if(packType == PackType.GemStore)
+            {
+                if(!GameDatabase.instance.playerDataVariable.Value.GemShopDataSave.CheckPurchasedById(this.pack.idPack))
+                {
+                    if (bonusImage != null &&bonusAmount != null && reward is ItemInventoryReward itemReward)
+                    {
+                        ShowBonusGemPack(true);
+                        bonusAmount.text = $"+{itemReward.amount}";
+                    }
+                }    
+            }    
+            else if(packType == PackType.GoldStore)
+            {
+                if(requirement is RequirementOptions requirementOptions && requirementOptions.GetActiveRequirement() is FreeRequirement)
+                {
+                    ShowNotiGoldPack(true);
+                }    
+            }
         }    
 
         protected virtual void SetRewardClaimer()
@@ -94,6 +120,65 @@ namespace SpaceShip.UI
             }    
             return result;
         }    
+
+        public void ShowBonusGemPack(bool isShow)
+        {
+            if(bonusImage!= null)
+            {
+                bonusImage.SetActive(isShow);
+            }
+        }    
+
+        public void ShowNotiGoldPack(bool isShow)
+        {
+            if(noti != null)
+            {
+                noti.SetActive(isShow);
+            }    
+        }    
+
+        private void SetUpGoldShopEveryDay(Pack pack)
+        {
+            if (packType != PackType.GoldStore) return;
+            ItemInventoryReward goldReward = pack.rewards as ItemInventoryReward;
+            int goldTwoHours = GameDatabase.instance.idleRewardsDataVariable.Value.GetGoldEveryTwoHours();
+            if(pack.idPack == GameConst.ID_PACK_GOLD_1)
+            {
+                if (GameDatabase.Instance.playerDataVariable.Value.DataResetShop.IsReset())
+                {
+                    pack.requirement.Reset();
+                    GameDatabase.Instance.playerDataVariable.Raise();
+                }
+
+                if(goldReward != null)
+                {
+                    goldReward.amount = goldTwoHours;
+                }
+                
+
+            }    
+            else if(pack.idPack == GameConst.ID_PACK_GOLD_2)
+            {
+                goldReward.amount = 3*goldTwoHours;
+
+            }
+            else if(pack.idPack == GameConst.ID_PACK_GOLD_3)
+            {
+                goldReward.amount = 12*goldTwoHours;
+
+            }
+        }
+    }
+
+    public enum PackType
+    {
+        None = 0,
+        ChapterPack,
+        DailyShop,
+        DrawEvent,
+        SupplyBox,
+        GoldStore,
+        GemStore
     }
 	
 }

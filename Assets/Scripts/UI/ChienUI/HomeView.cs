@@ -20,10 +20,12 @@ using SpaceShip.SDK;
 #endif
 using TMPro;
 using UnityEngine;
+using UnityEngine.Rendering.UI;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using ZUnityIAP;
 
+[DefaultExecutionOrder(-100)]
 public class HomeView : MonoBehaviour
 {
     public static HomeView Instance { get; private set; }
@@ -32,7 +34,7 @@ public class HomeView : MonoBehaviour
     [SerializeField] TextMeshProUGUI chapterName, levelText;
     [SerializeField] TextMeshProUGUI goldText, gemText, energyText, textEnergyStart, textEnergyReduce;
     [SerializeField] TextMeshProUGUI wavesCompletedText;
-    [SerializeField] Button settingBtn;
+    [SerializeField] Button settingBtn,starterPackBtn;
     [SerializeField] Button packCardBtn, growthPackBtn, dailyPackBtn, missionPackBtn, dailyRewardBtn, bagBtn, eventBtn;
     [SerializeField] Button showMapBtn, chapterRewardBtn, idleRewardBtn, playBtn;
     [SerializeField] Button battlePassBtn;
@@ -48,6 +50,7 @@ public class HomeView : MonoBehaviour
     [SerializeField] Button shopBtn, inventoryBtn, battleBtn, specialModeBtn, talentTreeBtn;
     [SerializeField] SkeletonGraphic skeMap;
     [SerializeField] GameObject energyPanel, chapterRewardPanel;
+    [SerializeField] GameObject starterPackPanel;
     [SerializeField] UIElement energyPopup, settingPopup;
     [SerializeField] RectTransform rectFlyEnergy;
     [SerializeField] ChapterRewardConfigVariable chapterRewardConfigVariable;
@@ -55,8 +58,7 @@ public class HomeView : MonoBehaviour
     List<MapData> listMapData = new List<MapData>();
     Coroutine coroutineCooldown;
 
-    float unitTime;
-    public float timeToRecoverEnergy { get; private set; }
+    public long timeToNextEnergy;
     public EnergySO energySO;
     public PlaneDataVariable planeDataVariable;
 
@@ -76,7 +78,7 @@ public class HomeView : MonoBehaviour
     private Maps _maps;
 
     private PlayerDataVariable playerDataVariable;
-    private float timeToFullEnergy;
+    private Coroutine coroutineCoolDownEnergy;
     private bool isRecoverEnergy = false;
     public bool IsRecoverEnergy => isRecoverEnergy;
 
@@ -89,6 +91,7 @@ public class HomeView : MonoBehaviour
     private void Awake()
     {
         Instance = this;
+        IsPlaying = false;
         canvasGroup = GetComponent<CanvasGroup>();
         currency = DataManager.Instance.currency;
         dataSaveMap = DataManager.Instance.map;
@@ -120,13 +123,11 @@ public class HomeView : MonoBehaviour
         specialModeScreenChange = specialModeBtn.gameObject.GetComponent<ScreenChangeButton>();
         talentTreeScreenChange = talentTreeBtn.gameObject.GetComponent<ScreenChangeButton>();
 
-        energyAmount = currency.energyPoint;
-
+        curScreenChangeButton = battleScreenChange;
     }
     private void Start()
     {
         MMEventManager.TriggerEvent(new LoadNewSceneEvent());
-        curScreenChangeButton = battleScreenChange;
 
         //battlePassBtn.onClick.AddListener(ClickBattlePassBtn);
         //packCardBtn.onClick.AddListener(ClickPackCardBtn);
@@ -174,31 +175,64 @@ public class HomeView : MonoBehaviour
 
         //SetEnergyStart();
         UpdateStartEnergy();
-        unitTime = energySO.recoverTimeEnergy * 60f;
 
         LoadDataChapterReward();
         CheckForRateRequest();
+        CheckShowStarterPack();
     }
 
-    private void Update()
+    private IEnumerator IEShowCooldownEnergy()
     {
-
-        if (!isRecoverEnergy || energyVariable.Value >= energySO.maxEnergy) return;
-
-        timeToFullEnergy -= Time.deltaTime;
-        timeToRecoverEnergy = timeToFullEnergy - (energySO.maxEnergy - energyVariable.Value - 1) * unitTime;
-        if (timeToFullEnergy <= (energySO.maxEnergy - energyVariable.Value - 1) * unitTime)
-        {
-            playerDataVariable.AddEnergy(1);
-        }
-        if (timeToFullEnergy <= 0f)
+        if (energyVariable.Value >= energySO.maxEnergy)
         {
             timeCoolDown.text = "00:00:00";
-            isRecoverEnergy = false;
-            return;
+            yield break;
         }
-        timeCoolDown.text = TimeSpan.FromSeconds(timeToFullEnergy).ToString("hh\\:mm\\:ss");
-    }
+        yield return null;
+        long timeNext = (long)playerDataVariable.Value.SaveInfoEnergy.GetTimeToNextEnergy();
+        long timeToFull = (long)((GameDatabase.instance.energySO.maxEnergy - energyVariable.Value - 1) * GameDatabase.instance.energySO.recoverTimeEnergy * 60 + timeNext);
+        timeToNextEnergy = timeNext;
+        while (timeNext > 0)
+        {
+            timeCoolDown.text = TimeSpan.FromSeconds(timeToFull).ToString("hh\\:mm\\:ss");
+            yield return new WaitForSeconds(1f);
+            timeToFull--;
+            timeNext--;
+            timeToNextEnergy = timeNext;
+        }
+        timeCoolDown.text = TimeSpan.FromSeconds(timeToFull).ToString("hh\\:mm\\:ss");
+        playerDataVariable.AddEnergy(1);
+        playerDataVariable.Raise();
+
+    }    
+    public void ShowCoolDownEnergy()
+    {
+        if(coroutineCoolDownEnergy != null)
+        {
+            StopCoroutine(coroutineCoolDownEnergy);
+
+        }
+        coroutineCoolDownEnergy = StartCoroutine(IEShowCooldownEnergy());
+    }    
+
+    private void CheckShowStarterPack()
+    {
+        bool isShow = playerDataVariable.Value.StarterPackDataSave.IsShowStarerPack();
+        if(isShow)
+        {
+            starterPackBtn.gameObject.SetActive(true);
+            if(GameServiceManager.Instance.hasEnteredHomeFirstTime)
+            {
+                ClickStarterPack();
+                GameServiceManager.Instance.hasEnteredHomeFirstTime = false;
+
+            }
+        }   
+        else
+        {
+            starterPackBtn.gameObject.SetActive(false);
+        }    
+    }    
 
     private void ClickTalentTreeBtn()
     {
@@ -346,7 +380,7 @@ public class HomeView : MonoBehaviour
     }
     private void ClickIdleRewardBtn()
     {
-        ShowComingSoon();
+        // ShowComingSoon();
     }
 
     private void ClickChapterRewardBtn()
@@ -427,7 +461,13 @@ public class HomeView : MonoBehaviour
         dataSaveMap.mapCurrent = mapSelected;
 
     }
-
+    private void ClickStarterPack()
+    {
+        if(starterPackPanel)
+        {
+            starterPackPanel.SetActive(true);
+        }
+    }
     public void RefreshPlaneData()
     {
         var newdata = new PlaneData();
@@ -449,10 +489,14 @@ public class HomeView : MonoBehaviour
             yield return null;
         }
     }
+
+    public static bool IsPlaying = false;
     public void PlayGame()
     {
         eventCommandShowBlockInput?.Raise();
         eventShowLoadingScreen?.Raise();
+        Debug.Log("Game playing");
+        IsPlaying = true;
         //SceneManager.LoadScene(GameConst.GAMEPLAY);
         StartCoroutine(LoadAsyncGamePlay());
     }
@@ -471,6 +515,7 @@ public class HomeView : MonoBehaviour
         chapterRewardBtn.onClick.AddListener(ClickChapterRewardBtn);
         idleRewardBtn.onClick.AddListener(ClickIdleRewardBtn);
         playBtn.onClick.AddListener(ClickPlayButton);
+        starterPackBtn.onClick.AddListener(ClickStarterPack);
     }    
 
     private void RemoveAllListener()
@@ -487,8 +532,10 @@ public class HomeView : MonoBehaviour
         chapterRewardBtn.onClick.RemoveListener(ClickChapterRewardBtn);
         idleRewardBtn.onClick.RemoveListener(ClickIdleRewardBtn);
         playBtn.onClick.RemoveListener(ClickPlayButton);
+        starterPackBtn.onClick.RemoveListener(ClickStarterPack);
 
-    }    
+
+    }
     private void OnDestroy()
     {
         //battlePassBtn.onClick.RemoveListener(ClickBattlePassBtn);
@@ -529,58 +576,19 @@ public class HomeView : MonoBehaviour
 
     private void UpdateStartEnergy()
     {
-        DateTime now = WorldTimeAPI.Instance.GetTimeNow();
-        if(WorldTimeAPI.Instance.TimeSince1970(new DateTime(now.Year,now.Month,now.Day,0,0,0)) > playerDataVariable.Value.energyMemoryTime)
-        {
-            ResetRemainGemAds();
-            //Sang ngay moi thi Reset
-        }    
-        long deltaTime = WorldTimeAPI.Instance.TimeSince1970(now) - playerDataVariable.Value.energyMemoryTime;
-
-        if (energyVariable.Value >= energySO.maxEnergy)
-        {
-            //Khong can xu ly hien thi
-            timeToFullEnergy = 0f;
-            isRecoverEnergy = false;
-            timeCoolDown.text = "00:00:00";
-
-        }
-        else
-        {
-            int addEnergy = (int)(deltaTime * 1f / (energySO.recoverTimeEnergy * 60f));
-            int distanceToMaxEnergy = energySO.maxEnergy - energyVariable.Value;
-            if(addEnergy >= distanceToMaxEnergy)
-            {
-                //khong can xu ly hien thi
-                timeToFullEnergy = 0f;
-                playerDataVariable.AddEnergy(distanceToMaxEnergy);
-                isRecoverEnergy = false;
-                timeCoolDown.text = "00:00:00";
-
-            }
-            else
-            {
-                timeToFullEnergy = (energySO.maxEnergy - energyVariable.Value) * energySO.recoverTimeEnergy * 60f - deltaTime;
-                playerDataVariable.AddEnergy(addEnergy);
-                isRecoverEnergy = true;
-                //xu ly hien thi
-                //StartCoroutine
-            }
-            playerDataVariable.Raise();
-
-        }
+        int increaseEnergy = playerDataVariable.Value.SaveInfoEnergy.GetRestEnergyRegeneration(energyVariable.Value);
+        playerDataVariable.AddEnergy(increaseEnergy);
+        playerDataVariable?.Raise();
         SetEnergyText();
-    }    
+
+        ShowCoolDownEnergy();
+
+    }
     public void SetEnergyText()
     {
         energyText.text = $"{energyVariable.Value}/{energySO.maxEnergy}";
     }
-    private void ResetRemainGemAds()
-    {
-        currency.remainGemEnergy = energySO.maxRemainGemEnergy;
-        currency.remainAdsEnergy = energySO.maxRemainAdsEnergy;
-        DataManager.Instance.SaveData();
-    }
+   
 
     #endregion
     private void OnClickSetting()
@@ -659,6 +667,7 @@ public class HomeView : MonoBehaviour
 
     private void FlyReduceEnergy()
     {
+        IsPlaying = true;
         DG.Tweening.Sequence sequence = DOTween.Sequence();
         sequence.Append(rectFlyEnergy.DOAnchorPosY(110, 1f));
         sequence.AppendInterval(0.5f);
@@ -669,25 +678,6 @@ public class HomeView : MonoBehaviour
         sequence.Play();
 
     }
-
-    public void AddEnergy(int energy)
-    {
-        inventory.AddItem(energyItem, energy);
-        planeDataVariable.Raise();
-        energyAmount += energy;
-        currency.energyPoint = energyAmount;
-        DataManager.Instance.SaveData();
-        SetEnergyText();
-        timeToFullEnergy -= energy * energySO.recoverTimeEnergy * 60f;
-        if (energyAmount >= energySO.maxEnergy)
-        {
-            isRecoverEnergy = false;
-            timeCoolDown.text = "00:00:00";
-            timeToFullEnergy = 0;
-            currency.lastTimeIncreaseEnergy = StringTimeNow();
-        }
-    }
-
 
     public void SetWaveCompletedText(int map)
     {

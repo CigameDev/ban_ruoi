@@ -29,7 +29,27 @@ namespace SpaceShip.UI
             Init();
             base.setData(data);
             bool isShow = false;
-            if (data.reward is ItemInventoryReward inventoryReward)
+            BaseItem item = null;
+            if (data.reward is PackageReward packageReward)
+            {
+                foreach (var showInfo in _showItemInfoUI)
+                {
+                    if (!isShow && showInfo.IsCanShowItem(packageReward.item))
+                    {
+                        showInfo.setData(new SlotInventory()
+                        {
+                            item = packageReward.item.ID, quantity = packageReward.Amount
+                        });
+                        isShow = true;
+                    }
+                    else
+                    {
+                        showInfo.Hide();
+                    }
+                }
+            }
+
+            else if (data.reward is ItemInventoryReward inventoryReward)
             {
                 foreach (var showInfo in _showItemInfoUI)
                 {
@@ -37,7 +57,7 @@ namespace SpaceShip.UI
                     {
                         showInfo.setData(new SlotInventory()
                         {
-                            item = inventoryReward.item.ID, quantity = inventoryReward.amount,
+                            item = inventoryReward.item.ID, quantity = inventoryReward.Amount,
                             dataExtend = inventoryReward.extendData
                         });
                         isShow = true;

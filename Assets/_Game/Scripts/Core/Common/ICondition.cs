@@ -108,4 +108,57 @@ namespace SpaceShip.Core
             }
         }
     }
+    
+    [System.Serializable]
+    public class ConditionAnd : BaseCondition
+    {
+        [SerializeReference]
+        public List<ICondition> conditions;
+        public override bool IsMeetCondition()
+        {
+            foreach (var c in conditions)
+            {
+                if (!c.IsMeetCondition()) return false;
+            }
+
+            return true;
+        }
+
+        protected override void Active()
+        {
+            foreach (var c in conditions)
+            {
+                c.RegisterListenConditionChanged(OnConditionChanged);
+            }
+        }
+
+        private void OnConditionChanged()
+        {
+            if (IsMeetCondition())
+            {
+                DeActive();
+                callbackConditionStateChanged?.Invoke();
+            }
+        }
+
+        protected override void DeActive()
+        {
+            foreach (var c in conditions)
+            {
+                c.UnRegisterConditionChanged(OnConditionChanged);
+            }
+        }
+
+        public override void SetInfoCheck(object checkInfo)
+        {
+            base.SetInfoCheck(checkInfo);
+            foreach (var c in conditions)
+            {
+                if (c is IConditionInfoCheck conditionInfoCheck)
+                {
+                    conditionInfoCheck.SetInfoCheck(checkInfo);
+                }
+            }
+        }
+    }
 }

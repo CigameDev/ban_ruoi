@@ -1,7 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
 using EazyEngine.UI;
+using Ilumisoft.VisualStateMachine;
 using MEC;
+using SpaceShip.Core;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityExtensions.Tween;
@@ -19,6 +21,40 @@ namespace SpaceShip.UI
         public string[] lines;
         private int currentLine = 0;
         private bool startWork = false;
+        private bool _isDrawingDone = false;
+        private string _girlName;
+
+        public string GirlName
+        {
+            get
+            {
+                if (string.IsNullOrWhiteSpace(_girlName))
+                {
+                    _girlName = GameConst.I2_TUTORIAL_GIRL_NAME.ToStringI2();
+                }
+
+                return _girlName;
+            }
+        }
+
+        private bool IsDrawingDone
+        {
+            get
+            {
+                return _isDrawingDone;
+            }
+            set
+            {
+                Debug.Log($"Set Drawing Done {value}");
+                _isDrawingDone = value;
+            }
+        }
+        public bool StartWork
+        {
+            get => startWork;
+            set => startWork = value;
+        }
+        public StateMachine stateMachine;
 
         void Start()
         {
@@ -31,7 +67,10 @@ namespace SpaceShip.UI
         {
             Debug.Log("I completed reading! Done!");
             if (startWork)
+            {
+                IsDrawingDone = true;
                 advanceKeyVisual.show();
+            }
         }
 
         public void CompletedUnreading()
@@ -40,8 +79,10 @@ namespace SpaceShip.UI
             // Apply(); //go to next line
         }
 
-        void Apply()
+        public void Apply()
         {
+            if(!IsDrawingDone) return;
+            IsDrawingDone = false;
             advanceKeyVisual.close(true);
             if (currentLine >= lines.Length)
             {
@@ -52,7 +93,7 @@ namespace SpaceShip.UI
             }
 
             //isDoneFading = false;
-            textMesh.Text = lines[currentLine]; //invoke accessor so rebuild() is called
+            textMesh.Text = string.Format(lines[currentLine],GirlName) ; //invoke accessor so rebuild() is called
             currentLine++; //move to next line of dialogue...
         }
 
@@ -113,11 +154,8 @@ namespace SpaceShip.UI
             gameObject.SetActive(true);
             advanceKeyVisual.close(true);
             startWork = false;
-            Timing.CallDelayed(1f, () =>
-            {
-                startWork = true;
-                Apply();
-            });
+            IsDrawingDone = true;
+            stateMachine.ForceEnterState("start");
         }
     }
 }

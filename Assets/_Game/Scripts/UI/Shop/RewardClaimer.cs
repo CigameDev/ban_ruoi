@@ -36,14 +36,7 @@ namespace SpaceShip.UI
             {
                 return;
             }
-            if (requirement.IsMeetRequirement(null))
-            {
-                ClaimReward();
-            }
-            else
-            {
-
-            }
+            ClaimReward();
         }
         public void ClaimReward()
         {
@@ -51,9 +44,19 @@ namespace SpaceShip.UI
             {
                 rewardsExtract = packageReward.ExtractRewards();
             }
-            requirement.FillRequirement(null, VisualAfterPurchase, null);
+            requirement.FillRequirement(null, VisualAfterPurchase, OnFailed);
         }
-
+        private void OnFailed()
+        {
+            if(packItem.packType == PackType.GoldStore)
+            {
+                if(GetActiveRequirement(requirement) is ItemInventoryRequirement inventoryRequirement)
+                {
+                    string content = I2.Loc.LocalizationManager.GetTranslation(GameConst.NOT_ENOUGH_GEM);
+                    NotiPanel.instance.SpawnNoti(content);
+                }
+            }    
+        }
         public void SetRequirement(IRequirement rq)
         {
             this.requirement = rq;
@@ -78,6 +81,7 @@ namespace SpaceShip.UI
         public virtual void PerformRewardAction()
         {
             List<IReward> rewards = new List<IReward>();
+            List<IReward> rewardsDouble = null;
             if (reward is PackageReward packageReward)
             {
                 rewards.AddRange(packageReward.ExtractRewards());
@@ -100,27 +104,59 @@ namespace SpaceShip.UI
             {
                 rewards.Add(reward);
             }
+
+            if (packItem != null)
+            {
+                if (packItem is PackItem_ChapterPack packItem_ChapterPack)
+                {
+                    ChapterPackGroup chapterPackGroup = this.gameObject.GetComponentInParent<ChapterPackGroup>();
+                    if (chapterPackGroup != null)
+                    {
+                        chapterPackGroup.RemoveCurrentPackItem();
+                        string packId = packItem.GetPackId();
+                        GameDatabase.Instance.playerDataVariable.Value.ChapterPackDataSave.IDsPurchased.Add(packId);
+                        GameDatabase.Instance.playerDataVariable.Raise();
+                    }
+                }
+                else if (packItem.packType == PackType.GemStore)
+                {
+                    packItem.ShowBonusGemPack(false);
+                    if(!GameDatabase.Instance.playerDataVariable.Value.GemShopDataSave.CheckPurchasedById(packItem.GetPackId()))
+                    {
+                        rewardsDouble = new();
+                        foreach(var r in rewards)
+                        {
+                            IReward rewardClone = r.Clone();
+                            rewardsDouble.Add(rewardClone);
+                            if(rewardClone is ItemInventoryReward itemReward)
+                            {
+                                itemReward.amount *= 2;
+                            }    
+                        }
+                    }    
+                    GameDatabase.Instance.playerDataVariable.Value.GemShopDataSave.AddId(packItem.GetPackId());
+                    GameDatabase.Instance.playerDataVariable.Raise();
+                }
+                else if(packItem.packType == PackType.GoldStore)
+                {
+                    IRequirement rq = GetActiveRequirement(requirement);
+                    if(!(rq is FreeRequirement))
+                    {
+                        packItem.ShowNotiGoldPack(false);
+                    }    
+                         
+                }    
+            }
+
             PopupInfoRewards popupInfo = new PopupInfoRewards
             {
-
-                //rewards = new List<IReward> { reward },
-                rewards = rewards,
+                rewards = rewardsDouble != null? rewardsDouble : rewards,
                 canMulti = true,
                 saveType = RewardClaimTiming.Immediate
             };
             GameDatabase.Instance.popupInfoRewardsGameEvent.Raise(popupInfo);
 
-            if(packItem != null && packItem is PackItem_ChapterPack packItem_ChapterPack)
-            {
-                ChapterPackGroup chapterPackGroup = this.gameObject.GetComponentInParent<ChapterPackGroup>();
-                if(chapterPackGroup != null)
-                {
-                    chapterPackGroup.RemoveCurrentPackItem();
-                    string packId = packItem.GetPackId();
-                    GameDatabase.Instance.playerDataVariable.Value.ChapterPackDataSave.IDsPurchased.Add(packId);
-                    GameDatabase.Instance.playerDataVariable.Raise();
-                }
-            }    
+            
 
         }
         public void VisualAfterPurchase(bool value)

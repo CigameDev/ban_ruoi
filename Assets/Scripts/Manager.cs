@@ -1,18 +1,15 @@
-﻿using System.Collections.Generic;
-using UnityEngine;
-using System;
-using System.Collections;
-using System.Linq;
+﻿using com.ootii.Messages;
 using Game02ToolEditor;
-using com.ootii.Messages;
-using ScriptableObjectArchitecture;
 using MoreMountains.Tools;
+using ScriptableObjectArchitecture;
 using Sirenix.Serialization;
 using SpaceShip.Core;
 using SpaceShip.SO_Data;
 using SpaceShip.UI;
-using UnityEngine.Serialization;
-using SpaceShip.Data;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
 
 public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEventListener<SelectCardNeedEvo>
 {
@@ -1185,7 +1182,6 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         if (!GameServiceManager.Instance.isResumeGame)
         {
             Manager.Instance.saveData.mapId = MapManager.Instance.GetCurrentMapId();
-            DataManager.Instance.currency.energyPoint -= energySO.energyPerPlay;
             inventory.RemoveItem(energyItem,energySO.energyPerPlay);
             playerDataVariable.Raise();
             Save();

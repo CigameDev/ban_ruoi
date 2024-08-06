@@ -8,9 +8,11 @@ using ScriptableObjectArchitecture;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
+using UnityExtensions.Tween;
 
 namespace SpaceShip.UI
 {
+    [DefaultExecutionOrder(100)]
     public class TutorialManager : MonoBehaviour
     {
         public static TutorialManager Instance;
@@ -35,6 +37,7 @@ namespace SpaceShip.UI
         public FloatPopupCtrl floatPopupCtrl;
         public UIElement tapToContinueElement;
         public UnityAction OnTapContinue;
+        public UIElement blackCurtain;
 
         private Button HandPointBtn
         {
@@ -188,19 +191,20 @@ namespace SpaceShip.UI
 
         private IEnumerator WaitForPlayTut()
         {
+            yield return new WaitForEndOfFrame();
             _waitToTut = true;
             while (!IsCanPlayTut())
             {
                 yield return new WaitForEndOfFrame();
             }
-
+            Debug.Log("Game playing check");
             _waitToTut = false;
             CheckForPlayTut();
         }
 
         private bool IsCanPlayTut()
         {
-            return loadingSceneStatus.Value == 0;
+            return loadingSceneStatus.Value == 0 && !HomeView.IsPlaying;
         }
 
         private IEnumerator DoDelayActionRealTime(float delay, Action action)
@@ -342,19 +346,56 @@ namespace SpaceShip.UI
         public List<GameObject> highlightElements = new();
         public GameObject backgroundHighlight;
 
-        public void MakeHighlightElements(GameObject[] targets)
+        public void MakeHighlightElements(GameObject[] targets, TweenPlayer tweenPlayer = null)
         {
             foreach (var t in targets)
             {
                 if (t != null)
                 {
-                    MakeHighlightElement(t);
+                    MakeHighlightElement(t,tweenPlayer);
+                    
                 }
             }
         }
-
-        public void MakeHighlightElement(GameObject targetTalentGameObject)
+        
+        private List<TweenPlayer> _tweenActive = new List<TweenPlayer>();
+        private void SetupTween(GameObject gameObject, TweenPlayer tweenPlayer = null)
         {
+            if(!tweenPlayer) return;
+            var tweenGO = Instantiate(tweenPlayer.gameObject);
+            tweenGO.transform.SetParent(gameObject.transform);
+            tweenGO.transform.localPosition = Vector3.zero;
+            tweenGO.transform.localScale = Vector3.one;
+            tweenGO.transform.localRotation = Quaternion.identity;
+            var newTween = tweenGO.GetComponent<TweenPlayer>();
+            _tweenActive.Add(newTween);
+            for (int i = 0; i < newTween.animationCount; i++)
+            {
+                newTween.GetAnimation(i).setTarget(gameObject.transform);
+            }
+            tweenGO.gameObject.SetActive(true);
+            newTween.Play();
+        }
+
+        private void ClearAllTween()
+        {
+            for (int i = _tweenActive.Count - 1; i >= 0; i--)
+            {
+                _tweenActive[i].Stop();
+                _tweenActive[i].normalizedTime = 0f;
+                #if UNITY_EDITOR
+                DestroyImmediate(_tweenActive[i]);
+                #else
+                Destroy(_tweenActive[i]);
+                #endif
+                _tweenActive.RemoveAt(i);
+            }
+        }
+
+
+        public void MakeHighlightElement(GameObject targetTalentGameObject, TweenPlayer tweenPlayer = null)
+        {
+            SetupTween(targetTalentGameObject, tweenPlayer);
             SetupHighlightElement(targetTalentGameObject);
             if (!backgroundHighlight.activeSelf)
             {
@@ -382,6 +423,8 @@ namespace SpaceShip.UI
                 highlightElements.RemoveAt(i);
             }
 
+            ClearAllTween();
+
             backgroundHighlight.SetActive(false);
         }
 
@@ -400,6 +443,16 @@ namespace SpaceShip.UI
             tapToContinueElement.close();
             OnTapContinue?.Invoke();
             OnTapContinue = null;
+        }
+        
+        public void ShowBlackCurtain()
+        {
+            blackCurtain.show();
+        }
+        
+        public void HideBlackCurtain()
+        {
+            blackCurtain.close();
         }
     }
 

@@ -5,6 +5,7 @@ using Sirenix.OdinInspector;
 using UnityEngine;
 using BehaviorDesigner.Runtime;
 using SpaceShip.Core;
+using UnityEngine.Playables;
 
 public class BindBossData : MonoBehaviour
 {
@@ -189,6 +190,34 @@ public class BindDataToSharedFloat : BindDataController<BindDataToSharedFloat>
         {
             var value = float.Parse(options.optionValues[dataFieldName]);
             floatVariable.SetValue(value);
+        }
+    }
+}
+
+public class BindDataToChangeScale : BindDataController<BindDataToChangeScale>
+{
+    public Transform objTransform;
+    public string keyScale;
+
+    public override void BindData(StatSOListKeyValue options)
+    {
+        if (options.optionValues.ContainsKey(keyScale))
+        {
+            objTransform.localScale *= options.GetFloatValue(keyScale);
+        }
+    }
+}
+
+public class BindDataToTimeline : BindDataController<BindDataToTimeline>
+{
+    public PlayableAsset playableAsset;
+    public string keyScale;
+
+    public override void BindData(StatSOListKeyValue options)
+    {
+        if (options.optionValues.ContainsKey(keyScale))
+        {
+            //objTransform.localScale *= options.GetFloatValue(keyScale);
         }
     }
 }

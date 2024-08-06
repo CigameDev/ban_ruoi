@@ -25,7 +25,9 @@ public class GameConst
     public const float TIME_DELAY_NOTI = 2f;
 
     //String
+
     #region ChienHoang
+
     public const string GAMEPLAY = "GamePlay";
     public const string HOMESCENE = "HomeScene";
 
@@ -40,11 +42,21 @@ public class GameConst
     public const string CHEST_OPEN = "Idle_Open";
     public const string CHEST_UNLOCKED = "Action";
     public const string CHEST_LOCK = "Idle";
+    public const string NOT_ENOUGH_GEM = "UI/NOT_ENOUGH_GEM";
 
     public const string REACHED_LEVEL = "HomeUI/ReachedLevel";
     public const string SHOP = "Shop/";
+    public const string TIME_REMAIN = "UI/Remaining";
+    public const string STARER_PACK = "StarterPack";
+    public const string ID_PACK_GOLD_1 = "GOLD_1";
+    public const string ID_PACK_GOLD_2 = "GOLD_2";
+    public const string ID_PACK_GOLD_3 = "GOLD_3";
     #endregion
 
 
+    #region tutorial
+    public const string I2_TUTORIAL = "Tutorial/{0}";
+    public const string I2_TUTORIAL_GIRL_NAME= "Tutorial/girl_name";
+    #endregion
 
 }

@@ -4,6 +4,7 @@ using SpaceShip.Equipment;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Unity.VisualScripting;
 using UnityEngine;
 
 namespace SpaceShip.Core
@@ -17,6 +18,11 @@ namespace SpaceShip.Core
         string GetName();
 
         IReward Clone();
+    }
+
+    public interface IRewardQuantity
+    {
+        public int GetAmount();
     }
     
     [System.Serializable]
@@ -38,7 +44,7 @@ namespace SpaceShip.Core
     }
 
     [System.Serializable]
-    public class SimpleReward : BaseReward
+    public class SimpleReward : BaseReward,IRewardQuantity
     {
         public Sprite sprite;
         public int amount;
@@ -72,6 +78,11 @@ namespace SpaceShip.Core
         public override string GetText()
         {
             return $"{amount}";
+        }
+
+        public int GetAmount()
+        {
+            return amount;
         }
     }
     
@@ -186,7 +197,7 @@ namespace SpaceShip.Core
 
 
     [System.Serializable]
-    public class ItemInventoryReward : BaseReward, ICanBeSpecialReward, IRewardCanModify, IMemoryLocation
+    public class ItemInventoryReward : BaseReward, ICanBeSpecialReward, IRewardCanModify, IMemoryLocation,IRewardQuantity
     {
         public BaseItem item;
         public int amount = 1;
@@ -241,7 +252,7 @@ namespace SpaceShip.Core
 
         public override IReward Clone()
         {
-            var r = new ItemInventoryReward() { item = this.item, amount = this.amount, extendData = this.extendData};
+            var r = new ItemInventoryReward() { item = this.item,modifyReward = modifyReward?.Clone(), amount = this.amount, extendData = this.extendData};
             r.LocationCode = _locationCode;
             return r;
         }
@@ -275,6 +286,11 @@ namespace SpaceShip.Core
         {
             LocationCode = location;
         }
+
+        public int GetAmount()
+        {
+            return Amount;
+        }
     }
 
     public interface MultiReward
@@ -283,7 +299,7 @@ namespace SpaceShip.Core
     }
 
     [System.Serializable]
-    public class PackageReward : BaseReward, MultiReward, IRewardCanModify, IMemoryLocation
+    public class PackageReward : BaseReward, MultiReward, IRewardCanModify, IMemoryLocation,IRewardQuantity
     {
         public ItemPackage item;
         public int amount = 1;
@@ -442,7 +458,7 @@ namespace SpaceShip.Core
         {
             return new PackageReward()
             {
-                item = this.item, amount = this.amount, extractByAmount = this.extractByAmount,
+                item = this.item, amount = this.amount,modifyReward = modifyReward?.Clone(), extractByAmount = this.extractByAmount,
                 IsLockReward = this.IsLockReward, locationCode = locationCode
             };
         }
@@ -472,6 +488,11 @@ namespace SpaceShip.Core
         {
             locationCode = location;
             SetLocationRewards();
+        }
+
+        public int GetAmount()
+        {
+            return Amount;
         }
     }
 
@@ -516,7 +537,7 @@ namespace SpaceShip.Core
     [System.Serializable]
     public class ListReward : EmptyReward, MultiReward, IMemoryLocation
     {
-        [SerializeReference] public List<IReward> rewards;
+        [SerializeReference] public List<IReward> rewards = new();
 
         public override bool ClaimReward()
         {
@@ -607,6 +628,8 @@ namespace SpaceShip.Core
     public interface IModifyReward
     {
         int GetAmount(int amount);
+
+        public IModifyReward Clone();
     }
 
 
