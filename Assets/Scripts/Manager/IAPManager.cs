@@ -6,6 +6,7 @@ using BansheeGz.BGDatabase;
 using Game02ToolEditor;
 using ScriptableObjectArchitecture;
 using SpaceShip.Core;
+using SpaceShip.Data;
 using SpaceShip.Equipment;
 using SpaceShip.SO_Data;
 using System;
@@ -58,6 +59,8 @@ namespace ZUnityIAP
             {
                 Init(listIAPItemVariable.nonConsumable, listIAPItemVariable.consumable, OnIAPInitialized);
             }
+
+            RestorePurchasesReward();
         }
 
         public List<string> productIdRestore = new List<string>();
@@ -445,6 +448,12 @@ namespace ZUnityIAP
                     {
                         Debug.Log("[IAP] Restore purchase id: " + productId);
                         productIdRestore.Add(productId);
+
+                        PurchaseInfo purchaseInfo = new PurchaseInfo(productId, transactionId);
+                        GameDatabase.Instance.playerDataVariable.Value.DataSaveRestorePurchases.AddID(purchaseInfo);
+                        GameDatabase.Instance.playerDataVariable.Raise();
+                        return PurchaseProcessingResult.Pending;
+
                     }
 
                     Debug.Log(string.Format("[IAP] ProcessPurchase: PASS. Product: '{0}'", productId));
@@ -473,31 +482,6 @@ namespace ZUnityIAP
             eventHideIAPBlocking?.Raise();
             return PurchaseProcessingResult.Complete;
         }
-
-        private void CheckPendingPurchases()
-        {
-            if (m_StoreController != null)
-            {
-                foreach (var product in m_StoreController.products.all)
-                {
-                    if (product.hasReceipt)
-                    {
-                        // Lấy thông tin giao dịch từ receipt
-                        string receipt = product.receipt;
-                        // Kiểm tra trạng thái của receipt
-
-                        //if (IsPending(receipt))
-                        //{
-                        //    Debug.Log("Pending purchase found: " + product.definition.id);
-                        //    // Xử lý giao dịch chưa được xử lý ở đây hoặc gọi ConfirmPendingPurchase nếu cần
-                        //    ConfirmPendingPurchase(product);
-                        //}
-                    }
-                }
-            }
-        }
-
-      
 
         public void OnPurchaseFailed(Product product, PurchaseFailureReason failureReason)
         {
@@ -732,6 +716,23 @@ namespace ZUnityIAP
         {
             // Hủy yêu cầu đang chờ phản hồi cho sản phẩm cụ thể
         }
+
+        private void RestorePurchasesReward()
+        {
+            List<PurchaseInfo> restorePurchases = GameDatabase.Instance.playerDataVariable.Value.DataSaveRestorePurchases.purchaseInfos.ToList();
+
+            if (restorePurchases == null ||  restorePurchases.Count == 0) { return; }
+
+
+            GameDatabase.Instance.playerDataVariable.Value.DataSaveRestorePurchases.ClearDataPending();
+            GameDatabase.Instance.playerDataVariable.Raise();
+        }
+
+        private IReward GetRewardFromID(string idProduct)
+        {
+            return null;
+        }    
+
 
     }
     [System.Serializable]

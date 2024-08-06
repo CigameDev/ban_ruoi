@@ -291,4 +291,35 @@ namespace SpaceShip.Data
         }    
     }
 
+    [System.Serializable]
+    public class DataSaveRestorePurchases
+    {
+        public List<PurchaseInfo> purchaseInfos= new List<PurchaseInfo>(); 
+
+        public void AddID(PurchaseInfo purchaseInfo)
+        {
+            if(!purchaseInfos.Contains(purchaseInfo))
+            {
+                purchaseInfos.Add(purchaseInfo);
+            }    
+        }    
+
+        public void ClearDataPending()
+        {
+            purchaseInfos.Clear();
+        }    
+    }    
+
+    public class PurchaseInfo
+    {
+        public string idProduct;
+        public string transactionID;
+
+        public PurchaseInfo(string idProduct, string transactionID)
+        {
+            this.idProduct = idProduct;
+            this.transactionID = transactionID;
+        }    
+    }    
+
 }
