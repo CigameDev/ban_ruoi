@@ -137,6 +137,7 @@ public partial class Bgdb_AbilityUpgrade : BGEntity
 	private static readonly Bgdb_IAPData.Factory _factory23_PFS = new Bgdb_IAPData.Factory();
 	private static readonly Bgdb_Missions.Factory _factory24_PFS = new Bgdb_Missions.Factory();
 	private static readonly Bgdb_MissionRewards.Factory _factory25_PFS = new Bgdb_MissionRewards.Factory();
+	private static readonly Bgdb_EquipmentOptions.Factory _factory26_PFS = new Bgdb_EquipmentOptions.Factory();
 	private Bgdb_AbilityUpgrade() : base(MetaDefault) {}
 	private Bgdb_AbilityUpgrade(BGId id) : base(MetaDefault, id) {}
 	private Bgdb_AbilityUpgrade(BGMetaEntity meta) : base(meta) {}
@@ -218,6 +219,7 @@ public partial class Bgdb_DB_WaveExp : BGEntity
 	private static readonly Bgdb_IAPData.Factory _factory23_PFS = new Bgdb_IAPData.Factory();
 	private static readonly Bgdb_Missions.Factory _factory24_PFS = new Bgdb_Missions.Factory();
 	private static readonly Bgdb_MissionRewards.Factory _factory25_PFS = new Bgdb_MissionRewards.Factory();
+	private static readonly Bgdb_EquipmentOptions.Factory _factory26_PFS = new Bgdb_EquipmentOptions.Factory();
 	private Bgdb_DB_WaveExp() : base(MetaDefault) {}
 	private Bgdb_DB_WaveExp(BGId id) : base(MetaDefault, id) {}
 	private Bgdb_DB_WaveExp(BGMetaEntity meta) : base(meta) {}
@@ -313,6 +315,7 @@ public partial class Bgdb_LuckyWheelReward : BGEntity
 	private static readonly Bgdb_IAPData.Factory _factory23_PFS = new Bgdb_IAPData.Factory();
 	private static readonly Bgdb_Missions.Factory _factory24_PFS = new Bgdb_Missions.Factory();
 	private static readonly Bgdb_MissionRewards.Factory _factory25_PFS = new Bgdb_MissionRewards.Factory();
+	private static readonly Bgdb_EquipmentOptions.Factory _factory26_PFS = new Bgdb_EquipmentOptions.Factory();
 	private Bgdb_LuckyWheelReward() : base(MetaDefault) {}
 	private Bgdb_LuckyWheelReward(BGId id) : base(MetaDefault, id) {}
 	private Bgdb_LuckyWheelReward(BGMetaEntity meta) : base(meta) {}
@@ -436,6 +439,7 @@ public partial class Bgdb_DropItemRateByLevel : BGEntity
 	private static readonly Bgdb_IAPData.Factory _factory23_PFS = new Bgdb_IAPData.Factory();
 	private static readonly Bgdb_Missions.Factory _factory24_PFS = new Bgdb_Missions.Factory();
 	private static readonly Bgdb_MissionRewards.Factory _factory25_PFS = new Bgdb_MissionRewards.Factory();
+	private static readonly Bgdb_EquipmentOptions.Factory _factory26_PFS = new Bgdb_EquipmentOptions.Factory();
 	private Bgdb_DropItemRateByLevel() : base(MetaDefault) {}
 	private Bgdb_DropItemRateByLevel(BGId id) : base(MetaDefault, id) {}
 	private Bgdb_DropItemRateByLevel(BGMetaEntity meta) : base(meta) {}
@@ -538,6 +542,7 @@ public partial class Bgdb_DropItemRateByEnemy : BGEntity
 	private static readonly Bgdb_IAPData.Factory _factory23_PFS = new Bgdb_IAPData.Factory();
 	private static readonly Bgdb_Missions.Factory _factory24_PFS = new Bgdb_Missions.Factory();
 	private static readonly Bgdb_MissionRewards.Factory _factory25_PFS = new Bgdb_MissionRewards.Factory();
+	private static readonly Bgdb_EquipmentOptions.Factory _factory26_PFS = new Bgdb_EquipmentOptions.Factory();
 	private Bgdb_DropItemRateByEnemy() : base(MetaDefault) {}
 	private Bgdb_DropItemRateByEnemy(BGId id) : base(MetaDefault, id) {}
 	private Bgdb_DropItemRateByEnemy(BGMetaEntity meta) : base(meta) {}
@@ -654,6 +659,7 @@ public partial class Bgdb_TalentTree : BGEntity
 	private static readonly Bgdb_IAPData.Factory _factory23_PFS = new Bgdb_IAPData.Factory();
 	private static readonly Bgdb_Missions.Factory _factory24_PFS = new Bgdb_Missions.Factory();
 	private static readonly Bgdb_MissionRewards.Factory _factory25_PFS = new Bgdb_MissionRewards.Factory();
+	private static readonly Bgdb_EquipmentOptions.Factory _factory26_PFS = new Bgdb_EquipmentOptions.Factory();
 	private Bgdb_TalentTree() : base(MetaDefault) {}
 	private Bgdb_TalentTree(BGId id) : base(MetaDefault, id) {}
 	private Bgdb_TalentTree(BGMetaEntity meta) : base(meta) {}
@@ -756,6 +762,7 @@ public partial class Bgdb_EntityStats : BGEntity
 	private static readonly Bgdb_IAPData.Factory _factory23_PFS = new Bgdb_IAPData.Factory();
 	private static readonly Bgdb_Missions.Factory _factory24_PFS = new Bgdb_Missions.Factory();
 	private static readonly Bgdb_MissionRewards.Factory _factory25_PFS = new Bgdb_MissionRewards.Factory();
+	private static readonly Bgdb_EquipmentOptions.Factory _factory26_PFS = new Bgdb_EquipmentOptions.Factory();
 	private Bgdb_EntityStats() : base(MetaDefault) {}
 	private Bgdb_EntityStats(BGId id) : base(MetaDefault, id) {}
 	private Bgdb_EntityStats(BGMetaEntity meta) : base(meta) {}
@@ -858,6 +865,7 @@ public partial class Bgdb_PassiveAbility : BGEntity
 	private static readonly Bgdb_IAPData.Factory _factory23_PFS = new Bgdb_IAPData.Factory();
 	private static readonly Bgdb_Missions.Factory _factory24_PFS = new Bgdb_Missions.Factory();
 	private static readonly Bgdb_MissionRewards.Factory _factory25_PFS = new Bgdb_MissionRewards.Factory();
+	private static readonly Bgdb_EquipmentOptions.Factory _factory26_PFS = new Bgdb_EquipmentOptions.Factory();
 	private Bgdb_PassiveAbility() : base(MetaDefault) {}
 	private Bgdb_PassiveAbility(BGId id) : base(MetaDefault, id) {}
 	private Bgdb_PassiveAbility(BGMetaEntity meta) : base(meta) {}
@@ -939,6 +947,7 @@ public partial class Bgdb_LuckyWheelRewardNumb : BGEntity
 	private static readonly Bgdb_IAPData.Factory _factory23_PFS = new Bgdb_IAPData.Factory();
 	private static readonly Bgdb_Missions.Factory _factory24_PFS = new Bgdb_Missions.Factory();
 	private static readonly Bgdb_MissionRewards.Factory _factory25_PFS = new Bgdb_MissionRewards.Factory();
+	private static readonly Bgdb_EquipmentOptions.Factory _factory26_PFS = new Bgdb_EquipmentOptions.Factory();
 	private Bgdb_LuckyWheelRewardNumb() : base(MetaDefault) {}
 	private Bgdb_LuckyWheelRewardNumb(BGId id) : base(MetaDefault, id) {}
 	private Bgdb_LuckyWheelRewardNumb(BGMetaEntity meta) : base(meta) {}
@@ -1027,6 +1036,7 @@ public partial class Bgdb_EquipmentBaseStats : BGEntity
 	private static readonly Bgdb_IAPData.Factory _factory23_PFS = new Bgdb_IAPData.Factory();
 	private static readonly Bgdb_Missions.Factory _factory24_PFS = new Bgdb_Missions.Factory();
 	private static readonly Bgdb_MissionRewards.Factory _factory25_PFS = new Bgdb_MissionRewards.Factory();
+	private static readonly Bgdb_EquipmentOptions.Factory _factory26_PFS = new Bgdb_EquipmentOptions.Factory();
 	private Bgdb_EquipmentBaseStats() : base(MetaDefault) {}
 	private Bgdb_EquipmentBaseStats(BGId id) : base(MetaDefault, id) {}
 	private Bgdb_EquipmentBaseStats(BGMetaEntity meta) : base(meta) {}
@@ -1136,6 +1146,7 @@ public partial class Bgdb_EquipmentUpgradeInfo : BGEntity
 	private static readonly Bgdb_IAPData.Factory _factory23_PFS = new Bgdb_IAPData.Factory();
 	private static readonly Bgdb_Missions.Factory _factory24_PFS = new Bgdb_Missions.Factory();
 	private static readonly Bgdb_MissionRewards.Factory _factory25_PFS = new Bgdb_MissionRewards.Factory();
+	private static readonly Bgdb_EquipmentOptions.Factory _factory26_PFS = new Bgdb_EquipmentOptions.Factory();
 	private Bgdb_EquipmentUpgradeInfo() : base(MetaDefault) {}
 	private Bgdb_EquipmentUpgradeInfo(BGId id) : base(MetaDefault, id) {}
 	private Bgdb_EquipmentUpgradeInfo(BGMetaEntity meta) : base(meta) {}
@@ -1252,6 +1263,7 @@ public partial class Bgdb_EquipmentList : BGEntity
 	private static readonly Bgdb_IAPData.Factory _factory23_PFS = new Bgdb_IAPData.Factory();
 	private static readonly Bgdb_Missions.Factory _factory24_PFS = new Bgdb_Missions.Factory();
 	private static readonly Bgdb_MissionRewards.Factory _factory25_PFS = new Bgdb_MissionRewards.Factory();
+	private static readonly Bgdb_EquipmentOptions.Factory _factory26_PFS = new Bgdb_EquipmentOptions.Factory();
 	private Bgdb_EquipmentList() : base(MetaDefault) {}
 	private Bgdb_EquipmentList(BGId id) : base(MetaDefault, id) {}
 	private Bgdb_EquipmentList(BGMetaEntity meta) : base(meta) {}
@@ -1347,6 +1359,7 @@ public partial class Bgdb_RewardWinLose : BGEntity
 	private static readonly Bgdb_IAPData.Factory _factory23_PFS = new Bgdb_IAPData.Factory();
 	private static readonly Bgdb_Missions.Factory _factory24_PFS = new Bgdb_Missions.Factory();
 	private static readonly Bgdb_MissionRewards.Factory _factory25_PFS = new Bgdb_MissionRewards.Factory();
+	private static readonly Bgdb_EquipmentOptions.Factory _factory26_PFS = new Bgdb_EquipmentOptions.Factory();
 	private Bgdb_RewardWinLose() : base(MetaDefault) {}
 	private Bgdb_RewardWinLose(BGId id) : base(MetaDefault, id) {}
 	private Bgdb_RewardWinLose(BGMetaEntity meta) : base(meta) {}
@@ -1449,6 +1462,7 @@ public partial class Bgdb_WeightRewardConfig : BGEntity
 	private static readonly Bgdb_IAPData.Factory _factory23_PFS = new Bgdb_IAPData.Factory();
 	private static readonly Bgdb_Missions.Factory _factory24_PFS = new Bgdb_Missions.Factory();
 	private static readonly Bgdb_MissionRewards.Factory _factory25_PFS = new Bgdb_MissionRewards.Factory();
+	private static readonly Bgdb_EquipmentOptions.Factory _factory26_PFS = new Bgdb_EquipmentOptions.Factory();
 	private Bgdb_WeightRewardConfig() : base(MetaDefault) {}
 	private Bgdb_WeightRewardConfig(BGId id) : base(MetaDefault, id) {}
 	private Bgdb_WeightRewardConfig(BGMetaEntity meta) : base(meta) {}
@@ -1530,6 +1544,7 @@ public partial class Bgdb_EquipmentUpgradeCost : BGEntity
 	private static readonly Bgdb_IAPData.Factory _factory23_PFS = new Bgdb_IAPData.Factory();
 	private static readonly Bgdb_Missions.Factory _factory24_PFS = new Bgdb_Missions.Factory();
 	private static readonly Bgdb_MissionRewards.Factory _factory25_PFS = new Bgdb_MissionRewards.Factory();
+	private static readonly Bgdb_EquipmentOptions.Factory _factory26_PFS = new Bgdb_EquipmentOptions.Factory();
 	private Bgdb_EquipmentUpgradeCost() : base(MetaDefault) {}
 	private Bgdb_EquipmentUpgradeCost(BGId id) : base(MetaDefault, id) {}
 	private Bgdb_EquipmentUpgradeCost(BGMetaEntity meta) : base(meta) {}
@@ -1611,6 +1626,7 @@ public partial class Bgdb_ChapterReward : BGEntity
 	private static readonly Bgdb_IAPData.Factory _factory23_PFS = new Bgdb_IAPData.Factory();
 	private static readonly Bgdb_Missions.Factory _factory24_PFS = new Bgdb_Missions.Factory();
 	private static readonly Bgdb_MissionRewards.Factory _factory25_PFS = new Bgdb_MissionRewards.Factory();
+	private static readonly Bgdb_EquipmentOptions.Factory _factory26_PFS = new Bgdb_EquipmentOptions.Factory();
 	private Bgdb_ChapterReward() : base(MetaDefault) {}
 	private Bgdb_ChapterReward(BGId id) : base(MetaDefault, id) {}
 	private Bgdb_ChapterReward(BGMetaEntity meta) : base(meta) {}
@@ -1699,6 +1715,7 @@ public partial class Bgdb_LevelReward : BGEntity
 	private static readonly Bgdb_IAPData.Factory _factory23_PFS = new Bgdb_IAPData.Factory();
 	private static readonly Bgdb_Missions.Factory _factory24_PFS = new Bgdb_Missions.Factory();
 	private static readonly Bgdb_MissionRewards.Factory _factory25_PFS = new Bgdb_MissionRewards.Factory();
+	private static readonly Bgdb_EquipmentOptions.Factory _factory26_PFS = new Bgdb_EquipmentOptions.Factory();
 	private Bgdb_LevelReward() : base(MetaDefault) {}
 	private Bgdb_LevelReward(BGId id) : base(MetaDefault, id) {}
 	private Bgdb_LevelReward(BGMetaEntity meta) : base(meta) {}
@@ -1836,6 +1853,7 @@ public partial class Bgdb_EnemySkillStats : BGEntity
 	private static readonly Bgdb_IAPData.Factory _factory23_PFS = new Bgdb_IAPData.Factory();
 	private static readonly Bgdb_Missions.Factory _factory24_PFS = new Bgdb_Missions.Factory();
 	private static readonly Bgdb_MissionRewards.Factory _factory25_PFS = new Bgdb_MissionRewards.Factory();
+	private static readonly Bgdb_EquipmentOptions.Factory _factory26_PFS = new Bgdb_EquipmentOptions.Factory();
 	private Bgdb_EnemySkillStats() : base(MetaDefault) {}
 	private Bgdb_EnemySkillStats(BGId id) : base(MetaDefault, id) {}
 	private Bgdb_EnemySkillStats(BGMetaEntity meta) : base(meta) {}
@@ -1917,6 +1935,7 @@ public partial class Bgdb_Enemies : BGEntity
 	private static readonly Bgdb_IAPData.Factory _factory23_PFS = new Bgdb_IAPData.Factory();
 	private static readonly Bgdb_Missions.Factory _factory24_PFS = new Bgdb_Missions.Factory();
 	private static readonly Bgdb_MissionRewards.Factory _factory25_PFS = new Bgdb_MissionRewards.Factory();
+	private static readonly Bgdb_EquipmentOptions.Factory _factory26_PFS = new Bgdb_EquipmentOptions.Factory();
 	private Bgdb_Enemies() : base(MetaDefault) {}
 	private Bgdb_Enemies(BGId id) : base(MetaDefault, id) {}
 	private Bgdb_Enemies(BGMetaEntity meta) : base(meta) {}
@@ -2019,6 +2038,7 @@ public partial class Bgdb_SHOP : BGEntity
 	private static readonly Bgdb_IAPData.Factory _factory23_PFS = new Bgdb_IAPData.Factory();
 	private static readonly Bgdb_Missions.Factory _factory24_PFS = new Bgdb_Missions.Factory();
 	private static readonly Bgdb_MissionRewards.Factory _factory25_PFS = new Bgdb_MissionRewards.Factory();
+	private static readonly Bgdb_EquipmentOptions.Factory _factory26_PFS = new Bgdb_EquipmentOptions.Factory();
 	private Bgdb_SHOP() : base(MetaDefault) {}
 	private Bgdb_SHOP(BGId id) : base(MetaDefault, id) {}
 	private Bgdb_SHOP(BGMetaEntity meta) : base(meta) {}
@@ -2114,6 +2134,7 @@ public partial class Bgdb_IdleRewards : BGEntity
 	private static readonly Bgdb_IAPData.Factory _factory23_PFS = new Bgdb_IAPData.Factory();
 	private static readonly Bgdb_Missions.Factory _factory24_PFS = new Bgdb_Missions.Factory();
 	private static readonly Bgdb_MissionRewards.Factory _factory25_PFS = new Bgdb_MissionRewards.Factory();
+	private static readonly Bgdb_EquipmentOptions.Factory _factory26_PFS = new Bgdb_EquipmentOptions.Factory();
 	private Bgdb_IdleRewards() : base(MetaDefault) {}
 	private Bgdb_IdleRewards(BGId id) : base(MetaDefault, id) {}
 	private Bgdb_IdleRewards(BGMetaEntity meta) : base(meta) {}
@@ -2202,6 +2223,7 @@ public partial class Bgdb_GemShop : BGEntity
 	private static readonly Bgdb_IAPData.Factory _factory23_PFS = new Bgdb_IAPData.Factory();
 	private static readonly Bgdb_Missions.Factory _factory24_PFS = new Bgdb_Missions.Factory();
 	private static readonly Bgdb_MissionRewards.Factory _factory25_PFS = new Bgdb_MissionRewards.Factory();
+	private static readonly Bgdb_EquipmentOptions.Factory _factory26_PFS = new Bgdb_EquipmentOptions.Factory();
 	private Bgdb_GemShop() : base(MetaDefault) {}
 	private Bgdb_GemShop(BGId id) : base(MetaDefault, id) {}
 	private Bgdb_GemShop(BGMetaEntity meta) : base(meta) {}
@@ -2290,6 +2312,7 @@ public partial class Bgdb_GoldShop : BGEntity
 	private static readonly Bgdb_IAPData.Factory _factory23_PFS = new Bgdb_IAPData.Factory();
 	private static readonly Bgdb_Missions.Factory _factory24_PFS = new Bgdb_Missions.Factory();
 	private static readonly Bgdb_MissionRewards.Factory _factory25_PFS = new Bgdb_MissionRewards.Factory();
+	private static readonly Bgdb_EquipmentOptions.Factory _factory26_PFS = new Bgdb_EquipmentOptions.Factory();
 	private Bgdb_GoldShop() : base(MetaDefault) {}
 	private Bgdb_GoldShop(BGId id) : base(MetaDefault, id) {}
 	private Bgdb_GoldShop(BGMetaEntity meta) : base(meta) {}
@@ -2399,6 +2422,7 @@ public partial class Bgdb_IAPData : BGEntity
 	private static readonly Bgdb_IAPData.Factory _factory23_PFS = new Bgdb_IAPData.Factory();
 	private static readonly Bgdb_Missions.Factory _factory24_PFS = new Bgdb_Missions.Factory();
 	private static readonly Bgdb_MissionRewards.Factory _factory25_PFS = new Bgdb_MissionRewards.Factory();
+	private static readonly Bgdb_EquipmentOptions.Factory _factory26_PFS = new Bgdb_EquipmentOptions.Factory();
 	private Bgdb_IAPData() : base(MetaDefault) {}
 	private Bgdb_IAPData(BGId id) : base(MetaDefault, id) {}
 	private Bgdb_IAPData(BGMetaEntity meta) : base(meta) {}
@@ -2494,6 +2518,7 @@ public partial class Bgdb_Missions : BGEntity
 	private static readonly Bgdb_IAPData.Factory _factory23_PFS = new Bgdb_IAPData.Factory();
 	private static readonly Bgdb_Missions.Factory _factory24_PFS = new Bgdb_Missions.Factory();
 	private static readonly Bgdb_MissionRewards.Factory _factory25_PFS = new Bgdb_MissionRewards.Factory();
+	private static readonly Bgdb_EquipmentOptions.Factory _factory26_PFS = new Bgdb_EquipmentOptions.Factory();
 	private Bgdb_Missions() : base(MetaDefault) {}
 	private Bgdb_Missions(BGId id) : base(MetaDefault, id) {}
 	private Bgdb_Missions(BGMetaEntity meta) : base(meta) {}
@@ -2568,6 +2593,7 @@ public partial class Bgdb_MissionRewards : BGEntity
 	private static readonly Bgdb_IAPData.Factory _factory23_PFS = new Bgdb_IAPData.Factory();
 	private static readonly Bgdb_Missions.Factory _factory24_PFS = new Bgdb_Missions.Factory();
 	private static readonly Bgdb_MissionRewards.Factory _factory25_PFS = new Bgdb_MissionRewards.Factory();
+	private static readonly Bgdb_EquipmentOptions.Factory _factory26_PFS = new Bgdb_EquipmentOptions.Factory();
 	private Bgdb_MissionRewards() : base(MetaDefault) {}
 	private Bgdb_MissionRewards(BGId id) : base(MetaDefault, id) {}
 	private Bgdb_MissionRewards(BGMetaEntity meta) : base(meta) {}
@@ -2581,5 +2607,101 @@ public partial class Bgdb_MissionRewards : BGEntity
 	public static Bgdb_MissionRewards NewEntity() => (Bgdb_MissionRewards) MetaDefault.NewEntity();
 	public static Bgdb_MissionRewards NewEntity(BGId entityId) => (Bgdb_MissionRewards) MetaDefault.NewEntity(entityId);
 	public static Bgdb_MissionRewards NewEntity(Action<Bgdb_MissionRewards> callback) => (Bgdb_MissionRewards) MetaDefault.NewEntity(new BGMetaEntity.NewEntityContext(entity => callback((Bgdb_MissionRewards)entity)));
+}
+
+public partial class Bgdb_EquipmentOptions : BGEntity
+{
+
+	public class Factory : BGEntity.EntityFactory
+	{
+		public BGEntity NewEntity(BGMetaEntity meta) => new Bgdb_EquipmentOptions(meta);
+		public BGEntity NewEntity(BGMetaEntity meta, BGId id) => new Bgdb_EquipmentOptions(meta, id);
+	}
+	private static BansheeGz.BGDatabase.BGMetaRow _metaDefault;
+	public static BansheeGz.BGDatabase.BGMetaRow MetaDefault => _metaDefault ?? (_metaDefault = BGCodeGenUtils.GetMeta<BansheeGz.BGDatabase.BGMetaRow>(new BGId(5600095971717150459UL,16710727028959347841UL), () => _metaDefault = null));
+	public static BansheeGz.BGDatabase.BGRepoEvents Events => BGRepo.I.Events;
+	public static int CountEntities => MetaDefault.CountEntities;
+	public System.String Bgdb_name
+	{
+		get => _Bgdb_name[Index];
+		set => _Bgdb_name[Index] = value;
+	}
+	public System.String Bgdb_equipmentID
+	{
+		get => _Bgdb_equipmentID[Index];
+		set => _Bgdb_equipmentID[Index] = value;
+	}
+	public System.String Bgdb_rareBonus
+	{
+		get => _Bgdb_rareBonus[Index];
+		set => _Bgdb_rareBonus[Index] = value;
+	}
+	public System.String Bgdb_epicBonus
+	{
+		get => _Bgdb_epicBonus[Index];
+		set => _Bgdb_epicBonus[Index] = value;
+	}
+	public System.String Bgdb_legendBonus
+	{
+		get => _Bgdb_legendBonus[Index];
+		set => _Bgdb_legendBonus[Index] = value;
+	}
+	public System.String Bgdb_ancientBonus
+	{
+		get => _Bgdb_ancientBonus[Index];
+		set => _Bgdb_ancientBonus[Index] = value;
+	}
+	private static BansheeGz.BGDatabase.BGFieldEntityName _ufle12jhs77_Bgdb_name;
+	public static BansheeGz.BGDatabase.BGFieldEntityName _Bgdb_name => _ufle12jhs77_Bgdb_name ?? (_ufle12jhs77_Bgdb_name = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldEntityName>(MetaDefault, new BGId(5487988953443992616UL, 13838666325350211755UL), () => _ufle12jhs77_Bgdb_name = null));
+	private static BansheeGz.BGDatabase.BGFieldString _ufle12jhs77_Bgdb_equipmentID;
+	public static BansheeGz.BGDatabase.BGFieldString _Bgdb_equipmentID => _ufle12jhs77_Bgdb_equipmentID ?? (_ufle12jhs77_Bgdb_equipmentID = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldString>(MetaDefault, new BGId(4871264958575284083UL, 934251725771609990UL), () => _ufle12jhs77_Bgdb_equipmentID = null));
+	private static BansheeGz.BGDatabase.BGFieldString _ufle12jhs77_Bgdb_rareBonus;
+	public static BansheeGz.BGDatabase.BGFieldString _Bgdb_rareBonus => _ufle12jhs77_Bgdb_rareBonus ?? (_ufle12jhs77_Bgdb_rareBonus = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldString>(MetaDefault, new BGId(5656749927315761371UL, 9136470890043728805UL), () => _ufle12jhs77_Bgdb_rareBonus = null));
+	private static BansheeGz.BGDatabase.BGFieldString _ufle12jhs77_Bgdb_epicBonus;
+	public static BansheeGz.BGDatabase.BGFieldString _Bgdb_epicBonus => _ufle12jhs77_Bgdb_epicBonus ?? (_ufle12jhs77_Bgdb_epicBonus = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldString>(MetaDefault, new BGId(5357502737461436953UL, 1739739239681832858UL), () => _ufle12jhs77_Bgdb_epicBonus = null));
+	private static BansheeGz.BGDatabase.BGFieldString _ufle12jhs77_Bgdb_legendBonus;
+	public static BansheeGz.BGDatabase.BGFieldString _Bgdb_legendBonus => _ufle12jhs77_Bgdb_legendBonus ?? (_ufle12jhs77_Bgdb_legendBonus = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldString>(MetaDefault, new BGId(5657792775858519094UL, 17095027604007074690UL), () => _ufle12jhs77_Bgdb_legendBonus = null));
+	private static BansheeGz.BGDatabase.BGFieldString _ufle12jhs77_Bgdb_ancientBonus;
+	public static BansheeGz.BGDatabase.BGFieldString _Bgdb_ancientBonus => _ufle12jhs77_Bgdb_ancientBonus ?? (_ufle12jhs77_Bgdb_ancientBonus = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldString>(MetaDefault, new BGId(5436384266859396556UL, 13197624181411868060UL), () => _ufle12jhs77_Bgdb_ancientBonus = null));
+	private static readonly Bgdb_AbilityUpgrade.Factory _factory0_PFS = new Bgdb_AbilityUpgrade.Factory();
+	private static readonly Bgdb_DB_WaveExp.Factory _factory1_PFS = new Bgdb_DB_WaveExp.Factory();
+	private static readonly Bgdb_LuckyWheelReward.Factory _factory2_PFS = new Bgdb_LuckyWheelReward.Factory();
+	private static readonly Bgdb_DropItemRateByLevel.Factory _factory3_PFS = new Bgdb_DropItemRateByLevel.Factory();
+	private static readonly Bgdb_DropItemRateByEnemy.Factory _factory4_PFS = new Bgdb_DropItemRateByEnemy.Factory();
+	private static readonly Bgdb_TalentTree.Factory _factory5_PFS = new Bgdb_TalentTree.Factory();
+	private static readonly Bgdb_EntityStats.Factory _factory6_PFS = new Bgdb_EntityStats.Factory();
+	private static readonly Bgdb_PassiveAbility.Factory _factory7_PFS = new Bgdb_PassiveAbility.Factory();
+	private static readonly Bgdb_LuckyWheelRewardNumb.Factory _factory8_PFS = new Bgdb_LuckyWheelRewardNumb.Factory();
+	private static readonly Bgdb_EquipmentBaseStats.Factory _factory9_PFS = new Bgdb_EquipmentBaseStats.Factory();
+	private static readonly Bgdb_EquipmentUpgradeInfo.Factory _factory10_PFS = new Bgdb_EquipmentUpgradeInfo.Factory();
+	private static readonly Bgdb_EquipmentList.Factory _factory11_PFS = new Bgdb_EquipmentList.Factory();
+	private static readonly Bgdb_RewardWinLose.Factory _factory12_PFS = new Bgdb_RewardWinLose.Factory();
+	private static readonly Bgdb_WeightRewardConfig.Factory _factory13_PFS = new Bgdb_WeightRewardConfig.Factory();
+	private static readonly Bgdb_EquipmentUpgradeCost.Factory _factory14_PFS = new Bgdb_EquipmentUpgradeCost.Factory();
+	private static readonly Bgdb_ChapterReward.Factory _factory15_PFS = new Bgdb_ChapterReward.Factory();
+	private static readonly Bgdb_LevelReward.Factory _factory16_PFS = new Bgdb_LevelReward.Factory();
+	private static readonly Bgdb_EnemySkillStats.Factory _factory17_PFS = new Bgdb_EnemySkillStats.Factory();
+	private static readonly Bgdb_Enemies.Factory _factory18_PFS = new Bgdb_Enemies.Factory();
+	private static readonly Bgdb_SHOP.Factory _factory19_PFS = new Bgdb_SHOP.Factory();
+	private static readonly Bgdb_IdleRewards.Factory _factory20_PFS = new Bgdb_IdleRewards.Factory();
+	private static readonly Bgdb_GemShop.Factory _factory21_PFS = new Bgdb_GemShop.Factory();
+	private static readonly Bgdb_GoldShop.Factory _factory22_PFS = new Bgdb_GoldShop.Factory();
+	private static readonly Bgdb_IAPData.Factory _factory23_PFS = new Bgdb_IAPData.Factory();
+	private static readonly Bgdb_Missions.Factory _factory24_PFS = new Bgdb_Missions.Factory();
+	private static readonly Bgdb_MissionRewards.Factory _factory25_PFS = new Bgdb_MissionRewards.Factory();
+	private static readonly Bgdb_EquipmentOptions.Factory _factory26_PFS = new Bgdb_EquipmentOptions.Factory();
+	private Bgdb_EquipmentOptions() : base(MetaDefault) {}
+	private Bgdb_EquipmentOptions(BGId id) : base(MetaDefault, id) {}
+	private Bgdb_EquipmentOptions(BGMetaEntity meta) : base(meta) {}
+	private Bgdb_EquipmentOptions(BGMetaEntity meta, BGId id) : base(meta, id) {}
+	public static Bgdb_EquipmentOptions FindEntity(Predicate<Bgdb_EquipmentOptions> filter) => BGCodeGenUtils.FindEntity(MetaDefault, filter);
+	public static List<Bgdb_EquipmentOptions> FindEntities(Predicate<Bgdb_EquipmentOptions> filter, List<Bgdb_EquipmentOptions> result=null, Comparison<Bgdb_EquipmentOptions> sort=null) => BGCodeGenUtils.FindEntities(MetaDefault, filter, result, sort);
+	public static void ForEachEntity(Action<Bgdb_EquipmentOptions> action, Predicate<Bgdb_EquipmentOptions> filter=null, Comparison<Bgdb_EquipmentOptions> sort=null) => BGCodeGenUtils.ForEachEntity(MetaDefault, action, filter, sort);
+	public static Bgdb_EquipmentOptions GetEntity(BGId entityId) => (Bgdb_EquipmentOptions) MetaDefault.GetEntity(entityId);
+	public static Bgdb_EquipmentOptions GetEntity(int index) => (Bgdb_EquipmentOptions) MetaDefault[index];
+	public static Bgdb_EquipmentOptions GetEntity(string entityName) => (Bgdb_EquipmentOptions) MetaDefault.GetEntity(entityName);
+	public static Bgdb_EquipmentOptions NewEntity() => (Bgdb_EquipmentOptions) MetaDefault.NewEntity();
+	public static Bgdb_EquipmentOptions NewEntity(BGId entityId) => (Bgdb_EquipmentOptions) MetaDefault.NewEntity(entityId);
+	public static Bgdb_EquipmentOptions NewEntity(Action<Bgdb_EquipmentOptions> callback) => (Bgdb_EquipmentOptions) MetaDefault.NewEntity(new BGMetaEntity.NewEntityContext(entity => callback((Bgdb_EquipmentOptions)entity)));
 }
 #pragma warning restore 414

@@ -37,8 +37,10 @@ namespace ScriptableObjectArchitecture
 
         public IdleRewardDataSave SaveData => saveData;
         private List<IRewardCanModify> _rewardsList;
+        public List<IRewardCanModify> RewardsList => _rewardsList;
         private DateTime timeHasReward = DateTime.MaxValue;
         public DateTime TimeHasReward => timeHasReward;
+        private int _currentChapter = 1;
 
         public float MaxIdleTime => Value.idleSecondsMax / testSpeed;
 
@@ -79,20 +81,20 @@ namespace ScriptableObjectArchitecture
             Debug.Log("IdleRewardsDataVariable Load");
             saveData = PlayerData.idleRewards;
             _rewardsList = new List<IRewardCanModify>();
-            if (saveData == null)
+            if (saveData == null || saveData.claimInfo.Count == 0)
             {
-                saveData = new IdleRewardDataSave();
-                PlayerData.idleRewards = saveData;
+                UnlockIdleFeature();
             }
 
-            if (simpleLockFeature != null && !simpleLockFeature.IsAvailable())
-            {
-                return;
-            }
+            // if (simpleLockFeature != null && !simpleLockFeature.IsAvailable())
+            // {
+            //     return;
+            // }
 
 
             // var bestClearChapter = PlayerData.ZoneInfoSave.GetBestZoneIndex();
             var rewardsConfig = GetCurrentIdleRewardConfig();
+            _currentChapter = PlayerData.dataMap.mapUnlocked;
             if (rewardsConfig == null)
             {
                 rewardsConfig = Value.idleRewardsConfigs[^1];
@@ -130,9 +132,16 @@ namespace ScriptableObjectArchitecture
                     else
                     {
                         var remain = newMod.GetRemainTime();
-                        if (TimeNow.AddSeconds(remain) < timeHasReward)
+                        if (remain >= 0)
                         {
-                            timeHasReward = TimeNow.AddSeconds(remain);
+                            if (TimeNow.AddSeconds(remain) < timeHasReward)
+                            {
+                                timeHasReward = TimeNow.AddSeconds(remain);
+                            }
+                        }
+                        else
+                        {
+                            timeHasReward = DateTime.MaxValue;
                         }
                     }
                 }
@@ -144,6 +153,7 @@ namespace ScriptableObjectArchitecture
             saveData = new IdleRewardDataSave();
             PlayerData.idleRewards = saveData;
             saveData.claimInfo = new List<IdleRewardClaimInfo>();
+            saveData.lastDateTimeClaim = TimeNow;
             var currentConfig = GetCurrentIdleRewardConfig();
             foreach (var r in currentConfig.idleProduceRewards)
             {
@@ -154,7 +164,7 @@ namespace ScriptableObjectArchitecture
                 });
             }
 
-            LoadData();
+            // LoadData();
             Debug.Log($"{_rewardsList.Count}");
         }
 
@@ -192,6 +202,7 @@ namespace ScriptableObjectArchitecture
                 Debug.Log($"Idle Reward Current {r.GetName()} : {r.GetText()} OddProduct :{oddTime}");
             }
 
+            saveData.lastDateTimeClaim = TimeNow;
             LoadData(); //recalculate time to has reward
         }
 
@@ -240,11 +251,20 @@ namespace ScriptableObjectArchitecture
             });
         }
 
+
+        public void OnMMEvent(ResultWinEvent eventType)
+        {
+            if (_currentChapter != PlayerData.dataMap.mapUnlocked)
+            {
+                DoUnlockChapter();
+            }
+        }
+
         [Button]
         private void DoUnlockChapter()
         {
-            if (!simpleLockFeature.IsAvailable()) return;
-            PlayerData.dataMap.mapUnlocked += 1;
+            // if (!simpleLockFeature.IsAvailable()) return;
+            // PlayerData.dataMap.mapUnlocked += 1;
 
 
             for (int i = 0; i < _rewardsList.Count; i++)
@@ -290,9 +310,6 @@ namespace ScriptableObjectArchitecture
             }
         }
 
-        public void OnMMEvent(ResultWinEvent eventType)
-        {
-        }
 #if UNITY_EDITOR
 
         #region database

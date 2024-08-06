@@ -123,13 +123,8 @@ namespace ScriptableObjectArchitecture
             {
                 if (info.currentSlot.GetItem() == GameDatabase.Instance.energyItem)
                 {
-                    if (info.previousQuantity < GameDatabase.Instance.energySO.maxEnergy)
-                    {
-                        Value.energyMemoryTime = WorldTimeAPI.Instance.TimeSince1970();
-                    }
                     energyVariable.Value = Value.Inventory.GetQuantity(GameDatabase.instance.energyItem);
-
-                    //INVOKE EVENT TINH TOAN LAI
+                    Value.SaveInfoEnergy.UpdateInfo(info.previousQuantity, energyVariable.Value - info.previousQuantity);
                     eventChangeEnergy?.Raise();
                 }
                 else if (info.currentSlot.GetItem() == GameDatabase.Instance.goldItem)
@@ -173,5 +168,14 @@ namespace ScriptableObjectArchitecture
             Value.Inventory.AddItem(GameDatabase.Instance.energyItem, amountEnergy);
             return energyVariable.Value;
         }
+
+#if UNITY_EDITOR
+        [Button]
+        public void ResetGoldShop()
+        {
+            Value.DataResetShop.SetLastTime();
+        }    
+#endif
+
     }
 }

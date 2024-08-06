@@ -13,6 +13,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine.UI; //for in-game UI stuff
 using System.Text.RegularExpressions;
+using UnityEngine.Serialization;
 
 #if UNITY_5_4_OR_NEWER
 using UnityEngine.SceneManagement; //for OnSceneLoaded
@@ -861,9 +862,11 @@ public class SuperTextMesh : MonoBehaviour, ILayoutElement, IMaskable { //Maskab
 			return data.disableAnimatedText || disableAnimatedText || !applicationFocused ? 0f : ignoreTimeScale ? Time.unscaledTime : Time.time;
 		}
 	}
+
+	public float manualScaleTime = 1f;
 	public float GetDeltaTime2{//for when the text is getting read out
 		get{ //don't advance if application is not focused
-			return !applicationFocused ? 0f : ignoreTimeScale ? Time.unscaledDeltaTime : Time.deltaTime;
+			return (!applicationFocused ? 0f : ignoreTimeScale ? Time.unscaledDeltaTime : Time.deltaTime) * manualScaleTime;
 		}
 	}
 	public bool disableAnimatedText = false; //disable for just this mesh
@@ -2064,6 +2067,7 @@ public class SuperTextMesh : MonoBehaviour, ILayoutElement, IMaskable { //Maskab
 			//Debug.Log("Doing this while loop!" + timer);
 			float delta = GetDeltaTime2;
 			delta *= speedReading ? speedReadScale : 1f;
+			delta = speedReadScale;
 			//timer += delta;
 			//currentReadTime = timer; //I could just use this as the timer, but w/e
 			currentReadTime += delta;

@@ -43,8 +43,8 @@ namespace SpaceShip.UI
 
         public void OnPointerEnter(PointerEventData eventData)
         {
-            rectTransform.DOKill();
-            rectTransform.DOScale(hoverScale, 0.1f).SetEase(Ease.OutQuad).SetUpdate(true);
+            //rectTransform.DOKill();
+            //rectTransform.DOScale(hoverScale, 0.1f).SetEase(Ease.OutQuad).SetUpdate(true);
         }
     }
 

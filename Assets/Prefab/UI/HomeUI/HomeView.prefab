@@ -2953,6 +2953,7 @@ MonoBehaviour:
   rectFlyEnergy: {fileID: 1119318466381886425}
   chapterRewardConfigVariable: {fileID: 11400000, guid: 9037cf30ecda9a14ba2975d82fcbef64, type: 2}
   notiChapterReward: {fileID: 8863268541711841117}
+  timeToNextEnergy: 0
   energySO: {fileID: 11400000, guid: c384bf3121696f141b7d3cd88cc0a823, type: 2}
   planeDataVariable: {fileID: 11400000, guid: 812e4ee812b5114469c05bdc2a25ff9b, type: 2}
   energyAmount: 0
@@ -3152,13 +3153,13 @@ MonoBehaviour:
   _response:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: 
+      - m_Target: {fileID: 4317799299403179836}
+        m_TargetAssemblyTypeName: HomeView, Assembly-CSharp
+        m_MethodName: ShowCoolDownEnergy
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -3898,7 +3899,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &4317799299847349487
 RectTransform:
   m_ObjectHideFlags: 0
@@ -4433,7 +4434,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &4317799300060853151
 RectTransform:
   m_ObjectHideFlags: 0
@@ -5151,7 +5152,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 4317799300308817224}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 11400000, guid: 23f08f0223138e04b9761b6592142ca2, type: 2}
+        m_TargetAssemblyTypeName: ScriptableObjectArchitecture.GameEventBase, ScriptableObject-Architecture
+        m_MethodName: Raise
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   sfxBtn: 1
   btnSound: Button_Sfx
   betterTransitions: []
@@ -8640,7 +8653,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &4853932581604849259
 RectTransform:
   m_ObjectHideFlags: 0
