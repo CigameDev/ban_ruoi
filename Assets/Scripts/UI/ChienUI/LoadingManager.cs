@@ -76,6 +76,7 @@ public class LoadingManager : MonoBehaviour
                 }
                 else
                 {
+                    eventLoginGame?.Raise();
                     SceneManager.LoadScene("HomeScene");
                 }
             });
@@ -90,9 +91,9 @@ public class LoadingManager : MonoBehaviour
             else
             {
                 yield return new WaitForSeconds(1f);
+                eventLoginGame?.Raise();
                 SceneManager.LoadScene("HomeScene");
             }
-            eventLoginGame?.Raise();
         }
     }
 
