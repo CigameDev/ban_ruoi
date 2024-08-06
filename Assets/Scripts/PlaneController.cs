@@ -1192,7 +1192,7 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
     [BoxGroup("Abilities")]
     [SerializeField] private Transform abilitiesHolder;
     public Transform AbilitiesHolder=> abilitiesHolder ? abilitiesHolder : transform;
-    public void ApplyAbility(AbilityShooterInitConfig applyAbility, AbilityUpgrade upgrade)
+    public void ApplyAbility(AbilityShooterItem applyAbility, AbilityUpgrade upgrade)
     {
         var existsAbility = abilityShooterControllers.FirstOrDefault(x => x.idAbility == applyAbility.idAbility);
         if (existsAbility != null && upgrade!=null)
@@ -1208,7 +1208,7 @@ public class PlaneController : MonoBehaviour, IDamager,IOwnerEffect,IAbilityOwne
         }
     }
 
-    public void RemoveAbility(AbilityShooterInitConfig applyAbility)
+    public void RemoveAbility(AbilityShooterItem applyAbility)
     {
         var existsAbility = abilityShooterControllers.FirstOrDefault(x => x.idAbility == applyAbility.idAbility);
         if (existsAbility != null )
