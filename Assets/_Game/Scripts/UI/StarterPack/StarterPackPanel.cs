@@ -189,16 +189,12 @@ namespace SpaceShip.UI
                 if(i < reward.rewards.Count)
                 {
                     rewardSlots[i].gameObject.SetActive(true);
-                    
                 }    
                 else
                 {
                     rewardSlots[i].gameObject.SetActive(false);
-
                 }
             }    
-
-
         }    
 
         private void SetText()

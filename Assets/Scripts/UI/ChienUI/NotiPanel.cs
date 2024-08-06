@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using static EasyLayoutNS.EasyLayoutFlexSettings;
 
 public class NotiPanel : MonoBehaviour
 {
@@ -46,8 +47,16 @@ public class NotiPanel : MonoBehaviour
         notiActives.Insert(0, noti);
         MoveUpNotiActives();
     }
-    
-    
+    public void SpawnNotiWithKeyI2(string keyI2 = "")
+    {
+        string content = I2.Loc.LocalizationManager.GetTranslation(keyI2);
+        NotiItem noti = GetNotiItemFromPool();
+        noti.SetText(content);
+        noti.gameObject.SetActive(true);
+        notiActives.Insert(0, noti);
+        MoveUpNotiActives();
+    }
+
     public void SpawnNotiI2(string i2kEY)
     {
         string content = I2.Loc.LocalizationManager.GetTranslation(i2kEY);
