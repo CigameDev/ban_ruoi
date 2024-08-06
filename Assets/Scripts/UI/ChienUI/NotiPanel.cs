@@ -47,15 +47,6 @@ public class NotiPanel : MonoBehaviour
         notiActives.Insert(0, noti);
         MoveUpNotiActives();
     }
-    public void SpawnNotiWithKeyI2(string keyI2 = "")
-    {
-        string content = I2.Loc.LocalizationManager.GetTranslation(keyI2);
-        NotiItem noti = GetNotiItemFromPool();
-        noti.SetText(content);
-        noti.gameObject.SetActive(true);
-        notiActives.Insert(0, noti);
-        MoveUpNotiActives();
-    }
 
     public void SpawnNotiI2(string i2kEY)
     {

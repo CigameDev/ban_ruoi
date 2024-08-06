@@ -464,15 +464,40 @@ namespace ZUnityIAP
             catch (Exception e)
             {
                 Debug.LogError(e);
+                eventHideIAPBlocking?.Raise();
                 return PurchaseProcessingResult.Pending;
             }
             // Return a flag indicating whether this product has completely been received, or if the application needs 
             // to be reminded of this purchase at next app launch. Use PurchaseProcessingResult.Pending when still 
             // saving purchased products to the cloud, and when that save is delayed. 
+            eventHideIAPBlocking?.Raise();
             return PurchaseProcessingResult.Complete;
         }
 
+        private void CheckPendingPurchases()
+        {
+            if (m_StoreController != null)
+            {
+                foreach (var product in m_StoreController.products.all)
+                {
+                    if (product.hasReceipt)
+                    {
+                        // Lấy thông tin giao dịch từ receipt
+                        string receipt = product.receipt;
+                        // Kiểm tra trạng thái của receipt
 
+                        //if (IsPending(receipt))
+                        //{
+                        //    Debug.Log("Pending purchase found: " + product.definition.id);
+                        //    // Xử lý giao dịch chưa được xử lý ở đây hoặc gọi ConfirmPendingPurchase nếu cần
+                        //    ConfirmPendingPurchase(product);
+                        //}
+                    }
+                }
+            }
+        }
+
+      
 
         public void OnPurchaseFailed(Product product, PurchaseFailureReason failureReason)
         {
@@ -483,7 +508,7 @@ namespace ZUnityIAP
                 Debug.Log(string.Format("OnPurchaseFailed: FAIL. Product: '{0}', PurchaseFailureReason: {1}", product.definition.storeSpecificId, failureReason));
 
                 eventHideIAPBlocking?.Raise();
-                NotiPanel.instance.SpawnNotiWithKeyI2(GameConst.PURCHASE_FAIL);
+                NotiPanel.instance.SpawnNotiI2(GameConst.PURCHASE_FAIL);
 
                 if(failureReason == PurchaseFailureReason.DuplicateTransaction)
                 {
@@ -735,12 +760,13 @@ namespace ZUnityIAP
             {
                 string rewardString = iAPItem.rewards;
                 string[] rewardStringList = rewardString.Split('|');
-                //foreach( var rw in rewardStringList )
+
                 for (int i = 0; i < rewardStringList.Length; i++)
                 {
                   
                 }
             }
+            if(listReward.rewards.Count == 1)return listReward.rewards[0];
             return listReward;
         }
         

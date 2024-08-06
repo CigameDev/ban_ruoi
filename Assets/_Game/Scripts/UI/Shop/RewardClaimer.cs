@@ -52,8 +52,7 @@ namespace SpaceShip.UI
             {
                 if(GetActiveRequirement(requirement) is ItemInventoryRequirement inventoryRequirement)
                 {
-                    string content = I2.Loc.LocalizationManager.GetTranslation(GameConst.NOT_ENOUGH_GEM);
-                    NotiPanel.instance.SpawnNoti(content);
+                    NotiPanel.instance.SpawnNotiI2(GameConst.NOT_ENOUGH_GEM);
                 }
             }    
         }

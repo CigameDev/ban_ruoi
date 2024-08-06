@@ -13,10 +13,12 @@ namespace SpaceShip.UI
 	{
 		public PopupInfoRewardsGameEvent popupInfoRewardsGameEvent;
 		public UIElement content;
-		private void OnEnable()
+		public GameEvent eventHideIAPBlocking;
+
+        private void OnEnable()
 		{
 			popupInfoRewardsGameEvent.AddListener(OnCommandShowRewards);
-		}
+        }
 
 		private void OnDisable()
 		{
@@ -47,11 +49,14 @@ namespace SpaceShip.UI
 			if (obj.saveType == RewardClaimTiming.Immediate)
 			{
 				ClaimRewards();
+				Debug.Log("Nhan reward");
 			}
-		}
-		
-		
-	}
+
+            eventHideIAPBlocking?.Raise();
+        }
+
+
+    }
 	
 	[System.Serializable]
 	public class PopupInfoRewards

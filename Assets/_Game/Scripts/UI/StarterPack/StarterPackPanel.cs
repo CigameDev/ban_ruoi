@@ -149,7 +149,7 @@ namespace SpaceShip.UI
             {
                 string rewardString = iAPItem.rewards;
                 string[] rewardStringList = rewardString.Split('|');
-                //foreach( var rw in rewardStringList )
+
                 for(int i =0; i< rewardStringList.Length; i++)
                 {
                     string[]rwPair = rewardStringList[i].Split(";");
