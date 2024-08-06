@@ -58,8 +58,7 @@ public class HomeView : MonoBehaviour
     List<MapData> listMapData = new List<MapData>();
     Coroutine coroutineCooldown;
 
-    float unitTime;
-    public float timeToRecoverEnergy { get; private set; }
+    public long timeToNextEnergy;
     public EnergySO energySO;
     public PlaneDataVariable planeDataVariable;
 
@@ -79,7 +78,7 @@ public class HomeView : MonoBehaviour
     private Maps _maps;
 
     private PlayerDataVariable playerDataVariable;
-    private float timeToFullEnergy;
+    private Coroutine coroutineCoolDownEnergy;
     private bool isRecoverEnergy = false;
     public bool IsRecoverEnergy => isRecoverEnergy;
 
@@ -124,7 +123,6 @@ public class HomeView : MonoBehaviour
         specialModeScreenChange = specialModeBtn.gameObject.GetComponent<ScreenChangeButton>();
         talentTreeScreenChange = talentTreeBtn.gameObject.GetComponent<ScreenChangeButton>();
 
-        energyAmount = currency.energyPoint;
         curScreenChangeButton = battleScreenChange;
     }
     private void Start()
@@ -177,32 +175,45 @@ public class HomeView : MonoBehaviour
 
         //SetEnergyStart();
         UpdateStartEnergy();
-        unitTime = energySO.recoverTimeEnergy * 60f;
 
         LoadDataChapterReward();
         CheckForRateRequest();
         CheckShowStarterPack();
     }
 
-    private void Update()
+    private IEnumerator IEShowCooldownEnergy()
     {
-
-        if (!isRecoverEnergy || energyVariable.Value >= energySO.maxEnergy) return;
-
-        timeToFullEnergy -= Time.deltaTime;
-        timeToRecoverEnergy = timeToFullEnergy - (energySO.maxEnergy - energyVariable.Value - 1) * unitTime;
-        if (timeToFullEnergy <= (energySO.maxEnergy - energyVariable.Value - 1) * unitTime)
-        {
-            playerDataVariable.AddEnergy(1);
-        }
-        if (timeToFullEnergy <= 0f)
+        if (energyVariable.Value >= energySO.maxEnergy)
         {
             timeCoolDown.text = "00:00:00";
-            isRecoverEnergy = false;
-            return;
+            yield break;
         }
-        timeCoolDown.text = TimeSpan.FromSeconds(timeToFullEnergy).ToString("hh\\:mm\\:ss");
-    }
+        yield return null;
+        long timeNext = (long)playerDataVariable.Value.SaveInfoEnergy.GetTimeToNextEnergy();
+        long timeToFull = (long)((GameDatabase.instance.energySO.maxEnergy - energyVariable.Value - 1) * GameDatabase.instance.energySO.recoverTimeEnergy * 60 + timeNext);
+        timeToNextEnergy = timeNext;
+        while (timeNext > 0)
+        {
+            timeCoolDown.text = TimeSpan.FromSeconds(timeToFull).ToString("hh\\:mm\\:ss");
+            yield return new WaitForSeconds(1f);
+            timeToFull--;
+            timeNext--;
+            timeToNextEnergy = timeNext;
+        }
+        timeCoolDown.text = TimeSpan.FromSeconds(timeToFull).ToString("hh\\:mm\\:ss");
+        playerDataVariable.AddEnergy(1);
+        playerDataVariable.Raise();
+
+    }    
+    public void ShowCoolDownEnergy()
+    {
+        if(coroutineCoolDownEnergy != null)
+        {
+            StopCoroutine(coroutineCoolDownEnergy);
+
+        }
+        coroutineCoolDownEnergy = StartCoroutine(IEShowCooldownEnergy());
+    }    
 
     private void CheckShowStarterPack()
     {
@@ -212,7 +223,6 @@ public class HomeView : MonoBehaviour
             starterPackBtn.gameObject.SetActive(true);
             if(GameServiceManager.Instance.hasEnteredHomeFirstTime)
             {
-                // Invoke(nameof(ClickStarterPack), 1f);
                 ClickStarterPack();
                 GameServiceManager.Instance.hasEnteredHomeFirstTime = false;
 
@@ -566,58 +576,19 @@ public class HomeView : MonoBehaviour
 
     private void UpdateStartEnergy()
     {
-        DateTime now = WorldTimeAPI.Instance.GetTimeNow();
-        if(WorldTimeAPI.Instance.TimeSince1970(new DateTime(now.Year,now.Month,now.Day,0,0,0)) > playerDataVariable.Value.energyMemoryTime)
-        {
-            ResetRemainGemAds();
-            //Sang ngay moi thi Reset
-        }    
-        long deltaTime = WorldTimeAPI.Instance.TimeSince1970(now) - playerDataVariable.Value.energyMemoryTime;
-
-        if (energyVariable.Value >= energySO.maxEnergy)
-        {
-            //Khong can xu ly hien thi
-            timeToFullEnergy = 0f;
-            isRecoverEnergy = false;
-            timeCoolDown.text = "00:00:00";
-
-        }
-        else
-        {
-            int addEnergy = (int)(deltaTime * 1f / (energySO.recoverTimeEnergy * 60f));
-            int distanceToMaxEnergy = energySO.maxEnergy - energyVariable.Value;
-            if(addEnergy >= distanceToMaxEnergy)
-            {
-                //khong can xu ly hien thi
-                timeToFullEnergy = 0f;
-                playerDataVariable.AddEnergy(distanceToMaxEnergy);
-                isRecoverEnergy = false;
-                timeCoolDown.text = "00:00:00";
-
-            }
-            else
-            {
-                timeToFullEnergy = (energySO.maxEnergy - energyVariable.Value) * energySO.recoverTimeEnergy * 60f - deltaTime;
-                playerDataVariable.AddEnergy(addEnergy);
-                isRecoverEnergy = true;
-                //xu ly hien thi
-                //StartCoroutine
-            }
-            playerDataVariable.Raise();
-
-        }
+        int increaseEnergy = playerDataVariable.Value.SaveInfoEnergy.GetRestEnergyRegeneration(energyVariable.Value);
+        playerDataVariable.AddEnergy(increaseEnergy);
+        playerDataVariable?.Raise();
         SetEnergyText();
-    }    
+
+        ShowCoolDownEnergy();
+
+    }
     public void SetEnergyText()
     {
         energyText.text = $"{energyVariable.Value}/{energySO.maxEnergy}";
     }
-    private void ResetRemainGemAds()
-    {
-        currency.remainGemEnergy = energySO.maxRemainGemEnergy;
-        currency.remainAdsEnergy = energySO.maxRemainAdsEnergy;
-        DataManager.Instance.SaveData();
-    }
+   
 
     #endregion
     private void OnClickSetting()
@@ -707,25 +678,6 @@ public class HomeView : MonoBehaviour
         sequence.Play();
 
     }
-
-    public void AddEnergy(int energy)
-    {
-        inventory.AddItem(energyItem, energy);
-        planeDataVariable.Raise();
-        energyAmount += energy;
-        currency.energyPoint = energyAmount;
-        DataManager.Instance.SaveData();
-        SetEnergyText();
-        timeToFullEnergy -= energy * energySO.recoverTimeEnergy * 60f;
-        if (energyAmount >= energySO.maxEnergy)
-        {
-            isRecoverEnergy = false;
-            timeCoolDown.text = "00:00:00";
-            timeToFullEnergy = 0;
-            currency.lastTimeIncreaseEnergy = StringTimeNow();
-        }
-    }
-
 
     public void SetWaveCompletedText(int map)
     {

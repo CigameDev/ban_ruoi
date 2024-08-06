@@ -18,7 +18,6 @@ namespace SpaceShip.UI
         [SerializeField] protected GameObject noti;
         [SerializeField] protected RewardClaimer rewardClaimer_1;
         [SerializeField] protected List<RewardSlotUI> rewardSlotUIs;
-        [SerializeField] protected IdleRewardsDataVariable idleRewardsDataVariable;
         public PackType packType = PackType.None;
         public IRequirement requirement;
         protected Pack pack;
