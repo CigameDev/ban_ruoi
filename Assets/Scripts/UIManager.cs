@@ -159,18 +159,42 @@ public class UIManager : MonoBehaviour
 
 		planeData.SetStartGame();
 		planeDataVariable.ApplyEquipmentEquip(planeData);
-		if (planeData.startShooter == null)
+
+		if (!GameServiceManager.Instance.isResumeGame)
 		{
-			planeData.startShooter = planeDataVariable.startShooter;
-		}
-		if (planeDataVariable.Value.startShooter)
-		{
-			var abiItem = Manager.Instance.listAbilities.Find(x => x.id == planeDataVariable.Value.startShooter.idAbility);
-			if (abiItem != null)
+			
+			if (planeData.startShooter == null)
 			{
-				Manager.Instance.UpdateSelectedAbilities(abiItem);
+				planeData.startShooter = planeDataVariable.startShooter;
+			}
+			if (planeData.startShooter)
+			{
+				var abiItem = Manager.Instance.listAbilities.Find(x => x.id == planeData.startShooter.idAbility);
+				if (abiItem != null)
+				{
+					Manager.Instance.UpdateSelectedAbilities(abiItem);
+				}
+			}
+
+			foreach (var a in planeData.AbilityShooterItems)
+			{
+				var abiItem = Manager.Instance.listAbilities.Find(x => x.id == a.idAbility);
+				if (abiItem != null)
+				{
+					Manager.Instance.UpdateSelectedAbilities(abiItem);
+				}
+			}
+		
+			foreach (var a in planeDataVariable.AbilityShooterItems)
+			{
+				var abiItem = Manager.Instance.listAbilities.Find(x => x.id == a.idAbility);
+				if (abiItem != null)
+				{
+					Manager.Instance.UpdateSelectedAbilities(abiItem);
+				}
 			}
 		}
+		
 		ApplyTalentTreeStartGame();
 		planeDataVariable.Value = planeData;
 		// player.OnStart();

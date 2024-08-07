@@ -241,6 +241,7 @@ namespace SpaceShip.BG_Database
         [BoxGroup("Equipment Options")] public List<ItemRarityTier> rarityTiers;
         [BoxGroup("Equipment Options")] public Dictionary<string, StatType> dictStatType;
         [BoxGroup("Equipment Options")] public Dictionary<string, StatModType> dictStatModType;
+        [BoxGroup("Equipment Options")] public Dictionary<string, ModifiedType> dictModType;
 
         [BoxGroup("Equipment Options")]
         [Button]
@@ -275,13 +276,13 @@ namespace SpaceShip.BG_Database
             CharacterEquipmentItem equip, List<EquipmentStatsData> newData)
         {
             
-            var mod = ReadDataStats(optionsBgdbRareBonus);
+            var mod = ReadDataStatsMod(optionsBgdbRareBonus);
             if (mod == null) return;
             newData.Add(new EquipmentStatsData()
             {
                 characterEquipmentItem = equip,
                 rarityTier = rarityTier,
-                statModifier = mod,
+                valueModified = ReadDataStatsMod(optionsBgdbRareBonus),
                 effectItems = null
             });
         }
@@ -298,6 +299,28 @@ namespace SpaceShip.BG_Database
             );
             return clone;
         }
+        
+        private ValueModified ReadDataStatsMod(string stringConfig)
+        {
+            if (string.IsNullOrWhiteSpace(stringConfig)) return null;
+            var configs = stringConfig.Split(";");
+            var modType = dictModType[configs[0].ToLower()];
+            var clone = new ValueModified()
+            {
+                modifiedType = dictModType[configs[0].ToLower()],
+            };
+            switch (modType)
+            {
+                case ModifiedType.PercentMulti:
+                    clone.value = Convert.ToSingle(configs[1])/100f;
+                    break;
+                default:
+                    clone.value = Convert.ToSingle(configs[1]);
+                    break;
+            }
+            return clone;
+        }
+        
 #endif
 
         public List<string> GetFeatures()
