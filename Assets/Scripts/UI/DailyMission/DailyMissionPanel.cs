@@ -1,12 +1,24 @@
+using SpaceShip.Core;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class DailyMissionPanel : MonoBehaviour
 {
     [SerializeField] private int targetHour = 1;
     [SerializeField] private TMP_Text countdownText;
+
+    [Header("Missions")]
+    public MissionItemUI itemPrefab;
+    public List<MissionItemUI> listMissionItem = new();
+    public Transform parentTransform;
+    
+    [Header("Rewards")]
+    public List<MissionRewardItem> listMissionRewards = new();
+    public Image imgProgression;
+    public TMP_Text txtPoint;
 
     private float timeRemaining;
     private bool timerIsRunning = false;
@@ -17,6 +29,16 @@ public class DailyMissionPanel : MonoBehaviour
     {
         SetCountdownToSpecificTime();
         timerIsRunning = true;
+    }
+
+    private void OnEnable()
+    {
+        UpdateUI();
+    }
+
+    private void OnDisable()
+    {
+        
     }
 
     void Update()
@@ -58,6 +80,31 @@ public class DailyMissionPanel : MonoBehaviour
         int minutes = (int)((timeRemaining % 3600) / 60);
         int seconds = (int)(timeRemaining % 60);
 
-        countdownText.text = $"{hours:D2}:{minutes:D2}:{seconds:D2}";
+        countdownText.text = $"{hours:D2}h {minutes:D2}m {seconds:D2}s";
+    }
+
+    public void UpdateUI()
+    {
+        var listMission = MissionManager.Instance.GetListMission();
+        for (var i = 0; i < listMission.Count; i++)
+        {
+            var mission = listMission[i];
+            if(i >= listMissionItem.Count)
+            {
+                var item = Instantiate(itemPrefab, parentTransform);
+                item.gameObject.SetActive(true);
+                listMissionItem.Add(item);
+            }
+            listMissionItem[i].UpdateUI(mission);
+        }
+
+        txtPoint.text = GameDatabase.Instance.playerDataVariable.missionPointVariable.Value.ToString();
+        var fillAmount = Mathf.Min(GameDatabase.Instance.playerDataVariable.missionPointVariable.Value / 100f, 1f);
+        Debug.Log($"fillAmount {fillAmount} {GameDatabase.Instance.playerDataVariable.missionPointVariable.Value}");
+        imgProgression.fillAmount = fillAmount;
+        foreach (MissionRewardItem rewardItem in listMissionRewards)
+        {
+            rewardItem.UpdateUI();
+        }
     }
 }

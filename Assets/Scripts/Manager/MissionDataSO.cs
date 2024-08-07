@@ -9,18 +9,24 @@ using UnityEngine.Events;
 
 [CreateAssetMenu(fileName = "ListMissions", menuName = "Mission/ListMissionSO")]
 
-public class MissionDataSO : ScriptableObject
+public class MissionDataSO : SerializedScriptableObject
 {
     public List<MissionData> missions;
 
-    [SerializeReference]
+    public List<MissionData> missionRewards;
+
     public Dictionary<string, GameEvent> dictMissionEvents;
 
-    [SerializeReference]
     public Dictionary<string, BaseItem> baseItemConfig;
 
     private bool isReset;
-    private System.DateTime lastResetDate;
+    [SerializeField]
+    private long dateTimeTicks;
+    public System.DateTime lastResetDate
+    {
+        get => new System.DateTime(dateTimeTicks);
+        set => dateTimeTicks = value.Ticks;
+    }
     private MissionManager missionManager;
 
     [Button]
@@ -37,13 +43,30 @@ public class MissionDataSO : ScriptableObject
                 missionData.rewards = PareReward(rewardDataString);
             }
             missionData.missionRequirement = int.Parse(entity.Bgdb_Requirements);
-            missionData.name = entity.Bgdb_mission_name;
+            //missionData.name = entity.Bgdb_mission_name;
             missionData.i2CodeName = entity.Bgdb_i2_key;
             missionData.mission_descripion = entity.Bgdb_mission_description;
             if (dictMissionEvents.ContainsKey(entity.Bgdb_i2_key))
             {
                 missionData.gameEvent = dictMissionEvents[entity.Bgdb_i2_key];
             }
+        }
+        LoadMissionRewards();
+    }
+
+    private void LoadMissionRewards()
+    {
+        var entities = Bgdb_MissionRewards.FindEntities(e => !string.IsNullOrEmpty(e.Bgdb_name));
+        for (var i = 0; i < entities.Count; i++)
+        {
+            var entity = entities[i];
+            var missionData = missionRewards[i];
+            string rewardDataString = entity.Bgdb_Rewards;
+            if (!string.IsNullOrEmpty(rewardDataString))
+            {
+                missionData.rewards = PareReward(rewardDataString);
+            }
+            missionData.missionRequirement = int.Parse(entity.Bgdb_Requirements);
         }
     }
 
@@ -92,7 +115,7 @@ public class MissionDataSO : ScriptableObject
     private void CheckAndReset()
     {
         System.DateTime today = System.DateTime.UtcNow.Date;
-
+        ResetData();
         if (lastResetDate != today)
         {
             ResetVariable();
@@ -110,7 +133,7 @@ public class MissionDataSO : ScriptableObject
 
     private void LoadState()
     {
-        if(string.IsNullOrEmpty(lastResetDate.ToString()))
+        if(dateTimeTicks <= 0)
         {
             lastResetDate = System.DateTime.UtcNow.Date;
         }
@@ -118,9 +141,15 @@ public class MissionDataSO : ScriptableObject
 
     private void ResetData()
     {
-        foreach(MissionData mission in missions)
+        var points = GameDatabase.Instance.playerDataVariable.missionPointVariable.Value;
+        GameDatabase.Instance.dataPlayer.Value.inventory.RemoveItem(GameDatabase.Instance.missionPoint, points);
+        foreach (MissionData mission in missions)
         {
             mission.Reset();
+        }
+        foreach(MissionData missionReward in missionRewards)
+        {
+            missionReward.isClaimed = false;
         }
     }
 }

@@ -417,7 +417,7 @@ public class HomeView : MonoBehaviour
 
     private void ClickMissionCardBtn()
     {
-        ShowComingSoon();
+        //ShowComingSoon();
 
     }
 

@@ -78,11 +78,8 @@ namespace Game02ToolEditor.Wave
 
         public void UpdateData()
         {
-            if (trapInWave.trap == null)
-            {
-                var newTrapData = new EnemyData();
-                trapInWave.trap = _trapDatas[trapDropdown.value - 1].Clone(newTrapData);
-            }
+            var newTrapData = new EnemyData();
+            trapInWave.trap = _trapDatas[trapDropdown.value - 1].Clone(newTrapData);
             trapInWave.index = itemIndex;
             trapInWave.delay = float.Parse(inputDelayTime.text);
             trapInWave.spawnInterval = float.Parse(inputSpawnInterval.text);

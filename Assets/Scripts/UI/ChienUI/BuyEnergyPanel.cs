@@ -34,7 +34,7 @@ public class BuyEnergyPanel : UIElement
         gemItem = GameDatabase.Instance.gemItem;
         energyItem = GameDatabase.Instance.energyItem;
 
-
+        CheckResetRemainGemAds();
         remainAds = GameDatabase.Instance.playerDataVariable.Value.SaveInfoEnergy.remainAds;
         remainGem = GameDatabase.Instance.playerDataVariable.Value.SaveInfoEnergy.remainGem;
 
@@ -57,7 +57,6 @@ public class BuyEnergyPanel : UIElement
 
     private void Start()
     {
-        CheckResetRemainGemAds();
         CheckDisableAdsBtn();
         CheckDisableGemBtn();
 

@@ -35,14 +35,18 @@ public class MissionItemUI : MonoBehaviour
             txtPoint.text = inventoryReward.amount.ToString();
             missionPoint = inventoryReward.amount;
         }
+        txtDescription.text = LocalizationManager.GetTranslation("DailyMission/"+mission.i2CodeName+"_DES");
         txtCount.text = $"{mission.missionCount}/{mission.missionRequirement}";
         imgProgression.fillAmount = Mathf.Min(mission.missionCount / mission.missionRequirement, 1f);
+        btnInComplete.gameObject.SetActive(!mission.canClaim);
+        btnClaim.gameObject.SetActive(mission.canClaim);
+        imageOverlay.gameObject.SetActive(mission.isClaimed);
     }
 
     private void OnClaim()
     {
-        GameDatabase.Instance.dataPlayer.Value.inventory.AddItem(GameDatabase.Instance.missionPoint, missionPoint);
-        List<IReward> listRewards = new List<IReward> { _missionData.rewards };
+        //GameDatabase.Instance.dataPlayer.Value.inventory.AddItem(GameDatabase.Instance.missionPoint, missionPoint);
+        List<IReward> listRewards = new List<IReward>() { _missionData.rewards };
         PopupInfoRewards popupInfo = new PopupInfoRewards
         {
             rewards = listRewards,
@@ -51,5 +55,6 @@ public class MissionItemUI : MonoBehaviour
         };
         GameDatabase.Instance.popupInfoRewardsGameEvent.Raise(popupInfo);
         _missionData.ClaimReward();
+        _panel.UpdateUI();
     }
 }
