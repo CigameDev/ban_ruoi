@@ -13,7 +13,7 @@ namespace SpaceShip.Core
         IDatabaseUpdate
     {
         public ValueModified valueModified;
-        [MinValue(0.02f)] public float timeApply = 1f;
+        public float timeApply = 0.1f;
         public Vector3 options = Vector3.one;
 
         [MinValue(0f)] public float maxValue;
