@@ -1,22 +1,18 @@
-﻿using EazyEngine.UI;
-using ScriptableObjectArchitecture;
+﻿using ScriptableObjectArchitecture;
 using SpaceShip.BG_Database;
 using SpaceShip.Core;
 using SpaceShip.Equipment;
-using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using ZUnityIAP;
-using static MaxSdkBase;
 
 namespace SpaceShip.UI
 {
-	
-	public class StarterPackPanel : MonoBehaviour
+
+    public class StarterPackPanel : MonoBehaviour
 	{
 		[SerializeField] private GameObject rewardSlotUI_StarterPack;
 		[SerializeField] private Transform rewardHolder;

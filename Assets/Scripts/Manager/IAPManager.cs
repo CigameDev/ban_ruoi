@@ -2,6 +2,8 @@
 #define RECEIPT_VALIDATION
 #endif
 
+using BehaviorDesigner.Runtime;
+using MoreMountains.Tools;
 using ScriptableObjectArchitecture;
 using SpaceShip.BG_Database;
 using SpaceShip.Core;
@@ -13,6 +15,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.Purchasing;
+using UnityEngine.Purchasing.Security;
 
 #if RECEIPT_VALIDATION
 using UnityEngine.Purchasing.Security;
@@ -32,6 +35,8 @@ namespace ZUnityIAP
         [SerializeField] BaseItemNameConfig itemNameConfig;
         [SerializeField] GameEvent eventShowIAPBlocking, eventHideIAPBlocking;
 
+        private List<Product> pendingProducts = new List<Product>();
+        public static event Action<Product, string> OnProductPurchased;
         private void Awake()
         {
             if (instance == null)
@@ -56,12 +61,10 @@ namespace ZUnityIAP
                 Init(listIAPItemVariable.nonConsumable, listIAPItemVariable.consumable, OnIAPInitialized);
             }
 
-            RestorePurchasesReward();
         }
 
         public List<string> productIdRestore = new List<string>();
         public GameEvent eventMakePurchase;
-        public List<string> pendingTransactions = new List<string>();
 
         private static IStoreController m_StoreController; // The Unity Purchasing system.
         private static IExtensionProvider m_StoreExtensionProvider; // The store-specific Purchasing subsystems.
@@ -333,6 +336,7 @@ namespace ZUnityIAP
             InvokeCallbackInitIAP(true);
             LogProductDefinitions();
             isWaitForInit = false;
+
         }
 
         public void OnInitializeFailed(InitializationFailureReason error)
@@ -359,12 +363,15 @@ namespace ZUnityIAP
             isWaitForInit = false;
 
         }
-
+        public List<Product> waitProducts =  new List<Product>();
         public PurchaseProcessingResult ProcessPurchase(PurchaseEventArgs args)
         {
             // Presume valid for platforms with no R.V.
             bool validPurchase = true;
             m_PurchaseInProgress = false;
+
+            waitProducts.Add(args.purchasedProduct);
+            eventHideIAPBlocking?.Raise();
 
 
 #if (UNITY_ANDROID || UNITY_IOS) && RECEIPT_VALIDATION
@@ -448,9 +455,6 @@ namespace ZUnityIAP
                         Debug.Log("[IAP] Restore purchase id: " + productId);
                         productIdRestore.Add(productId);
 
-                        PurchaseInfo purchaseInfo = new PurchaseInfo(productId, transactionId);
-                        GameDatabase.Instance.playerDataVariable.Value.DataSaveRestorePurchases.AddID(purchaseInfo);
-                        GameDatabase.Instance.playerDataVariable.Raise();
                         return PurchaseProcessingResult.Pending;
 
                     }
@@ -478,6 +482,7 @@ namespace ZUnityIAP
             // to be reminded of this purchase at next app launch. Use PurchaseProcessingResult.Pending when still 
             // saving purchased products to the cloud, and when that save is delayed. 
             eventHideIAPBlocking?.Raise();
+            waitProducts.Remove(args.purchasedProduct);
             return PurchaseProcessingResult.Complete;
         }
 
@@ -530,6 +535,7 @@ namespace ZUnityIAP
             {
                 Debug.Log("[IAP] Restore purchase id: " + productId);
             }
+
 
             Debug.Log(string.Format("[IAP] ProcessPurchase: PASS. Product: '{0}'", productId));
             callbackPay = null;
@@ -715,32 +721,6 @@ namespace ZUnityIAP
             // Hủy yêu cầu đang chờ phản hồi cho sản phẩm cụ thể
         }
 
-        private void RestorePurchasesReward()
-        {
-            List<PurchaseInfo> restorePurchases = GameDatabase.Instance.playerDataVariable.Value.DataSaveRestorePurchases.purchaseInfos.ToList();
-
-            if (restorePurchases == null || restorePurchases.Count == 0) { return; }
-            
-            List<string> idProducts = restorePurchases.Select(p=>p.idProduct).ToList();
-            ClaimRewardRestore(idProducts);
-
-            foreach (PurchaseInfo info in restorePurchases)
-            {
-                var product = m_StoreController.products.WithID(info.idProduct);
-                if (product != null)
-                {
-                    m_StoreController.ConfirmPendingPurchase(product);
-                }
-                else
-                {
-                    Debug.LogWarning($"Product with ID {info.idProduct} not found.");
-                }
-            }    
-
-            GameDatabase.Instance.playerDataVariable.Value.DataSaveRestorePurchases.ClearDataRestore();
-            GameDatabase.Instance.playerDataVariable.Raise();
-        }
-
         private List<IReward> GetRewardFromID(string idProduct)
         {
             List<IReward> iRewards = new();
@@ -821,10 +801,29 @@ namespace ZUnityIAP
             GameDatabase.Instance.popupInfoRewardsGameEvent.Raise(popupInfo);
         }
 
-        private void ClaimRewardRestore(List<string> idProducts)
+        public void ClaimAllRewardRestore()
         {
+            if (m_StoreController == null) return;
+
+            List<string> IDProducts = new();
+
+            foreach (var product in waitProducts)
+            {
+                if(!product.definition.type.Equals(ProductType.NonConsumable))
+                {
+                    IDProducts.Add(product.definition.id);
+                    m_StoreController.ConfirmPendingPurchase(product);
+                    MMEventManager.TriggerEvent(new IDProductValue()
+                    {
+                        productID = product.definition.id
+                    });
+                }    
+            }
+
+            if (IDProducts.Count == 0) return;
+
             List<IReward> rewards = new();
-            foreach (string idProduct in idProducts)
+            foreach(string idProduct in IDProducts)
             {
                 rewards.AddRange(RewardExtractFromId(idProduct));
             }
@@ -836,9 +835,7 @@ namespace ZUnityIAP
                 saveType = RewardClaimTiming.Immediate
             };
             GameDatabase.Instance.popupInfoRewardsGameEvent.Raise(popupInfo);
-        }    
-
-
+        }
     }
     [System.Serializable]
     public class IAPItem
@@ -877,4 +874,10 @@ namespace ZUnityIAP
         }
 
     }
+
+    [System.Serializable]
+    public class IDProductValue
+    {
+        public string productID;
+    }    
 }

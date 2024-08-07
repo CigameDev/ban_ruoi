@@ -179,6 +179,8 @@ public class HomeView : MonoBehaviour
         LoadDataChapterReward();
         CheckForRateRequest();
         CheckShowStarterPack();
+
+        IAPManager.instance.ClaimAllRewardRestore();
     }
 
     private IEnumerator IEShowCooldownEnergy()
