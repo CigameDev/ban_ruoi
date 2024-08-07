@@ -304,7 +304,7 @@ namespace SpaceShip.Data
             }    
         }    
 
-        public void ClearDataPending()
+        public void ClearDataRestore()
         {
             purchaseInfos.Clear();
         }    

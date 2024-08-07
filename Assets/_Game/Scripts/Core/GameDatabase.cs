@@ -66,7 +66,9 @@ namespace SpaceShip.Core
             var existsGuids = items.Select(GetGuid).ToList();
             foreach (var g in guids)
             {
-                if (existsGuids.FirstOrDefault(x => Equals(x, g)) == null)
+                var so = AssetDatabase.LoadAssetAtPath<BaseAbstractItem>(AssetDatabase.GUIDToAssetPath(g));
+                if(so.ignore) continue;
+                if ( existsGuids.FirstOrDefault(x => Equals(x, g)) == null)
                 {
                     bool userClickOk = EditorUtility.DisplayDialog(
                         "GameDatabase Changed",
@@ -119,7 +121,7 @@ namespace SpaceShip.Core
                 string assetPath = AssetDatabase.GUIDToAssetPath(guid);
                 BaseAbstractItem scriptableObject = AssetDatabase.LoadAssetAtPath<BaseAbstractItem>(assetPath);
 
-                if (scriptableObject != null)
+                if (scriptableObject != null && scriptableObject.ignore == false)
                 {
                     // Do something with the found ScriptableObject, or simply log its name/path
                     // Debug.Log("Found MyScriptableObject: " + scriptableObject.name + " at path: " + assetPath);

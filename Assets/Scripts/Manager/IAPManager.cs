@@ -2,22 +2,17 @@
 #define RECEIPT_VALIDATION
 #endif
 
-using BansheeGz.BGDatabase;
-using Game02ToolEditor;
 using ScriptableObjectArchitecture;
+using SpaceShip.BG_Database;
 using SpaceShip.Core;
 using SpaceShip.Data;
 using SpaceShip.Equipment;
-using SpaceShip.SO_Data;
+using SpaceShip.UI;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using UnityEditor.Purchasing;
 using UnityEngine;
 using UnityEngine.Purchasing;
-using UnityEngine.Purchasing.Security;
-using UnityEngine.Rendering.UI;
-using static MaxSdkBase;
 
 #if RECEIPT_VALIDATION
 using UnityEngine.Purchasing.Security;
@@ -29,11 +24,12 @@ namespace ZUnityIAP
     {
         public const string PackageNoAds = "com.doubletimes.art.puzzle.journey.remove_ads";
     }
-    
-    public class IAPManager : MonoBehaviour,IStoreListener
+
+    public class IAPManager : MonoBehaviour, IStoreListener
     {
         public static IAPManager instance;
         [SerializeField] ListIAPItemVariable listIAPItemVariable;
+        [SerializeField] BaseItemNameConfig itemNameConfig;
         [SerializeField] GameEvent eventShowIAPBlocking, eventHideIAPBlocking;
 
         private void Awake()
@@ -51,11 +47,11 @@ namespace ZUnityIAP
 
         private void Start()
         {
-            if(GameDatabase.Instance.gameSettingSO)
+            if (GameDatabase.Instance.gameSettingSO)
             {
                 SetIsTestIAP(GameDatabase.Instance.gameSettingSO.isTestIap);
-            }    
-            if(listIAPItemVariable != null)
+            }
+            if (listIAPItemVariable != null)
             {
                 Init(listIAPItemVariable.nonConsumable, listIAPItemVariable.consumable, OnIAPInitialized);
             }
@@ -66,7 +62,7 @@ namespace ZUnityIAP
         public List<string> productIdRestore = new List<string>();
         public GameEvent eventMakePurchase;
         public List<string> pendingTransactions = new List<string>();
-        
+
         private static IStoreController m_StoreController; // The Unity Purchasing system.
         private static IExtensionProvider m_StoreExtensionProvider; // The store-specific Purchasing subsystems.
         private IAppleExtensions m_AppleExtensions;
@@ -106,7 +102,7 @@ namespace ZUnityIAP
         public void Init(List<string> nonConsumable, List<string> consumable, Action<bool> callback)
         {
             this.callbackInit = callback;
-            
+
             var module = StandardPurchasingModule.Instance();
             m_IsGooglePlayStoreSelected = Application.platform == RuntimePlatform.Android && module.appStore == AppStore.GooglePlay;
             m_IsAppleStoreSelected = Application.platform == RuntimePlatform.IPhonePlayer && module.appStore == AppStore.AppleAppStore;
@@ -116,11 +112,11 @@ namespace ZUnityIAP
                 InvokeCallbackInitIAP(true);
                 return;
             }
-            
+
             this.nonConsumableProducts.AddRange(nonConsumable);
-            
+
             this.consumableProducts.AddRange(consumable);
-            
+
             // If we haven't set up the Unity Purchasing reference
             if (m_StoreController == null && !isWaitForInit)
             {
@@ -192,7 +188,7 @@ namespace ZUnityIAP
                     Debug.Log("Please wait, purchase in progress");
                     return;
                 }
-                
+
                 if (m_StoreController == null)
                 {
                     Debug.LogError("Purchasing is not initialized");
@@ -300,7 +296,7 @@ namespace ZUnityIAP
         }
 
         #endregion
-        
+
         #region Payment event listener
         public void OnInitialized(IStoreController controller, IExtensionProvider extensions)
         {
@@ -312,7 +308,7 @@ namespace ZUnityIAP
             m_StoreController = controller;
             // Store specific subsystem, for accessing device-specific store features.
             m_StoreExtensionProvider = extensions;
-            
+
             m_AppleExtensions = m_StoreExtensionProvider.GetExtension<IAppleExtensions>();
             m_TransactionHistoryExtensions = m_StoreExtensionProvider.GetExtension<ITransactionHistoryExtensions>();
             m_GooglePlayStoreExtensions = m_StoreExtensionProvider.GetExtension<IGooglePlayStoreExtensions>();
@@ -476,7 +472,6 @@ namespace ZUnityIAP
             catch (Exception e)
             {
                 Debug.LogError(e);
-                eventHideIAPBlocking?.Raise();
                 return PurchaseProcessingResult.Pending;
             }
             // Return a flag indicating whether this product has completely been received, or if the application needs 
@@ -497,7 +492,7 @@ namespace ZUnityIAP
                 eventHideIAPBlocking?.Raise();
                 NotiPanel.instance.SpawnNotiI2(GameConst.PURCHASE_FAIL);
 
-                if(failureReason == PurchaseFailureReason.DuplicateTransaction)
+                if (failureReason == PurchaseFailureReason.DuplicateTransaction)
                 {
                     callbackPay(false, product.definition.storeSpecificId);
                 }
@@ -522,7 +517,7 @@ namespace ZUnityIAP
             }
         }
         #endregion
-        
+
         internal void FakeProcessPurchase(string productId)
         {
             // Unlock the appropriate content here.            
@@ -544,7 +539,7 @@ namespace ZUnityIAP
             // saving purchased products to the cloud, and when that save is delayed. 
             //return PurchaseProcessingResult.Complete;
         }
-        
+
         private void LogProductDefinitions()
         {
             var products = m_StoreController.products.all;
@@ -558,14 +553,14 @@ namespace ZUnityIAP
 #endif
             }
         }
-        
+
         public string GetPriceStringById(string id)
         {
             //Neu test thi lay gia config tren scriptable
-            if(isTestIAP && listIAPItemVariable)
+            if (isTestIAP && listIAPItemVariable)
             {
                 var iapItem = listIAPItemVariable.Value.items.FirstOrDefault(x => x.IdProduct == id);
-                if(iapItem != null)
+                if (iapItem != null)
                 {
                     //return $"{iapItem.price}$";
                     decimal realPrice = (decimal)iapItem.price;
@@ -575,7 +570,7 @@ namespace ZUnityIAP
                 {
                     return "";
                 }
-            }    
+            }
 
             try
             {
@@ -596,7 +591,7 @@ namespace ZUnityIAP
         public float GetDiscountbyId(string id)
         {
             var iapItem = listIAPItemVariable.Value.items.FirstOrDefault(x => x.IdProduct == id);
-            if(iapItem != null )
+            if (iapItem != null)
             {
                 return iapItem.discount;
             }
@@ -688,7 +683,7 @@ namespace ZUnityIAP
                 return string.Format(localPriceStringFormat, (multiplier * (float)localPriceNumber).ToString("F2"));
             }
         }
-        
+
         public void RestoreItem()
         {
             if (productIdRestore.Contains(ProductId.PackageNoAds))
@@ -724,16 +719,123 @@ namespace ZUnityIAP
         {
             List<PurchaseInfo> restorePurchases = GameDatabase.Instance.playerDataVariable.Value.DataSaveRestorePurchases.purchaseInfos.ToList();
 
-            if (restorePurchases == null ||  restorePurchases.Count == 0) { return; }
+            if (restorePurchases == null || restorePurchases.Count == 0) { return; }
+            
+            List<string> idProducts = restorePurchases.Select(p=>p.idProduct).ToList();
+            ClaimRewardRestore(idProducts);
 
+            foreach (PurchaseInfo info in restorePurchases)
+            {
+                var product = m_StoreController.products.WithID(info.idProduct);
+                if (product != null)
+                {
+                    m_StoreController.ConfirmPendingPurchase(product);
+                }
+                else
+                {
+                    Debug.LogWarning($"Product with ID {info.idProduct} not found.");
+                }
+            }    
 
-            GameDatabase.Instance.playerDataVariable.Value.DataSaveRestorePurchases.ClearDataPending();
+            GameDatabase.Instance.playerDataVariable.Value.DataSaveRestorePurchases.ClearDataRestore();
             GameDatabase.Instance.playerDataVariable.Raise();
         }
 
-        private IReward GetRewardFromID(string idProduct)
+        private List<IReward> GetRewardFromID(string idProduct)
         {
-            return null;
+            List<IReward> iRewards = new();
+            IAPItem iapItem = listIAPItemVariable.Value.items.FirstOrDefault(x => x.IdProduct == idProduct);
+            string rewardString = iapItem.rewards;
+            string[] rewardPair = rewardString.Split('|');
+            foreach (string pair in rewardPair)
+            {
+                string[] rewardDetail = pair.Split(';');
+                BaseItem item = itemNameConfig.GetItemFromName(rewardDetail[0]);
+                int quantity = int.Parse(rewardDetail[1]);
+
+                if (item is ItemPackage itemPackage)
+                {
+                    PackageReward packageReward = new PackageReward();
+                    packageReward.item = itemPackage;
+                    packageReward.amount = quantity;
+                    packageReward.extractByAmount = true;
+
+                    iRewards.Add(packageReward);
+
+                }
+                else
+                {
+                    ItemInventoryReward inventoryReward = new ItemInventoryReward();
+                    inventoryReward.item = item;
+                    inventoryReward.amount = quantity;
+
+                    iRewards.Add(inventoryReward);
+                }
+            }
+            return iRewards;
+        }
+
+        private List<IReward> RewardExtractFromId(string idProduct)
+        {
+            List<IReward> iRewards = GetRewardFromID(idProduct);
+            List<IReward> result = new();
+            foreach (IReward reward in iRewards)
+            {
+                if (reward is PackageReward packageReward)
+                {
+                    result.AddRange(packageReward.ExtractRewards());
+                }
+                else if (reward is ListReward listReward)
+                {
+                    foreach (var r in listReward.rewards)
+                    {
+                        if (r is PackageReward nestedPackageReward)
+                        {
+                            result.AddRange(nestedPackageReward.ExtractRewards());
+                        }
+                        else
+                        {
+                            result.Add(r);
+                        }
+                    }
+                }
+                else
+                {
+                    result.Add(reward);
+                }
+            }
+
+            return result;
+        }
+
+        private void ClaimRewardRestoreByID(string idProduct)
+        {
+            List<IReward> rewards = RewardExtractFromId(idProduct);
+
+            PopupInfoRewards popupInfo = new PopupInfoRewards
+            {
+                rewards = rewards,
+                canMulti = true,
+                saveType = RewardClaimTiming.Immediate
+            };
+            GameDatabase.Instance.popupInfoRewardsGameEvent.Raise(popupInfo);
+        }
+
+        private void ClaimRewardRestore(List<string> idProducts)
+        {
+            List<IReward> rewards = new();
+            foreach (string idProduct in idProducts)
+            {
+                rewards.AddRange(RewardExtractFromId(idProduct));
+            }
+
+            PopupInfoRewards popupInfo = new PopupInfoRewards
+            {
+                rewards = rewards,
+                canMulti = true,
+                saveType = RewardClaimTiming.Immediate
+            };
+            GameDatabase.Instance.popupInfoRewardsGameEvent.Raise(popupInfo);
         }    
 
 
@@ -753,7 +855,7 @@ namespace ZUnityIAP
     public class ListIAPItem
     {
 
-        public List<IAPItem> items = new() ;
+        public List<IAPItem> items = new();
 
         public IReward GetRewardIndex(int index)
         {
@@ -767,12 +869,12 @@ namespace ZUnityIAP
 
                 for (int i = 0; i < rewardStringList.Length; i++)
                 {
-                  
+
                 }
             }
-            if(listReward.rewards.Count == 1)return listReward.rewards[0];
+            if (listReward.rewards.Count == 1) return listReward.rewards[0];
             return listReward;
         }
-        
-    }    
+
+    }
 }

@@ -3,15 +3,11 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using com.ootii.Messages;
-using DG.Tweening;
 using MEC;
 using MoreMountains.Tools;
-using Sirenix.OdinInspector;
 using SpaceShip.SO_Data;
 using UnityEngine;
 using UnityEngine.Events;
-using UnityEngine.Serialization;
-using Object = UnityEngine.Object;
 using StateMachine = Ilumisoft.VisualStateMachine.StateMachine;
 
 namespace SpaceShip.Core
@@ -88,7 +84,7 @@ namespace SpaceShip.Core
         }
 
 
-        public void RefreshShotControllerList()
+        public virtual void RefreshShotControllerList()
         {
             // _shotControllers = GetComponentsInChildren<UbhShotCtrl>().ToList();
             // Debug.Log($"Ability Refresh Controller {_shotControllers.Count}");
@@ -140,7 +136,7 @@ namespace SpaceShip.Core
             }
         }
 
-        private IEnumerator IERefresh()
+        protected virtual IEnumerator IERefresh()
         {
             if (delayRefresh)
             {
