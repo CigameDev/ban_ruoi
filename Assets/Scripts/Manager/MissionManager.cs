@@ -15,6 +15,10 @@ public class MissionManager:MonoBehaviour, MMEventListener<EnemyDieEvent>
     public GameEvent eventBossDie;
     public GameEvent eventClaimEnergy;
     public GameEvent eventShowAds;
+    public GameEvent eventShowNotification;
+    public GameEvent eventHideNotification;
+    public BoolVariable hasReward;
+
     private void Awake()
     {
         if (Instance == null)
@@ -37,6 +41,7 @@ public class MissionManager:MonoBehaviour, MMEventListener<EnemyDieEvent>
             mission.RegisterEvent();
         }
         SetCurrentPoints();
+        CountRewards();
     }
 
     private void OnEnable()
@@ -49,6 +54,12 @@ public class MissionManager:MonoBehaviour, MMEventListener<EnemyDieEvent>
         MMEventManager.AddListener(this);
         Inventory.onInventoryChangeEvent -= OnInventoryChanged;
         Inventory.onInventoryChangeEvent += OnInventoryChanged;
+        StartCoroutine(LazyAddListener());
+    }
+
+    private IEnumerator LazyAddListener()
+    {
+        yield return new WaitUntil(() => GameGlobalManager.Instance != null);
         GameGlobalManager.Instance.eventCommandHideLoading.AddListener(OnShowAds);
     }
 
@@ -75,8 +86,7 @@ public class MissionManager:MonoBehaviour, MMEventListener<EnemyDieEvent>
     public List<MissionData> GetListMission()
     {
         List<MissionData> missions = new();
-        missions = listMission.missions;
-        missions.OrderBy(m => m.canClaim);
+        missions = listMission.missions.OrderByDescending(m => m.canClaim).ThenBy(m => m.isClaimed).ToList();
         return missions;
     }
 
@@ -104,6 +114,28 @@ public class MissionManager:MonoBehaviour, MMEventListener<EnemyDieEvent>
             eventBossDie?.Raise();
         }
         eventEnemyDie?.Raise();
+    }
+
+    public void CountRewards()
+    {
+        int count = 0;
+        foreach(MissionData mission in listMission.missions)
+        {
+            if (mission.canClaim) count++;
+        }
+
+        foreach (MissionData missionReward in listMission.missionRewards)
+        {
+            if (missionReward.canClaim) count++;
+        }
+        hasReward.Value = count > 0;
+        if(count > 0)
+        {
+            eventShowNotification?.Raise();
+        } else
+        {
+            eventHideNotification?.Raise();
+        }
     }
 
     private void OnInventoryChanged(BehaviorInventoryEvent info)

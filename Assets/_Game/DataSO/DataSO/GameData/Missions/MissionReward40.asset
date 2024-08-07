@@ -14,15 +14,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   mission_descripion: 
   missionCount: 0
-  missionRequirement: 0
+  missionRequirement: 40
   rewards:
-    rid: -2
+    rid: 1039463061105672487
   gameEvent: {fileID: 0}
   i2CodeName: 
   canClaim: 0
   isClaimed: 0
+  lockCount: 0
   references:
     version: 2
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
+    - rid: 1039463061105672487
+      type: {class: ItemInventoryReward, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        advancedOptions: 0
+        item: {fileID: 11400000, guid: b12edfd94f853a34c882e7ccd7be1607, type: 2}
+        amount: 1000
+        extendData:
+          rid: -2
+        modifyReward:
+          rid: -2

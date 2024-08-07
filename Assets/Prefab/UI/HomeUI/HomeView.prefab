@@ -3191,6 +3191,8 @@ GameObject:
   - component: {fileID: 6388889541450809856}
   - component: {fileID: 4317799299437407657}
   - component: {fileID: 5497937745970197889}
+  - component: {fileID: 4109391428257418213}
+  - component: {fileID: 5451236543365251353}
   m_Layer: 5
   m_Name: MissionBtn
   m_TagString: Untagged
@@ -3350,6 +3352,64 @@ MonoBehaviour:
   trackingParams:
   - paramName: name
     paramValue: mission
+--- !u!114 &4109391428257418213
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4317799299437407662}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 968d23961da88d247ba3e1a101a0f53c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  eventMonitor:
+  - {fileID: 11400000, guid: a221bcee71135584aa461a8f4011c85e, type: 2}
+  - {fileID: 11400000, guid: a9c6148a8cf160e4abba33abb52f6ad9, type: 2}
+  OnEventRaise:
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1148376290282108786}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1148376290282108786}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &5451236543365251353
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4317799299437407662}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b73e5287adde0c4393cf2af9d74ba23, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  imgNotification: {fileID: 1148376290282108786}
+  showNotification: {fileID: 11400000, guid: 0dcbf09aab5b2884a8761a8bcf9def7a, type: 2}
 --- !u!1 &4317799299580788057
 GameObject:
   m_ObjectHideFlags: 0
@@ -9767,7 +9827,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &7352507168079787070
 RectTransform:
   m_ObjectHideFlags: 0

@@ -1291,7 +1291,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
     public Sprite GetSpriteFinalAbility(AbilityItem abi)
     {
         int id = abi.id;
-        AbilityShooterInitConfig abilityShooterInitConfig = abilityShooterConfig.GetAbilityShooterByID(id);
+        AbilityShooterItem abilityShooterInitConfig = abilityShooterConfig.GetAbilityShooterByID(id);
         AbilityShooterController shooterController = abilityShooterInitConfig.abilityShooterController;
         AbilityUpgradeConfig abilityUpgradeConfig = shooterController.abilityUpgradeConfigs[^1];
         AbilityUpgrade abilityUpgrade = abilityUpgradeConfig.abilityUpgradeOptions[^1];
