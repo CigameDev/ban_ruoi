@@ -37,9 +37,10 @@ public class MissionItemUI : MonoBehaviour
         }
         txtDescription.text = LocalizationManager.GetTranslation("DailyMission/"+mission.i2CodeName+"_DES");
         txtCount.text = $"{mission.missionCount}/{mission.missionRequirement}";
-        imgProgression.fillAmount = Mathf.Min(mission.missionCount / mission.missionRequirement, 1f);
-        btnInComplete.gameObject.SetActive(!mission.canClaim);
-        btnClaim.gameObject.SetActive(mission.canClaim);
+        float fillAmount = (float)mission.missionCount / (float)mission.missionRequirement;
+        imgProgression.fillAmount = Mathf.Min(fillAmount, 1f);
+        btnInComplete.gameObject.SetActive(!mission.canClaim && !mission.isClaimed);
+        btnClaim.gameObject.SetActive(mission.canClaim && !mission.isClaimed);
         imageOverlay.gameObject.SetActive(mission.isClaimed);
     }
 
@@ -56,5 +57,6 @@ public class MissionItemUI : MonoBehaviour
         GameDatabase.Instance.popupInfoRewardsGameEvent.Raise(popupInfo);
         _missionData.ClaimReward();
         _panel.UpdateUI();
+        if (MissionManager.Instance != null) MissionManager.Instance.CountRewards();
     }
 }
