@@ -1,6 +1,7 @@
 using SpaceShip.Core;
 using SpaceShip.Data;
 using SpaceShip.Equipment;
+using SpaceShip.SO_Data;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -19,6 +20,7 @@ namespace ScriptableObjectArchitecture
         public PlayerDataVariable playerDataVariable;
         public EquipmentUpgradeConfigVariable dataStatsByRarity;
         public EquipmentBaseStatsConfigVariable dataBaseStats;
+        public AbilityShooterItem startShooter;
 
         public StatModifier CalculateEquipmentStat(CharacterEquipmentItem item,ItemInstance itemInfo)
         {
