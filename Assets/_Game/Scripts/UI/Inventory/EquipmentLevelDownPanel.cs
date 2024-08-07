@@ -47,7 +47,7 @@ namespace SpaceShip.UI
             }
         }
 
-        public void SetData()
+        private void SetData()
         {
             BtnAction.onClick.RemoveAllListeners();
             BtnAction.onClick.AddListener(OnCommandAction);

@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using SpaceShip.Core;
 using UnityEngine;
 
@@ -10,6 +8,12 @@ namespace SpaceShip.Equipment
 	public class ItemRarityTier : BaseAbstractItem
 	{
 		public int level;
+		public int tierLevel;
+
+		public bool CanGradeDown()
+		{
+			return tierLevel % level > 0;
+		}
 	}
 	
 }

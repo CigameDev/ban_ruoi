@@ -31,6 +31,7 @@ namespace SpaceShip.UI
     {
         public Button btnEquipment;
         public Button[] btnUpgrade;
+        public Button btnReset;
         public DisplayBoosterBox boxDisplayBooster;
         public ItemDisplayBoosterUI mainStat;
         public PriceItemUI[] priceInfoUI;
@@ -178,6 +179,9 @@ namespace SpaceShip.UI
                 btn.interactable = isCanUpgrade && currentLevel < limitLevel;
             }
 
+            var canEqmDownGrade = CanEquipmentDownGrade();
+            btnReset.interactable = currentLevel > 1 || canEqmDownGrade;
+
             stateMachine?.ForceEnterState("normal");
             if (currentLevel >= limitLevel)
             {
@@ -219,6 +223,13 @@ namespace SpaceShip.UI
                 , itemInfo.ItemRarity);
             return dataStats.maxLevel;
         }
+        
+        public bool CanEquipmentDownGrade()
+        {
+            return MainSlot.dataExtend is ItemInstance itemInfo 
+                   && itemInfo.ItemRarity.itemRarityTier.CanGradeDown();
+        }
+
 
         private bool IsMaxLevel()
         {
