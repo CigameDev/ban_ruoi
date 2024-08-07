@@ -60,6 +60,7 @@ namespace ZUnityIAP
         }
 
         public List<string> productIdRestore = new List<string>();
+        public GameEvent eventMakePurchase;
         public List<string> pendingTransactions = new List<string>();
 
         private static IStoreController m_StoreController; // The Unity Purchasing system.
@@ -207,6 +208,7 @@ namespace ZUnityIAP
                 if (isTestIAP)
                 {
                     FakeProcessPurchase(productID);
+                    eventMakePurchase?.Raise();
                 }
                 else
                 {
@@ -219,6 +221,7 @@ namespace ZUnityIAP
                             Debug.Log(string.Format("[IAP] Purchasing product asychronously: '{0}'", product.definition.id));
 
                             m_StoreController.InitiatePurchase(product);
+                            eventMakePurchase?.Raise();
                         }
                         else
                         {

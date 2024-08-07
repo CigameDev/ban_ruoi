@@ -45,7 +45,7 @@ public class MissionItemUI : MonoBehaviour
 
     private void OnClaim()
     {
-        GameDatabase.Instance.dataPlayer.Value.inventory.AddItem(GameDatabase.Instance.missionPoint, missionPoint);
+        //GameDatabase.Instance.dataPlayer.Value.inventory.AddItem(GameDatabase.Instance.missionPoint, missionPoint);
         List<IReward> listRewards = new List<IReward>() { _missionData.rewards };
         PopupInfoRewards popupInfo = new PopupInfoRewards
         {
