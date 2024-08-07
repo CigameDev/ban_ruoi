@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using EazyEngine.UI;
-using MEC;
 using ScriptableObjectArchitecture;
 using SpaceShip.Core;
 using SpaceShip.Equipment;
@@ -52,6 +51,39 @@ namespace SpaceShip.UI
             BtnAction.onClick.RemoveAllListeners();
             BtnAction.onClick.AddListener(OnCommandAction);
             inventorySlotUI.SetData(slotSelect.Value);
+            _data = slotSelect.Value;
+            var levelDownReward = upgradeCostConfigVariable.GetListPriceFromAndToLevel(_data.GetItem() as CharacterEquipmentItem,
+                0, _data.dataExtend.Level);
+
+            var downGradeBlueprint = GetBluePrint(null);
+            
+            if (levelDownReward is { Count: > 0 })
+            {
+                var newDataExtend = (IExtendData)SerializationUtility.CreateCopy(_data.dataExtend);
+                ;
+                newDataExtend.Level = 1;
+                DataSource = levelDownReward.Select(x => new RewardData()
+                {
+                    reward = new ItemInventoryReward()
+                    {
+                        item = x.item,
+                        amount = x.amount,
+                        extendData = x.item is CharacterEquipmentItem ? newDataExtend : null
+                    }
+                }).ToList();
+            }
+            else
+            {
+                DataSource = new List<RewardData>();
+            }
+        }
+
+        private List<ItemAndQuantity> GetBluePrint(SlotInventory item)
+        {
+            var itemInfo = (item.dataExtend as ItemInstance);
+            var rarityType = itemInfo.ItemRarity;
+            var slotType = (item.GetItem() as CharacterEquipmentItem).characterEquipmentSlot;
+            return null;
         }
 
         private void OnCommandAction()
