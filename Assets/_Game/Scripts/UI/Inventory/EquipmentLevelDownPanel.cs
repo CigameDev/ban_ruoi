@@ -1,5 +1,3 @@
-using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using EazyEngine.UI;
@@ -7,7 +5,6 @@ using MEC;
 using ScriptableObjectArchitecture;
 using SpaceShip.Core;
 using SpaceShip.Equipment;
-using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
 using SerializationUtility = Sirenix.Serialization.SerializationUtility;
