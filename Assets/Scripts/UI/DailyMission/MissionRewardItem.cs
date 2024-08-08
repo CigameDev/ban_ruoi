@@ -1,3 +1,4 @@
+using ScriptableObjectArchitecture;
 using SpaceShip.Core;
 using SpaceShip.UI;
 using System.Collections;
@@ -14,6 +15,7 @@ public class MissionRewardItem : MonoBehaviour
     [SerializeField] private GameObject rewardPreview;
     public RewardItemUI rewardItem;
     public MissionData _missionData;
+    public GameEvent eventCloseReview;
 
     // Start is called before the first frame update
     void Start()
@@ -43,8 +45,13 @@ public class MissionRewardItem : MonoBehaviour
             GameDatabase.Instance.popupInfoRewardsGameEvent.Raise(popupInfo);
             _missionData.ClaimReward();
             UpdateUI();
+            if (MissionManager.Instance != null) MissionManager.Instance.CountRewards();
         } else
         {
+            if(!rewardPreview.activeSelf)
+            {
+                eventCloseReview?.Raise();
+            }
             rewardPreview.SetActive(!rewardPreview.activeSelf);
         }
     }

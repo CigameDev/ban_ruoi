@@ -14,104 +14,123 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _value:
     items:
-    - IdProduct: com.doubletimes.art.puzzle.journey.remove_ads
-      key: NoAds
-      rewards: NoAds;1
-      price: 9.99
-      discount: 0.9
-      priceReal: 9.99
-      typeIAP: NonConsumable
     - IdProduct: game1.shop.gem.100
-      key: Gem_1
+      key: 
       rewards: Gem;100
       price: 0.99
       discount: 0.9
-      priceReal: 9.99
+      priceReal: 0
       typeIAP: Consumable
+      packID: GEM_1
+      isFirstTimeDouble: 1
     - IdProduct: game1.shop.gem.625
-      key: Gem_2
+      key: 
       rewards: Gem;625
       price: 4.99
       discount: 0.9
-      priceReal: 9.99
+      priceReal: 0
       typeIAP: Consumable
+      packID: GEM_2
+      isFirstTimeDouble: 1
     - IdProduct: game1.shop.gem.1500
-      key: Gem_3
+      key: 
       rewards: Gem;1500
       price: 9.99
       discount: 0.9
-      priceReal: 9.99
+      priceReal: 0
       typeIAP: Consumable
+      packID: GEM_3
+      isFirstTimeDouble: 1
     - IdProduct: game1.shop.gem.3200
-      key: Gem_4
+      key: 
       rewards: Gem;3200
       price: 19.99
       discount: 0.9
-      priceReal: 19.99
+      priceReal: 0
       typeIAP: Consumable
+      packID: GEM_4
+      isFirstTimeDouble: 1
     - IdProduct: game1.shop.gem.8500
-      key: Gem_5
+      key: 
       rewards: Gem;8500
       price: 49.99
       discount: 0.9
-      priceReal: 49.99
+      priceReal: 0
       typeIAP: Consumable
+      packID: GEM_5
+      isFirstTimeDouble: 1
     - IdProduct: game1.shop.gem.18000
-      key: Gem_6
+      key: 
       rewards: Gem;18000
       price: 99.99
       discount: 0.9
-      priceReal: 99.99
+      priceReal: 0
       typeIAP: Consumable
+      packID: GEM_6
+      isFirstTimeDouble: 1
     - IdProduct: game1.chapterpack.1
-      key: ChapterPack_1
+      key: 
       rewards: Gem;25|Gold;500|SilverKey;1|Randomfragment;100
       price: 1.99
       discount: 0.9
-      priceReal: 11.99
-      typeIAP: NonConsumable
+      priceReal: 0
+      typeIAP: Consumable
+      packID: CHAPTER_PACK_1
+      isFirstTimeDouble: 0
     - IdProduct: game1.chapterpack.2
-      key: ChapterPack_2
+      key: 
       rewards: Gem;50|Gold;500|SilverKey;1|Randomfragment;100
       price: 2.99
       discount: 0.9
-      priceReal: 17.99
-      typeIAP: NonConsumable
+      priceReal: 0
+      typeIAP: Consumable
+      packID: CHAPTER_PACK_2
+      isFirstTimeDouble: 0
     - IdProduct: game1.chapterpack.3
-      key: ChapterPack_3
+      key: 
       rewards: Gem;75|Gold;500|GoldKey;1|Randomfragment;100
       price: 2.99
       discount: 0.9
-      priceReal: 17.99
-      typeIAP: NonConsumable
+      priceReal: 0
+      typeIAP: Consumable
+      packID: CHAPTER_PACK_3
+      isFirstTimeDouble: 0
     - IdProduct: game1.chapterpack.4
-      key: ChapterPack_4
+      key: 
       rewards: Gem;100|Gold;500|GoldKey;1|Randomfragment;100
       price: 4.99
       discount: 0.9
-      priceReal: 29.99
-      typeIAP: NonConsumable
+      priceReal: 0
+      typeIAP: Consumable
+      packID: CHAPTER_PACK_4
+      isFirstTimeDouble: 0
     - IdProduct: game1.chapterpack.5
-      key: ChapterPack_5
+      key: 
       rewards: Gem;125|Gold;500|GoldKey;1|Randomfragment;100
       price: 4.99
       discount: 0.9
-      priceReal: 29.99
-      typeIAP: NonConsumable
+      priceReal: 0
+      typeIAP: Consumable
+      packID: CHAPTER_PACK_5
+      isFirstTimeDouble: 0
     - IdProduct: game1.chapterpack.6
-      key: ChapterPack_6
+      key: 
       rewards: Gem;150|Gold;500|GoldKey;1|Randomfragment;100
       price: 4.99
       discount: 0.9
-      priceReal: 29.99
-      typeIAP: NonConsumable
+      priceReal: 0
+      typeIAP: Consumable
+      packID: CHAPTER_PACK_6
+      isFirstTimeDouble: 0
     - IdProduct: game2.starter.pack
-      key: StarterPack
+      key: 
       rewards: Gem;250|Gold;500|GoldKey;3|Randomfragment;100
       price: 0.99
-      discount: 0.7
+      discount: 0.9
       priceReal: 0
-      typeIAP: NonConsumable
+      typeIAP: Consumable
+      packID: STARTER_PACK
+      isFirstTimeDouble: 0
   _readOnly: 0
   _raiseWarning: 1
   _isClamped: 0
@@ -122,15 +141,7 @@ MonoBehaviour:
   _event:
     m_PersistentCalls:
       m_Calls: []
-  nonConsumable:
-  - com.doubletimes.art.puzzle.journey.remove_ads
-  - game1.chapterpack.1
-  - game1.chapterpack.2
-  - game1.chapterpack.3
-  - game1.chapterpack.4
-  - game1.chapterpack.5
-  - game1.chapterpack.6
-  - game2.starter.pack
+  nonConsumable: []
   consumable:
   - game1.shop.gem.100
   - game1.shop.gem.625
@@ -138,3 +149,10 @@ MonoBehaviour:
   - game1.shop.gem.3200
   - game1.shop.gem.8500
   - game1.shop.gem.18000
+  - game1.chapterpack.1
+  - game1.chapterpack.2
+  - game1.chapterpack.3
+  - game1.chapterpack.4
+  - game1.chapterpack.5
+  - game1.chapterpack.6
+  - game2.starter.pack

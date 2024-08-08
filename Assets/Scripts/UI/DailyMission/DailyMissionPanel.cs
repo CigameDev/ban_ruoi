@@ -1,3 +1,4 @@
+using I2.Loc;
 using SpaceShip.Core;
 using System.Collections;
 using System.Collections.Generic;
@@ -80,7 +81,7 @@ public class DailyMissionPanel : MonoBehaviour
         int minutes = (int)((timeRemaining % 3600) / 60);
         int seconds = (int)(timeRemaining % 60);
 
-        countdownText.text = $"{hours:D2}h {minutes:D2}m {seconds:D2}s";
+        countdownText.text = $"{LocalizationManager.GetTranslation("DailyMission/mission_refresh")} {hours:D2}h {minutes:D2}m {seconds:D2}s";
     }
 
     public void UpdateUI()
@@ -100,7 +101,6 @@ public class DailyMissionPanel : MonoBehaviour
 
         txtPoint.text = GameDatabase.Instance.playerDataVariable.missionPointVariable.Value.ToString();
         var fillAmount = Mathf.Min(GameDatabase.Instance.playerDataVariable.missionPointVariable.Value / 100f, 1f);
-        Debug.Log($"fillAmount {fillAmount} {GameDatabase.Instance.playerDataVariable.missionPointVariable.Value}");
         imgProgression.fillAmount = fillAmount;
         foreach (MissionRewardItem rewardItem in listMissionRewards)
         {

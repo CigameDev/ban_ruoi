@@ -83,7 +83,7 @@ namespace SpaceShip.UI
             //for (int i = 0; i < 6; i++)//mapUnlocked bat dau tu 1 
             for (int i = 0; i < mapUnlocked ; i++)//mapUnlocked bat dau tu 1 
             {
-                if (playerDataVariable.Value.ChapterPackDataSave.IDsPurchased.Contains(data.packs[i].idPack)) continue;
+                if (playerDataVariable.Value.IapPackDataSave.IDsPurchased.Contains(data.packs[i].idPack)) continue;
                 GameObject packItemObject = Instantiate(packItemPrefab, content);
                 PackItem_ChapterPack packItem = packItemObject.GetComponent<PackItem_ChapterPack>();
                 packItem.SetPack(data.packs[i]);

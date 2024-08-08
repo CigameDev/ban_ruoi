@@ -1,6 +1,7 @@
 using SpaceShip.Core;
 using System;
 using System.Collections.Generic;
+using SpaceShip.SO_Data;
 using UnityEngine;
 
 namespace SpaceShip.Equipment
@@ -13,7 +14,7 @@ namespace SpaceShip.Equipment
 		public CharacterEquipmentSet equipmentSet;
 		public RankBoosterConfig[] rankBoosterConfig;
 		public List<BaseItem> attachItems;
-
+		public List<AbilityShooterItem> attachAbility;
 		public int Code
 		{
 			get

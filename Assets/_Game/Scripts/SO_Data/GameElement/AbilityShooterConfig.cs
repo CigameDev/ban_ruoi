@@ -1,13 +1,16 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using Sirenix.OdinInspector;
 #if UNITY_EDITOR
 using SpaceShip.BG_Database;
+using UnityEditor;
 #endif
 using SpaceShip.Core;
 using UnityEngine;
+using SerializationUtility = Sirenix.Serialization.SerializationUtility;
 
 namespace SpaceShip.SO_Data
 {
@@ -18,9 +21,9 @@ namespace SpaceShip.SO_Data
     public class AbilityShooterConfig : ScriptableObject
     {
         [ListDrawerSettings(ShowIndexLabels = true, ListElementLabelName = "@Label")]
-        public List<AbilityShooterInitConfig> abilityShooterInitConfigs;
+        public List<AbilityShooterItem> abilityShooterInitConfigs;
 
-        public AbilityShooterInitConfig GetAbilityShooterByID(int idAbility)
+        public AbilityShooterItem GetAbilityShooterByID(int idAbility)
         {
             return abilityShooterInitConfigs.FirstOrDefault(x => x.idAbility == idAbility);
         }
@@ -33,11 +36,38 @@ namespace SpaceShip.SO_Data
             readDatabaseHandle?.LoadData(this);
         }
 
+        public string folderPath = "Assets/_Game/DataSO/GameItems/Ability";
+        [Button]
+        private void GenerateAbilityShooterConfig()
+        {
+            int countUnUse = 0;
+            foreach (var abi in abilityShooterInitConfigs)
+            {
+               var newAbiItem = ScriptableObject.CreateInstance<AbilityShooterItem>();
+               newAbiItem.idAbility = abi.idAbility;
+               if (abi.idAbility <= 0)
+               {
+                   newAbiItem.ID = $"abi_{countUnUse++}_unuse";
+               }
+               else
+               {
+                   newAbiItem.ID = $"abi_{abi.idAbility}";
+               }
+               newAbiItem.abilityShooterController = SerializationUtility.CreateCopy(abi.abilityShooterController) as AbilityShooterController;
+               var path = $"{folderPath}/{newAbiItem.ID}.asset";
+               if (!File.Exists(path))
+               {
+                   AssetDatabase.CreateAsset(newAbiItem, path);
+                   AssetDatabase.SaveAssets();
+               }
+            }
+            AssetDatabase.Refresh();
+        }
 #endif
     }
 
 
-    [System.Serializable]
+    /*[System.Serializable]
     public class AbilityShooterInitConfig
     {
         public string Label => abilityShooterController?.prefabAbility != null
@@ -46,7 +76,7 @@ namespace SpaceShip.SO_Data
 
         public int idAbility;
         [SerializeReference] public AbilityShooterController abilityShooterController;
-    }
+    }*/
 
     [System.Serializable]
     public class AbilityShooterController

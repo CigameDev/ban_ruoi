@@ -115,7 +115,6 @@ public class MissionDataSO : SerializedScriptableObject
     private void CheckAndReset()
     {
         System.DateTime today = System.DateTime.UtcNow.Date;
-        ResetData();
         if (lastResetDate != today)
         {
             ResetVariable();
@@ -146,10 +145,6 @@ public class MissionDataSO : SerializedScriptableObject
         foreach (MissionData mission in missions)
         {
             mission.Reset();
-        }
-        foreach(MissionData missionReward in missionRewards)
-        {
-            missionReward.isClaimed = false;
         }
     }
 }

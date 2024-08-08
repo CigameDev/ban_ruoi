@@ -4,6 +4,7 @@ using System.Linq;
 using ScriptableObjectArchitecture;
 using SpaceShip.Core;
 using SpaceShip.Equipment;
+using SpaceShip.SO_Data;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -16,6 +17,21 @@ namespace SpaceShip.Data
         public bool canController = false;
         public float currentHealth;
         public bool showHealth = false;
+        public AbilityShooterItem startShooter;
+        public List<AbilityShooterItem> _abilityShooterItems = new List<AbilityShooterItem>();
+
+        public List<AbilityShooterItem> AbilityShooterItems
+        {
+            get
+            {
+                if (_abilityShooterItems == null)
+                {
+                    _abilityShooterItems = new List<AbilityShooterItem>();
+                }
+
+                return _abilityShooterItems;
+            }
+        }
 
         public void SetStartGame()
         {
@@ -27,7 +43,7 @@ namespace SpaceShip.Data
         public StatSO statSo;
         public List<StatModifier> statModifiers = new List<StatModifier>();
 
-        
+
         public double GetFinalValueStat(StatType statType)
         {
             var originStats = statSo.listStats.FirstOrDefault(x => x.statType == statType);

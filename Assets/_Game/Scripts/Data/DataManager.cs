@@ -2,8 +2,6 @@ using ScriptableObjectArchitecture;
 using SpaceShip.Core;
 using System;
 using System.Collections.Generic;
-using System.Threading;
-using Unity.VisualScripting;
 using UnityEngine;
 
 namespace SpaceShip.Data
@@ -115,9 +113,14 @@ namespace SpaceShip.Data
 
     }
     [System.Serializable]
-    public class ChapterPackDataSave
+    public class IapPackDataSave
     {
         public List<string> IDsPurchased = new();
+        public void AddId(string packId)
+        {
+            if (IDsPurchased.Contains(packId)) return;
+            IDsPurchased.Add(packId);
+        }
 
     }
 
@@ -161,6 +164,7 @@ namespace SpaceShip.Data
                     return false;
                 }
             }
+            if (GameDatabase.Instance.playerDataVariable.Value.IapPackDataSave.IDsPurchased.Contains(GameConst.STARER_PACK)) return false;
             return true;
         }
 
@@ -292,34 +296,26 @@ namespace SpaceShip.Data
     }
 
     [System.Serializable]
-    public class DataSaveRestorePurchases
+    public class DataSaveIdleReward
     {
-        public List<PurchaseInfo> purchaseInfos= new List<PurchaseInfo>(); 
+        public DateTime firstTimeLogin = DateTime.MinValue;
 
-        public void AddID(PurchaseInfo purchaseInfo)
+        public int remainingAds = 1;
+        public int remainingEnergy = 3;
+
+        public bool IsResetQuickRewardRemaining()
         {
-            if(!purchaseInfos.Contains(purchaseInfo))
+            DateTime now = WorldTimeAPI.Now;
+            if(now.Date > firstTimeLogin.Date)
             {
-                purchaseInfos.Add(purchaseInfo);
+                firstTimeLogin = now;
+                remainingAds = 1;
+                remainingEnergy = 3;
+                return true;
             }    
-        }    
-
-        public void ClearDataRestore()
-        {
-            purchaseInfos.Clear();
+            return false;
         }    
     }    
 
-    public class PurchaseInfo
-    {
-        public string idProduct;
-        public string transactionID;
-
-        public PurchaseInfo(string idProduct, string transactionID)
-        {
-            this.idProduct = idProduct;
-            this.transactionID = transactionID;
-        }    
-    }    
 
 }
