@@ -17,7 +17,8 @@ namespace SpaceShip.Core
 				atkParternController.Refresh();
 				_shotControllers = GetComponentsInChildren<UbhShotCtrl>().ToList();
 			}
-			return base.IERefresh();
+			yield return base.IERefresh();
+			atkParternController.SetActive(Active);
 		}
 
 	}
