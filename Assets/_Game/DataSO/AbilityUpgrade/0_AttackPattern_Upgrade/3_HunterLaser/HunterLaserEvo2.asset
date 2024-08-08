@@ -16,6 +16,7 @@ MonoBehaviour:
   imageSprite: {fileID: 21300000, guid: cbd7e7a8f52e665479acd57a8324bb42, type: 3}
   upgradeControllers:
   - rid: 8016340451617145397
+  - rid: 8016340455270121747
   abilityName: Spread Controller
   nameCodeI2: BombardEvo2
   description: "B\u1EAFn li\xEAn ti\u1EBFp"
@@ -36,3 +37,29 @@ MonoBehaviour:
           priority: 0
           value: 1
           modifiedType: 0
+    - rid: 8016340455270121747
+      type: {class: AbilityUpgradeBulletBehavior, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        id: 
+        priority: 0
+        conditionUpgrade:
+          rid: -2
+        bulletBehavior:
+          rid: 8016340455270121748
+        dbReload: 0
+        filterShotCtrlAbility:
+          rid: -2
+    - rid: 8016340455270121748
+      type: {class: BulletBehaviorSizeBiggerOverTime, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        autoDestroy: 1
+        valueModified:
+          priority: 0
+          value: 3
+          modifiedType: 0
+        timeApply: 0.1
+        options: {x: 1, y: 1, z: 1}
+        maxValue: 1.5
+        minValue: 1
+        startValue: 1.5
+        relativeToStartScale: 0

@@ -49,10 +49,7 @@ namespace SpaceShip.Core
                 level = startLevel;
             }
 
-            if (maxLv)
-            {
-                level = 8;
-            }
+            level  = Mathf.Min(level, 8);
 
             switch (level)
             {
