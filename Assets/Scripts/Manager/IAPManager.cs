@@ -370,7 +370,7 @@ namespace ZUnityIAP
             bool validPurchase = true;
             m_PurchaseInProgress = false;
 
-            waitProducts.Add(args.purchasedProduct);
+            //waitProducts.Add(args.purchasedProduct);
             eventHideIAPBlocking?.Raise();
 
 
@@ -455,6 +455,7 @@ namespace ZUnityIAP
                         Debug.Log("[IAP] Restore purchase id: " + productId);
                         productIdRestore.Add(productId);
 
+                        waitProducts.Add(args.purchasedProduct);
                         return PurchaseProcessingResult.Pending;
 
                     }
@@ -482,7 +483,7 @@ namespace ZUnityIAP
             // to be reminded of this purchase at next app launch. Use PurchaseProcessingResult.Pending when still 
             // saving purchased products to the cloud, and when that save is delayed. 
             eventHideIAPBlocking?.Raise();
-            waitProducts.Remove(args.purchasedProduct);
+            //waitProducts.Remove(args.purchasedProduct);
             return PurchaseProcessingResult.Complete;
         }
 
@@ -818,10 +819,10 @@ namespace ZUnityIAP
 
             List<string> IDProducts = new();
             List<IReward> rewards = new();
-
+            List<Product> productsToRemove = new();
             foreach (var product in waitProducts)
             {
-                if(!product.definition.type.Equals(ProductType.NonConsumable))
+                if(product.definition.type.Equals(ProductType.Consumable))
                 {
                     IDProducts.Add(product.definition.id);
                     rewards.AddRange(RewardExtractFromId(product.definition.id));
@@ -837,11 +838,13 @@ namespace ZUnityIAP
                         GameDatabase.Instance.playerDataVariable.Value.IapPackDataSave.AddId(iapItem.packID);
                     }
                     GameDatabase.Instance.playerDataVariable.Raise();
-                    MMEventManager.TriggerEvent(new IDProductValue()
-                    {
-                        productID = product.definition.id
-                    });
+                    productsToRemove.Add(product);
                 }    
+            }
+
+            foreach (var product in productsToRemove)
+            {
+                waitProducts.Remove(product);
             }
 
             if (IDProducts.Count == 0) return;
@@ -892,12 +895,5 @@ namespace ZUnityIAP
             if (listReward.rewards.Count == 1) return listReward.rewards[0];
             return listReward;
         }
-
     }
-
-    [System.Serializable]
-    public class IDProductValue
-    {
-        public string productID;
-    }    
 }
