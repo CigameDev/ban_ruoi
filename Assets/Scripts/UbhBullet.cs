@@ -612,6 +612,18 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
         return _isDealDamage && !_memoryBulletNews.Contains(damageCollider); //on off deal damage
     }
 
+    public DamageCalculator.DamageResult VerifyDamage(DamageCalculator.DamageResult damageResult)
+    {
+        if (bulletBehaviors != null)
+        {
+            foreach (var b in bulletBehaviors)
+            {
+                damageResult = (b as IBulletCustomDamageEnemy)?.ModifyDamage(damageResult) ?? damageResult;
+            }
+        }
+        return damageResult;
+    }
+
     private void ForgetMemoryRemoveTarget(IBulletTarget target)
     {
         var rs = _memoryRemoveTargets.RemoveAll(x => x == null || x == target);
@@ -783,6 +795,13 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
             if (charStats != null)
             {
                 var damageResult = DamageCalculator.DamageCalculation(owner, charStats);
+                if (bulletBehaviors != null)
+                {
+                    foreach (var b in bulletBehaviors)
+                    {
+                        damageResult = (b as IBulletCustomDamageEnemy)?.ModifyDamage(damageResult) ?? damageResult;
+                    }
+                }
                 var healthManager = charStats.GetComponent<HealthManager>();
                 if (healthManager != null)
                 {

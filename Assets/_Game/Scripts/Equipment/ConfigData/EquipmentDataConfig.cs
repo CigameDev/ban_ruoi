@@ -28,6 +28,7 @@ namespace SpaceShip.Equipment
 		public CharacterEquipmentItem characterEquipmentItem;
 		public ItemRarityTier rarityTier;
 		public StatModifier statModifier;
+		public ValueModified valueModified;
 		public EffectItem effectItems;
 	}
 

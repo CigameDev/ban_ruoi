@@ -98,7 +98,7 @@ public class DamageCollider : MonoBehaviour, IBulletTarget, IArea
 
 
         _bulletDealDamage?.HitTargetBefore(this);
-        
+
 
         var damageResult = DamageCalculator.DamageCalculation(otherOwner, charStats);
         // Debug.Log($"damage deal is {damageResult.damageAmount} {c.gameObject.name} {((MonoBehaviour)_bulletDealDamage)?.GetInstanceID()} To {gameObject.name}");
@@ -127,6 +127,7 @@ public class DamageCollider : MonoBehaviour, IBulletTarget, IArea
 
         if (_bulletDealDamage == null || _bulletDealDamage.IsDmgOnImpact(this)) //allow custom deal damage
         {
+            damageResult = _bulletDealDamage?.VerifyDamage(damageResult);
             healthManager.TakeDamage(damageResult.damageAmount, collisionPosition, otherOwner.alignmentProvider,
                 damageResult);
         }

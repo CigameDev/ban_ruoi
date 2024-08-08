@@ -62,7 +62,6 @@ namespace SpaceShip.UI
             if (cost != null && cost.Count > 0)
             {
                 var newDataExtend = (IExtendData)SerializationUtility.CreateCopy(_data.dataExtend);
-                ;
                 newDataExtend.Level = 1;
                 DataSource = cost.Select(x => new RewardData()
                 {
