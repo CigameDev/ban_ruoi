@@ -1,4 +1,6 @@
-﻿using SpaceShip.Core;
+﻿using AudioManager;
+using MoreMountains.Tools;
+using SpaceShip.Core;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -7,7 +9,7 @@ using ZUnityIAP;
 
 namespace SpaceShip.UI
 {
-    public class RewardClaimer : MonoBehaviour
+    public class RewardClaimer : MonoBehaviour, MMEventListener<IDProductValue>
     {
         public IRequirement requirement;
         public IReward reward;
@@ -23,11 +25,12 @@ namespace SpaceShip.UI
 
         protected void OnEnable()
         {
-            
+            MMEventManager.TriggerEvent(new IDProductValue());
         }
         protected virtual void Start()
         {
             btnRequire.onClick.AddListener(OnClickButtonRequire);
+
         }
 
         protected void OnClickButtonRequire()
@@ -113,7 +116,7 @@ namespace SpaceShip.UI
                     {
                         chapterPackGroup.RemoveCurrentPackItem();
                         string packId = packItem.GetPackId();
-                        GameDatabase.Instance.playerDataVariable.Value.ChapterPackDataSave.IDsPurchased.Add(packId);
+                        GameDatabase.Instance.playerDataVariable.Value.ChapterPackDataSave.AddId(packId);
                         GameDatabase.Instance.playerDataVariable.Raise();
                     }
                 }
@@ -154,9 +157,6 @@ namespace SpaceShip.UI
                 saveType = RewardClaimTiming.Immediate
             };
             GameDatabase.Instance.popupInfoRewardsGameEvent.Raise(popupInfo);
-
-            
-
         }
         public void VisualAfterPurchase(bool value)
         {
@@ -182,6 +182,10 @@ namespace SpaceShip.UI
         protected virtual void VisualByRequirement()
         {
             IRequirement rq = GetActiveRequirement(this.requirement);
+            if(rq != null)
+            {
+                Debug.Log("Requirement " + rq + "    " + rq.ToString());
+            }
             Sprite spriteItem = null;
             if(rq != null)
             {
@@ -231,12 +235,45 @@ namespace SpaceShip.UI
 
         protected void OnDisable()
         {
+            MMEventManager.RemoveListener<IDProductValue>(this);
+
 
         }
         protected void OnDestroy()
         {
             requirement?.UnRegisterMeetRequireChanged(ShowVisualRequirement);
             btnRequire.onClick.RemoveListener(OnClickButtonRequire);
+        }
+
+        public void OnMMEvent(IDProductValue eventType)
+        {
+            string productID = eventType.productID;
+            //if (requirement is IapRequirement iapRequirement && iapRequirement.idIap == productID)
+            //{
+            //    if (packItem != null)
+            //    {
+            //        if (packItem is PackItem_ChapterPack packItem_ChapterPack)
+            //        {
+            //            ChapterPackGroup chapterPackGroup = this.gameObject.GetComponentInParent<ChapterPackGroup>();
+            //            if (chapterPackGroup != null)
+            //            {
+            //                chapterPackGroup.RemoveCurrentPackItem();
+            //                string packId = packItem.GetPackId();
+            //                GameDatabase.Instance.playerDataVariable.Value.ChapterPackDataSave.AddId(packId);
+            //                GameDatabase.Instance.playerDataVariable.Raise();
+            //            }
+            //        }
+            //        else if (packItem.packType == PackType.GemStore)
+            //        {
+            //            packItem.ShowBonusGemPack(false);
+            //            if (!GameDatabase.Instance.playerDataVariable.Value.GemShopDataSave.CheckPurchasedById(packItem.GetPackId()))
+            //            {
+            //                GameDatabase.Instance.playerDataVariable.Value.GemShopDataSave.AddId(packItem.GetPackId());
+            //                GameDatabase.Instance.playerDataVariable.Raise();
+            //            }
+            //        }
+            //    }
+            //}
         }
     }
 

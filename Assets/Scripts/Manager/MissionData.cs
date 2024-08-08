@@ -62,6 +62,7 @@ public class MissionData : ScriptableObject
         {
             canClaim = false;
         }
+        if(MissionManager.Instance != null) MissionManager.Instance.CountRewards();
     }
 
     public void Reset()

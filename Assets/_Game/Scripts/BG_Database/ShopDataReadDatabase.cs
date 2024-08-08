@@ -5,7 +5,10 @@ using SpaceShip.Equipment;
 using SpaceShip.UI;
 using System.Collections.Generic;
 using System.Linq;
+using UnityEditor;
 using UnityEngine;
+using ZUnityIAP;
+using static BansheeGz.BGDatabase.BGJsonRepoModel;
 
 namespace SpaceShip.BG_Database
 {
@@ -18,8 +21,10 @@ namespace SpaceShip.BG_Database
         private const string FreeRequirement = "Free";
         private const string AdsRequirement = "Ads";
         private const string IAPRequirement = "IAP";
-        private List<IRequirement> requirements = new List<IRequirement>();
+        private const string NonConsumable = "NonConsumable";
+        private const string Consumable = "Consumable";
         public Dictionary<string, BaseItem> baseItemConfig;
+        private List<IRequirement> requirements = new List<IRequirement>();
 
         public ShopDataVariable shopDataVariable;
         public ListIAPItemVariable iapConfig;
@@ -29,9 +34,45 @@ namespace SpaceShip.BG_Database
         [Button]
         public void LoadData()
         {
-            requirements.Clear();
-            iapReadDatabase.LoadData();//Load IAP truoc khi load Shop
+            #region IAP LOAD
+            iapConfig.Value.items.Clear();
+            iapConfig.nonConsumable.Clear();
+            iapConfig.consumable.Clear();
+            var iapItems = new List<IAPItem>();
+            var dbShop = Bgdb_SHOP.FindEntities(entity => !string.IsNullOrEmpty(entity.Bgdb_name));
+            foreach (var slot in dbShop)
+            {
+                if (string.IsNullOrEmpty(slot.Bgdb_productId)) continue;
 
+                IAPItem iapItem = new IAPItem();
+                iapItem.IdProduct = slot.Bgdb_productId;
+                iapItem.rewards = slot.Bgdb_Rewards;
+                iapItem.price = slot.Bgdb_Price;
+                iapItem.discount = slot.Bgdb_Discount;
+                iapItem.packID = slot.Bgdb_IDPack;
+                iapItem.isFirstTimeDouble = slot.Bgdb_FirstTimeDouble;
+                iapItem.typeIAP = slot.Bgdb_IapType;
+
+                if (iapItem.typeIAP == NonConsumable)
+                {
+                    iapConfig.nonConsumable.Add(iapItem.IdProduct);
+                }
+                else if (iapItem.typeIAP == Consumable)
+                {
+                    iapConfig.consumable.Add(iapItem.IdProduct);
+                }
+                iapItems.Add(iapItem);
+
+            }
+
+            iapConfig.Value.items = iapItems.ToList();
+            EditorUtility.SetDirty(iapConfig);
+            AssetDatabase.SaveAssetIfDirty(iapConfig);
+            #endregion
+
+            ////iapReadDatabase.LoadData();//Load IAP truoc khi load Shop
+            #region REWARDS_REQUIREMENT_LOAD
+            requirements.Clear();
             var entities = Bgdb_SHOP.FindEntities(entity => !string.IsNullOrEmpty(entity.Bgdb_name));
             foreach (var item in entities)
             {
@@ -46,9 +87,9 @@ namespace SpaceShip.BG_Database
                         shopGroupData.packs.Add(pack);
                     }
                     pack.packName = item.Bgdb_PackName;
-                    //string idIAP = item.Bgdb_productId;
 
                     string requirementDataString = item.Bgdb_Requirements;
+                    string productId = item.Bgdb_productId;
                     if (!string.IsNullOrEmpty(requirementDataString))
                     {
                         if (pack.requirement != null)
@@ -56,7 +97,7 @@ namespace SpaceShip.BG_Database
                             string[] requirementPairs = requirementDataString.Split('|');
                             if (requirementPairs.Length == 1)
                             {
-                                UpdateSingleRequirement(requirementPairs[0], pack.requirement);
+                                UpdateSingleRequirement(requirementPairs[0],productId, pack.requirement);
                             }
                             else if (pack.requirement is RequirementOptions requirementOptions)
                             {
@@ -76,56 +117,10 @@ namespace SpaceShip.BG_Database
                     {
                         pack.rewards = PareReward(rewardDataString);
                     }
-                    else if(pack.requirement is IapRequirement iapRequirement )
-                    {
-                        // Nếu không có phần thưởng và là IAP
-                        string[] requirementPairs = requirementDataString.Split('|');
-
-                        if (requirementPairs.Length > 0)
-                        {
-                            string[] requirementData = requirementPairs[0].Split(';');
-
-                            if (requirementData.Length > 1)
-                            {
-                                var iapItem = iapConfig.Value.items.FirstOrDefault(x => x.key == requirementData[1]);
-
-                                if (iapItem != null)
-                                {
-                                    pack.rewards = PareReward(iapItem.rewards);
-                                }
-                                else
-                                {
-                                    Debug.LogError("IAP item not found for key: " + requirementData[1]);
-                                }
-                            }
-                            else
-                            {
-                                Debug.LogError("Requirement data does not contain a valid key.");
-                            }
-                        }
-                        else
-                        {
-                            Debug.LogError("Requirement pairs are empty.");
-                        }
-                    }    
                 }
             }
+            #endregion
         }
-#endif
-
-#if UNITY_EDITOR
-        [Button]
-        public void ResetShop()
-        {
-            if(requirements!= null && requirements.Count >0)
-            {
-                Debug.Log("Reset Requirement ");
-                foreach(var r in requirements)
-                {
-                    r.Reset();
-                }
-            }    
-        }    
 #endif
 
         private IReward PareReward(string rewardDataString)
@@ -153,7 +148,10 @@ namespace SpaceShip.BG_Database
             {
                 if (baseItem is ItemPackage itemPackage)
                 {
-                    return new PackageReward { item = itemPackage, amount = int.Parse(rewardData[1]) };
+                    PackageReward packageReward = new PackageReward { item = itemPackage, amount = int.Parse(rewardData[1]) };
+                    packageReward.extractByAmount = true;
+                    return packageReward;
+                    //return new PackageReward { item = itemPackage, amount = int.Parse(rewardData[1]) };
                 }
                 else
                 {
@@ -163,7 +161,7 @@ namespace SpaceShip.BG_Database
             return null;
         }
 
-        private void UpdateSingleRequirement(string requirementData, IRequirement requirement)
+        private void UpdateSingleRequirement(string requirementData, string productId,IRequirement requirement)
         {
             if (requirement == null) return;
 
@@ -196,12 +194,7 @@ namespace SpaceShip.BG_Database
                 case IAPRequirement:
                     if (requirement is IapRequirement iapRequirement)
                     {
-                        var iapItem = iapConfig.Value.items.FirstOrDefault(x => x.key == rqData[1]);
-                        if(iapItem != null)
-                        {
-                            iapRequirement.idIap = iapItem.IdProduct;
-                        }    
-                        //iapRequirement.idIap = idIAP;
+                        iapRequirement.idIap = productId;
                     }
                     break;
                 default:
@@ -228,7 +221,7 @@ namespace SpaceShip.BG_Database
             for(int i =0;i < requirementOptions.requirements.Count;i++)
             {
                 if (i >= requirementPairs.Length) break;
-                UpdateSingleRequirement(requirementPairs[i], requirementOptions.requirements[i]);
+                UpdateSingleRequirement(requirementPairs[i],"", requirementOptions.requirements[i]);
             }
         }
     }
