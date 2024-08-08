@@ -30,11 +30,9 @@ public class EazyTabNGUI : MonoBehaviour
     [SerializeField]
     protected UnityEventInt eventOnUnPress;
 
-    [SerializeField]
-    private TMP_Text tabName;
+    [SerializeField] private List<Component> attachedObjects;
     
-    [SerializeField]
-    private GameObject lockObject;
+    [SerializeField] private List<Component> detachedObjects;
 
 
     [HideInInspector]
@@ -169,15 +167,31 @@ public class EazyTabNGUI : MonoBehaviour
 
     private void OnEnable()
     {
-        if (tabName)
+        SetObjectsByButtonState();
+    }
+
+    private void SetObjectsByButtonState()
+    {
+        if (attachedObjects is {Count: > 0})
         {
-            tabName.gameObject.SetActive(ButtonTab.interactable);
+            foreach (var attachedObj in attachedObjects)
+            {
+                attachedObj.gameObject.SetActive(ButtonTab.interactable);
+            }
         }
 
-        if (lockObject)
+        if (detachedObjects is { Count: > 0 })
         {
-            lockObject.gameObject.SetActive(!ButtonTab.interactable);
+            foreach (var detachedObj in detachedObjects)
+            {
+                detachedObj.gameObject.SetActive(!ButtonTab.interactable);
+            }
         }
+    }
+
+    public void PushNotify()
+    {
+        NotiPanel.instance.SpawnNotiI2(GameConst.LOCK_FEATURE);
     }
 
     public void UnregisterClick()
