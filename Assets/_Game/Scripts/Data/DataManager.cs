@@ -164,7 +164,6 @@ namespace SpaceShip.Data
                     return false;
                 }
             }
-            if (GameDatabase.Instance.playerDataVariable.Value.IapPackDataSave.IDsPurchased.Contains(GameConst.STARER_PACK)) return false;
             return true;
         }
 

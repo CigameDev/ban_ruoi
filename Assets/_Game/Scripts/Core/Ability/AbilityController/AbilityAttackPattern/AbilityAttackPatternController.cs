@@ -36,6 +36,10 @@ namespace SpaceShip.Core
 			UpdateLevel(_currentLevel);
 			return _currentLevel;
 		}
+
+		public virtual void SetActive(bool active)
+		{
+		}
 	}
 	
 }
