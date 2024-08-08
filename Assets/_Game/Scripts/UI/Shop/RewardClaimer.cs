@@ -182,6 +182,10 @@ namespace SpaceShip.UI
         protected virtual void VisualByRequirement()
         {
             IRequirement rq = GetActiveRequirement(this.requirement);
+            if(rq != null)
+            {
+                Debug.Log("Requirement " + rq + "    " + rq.ToString());
+            }
             Sprite spriteItem = null;
             if(rq != null)
             {
@@ -264,10 +268,9 @@ namespace SpaceShip.UI
                         packItem.ShowBonusGemPack(false);
                         if (!GameDatabase.Instance.playerDataVariable.Value.GemShopDataSave.CheckPurchasedById(packItem.GetPackId()))
                         {
-                           
+                            GameDatabase.Instance.playerDataVariable.Value.GemShopDataSave.AddId(packItem.GetPackId());
+                            GameDatabase.Instance.playerDataVariable.Raise();
                         }
-                        GameDatabase.Instance.playerDataVariable.Value.GemShopDataSave.AddId(packItem.GetPackId());
-                        GameDatabase.Instance.playerDataVariable.Raise();
                     }
                 }
             }

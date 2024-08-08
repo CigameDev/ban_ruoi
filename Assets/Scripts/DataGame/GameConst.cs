@@ -48,7 +48,7 @@ public class GameConst
     public const string REACHED_LEVEL = "HomeUI/ReachedLevel";
     public const string SHOP = "Shop/";
     public const string TIME_REMAIN = "UI/Remaining";
-    public const string STARER_PACK = "StarterPack";
+    public const string STARER_PACK = "STARTER_PACK";
     public const string ID_PACK_GOLD_1 = "GOLD_1";
     public const string ID_PACK_GOLD_2 = "GOLD_2";
     public const string ID_PACK_GOLD_3 = "GOLD_3";

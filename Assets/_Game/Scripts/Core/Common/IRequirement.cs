@@ -751,7 +751,6 @@ namespace SpaceShip.Core
                         currentTime = 0;
                     }
                 }
-
                 return currentTime;
             }
             private set { currentTime = value; }
@@ -773,10 +772,12 @@ namespace SpaceShip.Core
 
         public void OnBeforeClaimProduct()
         {
+
             CurrentTime++;
             if (CurrentTime == 1)
             {
                 availableControl?.OnBeforeClaimProduct();
+
             }
 
             GameDatabase.Instance.SaveData(idSave + "_number", CurrentTime);

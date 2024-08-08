@@ -139,7 +139,7 @@ namespace SpaceShip.UI
 
         private void SetUpReward_Requirement()
         {
-            IAPItem iAPItem = iaps.Value.items.FirstOrDefault(x => x.key == GameConst.STARER_PACK);
+            IAPItem iAPItem = iaps.Value.items.FirstOrDefault(x => x.packID == GameConst.STARER_PACK);
             reward = new ListReward();
             if(iAPItem != null)
             {

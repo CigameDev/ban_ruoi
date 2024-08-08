@@ -21,7 +21,7 @@ namespace SpaceShip.BG_Database
         private const string Consumable = "Consumable";
 
 #if UNITY_EDITOR
-        [Button]
+        //[Button]
         public void LoadData()
         {
             listIAPItemVariable.Value.items.Clear();

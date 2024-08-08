@@ -725,13 +725,24 @@ namespace ZUnityIAP
         {
             List<IReward> iRewards = new();
             IAPItem iapItem = listIAPItemVariable.Value.items.FirstOrDefault(x => x.IdProduct == idProduct);
+            int multi = 1;
+            bool isDoubleFirstTime = iapItem.isFirstTimeDouble;
+
+            if(isDoubleFirstTime)
+            {
+                string packID = iapItem.packID;
+                if(GameDatabase.Instance.playerDataVariable.Value.GemShopDataSave.CheckPurchasedById(packID))
+                {
+                    multi = 2;//lan dau mua 
+                }
+            }    
             string rewardString = iapItem.rewards;
             string[] rewardPair = rewardString.Split('|');
             foreach (string pair in rewardPair)
             {
                 string[] rewardDetail = pair.Split(';');
                 BaseItem item = itemNameConfig.GetItemFromName(rewardDetail[0]);
-                int quantity = int.Parse(rewardDetail[1]);
+                int quantity = int.Parse(rewardDetail[1]) *multi;
 
                 if (item is ItemPackage itemPackage)
                 {
@@ -847,6 +858,8 @@ namespace ZUnityIAP
         public float discount;
         public float priceReal;
         public string typeIAP;
+        public string packID;
+        public bool isFirstTimeDouble;
     }
     [Serializable]
     public class ListIAPItem
