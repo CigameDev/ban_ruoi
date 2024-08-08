@@ -275,6 +275,50 @@ namespace SpaceShip.Core
         [BoxGroup("Import Database")] public List<DatabaseImportOption> databaseImportOption;
 
         [BoxGroup("Import Database")]
+        public List<DatabaseImportFeature> findFeatureImports;
+
+        [BoxGroup("Import Database")]
+        [Button]
+        private void FindFeatureImport(string filter)
+        {
+            findFeatureImports = new List<DatabaseImportFeature>();
+            foreach (var o in databaseImportOption)
+            {
+                foreach (var f in o.features)
+                {
+                    if (f.feature.IndexOf(filter, StringComparison.CurrentCultureIgnoreCase) >= 0 || f.description.IndexOf(filter, StringComparison.CurrentCultureIgnoreCase) >= 0)
+                    {
+                        findFeatureImports.Add(f);
+                    }
+                }
+            }
+        }
+        [BoxGroup("Import Database")]
+        [Button]
+        private void TickAll()
+        {
+            foreach (var o in databaseImportOption)
+            {
+                foreach (var f in o.features)
+                {
+                    f.isImport = true;
+                }
+            }
+        }
+        
+        [BoxGroup("Import Database")]
+        [Button]
+        private void UnTickAll()
+        {
+            foreach (var o in databaseImportOption)
+            {
+                foreach (var f in o.features)
+                {
+                    f.isImport = false;
+                }
+            }
+        }
+        [BoxGroup("Import Database")]
         [Button]
         private void ScanDatabaseImport()
         {
@@ -300,7 +344,7 @@ namespace SpaceShip.Core
                     {
                         feature = f,
                         description = (allFeatureDes?.Count ?? 0) >  count ? allFeatureDes[count] : "",
-                        isImport = prev?.isImport ?? true
+                        isImport = prev?.isImport ?? false
                     });
                     count++;
                 }

@@ -1,0 +1,197 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18459377b6b9e3f4980a3bf4f2dcab04, type: 3}
+  m_Name: abi_32_Rocket
+  m_EditorClassIdentifier: 
+  ID: abi_32
+  Names:
+  - state: Default
+    value: 
+  Descriptions:
+  - state: Default
+    value: 
+  Icons:
+  - state: Default
+    value: {fileID: 0}
+  Models:
+  - state: Default
+    value: {fileID: 0}
+  Colors:
+  - state: Default
+    value: {r: 0, g: 0, b: 0, a: 0}
+  category: {fileID: 11400000, guid: 5122c4a82c43c914ba0c95389300e830, type: 2}
+  databaseID: 
+  rank: 0
+  weightInventory: 0
+  useItemControllers: []
+  idAbility: 32
+  abilityShooterController:
+    rid: 8016340408722260382
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 8016340408722260382
+      type: {class: AbilityShooterController, ns: SpaceShip.SO_Data, asm: Assembly-CSharp}
+      data:
+        idAbility: 0
+        defaultUpgrades:
+        - rid: 8016340408722260383
+        - rid: 8016340408722260384
+        - rid: 8016340408722260385
+        - rid: 8016340408722260386
+        - rid: 8016340408722260387
+        prefabAbility: {fileID: 5358329765337439054, guid: 33c9edb485897414786b1ff02e283583, type: 3}
+        abilityUpgradeConfigs:
+        - abilityUpgradeOptions:
+          - {fileID: 11400000, guid: 49cec4cc03273834498549d0221c91ab, type: 2}
+        - abilityUpgradeOptions:
+          - {fileID: 11400000, guid: c5afa63c5efbafb439ac28dd710e0c21, type: 2}
+          - {fileID: 11400000, guid: 8dbaa5c93ba448143a9a565e68eb893f, type: 2}
+          - {fileID: 11400000, guid: 2ae2936453e522341a84be84ff892909, type: 2}
+        - abilityUpgradeOptions:
+          - {fileID: 11400000, guid: a1628a0440b4b6640b726e92d91941a3, type: 2}
+        - abilityUpgradeOptions:
+          - {fileID: 11400000, guid: c5afa63c5efbafb439ac28dd710e0c21, type: 2}
+          - {fileID: 11400000, guid: 8dbaa5c93ba448143a9a565e68eb893f, type: 2}
+          - {fileID: 11400000, guid: 2ae2936453e522341a84be84ff892909, type: 2}
+        - abilityUpgradeOptions:
+          - {fileID: 11400000, guid: 59c2e63040a3f604c8637f2693b6c540, type: 2}
+    - rid: 8016340408722260383
+      type: {class: AbilityUpgradeBulletBehavior, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        id: 
+        priority: 1001
+        conditionUpgrade:
+          rid: 8016340408722260388
+        bulletBehavior:
+          rid: 8016340408722260389
+        dbReload: 0
+        filterShotCtrlAbility:
+          rid: -2
+    - rid: 8016340408722260384
+      type: {class: AbilityUpgradeBulletBehavior, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        id: 
+        priority: 1001
+        conditionUpgrade:
+          rid: 8016340408722260390
+        bulletBehavior:
+          rid: 8016340408722260391
+        dbReload: 0
+        filterShotCtrlAbility:
+          rid: -2
+    - rid: 8016340408722260385
+      type: {class: AbilityUpgradeAbilityDamage, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        id: 
+        priority: 0
+        conditionUpgrade:
+          rid: -2
+        valueModified:
+          priority: 0
+          value: 3
+          modifiedType: 1
+    - rid: 8016340408722260386
+      type: {class: AbilityUpgradeShotCtrlParam, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        id: 
+        priority: 400
+        conditionUpgrade:
+          rid: -2
+        valueModified:
+          priority: 400
+          value: 2
+          modifiedType: 2
+        targetParam: 0
+        applyShotCtrlDelayAllShot: 0
+        lstIndexShotApply: 
+    - rid: 8016340408722260387
+      type: {class: AbilityUpgradeShooterBulletNumber, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        id: 
+        priority: 300
+        conditionUpgrade:
+          rid: -2
+        valueModified:
+          priority: 300
+          value: 2
+          modifiedType: 2
+    - rid: 8016340408722260388
+      type: {class: MultiConditionAbilityUpgrade, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        evalOperator: 0
+        conditionAbilityUpgrades:
+        - rid: 8016340408722260392
+        - rid: 8016340408722260393
+    - rid: 8016340408722260389
+      type: {class: BulletBehaviorSpawnGameObjectEvent, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        autoDestroy: 1
+        prefabSpawn: {fileID: 1790484075533382400, guid: dfbddf84092deb64da25db1fe37f5f76, type: 3}
+        spawnMode: 1
+        eventSubscribeName: attack
+        timeLimit: -1
+        offset: {x: 0, y: 0, z: 0}
+        delay: 0
+        useBulletRotation: 0
+        bulletBehaviorApply:
+          rid: -2
+        autoPool: 1
+        poolSize: 5
+        autoDestroyAfterSpawn: 1
+        destroyDelay: 0.5
+    - rid: 8016340408722260390
+      type: {class: MultiConditionAbilityUpgrade, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        evalOperator: 0
+        conditionAbilityUpgrades:
+        - rid: 8016340408722260394
+        - rid: 8016340408722260395
+    - rid: 8016340408722260391
+      type: {class: BulletBehaviorSpawnGameObjectEvent, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        autoDestroy: 1
+        prefabSpawn: {fileID: 6274917177220783089, guid: cd2ea6f55a1559f4694f07efbe18939c, type: 3}
+        spawnMode: 1
+        eventSubscribeName: attack
+        timeLimit: -1
+        offset: {x: 0, y: 0, z: 0}
+        delay: 0
+        useBulletRotation: 0
+        bulletBehaviorApply:
+          rid: -2
+        autoPool: 1
+        poolSize: 5
+        autoDestroyAfterSpawn: 1
+        destroyDelay: 0.5
+    - rid: 8016340408722260392
+      type: {class: RequiredAlreadyUpgradedSO, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        abilityUpgrade: {fileID: 11400000, guid: 59c2e63040a3f604c8637f2693b6c540, type: 2}
+        needExists: 0
+    - rid: 8016340408722260393
+      type: {class: RequiredAlreadyUpgradedSO, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        abilityUpgrade: {fileID: 11400000, guid: 2ae2936453e522341a84be84ff892909, type: 2}
+        needExists: 0
+    - rid: 8016340408722260394
+      type: {class: RequiredAlreadyUpgradedSO, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        abilityUpgrade: {fileID: 11400000, guid: 59c2e63040a3f604c8637f2693b6c540, type: 2}
+        needExists: 1
+    - rid: 8016340408722260395
+      type: {class: RequiredAlreadyUpgradedSO, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        abilityUpgrade: {fileID: 11400000, guid: 2ae2936453e522341a84be84ff892909, type: 2}
+        needExists: 0

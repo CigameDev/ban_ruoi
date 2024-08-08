@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 667ce201733776747b1c4c51189b2f04, type: 3}
+  m_Name: HunterLaserFinal
+  m_EditorClassIdentifier: 
+  id: 6
+  imageSprite: {fileID: 21300000, guid: b28d8f2fe334a334798c0e6ff4f61d49, type: 3}
+  upgradeControllers:
+  - rid: 4936855738460406632
+  abilityName: Spread Controller
+  nameCodeI2: BombardEvoFinal
+  description: "\u0110i\u1EC7n t\u1EEB tr\u01B0\u1EDDng t\u1ED1i th\u01B0\u1EE3ng"
+  abilitiParams: []
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 4936855738460406632
+      type: {class: AbilityAttackPatternLevelUp, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        id: 
+        priority: 0
+        conditionUpgrade:
+          rid: -2
+        levelAmount: 1

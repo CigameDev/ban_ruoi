@@ -10,7 +10,7 @@ using UnityEngine.Serialization;
 using Vector2 = UnityEngine.Vector2;
 using Vector3 = UnityEngine.Vector3;
 
-public class LaserBeamBaseCollider : MonoBehaviour, IBulletDamageCtrl
+public class LaserBeamBaseCollider : MonoBehaviour,IBulletDamageCtrl
 {
     [Tooltip("Laser Hit Layer")] public LayerMask blockBy;
 
@@ -87,8 +87,12 @@ public class LaserBeamBaseCollider : MonoBehaviour, IBulletDamageCtrl
     {
         if (IsCanBeBlock)
         {
-            GetComponent<UbhBullet>().damageCtrl = this;
+            GetComponent<UbhBullet>().damageCtrl = new WrapperMonoBulletDamageCtrl()
+            {
+                monoBulletDamageCtrl = this
+            };
         }
+
         _currentWarmUp = 0f;
         if (lengthLaserCtrl)
         {
@@ -155,18 +159,18 @@ public class LaserBeamBaseCollider : MonoBehaviour, IBulletDamageCtrl
             float distance = maxLaserSize * NormalizeWarmUp;
 
             // RaycastHit2D[] hits = Physics2D.RaycastAll(rayBeginPos.position, direction, distance, enemyHitLayer);
-            
+
             RaycastHit2D[] hits = Physics2D.BoxCastAll(RayBeginPos,
-                new Vector2((laserWidthSize) * transform.lossyScale.x,1f),0f,
+                new Vector2((laserWidthSize) * transform.lossyScale.x, 1f), 0f,
                 Direction, distance, blockBy);
 
 
-            if (draw && hits.Length==0)
+            if (draw && hits.Length == 0)
             {
                 Debug.Log($"Laser Failed catch target {GetInstanceID()}");
-                Vector2 size = new Vector2((laserWidthSize ) * transform.lossyScale.x,distance);
+                Vector2 size = new Vector2((laserWidthSize) * transform.lossyScale.x, distance);
                 Vector2 RayBeginPos2D = RayBeginPos; // Cast to Vector2
-                RaycastHit2D[] hitsf = Physics2D.BoxCastAll(RayBeginPos2D, size, 0f, Direction, distance/2f, blockBy);
+                RaycastHit2D[] hitsf = Physics2D.BoxCastAll(RayBeginPos2D, size, 0f, Direction, distance / 2f, blockBy);
 
 // Calculating corners of the box
                 Vector2 topLeft = RayBeginPos2D + Vector2.left * size.x / 2 + Vector2.up * size.y / 2;
@@ -179,7 +183,7 @@ public class LaserBeamBaseCollider : MonoBehaviour, IBulletDamageCtrl
                 Debug.DrawLine(bottomLeft, bottomRight);
 
 // Draw the direction of the cast
-                Vector2 endPos = RayBeginPos2D + Direction.normalized * distance/2f;
+                Vector2 endPos = RayBeginPos2D + Direction.normalized * distance / 2f;
                 Debug.DrawLine(RayBeginPos2D, endPos, Color.green);
 
 // Draw BoxCast lines for hits
@@ -200,7 +204,7 @@ public class LaserBeamBaseCollider : MonoBehaviour, IBulletDamageCtrl
                 // Iterate over the rest of the hits to find the closest one
                 foreach (var hit in hits)
                 {
-                    if(!hit.collider.TryGetComponent(out checkTarget)) continue;
+                    if (!hit.collider.TryGetComponent(out checkTarget)) continue;
                     float hitDistance = (hit.point - (Vector2)RayBeginPos).magnitude;
                     if (hitDistance < closestDistance)
                     {
@@ -216,7 +220,9 @@ public class LaserBeamBaseCollider : MonoBehaviour, IBulletDamageCtrl
                     // var vToTarget = ((MonoBehaviour)closestTarget).transform.position - transform.position;
                     var vToTarget = closestHit.point - (Vector2)transform.position;
                     // Debug.DrawLine(transform.position,closestHit.point,Color.red,5f);
-                    _blockNormalize = (Vector3.Dot(vToTarget, Direction)+0.1f) / maxLaserSize; //add 0.1f for avoid collider not contact
+                    _blockNormalize =
+                        (Vector3.Dot(vToTarget, Direction) + 0.1f) /
+                        maxLaserSize; //add 0.1f for avoid collider not contact
                 }
                 else
                 {
@@ -232,20 +238,21 @@ public class LaserBeamBaseCollider : MonoBehaviour, IBulletDamageCtrl
     }
 
     public Collider2D colliderDamage;
+
     private void CheckForBlock(bool draw = false)
     {
         if (blockBy.value != -1) //default value
         {
-                
             IBulletTarget closestTarget = null;
 
             Vector3 closestHit = Vector3.zero;
             float closestDistance = Mathf.Pow(maxLaserSize, 2f);
-            
-            
+
+
             ContactFilter2D contactFilter = new ContactFilter2D();
             contactFilter.SetLayerMask(blockBy);
             List<Collider2D> results = new List<Collider2D>();
+            contactFilter.useTriggers = true;
             int numResults = colliderDamage.OverlapCollider(contactFilter, results);
             foreach (var result in results)
             {
@@ -267,15 +274,16 @@ public class LaserBeamBaseCollider : MonoBehaviour, IBulletDamageCtrl
                     }
                 }
             }
-            
-            
+
+
             _target = closestTarget;
             if (closestTarget != null)
             {
                 // var vToTarget = ((MonoBehaviour)closestTarget).transform.position - transform.position;
                 var vToTarget = closestHit - transform.position;
-                Debug.DrawLine(transform.position,closestHit,Color.green);
-                _blockNormalize = (Vector3.Dot(vToTarget, Direction)+0.1f) / maxLaserSize; //add 0.1f for avoid collider not contact
+                Debug.DrawLine(transform.position, closestHit, Color.green);
+                _blockNormalize =
+                    (Vector3.Dot(vToTarget, Direction) + 0.1f) / maxLaserSize; //add 0.1f for avoid collider not contact
             }
             else
             {
@@ -293,10 +301,10 @@ public class LaserBeamBaseCollider : MonoBehaviour, IBulletDamageCtrl
     {
         if (blockBy.value != -1) //default value
         {
-            float distance = maxLaserSize ;
+            float distance = maxLaserSize;
 
             // RaycastHit2D[] hits = Physics2D.RaycastAll(rayBeginPos.position, direction, distance, enemyHitLayer);
-            
+
             // RaycastHit2D[] hits = Physics2D.CircleCastAll(RayBeginPos,
             //     (laserWidthSize / 2f) * transform.lossyScale.x,
             //     Direction, distance, blockBy);
@@ -307,7 +315,7 @@ public class LaserBeamBaseCollider : MonoBehaviour, IBulletDamageCtrl
             //         UnityEngine.Object.Instantiate(laserMeltEmitter, RayBeginPos, Quaternion.identity);
             //     meltParticle.transform.parent = base.transform;
             // }
-            
+
             Vector2 boxCenter = (Vector2)RayBeginPos + Direction * distance / 2f;
             Vector2 boxSize = new Vector2(laserWidthSize, distance);
             float angle = 0; // You can adjust box rotation here
@@ -331,25 +339,22 @@ public class LaserBeamBaseCollider : MonoBehaviour, IBulletDamageCtrl
             if (hits.Length > 0)
             {
                 IBulletTarget targetCheck = null;
-                
+
                 IBulletTarget closestTarget = null;
 
                 Vector3 closestHit = Vector3.zero;
                 float closestDistance = Mathf.Pow(maxLaserSize, 2f);
-                
-                
-                
+
+
                 foreach (var h in hits)
                 {
                     targetCheck = h.gameObject.GetComponent<IBulletTarget>();
-                    if(targetCheck==null) continue;
-                    
-                    
+                    if (targetCheck == null) continue;
                 }
+
                 // Assume the first result is the closest hit initially
                 var hitBulletTargets = hits.Select(x => x.gameObject.GetComponent<IBulletTarget>())
                     .Where(x => x != null);
-
 
 
                 foreach (var h in hitBulletTargets)
@@ -373,8 +378,10 @@ public class LaserBeamBaseCollider : MonoBehaviour, IBulletDamageCtrl
                 {
                     // var vToTarget = ((MonoBehaviour)closestTarget).transform.position - transform.position;
                     var vToTarget = closestHit - transform.position;
-                    Debug.DrawLine(transform.position,closestHit,Color.green);
-                    _blockNormalize = (Vector3.Dot(vToTarget, Direction)+0.1f) / maxLaserSize; //add 0.1f for avoid collider not contact
+                    Debug.DrawLine(transform.position, closestHit, Color.green);
+                    _blockNormalize =
+                        (Vector3.Dot(vToTarget, Direction) + 0.1f) /
+                        maxLaserSize; //add 0.1f for avoid collider not contact
                 }
                 else
                 {
@@ -388,6 +395,7 @@ public class LaserBeamBaseCollider : MonoBehaviour, IBulletDamageCtrl
             }
         }
     }
+
     private Vector2 RotateVector(Vector2 vec, float angle)
     {
         var rad = angle * Mathf.Deg2Rad;
@@ -395,6 +403,7 @@ public class LaserBeamBaseCollider : MonoBehaviour, IBulletDamageCtrl
         var cos = Mathf.Cos(rad);
         return new Vector2(cos * vec.x - sin * vec.y, sin * vec.x + cos * vec.y);
     }
+
     private float GetNormalizeBlock(RaycastHit2D hit)
     {
         var vToTarget = hit.point - (Vector2)transform.position;
@@ -491,5 +500,31 @@ public class LaserBeamBaseCollider : MonoBehaviour, IBulletDamageCtrl
 
     public void OnDeActive()
     {
+    }
+}
+
+[System.Serializable]
+public class WrapperMonoBulletDamageCtrl : IBulletDamageCtrl
+{
+    public MonoBehaviour monoBulletDamageCtrl;
+
+    public bool IsDmgOnImpact(IBulletTarget target)
+    {
+        return (monoBulletDamageCtrl as IBulletDamageCtrl)?.IsDmgOnImpact(target) ?? false;
+    }
+
+    public bool IsCanHit(IBulletTarget damageCollider)
+    {
+        return (monoBulletDamageCtrl as IBulletDamageCtrl)?.IsCanHit(damageCollider) ?? false;
+    }
+
+    public void OnActive(UbhBullet ubhBullet)
+    {
+        (monoBulletDamageCtrl as IBulletDamageCtrl)?.OnActive(ubhBullet);
+    }
+
+    public void OnDeActive()
+    {
+        (monoBulletDamageCtrl as IBulletDamageCtrl)?.OnDeActive();
     }
 }

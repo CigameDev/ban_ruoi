@@ -14,6 +14,7 @@ namespace SpaceShip.SO_Data
             : "Undefined";
 
         public int idAbility;
+        public bool isAttackPattern;
         [SerializeReference] public AbilityShooterController abilityShooterController;
 	}
 	

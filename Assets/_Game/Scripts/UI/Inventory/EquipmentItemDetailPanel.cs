@@ -80,6 +80,7 @@ namespace SpaceShip.UI
                 empty = slot.Empty,
             });
 
+            
             // btnEquipment.interactable = slot.dataExtend.Level > 0;
             // var textEquip = btnEquipment.GetComponentInChildren<TMP_Text>(true);
             // var textEquipTranslate = "Equip";
@@ -409,7 +410,7 @@ namespace SpaceShip.UI
             if (enableState)
             {
                 var mod = planeDataVariable.CalculateEquipmentStat(MainSlot.GetItem() as CharacterEquipmentItem,
-                    MainSlot.dataExtend as ItemInstance);
+                    MainSlot.dataExtend as ItemInstance,false);
                 finalValue = mod?.Value ?? 0f;
                 tempValue = finalValue;
                 statText.text = StringUtils.convertMoneyAndAddText((long)finalValue);
@@ -419,7 +420,7 @@ namespace SpaceShip.UI
             else
             {
                 tempValue = planeDataVariable.CalculateEquipmentStat(MainSlot.GetItem() as CharacterEquipmentItem,
-                    MainSlot.dataExtend as ItemInstance)?.Value ?? 0f;
+                    MainSlot.dataExtend as ItemInstance,false)?.Value ?? 0f;
             }
         }
 

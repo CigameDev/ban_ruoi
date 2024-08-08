@@ -664,7 +664,7 @@ namespace SpaceShip.UI
         {
             var statInfo = new StatItemData();
             var mod = planeDataVariable.CalculateEquipmentStat(slotInventory.GetItem() as CharacterEquipmentItem,
-                slotInventory.dataExtend as ItemInstance);
+                slotInventory.dataExtend as ItemInstance,false);
             var finalValue = mod?.Value ?? 0f;
             statInfo.texts.Add(statsInfoConfigVariable.GetInfo(mod).statName);
             statInfo.texts.Add(StringUtils.convertMoneyAndAddText((long)finalValue));

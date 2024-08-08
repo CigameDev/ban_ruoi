@@ -18,6 +18,20 @@ namespace SpaceShip.Data
         public float currentHealth;
         public bool showHealth = false;
         public AbilityShooterItem startShooter;
+        public List<AbilityShooterItem> _abilityShooterItems = new List<AbilityShooterItem>();
+
+        public List<AbilityShooterItem> AbilityShooterItems
+        {
+            get
+            {
+                if (_abilityShooterItems == null)
+                {
+                    _abilityShooterItems = new List<AbilityShooterItem>();
+                }
+
+                return _abilityShooterItems;
+            }
+        }
 
         public void SetStartGame()
         {
@@ -29,7 +43,7 @@ namespace SpaceShip.Data
         public StatSO statSo;
         public List<StatModifier> statModifiers = new List<StatModifier>();
 
-        
+
         public double GetFinalValueStat(StatType statType)
         {
             var originStats = statSo.listStats.FirstOrDefault(x => x.statType == statType);
