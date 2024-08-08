@@ -26,12 +26,12 @@ namespace SpaceShip.Data
         public bool allowRevive;
 
         public IdleRewardDataSave idleRewards;
-        public ChapterPackDataSave chapterPackDataSave;
+        public IapPackDataSave iapPackDataSave;
         public StarterPackDataSave starterPackDataSave;
         public GemShopDataSave gemShopDataSave;
         public DataResetShop dataResetShop;
         public SaveInfoEnergy saveInfoEnergy;
-        public DataSaveRestorePurchases dataSaveRestorePurchases;
+        public DataSaveIdleReward dataSaveIdleReward;
 
         public Inventory Inventory
         {
@@ -130,19 +130,19 @@ namespace SpaceShip.Data
             }
         }
 
-        public ChapterPackDataSave ChapterPackDataSave
+        public IapPackDataSave IapPackDataSave
         {
             get
             {
-                if (chapterPackDataSave == null)
+                if (iapPackDataSave == null)
                 {
-                    chapterPackDataSave = new ChapterPackDataSave();
+                    iapPackDataSave = new IapPackDataSave();
                 }
-                return chapterPackDataSave;
+                return iapPackDataSave;
             }
             set
             {
-                chapterPackDataSave = value;
+                iapPackDataSave = value;
             }
         }
 
@@ -173,17 +173,17 @@ namespace SpaceShip.Data
             set { saveInfoEnergy = value; }
         }    
 
-        public DataSaveRestorePurchases DataSaveRestorePurchases
+        public DataSaveIdleReward DataSaveIdleReward
         {
             get
             {
-                if (dataSaveRestorePurchases == null)
+                if(dataSaveIdleReward == null)
                 {
-                    dataSaveRestorePurchases = new DataSaveRestorePurchases();
+                    dataSaveIdleReward = new DataSaveIdleReward();
                 }
-                return dataSaveRestorePurchases;
+                return dataSaveIdleReward;
             }
-            set { dataSaveRestorePurchases = value; }
+            set { dataSaveIdleReward = value; }
         }    
 
 

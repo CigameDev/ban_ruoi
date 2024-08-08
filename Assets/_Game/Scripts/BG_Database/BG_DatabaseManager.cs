@@ -1998,6 +1998,26 @@ public partial class Bgdb_SHOP : BGEntity
 		get => _Bgdb_IDPack[Index];
 		set => _Bgdb_IDPack[Index] = value;
 	}
+	public System.Single Bgdb_Price
+	{
+		get => _Bgdb_Price[Index];
+		set => _Bgdb_Price[Index] = value;
+	}
+	public System.Single Bgdb_Discount
+	{
+		get => _Bgdb_Discount[Index];
+		set => _Bgdb_Discount[Index] = value;
+	}
+	public System.Boolean Bgdb_FirstTimeDouble
+	{
+		get => _Bgdb_FirstTimeDouble[Index];
+		set => _Bgdb_FirstTimeDouble[Index] = value;
+	}
+	public System.String Bgdb_IapType
+	{
+		get => _Bgdb_IapType[Index];
+		set => _Bgdb_IapType[Index] = value;
+	}
 	private static BansheeGz.BGDatabase.BGFieldEntityName _ufle12jhs77_Bgdb_name;
 	public static BansheeGz.BGDatabase.BGFieldEntityName _Bgdb_name => _ufle12jhs77_Bgdb_name ?? (_ufle12jhs77_Bgdb_name = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldEntityName>(MetaDefault, new BGId(5156045270657086132UL, 5193893941298440368UL), () => _ufle12jhs77_Bgdb_name = null));
 	private static BansheeGz.BGDatabase.BGFieldString _ufle12jhs77_Bgdb_IdShopGroupData;
@@ -2012,6 +2032,14 @@ public partial class Bgdb_SHOP : BGEntity
 	public static BansheeGz.BGDatabase.BGFieldString _Bgdb_Requirements => _ufle12jhs77_Bgdb_Requirements ?? (_ufle12jhs77_Bgdb_Requirements = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldString>(MetaDefault, new BGId(5640351851472300679UL, 11667335430061703833UL), () => _ufle12jhs77_Bgdb_Requirements = null));
 	private static BansheeGz.BGDatabase.BGFieldString _ufle12jhs77_Bgdb_IDPack;
 	public static BansheeGz.BGDatabase.BGFieldString _Bgdb_IDPack => _ufle12jhs77_Bgdb_IDPack ?? (_ufle12jhs77_Bgdb_IDPack = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldString>(MetaDefault, new BGId(4765683151696090695UL, 16066019414383208895UL), () => _ufle12jhs77_Bgdb_IDPack = null));
+	private static BansheeGz.BGDatabase.BGFieldFloat _ufle12jhs77_Bgdb_Price;
+	public static BansheeGz.BGDatabase.BGFieldFloat _Bgdb_Price => _ufle12jhs77_Bgdb_Price ?? (_ufle12jhs77_Bgdb_Price = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldFloat>(MetaDefault, new BGId(4857023238086447432UL, 18206136142171037601UL), () => _ufle12jhs77_Bgdb_Price = null));
+	private static BansheeGz.BGDatabase.BGFieldFloat _ufle12jhs77_Bgdb_Discount;
+	public static BansheeGz.BGDatabase.BGFieldFloat _Bgdb_Discount => _ufle12jhs77_Bgdb_Discount ?? (_ufle12jhs77_Bgdb_Discount = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldFloat>(MetaDefault, new BGId(5637642578301063082UL, 8699905453601478068UL), () => _ufle12jhs77_Bgdb_Discount = null));
+	private static BansheeGz.BGDatabase.BGFieldBool _ufle12jhs77_Bgdb_FirstTimeDouble;
+	public static BansheeGz.BGDatabase.BGFieldBool _Bgdb_FirstTimeDouble => _ufle12jhs77_Bgdb_FirstTimeDouble ?? (_ufle12jhs77_Bgdb_FirstTimeDouble = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldBool>(MetaDefault, new BGId(5032361416486991566UL, 17119784030478883765UL), () => _ufle12jhs77_Bgdb_FirstTimeDouble = null));
+	private static BansheeGz.BGDatabase.BGFieldString _ufle12jhs77_Bgdb_IapType;
+	public static BansheeGz.BGDatabase.BGFieldString _Bgdb_IapType => _ufle12jhs77_Bgdb_IapType ?? (_ufle12jhs77_Bgdb_IapType = BGCodeGenUtils.GetField<BansheeGz.BGDatabase.BGFieldString>(MetaDefault, new BGId(5082557666619217136UL, 16339565014219236524UL), () => _ufle12jhs77_Bgdb_IapType = null));
 	private static readonly Bgdb_AbilityUpgrade.Factory _factory0_PFS = new Bgdb_AbilityUpgrade.Factory();
 	private static readonly Bgdb_DB_WaveExp.Factory _factory1_PFS = new Bgdb_DB_WaveExp.Factory();
 	private static readonly Bgdb_LuckyWheelReward.Factory _factory2_PFS = new Bgdb_LuckyWheelReward.Factory();

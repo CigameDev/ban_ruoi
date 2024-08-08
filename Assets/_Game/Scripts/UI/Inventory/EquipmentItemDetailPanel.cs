@@ -31,6 +31,7 @@ namespace SpaceShip.UI
     {
         public Button btnEquipment;
         public Button[] btnUpgrade;
+        public Button btnReset;
         public DisplayBoosterBox boxDisplayBooster;
         public ItemDisplayBoosterUI mainStat;
         public PriceItemUI[] priceInfoUI;
@@ -51,6 +52,7 @@ namespace SpaceShip.UI
         public EquipmentUIShow equipmentUIShow;
         public CharacterEquipmentUpgradeCostConfigVariable upgradeCostConfigVariable;
         public EquipmentUpgradeConfigVariable upgradeByRarityInfo;
+        public EazyGroupTabNGUI gradeTabController;
 
 
         private void Awake()
@@ -60,6 +62,9 @@ namespace SpaceShip.UI
         public override void SetData(SlotInventory slot)
         {
             base.SetData(slot);
+
+            SetDownGradeGroupButtonState();
+            
             var categorySlot = (slot.GetItem() as CharacterEquipmentItem).characterEquipmentSlot.ID.ToString();
 
             slotEmpty = EquipmentSlot.equipmentSlot.Find(x =>
@@ -80,6 +85,7 @@ namespace SpaceShip.UI
                 empty = slot.Empty,
             });
 
+            
             // btnEquipment.interactable = slot.dataExtend.Level > 0;
             // var textEquip = btnEquipment.GetComponentInChildren<TMP_Text>(true);
             // var textEquipTranslate = "Equip";
@@ -178,6 +184,9 @@ namespace SpaceShip.UI
                 btn.interactable = isCanUpgrade && currentLevel < limitLevel;
             }
 
+            var canEqmDownGrade = CanEquipmentDownGrade();
+            btnReset.interactable = currentLevel > 1 || canEqmDownGrade;
+
             stateMachine?.ForceEnterState("normal");
             if (currentLevel >= limitLevel)
             {
@@ -219,6 +228,31 @@ namespace SpaceShip.UI
                 , itemInfo.ItemRarity);
             return dataStats.maxLevel;
         }
+        
+        public bool CanEquipmentDownGrade()
+        {
+            return MainSlot.dataExtend is ItemInstance itemInfo 
+                   && itemInfo.ItemRarity.CanGradeDown();
+        }
+
+        private void SetDownGradeGroupButtonState()
+        {
+            if (!gradeTabController)
+            {
+                return;
+            }
+            //Default level down tab state is always true
+            var states = new bool[2];
+            states[0] = true;
+            states[1] = CanEquipmentDownGrade();
+            if (!states[1])
+            {
+                gradeTabController.ResetToDefaultTab();
+            }
+            gradeTabController.SetButtonTabStatus(states);
+        }
+        
+
 
         private bool IsMaxLevel()
         {
@@ -409,7 +443,7 @@ namespace SpaceShip.UI
             if (enableState)
             {
                 var mod = planeDataVariable.CalculateEquipmentStat(MainSlot.GetItem() as CharacterEquipmentItem,
-                    MainSlot.dataExtend as ItemInstance);
+                    MainSlot.dataExtend as ItemInstance,false);
                 finalValue = mod?.Value ?? 0f;
                 tempValue = finalValue;
                 statText.text = StringUtils.convertMoneyAndAddText((long)finalValue);
@@ -419,7 +453,7 @@ namespace SpaceShip.UI
             else
             {
                 tempValue = planeDataVariable.CalculateEquipmentStat(MainSlot.GetItem() as CharacterEquipmentItem,
-                    MainSlot.dataExtend as ItemInstance)?.Value ?? 0f;
+                    MainSlot.dataExtend as ItemInstance,false)?.Value ?? 0f;
             }
         }
 

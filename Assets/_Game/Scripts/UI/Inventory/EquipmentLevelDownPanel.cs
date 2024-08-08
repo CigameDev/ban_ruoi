@@ -1,5 +1,3 @@
-using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using EazyEngine.UI;
@@ -7,10 +5,10 @@ using MEC;
 using ScriptableObjectArchitecture;
 using SpaceShip.Core;
 using SpaceShip.Equipment;
-using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
 using SerializationUtility = Sirenix.Serialization.SerializationUtility;
+using LogicUtils = LoogLib.Utils.LogicUtils;
 
 namespace SpaceShip.UI
 {
@@ -29,7 +27,10 @@ namespace SpaceShip.UI
             {
                 if (_btnAction == null)
                 {
-                    _btnAction = btnActionAddress.Value.GetComponentInChildren<Button>(true);
+                    if (!LogicUtils.IsSOVariableEmpty(btnActionAddress))
+                    {
+                        _btnAction = btnActionAddress.Value.GetComponentInChildren<Button>(true);
+                    }
                 }
 
                 return _btnAction;
@@ -50,10 +51,10 @@ namespace SpaceShip.UI
             }
         }
 
-        public void SetData()
+        private void SetData()
         {
-            BtnAction.onClick.RemoveAllListeners();
-            BtnAction.onClick.AddListener(OnCommandAction);
+            BtnAction?.onClick.RemoveAllListeners();
+            BtnAction?.onClick.AddListener(OnCommandAction);
             inventorySlotUI.SetData(slotSelect.Value);
             _data = slotSelect.Value;
             var cost = upgradeCostConfigVariable.GetListPriceFromAndToLevel(_data.GetItem() as CharacterEquipmentItem,
@@ -62,7 +63,6 @@ namespace SpaceShip.UI
             if (cost != null && cost.Count > 0)
             {
                 var newDataExtend = (IExtendData)SerializationUtility.CreateCopy(_data.dataExtend);
-                ;
                 newDataExtend.Level = 1;
                 DataSource = cost.Select(x => new RewardData()
                 {

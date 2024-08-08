@@ -178,6 +178,8 @@ public class HomeView : MonoBehaviour
 
         LoadDataChapterReward();
         CheckForRateRequest();
+
+        IAPManager.instance.ClaimAllRewardRestore();
         CheckShowStarterPack();
     }
 
@@ -217,7 +219,7 @@ public class HomeView : MonoBehaviour
 
     private void CheckShowStarterPack()
     {
-        bool isShow = playerDataVariable.Value.StarterPackDataSave.IsShowStarerPack();
+        bool isShow = playerDataVariable.Value.StarterPackDataSave.IsShowStarerPack() && !playerDataVariable.Value.IapPackDataSave.IDsPurchased.Contains(GameConst.STARER_PACK);
         if(isShow)
         {
             starterPackBtn.gameObject.SetActive(true);

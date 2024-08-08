@@ -775,6 +775,7 @@ namespace SpaceShip.UI
     {
         public override bool IsMeetCondition()
         {
+            Debug.Log($"Check ConditionAfterLose {DataPlayer.alldata.IsLastResultLose}");
             return DataPlayer.alldata.IsLastResultLose;
         }
 

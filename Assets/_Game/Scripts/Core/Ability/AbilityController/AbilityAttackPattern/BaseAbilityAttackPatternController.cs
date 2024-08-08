@@ -12,9 +12,13 @@ namespace SpaceShip.Core
 
 		protected override IEnumerator IERefresh()
 		{
-			atkParternController.Refresh();
-			_shotControllers = GetComponentsInChildren<UbhShotCtrl>().ToList();
-			return base.IERefresh();
+			if (atkParternController != null)
+			{
+				atkParternController.Refresh();
+				_shotControllers = GetComponentsInChildren<UbhShotCtrl>().ToList();
+			}
+			yield return base.IERefresh();
+			atkParternController.SetActive(Active);
 		}
 
 	}
