@@ -25,6 +25,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
     public float dmgMultiply = 1f;
     public float power;
     private bool _isExists;
+
     public float Power
     {
         get { return power; }
@@ -82,8 +83,10 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
 
     public StateMachine stateMachine;
 
-    [ValidateInput("CheckColliderDots", "Damage Over Time Should config collider to show more precise impact", InfoMessageType.Warning)]
-    [BoxGroup("Damage")] public bool isDamageOverTime = false;
+    [ValidateInput("CheckColliderDots", "Damage Over Time Should config collider to show more precise impact",
+        InfoMessageType.Warning)]
+    [BoxGroup("Damage")]
+    public bool isDamageOverTime = false;
 
     [BoxGroup("Damage")] [Header("Delay Between apply Dot Damage")]
     public float dotDamageDelay = 0.5f;
@@ -112,8 +115,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
     [BoxGroup("Damage")]
     public bool damageOnExit;
 
-    [BoxGroup("Damage")]
-    [Header("Disable Damage Impact, Still Apply Effect")]
+    [BoxGroup("Damage")] [Header("Disable Damage Impact, Still Apply Effect")]
     public bool nonDamageImpact;
 
     [FormerlySerializedAs("collider2DDot")] [Header("Collider Require for some damage calculate")] [BoxGroup("Damage")]
@@ -136,15 +138,15 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
     {
         if (dmgOnExit && colliderDamage == null) return false;
         return true;
-    } 
-    
+    }
+
     //validate input collider damage when config damage over time
     private bool CheckColliderDots(bool isDots)
     {
         if (isDots && colliderDamage == null) return false;
         return true;
     }
-    
+
 
     private bool _isDealDamage = true;
     private float _cooldownDamage = 0.1f;
@@ -184,6 +186,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
     private List<UbhShotCtrl> _shotCtrls = new();
     private CharacterStatComponent _originOwner;
     private bool _isInit;
+
     private void Awake()
     {
         Init();
@@ -192,7 +195,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
 
     private void Init()
     {
-        if(_isInit) return;
+        if (_isInit) return;
         _isExists = true;
         _originOwner = owner;
         _isBulletPart = transform.parent != null && transform.parent.GetComponentInParent<UbhBullet>() != null;
@@ -572,6 +575,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
             _agentSource = null;
         }
     }
+
     public void HitTargetBefore(IBulletTarget bulletTarget)
     {
         if (bulletTarget == null) return;
@@ -621,16 +625,20 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
                 damageResult = (b as IBulletCustomDamageEnemy)?.ModifyDamage(damageResult) ?? damageResult;
             }
         }
+
         return damageResult;
     }
 
-    private void ForgetMemoryRemoveTarget(IBulletTarget target)
+    private bool ForgetMemoryRemoveTarget(IBulletTarget target)
     {
         var rs = _memoryRemoveTargets.RemoveAll(x => x == null || x == target);
         if (rs > 0)
         {
             OnMemoryBulletChanged?.Invoke();
+            return true;
         }
+
+        return false;
     }
 
     public void HitTarget(IBulletTarget bulletTarget)
@@ -655,6 +663,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
         //deal damage once when impact
         if (isDamageOverTime)
         {
+            Debug.Log($"Detect target {((MonoBehaviour)bulletTarget).GetInstanceID()} add");
             //try start coroutine dot
             StartDotDamage(bulletTarget);
         }
@@ -697,6 +706,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
             {
                 Recycle();
             }
+
             OnLifeHealthBelowZero?.Invoke();
             return true; //true end life
         }
@@ -754,7 +764,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
                 (colliderDamage))
             {
                 _offCheckDmgExit = true;
-                damageCollider.ManualTriggerEnter(colliderDamage,false);
+                damageCollider.ManualTriggerEnter(colliderDamage, false);
             }
         }
 
@@ -771,20 +781,39 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
                 _memoryRemoveTargets.Add(target);
             }
         }
+
         OnMemoryBulletChanged?.Invoke();
     }
 
     public void OnTriggerStay2D(Collider2D other)
     {
+        bool forget = false;
         foreach (var target in other.GetComponentsInChildren<IBulletTarget>())
         {
-            ForgetMemoryRemoveTarget(target);
+            forget = ForgetMemoryRemoveTarget(target);
         }
+
+        /*if (!forget)
+        {
+            if (other.TryGetComponent<IBulletTarget>(out var bulletTarget))
+            {
+                if (IsCanHit(bulletTarget))
+                {
+
+                    if (isDamageOverTime && !dictMemoryBulletTargets.Keys.Contains(bulletTarget))
+                    {
+                        Debug.Log($"Detect target {((MonoBehaviour)bulletTarget).GetInstanceID()} lost");
+                        HitTarget(bulletTarget);
+                    }
+                }
+            }
+        }*/
     }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
     }
+
     private void DealDamageTarget(IBulletTarget bulletTarget, bool isOverTime = false)
     {
         RaiseCustomEvent("hit");
@@ -802,6 +831,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
                         damageResult = (b as IBulletCustomDamageEnemy)?.ModifyDamage(damageResult) ?? damageResult;
                     }
                 }
+
                 var healthManager = charStats.GetComponent<HealthManager>();
                 if (healthManager != null)
                 {
@@ -874,8 +904,17 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
     private void RemoveTargetDotDamage(IBulletTarget bulletTarget)
     {
         bulletTarget.UnRegisterOnEndLife(OnTargetEndLife);
+
         _memoryBulletTargets.RemoveAll(x => x == bulletTarget);
         dictMemoryBulletTargets.Remove(bulletTarget);
+        if (bulletBehaviors != null)
+        {
+            foreach (var b in bulletBehaviors)
+            {
+                (b as IBulletCustomDamageEnemy)?.OnForgetTarget(bulletTarget);
+            }
+        }
+
         OnMemoryBulletChanged?.Invoke();
     }
 
@@ -918,6 +957,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
                     }
                     else
                     {
+                        Debug.Log($"Detect target {((MonoBehaviour)k).GetInstanceID()} deal");
                         DealDamageTarget(k, true);
                         dictMemoryBulletTargets[k] = dotDamageDelay;
                     }
@@ -1049,7 +1089,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
 
     public void Recycle(bool force)
     {
-        if(!_isExists) return;
+        if (!_isExists) return;
         if (!allowRecycle && !force) return;
 //         if (!_isEnable || !gameObject.activeInHierarchy)
 //         {
@@ -1069,7 +1109,6 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
 
         UbhObjectPool.ReleaseGameObjectProxy(mainRecycle);
     }
-
 
     #endregion
 
