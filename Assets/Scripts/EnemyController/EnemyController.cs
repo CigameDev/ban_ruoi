@@ -550,21 +550,23 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 		 if (isBoss)
         {
 			genEnemy.DestroyAllMinions();
+			Debug.Log($"enemydie {gameObject.name}");
             UIManager.Instance.ShowHPEnemy(false);
             if (!Manager.Instance.isEndGame) {
 				UIManager.Instance.SetLuckyWheelOpening(true);
 				UIManager.Instance.OpenLuckyWheel();
 			}
+			if (bossController != null)
+			{
+				bossController.Die();
+				bossController.ShowSparkEliteVfx(false);
+				bossController.DisableAimingLine();
+				Invoke(nameof(VfxBossDie), destroyAnim.Duration - 0.3f);
+
+			}
 		}
 
-		if(bossController != null)
-        {
-			bossController.Die();
-			bossController.ShowSparkEliteVfx(false);
-			bossController.DisableAimingLine();
-			Invoke(nameof(VfxBossDie),destroyAnim.Duration-0.3f);
-
-        }
+		
 		characterStats.RemoveAllBuff();
         genEnemy?.UpdateListEnemies(this);
 

@@ -166,7 +166,7 @@ public class BindDataModifiedDamage : BindDataController<BindDataModifiedDamage>
         if (options.optionValues.ContainsKey(dataFieldName))
         {
             var value = float.Parse(options.optionValues[dataFieldName]);
-            StatModifier statModifier = new StatModifier(value, StatModType.Fixed, StatType.damage, this);
+            StatModifier statModifier = new StatModifier(value, StatModType.PercentMult, StatType.damage, this);
             statModifier.priority = 99;
             characterStatComponent.AddBuff(statModifier);
         }

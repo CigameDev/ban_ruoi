@@ -145,8 +145,8 @@ public class LaserReflect : MonoBehaviour
                 
                 if (hitTarget.collider.tag.Equals("Player"))
                 {
-                    if (hitDuration >= 0.15)
-                    {
+                    /*if (hitDuration >= 0.15)
+                    {*/
                         hitDuration = 0;
                         var damageResult = DamageCalculator.DamageCalculation(owner, 
                             hitTarget.collider.gameObject.GetComponent<IDamager>()?.GetOwner());
@@ -157,7 +157,7 @@ public class LaserReflect : MonoBehaviour
                         }
                         hitParticle.gameObject.SetActive(true);
                         listHit.Add(PlaneController.Instance.gameObject.GetInstanceID());
-                    }
+                    //}
                 }
                 else if (hitTarget.collider.tag.Equals("Enemy"))
                 {
