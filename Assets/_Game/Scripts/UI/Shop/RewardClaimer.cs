@@ -116,7 +116,7 @@ namespace SpaceShip.UI
                     {
                         chapterPackGroup.RemoveCurrentPackItem();
                         string packId = packItem.GetPackId();
-                        GameDatabase.Instance.playerDataVariable.Value.ChapterPackDataSave.IDsPurchased.Add(packId);
+                        GameDatabase.Instance.playerDataVariable.Value.ChapterPackDataSave.AddId(packId);
                         GameDatabase.Instance.playerDataVariable.Raise();
                     }
                 }
@@ -248,32 +248,32 @@ namespace SpaceShip.UI
         public void OnMMEvent(IDProductValue eventType)
         {
             string productID = eventType.productID;
-            if (requirement is IapRequirement iapRequirement && iapRequirement.idIap == productID)
-            {
-                if (packItem != null)
-                {
-                    if (packItem is PackItem_ChapterPack packItem_ChapterPack)
-                    {
-                        ChapterPackGroup chapterPackGroup = this.gameObject.GetComponentInParent<ChapterPackGroup>();
-                        if (chapterPackGroup != null)
-                        {
-                            chapterPackGroup.RemoveCurrentPackItem();
-                            string packId = packItem.GetPackId();
-                            GameDatabase.Instance.playerDataVariable.Value.ChapterPackDataSave.IDsPurchased.Add(packId);
-                            GameDatabase.Instance.playerDataVariable.Raise();
-                        }
-                    }
-                    else if (packItem.packType == PackType.GemStore)
-                    {
-                        packItem.ShowBonusGemPack(false);
-                        if (!GameDatabase.Instance.playerDataVariable.Value.GemShopDataSave.CheckPurchasedById(packItem.GetPackId()))
-                        {
-                            GameDatabase.Instance.playerDataVariable.Value.GemShopDataSave.AddId(packItem.GetPackId());
-                            GameDatabase.Instance.playerDataVariable.Raise();
-                        }
-                    }
-                }
-            }
+            //if (requirement is IapRequirement iapRequirement && iapRequirement.idIap == productID)
+            //{
+            //    if (packItem != null)
+            //    {
+            //        if (packItem is PackItem_ChapterPack packItem_ChapterPack)
+            //        {
+            //            ChapterPackGroup chapterPackGroup = this.gameObject.GetComponentInParent<ChapterPackGroup>();
+            //            if (chapterPackGroup != null)
+            //            {
+            //                chapterPackGroup.RemoveCurrentPackItem();
+            //                string packId = packItem.GetPackId();
+            //                GameDatabase.Instance.playerDataVariable.Value.ChapterPackDataSave.AddId(packId);
+            //                GameDatabase.Instance.playerDataVariable.Raise();
+            //            }
+            //        }
+            //        else if (packItem.packType == PackType.GemStore)
+            //        {
+            //            packItem.ShowBonusGemPack(false);
+            //            if (!GameDatabase.Instance.playerDataVariable.Value.GemShopDataSave.CheckPurchasedById(packItem.GetPackId()))
+            //            {
+            //                GameDatabase.Instance.playerDataVariable.Value.GemShopDataSave.AddId(packItem.GetPackId());
+            //                GameDatabase.Instance.playerDataVariable.Raise();
+            //            }
+            //        }
+            //    }
+            //}
         }
     }
 

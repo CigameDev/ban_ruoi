@@ -731,7 +731,7 @@ namespace ZUnityIAP
             if(isDoubleFirstTime)
             {
                 string packID = iapItem.packID;
-                if(GameDatabase.Instance.playerDataVariable.Value.GemShopDataSave.CheckPurchasedById(packID))
+                if(!GameDatabase.Instance.playerDataVariable.Value.GemShopDataSave.CheckPurchasedById(packID))
                 {
                     multi = 2;//lan dau mua 
                 }
@@ -824,6 +824,17 @@ namespace ZUnityIAP
                 {
                     IDProducts.Add(product.definition.id);
                     m_StoreController.ConfirmPendingPurchase(product);
+                    IAPItem iapItem = listIAPItemVariable.Value.items.FirstOrDefault(x => x.IdProduct == product.definition.id);
+                    bool isDoubleFirstTime = iapItem.isFirstTimeDouble;
+                    if(isDoubleFirstTime)
+                    {
+                        GameDatabase.Instance.playerDataVariable.Value.GemShopDataSave.AddId(iapItem.packID);
+                    }
+                    else
+                    {
+                        GameDatabase.Instance.playerDataVariable.Value.ChapterPackDataSave.AddId(iapItem.packID);
+                    }
+                    GameDatabase.Instance.playerDataVariable.Raise();
                     MMEventManager.TriggerEvent(new IDProductValue()
                     {
                         productID = product.definition.id

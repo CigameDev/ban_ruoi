@@ -116,6 +116,11 @@ namespace SpaceShip.Data
     public class ChapterPackDataSave
     {
         public List<string> IDsPurchased = new();
+        public void AddId(string packId)
+        {
+            if (IDsPurchased.Contains(packId)) return;
+            IDsPurchased.Add(packId);
+        }
 
     }
 
