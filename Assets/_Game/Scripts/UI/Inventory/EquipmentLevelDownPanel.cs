@@ -8,6 +8,7 @@ using SpaceShip.Equipment;
 using UnityEngine;
 using UnityEngine.UI;
 using SerializationUtility = Sirenix.Serialization.SerializationUtility;
+using LogicUtils = LoogLib.Utils.LogicUtils;
 
 namespace SpaceShip.UI
 {
@@ -26,7 +27,10 @@ namespace SpaceShip.UI
             {
                 if (_btnAction == null)
                 {
-                    _btnAction = btnActionAddress.Value.GetComponentInChildren<Button>(true);
+                    if (!LogicUtils.IsSOVariableEmpty(btnActionAddress))
+                    {
+                        _btnAction = btnActionAddress.Value.GetComponentInChildren<Button>(true);
+                    }
                 }
 
                 return _btnAction;
@@ -49,8 +53,8 @@ namespace SpaceShip.UI
 
         private void SetData()
         {
-            BtnAction.onClick.RemoveAllListeners();
-            BtnAction.onClick.AddListener(OnCommandAction);
+            BtnAction?.onClick.RemoveAllListeners();
+            BtnAction?.onClick.AddListener(OnCommandAction);
             inventorySlotUI.SetData(slotSelect.Value);
             _data = slotSelect.Value;
             var cost = upgradeCostConfigVariable.GetListPriceFromAndToLevel(_data.GetItem() as CharacterEquipmentItem,
