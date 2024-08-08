@@ -116,7 +116,7 @@ namespace SpaceShip.UI
                     {
                         chapterPackGroup.RemoveCurrentPackItem();
                         string packId = packItem.GetPackId();
-                        GameDatabase.Instance.playerDataVariable.Value.ChapterPackDataSave.AddId(packId);
+                        GameDatabase.Instance.playerDataVariable.Value.IapPackDataSave.AddId(packId);
                         GameDatabase.Instance.playerDataVariable.Raise();
                     }
                 }

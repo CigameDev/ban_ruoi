@@ -817,12 +817,14 @@ namespace ZUnityIAP
             if (m_StoreController == null) return;
 
             List<string> IDProducts = new();
+            List<IReward> rewards = new();
 
             foreach (var product in waitProducts)
             {
                 if(!product.definition.type.Equals(ProductType.NonConsumable))
                 {
                     IDProducts.Add(product.definition.id);
+                    rewards.AddRange(RewardExtractFromId(product.definition.id));
                     m_StoreController.ConfirmPendingPurchase(product);
                     IAPItem iapItem = listIAPItemVariable.Value.items.FirstOrDefault(x => x.IdProduct == product.definition.id);
                     bool isDoubleFirstTime = iapItem.isFirstTimeDouble;
@@ -832,7 +834,7 @@ namespace ZUnityIAP
                     }
                     else
                     {
-                        GameDatabase.Instance.playerDataVariable.Value.ChapterPackDataSave.AddId(iapItem.packID);
+                        GameDatabase.Instance.playerDataVariable.Value.IapPackDataSave.AddId(iapItem.packID);
                     }
                     GameDatabase.Instance.playerDataVariable.Raise();
                     MMEventManager.TriggerEvent(new IDProductValue()
@@ -843,12 +845,6 @@ namespace ZUnityIAP
             }
 
             if (IDProducts.Count == 0) return;
-
-            List<IReward> rewards = new();
-            foreach(string idProduct in IDProducts)
-            {
-                rewards.AddRange(RewardExtractFromId(idProduct));
-            }
 
             PopupInfoRewards popupInfo = new PopupInfoRewards
             {

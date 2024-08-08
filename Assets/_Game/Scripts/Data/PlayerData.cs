@@ -26,12 +26,11 @@ namespace SpaceShip.Data
         public bool allowRevive;
 
         public IdleRewardDataSave idleRewards;
-        public ChapterPackDataSave chapterPackDataSave;
+        public IapPackDataSave iapPackDataSave;
         public StarterPackDataSave starterPackDataSave;
         public GemShopDataSave gemShopDataSave;
         public DataResetShop dataResetShop;
         public SaveInfoEnergy saveInfoEnergy;
-        public DataSaveRestorePurchases dataSaveRestorePurchases;
 
         public Inventory Inventory
         {
@@ -130,19 +129,19 @@ namespace SpaceShip.Data
             }
         }
 
-        public ChapterPackDataSave ChapterPackDataSave
+        public IapPackDataSave IapPackDataSave
         {
             get
             {
-                if (chapterPackDataSave == null)
+                if (iapPackDataSave == null)
                 {
-                    chapterPackDataSave = new ChapterPackDataSave();
+                    iapPackDataSave = new IapPackDataSave();
                 }
-                return chapterPackDataSave;
+                return iapPackDataSave;
             }
             set
             {
-                chapterPackDataSave = value;
+                iapPackDataSave = value;
             }
         }
 
@@ -171,19 +170,6 @@ namespace SpaceShip.Data
                 return saveInfoEnergy;
             }
             set { saveInfoEnergy = value; }
-        }    
-
-        public DataSaveRestorePurchases DataSaveRestorePurchases
-        {
-            get
-            {
-                if (dataSaveRestorePurchases == null)
-                {
-                    dataSaveRestorePurchases = new DataSaveRestorePurchases();
-                }
-                return dataSaveRestorePurchases;
-            }
-            set { dataSaveRestorePurchases = value; }
         }    
 
 
