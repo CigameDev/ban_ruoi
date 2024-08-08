@@ -10,7 +10,8 @@ public class DailyMissionPanel : MonoBehaviour
 {
     [SerializeField] private int targetHour = 1;
     [SerializeField] private TMP_Text countdownText;
-
+    [SerializeField] private ScrollRect missionListScrollView;
+    [SerializeField] private Image imgOverlay;
     [Header("Missions")]
     public MissionItemUI itemPrefab;
     public List<MissionItemUI> listMissionItem = new();
@@ -23,8 +24,6 @@ public class DailyMissionPanel : MonoBehaviour
 
     private float timeRemaining;
     private bool timerIsRunning = false;
-
-    private 
     // Start is called before the first frame update
     void Start()
     {
@@ -86,6 +85,8 @@ public class DailyMissionPanel : MonoBehaviour
 
     public void UpdateUI()
     {
+        EnableOverlay(false);
+        missionListScrollView.verticalNormalizedPosition = 1;
         var listMission = MissionManager.Instance.GetListMission();
         for (var i = 0; i < listMission.Count; i++)
         {
@@ -106,5 +107,10 @@ public class DailyMissionPanel : MonoBehaviour
         {
             rewardItem.UpdateUI();
         }
+    }
+
+    public void EnableOverlay(bool enable)
+    {
+        imgOverlay.gameObject.SetActive(enable);
     }
 }

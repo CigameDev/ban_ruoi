@@ -122,7 +122,7 @@ MonoBehaviour:
         m_Calls: []
   DebugActive: 0
   FeedbacksList:
-  - rid: 2945143675910094852
+  - rid: 1039463089943872399
   AllowPlayWhenOwnerNotActive: 0
   KeepPlayModeChanges: 0
   PerformanceMode: 0
@@ -131,12 +131,12 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 2945143675910094852
-      type: {class: MMF_Events, ns: MoreMountains.Feedbacks, asm: MoreMountains.Feedbacks}
+    - rid: 1039463089943872399
+      type: {class: MMF_CheckBulletExists, ns: SpaceShip.Utils, asm: Assembly-CSharp}
       data:
         Active: 1
-        UniqueID: 562105473
-        Label: Unity Events
+        UniqueID: 993119849
+        Label: MMF_CheckBulletExists
         ChannelMode: 0
         Channel: 0
         MMChannelDefinition: {fileID: 0}
@@ -199,7 +199,8 @@ MonoBehaviour:
         RemapRangeFalloff: {x: 0, y: 1}
         Owner: {fileID: 1097425938773343246}
         DebugActive: 0
-        PlayEvents:
+        shooter: {fileID: 7129706752964535493}
+        eventPlay:
           m_PersistentCalls:
             m_Calls:
             - m_Target: {fileID: 3650737033733539168}
@@ -214,15 +215,6 @@ MonoBehaviour:
                 m_StringArgument: 
                 m_BoolArgument: 0
               m_CallState: 2
-        StopEvents:
-          m_PersistentCalls:
-            m_Calls: []
-        InitializationEvents:
-          m_PersistentCalls:
-            m_Calls: []
-        ResetEvents:
-          m_PersistentCalls:
-            m_Calls: []
 --- !u!1 &2392606371005585723
 GameObject:
   m_ObjectHideFlags: 0

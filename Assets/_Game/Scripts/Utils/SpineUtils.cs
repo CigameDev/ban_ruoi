@@ -13,6 +13,7 @@ using Spine.Unity.Examples;
 using UnityEditor;
 #endif
 using UnityEngine;
+using UnityEngine.Events;
 
 namespace SpaceShip.Utils
 {
@@ -342,6 +343,23 @@ namespace SpaceShip.Utils
         protected override void CustomPlayFeedback(Vector3 position, float feedbacksIntensity = 1)
         {
             GenEnemy.Instance?.RemoveFromListEnemies(enemyController);
+        }
+    }
+
+    [FeedbackPath("Archer/MMF_CheckBulletExists")]
+    [System.Serializable]
+    public class MMF_CheckBulletExists : MMF_Feedback
+    {
+        [MMFInspectorGroup("Info", true, 16)]
+        public ShooterBulletExists shooter;
+        public UnityEvent eventPlay;
+
+        protected override void CustomPlayFeedback(Vector3 position, float feedbacksIntensity = 1)
+        {
+            if (!shooter.CheckBulletExists())
+            {
+                eventPlay?.Invoke();
+            }
         }
     }
 }

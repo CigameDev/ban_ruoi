@@ -16,7 +16,7 @@ public class BehaviourTreeUpdateSkillCD : BehaviorTreeUpdateFloatShareVar
         {
             timeCD = skillOptionData.GetFloatValue(optionKey);
         }
-        if (fVariable != null)
+        if (fVariable != null && fVariable.Value >= timeCD)
         {
             fVariable.SetValue(timeCD);
         }

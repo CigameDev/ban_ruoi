@@ -101,6 +101,7 @@ public class RunAnimationAction : Action
             var animNext = listAnimations.Find(a => a.Name.Contains(animNameNext));
             if(animNext != null) animState.AddAnimation(0, animNext, true, 0);
         }
+        isAnimFinish = false;
         StartCoroutine(ActionFinish(timeToStop));
     }
 
