@@ -52,6 +52,7 @@ namespace SpaceShip.UI
         public EquipmentUIShow equipmentUIShow;
         public CharacterEquipmentUpgradeCostConfigVariable upgradeCostConfigVariable;
         public EquipmentUpgradeConfigVariable upgradeByRarityInfo;
+        public EazyGroupTabNGUI gradeTabController;
 
 
         private void Awake()
@@ -61,6 +62,9 @@ namespace SpaceShip.UI
         public override void SetData(SlotInventory slot)
         {
             base.SetData(slot);
+
+            SetDownGradeGroupButtonState();
+            
             var categorySlot = (slot.GetItem() as CharacterEquipmentItem).characterEquipmentSlot.ID.ToString();
 
             slotEmpty = EquipmentSlot.equipmentSlot.Find(x =>
@@ -230,6 +234,24 @@ namespace SpaceShip.UI
             return MainSlot.dataExtend is ItemInstance itemInfo 
                    && itemInfo.ItemRarity.CanGradeDown();
         }
+
+        private void SetDownGradeGroupButtonState()
+        {
+            if (!gradeTabController)
+            {
+                return;
+            }
+            //Default level down tab state is always true
+            var states = new bool[2];
+            states[0] = true;
+            states[1] = CanEquipmentDownGrade();
+            if (!states[1])
+            {
+                gradeTabController.ResetToDefaultTab();
+            }
+            gradeTabController.SetButtonTabStatus(states);
+        }
+        
 
 
         private bool IsMaxLevel()

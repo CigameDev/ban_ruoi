@@ -51,7 +51,7 @@ public class NotiPanel : MonoBehaviour
     public void SpawnNotiI2(string i2kEY)
     {
         string content = I2.Loc.LocalizationManager.GetTranslation(i2kEY);
-        NotiPanel.instance.SpawnNoti(content);
+        SpawnNoti(content);
     }
 
     public void RemoveNoti(NotiItem noti)
