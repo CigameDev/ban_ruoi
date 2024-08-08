@@ -28,7 +28,6 @@ namespace SpaceShip.BG_Database
 
         public ShopDataVariable shopDataVariable;
         public ListIAPItemVariable iapConfig;
-        public IAPReadDatabase iapReadDatabase;
 
 #if UNITY_EDITOR
         [Button]
@@ -70,7 +69,6 @@ namespace SpaceShip.BG_Database
             AssetDatabase.SaveAssetIfDirty(iapConfig);
             #endregion
 
-            ////iapReadDatabase.LoadData();//Load IAP truoc khi load Shop
             #region REWARDS_REQUIREMENT_LOAD
             requirements.Clear();
             var entities = Bgdb_SHOP.FindEntities(entity => !string.IsNullOrEmpty(entity.Bgdb_name));
