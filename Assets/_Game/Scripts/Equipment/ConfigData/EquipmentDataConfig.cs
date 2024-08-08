@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using SpaceShip.Core;
+using SpaceShip.UI;
 using UnityEngine;
 
 namespace SpaceShip.Equipment
