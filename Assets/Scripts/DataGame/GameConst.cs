@@ -45,6 +45,7 @@ public class GameConst
     public const string NOT_ENOUGH_GEM = "UI/NOT_ENOUGH_GEM";
     public const string NOT_ENOUGH_ENERGY = "UI/NOT_ENOUGH_ENERGY";
     public const string PURCHASE_FAIL = "UI/PurchaseFailed";
+    public const string LOCK_FEATURE = "UI/LockFeature";
 
     public const string REACHED_LEVEL = "HomeUI/ReachedLevel";
     public const string SHOP = "Shop/";

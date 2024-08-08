@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
@@ -28,6 +29,11 @@ public class EazyTabNGUI : MonoBehaviour
     protected UnityEventInt eventOnPressed;
     [SerializeField]
     protected UnityEventInt eventOnUnPress;
+
+    [SerializeField] private List<Component> attachedObjects;
+    
+    [SerializeField] private List<Component> detachedObjects;
+
 
     [HideInInspector]
     private EazyGroupTabNGUI parentTab;
@@ -145,6 +151,9 @@ public class EazyTabNGUI : MonoBehaviour
         }
     }
 
+    private bool _buttonState;
+    
+
     protected virtual void doSomeThingOnPressed()
     {
 
@@ -154,6 +163,35 @@ public class EazyTabNGUI : MonoBehaviour
     private void Awake()
     {
         RegisterClickTab();
+    }
+
+    private void OnEnable()
+    {
+        SetObjectsByButtonState();
+    }
+
+    private void SetObjectsByButtonState()
+    {
+        if (attachedObjects is {Count: > 0})
+        {
+            foreach (var attachedObj in attachedObjects)
+            {
+                attachedObj.gameObject.SetActive(ButtonTab.interactable);
+            }
+        }
+
+        if (detachedObjects is { Count: > 0 })
+        {
+            foreach (var detachedObj in detachedObjects)
+            {
+                detachedObj.gameObject.SetActive(!ButtonTab.interactable);
+            }
+        }
+    }
+
+    public void PushNotify()
+    {
+        NotiPanel.instance.SpawnNotiI2(GameConst.LOCK_FEATURE);
     }
 
     public void UnregisterClick()

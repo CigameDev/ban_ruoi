@@ -1,5 +1,4 @@
-﻿using System.Collections;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using DG.Tweening;
 using EazyEngine.UI;
 using Sirenix.OdinInspector;
@@ -195,6 +194,26 @@ public class EazyGroupTabNGUI : MonoBehaviour {
                 GroupTab[i].Pressed = (false);
             }
         }
+    }
+
+    public void SetButtonTabStatus(bool[] states, bool defaultState = true)
+    {
+        for (var i = 0; i < groupTab.Count; i++)
+        {
+            if (i < states.Length)
+            {
+                groupTab[i].ButtonTab.interactable = states[i];
+            }
+            else
+            {
+                groupTab[i].ButtonTab.interactable = defaultState;
+            }
+        }
+    }
+
+    public void ResetToDefaultTab()
+    {
+        CurrentTab = defaultTab;
     }
 
     // Update is called once per frame
