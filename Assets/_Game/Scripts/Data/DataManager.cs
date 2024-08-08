@@ -2,8 +2,6 @@ using ScriptableObjectArchitecture;
 using SpaceShip.Core;
 using System;
 using System.Collections.Generic;
-using System.Threading;
-using Unity.VisualScripting;
 using UnityEngine;
 
 namespace SpaceShip.Data

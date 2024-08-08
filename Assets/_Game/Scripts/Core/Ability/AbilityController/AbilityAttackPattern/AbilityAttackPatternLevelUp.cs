@@ -17,14 +17,20 @@ namespace SpaceShip.Core
 
 		protected override void DoUpgrade()
 		{
-			_abilityAttackPatternController?.IncreaseLevel(levelAmount);
-			_abilityAttackPatternController.Refresh();
+			if(_abilityAttackPatternController) 
+			{
+				_abilityAttackPatternController?.IncreaseLevel(levelAmount);
+				_abilityAttackPatternController.Refresh();
+			}
 		}
 
 		protected override void DoDownGrade()
 		{
-			_abilityAttackPatternController?.DecreaseLevel(levelAmount);
-			_abilityAttackPatternController.Refresh();
+			if (_abilityAttackPatternController)
+			{
+				_abilityAttackPatternController?.DecreaseLevel(levelAmount);
+				_abilityAttackPatternController.Refresh();
+			}
 		}
 
 		public override IAbilityUpgradeController Clone()
