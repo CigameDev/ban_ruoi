@@ -227,7 +227,7 @@ namespace SpaceShip.UI
         public bool CanEquipmentDownGrade()
         {
             return MainSlot.dataExtend is ItemInstance itemInfo 
-                   && itemInfo.ItemRarity.itemRarityTier.CanGradeDown();
+                   && itemInfo.ItemRarity.CanGradeDown();
         }
 
 

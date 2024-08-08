@@ -1,10 +1,10 @@
 using System.Collections.Generic;
 using System.Linq;
 using Sirenix.OdinInspector;
+using Sirenix.Utilities;
 using SpaceShip.Core;
 using SpaceShip.Equipment;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 namespace SpaceShip.UI
 {
@@ -12,7 +12,7 @@ namespace SpaceShip.UI
         menuName = "ScriptableObjects/EquipmentDownGradeConfigData")]
     public class EquipmentDownGradeConfigData : SerializedScriptableObject
     {
-        public List<EquipmentBlueprintItem> listItems = new();
+        public HashSet<EquipmentBlueprintItem> listItems = new();
 
         [Button]
         private void GetItems()
@@ -33,15 +33,16 @@ namespace SpaceShip.UI
             var slot = characterItem.characterEquipmentSlot;
 
             var matchingItem = listItems.FirstOrDefault(entry => 
-                entry.rarity == rarity && entry.characterEquipmentSlot == slot);
+                entry.rarity.itemRarityTier.level == rarity.itemRarityTier.level && entry.characterEquipmentSlot == slot);
 
+            var amount = 2 * (rarity.level - rarity.itemRarityTier.level) - 1;
+            
             if (matchingItem != null)
             {
                 return new ItemAndQuantity
                 {
                     item = matchingItem,
-                    //TODO: Change this by formula
-                    amount = 1
+                    amount = amount
                 };
             }
 

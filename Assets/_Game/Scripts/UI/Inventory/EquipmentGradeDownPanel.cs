@@ -1,11 +1,13 @@
 using System.Collections.Generic;
 using System.Linq;
 using EazyEngine.UI;
+using MEC;
 using ScriptableObjectArchitecture;
 using SpaceShip.Core;
 using SpaceShip.Equipment;
 using UnityEngine;
 using UnityEngine.UI;
+using LogicUtils = LoogLib.Utils.LogicUtils;
 using SerializationUtility = Sirenix.Serialization.SerializationUtility;
 
 namespace SpaceShip.UI
@@ -15,6 +17,7 @@ namespace SpaceShip.UI
         public SlotInventoryVariable slotSelect;
         public InventorySlotUI inventorySlotUI;
         public CharacterEquipmentUpgradeCostConfigVariable upgradeCostConfigVariable;
+        public EquipmentDownGradeConfigData downGradeConfigData;
         private SlotInventory _data;
         public GameObjectVariable btnActionAddress;
         private Button _btnAction;
@@ -25,7 +28,10 @@ namespace SpaceShip.UI
             {
                 if (_btnAction == null)
                 {
-                    _btnAction = btnActionAddress.Value.GetComponentInChildren<Button>(true);
+                    if (!LogicUtils.IsSOVariableEmpty(btnActionAddress))
+                    {
+                        _btnAction = btnActionAddress.Value.GetComponentInChildren<Button>(true);
+                    }
                 }
 
                 return _btnAction;
@@ -48,43 +54,69 @@ namespace SpaceShip.UI
 
         private void SetData()
         {
-            BtnAction.onClick.RemoveAllListeners();
-            BtnAction.onClick.AddListener(OnCommandAction);
+            BtnAction?.onClick.RemoveAllListeners();
+            BtnAction?.onClick.AddListener(OnCommandAction);
             inventorySlotUI.SetData(slotSelect.Value);
             _data = slotSelect.Value;
-            var levelDownReward = upgradeCostConfigVariable.GetListPriceFromAndToLevel(_data.GetItem() as CharacterEquipmentItem,
-                0, _data.dataExtend.Level);
 
-            var downGradeBlueprint = GetBluePrint(null);
-            
-            if (levelDownReward is { Count: > 0 })
+            List<RewardData> dataSource = new List<RewardData>();
+
+            if (_data.dataExtend.Level > 1)
+            {
+                var levelDownReward = upgradeCostConfigVariable.GetListPriceFromAndToLevel(
+                    _data.GetItem() as CharacterEquipmentItem,
+                    0,
+                    _data.dataExtend.Level);
+
+                if (levelDownReward != null && levelDownReward.Count > 0)
+                {
+                    var newDataExtend = (IExtendData)SerializationUtility.CreateCopy(_data.dataExtend);
+                    newDataExtend.Level = 1;
+
+                    dataSource = levelDownReward.Select(x => new RewardData()
+                    {
+                        reward = new ItemInventoryReward()
+                        {
+                            item = x.item,
+                            amount = x.amount,
+                            extendData = x.item is CharacterEquipmentItem ? newDataExtend : null
+                        }
+                    }).ToList();
+                }
+            }
+
+            var downGradeBlueprint = downGradeConfigData.GetDesiredBlueprintItem(_data);
+            if (downGradeBlueprint != null)
             {
                 var newDataExtend = (IExtendData)SerializationUtility.CreateCopy(_data.dataExtend);
-                ;
                 newDataExtend.Level = 1;
-                DataSource = levelDownReward.Select(x => new RewardData()
+
+                dataSource.Add(new RewardData()
                 {
                     reward = new ItemInventoryReward()
                     {
-                        item = x.item,
-                        amount = x.amount,
-                        extendData = x.item is CharacterEquipmentItem ? newDataExtend : null
+                        item = downGradeBlueprint.item,
+                        amount = downGradeBlueprint.amount,
+                        extendData = downGradeBlueprint.item is CharacterEquipmentItem ? newDataExtend : null
                     }
-                }).ToList();
+                });
             }
-            else
+
+            DataSource = dataSource;
+            
+            
+            Timing.CallDelayed(0f, Segment.EndOfFrame, () =>
             {
-                DataSource = new List<RewardData>();
-            }
+                if (BtnAction)
+                {
+                    BtnAction.interactable = DataSource.Count > 0;
+                    BtnAction.gameObject.Show(true);
+                }
+            });
         }
 
-        private List<ItemAndQuantity> GetBluePrint(SlotInventory item)
-        {
-            var itemInfo = (item.dataExtend as ItemInstance);
-            var rarityType = itemInfo.ItemRarity;
-            var slotType = (item.GetItem() as CharacterEquipmentItem).characterEquipmentSlot;
-            return null;
-        }
+
+
 
         private void OnCommandAction()
         {
