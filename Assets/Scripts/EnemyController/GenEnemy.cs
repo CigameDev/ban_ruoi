@@ -1055,6 +1055,7 @@ public class GenEnemy : MonoBehaviour
 
 	public void RemoveFromListEnemies(EnemyController enemy)
 	{
+		if (enemy == null) return;
 		var foundIndex = listEnemies.FindIndex(e => e.GetInstanceID() == enemy.GetInstanceID());
 
 		if (foundIndex > -1)

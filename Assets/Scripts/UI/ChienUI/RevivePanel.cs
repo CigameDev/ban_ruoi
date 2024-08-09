@@ -85,8 +85,7 @@ public class RevivePanel : UIElement
         }
         else
         {
-            string content = I2.Loc.LocalizationManager.GetTranslation("UI/NOT_ENOUGH_GEM");
-            NotiPanel.instance.SpawnNoti(content);
+            NotiPanel.instance.SpawnNotiI2(GameConst.NOT_ENOUGH_GEM);
         }
     }
 
@@ -110,8 +109,7 @@ public class RevivePanel : UIElement
     }
     private void RewardNoReady()
     {
-        string content = I2.Loc.LocalizationManager.GetTranslation("HomeUI/RewardAds_NoReady");
-        NotiPanel.instance.SpawnNoti(content);
+        NotiPanel.instance.SpawnNotiI2("HomeUI/RewardAds_NoReady");
     }
     private IEnumerator IECoolDown()
     {

@@ -31,6 +31,7 @@ namespace SpaceShip.Data
         public GemShopDataSave gemShopDataSave;
         public DataResetShop dataResetShop;
         public SaveInfoEnergy saveInfoEnergy;
+        public DataSaveIdleReward dataSaveIdleReward;
 
         public Inventory Inventory
         {
@@ -170,6 +171,19 @@ namespace SpaceShip.Data
                 return saveInfoEnergy;
             }
             set { saveInfoEnergy = value; }
+        }    
+
+        public DataSaveIdleReward DataSaveIdleReward
+        {
+            get
+            {
+                if(dataSaveIdleReward == null)
+                {
+                    dataSaveIdleReward = new DataSaveIdleReward();
+                }
+                return dataSaveIdleReward;
+            }
+            set { dataSaveIdleReward = value; }
         }    
 
 
