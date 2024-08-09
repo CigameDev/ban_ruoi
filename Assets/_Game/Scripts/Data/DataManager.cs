@@ -1,4 +1,5 @@
 using ScriptableObjectArchitecture;
+using Sirenix.OdinInspector;
 using SpaceShip.Core;
 using System;
 using System.Collections.Generic;
@@ -313,8 +314,20 @@ namespace SpaceShip.Data
                 return true;
             }    
             return false;
-        }    
-    }    
+        }
+#if UNITY_EDITOR
+
+        [Button]
+        public void ResetRemain()
+        {
+            firstTimeLogin = DateTime.MinValue;
+            remainingAds = 1;
+            remainingEnergy = 3;
+        }
+#endif
+
+
+    }
 
 
 }

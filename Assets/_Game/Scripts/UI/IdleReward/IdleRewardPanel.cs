@@ -50,14 +50,14 @@ namespace SpaceShip.UI
         {
             int remainAds = GameDatabase.Instance.playerDataVariable.Value.DataSaveIdleReward.remainingAds;
             int remainEnergy = GameDatabase.Instance.playerDataVariable.Value.DataSaveIdleReward.remainingEnergy;
-            if(remainAds != 0 ||  remainEnergy != 0 )
+            if (remainAds != 0 || remainEnergy != 0)
             {
                 eventQuickRewardOpen.Raise();
             }
             else
             {
                 NotiPanel.instance.SpawnNotiI2(GameConst.NOMORE_TODAY);
-            }    
+            }
         }
 
         private void Refresh()
