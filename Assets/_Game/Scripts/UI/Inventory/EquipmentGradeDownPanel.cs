@@ -21,6 +21,7 @@ namespace SpaceShip.UI
         private SlotInventory _data;
         public GameObjectVariable btnActionAddress;
         private Button _btnAction;
+        private string _rarityId;
 
         private Button BtnAction
         {
@@ -61,6 +62,8 @@ namespace SpaceShip.UI
 
             List<RewardData> dataSource = new List<RewardData>();
 
+            IExtendData newDataExtend = new ItemInstance();
+
             if (_data.dataExtend.Level > 1)
             {
                 var levelDownReward = upgradeCostConfigVariable.GetListPriceFromAndToLevel(
@@ -68,9 +71,10 @@ namespace SpaceShip.UI
                     0,
                     _data.dataExtend.Level);
 
+                
                 if (levelDownReward != null && levelDownReward.Count > 0)
                 {
-                    var newDataExtend = (IExtendData)SerializationUtility.CreateCopy(_data.dataExtend);
+                    newDataExtend = (IExtendData)SerializationUtility.CreateCopy(_data.dataExtend);
                     newDataExtend.Level = 1;
 
                     dataSource = levelDownReward.Select(x => new RewardData()
@@ -88,8 +92,8 @@ namespace SpaceShip.UI
             var downGradeBlueprint = downGradeConfigData.GetDesiredBlueprintItem(_data);
             if (downGradeBlueprint != null)
             {
-                var newDataExtend = (IExtendData)SerializationUtility.CreateCopy(_data.dataExtend);
-                newDataExtend.Level = 1;
+                newDataExtend.Rarity = (downGradeBlueprint.item as EquipmentBlueprintItem)?.rarity.ID;
+                _rarityId = newDataExtend.Rarity;
 
                 dataSource.Add(new RewardData()
                 {
@@ -127,6 +131,7 @@ namespace SpaceShip.UI
                 rewards = DataSource.Select(x => x.reward).ToList()
             });
             slotSelect.Value.dataExtend.Level = 1;
+            slotSelect.Value.dataExtend.Rarity = _rarityId;
             slotSelect.Raise();
             eventCommandCloseDialog.Raise();
         }
