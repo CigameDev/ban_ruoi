@@ -17,7 +17,7 @@ namespace SpaceShip.UI
 
         public RecipeMerge FindRecipeMatch(SlotInventory mainSlot)
         {
-            if (mainSlot.RecipeMerge != null) return mainSlot.RecipeMerge;
+            if (mainSlot.RecipeMerge != null && IsCorrectRecipe(mainSlot,mainSlot.RecipeMerge)) return mainSlot.RecipeMerge;
             var item = mainSlot.GetItem() as CharacterEquipmentItem;
             var itemInfo = mainSlot.dataExtend as ItemInstance;
             if (item == null || itemInfo == null) return null;
@@ -26,6 +26,11 @@ namespace SpaceShip.UI
 
             mainSlot.RecipeMerge = recipeMatch;
             return recipeMatch;
+        }
+
+        private bool IsCorrectRecipe(SlotInventory mainSlot, RecipeMerge mainSlotRecipeMerge)
+        {
+            return mainSlotRecipeMerge.mainMergeRarity == (mainSlot.dataExtend as ItemInstance)?.ItemRarity;
         }
     }
 
