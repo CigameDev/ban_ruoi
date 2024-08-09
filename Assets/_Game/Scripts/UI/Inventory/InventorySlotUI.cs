@@ -50,7 +50,7 @@ namespace SpaceShip.UI
             base.OnDisable();
             if (Data != null)
             {
-                Data.OnItemValueChanged -= UpdateView;
+                Data.OnItemValueChanged -= () => SetData(Data);
             }
         }
 
@@ -68,8 +68,8 @@ namespace SpaceShip.UI
 
             Data = data;
 
-            Data.OnItemValueChanged -= UpdateView;
-            Data.OnItemValueChanged += UpdateView;
+            Data.OnItemValueChanged -= () => SetData(Data);
+            Data.OnItemValueChanged += () => SetData(Data);
 
             foreach (var showInfo in _showItemInfoUI)
             {
@@ -146,25 +146,6 @@ namespace SpaceShip.UI
 
                 objNotice.SetActive(false);
             }*/
-        }
-
-        public void UpdateView()
-        {
-            if (Data != null)
-            {
-                foreach (var showInfo in _showItemInfoUI)
-                {
-                    if (showInfo.IsCanShowItem(Data))
-                    {
-                        showInfo.setData(Data);
-                    }
-                    else
-                    {
-                        showInfo.Hide();
-                    }
-                }
-                ValidateStateItem();
-            }
         }
 
 

@@ -1,11 +1,15 @@
+using I2.Loc;
+using ScriptableObjectArchitecture;
 using SpaceShip.Core;
 using SpaceShip.Data;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using static EasyLayoutNS.EasyLayoutFlexSettings;
 
 namespace SpaceShip.UI
 {
@@ -14,10 +18,15 @@ namespace SpaceShip.UI
     {
         [SerializeField] Button energyBtn, adsBtn;
         [SerializeField] TextMeshProUGUI timeleftEnergy;
+        [SerializeField]
+        IdleRewardsDataVariable idleRewardsDataVariable;
+        [SerializeField] List<RewardSlotUI> rewardSlotUIs;
+
 
         DataSaveIdleReward dataSaveIdleReward;
         Inventory inventory;
         BaseItem energyItem;
+        List<IReward> rewards = new();
 
         private void Awake()
         {
@@ -28,6 +37,8 @@ namespace SpaceShip.UI
 
         private void OnEnable()
         {
+            VisualReward();
+
             if (dataSaveIdleReward.IsResetQuickRewardRemaining())
             {
                 GameDatabase.instance.playerDataVariable.Raise();
@@ -57,7 +68,24 @@ namespace SpaceShip.UI
 
         private void GetReward()
         {
-            Debug.Log("Nhan reward");
+            //if (this.rewards == null || this.rewards.Count == 0) return;
+            //List<IReward>extractReward = LogicUtils.GetRewardExtracts(this.rewards);
+            //PopupInfoRewards popupInfo = new PopupInfoRewards
+            //{
+            //    rewards = extractReward,
+            //    canMulti = true,
+            //    saveType = RewardClaimTiming.Immediate
+            //};
+            //GameDatabase.Instance.popupInfoRewardsGameEvent.Raise(popupInfo);
+
+            var rewards = new List<IReward>();
+
+            LogicUtils.ExtractRewards(rewards, idleRewardsDataVariable.GetCurrentQuickRewardConfig().Cast<IReward>().ToList());
+            GameDatabase.Instance.popupInfoRewardsGameEvent.Raise(new PopupInfoRewards()
+            {
+                rewards = rewards,
+                saveType = RewardClaimTiming.Immediate,
+            });
         }
 
         private void OnClickAdsBtn()
@@ -78,6 +106,29 @@ namespace SpaceShip.UI
             NotiPanel.instance.SpawnNotiI2("HomeUI/RewardAds_NoReady");
         }    
 
+        private void VisualReward()
+        {
+            rewards = idleRewardsDataVariable.GetCurrentQuickRewardConfig();
+            for(int i =0;i< rewardSlotUIs.Count;i++)
+            {
+                if(i < rewards.Count)
+                {
+                    rewardSlotUIs[i].gameObject.SetActive(true);
+                    if (rewards[i] is ItemInventoryReward itemInventoryReward)
+                    {
+                        rewardSlotUIs[i].ShowBaseItem(itemInventoryReward);
+                    }
+                    else if (rewards[i] is PackageReward packageReward)
+                    {
+                        rewardSlotUIs[i].ShowPackageItem(packageReward);
+                    }
+                }
+                else
+                {
+                    rewardSlotUIs[i].gameObject.SetActive(false);
+                }
+            }    
+        }
         private void UpdateVisualButton()
         {
             int remainAds = dataSaveIdleReward.remainingAds;
@@ -101,6 +152,7 @@ namespace SpaceShip.UI
 
                 energyBtn.gameObject.SetActive(true);
                 timeleftEnergy.text = $"Remaining: {remainEnergy}";
+                timeleftEnergy.text = $"{LocalizationManager.GetTranslation(GameConst.TIME_REMAIN)}: {remainEnergy}";
             }
             else
             {

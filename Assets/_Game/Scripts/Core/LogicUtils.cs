@@ -1,7 +1,6 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
 using EazyEngine.UI;
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -227,6 +226,38 @@ namespace SpaceShip.Core
             }
 
             return rewardReceive;
+        }
+
+        public static List<IReward> GetRewardExtracts(List<IReward> iRewards)
+        {
+            List<IReward> result = new();
+
+            foreach (IReward reward in iRewards)
+            {
+                if (reward is PackageReward packageReward)
+                {
+                    result.AddRange(packageReward.ExtractRewards());
+                }
+                else if (reward is ListReward listReward)
+                {
+                    foreach (var r in listReward.rewards)
+                    {
+                        if (r is PackageReward nestedPackageReward)
+                        {
+                            result.AddRange(nestedPackageReward.ExtractRewards());
+                        }
+                        else
+                        {
+                            result.Add(r);
+                        }
+                    }
+                }
+                else
+                {
+                    result.Add(reward);
+                }
+            }
+            return result;
         }
     }
 }

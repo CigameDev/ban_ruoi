@@ -20,7 +20,9 @@ namespace SpaceShip.UI
         public Button btnClaim;
         public GameObject viewReward;
         public GameObject noReward;
-        public float minTimeClaim = 30f;
+        public float minTimeClaim = 600f;
+        public GameEvent eventQuickRewardOpen;
+        public Button quickButton;
         private List<IdleRewardCalculate> _idleRewardCalculates = new();
         private TMP_Text _textBtnClaim;
         private TMP_Text TextBtnClaim
@@ -40,6 +42,22 @@ namespace SpaceShip.UI
         {
             idleRewardsDataVariable.LoadData();
             Refresh();
+
+            quickButton.onClick.AddListener(OnClickQuickButton);
+        }
+
+        private void OnClickQuickButton()
+        {
+            int remainAds = GameDatabase.Instance.playerDataVariable.Value.DataSaveIdleReward.remainingAds;
+            int remainEnergy = GameDatabase.Instance.playerDataVariable.Value.DataSaveIdleReward.remainingEnergy;
+            if (remainAds != 0 || remainEnergy != 0)
+            {
+                eventQuickRewardOpen.Raise();
+            }
+            else
+            {
+                NotiPanel.instance.SpawnNotiI2(GameConst.NOMORE_TODAY);
+            }
         }
 
         private void Refresh()
@@ -162,6 +180,7 @@ namespace SpaceShip.UI
         private void OnDisable()
         {
             StopAllCoroutines();
+            quickButton.onClick.RemoveListener(OnClickQuickButton);
         }
 
         private IEnumerator CorouUpdateIdleTime()

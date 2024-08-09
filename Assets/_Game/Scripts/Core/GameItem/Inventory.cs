@@ -326,6 +326,7 @@ namespace SpaceShip.Core
         public int previousQuantity;
         public SlotInventory currentSlot;
         public BehaviorType behaviorType;
+        public IExtendData oldData;
     }
 
 
@@ -334,7 +335,8 @@ namespace SpaceShip.Core
         Normal,
         Equip,
         UnEquip,
-        Reload
+        Reload,
+        DataChanged
     }
 
     public interface IEquipAble
@@ -385,6 +387,10 @@ namespace SpaceShip.Core
 
                 return _itemRarity;
             }
+            set
+            {
+                _itemRarity = value;
+            }
         }
 
         public int Price
@@ -411,7 +417,7 @@ namespace SpaceShip.Core
             set
             {
                 rarity = value;
-                _itemRarity = GameDatabase.Instance.GetItem<ItemRarity>(value);
+                ItemRarity = GameDatabase.Instance.GetItem<ItemRarity>(value);
             }
         }
 

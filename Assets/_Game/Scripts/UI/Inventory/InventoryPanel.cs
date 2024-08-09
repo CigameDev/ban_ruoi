@@ -198,13 +198,16 @@ namespace SpaceShip.UI
                 var item = obj.currentSlot.GetItem();
                 if (item is CharacterEquipmentItem)
                 {
-                    if (obj.currentSlot.quantity > 0)
+                    if (obj.behaviorType != BehaviorType.DataChanged)
                     {
-                        DataSource.Add(obj.currentSlot);
-                    }
-                    else
-                    {
-                        DataSource.Remove(obj.currentSlot);
+                        if (obj.currentSlot.quantity > 0)
+                        {
+                            DataSource.Add(obj.currentSlot);
+                        }
+                        else
+                        {
+                            DataSource.Remove(obj.currentSlot);
+                        }
                     }
                 }
             }
