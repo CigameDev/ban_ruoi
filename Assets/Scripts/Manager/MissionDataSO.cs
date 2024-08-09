@@ -121,6 +121,7 @@ public class MissionDataSO : SerializedScriptableObject
             lastResetDate = today;
             isReset = true;
             ResetData();
+            LoadDataFromDB();
         }
     }
 
@@ -145,6 +146,10 @@ public class MissionDataSO : SerializedScriptableObject
         foreach (MissionData mission in missions)
         {
             mission.Reset();
+        }
+        foreach(MissionData missionReward in missionRewards)
+        {
+            missionReward.Reset();
         }
     }
 }

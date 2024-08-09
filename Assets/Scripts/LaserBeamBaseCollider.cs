@@ -16,7 +16,7 @@ public class LaserBeamBaseCollider : MonoBehaviour,IBulletDamageCtrl
 
     [Tooltip("Allocate the The Laser Size")] [Range(5f, 50f)]
     public float maxLaserSize;
-
+    public float MaxLaserSize => maxLaserSize * transform.lossyScale.y;
     [Space] [Tooltip("Emitter when laser collide with Enemy/EnemyHitLayer")]
     public GameObject laserHitEmitter;
 
@@ -156,7 +156,7 @@ public class LaserBeamBaseCollider : MonoBehaviour,IBulletDamageCtrl
     {
         if (blockBy.value != -1) //default value
         {
-            float distance = maxLaserSize * NormalizeWarmUp;
+            float distance = MaxLaserSize * NormalizeWarmUp;
 
             // RaycastHit2D[] hits = Physics2D.RaycastAll(rayBeginPos.position, direction, distance, enemyHitLayer);
 
@@ -200,7 +200,7 @@ public class LaserBeamBaseCollider : MonoBehaviour,IBulletDamageCtrl
                 IBulletTarget closestTarget = null;
                 // Assume the first hit is the closest for now
                 RaycastHit2D closestHit = hits[0];
-                float closestDistance = maxLaserSize;
+                float closestDistance = MaxLaserSize;
                 // Iterate over the rest of the hits to find the closest one
                 foreach (var hit in hits)
                 {
@@ -222,7 +222,7 @@ public class LaserBeamBaseCollider : MonoBehaviour,IBulletDamageCtrl
                     // Debug.DrawLine(transform.position,closestHit.point,Color.red,5f);
                     _blockNormalize =
                         (Vector3.Dot(vToTarget, Direction) + 0.1f) /
-                        maxLaserSize; //add 0.1f for avoid collider not contact
+                        MaxLaserSize; //add 0.1f for avoid collider not contact
                 }
                 else
                 {
@@ -246,7 +246,7 @@ public class LaserBeamBaseCollider : MonoBehaviour,IBulletDamageCtrl
             IBulletTarget closestTarget = null;
 
             Vector3 closestHit = Vector3.zero;
-            float closestDistance = Mathf.Pow(maxLaserSize, 2f);
+            float closestDistance = Mathf.Pow(MaxLaserSize, 2f);
 
 
             ContactFilter2D contactFilter = new ContactFilter2D();
@@ -283,7 +283,7 @@ public class LaserBeamBaseCollider : MonoBehaviour,IBulletDamageCtrl
                 var vToTarget = closestHit - transform.position;
                 Debug.DrawLine(transform.position, closestHit, Color.green);
                 _blockNormalize =
-                    (Vector3.Dot(vToTarget, Direction) + 0.1f) / maxLaserSize; //add 0.1f for avoid collider not contact
+                    (Vector3.Dot(vToTarget, Direction) + 0.1f) / MaxLaserSize; //add 0.1f for avoid collider not contact
             }
             else
             {
@@ -301,7 +301,7 @@ public class LaserBeamBaseCollider : MonoBehaviour,IBulletDamageCtrl
     {
         if (blockBy.value != -1) //default value
         {
-            float distance = maxLaserSize;
+            float distance = MaxLaserSize;
 
             // RaycastHit2D[] hits = Physics2D.RaycastAll(rayBeginPos.position, direction, distance, enemyHitLayer);
 
@@ -343,7 +343,7 @@ public class LaserBeamBaseCollider : MonoBehaviour,IBulletDamageCtrl
                 IBulletTarget closestTarget = null;
 
                 Vector3 closestHit = Vector3.zero;
-                float closestDistance = Mathf.Pow(maxLaserSize, 2f);
+                float closestDistance = Mathf.Pow(MaxLaserSize, 2f);
 
 
                 foreach (var h in hits)
@@ -381,7 +381,7 @@ public class LaserBeamBaseCollider : MonoBehaviour,IBulletDamageCtrl
                     Debug.DrawLine(transform.position, closestHit, Color.green);
                     _blockNormalize =
                         (Vector3.Dot(vToTarget, Direction) + 0.1f) /
-                        maxLaserSize; //add 0.1f for avoid collider not contact
+                        MaxLaserSize; //add 0.1f for avoid collider not contact
                 }
                 else
                 {
@@ -407,7 +407,7 @@ public class LaserBeamBaseCollider : MonoBehaviour,IBulletDamageCtrl
     private float GetNormalizeBlock(RaycastHit2D hit)
     {
         var vToTarget = hit.point - (Vector2)transform.position;
-        return Vector3.Dot(vToTarget, Direction) / maxLaserSize;
+        return Vector3.Dot(vToTarget, Direction) / MaxLaserSize;
     }
 
 
@@ -470,7 +470,7 @@ public class LaserBeamBaseCollider : MonoBehaviour,IBulletDamageCtrl
         var center = transform.position;
         var centerLeft = transform.position + -transform.right * laserWidthSize / 2f;
         var centerRight = transform.position + transform.right * laserWidthSize / 2f;
-        var laserSize = (Application.isPlaying ? NormalizeWarmUp : 1) * maxLaserSize;
+        var laserSize = (Application.isPlaying ? NormalizeWarmUp : 1) * MaxLaserSize;
         var farLeft = centerLeft + transform.up * laserSize;
         var farRight = centerRight + transform.up * laserSize;
 
