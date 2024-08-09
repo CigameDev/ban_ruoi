@@ -20,7 +20,7 @@ namespace SpaceShip.UI
         public Button btnClaim;
         public GameObject viewReward;
         public GameObject noReward;
-        public float minTimeClaim = 30f;
+        public float minTimeClaim = 600f;
         public GameEvent eventQuickRewardOpen;
         public Button quickButton;
         private List<IdleRewardCalculate> _idleRewardCalculates = new();
