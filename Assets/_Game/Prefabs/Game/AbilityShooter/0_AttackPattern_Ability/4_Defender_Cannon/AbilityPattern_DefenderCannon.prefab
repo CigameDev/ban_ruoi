@@ -1,5 +1,490 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1804156983916498593
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4504611140158275210}
+  - component: {fileID: 8647637162911894153}
+  m_Layer: 15
+  m_Name: GameObject (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4504611140158275210
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1804156983916498593}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -1, y: 1, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6950973963252251938}
+  m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8647637162911894153
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1804156983916498593}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39b2091dfa13f834cac8660d43174aad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  findTargetShot:
+    rid: -2
+  _BulletPrefab: {fileID: 1645491441757681089, guid: c33995169ad4e644289c98a3f0223853, type: 3}
+  _repeat: 0
+  _BulletNum: 3
+  _BulletSpeed: 5
+  bulletSpeedDependStat: 1
+  _AccelerationSpeed: 0
+  _AccelerationTurn: 0
+  _UsePauseAndResume: 0
+  _PauseTime: 0
+  _ResumeTime: 0
+  _InitialPooling: 0
+  _UseAutoRelease: 0
+  _AutoReleaseTime: 10
+  _CallbackMethod: 
+  countShot: 0
+  damage: 0
+  multiDamage: 1
+  _CallbackReceiver: {fileID: 0}
+  bossAtkPartern:
+    id: 0
+    parternName: 
+    offTime: 0
+    hpThreshHold: 0
+    Weight: 0
+    prefab: {fileID: 0}
+    phase: 0
+    aming: 0
+    shotCtrlSetting:
+      delayAfterShot: 0
+      bulletNumb: 0
+      bulletSpeed: 0
+      repeat: 0
+      delayBetweenWave: 0
+      wayNum: 0
+      betweenAngle: 0
+      shiftAngle: 0
+      dmgMultiply: 0
+      missileSpeed: 0
+      aimTime: 0
+      laserDuration: 0
+      laserSweapSpeed: 0
+      laserSweapStartAngle: -45
+      laserSweapEndAngle: 15
+    hpMul: 0
+    dmgMul: 0
+    disable: 0
+  aimingLine: {fileID: 0}
+  finishShotEvent:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: MoreMountains.Feedbacks.MMFeedbacks, MoreMountains.Feedbacks
+        m_MethodName: PlayFeedbacks
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  bulletAlignShot: 0
+  conditionShot:
+    rid: -2
+  OnShotBullet:
+    m_PersistentCalls:
+      m_Calls: []
+  shotBulletCtrl:
+    rid: 8016340478069048165
+  _BetweenDelay: 0
+  delayFinishShot: 0
+  bulletMoveCtrl:
+    rid: -2
+  bulletBehavior:
+    rid: -2
+  lstBulletBehavior: []
+  fbShotBullet: {fileID: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 8016340478069048165
+      type: {class: ShotBulletCtrlFormation, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        priorityTimingCtrl: 0
+        delayShot: 0
+        isWorld: 1
+        isAimTarget: 0
+        formationCollection:
+        - numberBullet: 
+          usePrefab: 0
+          prefab: {fileID: 0}
+          usePrefabRotation: 0
+          lstPos:
+          - {x: 0, y: 0, z: 0}
+          lstRotation:
+          - {x: 0, y: 0, z: 0}
+          - {x: 0, y: 0, z: 15}
+          - {x: 0, y: 0, z: 30}
+          - {x: 0, y: 0, z: 45}
+          - {x: 0, y: 0, z: 60}
+        random: 0
+        coroutineSpawn: 0
+        follow: 0
+        delayFollow: 0
+        speedFollow: 0
+        rotateFollow: 0
+        accelSpeed: 0
+        cachePosition: 0
+--- !u!1 &5857077346441923533
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6950973963252251938}
+  - component: {fileID: 8599847388119224423}
+  - component: {fileID: 6525758510697861578}
+  m_Layer: 15
+  m_Name: GameObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6950973963252251938
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5857077346441923533}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 3153681709523285049}
+  - {fileID: 4504611140158275210}
+  m_Father: {fileID: 4718684270083705017}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8599847388119224423
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5857077346441923533}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e76256e6908e5ba43b7f43d99de8c6dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  findTargetShot:
+    rid: -2
+  statSpeedDepend: 35
+  statAffectAtEnd: 0
+  OnStartShotShooter:
+    m_PersistentCalls:
+      m_Calls: []
+  OnStartShotSession:
+    m_PersistentCalls:
+      m_Calls: []
+  expectCooldown: 3.85
+  _AxisMove: 0
+  _StartOnAwake: 0
+  _StartOnAwakeDelay: 1
+  _Loop: 1
+  _AtRandom: 0
+  _ShotList:
+  - _ShotObj: {fileID: 285618315000546026}
+    _AfterDelay: 0.35
+    isEnable: 1
+    contributeTimeShot: 0
+  - _ShotObj: {fileID: 8647637162911894153}
+    _AfterDelay: 0
+    isEnable: 1
+    contributeTimeShot: 0
+  weight: 0
+  phase: 0
+  atkParternId: 0
+  bossAtkPartern:
+    id: 0
+    parternName: 
+    offTime: 0
+    hpThreshHold: 0
+    Weight: 0
+    prefab: {fileID: 0}
+    phase: 0
+    aming: 0
+    shotCtrlSetting:
+      delayAfterShot: 0
+      bulletNumb: 0
+      bulletSpeed: 0
+      repeat: 0
+      delayBetweenWave: 0
+      wayNum: 0
+      betweenAngle: 0
+      shiftAngle: 0
+      dmgMultiply: 0
+      missileSpeed: 0
+      aimTime: 0
+      laserDuration: 0
+      laserSweapSpeed: 0
+      laserSweapStartAngle: -45
+      laserSweapEndAngle: 15
+    hpMul: 0
+    dmgMul: 0
+    disable: 0
+  allowShot: 0
+  alwaysShot: 0
+  isEnemy: 0
+  isCalculateDamage: 0
+  power: 0
+  owner: {fileID: 0}
+  multiDamage: 1
+  stateMachine: {fileID: 0}
+  muzzleVfx: {fileID: 0}
+  muzzleSpawnPos: {fileID: 0}
+  isTest: 1
+  gizmoDirection: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+--- !u!114 &6525758510697861578
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5857077346441923533}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f81098b61accae8408e398843d323fcf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  shotCtrl: {fileID: 8599847388119224423}
+  shotRight: {fileID: 285618315000546026}
+  shotLeft: {fileID: 8647637162911894153}
+  bulletLevels: []
+  finalBullet: {fileID: 1645491441757681089, guid: e6a85bea348b106439e9b46a9b81e695, type: 3}
+  _shotBulletCtrls:
+  - rid: -2
+  - rid: -2
+  - rid: -2
+  - rid: 8016340480336069146
+  - rid: 8016340480336069147
+  - rid: -2
+  templateBulletCtrl:
+    rid: 8016340480336069144
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 8016340480336069144
+      type: {class: ShotBulletCtrlWrapMulti, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        priorityTimingCtrl: 0
+        playMultiTiming: 0
+        shotBulletCtrls: []
+    - rid: 8016340480336069146
+      type: {class: ShotBulletCtrlSwitchBullet, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        prefabBullet: {fileID: 1645491441757681089, guid: 551d52a1b40d1894e8487a3783638955, type: 3}
+        shotNumber: 2
+        shotNumbers: 
+        isReverse: 0
+    - rid: 8016340480336069147
+      type: {class: ShotBulletCtrlSwitchBullet, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        prefabBullet: {fileID: 1645491441757681089, guid: 551d52a1b40d1894e8487a3783638955, type: 3}
+        shotNumber: 0
+        shotNumbers: 010000000200000003000000
+        isReverse: 0
+--- !u!1 &7333275050519363065
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3153681709523285049}
+  - component: {fileID: 285618315000546026}
+  m_Layer: 15
+  m_Name: GameObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3153681709523285049
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7333275050519363065}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1, y: 1, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6950973963252251938}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &285618315000546026
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7333275050519363065}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39b2091dfa13f834cac8660d43174aad, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  findTargetShot:
+    rid: -2
+  _BulletPrefab: {fileID: 1645491441757681089, guid: c33995169ad4e644289c98a3f0223853, type: 3}
+  _repeat: 0
+  _BulletNum: 3
+  _BulletSpeed: 5
+  bulletSpeedDependStat: 1
+  _AccelerationSpeed: 0
+  _AccelerationTurn: 0
+  _UsePauseAndResume: 0
+  _PauseTime: 0
+  _ResumeTime: 0
+  _InitialPooling: 0
+  _UseAutoRelease: 0
+  _AutoReleaseTime: 10
+  _CallbackMethod: 
+  countShot: 0
+  damage: 0
+  multiDamage: 1
+  _CallbackReceiver: {fileID: 0}
+  bossAtkPartern:
+    id: 0
+    parternName: 
+    offTime: 0
+    hpThreshHold: 0
+    Weight: 0
+    prefab: {fileID: 0}
+    phase: 0
+    aming: 0
+    shotCtrlSetting:
+      delayAfterShot: 0
+      bulletNumb: 0
+      bulletSpeed: 0
+      repeat: 0
+      delayBetweenWave: 0
+      wayNum: 0
+      betweenAngle: 0
+      shiftAngle: 0
+      dmgMultiply: 0
+      missileSpeed: 0
+      aimTime: 0
+      laserDuration: 0
+      laserSweapSpeed: 0
+      laserSweapStartAngle: -45
+      laserSweapEndAngle: 15
+    hpMul: 0
+    dmgMul: 0
+    disable: 0
+  aimingLine: {fileID: 0}
+  finishShotEvent:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: MoreMountains.Feedbacks.MMFeedbacks, MoreMountains.Feedbacks
+        m_MethodName: PlayFeedbacks
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  bulletAlignShot: 0
+  conditionShot:
+    rid: -2
+  OnShotBullet:
+    m_PersistentCalls:
+      m_Calls: []
+  shotBulletCtrl:
+    rid: 8016340480336069148
+  _BetweenDelay: 0
+  delayFinishShot: 0
+  bulletMoveCtrl:
+    rid: -2
+  bulletBehavior:
+    rid: -2
+  lstBulletBehavior: []
+  fbShotBullet: {fileID: 0}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 8016340480336069148
+      type: {class: ShotBulletCtrlFormation, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        priorityTimingCtrl: 0
+        delayShot: 0
+        isWorld: 1
+        isAimTarget: 0
+        formationCollection:
+        - numberBullet: 
+          usePrefab: 0
+          prefab: {fileID: 0}
+          usePrefabRotation: 0
+          lstPos:
+          - {x: 0, y: 0, z: 0}
+          lstRotation:
+          - {x: 0, y: 0, z: 0}
+          - {x: 0, y: 0, z: -15}
+          - {x: 0, y: 0, z: -30}
+          - {x: 0, y: 0, z: -45}
+          - {x: 0, y: 0, z: -60}
+        random: 0
+        coroutineSpawn: 0
+        follow: 0
+        delayFollow: 0
+        speedFollow: 0
+        rotateFollow: 0
+        accelSpeed: 0
+        cachePosition: 0
 --- !u!1001 &7091733898779103151
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -51,9 +536,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3693615577223357775, guid: 1badc025820b2574891b85540b9cc528, type: 3}
+      propertyPath: atkParternController
+      value: 
+      objectReference: {fileID: 6525758510697861578}
     - target: {fileID: 5222517260010801703, guid: 1badc025820b2574891b85540b9cc528, type: 3}
       propertyPath: m_Name
-      value: BaseAbilityShooter_AttackPattern
+      value: AbilityPattern_DefenderCannon
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1badc025820b2574891b85540b9cc528, type: 3}
+--- !u!4 &4718684270083705017 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2528424018021910294, guid: 1badc025820b2574891b85540b9cc528, type: 3}
+  m_PrefabInstance: {fileID: 7091733898779103151}
+  m_PrefabAsset: {fileID: 0}
