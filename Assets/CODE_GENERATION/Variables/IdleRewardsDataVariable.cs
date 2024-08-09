@@ -6,7 +6,6 @@ using Sirenix.OdinInspector;
 using SpaceShip.Core;
 using SpaceShip.Data;
 using SpaceShip.UI;
-using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Events;

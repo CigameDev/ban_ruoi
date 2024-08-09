@@ -21,4 +21,9 @@ public class ShooterBulletExists : AbilityBaseUbhShot
 			ShotBullet(bullet, _BulletSpeed, 0);
 		}
 	}
+
+	public bool CheckBulletExists()
+    {
+		return bulletExist != null && bulletExist.isActiveAndEnabled;
+	}
 }

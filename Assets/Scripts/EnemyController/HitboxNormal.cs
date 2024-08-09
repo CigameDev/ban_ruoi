@@ -47,6 +47,11 @@ public class HitboxNormal : MonoBehaviour
 
     }
 
+    private void OnDisable()
+    {
+        DoChangeMaterial(defaultMaterial);
+    }
+
     private void SetUpMaterial()
     {
         //hitMaterialOne.SetColor("_FillColor", hitColorOne);

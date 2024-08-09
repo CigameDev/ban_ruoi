@@ -28,7 +28,7 @@ public class EliteSumonnedBindHP : MonoBehaviour
         if (baseStats == null) return;
         StatSO stats = (StatSO) Instantiate(baseStats);
         var baseHp = stats.listStats.Find(md => md.statType == StatType.maxHp);
-        enemyController.UpdateHP(baseHp.maxValue*initialPercent);
+        enemyController.SetHPMax(baseHp.baseValue*initialPercent);
     }
 
 }
