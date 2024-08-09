@@ -123,11 +123,20 @@ public class DamageCollider : MonoBehaviour, IBulletTarget, IArea
                 effectReceiver.ApplyEffect(effectApply.effectItem, otherOwner);
             }
         }
+        if (c.tag.Equals("Player"))
+        {
+            Debug.Log($"Player damageResult {damageResult}");
+        }
 
+        if (c.tag.Equals("Enemy"))
+        {
+            Debug.Log($"Enemy damageResult {damageResult}");
+        }
 
         if (_bulletDealDamage == null || _bulletDealDamage.IsDmgOnImpact(this)) //allow custom deal damage
         {
-            damageResult = _bulletDealDamage?.VerifyDamage(damageResult);
+            damageResult = _bulletDealDamage != null? _bulletDealDamage.VerifyDamage(damageResult):damageResult;
+            
             healthManager.TakeDamage(damageResult.damageAmount, collisionPosition, otherOwner.alignmentProvider,
                 damageResult);
         }
