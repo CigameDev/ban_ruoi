@@ -663,7 +663,6 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
         //deal damage once when impact
         if (isDamageOverTime)
         {
-            Debug.Log($"Detect target {((MonoBehaviour)bulletTarget).GetInstanceID()} add");
             //try start coroutine dot
             StartDotDamage(bulletTarget);
         }
@@ -957,7 +956,6 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
                     }
                     else
                     {
-                        Debug.Log($"Detect target {((MonoBehaviour)k).GetInstanceID()} deal");
                         DealDamageTarget(k, true);
                         dictMemoryBulletTargets[k] = dotDamageDelay;
                     }
