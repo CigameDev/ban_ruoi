@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using EazyEngine.UI;
 using MEC;
+using MoreMountains.Tools;
 using ScriptableObjectArchitecture;
 using SpaceShip.Core;
 using SpaceShip.Equipment;
@@ -130,9 +131,20 @@ namespace SpaceShip.UI
                 saveType = RewardClaimTiming.Immediate,
                 rewards = DataSource.Select(x => x.reward).ToList()
             });
+            var oldData = (IExtendData)SerializationUtility.CreateCopy(slotSelect.Value.dataExtend);
             slotSelect.Value.dataExtend.Level = 1;
             slotSelect.Value.dataExtend.Rarity = _rarityId;
             slotSelect.Value.OnItemChangeValueAction();
+            
+            Inventory.onInventoryChangeEvent.Invoke(new BehaviorInventoryEvent()
+            {
+                behaviorType = BehaviorType.DataChanged,
+                currentSlot = slotSelect.Value,
+                inventory = slotSelect.Value.MainInventory,
+                previousQuantity = slotSelect.Value.quantity,
+                oldData = oldData
+            });
+            
             eventCommandCloseDialog.Raise();
         }
     }

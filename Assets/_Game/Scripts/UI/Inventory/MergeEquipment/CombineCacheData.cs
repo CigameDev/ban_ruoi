@@ -45,7 +45,15 @@ namespace SpaceShip.UI
                 var item = obj.currentSlot.GetItem();
                 if (item is CharacterEquipmentItem)
                 {
-                    ProcessForCache(obj.currentSlot, obj.currentSlot.quantity - obj.previousQuantity);
+                    if (obj.behaviorType == BehaviorType.DataChanged)
+                    {
+                        ProcessForCacheNewData(obj.currentSlot, obj);
+                    }
+                    else
+                    {
+                        ProcessForCache(obj.currentSlot, obj.currentSlot.quantity - obj.previousQuantity);
+                    }
+
                 }else if (item is EquipmentBlueprintItem)
                 {
                     ProcessForCacheBlueprint(obj.currentSlot, obj.currentSlot.quantity - obj.previousQuantity);
@@ -80,6 +88,30 @@ namespace SpaceShip.UI
             }
         }
 
+
+        private void ProcessForCacheNewData(SlotInventory d, BehaviorInventoryEvent behaviorInventoryEvent)
+        {
+            // Debug.Log("Detect Change Data");
+            var info = d.dataExtend as ItemInstance;
+            var oldInfo = behaviorInventoryEvent.oldData as ItemInstance;
+
+            //remove old rarity quantity
+            var keyItemRarity = BuildKeySameType(d, oldInfo.ItemRarity);
+            itemAndRarity.TryAdd(keyItemRarity, 0);
+            d.MergeKeyType = keyItemRarity;
+
+            itemAndRarity[keyItemRarity] -= d.quantity;
+            // Debug.Log($"Detect Change Data {keyItemRarity} {qty} => {itemAndRarity[keyItemRarity]}");
+            
+            
+            //add new rarity quantity
+            keyItemRarity = BuildKeySameType(d, info.ItemRarity);
+            itemAndRarity.TryAdd(keyItemRarity, 0);
+            d.MergeKeyType = keyItemRarity;
+
+            itemAndRarity[keyItemRarity] += d.quantity;
+            // Debug.Log($"Detect Change Data {keyItemRarity} {qty} => {itemAndRarity[keyItemRarity]}");
+        }
         private void ProcessForCache(SlotInventory d,int quantity = 1)
         {
             var info = d.dataExtend as ItemInstance;
