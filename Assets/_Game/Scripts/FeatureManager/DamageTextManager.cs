@@ -32,9 +32,13 @@ namespace SpaceShip.FeatureManager
             MMEventManager.RemoveListener(this);
         }
 
-        public void SpawnDamage(DamageNumber prefab, float number, Vector3 pos)
+        public void SpawnDamage(DamageNumber prefab, float number, Vector3 pos,bool debug=false)
         {
             if (prefab == null) return;
+            // if (debug)
+            // {
+            //     Debug.Log("SpawnDamage: " + number);
+            // }
             DamageNumber
                 newPopup = prefab.Spawn(pos, number); //Spawn DamageNumber At Target     <-----     [REQUIRED]
 
@@ -98,7 +102,7 @@ namespace SpaceShip.FeatureManager
             }
 
             SpawnDamage(selectConfig.SelectPrefab(eventType.damageInfo), eventType.damageInfo.damageAmount,
-                eventType.pos);
+                eventType.pos,selectConfig.debug);
         }
     }
 
@@ -116,6 +120,7 @@ namespace SpaceShip.FeatureManager
         }
 
         public List<string> filterSourceDmg = new();
+        public bool debug;
 
         public bool IsShowDmg(DamageCalculator.DamageResult damageInfo)
         {

@@ -6,6 +6,7 @@ using Sirenix.OdinInspector;
 using SpaceShip.Equipment;
 using SpaceShip.UI;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.Serialization;
 
 namespace SpaceShip.Core
@@ -298,6 +299,15 @@ namespace SpaceShip.Core
             return GetItem().rank;
         }
 
+        
+        [NonSerialized]
+        public UnityAction OnItemValueChanged;
+
+        public void OnItemChangeValueAction()
+        {
+            OnItemValueChanged?.Invoke();
+        }
+
     }
 
 
@@ -398,7 +408,11 @@ namespace SpaceShip.Core
         public string Rarity
         {
             get => rarity;
-            set => rarity = value;
+            set
+            {
+                rarity = value;
+                _itemRarity = GameDatabase.Instance.GetItem<ItemRarity>(value);
+            }
         }
 
         public bool IsEquip

@@ -1,12 +1,9 @@
-using System.Collections;
 using System.Collections.Generic;
 using EazyEngine.Core;
 using Ilumisoft.VisualStateMachine;
-using MoreMountains.Tools;
 using ScriptableObjectArchitecture;
 using Sirenix.OdinInspector;
 using SpaceShip.Core;
-using SpaceShip.Equipment;
 using TMPro;
 using UIWidgets;
 using UnityEngine;
@@ -48,6 +45,15 @@ namespace SpaceShip.UI
             Init();
         }
 
+        protected override void OnDisable()
+        {
+            base.OnDisable();
+            if (Data != null)
+            {
+                Data.OnItemValueChanged -= UpdateView;
+            }
+        }
+
         private void Init()
         {
             if (_isInit) return;
@@ -59,7 +65,12 @@ namespace SpaceShip.UI
         {
             Init();
             // base.setData(data);
+
             Data = data;
+
+            Data.OnItemValueChanged -= UpdateView;
+            Data.OnItemValueChanged += UpdateView;
+
             foreach (var showInfo in _showItemInfoUI)
             {
                 if (showInfo.IsCanShowItem(data))
@@ -137,9 +148,23 @@ namespace SpaceShip.UI
             }*/
         }
 
-        public void UpdateView(bool showNotice)
+        public void UpdateView()
         {
-            objNotice.SetActive(showNotice);
+            if (Data != null)
+            {
+                foreach (var showInfo in _showItemInfoUI)
+                {
+                    if (showInfo.IsCanShowItem(Data))
+                    {
+                        showInfo.setData(Data);
+                    }
+                    else
+                    {
+                        showInfo.Hide();
+                    }
+                }
+                ValidateStateItem();
+            }
         }
 
 
@@ -157,7 +182,7 @@ namespace SpaceShip.UI
             ValidateStateItem();
         }
 
-       [Button]
+        [Button]
         public void ValidateStateItem()
         {
             if (!stateMachine) return;
@@ -171,8 +196,8 @@ namespace SpaceShip.UI
 
                 stateMachine.TriggerByLabel((isHighlight ? "" : "off_") + highlightTrigger);
             }
-            
-            
+
+
             if (!string.IsNullOrEmpty(disableTrigger))
             {
                 bool isDisable = false;
@@ -183,7 +208,7 @@ namespace SpaceShip.UI
 
                 stateMachine.TriggerByLabel((isDisable ? "" : "off_") + disableTrigger);
             }
-            
+
             if (!string.IsNullOrEmpty(selectedTrigger))
             {
                 bool isSelected = false;
@@ -195,7 +220,6 @@ namespace SpaceShip.UI
 
                 stateMachine.TriggerByLabel((isSelected ? "" : "off_") + selectedTrigger);
             }
-
         }
     }
 
