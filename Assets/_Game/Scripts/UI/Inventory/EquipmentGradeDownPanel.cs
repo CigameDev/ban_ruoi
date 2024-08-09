@@ -132,7 +132,7 @@ namespace SpaceShip.UI
             });
             slotSelect.Value.dataExtend.Level = 1;
             slotSelect.Value.dataExtend.Rarity = _rarityId;
-            slotSelect.Raise();
+            slotSelect.Value.OnItemChangeValueAction();
             eventCommandCloseDialog.Raise();
         }
     }

@@ -1,7 +1,5 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
-using BehaviorDesigner.Runtime;
 using EazyEngine.Core;
 using EazyEngine.UI;
 using Ilumisoft.VisualStateMachine;
@@ -11,11 +9,9 @@ using PrimeTween;
 using ScriptableObjectArchitecture;
 using Sirenix.OdinInspector;
 using SpaceShip.Core;
-using SpaceShip.Data;
 using SpaceShip.Equipment;
 using TMPro;
 using UnityEngine;
-using UnityEngine.InputSystem.HID;
 using UnityEngine.UI;
 
 namespace SpaceShip.UI
@@ -53,15 +49,30 @@ namespace SpaceShip.UI
         public CharacterEquipmentUpgradeCostConfigVariable upgradeCostConfigVariable;
         public EquipmentUpgradeConfigVariable upgradeByRarityInfo;
         public EazyGroupTabNGUI gradeTabController;
+        private SlotInventory Data { get; set; }
 
 
         private void Awake()
         {
         }
 
+        private void OnDisable()
+        {
+            if (Data != null)
+            {
+                Data.OnItemValueChanged -= () => { SetData(Data); };
+            }
+        }
+
         public override void SetData(SlotInventory slot)
         {
             base.SetData(slot);
+
+            Data = slot;
+            
+            Data.OnItemValueChanged -= () => { SetData(Data); };
+            
+            Data.OnItemValueChanged += () => { SetData(Data); };
 
             SetDownGradeGroupButtonState();
             
