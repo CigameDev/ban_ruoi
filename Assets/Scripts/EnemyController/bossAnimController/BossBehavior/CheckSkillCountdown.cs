@@ -8,6 +8,7 @@ public class CheckSkillCountDown : Conditional
 {
     public SharedFloat countdownTimer;
     public bool triggerOnce;
+    public SharedBool canAtk;
     public override TaskStatus OnUpdate()
     {
         if (countdownTimer.Value <= 0f)
@@ -18,6 +19,7 @@ public class CheckSkillCountDown : Conditional
             }
             return TaskStatus.Success;
         }
+        canAtk.SetValue(false);
         return TaskStatus.Failure;
     }
 }
