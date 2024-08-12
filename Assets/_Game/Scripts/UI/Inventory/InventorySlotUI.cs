@@ -28,7 +28,25 @@ namespace SpaceShip.UI
         public GameObject equipped;
 
         public Image imgEmpty;
-        public SlotInventory Data { get; set; }
+
+        private SlotInventory _data;
+
+        public SlotInventory Data
+        {
+            get => _data;
+            private set
+            {
+                if (_data == value) return;
+                if (_data != null)
+                {
+                    _data.OnItemValueChanged = null;
+                }
+
+                _data = value;
+                _data.OnItemValueChanged += RefreshData;
+            }
+        }
+
         public EquipmentUIShow equipmentUIShow;
         private IShowItemInfoUI[] _showItemInfoUI;
         public bool mergeMode;
@@ -48,10 +66,7 @@ namespace SpaceShip.UI
         protected override void OnDisable()
         {
             base.OnDisable();
-            if (Data != null)
-            {
-                Data.OnItemValueChanged -= () => SetData(Data);
-            }
+            Data = null;
         }
 
         private void Init()
@@ -67,10 +82,7 @@ namespace SpaceShip.UI
             // base.setData(data);
 
             Data = data;
-
-            Data.OnItemValueChanged -= () => SetData(Data);
-            Data.OnItemValueChanged += () => SetData(Data);
-
+            
             foreach (var showInfo in _showItemInfoUI)
             {
                 if (showInfo.IsCanShowItem(data))
@@ -146,6 +158,11 @@ namespace SpaceShip.UI
 
                 objNotice.SetActive(false);
             }*/
+        }
+
+        private void RefreshData()
+        {
+            SetData(Data);
         }
 
 
