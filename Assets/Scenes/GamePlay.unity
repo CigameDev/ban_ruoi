@@ -378,6 +378,7 @@ MonoBehaviour:
   EditorWaveResolutionIndex: 6
   isPlaying: 0
   isGameplayLoaded: 0
+  hasEnteredHomeFirstTime: 1
 --- !u!224 &79987311
 RectTransform:
   m_ObjectHideFlags: 0
@@ -703,10 +704,6 @@ PrefabInstance:
     - target: {fileID: 318577489157807450, guid: f8e7b15415b030d44a1be35ac55cf9ea, type: 3}
       propertyPath: showZeroDmg
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 318577489157807450, guid: f8e7b15415b030d44a1be35ac55cf9ea, type: 3}
-      propertyPath: configs.Array.data[0].normalDamage
-      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 318577489157807460, guid: f8e7b15415b030d44a1be35ac55cf9ea, type: 3}
       propertyPath: m_Name
@@ -7086,6 +7083,7 @@ MonoBehaviour:
   isEditPath: 0
   isEditWave: 0
   genTrap: {fileID: 1787420684}
+  alreadyShieldedEnemies: []
 --- !u!114 &1790484077429207973
 MonoBehaviour:
   m_ObjectHideFlags: 0
