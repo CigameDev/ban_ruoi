@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5175594004494340565}
   - component: {fileID: 3896305821753413246}
-  - component: {fileID: 383672307928163048}
+  - component: {fileID: 432122589941912903}
   m_Layer: 15
   m_Name: GameObject
   m_TagString: Untagged
@@ -55,20 +55,8 @@ MonoBehaviour:
       m_Calls: []
   OnStartShotSession:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
-  expectCooldown: 3.85
+      m_Calls: []
+  expectCooldown: 0.5
   _AxisMove: 0
   _StartOnAwake: 0
   _StartOnAwakeDelay: 1
@@ -127,7 +115,7 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
---- !u!114 &383672307928163048
+--- !u!114 &432122589941912903
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -136,36 +124,23 @@ MonoBehaviour:
   m_GameObject: {fileID: 2237812873221449290}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f81098b61accae8408e398843d323fcf, type: 3}
+  m_Script: {fileID: 11500000, guid: 81266d34ced31764abd16c65af865573, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   shotCtrl: {fileID: 3896305821753413246}
   shotRight: {fileID: 4780435746951354921}
-  shotLeft: {fileID: 0}
-  bulletLevels: []
-  finalBullet: {fileID: 1790484075533382490, guid: d9f16d05430447c49b25a993836f3b31, type: 3}
   _shotBulletCtrls:
-  - rid: 8016340548473061516
-  - rid: 8016340548473061517
-  - rid: 8016340548473061520
-  - rid: 8016340548473061523
-  - rid: 8016340548473061526
-  - rid: 8016340548473061529
-  templateBulletCtrl:
-    rid: 8016340480336069144
-  delay2Shot:
-  - 1
-  - 0.5
+  - rid: 4936855873848607086
+  - rid: 4936855873848607087
+  - rid: 4936855873848607088
+  - rid: 4936855873848607089
+  - rid: 4936855873848607090
+  - rid: 4936855873848607091
+  delay2Shot: []
   references:
     version: 2
     RefIds:
-    - rid: 8016340480336069144
-      type: {class: ShotBulletCtrlWrapMulti, ns: SpaceShip.Core, asm: Assembly-CSharp}
-      data:
-        priorityTimingCtrl: 0
-        playMultiTiming: 0
-        shotBulletCtrls: []
-    - rid: 8016340548473061516
+    - rid: 4936855873848607086
       type: {class: ShotBulletCtrlFormation, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         priorityTimingCtrl: 0
@@ -187,15 +162,48 @@ MonoBehaviour:
         rotateFollow: 0
         accelSpeed: 0
         cachePosition: 0
-    - rid: 8016340548473061517
+    - rid: 4936855873848607087
       type: {class: ShotBulletCtrlWrapMulti, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         priorityTimingCtrl: 0
         playMultiTiming: 0
         shotBulletCtrls:
-        - rid: 8016340548473061518
-        - rid: 8016340548473061519
-    - rid: 8016340548473061518
+        - rid: 4936855873848607092
+        - rid: 4936855873848607093
+    - rid: 4936855873848607088
+      type: {class: ShotBulletCtrlWrapMulti, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        priorityTimingCtrl: 0
+        playMultiTiming: 0
+        shotBulletCtrls:
+        - rid: 4936855873848607094
+        - rid: 4936855873848607095
+    - rid: 4936855873848607089
+      type: {class: ShotBulletCtrlWrapMulti, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        priorityTimingCtrl: 0
+        playMultiTiming: 0
+        shotBulletCtrls:
+        - rid: 4936855873848607096
+        - rid: 4936855873848607097
+    - rid: 4936855873848607090
+      type: {class: ShotBulletCtrlWrapMulti, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        priorityTimingCtrl: 0
+        playMultiTiming: 0
+        shotBulletCtrls:
+        - rid: 4936855873848607098
+        - rid: 4936855873848607099
+    - rid: 4936855873848607091
+      type: {class: ShotBulletCtrlWrapMulti, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        priorityTimingCtrl: 0
+        playMultiTiming: 0
+        shotBulletCtrls:
+        - rid: 4936855873848607100
+        - rid: 4936855873848607101
+        - rid: 4936855873848607102
+    - rid: 4936855873848607092
       type: {class: ShotBulletCtrlFormation, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         priorityTimingCtrl: 0
@@ -217,22 +225,14 @@ MonoBehaviour:
         rotateFollow: 0
         accelSpeed: 0
         cachePosition: 0
-    - rid: 8016340548473061519
+    - rid: 4936855873848607093
       type: {class: ShotBulletCtrlSwitchBullet, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
-        prefabBullet: {fileID: 0}
+        prefabBullet: {fileID: 1790484075533382490, guid: 54f9e958d84f5aa42bf587b2ccd5a529, type: 3}
         shotNumber: 0
-        shotNumbers: 
+        shotNumbers: 01000000
         isReverse: 0
-    - rid: 8016340548473061520
-      type: {class: ShotBulletCtrlWrapMulti, ns: SpaceShip.Core, asm: Assembly-CSharp}
-      data:
-        priorityTimingCtrl: 0
-        playMultiTiming: 0
-        shotBulletCtrls:
-        - rid: 8016340548473061521
-        - rid: 8016340548473061522
-    - rid: 8016340548473061521
+    - rid: 4936855873848607094
       type: {class: ShotBulletCtrlFormation, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         priorityTimingCtrl: 0
@@ -254,22 +254,14 @@ MonoBehaviour:
         rotateFollow: 0
         accelSpeed: 0
         cachePosition: 0
-    - rid: 8016340548473061522
+    - rid: 4936855873848607095
       type: {class: ShotBulletCtrlSwitchBullet, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
-        prefabBullet: {fileID: 0}
+        prefabBullet: {fileID: 1790484075533382490, guid: 54f9e958d84f5aa42bf587b2ccd5a529, type: 3}
         shotNumber: 0
-        shotNumbers: 
+        shotNumbers: 0100000002000000
         isReverse: 0
-    - rid: 8016340548473061523
-      type: {class: ShotBulletCtrlWrapMulti, ns: SpaceShip.Core, asm: Assembly-CSharp}
-      data:
-        priorityTimingCtrl: 0
-        playMultiTiming: 0
-        shotBulletCtrls:
-        - rid: 8016340548473061524
-        - rid: 8016340548473061525
-    - rid: 8016340548473061524
+    - rid: 4936855873848607096
       type: {class: ShotBulletCtrlFormation, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         priorityTimingCtrl: 0
@@ -291,22 +283,14 @@ MonoBehaviour:
         rotateFollow: 0
         accelSpeed: 0
         cachePosition: 0
-    - rid: 8016340548473061525
+    - rid: 4936855873848607097
       type: {class: ShotBulletCtrlSwitchBullet, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
-        prefabBullet: {fileID: 0}
+        prefabBullet: {fileID: 1790484075533382490, guid: 54f9e958d84f5aa42bf587b2ccd5a529, type: 3}
         shotNumber: 0
-        shotNumbers: 
+        shotNumbers: 01000000
         isReverse: 0
-    - rid: 8016340548473061526
-      type: {class: ShotBulletCtrlWrapMulti, ns: SpaceShip.Core, asm: Assembly-CSharp}
-      data:
-        priorityTimingCtrl: 0
-        playMultiTiming: 0
-        shotBulletCtrls:
-        - rid: 8016340548473061527
-        - rid: 8016340548473061528
-    - rid: 8016340548473061527
+    - rid: 4936855873848607098
       type: {class: ShotBulletCtrlFormation, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         priorityTimingCtrl: 0
@@ -328,22 +312,14 @@ MonoBehaviour:
         rotateFollow: 0
         accelSpeed: 0
         cachePosition: 0
-    - rid: 8016340548473061528
+    - rid: 4936855873848607099
       type: {class: ShotBulletCtrlSwitchBullet, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
-        prefabBullet: {fileID: 0}
+        prefabBullet: {fileID: 1790484075533382490, guid: 54f9e958d84f5aa42bf587b2ccd5a529, type: 3}
         shotNumber: 0
-        shotNumbers: 
+        shotNumbers: 0100000002000000
         isReverse: 0
-    - rid: 8016340548473061529
-      type: {class: ShotBulletCtrlWrapMulti, ns: SpaceShip.Core, asm: Assembly-CSharp}
-      data:
-        priorityTimingCtrl: 0
-        playMultiTiming: 0
-        shotBulletCtrls:
-        - rid: 8016340548473061530
-        - rid: 8016340548473061531
-    - rid: 8016340548473061530
+    - rid: 4936855873848607100
       type: {class: ShotBulletCtrlFormation, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         priorityTimingCtrl: 0
@@ -365,12 +341,19 @@ MonoBehaviour:
         rotateFollow: 0
         accelSpeed: 0
         cachePosition: 0
-    - rid: 8016340548473061531
+    - rid: 4936855873848607101
       type: {class: ShotBulletCtrlSwitchBullet, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
-        prefabBullet: {fileID: 0}
+        prefabBullet: {fileID: 1790484075533382490, guid: 54f9e958d84f5aa42bf587b2ccd5a529, type: 3}
         shotNumber: 0
-        shotNumbers: 
+        shotNumbers: 0200000003000000
+        isReverse: 0
+    - rid: 4936855873848607102
+      type: {class: ShotBulletCtrlSwitchBullet, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        prefabBullet: {fileID: 1790484075533382490, guid: d9f16d05430447c49b25a993836f3b31, type: 3}
+        shotNumber: 0
+        shotNumbers: 01000000
         isReverse: 0
 --- !u!1 &5597310348371805742
 GameObject:
@@ -397,7 +380,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5597310348371805742}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1, y: 1, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -421,9 +404,9 @@ MonoBehaviour:
   _BulletPrefab: {fileID: 7048802421823701751, guid: a2b54dfab81ab9d4a8ee71c57d912a0f, type: 3}
   _repeat: 0
   _BulletNum: 2
-  _BulletSpeed: 5
+  _BulletSpeed: 15
   bulletSpeedDependStat: 41
-  _AccelerationSpeed: 0
+  _AccelerationSpeed: 3
   _AccelerationTurn: 0
   _UsePauseAndResume: 0
   _PauseTime: 0
@@ -580,6 +563,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3693615577223357775, guid: 1badc025820b2574891b85540b9cc528, type: 3}
+      propertyPath: atkParternController
+      value: 
+      objectReference: {fileID: 432122589941912903}
     - target: {fileID: 5222517260010801703, guid: 1badc025820b2574891b85540b9cc528, type: 3}
       propertyPath: m_Name
       value: AbilityPattern_RangerCannon
