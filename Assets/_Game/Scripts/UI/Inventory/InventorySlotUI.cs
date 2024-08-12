@@ -36,14 +36,18 @@ namespace SpaceShip.UI
             get => _data;
             private set
             {
-                if (_data == value) return;
-                if (_data != null)
+                if (_data != value)
                 {
-                    _data.OnItemValueChanged = null;
+                    if (_data != null)
+                    {
+                        _data.OnItemValueChanged -= RefreshData;
+                    }
+                    _data = value;
+                    if (value != null)
+                    {
+                        _data.OnItemValueChanged += RefreshData;
+                    }  
                 }
-
-                _data = value;
-                _data.OnItemValueChanged += RefreshData;
             }
         }
 
@@ -66,7 +70,10 @@ namespace SpaceShip.UI
         protected override void OnDisable()
         {
             base.OnDisable();
-            Data = null;
+            if (Data != null)
+            {
+                Data.OnItemValueChanged -= RefreshData;
+            }
         }
 
         private void Init()
