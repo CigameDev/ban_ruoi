@@ -23,6 +23,8 @@ namespace SpaceShip.Core
 
         [SerializeReference] public ShotBulletCtrlWrapMulti templateBulletCtrl;
 
+        public List<float> delay2Shot;
+
         private void Awake()
         {
             defaultBulletCtrl = new IShotBulletCtrl[2];
@@ -53,6 +55,9 @@ namespace SpaceShip.Core
                 wrapperRight.shotBulletCtrls.Add(addBulletCtrl.Clone());
                 wrapperLeft.shotBulletCtrls.Add(addBulletCtrl.Clone());
             }
+            
+            var delayShot = delay2Shot != null && delay2Shot.Count > level ? delay2Shot[level] : 0;
+            shotCtrl._ShotList[0]._AfterDelay = delayShot;
             switch (level)
             {
                 case 0: break;

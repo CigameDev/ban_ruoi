@@ -178,6 +178,15 @@ namespace SpaceShip.Core
                 case ModifiedType.FlatAdd: return Convert.ToSingle(config);
             }
         }
+        
+        // Method to convert string to enum
+        public static class EnumUtils
+        {
+            public static bool TryConvertStringToEnum<TEnum>(string value, out TEnum result) where TEnum : struct
+            {
+                return Enum.TryParse(value, true, out result);
+            }
+        }
 
         public static int GetPriorityInConfig(string[] infoConfigs,int defValue = 0 )
         {

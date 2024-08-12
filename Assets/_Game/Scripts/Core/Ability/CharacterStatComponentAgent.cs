@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 #if UNITY_EDITOR
@@ -9,10 +10,9 @@ namespace SpaceShip.Core
     [DisallowMultipleComponent]
     public class CharacterStatComponentAgent : CharacterStatComponent
     {
-        [SerializeReference]
-        public List<ICustomHandleStat> customHandleStat;
+        [SerializeReference] public List<ICustomHandleStat> customHandleStat;
         public CharacterStatComponent parentCharacterStatComponent;
-
+        private UbhBullet _ubhBullet;
 
         public override UnitType GetUnityType()
         {
@@ -41,11 +41,15 @@ namespace SpaceShip.Core
             RegisterParentEvent();
             // LoadModified();
             RaiseStatChangedEvent(StatType.all); //raise refresh all stats action
+            _ubhBullet = GetComponent<UbhBullet>();
+        }
+
+        private void OnDestroy()
+        {
         }
 
 
-        
-        
+
 #if UNITY_EDITOR
         private void OnValidate()
         {
@@ -63,6 +67,17 @@ namespace SpaceShip.Core
         {
             base.OnEnable();
             RegisterOwnerAgent();
+            InjectBulletBehavior();
+        }
+
+        
+        private void InjectBulletBehavior()
+        {
+            if (_ubhBullet == null || statSettings == null || statSettings.bulletBehaviors == null || statSettings.bulletBehaviors.Count == 0) return;
+            foreach (var b in statSettings.bulletBehaviors)
+            {
+                _ubhBullet.AddBulletBehavior(b.Clone());
+            }
         }
 
         private void RegisterOwnerAgent()
@@ -81,8 +96,6 @@ namespace SpaceShip.Core
         }
 
 
-        
-
         public void SetParent(CharacterStatComponent parent)
         {
             if (parent == this)
@@ -95,6 +108,7 @@ namespace SpaceShip.Core
             {
                 return;
             }
+
             // if (parent != null && parent.gameObject == this.gameObject)
             // {
             //     Debug.LogError("Parent CharacterStatComponentAgent should not on same game object");
@@ -132,9 +146,8 @@ namespace SpaceShip.Core
                 parentCharacterStatComponent.OnUnitTypeChanged -= OnParentUnitTypeChanged;
                 SetUnitType(UnitType.Unknown);
             }
-
-            
         }
+
         private void OnParentStatChanged(StatType stat)
         {
             RaiseStatChangedEvent(stat);
@@ -161,9 +174,10 @@ namespace SpaceShip.Core
                 var customHandle = customHandleStat?.FirstOrDefault(x => x.IsCustomHandle(statType));
                 if (customHandle != null)
                 {
-                    return customHandle.GetStatValue(statType,this);
+                    return customHandle.GetStatValue(statType, this);
                 }
             }
+
             var value = parentCharacterStatComponent?.GetStatValue(statType) ?? 0f;
             if (stats.TryGetValue((int)statType, out var mod))
             {

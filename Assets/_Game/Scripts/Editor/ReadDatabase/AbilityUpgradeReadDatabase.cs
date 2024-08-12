@@ -129,13 +129,14 @@ namespace SpaceShip.BG_Database
         {
             if (string.IsNullOrWhiteSpace(configString)) return;
             var infoConfigs = configString.Split(";");
+            // var keyUpgrade = infoConfigs[0].Trim().ToLower();
             var keyUpgrade = infoConfigs[0].Trim().ToLower();
             if (dictRewrite.ContainsKey(keyUpgrade))
             {
                 var rewrite = dictRewrite[keyUpgrade];
                 configString = rewrite.DoRewrite(infoConfigs);
                 infoConfigs = configString.Split(";");
-                keyUpgrade = infoConfigs[0].Trim().ToLower();
+                keyUpgrade = infoConfigs[0].Trim();
             }
 
             if (configParses.ContainsKey(keyUpgrade))

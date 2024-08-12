@@ -36590,6 +36590,121 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
+--- !u!1 &3298195223082785788
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5374390775842347545}
+  - component: {fileID: 1667667636986799426}
+  m_Layer: 2
+  m_Name: State Machine
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5374390775842347545
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3298195223082785788}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4539895616308674615}
+  m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1667667636986799426
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3298195223082785788}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c95737371d97a2747845a945bae3b2de, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  graph:
+    states:
+    - position: {x: 148, y: 218}
+      id: State
+      onEnterState:
+        m_PersistentCalls:
+          m_Calls: []
+      onExitState:
+        m_PersistentCalls:
+          m_Calls: []
+      onUpdateState:
+        m_PersistentCalls:
+          m_Calls: []
+    - position: {x: 381, y: 94}
+      id: burn
+      onEnterState:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 3182740739202546828}
+            m_TargetAssemblyTypeName: UnityEngine.Behaviour, UnityEngine
+            m_MethodName: set_enabled
+            m_Mode: 6
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 1
+            m_CallState: 2
+      onExitState:
+        m_PersistentCalls:
+          m_Calls: []
+      onUpdateState:
+        m_PersistentCalls:
+          m_Calls: []
+    - position: {x: 401, y: 226}
+      id: unburn
+      onEnterState:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 3182740739202546828}
+            m_TargetAssemblyTypeName: UnityEngine.Behaviour, UnityEngine
+            m_MethodName: set_enabled
+            m_Mode: 6
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+      onExitState:
+        m_PersistentCalls:
+          m_Calls: []
+      onUpdateState:
+        m_PersistentCalls:
+          m_Calls: []
+    anyStates: []
+    transitions: []
+    preferences:
+      zoomSettings:
+        zoomFactor: 1
+      dragSettings:
+        dragOffset: {x: 0, y: 0}
+      gridSettings:
+        isEnabled: 1
+      labelSettings:
+        isEnabled: 1
+    entryState: State
 --- !u!1 &3445351409381913857
 GameObject:
   m_ObjectHideFlags: 0
@@ -51311,6 +51426,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8190746596890999963}
+  - {fileID: 5374390775842347545}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -51335,7 +51451,7 @@ MonoBehaviour:
   bulletLife: 1
   noLife: 1
   noRecycleLifeZero: 0
-  stateMachine: {fileID: 0}
+  stateMachine: {fileID: 1667667636986799426}
   isDamageOverTime: 0
   dotDamageDelay: 0.5
   singleTarget: 0
@@ -51562,7 +51678,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2180f98c0e1a8ef448aa01225a6ee9e1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  statSettings: {fileID: 11400000, guid: 2cf40383d2222e741b4a4f92f9fe1477, type: 2}
+  statSettings: {fileID: 11400000, guid: c62130a3590d20d419cef6710abdb5c9, type: 2}
   statModifiers: []
   raiseEndLife: 0
   id: 
@@ -56487,6 +56603,7 @@ GameObject:
   - component: {fileID: 3771350431581263196}
   - component: {fileID: 1992955864281188641}
   - component: {fileID: 6803741877183111507}
+  - component: {fileID: 3182740739202546828}
   m_Layer: 2
   m_Name: Damage
   m_TagString: PlayerBullet
@@ -56539,6 +56656,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   bullet: {fileID: 1612652342132196133}
   damageAgent: {fileID: 0}
+--- !u!114 &3182740739202546828
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5438261792383234071}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77affdadd9f7fcc44bff7265c71e8068, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  weaponEffect: 5
+  effectItem: {fileID: 11400000, guid: c6b7c7f75f4e8ce49976450c4f904103, type: 2}
+  _Power: 0
+  owner: {fileID: 0}
+  weaponStats: {fileID: 0}
 --- !u!1 &5519498249450924691
 GameObject:
   m_ObjectHideFlags: 0
