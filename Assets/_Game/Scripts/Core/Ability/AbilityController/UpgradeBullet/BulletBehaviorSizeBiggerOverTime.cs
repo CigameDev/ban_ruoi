@@ -15,6 +15,7 @@ namespace SpaceShip.Core
         public ValueModified valueModified;
         public float timeApply = 0.1f;
         public Vector3 options = Vector3.one;
+        public bool activeImmediate;
 
         [MinValue(0f)] public float maxValue;
         [MinValue(0f)] public float minValue;
@@ -28,12 +29,24 @@ namespace SpaceShip.Core
 
         protected override void OnActive()
         {
-            _bullet.OnShot += OnBulletShot;
+            if (activeImmediate)
+            {
+                StartBigger();
+            }
+            else
+            {
+                _bullet.OnShot += OnBulletShot;
+            }
         }
 
         private void OnBulletShot()
         {
             _bullet.OnShot -= OnBulletShot;
+            StartBigger();
+        }
+
+        private void StartBigger()
+        {
             if (_coroutineBigger != null)
             {
                 _bullet.StopCoroutine(_coroutineBigger);
@@ -84,6 +97,7 @@ namespace SpaceShip.Core
 
         public IEnumerator MakeBulletBiggerOverTime()
         {
+            yield return new WaitForEndOfFrame();
             var wait = new WaitForSeconds(timeApply);
             _startScale = _bullet.transform.localScale;
             var currentSize = startValue;
@@ -134,6 +148,7 @@ namespace SpaceShip.Core
             clone.valueModified = valueModified.Clone();
             clone.options = options;
             clone.relativeToStartScale = relativeToStartScale;
+            clone.activeImmediate = activeImmediate;
             return clone;
         }
 
@@ -143,7 +158,7 @@ namespace SpaceShip.Core
             clone.valueModified.priority = Convert.ToInt32(configs[2]);
             if (configs.Length > 3)
             {
-                clone.valueModified.modifiedType = LogicUtils.GetModType(configs[3]);   
+                clone.valueModified.modifiedType = LogicUtils.GetModType(configs[3]);
             }
             else
             {
@@ -157,9 +172,24 @@ namespace SpaceShip.Core
             return clone;
         }
 
-        public void DoUpdate(string[] infoConfigs)
+        public void DoUpdate(string[] configs)
         {
-            Debug.LogError($"{GetType().Name} not support update upgrade");
+            // Debug.LogError($"{GetType().Name} not support update upgrade");
+            var clone = this;
+            clone.valueModified.priority = Convert.ToInt32(configs[2]);
+            if (configs.Length > 3)
+            {
+                clone.valueModified.modifiedType = LogicUtils.GetModType(configs[3]);
+            }
+            else
+            {
+                clone.valueModified.modifiedType = ModifiedType.PercentMulti;
+            }
+
+            clone.valueModified.value = LogicUtils.GetValueByModType(configs[1], clone.valueModified.modifiedType);
+            clone.startValue = clone.valueModified.value;
+            clone.maxValue = clone.startValue; //force change size immediate
+            clone.minValue = clone.startValue; //force change size immediate
         }
 
         public void SetCanReload(bool canReload)
