@@ -39,8 +39,10 @@ public class HomeView : MonoBehaviour
     [SerializeField] Button showMapBtn, chapterRewardBtn, idleRewardBtn, playBtn;
     [SerializeField] Button battlePassBtn;
     [SerializeField] Button energyButton;
+    [SerializeField] Button goldButton, gemButton;
     [SerializeField] Image fillImageLevel;
     [SerializeField] GameEvent eventCommandShowBlockInput, eventShowLoadingScreen;
+    [SerializeField] GameEvent eventScrollGemGroup,eventScrollGoldGroup;
     [SerializeField] ListSkeletonDataMap listSkeDataMap;
     [SerializeField] Localize i2NameMap;
     [SerializeField] SupplyBoxPanel supplyBoxPanel;
@@ -151,6 +153,8 @@ public class HomeView : MonoBehaviour
         talentTreeBtn.onClick.AddListener(ClickTalentTreeBtn);
         settingBtn.onClick.AddListener(OnClickSetting);
         energyButton.onClick.AddListener(OnClickEnergyBtn);
+        gemButton.onClick.AddListener(OnClickGemBtn);
+        goldButton.onClick.AddListener(OnClickGoldBtn);
 
         _maps = MapManager.Instance.GetMaps();
 
@@ -181,6 +185,19 @@ public class HomeView : MonoBehaviour
 
         IAPManager.instance.ClaimAllRewardRestore();
         CheckShowStarterPack();
+    }
+
+    private void OnClickGoldBtn()
+    {
+        ClickShopBtn();
+        eventScrollGoldGroup?.Raise();
+    }
+
+    private void OnClickGemBtn()
+    {
+        ClickShopBtn();
+        eventScrollGemGroup?.Raise();
+
     }
 
     private IEnumerator IEShowCooldownEnergy()
@@ -553,12 +570,15 @@ public class HomeView : MonoBehaviour
         //idleRewardBtn.onClick.RemoveListener(ClickIdleRewardBtn);
         //playBtn.onClick.RemoveListener(ClickPlayButton);
 
-        //shopBtn.onClick.RemoveListener(ClickShopBtn);
-        //inventoryBtn.onClick.RemoveListener(ClickInventoryBtn);
-        //battleBtn.onClick.RemoveListener(ClickBattleBtn);
-        //specialModeBtn.onClick.RemoveListener(ClickSpecialModeBtn);
-        //talentTreeBtn.onClick.RemoveListener(ClickTalentTreeBtn);
-        //energyButton.onClick.RemoveListener(OnClickEnergyBtn);
+        shopBtn.onClick.RemoveListener(ClickShopBtn);
+        inventoryBtn.onClick.RemoveListener(ClickInventoryBtn);
+        battleBtn.onClick.RemoveListener(ClickBattleBtn);
+        specialModeBtn.onClick.RemoveListener(ClickSpecialModeBtn);
+        talentTreeBtn.onClick.RemoveListener(ClickTalentTreeBtn);
+        settingBtn.onClick.RemoveListener(OnClickSetting);
+        energyButton.onClick.RemoveListener(OnClickEnergyBtn);
+        gemButton.onClick.RemoveListener(OnClickGemBtn);
+        goldButton.onClick.RemoveListener(OnClickGoldBtn);
 
         RemoveAllListener();
     }

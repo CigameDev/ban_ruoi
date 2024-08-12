@@ -1,3 +1,4 @@
+using I2.Loc;
 using ScriptableObjectArchitecture;
 using SpaceShip.Core;
 using SpaceShip.Data;
@@ -151,6 +152,7 @@ namespace SpaceShip.UI
 
                 energyBtn.gameObject.SetActive(true);
                 timeleftEnergy.text = $"Remaining: {remainEnergy}";
+                timeleftEnergy.text = $"{LocalizationManager.GetTranslation(GameConst.TIME_REMAIN)}: {remainEnergy}";
             }
             else
             {

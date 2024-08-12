@@ -1,12 +1,11 @@
+using EazyEngine.UI;
+using ScriptableObjectArchitecture;
+using SpaceShip.Core;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using EazyEngine.UI;
-using ScriptableObjectArchitecture;
-using SpaceShip.Core;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -20,7 +19,7 @@ namespace SpaceShip.UI
         public Button btnClaim;
         public GameObject viewReward;
         public GameObject noReward;
-        public float minTimeClaim = 30f;
+        public float minTimeClaim = 600f;
         public GameEvent eventQuickRewardOpen;
         public Button quickButton;
         private List<IdleRewardCalculate> _idleRewardCalculates = new();
