@@ -40,6 +40,11 @@ namespace SpaceShip.Core
             }
         }
 
+        public string GetValueInString()
+        {
+            return modifiedType == ModifiedType.PercentMulti ? $"{value * 100}%" : $"{value}";
+        }
+
 
         public ValueModified Clone()
         {

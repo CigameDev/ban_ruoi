@@ -40,7 +40,8 @@ namespace ScriptableObjectArchitecture
             }
         }
 
-        public StatModifier CalculateEquipmentStat(CharacterEquipmentItem item, ItemInstance itemInfo,bool applyOption = true)
+        public StatModifier CalculateEquipmentStat(CharacterEquipmentItem item, ItemInstance itemInfo,
+            bool applyOption = true)
         {
             //tính chỉ số gốc theo item tier(A,SSS) và loại item
             var baseStatData = dataBaseStats.Value.GetBaseStatMod(item);
@@ -59,7 +60,7 @@ namespace ScriptableObjectArchitecture
                 if (applyOption)
                 {
                     //apply option stat
-                    var options = equipmentStatsDataConfigVariable.Value.FindStatsData(item, itemInfo.ItemRarity);
+                    var options = GetEquipmentStatsData(item, itemInfo);
                     float addValue = 0;
                     foreach (var x in options)
                     {
@@ -71,11 +72,21 @@ namespace ScriptableObjectArchitecture
 
                     modBase.Value += (int)addValue;
                 }
-                
+
                 return modBase;
             }
 
             return null;
+        }
+
+        public List<EquipmentStatsData> GetEquipmentStatsData(CharacterEquipmentItem item, ItemInstance itemInfo)
+        {
+            return equipmentStatsDataConfigVariable.Value.FindStatsData(item, itemInfo.ItemRarity);
+        }
+        
+        public List<EquipmentStatsData> GetEquipmentAllStatsData(CharacterEquipmentItem item)
+        {
+            return equipmentStatsDataConfigVariable.Value.FindAllStatsData(item);
         }
 
         public void ApplyEquipmentEquip(PlaneData planeData)
@@ -104,7 +115,7 @@ namespace ScriptableObjectArchitecture
                     }
                 }
 
-                var modStat = CalculateEquipmentStat(item, itemInfo,true);
+                var modStat = CalculateEquipmentStat(item, itemInfo, true);
                 if (modStat != null)
                 {
                     planeData.statModifiers.Add(modStat);

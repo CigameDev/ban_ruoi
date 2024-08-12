@@ -50,8 +50,6 @@ namespace SpaceShip.Equipment
 	public struct BoosterConfig
 	{
 		public ItemRarity itemRarity;
-		public string textDescription;
-		public StatSelectorModifer booster;
 	}
 
 	public class StatSelectorModifer
