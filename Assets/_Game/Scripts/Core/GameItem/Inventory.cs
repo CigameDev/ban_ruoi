@@ -6,6 +6,7 @@ using Sirenix.OdinInspector;
 using SpaceShip.Equipment;
 using SpaceShip.UI;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.Serialization;
 
 namespace SpaceShip.Core
@@ -298,6 +299,15 @@ namespace SpaceShip.Core
             return GetItem().rank;
         }
 
+        
+        [NonSerialized]
+        public UnityAction OnItemValueChanged;
+
+        public void OnItemChangeValueAction()
+        {
+            OnItemValueChanged?.Invoke();
+        }
+
     }
 
 
@@ -316,6 +326,7 @@ namespace SpaceShip.Core
         public int previousQuantity;
         public SlotInventory currentSlot;
         public BehaviorType behaviorType;
+        public IExtendData oldData;
     }
 
 
@@ -324,7 +335,8 @@ namespace SpaceShip.Core
         Normal,
         Equip,
         UnEquip,
-        Reload
+        Reload,
+        DataChanged
     }
 
     public interface IEquipAble
@@ -375,6 +387,10 @@ namespace SpaceShip.Core
 
                 return _itemRarity;
             }
+            set
+            {
+                _itemRarity = value;
+            }
         }
 
         public int Price
@@ -398,7 +414,11 @@ namespace SpaceShip.Core
         public string Rarity
         {
             get => rarity;
-            set => rarity = value;
+            set
+            {
+                rarity = value;
+                ItemRarity = GameDatabase.Instance.GetItem<ItemRarity>(value);
+            }
         }
 
         public bool IsEquip

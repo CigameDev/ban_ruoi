@@ -48,6 +48,7 @@ public class GameConst
     public const string LOCK_FEATURE = "UI/LockFeature";
 
     public const string REACHED_LEVEL = "HomeUI/ReachedLevel";
+    public const string NOMORE_TODAY = "HomeUI/Quick_Reward_NoMoreToday";
     public const string SHOP = "Shop/";
     public const string TIME_REMAIN = "UI/Remaining";
     public const string STARER_PACK = "STARTER_PACK";

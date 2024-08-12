@@ -7,6 +7,7 @@ using SpaceShip.Core;
 using SpaceShip.Data;
 using SpaceShip.UI;
 using UnityEditor;
+using UnityEditor.AdaptivePerformance.Simulator.Editor;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Rendering;
@@ -74,6 +75,37 @@ namespace ScriptableObjectArchitecture
             return rewardsConfig;
         }
 
+        public List<IReward> GetCurrentQuickRewardConfig()
+        {
+            IdleRewardsConfig idleRewardsConfig = GetCurrentIdleRewardConfig();
+            List<IReward> rewards = new List<IReward>();
+            foreach(IdleRewardProduce idleRewardProduce in idleRewardsConfig.idleProduceRewards)
+            {
+                int quantity = (int)Math.Floor(idleRewardProduce.rateOnSecond * 60 * 60 * 4);
+                if(quantity > 0)
+                {
+                    IReward r = idleRewardProduce.reward.Clone();
+                    if(r is IRewardCanModify rewardCanModify)
+                    {
+                        rewardCanModify.SetModifyCtrl(null);
+                    }    
+                    if (r is ItemInventoryReward invenReward)
+                    {
+                        invenReward.amount = quantity;
+                        rewards.Add(invenReward);
+
+                    }
+                    else if (r is PackageReward packageReward)
+                    {
+                        packageReward.amount = quantity;
+                        rewards.Add(packageReward);
+                    }
+                }    
+               
+            }    
+
+            return rewards;
+        }    
         [Button]
         public void LoadData()
         {

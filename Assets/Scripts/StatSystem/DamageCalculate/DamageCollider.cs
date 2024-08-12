@@ -124,10 +124,10 @@ public class DamageCollider : MonoBehaviour, IBulletTarget, IArea
             }
         }
 
-
         if (_bulletDealDamage == null || _bulletDealDamage.IsDmgOnImpact(this)) //allow custom deal damage
         {
-            damageResult = _bulletDealDamage?.VerifyDamage(damageResult);
+            damageResult = _bulletDealDamage != null? _bulletDealDamage.VerifyDamage(damageResult):damageResult;
+            
             healthManager.TakeDamage(damageResult.damageAmount, collisionPosition, otherOwner.alignmentProvider,
                 damageResult);
         }

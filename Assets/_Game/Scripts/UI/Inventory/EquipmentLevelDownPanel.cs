@@ -98,7 +98,8 @@ namespace SpaceShip.UI
                 rewards = DataSource.Select(x => x.reward).ToList()
             });
             slotSelect.Value.dataExtend.Level = 1;
-            slotSelect.Raise();
+            slotSelect.Value.OnItemChangeValueAction();
+            // slotSelect.Raise();
             eventCommandCloseDialog.Raise();
         }
     }
