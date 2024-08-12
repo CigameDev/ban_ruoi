@@ -194,8 +194,14 @@ public class UIManager : MonoBehaviour
 				}
 			}
 		}
-		
-		ApplyTalentTreeStartGame();
+
+        if (planeData.startShooter == null)
+        {
+            planeData.startShooter = planeDataVariable.startShooter;
+        }
+		Manager.Instance.UpdateShooterAbilitiesStart(planeData.startShooter);
+
+        ApplyTalentTreeStartGame();
 		planeDataVariable.Value = planeData;
 		// player.OnStart();
 		genEnemy_Left.gameObject.SetActive(value: true);
