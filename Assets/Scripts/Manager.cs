@@ -212,6 +212,11 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         
     }    
 
+    public bool IsWeaponIDAbility(int idAbility)
+    {
+        return weaponAttackSO.IsWeaponId(idAbility);
+    }    
+
     private void GetMotherShipAbiRepeat()
     {
         for (int i = 1; i < motherShipAbi.Count; i++)//bo qua phan tu dau tien
@@ -1208,14 +1213,18 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         // saveData = dataManagerJson.Load(data);
     }
 
+    public void SaveFirstTime()
+    {
+        inventory.RemoveItem(energyItem, energySO.energyPerPlay);
+        Save();
+    }    
     IEnumerator LoadData()
     {
         if (!GameServiceManager.Instance.isResumeGame)
         {
             Manager.Instance.saveData.mapId = MapManager.Instance.GetCurrentMapId();
-            inventory.RemoveItem(energyItem, energySO.energyPerPlay);
-            playerDataVariable.Raise();
-            Save();
+            //inventory.RemoveItem(energyItem, energySO.energyPerPlay);
+            //Save();
             yield break;
         }
         yield return new WaitUntil(() => { return saveData != null; });
