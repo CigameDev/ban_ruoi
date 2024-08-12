@@ -64,7 +64,6 @@ namespace SpaceShip.UI
         private string GetStatName(StatType statType)
         {
             var formattedKey = string.Format(GameConst.STAT_KEY, statType.ToString().ToSnakeCase());
-            Debug.LogError(formattedKey);
             return I2.Loc.LocalizationManager.GetTranslation(formattedKey);
         }
     }
