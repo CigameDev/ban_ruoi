@@ -529,15 +529,6 @@ public class CardPanel : PopupBase
     {
         GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.SelectingAbility);
         canvasGroup.interactable = true;
-        //if (numberAbilitySelect == 1 && GameDatabase.instance.cheatSO.isSkipSecondAbi)
-        //{
-        //    canvasGroup.alpha = 1f;
-        //    OnClickContinueBtn();
-        //}
-        //else if (numberAbilitySelect == 2 && !GameDatabase.instance.cheatSO.isSkipSecondAbi)
-        //{
-        //    OnClickContinueBtn();
-        //}
         if(GameDatabase.instance.gameSettingSO.isSkipSecondAbi)
         {
             OnClickContinueBtn();
