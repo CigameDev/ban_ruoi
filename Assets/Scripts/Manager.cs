@@ -195,16 +195,17 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
 
     public void UpdateShooterAbilitiesStart(AbilityShooterItem abilityShooter)
     {
-        AbilityItem weapon = listAbilities.FirstOrDefault(x => x.id == abilityShooter.idAbility);
-        if(weapon != null)
+        AbilityItem weaponAbility = listAbilities.FirstOrDefault(x => x.id == abilityShooter.idAbility);
+        if(weaponAbility != null)
         {
-            shooterAbilities.Add(weapon);
-            if(abilityShooter == weaponAttackSO.phoenixGun)
+            shooterAbilities.Add(weaponAbility);
+            var conflictingAbility = weaponAttackSO.conflictingWeapons[abilityShooter];
+            if (conflictingAbility != null)
             {
-                var cresendalBlade = shooterAbilities.FirstOrDefault(x => x.id == weaponAttackSO.cresendalBlade.idAbility);
-                if(cresendalBlade != null)
+                var abi = shooterAbilities.FirstOrDefault(x => x.id == conflictingAbility.idAbility);
+                if(abi != null)
                 {
-                    shooterAbilities.Remove(cresendalBlade);
+                    shooterAbilities.Remove(abi);
                 }    
             }    
         }
