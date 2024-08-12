@@ -109,7 +109,7 @@ public class ENwayShot : UbhBaseShot, ISpreadConfig
 				{
 					prefab = _maxLevelBulletSM;
 				}
-				if ((upgradeLevel == 4 || upgradeLevel == 7) && angle == 0)
+				/*if ((upgradeLevel == 4 || upgradeLevel == 7) && angle == 0)
 				{
 					if (upgradeLevel == 4)
 					{
@@ -119,11 +119,11 @@ public class ENwayShot : UbhBaseShot, ISpreadConfig
 					{
 						prefab = _maxLevelBulletLG;
 					}
-				}
-				if (upgradeLevel == 7 && Mathf.Floor((wayIndex + 1) / 2) == Mathf.Floor(upgradeLevel / 2))
+				}*/
+				/*if (upgradeLevel == 7 && Mathf.Floor((wayIndex + 1) / 2) == Mathf.Floor(upgradeLevel / 2))
 				{
 					prefab = _maxLevelBulletMD;
-				}
+				}*/
 
 				UbhBullet bullet = GetBullet(bulletPosition, base.transform.rotation, false, prefab);
 

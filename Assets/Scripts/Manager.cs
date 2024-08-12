@@ -195,6 +195,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
 
     public void UpdateShooterAbilitiesStart(AbilityShooterItem abilityShooter)
     {
+        if(abilityShooter == null) return;
         AbilityItem weapon = listAbilities.FirstOrDefault(x => x.id == abilityShooter.idAbility);
         if(weapon != null)
         {
@@ -1213,7 +1214,6 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         {
             Manager.Instance.saveData.mapId = MapManager.Instance.GetCurrentMapId();
             inventory.RemoveItem(energyItem, energySO.energyPerPlay);
-            playerDataVariable.Raise();
             Save();
             yield break;
         }
