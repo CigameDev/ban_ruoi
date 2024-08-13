@@ -62,12 +62,10 @@ namespace SpaceShip.Data
                 {
                     chapterRewardSave = new ChapterRewardSave();
                 }
+
                 return chapterRewardSave;
             }
-            set
-            {
-                chapterRewardSave = value;
-            }
+            set { chapterRewardSave = value; }
         }
 
         public StarterPackDataSave StarterPackDataSave
@@ -78,28 +76,26 @@ namespace SpaceShip.Data
                 {
                     starterPackDataSave = new StarterPackDataSave();
                 }
+
                 return starterPackDataSave;
             }
-            set
-            {
-                starterPackDataSave = value;
-            }
-        }    
+            set { starterPackDataSave = value; }
+        }
+
         public GemShopDataSave GemShopDataSave
         {
             get
             {
-                if(gemShopDataSave == null)
+                if (gemShopDataSave == null)
                 {
                     gemShopDataSave = new GemShopDataSave();
-                }    
+                }
+
                 return gemShopDataSave;
             }
-            set
-            {
-                gemShopDataSave = value;
-            }
-        }    
+            set { gemShopDataSave = value; }
+        }
+
         public List<string> unlockedFeatures;
 
         public List<string> UnlockedFeatures
@@ -138,26 +134,25 @@ namespace SpaceShip.Data
                 {
                     iapPackDataSave = new IapPackDataSave();
                 }
+
                 return iapPackDataSave;
             }
-            set
-            {
-                iapPackDataSave = value;
-            }
+            set { iapPackDataSave = value; }
         }
 
         public DataResetShop DataResetShop
         {
             get
             {
-                if(dataResetShop == null)
+                if (dataResetShop == null)
                 {
                     dataResetShop = new DataResetShop();
-                }    
+                }
+
                 return dataResetShop;
             }
             set { dataResetShop = value; }
-        }    
+        }
 
 
         public SaveInfoEnergy SaveInfoEnergy
@@ -168,31 +163,60 @@ namespace SpaceShip.Data
                 {
                     saveInfoEnergy = new SaveInfoEnergy();
                 }
+
                 return saveInfoEnergy;
             }
             set { saveInfoEnergy = value; }
-        }    
+        }
 
         public DataSaveIdleReward DataSaveIdleReward
         {
             get
             {
-                if(dataSaveIdleReward == null)
+                if (dataSaveIdleReward == null)
                 {
                     dataSaveIdleReward = new DataSaveIdleReward();
                 }
+
                 return dataSaveIdleReward;
             }
             set { dataSaveIdleReward = value; }
-        }    
+        }
 
 
 #if UNITY_EDITOR
-        [ValueDropdown("GetAllItems")]
-        [FoldoutGroup("dev")]
-        [ES3NonSerializable]
-        [SerializeField] private string itemAdd;
+        [ValueDropdown("GetAllItems")] [FoldoutGroup("dev")] [BoxGroup("dev/Item")] [ES3NonSerializable] [SerializeField]
+        private string itemAdd;
 
+        [FoldoutGroup("dev")] [BoxGroup("dev/Item")] [ES3NonSerializable] [SerializeField]
+        private int quantityAdd = 1;
+
+        [FoldoutGroup("dev")] [BoxGroup("dev/Item")] [ES3NonSerializable] [SerializeField]
+        private bool autoSave = true;
+
+
+        [Button]
+        [FoldoutGroup("dev")] [BoxGroup("dev/Item")]
+        private void AddItem()
+        {
+            if (string.IsNullOrWhiteSpace(itemAdd)) return;
+            var item = GameDatabase.Instance.GetItem<BaseItem>(itemAdd);
+            if (item != null)
+            {
+                var slot = Inventory.AddItem(item,  quantityAdd);
+                EditorUtility.DisplayDialog("Add Item Success",
+                    $"Add Item: {item.ID} Quantity {slot.quantity}", "OK");
+                if (autoSave && Application.isPlaying)
+                {
+                    GameDatabase.Instance.playerDataVariable.Raise();
+                }
+            }
+            else
+            {
+                EditorUtility.DisplayDialog("Not Found Item",
+                    $"Not Found Item", "OK");
+            }
+        }
         [Button]
         private void CleanAllInvalidQuantity()
         {
@@ -204,46 +228,30 @@ namespace SpaceShip.Data
         {
             Inventory.slots.RemoveAll(x => x.GetItem() is CharacterEquipmentItem
                                            && (x.dataExtend == null || string.IsNullOrWhiteSpace(x.dataExtend.Rarity))
-                                           );
+            );
         }
+
         private static IEnumerable GetAllItems()
         {
             return GameDatabase.Instance.items.Select(x => new ValueDropdownItem(x.ID, x.ID));
         }
 
-        [Button]
-        [FoldoutGroup("dev")]
-        private void AddItem()
-        {
-            if (string.IsNullOrWhiteSpace(itemAdd)) return;
-            var item = GameDatabase.Instance.GetItem<BaseItem>(itemAdd);
-            if (item != null)
-            {
-                Inventory.AddItem(item, 1);
-            }
-        }
+        [FoldoutGroup("dev")] [BoxGroup("dev/Equipment")] [ES3NonSerializable] [SerializeField]
+        private CharacterEquipmentItem equipmentItemAdd;
 
-        [FoldoutGroup("dev")]
-        [BoxGroup("dev/Equipment")]
-        [ES3NonSerializable]
-        [SerializeField] private CharacterEquipmentItem equipmentItemAdd;
-
-        [FoldoutGroup("dev")]
-        [BoxGroup("dev/Equipment")]
-        [ES3NonSerializable]
-        [SerializeField] private ItemRarity equipmentRarity;
+        [FoldoutGroup("dev")] [BoxGroup("dev/Equipment")] [ES3NonSerializable] [SerializeField]
+        private ItemRarity equipmentRarity;
 
         [FoldoutGroup("dev")]
         [BoxGroup("dev/Equipment")]
         [MinValue(1)]
         [MaxValue(160)]
         [ES3NonSerializable]
-        [SerializeField] private int level = 1;
+        [SerializeField]
+        private int level = 1;
 
-        [FoldoutGroup("dev")]
-        [BoxGroup("dev/Equipment")]
-        [ES3NonSerializable]
-        [SerializeField] private bool isEquip;
+        [FoldoutGroup("dev")] [BoxGroup("dev/Equipment")] [ES3NonSerializable] [SerializeField]
+        private bool isEquip;
 
 
         [FoldoutGroup("dev")]
