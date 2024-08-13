@@ -8,6 +8,7 @@ using TMPro;
 using UnityEngine.SceneManagement;
 using UnityEngine.Networking;
 using System.Linq;
+using SpaceShip.Core;
 
 namespace Game02ToolEditor.Wave {
     public class WaveManager : MonoBehaviour
@@ -49,6 +50,7 @@ namespace Game02ToolEditor.Wave {
         public Waves _waves { get; private set; }
         private WaveData _waveData;
         private string file = "wave.json";
+        private string fileB = "waveB.json";
         public IDataManager dataManager;
         public IDataManager dataManagerJson;
         void Awake()
@@ -113,6 +115,18 @@ namespace Game02ToolEditor.Wave {
 
         IEnumerator LoadData()
         {
+            yield return new WaitUntil(() => GameDatabase.Instance != null);
+            if (GameDatabase.Instance.ABTestEnabled)
+            {
+                _waves = null;
+                dataManagerJson = new JsonDB(fileB);
+                Debug.Log("Load wave B");
+                Load();
+            } else
+            {
+                Debug.Log("Load wave A");
+                Load();
+            }
             yield return new WaitUntil(() => { return _waves != null; });
             EventDispatcher.TriggerEvent(EventMessages.ON_LOAD_WAVES_COMPLETE, _waves);
         }

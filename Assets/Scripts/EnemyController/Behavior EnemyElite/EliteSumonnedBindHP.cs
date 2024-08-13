@@ -1,3 +1,4 @@
+using SpaceShip.Core;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -28,7 +29,12 @@ public class EliteSumonnedBindHP : MonoBehaviour
         if (baseStats == null) return;
         StatSO stats = (StatSO) Instantiate(baseStats);
         var baseHp = stats.listStats.Find(md => md.statType == StatType.maxHp);
-        enemyController.SetHPMax(baseHp.baseValue*initialPercent);
+        var hpMax = baseHp.baseValue * initialPercent;
+        if (GameDatabase.Instance.ABTestEnabled)
+        {
+            hpMax *= GameDatabase.Instance.ABTestHpMul;
+        }
+        enemyController.SetHPMax(hpMax);
     }
 
 }

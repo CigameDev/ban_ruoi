@@ -162,6 +162,19 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
             idSpecial = listAbilities.Where(abi=>abi.abilityTag == AbilityTags.Special).Select(abi => abi.id).ToList();//id c?a heal va increasegold
 
             motherShipAbi = listAbilities.FindAll(a => a.tag == "MotherShip");
+            var expIncreaseAbi = motherShipAbi.FirstOrDefault(a => a.id == 53);
+            if(expIncreaseAbi != null)
+            {
+                if (GameDatabase.Instance.ABTestEnabled)
+                {
+                    expIncreaseAbi.nameCodeI2 = "Increase level";
+                }
+                else
+                {
+                    expIncreaseAbi.nameCodeI2 = "Increase exp";
+                }
+            }
+            
             GetMotherShipAbiRepeat();
         }
 

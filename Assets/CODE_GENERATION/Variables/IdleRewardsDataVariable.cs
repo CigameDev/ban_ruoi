@@ -6,8 +6,10 @@ using Sirenix.OdinInspector;
 using SpaceShip.Core;
 using SpaceShip.Data;
 using SpaceShip.UI;
+#if UNITY_EDITOR
 using UnityEditor;
 using UnityEditor.AdaptivePerformance.Simulator.Editor;
+#endif
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.Rendering;

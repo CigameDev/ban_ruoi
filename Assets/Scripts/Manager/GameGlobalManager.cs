@@ -29,6 +29,7 @@ using UnityEngine;
 
         public GameEvent eventCommandCheckInternet;
         public GameEvent eventPlayerDataLoaded;
+        public GameEvent eventWatchAdsMission;
 
         private void Awake()
         {
@@ -213,6 +214,7 @@ using UnityEngine;
                         // Show Ads
 
                         eventCommandHideLoading.Raise();
+                        eventWatchAdsMission?.Raise();
                         OnViewSuccess?.Invoke();
                     }
                     else

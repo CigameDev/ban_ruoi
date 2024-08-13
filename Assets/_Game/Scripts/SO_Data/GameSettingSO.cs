@@ -13,6 +13,8 @@ namespace SpaceShip.SO_Data
         public bool isTestIap;
 
         public List<int> wavesWithMotherShip;
+
+        public List<int> wavesWithMotherShipB;
     }
 
 }
