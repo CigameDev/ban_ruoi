@@ -616,13 +616,13 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
         return _isDealDamage && !_memoryBulletNews.Contains(damageCollider); //on off deal damage
     }
 
-    public DamageCalculator.DamageResult VerifyDamage(DamageCalculator.DamageResult damageResult)
+    public DamageCalculator.DamageResult VerifyDamage(DamageCalculator.DamageResult damageResult,IBulletTarget bulletTarget)
     {
         if (bulletBehaviors != null)
         {
             foreach (var b in bulletBehaviors)
             {
-                damageResult = (b as IBulletCustomDamageEnemy)?.ModifyDamage(damageResult) ?? damageResult;
+                damageResult = (b as IBulletCustomDamageEnemy)?.ModifyDamage(damageResult ,bulletTarget) ?? damageResult;
             }
         }
 
@@ -827,7 +827,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
                 {
                     foreach (var b in bulletBehaviors)
                     {
-                        damageResult = (b as IBulletCustomDamageEnemy)?.ModifyDamage(damageResult) ?? damageResult;
+                        damageResult = (b as IBulletCustomDamageEnemy)?.ModifyDamage(damageResult, _bulletTarget) ?? damageResult;
                     }
                 }
 
@@ -1116,6 +1116,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
     }
 
     private UbhBaseShot _baseShot;
+    private IBulletTarget _bulletTarget;
     public UbhBaseShot SourceShot => _baseShot;
 
     /// <summary>

@@ -22,7 +22,8 @@ namespace SpaceShip.Core
     public interface IBulletCustomDamageEnemy
     {
         public void OnForgetTarget(IBulletTarget bulletTarget);
-        DamageCalculator.DamageResult ModifyDamage(DamageCalculator.DamageResult damageResult);
+        DamageCalculator.DamageResult ModifyDamage(DamageCalculator.DamageResult damageResult,
+            IBulletTarget bulletTarget);
     }
 
     [System.Serializable]
@@ -71,13 +72,13 @@ namespace SpaceShip.Core
     [System.Serializable]
     public class IncreaseDmgOverTime : BaseBulletBehavior<IncreaseDmgOverTime>, IBulletCustomDamageEnemy
     {
-        private Dictionary<CharacterStatComponent, int> _memoryTarget;
+        private Dictionary<IBulletTarget, int> _memoryTarget;
         public ValueModified addDamage;
         public int maxStack = 5;
 
         protected override void OnActive()
         {
-            _memoryTarget = new Dictionary<CharacterStatComponent, int>();
+            _memoryTarget = new Dictionary<IBulletTarget, int>();
         }
 
         protected override void OnDeActive()
@@ -97,14 +98,15 @@ namespace SpaceShip.Core
         {
             var charStats = (bulletTarget as DamageCollider).charStats;
             var c = _memoryTarget.Keys.Count;
-            _memoryTarget.Remove(charStats);
+            _memoryTarget.Remove(bulletTarget);
         }
 
-        public DamageCalculator.DamageResult ModifyDamage(DamageCalculator.DamageResult damageResult)
+        public DamageCalculator.DamageResult ModifyDamage(DamageCalculator.DamageResult damageResult,
+            IBulletTarget bulletTarget)
         {
             if (damageResult.target == null) return damageResult;
-            _memoryTarget.TryAdd(damageResult.target, 0);
-            var stack = Mathf.Min(maxStack, _memoryTarget[damageResult.target]);
+            _memoryTarget.TryAdd(bulletTarget, 0);
+            var stack = Mathf.Min(maxStack, _memoryTarget[bulletTarget]);
             float baseDmg = damageResult.damageAmount;
             for (int i = 1; i <= stack; i++)
             {
@@ -112,7 +114,7 @@ namespace SpaceShip.Core
             }
 
             damageResult.damageAmount = baseDmg;
-            _memoryTarget[damageResult.target]++;
+            _memoryTarget[bulletTarget]++;
             // Debug.Log($"Mod Damage {_memoryTarget[damageResult.target]}");
             return damageResult;
         }
