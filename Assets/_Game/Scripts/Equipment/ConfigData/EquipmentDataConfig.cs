@@ -19,7 +19,7 @@ namespace SpaceShip.Equipment
 
 		public List<EquipmentStatsData> FindStatsData(CharacterEquipmentItem getItem, ItemRarity itemInstanceItemRarity)
 		{
-			return equipmentStatsData?.Where(x => x.characterEquipmentItem == getItem && x.rarityTier.level<= itemInstanceItemRarity.level).ToList();
+			return equipmentStatsData?.Where(x => x.characterEquipmentItem == getItem && x.rarityTier.tierLevel <= itemInstanceItemRarity.level).ToList();
 		}
 		
 		public List<EquipmentStatsData> FindAllStatsData(CharacterEquipmentItem getItem)
