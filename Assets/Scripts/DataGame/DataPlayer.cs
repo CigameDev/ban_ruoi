@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Numerics;
 using UnityEngine;
 
 public static class DataPlayer
@@ -69,6 +70,35 @@ public class AllData
     public bool hasRequestedRate;
     public int lastBattleResult = 0;
 
+    public DataTracking dataTracking;
+
+    public DataTracking DataTracking
+    {
+        get
+        {
+            if (dataTracking == null)
+            {
+                dataTracking = new DataTracking();
+            }
+            return dataTracking;
+        }
+    }
     public bool IsLastResultWin => lastBattleResult == 1;
     public bool IsLastResultLose => lastBattleResult == -1;
+}
+
+[System.Serializable]
+public class DataTracking
+{
+    public int iapCount;
+    public int iaaCount;
+    public float iapRevenue;
+    public float iaaRevenue;
+    public int remainingGold;
+    public BigInteger totalGoldEarn;
+    public int remainingGem;
+    public BigInteger totalGemEarn;
+    public int accountLevel;
+    public int highestPower;
+    public int highestHp;
 }
