@@ -39,13 +39,14 @@ public class GameConst
     public const string ABILITY_DES = "AbilityDes/";
     public const string ABILITY_NAME = "AbilityName/";
 
-    public const string CHEST_OPEN = "Idle_Open";
-    public const string CHEST_UNLOCKED = "Action";
+    public const string CHEST_OPEN = "Idle";
+    public const string CHEST_UNLOCKED = "Idle_Open";
     public const string CHEST_LOCK = "Idle";
     public const string NOT_ENOUGH_GEM = "UI/NOT_ENOUGH_GEM";
     public const string NOT_ENOUGH_ENERGY = "UI/NOT_ENOUGH_ENERGY";
     public const string PURCHASE_FAIL = "UI/PurchaseFailed";
     public const string LOCK_FEATURE = "UI/LockFeature";
+    public const string STAT_KEY = "Inventory/stat_{0}";
 
     public const string REACHED_LEVEL = "HomeUI/ReachedLevel";
     public const string NOMORE_TODAY = "HomeUI/Quick_Reward_NoMoreToday";

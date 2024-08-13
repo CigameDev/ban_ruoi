@@ -22,7 +22,8 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
 
     public bool isEndGame;
 
-    [Header("Ability Categories")] [SerializeField] 
+    [Header("Ability Categories")]
+    [SerializeField]
     private CategoryPowerUp powerUpCategory;
 
     [SerializeField] private WeaponEffectManager weaponEffectManager;
@@ -40,6 +41,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
     [HideInInspector] public float recoverRate = 0f;
 
     #region List Ability
+    public WeaponAttackSO weaponAttackSO;
 
     public List<AbilityItem> listAbilities;
 
@@ -49,7 +51,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
 
     private List<AbilityItem> poolMedium = new();
 
-    private List<AbilityItem> poolHigh = new(); 
+    private List<AbilityItem> poolHigh = new();
 
     private List<AbilityItem> poolHighest = new();
 
@@ -61,7 +63,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
 
     private List<AbilityItem> shooterAbiOwned = new();
     public List<AbilityItem> ShooterAbiOwned => shooterAbiOwned;
-     
+
     private List<AbilityItem> passiveAbiOwned = new();
 
     public List<AbilityItem> PassiveAbiOwned => passiveAbiOwned;
@@ -69,7 +71,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
     private List<AbilityItem> motherShipAbi = new();
 
     private List<AbilityItem> motherShipAbiRepeat = new();
-    
+
     private List<AbilityItem> listAtkParterns = new();
     #endregion
 
@@ -91,28 +93,28 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
     public PlayerDataVariable playerDataVariable;
 
 
-    [SerializeField] private ValueConfigRandomAbility valueConfigRandomAbility;  
-    [SerializeField] private EnergySO energySO;  
+    [SerializeField] private ValueConfigRandomAbility valueConfigRandomAbility;
+    [SerializeField] private EnergySO energySO;
     [SerializeField] private GameObject spreadImpackEnemyVfx;
     [SerializeField] private GameObject twistImpackEnemyVfx;
     [SerializeField] private GameObject crossingImpackEnemyVfx;
     public GameObject curentImpackEnemyVfx; //default
-	public CommonConfigSO commonConfigSO;
+    public CommonConfigSO commonConfigSO;
 
     public static Manager Instance { get; private set; }
     public int currentEnemyDie { get; internal set; }
     public int levelUpNumb;
 
     private List<int> idsCache = new();//10 15 20
-    private List<int> idSpecial = new ();
+    private List<int> idSpecial = new();
     private BaseItem energyItem;
     private Inventory inventory;
 
     #region Ability Modifiers
-    public float rateShield {  get; set; } = 1f;
+    public float rateShield { get; set; } = 1f;
     public float timeActiveShield { get; set; } = 5f;
     public float timeCooldownShield { get; set; } = 6f;
-    public bool planeHasShield {  get; set; } = false;
+    public bool planeHasShield { get; set; } = false;
 
     public List<IReward> rewardDrop = new();
 
@@ -156,10 +158,11 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
             poolMedium = listAbilities.FindAll(a => a.piority == AbilityPiority.Medium);
             poolHigh = listAbilities.FindAll(a => a.piority == AbilityPiority.High);
             poolHighest = listAbilities.FindAll(a => a.piority == AbilityPiority.Highest);
-            shooterAbilities = listAbilities.FindAll(a =>a.abilityTag == AbilityTags.Shooter);
-            passiveAbilities = listAbilities.FindAll(a => a.abilityTag ==AbilityTags.Passive);
-            
-            idSpecial = listAbilities.Where(abi=>abi.abilityTag == AbilityTags.Special).Select(abi => abi.id).ToList();//id c?a heal va increasegold
+            //shooterAbilities = listAbilities.FindAll(a => a.abilityTag == AbilityTags.Shooter);
+            shooterAbilities = GetShooterAbilitiesExcludingWeaponIds();
+            passiveAbilities = listAbilities.FindAll(a => a.abilityTag == AbilityTags.Passive);
+
+            idSpecial = listAbilities.Where(abi => abi.abilityTag == AbilityTags.Special).Select(abi => abi.id).ToList();//id cua heal va increasegold
 
             motherShipAbi = listAbilities.FindAll(a => a.tag == "MotherShip");
             var expIncreaseAbi = motherShipAbi.FirstOrDefault(a => a.id == 53);
@@ -187,31 +190,65 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         //    DataManager.Instance.SaveData();
         //}
 
-       
+
 
         UpdateAtkAbiOwned();
         UpdatePassiveAbiOwned();
         rewardDrop.Clear();
     }
 
+    private List<AbilityItem> GetShooterAbilitiesExcludingWeaponIds()
+    {
+        List<int> weaponAbilityIds = weaponAttackSO.GetWeaponAbilityIds();
+
+        return listAbilities
+            .Where(a => a.abilityTag == AbilityTags.Shooter && !weaponAbilityIds.Contains(a.id))
+            .ToList();
+    }
+
+    public void UpdateShooterAbilitiesStart(AbilityShooterItem abilityShooter)
+    {
+        if(abilityShooter == null) return;
+        AbilityItem weaponAbility = listAbilities.FirstOrDefault(x => x.id == abilityShooter.idAbility);
+        if(weaponAbility != null)
+        {
+            shooterAbilities.Add(weaponAbility);
+            var conflictingAbility = weaponAttackSO.conflictingWeapons[abilityShooter];
+            if (conflictingAbility != null)
+            {
+                var abi = shooterAbilities.FirstOrDefault(x => x.id == conflictingAbility.idAbility);
+                if(abi != null)
+                {
+                    shooterAbilities.Remove(abi);
+                }    
+            }    
+        }
+        
+    }    
+
+    public bool IsWeaponIDAbility(int idAbility)
+    {
+        return weaponAttackSO.IsWeaponId(idAbility);
+    }    
+
     private void GetMotherShipAbiRepeat()
     {
-        for(int i =1;i< motherShipAbi.Count;i++)//bo qua phan tu dau tien
+        for (int i = 1; i < motherShipAbi.Count; i++)//bo qua phan tu dau tien
         {
-            for(int j =0;j < motherShipAbi[i].limit;j++)
+            for (int j = 0; j < motherShipAbi[i].limit; j++)
             {
                 motherShipAbiRepeat.Add(motherShipAbi[i]);
-            }    
+            }
         }
         motherShipAbiRepeat.Shuffle();//tron len
     }
-     public void RemoveFirstAbiOfMotherShipAbiRepeat()
+    public void RemoveFirstAbiOfMotherShipAbiRepeat()
     {
-        if(motherShipAbiRepeat.Count >0)
+        if (motherShipAbiRepeat.Count > 0)
         {
             motherShipAbiRepeat.RemoveAt(0);
-        }    
-    }    
+        }
+    }
     private void OnEnable()
     {
         MMEventManager.AddListener<SelectCardEventData>(this);
@@ -255,7 +292,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
                 //PlaneController.Instance.StartShield();
 
                 Debug.Log("wave start");
-                
+
 
                 break;
 
@@ -327,12 +364,12 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
     public int GetOwnedAbiAtkCount()
     {
         return selectedAbilities.Count(x => x.abilityTag == AbilityTags.Shooter);
-    }    
+    }
 
     public int GetOwnedAbiPassiveCount()
     {
         return passiveAbiOwned.Count;
-    }    
+    }
 
     public List<int> GetListAtkNotMax()//List ID Attack chua full va khong co trong idsCache
     {
@@ -347,23 +384,23 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         }
         list.Shuffle();
         return list;
-    }    
+    }
     public List<int> GetListPassiveNotMax()//List ID passive chua full va khong co trong idsCache
     {
         List<int> list = new List<int>();
-        for(int i=0;i < passiveAbilities.Count;i++)
+        for (int i = 0; i < passiveAbilities.Count; i++)
         {
             //neu khong full va khong co trong idsCache
             if (CanShowAbility(passiveAbilities[i]) && !idsCache.Contains(passiveAbilities[i].id))
             {
                 list.Add(passiveAbilities[i].id);
-            }    
+            }
         }
         list.Shuffle();
         return list;
 
     }
-    public List<int>GetListAtkOwnedNotMax()//List ID atk da so huu nhung chua full va khong co trong idsCache
+    public List<int> GetListAtkOwnedNotMax()//List ID atk da so huu nhung chua full va khong co trong idsCache
     {
         List<int> list = new List<int>();
         for (int i = 0; i < shooterAbiOwned.Count; i++)
@@ -376,8 +413,8 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         }
         list.Shuffle();
         return list;
-    }    
-    public List<int>GetListPassiveOwnedNotMax()//List ID passive da so huu nhung chua full va khong co trong idsCache
+    }
+    public List<int> GetListPassiveOwnedNotMax()//List ID passive da so huu nhung chua full va khong co trong idsCache
     {
         List<int> list = new List<int>();
         for (int i = 0; i < passiveAbiOwned.Count; i++)
@@ -390,16 +427,16 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         }
         list.Shuffle();
         return list;
-    }    
+    }
 
-    private List<int>RandomThreeIDAbi()
+    private List<int> RandomThreeIDAbi()
     {
         List<int> listAtkOwnNotFull = GetListAtkOwnedNotMax();
         List<int> listAtkNotFull = GetListAtkNotMax();
         List<int> listPassOwnNotFull = GetListPassiveOwnedNotMax();
         List<int> listPassNotFull = GetListPassiveNotMax();
 
-        List<int>ids = new List<int>();
+        List<int> ids = new List<int>();
 
         int numberAtkAbiOwned = GetOwnedAbiAtkCount();
         int numberPassiveAbiOwned = passiveAbiOwned.Count;
@@ -409,7 +446,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         double max = 1f;
         double min = 0f;
 
-        for (int i =0;i < 3;i++)
+        for (int i = 0; i < 3; i++)
         {
             List<int> pool = new();
             double randomNumber = rand.NextDouble() * (max - min) + min;
@@ -435,9 +472,9 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
                     else
                     {
                         pool = listAtkOwnNotFull;
-                    }    
+                    }
                 }
-            }    
+            }
             else
             {
                 if (numberPassiveAbiOwned < 4)
@@ -462,10 +499,10 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
                         pool = listPassOwnNotFull;
                     }
                 }
-            }    
-            if(pool.Count == 0)
+            }
+            if (pool.Count == 0)
             {
-                if(i ==0)
+                if (i == 0)
                 {
                     ids.Add(idSpecial[0]);
                 }
@@ -473,21 +510,21 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
                 {
                     ids.Add(idSpecial[1]);
                 }
-            }    
+            }
             else
             {
                 ids.Add(pool.First());
                 pool.RemoveAt(0);
-            }    
+            }
         }
 
         return ids;
-    }    
+    }
     public List<AbilityItem> GetThreeAbilities()
     {
         List<int> ids = RandomThreeIDAbi();
-        List<AbilityItem > list = new List<AbilityItem>();
-        for(int i =0;i< ids.Count;i++)
+        List<AbilityItem> list = new List<AbilityItem>();
+        for (int i = 0; i < ids.Count; i++)
         {
             AbilityItem abi = listAbilities.FirstOrDefault(x => x.id == ids[i]);
             //list.Add(abi);
@@ -534,7 +571,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
             }
         }
         return list;
-    }    
+    }
     public int RandomIDAbi()
     {
         List<int> listAtkOwnNotFull = GetListAtkOwnedNotMax();
@@ -628,18 +665,18 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
             return pool[r];
 
         }
-    }    
+    }
     public AbilityItem RandomAbilityVer3()
     {
         int idRandom = RandomIDAbi();
         AbilityItem abi = listAbilities.FirstOrDefault(x => x.id == idRandom);
         return abi;
-    }    
-   
-   
+    }
+
+
     public bool CanShowAbility(AbilityItem abi)
     {
-        
+
         int levelAbi = GetLevelAbility(abi);
 
         if (levelAbi < 5) return true;
@@ -652,7 +689,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
     {
         int levelAbi = GetLevelAbility(abi);
         if (levelAbi < 5 || levelAbi > 5) return false;
-        if(abi.abilityTag != AbilityTags.Shooter)return false;
+        if (abi.abilityTag != AbilityTags.Shooter) return false;
 
         //5 sao va co passive bo tro
         for (int i = 0; i < passiveAbiOwned.Count; i++)
@@ -667,7 +704,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         }
 
         return false;
-    }    
+    }
     public bool IsAtkInListAtk(AbilityItem abi)
     {
         for (int i = 0; i < shooterAbiOwned.Count; i++)
@@ -686,48 +723,48 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
     }
     public int GetIndexInListAtk(AbilityItem abi)
     {
-        for(int i =0;i< shooterAbiOwned.Count;i++)
+        for (int i = 0; i < shooterAbiOwned.Count; i++)
         {
             if (abi.id == shooterAbiOwned[i].id) return i;
         }
         return shooterAbiOwned.Count;//chua tung xuat hien
-    }    
+    }
     public int GetIndexInListPassive(AbilityItem abi)
     {
-        for(int i=0;i<passiveAbiOwned.Count;i++)
+        for (int i = 0; i < passiveAbiOwned.Count; i++)
         {
             if (abi.id == passiveAbiOwned[i].id) return i;
-        }    
+        }
         return passiveAbiOwned.Count;//chua tung xuat hien
-    }    
+    }
 
     public int GetLevelAbility(AbilityItem ability)
     {
         if (ability.abilityTag == AbilityTags.Special) return 0;
         var abilitySelect = selectedAbilities.FirstOrDefault(x => x.id == ability.id);
 
-        if(abilitySelect == null) return 0;
-        if(abilitySelect.abilityTag == AbilityTags.Shooter)
+        if (abilitySelect == null) return 0;
+        if (abilitySelect.abilityTag == AbilityTags.Shooter)
         {
             return abilitySelect.GetUpgradeLevel() + 1;
         }
         else
         {
-            return selectedAbilities.Count(x=>x.id == abilitySelect.id);    
-        }    
+            return selectedAbilities.Count(x => x.id == abilitySelect.id);
+        }
     }
     public Sprite GetSpriteAtkOwnedById(int id)
     {
-        for(int i=0;i < shooterAbilities.Count;i++)
+        for (int i = 0; i < shooterAbilities.Count; i++)
         {
-            if(id == shooterAbilities[i].id)
+            if (id == shooterAbilities[i].id)
             {
                 return shooterAbilities[i].imageSprite;
-            }    
-        }    
+            }
+        }
         return null;
-    }    
-   
+    }
+
     private void UpdateAtkAbiOwned()
     {
         shooterAbiOwned = selectedAbilities.Where(x => x.abilityTag == AbilityTags.Shooter)
@@ -736,17 +773,17 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
 
     private void UpdatePassiveAbiOwned()
     {
-        passiveAbiOwned = selectedAbilities.Where(x => x.abilityTag == AbilityTags.Passive )
+        passiveAbiOwned = selectedAbilities.Where(x => x.abilityTag == AbilityTags.Passive)
                 .GroupBy(x => x.id).Select(group => group.First()).ToList();
     }
 
-   
+
     public List<AbilityItem> GetAbilitiesFromPool2()
     {
-        if(threeAbilities.Count  < 3 )
+        if (threeAbilities.Count < 3)
         {
             var ability = RandomAbilityVer3();
-            if(ability.abilityTag == AbilityTags.Special)
+            if (ability.abilityTag == AbilityTags.Special)
             {
                 threeAbilities.Add(ability);
                 return GetAbilitiesFromPool2();
@@ -805,7 +842,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         else
         {
             idsCache.Clear();
-            MMEventManager.TriggerEvent(new ShowAbilityOptionsEvent(){selectedAbilities =  threeAbilities});
+            MMEventManager.TriggerEvent(new ShowAbilityOptionsEvent() { selectedAbilities = threeAbilities });
             return threeAbilities;
         }
     }
@@ -817,11 +854,11 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         AbilityItem abi1 = motherShipAbi[0];
         abilities.Add(abi1);
 
-        if(motherShipAbiRepeat.Count != 0)
+        if (motherShipAbiRepeat.Count != 0)
         {
             AbilityItem abi2 = motherShipAbiRepeat[0];
             abilities.Add(abi2);
-        }   
+        }
         else
         {
             abilities.Add(abi1);
@@ -868,12 +905,12 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         idsCache.Clear();
 
     }
-
+    
     public void UpdateSelectedAbilities(AbilityItem ability)
     {
         Debug.Log("UpdateSelectedAbilities");
         bool recordUprade = true;//record upgrade for restore after resume
-        if(ability.abilityEffect!= null)
+        if (ability.abilityEffect != null)
         {
             ability.abilityEffect.ActiveEffect(this);
             recordUprade = ability.abilityEffect.IsRecordAbilitySelect();
@@ -884,11 +921,11 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
             abilityId = ability.id,
             abiData = ability
         });
-       
+
         if (abilitySelect != null && IsAbilityUpgrade(ability.id))
         {
             //auto upgrade by level, for single choice
-            UpgradeAbility(abilitySelect,string.Empty);
+            UpgradeAbility(abilitySelect, string.Empty);
             return;
         }
 
@@ -919,7 +956,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         var tag = ability.tag;
         var abilityCategory = ability.abilityTag;
 
-        
+
 
         switch (abilityCategory)
         {
@@ -1070,7 +1107,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
 
     public IEnumerator ApplyMissileEffect(AbilityItem ability)
     {
-        
+
         switch (ability.id)
         {
             case 59:
@@ -1190,23 +1227,27 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         // saveData = dataManagerJson.Load(data);
     }
 
+    public void SaveFirstTime()
+    {
+        inventory.RemoveItem(energyItem, energySO.energyPerPlay);
+        Save();
+    }    
     IEnumerator LoadData()
     {
         if (!GameServiceManager.Instance.isResumeGame)
         {
             Manager.Instance.saveData.mapId = MapManager.Instance.GetCurrentMapId();
-            inventory.RemoveItem(energyItem,energySO.energyPerPlay);
-            playerDataVariable.Raise();
-            Save();
+            //inventory.RemoveItem(energyItem, energySO.energyPerPlay);
+            //Save();
             yield break;
-        } 
+        }
         yield return new WaitUntil(() => { return saveData != null; });
         MapManager.Instance.SetDefaultMap(saveData.mapId);
         if (saveData.level > 0) UpgradeLevel = (int)saveData.level;
     }
 
-	private IEnumerator LoadTalent()
-	{
+    private IEnumerator LoadTalent()
+    {
         yield return new WaitUntil(() => PlaneController.Instance != null);
         foreach (var slot in playerDataVariable.Value.inventory.GetItems<TalentItem>())
         {
@@ -1253,7 +1294,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
                 Debug.Log("Doi Vfx Crossing");
                 curentImpackEnemyVfx = crossingImpackEnemyVfx;
                 break;
-                
+
         }
     }
 
@@ -1270,7 +1311,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         cardPanelEvo.Show();
     }
     bool isPowered = false;
-    
+
     public void PowerUpAtkPartern(int abilityId)
     {
         var selectedAbility = selectedAbilities.FirstOrDefault(x => x.id == abilityId);
@@ -1312,77 +1353,77 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
     }
 }
 
-    [System.Serializable]
-	public class FindOwnerInventoryPlane : IFindEffectOwner
-	{
-		public IOwnerEffect GetOwner()
-		{
-			return PlaneController.Instance;
-		}
-	}
+[System.Serializable]
+public class FindOwnerInventoryPlane : IFindEffectOwner
+{
+    public IOwnerEffect GetOwner()
+    {
+        return PlaneController.Instance;
+    }
+}
 
-    [System.Serializable]
-    public class ShowAbilityOptionsEvent
-    {
-        public List<AbilityItem> selectedAbilities;
-    }
+[System.Serializable]
+public class ShowAbilityOptionsEvent
+{
+    public List<AbilityItem> selectedAbilities;
+}
 
-    [System.Serializable]
-    public class StartPlayEvent
-    {
-        public bool isResume;
-        public SaveLevelData playData;
-    }
+[System.Serializable]
+public class StartPlayEvent
+{
+    public bool isResume;
+    public SaveLevelData playData;
+}
 
-    [System.Serializable]
-    public class GameManagerDisabledEvent
-    {
-        
-    }
+[System.Serializable]
+public class GameManagerDisabledEvent
+{
 
-    [System.Serializable]
-    public class SelectedAbilitiesEvent
-    {
-        public int abilityId;
-        public AbilityItem abiData;
-    }
-    
-    [System.Serializable]
-    public class SelectAbilityEvoEvent
-    {
-        public int abilityId;
-        public string upgradeId;
-        public int level;
-        public int maxLevel;
-        public AbilityItem abiData;
-        public bool IsSupreme => level == maxLevel;
-        public bool IsEvoOption => level == 2 || level == 4;
-    }
+}
 
-    [System.Serializable]
-    public class StartWave
-    {
-        public int stage;
-        public int wave;
-    }
+[System.Serializable]
+public class SelectedAbilitiesEvent
+{
+    public int abilityId;
+    public AbilityItem abiData;
+}
 
-    [System.Serializable]
-    public class ResultLoseEvent
-    {
-        public int stage;
-        public int wave;
-    }
-    [System.Serializable]
-    public class ResultWinEvent
-    {
-        public int stage;
-        public int wave;
-    }
+[System.Serializable]
+public class SelectAbilityEvoEvent
+{
+    public int abilityId;
+    public string upgradeId;
+    public int level;
+    public int maxLevel;
+    public AbilityItem abiData;
+    public bool IsSupreme => level == maxLevel;
+    public bool IsEvoOption => level == 2 || level == 4;
+}
 
-    [System.Serializable]
-    public class WaveClearEvent
-    {
-        public int stage;
-        public int wave;
-        public float time;
-    }
+[System.Serializable]
+public class StartWave
+{
+    public int stage;
+    public int wave;
+}
+
+[System.Serializable]
+public class ResultLoseEvent
+{
+    public int stage;
+    public int wave;
+}
+[System.Serializable]
+public class ResultWinEvent
+{
+    public int stage;
+    public int wave;
+}
+
+[System.Serializable]
+public class WaveClearEvent
+{
+    public int stage;
+    public int wave;
+    public float time;
+}

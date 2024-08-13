@@ -16,6 +16,7 @@ MonoBehaviour:
   imageSprite: {fileID: 21300000, guid: 84c213cb00f4b2f40ab9b11348417131, type: 3}
   upgradeControllers:
   - rid: 4936855738460406634
+  - rid: 4936855853539524740
   abilityName: Spread Controller
   nameCodeI2: DefenderCannonEvo3
   description: "+2 \u0111\u1EA1n ph\xE1o"
@@ -33,3 +34,21 @@ MonoBehaviour:
         conditionUpgrade:
           rid: -2
         levelAmount: 1
+    - rid: 4936855853539524740
+      type: {class: AbilityUpgradeAddBulletBehaviorStatsSo, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        id: 
+        priority: 0
+        conditionUpgrade:
+          rid: -2
+        statSo: {fileID: 11400000, guid: c62130a3590d20d419cef6710abdb5c9, type: 2}
+        bulletBehavior:
+          rid: 4936855853539524741
+        dbReload: 0
+    - rid: 4936855853539524741
+      type: {class: BulletBehaviorChangeState, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        autoDestroy: 1
+        state: burn
+        stateExit: unburn
+        useTrigger: 0

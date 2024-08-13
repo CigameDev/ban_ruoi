@@ -196,7 +196,7 @@ namespace SpaceShip.Data
     }
 
     [System.Serializable]
-    public class DataResetShop
+    public class DataResetGoldShop
     {
         public DateTime lastTime = DateTime.MinValue;
 

@@ -1,6 +1,8 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using Sirenix.OdinInspector;
+using SpaceShip.Core;
 using UnityEngine;
 
 [CreateAssetMenu(menuName = "Game02/StatManager/Stats")]
@@ -19,6 +21,21 @@ public class StatSO : SerializedScriptableObject
     public Dictionary<string, string> optionValues;
 
     public List<float> hpThresholds;
+    [NonSerialized]
+    public List<IBulletBehavior> bulletBehaviors;
+    
+    public void AddBulletBehavior(IBulletBehavior bulletBehavior)
+    {
+        if (bulletBehaviors == null)
+        {
+            bulletBehaviors = new List<IBulletBehavior>();
+        }
+        bulletBehaviors.Add(bulletBehavior);
+    }
+    public void RemoveBulletBehavior(IBulletBehavior bulletBehavior)
+    {
+        bulletBehaviors?.RemoveAll(x => x == bulletBehavior);
+    }
 
     [Button]
     public void LoadFromDGDB()

@@ -21,6 +21,11 @@ namespace SpaceShip.Equipment
 		{
 			return equipmentStatsData?.Where(x => x.characterEquipmentItem == getItem && x.rarityTier.level<= itemInstanceItemRarity.level).ToList();
 		}
+		
+		public List<EquipmentStatsData> FindAllStatsData(CharacterEquipmentItem getItem)
+		{
+			return equipmentStatsData?.Where(x => x.characterEquipmentItem == getItem).ToList();
+		}
 	}
 
 	[System.Serializable]

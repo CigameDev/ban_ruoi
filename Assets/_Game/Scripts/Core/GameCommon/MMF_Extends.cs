@@ -149,7 +149,10 @@ namespace SpaceShip.Core
                 parent = Owner.Target != null ? Owner.Target.transform : Owner.transform;
             }
 
+            // var prefabState = prefab.activeSelf;
+            // prefab.gameObject.SetActive(false);
             var spawn = prefab.Spawn(position);
+            // prefab.gameObject.SetActive(prefabState);
             if (parent != null)
             {
                 spawn.transform.SetParentKeepScale(parent);
@@ -175,6 +178,8 @@ namespace SpaceShip.Core
             {
                 spawn.transform.rotation = refRotation.transform.transform.rotation;
             }
+
+            // spawn.gameObject.SetActive(true);
 
             if (autoDestroy)
             {

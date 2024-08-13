@@ -25,8 +25,12 @@ namespace SpaceShip.Core
         {
             set
             {
-                shotBulletCtrl = value;
-                shotBulletCtrl?.OnShotEnable(this);
+                if (shotBulletCtrl != value)
+                {
+                    shotBulletCtrl?.OnShotDisabled();
+                    shotBulletCtrl = value;
+                    shotBulletCtrl?.OnShotEnable(this);
+                }
             }
         }
 

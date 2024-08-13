@@ -353,12 +353,20 @@ public class CardPanel : PopupBase
                         //hien
                         //cardItems[i].imageIconAtkList[j].gameObject.SetActive(true);
                         cardItems[i].parentIconAtkList[j].SetActive(true);
-                        int idPassive = threeAbi[i].passiveMatchingWithAttackIds[j];
-                        Sprite sprite = Manager.Instance.GetSpriteAtkOwnedById(idPassive);
+                        int idAttack = threeAbi[i].passiveMatchingWithAttackIds[j];
+                        Sprite sprite = Manager.Instance.GetSpriteAtkOwnedById(idAttack);
                         if (sprite != null)
                         {
                             cardItems[i].imageIconAtkList[j].sprite = sprite;
                         }
+                        bool isWeaponId = Manager.Instance.IsWeaponIDAbility(idAttack);
+                        if(isWeaponId)
+                        {
+                            if(!UIManager.Instance.IsWeaponIDAbilityUsed(idAttack))
+                            {
+                                cardItems[i].parentIconAtkList[j].SetActive(false);
+                            }
+                        }    
                     }
                     else
                     {
@@ -529,15 +537,6 @@ public class CardPanel : PopupBase
     {
         GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.SelectingAbility);
         canvasGroup.interactable = true;
-        //if (numberAbilitySelect == 1 && GameDatabase.instance.cheatSO.isSkipSecondAbi)
-        //{
-        //    canvasGroup.alpha = 1f;
-        //    OnClickContinueBtn();
-        //}
-        //else if (numberAbilitySelect == 2 && !GameDatabase.instance.cheatSO.isSkipSecondAbi)
-        //{
-        //    OnClickContinueBtn();
-        //}
         if(GameDatabase.instance.gameSettingSO.isSkipSecondAbi)
         {
             OnClickContinueBtn();
