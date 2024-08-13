@@ -48,14 +48,7 @@ namespace SpaceShip.Core
 
         public DamageCalculator.DamageResult VerifyDamage(DamageCalculator.DamageResult damageResult, IBulletTarget bulletTarget)
         {
-            // return ActualDamage.VerifyDamage(damageResult);
-            return null;
-        }
-
-        public DamageCalculator.DamageResult VerifyDamage(DamageCalculator.DamageResult damageResult)
-        {
-            // return ActualDamage.VerifyDamage(damageResult);
-            return null;
+            return ActualDamage.VerifyDamage(damageResult,bulletTarget);
         }
         public void OnTriggerExit2D(Collider2D other)
         {
@@ -100,5 +93,6 @@ namespace SpaceShip.Core
 
         void Recycle(bool force);
         void OnTriggerStay2D(Collider2D other);
+        DamageCalculator.DamageResult VerifyDamage(DamageCalculator.DamageResult damageResult,IBulletTarget bulletTarget);
     }
 }
