@@ -144,7 +144,7 @@ namespace SpaceShip.UI
             int goldTwoHours = GameDatabase.instance.idleRewardsDataVariable.Value.GetGoldEveryTwoHours();
             if(pack.idPack == GameConst.ID_PACK_GOLD_1)
             {
-                if (GameDatabase.Instance.playerDataVariable.Value.DataResetShop.IsReset())
+                if (GameDatabase.Instance.playerDataVariable.Value.DataResetGoldShop.IsReset())
                 {
                     pack.requirement.Reset();
                     GameDatabase.Instance.playerDataVariable.Raise();

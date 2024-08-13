@@ -29,7 +29,7 @@ namespace SpaceShip.Data
         public IapPackDataSave iapPackDataSave;
         public StarterPackDataSave starterPackDataSave;
         public GemShopDataSave gemShopDataSave;
-        public DataResetShop dataResetShop;
+        public DataResetGoldShop dataResetGoldShop;
         public SaveInfoEnergy saveInfoEnergy;
         public DataSaveIdleReward dataSaveIdleReward;
 
@@ -140,19 +140,20 @@ namespace SpaceShip.Data
             set { iapPackDataSave = value; }
         }
 
-        public DataResetShop DataResetShop
+        public DataResetGoldShop DataResetGoldShop
         {
             get
             {
-                if (dataResetShop == null)
-                {
-                    dataResetShop = new DataResetShop();
-                }
 
-                return dataResetShop;
+                if(dataResetGoldShop == null)
+                {
+                    dataResetGoldShop = new DataResetGoldShop();
+                }    
+                return dataResetGoldShop;
             }
-            set { dataResetShop = value; }
-        }
+            set { dataResetGoldShop = value; }
+        }    
+
 
 
         public SaveInfoEnergy SaveInfoEnergy

@@ -173,7 +173,7 @@ namespace ScriptableObjectArchitecture
         [Button]
         public void ResetGoldShop()
         {
-            Value.DataResetShop.SetLastTime();
+            Value.DataResetGoldShop.SetLastTime();
         }    
 #endif
 
