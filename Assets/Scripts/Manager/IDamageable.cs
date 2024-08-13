@@ -26,5 +26,5 @@ public interface IBulletDealDamage
     bool IsDmgOnImpact(IBulletTarget bulletTarget);
     void HitTargetBefore(IBulletTarget bulletTarget);
     bool IsCanHit(IBulletTarget damageCollider);
-    DamageCalculator.DamageResult VerifyDamage(DamageCalculator.DamageResult damageResult);
+    DamageCalculator.DamageResult VerifyDamage(DamageCalculator.DamageResult damageResult,IBulletTarget bulletTarget);
 }
