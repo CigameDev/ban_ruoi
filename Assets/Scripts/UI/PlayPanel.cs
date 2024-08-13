@@ -61,6 +61,7 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
 
     public List<EffectInstance> effectInstances = new();
     public CharacterStatComponent target;
+    public float baseExpAmount = 1000f;
 
     private Inventory inventory;
     private BaseItem goldItem;
@@ -257,6 +258,10 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
     public void AddExp(float amount)
     {
         var expBonus = PlaneController.Instance.GetOwner().GetStatValue(StatType.expBonus);
+        if (GameDatabase.Instance.ABTestEnabled)
+        {
+            amount = baseExpAmount;
+        }
         amount *= (1f + expBonus);
         GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.ReceiveExp);
         fillImageExp.fillAmount = remainExp / 1000;
