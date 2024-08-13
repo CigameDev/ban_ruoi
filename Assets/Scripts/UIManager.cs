@@ -215,10 +215,10 @@ public class UIManager : MonoBehaviour
 
 	public bool IsWeaponIDAbilityUsed(int idWeapon)
 	{
-		AbilityShooterItem abilityShooter = planeDataVariable.Value.startShooter;
-		if(abilityShooter != null)
+		AbilityShooterItem startShooter = planeDataVariable.Value.startShooter;
+		if(startShooter != null)
 		{
-			return idWeapon == abilityShooter.idAbility;
+			return idWeapon == startShooter.idAbility;
 		}
 
 		return false;
