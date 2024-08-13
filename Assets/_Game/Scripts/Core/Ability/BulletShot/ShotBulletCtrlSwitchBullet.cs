@@ -79,12 +79,16 @@ namespace SpaceShip.Core
         {
             if (_shot == null) _shot = abilityBaseUbhShot;
             indexBullet = isReverse ? ((_shot._BulletNum - 1) - indexBullet) : indexBullet;
-            if (shotNumber == 0 || (shotNumber - 1) == indexBullet)
+            if (shotNumbers != null)
             {
-                _originBullet = _shot._BulletPrefab;
-                _shot._BulletPrefab = prefabBullet;
-                _waitRestore = true;
-            }else if (shotNumbers!=null && shotNumbers.Contains(indexBullet + 1))
+                if (shotNumbers.Contains(indexBullet + 1))
+                {
+                    _originBullet = _shot._BulletPrefab;
+                    _shot._BulletPrefab = prefabBullet;
+                    _waitRestore = true;
+                }
+            }
+            else if (shotNumber == 0 || (shotNumber - 1) == indexBullet)
             {
                 _originBullet = _shot._BulletPrefab;
                 _shot._BulletPrefab = prefabBullet;

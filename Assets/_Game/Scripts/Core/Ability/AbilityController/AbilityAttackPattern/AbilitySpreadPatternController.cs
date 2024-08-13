@@ -12,7 +12,8 @@ namespace SpaceShip.Core
 
         public bool maxLv;
         public int startLevel;
-
+        public int offsetLevel = 2;
+    
         private void Awake()
         {
             var settings = GameServiceManager.Instance.atkParternSettings;
@@ -44,16 +45,14 @@ namespace SpaceShip.Core
         {
             var EnWayShot1 = bulletSlot1._ShotList[0]._ShotObj.GetComponent<ENwayShot>();
             var EnWayShot2 = bulletSlot2._ShotList[0]._ShotObj.GetComponent<ENwayShot>();
-            if (startLevel > 0)
-            {
-                level = startLevel;
-            }
+            level += offsetLevel;
 
-            level  = Mathf.Min(level, 8);
+            level  = Mathf.Min(level, 7);
 
+            Debug.Log($"current level {level}");
             switch (level)
             {
-                case 0:
+                case 0: 
                     bulletSlot1._ShotList[0]._ShotObj._BulletNum = 1;
                     bulletSlot1.gameObject.SetActive(true);
                     bulletSlot2.gameObject.SetActive(false);
@@ -84,7 +83,7 @@ namespace SpaceShip.Core
                     bulletSlot1.transform.localPosition = Vector3.zero;
                     bulletSlot2.gameObject.SetActive(false);
                     break;
-                case 5:
+                /*case 5:
                     bulletSlot1._ShotList[0]._ShotObj._BulletNum = 5;
                     bulletSlot1.transform.localPosition = Vector3.zero;
                     bulletSlot2.gameObject.SetActive(false);
@@ -93,24 +92,24 @@ namespace SpaceShip.Core
                         EnWayShot1.upgradeLevel = 4;
                     }
 
-                    break;
+                    break;*/
 
-                case 6:
+                case 5:
                     bulletSlot1._ShotList[0]._ShotObj._BulletNum = 6;
-                    if (EnWayShot1 != null)
+                    /*if (EnWayShot1 != null)
                     {
                         EnWayShot1.upgradeLevel = 5;
-                    }
+                    }*/
 
                     break;
-                case 7:
+                case 6:
                     bulletSlot1._ShotList[0]._ShotObj._BulletNum = 7;
                     bulletSlot1.transform.localPosition = Vector3.zero;
                     EnWayShot1.isLeftSide = false;
                     bulletSlot2.gameObject.SetActive(false);
                     break;
 
-                case 8:
+                case 7:
                     bulletSlot1._ShotList[0]._ShotObj._BulletNum = 7;
                     bulletSlot1.transform.localPosition = Vector3.zero;
                     EnWayShot1.isLeftSide = false;
