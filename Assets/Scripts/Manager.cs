@@ -195,6 +195,7 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
 
     public void UpdateShooterAbilitiesStart(AbilityShooterItem abilityShooter)
     {
+        if(abilityShooter == null) return;
         AbilityItem weaponAbility = listAbilities.FirstOrDefault(x => x.id == abilityShooter.idAbility);
         if(weaponAbility != null)
         {
