@@ -8,6 +8,7 @@ namespace SpaceShip.Equipment
 	public class ItemRarityTier : BaseAbstractItem
 	{
 		public int level;
+		public int tierLevel;
 	}
 	
 }
