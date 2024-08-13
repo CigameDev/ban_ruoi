@@ -73,6 +73,7 @@ namespace SpaceShip.UI
             if (Data != null)
             {
                 Data.OnItemValueChanged -= RefreshData;
+                Data = null;
             }
         }
 

@@ -99,7 +99,7 @@ namespace SpaceShip.UI
             });
             slotSelect.Value.dataExtend.Level = 1;
             slotSelect.Value.OnItemChangeValueAction();
-            // slotSelect.Raise();
+            GameDatabase.Instance.playerDataVariable.Raise();
             eventCommandCloseDialog.Raise();
         }
     }
