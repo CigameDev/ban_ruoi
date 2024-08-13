@@ -195,21 +195,26 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
 
     public void UpdateShooterAbilitiesStart(AbilityShooterItem abilityShooter)
     {
-        if(abilityShooter == null) return;
-        AbilityItem weapon = listAbilities.FirstOrDefault(x => x.id == abilityShooter.idAbility);
-        if(weapon != null)
+        AbilityItem weaponAbility = listAbilities.FirstOrDefault(x => x.id == abilityShooter.idAbility);
+        if(weaponAbility != null)
         {
-            shooterAbilities.Add(weapon);
-            if(abilityShooter == weaponAttackSO.phoenixGun)
+            shooterAbilities.Add(weaponAbility);
+            var conflictingAbility = weaponAttackSO.conflictingWeapons[abilityShooter];
+            if (conflictingAbility != null)
             {
-                var cresendalBlade = shooterAbilities.FirstOrDefault(x => x.id == weaponAttackSO.cresendalBlade.idAbility);
-                if(cresendalBlade != null)
+                var abi = shooterAbilities.FirstOrDefault(x => x.id == conflictingAbility.idAbility);
+                if(abi != null)
                 {
-                    shooterAbilities.Remove(cresendalBlade);
+                    shooterAbilities.Remove(abi);
                 }    
             }    
         }
         
+    }    
+
+    public bool IsWeaponIDAbility(int idAbility)
+    {
+        return weaponAttackSO.IsWeaponId(idAbility);
     }    
 
     private void GetMotherShipAbiRepeat()
@@ -1208,13 +1213,18 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         // saveData = dataManagerJson.Load(data);
     }
 
+    public void SaveFirstTime()
+    {
+        inventory.RemoveItem(energyItem, energySO.energyPerPlay);
+        Save();
+    }    
     IEnumerator LoadData()
     {
         if (!GameServiceManager.Instance.isResumeGame)
         {
             Manager.Instance.saveData.mapId = MapManager.Instance.GetCurrentMapId();
-            inventory.RemoveItem(energyItem, energySO.energyPerPlay);
-            Save();
+            //inventory.RemoveItem(energyItem, energySO.energyPerPlay);
+            //Save();
             yield break;
         }
         yield return new WaitUntil(() => { return saveData != null; });

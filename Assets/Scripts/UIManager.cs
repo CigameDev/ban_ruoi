@@ -193,6 +193,8 @@ public class UIManager : MonoBehaviour
 					Manager.Instance.UpdateSelectedAbilities(abiItem);
 				}
 			}
+
+			Manager.Instance.SaveFirstTime();
 		}
 
         if (planeData.startShooter == null)
@@ -210,6 +212,17 @@ public class UIManager : MonoBehaviour
 		if (GameServiceManager.Instance.isResumeGame) Invoke(nameof(ApplyResumeData), 1f);
 		GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.StartPlay);
 	}
+
+	public bool IsWeaponIDAbilityUsed(int idWeapon)
+	{
+		AbilityShooterItem startShooter = planeDataVariable.Value.startShooter;
+		if(startShooter != null)
+		{
+			return idWeapon == startShooter.idAbility;
+		}
+
+		return false;
+	}	
 
     public void OnStartGame()
 	{

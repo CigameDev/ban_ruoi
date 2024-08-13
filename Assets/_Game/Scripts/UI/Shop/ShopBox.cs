@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using EazyEngine.UI;
 using ScriptableObjectArchitecture;
 using System.Collections;
@@ -20,7 +20,7 @@ namespace SpaceShip.UI
             SetData(shopDataVariable.Value.shopDatas);
             if(scrollView != null )
             {
-                scrollView.verticalNormalizedPosition = 1;
+                scrollView.verticalNormalizedPosition = 1f;
             }    
         }
         public void SetData(List<ShopGroupData> datas)
@@ -126,6 +126,15 @@ namespace SpaceShip.UI
 
             // GetComponent<ItemUIRefUtil>().GetRefByCode("scrollView").GetComponent<ScrollRect>().horizontalNormalizedPosition = target;
         }
+
+        public void AnimScrollToShopGroupItem(Transform shopGroup)
+        {
+            //var viewportHeight = scrollView.viewport.rect.height;
+            var contentHeight = scrollView.content.rect.height;
+            var shopGroupHeight = shopGroup.GetComponent<RectTransform>().rect.height;
+            float targetPosition = 1- (contentHeight/2f - shopGroup.localPosition.y + shopGroupHeight/2f) / contentHeight;
+            AnimScrollToPos(targetPosition, 0.5f);
+        }    
 
         private IEnumerator DoDelayAction(float animTime, Action action)
         {

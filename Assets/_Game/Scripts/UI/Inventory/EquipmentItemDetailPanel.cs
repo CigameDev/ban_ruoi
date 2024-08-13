@@ -49,33 +49,46 @@ namespace SpaceShip.UI
         public CharacterEquipmentUpgradeCostConfigVariable upgradeCostConfigVariable;
         public EquipmentUpgradeConfigVariable upgradeByRarityInfo;
         public EazyGroupTabNGUI gradeTabController;
-        private SlotInventory Data { get; set; }
+        
+        private SlotInventory _data;
 
-
-        private void Awake()
+        public SlotInventory Data
         {
+            get => _data;
+            private set
+            {
+                if (_data != value)
+                {
+                    if (_data != null)
+                    {
+                        _data.OnItemValueChanged -= RefreshData;
+                    }
+                    _data = value;
+                    if (value != null)
+                    {
+                        _data.OnItemValueChanged += RefreshData;
+                    }  
+                }
+            }
         }
 
         private void OnDisable()
         {
             if (Data != null)
             {
-                Data.OnItemValueChanged -= () => { SetData(Data); };
+                Data.OnItemValueChanged -= RefreshData;
             }
         }
+
 
         public override void SetData(SlotInventory slot)
         {
             base.SetData(slot);
 
             Data = slot;
-            
-            Data.OnItemValueChanged -= () => { SetData(Data); };
-            
-            Data.OnItemValueChanged += () => { SetData(Data); };
 
             SetDownGradeGroupButtonState();
-            
+
             var categorySlot = (slot.GetItem() as CharacterEquipmentItem).characterEquipmentSlot.ID.ToString();
 
             slotEmpty = EquipmentSlot.equipmentSlot.Find(x =>
@@ -96,7 +109,7 @@ namespace SpaceShip.UI
                 empty = slot.Empty,
             });
 
-            
+
             // btnEquipment.interactable = slot.dataExtend.Level > 0;
             // var textEquip = btnEquipment.GetComponentInChildren<TMP_Text>(true);
             // var textEquipTranslate = "Equip";
@@ -187,6 +200,7 @@ namespace SpaceShip.UI
 
                 }*/
                 UpdateStat();
+                SetUpgradeRarityUI();
             }
 
 
@@ -218,6 +232,11 @@ namespace SpaceShip.UI
 
             descriptionEquip.text = characterEquipmentItem.Description;
         }
+        
+        private void RefreshData()
+        {
+            SetData(Data);
+        }
 
         private int GetCurrentLevel()
         {
@@ -239,10 +258,10 @@ namespace SpaceShip.UI
                 , itemInfo.ItemRarity);
             return dataStats.maxLevel;
         }
-        
+
         public bool CanEquipmentDownGrade()
         {
-            return MainSlot.dataExtend is ItemInstance itemInfo 
+            return MainSlot.dataExtend is ItemInstance itemInfo
                    && itemInfo.ItemRarity.CanGradeDown();
         }
 
@@ -252,6 +271,7 @@ namespace SpaceShip.UI
             {
                 return;
             }
+
             //Default level down tab state is always true
             var states = new bool[2];
             states[0] = true;
@@ -260,9 +280,9 @@ namespace SpaceShip.UI
             {
                 gradeTabController.ResetToDefaultTab();
             }
+
             gradeTabController.SetButtonTabStatus(states);
         }
-        
 
 
         private bool IsMaxLevel()
@@ -454,7 +474,7 @@ namespace SpaceShip.UI
             if (enableState)
             {
                 var mod = planeDataVariable.CalculateEquipmentStat(MainSlot.GetItem() as CharacterEquipmentItem,
-                    MainSlot.dataExtend as ItemInstance,false);
+                    MainSlot.dataExtend as ItemInstance, false);
                 finalValue = mod?.Value ?? 0f;
                 tempValue = finalValue;
                 statText.text = StringUtils.convertMoneyAndAddText((long)finalValue);
@@ -464,8 +484,18 @@ namespace SpaceShip.UI
             else
             {
                 tempValue = planeDataVariable.CalculateEquipmentStat(MainSlot.GetItem() as CharacterEquipmentItem,
-                    MainSlot.dataExtend as ItemInstance,false)?.Value ?? 0f;
+                    MainSlot.dataExtend as ItemInstance, false)?.Value ?? 0f;
             }
+        }
+
+        private void SetUpgradeRarityUI()
+        {
+            var statModifier = planeDataVariable.CalculateEquipmentStat(MainSlot.GetItem() as CharacterEquipmentItem,
+                MainSlot.dataExtend as ItemInstance, false);
+
+            var listStat = planeDataVariable.GetEquipmentAllStatsData(MainSlot.GetItem() as CharacterEquipmentItem);
+
+            boxDisplayBooster.ShowData(listStat, statModifier.statType,MainSlot);
         }
 
 

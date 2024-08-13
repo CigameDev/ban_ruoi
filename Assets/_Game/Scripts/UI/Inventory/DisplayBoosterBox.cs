@@ -7,35 +7,25 @@ using UnityEngine;
 
 namespace SpaceShip.UI
 {
-	public class DisplayBoosterBox : BaseBox<ItemDisplayBoosterUI,BoosterInfo>
-	{
+    public class DisplayBoosterBox : BaseBox<ItemDisplayBoosterUI, BoosterInfo>
+    {
+        public void ShowData(List<EquipmentStatsData> listStatData, StatType statType, SlotInventory mainSlot)
+        {
+            var boosters = new List<BoosterInfo>();
+            for (var i = 0; i < listStatData.Count; ++i)
+            {
+                var statData = listStatData[i];
+                boosters.Add(new BoosterInfo()
+                {
+                    slotItemRarity = (mainSlot.dataExtend as ItemInstance)?.ItemRarity,
+                    statData = statData,
+                    level = mainSlot.dataExtend.Level,
+                    rank = mainSlot.GetRank(),
+                    statType = statType,
+                });
+            }
 
-		public void ShowData(List<BoosterConfig> configs, SlotInventory mainSlot)
-		{
-			var boosters = new List<BoosterInfo>();
-			for(int i = 0 ; i < configs.Count ; ++i)
-			{
-				var config = configs[i];
-				boosters.Add(new BoosterInfo()
-				{
-					config = config,
-					level = mainSlot.dataExtend.Level,
-					rank =mainSlot.GetRank()
-				});
-			}
-
-			DataSource = boosters;
-		}
-		// Start is called before the first frame update
-		void Start()
-		{
-        
-		}
-
-		// Update is called once per frame
-		void Update()
-		{
-        
-		}
-	}
+            DataSource = boosters;
+        }
+    }
 }
