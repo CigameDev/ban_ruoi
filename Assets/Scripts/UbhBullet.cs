@@ -13,11 +13,6 @@ using StateMachine = Ilumisoft.VisualStateMachine.StateMachine;
 
 public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
 {
-    public UbhBullet(IBulletTarget bulletTarget1)
-    {
-        _bulletTarget = bulletTarget1;
-    }
-
     public bool isTest;
 
     [BoxGroup("Recycle")]
@@ -812,11 +807,6 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
                 }
             }
         }*/
-    }
-
-    public DamageCalculator.DamageResult VerifyDamage(DamageCalculator.DamageResult damageResult)
-    {
-        throw new NotImplementedException();
     }
 
     private void OnTriggerEnter2D(Collider2D other)
