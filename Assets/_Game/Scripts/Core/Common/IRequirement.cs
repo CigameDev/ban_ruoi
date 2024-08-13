@@ -295,7 +295,6 @@ namespace SpaceShip.Core
 
         public override bool IsMeetRequirement(RequirementCheck target)
         {
-            Debug.Log("Reward Ads " + accumNumber + "   " + numberRequirement);
             return base.IsMeetRequirement(target) && accumNumber < numberRequirement
                 // && GameGlobalManager.IsRewardAdsReady
                 ;
@@ -309,7 +308,8 @@ namespace SpaceShip.Core
                 bool result = accumNumber >= numberRequirement;
                 if (result)
                 {
-                    Reset();
+                    //Reset();
+                    accumNumber = 0;
                     OnSuccessRequirement(target);
                 }
 
@@ -762,24 +762,21 @@ namespace SpaceShip.Core
 
         public bool IsAvailableCurrent()
         {
-            if (CurrentTime >= numberTime && availableControl != null && availableControl.GetRemainTime() <= 0)
-            {
-                CurrentTime = 0;
-                GameDatabase.Instance.SaveData(idSave + "_number", CurrentTime);
-            }
+            //if (CurrentTime >= numberTime && availableControl != null && availableControl.GetRemainTime() <= 0)
+            //{
+            //    CurrentTime = 0;
+            //    GameDatabase.Instance.SaveData(idSave + "_number", CurrentTime);
+            //}
             return CurrentTime < numberTime;
         }
 
         public void OnBeforeClaimProduct()
         {
-
             CurrentTime++;
             if (CurrentTime == 1)
             {
                 availableControl?.OnBeforeClaimProduct();
-
             }
-
             GameDatabase.Instance.SaveData(idSave + "_number", CurrentTime);
         }
 
