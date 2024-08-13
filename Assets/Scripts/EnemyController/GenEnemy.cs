@@ -200,7 +200,10 @@ public class GenEnemy : MonoBehaviour
             }
 			// Debug.LogWarning(totalEnemy);
 			_reinforcement = waveData.reinforcement;
-			
+            if (GameDatabase.Instance.ABTestEnabled)
+            {
+				_reinforcement = 0;
+            }
 			if(waveData.formations != null && waveData.formations.Count > 0)
             {
 				for(var i = 0; i < waveData.formations.Count; i++)
@@ -456,6 +459,10 @@ public class GenEnemy : MonoBehaviour
 					enemy._path = path;
 					enemy._pathData = path.pathData;
 					enemy.EnemyData = path.enemy;
+					if(GameDatabase.Instance.ABTestEnabled && !enemy.isBoss)
+                    {
+						waveData.hpMul *= GameDatabase.Instance.ABTestHpMul;
+					}
 					enemy.UpdateHP(waveData.hpMul);
 					float rdDmgChance = UnityEngine.Random.Range(0f, 1f); 
 					if(rdDmgChance<= waveData.reduceDmgMul)
@@ -674,6 +681,11 @@ public class GenEnemy : MonoBehaviour
 
 	private IEnumerator StartCallReinforcement(int pIndex)
 	{
+		if (GameDatabase.Instance.ABTestEnabled)
+		{
+			_reinforcement = 0;
+			yield break;
+		}
 		allowCallReinforcement = pIndex;
 		//Debug.Log("StartCallReinforcement");
 		//yield return new WaitForSeconds(waveData.reinfocementTime + waveData.paths[0].returnTime + waveData.paths[0].delayTime);

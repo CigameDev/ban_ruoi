@@ -54,7 +54,7 @@ public class MissionManager:MonoBehaviour, MMEventListener<EnemyDieEvent>
         MMEventManager.AddListener(this);
         Inventory.onInventoryChangeEvent -= OnInventoryChanged;
         Inventory.onInventoryChangeEvent += OnInventoryChanged;
-        StartCoroutine(LazyAddListener());
+        //StartCoroutine(LazyAddListener());
     }
 
     private IEnumerator LazyAddListener()
@@ -71,7 +71,7 @@ public class MissionManager:MonoBehaviour, MMEventListener<EnemyDieEvent>
         }
         MMEventManager.RemoveListener(this);
         Inventory.onInventoryChangeEvent -= OnInventoryChanged;
-        GameGlobalManager.Instance.eventCommandHideLoading.RemoveListener(OnShowAds);
+        //GameGlobalManager.Instance.eventCommandHideLoading.RemoveListener(OnShowAds);
     }
 
     public bool CheckNotification() {

@@ -43,6 +43,10 @@ public class GameManager : MonoBehaviour
 
         mapPlay = DataManager.Instance.map.mapCurrent;
         listIndexWaveMotherShip = GameDatabase.instance.gameSettingSO.wavesWithMotherShip.ToList();
+        if (GameDatabase.Instance.ABTestEnabled)
+        {
+            listIndexWaveMotherShip = GameDatabase.instance.gameSettingSO.wavesWithMotherShipB.ToList();
+        }
         Debug.Log("map current " + mapPlay);
         
         int amountBG = listBGSO.listBackGround.Count;
