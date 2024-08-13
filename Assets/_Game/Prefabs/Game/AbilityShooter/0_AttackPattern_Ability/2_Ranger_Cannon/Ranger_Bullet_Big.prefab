@@ -13,6 +13,8 @@ GameObject:
   - component: {fileID: 1790484077429208392}
   - component: {fileID: 1790484076540015750}
   - component: {fileID: -8386247614304791157}
+  - component: {fileID: 1934478723795759915}
+  - component: {fileID: 2570138724395474365}
   m_Layer: 2
   m_Name: Ranger_Bullet_Big
   m_TagString: PlayerBullet
@@ -153,6 +155,74 @@ MonoBehaviour:
   bullet_SO: {fileID: 11400000, guid: ac726015aa5605f4782d61909949ad26, type: 2}
   bulletVfx: {fileID: 0}
   bulletSize: 2
+--- !u!114 &1934478723795759915
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1790484075533382490}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c387986fb89619b9d53a1eae6af9326, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isTest: 0
+  mainBullet: {fileID: 0}
+  allowRecycle: 1
+  dmgMultiply: 1
+  power: 0
+  owner: {fileID: 0}
+  bulletLife: 1
+  noLife: 0
+  noRecycleLifeZero: 0
+  stateMachine: {fileID: 0}
+  isDamageOverTime: 0
+  dotDamageDelay: 0.5
+  singleTarget: 0
+  singleTargetResetOnExit: 0
+  useFrameDamage: 0
+  numberFrameDamage: 3
+  frameDamageWhenEnable: 1
+  recycleFrameDamageDone: 0
+  damageOnExit: 0
+  nonDamageImpact: 0
+  colliderDamage: {fileID: 0}
+  cannotBeDestroy: 0
+  damageCtrl:
+    rid: -2
+  trail: {fileID: 0}
+  trails: []
+  bulletMoveCtrl:
+    rid: -2
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+--- !u!114 &2570138724395474365
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1790484075533382490}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2180f98c0e1a8ef448aa01225a6ee9e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  statSettings: {fileID: 11400000, guid: 8b3972e93650f7c4785fb3755d0b90e4, type: 2}
+  statModifiers: []
+  raiseEndLife: 0
+  id: 
+  alignment:
+    unityObjectReference: {fileID: 0}
+  customHandleStat: []
+  parentCharacterStatComponent: {fileID: 0}
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &1995921983341670901
 GameObject:
   m_ObjectHideFlags: 0

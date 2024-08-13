@@ -136,7 +136,6 @@ MonoBehaviour:
   - rid: 4936855873848607089
   - rid: 4936855873848607090
   - rid: 4936855873848607091
-  delay2Shot: []
   references:
     version: 2
     RefIds:
@@ -203,6 +202,7 @@ MonoBehaviour:
         - rid: 4936855873848607100
         - rid: 4936855873848607101
         - rid: 4936855873848607102
+        - rid: 8016340563117735936
     - rid: 4936855873848607092
       type: {class: ShotBulletCtrlFormation, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
@@ -344,16 +344,23 @@ MonoBehaviour:
     - rid: 4936855873848607101
       type: {class: ShotBulletCtrlSwitchBullet, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
-        prefabBullet: {fileID: 1790484075533382490, guid: 54f9e958d84f5aa42bf587b2ccd5a529, type: 3}
+        prefabBullet: {fileID: 8413399564820282789, guid: fa335263e37d2d64bbefcf9bf8573628, type: 3}
         shotNumber: 0
         shotNumbers: 0200000003000000
         isReverse: 0
     - rid: 4936855873848607102
       type: {class: ShotBulletCtrlSwitchBullet, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
-        prefabBullet: {fileID: 1790484075533382490, guid: d9f16d05430447c49b25a993836f3b31, type: 3}
+        prefabBullet: {fileID: 1660873066611515000, guid: da88f0992affc67468133b3826783448, type: 3}
         shotNumber: 0
         shotNumbers: 01000000
+        isReverse: 0
+    - rid: 8016340563117735936
+      type: {class: ShotBulletCtrlSwitchBullet, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        prefabBullet: {fileID: 8302523467685381710, guid: 1072e2d3816e20d40bcd08d9f709b127, type: 3}
+        shotNumber: 0
+        shotNumbers: 0400000005000000
         isReverse: 0
 --- !u!1 &5597310348371805742
 GameObject:
@@ -563,6 +570,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3501216643129948905, guid: 1badc025820b2574891b85540b9cc528, type: 3}
+      propertyPath: statSettings
+      value: 
+      objectReference: {fileID: 11400000, guid: 659d8fb588b42c841b99150d0df1baff, type: 2}
     - target: {fileID: 3693615577223357775, guid: 1badc025820b2574891b85540b9cc528, type: 3}
       propertyPath: atkParternController
       value: 

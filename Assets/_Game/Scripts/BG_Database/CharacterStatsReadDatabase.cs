@@ -18,7 +18,7 @@ namespace SpaceShip.BG_Database
 		menuName = "Database Load Data Handler/CharacterStatsReadDatabase",
 		order = 120)]
 	[System.Serializable]
-	public class CharacterStatsReadDatabase : SerializedScriptableObject
+	public class CharacterStatsReadDatabase : SerializedScriptableObject,IDatabaseLoad
 	{
 		public Dictionary<string, StatType> mappingKeyAndStatType;
 		[Button]
@@ -267,6 +267,35 @@ namespace SpaceShip.BG_Database
 
 		#endregion
 
+		public List<string> GetFeatures()
+		{
+			return new List<string>()
+			{
+				"LoadEntityStats",
+			};
+		}
+
+		public List<string> GetDesFeatures()
+		{
+			return new List<string>()
+			{
+				"LoadEntityStats",
+			};
+		}
+
+		public void LoadDatabase(string feature)
+		{
+#if UNITY_EDITOR
+			switch (feature)
+			{
+				case "LoadEntityStats":
+					ReadDatabase();
+					break;
+				default:
+					break;
+			}
+#endif
+		}
 	}
 	
 }
