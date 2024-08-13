@@ -44,7 +44,8 @@ namespace SpaceShip.Core
         public CombineCacheData combineCacheData;
         public BaseAbstractItem blueprintCategory;
         public BaseItem missionPoint;
-
+        public bool ABTestEnabled;
+        public float ABTestHpMul = 2f;
         private void OnEnable()
         {
 #if UNITY_EDITOR

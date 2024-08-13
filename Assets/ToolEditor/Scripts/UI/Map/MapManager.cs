@@ -1,3 +1,4 @@
+using SpaceShip.Core;
 using SpaceShip.Data;
 using System;
 using System.Collections;
@@ -17,7 +18,7 @@ namespace Game02ToolEditor
         public MapData _mapData { get; private set; }
         public WaveData _waveData { get; private set; }
         private string file = "map.json";
-
+        private string fileB = "mapB.json";
         public IDataManager dataManager;
 
         public IDataManager dataManagerJson;
@@ -101,6 +102,16 @@ namespace Game02ToolEditor
 
         IEnumerator LoadData()
         {
+            yield return new WaitUntil(() => GameDatabase.Instance != null);
+            if (GameDatabase.Instance.ABTestEnabled)
+            {
+                _maps = null;
+                dataManagerJson = new JsonDB(fileB);
+                Load();
+            } else
+            {
+                Load();
+            }
             yield return new WaitUntil(() => { return _maps != null; });
             EventDispatcher.TriggerEvent(EventMessages.ON_LOAD_MAP_COMPLETE, _maps);
             NumberMap = _maps.maps.Count;
