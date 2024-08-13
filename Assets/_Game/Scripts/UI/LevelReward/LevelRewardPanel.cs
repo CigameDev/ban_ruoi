@@ -1,3 +1,4 @@
+using System;
 using ScriptableObjectArchitecture;
 using SpaceShip.Core;
 using SpaceShip.Data;
@@ -5,6 +6,7 @@ using SpaceShip.Equipment;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using MoreMountains.Tools;
 using TMPro;
 using UnityEngine;
 
@@ -180,10 +182,20 @@ namespace SpaceShip.UI
                     rewards.AddRange(levelRewardConfigVariable.Value.levelRewardSlots[i].rewards);
                 }    
                 SetupReward();
-                DataManager.Instance.currency.playerLevel =level;
+                DataManager.Instance.currency.playerLevel = level;
                 DataManager.Instance.SaveData();
+                
+                MMEventManager.TriggerEvent(new AccountLevelUpEvent()
+                {
+                    newLevel = level
+                });
             }
         }
     }
-	
+
+    [Serializable]
+    public struct AccountLevelUpEvent
+    {
+        public int newLevel;
+    }
 }

@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -101,4 +102,5 @@ public class DataTracking
     public int accountLevel;
     public int highestPower;
     public int highestHp;
+    public DateTime createDate = DateTime.MinValue;
 }

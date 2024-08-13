@@ -3,14 +3,17 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text;
 using AppsFlyerSDK;
 using ES3Types;
 using MEC;
 using MoreMountains.Tools;
+using ScriptableObjectArchitecture;
 using SdkService.Components.Tracking;
 using SdkService.Runtime;
 using Sirenix.OdinInspector;
+using SpaceShip.Core;
 using SpaceShip.Data;
 using SpaceShip.UI;
 using UnityEngine;
@@ -34,6 +37,8 @@ namespace SpaceShip.Tracking
         , MMEventListener<LoadResumeDoneEvent>
         , MMEventListener<FirstWinMapEvent>
         , MMEventListener<AdImpressionEvent>
+        , MMEventListener<InfoCharacterChanged>
+        , MMEventListener<AccountLevelUpEvent>
     {
         public struct EVENT_NAME
         {
@@ -88,15 +93,17 @@ namespace SpaceShip.Tracking
             public const string BTN_EVENT = "event";
         }
 
-        
+
         public struct FirebasePropKey
         {
-            public const string ONLINE_TIME = "onlineTime";
+            public const string DEVICE_ID = "device_id";
+            public const string CREATE_DATE = "created_timestamp";
+            public const string ONLINE_TIME = "online_time";
             public const string MAX_STAGE = "max_stage";
             public const string TOTAL_ADS_VIEW = "totalAdsView";
             public const string TOTAL_ADS_REVENUE = "totalAdsRevenue";
             public const string APPSFLYER_ID = "appsflyer_id";
-            
+
             public const string IAP_COUNT = "iap_count";
             public const string IAA_COUNT = "iaa_count";
             public const string IAP_REVENUE = "iap_revenue";
@@ -114,33 +121,83 @@ namespace SpaceShip.Tracking
         {
             public const string TOTAL_ADS_VIEW = "totalAdsView";
             public const string TOTAL_ADS_REVENUE = "totalAdsRevenue";
+            public const string ONLINE_TIME = "onlineTime";
+            public const string FIRST_OPEN = "firstOpen";
         }
 
         public static Game02Tracking Instance;
+
+        public GameEvent eventDataReady;
+        private DataTracking _dataTracking;
 
         private void Awake()
         {
             Instance = this;
             TrackingService.OnBeforeLog += BeforeLogEvent;
+            _dataTracking = DataPlayer.alldata.DataTracking;
             StartCoroutine(StartSetProp());
             StartCoroutine(WaitMaxStageInfo());
+            eventDataReady.AddListener(OnDataReady);
+        }
+
+        private void OnDataReady()
+        {
+            eventDataReady.RemoveListener(OnDataReady);
+            Inventory.onInventoryChangeEvent -= OnInventoryChanged;
+            Inventory.onInventoryChangeEvent += OnInventoryChanged;
+        }
+
+        private void OnInventoryChanged(BehaviorInventoryEvent info)
+        {
+            if (info.inventory == GameDatabase.Instance.playerDataVariable.Value.inventory)
+            {
+                if (info.currentSlot.GetItem() == GameDatabase.Instance.goldItem)
+                {
+                    _dataTracking.remainingGold = info.currentSlot.quantity;
+                    if (info.currentSlot.quantity > info.previousQuantity)
+                    {
+                        _dataTracking.totalGoldEarn += info.currentSlot.quantity - info.previousQuantity;
+                    }
+
+                    DataPlayer.SaveData();
+                }
+                else if (info.currentSlot.GetItem() == GameDatabase.Instance.gemItem)
+                {
+                    _dataTracking.remainingGem = info.currentSlot.quantity;
+                    if (info.currentSlot.quantity > info.previousQuantity)
+                    {
+                        _dataTracking.totalGemEarn += info.currentSlot.quantity - info.previousQuantity;
+                    }
+
+                    DataPlayer.SaveData();
+                }
+            }
         }
 
         private IEnumerator StartSetProp()
         {
             yield return new WaitForEndOfFrame();
-            var dataTracking = DataPlayer.alldata.DataTracking;
-            MyFirebaseManager.SetFirebaseProperty(FirebasePropKey.IAP_COUNT,dataTracking.iapCount.ToString());
-            MyFirebaseManager.SetFirebaseProperty(FirebasePropKey.IAA_COUNT,dataTracking.iaaCount.ToString());
-            MyFirebaseManager.SetFirebaseProperty(FirebasePropKey.IAP_REVENUE,dataTracking.iapRevenue.ToString(CultureInfo.InvariantCulture));
-            MyFirebaseManager.SetFirebaseProperty(FirebasePropKey.IAA_REVENUE,dataTracking.iaaRevenue.ToString(CultureInfo.InvariantCulture));
-            MyFirebaseManager.SetFirebaseProperty(FirebasePropKey.REMAINING_GOLD,dataTracking.remainingGold.ToString());
-            MyFirebaseManager.SetFirebaseProperty(FirebasePropKey.TOTAL_GOLD_EARN,dataTracking.totalGoldEarn.ToString());
-            MyFirebaseManager.SetFirebaseProperty(FirebasePropKey.REMAINING_GEM,dataTracking.remainingGem.ToString());
-            MyFirebaseManager.SetFirebaseProperty(FirebasePropKey.TOTAL_GEM_EARN,dataTracking.totalGemEarn.ToString());
-            MyFirebaseManager.SetFirebaseProperty(FirebasePropKey.ACCOUNT_LEVEL,dataTracking.accountLevel.ToString());
-            MyFirebaseManager.SetFirebaseProperty(FirebasePropKey.HIGHEST_POWER,dataTracking.highestPower.ToString());
-            MyFirebaseManager.SetFirebaseProperty(FirebasePropKey.HIGHEST_HP,dataTracking.highestHp.ToString());
+            MyFirebaseManager.SetFirebaseProperty(FirebasePropKey.IAP_COUNT, _dataTracking.iapCount.ToString());
+            MyFirebaseManager.SetFirebaseProperty(FirebasePropKey.IAA_COUNT, TotalAdsView.ToString());
+            MyFirebaseManager.SetFirebaseProperty(FirebasePropKey.IAP_REVENUE,
+                _dataTracking.iapRevenue.ToString(CultureInfo.InvariantCulture));
+            MyFirebaseManager.SetFirebaseProperty(FirebasePropKey.IAA_REVENUE, TotalAdsRevenue.ToString());
+            MyFirebaseManager.SetFirebaseProperty(FirebasePropKey.REMAINING_GOLD,
+                _dataTracking.remainingGold.ToString());
+            MyFirebaseManager.SetFirebaseProperty(FirebasePropKey.TOTAL_GOLD_EARN,
+                _dataTracking.totalGoldEarn.ToString());
+            MyFirebaseManager.SetFirebaseProperty(FirebasePropKey.REMAINING_GEM, _dataTracking.remainingGem.ToString());
+            MyFirebaseManager.SetFirebaseProperty(FirebasePropKey.TOTAL_GEM_EARN,
+                _dataTracking.totalGemEarn.ToString());
+            MyFirebaseManager.SetFirebaseProperty(FirebasePropKey.ACCOUNT_LEVEL, _dataTracking.accountLevel.ToString());
+            MyFirebaseManager.SetFirebaseProperty(FirebasePropKey.HIGHEST_POWER, _dataTracking.highestPower.ToString());
+            MyFirebaseManager.SetFirebaseProperty(FirebasePropKey.HIGHEST_HP, _dataTracking.highestHp.ToString());
+            MyFirebaseManager.SetFirebaseProperty(FirebasePropKey.DEVICE_ID, SystemInfo.deviceUniqueIdentifier);
+            if (_dataTracking.createDate != DateTime.MinValue)
+            {
+                MyFirebaseManager.SetFirebaseProperty(FirebasePropKey.CREATE_DATE,
+                    new DateTimeOffset(_dataTracking.createDate).ToUnixTimeSeconds().ToString());
+            }
         }
 
         private IEnumerator WaitMaxStageInfo()
@@ -166,9 +223,12 @@ namespace SpaceShip.Tracking
         public float periodTrackingOnline = 60f;
         private float _lastTimeUpdate;
         private float _totalOnlineTime;
+
         private IEnumerator TrackingOnlineTime()
         {
-            _totalOnlineTime = Convert.ToSingle(PlayerPrefs.GetString("onlineTime", "0")); //read time from previous session
+            _totalOnlineTime =
+                Convert.ToSingle(PlayerPrefs.GetString(PlayerPrefKey.ONLINE_TIME,
+                    "0")); //read time from previous session
             _lastTimeUpdate = 0f; //remember this session update time
             float timeWaitToSend = _totalOnlineTime % periodTrackingOnline;
             float timeAdd = timeWaitToSend;
@@ -193,34 +253,41 @@ namespace SpaceShip.Tracking
         {
             var totalTime = _totalOnlineTime + (Time.realtimeSinceStartup - _lastTimeUpdate);
             // Debug.Log($"Online Time Set Firebase {totalTime}");
-            
-            MyFirebaseManager.SetFirebaseProperty("onlineTime",((int)totalTime).ToString());
+
+            MyFirebaseManager.SetFirebaseProperty(FirebasePropKey.ONLINE_TIME, ((int)totalTime).ToString());
         }
+
         private void SaveOnlineTime()
         {
-            _totalOnlineTime += (Time.realtimeSinceStartup - _lastTimeUpdate); //add time from last update to total online time
+            _totalOnlineTime +=
+                (Time.realtimeSinceStartup - _lastTimeUpdate); //add time from last update to total online time
             _lastTimeUpdate = Time.realtimeSinceStartup; //memory time update this session
             // Debug.Log($"Online Time Save {_totalOnlineTime} / {_lastTimeUpdate}");
-            PlayerPrefs.SetString("onlineTime",_totalOnlineTime.ToString(CultureInfo.InvariantCulture));
+            PlayerPrefs.SetString(PlayerPrefKey.ONLINE_TIME, _totalOnlineTime.ToString(CultureInfo.InvariantCulture));
             PlayerPrefs.Save();
         }
 
         private IEnumerator WaitForAppsFlyerReady()
         {
-            yield return new WaitUntil(() => { return AppsFlyer.instance != null;});
+            yield return new WaitUntil(() => { return AppsFlyer.instance != null; });
             // yield return new WaitForSecondsRealtime(1f);
             StartCoroutine(CheckForFirstOpen());
-            MyFirebaseManager.SetFirebaseProperty("appsflyer_id",AppsFlyer.getAppsFlyerId());
+            MyFirebaseManager.SetFirebaseProperty(FirebasePropKey.APPSFLYER_ID, AppsFlyer.getAppsFlyerId());
         }
 
         private IEnumerator CheckForFirstOpen()
         {
-            if (!PlayerPrefs.HasKey("firstOpen"))
+            if (!PlayerPrefs.HasKey(PlayerPrefKey.FIRST_OPEN))
             {
                 LogEvent_AF("af_first_open");
-                PlayerPrefs.SetInt("firstOpen",0);
+                _dataTracking.createDate = WorldTimeAPI.Now;
+                MyFirebaseManager.SetFirebaseProperty(FirebasePropKey.CREATE_DATE,
+                    new DateTimeOffset(_dataTracking.createDate).ToUnixTimeSeconds().ToString());
+                DataPlayer.SaveData();
+                PlayerPrefs.SetInt(PlayerPrefKey.FIRST_OPEN, 0);
                 PlayerPrefs.Save();
             }
+
             yield return null;
         }
 
@@ -243,6 +310,8 @@ namespace SpaceShip.Tracking
             MMEventManager.AddListener<FirstWinMapEvent>(this);
             MMEventManager.AddListener<FirstWinMapEvent>(this);
             MMEventManager.AddListener<AdImpressionEvent>(this);
+            MMEventManager.AddListener<InfoCharacterChanged>(this);
+            MMEventManager.AddListener<AccountLevelUpEvent>(this);
         }
 
         private void OnDisable()
@@ -263,6 +332,8 @@ namespace SpaceShip.Tracking
             MMEventManager.RemoveListener<LoadResumeDoneEvent>(this);
             MMEventManager.RemoveListener<FirstWinMapEvent>(this);
             MMEventManager.RemoveListener<AdImpressionEvent>(this);
+            MMEventManager.RemoveListener<InfoCharacterChanged>(this);
+            MMEventManager.RemoveListener<AccountLevelUpEvent>(this);
         }
 
         public void LogEvent(string eventName, Dictionary<string, string> dictParam = null,
@@ -304,10 +375,10 @@ namespace SpaceShip.Tracking
         }
 
 
-        public void CollectDataMap(Dictionary<string,string> dictData)
+        public void CollectDataMap(Dictionary<string, string> dictData)
         {
-            dictData.Add(EVENT_PARAM.MAP,GetCurrentMap());
-            dictData.Add(EVENT_PARAM.WAVE,GetCurrentWave());
+            dictData.Add(EVENT_PARAM.MAP, GetCurrentMap());
+            dictData.Add(EVENT_PARAM.WAVE, GetCurrentWave());
         }
 
         public void OnMMEvent(ResumePopupSelectEvent eventType)
@@ -536,7 +607,7 @@ namespace SpaceShip.Tracking
                 { EVENT_PARAM.HP_RATE, GetCurrentHpRate().ToString() },
                 { EVENT_PARAM.MAP_ID, GetCurrentMapID() },
             });
-            LogEvent_AF("af_complete_map_"+GetCurrentMap());
+            LogEvent_AF("af_complete_map_" + GetCurrentMap());
         }
 
         public void OnMMEvent(ResultLoseEvent eventType)
@@ -596,7 +667,7 @@ namespace SpaceShip.Tracking
                 { EVENT_PARAM.TIME, GetTimeForLog(eventType.time) },
                 { EVENT_PARAM.MAP_ID, GetCurrentMapID() },
             });
-            
+
             LogEvent_AF($"af_complete_wave_{GetCurrentMap()}_{eventType.wave}");
         }
 
@@ -637,7 +708,7 @@ namespace SpaceShip.Tracking
 
         private void SetPropMaxStage(string data)
         {
-            MyFirebaseManager.SetFirebaseProperty("max_stage",data);
+            MyFirebaseManager.SetFirebaseProperty(FirebasePropKey.MAX_STAGE, data);
         }
 
         private int _totalAdsViewSuccess = -1;
@@ -648,15 +719,14 @@ namespace SpaceShip.Tracking
             {
                 if (_totalAdsViewSuccess == -1)
                 {
-                    _totalAdsViewSuccess = PlayerPrefs.GetInt("totalAdsView", 0);
+                    _totalAdsViewSuccess = PlayerPrefs.GetInt(PlayerPrefKey.TOTAL_ADS_VIEW, 0);
                 }
+
                 return _totalAdsViewSuccess;
             }
-            set
-            {
-                _totalAdsViewSuccess = value;
-            }
+            set { _totalAdsViewSuccess = value; }
         }
+
         private string _totalAdsRevenue = string.Empty;
 
         public string TotalAdsRevenue
@@ -665,15 +735,14 @@ namespace SpaceShip.Tracking
             {
                 if (string.Empty.Equals(_totalAdsRevenue))
                 {
-                    _totalAdsRevenue = PlayerPrefs.GetString("totalAdsRevenue", "0");
+                    _totalAdsRevenue = PlayerPrefs.GetString(PlayerPrefKey.TOTAL_ADS_REVENUE, "0");
                 }
+
                 return _totalAdsRevenue;
             }
-            set
-            {
-                _totalAdsRevenue = value;
-            }
+            set { _totalAdsRevenue = value; }
         }
+
         public void OnMMEvent(AdImpressionEvent eventType)
         {
             var info = eventType.adInfo;
@@ -684,10 +753,10 @@ namespace SpaceShip.Tracking
             PlayerPrefs.SetString(PlayerPrefKey.TOTAL_ADS_REVENUE, TotalAdsRevenue);
             PlayerPrefs.Save();
             // Debug.Log($"Revenue {TotalAdsRevenue}");
-            MyFirebaseManager.SetFirebaseProperty("totalAdsView",TotalAdsView.ToString());
-            MyFirebaseManager.SetFirebaseProperty("totalAdsRevenue",TotalAdsRevenue);
-            
-            #if HAS_APPSFLYER_SDK
+            MyFirebaseManager.SetFirebaseProperty(PlayerPrefKey.TOTAL_ADS_VIEW, TotalAdsView.ToString());
+            MyFirebaseManager.SetFirebaseProperty(PlayerPrefKey.TOTAL_ADS_REVENUE, TotalAdsRevenue);
+
+#if HAS_APPSFLYER_SDK
             //send appflyer
             Dictionary<string, string> dictionary = new Dictionary<string, string>() {
                 {AppsFlyerParameter.AF_ADPLATFORM, eventType.platform },
@@ -706,8 +775,38 @@ namespace SpaceShip.Tracking
                     dictionary,
                     SdkType.AppsFlyer
                 );
-            #endif
+#endif
         }
 
+        public void OnMMEvent(InfoCharacterChanged eventType)
+        {
+            bool needSave = false;
+
+            if (_dataTracking.highestHp < eventType.currentHp)
+            {
+                _dataTracking.highestHp = eventType.currentHp;
+                MyFirebaseManager.SetFirebaseProperty(FirebasePropKey.HIGHEST_HP, eventType.currentHp.ToString());
+                needSave = true;
+            }
+
+            if (_dataTracking.highestPower < eventType.currentPower)
+            {
+                _dataTracking.highestPower = eventType.currentPower;
+                MyFirebaseManager.SetFirebaseProperty(FirebasePropKey.HIGHEST_POWER, eventType.currentPower.ToString());
+                needSave = true;
+            }
+
+            if (needSave)
+            {
+                DataPlayer.SaveData();
+            }
+        }
+
+        public void OnMMEvent(AccountLevelUpEvent eventType)
+        {
+            _dataTracking.accountLevel = eventType.newLevel;
+            MyFirebaseManager.SetFirebaseProperty(FirebasePropKey.ACCOUNT_LEVEL, eventType.newLevel.ToString());
+            DataPlayer.SaveData();
+        }
     }
 }
