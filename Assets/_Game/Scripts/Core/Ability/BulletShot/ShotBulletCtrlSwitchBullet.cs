@@ -79,7 +79,7 @@ namespace SpaceShip.Core
         {
             if (_shot == null) _shot = abilityBaseUbhShot;
             indexBullet = isReverse ? ((_shot._BulletNum - 1) - indexBullet) : indexBullet;
-            if (shotNumbers != null)
+            if (shotNumbers != null && shotNumbers.Count > 0)
             {
                 if (shotNumbers.Contains(indexBullet + 1))
                 {
