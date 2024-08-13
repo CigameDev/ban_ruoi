@@ -111,6 +111,25 @@ namespace SpaceShip.UI
 
             itemAndRarity[keyItemRarity] += d.quantity;
             // Debug.Log($"Detect Change Data {keyItemRarity} {qty} => {itemAndRarity[keyItemRarity]}");
+            
+            
+            
+            //remove old rarity quantity
+             keyItemRarity = BuildKeySameSlot(d, oldInfo.ItemRarity);
+            slotAndRarity.TryAdd(keyItemRarity, 0);
+            d.MergeKeySlot = keyItemRarity;
+
+            slotAndRarity[keyItemRarity] -= d.quantity;
+            // Debug.Log($"Detect Change Data {keyItemRarity} {qty} => {itemAndRarity[keyItemRarity]}");
+            
+            
+            //add new rarity quantity
+            keyItemRarity = BuildKeySameSlot(d, info.ItemRarity);
+            slotAndRarity.TryAdd(keyItemRarity, 0);
+            d.MergeKeySlot = keyItemRarity;
+
+            slotAndRarity[keyItemRarity] += d.quantity;
+            // Debug.Log($"Detect Change Data {keyItemRarity} {qty} => {itemAndRarity[keyItemRarity]}");
         }
         private void ProcessForCache(SlotInventory d,int quantity = 1)
         {
@@ -180,6 +199,10 @@ namespace SpaceShip.UI
         private bool CheckCanMerge(SlotInventory slotCheck)
         {
             var itemId = slotCheck.item;
+            if (slotCheck.item == "radar_5" && (slotCheck.dataExtend as ItemInstance)?.rarity == "r_epic")
+            {
+                Debug.Log($"CacheData: {itemAndRarity.Count} ========= {slotAndRarity.Count}");
+            }
             var recipe = equipmentRecipeConfigVariable.Value.FindRecipeMatch(slotCheck);
             if (recipe == null) return false;
             _dictCheckType = new Dictionary<int, int>();
