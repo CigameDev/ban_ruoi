@@ -17,6 +17,7 @@ MonoBehaviour:
   upgradeControllers:
   - rid: 4936855874349564267
   - rid: 4936855738460406634
+  - rid: 8016340567255155286
   abilityName: Spread Controller
   nameCodeI2: RangerCannonEvo3
   description: "+2 \u0111\u1EA1n ph\xE1o"
@@ -41,6 +42,22 @@ MonoBehaviour:
         priority: 0
         conditionUpgrade:
           rid: -2
+        valueModified:
+          priority: 0
+          value: 1
+          modifiedType: 0
+    - rid: 8016340567255155286
+      type: {class: AbilityUpgradeAddSubController, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        id: 
+        priority: 0
+        conditionUpgrade:
+          rid: -2
+        subController:
+          rid: 8016340567255155287
+    - rid: 8016340567255155287
+      type: {class: SubControllerIncreaseLifeTimeBullet, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
         valueModified:
           priority: 0
           value: 1
