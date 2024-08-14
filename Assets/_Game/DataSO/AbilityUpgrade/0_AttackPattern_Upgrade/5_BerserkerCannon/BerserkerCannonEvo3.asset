@@ -17,6 +17,7 @@ MonoBehaviour:
   upgradeControllers:
   - rid: 4936855738460406634
   - rid: 8016340457498870481
+  - rid: 2754290126096433758
   abilityName: Spread Controller
   nameCodeI2: BerserkerCannonEvo3
   description: "+2 \u0111\u1EA1n ph\xE1o"
@@ -26,6 +27,17 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
+    - rid: 2754290126096433758
+      type: {class: AbilityUpgradeAbilityDamage, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        id: 
+        priority: 905
+        conditionUpgrade:
+          rid: -2
+        valueModified:
+          priority: 905
+          value: 1
+          modifiedType: 3
     - rid: 4936855738460406634
       type: {class: AbilityAttackPatternLevelUp, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:

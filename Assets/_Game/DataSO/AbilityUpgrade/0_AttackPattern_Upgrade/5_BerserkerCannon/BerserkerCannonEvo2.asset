@@ -17,6 +17,8 @@ MonoBehaviour:
   upgradeControllers:
   - rid: 4936855738460406633
   - rid: 8016340456752022287
+  - rid: 2754290126096433743
+  - rid: 2754290126096433744
   abilityName: Spread Controller
   nameCodeI2: BerserkerCannonEvo2
   description: "B\u1EAFn li\xEAn ti\u1EBFp"
@@ -26,6 +28,44 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
+    - rid: 2754290126096433743
+      type: {class: AbilityUpgradeAbilityDamage, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        id: 
+        priority: 905
+        conditionUpgrade:
+          rid: -2
+        valueModified:
+          priority: 905
+          value: 1
+          modifiedType: 3
+    - rid: 2754290126096433744
+      type: {class: AbilityUpgradeBulletBehavior, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        id: 
+        priority: 905
+        conditionUpgrade:
+          rid: -2
+        bulletBehavior:
+          rid: 2754290126096433745
+        dbReload: 1
+        filterShotCtrlAbility:
+          rid: -2
+    - rid: 2754290126096433745
+      type: {class: BulletBehaviorSizeBiggerOverTime, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        autoDestroy: 1
+        valueModified:
+          priority: 905
+          value: 1.25
+          modifiedType: 1
+        timeApply: 0.02
+        options: {x: 1, y: 1, z: 1}
+        activeImmediate: 0
+        maxValue: 1.25
+        minValue: 1.25
+        startValue: 1.25
+        relativeToStartScale: 0
     - rid: 4936855738460406633
       type: {class: AbilityAttackPatternLevelUp, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
@@ -56,6 +96,7 @@ MonoBehaviour:
           modifiedType: 1
         timeApply: 0.1
         options: {x: 1, y: 1, z: 1}
+        activeImmediate: 0
         maxValue: 1.25
         minValue: 0
         startValue: 1.25
