@@ -68,11 +68,13 @@ namespace SpaceShip.UI
                     else
                     {
                         ProcessForCache(obj.currentSlot, obj.currentSlot.quantity - obj.previousQuantity);
+                        _mergeCheckMap = null;
                     }
                 }
                 else if (item is EquipmentBlueprintItem)
                 {
                     ProcessForCacheBlueprint(obj.currentSlot, obj.currentSlot.quantity - obj.previousQuantity);
+                    _mergeCheckMap = null;
                 }
             }
         }

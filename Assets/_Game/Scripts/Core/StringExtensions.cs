@@ -37,6 +37,14 @@ namespace SpaceShip.UI
             return temp;
         }
 
+        public static string GetStatNameWithValue<T>(this StatType statType, T value)
+        {
+            var formattedKey = string.Format(GameConst.STAT_KEY, statType.ToString().ToSnakeCase());
+            var result = string.Format(I2.Loc.LocalizationManager.GetTranslation(formattedKey), value);
+            return result;
+        }
+
+
         #endregion Class Methods
     }
 }
