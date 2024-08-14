@@ -459,11 +459,12 @@ public class GenEnemy : MonoBehaviour
 					enemy._path = path;
 					enemy._pathData = path.pathData;
 					enemy.EnemyData = path.enemy;
-					if(GameDatabase.Instance.ABTestEnabled && !enemy.isBoss)
+					var hpMul = waveData.hpMul;
+					if (GameDatabase.Instance.ABTestEnabled && !enemy.isBoss)
                     {
-						waveData.hpMul *= GameDatabase.Instance.ABTestHpMul;
+						hpMul = waveData.hpMul * GameDatabase.Instance.ABTestHpMul;
 					}
-					enemy.UpdateHP(waveData.hpMul);
+					enemy.UpdateHP(hpMul);
 					float rdDmgChance = UnityEngine.Random.Range(0f, 1f); 
 					if(rdDmgChance<= waveData.reduceDmgMul)
                     {
