@@ -141,8 +141,6 @@ namespace SpaceShip.Data
             isActive = true;
         }
 
-
-
         public double GetSecondsRemain()
         {
             TimeSpan timeElapsed = WorldTimeAPI.Now - timeActive;

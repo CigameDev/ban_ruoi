@@ -58,6 +58,21 @@ namespace SpaceShip.Core
             
             var delayShot = delay2Shot != null && delay2Shot.Count > level ? delay2Shot[level] : 0;
             shotCtrl._ShotList[0]._AfterDelay = delayShot;
+            if (level == 0)
+            {
+                shotRight._BulletNum = 1;
+                shotLeft._BulletNum = 1;
+            }
+            else if (level == 1)
+            {
+                shotRight._BulletNum = 2;
+                shotLeft._BulletNum = 2;
+            }
+            else
+            {
+                shotRight._BulletNum = 3;
+                shotLeft._BulletNum = 3;
+            }
             switch (level)
             {
                 case 0: break;

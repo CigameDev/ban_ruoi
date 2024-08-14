@@ -30,7 +30,7 @@ namespace ScriptableObjectArchitecture
         public IntVariable energyVariable;
         public IntVariable missionPointVariable;
         public GameEvent eventChangeEnergy;//HomeView
-        public GameEvent eventCheckLevelReward;
+        public GameEvent eventChangeExp;
 
 
         public void ClearSaveGame()
@@ -150,7 +150,7 @@ namespace ScriptableObjectArchitecture
                 }
                 else if(info.currentSlot.GetItem() == GameDatabase.instance.expItem)
                 {
-                    eventCheckLevelReward?.Raise();
+                    eventChangeExp?.Raise();
                 }
             }
         }
