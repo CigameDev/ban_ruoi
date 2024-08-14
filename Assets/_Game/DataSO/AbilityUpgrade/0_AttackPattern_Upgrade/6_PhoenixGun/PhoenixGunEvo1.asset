@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: 3
   imageSprite: {fileID: 21300000, guid: b27f162ff5d933e409b23ad4056d4a9b, type: 3}
-  upgradeControllers: []
+  upgradeControllers:
+  - rid: 2754290126096433734
   abilityName: Spread Controller
   nameCodeI2: PhoenixGunEvo1
   description: "Ph\xE2n t\xE1ch th\xE0nh 3 vi\xEAn \u0111\u1EA1n khi b\u1EAFn tr\xFAng
@@ -22,4 +23,17 @@ MonoBehaviour:
   abilitiParams: []
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 2754290126096433734
+      type: {class: AbilityUpgradeShooterBulletNumber, ns: SpaceShip.Core, asm: Assembly-CSharp}
+      data:
+        id: 
+        priority: 901
+        conditionUpgrade:
+          rid: -2
+        valueModified:
+          priority: 901
+          value: 1
+          modifiedType: 0

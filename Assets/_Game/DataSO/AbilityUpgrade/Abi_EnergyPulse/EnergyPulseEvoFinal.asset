@@ -16,9 +16,9 @@ MonoBehaviour:
   imageSprite: {fileID: 21300000, guid: 4c273263c4dfafc4b83d1e52d4582219, type: 3}
   upgradeControllers:
   - rid: 4395027459426222127
-  - rid: 2754290034541330612
-  - rid: 2754290034541330613
-  - rid: 2754290034541330614
+  - rid: 2754290126096433709
+  - rid: 2754290126096433710
+  - rid: 2754290126096433711
   abilityName: "T\u1EEB tr\u01B0\u1EDDng"
   nameCodeI2: Energy pulseEvoFinal
   description: "T\u1EEB tr\u01B0\u1EDDng v\u0129nh c\u1EEDu"
@@ -28,7 +28,7 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 2754290034541330612
+    - rid: 2754290126096433709
       type: {class: AbilityUpgradeShotCtrlParam, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         id: 
@@ -42,7 +42,7 @@ MonoBehaviour:
         targetParam: 0
         applyShotCtrlDelayAllShot: 0
         lstIndexShotApply: 
-    - rid: 2754290034541330613
+    - rid: 2754290126096433710
       type: {class: AbilityUpgradeAbilityDamage, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         id: 
@@ -53,7 +53,7 @@ MonoBehaviour:
           priority: 901
           value: 2
           modifiedType: 4
-    - rid: 2754290034541330614
+    - rid: 2754290126096433711
       type: {class: AbilityUpgradeBulletBehavior, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         id: 
@@ -61,11 +61,11 @@ MonoBehaviour:
         conditionUpgrade:
           rid: -2
         bulletBehavior:
-          rid: 2754290034541330615
+          rid: 2754290126096433712
         dbReload: 1
         filterShotCtrlAbility:
           rid: -2
-    - rid: 2754290034541330615
+    - rid: 2754290126096433712
       type: {class: BulletBehaviorSizeBiggerOverTime, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         autoDestroy: 1
@@ -75,6 +75,7 @@ MonoBehaviour:
           modifiedType: 1
         timeApply: 0.02
         options: {x: 1, y: 1, z: 1}
+        activeImmediate: 0
         maxValue: 1.65
         minValue: 1.65
         startValue: 1.65
