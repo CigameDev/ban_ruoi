@@ -69,8 +69,6 @@ MonoBehaviour:
   hitDuration: 4
   coolDownDuration: 5
   defaultMaterial: {fileID: 2100000, guid: 0399106213ef7aa42a0d17a7c6300bcb, type: 2}
-  hitMaterialOne: {fileID: 2100000, guid: c3045ceac0ce4e84080177b6edd3dfd3, type: 2}
-  hitMaterialTwo: {fileID: 2100000, guid: c0005a2fd0b019b4e98f047bd43cb429, type: 2}
   hitShader: {fileID: 0}
 --- !u!114 &4158321375902262497
 MonoBehaviour:
@@ -141,6 +139,7 @@ MonoBehaviour:
   OnStartShotSession:
     m_PersistentCalls:
       m_Calls: []
+  expectCooldown: 0
   _AxisMove: 0
   _StartOnAwake: 0
   _StartOnAwakeDelay: 0
@@ -151,7 +150,6 @@ MonoBehaviour:
     _AfterDelay: 0.1
     isEnable: 1
     contributeTimeShot: 0
-    contributeTimeTotal: 0
   weight: 0
   phase: 0
   atkParternId: 0
@@ -251,6 +249,7 @@ MonoBehaviour:
   _repeat: 0
   _BulletNum: 1
   _BulletSpeed: 2
+  bulletSpeedDependStat: 1
   _AccelerationSpeed: 0
   _AccelerationTurn: 0
   _UsePauseAndResume: 0
@@ -342,6 +341,7 @@ GameObject:
   - component: {fileID: 6200216272612099175}
   - component: {fileID: 1897120420832314763}
   - component: {fileID: 830596685834858168}
+  - component: {fileID: 4840041698083507492}
   m_Layer: 10
   m_Name: el001
   m_TagString: Enemy
@@ -538,17 +538,6 @@ MonoBehaviour:
   characterStats: {fileID: 2142508785115011529}
   healthManager: {fileID: -8579925403071478447}
   isDying: 0
-  enemyData:
-    id: 0
-    name: 
-    prefab: {fileID: 0}
-    avatar: {fileID: 0}
-    isBoss: 0
-    hp: 0
-    damage: 0
-    stats: {fileID: 0}
-    enemyType: 0
-    enemyRank: 0
   fbOnDead: {fileID: 0}
   StartCharge:
     m_PersistentCalls:
@@ -760,6 +749,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   statSettings: {fileID: 11400000, guid: d68b9ada9ea5e0545a71a057f8d72c8e, type: 2}
+  statModifiers: []
   raiseEndLife: 0
   id: 
   alignment:
@@ -841,6 +831,7 @@ MonoBehaviour:
     alignment:
       unityObjectReference: {fileID: 0}
     currentHealth: 0
+    listHPThreshold: []
 --- !u!114 &6200216272612099175
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -934,6 +925,26 @@ MonoBehaviour:
   damageEffectManager: {fileID: 957957008670697495}
   listDirectors:
   - {fileID: 5979505410050800031}
+--- !u!114 &4840041698083507492
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3364640147620780580}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 932fe879a950ff6469349dafd712f35f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  options: {fileID: 11400000, guid: c34b3af055c58f341a3a559fa6f21201, type: 2}
+  controller:
+    rid: -2
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!1 &4146308353595456305
 GameObject:
   m_ObjectHideFlags: 0
