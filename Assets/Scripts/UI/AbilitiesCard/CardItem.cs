@@ -57,6 +57,7 @@ public class CardItem : MonoBehaviour
     public int idAbility;
 
     private Coroutine coroutine;
+    private bool canClick;
    
     private void Awake()
     {
@@ -67,6 +68,7 @@ public class CardItem : MonoBehaviour
     private void OnEnable()
     {
         btnSelect.interactable = true;
+        canClick = true;
         ShowImageSelect(false);
         ShowAdsImage(false);
 
@@ -378,9 +380,17 @@ public class CardItem : MonoBehaviour
             cardPanel.OnClickContinueBtn();
         }
     }
-
+    private IEnumerator EnableButtonAfterDelay()
+    {
+        canClick = false;
+        yield return new WaitForSeconds(0.1f);
+        canClick = true;
+    }    
     private void OnSelected()
     {
+        if (!canClick) return;
+        StartCoroutine(EnableButtonAfterDelay());
+
         if(cardPanel!=null)
         {
             if(cardPanel.numberAbilitySelect ==0)
