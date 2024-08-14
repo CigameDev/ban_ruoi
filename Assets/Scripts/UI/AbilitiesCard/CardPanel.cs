@@ -9,6 +9,7 @@ using DG.Tweening;
 using I2.Loc;
 using MoreMountains.Tools;
 using SpaceShip.Core;
+using SpaceShip.UI;
 
 public class CardPanel : PopupBase
 {
@@ -105,6 +106,8 @@ public class CardPanel : PopupBase
         MessageDispatcher.RemoveListener(EventsMessages.CHECK_SELECTED_ITEM_INFO, OnCheckSelectedItem);
         MessageDispatcher.RemoveListener(EventsMessages.HIDE_CARD_PANEL, OnHideCardPanel);
         MessageDispatcher.RemoveListener(EventsMessages.SHOW_CARD_PANEL, OnShowCardPanel);
+        MMEventManager.TriggerEvent(new BlockInputData { show = false });
+
     }
 
     private void OnDestroy()
