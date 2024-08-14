@@ -12,10 +12,11 @@ using Firebase.RemoteConfig;
 
 public class RemoteConfigManager : MonoBehaviour { 
 
-    public Firebase.FirebaseApp app = null;
     public static string REMOTE_CONFIG_VARIABLE = "enable_map_test";
     public static string REMOTE_CONFIG_HP_MULTIPLE = "hp_multiple";
 #if HAS_FIREBASE_SDK
+    public Firebase.FirebaseApp app = null;
+
     void Start()
     {
         InitializeFirebaseAndStartGame();

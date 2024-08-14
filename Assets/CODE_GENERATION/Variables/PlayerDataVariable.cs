@@ -30,6 +30,8 @@ namespace ScriptableObjectArchitecture
         public IntVariable energyVariable;
         public IntVariable missionPointVariable;
         public GameEvent eventChangeEnergy;//HomeView
+        public GameEvent eventChangeExp;
+
 
         public void ClearSaveGame()
         {
@@ -145,6 +147,10 @@ namespace ScriptableObjectArchitecture
                 } else if (info.currentSlot.GetItem() == GameDatabase.Instance.missionPoint)
                 {
                     missionPointVariable.Value = Value.Inventory.GetQuantity(GameDatabase.instance.missionPoint);
+                }
+                else if(info.currentSlot.GetItem() == GameDatabase.instance.expItem)
+                {
+                    eventChangeExp?.Raise();
                 }
             }
         }

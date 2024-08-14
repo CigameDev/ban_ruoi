@@ -16,8 +16,8 @@ MonoBehaviour:
   imageSprite: {fileID: 21300000, guid: cbd7e7a8f52e665479acd57a8324bb42, type: 3}
   upgradeControllers:
   - rid: 8016340455270121747
-  - rid: 2754290034541330632
-  - rid: 2754290034541330633
+  - rid: 2754290126096433737
+  - rid: 2754290126096433738
   abilityName: Spread Controller
   nameCodeI2: HunterLaserEvo2
   description: "B\u1EAFn li\xEAn ti\u1EBFp"
@@ -27,7 +27,7 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 2754290034541330632
+    - rid: 2754290126096433737
       type: {class: AbilityUpgradeShooterBulletNumber, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         id: 
@@ -38,7 +38,7 @@ MonoBehaviour:
           priority: 901
           value: 1
           modifiedType: 0
-    - rid: 2754290034541330633
+    - rid: 2754290126096433738
       type: {class: AbilityUpgradeBulletBehavior, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         id: 
@@ -46,11 +46,11 @@ MonoBehaviour:
         conditionUpgrade:
           rid: -2
         bulletBehavior:
-          rid: 2754290034541330634
+          rid: 2754290126096433739
         dbReload: 1
         filterShotCtrlAbility:
           rid: -2
-    - rid: 2754290034541330634
+    - rid: 2754290126096433739
       type: {class: BulletBehaviorSizeBiggerOverTime, ns: SpaceShip.Core, asm: Assembly-CSharp}
       data:
         autoDestroy: 1
@@ -60,6 +60,7 @@ MonoBehaviour:
           modifiedType: 1
         timeApply: 0.02
         options: {x: 1, y: 1, z: 1}
+        activeImmediate: 0
         maxValue: 1.25
         minValue: 1.25
         startValue: 1.25
@@ -86,6 +87,7 @@ MonoBehaviour:
           modifiedType: 0
         timeApply: 0.1
         options: {x: 1, y: 1, z: 1}
+        activeImmediate: 0
         maxValue: 1.5
         minValue: 1
         startValue: 1.5
