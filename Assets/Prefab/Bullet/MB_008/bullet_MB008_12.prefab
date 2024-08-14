@@ -22,7 +22,6 @@ GameObject:
   - component: {fileID: 8064912825475196171}
   - component: {fileID: 2987689465751287799}
   - component: {fileID: 8947495929205407274}
-  - component: {fileID: 3207688460553996479}
   - component: {fileID: 5879447790207423301}
   - component: {fileID: 5869276383866476948}
   m_Layer: 2
@@ -387,46 +386,6 @@ MonoBehaviour:
   healthManager: {fileID: -4339608211040120130}
   bullet: {fileID: 4647066511578178419}
   fbDeath: {fileID: 0}
---- !u!114 &3207688460553996479
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1790484075533382524}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0b898472bc60e9c4b927f1125dc052f7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  eventName: changeBulletMoveTarget
-  newBulletMoveCtrl:
-    rid: 4616429518019362994
-  references:
-    version: 2
-    RefIds:
-    - rid: 4616429518019362994
-      type: {class: BulletMoveToTargetMotion, ns: SpaceShip.Core, asm: Assembly-CSharp}
-      data:
-        bullet: {fileID: 0}
-        findTarget:
-          rid: 4616429518019362996
-        useShotFindTarget: 0
-        speed: 3
-        rotateSpeed: 60
-        accelSpeed: 0
-        accelTurn: 360
-        endMoveRotation: {x: 0, y: 0, z: 0}
-        isLookAt: 1
-        delayMoveTarget: 0
-        timeLockTarget: -1
-        continueOnArrived: 0
-        refreshOnArrived: 0
-        stopRotateWhenSuccess: 0
-        stopOnArrived: 0
-    - rid: 4616429518019362996
-      type: {class: FindPlayerTarget, ns: SpaceShip.Core, asm: Assembly-CSharp}
-      data: 
 --- !u!114 &5879447790207423301
 MonoBehaviour:
   m_ObjectHideFlags: 0
