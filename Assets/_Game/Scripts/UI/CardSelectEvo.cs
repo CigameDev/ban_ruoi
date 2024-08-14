@@ -51,6 +51,7 @@ namespace SpaceShip.UI
             MessageDispatcher.AddListener(EventsMessages.CHECK_SELECTED_ITEM_INFO, OnCheckSelectedItem);
             MessageDispatcher.AddListener(EventsMessages.HIDE_CARD_PANEL, OnHideCardPanel);
             levelText.text = "Lv." + Manager.Instance.UpgradeLevel;
+            MMEventManager.TriggerEvent(new BlockInputData { show = false });
         }
 
         private void Start()
