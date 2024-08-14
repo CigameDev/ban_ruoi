@@ -20,6 +20,7 @@ namespace SpaceShip.UI
         [SerializeField] GameObject rewardSlotUIPrefab;
         [SerializeField] GameObject ClickToClose;
         [SerializeField] TextMeshProUGUI levelText, reachedLevelText;
+        [SerializeField] GameEvent eventCheckLevelReward;
         private List<RewardSlotUI> rewardSlotUIs = new();
 
         [SerializeField] 
@@ -35,6 +36,7 @@ namespace SpaceShip.UI
 
         private void Start()
         {
+            eventCheckLevelReward.AddListener(CheckShowReward);
             CheckShowReward();
         }
 
@@ -149,6 +151,11 @@ namespace SpaceShip.UI
         private void OnDisable()
         {
             ClickToClose.gameObject.SetActive(false);
+        }
+
+        private void OnDestroy()
+        {
+            eventCheckLevelReward.RemoveListener(CheckShowReward);
         }
 
         private void ClaimReward(List<IReward> rewards)
