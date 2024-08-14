@@ -827,7 +827,7 @@ public class UbhBullet : UbhMonoBehaviour, IBulletDealDamage, IDamager, IBullet
                 {
                     foreach (var b in bulletBehaviors)
                     {
-                        damageResult = (b as IBulletCustomDamageEnemy)?.ModifyDamage(damageResult, _bulletTarget) ?? damageResult;
+                        damageResult = (b as IBulletCustomDamageEnemy)?.ModifyDamage(damageResult, bulletTarget) ?? damageResult;
                     }
                 }
 

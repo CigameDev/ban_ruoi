@@ -14,7 +14,7 @@ namespace SpaceShip.Equipment
 		
 		public bool CanGradeDown()
 		{
-			return level % itemRarityTier.level > 0;
+			return level % itemRarityTier.tierLevel > 0;
 		}
 	}
 	
