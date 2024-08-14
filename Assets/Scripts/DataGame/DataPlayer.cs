@@ -103,4 +103,5 @@ public class DataTracking
     public int highestPower;
     public int highestHp;
     public DateTime createDate = DateTime.MinValue;
+    public int sessionPlayID;
 }

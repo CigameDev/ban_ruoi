@@ -3,16 +3,12 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Text;
 using AppsFlyerSDK;
-using ES3Types;
-using MEC;
 using MoreMountains.Tools;
 using ScriptableObjectArchitecture;
 using SdkService.Components.Tracking;
 using SdkService.Runtime;
-using Sirenix.OdinInspector;
 using SpaceShip.Core;
 using SpaceShip.Data;
 using SpaceShip.UI;
@@ -39,6 +35,7 @@ namespace SpaceShip.Tracking
         , MMEventListener<AdImpressionEvent>
         , MMEventListener<InfoCharacterChanged>
         , MMEventListener<AccountLevelUpEvent>
+        , MMEventListener<TrackingCommandSendData>
     {
         public struct EVENT_NAME
         {
@@ -195,6 +192,7 @@ namespace SpaceShip.Tracking
             MyFirebaseManager.SetFirebaseProperty(FirebasePropKey.DEVICE_ID, SystemInfo.deviceUniqueIdentifier);
             if (_dataTracking.createDate != DateTime.MinValue)
             {
+                //if value is not default then set else will be set by other flow
                 MyFirebaseManager.SetFirebaseProperty(FirebasePropKey.CREATE_DATE,
                     new DateTimeOffset(_dataTracking.createDate).ToUnixTimeSeconds().ToString());
             }
@@ -447,6 +445,7 @@ namespace SpaceShip.Tracking
             }
             else
             {
+                _dataTracking.sessionPlayID += 1;
                 PlayerPrefs.SetString(PREF_KEY_ABI_SHOWED, String.Empty);
                 PlayerPrefs.SetString(PREF_KEY_ABI_SELECTED, String.Empty);
                 PlayerPrefs.Save();
@@ -807,6 +806,49 @@ namespace SpaceShip.Tracking
             _dataTracking.accountLevel = eventType.newLevel;
             MyFirebaseManager.SetFirebaseProperty(FirebasePropKey.ACCOUNT_LEVEL, eventType.newLevel.ToString());
             DataPlayer.SaveData();
+        }
+
+        public void OnMMEvent(TrackingCommandSendData eventType)
+        {
+            LogEvent(eventType.eventName, eventType.dictParam);
+        }
+    }
+
+    [Serializable]
+    public struct TrackingCommandSendData
+    {
+        public string eventName;
+        public Dictionary<string, string> dictParam;
+    }
+
+    [Serializable]
+    public class TutorialSendTracking : BaseTutStep
+    {
+        public string tutStep;
+        public string tutDescription;
+        public const string TUT_EVENT_NAME = "tutorial";
+
+        public override void Play(Tutorial tutorial)
+        {
+            base.Play(tutorial);
+            MMEventManager.TriggerEvent(new TrackingCommandSendData()
+            {
+                eventName = TUT_EVENT_NAME,
+                dictParam = new Dictionary<string, string>()
+                {
+                    { "tut_step", tutStep },
+                    { "tut_description", tutDescription }
+                }
+            });
+            EndTut();
+        }
+
+        public override void Reset(Tutorial tutorial)
+        {
+        }
+
+        public override void Stop()
+        {
         }
     }
 }

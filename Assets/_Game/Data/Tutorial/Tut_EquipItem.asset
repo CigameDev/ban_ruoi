@@ -27,6 +27,7 @@ MonoBehaviour:
   - rid: 7184520787017596960
   - rid: 7184520785699013282
   - rid: 7184520785699013284
+  - rid: 8016340589898105566
   - rid: 3437993206269346354
   - rid: 3437993206269346410
   - rid: 3437993206269346511
@@ -34,6 +35,7 @@ MonoBehaviour:
   - rid: 3437993223764312331
   - rid: 3437993223764312330
   - rid: 3437993223764312332
+  - rid: 8016340589898105568
   references:
     version: 2
     RefIds:
@@ -273,3 +275,23 @@ MonoBehaviour:
     - rid: 7184520787017596961
       type: {class: HideFloatDialog, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data: 
+    - rid: 8016340589898105566
+      type: {class: TutorialSendTracking, ns: SpaceShip.Tracking, asm: Assembly-CSharp}
+      data:
+        disable: 0
+        hasAction: 0
+        actions: []
+        conditionStep:
+          rid: -2
+        tutStep: equip_tut
+        tutDescription: equip_press
+    - rid: 8016340589898105568
+      type: {class: TutorialSendTracking, ns: SpaceShip.Tracking, asm: Assembly-CSharp}
+      data:
+        disable: 0
+        hasAction: 0
+        actions: []
+        conditionStep:
+          rid: -2
+        tutStep: equip_tut
+        tutDescription: equip_tut_done
