@@ -53,18 +53,9 @@ namespace SpaceShip.UI
 
             if (toggle)
                 toggle.interactable = !lockIcon.gameObject.activeSelf;
-
-            var statName = GetStatName(data.statType);
-            var statValueInString = data.statData.valueModified.GetValueInString();
-            descriptionText.text = !lockIcon.gameObject.activeSelf
-                ? $"<color=#69FF46>+ {statValueInString}</color> {statName}"
-                : $"+ {statValueInString} {statName}";
-        }
-
-        private string GetStatName(StatType statType)
-        {
-            var formattedKey = string.Format(GameConst.STAT_KEY, statType.ToString().ToSnakeCase());
-            return I2.Loc.LocalizationManager.GetTranslation(formattedKey);
+            
+            var statValue = data.statData.valueModified.GetValueInString();
+            descriptionText.text = data.statType.GetStatNameWithValue(statValue);
         }
     }
 }

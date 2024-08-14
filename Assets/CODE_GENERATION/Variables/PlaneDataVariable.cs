@@ -89,6 +89,11 @@ namespace ScriptableObjectArchitecture
             return equipmentStatsDataConfigVariable.Value.FindAllStatsData(item);
         }
 
+        public EquipmentStatsData GetEquipmentStatData(CharacterEquipmentItem item, int rarityTierLevel)
+        {
+            return equipmentStatsDataConfigVariable.Value.FindStatData(item, rarityTierLevel);
+        }
+
         public void ApplyEquipmentEquip(PlaneData planeData)
         {
             //lấy tất cả item equip
