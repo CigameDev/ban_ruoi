@@ -12,6 +12,7 @@ using System.Linq;
 using SpaceShip.SO_Data;
 using SpaceShip.UI;
 using SpaceShip.Core;
+using AudioManager;
 
 [RequireComponent(typeof(CanvasGroup))]
 public class CardItem : MonoBehaviour
@@ -57,7 +58,6 @@ public class CardItem : MonoBehaviour
     public int idAbility;
 
     private Coroutine coroutine;
-    private bool canClick;
    
     private void Awake()
     {
@@ -68,7 +68,6 @@ public class CardItem : MonoBehaviour
     private void OnEnable()
     {
         btnSelect.interactable = true;
-        canClick = true;
         ShowImageSelect(false);
         ShowAdsImage(false);
 
@@ -380,34 +379,27 @@ public class CardItem : MonoBehaviour
             cardPanel.OnClickContinueBtn();
         }
     }
-    private IEnumerator EnableButtonAfterDelay()
-    {
-        canClick = false;
-        yield return new WaitForSeconds(0.1f);
-        canClick = true;
-    }    
     private void OnSelected()
     {
-        if (!canClick) return;
-        StartCoroutine(EnableButtonAfterDelay());
+        MMEventManager.TriggerEvent(new BlockInputData { show = true });
 
-        if(cardPanel!=null)
+        if (cardPanel!=null)
         {
             if(cardPanel.numberAbilitySelect ==0)
             {
-                Debug.Log("Nhan card item lan 1");
+                //Debug.Log("Nhan card item lan 1");
                 ReceiveReward();
             }    
             else
             {
-                Debug.Log("Nhan card item lan 2");
+                //Debug.Log("Nhan card item lan 2");
                 //xem quang cao xong moi nhan reward
                 ReceiveReward();
             }
         }
         else//card Evo
         {
-            Debug.Log("Nhan vao card Evo");
+            //Debug.Log("Nhan vao card Evo");
 
             //Nhan vao 1 trong 3 tien hoa ,an card evo di va show card panel ra 
             AbilityUpgrade abiUpdate = (AbilityUpgrade)_item;

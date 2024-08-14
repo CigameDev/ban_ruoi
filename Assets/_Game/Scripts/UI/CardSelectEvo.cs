@@ -9,7 +9,7 @@ using DG.Tweening;
 using Game02ToolEditor;
 using I2.Loc;
 using SpaceShip.SO_Data;
-
+using MoreMountains.Tools;
 
 namespace SpaceShip.UI
 {
@@ -69,6 +69,8 @@ namespace SpaceShip.UI
         {
             MessageDispatcher.RemoveListener(EventsMessages.CHECK_SELECTED_ITEM_INFO, OnCheckSelectedItem);
             MessageDispatcher.RemoveListener(EventsMessages.HIDE_CARD_PANEL, OnHideCardPanel);
+            MMEventManager.TriggerEvent(new BlockInputData { show = false });
+
         }
 
         private void OnDestroy()
