@@ -25,7 +25,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 579587695519110493}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1, y: 1, z: 0}
+  m_LocalPosition: {x: 0.5, y: 1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -49,7 +49,7 @@ MonoBehaviour:
   _BulletPrefab: {fileID: 1645491441757681089, guid: e6a85bea348b106439e9b46a9b81e695, type: 3}
   _repeat: 0
   _BulletNum: 3
-  _BulletSpeed: 5
+  _BulletSpeed: 10
   bulletSpeedDependStat: 41
   _AccelerationSpeed: 0
   _AccelerationTurn: 0
@@ -143,12 +143,9 @@ MonoBehaviour:
           usePrefabRotation: 0
           lstPos:
           - {x: 0, y: 0, z: 0}
-          lstRotation:
-          - {x: 0, y: 0, z: 0}
-          - {x: 0, y: 0, z: -15}
-          - {x: 0, y: 0, z: -30}
-          - {x: 0, y: 0, z: -45}
-          - {x: 0, y: 0, z: -60}
+          - {x: 0.35, y: 0, z: 0}
+          - {x: -0.35, y: 0, z: 0}
+          lstRotation: []
         random: 0
         coroutineSpawn: 0
         follow: 0
@@ -182,7 +179,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1804156983916498593}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1, y: 1, z: 0}
+  m_LocalPosition: {x: -0.5, y: 1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -205,8 +202,8 @@ MonoBehaviour:
     rid: -2
   _BulletPrefab: {fileID: 1645491441757681089, guid: c33995169ad4e644289c98a3f0223853, type: 3}
   _repeat: 0
-  _BulletNum: 3
-  _BulletSpeed: 5
+  _BulletNum: 1
+  _BulletSpeed: 10
   bulletSpeedDependStat: 41
   _AccelerationSpeed: 0
   _AccelerationTurn: 0
@@ -300,12 +297,9 @@ MonoBehaviour:
           usePrefabRotation: 0
           lstPos:
           - {x: 0, y: 0, z: 0}
-          lstRotation:
-          - {x: 0, y: 0, z: 0}
-          - {x: 0, y: 0, z: 15}
-          - {x: 0, y: 0, z: 30}
-          - {x: 0, y: 0, z: 45}
-          - {x: 0, y: 0, z: 60}
+          - {x: 0.35, y: 0, z: 0}
+          - {x: -0.35, y: 0, z: 0}
+          lstRotation: []
         random: 0
         coroutineSpawn: 0
         follow: 0
@@ -339,7 +333,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3679905833784586131}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1, y: 1, z: 0}
+  m_LocalPosition: {x: -0.5, y: 1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -363,7 +357,7 @@ MonoBehaviour:
   _BulletPrefab: {fileID: 1645491441757681089, guid: e6a85bea348b106439e9b46a9b81e695, type: 3}
   _repeat: 0
   _BulletNum: 3
-  _BulletSpeed: 5
+  _BulletSpeed: 10
   bulletSpeedDependStat: 41
   _AccelerationSpeed: 0
   _AccelerationTurn: 0
@@ -457,12 +451,9 @@ MonoBehaviour:
           usePrefabRotation: 0
           lstPos:
           - {x: 0, y: 0, z: 0}
-          lstRotation:
-          - {x: 0, y: 0, z: 0}
-          - {x: 0, y: 0, z: 15}
-          - {x: 0, y: 0, z: 30}
-          - {x: 0, y: 0, z: 45}
-          - {x: 0, y: 0, z: 60}
+          - {x: 0.35, y: 0, z: 0}
+          - {x: -0.35, y: 0, z: 0}
+          lstRotation: []
         random: 0
         coroutineSpawn: 0
         follow: 0
@@ -745,8 +736,12 @@ MonoBehaviour:
   templateBulletCtrl:
     rid: 8016340480336069144
   delay2Shot:
-  - 1
-  - 0.5
+  - 0.4
+  - 0.4
+  - 0.4
+  - 0.4
+  - 0.4
+  - 0.4
   references:
     version: 2
     RefIds:
@@ -797,7 +792,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7333275050519363065}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1, y: 1, z: 0}
+  m_LocalPosition: {x: 0.5, y: 1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -820,8 +815,8 @@ MonoBehaviour:
     rid: -2
   _BulletPrefab: {fileID: 1645491441757681089, guid: c33995169ad4e644289c98a3f0223853, type: 3}
   _repeat: 0
-  _BulletNum: 3
-  _BulletSpeed: 5
+  _BulletNum: 1
+  _BulletSpeed: 10
   bulletSpeedDependStat: 41
   _AccelerationSpeed: 0
   _AccelerationTurn: 0
@@ -915,12 +910,9 @@ MonoBehaviour:
           usePrefabRotation: 0
           lstPos:
           - {x: 0, y: 0, z: 0}
-          lstRotation:
-          - {x: 0, y: 0, z: 0}
-          - {x: 0, y: 0, z: -15}
-          - {x: 0, y: 0, z: -30}
-          - {x: 0, y: 0, z: -45}
-          - {x: 0, y: 0, z: -60}
+          - {x: 0.35, y: 0, z: 0}
+          - {x: -0.35, y: 0, z: 0}
+          lstRotation: []
         random: 0
         coroutineSpawn: 0
         follow: 0
