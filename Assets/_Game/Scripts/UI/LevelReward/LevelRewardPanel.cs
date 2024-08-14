@@ -20,6 +20,7 @@ namespace SpaceShip.UI
         [SerializeField] GameObject rewardSlotUIPrefab;
         [SerializeField] GameObject ClickToClose;
         [SerializeField] TextMeshProUGUI levelText, reachedLevelText;
+        [SerializeField] GameEvent eventChangeExp;
         private List<RewardSlotUI> rewardSlotUIs = new();
 
         [SerializeField] 
@@ -35,7 +36,8 @@ namespace SpaceShip.UI
 
         private void Start()
         {
-            CheckShowReward();
+            eventChangeExp.AddListener(CheckPlayerLevelUp);
+            CheckPlayerLevelUp();
         }
 
         private void SetupReward()
@@ -151,6 +153,11 @@ namespace SpaceShip.UI
             ClickToClose.gameObject.SetActive(false);
         }
 
+        private void OnDestroy()
+        {
+            eventChangeExp.RemoveListener(CheckPlayerLevelUp);
+        }
+
         private void ClaimReward(List<IReward> rewards)
         {
             foreach(var reward in rewards)
@@ -158,12 +165,14 @@ namespace SpaceShip.UI
                 reward.Claim();
             }
         }
-        private void CheckShowReward()
+        private void CheckPlayerLevelUp()
         {
             int curExp = inventory.GetQuantity(expItem);
             int levelPlayer = DataManager.Instance.currency.playerLevel;
+            HomeView.Instance.ShowVisualLevelPlayer();
             if (curExp >= levelRewardConfigVariable.Value.levelRewardSlots[levelPlayer].expTotal)
             {
+                //Level Up
                 var rewardSlot = levelRewardConfigVariable.Value.levelRewardSlots.LastOrDefault(x =>x.expTotal <= curExp);
                 int level = rewardSlot.level;
                 if(levelText != null)
@@ -174,11 +183,12 @@ namespace SpaceShip.UI
                 {
                     reachedLevelText.text = $"{I2.Loc.LocalizationManager.GetTranslation(GameConst.REACHED_LEVEL)} {level}";
                     I2.Loc.LocalizationManager.GetTranslation(GameConst.REACHED_LEVEL);
-                }    
+                }
+                rewards.Clear();
                 for(int i = levelPlayer; i < level; i++)
                 {
                     rewards.AddRange(levelRewardConfigVariable.Value.levelRewardSlots[i].rewards);
-                }    
+                }
                 SetupReward();
                 DataManager.Instance.currency.playerLevel =level;
                 DataManager.Instance.SaveData();
