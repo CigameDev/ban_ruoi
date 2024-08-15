@@ -27,7 +27,6 @@ namespace SpaceShip.UI
         private ListReward reward;
         private IapRequirement requirement;
         private double totalSeconds =0;
-        private string RemainTime;
         private bool isCooldown;
 
 
@@ -41,7 +40,6 @@ namespace SpaceShip.UI
         private void OnEnable()
         {
             totalSeconds = GameDatabase.Instance.playerDataVariable.Value.StarterPackDataSave.GetSecondsRemain();
-            RemainTime = I2.Loc.LocalizationManager.GetTranslation(GameConst.TIME_REMAIN);
             isCooldown = totalSeconds > 0f;
         }
         private void Start()
@@ -77,12 +75,21 @@ namespace SpaceShip.UI
             }    
             else
             {
-                int hours = (int)(totalSeconds / 3600);
+                int days = (int)(totalSeconds / 86400);
+                int hours = (int)((totalSeconds % 86400) / 3600);
                 int minutes = (int)((totalSeconds % 3600) / 60);
                 int seconds = (int)(totalSeconds % 60);
 
-                string times = string.Format("{0:D2}:{1:D2}:{2:D2}", hours, minutes, seconds);
-                cooldownText.text = $"{RemainTime} {times}";
+                string times;
+                if(days > 0)
+                {
+                    times = string.Format("{0}d {1:D2}:{2:D2}:{3:D2}", days, hours, minutes, seconds);
+                }    
+                else
+                {
+                    times = string.Format("{0:D2}:{1:D2}:{2:D2}", hours, minutes, seconds);
+                }
+                cooldownText.text = times;
                 totalSeconds -= Time.deltaTime;
 
             }    
