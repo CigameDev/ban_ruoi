@@ -39,9 +39,12 @@ public class MyFirebaseManager : MonoBehaviour
 #if TEST_FB
             Debug.Log($"SetFirebaseProperty {name} : {value}");
 #endif
-            
+
 #if HAS_FIREBASE_SDK
-            FirebaseAnalytics.SetUserProperty(name, value);
+            Firebase.FirebaseApp.CheckAndFixDependenciesAsync().ContinueWith(task =>
+            {
+                FirebaseAnalytics.SetUserProperty(name, value);
+            });
 #endif
         }
     }
