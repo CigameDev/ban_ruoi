@@ -104,7 +104,7 @@ namespace SpaceShip.Core
         public DamageCalculator.DamageResult ModifyDamage(DamageCalculator.DamageResult damageResult,
             IBulletTarget bulletTarget)
         {
-            if (damageResult.target == null) return damageResult;
+            if (bulletTarget == null) return damageResult;
             _memoryTarget.TryAdd(bulletTarget, 0);
             var stack = Mathf.Min(maxStack, _memoryTarget[bulletTarget]);
             float baseDmg = damageResult.damageAmount;

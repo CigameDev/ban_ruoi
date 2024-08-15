@@ -9,6 +9,7 @@ using DG.Tweening;
 using I2.Loc;
 using MoreMountains.Tools;
 using SpaceShip.Core;
+using SpaceShip.UI;
 
 public class CardPanel : PopupBase
 {
@@ -105,6 +106,8 @@ public class CardPanel : PopupBase
         MessageDispatcher.RemoveListener(EventsMessages.CHECK_SELECTED_ITEM_INFO, OnCheckSelectedItem);
         MessageDispatcher.RemoveListener(EventsMessages.HIDE_CARD_PANEL, OnHideCardPanel);
         MessageDispatcher.RemoveListener(EventsMessages.SHOW_CARD_PANEL, OnShowCardPanel);
+        MMEventManager.TriggerEvent(new BlockInputData { show = false });
+
     }
 
     private void OnDestroy()
@@ -346,6 +349,7 @@ public class CardPanel : PopupBase
                 //Update Atk duoc ho tro o day,show ra 
                 cardItems[i].ShowIconAtkGroup(true);
                 int count = threeAbi[i].passiveMatchingWithAttackIds.Length;
+                bool isShowAtkGroup = false;
                 for (int j = 0; j < 3; j++)
                 {
                     if (j < count)
@@ -354,17 +358,17 @@ public class CardPanel : PopupBase
                         //cardItems[i].imageIconAtkList[j].gameObject.SetActive(true);
                         cardItems[i].parentIconAtkList[j].SetActive(true);
                         int idAttack = threeAbi[i].passiveMatchingWithAttackIds[j];
-                        Sprite sprite = Manager.Instance.GetSpriteAtkOwnedById(idAttack);
-                        if (sprite != null)
+                        if(!Manager.Instance.IsAbilityIdInListShooter(idAttack))
                         {
-                            cardItems[i].imageIconAtkList[j].sprite = sprite;
+                            cardItems[i].parentIconAtkList[j].SetActive(false);
                         }
-                        bool isWeaponId = Manager.Instance.IsWeaponIDAbility(idAttack);
-                        if(isWeaponId)
+                        else
                         {
-                            if(!UIManager.Instance.IsWeaponIDAbilityUsed(idAttack))
+                            isShowAtkGroup = true;
+                            Sprite sprite = Manager.Instance.GetSpriteAtkOwnedById(idAttack);
+                            if (sprite != null)
                             {
-                                cardItems[i].parentIconAtkList[j].SetActive(false);
+                                cardItems[i].imageIconAtkList[j].sprite = sprite;
                             }
                         }    
                     }
@@ -375,7 +379,7 @@ public class CardPanel : PopupBase
                         cardItems[i].parentIconAtkList[j].SetActive(false);
                     }
                 }
-
+                cardItems[i].ShowIconAtkGroup(isShowAtkGroup);
 
             }
             else if (threeAbi[i].abilityTag == AbilityTags.Special)

@@ -19,7 +19,7 @@ MonoBehaviour:
     listDropItemConfig:
     - key: mini_hp
       item: {fileID: 11400000, guid: ecae19e484e9eca4388496806f7cadf6, type: 2}
-      rate: 0.003
+      rate: 0.01
       amountMin: 1
       amountMax: 1
       basisAmount: 1
@@ -46,8 +46,90 @@ MonoBehaviour:
     - key: gold_drop_rate
       item: {fileID: 11400000, guid: 4071b90fb5e3b7d4d8546917f148407e, type: 2}
       rate: 0.01
-      amountMin: 100
-      amountMax: 200
+      amountMin: 5
+      amountMax: 10
+      basisAmount: 7
+      numberEnemyFirstDrop: 0
+      numberEnemyMustDrop: 0
+      numberEnemyReDrop: 0
+      rarityRate: 
+      redropCounter: {fileID: 0}
+      dropItemCondition:
+        rid: -2
+    - key: rocket_drop_rate
+      item: {fileID: 11400000, guid: 9444420f934380e44b5e96a543ddf88b, type: 2}
+      rate: 0.03
+      amountMin: 1
+      amountMax: 1
+      basisAmount: 1
+      numberEnemyFirstDrop: 17
+      numberEnemyMustDrop: 100
+      numberEnemyReDrop: 0
+      rarityRate: 
+      redropCounter: {fileID: 0}
+      dropItemCondition:
+        rid: -2
+    - key: power_up
+      item: {fileID: 11400000, guid: 57cd10a15bbaf9246a863894f20170bd, type: 2}
+      rate: 0
+      amountMin: 1
+      amountMax: 1
+      basisAmount: 1
+      numberEnemyFirstDrop: 0
+      numberEnemyMustDrop: 0
+      numberEnemyReDrop: 10
+      rarityRate: 
+      redropCounter: {fileID: 11400000, guid: 5e2a56cf94155e24380c6750bcf02416, type: 2}
+      dropItemCondition:
+        rid: -2
+    - key: equipment_drop_rate
+      item: {fileID: 11400000, guid: 35c9b3f05e06d4d47928eb1504b2484a, type: 2}
+      rate: 0
+      amountMin: 1
+      amountMax: 1
+      basisAmount: 1
+      numberEnemyFirstDrop: 0
+      numberEnemyMustDrop: 0
+      numberEnemyReDrop: 0
+      rarityRate: r_common;75|r_rare;25
+      redropCounter: {fileID: 0}
+      dropItemCondition:
+        rid: -2
+  - id: 1
+    name: Level 2
+    level: 2
+    listDropItemConfig:
+    - key: mini_hp
+      item: {fileID: 11400000, guid: ecae19e484e9eca4388496806f7cadf6, type: 2}
+      rate: 0.002
+      amountMin: 1
+      amountMax: 1
+      basisAmount: 1
+      numberEnemyFirstDrop: 0
+      numberEnemyMustDrop: 0
+      numberEnemyReDrop: 0
+      rarityRate: 
+      redropCounter: {fileID: 0}
+      dropItemCondition:
+        rid: -2
+    - key: minor_hp
+      item: {fileID: 11400000, guid: a3e8c22cd0d806240b624fb03fbce7f1, type: 2}
+      rate: 1
+      amountMin: 1
+      amountMax: 1
+      basisAmount: 1
+      numberEnemyFirstDrop: 0
+      numberEnemyMustDrop: 0
+      numberEnemyReDrop: 0
+      rarityRate: 
+      redropCounter: {fileID: 0}
+      dropItemCondition:
+        rid: -2
+    - key: gold_drop_rate
+      item: {fileID: 11400000, guid: 4071b90fb5e3b7d4d8546917f148407e, type: 2}
+      rate: 0.01
+      amountMin: 5
+      amountMax: 11
       basisAmount: 7
       numberEnemyFirstDrop: 0
       numberEnemyMustDrop: 0
@@ -81,17 +163,345 @@ MonoBehaviour:
       rarityRate: 
       redropCounter: {fileID: 11400000, guid: 5e2a56cf94155e24380c6750bcf02416, type: 2}
       dropItemCondition:
-        rid: 3910335404570050562
+        rid: -2
     - key: equipment_drop_rate
       item: {fileID: 11400000, guid: 35c9b3f05e06d4d47928eb1504b2484a, type: 2}
-      rate: 0.1
+      rate: 0.001
       amountMin: 1
       amountMax: 1
       basisAmount: 1
       numberEnemyFirstDrop: 0
       numberEnemyMustDrop: 0
       numberEnemyReDrop: 0
-      rarityRate: r_common;75|r_rare;25
+      rarityRate: r_common;95|r_rare;5
+      redropCounter: {fileID: 0}
+      dropItemCondition:
+        rid: -2
+  - id: 2
+    name: Level 3
+    level: 3
+    listDropItemConfig:
+    - key: mini_hp
+      item: {fileID: 11400000, guid: ecae19e484e9eca4388496806f7cadf6, type: 2}
+      rate: 0.002
+      amountMin: 1
+      amountMax: 1
+      basisAmount: 1
+      numberEnemyFirstDrop: 0
+      numberEnemyMustDrop: 0
+      numberEnemyReDrop: 0
+      rarityRate: 
+      redropCounter: {fileID: 0}
+      dropItemCondition:
+        rid: -2
+    - key: minor_hp
+      item: {fileID: 11400000, guid: a3e8c22cd0d806240b624fb03fbce7f1, type: 2}
+      rate: 1
+      amountMin: 1
+      amountMax: 1
+      basisAmount: 1
+      numberEnemyFirstDrop: 0
+      numberEnemyMustDrop: 0
+      numberEnemyReDrop: 0
+      rarityRate: 
+      redropCounter: {fileID: 0}
+      dropItemCondition:
+        rid: -2
+    - key: gold_drop_rate
+      item: {fileID: 11400000, guid: 4071b90fb5e3b7d4d8546917f148407e, type: 2}
+      rate: 0.01
+      amountMin: 5
+      amountMax: 12
+      basisAmount: 7
+      numberEnemyFirstDrop: 0
+      numberEnemyMustDrop: 0
+      numberEnemyReDrop: 0
+      rarityRate: 
+      redropCounter: {fileID: 0}
+      dropItemCondition:
+        rid: -2
+    - key: rocket_drop_rate
+      item: {fileID: 11400000, guid: 9444420f934380e44b5e96a543ddf88b, type: 2}
+      rate: 0.01
+      amountMin: 1
+      amountMax: 1
+      basisAmount: 1
+      numberEnemyFirstDrop: 17
+      numberEnemyMustDrop: 100
+      numberEnemyReDrop: 0
+      rarityRate: 
+      redropCounter: {fileID: 0}
+      dropItemCondition:
+        rid: -2
+    - key: power_up
+      item: {fileID: 11400000, guid: 57cd10a15bbaf9246a863894f20170bd, type: 2}
+      rate: 0
+      amountMin: 1
+      amountMax: 1
+      basisAmount: 1
+      numberEnemyFirstDrop: 0
+      numberEnemyMustDrop: 0
+      numberEnemyReDrop: 10
+      rarityRate: 
+      redropCounter: {fileID: 11400000, guid: 5e2a56cf94155e24380c6750bcf02416, type: 2}
+      dropItemCondition:
+        rid: -2
+    - key: equipment_drop_rate
+      item: {fileID: 11400000, guid: 35c9b3f05e06d4d47928eb1504b2484a, type: 2}
+      rate: 0.001
+      amountMin: 1
+      amountMax: 1
+      basisAmount: 1
+      numberEnemyFirstDrop: 0
+      numberEnemyMustDrop: 0
+      numberEnemyReDrop: 0
+      rarityRate: r_common;94|r_rare;6
+      redropCounter: {fileID: 0}
+      dropItemCondition:
+        rid: -2
+  - id: 3
+    name: Level 4
+    level: 4
+    listDropItemConfig:
+    - key: mini_hp
+      item: {fileID: 11400000, guid: ecae19e484e9eca4388496806f7cadf6, type: 2}
+      rate: 0.002
+      amountMin: 1
+      amountMax: 1
+      basisAmount: 1
+      numberEnemyFirstDrop: 0
+      numberEnemyMustDrop: 0
+      numberEnemyReDrop: 0
+      rarityRate: 
+      redropCounter: {fileID: 0}
+      dropItemCondition:
+        rid: -2
+    - key: minor_hp
+      item: {fileID: 11400000, guid: a3e8c22cd0d806240b624fb03fbce7f1, type: 2}
+      rate: 1
+      amountMin: 1
+      amountMax: 1
+      basisAmount: 1
+      numberEnemyFirstDrop: 0
+      numberEnemyMustDrop: 0
+      numberEnemyReDrop: 0
+      rarityRate: 
+      redropCounter: {fileID: 0}
+      dropItemCondition:
+        rid: -2
+    - key: gold_drop_rate
+      item: {fileID: 11400000, guid: 4071b90fb5e3b7d4d8546917f148407e, type: 2}
+      rate: 0.01
+      amountMin: 5
+      amountMax: 13
+      basisAmount: 7
+      numberEnemyFirstDrop: 0
+      numberEnemyMustDrop: 0
+      numberEnemyReDrop: 0
+      rarityRate: 
+      redropCounter: {fileID: 0}
+      dropItemCondition:
+        rid: -2
+    - key: rocket_drop_rate
+      item: {fileID: 11400000, guid: 9444420f934380e44b5e96a543ddf88b, type: 2}
+      rate: 0.01
+      amountMin: 1
+      amountMax: 1
+      basisAmount: 1
+      numberEnemyFirstDrop: 17
+      numberEnemyMustDrop: 100
+      numberEnemyReDrop: 0
+      rarityRate: 
+      redropCounter: {fileID: 0}
+      dropItemCondition:
+        rid: -2
+    - key: power_up
+      item: {fileID: 11400000, guid: 57cd10a15bbaf9246a863894f20170bd, type: 2}
+      rate: 0
+      amountMin: 1
+      amountMax: 1
+      basisAmount: 1
+      numberEnemyFirstDrop: 0
+      numberEnemyMustDrop: 0
+      numberEnemyReDrop: 10
+      rarityRate: 
+      redropCounter: {fileID: 11400000, guid: 5e2a56cf94155e24380c6750bcf02416, type: 2}
+      dropItemCondition:
+        rid: -2
+    - key: equipment_drop_rate
+      item: {fileID: 11400000, guid: 35c9b3f05e06d4d47928eb1504b2484a, type: 2}
+      rate: 0.002
+      amountMin: 1
+      amountMax: 1
+      basisAmount: 1
+      numberEnemyFirstDrop: 0
+      numberEnemyMustDrop: 0
+      numberEnemyReDrop: 0
+      rarityRate: r_common;93|r_rare;7
+      redropCounter: {fileID: 0}
+      dropItemCondition:
+        rid: -2
+  - id: 4
+    name: Level 5
+    level: 5
+    listDropItemConfig:
+    - key: mini_hp
+      item: {fileID: 11400000, guid: ecae19e484e9eca4388496806f7cadf6, type: 2}
+      rate: 0.002
+      amountMin: 1
+      amountMax: 1
+      basisAmount: 1
+      numberEnemyFirstDrop: 0
+      numberEnemyMustDrop: 0
+      numberEnemyReDrop: 0
+      rarityRate: 
+      redropCounter: {fileID: 0}
+      dropItemCondition:
+        rid: -2
+    - key: minor_hp
+      item: {fileID: 11400000, guid: a3e8c22cd0d806240b624fb03fbce7f1, type: 2}
+      rate: 1
+      amountMin: 1
+      amountMax: 1
+      basisAmount: 1
+      numberEnemyFirstDrop: 0
+      numberEnemyMustDrop: 0
+      numberEnemyReDrop: 0
+      rarityRate: 
+      redropCounter: {fileID: 0}
+      dropItemCondition:
+        rid: -2
+    - key: gold_drop_rate
+      item: {fileID: 11400000, guid: 4071b90fb5e3b7d4d8546917f148407e, type: 2}
+      rate: 0.01
+      amountMin: 5
+      amountMax: 14
+      basisAmount: 7
+      numberEnemyFirstDrop: 0
+      numberEnemyMustDrop: 0
+      numberEnemyReDrop: 0
+      rarityRate: 
+      redropCounter: {fileID: 0}
+      dropItemCondition:
+        rid: -2
+    - key: rocket_drop_rate
+      item: {fileID: 11400000, guid: 9444420f934380e44b5e96a543ddf88b, type: 2}
+      rate: 0.01
+      amountMin: 1
+      amountMax: 1
+      basisAmount: 1
+      numberEnemyFirstDrop: 17
+      numberEnemyMustDrop: 100
+      numberEnemyReDrop: 0
+      rarityRate: 
+      redropCounter: {fileID: 0}
+      dropItemCondition:
+        rid: -2
+    - key: power_up
+      item: {fileID: 11400000, guid: 57cd10a15bbaf9246a863894f20170bd, type: 2}
+      rate: 0
+      amountMin: 1
+      amountMax: 1
+      basisAmount: 1
+      numberEnemyFirstDrop: 0
+      numberEnemyMustDrop: 0
+      numberEnemyReDrop: 10
+      rarityRate: 
+      redropCounter: {fileID: 11400000, guid: 5e2a56cf94155e24380c6750bcf02416, type: 2}
+      dropItemCondition:
+        rid: -2
+    - key: equipment_drop_rate
+      item: {fileID: 11400000, guid: 35c9b3f05e06d4d47928eb1504b2484a, type: 2}
+      rate: 0.002
+      amountMin: 1
+      amountMax: 1
+      basisAmount: 1
+      numberEnemyFirstDrop: 0
+      numberEnemyMustDrop: 0
+      numberEnemyReDrop: 0
+      rarityRate: r_common;92|r_rare;8
+      redropCounter: {fileID: 0}
+      dropItemCondition:
+        rid: -2
+  - id: 5
+    name: Level 6
+    level: 6
+    listDropItemConfig:
+    - key: mini_hp
+      item: {fileID: 11400000, guid: ecae19e484e9eca4388496806f7cadf6, type: 2}
+      rate: 0.002
+      amountMin: 1
+      amountMax: 1
+      basisAmount: 1
+      numberEnemyFirstDrop: 0
+      numberEnemyMustDrop: 0
+      numberEnemyReDrop: 0
+      rarityRate: 
+      redropCounter: {fileID: 0}
+      dropItemCondition:
+        rid: -2
+    - key: minor_hp
+      item: {fileID: 11400000, guid: a3e8c22cd0d806240b624fb03fbce7f1, type: 2}
+      rate: 1
+      amountMin: 1
+      amountMax: 1
+      basisAmount: 1
+      numberEnemyFirstDrop: 0
+      numberEnemyMustDrop: 0
+      numberEnemyReDrop: 0
+      rarityRate: 
+      redropCounter: {fileID: 0}
+      dropItemCondition:
+        rid: -2
+    - key: gold_drop_rate
+      item: {fileID: 11400000, guid: 4071b90fb5e3b7d4d8546917f148407e, type: 2}
+      rate: 0.01
+      amountMin: 5
+      amountMax: 15
+      basisAmount: 7
+      numberEnemyFirstDrop: 0
+      numberEnemyMustDrop: 0
+      numberEnemyReDrop: 0
+      rarityRate: 
+      redropCounter: {fileID: 0}
+      dropItemCondition:
+        rid: -2
+    - key: rocket_drop_rate
+      item: {fileID: 11400000, guid: 9444420f934380e44b5e96a543ddf88b, type: 2}
+      rate: 0.01
+      amountMin: 1
+      amountMax: 1
+      basisAmount: 1
+      numberEnemyFirstDrop: 17
+      numberEnemyMustDrop: 100
+      numberEnemyReDrop: 0
+      rarityRate: 
+      redropCounter: {fileID: 0}
+      dropItemCondition:
+        rid: -2
+    - key: power_up
+      item: {fileID: 11400000, guid: 57cd10a15bbaf9246a863894f20170bd, type: 2}
+      rate: 0
+      amountMin: 1
+      amountMax: 1
+      basisAmount: 1
+      numberEnemyFirstDrop: 0
+      numberEnemyMustDrop: 0
+      numberEnemyReDrop: 10
+      rarityRate: 
+      redropCounter: {fileID: 11400000, guid: 5e2a56cf94155e24380c6750bcf02416, type: 2}
+      dropItemCondition:
+        rid: -2
+    - key: equipment_drop_rate
+      item: {fileID: 11400000, guid: 35c9b3f05e06d4d47928eb1504b2484a, type: 2}
+      rate: 0.003
+      amountMin: 1
+      amountMax: 1
+      basisAmount: 1
+      numberEnemyFirstDrop: 0
+      numberEnemyMustDrop: 0
+      numberEnemyReDrop: 0
+      rarityRate: r_common;91|r_rare;9
       redropCounter: {fileID: 0}
       dropItemCondition:
         rid: -2
@@ -100,23 +510,3 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 3910335404570050562
-      type: {class: DropItemByWave, ns: , asm: Assembly-CSharp}
-      data:
-        dropItemConfig:
-          key: 
-          item: {fileID: 0}
-          rate: 0
-          amountMin: 0
-          amountMax: 0
-          basisAmount: 0
-          numberEnemyFirstDrop: 0
-          numberEnemyMustDrop: 0
-          numberEnemyReDrop: 0
-          rarityRate: 
-          redropCounter: {fileID: 0}
-          dropItemCondition:
-            rid: -2
-        listWaves: 0000000003000000080000000b00000010000000150000001a0000001c000000
-        listNumbersMustDrop: 0500000008000000
-        dropCounter: {fileID: 11400000, guid: 899edae673b2def49893d00ea0c39cee, type: 2}

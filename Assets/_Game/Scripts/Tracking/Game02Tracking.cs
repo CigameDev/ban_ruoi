@@ -88,13 +88,59 @@ namespace SpaceShip.Tracking
             public const string BTN_EVENT = "event";
         }
 
+        
+        public struct FirebasePropKey
+        {
+            public const string ONLINE_TIME = "onlineTime";
+            public const string MAX_STAGE = "max_stage";
+            public const string TOTAL_ADS_VIEW = "totalAdsView";
+            public const string TOTAL_ADS_REVENUE = "totalAdsRevenue";
+            public const string APPSFLYER_ID = "appsflyer_id";
+            
+            public const string IAP_COUNT = "iap_count";
+            public const string IAA_COUNT = "iaa_count";
+            public const string IAP_REVENUE = "iap_revenue";
+            public const string IAA_REVENUE = "iaa_revenue";
+            public const string REMAINING_GOLD = "remaining_gold";
+            public const string TOTAL_GOLD_EARN = "total_gold_earn";
+            public const string REMAINING_GEM = "remaining_gem";
+            public const string TOTAL_GEM_EARN = "total_gem_earn";
+            public const string ACCOUNT_LEVEL = "level";
+            public const string HIGHEST_POWER = "power";
+            public const string HIGHEST_HP = "hp";
+        }
+
+        public struct PlayerPrefKey
+        {
+            public const string TOTAL_ADS_VIEW = "totalAdsView";
+            public const string TOTAL_ADS_REVENUE = "totalAdsRevenue";
+        }
+
         public static Game02Tracking Instance;
 
         private void Awake()
         {
             Instance = this;
             TrackingService.OnBeforeLog += BeforeLogEvent;
+            StartCoroutine(StartSetProp());
             StartCoroutine(WaitMaxStageInfo());
+        }
+
+        private IEnumerator StartSetProp()
+        {
+            yield return new WaitForEndOfFrame();
+            var dataTracking = DataPlayer.alldata.DataTracking;
+            MyFirebaseManager.SetFirebaseProperty(FirebasePropKey.IAP_COUNT,dataTracking.iapCount.ToString());
+            MyFirebaseManager.SetFirebaseProperty(FirebasePropKey.IAA_COUNT,dataTracking.iaaCount.ToString());
+            MyFirebaseManager.SetFirebaseProperty(FirebasePropKey.IAP_REVENUE,dataTracking.iapRevenue.ToString(CultureInfo.InvariantCulture));
+            MyFirebaseManager.SetFirebaseProperty(FirebasePropKey.IAA_REVENUE,dataTracking.iaaRevenue.ToString(CultureInfo.InvariantCulture));
+            MyFirebaseManager.SetFirebaseProperty(FirebasePropKey.REMAINING_GOLD,dataTracking.remainingGold.ToString());
+            MyFirebaseManager.SetFirebaseProperty(FirebasePropKey.TOTAL_GOLD_EARN,dataTracking.totalGoldEarn.ToString());
+            MyFirebaseManager.SetFirebaseProperty(FirebasePropKey.REMAINING_GEM,dataTracking.remainingGem.ToString());
+            MyFirebaseManager.SetFirebaseProperty(FirebasePropKey.TOTAL_GEM_EARN,dataTracking.totalGemEarn.ToString());
+            MyFirebaseManager.SetFirebaseProperty(FirebasePropKey.ACCOUNT_LEVEL,dataTracking.accountLevel.ToString());
+            MyFirebaseManager.SetFirebaseProperty(FirebasePropKey.HIGHEST_POWER,dataTracking.highestPower.ToString());
+            MyFirebaseManager.SetFirebaseProperty(FirebasePropKey.HIGHEST_HP,dataTracking.highestHp.ToString());
         }
 
         private IEnumerator WaitMaxStageInfo()
@@ -634,8 +680,8 @@ namespace SpaceShip.Tracking
             TotalAdsView++;
             double totalRevenue = info.Revenue + Convert.ToDouble(TotalAdsRevenue);
             TotalAdsRevenue = totalRevenue.ToString(CultureInfo.InvariantCulture);
-            PlayerPrefs.SetInt("totalAdsView", TotalAdsView);
-            PlayerPrefs.SetString("totalAdsRevenue", TotalAdsRevenue);
+            PlayerPrefs.SetInt(PlayerPrefKey.TOTAL_ADS_VIEW, TotalAdsView);
+            PlayerPrefs.SetString(PlayerPrefKey.TOTAL_ADS_REVENUE, TotalAdsRevenue);
             PlayerPrefs.Save();
             // Debug.Log($"Revenue {TotalAdsRevenue}");
             MyFirebaseManager.SetFirebaseProperty("totalAdsView",TotalAdsView.ToString());

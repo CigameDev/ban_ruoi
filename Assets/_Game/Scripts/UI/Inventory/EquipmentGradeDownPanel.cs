@@ -144,7 +144,7 @@ namespace SpaceShip.UI
                 previousQuantity = slotSelect.Value.quantity,
                 oldData = oldData
             });
-            
+            GameDatabase.Instance.playerDataVariable.Raise();
             eventCommandCloseDialog.Raise();
         }
     }

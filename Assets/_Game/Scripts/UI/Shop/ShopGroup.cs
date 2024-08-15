@@ -16,16 +16,23 @@ namespace SpaceShip.UI
 
         [SerializeField] protected TextMeshProUGUI titleGroup;
         [SerializeField] protected bool IsDynamic;
-        
+        [SerializeField] protected bool notUsed;
 
         private ShopGroupData shopGroupData;
 
+        protected void OnEnable()
+        {
+            if (notUsed)
+            {
+                this.gameObject.SetActive(false);
+            }
+        }
         protected virtual void Start()
         {
             LocalizationManager.OnLocalizeEvent += UpdateTextI2;
         }
 
-
+        
         public override void setData(ShopGroupData data)
         {
             base.setData(data);
@@ -47,6 +54,10 @@ namespace SpaceShip.UI
         protected virtual void InitializePackItems(ShopGroupData data)
         {
             // Logic để khởi tạo các phần tử gói
+            if(data == null)
+            {
+                Debug.Log("ShopGroupData null");
+            }    
         }
 
         protected void UpdateTextI2()

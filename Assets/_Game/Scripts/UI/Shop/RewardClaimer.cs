@@ -47,7 +47,8 @@ namespace SpaceShip.UI
         }
         private void OnFailed()
         {
-            if(packItem.packType == PackType.GoldStore)
+            if (packItem == null) return;
+            if(packItem.packType == PackType.GoldStore || packItem.packType == PackType.SupplyBox)
             {
                 if(GetActiveRequirement(requirement) is ItemInventoryRequirement inventoryRequirement)
                 {

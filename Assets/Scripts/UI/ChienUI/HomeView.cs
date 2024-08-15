@@ -397,6 +397,7 @@ public class HomeView : MonoBehaviour
             fillImageLevel.fillAmount = expCur * 1.0f / levelRewardConfigVariable.Value.levelRewardSlots[level].exp;
         }
     }
+
     private void ClickIdleRewardBtn()
     {
         // ShowComingSoon();

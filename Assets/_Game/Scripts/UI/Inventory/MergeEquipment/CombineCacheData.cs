@@ -19,8 +19,23 @@ namespace SpaceShip.UI
         public Dictionary<int, int> blueprints;
         public GameEvent eventDataReady;
         private static StringBuilder _stringBuilder;
-        
-        
+
+        private Dictionary<SlotInventory, bool> _mergeCheckMap;
+
+        private Dictionary<SlotInventory, bool> MergeCheckMap
+        {
+            get
+            {
+                if (_mergeCheckMap == null)
+                {
+                    _mergeCheckMap = new Dictionary<SlotInventory, bool>();
+                }
+
+                return _mergeCheckMap;
+            }
+        }
+
+
         public RecipeMerge GetRecipeMerge(SlotInventory slotInventory)
         {
             return equipmentRecipeConfigVariable.Value.FindRecipeMatch(slotInventory);
@@ -52,11 +67,14 @@ namespace SpaceShip.UI
                     else
                     {
                         ProcessForCache(obj.currentSlot, obj.currentSlot.quantity - obj.previousQuantity);
+                        
                     }
-
-                }else if (item is EquipmentBlueprintItem)
+                    _mergeCheckMap = null;
+                }
+                else if (item is EquipmentBlueprintItem)
                 {
                     ProcessForCacheBlueprint(obj.currentSlot, obj.currentSlot.quantity - obj.previousQuantity);
+                    _mergeCheckMap = null;
                 }
             }
         }
@@ -84,7 +102,7 @@ namespace SpaceShip.UI
                 GameDatabase.Instance.playerDataVariable.Value.Inventory.GetItems<EquipmentBlueprintItem>();
             foreach (var b in dataBlueprint)
             {
-                ProcessForCacheBlueprint(b,b.quantity);
+                ProcessForCacheBlueprint(b, b.quantity);
             }
         }
 
@@ -102,8 +120,8 @@ namespace SpaceShip.UI
 
             itemAndRarity[keyItemRarity] -= d.quantity;
             // Debug.Log($"Detect Change Data {keyItemRarity} {qty} => {itemAndRarity[keyItemRarity]}");
-            
-            
+
+
             //add new rarity quantity
             keyItemRarity = BuildKeySameType(d, info.ItemRarity);
             itemAndRarity.TryAdd(keyItemRarity, 0);
@@ -111,8 +129,27 @@ namespace SpaceShip.UI
 
             itemAndRarity[keyItemRarity] += d.quantity;
             // Debug.Log($"Detect Change Data {keyItemRarity} {qty} => {itemAndRarity[keyItemRarity]}");
+
+
+            //remove old rarity quantity
+            keyItemRarity = BuildKeySameSlot(d, oldInfo.ItemRarity);
+            slotAndRarity.TryAdd(keyItemRarity, 0);
+            d.MergeKeySlot = keyItemRarity;
+
+            slotAndRarity[keyItemRarity] -= d.quantity;
+            // Debug.Log($"Detect Change Data {keyItemRarity} {qty} => {itemAndRarity[keyItemRarity]}");
+
+
+            //add new rarity quantity
+            keyItemRarity = BuildKeySameSlot(d, info.ItemRarity);
+            slotAndRarity.TryAdd(keyItemRarity, 0);
+            d.MergeKeySlot = keyItemRarity;
+
+            slotAndRarity[keyItemRarity] += d.quantity;
+            // Debug.Log($"Detect Change Data {keyItemRarity} {qty} => {itemAndRarity[keyItemRarity]}");
         }
-        private void ProcessForCache(SlotInventory d,int quantity = 1)
+
+        private void ProcessForCache(SlotInventory d, int quantity = 1)
         {
             var info = d.dataExtend as ItemInstance;
 
@@ -128,8 +165,8 @@ namespace SpaceShip.UI
 
             slotAndRarity[keySlotRarity] += quantity;
         }
-        
-        private void ProcessForCacheBlueprint(SlotInventory b,int quantity = 1)
+
+        private void ProcessForCacheBlueprint(SlotInventory b, int quantity = 1)
         {
             var key = BuildKeySameSlotBlueprint(b);
             blueprints.TryAdd(key, 0);
@@ -172,22 +209,28 @@ namespace SpaceShip.UI
 
         public bool IsCanMerge(SlotInventory slotCheck)
         {
+            if (MergeCheckMap.TryGetValue(slotCheck, out var state))
+            {
+                return state;
+            }
+
             var result = CheckCanMerge(slotCheck);
-            // Debug.Log($"Check Can Merge {result} {slotCheck.GetItem().ID}");
+            MergeCheckMap.Add(slotCheck, result);
             return result;
         }
 
         private bool CheckCanMerge(SlotInventory slotCheck)
         {
             var itemId = slotCheck.item;
+            
             var recipe = equipmentRecipeConfigVariable.Value.FindRecipeMatch(slotCheck);
             if (recipe == null) return false;
             _dictCheckType = new Dictionary<int, int>();
             _dictCheckSlot = new Dictionary<int, int>();
             // _dictCheckType.Add(BuildKeySameType(slotCheck), 1);
             // _dictCheckSlot.Add(BuildKeySameSlot(slotCheck), 1);
-            _dictCheckType.Add(slotCheck.MergeKeyType,1);
-            _dictCheckSlot.Add(slotCheck.MergeKeySlot,1);
+            _dictCheckType.Add(slotCheck.MergeKeyType, 1);
+            _dictCheckSlot.Add(slotCheck.MergeKeySlot, 1);
             foreach (var matReq in recipe.mergeRequirements)
             {
                 if (matReq.requireSameType)
@@ -252,7 +295,7 @@ namespace SpaceShip.UI
         public SlotInventory GetBlueprintMatch(RecipeController recipeController)
         {
             var find = GameDatabase.Instance.playerDataVariable.Value.Inventory.GetItems<EquipmentBlueprintItem>();
-               return find?.FirstOrDefault(recipeController.IsMaterialMerge);
+            return find?.FirstOrDefault(recipeController.IsMaterialMerge);
         }
     }
 }
