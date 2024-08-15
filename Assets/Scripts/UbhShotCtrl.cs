@@ -21,10 +21,14 @@ public class UbhShotCtrl : UbhMonoBehaviour, IDamager
     public UnityEvent OnStartShotShooter;
     public UnityEvent OnStartShotSession;
     public float expectCooldown;
-
+    private float _debugActualCd;
     public float ActualCooldown
     {
-        get { return expectCooldown / (1f + bonusAtkSpeed); }
+        get
+        {
+            _debugActualCd = expectCooldown / (1f + bonusAtkSpeed);
+            return _debugActualCd;
+        }
     }
 
     [Serializable]

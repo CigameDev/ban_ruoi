@@ -65,7 +65,10 @@ namespace SpaceShip.Core
 
         protected abstract void DoDownGrade();
 
-
+        public virtual void OnDestroy()
+        {
+            
+        }
         public string GetIdentity()
         {
             return id;
@@ -91,6 +94,8 @@ namespace SpaceShip.Core
 
         void DownGrade();
         int GetPriority();
+
+        void OnDestroy();
 
         void SetPriority(int priority);
         string GetDescriptionDev();

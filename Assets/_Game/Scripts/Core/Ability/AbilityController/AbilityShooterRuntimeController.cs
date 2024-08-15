@@ -253,6 +253,11 @@ namespace SpaceShip.Core
         {
             // MessageDispatcher.RemoveListener(EventsMessages.WAVE_ENEMY_START, OnNewWaveStart);
             // MessageDispatcher.RemoveListener(EventsMessages.PLAY_WAVE_END, OnWaveEnd);
+
+            for (int i = 0; i < _upgradeControllers.Count; i++)
+            {
+                _upgradeControllers[i]?.OnDestroy();
+            }
         }
 
         private void OnWaveEnd(IMessage rmessage)
