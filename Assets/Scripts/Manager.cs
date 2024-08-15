@@ -226,10 +226,14 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         
     }    
 
-    public bool IsWeaponIDAbility(int idAbility)
+    public bool IsAbilityIdInListShooter(int id)
     {
-        return weaponAttackSO.IsWeaponId(idAbility);
-    }    
+        foreach(var abilityShooter in shooterAbilities)
+        {
+            if (abilityShooter.id == id) return true;
+        }
+        return false;
+    }
 
     private void GetMotherShipAbiRepeat()
     {

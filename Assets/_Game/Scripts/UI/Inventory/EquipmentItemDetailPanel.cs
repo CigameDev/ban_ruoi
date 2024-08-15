@@ -49,7 +49,7 @@ namespace SpaceShip.UI
         public CharacterEquipmentUpgradeCostConfigVariable upgradeCostConfigVariable;
         public EquipmentUpgradeConfigVariable upgradeByRarityInfo;
         public EazyGroupTabNGUI gradeTabController;
-        
+
         private SlotInventory _data;
 
         public SlotInventory Data
@@ -63,11 +63,12 @@ namespace SpaceShip.UI
                     {
                         _data.OnItemValueChanged -= RefreshData;
                     }
+
                     _data = value;
                     if (value != null)
                     {
                         _data.OnItemValueChanged += RefreshData;
-                    }  
+                    }
                 }
             }
         }
@@ -233,7 +234,7 @@ namespace SpaceShip.UI
 
             descriptionEquip.text = characterEquipmentItem.Description;
         }
-        
+
         private void RefreshData()
         {
             SetData(Data);
@@ -496,7 +497,7 @@ namespace SpaceShip.UI
 
             var listStat = planeDataVariable.GetEquipmentAllStatsData(MainSlot.GetItem() as CharacterEquipmentItem);
 
-            boxDisplayBooster.ShowData(listStat, statModifier.statType,MainSlot);
+            boxDisplayBooster.ShowData(listStat, statModifier.statType, MainSlot);
         }
 
 
