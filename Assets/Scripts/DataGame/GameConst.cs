@@ -64,4 +64,18 @@ public class GameConst
     public const string I2_TUTORIAL_GIRL_NAME= "Tutorial/girl_name";
     #endregion
 
+    public struct RESOURCE_LOCATION
+    {
+        public const string FIRST_TIME = "first_time_open";
+        public const string CHEAT = "cheat";
+        public const string COMBINE = "combine";
+        public const string EQUIPMENT_UPGRADE = "equip_upgrade";
+        public const string EQUIPMENT_QUICK_UPGRADE = "quick_upgrade";
+        public const string TUTORIAL_UPGRADE = "tut_upgrade";
+        public const string TUTORIAL_BIG_CHEST = "tut_big_chest";
+        public const string TUTORIAL_ADD_ITEM = "tut_add_action_";
+        public const string BUY_ENERGY_ADS = "buy_energy_ads";
+        public const string BUY_ENERGY_GEM = "buy_energy_gem";
+        public const string ENERGY_RECOVER = "energy_recover";
+    }
 }

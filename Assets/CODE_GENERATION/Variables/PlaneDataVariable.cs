@@ -91,6 +91,7 @@ namespace ScriptableObjectArchitecture
 
         public void ApplyEquipmentEquip(PlaneData planeData)
         {
+            planeData.Equipments.Clear();
             //lấy tất cả item equip
             foreach (var equip in playerDataVariable.Value.Inventory.GetItems<CharacterEquipmentItem>())
             {
@@ -98,6 +99,7 @@ namespace ScriptableObjectArchitecture
                 if (item == null) continue;
                 var itemInfo = equip.dataExtend as ItemInstance;
                 if (!itemInfo.isEquip) continue;
+                planeData.Equipments.Add(equip);
 
                 if (item.attachAbility != null && item.attachAbility.Count > 0)
                 {

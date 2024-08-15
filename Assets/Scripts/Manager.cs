@@ -1412,6 +1412,7 @@ public class ResultLoseEvent
 {
     public int stage;
     public int wave;
+    public bool isGiveUp;
 }
 [System.Serializable]
 public class ResultWinEvent

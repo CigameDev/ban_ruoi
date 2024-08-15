@@ -18,6 +18,32 @@ using UnityEngine;
         public static bool isNoAds = false;
         private static GameGlobalManager _instance;
         public static GameGlobalManager Instance => _instance;
+        private static string _actionLocation;
+        public static string ActionLocation
+        {
+            get
+            {
+                return _actionLocation;
+            }
+            set
+            {
+                _actionLocation = value;
+            }
+        }
+
+        private static bool _iapAction;
+        
+        public static bool IapAction
+        {
+            get
+            {
+                return _iapAction;
+            }
+            set
+            {
+                _iapAction = value;
+            }
+        }
 
         public static bool IsRewardAdsReady =>
             AdsService.Instance == null || AdsService.Instance.IsRewardedAvailable;

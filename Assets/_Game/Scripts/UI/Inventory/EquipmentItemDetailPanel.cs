@@ -304,6 +304,7 @@ namespace SpaceShip.UI
                 int levelUpgradeMax =
                     upgradeCostConfigVariable.GetMaxLevelCanUpgrade(characterEquipmentItem, currentLevel, maxLevel);
                 BaseInventoryPanel.skipReload = true;
+                GameGlobalManager.ActionLocation = GameConst.RESOURCE_LOCATION.EQUIPMENT_QUICK_UPGRADE;
                 for (int i = currentLevel; i <= levelUpgradeMax; i++)
                 {
                     var requiredItems = upgradeCostConfigVariable.GetListPrice(characterEquipmentItem, i);
@@ -360,6 +361,7 @@ namespace SpaceShip.UI
             {
                 var currentLevel = GetCurrentLevel();
 
+                GameGlobalManager.ActionLocation = GameConst.RESOURCE_LOCATION.EQUIPMENT_UPGRADE;
                 DoUpgrade(upgradeCostConfigVariable.GetListPrice(characterEquipmentItem, currentLevel));
                 /*foreach (var price in upgradeCostConfigVariable.GetListPrice(characterEquipmentItem, currentLevel))
                 {

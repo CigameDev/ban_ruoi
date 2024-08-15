@@ -27,6 +27,7 @@ public class CheatResources : MonoBehaviour
 
     private void OnClickEnergy()
     {
+        GameGlobalManager.ActionLocation = GameConst.RESOURCE_LOCATION.CHEAT;
         GameDatabase.instance.playerDataVariable.AddEnergy(100);
         GameDatabase.instance.playerDataVariable.Raise();
 
@@ -34,6 +35,7 @@ public class CheatResources : MonoBehaviour
 
     private void OnClickEvoPoint()
     {
+        GameGlobalManager.ActionLocation = GameConst.RESOURCE_LOCATION.CHEAT;
         inventory.AddItem(evoPointItem, 100);
         if (evoPointText != null)
         {
@@ -44,6 +46,7 @@ public class CheatResources : MonoBehaviour
 
     private void OnClickSkillPoint()
     {
+        GameGlobalManager.ActionLocation = GameConst.RESOURCE_LOCATION.CHEAT;
         inventory.AddItem(skillPointItem, 100);
         if (evoPointText != null)
         {
@@ -55,6 +58,7 @@ public class CheatResources : MonoBehaviour
 
     private void OnclickGem()
     {
+        GameGlobalManager.ActionLocation = GameConst.RESOURCE_LOCATION.CHEAT;
         inventory.AddItem(gemItem, 100);
         if (gemText != null)
         {
@@ -66,7 +70,7 @@ public class CheatResources : MonoBehaviour
 
     private void OnclickGold()
     {
-
+        GameGlobalManager.ActionLocation = GameConst.RESOURCE_LOCATION.CHEAT;
         inventory.AddItem(goldItem, 100);
         GameDatabase.instance.playerDataVariable.Raise();
 

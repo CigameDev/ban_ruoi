@@ -932,6 +932,7 @@ namespace SpaceShip.UI
                             }
                         }
 
+                        GameGlobalManager.ActionLocation = GameConst.RESOURCE_LOCATION.COMBINE;
                         var slot = GameDatabase.instance.playerDataVariable.Value.inventory.AddItem(
                             slotResult.GetItem(), 1, slotResult.dataExtend);
                         if (IsEquipmentValid(slot))

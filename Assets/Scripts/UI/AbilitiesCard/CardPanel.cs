@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,7 +11,7 @@ using I2.Loc;
 using MoreMountains.Tools;
 using SpaceShip.Core;
 
-public class CardPanel : PopupBase
+public class CardPanel : PopupBase,MMEventListener<SelectedAbilitiesEvent>
 {
     [SerializeField] List<CardItem> cardItems;
 
@@ -84,12 +85,15 @@ public class CardPanel : PopupBase
         ShowRerollBtn(true);
         btnReRoll.interactable = true;
         ShowSelectText(true);
+        
+        MMEventManager.AddListener(this);
     }
 
 
 
     private void Start()
     {
+        MMEventManager.RemoveListener(this);
         btnReRoll.onClick.AddListener(OnClickReRoll);
         btnShowListAbilities.onClick.AddListener(OnShowListAbilities);
         toolTipBg.onClick.AddListener(OnToolTipClick);
@@ -445,15 +449,19 @@ public class CardPanel : PopupBase
         //GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.WaveStart);
     }
 
-    public void OnReRoll()
+    public void OnReRoll(bool cheat = false)
     {
+        MMEventManager.TriggerEvent(new ReRollCardEvent()
+        {
+            isCheat = cheat
+        });
         Manager.Instance.ReRoll();
         StartCoroutine(GetAbilities());
     }
     public void CheatReroll()
     {
         if (this.gameObject.activeInHierarchy == false) return;
-        OnReRoll();
+        OnReRoll(true);
     }
     private void OnClickReRoll()
     {
@@ -656,4 +664,14 @@ public class CardPanel : PopupBase
     {
         selectText.SetActive(isShow);
     }
+
+    public void OnMMEvent(SelectedAbilitiesEvent eventType)
+    {
+    }
+}
+
+[Serializable]
+public struct ReRollCardEvent
+{
+    public bool isCheat;
 }
