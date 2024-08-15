@@ -349,6 +349,7 @@ public class CardPanel : PopupBase
                 //Update Atk duoc ho tro o day,show ra 
                 cardItems[i].ShowIconAtkGroup(true);
                 int count = threeAbi[i].passiveMatchingWithAttackIds.Length;
+                bool isShowAtkGroup = false;
                 for (int j = 0; j < 3; j++)
                 {
                     if (j < count)
@@ -363,6 +364,7 @@ public class CardPanel : PopupBase
                         }
                         else
                         {
+                            isShowAtkGroup = true;
                             Sprite sprite = Manager.Instance.GetSpriteAtkOwnedById(idAttack);
                             if (sprite != null)
                             {
@@ -377,7 +379,7 @@ public class CardPanel : PopupBase
                         cardItems[i].parentIconAtkList[j].SetActive(false);
                     }
                 }
-
+                cardItems[i].ShowIconAtkGroup(isShowAtkGroup);
 
             }
             else if (threeAbi[i].abilityTag == AbilityTags.Special)

@@ -15,14 +15,6 @@ namespace SpaceShip.SO_Data
         {
             return conflictingWeapons.Keys.Select(x=>x.idAbility).ToList();
         }
-
-        public bool IsWeaponId(int id)
-        {
-            List<int> weaponsId = GetWeaponAbilityIds();
-            return weaponsId.Contains(id);
-        }   
-        
-        
     }
 
 }

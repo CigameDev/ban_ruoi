@@ -213,16 +213,6 @@ public class UIManager : MonoBehaviour
 		GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.StartPlay);
 	}
 
-	public bool IsWeaponIDAbilityUsed(int idWeapon)
-	{
-		AbilityShooterItem startShooter = planeDataVariable.Value.startShooter;
-		if(startShooter != null)
-		{
-			return idWeapon == startShooter.idAbility;
-		}
-
-		return false;
-	}	
 
     public void OnStartGame()
 	{
