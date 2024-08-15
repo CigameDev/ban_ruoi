@@ -177,7 +177,8 @@ namespace SpaceShip.UI
                 //Level Up
                 var rewardSlot = levelRewardConfigVariable.Value.levelRewardSlots.LastOrDefault(x =>x.expTotal <= curExp);
                 int level = rewardSlot.level;
-                if(levelText != null)
+                DataManager.Instance.currency.playerLevel = level;
+                if (levelText != null)
                 {
                     levelText.text = level.ToString();
                 }    
@@ -192,7 +193,7 @@ namespace SpaceShip.UI
                     rewards.AddRange(levelRewardConfigVariable.Value.levelRewardSlots[i].rewards);
                 }
                 SetupReward();
-                DataManager.Instance.currency.playerLevel = level;
+
                 DataManager.Instance.SaveData();
                 
                 MMEventManager.TriggerEvent(new AccountLevelUpEvent()

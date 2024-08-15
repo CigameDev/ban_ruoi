@@ -428,7 +428,7 @@ namespace SpaceShip.UI
 
             var dataRemove = slot.Data;
 
-            
+
             slot.setData(new SlotInventory()
             {
                 Empty = true
@@ -545,7 +545,7 @@ namespace SpaceShip.UI
             if (CheckCanPerformAction(itemSelect))
             {
                 var target = isSelectMain ? mainMerge : requireMerge.Find(x => x.Data.Empty);
-                MoveSlotToPos(itemSelect.Data,itemSelect.transform, target.transform, () =>
+                MoveSlotToPos(itemSelect.Data, itemSelect.transform, target.transform, () =>
                 {
                     SelectItem(itemSelect);
                     if (cacheSlotSelect != null)
@@ -644,6 +644,25 @@ namespace SpaceShip.UI
             newStats.texts.Add(statsMaterial.texts[1]);
             newStats.texts.Add(statsResult.texts[1]);
             statInfoList.Add(newStats);
+
+            var characterEqmItem = resultMerge.Data.GetItem<CharacterEquipmentItem>();
+
+            if (characterEqmItem != null && resultMerge.Data.dataExtend is ItemInstance itemInstance)
+            {
+                var rarityTierLevel = itemInstance.ItemRarity.level;
+                var equipmentStatData = planeDataVariable.GetEquipmentStatData(characterEqmItem, rarityTierLevel);
+                if (equipmentStatData != null)
+                {
+                    var statModifier = planeDataVariable.CalculateEquipmentStat(characterEqmItem, itemInstance, false);
+                    var statValue = equipmentStatData.valueModified.GetValueInString();
+                    var result = statModifier.statType.GetStatNameWithValue(statValue);
+                    var unlockSkill = new StatItemData();
+                    unlockSkill.texts.Add("Unlock Skill");
+                    unlockSkill.texts.Add($"{result}");
+                    statInfoList.Add(unlockSkill);
+                }
+            }
+
             //show stats preview
             foreach (var statsBox in displayStatsBoxes)
             {
@@ -664,7 +683,7 @@ namespace SpaceShip.UI
         {
             var statInfo = new StatItemData();
             var mod = planeDataVariable.CalculateEquipmentStat(slotInventory.GetItem() as CharacterEquipmentItem,
-                slotInventory.dataExtend as ItemInstance,false);
+                slotInventory.dataExtend as ItemInstance, false);
             var finalValue = mod?.Value ?? 0f;
             statInfo.texts.Add(statsInfoConfigVariable.GetInfo(mod).statName);
             statInfo.texts.Add(StringUtils.convertMoneyAndAddText((long)finalValue));

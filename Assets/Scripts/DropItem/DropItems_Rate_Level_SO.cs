@@ -85,36 +85,42 @@ public class DropItems_Rate_Level_SO : BaseListGameData<DropItemRateByLevel>
         foreach (Bgdb_DropItemRateByLevel entity in entities)
         {
             var levelObj = listItemRateByLevel.Find(r => r.level == entity.Bgdb_level);
-            if(levelObj != null)
+            if(levelObj == null)
             {
-                var listDropItemConfig = levelObj.listDropItemConfig;
-                foreach(DropItemConfig item in listDropItemConfig)
+                levelObj = new DropItemRateByLevel();
+                levelObj.level = entity.Bgdb_level;
+                levelObj.name = "Level "+ entity.Bgdb_level;
+                levelObj.id = entity.Bgdb_level - 1;
+                levelObj.listDropItemConfig = (List<DropItemConfig>)SerializationUtility.CreateCopy(listItemRateByLevel[0].listDropItemConfig);
+                listItemRateByLevel.Add(levelObj);
+            } 
+            var listDropItemConfig = levelObj.listDropItemConfig;
+            foreach (DropItemConfig item in listDropItemConfig)
+            {
+                float chance = 0f;
+                switch (item.key)
                 {
-                    float chance = 0f;
-                    switch (item.key)
-                    {
-                        case "mini_hp":
-                            chance = entity.Bgdb_mini_hp;
-                            break;
-                        case "minor_hp":
-                            chance = entity.Bgdb_minor_hp;
-                            break;
-                        case "gold_drop_rate":
-                            chance = entity.Bgdb_gold_drop_rate;
-                            int[] amounts = entity.Bgdb_gold_amount.Split("|")?.Select(Int32.Parse).ToArray();
-                            item.amountMin = amounts[0];
-                            item.amountMax = amounts[1];
-                            break;
-                        case "rocket_drop_rate":
-                            chance = entity.Bgdb_rocket_drop_rate;
-                            break;
-                        case "equipment_drop_rate":
-                            chance = entity.Bgdb_equipment_drop_rate;
-                            item.rarityRate = entity.Bgdb_equipment_rarity_rate;
-                            break;
-                    }
-                    item.rate = chance;
+                    case "mini_hp":
+                        chance = entity.Bgdb_mini_hp;
+                        break;
+                    case "minor_hp":
+                        chance = entity.Bgdb_minor_hp;
+                        break;
+                    case "gold_drop_rate":
+                        chance = entity.Bgdb_gold_drop_rate;
+                        int[] amounts = entity.Bgdb_gold_amount.Split("|")?.Select(Int32.Parse).ToArray();
+                        item.amountMin = amounts[0];
+                        item.amountMax = amounts[1];
+                        break;
+                    case "rocket_drop_rate":
+                        chance = entity.Bgdb_rocket_drop_rate;
+                        break;
+                    case "equipment_drop_rate":
+                        chance = entity.Bgdb_equipment_drop_rate;
+                        item.rarityRate = entity.Bgdb_equipment_rarity_rate;
+                        break;
                 }
+                item.rate = chance;
             }
         }
     }
