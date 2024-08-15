@@ -226,6 +226,15 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         
     }    
 
+    public bool IsAbilityIdInListShooter(int id)
+    {
+        foreach(var abilityShooter in shooterAbilities)
+        {
+            if (abilityShooter.id == id) return true;
+        }
+        return false;
+    }
+
     public bool IsWeaponIDAbility(int idAbility)
     {
         return weaponAttackSO.IsWeaponId(idAbility);

@@ -357,17 +357,16 @@ public class CardPanel : PopupBase
                         //cardItems[i].imageIconAtkList[j].gameObject.SetActive(true);
                         cardItems[i].parentIconAtkList[j].SetActive(true);
                         int idAttack = threeAbi[i].passiveMatchingWithAttackIds[j];
-                        Sprite sprite = Manager.Instance.GetSpriteAtkOwnedById(idAttack);
-                        if (sprite != null)
+                        if(!Manager.Instance.IsAbilityIdInListShooter(idAttack))
                         {
-                            cardItems[i].imageIconAtkList[j].sprite = sprite;
+                            cardItems[i].parentIconAtkList[j].SetActive(false);
                         }
-                        bool isWeaponId = Manager.Instance.IsWeaponIDAbility(idAttack);
-                        if(isWeaponId)
+                        else
                         {
-                            if(!UIManager.Instance.IsWeaponIDAbilityUsed(idAttack))
+                            Sprite sprite = Manager.Instance.GetSpriteAtkOwnedById(idAttack);
+                            if (sprite != null)
                             {
-                                cardItems[i].parentIconAtkList[j].SetActive(false);
+                                cardItems[i].imageIconAtkList[j].sprite = sprite;
                             }
                         }    
                     }
