@@ -25,8 +25,17 @@ namespace SpaceShip.Core
 			statSo.RemoveBulletBehavior(_addedBulletBehavior);
 			_addedBulletBehavior = null;
 		}
-		
-		
+
+		public override void OnDestroy()
+		{
+			base.OnDestroy();
+			if (_addedBulletBehavior != null)
+			{
+				statSo.RemoveBulletBehavior(_addedBulletBehavior);
+			}
+		}
+
+
 		public override IAbilityUpgradeController Clone()
 		{
 			var clone = (AbilityUpgradeAddBulletBehaviorStatsSo)base.Clone();
