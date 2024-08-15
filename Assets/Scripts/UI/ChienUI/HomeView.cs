@@ -220,9 +220,9 @@ public class HomeView : MonoBehaviour
             timeToNextEnergy = timeNext;
         }
         timeCoolDown.text = TimeSpan.FromSeconds(timeToFull).ToString("hh\\:mm\\:ss");
+        GameGlobalManager.ActionLocation = GameConst.RESOURCE_LOCATION.ENERGY_RECOVER;
         playerDataVariable.AddEnergy(1);
-        playerDataVariable.Raise();
-
+        // playerDataVariable.Raise(); //should not auto save in background
     }    
     public void ShowCoolDownEnergy()
     {

@@ -290,7 +290,8 @@ public class PlayPanel : MonoBehaviour, MMEventListener<DropCoinValue>, MMEventL
             TweenRemain(false);
         }
     }
-    
+
+    public bool IsWin => currentWave == totalWave;
     private void OnWaveEnd(IMessage mes)
     {
         countTime = false;

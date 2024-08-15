@@ -21,6 +21,7 @@ public class ConfirmPopup : UIElement
     {
         Time.timeScale = 1f;
         PlaneController.Instance.gameObject.SetActive(false);
+        LosePanel.isGiveUp = true;
         UIManager.Instance.OnGameOver();
         this.gameObject.SetActive(false);
         //close();
