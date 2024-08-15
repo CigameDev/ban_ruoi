@@ -23,7 +23,8 @@ namespace SpaceShip.BG_Database
         private const string IAPRequirement = "IAP";
         private const string NonConsumable = "NonConsumable";
         private const string Consumable = "Consumable";
-        public Dictionary<string, BaseItem> baseItemConfig;
+        public BaseItemNameConfig itemNameConfig;
+
         private List<IRequirement> requirements = new List<IRequirement>();
 
         public ShopDataVariable shopDataVariable;
@@ -141,7 +142,7 @@ namespace SpaceShip.BG_Database
         {
             string[] rewardData = rewardPair.Split(';');
             string name = rewardData[0];
-            BaseItem baseItem = baseItemConfig.FirstOrDefault(x => x.Key == name).Value;
+            BaseItem baseItem = itemNameConfig.GetItemFromName(name);
             if (baseItem != null)
             {
                 if (baseItem is ItemPackage itemPackage)
@@ -196,7 +197,7 @@ namespace SpaceShip.BG_Database
                     }
                     break;
                 default:
-                    BaseItem baseItem = baseItemConfig.FirstOrDefault(x => x.Key == requirementType).Value;
+                    BaseItem baseItem = itemNameConfig.GetItemFromName(requirementType);
                     if (baseItem != null && requirement is ItemInventoryRequirement itemInventoryRequirement)
                     {
                         itemInventoryRequirement.item = baseItem;

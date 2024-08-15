@@ -16,7 +16,7 @@ namespace SpaceShip.BG_Database
     public class LevelRewardReadDatabase : SerializedScriptableObject,IDatabaseLoad
     {
         private string EquipmentCode = "Equipment";
-        public Dictionary<string, BaseItem> baseItemConfig;
+        public BaseItemNameConfig itemNameConfig;
         public Dictionary<int, ItemRarity> itemRarityConfig;
         public Dictionary<int,CharacterEquipmentSlot> characterEquipmentSlotConfig;
         public List<ItemPackage> equipmmentsRandom;
@@ -55,7 +55,8 @@ namespace SpaceShip.BG_Database
                     string name = rewardData[0];
                     //int quantity = int.Parse(rewardData[1]);
 
-                    BaseItem baseItem = baseItemConfig.FirstOrDefault(x => x.Key == name).Value;
+                    BaseItem baseItem = itemNameConfig.GetItemFromName(name);
+
                     if (baseItem != null)
                     {
 

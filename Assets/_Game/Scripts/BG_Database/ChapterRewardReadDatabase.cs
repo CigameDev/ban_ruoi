@@ -16,7 +16,7 @@ namespace SpaceShip.BG_Database
        order = 120)]
     public class ChapterRewardReadDatabase : SerializedScriptableObject,IDatabaseLoad
     {
-        public Dictionary<string, BaseItem> baseItemConfig;
+        [SerializeField] private BaseItemNameConfig itemNameConfig;
 
         public ChapterRewardConfigVariable dataVariable;
 
@@ -42,7 +42,8 @@ namespace SpaceShip.BG_Database
                     string name = rewardData[0];
                     int quantity = int.Parse(rewardData[1]);
 
-                    BaseItem baseItem = baseItemConfig.FirstOrDefault(x => x.Key == name).Value;
+                    BaseItem baseItem = itemNameConfig.GetItemFromName(name);
+
                     if (baseItem != null)
                     {
                         if(baseItem is ItemPackage itemPackage)
