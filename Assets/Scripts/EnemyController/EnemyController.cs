@@ -561,8 +561,7 @@ public class EnemyController : BaseEnemy, ICharacter, IDamager,ISupplyPosition,I
 				bossController.Die();
 				bossController.ShowSparkEliteVfx(false);
 				bossController.DisableAimingLine();
-				Invoke(nameof(VfxBossDie), destroyAnim.Duration - 0.3f);
-
+				Invoke(nameof(VfxBossDie), destroyAnim != null ? destroyAnim.Duration - 0.3f : 0.3f);
 			}
 		}
 
