@@ -43,23 +43,23 @@ namespace SpaceShip.SO_Data
             int countUnUse = 0;
             foreach (var abi in abilityShooterInitConfigs)
             {
-               var newAbiItem = ScriptableObject.CreateInstance<AbilityShooterItem>();
-               newAbiItem.idAbility = abi.idAbility;
-               if (abi.idAbility <= 0)
-               {
-                   newAbiItem.ID = $"abi_{countUnUse++}_unuse";
-               }
-               else
-               {
-                   newAbiItem.ID = $"abi_{abi.idAbility}";
-               }
-               newAbiItem.abilityShooterController = SerializationUtility.CreateCopy(abi.abilityShooterController) as AbilityShooterController;
-               var path = $"{folderPath}/{newAbiItem.ID}.asset";
-               if (!File.Exists(path))
-               {
-                   AssetDatabase.CreateAsset(newAbiItem, path);
-                   AssetDatabase.SaveAssets();
-               }
+                var newAbiItem = ScriptableObject.CreateInstance<AbilityShooterItem>();
+                newAbiItem.idAbility = abi.idAbility;
+                if (abi.idAbility <= 0)
+                {
+                    newAbiItem.ID = $"abi_{countUnUse++}_unuse";
+                }
+                else
+                {
+                    newAbiItem.ID = $"abi_{abi.idAbility}";
+                }
+                newAbiItem.abilityShooterController = SerializationUtility.CreateCopy(abi.abilityShooterController) as AbilityShooterController;
+                var path = $"{folderPath}/{newAbiItem.ID}.asset";
+                if (!File.Exists(path))
+                {
+                    AssetDatabase.CreateAsset(newAbiItem, path);
+                    AssetDatabase.SaveAssets();
+                }
             }
             AssetDatabase.Refresh();
         }
@@ -90,7 +90,8 @@ namespace SpaceShip.SO_Data
         public AbilityShooterRuntimeController RuntimeController => _runtimeController;
         private List<IAbilityUpgradeController> _abilityUpgradeControllers = new();
 
-        [SerializeReference] [ListDrawerSettings(ShowIndexLabels = true)]
+        [SerializeReference]
+        [ListDrawerSettings(ShowIndexLabels = true)]
         public List<IAbilityUpgradeController> defaultUpgrades;
 
         private List<AbilityUpgrade> _abilityUpgrades = new();
@@ -107,6 +108,15 @@ namespace SpaceShip.SO_Data
 
         public void UpgradeLevel(AbilityUpgrade upgrade)
         {
+#if UNITY_EDITOR
+            if (_abilityUpgrades != null)
+            {
+                if (_abilityUpgrades.IndexOf(upgrade) >= 0)
+                {
+                    EditorUtility.DisplayDialog("Duplicate upgrade ability!", "error", "OK");
+                }
+            }
+#endif
             _abilityUpgrades.Add(upgrade);
             if (upgrade?.upgradeControllers == null || upgrade.upgradeControllers.Count == 0)
             {
@@ -214,13 +224,13 @@ namespace SpaceShip.SO_Data
             var soUpgradeEvo2 = abiConfig.FindUpgrade("4");
             var soUpgradeEvo3 = abiConfig.FindUpgrade("5");
             var soUpgradeFinal = abiConfig.FindUpgrade("6");
-            var newList = defaultUpgrade.Select(x=> new {lst = "default",elem = x}).ToList();
-            newList.AddRange(soUpgradeLeve2.upgradeControllers.Select(x=> new {lst = "level2",elem = x}).ToList());
-            newList.AddRange(soUpgradeLeve4.upgradeControllers.Select(x=> new {lst = "level4",elem = x}).ToList());
-            newList.AddRange(soUpgradeEvo1.upgradeControllers.Select(x=> new {lst = "evo1",elem = x}).ToList());
-            newList.AddRange(soUpgradeEvo2.upgradeControllers.Select(x=> new {lst = "evo2",elem = x}).ToList());
-            newList.AddRange(soUpgradeEvo3.upgradeControllers.Select(x=> new {lst = "evo3",elem = x}).ToList());
-            newList.AddRange(soUpgradeFinal.upgradeControllers.Select(x=> new {lst = "final",elem = x}).ToList());
+            var newList = defaultUpgrade.Select(x => new { lst = "default", elem = x }).ToList();
+            newList.AddRange(soUpgradeLeve2.upgradeControllers.Select(x => new { lst = "level2", elem = x }).ToList());
+            newList.AddRange(soUpgradeLeve4.upgradeControllers.Select(x => new { lst = "level4", elem = x }).ToList());
+            newList.AddRange(soUpgradeEvo1.upgradeControllers.Select(x => new { lst = "evo1", elem = x }).ToList());
+            newList.AddRange(soUpgradeEvo2.upgradeControllers.Select(x => new { lst = "evo2", elem = x }).ToList());
+            newList.AddRange(soUpgradeEvo3.upgradeControllers.Select(x => new { lst = "evo3", elem = x }).ToList());
+            newList.AddRange(soUpgradeFinal.upgradeControllers.Select(x => new { lst = "final", elem = x }).ToList());
             newList = newList.OrderBy(x => x.elem.GetPriority()).ToList();
             foreach (var u in newList)
             {
