@@ -1,6 +1,7 @@
 using ScriptableObjectArchitecture;
 using Sirenix.OdinInspector;
 using SpaceShip.Core;
+using SpaceShip.Equipment;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -44,10 +45,23 @@ namespace SpaceShip.BG_Database
                     BaseItem baseItem = baseItemConfig.FirstOrDefault(x => x.Key == name).Value;
                     if (baseItem != null)
                     {
-                        ItemInventoryReward itemInventoryReward = new ItemInventoryReward();
-                        itemInventoryReward.item = baseItem;
-                        itemInventoryReward.amount = quantity;
-                        slot.rewards.Add(itemInventoryReward);
+                        if(baseItem is ItemPackage itemPackage)
+                        {
+                            Debug.Log("Itam Package");
+                            PackageReward packageReward = new PackageReward();
+                            packageReward.item = itemPackage;
+                            packageReward.amount = quantity;
+                            packageReward.extractByAmount = true;
+
+                            slot.rewards.Add(packageReward);
+                        }  
+                        else
+                        {
+                            ItemInventoryReward itemInventoryReward = new ItemInventoryReward();
+                            itemInventoryReward.item = baseItem;
+                            itemInventoryReward.amount = quantity;
+                            slot.rewards.Add(itemInventoryReward);
+                        }    
                     }
                 }
                 newData.Add(slot);
