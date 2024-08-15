@@ -235,11 +235,6 @@ public class Manager : MonoBehaviour, MMEventListener<SelectCardEventData>, MMEv
         return false;
     }
 
-    public bool IsWeaponIDAbility(int idAbility)
-    {
-        return weaponAttackSO.IsWeaponId(idAbility);
-    }    
-
     private void GetMotherShipAbiRepeat()
     {
         for (int i = 1; i < motherShipAbi.Count; i++)//bo qua phan tu dau tien
