@@ -63,7 +63,7 @@ namespace SpaceShip.UI
             }
             homeView?.SetMapPlay(dataMap.mapCurrent);
             GameServiceManager.Instance.isResumeGame = true;
-            HomeView.Instance.RefreshPlaneData();
+            HomeView.Instance?.RefreshPlaneData();
             eventCommandPlayGame?.Raise();
         }
 

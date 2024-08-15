@@ -13,6 +13,7 @@ namespace SpaceShip.Core
         [SerializeReference] public List<ICustomHandleStat> customHandleStat;
         public CharacterStatComponent parentCharacterStatComponent;
         private UbhBullet _ubhBullet;
+        public bool keepParentDefined;
 
         public override UnitType GetUnityType()
         {
@@ -89,9 +90,12 @@ namespace SpaceShip.Core
                 return;
             }
 
-            var originOwner = iDamager.GetOwner();
+            if (parentCharacterStatComponent == null || !keepParentDefined)
+            {
+                var originOwner = iDamager.GetOwner();
 
-            SetParent(originOwner);
+                SetParent(originOwner);
+            }
             iDamager.SetOwner(this);
         }
 
