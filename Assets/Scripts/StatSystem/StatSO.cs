@@ -23,7 +23,12 @@ public class StatSO : SerializedScriptableObject
     public List<float> hpThresholds;
     [NonSerialized]
     public List<IBulletBehavior> bulletBehaviors;
-    
+
+    [Button]
+    private void CheckBulletBehavior()
+    {
+        Debug.Log($"Number Bullet behavior current {bulletBehaviors?.Count ?? 0}");
+    }
     public void AddBulletBehavior(IBulletBehavior bulletBehavior)
     {
         if (bulletBehaviors == null)
