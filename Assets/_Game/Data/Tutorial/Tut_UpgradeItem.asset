@@ -21,6 +21,7 @@ MonoBehaviour:
   - rid: 7184520785699013283
   - rid: 7184520785699013277
   - rid: 3437993223764312336
+  - rid: 8016340589898105570
   - rid: 7184520787609518391
   - rid: 3437993251054289443
   - rid: 7184520785699013279
@@ -28,10 +29,12 @@ MonoBehaviour:
   - rid: 7184520787017596960
   - rid: 7184520787609518392
   - rid: 7184520787609518502
+  - rid: 8016340589898105572
   - rid: 3437993224346009850
   - rid: 3437993223764312337
   - rid: 3437993223764312338
   - rid: 3437993223764312339
+  - rid: 8016340589898105571
   references:
     version: 2
     RefIds:
@@ -112,6 +115,7 @@ MonoBehaviour:
         featureIcon: {fileID: 0}
         featureName: 
         notUsePanel: 1
+        targetAnim: {fileID: 0}
     - rid: 3437993251054289444
       type: {class: CheckFeatureState, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data:
@@ -263,3 +267,33 @@ MonoBehaviour:
         content: tut_upgrade_dialog_upgrade
         hasOffset: 1
         offset: {x: 0, y: -500}
+    - rid: 8016340589898105570
+      type: {class: TutorialSendTracking, ns: SpaceShip.Tracking, asm: Assembly-CSharp}
+      data:
+        disable: 0
+        hasAction: 0
+        actions: []
+        conditionStep:
+          rid: -2
+        tutStep: upgrade_tut
+        tutDescription: upgrade_tut_start
+    - rid: 8016340589898105571
+      type: {class: TutorialSendTracking, ns: SpaceShip.Tracking, asm: Assembly-CSharp}
+      data:
+        disable: 0
+        hasAction: 0
+        actions: []
+        conditionStep:
+          rid: -2
+        tutStep: upgrade_tut
+        tutDescription: upgrade_tut_done
+    - rid: 8016340589898105572
+      type: {class: TutorialSendTracking, ns: SpaceShip.Tracking, asm: Assembly-CSharp}
+      data:
+        disable: 0
+        hasAction: 0
+        actions: []
+        conditionStep:
+          rid: -2
+        tutStep: upgrade_tut
+        tutDescription: upgrade_press

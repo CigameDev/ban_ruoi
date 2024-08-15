@@ -241,15 +241,24 @@ namespace SpaceShip.Data
                 }
                 else if (lastTimeChangeEnergy.AddSeconds(secondsToRecoverEnergy * energyIncrease) < WorldTimeAPI.Now)
                 {
+                    //technical only period regular add 1 energy run here
+                    //case recover natural
                     double timeToNextEnergy = GetTimeToNextEnergy();
                     if(timeToNextEnergy < secondsToRecoverEnergy)
                     {
+                        //not enough 1 energy
                         lastTimeChangeEnergy = WorldTimeAPI.Now.AddSeconds(-timeToNextEnergy);
                     }
                     else
                     {
                         lastTimeChangeEnergy = WorldTimeAPI.Now;
                     }    
+                }
+                else
+                {
+                    //case deduct energy
+                    //case add energy
+                    //do nothing
                 }
             }
         }
@@ -277,7 +286,9 @@ namespace SpaceShip.Data
 
         public double GetTimeToNextEnergy()
         {
+            //amount second for next energy
             double secondsToNextEnergy = GameDatabase.instance.energySO.recoverTimeEnergy * 60f - (WorldTimeAPI.Now - lastTimeChangeEnergy).TotalSeconds;
+            //if secondsToNextEnergy > 0 return secondsToNextEnergy else return time to recover 1 energy
             return secondsToNextEnergy > 0 ? secondsToNextEnergy : GameDatabase.instance.energySO.recoverTimeEnergy * 60f;    
         }
 

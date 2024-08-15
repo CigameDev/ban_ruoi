@@ -215,6 +215,12 @@ public class CardItem : MonoBehaviour
     private void ReceiveReward()
     {
         if (cardPanel == null) return;//neu co quang cao ,xem quang cao xong nhan thuong ben duoi
+        bool isShowEvoOptions = _cardDataShooterAbility != null && upgradeOptions.Count > 1;
+        MMEventManager.TriggerEvent(new PressSelectCardEventData()
+        {
+            selectCard = _item,
+            showEvoOptions = isShowEvoOptions
+        });
         cardPanel.ShowRerollBtn(false);
         HideBtnSelect();
         DataPlayer.AddIDAbility(idAbility);
@@ -260,8 +266,7 @@ public class CardItem : MonoBehaviour
         cardPanel.listIconMoveToPlane[cardPanel.numberAbilitySelect].gameObject.SetActive(false);
 
         cardPanel.numberAbilitySelect++;
-
-        if (_cardDataShooterAbility != null && upgradeOptions.Count > 1)//Show ra tien hoa(card evo)
+        if (isShowEvoOptions)//Show ra tien hoa(card evo)
         {
             //Show ra tien hoa va an cardPanel di
             cardPanel.HideCardPanel();
@@ -489,6 +494,15 @@ public interface ICardData
     object GetSourceData();
 }
 
+
+[Serializable]
+public struct PressSelectCardEventData
+{
+    public ICardData selectCard;
+    public bool showEvoOptions;
+    public int abilityId;
+    public AbilityItem abiData;
+}
 
 [Serializable]
 public struct SelectCardEventData

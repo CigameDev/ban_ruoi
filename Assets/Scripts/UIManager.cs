@@ -31,6 +31,7 @@ public class UIManager : MonoBehaviour
 
 	private bool check = true;
 	private PlayPanel _playPanel;
+	public PlayPanel PlayPanel => _playPanel;
 	public GameObject hpEnemy;
 
 	[SerializeField] GameObject clearImage;
@@ -211,6 +212,11 @@ public class UIManager : MonoBehaviour
 		Manager.Instance.isEndGame = false;
 		if (GameServiceManager.Instance.isResumeGame) Invoke(nameof(ApplyResumeData), 1f);
 		GameDatabase.Instance.gameStateVariable.OnChangeState(GameState.StartPlay);
+		MMEventManager.TriggerEvent(new PlaneStartFight()
+		{
+			isResume = GameServiceManager.Instance.isResumeGame,
+			planeData = planeData
+		});
 	}
 
 
@@ -514,4 +520,11 @@ public class UIManager : MonoBehaviour
 public class LoadResumeDoneEvent
 {
 	
+}
+
+[System.Serializable]
+public class PlaneStartFight
+{
+	public bool isResume;
+	public PlaneData planeData;
 }

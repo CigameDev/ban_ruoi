@@ -204,6 +204,7 @@ namespace SpaceShip.Data
             var item = GameDatabase.Instance.GetItem<BaseItem>(itemAdd);
             if (item != null)
             {
+                GameGlobalManager.ActionLocation = GameConst.RESOURCE_LOCATION.CHEAT;
                 var slot = Inventory.AddItem(item,  quantityAdd);
                 EditorUtility.DisplayDialog("Add Item Success",
                     $"Add Item: {item.ID} Quantity {slot.quantity}", "OK");
@@ -282,6 +283,7 @@ namespace SpaceShip.Data
                 }
             }
 
+            GameGlobalManager.ActionLocation = GameConst.RESOURCE_LOCATION.CHEAT;
             Inventory.AddItem(equipmentItemAdd, 1, new ItemInstance()
             {
                 rarity = equipmentRarity.ID,
