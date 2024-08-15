@@ -497,6 +497,11 @@ namespace SpaceShip.UI
                 tempAttack = planeData.GetFinalValueStat(StatType.damage);
                 tempArmor = planeData.GetFinalValueStat(StatType.maxHp);
             }
+            MMEventManager.TriggerEvent(new InfoCharacterChanged()
+            {
+                currentPower = (int)tempAttack,
+                currentHp = (int)tempArmor
+            });
         }
 
 
@@ -587,6 +592,13 @@ namespace SpaceShip.UI
         {
             _isPause = false;
         }
+    }
+
+    [Serializable]
+    public struct InfoCharacterChanged
+    {
+        public int currentHp;
+        public int currentPower;
     }
 
 

@@ -23,6 +23,7 @@ MonoBehaviour:
   - rid: 3437993222455689901
   - rid: 7184520787609518391
   - rid: 7184520810114580889
+  - rid: 8016340589898105562
   - rid: 7184520785699013279
   - rid: 7184520785699013280
   - rid: 7184520787017596960
@@ -35,6 +36,7 @@ MonoBehaviour:
   - rid: 3437993222455689471
   - rid: 3437993222455689902
   - rid: 3437993223764312780
+  - rid: 8016340589898105563
   references:
     version: 2
     RefIds:
@@ -277,3 +279,23 @@ MonoBehaviour:
         featureName: tut_talent_feature_name
         notUsePanel: 0
         targetAnim: {fileID: 11400000, guid: 13f42c3012278834c900f05d7f19f4e8, type: 2}
+    - rid: 8016340589898105562
+      type: {class: TutorialSendTracking, ns: SpaceShip.Tracking, asm: Assembly-CSharp}
+      data:
+        disable: 0
+        hasAction: 0
+        actions: []
+        conditionStep:
+          rid: -2
+        tutStep: talent_tut
+        tutDescription: unlock_talent
+    - rid: 8016340589898105563
+      type: {class: TutorialSendTracking, ns: SpaceShip.Tracking, asm: Assembly-CSharp}
+      data:
+        disable: 0
+        hasAction: 0
+        actions: []
+        conditionStep:
+          rid: -2
+        tutStep: talent_tut
+        tutDescription: talent_tut_done

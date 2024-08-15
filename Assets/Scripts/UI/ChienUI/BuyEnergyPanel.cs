@@ -71,6 +71,7 @@ public class BuyEnergyPanel : UIElement
         if (remainGem <= 0) return;
         if (inventory.GetQuantity(gemItem) >= 100)
         {
+            GameGlobalManager.ActionLocation = GameConst.RESOURCE_LOCATION.BUY_ENERGY_GEM;
             inventory.RemoveItem(gemItem, 100);
             GameDatabase.instance.playerDataVariable.AddEnergy(energyFromGem);
             ReduceRemainGem();
@@ -93,6 +94,7 @@ public class BuyEnergyPanel : UIElement
     }
     private void RewardAfterWatchAds()
     {
+        GameGlobalManager.ActionLocation = GameConst.RESOURCE_LOCATION.BUY_ENERGY_ADS;
         GameDatabase.instance.playerDataVariable.AddEnergy(energyFromAd);
         ReduceRemainAds();
         CheckDisableAdsBtn();

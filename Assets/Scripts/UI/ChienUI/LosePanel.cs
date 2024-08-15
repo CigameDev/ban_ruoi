@@ -50,6 +50,7 @@ public class LosePanel : UIElement
     [SerializeField] GameObject visualItemPrefab;
     [SerializeField] GameObject visualEquipmentPrefab;
     [SerializeField] Transform content;
+    public static bool isGiveUp;
 
     private void Awake()
     {
@@ -71,7 +72,8 @@ public class LosePanel : UIElement
         MMEventManager.TriggerEvent(new ResultLoseEvent()
         {
             stage = _saveData.mapId,
-            wave = _saveData.waveId
+            wave = _saveData.waveId,
+            isGiveUp = isGiveUp
         });
         playerDataVariable.ClearSaveGame();
         SetWavetext();

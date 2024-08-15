@@ -16,7 +16,7 @@ namespace SpaceShip.BG_Database
      fileName = "ShopDataReadDatabase.asset",
      menuName = "Database Load Data Handler/ShopDataReadDatabase",
      order = 120)]
-    public class ShopDataReadDatabase : SerializedScriptableObject
+    public class ShopDataReadDatabase : SerializedScriptableObject,IDatabaseLoad
     {
         private const string FreeRequirement = "Free";
         private const string AdsRequirement = "Ads";
@@ -221,6 +221,37 @@ namespace SpaceShip.BG_Database
                 if (i >= requirementPairs.Length) break;
                 UpdateSingleRequirement(requirementPairs[i],"", requirementOptions.requirements[i]);
             }
+        }
+
+        public List<string> GetFeatures()
+        {
+            return new List<string>()
+            {
+                "Shop"
+            };
+        }
+
+        public List<string> GetDesFeatures()
+        {
+             return new List<string>()
+            {
+                "Shop"
+            };
+        }
+
+        public void LoadDatabase(string feature)
+        {
+#if UNITY_EDITOR
+
+            switch (feature)
+            {
+                case "Shop":
+                    LoadData();
+                    break;
+                default: break;
+            }
+
+#endif
         }
     }
 

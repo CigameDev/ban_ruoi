@@ -106,6 +106,8 @@ namespace SpaceShip.UI
             TutorialManager.HideBlockInput();
             var lockedTalent = _talentMap.allTalentItems.LastOrDefault(x => x.talentStatus == TalentStatus.Unlocked);
             var inv = GameDatabase.Instance.playerDataVariable.Value.Inventory;
+            
+            GameGlobalManager.ActionLocation = GameConst.RESOURCE_LOCATION.TUTORIAL_UPGRADE;
             inv.AddItem(GameDatabase.Instance.goldItem, lockedTalent.costGold);
             inv.AddItem(pointItem, lockedTalent.costPoint);
             _targetTalent = lockedTalent.leafButton.transform;
@@ -179,6 +181,7 @@ namespace SpaceShip.UI
             var inventory = GameDatabase.Instance.playerDataVariable.Value.Inventory.AddItem(itemRequired, 0);
             if (inventory == null || inventory.quantity == 0)
             {
+                GameGlobalManager.ActionLocation = GameConst.RESOURCE_LOCATION.TUTORIAL_BIG_CHEST;
                 GameDatabase.Instance.playerDataVariable.Value.Inventory.AddItem(itemRequired, 1);
             }
         }
@@ -503,10 +506,11 @@ namespace SpaceShip.UI
     public class AddItemToInventory : BaseTutStep
     {
         public ItemAndQuantity[] itemAndQuantity;
-
         public override void Play(Tutorial tutorial)
         {
             base.Play(tutorial);
+            
+            GameGlobalManager.ActionLocation = GameConst.RESOURCE_LOCATION.TUTORIAL_ADD_ITEM + tutorial.tutId;
             foreach (var item in itemAndQuantity)
             {
                 GameDatabase.Instance.playerDataVariable.Value.Inventory.AddItem(item.item, item.amount);

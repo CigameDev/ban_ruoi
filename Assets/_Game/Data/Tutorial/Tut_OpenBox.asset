@@ -22,14 +22,17 @@ MonoBehaviour:
   - rid: 3437993223764312340
   - rid: 3437993223764312325
   - rid: 3437993226336207526
+  - rid: 8016340589898105564
   - rid: 7184520785699012708
   - rid: 7184520719020589409
   - rid: 7184520719020589499
+  - rid: 8016340589898105565
   - rid: 7184520719020589589
   - rid: 7184520719020589590
   - rid: 3437993223764312327
   - rid: 3437993223764312326
   - rid: 3437993223764312328
+  - rid: 8016340589898105569
   references:
     version: 2
     RefIds:
@@ -197,3 +200,33 @@ MonoBehaviour:
     - rid: 7184520785699012798
       type: {class: HideFloatDialog, ns: SpaceShip.UI, asm: Assembly-CSharp}
       data: 
+    - rid: 8016340589898105564
+      type: {class: TutorialSendTracking, ns: SpaceShip.Tracking, asm: Assembly-CSharp}
+      data:
+        disable: 0
+        hasAction: 0
+        actions: []
+        conditionStep:
+          rid: -2
+        tutStep: shop_tut
+        tutDescription: unlock_shop
+    - rid: 8016340589898105565
+      type: {class: TutorialSendTracking, ns: SpaceShip.Tracking, asm: Assembly-CSharp}
+      data:
+        disable: 0
+        hasAction: 0
+        actions: []
+        conditionStep:
+          rid: -2
+        tutStep: shop_tut
+        tutDescription: open_box
+    - rid: 8016340589898105569
+      type: {class: TutorialSendTracking, ns: SpaceShip.Tracking, asm: Assembly-CSharp}
+      data:
+        disable: 0
+        hasAction: 0
+        actions: []
+        conditionStep:
+          rid: -2
+        tutStep: shop_tut
+        tutDescription: shop_tut_done

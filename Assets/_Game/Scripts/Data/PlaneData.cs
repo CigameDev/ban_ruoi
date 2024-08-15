@@ -42,7 +42,20 @@ namespace SpaceShip.Data
 
         public StatSO statSo;
         public List<StatModifier> statModifiers = new List<StatModifier>();
+        private List<SlotInventory> _equipments;
 
+        public List<SlotInventory> Equipments
+        {
+            get
+            {
+                if (_equipments == null)
+                {
+                    _equipments = new List<SlotInventory>();
+                }
+
+                return _equipments;
+            }
+        }
 
         public double GetFinalValueStat(StatType statType)
         {

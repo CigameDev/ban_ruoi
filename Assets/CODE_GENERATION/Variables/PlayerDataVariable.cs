@@ -29,13 +29,13 @@ namespace ScriptableObjectArchitecture
         public LongVariable coinVariable;
         public IntVariable energyVariable;
         public IntVariable missionPointVariable;
-        public GameEvent eventChangeEnergy;//HomeView
+        public GameEvent eventChangeEnergy; //HomeView
         public GameEvent eventChangeExp;
 
 
         public void ClearSaveGame()
         {
-            if(GameServiceManager.Instance != null) GameServiceManager.Instance.isResumeGame = false;
+            if (GameServiceManager.Instance != null) GameServiceManager.Instance.isResumeGame = false;
             Value.saveLevelData = null;
             Raise();
         }
@@ -46,11 +46,12 @@ namespace ScriptableObjectArchitecture
             Raise();
         }
 
-        
+
         public static bool allowSave = true;
+
         public override void Raise()
         {
-            if(!allowSave) return;
+            if (!allowSave) return;
             LoadVariableValue();
             base.Raise();
         }
@@ -82,10 +83,9 @@ namespace ScriptableObjectArchitecture
         {
             return (SaveLevelData)SerializationUtility.CreateCopy(Value.saveLevelData);
         }
-        
+
         private void OnEnable()
         {
-
             Inventory.onInventoryChangeEvent -= OnInventoryChanged;
             Inventory.onInventoryChangeEvent += OnInventoryChanged;
             LoadVariableValue();
@@ -95,7 +95,7 @@ namespace ScriptableObjectArchitecture
         {
             Inventory.onInventoryChangeEvent -= OnInventoryChanged;
         }
-        
+
         private void LoadVariableValue()
         {
             if (coinVariable != null)
@@ -126,7 +126,9 @@ namespace ScriptableObjectArchitecture
                 if (info.currentSlot.GetItem() == GameDatabase.Instance.energyItem)
                 {
                     energyVariable.Value = Value.Inventory.GetQuantity(GameDatabase.instance.energyItem);
-                    Value.SaveInfoEnergy.UpdateInfo(info.previousQuantity, energyVariable.Value - info.previousQuantity);
+                    Debug.Log($"Change Energy {info.currentSlot.quantity - info.previousQuantity}");
+                    Value.SaveInfoEnergy.UpdateInfo(info.previousQuantity,
+                        energyVariable.Value - info.previousQuantity);
                     eventChangeEnergy?.Raise();
                 }
                 else if (info.currentSlot.GetItem() == GameDatabase.Instance.goldItem)
@@ -144,17 +146,18 @@ namespace ScriptableObjectArchitecture
                 else if (info.currentSlot.GetItem() == GameDatabase.Instance.gemItem)
                 {
                     gemVariable.Value = Value.Inventory.GetQuantity(GameDatabase.instance.gemItem);
-                } else if (info.currentSlot.GetItem() == GameDatabase.Instance.missionPoint)
+                }
+                else if (info.currentSlot.GetItem() == GameDatabase.Instance.missionPoint)
                 {
                     missionPointVariable.Value = Value.Inventory.GetQuantity(GameDatabase.instance.missionPoint);
                 }
-                else if(info.currentSlot.GetItem() == GameDatabase.instance.expItem)
+                else if (info.currentSlot.GetItem() == GameDatabase.instance.expItem)
                 {
                     eventChangeExp?.Raise();
                 }
             }
         }
-        
+
         public long AddCoin(int amount)
         {
             Value.Inventory.AddItem(GameDatabase.Instance.goldItem, amount);
@@ -180,8 +183,7 @@ namespace ScriptableObjectArchitecture
         public void ResetGoldShop()
         {
             Value.DataResetGoldShop.SetLastTime();
-        }    
+        }
 #endif
-
     }
 }

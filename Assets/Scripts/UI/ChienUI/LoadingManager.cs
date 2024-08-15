@@ -164,6 +164,7 @@ public class LoadingManager : MonoBehaviour
         GameDatabase.Instance.playerDataVariable.Value.SaveInfoEnergy.remainGem = energySO.maxRemainGemEnergy;
         Inventory inventory = GameDatabase.instance.playerDataVariable.Value.inventory;
         BaseItem energyItem = GameDatabase.instance.energyItem;
+        GameGlobalManager.ActionLocation = GameConst.RESOURCE_LOCATION.FIRST_TIME;
         inventory.AddItem(energyItem, energySO.maxEnergy);
         GameDatabase.Instance.playerDataVariable.Raise();
 
