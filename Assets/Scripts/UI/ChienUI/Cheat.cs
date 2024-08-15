@@ -1,6 +1,8 @@
+using SpaceShip.Core;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -14,6 +16,7 @@ public class Cheat : MonoBehaviour
     [SerializeField] Button x1, x2, x3, hit, notHit, offCheat, nextWave;
     [SerializeField] ImmortalManager immortalPlayer;
     [SerializeField] GameObject visual;
+    [SerializeField] TMP_Text txtABTestName;
 
     private void Start()
     {
@@ -24,6 +27,7 @@ public class Cheat : MonoBehaviour
         notHit.onClick.AddListener(OnClickNotHit);
         offCheat.onClick.AddListener(OnClickOffCheat);
         nextWave.onClick.AddListener(OnClickNextWave);
+        txtABTestName.text = GameDatabase.Instance.ABTestEnabled ? "Ver A" : "Ver B";
     }
     private void Update()
     {
